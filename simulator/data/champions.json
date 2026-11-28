@@ -1452,7 +1452,8 @@
       "width": 65.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "move": "blink"
      },
      "hits": [
       {
@@ -1469,7 +1470,8 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 18"
+      "unsupported stat 18",
+      "hand override: Public Execution: Ambessa blinks behind the farthest enemy champion in the line and seizes them (League wiki), so blink augments (Swift and Safe, Shadow Runner, Dashing) count it. Her innate Drakehound's Step dash after Q/W/E isn't counted: it needs a move or attack command during the lockout"
      ]
     }
    ],
@@ -17024,6 +17026,11 @@
    "notes": [],
    "death": {
     "act": 4
+   },
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
    }
   },
   {

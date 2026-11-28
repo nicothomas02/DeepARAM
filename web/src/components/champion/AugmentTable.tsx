@@ -5,6 +5,7 @@ import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useRef, useState, type DragEvent } from "react";
 import { KEPT, useKept } from "@/lib/kept";
+import PooledTag from "@/components/champion/PooledTag";
 import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
@@ -52,10 +53,13 @@ export default function AugmentTable({
   champion,
   synergy: publicSynergy = [],
   everywhere,
+  patch,
 }: {
   /** Each augment's Tier List DeepScore across all champions, for its Champion fit: this champion's DeepScore minus
    *  that one, so an augment that works on this champion in particular stands out (Nico, 2026-11-24). */
   everywhere?: Record<number, number>;
+  /** The live patch's name ("26.23"), for the "{patch}+" label: the list pools earlier patches where nothing changed. */
+  patch?: string;
   /** The champion's id ("Kayle"), for the "why" lines. */
   champion?: string;
   /** Augment pairs that feed each other on this champion (estimated), for re-ranking after a selection. */
@@ -320,6 +324,7 @@ export default function AugmentTable({
             </button>
           ))}
         </div>
+        {patch && <PooledTag patch={patch} />}
         {hasPicks && (
           <div className="cp-seg" role="group" aria-label={t("Augment pick")}>
             {PICKS.map((p) => (

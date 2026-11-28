@@ -43,6 +43,12 @@ const droppedSplits = () =>
       .map(([k]) => k),
   ));
 
+/** The champion's split cue (lib/augment-skills.ts CHAMPION_SPLITS) unless the Mayhem re-test dropped it: the same rule
+ *  for the champion page's card and glance row as for the quick build and the apps. */
+export function championSplit(alias: string): SkillSplit | null {
+  return CHAMPION_SPLITS[alias] && !droppedSplits().has(alias) ? CHAMPION_SPLITS[alias] : null;
+}
+
 export const RARITIES = ["prismatic", "gold", "silver"] as const;
 export type Rarity = (typeof RARITIES)[number];
 export type Named = { name: string; icon: string | null; /** Riot's item or augment id (the Simulator maps builds by it). */ id?: number };
@@ -268,7 +274,7 @@ export function quickBuilds(): QuickBuild[] {
         critShare: p.critShare,
         ...(arch ? { archmage: arch } : {}),
         ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
-        ...(CHAMPION_SPLITS[id] && !droppedSplits().has(id) ? { skillSplit: CHAMPION_SPLITS[id] } : {}),
+        ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
         ...(augStarts.length ? { augmentStarts: augStarts } : {}),
         ...(rich.length ? { richStarts: rich } : {}),
       },
