@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.33";
+export const ENGINE_VERSION = "1.4.34";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -62,7 +62,7 @@ export const RULES: Record<string, Rule> = {
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
   provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
-  pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
+  pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
   nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -1055,7 +1055,7 @@ export const TYPE_SWITCH = (typeSwitchData as unknown as { augments: Record<stri
 export type AugmentItem = {
   augment: number; augmentName: string; item: number; itemName: string; rate: number; base: number; payoff: Record<string, number> | null; holders: number;
   /** Per kind of champion (ap / mixed / ad by typeShare): whether the pattern holds there (data/estimates/augment_item_classes.py). */
-  classes?: Record<string, { holders: number; built: number; base: number; fits: boolean | null }>;
+  classes?: Record<string, { holders: number; built: number; base: number; fits: boolean | null; top_builder_share?: number }>;
 };
 /** A with-vs-without comparison needs enough augment games: pairs with fewer holders are dropped (2026-11-23, owner-games
  *  reliance review; hides none of today's 26, the fewest is Protein Shake at 84). */
