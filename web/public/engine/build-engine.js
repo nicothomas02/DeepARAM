@@ -6361,7 +6361,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.32";
+  var ENGINE_VERSION = "1.4.33";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -7275,7 +7275,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PEN_BP = PEN_DATA.champions;
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
-  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1) {
+  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1, last = 6) {
     const bp = PEN_BP[champKey(game.champ)];
     const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
     if (!bp || !st) return null;
@@ -7293,7 +7293,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (clear(s) && q >= cut && wins(s))
           return { id, slot: s, why: `Enemy ${name} about ${Math.round(got)}: it beats your planned item as your ${ORD[s - 1]} item from about ${w[s - 1]} (simulator, estimated).` };
       if (d <= 6 && clear(d) && !wins(d)) {
-        for (let s = d + 1; s <= 6; s++)
+        for (let s = d + 1; s <= Math.min(6, last); s++)
           if (wins(s)) return { id, slot: s, why: `Enemy ${name} only about ${Math.round(got)}: your planned item does more as your ${ORD[d - 1]}; this wins as your ${ORD[s - 1]} (simulator, estimated).` };
       }
     }
@@ -7819,7 +7819,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return finished + 1 + next.slice(0, Math.max(0, k2)).filter(isLeg).length;
     };
     const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0)) : null;
+    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
     if (penNow) {
       const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id);
       const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
