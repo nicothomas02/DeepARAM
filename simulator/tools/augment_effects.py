@@ -384,11 +384,19 @@ SPEC = {
     3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
            "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
                    "the simulator its best basic ability by damage per cooldown"},
+    2133: {"spell_bind": "any", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
+           "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
+                   "the target's max Health; its 300 range and 75% attack speed are not modeled; the game picks the ability "
+                   "per champion, the simulator its best basic ability"},
+    3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
+           "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
+                   "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
+                   "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
-    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2133, 2137],
+    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,

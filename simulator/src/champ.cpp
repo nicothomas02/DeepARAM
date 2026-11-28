@@ -907,6 +907,7 @@ struct Enemy {
     bool antiHeal = false;  // its build applies Grievous Wounds (Morellonomicon, Thornmail...)
     double armor = 0, amp = 1;  // its own Armor and damage-taken factor, for armor shred that builds up
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
+    double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double markUntil = -1, markShare = 0;  // your mark on it (Zed R): a share of your damage is dealt again
     Source markSrc = SrcR;
     DamageType markType = DamageType::Physical;
@@ -2202,6 +2203,10 @@ private:
     }
     bool executeHit_ = false;
     double spellShieldAt_ = 0, abilityCleaveAt_ = 0;  // Veil of Warding, Upgrade Ravenous Hydra: when each is back
+    double riseUntil_ = -1, riseSaved_ = 0;  // RISE: a recast is up until then; the ultimate's own cooldown meanwhile
+    int riseCount_ = 0;                      // recasts granted since the ultimate's last first cast
+    const Bag* mercy_ = nullptr;  // Mercy's Strike: armed by the bound cast, spent by the next attack
+    bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
     void onKill(Enemy* target) {
@@ -2222,6 +2227,17 @@ private:
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] > t_ && readyAt_[i] < 1e17)
                     readyAt_[i] = std::max(t_, readyAt_[i] - (get(fx_, "kill_refund_r") + get(fx_, "kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
+        // RISE: a kill within 3 s of your ultimate hitting the target gives the ultimate a recast for 5 s (up to 2 from
+        // one cast), each recast 25% stronger than the cast before. The recast leaves the ultimate's cooldown as it was.
+        if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") &&
+            target->ultHitAt >= 0 && target->ultHitAt >= t_ - get(fx_, "rise_window", 3))
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot == 'R' && readyAt_[i] < 1e17) {
+                    if (!castingR_) { riseSaved_ = readyAt_[i]; readyAt_[i] = t_; }  // mid-cast: set when the cast ends
+                    riseUntil_ = t_ + get(fx_, "rise_duration", 5);
+                    ++riseCount_;
+                    break;
+                }
         // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
         if (get(fx_, "kill_blast_cur_hp") > 0)
             for (Enemy* o : near(target->pos, get(fx_, "kill_blast_radius", 500)))
@@ -2252,6 +2268,7 @@ private:
     std::array<double, FxCount> vulnReady_{};
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
+        if (src == SrcR) target->ultHitAt = t_;  // RISE: the ultimate damaged it
         if (firstHitAt_ < 0) firstHitAt_ = t_;
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
@@ -2529,6 +2546,7 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
+        if (a.slot == 'R' && riseCast_) spellAmp *= std::pow(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
         // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage.
         const double amp = abilityAmp_ * abilityCritFactor() * spellAmp * (1.0 + crit_ * spellCrit);
         if (trace_) {
@@ -2659,6 +2677,7 @@ private:
                 for (auto& tr : trigs_)
                     if (tr.fx == bd.fx && static_cast<int>(get(*tr.fx, "trig_on")) == OnBound) fireTrig(tr, hitOne, 1.0);
                 stackEvent(OnBound, bd.fx);  // Flow of Spirit: a buff on casting the bound ability
+                if (get(*bd.fx, "cast_empower_max_hp") > 0) mercy_ = bd.fx;  // Mercy's Strike: the next attack is empowered
             }
         if (a.lock > 0)  // Don't Change the Channel: a shield for every second of channeling
             for (auto& tr : trigs_)
@@ -2874,6 +2893,13 @@ private:
             if (healPart > 0) heal(healPart);
             spellbladeArmed_ = false;
             spellbladeReady_ = t_ + get(f, "spellblade_cd");
+        }
+        // Mercy's Strike: the attack after the bound cast deals a share of the target's max Health (more with heal and
+        // shield power) as magic damage. Its 300 range and 75% attack speed for that attack are not modeled.
+        if (mercy_ && e->alive) {
+            deal(e, (get(*mercy_, "cast_empower_max_hp") + get(*mercy_, "cast_empower_max_hp_per_hsp") * (hsp_ - 1)) * e->maxHp,
+                 DamageType::Magic, SrcItems);
+            mercy_ = nullptr;
         }
         // Dual Wield: a second, weaker bolt with partial on-hit.
         if (get(fx_, "second_bolt") > 0 && e->alive) {
@@ -3727,6 +3753,12 @@ Result Fight::run() {
             recordFocus();
         }
 
+        // RISE: a recast not used in time is gone; the ultimate goes back to its own cooldown.
+        if (riseUntil_ >= 0 && t_ > riseUntil_) {
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot == 'R') readyAt_[i] = std::max(readyAt_[i], riseSaved_);
+            riseUntil_ = -1;
+        }
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
@@ -3759,9 +3791,23 @@ Result Fight::run() {
             if (ch_.resource == 1 && get(fx_, "mana_shield") > 0 && costOf(a) > 0)
                 addShield(std::min(get(fx_, "mana_shield") * costOf(a), get(fx_, "mana_shield_cap", 1e9)) * hsp_,
                           get(fx_, "mana_shield_duration"), 'I');
+            // RISE: a recast uses the pending recast and keeps the ultimate's own cooldown; a first cast starts a new chain
+            riseCast_ = a.slot == 'R' && riseUntil_ >= 0;
+            if (a.slot == 'R') {
+                if (riseCast_) riseUntil_ = -1;
+                else riseCount_ = 0;
+            }
+            castingR_ = a.slot == 'R';
             if (primary_ >= 0) castAbility(i, ct);
+            castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a);
+            if (a.slot == 'R') {
+                const double own = riseCast_ ? riseSaved_ : readyAt_[i];
+                if (riseUntil_ >= 0) { riseSaved_ = own; readyAt_[i] = t_; }  // this cast's kill armed a recast
+                else readyAt_[i] = own;
+                riseCast_ = false;
+            }
             afterCast(i);
             kitAfterCast(i);
             if (a.lock > 0) {
