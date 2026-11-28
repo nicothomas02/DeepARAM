@@ -57,11 +57,11 @@ export default function Download() {
           <div className="download-split">
             <div>
               <b>Shared</b>
-              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length and the result.</span>
+              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length, the result, and which of the ten players you were (no name).</span>
             </div>
             <div>
               <b>Never shared</b>
-              <span>Summoner names, Riot IDs or account ids (yours or anyone&apos;s), chat, or which player you were.</span>
+              <span>Summoner names, Riot IDs or account ids (yours or anyone&apos;s), or chat.</span>
             </div>
           </div>
           <p className="download-note">
