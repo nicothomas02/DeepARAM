@@ -110,6 +110,16 @@ export function championSplash(alias: string): string | undefined {
   return clientAsset(skin?.uncenteredSplashPath || skin?.splashPath);
 }
 
+/** The splash as WebP (public/assets/splash-lite/, written by scripts/fetch_assets.py), about a third of the JPEG's
+ * bytes, for art shown faint behind text. The JPEG when no copy exists yet. Keep the JPEG for share images. */
+export function championSplashLite(alias: string): string | undefined {
+  const jpg = championSplash(alias);
+  const m = jpg?.match(/^\/assets\/dd\/img\/champion\/splash\/([^/]+)\.jpg$/);
+  if (!m) return jpg;
+  const lite = `/assets/splash-lite/${m[1]}.webp`;
+  return existsSync(join(process.cwd(), "public", lite)) ? lite : jpg;
+}
+
 /** The small square crop of a champion's splash: about a fifth of the bytes, enough for phones. */
 export function championTile(alias: string): string | undefined {
   const skin = IDS[alias] ? clientChampion(IDS[alias])?.skins?.[0] : undefined;
