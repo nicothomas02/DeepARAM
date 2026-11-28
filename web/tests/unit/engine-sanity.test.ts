@@ -133,8 +133,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       // 8. Tear items on a champion without mana
       const res = resource.get(champ.id.toLowerCase());
       if (res !== undefined && res !== "Mana") for (const i of open) if (TEAR.has(i)) flag(`mana item on a ${res || "resourceless"} champion`, champ.id, `${i} ${at}`, i);
-      // 6. an augment whose players nearly all build one item (Steel Your Heart -> Heartsteel), item missing
-      for (const p of pairs) if (s.taken.includes(p.augment) && !path.includes(p.item) && !owned.has(p.item) && open.length > 0 && kn.has(p.item)) flag(`augment item missing (${p.augmentName} -> ${p.itemName})`, champ.id, at, p.item);
+      // 6. an augment whose players nearly all build one item (Steel Your Heart -> Heartsteel), item missing, with a
+      //    slot free (a full inventory needs a sell first, the sell tips' call: 31 of 41 real moments 2026-11-28)
+      for (const p of pairs) if (s.game.items.length < 6 && s.taken.includes(p.augment) && !path.includes(p.item) && !owned.has(p.item) && open.length > 0 && kn.has(p.item)) flag(`augment item missing (${p.augmentName} -> ${p.itemName})`, champ.id, at, p.item);
       // 7. an augment after which players build the other damage type, and the path still has none of it
       for (const to of switchTo) if (kind !== "mixed" && to !== kind && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
     }

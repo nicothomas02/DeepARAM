@@ -116,6 +116,7 @@ export const RULES: Record<string, Rule> = {
   rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+  swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
   swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -2267,7 +2268,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const isPen = (it: Named) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
   const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
   const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-  const target = (id: number, taken0: Set<Named>): Named | null => {
+  const target = (id: number, taken0: Set<Named>, aug = false): Named | null => {
     const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
     const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
     if (clash) return clash;
@@ -2279,7 +2280,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       : undefined;
     if (out) return out[0];
     if (!RULES.swapLastSlot.on) return null;
-    return [...open].reverse().find((p) => !taken0.has(p)) ?? null;
+    const free = [...open].reverse().filter((p) => !taken0.has(p));
+    // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment you took
+    // calls for (swapKeepsPulled): Shen with Armored Impact (Thornmail, 64% of holders) and Tank Engine lost Thornmail
+    // to an estimated Jak'Sho swap while holding Bramble Vest (real replay 2026-11-28); that swap stays an option
+    if (RULES.swapKeepsPulled.on && aug) {
+      const keep = free.find((p) => !augPulled(itemId(p.icon)));
+      if (keep !== free[0]) applied("swapKeepsPulled");
+      return keep ?? null;
+    }
+    return free[0] ?? null;
   };
   const swaps: Swap[] = [];
   const pointers: Plan["pointers"] = [];
@@ -2309,7 +2319,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // an augment's swap must fit the kit too (kitFit: Manamune with ADAPt on Katarina, who has no mana)
     if (it.aug && !it.proven && !it.kit && !kitFit(id)) { applied("kitFit"); continue; }
     if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-      const r = target(id, claimed);
+      const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");

@@ -322,3 +322,33 @@ describe("crit items need the crit style (kitFit)", () => {
     expect(seen).toBeGreaterThan(10);
   }, 300_000);
 });
+
+describe("an augment's swap keeps what another augment calls for (swapKeepsPulled)", () => {
+  // Real replay 2026-11-28: Shen with Armored Impact (Thornmail, 64% of holders vs 30% without) and Tank Engine,
+  // holding Bramble Vest, lost Thornmail to an estimated Jak'Sho swap that took the last open slot.
+  it("an augment swap never replaces a confirmed pair item of an augment you took", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const pairs = AUGMENT_ITEMS.filter((x) => x.rate >= 0.5 && x.rate - x.base >= 0.2);
+    let seen = 0;
+    for (const c of champs) {
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
+      const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
+      for (const p of pairs) {
+        if (!pool.includes(p.augment)) continue;
+        for (const other of pool.filter((a) => a !== p.augment)) {
+          for (const items of [(c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && !k.boots.includes(ownedId(i))).slice(0, 2)]) {
+            // the pair augment taken second: the first one's rush moves the pair item back to the last open slot
+            const taken = [other, p.augment];
+            const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items, level: 10, t: 600, gold: 0 }, taken });
+            for (const s of out.swaps) if (s.kind === "augment" && s.replaces) {
+              seen++;
+              expect(ownedId(itemId(s.replaces.icon)), `${c.id} taken ${taken} items ${items}: ${itemId(s.item.icon)} replaced the ${p.augment} pair item`).not.toBe(ownedId(p.item));
+            }
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+});
