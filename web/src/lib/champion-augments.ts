@@ -5,6 +5,7 @@ import { FIT, grade } from "./deepscore";
 import { championPage } from "./champion-page";
 import { champList } from "./champions";
 import { championEstimates } from "./estimates";
+import { REQUIRES } from "./engine/build-engine";
 
 // One ranking of a champion's augments, shared by everything that names its best augments: the champion page's
 // game card and augment table, the page's search description, and the build helper (Nico, 2026-11-20: the card
@@ -114,6 +115,11 @@ export const byScore = (scores: Scores) => (x: Row, y: Row) =>
   (scores.real ? 0 : (GRADE[y.grade ?? ""] ?? 0) - (GRADE[x.grade ?? ""] ?? 0)) ||
   (scores.get(y.id) ?? -1) - (scores.get(x.id) ?? -1) ||
   y.pickRate - x.pickRate;
+
+/** Whether the game can offer the augment on its own: Flashbang only comes once you hold Flashy (wiki: it "cannot be
+ *  rolled unless you have the Flashy augment"), so a best-picks list naming it (Karthus' third silver, champion review
+ *  2026-11-28) points at a pick most players never see. The full augment table still lists it. */
+export const offeredAlone = (id: number) => !REQUIRES[id];
 
 /** The champion's augments, best first, with names and rarities. */
 export function rankedAugments(alias: string) {

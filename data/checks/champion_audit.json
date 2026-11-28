@@ -3,8 +3,7 @@
  "champions": 173,
  "counts": {
   "thin": 638,
-  "damage": 40,
-  "ranged": 1
+  "damage": 40
  },
  "findings": [
   {
@@ -1271,11 +1270,6 @@
    "champion": "Kayle",
    "check": "thin",
    "what": "Morellonomicon (situational) bought in 0.6% of games"
-  },
-  {
-   "champion": "Kayle",
-   "check": "ranged",
-   "what": "ranged-only items on a melee champion: Runaan's Hurricane"
   },
   {
    "champion": "Kayn",

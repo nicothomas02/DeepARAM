@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
+import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { MIN_FOLLOWING } from "@/lib/card-score";
@@ -92,16 +93,22 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
-  it("orders Yasuo's core the way players buy it (Yun Tal, Rite of Ruin, Death's Dance), with a start that builds into it", () => {
+  it("orders Yasuo's core the way players buy it (Rite of Ruin first, from his best real build), with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3032, 3430, 6333]);
+    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
+    // Blade of the Ruined King), in buying order: Rite of Ruin, which 71% hold and every top build opens with
+    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3430, 3153, 3031]);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });
 
-  it("keeps tear builds the six-item builds can't show (Kassadin: Rod of Ages + Archangel's Staff)", () => {
+  it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
+    // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item
+    const ryze = championPage("Ryze")!;
+    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657, 3003]));
     const p = championPage("Kassadin")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3003]));
+    // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
+    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
     // Annie's earlier cores are still backed by today's six-item builds, so they stay too (see the Yunara case).
     expect(championPage("Annie")!.coreFromEarlier).toBe(true);
   });
@@ -109,7 +116,10 @@ describe("DeepScore ranking of build lists", () => {
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items[0] % 10000).toBe(3032);
+    // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
+    // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
+    expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
+    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
   });
 });
 
@@ -135,6 +145,19 @@ describe("every build style's path", () => {
 });
 
 describe("champion card builds by style", () => {
+  it("labels the card's own core with a style it shares items with (Gnar's Heartsteel core is tank, not AP)", () => {
+    const gnar = championPage("Gnar")!;
+    const main = gnar.builds.find((b) => b.main);
+    if (main && main.core.items.some((i) => i % 10000 === 3084)) expect(main.style).toBe("tank");
+    for (const { id } of champList()) {
+      const p = championPage(id);
+      const m = p?.builds.find((b) => b.main);
+      if (!p || !m) continue;
+      // the main build's items are the card's core (the style row only lends its label)
+      expect(m.core.items, id).toEqual(p.core[0].items);
+    }
+  });
+
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
     const styles = p.builds.map((b) => b.style);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canLead, fewPlayersSpell, leading, MIN_GAMES, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { canLead, fewPlayersSpell, leading, MIN_GAMES, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 
 const row = (pickRate: number, games?: number, pooled?: number) => ({
   pickRate,
@@ -46,4 +46,15 @@ describe("fewPlayersSpell", () => {
   it("leaves a popular pair without Flash alone", () => expect(fewPlayersSpell(ghostMark, rows)).toBe(false));
   it("never tags a Flash pair", () => expect(fewPlayersSpell(row([4, 21], 0.001), rows)).toBe(false));
   it("skips estimated rows", () => expect(fewPlayersSpell(row([6, 21], 0.001, true), rows)).toBe(false));
+});
+
+describe("starterLast (new-account spell pairs never lead, spell study 2026-11-28)", () => {
+  it("moves starter pairs after the rest, each group keeping its order", () => {
+    const rows = [{ k: "ghost+barrier", starter: true }, { k: "flash+mark" }, { k: "ghost+heal", starter: true }, { k: "flash+ghost" }];
+    expect(starterLast(rows).map((r) => r.k)).toEqual(["flash+mark", "flash+ghost", "ghost+barrier", "ghost+heal"]);
+  });
+  it("leaves a list without starter pairs alone", () => {
+    const rows: { k: string; starter?: boolean }[] = [{ k: "a" }, { k: "b" }];
+    expect(starterLast(rows)).toEqual(rows);
+  });
 });

@@ -44,7 +44,7 @@ most 6 with no duplicates, Next not owned, sell tips that make sense, finite num
 in the format above, so `replay-flag.ts` replays it.
 
 - Every pull request plays 24 games (seed 1) with the strict checks on, as part of the unit tests.
-- `.github/workflows/selfplay.yml` plays 1,500 new games a night (seed = run number) in report-only mode, runs the
+- `.github/workflows/selfplay.yml` plays 10,000 new games a night (seed = run number) in report-only mode, runs the
   engine-sanity rules on every moment, writes both tables to the run summary and uploads `cases/`, `summary.md`,
   `steps.json` (engine-sanity rows `{g, champ, taken, game}`, for the test-case miner) and `sanity.json`.
 
