@@ -254,6 +254,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.refundOnly = a["cast_for_refund"].asBool(false);
         ab.spinning = a["spinning"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
+        ab.canCrit = a["can_crit"].asBool(false);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -2498,7 +2499,9 @@ private:
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
         // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage.
-        const double amp = abilityAmp_ * abilityCritFactor() * spellAmp * (1.0 + crit_ * spellCrit);
+        // An ability that crits like an attack (Gangplank Q) uses your attack crit damage, unless abilities crit anyway.
+        const double ownCrit = a.canCrit && get(fx_, "abilities_crit") <= 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        const double amp = abilityAmp_ * abilityCritFactor() * ownCrit * spellAmp * (1.0 + crit_ * spellCrit);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;

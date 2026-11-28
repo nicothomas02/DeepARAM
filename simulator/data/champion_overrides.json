@@ -3076,5 +3076,12 @@
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
   }
+ },
+ "Gangplank": {
+  "Q": {
+   "applies_onhit": true,
+   "can_crit": true,
+   "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
+  }
  }
 }
