@@ -41,7 +41,11 @@ step() {
   local rc=$? dt=$(( $(date +%s) - t0 ))
   local res="ok"
   if [ $rc -ne 0 ]; then res="**failed** (exit $rc): $(grep -v '^\s*$' "$log" | tail -1 | cut -c1-160 | tr '|' '/')"
-    if [ $soft -eq 1 ]; then res="not yet: $(grep -v '^\s*$' "$log" | tail -1 | cut -c1-160 | tr '|' '/')"; else FAILED=$((FAILED+1)); fi
+    if [ $soft -eq 1 ]; then res="not yet: $(grep -v '^\s*$' "$log" | tail -1 | cut -c1-160 | tr '|' '/')"
+    else FAILED=$((FAILED+1))
+      # the job log shows why (its ::error lines become annotations); the full log is in the artifact
+      echo "::group::$name failed: last 150 lines"; tail -150 "$log"; echo "::endgroup::"
+    fi
   fi
   echo "| $name | $res | $dt |" >> "$SUMMARY"
   echo "$name: $res (${dt}s)"
