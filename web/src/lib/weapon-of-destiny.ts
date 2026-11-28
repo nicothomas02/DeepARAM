@@ -50,7 +50,24 @@ export type DestinyRow = {
   best: string | null;
 };
 
-type Destiny = Record<string, { all: [number, number]; items: Record<string, [number, number]> }>;
+type Destiny = Record<string, { all: [number, number | null]; items: Record<string, [number, number]> }>;
+const WEAPON_OF_DESTINY = "3081";
+
+// Each champion's Weapon of Destiny games and wins, the baseline its items are measured against. AramHex stopped
+// sending the holders' wins in its destiny table (16.23 has games only), so they come from the champion's own row
+// for the augment in the augments table, the same games; a champion with neither is left out rather than measured
+// against a baseline of zero, which made the list rank raw win rate.
+function baselines(real: Destiny): Map<string, [number, number]> {
+  const augs = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments");
+  const out = new Map<string, [number, number]>();
+  for (const [key, c] of Object.entries(real)) {
+    const [g, w] = c.all;
+    const row = augs?.[key]?.[WEAPON_OF_DESTINY];
+    if (g && w != null) out.set(key, [g, w]);
+    else if (row && row[0] > 0 && row[1] != null) out.set(key, row);
+  }
+  return out;
+}
 const ALIAS = new Map(Object.entries(championIds).map(([alias, key]) => [String(key), alias]));
 const base10k = (i: number) => (i >= 100000 ? i % 10000 : i);
 
@@ -65,8 +82,9 @@ export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   for (const [id, i] of clientItems()) if (!pages.has(base10k(id)) && real && Object.values(real).some((c) => String(base10k(id)) in c.items)) pages.set(base10k(id), { id, slug: null, name: i.name, icon: i.icon });
   // Per item: its games and wins, and the wins its champions would expect on average with the augment.
   const sum = new Map<number, { games: number; wins: number; expect: number; top: [string, number] | null }>();
+  const base = baselines(real);
   for (const [key, c] of Object.entries(real)) {
-    const [g, w] = c.all;
+    const [g, w] = base.get(key) ?? [0, 0];
     if (!g) continue;
     for (const [id, [n, k]] of Object.entries(c.items)) {
       const s0 = sum.get(Number(id)) ?? { games: 0, wins: 0, expect: 0, top: null };
@@ -130,9 +148,10 @@ export function destinyByChampion(): DestinyChampionRow[] {
     return p && p.slug ? { id: p.id, slug: p.slug, name: p.name, icon: p.icon ?? "" } : null;
   };
   const all: { champion: string; id: number; games: number; wins: number; base: number }[] = [];
+  const base = baselines(real);
   for (const [key, c] of Object.entries(real)) {
     const champion = ALIAS.get(key);
-    const [g, w] = c.all;
+    const [g, w] = base.get(key) ?? [0, 0];
     if (!champion || !g) continue;
     for (const [id, [n, k]] of Object.entries(c.items)) if (n > 0 && item(Number(id))) all.push({ champion, id: Number(id), games: n, wins: k, base: w / g });
   }

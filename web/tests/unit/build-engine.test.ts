@@ -33,6 +33,7 @@ import {
   skillUp,
   slotCue,
   WEAPON_OF_DESTINY,
+  UPGRADES,
   KING_ME,
   startFor,
   fillStart,
@@ -369,6 +370,21 @@ describe("build engine", () => {
     expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
 
+  it("Upgrade Sheen makes the Spellblade item Next where the simulator times it earlier (upgradeTiming)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const run = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null, game: { champ: c, items: [3020], level: 9 }, taken });
+    // Syndra, Orianna, Evelynn: Lich Bane. (Caitlyn's timed Essence Reaver is swapped for Trinity Force by its holders'
+    // swap, which augmentItemsEarly then keeps out of the core: holders don't build Trinity earlier.)
+    for (const c of ["Syndra", "Orianna", "Evelynn"]) {
+      const p = run(c, [1996]);
+      expect(UPGRADES[1996], `${c} ${p.rules} ${ids(p.path)}`).toContain(ids(p.next)[0]);
+      expect(p.rules, c).toContain("upgradeTiming");
+      expect(run(c, []).rules, c).not.toContain("upgradeTiming");
+    }
+    // a champion the simulator doesn't list keeps its path
+    expect(run("Darius", [1996]).rules).not.toContain("upgradeTiming");
+  }, 60_000);
   it("a later slot with nothing left to give passes its place to the next slot (laterPicks keeps six items)", () => {
     // slot 5's only options: one already in the path, one in its limit group (Zilean with Back To Basics, 2026-11-28 replay)
     const c: OverlayChamp = { id: "Ashe", items: [item(3006), item(3031), item(3046)], full: [item(3036)],

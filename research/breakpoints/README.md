@@ -27,3 +27,22 @@ Research only. Nothing here feeds the engine yet.
   - Infinite Recursion and Shrink Engine have the same effect but get opposite archive verdicts (Archangel's or Malignance over Shadowflame).
   - Likely simulator mana or cooldown artefacts. Not used.
 - Overlap: the engine's augmentShift rule already moves items by how real holders of each augment build. A simulator rule would only matter where holders are too few.
+
+## Upgrade-item timing (upgrade_timing.py, upgrade_analyse.py → upgrade_timing.txt)
+
+Nico 2026-11-28: with an "Upgrade X" augment, when should X be built? For every champion with the augment in its pool
+whose players build X, at each legendary decision 1–6 (archive state), five-enemy fights: base + X vs base + the planned
+item, with and without the augment. Estimated.
+
+- **Upgrade Stormsurge** (now 10% + 2% per 100 AP of max Health, as the wiki says): +17 to +24% damage on Stormsurge,
+  biggest early. Stormsurge wins slot 1 for 87 of 90 champions with the augment (67 without). Rush it.
+- **Upgrade Ravenous Hydra**: +3 to +6%; first slot for 27 of 31 (22 without). Rush it.
+- **Upgrade Sheen**: +4% on the spellblade item at every slot; it moves that item earlier for 40 of 125 champions
+  (Lich Bane on Syndra, Orianna, Evelynn; Essence Reaver on Caitlyn, Lucian, Gangplank).
+- **Upgrade Infinity Edge, Upgrade Collector**: the upgrade itself adds under 1.5%; IE is already first for 38 of 40
+  crit champions. Their pull in real games is mostly the item players already build plus the gold.
+- Real holders (archive, research/deep-review/upgrade-holders): almost every holder builds the item (282 of 288
+  Collector, 580 of 602 IE), so building it can't be tested; "first item" vs later shows nothing clear (Collector
+  -11 ± 7 pts win, IE -0 ± 5).
+- Not modeled yet: Death's Dance, Sundered Sky and Zhonya's passives (so their upgrades can't be timed), Sword of
+  Blossoming Dawn (needs PR #808's item).
