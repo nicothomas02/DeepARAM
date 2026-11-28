@@ -1,0 +1,53 @@
+name: PBE build preview
+
+# Runs the PBE patch's numbers through the simulator and the build engine's data whenever the simulator's PBE data
+# changes on main (the daily PBE check refreshes it with simulator/tools/refresh_pbe.sh), so patch-day effects on
+# builds and breakpoints, and what would break, are known before the patch ships (Nico 2026-11-28). Writes
+# data/pbe/build-preview.json and research/pbe-preview/latest.md (estimated; live tabs and apps don't read them).
+# Pushes to main only when the result changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "simulator/data/pbe/**"
+      - "simulator/tools/pbe_preview.py"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Re-run every champion's best build, not only the ones a change touches (about 20 minutes)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pbe-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the simulator
+        run: make -C simulator mayhem_sim
+      - name: PBE build preview
+        run: python3 simulator/tools/pbe_preview.py --procs 4 ${{ inputs.all && '--all' || '' }}
+      - name: Push to main
+        run: |
+          # A new build time alone isn't a change
+          if git diff --quiet -I '"built"' -I '^Built ' -- data/pbe/build-preview.json research/pbe-preview/latest.md &&
+             [ -z "$(git ls-files --others --exclude-standard -- data/pbe/build-preview.json research/pbe-preview/latest.md)" ]; then
+            echo "PBE build preview unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pbe/build-preview.json research/pbe-preview/latest.md
+          git commit -m "PBE build preview (simulator)"
+          git pull --rebase --autostash
+          git push

@@ -238,6 +238,9 @@ std::string summaryJson(const Summary& s) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
         out += buf;
     }
+    std::snprintf(buf, sizeof buf, "}, \"share_by_type\": {\"physical\": %.4f, \"magic\": %.4f, \"true\": %.4f",
+                  s.shareByType[0], s.shareByType[1], s.shareByType[2]);
+    out += buf;
     return out + "}}";
 }
 
