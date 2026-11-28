@@ -27,7 +27,7 @@ export type Settings = {
   text: "standard" | "large" | "larger";
   /** Reopen the Tier List the way it was left. */
   remember: boolean;
-  /** The Tier List's skill bracket; "auto" = All players, or Top 5% for the site owner. */
+  /** The Tier List's skill bracket; "auto" = All players, or Top 5% for the site owner. "mid" is an old choice, read as All players. */
   bracket: "auto" | "all" | "casual" | "mid" | "high";
   /** The Tier List's starting patch range. */
   tierRange: "live" | "set" | "last3" | "all";

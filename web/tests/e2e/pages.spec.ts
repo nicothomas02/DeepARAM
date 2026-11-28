@@ -358,10 +358,9 @@ test("champion header timeframe: live patch by default, then patches, sets or al
   await page.goto("/champions/Ashe");
   const pick = page.locator(".cp-tf-pick");
   await expect(pick.locator(".cp-tf-live")).toHaveCount(1);
-  // "{live}+" by default (the patch before at half weight); "{live} only" is the live patch alone.
-  await expect(pick.locator(".cp-tf-plus button").first()).toHaveAttribute("aria-pressed", "true");
-  await pick.locator(".cp-tf-plus button").nth(1).click();
-  await expect(page).toHaveURL(/tf=only/);
+  // The live patch alone, with its change since the patch before; the "{live}+ / {live} only" switch is gone (Nico
+  // 2026-11-28, options audit).
+  await expect(pick.locator(".cp-tf-plus")).toHaveCount(0);
   await expect(page.locator(".cp-strip").first()).toContainText("since");
   const liveStrip = await page.locator(".cp-strip").first().innerText();
   // All time: rates over every patch, and the card says which patches its builds cover.

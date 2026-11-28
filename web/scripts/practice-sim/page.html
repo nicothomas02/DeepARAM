@@ -183,19 +183,20 @@ pre.json { font-size: 11px; max-height: 200px; overflow: auto; background: var(-
 //TEAMFIT
 </script>
 <script>
+//PRACTICE
+</script>
+<script>
 "use strict";
 // Practice game (owner tool): play champion select and a whole Mayhem game by hand, with the shared build engine's
 // live calls (DeepScore, Take/Reroll, the item path, swaps). The game clock follows the synthetic game generator
 // (web/tests/unit/engine-games.test.ts): levels per minute and legendary buy times from 12,570 archived players.
 const E = window.DeepEngine, TF = window.TeamFit;
-const LEVEL_BY_MIN = [[1, 1, 1], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 7], [7, 7, 8], [8, 8, 9], [9, 9, 10], [9, 10, 11],
-  [10, 11, 12], [11, 12, 13], [12, 13, 14], [13, 14, 15], [14, 14, 15], [14, 15, 16], [15, 16, 17], [16, 17, 18], [17, 18, 18], [17, 18, 18]];
-const LEGENDARY_AT = [[176, 238, 347], [382, 491, 617], [582, 716, 850], [761, 897, 1004], [889, 1035, 1157], [943, 1119, 1292]];
-const AUGMENT_LEVELS = [1, 7, 11, 15];
-const PACES = { slow: 0.15, typical: 0.5, fast: 0.85 };
-const TIERS = ["silver", "gold", "prismatic"];
+// The engine as built (ENGINE_LABEL at build time names unmerged engine PRs folded in).
+const EV = window.PRACTICE_ENGINE_LABEL || E.ENGINE_VERSION;
+// Game mechanics shared with the headless self-play test (web/src/lib/practice-game.ts, bundled as window.Practice).
+const P = window.Practice;
+const { LEGENDARY_AT, AUGMENT_LEVELS, PACES, TIERS, at } = P;
 const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
-const at = ([a, b, c], u) => (u < 0.5 ? a + (b - a) * ((u - 0.1) / 0.4) : b + (c - b) * ((u - 0.5) / 0.4));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pts = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(1)}`;
 const ptsCls = (x, band = 0.005) => (x >= band ? "up" : x <= -band ? "down" : "flat");
@@ -203,7 +204,6 @@ const deepTier = (ds) => (ds >= 70 ? "S" : ds >= 59 ? "A" : ds >= 44 ? "B" : ds 
 const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const wpick = (list, w) => { let x = Math.random() * list.reduce((s, p) => s + w(p), 0); for (const p of list) if ((x -= w(p)) <= 0) return p; return list[list.length - 1]; };
 
 let D = null, SP = null, CH = [], byAlias = new Map(), ICON = new Map();
 let S = null;            // { phase, sel, G, opts }
@@ -292,7 +292,7 @@ const fmtEdge = (x) => (x === null ? "n/a" : pts(x));
 function logE(kind, text, extra) { S.G.log.push({ t: S.G.t, level: S.G.level, kind, text, ...(extra ? { engine: extra } : {}) }); }
 
 // ---------------------------------------------------------------- game mechanics
-const levelAt = (t) => Math.max(1, Math.min(18, Math.round(at(LEVEL_BY_MIN[Math.min(LEVEL_BY_MIN.length - 1, Math.floor(t / 60))], S.G.u))));
+const levelAt = (t) => P.levelAt(t, S.G.u);
 function enemyItems(e) {
   const c = byAlias.get(e.champ);
   const done = LEGENDARY_AT.filter((q) => at(q, e.u) <= S.G.t).length;
@@ -308,22 +308,13 @@ function gameState() {
     enemies: G.enemies.map((e) => ({ champ: e.champ, items: enemyItems(e), level: G.level })),
   };
 }
-function drawTier() {
-  const G = S.G, n = G.taken.length, o = E.TIER_ODDS;
-  const odds = n === 0 ? o.later : n === 1 ? o.second[G.tiers[0]] ?? o.later : o.next[G.tiers[n - 1]] ?? o.later;
-  return wpick(TIERS.filter((t) => (odds[t] ?? 0) > 0), (t) => odds[t]);
-}
+const drawTier = () => P.screenTier(S.G.tiers, E.TIER_ODDS, Math.random);
 function pool(tier, exclude = []) {
   const G = S.G, k = ck(G.champ);
-  const gone = new Set([...G.taken, ...G.seen, ...exclude]);
-  return (k ? D.picks.champions[k] : []).map((r) => r[0]).filter((id) => atier(id) === tier && !gone.has(id) && !E.locked(id, G.taken));
+  return P.cardPool((k ? D.picks.champions[k] : []).map((r) => r[0]), atier, tier, new Set([...G.taken, ...G.seen, ...exclude]), (id) => E.locked(id, G.taken));
 }
-function drawCard(tier, exclude) {
-  const p = pool(tier, exclude);
-  if (!p.length) return null;
-  const w = E.offerWeightsFor(D.picks, S.G.champ);
-  return wpick(p, w);
-}
+// The engine's offer weights (estimated) when it has them, else an even draw.
+const drawCard = (tier, exclude) => P.drawCard(pool(tier, exclude), E.offerWeightsFor ? E.offerWeightsFor(D.picks, S.G.champ) : () => 1, Math.random);
 function openScreen(tier) {
   const G = S.G;
   const cards = [];
@@ -491,7 +482,7 @@ function renderSelect() {
       <div class="sub">${p.parts.filter((x) => Math.abs(x.boost) >= 0.005).sort((x, y) => Math.abs(y.boost) - Math.abs(x.boost)).slice(0, 2).map((x) => `${esc(cname(x.ally))} ${pts(x.boost)}${x.exact ? "" : "*"}`).join(" · ") || "no notable pairs"}</div></div>
       <div class="pickn"><span><small>Team</small><b class="pts ${ptsCls(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span><span><small>Solo</small><b>${pts(p.strength)}</b></span></div></button>`;
   return `
-  <header class="row" style="padding-top:8px"><div class="grow"><h1>Champion select</h1><div class="sub">Engine ${esc(E.ENGINE_VERSION)} · patch ${esc(D.fit.patch ?? D.overlay.patch ?? "")} · ${esc(S.opts.bracket === "all" ? "All players" : S.opts.bracket === "high" ? "Top 5%" : S.opts.bracket)}</div></div>
+  <header class="row" style="padding-top:8px"><div class="grow"><h1>Champion select</h1><div class="sub">Engine ${esc(EV)} · patch ${esc(D.fit.patch ?? D.overlay.patch ?? "")} · ${esc(S.opts.bracket === "all" ? "All players" : S.opts.bracket === "high" ? "Top 5%" : S.opts.bracket)}</div></div>
     <button class="sm" data-act="undo" ${undo.length ? "" : "disabled"}>Undo</button><button class="sm flagbtn" data-act="flag">Flag</button></header>
   <section class="box">
     <div class="row wrap" style="justify-content:space-between">
@@ -612,7 +603,7 @@ function renderGame() {
 
   <section><h2>Game log</h2><div class="log box">${[...G.log].reverse().map((e) => `<div class="e"><span class="when">${clock(e.t)} · ${e.level}</span><span>${esc(e.text)}</span></div>`).join("")}</div></section>
 
-  <details ${ui.open.has("rules") ? "open" : ""} data-key="rules"><summary><h2>Engine details</h2></summary><div class="box sub" style="margin-top:6px">Engine ${esc(E.ENGINE_VERSION)} · data patch ${esc(D.overlay.patch ?? "")} · rules used: ${esc(p.rules.join(", "))}</div></details>
+  <details ${ui.open.has("rules") ? "open" : ""} data-key="rules"><summary><h2>Engine details</h2></summary><div class="box sub" style="margin-top:6px">Engine ${esc(EV)} · data patch ${esc(D.overlay.patch ?? "")} · rules used: ${esc(p.rules.join(", "))}</div></details>
   <div class="row"><button class="grow" data-act="newgame">New champion select</button></div>`;
 }
 

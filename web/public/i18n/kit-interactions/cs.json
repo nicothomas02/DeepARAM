@@ -42,11 +42,10 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Její R odhodí nepřátele, kteří narazí do sebe nebo do zdí, s bonusovým poškozením.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Jeho Q je točivá schopnost, takže dává víc poškození a dřív se vrátí.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Její R a sbírání dýk se počítají jako točení, takže dávají víc poškození a její R se dřív vrátí.",
- "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Sekery z jeho Q, jeho E a R se počítají jako točení, takže dávají víc poškození a dřív se vrátí.",
+ "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Sekery z jeho Q a jeho R se počítají jako točení, takže dávají víc poškození a dřív se vrátí.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Její W a R jsou točivé schopnosti, takže dávají víc poškození a dřív se vrátí.",
  "His passive spin counts as spinning, so it deals more damage.": "Točení jeho pasivky se počítá jako točivé, takže dává víc poškození.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Jeho Q může zasáhnout kriticky, takže kritické poškození navíc ho výrazně posílí.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Dokud běží její Q, získá také 150 dosahu útoku a 75 % rychlosti útoku.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Je to AP šampionka, která útočí celou hru, takže každý útok získá 75 % její AP.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Jeho vojáci útočí jeho rychlostí útoku, takže rychlost útoku zrychlí jejich údery.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Její Q ji dělá velmi rychlou, takže pomalejším nepřátelům dává víc poškození.",
@@ -72,10 +71,14 @@
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Její W vystřelí střely při každém použití vyvolávačova kouzla a odrazy vrátí Označení dřív.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Její W vystřelí střely při každém použití vyvolávačova kouzla a rychlejší Označení znamená víc použití.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Její W vystřelí střely při každém použití vyvolávačova kouzla, takže tři náboje Záblesku jsou tři salvy.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Sekery z jeho Q, jeho E a R se počítají jako točení, takže dávají víc poškození a dřív se vrátí.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "U ní dává místo zrychlení schopností 125 % bonusové rychlosti útoku.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Jeho Q aplikuje efekty při zásahu při každém úderu, takže každý úder zkracuje jeho přebíjení.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Její E se počítá na 65 % jako poškození v čase a každý tik se počítá, jen když zůstane 600 a více jednotek daleko.",
  "Already crits, so this augment adds only its crit chance here.": "Už kriticky zasahuje, takže toto vylepšení zde přidá jen svou šanci na kritický zásah.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplikuje efekty při zásahu, takže každý zásah zkracuje i tvé přebíjení.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Podle wiki je to točivá schopnost, takže dává víc poškození a dřív se dobije.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Dokud běží její Q, získá také 100 dosahu útoku a 40 % rychlosti útoku.",
+ "She can't cast her R while this augment's barrage is firing.": "Během palby tohoto vylepšení nemůže seslat své R."
 }

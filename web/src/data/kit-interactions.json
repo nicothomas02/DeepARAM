@@ -16,7 +16,8 @@
    "keys": [
     "W"
    ],
-   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W."
+   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W.",
+   "confirmed": true
   },
   {
    "champion": "Jayce",
@@ -40,7 +41,8 @@
    "keys": [
     "E"
    ],
-   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away."
+   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.",
+   "confirmed": true
   },
   {
    "champion": "Nidalee",
@@ -131,7 +133,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her packmates count as pets, so the whole pack hits harder."
+   "text": "Her packmates count as pets, so the whole pack hits harder.",
+   "confirmed": true
   },
   {
    "champion": "Vayne",
@@ -139,7 +142,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies."
+   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "MonkeyKing",
@@ -171,7 +175,8 @@
    "keys": [
     "W"
    ],
-   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies."
+   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "DrMundo",
@@ -246,7 +251,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner."
+   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner.",
+   "confirmed": true
   },
   {
    "champion": "Chogath",
@@ -287,7 +293,8 @@
    "keys": [
     "R"
    ],
-   "text": "Each R in a row costs more mana, so chained casts give bigger shields."
+   "text": "Each R in a row costs more mana, so chained casts give bigger shields.",
+   "confirmed": true
   },
   {
    "champion": "Cassiopeia",
@@ -582,7 +589,8 @@
    "keys": [
     "Q"
    ],
-   "text": "While her Q is up she also gets 150 attack range and 75% attack speed."
+   "text": "While her Q is up she also gets 100 attack range and 40% attack speed.",
+   "confirmed": true
   },
   {
    "champion": "Kayle",
@@ -604,7 +612,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q makes her very fast, so she deals more damage than slower enemies."
+   "text": "Her Q makes her very fast, so she deals more damage than slower enemies.",
+   "confirmed": true
   },
   {
    "champion": "Singed",
@@ -629,7 +638,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns."
+   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns.",
+   "confirmed": true
   },
   {
    "champion": "Morgana",
@@ -671,7 +681,16 @@
    "keys": [
     "P"
    ],
-   "text": "She hops after every attack, so she keeps the full resistance stacks up."
+   "text": "She hops after every attack, so she keeps the full resistance stacks up.",
+   "confirmed": true
+  },
+  {
+   "champion": "Kalista",
+   "augment": 1019,
+   "keys": [
+    "P"
+   ],
+   "text": "On her it gives 125% bonus attack speed instead of ability haste."
   },
   {
    "champion": "Swain",
@@ -711,7 +730,8 @@
    "keys": [
     "P"
    ],
-   "text": "He explodes on death anyway, so this adds a second big blast."
+   "text": "He explodes on death anyway, so this adds a second big blast.",
+   "confirmed": true
   },
   {
    "champion": "Zoe",
@@ -756,6 +776,15 @@
     "Q"
    ],
    "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Samira",
+   "augment": 2005,
+   "keys": [
+    "R"
+   ],
+   "text": "She can't cast her R while this augment's barrage is firing.",
    "confirmed": true
   }
  ]

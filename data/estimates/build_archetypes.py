@@ -10,9 +10,12 @@ an archetype is all the cores of one style, kept when it holds at least MIN_SHAR
 games for a Wilson interval narrower than +-MAX_HALF_WIDTH. Its win rate and lift come from those cores.
 
 Starters, boots and later items are the champion's most picked ones whose style fits (else its most picked overall).
-The feed has augments per champion only, not per build, so an archetype's augments are the champion's most picked
-of each rarity whose official build tags (data/official/augment-build-tags.json) fit the style or that have no tags:
-marked `augments_estimated`.
+The feed has augments per champion only, not per build, so an archetype's augments are the champion's augments of each
+rarity (most picked first) whose official build tags (data/official/augment-build-tags.json) fit the style, or that
+have no tag naming a style the champion builds: marked `augments_estimated`. The card shows the three with the best
+DeepScore. All of them count, not only the six most picked: replay 16.22 -> 16.23 on the 35 champions with two or
+more builds, a simple shrunk-lift pick of three per rarity led the champion by +4.2 pts on the next patch from all
+fitting augments vs +2.7 from the six most picked (315 picks each; correlational).
 
 Usage: python3 data/estimates/build_archetypes.py
 """
@@ -29,7 +32,6 @@ OUT = os.path.join(cm.HERE, "build_archetypes.json")
 MIN_SHARE = 0.03
 MAX_HALF_WIDTH = 0.03
 LATER = 5
-AUGMENTS_PER_RARITY = 6
 
 ROLE_STYLES = {"crit": ["crit"], "onhit": ["onhit"], "ap": ["ap"], "ap_onhit": ["ap", "onhit"], "ap_tank": ["ap", "tank"],
                "lethality": ["lethality"], "bruiser": ["fighter"], "ability_ad": ["fighter"], "ad": ["fighter"],
@@ -87,7 +89,9 @@ def wilson_half(p, n):
 
 def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=MAX_HALF_WIDTH):
     items = b.get("items") or {}
-    cores = items.get("core") or []
+    # Every core the feed lists (data/aramhex/merge.py keeps it as core_feed when the card's cores are AramHex's top
+    # three from an earlier patch): a style's share needs all the cores players build.
+    cores = items.get("core_feed") or items.get("core") or []
     champ_wr = stats.get("win_rate") or 0.5
     games = (stats.get("pick_rate") or 0) * matches
     groups = defaultdict(list)
@@ -112,22 +116,36 @@ def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=
                                 (max(items.get(key) or [{"items": [], "pick_rate": 0}], key=lambda r: r["pick_rate"])["items"]))
         later = [r["items"][0] for r in sorted(items.get("other") or [], key=lambda r: -r["pick_rate"])
                  if len(r["items"]) == 1 and r["items"][0] not in core and fits(r["items"], style, styles)][:LATER]
-        augs = {}
-        for rarity in ("prismatic", "gold", "silver"):
-            rows_ = sorted(b.get("augments", {}).get(rarity) or [], key=lambda a: -a["pick_rate"])
-            ok = [a["id"] for a in rows_
-                  if not aug_tags.get(str(a["id"])) or style in {TAG_STYLES.get(t) for t in aug_tags[str(a["id"])]}]
-            augs[rarity] = ok[:AUGMENTS_PER_RARITY]
         out.append({"style": style, "share": round(share, 4), "games": n, "win_rate": round(wr, 4),
                      "lift": round(wr - champ_wr, 4), "starters": pick("starting"), "core": core,
-                     "boots": pick("boots"), "later": later, "augments": augs, "augments_estimated": True})
+                     "boots": pick("boots"), "later": later, "augments_estimated": True})
     if not out and groups:
         # Too few games for any archetype on its own: the most played one stands for the champion, marked.
         style = max(groups, key=lambda k: sum(r["pick_rate"] for r in groups[k]))
         out = [a for a in champion(b, stats, matches, styles, aug_tags, 0, 1) if a["style"] == style]
         for a in out:
             a["few_games"] = True
+    present = {a["style"] for a in out}
+    for a in out:
+        a["augments"] = archetype_augments(b, a["style"], present, aug_tags)
     return sorted(out, key=lambda a: -a["share"])
+
+
+def archetype_augments(b, style, present, aug_tags):
+    """The champion's most picked augments of each rarity that fit the style. An augment's official build tags send it
+    to the champion's builds of those styles; a tag naming a style the champion has no build of can't place it, so
+    it doesn't count (Draw Your Sword is tagged attack speed, which reads as on-hit: with no on-hit build, crit
+    Samira's card keeps it, her most picked prismatic)."""
+    augs = {}
+    for rarity in ("prismatic", "gold", "silver"):
+        rows_ = sorted(b.get("augments", {}).get(rarity) or [], key=lambda a: -a["pick_rate"])
+        ok = []
+        for a in rows_:
+            tagged = {TAG_STYLES.get(t) for t in aug_tags.get(str(a["id"])) or []} & present
+            if not tagged or style in tagged:
+                ok.append(a["id"])
+        augs[rarity] = ok
+    return augs
 
 
 def main():
@@ -143,8 +161,7 @@ def main():
         if rows:
             champions[cid] = rows
     out = {"patch": patch, "styles": ORDER,
-           "method": {"min_share": MIN_SHARE, "max_half_width": MAX_HALF_WIDTH, "later": LATER,
-                      "augments_per_rarity": AUGMENTS_PER_RARITY},
+           "method": {"min_share": MIN_SHARE, "max_half_width": MAX_HALF_WIDTH, "later": LATER},
            "champions": champions}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))

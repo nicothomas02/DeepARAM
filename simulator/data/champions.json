@@ -887,7 +887,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+     ],
+     "crits": true
     },
     {
      "slot": "R",
@@ -937,7 +940,8 @@
      "notes": [
       "unsupported stat 9",
       "hand override: about five bullets after a full charge"
-     ]
+     ],
+     "crits": true
     }
    ],
    "passives": [
@@ -3888,7 +3892,8 @@
       "hand override: Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health"
      ],
      "lock": 1.5,
-     "missing_amp": 1.0
+     "missing_amp": 1.0,
+     "crits": true
     },
     {
      "slot": "R",
@@ -4118,7 +4123,8 @@
      "notes": [
       "hand override: resets the basic attack timer"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "crits": true
     },
     {
      "slot": "R",
@@ -5158,8 +5164,10 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 9"
-     ]
+      "unsupported stat 9",
+      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+     ],
+     "crits": true
     }
    ],
    "passives": [
@@ -6273,7 +6281,8 @@
      "notes": [
       "hand override: resets the basic attack timer"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "crits": true
     },
     {
      "slot": "E",
@@ -9086,7 +9095,8 @@
       "hand override: Parrrley can critically strike and applies on-hit effects (wiki)"
      ],
      "applies_onhit": true,
-     "can_crit": true
+     "can_crit": true,
+     "crits": true
     },
     {
      "slot": "W",
@@ -9397,7 +9407,8 @@
       "multi-hit x7",
       "hand override: Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin"
      ],
-     "spinning": true
+     "spinning": true,
+     "crits": true
     },
     {
      "slot": "R",
@@ -10584,7 +10595,8 @@
      "notes": [
       "ARAM cooldown",
       "hand override: Devastating Charge deals min to max damage by distance, not both; Devastating Charge grows from min to 2x over 1200 units travelled; Hecarim charges in from about half that, so 1.5x the minimum"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "R",
@@ -16461,8 +16473,10 @@
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored",
-      "unsupported stat 9"
-     ]
+      "unsupported stat 9",
+      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+     ],
+     "crits": true
     },
     {
      "slot": "R",
@@ -18625,7 +18639,8 @@
       "unsupported stat 9",
       "hand override: The Culling fires for 3 seconds, no attacks; 22 bullets per cast; TotalDamage is the bullet count, not damage"
      ],
-     "lock": 3
+     "lock": 3,
+     "crits": true
     }
    ],
    "passives": [
@@ -19921,7 +19936,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: against one target Alpha Strike deals SingleTotalDamage; the per-strike numbers are its parts"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -20760,7 +20776,8 @@
       "unsupported stat 9",
       "hand override: Bullet Time channels for 3 seconds; the total is the whole channel; per-wave numbers are part of it"
      ],
-     "lock": 3
+     "lock": 3,
+     "crits": true
     }
    ],
    "passives": [
@@ -27754,7 +27771,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Flair is one shot or one slash; the calc is listed twice"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -27866,7 +27884,8 @@
       "hand override: Inferno Trigger: 2 seconds of shooting, no attacks; ten waves of shots; needs an S style rank, about once per 15 seconds of fighting"
      ],
      "lock": 2,
-     "spinning": true
+     "spinning": true,
+     "crits": true
     }
    ],
    "passives": [
@@ -29015,8 +29034,10 @@
       "ARAM:BonusADRatio"
      ],
      "notes": [
-      "ARAM cooldown"
-     ]
+      "ARAM cooldown",
+      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -30278,7 +30299,8 @@
       "ARAM cooldown",
       "unsupported stat 9",
       "hand override: Boomerang Blade hits on the way out and back"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -32708,7 +32730,8 @@
      "notes": [
       "unsupported stat 9",
       "hand override: melee crit version replaces the leap damage; Noxian Diplomacy leaps Talon to his target when out of melee range"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -38187,7 +38210,8 @@
      "notes": [
       "unsupported stat 9",
       "hand override: Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "R",
@@ -38557,7 +38581,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Three Talon Strike empowers the next three attacks"
-     ]
+     ],
+     "crits": true
     },
     {
      "slot": "W",
@@ -40733,7 +40758,8 @@
       "cooldown unknown; assumed 8s",
       "hand override: Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack"
      ],
-     "onhit_every": 1
+     "onhit_every": 1,
+     "crits": true
     },
     {
      "slot": "W",
@@ -40830,7 +40856,8 @@
       "unsupported stat 9",
       "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
-     "attack_cdr": 0.5
+     "attack_cdr": 0.5,
+     "crits": true
     },
     {
      "slot": "R",
