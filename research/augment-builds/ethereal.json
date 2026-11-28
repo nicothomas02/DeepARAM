@@ -1,0 +1,154 @@
+{
+ "Katarina": {
+  "card (AD on-hit)": {
+   "3 items": {
+    "none": 302,
+    "ethereal 1.5s": 323,
+    "ethereal 1s": 324
+   },
+   "full": {
+    "none": 345,
+    "ethereal 1.5s": 365,
+    "ethereal 1s": 366
+   }
+  },
+  "AP on-hit": {
+   "3 items": {
+    "none": 272,
+    "ethereal 1.5s": 278,
+    "ethereal 1s": 278
+   },
+   "full": {
+    "none": 437,
+    "ethereal 1.5s": 447,
+    "ethereal 1s": 447
+   }
+  },
+  "AP burst": {
+   "3 items": {
+    "none": 301,
+    "ethereal 1.5s": 301,
+    "ethereal 1s": 301
+   },
+   "full": {
+    "none": 366,
+    "ethereal 1.5s": 366,
+    "ethereal 1s": 366
+   }
+  }
+ },
+ "Aurora": {
+  "card": {
+   "3 items": {
+    "none": 272,
+    "ethereal 1.5s": 272,
+    "ethereal 1s": 272
+   },
+   "full": {
+    "none": 471,
+    "ethereal 1.5s": 471,
+    "ethereal 1s": 471
+   }
+  },
+  "Nashor's + Lich Bane": {
+   "3 items": {
+    "none": 326,
+    "ethereal 1.5s": 333,
+    "ethereal 1s": 334
+   },
+   "full": {
+    "none": 580,
+    "ethereal 1.5s": 591,
+    "ethereal 1s": 591
+   }
+  },
+  "Dusk and Dawn + Nashor's": {
+   "3 items": {
+    "none": 305,
+    "ethereal 1.5s": 312,
+    "ethereal 1s": 312
+   },
+   "full": {
+    "none": 551,
+    "ethereal 1.5s": 563,
+    "ethereal 1s": 563
+   }
+  }
+ },
+ "Irelia": {
+  "card": {
+   "3 items": {
+    "none": 278,
+    "ethereal 1.5s": 304,
+    "ethereal 1s": 305
+   },
+   "full": {
+    "none": 368,
+    "ethereal 1.5s": 395,
+    "ethereal 1s": 396
+   }
+  },
+  "more on-hit": {
+   "3 items": {
+    "none": 360,
+    "ethereal 1.5s": 391,
+    "ethereal 1s": 393
+   },
+   "full": {
+    "none": 454,
+    "ethereal 1.5s": 487,
+    "ethereal 1s": 488
+   }
+  },
+  "Guinsoo's": {
+   "3 items": {
+    "none": 356,
+    "ethereal 1.5s": 388,
+    "ethereal 1s": 390
+   },
+   "full": {
+    "none": 454,
+    "ethereal 1.5s": 490,
+    "ethereal 1s": 492
+   }
+  }
+ },
+ "Gwen": {
+  "card": {
+   "3 items": {
+    "none": 251,
+    "ethereal 1.5s": 261,
+    "ethereal 1s": 262
+   },
+   "full": {
+    "none": 491,
+    "ethereal 1.5s": 510,
+    "ethereal 1s": 514
+   }
+  },
+  "Shadowflame first": {
+   "3 items": {
+    "none": 242,
+    "ethereal 1.5s": 242,
+    "ethereal 1s": 242
+   },
+   "full": {
+    "none": 491,
+    "ethereal 1.5s": 510,
+    "ethereal 1s": 514
+   }
+  },
+  "Riftmaker first": {
+   "3 items": {
+    "none": 230,
+    "ethereal 1.5s": 230,
+    "ethereal 1s": 230
+   },
+   "full": {
+    "none": 491,
+    "ethereal 1.5s": 510,
+    "ethereal 1s": 514
+   }
+  }
+ }
+}
