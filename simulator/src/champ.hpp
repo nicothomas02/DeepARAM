@@ -79,6 +79,7 @@ struct Ability {
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
     bool refundOnly = false;
+    bool crits = false;       // can already critically strike (client text): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
     double invuln = 0;

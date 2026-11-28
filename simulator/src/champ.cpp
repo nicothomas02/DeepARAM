@@ -247,6 +247,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.noHaste = a["no_haste"].asBool(false);
         ab.refundOnly = a["cast_for_refund"].asBool(false);
         ab.spinning = a["spinning"].asBool(false);
+        ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
@@ -2492,8 +2493,10 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
-        // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage.
-        const double amp = abilityAmp_ * abilityCritFactor() * spellAmp * (1.0 + crit_ * spellCrit);
+        // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
+        // changes an ability that can already crit (wiki notes): its own crit is in its numbers or not modeled.
+        if (a.crits) spellCrit = 0;
+        const double amp = abilityAmp_ * (a.crits ? 1.0 : abilityCritFactor()) * spellAmp * (1.0 + crit_ * spellCrit);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;

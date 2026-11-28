@@ -138,3 +138,35 @@ def test_wiki_text_has_no_markup_left():
     assert "50 to 175 (melee) / 25 to 87.5 (ranged) (by level)" in WIKI["The Boom and the Bass"]
     assert "44 to 320 (by level) (+ 140% bonus AD) (+ 76% AP)" in WIKI["Light 'em Up!"]
     assert "Pressure Cooker" in WIKI  # the module's last entry
+
+
+
+# Abilities that already crit, per the site's wiki kit rows (web/src/data/kit-interactions-wiki.json, from
+# data/wiki/kit_facts.py: Jeweled Gauntlet rows on abilities whose whole damage can crit), plus two the simulator adds:
+SIM_ONLY_CRITS = {
+    ("MasterYi", "Q"): "Alpha Strike can critically strike",  # client text; the wiki rows skip it (it names a monster bonus)
+    ("Talon", "Q"): "critically strikes",  # the simulator's Q is its melee crit version (CriticalDamage)
+}
+KIT_ROWS = REPO / "web/src/data/kit-interactions-wiki.json"
+CHAMP_TEXT = REPO / "web/public/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/v1/champions"
+
+
+def test_jeweled_skips_abilities_that_already_crit():
+    """Wiki notes: Jeweled Gauntlet (and Jeweled Bracelet, for the ultimate) has no effect on an ability that can
+    already critically strike. Those abilities carry crits (champion_overrides.json); the simulator skips them."""
+    assert "Jeweled Gauntlet has no effect on abilities that can already critically strike." in NOTES_BY["jeweled gauntlet"]
+    assert any("can already critically strike" in n for n in NOTES_BY["jeweled bracelet"])
+    if not KIT_ROWS.exists():
+        pytest.skip("wiki kit rows come with main (PR #822)")
+    champs = {c["id"]: c for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    slots = {cid: {a["slot"] for a in c["abilities"]} for cid, c in champs.items()}
+    rows = load_json(KIT_ROWS)
+    rows = rows["interactions"] if isinstance(rows, dict) else rows
+    wiki = {(r["champion"], k) for r in rows if r["augment"] == 1048 for k in r["keys"] if k in slots.get(r["champion"], ())}
+    flagged = {(cid, a["slot"]) for cid, c in champs.items() for a in c["abilities"] if a.get("crits")}
+    assert len(wiki) >= 15, wiki
+    assert flagged == wiki | set(SIM_ONLY_CRITS)
+    text = {c["alias"]: c for c in map(load_json, CHAMP_TEXT.glob("[0-9]*.json"))}
+    for (cid, slot), words in SIM_ONLY_CRITS.items():
+        spell = next(s for s in text[cid]["spells"] if s["spellKey"].upper() == slot)
+        assert words in re.sub(r"<[^>]+>", "", f"{spell.get('dynamicDescription')} {spell.get('description')}"), (cid, slot)
