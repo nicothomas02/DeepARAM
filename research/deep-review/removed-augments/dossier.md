@@ -8,7 +8,7 @@ DataValues: -
 
 Calculations: -
 
-## Demon's Dance (1023, gold, 16.2-16.11) not modeled
+## Demon's Dance (1023, gold, 16.2-16.11) MODELED
 
 Gain the  Fleet Footwork  and  Grasp of the Undying  Keystone Runes.    Fleet Footwork : Attacking and moving builds Energy stacks. At 100 stacks, your next Attack heals you and grants increased  Movement Speed .  Grasp of the Undying : Every 4 stacks, your next Attack on a champion deals bonus magic damage, heals you, and permanently increases your Health.  Total Healing Done: @f2@ Max Health Gained: @f3@
 
@@ -16,7 +16,7 @@ DataValues: FFHealBonusADRatio=0.3, FFHealAPRatio=0.2, FFHealBase=10, FFHealMax=
 
 Calculations: -
 
-## Executioner (1032, gold, 16.2-16.11) not modeled
+## Executioner (1032, gold, 16.2-16.11) MODELED
 
 Deal 10% more damage to enemies below 30% Health. Reset your basic Abilities on takedown.  Damage Dealt: @f2@
 
@@ -40,7 +40,7 @@ DataValues: Cooldown=6.5, RootDuration=1.25, Radius=450
 
 Calculations: -
 
-## Guilty Pleasure (1042, silver, 16.2-16.11) not modeled
+## Guilty Pleasure (1042, silver, 16.2-16.11) MODELED
 
 Immobilizing  or  Grounding  enemy champions  restores @TotalHeal@ Health .  Total Healing Done: @f2@
 
@@ -56,7 +56,7 @@ DataValues: RechargeTime=20, DamageBase=10, DamageMax=40, APRatio=0.2, ADRatio=0
 
 Calculations: -
 
-## Lightning Strikes (1052, gold, 16.2-16.11) not modeled
+## Lightning Strikes (1052, gold, 16.2-16.11) MODELED
 
 Gain  20% total Attack Speed .  At 1.75  Attacks per second , gain 40  magic damage  {{ Item_Keyword_OnHit }}.    Total Attack Speed  is calculated as a multiplier of your  Bonus Attack Speed    On-hit Magic Damage Dealt: @f1@
 
@@ -72,7 +72,7 @@ DataValues: BaseRegen=10, AmpedRegen=20, AmpedHPThreshold=0.25
 
 Calculations: -
 
-## Quantum Computing (1066, prismatic, 16.2-16.11) not modeled
+## Quantum Computing (1066, prismatic, 16.2-16.11) MODELED
 
 Every 30 seconds,  Autocast  a massive slash around you, dealing  @BaseDamageTotal@ physical damage . Enemies hit by the outer half are  Slowed  by 80% decaying over 2 seconds, and take an additional  @OuterEdgeTooltip@ max Health physical damage . You restore  80% champion damage dealt as Health .  Total Healing Done: @f2@
 
@@ -96,7 +96,7 @@ DataValues: HealthRatioPer1000Units=0.01
 
 Calculations: HealCalcPer1000Units
 
-## Slow Cooker (1075, prismatic, 16.2-16.11) not modeled
+## Slow Cooker (1075, prismatic, 16.2-16.11) MODELED
 
 Every second, apply an infinitely stacking  Burn  to nearby enemy champions, dealing  @BleedDamageTooltip@ magic damage  per second for 3 seconds.  Damage Dealt: @f2@
 
@@ -104,7 +104,7 @@ DataValues: BleedDuration=3, Range=500
 
 Calculations: {0a242b94}, BleedDamageTooltip
 
-## The Brutalizer (1082, silver, 16.2-16.11) not modeled
+## The Brutalizer (1082, silver, 16.2-16.11) MODELED
 
 Gain  20 Attack Damage , 10 Ability Haste, and  5 Lethality .
 
@@ -112,7 +112,7 @@ DataValues: AD=20, Lethality=5, AbilityHaste=10
 
 Calculations: -
 
-## Tormentor (1085, silver, 16.2-16.11) not modeled
+## Tormentor (1085, silver, 16.2-16.11) MODELED
 
 Immobilizing  or  Grounding  enemy champions applies a  Burn , dealing  0.8% max Health magic damage  per second for 5 seconds. The  Burn  stacks infinitely.  Damage Dealt: @f2@
 
@@ -120,7 +120,7 @@ DataValues: PercentMaxHPDamagePer5Seconds=0.04, BleedDuration=5, SpellIDCD=5
 
 Calculations: -
 
-## Trueshot Prodigy (1086, prismatic, 16.2-16.11) not modeled
+## Trueshot Prodigy (1086, prismatic, 16.2-16.11) MODELED
 
 When you damage someone from over 700 units away, fire a  Trueshot Barrage , dealing  @Damage@ magic damage . 15s cooldown.  Total Damage Dealt to Champion: @f2@
 
@@ -128,7 +128,7 @@ DataValues: Cooldown=15, SnipeDistance=700, Delay=1
 
 Calculations: Damage
 
-## Twice Thrice (1107, gold, 16.2-16.11) not modeled
+## Twice Thrice (1107, gold, 16.2-16.11) MODELED
 
 Every 3 attacks, your {{ Item_Keyword_OnHit }} effects trigger a second time.
 
@@ -136,7 +136,7 @@ DataValues: ProcMultiplier=1.5, ProcCadence=3
 
 Calculations: -
 
-## Self Destruct (1108, silver, 16.2-16.11) not modeled
+## Self Destruct (1108, silver, 16.2-16.11) MODELED
 
 Every 25 seconds, attach a bomb to yourself. After 5 seconds, it explodes, dealing 20% of the target's  max Health as true damage  and  Knocks Up  the target for 0.75 seconds.  Damage Dealt total: @f2@
 
@@ -200,7 +200,7 @@ DataValues: DamageAmp=0.25, UpgradeCD=30
 
 Calculations: -
 
-## Gash (1321, prismatic, 16.2-16.11) not modeled
+## Gash (1321, prismatic, 16.2-16.11) MODELED
 
 Gain 50%  Attack Speed . Attacks apply  {{ Item_Melee_Ranged_Split_Dynamic }} true damage  {{ Item_Keyword_OnHit }}.  Total Damage Dealt to Champions: @f1@
 
@@ -280,7 +280,7 @@ DataValues: SlowAmount=0.6, SlowDuration=1.5, AoERadius=500, PercentCurrentHealt
 
 Calculations: -
 
-## Vampirism (1346, gold, 16.2-16.11) not modeled
+## Vampirism (1346, gold, 16.2-16.11) MODELED
 
 You cannot be healed by allies or gain  Health Regen . Gain  25%  Omnivamp.
 
@@ -312,7 +312,7 @@ DataValues: BuffDuration=3, MSBuff=100, ADAP=5, AH=5, ARMR=5, HP=50, AS=0.1, MS=
 
 Calculations: TimeBetweenEnvelopes, EnvelopeValueMin, EnvelopeValueMax
 
-## Cerberus (1397, prismatic, 16.2-16.11) not modeled
+## Cerberus (1397, prismatic, 16.2-16.11) MODELED
 
 Gain the  Hail of Blades  and  Press the Attack  Keystone Runes.   Hail of Blades  - Your first 3 Attacks have massively increased  Attack Speed .   Press the Attack  - Hitting 3 Attacks against the same enemy deals a burst of damage and increases your damage until you leave combat.
 
@@ -344,7 +344,7 @@ DataValues: GroundDuration=5, BaseFireDamagePerSecond=150, FireDamagePerBurn=50,
 
 Calculations: CurrentEnemyBlazeBurnPerSecond, FireStarterDamage, HealPerSecond
 
-## Poro Blaster (1409, gold, 16.3-16.11) not modeled
+## Poro Blaster (1409, gold, 16.3-16.11) MODELED
 
 You gather Poros over time. Damaging an enemy fires all Poros at them, each dealing target's  3% max Health true damage . If you have 5 Poros, they will  Knock Back  once.
 
@@ -432,7 +432,7 @@ DataValues: CritToHasteConversion=0.4, MaxLevel=2
 
 Calculations: {b75add86}
 
-## DropBear (2031, prismatic, 16.12-16.20) not modeled
+## DropBear (2031, prismatic, 16.12-16.20) MODELED
 
 On Death, summon Tibbers, dealing  @AOEDamage@ Magic Damage  to all enemies around you,  Stunning  them for  0.5  seconds. Tibbers then chases your Killer.   Tibbers also has all of your Augments.
 

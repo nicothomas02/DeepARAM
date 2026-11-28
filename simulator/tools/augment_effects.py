@@ -447,17 +447,23 @@ SPEC = {
            "note": "every 30 s a 650-range slash at your target: 200-350 by level + 75% bonus AD + 45% AP, + 10% max Health "
                    "and a heal of 80% of the damage in the outer half, where the target is assumed to stand; the max-Health "
                    "part's growth with AD, AP and bonus Health and the other enemies in the cone are not modeled"},  # Quantum Computing
+    1397: {"effects": {"trig_on": ATTACK, "trig_every": dv("HitsRequired"), "trig_per_target": 1, "trig_type": ADAPTIVE,
+                       "trig_flat_l1": dv("MinDamage"), "trig_flat_l18": dv("MaxDamage"), "trig_bonus_ad": dv("BonusADRatio"),
+                       "trig_ap": dv("APRatio")},
+           "note": "Press the Attack's burst only (120-360, read as level 1 to 18, + 40% bonus AD + 30% AP on every third "
+                   "attack on a target); its 15% damage amp for 5 s and Hail of Blades' attack speed are not modeled, so it "
+                   "is undervalued"},  # Cerberus
 }
 
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
-    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137],
+    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
-                                           2080, 2088],
+                                           2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,
-                                       2095, 2128, 2141, 2143, 2157, 12317, 1343],
-    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032],
-    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125],
+                                       2095, 2128, 2141, 2143, 2157, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
+    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
+    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2102, 2126, 2129, 2135, 2148],
 }
