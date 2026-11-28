@@ -455,6 +455,14 @@
     "TotalHealthDamage": 0.5
    },
    "why": "Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredAmount",
+    "mr_shred": "ShredAmount"
+   },
+   "why": "Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)"
   }
  },
  "Zilean": {
@@ -551,6 +559,14 @@
     "EPassiveTotalDamage": 0
    },
    "why": "Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredPercent",
+    "mr_shred": "ShredPercent"
+   },
+   "why": "Radiant Blast: targets struck have 15% reduced Armor and Magic Resist for 4 seconds, applied after the damage (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Taric": {
@@ -900,6 +916,13 @@
     "TotalEmpoweredDamage"
    ],
    "why": "empowered (Ferocity) version replaces the normal one"
+  },
+  "R": {
+   "debuff": {
+    "duration": "ArmorShredDuration",
+    "armor_reduce": "ArmorShred"
+   },
+   "why": "Thrill of the Hunt: the leap's attack then reduces the target's Armor by a flat 15-25 for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
   }
  },
  "Riven": {
@@ -1578,6 +1601,13 @@
     "PercentHealthEmpoweredTOOLTIP"
    ],
    "why": "Whiplash deals the base or the empowered (Demonshade) damage, not both; both %HP hits were counting fully"
+  },
+  "W": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "mr_shred": "MRShred"
+   },
+   "why": "Allure: a matured mark (2.5 s) charms and cuts a champion's Magic Resist by 35-45% for 4 seconds (League wiki; spell values MRShred, ShredDuration). The cut counts for the hit that pops the mark; here it starts at the cast, so its 4 s window sits 2.5 s early"
   }
  },
  "Galio": {
@@ -3047,6 +3077,15 @@
    "cooldown": 20,
    "attack_cdr": 2,
    "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks"
+  },
+  "E": {
+   "debuff": {
+    "duration": 6,
+    "armor_reduce": "ShredMax",
+    "mr_reduce": "ShredMax",
+    "own_hits": true
+   },
+   "why": "Gatling Gun: each tick stacks a flat 3-5 Armor and Magic Resist reduction, up to 4 stacks (12-20, spell value ShredMax), full after 1 second; stacks last 2 s and refresh while the 4 s spray hits, so 6 s from the cast (League wiki). The spray's own damage counts the full reduction, a little high for its first second"
   }
  },
  "Aphelios": {

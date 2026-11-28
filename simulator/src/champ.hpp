@@ -109,7 +109,8 @@ struct Ability {
     // these shares and they take debuffAmp more damage (Karthus W, Vladimir R). debuffOwnHits: the
     // ability's own hits already count it (Hemoplague's damage is amplified by its own curse).
     // debuffAmpTrue: the damage amplification covers true damage too (Hemoplague's doesn't, a known bug).
-    double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0;
+    // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
+    double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
     bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
