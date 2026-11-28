@@ -163,6 +163,19 @@ describe("champion card builds by style", () => {
   it("has no build tabs for a one-style champion", () => {
     expect(championPage("Annie")!.builds).toEqual([]);
   });
+
+  // Champion review 2026-11-28: tank Pantheon (Heartsteel + Warmog's + Overlord's) is one of AramHex's top cores but
+  // wasn't in the feed's, and a 0.5% crit core counted as 8% of his games.
+  it("builds styles from AramHex's top cores too, sized by legendary buys, with their own cores' games", () => {
+    const pantheon = championPage("Pantheon")!;
+    expect(pantheon.builds.map((b) => b.style)).toContain("tank");
+    const tank = pantheon.builds.find((b) => b.style === "tank")!;
+    expect(tank.core.items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3084, 3083]));
+    // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
+    expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
+    const crit = pantheon.builds.find((b) => b.style === "crit")!;
+    expect(crit.games).toBeLessThan(50000);
+  });
 });
 
 // Build lists with real games (Nico 2026-11-21): popularity adds certainty, never score by itself.

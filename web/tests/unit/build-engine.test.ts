@@ -545,7 +545,11 @@ describe("build engine", () => {
   it("a first-buy item is Next before any legendary, and shows first once bought (firstBuys, boughtFirst: Briar's Hubris)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const briar = champs.find((x) => x.id === "Briar")!;
+    const briar0 = champs.find((x) => x.id === "Briar")!;
+    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
+    // another of her builds)
+    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
