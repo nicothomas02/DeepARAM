@@ -75,6 +75,19 @@ pub fn game_ended(app: &AppHandle, eog: &serde_json::Value) {
     crate::replay::after_game(app);
 }
 
+/// A game started (owner recording): files the one before it if that never reached champion select's filing (a
+/// game straight after another, or a client restart), then notes this game's id, so its files are filed under it
+/// at the next champion select even without an end-of-game screen.
+pub fn game_started(app: &AppHandle, id: i64) {
+    let Some(dir) = recording_dir(app) else { return };
+    let last = std::fs::read_to_string(dir.join("last-game.txt")).ok().and_then(|t| t.trim().parse::<i64>().ok());
+    if last.is_some_and(|l| l != id) {
+        file_last_game(app);
+    }
+    let _ = std::fs::create_dir_all(&dir);
+    let _ = std::fs::write(dir.join("last-game.txt"), id.to_string());
+}
+
 /// A new champion select: the last game's files (offers.jsonl, screens.jsonl, the offer pictures, eog.json) move
 /// into offers/<gameId>/, where the nightly sync copies them to the private archive (archive/beta/<gameId>/).
 pub fn file_last_game(app: &AppHandle) {

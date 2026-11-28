@@ -44,6 +44,9 @@ const POLL: Duration = Duration::from_secs(3);
 const IDLE: Duration = Duration::from_secs(15);
 const LIVE_EVERY: Duration = Duration::from_secs(5);
 const LIVE: &str = "https://127.0.0.1:2999/liveclientdata/allgamedata";
+const PLAYERS: &str = "https://127.0.0.1:2999/liveclientdata/playerlist";
+/// How often the client is looked at during a game: the scoreboard check in live_game keeps changes within a second.
+const POLL_IN_GAME: Duration = Duration::from_secs(1);
 #[cfg(windows)]
 const LOCKFILES: &[&str] = &[r"C:\Riot Games\League of Legends\lockfile", r"D:\Riot Games\League of Legends\lockfile"];
 #[cfg(not(windows))]
@@ -84,6 +87,10 @@ pub struct State {
     phase: String,
     under_since: Option<f64>,
     last_live: Option<Instant>,
+    /// The player's Riot ID and their scoreboard row (items, level, death, score) when the game's data was last read:
+    /// a cheap look at the scoreboard between full reads shows a change within a second (Nico 2026-11-28).
+    live_me: String,
+    live_sig: String,
     /// Moved to the second monitor for this game.
     placed: bool,
     /// When the owner check last failed (no answer): tried again after OWNER_RETRY, not every poll.
@@ -560,14 +567,22 @@ fn champ_select(app: &AppHandle, client: &Client) {
 fn live_game(app: &AppHandle, agent: &ureq::Agent, fit: &HashMap<String, f64>, owner: bool) {
     // All of the game's data is a big answer for the game to put together, so it's asked for every LIVE_EVERY
     // seconds only (before, it was fetched every POLL and most answers were thrown away).
-    {
-        let state = app.state::<Shared>();
-        let mut s = state.lock().unwrap();
-        if s.last_live.is_some_and(|at| at.elapsed() < LIVE_EVERY) {
+    // Between full reads, the scoreboard alone (a small answer): a bought item, a level, a death or a kill reads the
+    // whole game again right away instead of waiting out LIVE_EVERY (Nico 2026-11-28: "reflecting in-game changes
+    // quicker").
+    let (recent, me_was, sig_was) = {
+        let s = app.state::<Shared>();
+        let s = s.lock().unwrap();
+        (s.last_live.is_some_and(|at| at.elapsed() < LIVE_EVERY), s.live_me.clone(), s.live_sig.clone())
+    };
+    if recent {
+        let rows = agent.get(PLAYERS).call().ok().and_then(|mut r| r.body_mut().read_json::<Value>().ok());
+        let now = rows.as_ref().and_then(Value::as_array).and_then(|ps| my_row(&me_was, ps)).map(row_sig);
+        if me_was.is_empty() || now.is_none_or(|n| n == sig_was) {
             return;
         }
-        s.last_live = Some(Instant::now());
     }
+    app.state::<Shared>().lock().unwrap().last_live = Some(Instant::now());
     let Some(data) = agent.get(LIVE).call().ok().and_then(|mut r| r.body_mut().read_json::<Value>().ok()) else {
         return;
     };
@@ -577,6 +592,12 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent, fit: &HashMap<String, f64>, o
     let Some(row) = my_row(&me, &players) else {
         return;
     };
+    {
+        let s = app.state::<Shared>();
+        let mut s = s.lock().unwrap();
+        s.live_me = me.clone();
+        s.live_sig = row_sig(row);
+    }
     let team = row.get("team").and_then(Value::as_str).unwrap_or_default().to_owned();
     let champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
     // In inventory slot order: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary in slots 1-6.
@@ -686,6 +707,29 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent, fit: &HashMap<String, f64>, o
     }
 }
 
+/// What on a scoreboard row changes the in-game view: items (by slot), level, death, kills/deaths/assists.
+pub fn row_sig(p: &Value) -> String {
+    let mut items: Vec<(i64, i64)> = p
+        .get("items")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(|i| Some((i.get("slot").and_then(Value::as_i64).unwrap_or(99), i.get("itemID")?.as_i64()?)))
+                .collect()
+        })
+        .unwrap_or_default();
+    items.sort_unstable();
+    let sc = |k: &str| p.get("scores").and_then(|s| s.get(k)).and_then(Value::as_u64).unwrap_or(0);
+    format!(
+        "{items:?}|{}|{}|{}/{}/{}",
+        p.get("level").and_then(Value::as_u64).unwrap_or(0),
+        p.get("isDead").and_then(Value::as_bool).unwrap_or(false),
+        sc("kills"),
+        sc("deaths"),
+        sc("assists")
+    )
+}
+
 fn strengths() -> HashMap<String, f64> {
     ureq::get(format!("{SITE}/data/team-fit.json"))
         .call()
@@ -748,6 +792,17 @@ pub fn watch(app: AppHandle) {
                         s.dismissed = false;
                         s.under_since = None;
                         s.playable = None;
+                    }
+                    if phase == "InProgress" && mayhem {
+                        // Owner recording: the game's id from its start, so it's filed even when no end-of-game
+                        // screen comes (games 5687966815 and 5687975343 on 2026-11-28 never got one).
+                        drop(s);
+                        let id =
+                            c.get("/lol-gameflow/v1/session").and_then(|x| x.get("gameData")?.get("gameId")?.as_i64());
+                        if let Some(id) = id.filter(|i| *i > 0) {
+                            crate::phone::game_started(&app, id);
+                        }
+                        s = state.lock().unwrap();
                     }
                     if phase == "InProgress" {
                         s.last_live = None;
@@ -822,13 +877,30 @@ pub fn watch(app: AppHandle) {
                 }
                 _ => {}
             }
-            thread::sleep(POLL);
+            thread::sleep(if phase == "InProgress" && mayhem { POLL_IN_GAME } else { POLL });
         }
     });
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn scoreboard_change_is_seen_but_gold_and_time_are_not() {
+        let row = |item: i64, level: u64, dead: bool, kills: u64| {
+            json!({"level": level, "isDead": dead, "scores": {"kills": kills, "deaths": 1, "assists": 2},
+                "items": [{"slot": 1, "itemID": 3020}, {"slot": 0, "itemID": item}], "respawnTimer": 3.2})
+        };
+        let base = row_sig(&row(3031, 9, false, 4));
+        assert_eq!(base, row_sig(&row(3031, 9, false, 4)));
+        assert_ne!(base, row_sig(&row(3072, 9, false, 4)));
+        assert_ne!(base, row_sig(&row(3031, 10, false, 4)));
+        assert_ne!(base, row_sig(&row(3031, 9, true, 4)));
+        assert_ne!(base, row_sig(&row(3031, 9, false, 5)));
+        let mut later = row(3031, 9, false, 4);
+        later["respawnTimer"] = json!(0.0);
+        assert_eq!(base, row_sig(&later));
+    }
+
     use super::*;
 
     #[test]
