@@ -32,6 +32,7 @@ import {
 } from "./items";
 import { repoHas, repoPath, readRepoJson } from "./repo-data";
 import { matesOf, type Mate } from "./duos";
+import { MIN_PAIR_PICK } from "./duo-pick";
 import { officialStyleLabels } from "./build-tags";
 import { skillOrders } from "./skill-orders";
 import { archmageRoutes, ASHE, type ArchmageRoute } from "./archmage-route";
@@ -58,8 +59,8 @@ export const STARTING_GOLD = 1400;
 const MIN_FIRST_ITEM_PLAYERS = 20;
 const MIN_FIRST_ITEM_START = 5;
 
-/** A pair only counts as a teammate once it shows up in at least this share of games. */
-export const MIN_PAIR_PICK = 0.008;
+// A pair only counts as a teammate once it shows up in at least MIN_PAIR_PICK of games (lib/duo-pick.ts, shared with the Duos tab).
+export { MIN_PAIR_PICK };
 
 /** games: real games behind the row when the source has them (AramHex rows, data/aramhex/merge.py). */
 /** augment: on a starting row, the augment whose first-screen picks explain most of its games (augment_share, at least
