@@ -44,7 +44,7 @@ const STAT_BONUS_IDS = new Set([6032]);
 /** Tear items in their stacking form (Manaflow: the game's limit group, client item data): Archangel's Staff,
  *  Manamune, Winter's Approach, Whispering Circlet. Their finished forms (Seraph's, Muramana, Fimbulwinter, Diadem)
  *  leave the group, so a second, different one can follow. */
-const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
+export const TEAR_ITEMS = new Set([3003, 3004, 3119, 2526]);
 const CONSUMABLES = new Set([2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3340, 3363, 3364, 2010, 2001]);
 /** ADAPt: converts bonus AD into AP, so AD items can fit an AP build. */
 const ADAPT = 1205;
@@ -1916,6 +1916,11 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const has0 = (i: number) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
     // in play once the path or your items hold one, or the augment's own pull puts one there for this kit
     if (!req.some((i) => has0(i) || (augPulled(i) && kitFit(i)))) continue;
+    // and only on a path of their damage type, as for a rush (synthetic games 2026-11-28: three Hydras on AP Twisted
+    // Fate and Udyr), unless ADAPt or EscAPADe converts it or other rules already put most of the set there
+    const pureQ = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : ""; };
+    const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+    if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => (pureQ(i) === "ap" && qAd > qAp) || (pureQ(i) === "ad" && qAp > qAd))) continue;
     const missing = req.filter((i) => !has0(i));
     if (missing.some((i) => !k.recipes[i] || (sealed && (k.items[String(i)] ?? []).includes("ult")) || [...owned].some((o) => rules.clash(o, i)))) continue;
     const claimed = new Set([...rushed, ...converted].map((r) => r.item));
@@ -2219,6 +2224,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     }
     // never two swaps of one limit group (Amumu with ADAPt: Dusk and Dawn and Lich Bane, both Spellblade)
     if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+    // a quest's items come as a set (questItems) or not at all: one or two Hydras for an Ultra Hydra the path can't
+    // finish pay nothing (synthetic games 2026-11-28: AP Shyvana got Ravenous and Profane as swaps)
+    if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
     // an augment's swap must fit the kit too (kitFit: Manamune with ADAPt on Katarina, who has no mana)
     if (it.aug && !it.proven && !it.kit && !kitFit(id)) { applied("kitFit"); continue; }
     if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
@@ -2384,9 +2392,15 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // nor one an augment you took called for (augPulled), when it fits the kit
     const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)));
     const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-    if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-      tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+    // The path leaves the item out whatever your gold; only the tip waits until selling it buys the next item now
+    // (synthetic games 2026-11-28: with the drop tied to gold, Mel's path showed Blade of the Ruined King one minute and
+    // Shadowflame the next as her gold moved, with nothing bought)
+    if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0])) {
       applied("sellMismatch");
+      if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+        applied("sellMismatch");
+      }
       // the path no longer keeps what the tip sells (replay audit 2026-11-28: ownedOffPath placed it in a later slot in
       // 346 moments, so the card showed the item the tip said to sell); the item it displaced comes back
       const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);

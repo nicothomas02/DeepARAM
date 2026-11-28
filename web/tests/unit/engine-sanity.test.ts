@@ -112,7 +112,7 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       const lit = new Set([...out.lit.map((l) => ownedId(itemId(l.item.icon))), ...out.swaps.map((x) => ownedId(itemId(x.item.icon)))]);
       for (const i of open) if (legend(i) && !kn.has(i) && !lit.has(i)) {
         const w = out.why[path.indexOf(i)] ?? "";
-        const rule = /^Switched to/.test(w) ? `a style switch: ${w.match(/^Switched to (\w+)/)?.[1]}` : /^Earlier: /.test(w) ? `an augment rush: ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /players usually buy it|most played build/.test(w) ? "the card's own order" : /^With /.test(w) ? "an augment swap" : "other";
+        const rule = /quest needs it/.test(w) ? "a quest" : /^Switched to/.test(w) ? `a style switch: ${w.match(/^Switched to (\w+)/)?.[1]}` : /^Earlier: /.test(w) ? `an augment rush: ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /players usually buy it|most played build/.test(w) ? "the card's own order" : /^With /.test(w) ? "an augment swap" : "other";
         flag(`item in no public build (from ${rule})`, champ.id, `${i} why "${w.slice(0, 90)}" ${at}`);
       }
       // 4. sell tips: selling your only finished legendary, or a sell tip while the plan could re-plan around it

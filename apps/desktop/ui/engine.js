@@ -79,6 +79,7 @@ var DeepEngine = (() => {
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    TEAR_ITEMS: () => TEAR_ITEMS,
     TIER_ODDS: () => TIER_ODDS,
     TRANSFORMED_FROM: () => TRANSFORMED_FROM,
     TRANSMUTE: () => TRANSMUTE,
@@ -7041,6 +7042,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const idOf = (it) => ownedId(itemId(it.icon));
       const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
       if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const pureQ = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+      if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => pureQ(i) === "ap" && qAd > qAp || pureQ(i) === "ad" && qAp > qAd)) continue;
       const missing = req.filter((i) => !has0(i));
       if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
       const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7320,6 +7327,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
         continue;
@@ -7455,9 +7463,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
       const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0])) {
         applied("sellMismatch");
+        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+          tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+          applied("sellMismatch");
+        }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
         if (j >= 0 && placedOff.has(off[0])) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
