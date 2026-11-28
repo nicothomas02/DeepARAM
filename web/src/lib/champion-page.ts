@@ -668,14 +668,16 @@ export function championPage(alias: string): ChampionPage | null {
   // against his AP and enchanter styles).
   const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
   const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
-  // Each style's DeepScore is its build's, scored together with the champion's cores: the card's own core with its
-  // games, the other styles with all of their style's games.
+  // Each style's DeepScore comes from all of its style's games, the card's style too, scored together with the
+  // champion's cores (Nico chose "Same scoring for all tabs" 2026-11-28): the card's style used its single best core
+  // (AP Sylas 53.7%, DeepScore 62) against the others' style averages (crit Sylas 52.7%, 51), so the comparison
+  // favoured whichever style held the card. Same scoring: crit Sylas 55 vs AP 32; the default tab changes on 9 of 35
+  // champions with two or more styles; card paths on the held-out archive fair test +0.6 +- 0.4 pts.
   const archScores = (() => {
-    const others = archetypes.filter((a) => a !== mainArch).map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
+    const others = archetypes.map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
     const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
-    const mainScore = scored.find((r) => r.style === "" && r.items === core[0]?.items)?.deepScore;
     return archetypes
-      .map((a) => ({ style: a.style, deepScore: a === mainArch ? mainScore : scored.find((r) => r.style === a.style)?.deepScore }))
+      .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
       .sort((x, y) => Number(!!archetypes.find((a) => a.style === x.style)?.niche) - Number(!!archetypes.find((a) => a.style === y.style)?.niche) || (y.deepScore ?? 0) - (x.deepScore ?? 0));
   })();
   // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's

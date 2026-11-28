@@ -37,6 +37,26 @@ fight (+0.9%), at 7% less damage per second; at three items Lich Bane is ahead o
 her passive faster: Spirit Abjuration stacks come from her basic attacks and abilities, and the wiki notes other
 on-hit applications (Guinsoo's Rageblade) don't add stacks.
 
+### Weaving attacks (Nico: "if Aurora weaves auto attacks occasionally (once or twice)")
+
+The runs above use the simulator's caster attack rate, 0.4 (PR #819: mages take 40% of their attack windows, set from
+their real physical damage share in 1,244 archived games). At Aurora's attack speed with Nashor's (about 1.1 a second)
+and a rotation of about 5 s, 1 attack per rotation is roughly 0.2 and 2 attacks roughly 0.4 (estimated). Damage per
+fight at five items, with Ethereal Weapon (D&D+heal = with its heal and second on-hit):
+
+| attack rate | Lich Bane | Dusk and Dawn | D&D+heal | D&D+heal time alive vs Lich Bane |
+|---|---|---|---|---|
+| 0.1 | 3,332 | 3,106 | 3,267 | 10.2 vs 9.6 s |
+| 0.2 (about 1 per rotation) | 3,756 | 3,462 | 3,684 | 10.4 vs 9.8 s |
+| 0.4 (about 2) | 4,697 | 4,368 | 4,737 | 11.4 vs 10.6 s |
+| 0.7 | 5,984 | 5,524 | 6,186 | 12.5 vs 11.5 s |
+| 1.0 (every window) | 7,375 | 7,012 | 7,677 | 13.6 vs 12.6 s |
+
+More attacks help Dusk and Dawn a little more (each attack can carry its Spellblade and heal), but at 1-2 attacks per
+rotation it's a tie (-2% to +1%), and Lich Bane keeps 7-10% more damage per second at every rate and leads at three
+items up to 0.4. The stale local binary from before PR #819 attacked in every window, which is why the first numbers
+were higher.
+
 ## Sylas crit without crit augments (2026-11-28)
 
 AramHex 16.23 (532,002 Sylas games, champion 48.5%): Rite of Ruin 7.6% of games, 52.3%, 11% of its buyers accounted for
