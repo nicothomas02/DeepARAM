@@ -42,7 +42,7 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Rで敵を押し出し、敵同士や壁にぶつけて追加ダメージを与える。",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Qは回転スキルなので、ダメージが増えてクールダウンも短くなる。",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Rと短剣の回収は回転扱いなので、ダメージが増えRのクールダウンも短くなる。",
- "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Qの斧とRは回転扱いなので、ダメージが増えクールダウンも短くなる。",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Qの斧、E、Rは回転扱いなので、ダメージが増えクールダウンも短くなる。",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "WとRは回転スキルなので、ダメージが増えクールダウンも短くなる。",
  "His passive spin counts as spinning, so it deals more damage.": "パッシブの回転攻撃は回転扱いなので、ダメージが増える。",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Qはクリティカルが発生するので、追加のクリティカルダメージで大幅に強くなる。",
@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Wはサモナースペルを使うたびに弾を放ち、マークからダッシュで2回分になる。",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Wはサモナースペルを使うたびに弾を放ち、跳ね返りでマークが早く戻る。",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Wはサモナースペルを使うたびに弾を放ち、マークが早く回るほど使用回数が増える。",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。"
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Qは一撃ごとに通常攻撃時効果を発動するので、一撃ごとにクールダウンが短くなる。",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Eは継続ダメージとして65%で計算され、各ティックは600ユニット以上離れている間だけ数えられる。"
 }
