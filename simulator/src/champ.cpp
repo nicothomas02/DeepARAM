@@ -444,6 +444,12 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     }
     const std::string dir = dirOf(rulesPath);
     const std::string game = gameDir.empty() ? dir : gameDir;
+    // A game-data dir may hold only some files (data/removed: augments only); the rest come from the live data.
+    // A dir without even augments.json is a wrong path: no fallback, so it fails loudly.
+    const bool partial = game != dir && std::ifstream(game + "/augments.json").good();
+    auto gameFile = [&](const std::string& name) {
+        return partial && !std::ifstream(game + "/" + name) ? dir + "/" + name : game + "/" + name;
+    };
     const json::Value root = json::parse(readFile(rulesPath));
     const json::Value& r = root["rules"];
     lib.rules.critMult = ruleValue(r, "base_crit_multiplier", 2.0);
@@ -521,7 +527,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     os.smartFinalTrials = static_cast<int>(sm["final_trials"].asNumber(os.smartFinalTrials));
 
     lib.scenario = Scenario::fromJson(root["scenario"]);
-    const json::Value champs = json::parse(readFile(game + "/champions.json"));
+    const json::Value champs = json::parse(readFile(gameFile("champions.json")));
     for (const auto& c : champs["champions"].arr) {
         lib.champions.push_back(loadChampion(c, lib.rules));
         lib.mayhemDamageTaken[lib.champions.back().championId] = lib.champions.back().damageTaken;
@@ -535,8 +541,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             if (!combo.empty()) Library::setCombo(c, combo);
         }
     }
-    lib.items = loadEffects(json::parse(readFile(game + "/items.json"))["items"], "legendary");
-    lib.augments = loadEffects(json::parse(readFile(game + "/augments.json"))["augments"], "augment");
+    lib.items = loadEffects(json::parse(readFile(gameFile("items.json")))["items"], "legendary");
+    lib.augments = loadEffects(json::parse(readFile(gameFile("augments.json")))["augments"], "augment");
     const std::string pool = root["scenario"]["enemy_pool"].asString();
     if (!pool.empty()) lib.enemyPool = json::parse(readFile(dir + "/" + pool));
     // Headliner pieces and stat shards (data/headliners.json): extra "augments" tagged with their headliner.

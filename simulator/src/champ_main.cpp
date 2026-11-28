@@ -47,7 +47,9 @@ Usage: mayhem_sim [options]
   --threads N         worker threads (default: all cores)
   --rules PATH        rules file (default )" MAYHEM_DEFAULT_RULES R"()
   --game-data DIR     champions, items and augments from DIR instead of next to the
-                      rules file (data/pbe: the PBE patch)
+                      rules file (data/pbe: the PBE patch; data/removed: also the
+                      augments taken out of Mayhem, at their last patch). Files DIR
+                      lacks come from the live data
   --json              print results as JSON
   --trace FILE        with --champ: also write one typical fight (the median-DPS
                       one of 200) of the best or given build, for the animated replay
