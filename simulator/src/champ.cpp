@@ -3684,6 +3684,10 @@ Result Fight::run() {
             if (t_ >= duration_ || advance(t_)) break;
             if (!hasPrimary()) primary_ = nearestAlive(me_);
             spend(costOf(a), t_ - ct);
+            // Blue Barrier: a shield worth a share of the mana the cast spent, capped per cast
+            if (ch_.resource == 1 && get(fx_, "mana_shield") > 0 && costOf(a) > 0)
+                addShield(std::min(get(fx_, "mana_shield") * costOf(a), get(fx_, "mana_shield_cap", 1e9)) * hsp_,
+                          get(fx_, "mana_shield_duration"), 'I');
             if (primary_ >= 0) castAbility(i, ct);
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a);

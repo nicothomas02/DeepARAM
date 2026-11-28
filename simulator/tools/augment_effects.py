@@ -377,6 +377,8 @@ SPEC = {
                        "low_resist_threshold": dv("EmpoweredHealthPercent"), "low_resist_pct": dv("EmpoweredResistPercent")},
            "note": "the doubled tenacity below 40% Health is not modeled (crowd control is drawn before the fight); "
                    "the doubled resists are"},
+    3051: {"effects": {"mana_shield": lvl("{fbcf6ee7}"), "mana_shield_cap": lvl("ShieldMax"),
+                       "mana_shield_duration": dv("ShieldDuration")}},
 }
 
 # Listed with the reason they have no effect in a simulated fight.

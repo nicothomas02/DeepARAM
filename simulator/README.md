@@ -148,6 +148,7 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `trig_self_below`, `trig_ranged` | a proc that fires only while your HP is below a share; a scale for ranged champions |
 | `revive_*`, `invuln_*`, `start_shield_*` | revives (Hellbent), short invulnerability, a shield at the start of the fight |
 | `bonus_armor_pct`, `bonus_mr_pct`, `bonus_resist_pct`, `low_resist_threshold` + `low_resist_pct` | more of all bonus Armor / Magic Resist (Fortified, Mystic Guard); Steadfaster Presence's larger share below a Health threshold scales the damage taken there |
+| `mana_shield`, `mana_shield_cap`, `mana_shield_duration` | Blue Barrier: each cast shields you for a share of the mana it spent, capped per cast |
 | `trig_max_hp_per_ap` | a proc's share of the target's max Health that grows with AP (Upgrade Stormsurge: 10% + 2% per 100 AP) |
 
 `data/augment_pools.json` lists the augments each champion can be offered, made by `tools/build_augment_pools.py` from every augment seen on that champion in the per-champion build stats (95 to 162 each). The optimizer only picks from the champion's own pool, and `--list --json` includes it. **Poro Stampede** (a quest augment) is modeled as already completed with 20 Poros fed: its Poro Charge spell fires 3 waves of Poros down the lane once per fight, each a wide, slow skillshot dealing 100-200 (by level) + 20 per Poro fed as physical damage, half to champions already hit (`poros_fed` in the augment changes the waves; the waves' length, width and spacing are estimates).
