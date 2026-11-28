@@ -111,3 +111,25 @@ describe("HEARTSTEEL stickers with augments that convert or multiply their stats
     }
   });
 });
+
+describe("Debonair's card gold breaks ties between close cards (debonairNearTie)", () => {
+  // 12 Gold augments 6.0 down to 0.5 points, each with a 0.5-point standard error
+  const g = Array.from({ length: 12 }, (_, n) => [200 + n, 0.06 - n * 0.005, 50, 0, 0.5, 0.05] as [number, number, number, number, number, number]);
+  const picks = { augments: Object.fromEntries(g.map(([id]) => [String(id), [`G${id}`, "gold"]])), champions: { Ashe: g }, pairs: {}, styles: {} } as unknown as Picks;
+  const ranked = rankAugments(picks, "Ashe", []);
+  const card = (id: number, gold: number) => ({ ...ranked.find((a) => a.id === id)!, gold });
+
+  it("takes the richer card inside the noise band, never one outside it", () => {
+    // 6.0 vs 5.5 points (inside 1.96 x 0.71) and 3.0 (outside)
+    const offered = [card(200, 0), card(201, 700), card(206, 900)];
+    expect(rerollAdvice(picks, ranked, offered, [], { headliner: "Debonair", champ: "Ashe" })!.best).toBe(201);
+    // without the champion only exact ties count, so the top score stays
+    expect(rerollAdvice(picks, ranked, offered, [], { headliner: "Debonair" })!.best).toBe(200);
+    RULES.debonairNearTie.on = false;
+    try {
+      expect(rerollAdvice(picks, ranked, offered, [], { headliner: "Debonair", champ: "Ashe" })!.best).toBe(200);
+    } finally {
+      RULES.debonairNearTie.on = true;
+    }
+  });
+});
