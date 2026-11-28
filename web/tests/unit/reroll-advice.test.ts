@@ -64,26 +64,20 @@ describe("reroll advice", () => {
     expect(r.cards?.[209]).toBe("reroll");
   });
 
-  it("offer weights are off until Nico chooses, and follow pick-rate percentile when on (offerWeights)", () => {
-    expect(RULES.offerWeights.on).toBe(false);
-    expect(offerWeightsFor(picks, "Ashe")(200)).toBe(1);
-    RULES.offerWeights.on = true;
-    try {
-      const w = offerWeightsFor(picks, "Ashe");
-      // G0 has the highest pick rate of the 14 Gold rows, G11 the lowest
-      expect(w(200)).toBeGreaterThan(1);
-      expect(w(211)).toBeLessThan(1);
-      expect(w(200) - w(211)).toBeLessThanOrEqual(0.84 + 1e-9);
-      // weighting toward the stronger (more picked) augments raises the expected reroll
-      const ranked = rankAugments(picks, "Ashe", []);
-      const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
-      const on = rerollAdvice(picks, ranked, offered, [], { champ: "Ashe", rerolled: [210, 211] })!;
-      RULES.offerWeights.on = false;
-      const off = rerollAdvice(picks, ranked, offered, [], { champ: "Ashe", rerolled: [210, 211] })!;
-      expect(on.gain).toBeGreaterThan(off.gain);
-    } finally {
-      RULES.offerWeights.on = false;
-    }
+  it("offer weights follow pick-rate percentile, only with the champion given (offerWeights, Nico chose 2026-11-28)", () => {
+    expect(RULES.offerWeights.on).toBe(true);
+    expect(offerWeightsFor(picks)(200)).toBe(1);
+    const w = offerWeightsFor(picks, "Ashe");
+    // G0 has the highest pick rate of the 14 Gold rows, G11 the lowest
+    expect(w(200)).toBeGreaterThan(1);
+    expect(w(211)).toBeLessThan(1);
+    expect(w(200) - w(211)).toBeLessThanOrEqual(0.84 + 1e-9);
+    // weighting toward the stronger (more picked) augments raises the expected reroll
+    const ranked = rankAugments(picks, "Ashe", []);
+    const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
+    const on = rerollAdvice(picks, ranked, offered, [], { champ: "Ashe", rerolled: [210, 211] })!;
+    const even = rerollAdvice(picks, ranked, offered, [], { rerolled: [210, 211] })!;
+    expect(on.gain).toBeGreaterThan(even.gain);
   });
 
   it("tracks every card rerolled between two reads, also two at once (rerolledBetween)", () => {
