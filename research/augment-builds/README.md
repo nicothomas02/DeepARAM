@@ -20,18 +20,22 @@ champion alike; it over-attributes items that champions build anyway. Not shippe
 
 ## Aurora with Ethereal Weapon: Lich Bane or Dusk and Dawn beside Nashor's (2026-11-28)
 
-Nico chose Nashor's Tooth for Aurora with Ethereal Weapon. Simulator mean DPS (400 fights, seed 1), Nashor's first:
+Nico chose Nashor's Tooth for Aurora with Ethereal Weapon. Simulator (rebuilt from current source; the checked-in
+binary was stale and gave higher numbers, same order), 800 fights, seed 1, Nashor's first, with Ethereal Weapon. The
+"+heal" rows add Dusk and Dawn's Spellblade heal (10% AP + 3% bonus health) and its second on-hit, which the
+simulator leaves out (scratch build, not committed):
 
-| build | 2 items | 3 items | 5 items |
-|---|---|---|---|
-| Nashor's + Lich Bane (+ Rabadon's, Shadowflame, Void Staff), Ethereal | 223 | 332 | 590 |
-| Nashor's + Dusk and Dawn (same), Ethereal | 209 | 310 | 559 |
+| build | 3 items: mean DPS / time alive / damage per fight | 5 items |
+|---|---|---|
+| Nashor's + Lich Bane (+ Rabadon's, Shadowflame, Void Staff) | 250 / 8.2 s / 2,056 | 445 / 10.6 s / 4,697 |
+| Nashor's + Dusk and Dawn (same) | 225 / 8.5 s / 1,898 | 403 / 10.8 s / 4,368 |
+| Nashor's + Dusk and Dawn, +heal | 230 / 8.7 s / 2,006 | 415 / 11.4 s / 4,737 |
+| card (Blackfire, Shadowflame, Rabadon's, Stormsurge, Void Staff), no gain from Ethereal | 220 | 382 / 9.8 s / 3,742 |
 
-The simulator leaves out Dusk and Dawn's second on-hit (items.json note). Counted by hand it still trails: per
-Spellblade proc Lich Bane adds 45% AP, Dusk and Dawn 10% AP plus one more Nashor's on-hit (15 + 15% AP), and Lich
-Bane has 100 AP to its 60. Dusk and Dawn doesn't stack her passive faster either: Spirit Abjuration stacks come from
-her basic attacks and abilities, and the wiki notes other on-hit applications (Guinsoo's Rageblade) don't add stacks,
-so the repeat on-hit on the same attack shouldn't. Dusk and Dawn's edge is 300 health and the Spellblade heal.
+With its heal Dusk and Dawn keeps Aurora alive 0.85 s longer at five items (+8%) and matches Lich Bane's damage per
+fight (+0.9%), at 7% less damage per second; at three items Lich Bane is ahead on both. Dusk and Dawn doesn't stack
+her passive faster: Spirit Abjuration stacks come from her basic attacks and abilities, and the wiki notes other
+on-hit applications (Guinsoo's Rageblade) don't add stacks.
 
 ## Sylas crit without crit augments (2026-11-28)
 
@@ -41,5 +45,5 @@ Ruin, Endless Hunger, Infinity Edge, Void Staff, Essence Reaver, Death's Dance 5
 Gluttonous Greaves in place of Endless Hunger 57.2% +- 1.9 (2,554). AP builds 47.0-53.6%. So most crit Sylas players
 take no crit augment and still win at or above his average (correlation only). Mayhem's crit modifiers back it: base
 crit damage 200% and crit past 100% turns into Adaptive Force (simulator/data/mayhem_rules.json). The simulator puts
-the crit build 7% behind AP at three items and 19% at five, but it compares across roles (unreliable, Death's Dance
+the crit build 8% behind AP at three items and 19% at five, but it compares across roles (unreliable, Death's Dance
 has no effect there).
