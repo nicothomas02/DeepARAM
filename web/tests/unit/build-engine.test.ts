@@ -536,6 +536,48 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
+  it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const jinx = champs.find((x) => x.id === "Jinx")!;
+    const path = (taken: number[], stats?: number[]) => plan({ champ: jinx, kinds: k, picks: p0, fit: null, game: { champ: "Jinx", items: [], ...(stats ? { stats } : {}) }, taken });
+    const crit = (ids: number[]) => ids.filter((i) => (k.items[String(i)] ?? []).includes("crit")).length;
+    const base = path([]).path.map((x) => itemId(x.icon));
+    const capped = path([1047], [0.5]);
+    const ids = capped.path.map((x) => itemId(x.icon));
+    // It's Critical's 50% plus four crit items would be 150%, but each of Jinx's crit items beats its best swap there
+    // in the simulator (crit-overcap.json), so she keeps them all
+    expect(capped.rules).toContain("critOvercapWorth");
+    expect(crit(ids)).toBe(crit(base));
+    expect(ids).toContain(3036);
+    // Sivir: Navori Flickerblade past 100% loses to Kraken Slayer (+12.7% in the table), so it gives way
+    const sivir = champs.find((x) => x.id === "Sivir")!;
+    const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
+    const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
+    expect(sBase).toContain(6675);
+    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
+    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
+    expect(sCap.rules).toContain("critCapAhead");
+    // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
+    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    const yunara = champs.find((x) => x.id === "Yunara")!;
+    const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
+    const yBase = yp([]), yCap = yp([1047], [0.5]);
+    expect(yBase).toContain(3085);
+    expect(yCap).not.toContain(3085);
+    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+  }, 30_000);
+
+  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const aurora = champs.find((x) => x.id === "Aurora")!;
+    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
+    expect(path([])).not.toContain(3115);
+    expect(path([1029]).slice(0, 4)).toContain(3115);
+    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
+  }, 30_000);
+
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -1184,38 +1226,43 @@ describe("crit cap (critCap)", () => {
     const { plan, CRIT_CONVERTERS } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
     const champ0 = {
-      id: "Tristana",
+      id: "KogMaw",
       skills: ["Q", "E", "W"],
       items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }],
       laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70, tie: true }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 68, tie: true }] }],
     };
     const kinds = {
-      champions: { Tristana: 0.1, Yasuo: 0.1 },
+      champions: { KogMaw: 0.1, Tristana: 0.1, Yasuo: 0.1 },
       items: { "3031": ["ad", "crit"], "3036": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
       boots: [3006],
       recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
     } as never;
     const g = (champ: string, crit: number) => ({ champ, items: [3006, 3032], stats: [crit, 1.5, 0], level: 11 });
     const at = (champ: string, crit: number) => plan({ champ: { ...champ0, id: champ }, kinds, picks: null, fit: null, game: g(champ, crit), taken: [] } as never);
-    expect(at("Tristana", 0.6).path.map((x) => x.name)).toContain("Infinity Edge");
-    const capped = at("Tristana", 1);
+    expect(at("KogMaw", 0.6).path.map((x) => x.name)).toContain("Infinity Edge");
+    const capped = at("KogMaw", 1);
     expect(capped.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(capped.rules).toContain("critCap");
+    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Tristana keeps Infinity Edge past 100%,
+    // its passive beats the non-crit swap in the simulator table (crit-overcap.json)
+    const tris = at("Tristana", 1);
+    expect(tris.path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(tris.rules).toContain("critOvercapWorth");
     expect(CRIT_CONVERTERS.has("yasuo")).toBe(true);
     expect(at("Yasuo", 1).path.map((x) => x.name)).toContain("Infinity Edge");
     // Nico 2026-11-27: a firm swap, also when the non-crit option is clearly behind (no near tie)
     const far = { ...champ0, laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 55 }] }] };
-    const atFar = (crit: number) => plan({ champ: far, kinds, picks: null, fit: null, game: g("Tristana", crit), taken: [] } as never).path.map((x) => x.name);
+    const atFar = (crit: number) => plan({ champ: far, kinds, picks: null, fit: null, game: g("KogMaw", crit), taken: [] } as never).path.map((x) => x.name);
     expect(atFar(0.6)).toContain("Infinity Edge");
     expect(atFar(1)).toContain("Lord Dominik's Regards");
     expect(atFar(1)).not.toContain("Infinity Edge");
     // critCapAhead (Nico 2026-11-28): with a crit augment, unbought crit items ahead count (25% each)
-    const ahead = (taken: number[]) => plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "Tristana", items: [3006], stats: [0.75, 1.5, 0], level: 9 }, taken } as never);
+    const ahead = (taken: number[]) => plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.75, 1.5, 0], level: 9 }, taken } as never);
     expect(ahead([]).path.map((x) => x.name)).toContain("Infinity Edge");
     const it = ahead([1047]);
     expect(it.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(it.rules).toContain("critCapAhead");
-    expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "Tristana", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
   });
 });
 
