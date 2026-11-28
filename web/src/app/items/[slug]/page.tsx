@@ -13,7 +13,8 @@ import { itemEstimate } from "@/lib/estimates";
 import { itemLift, itemLiftSummary } from "@/lib/analysis";
 import { itemTag } from "@/lib/item-tags";
 import { pageMeta } from "@/lib/meta";
-import { Description, Name, T } from "@/components/I18n";
+import { Name, T } from "@/components/I18n";
+import { ItemDescription, ItemLabel } from "@/components/ItemLabels";
 import descriptions from "@/data/descriptions.json";
 import { patchName } from "@/lib/patch-name";
 import { signedPts } from "@/components/champion/Ranked";
@@ -121,20 +122,20 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               <img className="aug-hero-icon item-hero-icon" src={i.icon} alt="" width={72} height={72} />
             </span>
           )}
-          <h1>
-            <Name kind="items" id={i.id}>
-              {i.name}
-            </Name>{" "}
-            <span className="champ-hero-sub">
-              <T ns="items">in ARAM Mayhem</T>
-            </span>
-          </h1>
+          <div>
+            <h1>
+              <Name kind="items" id={i.id}>
+                {i.name}
+              </Name>{" "}
+              <span className="champ-hero-sub">
+                <T ns="items">in ARAM Mayhem</T>
+              </span>
+            </h1>
+            {/* The Mayhem shop's own label for what it's for ("Anti-Healing"), components/ItemLabels.tsx. */}
+            <ItemLabel id={i.id} />
+          </div>
         </div>
-        {DESC.items[String(i.id)] && (
-          <Description kind="items" id={i.id}>
-            {DESC.items[String(i.id)]}
-          </Description>
-        )}
+        {DESC.items[String(i.id)] && <ItemDescription id={i.id}>{DESC.items[String(i.id)]}</ItemDescription>}
         {i.tags.length > 0 && (
           <p className="item-tags-row">
             {i.tags.map((t) => (

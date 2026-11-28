@@ -2,12 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNames, useT, type NameKind } from "./I18n";
+import { useItemWords, useNames, useT, type NameKind } from "./I18n";
 import { rankSearch } from "@/lib/search-rank";
 
 /** `ref` names a champion, augment or item, so search shows and matches its name in the page's language too.
- * `alt` holds a champion's other names in every site language, already folded (lib/fold.ts). */
-export type SearchItem = { group: string; name: string; hint: string; href: string; icon?: string; ref?: [NameKind, string]; alt?: string[] };
+ * `alt` holds a champion's other names in every site language, already folded (lib/fold.ts). `words` holds an
+ * item's English shop search words ("ninja tabi"); the page's language adds its own (useItemWords). */
+export type SearchItem = { group: string; name: string; hint: string; href: string; icon?: string; ref?: [NameKind, string]; alt?: string[]; words?: string[] };
 
 
 // Hints written from numbers on the server ("52.1% win", "3000 gold", "Page · Beta"), in the page's language.
@@ -46,12 +47,15 @@ export default function SearchPalette({ pages }: { pages: SearchItem[] }) {
   const names = useNames();
   // Each entry's name in the page's language (pages through the shared dictionary); English still matches.
   const local = useCallback((i: SearchItem) => (i.ref ? names(i.ref[0], i.ref[1], i.name) : i.group === "Pages" ? t(i.name) : i.name), [names, t]);
+  // An item's shop search words: English from the server, plus the page's language.
+  const itemWords = useItemWords();
+  const words = useCallback((i: SearchItem) => (i.ref?.[0] === "items" ? [...(i.words ?? []), ...itemWords(i.ref[1]).split(" ").filter(Boolean)] : []), [itemWords]);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items.filter((i) => i.group === "Pages").slice(0, 40);
-    return rankSearch(items, q, local).slice(0, 40);
-  }, [items, query, local]);
+    return rankSearch(items, q, local, words).slice(0, 40);
+  }, [items, query, local, words]);
 
   const show = useCallback(() => {
     setQuery("");

@@ -1,6 +1,6 @@
 // Re-ranking a champion's augments once a visitor marks the ones they took (components/champion/AugmentTable.tsx):
 // each other augment gains its estimated synergy with those (lib/augment-synergy.ts reads the pairs on the server).
-import { COMBO_CAP, COMBO_ODDS } from "./engine/build-engine";
+import { COMBO_CAP, COMBO_ODDS } from "./engine/combo";
 
 export type SynergyPair = {
   a: number;
@@ -14,6 +14,14 @@ export type SynergyPair = {
   /** Why, for rule pairs (English). */
   why?: string;
 };
+
+/** A synergy pair for the public page: which way it goes (1 adds, -1 overlaps), never how many win-rate points
+ *  (Riot's developer policy; the signed-in owner gets the points back, lib/owner-view.ts ownerPairs). */
+export const publicPair = (p: SynergyPair): SynergyPair => ({
+  ...p,
+  points: Math.sign(p.points),
+  ...(p.order ? { order: p.order.map(Math.sign) as [number, number] } : {}),
+});
 
 export type SynergyPart = { with: number; points: number; why?: string };
 

@@ -58,6 +58,8 @@ import {
   RUSH_LIFT,
   stickerValue,
   STICKERS,
+  KIT_PAIR_RATE,
+  AUGMENT_ITEMS,
 } from "@/lib/engine/build-engine";
 import { bundleEngine, ENGINE_OUT } from "../../scripts/build-engine.mjs";
 
@@ -67,7 +69,7 @@ const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(i
 const kinds: Kinds = {
   champions: { lux: 0.95, brand: 0.95, annie: 0.9, jinx: 0.05, ashe: 0.1, garen: 0.1 },
   items: {
-    3031: ["ad", "crit"], 3046: ["as", "crit"], 3087: ["as", "crit"], 3094: ["as", "crit"], 3036: ["ad", "armorpen"],
+    3031: ["ad", "crit"], 3046: ["as", "crit"], 3087: ["ad", "as", "crit"], 3094: ["as", "crit"], 3036: ["ad", "armorpen"],
     3302: ["armor", "mr", "as"], 6333: ["ad", "armor"], 3065: ["mr"], 3075: ["armor"], 3003: ["ap"],
   },
   boots: [3006],
@@ -319,21 +321,57 @@ describe("build engine", () => {
     expect(p.rules).toContain("ownedReplan");
     expect(ids(p.path)).toEqual(expect.arrayContaining([3003, 3089, 3135]));
     expect([3135, 4645]).toContain(ids(p.next)[0]);
-    // one off-path AP item doesn't switch (archive: doubling down after one off-type buy lowers damage share)
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    // one off-path AP item as your first legendary switches too (Nico 2026-11-28: AP Zeri starting Malignance)
+    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    // an augment players build AP after counts too (augmentTypeSwitch: Witchful Thinking), with no AP item yet
+    const byAug = plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [1097] });
+    expect(byAug.switched?.style).toBeTruthy();
+    expect(byAug.rules).toContain("augmentTypeSwitch");
+    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
+    expect(plan({ champ: { ...champ, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...champ, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    // nor to a style they don't build, even when the damage type passes (styleShare: crit Karthus, lethality Twisted Fate)
+    expect(plan({ champ: { ...champ, styleShare: { ap: 0.01, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.3 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...champ, styleShare: { ap: 0.05, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.25 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    // after a path item it doesn't (the sell tip handles a stray buy)
+    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
   });
 
   it("an augment whose holders rush an item puts it in the core and makes it Next (augmentRush)", () => {
-    const shift = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && kinds.recipes[i] === undefined).map(([i]) => [Number(a), Number(i)]));
+    const shift = Object.entries(AUGMENT_SHIFT).flatMap(([a, m]) => Object.entries(m).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && kinds.recipes[i] === undefined).map(([i]) => [Number(a), Number(i)]))
+      .filter(([a, i]) => !AUGMENT_ITEMS.some((x) => x.augment === a && x.item === i && x.rate >= KIT_PAIR_RATE));
     expect(shift.length).toBeGreaterThan(0);
     const [aug, id] = shift[0];
-    const k2 = { ...kinds, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
+    const k2 = { ...kinds, items: { ...kinds.items, [String(id)]: ["ad"] }, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
     const p = plan({ champ, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] });
     expect(ids(p.next)[0]).toBe(id);
     expect(ids(p.path.slice(0, p.coreLen))).toContain(id);
     expect(p.path).toHaveLength(6);
     expect(p.rules).toContain("augmentRush");
+    // kitFit: an item with no damage type joins only from the champion's own builds (Rejuvenation put Unending Despair on Jinx)
+    const k3 = { ...k2, items: { ...k2.items, [String(id)]: ["armor"] } } as Kinds;
+    expect(plan({ champ, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    const listed = { ...champ, rest: [...(champ.rest ?? []), { name: `#${id}`, icon: `${220000 + id}.png` }] };
+    expect(plan({ champ: listed, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
+    // nor a type its players don't build
+    expect(plan({ champ: { ...champ, typeShare: { ap: 0.99, ad: 0.01 } }, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    // nor a mana item on a champion without mana (Tear items on Katarina, Zac, Rumble)
+    const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
+    expect(plan({ champ, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
+
+  it("an augment never adds an item that doesn't fit the kit (kitFit, 2026-11-28 replay of every archived moment)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const path = (c: string, taken: number[]) => ids(plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null, game: { champ: c, items: [], level: 9 }, taken }).path);
+    const TEAR = [3003, 3004, 3040, 3042, 3119, 3121];
+    expect(k.manaless).toEqual(expect.arrayContaining(["Katarina", "Zac", "Rumble", "Vladimir"]));
+    expect(k.manaless).not.toContain("Lux");
+    expect(path("Jinx", [1067])).not.toContain(2502); // Rejuvenation: Unending Despair
+    for (const [c, a] of [["Katarina", 3059], ["Zac", 1205], ["Rumble", 1205], ["Katarina", 1205]] as const)
+      expect(path(c, [a]).filter((i) => TEAR.includes(i)), `${c} ${a}`).toEqual([]);
+  }, 30_000);
 
   it("a rushed item must fit the build's damage type unless ADAPt converts it", () => {
     const wooglets = Object.entries(AUGMENT_SHIFT).find(([, m]) => (m["3157"]?.[4] ?? 0) >= RUSH_Z_BUILD && (m["3157"]?.[5] ?? 0) >= RUSH_Z_EARLY)?.[0];
@@ -473,8 +511,15 @@ describe("build engine", () => {
     const ori = champs.find((x) => x.id === "Orianna")!;
     const sell = (items: number[], gold: number, taken: number[] = []) =>
       plan({ champ: ori, kinds: k, picks: p0, fit: null, game: { champ: "Orianna", items, gold, t: 30 }, taken }).tips.filter((t) => t.kind === "sell");
+    // a stray Infinity Edge after a path item (as a first legendary it re-plans instead: ownedReplan, AP Zeri)
+    const first = itemId(ori.items!.find((it) => (k.recipes[itemId(it.icon)]?.[1] ?? 0) >= 2000 && !k.boots.includes(itemId(it.icon)))!.icon);
+    expect(sell([3020, first, 3031], 3000)).toEqual([expect.objectContaining({ item: 3031 })]);
+    // the path no longer shows the item the tip says to sell (replay audit: 346 moments showed both)
+    const tipped = plan({ champ: ori, kinds: k, picks: p0, fit: null, game: { champ: "Orianna", items: [3020, first, 3031], gold: 3000, t: 30 }, taken: [] });
+    expect(tipped.path.map((x) => ownedId(itemId(x.icon)))).not.toContain(3031);
+    expect(sell([3020, first, 3031], 0)).toHaveLength(0); // 70% of Infinity Edge alone doesn't buy the next legendary
+    // as a first legendary too: Orianna's players don't build AD (typeShare), so no switch, the sell tip stays
     expect(sell([3020, 3031], 3000)).toEqual([expect.objectContaining({ item: 3031 })]);
-    expect(sell([3020, 3031], 0)).toHaveLength(0); // 70% of Infinity Edge alone doesn't buy the next legendary
     expect(sell([3031], 3000, [1205])).toHaveLength(0); // ADAPt turns its AD into AP
     expect(sell([3089], 3000)).toHaveLength(0); // on-type item
   }, 30_000);
@@ -578,7 +623,14 @@ describe("build engine", () => {
   it("a second, different Tear item follows only once the first has turned (Nico 2026-11-27, Ryze)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const ryze = champs.find((x) => x.id === "Ryze")!;
+    const ryze0 = champs.find((x) => x.id === "Ryze")!;
+    // Fimbulwinter as a later pick, whichever list the day's data puts it in (the 2026-11-28 refresh moved it to rest)
+    const lists = [...(ryze0.items ?? []), ...(ryze0.rest ?? []), ...(ryze0.later ?? []), ...(ryze0.laterSlots ?? []).flatMap((x) => x.items)];
+    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119)!;
+    expect(fimb).toBeTruthy();
+    const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
+    const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
+    const ryze = inPath ? ryze0 : { ...ryze0, full: [full0[0], fimb, ...full0.slice(1)] };
     const at = (items: number[]) => plan({ champ: ryze, kinds: k, picks: p0, fit: null, game: { champ: "Ryze", items, gold: 3000 }, taken: [] });
     const tear = new Set([3003, 3004, 3119, 2526]);
     // Archangel's Staff still stacking: Fimbulwinter stays in the path but isn't Next
@@ -586,7 +638,9 @@ describe("build engine", () => {
     expect(stacking.path.map((x) => ownedId(itemId(x.icon)))).toEqual(expect.arrayContaining([3003, 3119]));
     expect(stacking.next.some((x) => tear.has(ownedId(itemId(x.icon))))).toBe(false);
     // once it turned into Seraph's Embrace, the second Tear item can be Next
-    const turned = at([6657, 3008, 3040, 3110, 4633]);
+    // (with the rest of the core bought, so it's the next open item)
+    const core = (ryze.items ?? []).map((it) => ownedId(itemId(it.icon))).filter((i) => !tear.has(i) && i !== 3040);
+    const turned = at([...new Set([...core, 3040, 3110])]);
     expect(turned.next.map((x) => ownedId(itemId(x.icon)))).toContain(3119);
     // never the same Tear item twice
     const ids2 = turned.path.map((x) => ownedId(itemId(x.icon)));
@@ -1045,6 +1099,18 @@ describe("crit cap (critCap)", () => {
     expect(it.rules).toContain("critCapAhead");
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "Tristana", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
   });
+});
+
+describe("a switch to the most played style when the card shows another (baseStyle)", () => {
+  it("Ashe's crit card with Marksmage switches to her own AP build (AP is 92% of her games)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const ashe = champs.find((x) => x.id === "Ashe")!;
+    const r = plan({ champ: ashe, kinds: k, picks: p0, fit: null, game: { champ: "Ashe", items: [] }, taken: [1129] });
+    expect(r.switched?.style).toBe("AP");
+    expect(r.switched?.classWide).toBe(false);
+    expect(plan({ champ: ashe, kinds: k, picks: p0, fit: null, game: { champ: "Ashe", items: [] }, taken: [] }).switched).toBeNull();
+  }, 30_000);
 });
 
 describe("Back To Basics seals ultimate items (sealedUlt)", () => {

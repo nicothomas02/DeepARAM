@@ -48,24 +48,27 @@ export default function Download() {
         </article>
 
         <article className="card" id="sharing">
-          <h2 className="download-h">Help improve DeepARAM (optional)</h2>
+          <h2 className="download-h">Share your games, see your trends (optional)</h2>
           <p>
-            The first time you open the app, it asks if you&apos;d like to share your finished ARAM Mayhem games. It&apos;s off unless you say yes, and you can
-            change it any time from the tray icon (<b>Share match data</b>).
+            With sharing on, the review after each game shows your own trends: damage share, damage taken, kill participation, deaths and your most
+            played champions over your last 20 games. The first time you open the app, it asks. It&apos;s off unless you say yes, and you can change it
+            any time from the tray icon (<b>Share match data</b>).
           </p>
           <div className="download-split">
             <div>
               <b>Shared</b>
-              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length and the result.</span>
+              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length, the result, and which of the ten players you were (no name).</span>
             </div>
             <div>
               <b>Never shared</b>
-              <span>Summoner names, Riot IDs or account ids (yours or anyone&apos;s), chat, or which player you were.</span>
+              <span>Summoner names, Riot IDs or account ids (yours or anyone&apos;s), or chat.</span>
             </div>
           </div>
           <p className="download-note">
-            Each send is checked against your League sign-in so nobody can post fake games, and we keep only a scrambled code for it. Turning sharing off
-            removes the games you sent. Shared games help fill in what&apos;s missing; they never outweigh the site&apos;s main stats. More in{" "}
+            Your shares are tied together only by a random code made on your computer, never your Riot account. Turning sharing off
+            removes the games you sent. Turning it on also sends the Mayhem games among your last 100 in the League client. Shared games go into a pool
+            that, once enough players share, will make DeepARAM&apos;s tier lists and builds more accurate; no single game or player is ever shown. Your
+            trends are worked out and kept on your computer. More in{" "}
             <Link href="/privacy">Privacy</Link>.
           </p>
         </article>

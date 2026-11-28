@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
+import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS } from "@/lib/augment-skills";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
@@ -96,6 +97,7 @@ import BestUpgrades from "@/components/champion/BestUpgrades";
 import KitInteractions from "@/components/champion/KitInteractions";
 import { kitInteractions } from "@/lib/kit-interactions";
 import { championUpgrades } from "@/lib/champion-upgrades";
+import { publicPair } from "@/lib/synergy-picks";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { augmentBuilds, buildChangers, CHANGES_BUILD } from "@/lib/augment-builds";
 import AugmentBuildPicker from "@/components/champion/AugmentBuildPicker";
@@ -353,6 +355,11 @@ export default async function ChampionPage({
   const bestCore = p.core[0]; // the lists rank by DeepScore, which already trusts rare builds less
   // The card's build plan for one core: the core in buying order, the rest of the usual build, the parts to rush,
   // augment swaps, then situational items (Nico, 2026-11-20). One per style tab when the champion has two real styles.
+  // The full-build item that goes before the core: a first-buy item when the core has none (first-buys.ts).
+  const leadOf = (core: ItemRow) => {
+    const all = firstBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])]);
+    return (core.full ?? []).some((r) => r.items[0] === all[0]) ? all[0] : undefined;
+  };
   const buildPlan = (
     core: ItemRow,
     situ: typeof p.situational,
@@ -375,33 +382,33 @@ export default async function ChampionPage({
           )}
         </h4>
         <ol className="cp-icons cp-buy-order">
-          {/* The core sits in one box (Nico 2026-11-24, same as the apps); the rest of the path follows outside it. */}
-          <li className="cp-core-box">
-            <small className="cp-core-label">
-              <T ns={NS}>Core items</T>
-            </small>
-            <ol className="cp-buy-order">
-              {buildOrder(core).map((id) => {
-                // A core item most players skip is flexible (mustCore, data/estimates/core_strictness.py, Nico 2026-11-25)
-                const cs = (coreStrictness as { champions: Record<string, { must: number[]; hold: Record<string, number> }> }).champions[c.alias];
-                const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);
-                return (
-                  <li key={id} className={flex ? "cp-core-flex" : undefined} title={flex ? (cs.hold[String(id % 10000)] ? `Flexible: about ${Math.round(cs.hold[String(id % 10000)] * 100)}% of players finish it` : "Flexible: few players finish it") : undefined}>
-                    <ItemIcon id={id} info={info} named />
-                  </li>
-                );
-              })}
-            </ol>
-          </li>
+          {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
+              the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
+          {leadOf(core) !== undefined && (
+            <li className="cp-full-pick" title="Most players buy it as their first legendary">
+              <ItemIcon id={leadOf(core)!} info={info} named />
+            </li>
+          )}
+          {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
+              core item most of them skip (mustCore, data/estimates/core_strictness.py). */}
+          {cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => {
+            const cs = (coreStrictness as { champions: Record<string, { must: number[]; hold: Record<string, number> }> }).champions[c.alias];
+            const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);
+            return (
+              <li key={id} title={flex ? (cs.hold[String(id % 10000)] ? `Flexible: about ${Math.round(cs.hold[String(id % 10000)] * 100)}% of players finish it` : "Flexible: few players finish it") : undefined}>
+                <ItemIcon id={id} info={info} named />
+              </li>
+            );
+          })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
-          {(core.full ?? []).map((r) => (
+          {(core.full ?? []).filter((r) => r.items[0] !== leadOf(core)).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
               <ItemIcon id={r.items[0]} info={info} named />
             </li>
           ))}
         </ol>
         <BuildWhy
-          why={buildWhy(c.alias, [...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])].filter((i) => i !== core.boots))}
+          why={buildWhy(c.alias, cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots).filter((i) => i !== core.boots))}
           champion={c.name}
           championId={(championIds as Record<string, number>)[alias] ?? -1}
           items={info}
@@ -460,7 +467,7 @@ export default async function ChampionPage({
           {/* One row per trigger, read left to right (Nico, 2026-11-24: clearer options after the core): when, the
               best item for it, the runners-up, then why or which build item it replaces. Augment swaps first. */}
           <ul className="cp-sit-rows">
-            {/* Augment-triggered swaps (lib/build-plan.ts augmentSwaps): rule-based tips from what each augment does. */}
+            {/* Augment-triggered swaps (lib/augment-swaps.ts augmentSwaps): rule-based tips from what each augment does. */}
             {swaps.map((sw) => {
               const clash = clashWith(sw.item, owned);
               return (
@@ -548,9 +555,9 @@ export default async function ChampionPage({
       stages: pickStages.get(a.id),
       deepScore: scores.get(a.id),
       patchScore: patchScores.get(a.id),
-      // Points from the champion's augment average (not win rates), for the DeepScore hover.
-      deepEdge: scores.edges?.get(a.id),
-      patchEdge: patchScores.edges?.get(a.id),
+      // The win rate boost and the DeepScore hover's win-rate-point lead are for the signed-in owner only (Riot's
+      // developer policy, lib/owner-view.ts): AugmentTable fetches them after sign-in.
+      lift: undefined,
       href: augmentHref(a.id) ?? undefined,
       desc: AUG_DESC[String(a.id)],
       changesBuild: changers.has(a.id),
@@ -620,7 +627,7 @@ export default async function ChampionPage({
     ) : null;
   // The default card's six items in buying order, so the Full builds list reads the same way (inCardOrder).
   const cardCore = p.builds.length > 1 ? p.builds[0].core : bestCore;
-  const cardOrder = cardCore ? [...buildOrder(cardCore), ...(cardCore.full ?? []).map((r) => r.items[0])] : [];
+  const cardOrder = cardCore ? cardBuyOrder([...buildOrder(cardCore), ...(cardCore.full ?? []).map((r) => r.items[0])], (i) => i === cardCore.boots) : [];
   const inCardOrder = (items: number[]) => {
     // Any boots take the card's boots spot.
     const bootsAt = cardOrder.findIndex((i) => itemTier(i) === "boots");
@@ -1049,16 +1056,12 @@ export default async function ChampionPage({
               title="Augments"
               count={p.augments.length}
               note={
-                est?.augments.size ? (
-                  SHOW_AUGMENT_WIN_RATES ? (
-                    <T ns={NS}>
-                      {
-                        "Win rates are estimated. The boost below each is how much the augment adds to this champion's win rate."
-                      }
-                    </T>
-                  ) : (
-                    <T ns={NS}>{"Boost is estimated: how many points of win rate the augment adds to this champion."}</T>
-                  )
+                est?.augments.size && SHOW_AUGMENT_WIN_RATES ? (
+                  <T ns={NS}>
+                    {
+                      "Win rates are estimated. The boost below each is how much the augment adds to this champion's win rate."
+                    }
+                  </T>
                 ) : undefined
               }
             >
@@ -1068,7 +1071,7 @@ export default async function ChampionPage({
                   <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} active={!!bracketAugs} patch={patchName(c.patch)} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs} patch={patchName(c.patch)} brackets={bracketAugs ?? undefined} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} patch={patchName(c.patch)} brackets={bracketAugs ?? undefined} everywhere={everywhere} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed

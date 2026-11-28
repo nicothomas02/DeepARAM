@@ -20,8 +20,9 @@ export type SharedPlayer = {
 export type SharedTeam = { id: number; win: boolean; towers: number; inhibs: number; firstBlood: boolean; firstTower: boolean };
 export type SharedGame = { patch: string; queue: number; played: string; duration: number; teams: SharedTeam[]; players: SharedPlayer[] };
 
-/** The game's key and its cleaned record, or null if it doesn't look like a real game. */
-export async function cleanGame(raw: unknown): Promise<{ key: string; game: SharedGame } | null> {
+/** The game's key, its cleaned record and which player is the sharer (`me`, an index into players, only from apps
+ * whose sharer agreed to it), or null if it doesn't look like a real game. */
+export async function cleanGame(raw: unknown): Promise<{ key: string; game: SharedGame; me: number | null } | null> {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const id = String(r.id ?? "");
@@ -46,7 +47,8 @@ export async function cleanGame(raw: unknown): Promise<{ key: string; game: Shar
   });
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${platform}:${id}`));
   const key = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return { key, game: { patch, queue: n(r.queue, 100000), played, duration: n(r.duration, 36000), teams, players } };
+  const me = Number.isInteger(r.me) && (r.me as number) >= 0 && (r.me as number) < players.length ? (r.me as number) : null;
+  return { key, game: { patch, queue: n(r.queue, 100000), played, duration: n(r.duration, 36000), teams, players }, me };
 }
 
 const db = () => {
@@ -61,7 +63,7 @@ async function sharerId(puuid: string) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function shareGames(puuid: string, games: { key: string; game: SharedGame }[]) {
+export async function shareGames(puuid: string, games: { key: string; game: SharedGame; me?: number | null }[]) {
   const sharer = await sharerId(puuid);
   const g = db();
   const stmts = games.flatMap(({ key, game }) => [
@@ -70,12 +72,28 @@ export async function shareGames(puuid: string, games: { key: string; game: Shar
     g.prepare("INSERT OR IGNORE INTO sharers (game_key, sharer) VALUES (?, ?)").bind(key, sharer),
   ]);
   if (stmts.length) await g.batch(stmts);
+  // Which player the sharer was is kept with their own share row (a game is stored once for all its sharers), so it
+  // goes when they stop sharing. Kept apart so a database without the slot column still takes the games.
+  const seats = games.filter((x) => x.me != null).map(({ key, me }) => g.prepare("UPDATE sharers SET slot = ? WHERE game_key = ? AND sharer = ?").bind(me, key, sharer));
+  if (seats.length) await g.batch(seats).catch(() => undefined);
   return sharedCount(puuid, sharer);
 }
 
 export async function sharedCount(puuid: string, sharer?: string) {
   const s = sharer ?? (await sharerId(puuid));
   return (await db().prepare("SELECT count(*) AS n FROM sharers WHERE sharer = ?").bind(s).first<{ n: number }>())?.n ?? 0;
+}
+
+/** Moves a player's shares from their account to the app's random key (one-time, when an app switches to the key). */
+export async function relinkSharer(puuid: string, key: string) {
+  const from = await sharerId(puuid);
+  const to = await sharerId(`key:${key}`);
+  const g = db();
+  await g.batch([
+    g.prepare("INSERT OR IGNORE INTO sharers (game_key, sharer) SELECT game_key, ? FROM sharers WHERE sharer = ?").bind(to, from),
+    g.prepare("DELETE FROM sharers WHERE sharer = ?").bind(from),
+  ]);
+  return sharedCount(`key:${key}`, to);
 }
 
 /** Removes this player's link to every game; games nobody else shared go too. */

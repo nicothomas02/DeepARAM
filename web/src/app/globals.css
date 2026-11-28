@@ -3206,6 +3206,48 @@ html[data-motion="reduce"] .btn:hover {
 .official-desc p {
   margin: 0;
 }
+/* A game keyword in an item's description (components/ItemLabels.tsx): dotted underline, its definition on hover,
+   focus or tap. */
+.item-term {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--muted);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+}
+.item-term:hover::after,
+.item-term:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.875rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
+/* The Mayhem shop's own label for an item ("Anti-Healing"), under its name on the item page. */
+.item-label {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 600 0.8rem/1.4 var(--font-sans), system-ui, sans-serif;
+}
 
 /* The icon sits on the game's own augment-card swirl for its rarity (augment-back images in public/assets/art). */
 .aug-hero-icon {

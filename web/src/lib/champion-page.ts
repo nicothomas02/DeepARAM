@@ -9,8 +9,10 @@ import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, later
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
-import type { Situation } from "./situations";
-import { augmentSwaps, buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps, type AugmentSwap } from "./build-plan";
+import { woundsFit, type Situation } from "./situations";
+import { championTraits } from "./why-best";
+import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
+import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
 import { orderedCores } from "./champion-history";
 import {
   ITEM_TIERS,
@@ -18,6 +20,7 @@ import {
   itemParts,
   itemRecipe,
   itemRoles,
+  itemDescription,
   itemSituation,
   itemTier,
   ranked,
@@ -107,7 +110,7 @@ export type BuildOption = {
   core: ItemRow;
   start: ItemRow | null;
   situational: SituationRow[];
-  /** Items to swap in once you take certain augments (lib/build-plan.ts augmentSwaps). */
+  /** Items to swap in once you take certain augments (lib/augment-swaps.ts augmentSwaps). */
   augmentSwaps: AugmentSwap[];
   rush: number[];
   /** Augments whose official build tags fit the style (or have none), most picked first: estimated. */
@@ -187,6 +190,11 @@ export type Style = {
 
 export type ChampionPage = {
   winRate: number;
+  /** Of the champion's finished-item buys of one damage type (pick rates over AramHex's item list), the share that is
+   *  AP and AD: whether its players build a type at all, for the apps' build switch (engine ownedReplan). */
+  typeShare: { ap: number; ad: number };
+  /** Share of the champion's styled legendary buys per build style (crit, onhit, lethality, ap, fighter). */
+  styleShare: Record<string, number>;
   skills: SkillRow[];
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
@@ -273,6 +281,17 @@ export function windowJson<T>(rel: string): T | null {
 
 const RARITIES = ["prismatic", "gold", "silver"] as const;
 
+/** An item's build styles from its simulator roles (research/type-switch/style_cutoff.py uses the same split). */
+export function itemStyles(ro: string[]): string[] {
+  const r = new Set(ro), out: string[] = [];
+  if (r.has("crit")) out.push("crit");
+  if (r.has("onhit") || r.has("ap_onhit")) out.push("onhit");
+  if (r.has("lethality")) out.push("lethality");
+  if (r.has("ap") || r.has("ap_onhit") || r.has("ap_tank")) out.push("ap");
+  if ((r.has("ad") || r.has("ability_ad")) && !r.has("crit") && !r.has("lethality") && !r.has("onhit")) out.push("fighter");
+  return out;
+}
+
 export function championPage(alias: string): ChampionPage | null {
   const id = IDS[alias];
   if (id === undefined) return null;
@@ -288,6 +307,7 @@ export function championPage(alias: string): ChampionPage | null {
   });
 
   const raw = readRepoJson<Builds>(`data/cn/builds/${id}.json`);
+  const traits = championTraits(id);
   const early = earlyBuilds(id);
   // The early-window blend (101's builds right after its window restarts) only stands in for 101 lists: where AramHex
   // supplies a list (sources["items.core"] / ["items.other"]), its real patch counts stay (2026-11-23: the blend was
@@ -371,7 +391,8 @@ export function championPage(alias: string): ChampionPage | null {
   const slots = readRepoJson<BootsSlots>("data/estimates/boots_slot.json");
   const playedSlot = slots ? (slots.champions[String(id)]?.[0] ?? slots.all) : undefined;
   const bootsRows = rows(b?.items?.boots);
-  const noBoots = skipsBoots(bootsRows, full, (i) => itemTier(i) === "boots");
+  const noBootsFile = readRepoJson<{ skip: number[] }>("data/estimates/no_boots.json");
+  const noBoots = skipsBoots(bootsRows, full, (i) => itemTier(i) === "boots", !!noBootsFile?.skip.includes(Number(id)));
   // Tear builds (Manamune, Archangel's Staff) end the game as Muramana and Seraph's Embrace, which the feed's six-item
   // builds never list, so a core rebuilt from them can't show those builds. Found comparing with another stats site
   // (2026-11-21): Ezreal, Kassadin, Veigar and others lost their most played build. For a champion whose last cores
@@ -482,17 +503,26 @@ export function championPage(alias: string): ChampionPage | null {
     const mine = new Set(listed(own));
     return new Set(archStyles.filter((a) => a !== own).flatMap(listed).filter((i) => !mine.has(i)));
   };
+  // Crit fits an attack core (critFits, Nico 2026-11-28: "Collector and IE aren't supposed to be on Qiyana"): an item
+  // whose role is crit comes after the core only when the core already has a crit or on-hit item. One crit item is
+  // 25% crit; its stat pays on attacks, so after an ability core (Qiyana's and Riven's lethality, Zed, Kayn) it's mostly
+  // wasted. Real six-item builds still put Collector + Infinity Edge on those cores (a minority who build crit late).
+  const critFits = (row: ItemRow) => {
+    const attack = row.items.filter((i) => !isBoots(i)).some((i) => itemRoles(i).some((x) => x === "crit" || x === "onhit" || x === "ap_onhit"));
+    return (id: number) => attack || !itemRoles(id).includes("crit");
+  };
   const withLater = (row: ItemRow): ItemRow => {
     const away = foreignFor(row.items);
-    const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000));
+    const fits = critFits(row);
+    const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
-    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots) ?? fullPicks(row, bySlot ?? undefined, later);
+    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits) ?? fullPicks(row, bySlot ?? undefined, later);
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     return { ...row, later, ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
-  // Augment-triggered swaps for a core (lib/build-plan.ts augmentSwaps): rule-based tips, labelled as such.
+  // Augment-triggered swaps for a core (lib/augment-swaps.ts augmentSwaps): rule-based tips, labelled as such.
   const legendaryPool = single.filter((r) => r.tier === "legendary");
   // Best item DeepScore first among the augment tips too (Nico 2026-11-24: "sort by best at top").
   const swapScore = new Map(scoreSingles(legendaryPool).map((r) => [r.items[0], r.deepScore ?? -Infinity]));
@@ -573,7 +603,7 @@ export function championPage(alias: string): ChampionPage | null {
           const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [] } : {};
           if (a === mainArch)
             return { style: a.style, share: a.share, games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
-              core: core[0], start: cardStart, situational: situationalItems(core[0], single, full), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
+              core: core[0], start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
           const coreIds = (a.core ?? []).map(known);
           // A style whose core already holds boots (Bel'Veth: Gluttonous Greaves) gets no second pair.
           const coreHasBoots = coreIds.some((i) => itemTier(i) === "boots");
@@ -591,7 +621,7 @@ export function championPage(alias: string): ChampionPage | null {
           // A niche build with no start of its own begins like the champion's card (its players' starts aren't known apart).
           const start = st ?? (own && fits(row)(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? cardStart : null);
           return { style: a.style, share: a.share, games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: false, ...nicheOf,
-            core: c, start, situational: situationalItems(c, single, full), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
+            core: c, start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
         });
   // AP Ashe follows AramHex's Archmage guide (Nico 2026-11-24): the haste route, from her AP build's own items.
   const apArch = id === ASHE ? archetypes.find((a) => a.style === "ap") : undefined;
@@ -625,14 +655,40 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    typeShare: (() => {
+      const AD = ["ad", "crit", "lethality", "onhit", "ability_ad"], AP = ["ap", "ap_onhit"];
+      const n = { ap: 0, ad: 0 };
+      for (const r of single) {
+        if (r.tier !== "legendary") continue;
+        const ro = itemRoles(r.items[0]);
+        const ap = ro.some((x) => AP.includes(x)), ad = ro.some((x) => AD.includes(x));
+        if (ap !== ad) n[ap ? "ap" : "ad"] += r.pickRate;
+      }
+      const t = n.ap + n.ad;
+      return t ? { ap: Math.round((n.ap / t) * 1000) / 1000, ad: Math.round((n.ad / t) * 1000) / 1000 } : { ap: 0, ad: 0 };
+    })(),
+    // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
+    // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
+    styleShare: (() => {
+      const n: Record<string, number> = { crit: 0, onhit: 0, lethality: 0, ap: 0, fighter: 0 };
+      let t = 0;
+      for (const r of single) {
+        if (r.tier !== "legendary") continue;
+        const st = itemStyles(itemRoles(r.items[0]));
+        if (!st.length) continue;
+        t += r.pickRate;
+        for (const x of st) n[x] += r.pickRate;
+      }
+      return Object.fromEntries(Object.entries(n).map(([x, v]) => [x, t ? Math.round((v / t) * 1000) / 1000 : 0]));
+    })(),
     boots: noBoots ? [] : boots,
     core,
     full,
     items: noBoots ? single.filter((r) => r.tier !== "boots") : single,
     ...earlierSingles(id, raw, new Set(single.map((r) => r.items[0] % 10000)), (i) => all.has(i) && !rewards.has(i) && !(noBoots && itemTier(i) === "boots")),
-    situational: situationalItems(core[0], single, full),
+    situational: situationalItems(core[0], single, full, traits),
     // A tab per real build style (tank and AP Alistar), each with its own situational items.
-    buildStyles: styleCores(core, itemClasses).map((s) => ({ ...s, situational: situationalItems(s.core, single, full), rush: rushParts(s.core.items[0], itemRecipe) })),
+    buildStyles: styleCores(core, itemClasses).map((s) => ({ ...s, situational: situationalItems(s.core, single, full, traits), rush: rushParts(s.core.items[0], itemRecipe) })),
     rush: core[0] ? rushParts(core[0].items[0], itemRecipe) : [],
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
@@ -767,10 +823,16 @@ function afterCore(core: ItemRow, single: ItemRow[], full: ItemRow[], keepClashe
 /** Situational items after a core: one row per situation with its items (lib/situations.ts, picked from the pool
  *  bought with this core first), best DeepScore at the top in each row and rows by their best item (Nico 2026-11-24:
  *  "sort by best at top"). */
-function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: ItemRow[]): SituationRow[] {
+function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: ItemRow[], traits: { physical: boolean; tank: boolean } | null = null): SituationRow[] {
   if (!core) return [];
   const ds = (r: ItemRow) => r.deepScore ?? -Infinity;
-  return situational(sameStyle(afterCore(core, single, full, true), core.items, itemClasses), itemSituation)
+  // Anti-heal only where its Wounds reach enemies for this champion (woundsFit; Nico 2026-11-28, Thornmail on Nami).
+  // Physical or magic by the core's damage items when it has any (AP Shaco's core is magic), else the champion's kit.
+  const ad = core.items.filter((i) => itemRoles(i).some((x) => ["ad", "crit", "lethality", "onhit", "ability_ad"].includes(x))).length;
+  const ap = core.items.filter((i) => itemRoles(i).some((x) => x === "ap" || x === "ap_onhit")).length;
+  const fit = traits && { ...traits, physical: ad || ap ? ad > ap : traits.physical };
+  const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit));
+  return situational(sameStyle(pool, core.items, itemClasses), itemSituation)
     .map((s) => ({ ...s, options: [...s.options].sort((x, y) => ds(y) - ds(x)) }))
     .sort((x, y) => ds(y.options[0]) - ds(x.options[0]));
 }

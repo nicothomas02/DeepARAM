@@ -377,8 +377,8 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
             let body = json!(crate::flash_key(app.clone())).to_string();
             return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
         }
-        "invoke/my_record" => {
-            let body = tauri::async_runtime::block_on(crate::sharing::my_record()).to_string();
+        "invoke/my_trends" => {
+            let body = crate::sharing::my_trends(app.clone()).to_string();
             return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
         }
         "manifest.webmanifest" => {

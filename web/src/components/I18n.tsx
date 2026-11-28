@@ -92,6 +92,23 @@ export function useNames() {
   return useCallback((kind: NameKind | "mode", id: string | number, en: string) => (kind === "mode" ? d?.mode : d?.[kind]?.[String(id)]) || en, [d]);
 }
 
+/** A per-language data file, /i18n/<folder>/<code>.json, in the page's language; null in English or while loading. */
+export function useLangFile<T>(folder: string): T | null {
+  const lang = useLang();
+  return (lang === DEFAULT_LANG ? null : dict(`/i18n/${folder}/${lang}.json`)) as T | null;
+}
+
+/** The game's own shop search words for an item in the page's language (none in English: the server passes those,
+ *  lib/item-keywords.ts), joined by spaces, so a search box can match "tabi" to Plated Steelcaps in any language. */
+export function useItemWords() {
+  const lang = useLang();
+  const d = lang === DEFAULT_LANG ? null : dict(`/i18n/item-keywords/${lang}.json`);
+  return useCallback((id: number | string) => {
+    const n = Number(id);
+    return (d?.[String(n >= 220000 && n < 230000 ? n - 220000 : n)] ?? "").replaceAll(";", " ");
+  }, [d]);
+}
+
 /** Translated text. `children` is the English wording (a plain string), which is also the dictionary key. */
 export function T({ children, ns, v }: { children: string; ns?: string; v?: Record<string, string | number> }) {
   return useT(ns)(children, v);

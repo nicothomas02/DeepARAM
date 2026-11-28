@@ -5,7 +5,7 @@ import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder } from "@/lib/champion-augments";
-import type { AugmentSwap } from "@/lib/build-plan";
+import type { AugmentSwap } from "@/lib/augment-swaps";
 import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
 import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
@@ -105,6 +105,9 @@ export type QuickBuild = {
   /** Starts above the starting gold, best first: the engine's startFor takes the first you can afford (Debonair). */
   richStarts?: { start: Named[]; cost: number }[];
   builds: (Pick<QuickBuild, "skills" | "start" | "items" | "rest" | "full" | "later" | "laterSlots" | "situational" | "rush" | "augments"> & { style: string; share: number; deepScore: number; nearBest: boolean })[];
+  /** Share of the champion's typed legendary buys that are AP and AD (a build-mix share, not a win or pick rate). */
+  typeShare?: { ap: number; ad: number };
+  styleShare?: Record<string, number>;
 };
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -251,6 +254,8 @@ export function quickBuilds(): QuickBuild[] {
         swaps,
         augments,
         builds,
+        typeShare: p.typeShare,
+        styleShare: p.styleShare,
         ...(arch ? { archmage: arch } : {}),
         ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
         ...(CHAMPION_SPLITS[id] && !droppedSplits().has(id) ? { skillSplit: CHAMPION_SPLITS[id] } : {}),

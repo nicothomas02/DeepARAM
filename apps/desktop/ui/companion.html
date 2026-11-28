@@ -156,6 +156,10 @@
   details.best > summary { cursor: pointer; list-style: none; } details.best > summary h2 { display: inline; } details.best > summary::-webkit-details-marker { display: none; } details.best > summary::before { content: "▸ "; } details.best[open] > summary::before { content: "▾ "; }
   svg.i, svg.arr { display: inline-block; width: 1em; height: 1em; margin: 0; vertical-align: -0.125em; flex: none; }
   .badge { display: inline-flex; align-items: center; gap: 5px; }
+  .combo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .combo .lbl { font-size: 12px; font-weight: 600; color: var(--gold); margin-right: 4px; }
+  .combo .ci { display: inline-flex; line-height: 0; }
+  .combo .ci img { width: 36px; height: 36px; border-radius: 50%; }
   .hovercard { position: fixed; z-index: 50; max-width: 300px; padding: 10px 12px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--depth); font-size: 12px; line-height: 1.45; pointer-events: none; }
   .hovercard .hn { font-size: 14px; font-weight: 700; color: var(--fg); } .hovercard .hr { color: var(--gold); margin-top: 4px; white-space: pre-line; }
   .hovercard .hl { color: var(--muted); } .hovercard .hd { margin-top: 6px; color: var(--fg); }
@@ -294,8 +298,11 @@
   let myRec = null, myRecAt = 0;
   const loadRecord = async () => {
     if (myRec && Date.now() - myRecAt < 10 * 60e3) return myRec;
-    const r = await appAsk("my_record").catch(() => null);
-    myRec = new Map((r?.champions ?? []).map(([id, n, w]) => [id, { n, w }]));
+    // From the player's own recent games kept on this computer while sharing is on (sharing.rs my_trends); nothing
+    // is asked of the site and no sign-in token is sent (Riot's developer policies, Nico 2026-11-27).
+    const r = await appAsk("my_trends").catch(() => null);
+    myRec = new Map();
+    for (const g of r?.games ?? []) { const x = myRec.get(g.champ) ?? { n: 0, w: 0 }; x.n++; if (g.win) x.w++; myRec.set(g.champ, x); }
     myRecAt = Date.now();
     return myRec;
   };
@@ -448,9 +455,12 @@
       gap = magic > 0.75 ? "Your team deals little physical damage: an AD item helps if your champion can use one." : "";
       gapShort = magic > 0.75 ? "Low physical damage" : "";
     }
+    const try0 = combosFor(ap, me)[0];
+    const tryHtml = try0 ? comboHtml(ap, try0, "Combo to try", `${augName(ap, try0.a)} + ${augName(ap, try0.b)}: they work together, and both are often taken on ${label(me)}. If one is offered, look for the other.`) : "";
     setView(`
       ${hero(me, me ? esc(label(me)) : "Champion select", me ? "Champion select" : "Waiting for your champion", "", true)}
       ${planHtml}
+      ${tryHtml}
       ${team.length ? `<div class="teamline"><span class="why lbl">Teammates</span><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.05 ? "up" : teamNow < -0.05 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
       ${gap ? `<div class="cue gold" title="${esc(gap)}">${ico("warn")} ${esc(gapShort)}</div>` : ""}
       <h2>Your choices, best first</h2>
@@ -676,6 +686,21 @@
     shownLast[kind] = s;
     TAURI.invoke("shown_log", { line: { kind, ...v } }).catch(() => {});
   };
+
+  // Augment combos from pick data only (Nico 2026-11-27, Riot-friendly): a pair counts when the augment pair rules say
+  // the two work together (positive sign only, never its points), and pairs are ordered by how often this champion's
+  // players take each augment (product of the two pick rates). No numbers are shown.
+  function combosFor(ap, champ) {
+    const ck = champ ? keyIn(ap?.champions, champ) : undefined;
+    if (!ck) return [];
+    const rows = ap.champions[ck] ?? [];
+    const pick = (id) => rows.find((r) => r[0] === id)?.[5] ?? 0;
+    return (ap.pairs?.[ck] ?? []).filter(([a, b, v]) => v > 0 && a !== b && !PENTA[a] && !PENTA[b])
+      .map(([a, b]) => ({ a, b, n: pick(a) * pick(b) })).filter((c) => c.n > 0).sort((x, y) => y.n - x.n);
+  }
+  const augName = (ap, id) => ap?.augments?.[id]?.[0] ?? `#${id}`;
+  const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
+      <span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span></div>`;
 
   async function renderAugments() {
     const box = document.getElementById("augs");
@@ -1320,13 +1345,13 @@
     if (await invoke("share_status").catch(() => true)) return;
     const save = (x) => { try { localStorage.setItem("shareInvite", JSON.stringify({ ...st, ...x })); } catch {} };
     save({ n: st.n + 1, at: Date.now() });
-    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Want to help DeepARAM's builds get sharper? Share your Mayhem games: champions, items, augments and the result only, never your name or account. You can turn it off any time from the tray, which removes what was sent.
+    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments, the result and which of the ten players you were, never your name or account. You can turn it off any time from the tray, which removes what was sent.
       <div class="filters" data-style="margin:10px 0 0"><button class="chip on" data-share="yes">Share my games</button><button class="chip" data-share="later">Not now</button><button class="chip" data-share="never">Don't ask again</button></div></div>`;
     box.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => {
       const v = b.dataset.share;
       if (v === "yes") invoke("share_choice", { enabled: true }).catch(() => {});
       if (v === "never") save({ never: true });
-      box.innerHTML = v === "yes" ? `<div class="box">Thanks! Sharing is on. The tray's "Share match data" turns it off.</div>` : "";
+      box.innerHTML = v === "yes" ? `<div class="box">Thanks! Sharing is on. Your trends fill in from your recent games within a few minutes. The tray's "Share match data" turns it off.</div>` : "";
     }));
   }
 
@@ -1404,10 +1429,22 @@
       box.innerHTML = `<div class="box why" title="Sharing sends your Mayhem games with no name or account. Your trends are worked out and kept on this computer.">${ico("up")} Share your games to see your trends here: damage share, kill participation, deaths and your champions over your last 20 games.
         <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-share="yes">Share my games</button></div></div>`;
       box.querySelector("[data-share]")?.addEventListener("click", () => {
-        invoke("share_choice", { enabled: true }).catch(() => {});
+        invoke("share_choice", { enabled: true, seat: false }).catch(() => {});
         box.innerHTML = `<div class="box">Thanks! Sharing is on. Your trends fill in from your recent games within a few minutes.</div>`;
       });
       return;
+    }
+    // Players who turned sharing on before it included their seat are asked once, after a game, never in one.
+    if (!t.seat && !t.seatAsked && !document.querySelector("#invite .invite")) {
+      const ask = document.getElementById("invite");
+      if (ask) {
+        ask.innerHTML = `<div class="box why seatask">Also share which of the ten players you were in each game? No name or account, just your place in the game, so DeepARAM's stats can follow how players improve on a champion. It goes when you turn sharing off.
+          <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-seat="1">Yes, include it</button><button class="chip" data-seat="0">No thanks</button></div></div>`;
+        ask.querySelectorAll("[data-seat]").forEach((b) => b.addEventListener("click", () => {
+          invoke("seat_choice", { ok: b.dataset.seat === "1" }).catch(() => {});
+          ask.innerHTML = "";
+        }));
+      }
     }
     const games = (t.games ?? []).slice(-20);
     if (games.length < 3) {
@@ -1455,12 +1492,20 @@
     const augs = g.taken.length
       ? `<div class="bigs">${g.taken.map((id) => `<span class="big aug" data-r="${p?.augments?.[id]?.[1] ?? ""}" title="${esc(p?.augments?.[id]?.[0] ?? `#${id}`)}">${augIcon(id)}</span>`).join("")}</div>`
       : "";
+    // Combos you made, and one to try next time (pick data only, as in champion select).
+    const combos = combosFor(p, g.champ);
+    const made = combos.filter((c) => g.taken.includes(c.a) && g.taken.includes(c.b));
+    const next = made.length ? null : combos.find((c) => !(g.taken.includes(c.a) && g.taken.includes(c.b)));
+    const comboRow = [
+      ...made.map((c) => comboHtml(p, c, "Combo you made", `${augName(p, c.a)} + ${augName(p, c.b)} work together.`)),
+      next ? comboHtml(p, next, "Try next time", `${augName(p, next.a)} + ${augName(p, next.b)}: they work together, and both are often taken on this champion.`) : "",
+    ].join("");
     const magic = k ? enemyMagic(k, g.enemies ?? []) : null;
     const dmg = magic === null ? "" : `<div class="mates" title="${esc(damageLine(k, g))}">${(g.enemies ?? []).filter((e) => e.champ).map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
     const ch = document.getElementById("changed");
     if (ch) ch.innerHTML = whatChanged(k, p, (i) => prefix ? `<img src="${src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${src(prefix + (i % 10000) + ".png")}" alt="" data-drop>` : "");
-    if (!itemRow && !augs && !dmg) return;
-    box.innerHTML = `${augs || itemRow ? `<h2>Your build</h2>${augs}${itemRow}` : ""}
+    if (!itemRow && !augs && !dmg && !comboRow) return;
+    box.innerHTML = `${augs || itemRow ? `<h2>Your build</h2>${augs}${itemRow}` : ""}${comboRow}
       ${dmg ? `<h2 title="What the enemy team hit you with (estimated from their champions and items)">Enemy damage</h2><div class="box">${dmg}</div>` : ""}`;
   }
 </script>

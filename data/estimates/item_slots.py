@@ -8,7 +8,7 @@ six-item build list under data/cn/builds, boots left out), and counts the order 
 Only the slot comes from here; which items to show and their DeepScore still come from the stats feeds (Nico
 2026-11-20: the owner's games only where no other data exists). Read by web/src/lib/champion-page.ts.
 
-    python data/estimates/item_slots.py <archive.json>
+    python data/estimates/item_slots.py <archive.json> [--timelines <DeepARAM-PC archive/timelines>]
 
 Reads the timeline cache timeline_signals.py keeps (%APPDATA%/Mayhem Stats/timelines); nothing is downloaded.
 Writes data/estimates/item_slots.json: {"champions": {champion id: {item id: [count at slot 1..6]}}, "all": {...}}.
@@ -45,10 +45,14 @@ def legendaries():
     return out - BOOTS
 
 
+TIMELINES = None  # --timelines: DeepARAM-PC's archive/timelines (the weekly job); else the app's cache
+
+
 def cached(game_id):
     base = os.environ.get("APPDATA") or os.path.expanduser("~")
+    path = os.path.join(TIMELINES, f"{game_id}.json.gz") if TIMELINES else os.path.join(base, "Mayhem Stats", "timelines", f"{game_id}.json.gz")
     try:
-        with gzip.open(os.path.join(base, "Mayhem Stats", "timelines", f"{game_id}.json.gz"), "rt", encoding="utf-8") as f:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return None
@@ -58,7 +62,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("archive")
     ap.add_argument("--out", default=os.path.join(HERE, "item_slots.json"))
+    ap.add_argument("--timelines", help="folder of <gameId>.json.gz timelines (DeepARAM-PC archive/timelines)")
     args = ap.parse_args()
+    global TIMELINES
+    TIMELINES = args.timelines
     legend = legendaries()
     with open(args.archive, encoding="utf-8") as f:
         data = json.load(f)
@@ -107,6 +114,31 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
     print(f"{used} games, {rows} player rows, {len(per)} champions -> {args.out}")
+    write_buy_slot(out)
+
+
+BUY_SLOT_OUT = os.path.join(ROOT, "web", "src", "data", "item-buy-slot.json")
+BUY_SLOT_MIN = 30
+
+
+def write_buy_slot(slots):
+    """The legendary slot buyers usually take each item in (median, all champions, 30+ buyers): where the build
+    engine places a swap in the path (swapsInPath). Small enough for the apps' engine bundle."""
+    med = {}
+    for i, c in slots["all"].items():
+        n = sum(c)
+        if n < BUY_SLOT_MIN:
+            continue
+        run = 0
+        for s, x in enumerate(c):
+            run += x
+            if run * 2 >= n:
+                med[i] = s + 1
+                break
+    with open(BUY_SLOT_OUT, "w", encoding="utf-8") as f:
+        json.dump({"_about": "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with "
+                             f"{BUY_SLOT_MIN}+ buyers (from data/estimates/item_slots.json: " + slots["_about"].split(": counts from ")[-1].split(". Legendary")[0]
+                             + "). Read by the build engine to place a swap in the path (swapsInPath).", "items": med}, f, separators=(",", ":"))
 
 
 if __name__ == "__main__":

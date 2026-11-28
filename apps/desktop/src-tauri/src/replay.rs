@@ -56,7 +56,7 @@ pub fn save_matches(app: &AppHandle) {
     else {
         return;
     };
-    for id in crate::sharing::recent_mayhem(&lcu) {
+    for id in crate::sharing::recent_mayhem(&lcu, 20).unwrap_or_default() {
         let to = dir.join(id.to_string());
         if to.join("match.json").exists() {
             continue;

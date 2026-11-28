@@ -3,8 +3,9 @@
 // League client on this computer and sends them to the site with no names, Riot IDs or account ids: champions,
 // items, augments, runes, spells, scores and the result. Turning it off asks the site to remove what was sent.
 //
-// The site checks the client's sign-in token once per send so nobody can post made-up games, and keeps only a
-// salted hash of the account (web/src/lib/shared-games.ts), which is what lets "off" remove the games again.
+// Each send carries a random key made on this computer (never a Riot sign-in token, Nico 2026-11-27); the site keeps
+// only a salted hash of it (web/src/lib/shared-games.ts), which is what lets "off" remove the games again. Players who
+// shared before the key send their token once so the site can move those games to the key.
 
 use std::{
     collections::BTreeSet,
@@ -20,12 +21,21 @@ use serde_json::{json, Value};
 use tauri::{menu::CheckMenuItem, AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, Wry};
 
 const GAMES_URL: &str = "https://deeparam.com/api/games";
-const PROFILE_URL: &str = "https://deeparam.com/api/profile";
 /// ARAM Mayhem queues. 2450 also serves Mayhem games but isn't on Riot's public queue list.
 const MAYHEM_QUEUES: [u64; 2] = [2400, 2450];
 const CHECK_EVERY: Duration = Duration::from_secs(90);
 /// How many recent games to look through, and how many sent game ids to remember.
 const RECENT: usize = 20;
+/// When sharing is turned on, look further back once (the player's own games, which they just agreed to share), so
+/// one opt-in brings more than a single page of games and their trends start full.
+const BACKFILL: usize = 100;
+/// The client's match history is read a page at a time.
+const PAGE: usize = 20;
+/// The site takes up to 50 games a send (web/src/app/api/games/route.ts); stay under it.
+const SEND_MAX: usize = 40;
+/// How many times to try moving games shared by sign-in token to the key before giving up (each try sends the
+/// token, which the app otherwise never does).
+const MIGRATE_TRIES: u32 = 10;
 const KEEP_SENT: usize = 400;
 /// How many of the player's own games the trends keep.
 const KEEP_TRENDS: usize = 50;
@@ -39,6 +49,22 @@ struct State {
     enabled: bool,
     /// Game ids already sent, newest last.
     sent: Vec<u64>,
+    /// A random key made on this computer that ties this player's shares together, so turning sharing off can remove
+    /// them. Sent instead of a Riot sign-in token (Riot's developer policies, Nico 2026-11-27).
+    key: String,
+    /// Games shared before the key (by sign-in token) were moved to it, or there were none.
+    migrated: bool,
+    /// Tries at that move so far. New games are shared under the key while it's pending, so a failing move never
+    /// stops sharing (before 0.3.17 it did).
+    migrate_tries: u32,
+    /// The player agreed to sharing under the wording that says which of the ten players they were is shared too
+    /// (their seat in the game, no name), so a player can be compared to themselves over time (Nico 2026-11-28).
+    /// Players who turned sharing on before that wording never send it unless they agree again.
+    seat_ok: bool,
+    /// A player who already shared was asked once after a game whether to add the seat (yes or no).
+    seat_asked: bool,
+    /// The one look further back since sharing was last turned on is done.
+    backfilled: bool,
     /// The player's own line from each recent Mayhem game, newest last, kept on this computer only: what the
     /// review's "Your trends" shows to players who share. Never sent anywhere.
     trends: Vec<Trend>,
@@ -59,6 +85,8 @@ pub struct Trend {
     /// (Kills + assists) over your team's kills.
     pub kp: f64,
     pub deaths_per10: f64,
+    /// For champion select's "your record", worked out on this computer.
+    pub win: bool,
 }
 
 pub struct Sharing {
@@ -88,6 +116,16 @@ impl Sharing {
     fn enabled(&self) -> bool {
         self.state.lock().unwrap().enabled
     }
+
+    /// The sharing key, made on first use.
+    fn key(&self) -> Option<String> {
+        if let Some(k) = Some(self.state.lock().unwrap().key.clone()).filter(|k| k.len() == 64) {
+            return Some(k);
+        }
+        let k = new_key()?;
+        self.update(|s| s.key = k.clone());
+        Some(k)
+    }
 }
 
 /// The tray item. Its tick follows the saved choice, also when the first-launch window changes it.
@@ -110,6 +148,9 @@ pub fn set(app: &AppHandle, on: bool) {
     let sharing = app.state::<Sharing>();
     let was = sharing.update(|s| {
         s.asked = true;
+        if on && !s.enabled {
+            s.backfilled = false;
+        }
         std::mem::replace(&mut s.enabled, on)
     });
     if let Some(item) = sharing.item.lock().unwrap().as_ref() {
@@ -118,7 +159,8 @@ pub fn set(app: &AppHandle, on: bool) {
     if was && !on {
         let app = app.clone();
         thread::spawn(move || {
-            if remove_all().is_ok() {
+            let key = app.state::<Sharing>().key();
+            if key.is_some_and(|k| post(json!({ "action": "remove", "key": k })).is_ok()) {
                 app.state::<Sharing>().update(|s| s.sent.clear());
             }
         });
@@ -140,7 +182,7 @@ pub fn my_trends(app: AppHandle) -> Value {
     if !st.enabled {
         return json!({ "sharing": false, "games": [] });
     }
-    json!({ "sharing": true, "games": st.trends })
+    json!({ "sharing": true, "games": st.trends, "seat": st.seat_ok, "seatAsked": st.seat_asked })
 }
 
 /// The signed-in player's own line from a full match-history game, found by their puuid. None when they aren't in it.
@@ -173,16 +215,29 @@ pub fn own_line(game: &Value, puuid: &str) -> Option<Trend> {
         taken_share: round(share(num(me, "totalDamageTaken"), sum("totalDamageTaken"))),
         kp: round(share(num(me, "kills") + num(me, "assists"), sum("kills")).min(1.0)),
         deaths_per10: round(num(me, "deaths") / (secs / 600.0)),
+        win: me["stats"]["win"].as_bool().unwrap_or(false),
     })
 }
 
 /// Called from ui/share.html with the player's answer.
 #[tauri::command]
-pub fn share_choice(app: AppHandle, enabled: bool) {
+pub fn share_choice(app: AppHandle, enabled: bool, seat: Option<bool>) {
+    // ui/share.html and the review's invitation list "which of the ten players you were" as shared, so yes covers the
+    // seat too; a yes from a place that doesn't say so passes seat: false.
+    app.state::<Sharing>().update(|s| s.seat_ok = enabled && seat.unwrap_or(true));
     set(&app, enabled);
     if let Some(win) = app.get_webview_window("share") {
         let _ = win.close();
     }
+}
+
+/// A sharer's answer to the review's one-time question about also sharing which player they were.
+#[tauri::command]
+pub fn seat_choice(app: AppHandle, ok: bool) {
+    app.state::<Sharing>().update(|s| {
+        s.seat_ok = ok && s.enabled;
+        s.seat_asked = true;
+    });
 }
 
 /// Asks once, a moment after the first launch, whether the player wants to share.
@@ -204,8 +259,8 @@ fn open_question(app: &AppHandle) {
         return;
     }
     let _ = WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into()))
-        .title("Help improve DeepARAM")
-        .inner_size(460.0, 560.0)
+        .title("See your trends")
+        .inner_size(460.0, 800.0)
         .resizable(false)
         .minimizable(false)
         .maximizable(false)
@@ -247,14 +302,20 @@ pub fn watch(app: AppHandle) {
                 let s = sharing.state.lock().unwrap();
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
-            let me =
-                lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
+            let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
+            let (backfilled, seat_ok) = {
+                let s = sharing.state.lock().unwrap();
+                (s.backfilled, s.seat_ok)
+            };
+            let seat = if seat_ok { me.as_deref() } else { None };
+            let Some(recent) = recent_mayhem(&lcu, if backfilled { RECENT } else { BACKFILL }) else { continue };
             let mut ids: Vec<u64> = pending.iter().map(|(id, _)| *id).collect();
-            ids.extend(recent_mayhem(&lcu));
-            // A game is read if it still has to be sent, or isn't in the player's trends yet.
-            ids.retain(|id| !sent.contains(id) || (me.is_some() && !traced.contains(id)));
-            ids.sort_unstable();
-            ids.dedup();
+            // Trends only want the newest games; older ones are read just to be sent.
+            let near: BTreeSet<u64> = ids.iter().chain(recent.iter().take(RECENT)).copied().collect();
+            ids.extend(recent);
+            // A game is read if it still has to be sent, or is recent and isn't in the player's trends yet.
+            ids.retain(|id| !sent.contains(id) || (me.is_some() && near.contains(id) && !traced.contains(id)));
+            let (ids, caught_up) = this_round(ids);
             let mut games = Vec::new();
             let mut done = Vec::new();
             let mut lines = Vec::new();
@@ -270,7 +331,7 @@ pub fn watch(app: AppHandle) {
                         continue;
                     }
                     done.push(id);
-                    if let Some(clean) = anonymise(&game) {
+                    if let Some(clean) = anonymise(&game, seat) {
                         games.push(clean);
                     }
                 }
@@ -284,8 +345,26 @@ pub fn watch(app: AppHandle) {
                     s.trends.drain(..extra);
                 });
             }
-            if !games.is_empty() && send(&lcu, json!({ "action": "share", "games": games })).is_err() {
+            let Some(key) = sharing.key() else { continue };
+            // Once, for players who shared before the key: the sign-in token proves the account one last time so the
+            // site can move those games to the key. After that the token is never sent. A failed move is tried again
+            // next round (at most MIGRATE_TRIES times) and never holds back new games.
+            let (migrated, had) = {
+                let s = sharing.state.lock().unwrap();
+                (s.migrated, !s.sent.is_empty())
+            };
+            if !migrated {
+                let ok = !had || send_to(&lcu, GAMES_URL, json!({ "action": "migrate", "key": key })).is_ok();
+                sharing.update(|s| {
+                    s.migrate_tries += 1;
+                    s.migrated = ok || s.migrate_tries >= MIGRATE_TRIES;
+                });
+            }
+            if !games.is_empty() && post(json!({ "action": "share", "key": key, "games": games })).is_err() {
                 continue;
+            }
+            if caught_up && !backfilled {
+                sharing.update(|s| s.backfilled = true);
             }
             for (_, tries) in pending.iter_mut() {
                 *tries += 1;
@@ -302,46 +381,61 @@ pub fn watch(app: AppHandle) {
     });
 }
 
-pub(crate) fn recent_mayhem(lcu: &Lcu) -> Vec<u64> {
-    let path = format!("/lol-match-history/v1/products/lol/current-summoner/matches?begIndex=0&endIndex={RECENT}");
-    let list = lcu.get(&path).unwrap_or(Value::Null);
-    list["games"]["games"]
-        .as_array()
-        .map(|games| {
-            games
-                .iter()
-                .filter(|g| g["queueId"].as_u64().is_some_and(|q| MAYHEM_QUEUES.contains(&q)))
-                .filter_map(|g| g["gameId"].as_u64())
-                .collect()
-        })
-        .unwrap_or_default()
+/// The Mayhem game ids among the player's last `count` games, newest first, read a page at a time and stopping at
+/// the end of their history. None when the first page can't be read (client still starting), so a backfill isn't
+/// marked done early.
+pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
+    let mut ids = Vec::new();
+    let mut beg = 0;
+    while beg < count {
+        let end = (beg + PAGE).min(count);
+        let path = format!("/lol-match-history/v1/products/lol/current-summoner/matches?begIndex={beg}&endIndex={end}");
+        let Some(games) = lcu.get(&path).ok().and_then(|l| l["games"]["games"].as_array().cloned()) else {
+            if beg == 0 {
+                return None;
+            }
+            break;
+        };
+        ids.extend(mayhem_ids(&games));
+        if games.len() < end - beg {
+            break;
+        }
+        beg = end;
+    }
+    ids.sort_unstable_by(|a, b| b.cmp(a));
+    Some(ids)
 }
 
-fn remove_all() -> Result<(), ()> {
-    let lcu = Lcu::find().ok_or(())?;
-    send(&lcu, json!({ "action": "remove" })).map(|_| ())
+fn mayhem_ids(games: &[Value]) -> Vec<u64> {
+    games
+        .iter()
+        .filter(|g| g["queueId"].as_u64().is_some_and(|q| MAYHEM_QUEUES.contains(&q)))
+        .filter_map(|g| g["gameId"].as_u64())
+        .collect()
 }
 
-/// Posts to the site with the client's sign-in token and server, which the site needs to accept the games.
-fn send(lcu: &Lcu, body: Value) -> Result<Value, ()> {
-    send_to(lcu, GAMES_URL, body)
+/// The ids to read this round, newest first, at most what one send carries; true when nothing is left for later.
+fn this_round(mut ids: Vec<u64>) -> (Vec<u64>, bool) {
+    ids.sort_unstable_by(|a, b| b.cmp(a));
+    ids.dedup();
+    let caught_up = ids.len() <= SEND_MAX;
+    ids.truncate(SEND_MAX);
+    (ids, caught_up)
 }
 
-/// The signed-in player's own record per champion from their published profile on the site, for champion select's
-/// "your record" nudge: {published, champions: [[champion id, games, wins]]}. The site answers only for the account
-/// the client's token belongs to, so this can never read anyone else's. Nothing without a published profile.
-#[tauri::command]
-pub async fn my_record() -> Value {
-    tauri::async_runtime::spawn_blocking(|| {
-        let lcu = Lcu::find()?;
-        send_to(&lcu, PROFILE_URL, json!({ "action": "record" })).ok()
-    })
-    .await
-    .ok()
-    .flatten()
-    .unwrap_or_else(|| json!({ "published": false, "champions": [] }))
+/// Posts to the site with the sharing key; no sign-in token.
+fn post(body: Value) -> Result<Value, ()> {
+    ureq::post(GAMES_URL).send_json(&body).map_err(|_| ())?.body_mut().read_json::<Value>().map_err(|_| ())
 }
 
+/// 32 random bytes from the operating system, as hex.
+fn new_key() -> Option<String> {
+    let mut b = [0u8; 32];
+    getrandom::fill(&mut b).ok()?;
+    Some(b.iter().map(|x| format!("{x:02x}")).collect())
+}
+
+/// Only for the one-time move of games shared before the key: posts with the client's sign-in token and server.
 fn send_to(lcu: &Lcu, url: &str, mut body: Value) -> Result<Value, ()> {
     let region = lcu.get("/riotclient/region-locale").unwrap_or(Value::Null);
     let platform = platform_for(region["region"].as_str().unwrap_or("")).ok_or(())?;
@@ -381,8 +475,10 @@ fn platform_for(region: &str) -> Option<&'static str> {
 }
 
 /// A game with no names, Riot IDs or account ids, players in a fixed order so the sharer can't be picked out
-/// by position. None when the game is missing what makes it usable. Mirrors importer/mayhem_import.py.
-fn anonymise(game: &Value) -> Option<Value> {
+/// by position. With `seat` (the sharer's puuid, only when they agreed to it), `me` says which player in that order
+/// is the sharer: an index, never a name or id. None when the game is missing what makes it usable. Mirrors
+/// importer/mayhem_import.py.
+fn anonymise(game: &Value, seat: Option<&str>) -> Option<Value> {
     let id = game["gameId"].as_u64()?;
     let version: Vec<&str> = game["gameVersion"].as_str()?.split('.').collect();
     let created = game["gameCreation"].as_u64().filter(|c| *c > 0)?;
@@ -393,13 +489,17 @@ fn anonymise(game: &Value) -> Option<Value> {
     let present = |s: &Value, keys: &mut dyn Iterator<Item = String>| -> Vec<u64> {
         keys.map(|k| num(&s[k.as_str()])).filter(|v| *v > 0).collect()
     };
-    let mut players: Vec<Value> = game["participants"]
+    let mine = seat.and_then(|puuid| {
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?["participantId"].as_u64()
+    });
+    let mut players: Vec<(bool, Value)> = game["participants"]
         .as_array()?
         .iter()
         .map(|p| {
             let s = &p["stats"];
+            let is_me = mine.is_some() && p["participantId"].as_u64() == mine;
             let multi = ["doubleKills", "tripleKills", "quadraKills", "pentaKills"].map(|k| num(&s[k]));
-            json!({
+            let line = json!({
                 "team": num(&p["teamId"]), "champ": num(&p["championId"]), "win": s["win"].as_bool().unwrap_or(false),
                 "k": num(&s["kills"]), "d": num(&s["deaths"]), "a": num(&s["assists"]),
                 "dmg": num(&s["totalDamageDealtToChampions"]), "taken": num(&s["totalDamageTaken"]), "heal": num(&s["totalHeal"]),
@@ -412,10 +512,13 @@ fn anonymise(game: &Value) -> Option<Value> {
                 "spells": [num(&p["spell1Id"]), num(&p["spell2Id"])],
                 "styles": [num(&s["perkPrimaryStyle"]), num(&s["perkSubStyle"])],
                 "perks": present(s, &mut (0..6).map(|i| format!("perk{i}"))),
-            })
+            });
+            (is_me, line)
         })
         .collect();
-    players.sort_by_key(|p| (num(&p["team"]), num(&p["champ"])));
+    players.sort_by_key(|(_, p)| (num(&p["team"]), num(&p["champ"])));
+    let me = players.iter().position(|(m, _)| *m);
+    let players: Vec<Value> = players.into_iter().map(|(_, p)| p).collect();
     let teams: Vec<Value> = game["teams"]
         .as_array()
         .map(|ts| {
@@ -433,7 +536,7 @@ fn anonymise(game: &Value) -> Option<Value> {
         })
         .unwrap_or_default();
     let duration = num(&game["gameDuration"]);
-    Some(json!({
+    let mut out = json!({
         "id": id.to_string(),
         "platform": game["platformId"].as_str().unwrap_or("").to_lowercase(),
         "patch": format!("{}.{}", version[0], version[1]),
@@ -442,7 +545,11 @@ fn anonymise(game: &Value) -> Option<Value> {
         "duration": if duration > 20_000 { (duration + 500) / 1000 } else { duration },
         "teams": teams,
         "players": players,
-    }))
+    });
+    if let Some(i) = me {
+        out["me"] = json!(i);
+    }
+    Some(out)
 }
 
 /// A Unix time in seconds as YYYY-MM-DD (UTC).
@@ -575,6 +682,35 @@ mod tests {
     use super::*;
 
     #[test]
+    fn this_round_takes_newest_first_and_says_when_caught_up() {
+        let (ids, done) = this_round(vec![3, 1, 2, 3]);
+        assert_eq!(ids, vec![3, 2, 1]);
+        assert!(done);
+        let (ids, done) = this_round((1..=100).collect());
+        assert_eq!(ids.len(), SEND_MAX);
+        assert_eq!(ids[0], 100);
+        assert!(!done);
+    }
+
+    #[test]
+    fn mayhem_ids_keeps_only_mayhem_queues() {
+        let games = vec![
+            json!({"gameId": 1, "queueId": 2400}),
+            json!({"gameId": 2, "queueId": 450}),
+            json!({"gameId": 3, "queueId": 2450}),
+        ];
+        assert_eq!(mayhem_ids(&games), vec![1, 3]);
+    }
+
+    #[test]
+    fn old_state_files_load_with_new_fields_off() {
+        let old = r#"{"asked":true,"enabled":true,"sent":[1],"key":"","migrated":false}"#;
+        let s: State = serde_json::from_str(old).unwrap();
+        assert!(!s.backfilled);
+        assert_eq!(s.migrate_tries, 0);
+    }
+
+    #[test]
     fn base64_matches_known_values() {
         assert_eq!(base64(b"riot:abc"), "cmlvdDphYmM=");
         assert_eq!(base64(b"riot:ab"), "cmlvdDphYg==");
@@ -602,6 +738,14 @@ mod tests {
         assert_eq!(platform_for("NA"), Some("na1"));
         assert_eq!(platform_for("euw"), Some("euw1"));
         assert_eq!(platform_for("PBE"), None);
+    }
+
+    #[test]
+    fn sharing_keys_are_random_hex() {
+        let (a, b) = (new_key().unwrap(), new_key().unwrap());
+        assert_eq!(a.len(), 64);
+        assert!(a.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()));
+        assert_ne!(a, b);
     }
 
     #[test]
@@ -641,7 +785,7 @@ mod tests {
             ],
             "teams": [{"teamId": 100, "win": "Win", "towerKills": 4}, {"teamId": 200, "win": "Fail"}]
         });
-        let clean = anonymise(&game).unwrap();
+        let clean = anonymise(&game, None).unwrap();
         let text = clean.to_string();
         for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
             assert!(!text.contains(secret), "{secret} leaked: {text}");
@@ -653,5 +797,14 @@ mod tests {
         assert_eq!(clean["players"][0]["augs"], json!([1012, 1044]));
         assert_eq!(clean["players"][1]["items"], json!([3089]));
         assert_eq!(clean["teams"][0]["win"], true);
+        assert!(clean.get("me").is_none());
+        // Agreed to share the seat: only an index into the fixed order, still no names or ids.
+        let seated = anonymise(&game, Some("abc-123")).unwrap();
+        assert_eq!(seated["me"], 0);
+        let text = seated.to_string();
+        for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
+            assert!(!text.contains(secret), "{secret} leaked: {text}");
+        }
+        assert!(anonymise(&game, Some("stranger")).unwrap().get("me").is_none());
     }
 }
