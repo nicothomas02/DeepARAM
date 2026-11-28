@@ -71,5 +71,13 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Její W vystřelí střely při každém použití vyvolávačova kouzla a Označení pak Výpad jsou dvě použití.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Její W vystřelí střely při každém použití vyvolávačova kouzla a odrazy vrátí Označení dřív.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Její W vystřelí střely při každém použití vyvolávačova kouzla a rychlejší Označení znamená víc použití.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Její W vystřelí střely při každém použití vyvolávačova kouzla, takže tři náboje Záblesku jsou tři salvy."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Její W vystřelí střely při každém použití vyvolávačova kouzla, takže tři náboje Záblesku jsou tři salvy.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Sekery z jeho Q, jeho E a R se počítají jako točení, takže dávají víc poškození a dřív se vrátí.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "U ní dává místo zrychlení schopností 125 % bonusové rychlosti útoku.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Jeho Q aplikuje efekty při zásahu při každém úderu, takže každý úder zkracuje jeho přebíjení.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Její E se počítá na 65 % jako poškození v čase a každý tik se počítá, jen když zůstane 600 a více jednotek daleko.",
+ "Already crits, so this augment adds only its crit chance here.": "Už kriticky zasahuje, takže toto vylepšení zde přidá jen svou šanci na kritický zásah.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplikuje efekty při zásahu, takže každý zásah zkracuje i tvé přebíjení.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Podle wiki je to točivá schopnost, takže dává víc poškození a dřív se dobije.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí."
 }

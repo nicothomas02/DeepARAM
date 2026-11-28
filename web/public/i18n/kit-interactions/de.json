@@ -71,5 +71,13 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, und Markieren plus Sprint sind zwei Nutzungen.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, und Abpraller bringen Markieren schneller zurück.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, und schnelleres Markieren heißt mehr Nutzungen.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, also bringen drei Blitz-Ladungen drei Salven."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, also bringen drei Blitz-Ladungen drei Salven.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Seine Q-Äxte, sein E und sein R zählen als Drehungen, daher verursachen sie mehr Schaden und sind schneller wieder bereit.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "Bei ihr gibt es 125 % zusätzliches Angriffstempo statt Fähigkeitstempo.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Sein Q löst bei jedem Schlag Treffereffekte aus, daher verkürzt jeder Schlag seine Abklingzeiten.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Ihr E zählt als Schaden über Zeit zu 65 %, und jeder Tick zählt nur, solange sie 600 oder mehr Einheiten entfernt bleibt.",
+ "Already crits, so this augment adds only its crit chance here.": "Trifft bereits kritisch, daher bringt diese Verstärkung hier nur ihre kritische Trefferchance.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Löst Treffereffekte aus, daher verkürzt jeder Treffer auch deine Abklingzeiten.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Laut Wiki eine Drehfähigkeit, daher verursacht sie mehr Schaden und ist schneller wieder bereit.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kann kritisch treffen, und diese Krits heilen auch, also heilt ein Krit-Build über diese Fähigkeit."
 }

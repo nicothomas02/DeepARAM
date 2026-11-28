@@ -380,7 +380,11 @@
     const str = (a) => strengthOf(d, a) - 0.5;
     const pb = new Map();
     const pr = (a, b) => { const k = a < b ? a + " " + b : b + " " + a; if (!pb.has(k)) pb.set(k, pairBoost(d, a, b)); return pb.get(k); };
-    const teamScore = (t) => t.reduce((v, a, i) => v + str(a) + t.slice(i + 1).reduce((u, b) => u + pr(a, b), 0), 0);
+    // Each pair counts against the average pair (team-fit.json pairMean, about +0.24 pts): listed pairs lean positive,
+    // so without it an average team read about +2.4 (archive check 2026-11-28). Same for every team, so the best team
+    // and its gain don't change.
+    const pm = d.pairMean ?? 0;
+    const teamScore = (t) => t.reduce((v, a, i) => v + str(a) + t.slice(i + 1).reduce((u, b) => u + pr(a, b) - pm, 0), 0);
     let bestTeam = null;
     if (pool.length >= 5 && pool.length <= 20) {
       const pick = (from, acc) => {
@@ -391,7 +395,9 @@
     }
     const nowTeam = [...team, ...(mineA ? [mineA] : [])];
     // Headline team number (Nico 2026-11-24): strength + pair synergy, the only team measure that beat chance out of
-    // sample; composition features (frontline, damage mix, hard CC, marksmen, dive) didn't. Bands: −3 and +6.
+    // sample; composition features (frontline, damage mix, hard CC, marksmen, dive) didn't. 2026-11-28 check on 1,250
+    // archive games with each game's own patch: 1 pt of edge = 1.00 pt of win rate (CI 0.74-1.28). Bands ±5: below
+    // −5 won 41%, middle 51%, +5 or more won 60%.
     const teamNow = nowTeam.length >= 5 && nowTeam.every((a) => d.champions[a]) ? teamScore(nowTeam) : null;
     let bestHtml = "";
     if (bestTeam && nowTeam.length >= 5) {
@@ -439,7 +445,7 @@
       ${hero(me, me ? esc(label(me)) : "Champion select", me ? "Champion select" : "Waiting for your champion", "", true)}
       ${planHtml}
       ${tryHtml}
-      ${team.length ? `<h2>Your team</h2><div class="teamline"><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.06 ? "up" : teamNow < -0.03 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
+      ${team.length ? `<h2>Your team</h2><div class="teamline"><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.05 ? "up" : teamNow < -0.05 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
       ${gap ? `<div class="cue gold" title="${esc(gap)}">${ico("warn")} ${esc(gapShort)}</div>` : ""}
       <h2>Your choices, best first</h2>
       ${Object.keys(d.brackets ?? {}).length ? `<div class="filters" title="Skill brackets come from a rating built from game results, not official ranks.${d.bracketPatch && d.bracketPatch !== d.patch ? ` This patch's brackets aren't out yet, so they use patch ${esc(d.bracketPatch)}.` : ""}">${BRACKETS.filter(([b]) => b === "all" || d.brackets[b]).map(([b, l]) => `<button class="chip br${b === bracket ? " on" : ""}" data-b="${b}">${l}</button>`).join("")}</div>` : ""}
@@ -615,7 +621,7 @@
   let onlyPatch = (() => { try { return localStorage.getItem("patchOnly") === "1"; } catch { return false; } })();
   const picksView = (d, ck) => (onlyPatch && d?.only?.[ck] ? { ...d, champions: { ...d.champions, [ck]: d.only[ck] } } : d);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { lucky, seen: [...seen], tier, headliner: game?.headliner });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { lucky, seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [] });
   // The site's tier colours (S red, A orange, B yellow, C blue, D grey), on the number alone (Nico: one value).
   const tierCls = (ds) => `t-${deepTier(ds).toLowerCase()}`;
 
