@@ -7,13 +7,13 @@ import { LoadError } from "@/components/EmptyState";
 import RowLink from "@/components/RowLink";
 import { useNames, useT } from "./I18n";
 import { getParam, setParams } from "@/lib/url-state";
-import { bestPairs } from "@/lib/duo-pick";
+import { bestMates } from "@/lib/duo-pick";
 import type { TagInfo } from "@/lib/tag-info";
 
 // Duos, under the Tier List's Champions tab (ChampionsPanel, ?cview=duos): about 7,000 pairs (lib/duos.ts), so they load from /data/duos.json when first opened, not with the page.
-// The default view, "Best pairs", shows each champion once, in its best pair still free (lib/duo-pick.ts, Nico
-// 2026-11-25); "All pairs" (?dview=all) lists every pair.
-// Both lists start sorted by Win rate boost, the synergy adjusted for how often a pair is played (lib/duos.ts).
+// The default view, "Best partners", gives every champion a row with its three best teammates (lib/duo-pick.ts
+// bestMates, Nico 2026-11-28), best row first; "All pairs" (?dview=all) lists every pair.
+// Both lists go by Win rate boost, the synergy adjusted for how often a pair is played (lib/duos.ts).
 // "Archetypes" pools the same pairs by subclass (Enchanter + Enchanter); those few rows ship with the page (?dview=arch).
 
 const BOOST_HINT =
@@ -49,6 +49,14 @@ const WHY: Column = {
   sortable: false,
   hint: "Estimated from each champion's kit: engage, crowd control, heals and shields, carries. Pairs are listed only when their boost held on earlier patches too.",
   phone: "hide",
+};
+// The best-partners view: each champion's three best teammates, best first; the header sorts rows by the best one.
+const MATES: Column = {
+  key: "mates",
+  label: "Best with",
+  format: "mates",
+  sortKey: "delta",
+  hint: "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).",
 };
 const PAIRS: Column = {
   key: "duos",
@@ -92,7 +100,7 @@ export default function DuosTable({
       <div className="seg" role="group" aria-label={t("Duos")}>
         {(
           [
-            ["best", "Best pairs"],
+            ["best", "Best partners"],
             ["all", "All pairs"],
             ["arch", "Archetypes"],
           ] as const
@@ -129,11 +137,24 @@ export default function DuosTable({
   }
   if (!rows) return failed ? <LoadError what={t("Duos")} /> : <Skeleton rows={10} label={t("Loading duos…")} />;
   const champion = (key: string, label: string): Column => ({ key, label, format: "champion" });
-  return (
-    <>
-      {view}
+  const table =
+    mode === "best" ? (
       <DataTable
-        key={mode}
+        key="best"
+        columns={[champion("c", "Champion"), MATES]}
+        rows={bestMates(rows as unknown as Parameters<typeof bestMates>[0]).map((r) => ({
+          c: r.c,
+          delta: r.delta,
+          mates: r.mates.map((m) => `${m.id}:${m.delta}`).join("|"),
+        }))}
+        initialSort={{ key: "delta", desc: true }}
+        searchKey="c"
+        searchLabel="Find a champion"
+        urlTab="duos"
+      />
+    ) : (
+      <DataTable
+        key="all"
         columns={[champion("a", "Champion"), champion("b", "With"), PAIR_DELTA, PICK, WHY]}
         advancedColumns={[
           champion("a", "Champion"),
@@ -144,12 +165,17 @@ export default function DuosTable({
           ...(rows.some((r) => r.noCC) ? [CC] : []),
           { key: "roles", label: "Roles", format: "text", sortable: false },
         ]}
-        rows={(mode === "best" ? bestPairs(rows as (Row & { a: string; b: string; delta: number })[]) : rows).map((r) => ({ ...r, ...(r.noCC ? { noCC: t(String(r.noCC)) } : {}), why: r.why ? t(String(r.why)) : "" }))}
+        rows={rows.map((r) => ({ ...r, ...(r.noCC ? { noCC: t(String(r.noCC)) } : {}), why: r.why ? t(String(r.why)) : "" }))}
         initialSort={{ key: "delta", desc: true }}
         searchKey="pair"
         searchLabel="Find a champion"
         urlTab="duos"
       />
+    );
+  return (
+    <>
+      {view}
+      {table}
       {quests.map(([a, b, quest]) => (
         <p key={`${a}-${b}`} className="duo-quest">
           <RowLink href={`/champions/${a}#quests`}>

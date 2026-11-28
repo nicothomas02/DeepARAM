@@ -5545,6 +5545,44 @@ html[data-patch-new] .chip[data-dir="up"]::after {
   gap: 0.75rem;
   margin-bottom: 1rem;
 }
+/* The Duos tab's best partners (DataTable "mates"): each teammate's icon, name and boost in one row; names drop on
+   phones so the three fit. */
+.mates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+}
+.mate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.mate img {
+  flex: none;
+  border-radius: 7px;
+  background: var(--raised);
+}
+.mate-boost {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875em;
+}
+.mate-boost.delta-up { color: var(--good); }
+.mate-boost.delta-down { color: var(--bad); }
+.mate-boost.delta-up::before { content: "▲ "; font-size: 0.7em; }
+.mate-boost.delta-down::before { content: "▼ "; font-size: 0.7em; }
+.mate-short { display: none; }
+@media (max-width: 640px) {
+  .mates { flex-wrap: nowrap; gap: 0.6rem; }
+  .mate .nm, .mate-full { display: none; }
+  .mate-short { display: inline; }
+  .mate { gap: 0.25rem; }
+  .mate img { width: 22px; height: 22px; }
+  /* The row's own champion wraps its name, so the three teammates keep one line. */
+  td:has(+ td .mates) .champ .nm { white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
+}
 .items-count {
   color: var(--muted);
   font-size: 0.875rem;
