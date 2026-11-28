@@ -57,6 +57,7 @@ jobs:
           python3 tools/build_items.py
           python3 tools/build_augments.py
           python3 tools/build_augment_pools.py
+          python3 tools/strip_notes.py viewer/replay-data/pbe data/pbe/augment_pools.json
           python3 tools/build_enemy_builds.py
           make mayhem_sim
           make test

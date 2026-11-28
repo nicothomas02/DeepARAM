@@ -4,7 +4,7 @@
 On patch day the notes (data/official/patch_notes.json, added by data/official/patch_notes.py) carry the new values
 ("Damage Taken: 110% => 105%") hours before the wiki's tables are edited, and these values are set by Riot's servers,
 so no client file has them (on 26.23 none were on the test server either). Run after champions/build_modifiers.py
-(the wiki read): a notes value wins only where the wiki's Mayhem value still differs from it, and each one applied
+(the wiki read): the last RECENT patches' notes are applied oldest first, a value only where the wiki still differs, and each one applied
 is listed under "from_notes" so the next wiki read (which rewrites the file) replaces it.
 
 Usage: python3 champions/apply_mayhem_notes.py [16.24]   (default: the site's live patch)"""
@@ -35,6 +35,9 @@ LABELS = {
     "energy regeneration": ("energy_regen", "mult"),
     "ability haste": ("ability_haste", "flat"),
 }
+# The wiki can lag the notes for days (26.23: Yasuo's removed attack speed still listed on 2026-11-28, ten days on),
+# and every wiki read rewrites the file, so the last RECENT patches' notes are applied, newest last.
+RECENT = 3
 LINE = re.compile(r"^([^:]+):\s*([-+]?\d+(?:\.\d+)?)\s*(%?)\s*(?:⇒|=>|→|->)\s*([-+]?\d+(?:\.\d+)?)\s*(%?)\s*$")
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
@@ -53,15 +56,16 @@ def new_value(line):
 def main():
     live = sys.argv[1] if len(sys.argv) > 1 else json.load(open(os.path.join(ROOT, "web", "public", "assets", "manifest.json")))["patch"]
     live = ".".join(live.split(".")[:2])
-    entry = next((p for p in json.load(open(NOTES, encoding="utf-8"))["patches"] if p["gameVersion"] == live), None)
-    if not entry:
-        print(f"no Mayhem notes for {live} yet; nothing applied")
-        return 0
+    vkey = lambda v: tuple(int(x) for x in v.split("."))
+    notes = sorted((p for p in json.load(open(NOTES, encoding="utf-8"))["patches"] if vkey(p["gameVersion"]) <= vkey(live)),
+                   key=lambda p: vkey(p["gameVersion"]))[-RECENT:]
+    if not notes or notes[-1]["gameVersion"] != live:
+        print(f"no Mayhem notes for {live} yet; applying the {len(notes)} patches before it")
     data = json.load(open(MODS, encoding="utf-8"))
     tags = json.load(open(os.path.join(HERE, "tags.json")))["champions"]
     by_name = {norm(t["name"]): alias for alias, t in tags.items()}
     applied, unknown = [], []
-    for c in entry.get("champions", []):
+    for c in (c for entry in notes for c in entry.get("champions", [])):  # oldest first, so the newest value wins
         alias = by_name.get(norm(c["name"]))
         if not alias:
             unknown.append(c["name"])
@@ -71,8 +75,9 @@ def main():
             if not nv:
                 continue
             key, v = nv
-            e = data["champions"].setdefault(alias, {"aram": {}, "mayhem": {}, "source": entry.get("url", "")})
+            e = data["champions"].setdefault(alias, {"aram": {}, "mayhem": {}, "source": "patch notes"})
             if abs(e["mayhem"].get(key, 0) - v) > 1e-9:
+                applied = [x for x in applied if not x.startswith(f"{alias} {key} ")]
                 if v:
                     e["mayhem"][key] = v
                 else:
