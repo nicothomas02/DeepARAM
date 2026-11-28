@@ -19,6 +19,7 @@ import { tierOfScore } from "@/lib/deepscore-scale";
 
 import BuildWhy from "@/components/champion/BuildWhy";
 import BracketRates from "@/components/champion/BracketRates";
+import PooledTag from "@/components/champion/PooledTag";
 import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
@@ -864,7 +865,8 @@ export default async function ChampionPage({
             {detail && (
               <>
                 {" · "}
-                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />
+                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />{" "}
+                <PooledTag patch={patchName(c.patch)} />
               </>
             )}
           </span>
@@ -1035,7 +1037,7 @@ export default async function ChampionPage({
                   <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed

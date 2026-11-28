@@ -376,5 +376,6 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Masz już wzmocnienia? Naciśnij + lub przeciągnij je do slotów, by zobaczyć, które z pozostałych do nich pasują.",
  "Select {name} as one of your augments.": "Wybierz {name} jako jedno ze swoich wzmocnień.",
  "Select as one of your augments.": "Wybierz jako jedno ze swoich wzmocnień.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Szacunek: potwierdzony partner jest wciąż w puli, póki zostały wybory."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Szacunek: potwierdzony partner jest wciąż w puli, póki zostały wybory.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ oznacza gry z tego patcha oraz z wcześniejszych patchy, w których wyniki danego wyboru się nie zmieniły, z największą wagą dla {patch}. Dotyczy buildów, augmentów, przedmiotów i czarów. Współczynnik zwycięstw, wyborów i tier opierają się tylko na patchu {patch}."
 }
