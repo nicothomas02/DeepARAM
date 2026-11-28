@@ -1428,9 +1428,10 @@ const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
  * item beats the core's planned item there; a slot counts only when it's a clear breakpoint (loses at that slot's
  * typical resist, wins above it). The enemy's resist at a later slot is projected from how tanky they are now (live
  * resist over usual at this level) times that slot's typical resist. Earlier: the earliest open slot it wins, only
- * vs a team tankier than usual. Later: when it loses where it is and wins at a later slot.
+ * vs a team tankier than usual. Later: when it loses where it is and wins at a later slot, up to `last` (the path's last
+ * legendary slot).
  */
-export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1): { id: number; slot: number; why: string } | null {
+export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1, last = 6): { id: number; slot: number; why: string } | null {
   const bp = PEN_BP[champKey(game.champ)];
   const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
   if (!bp || !st) return null;
@@ -1448,7 +1449,8 @@ export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: numb
       if (clear(s) && q >= cut && wins(s))
         return { id, slot: s, why: `Enemy ${name} about ${Math.round(got)}: it beats your planned item as your ${ORD[s - 1]} item from about ${w[s - 1]} (simulator, estimated).` };
     if (d <= 6 && clear(d) && !wins(d))
-      for (let s = d + 1; s <= 6; s++)
+      // a later slot only up to the path's last legendary (Bard 2026-11-28: "wins as your 6th" on a five-legendary path)
+      for (let s = d + 1; s <= Math.min(6, last); s++)
         if (wins(s)) return { id, slot: s, why: `Enemy ${name} only about ${Math.round(got)}: your planned item does more as your ${ORD[d - 1]}; this wins as your ${ORD[s - 1]} (simulator, estimated).` };
   }
   return null;
@@ -2097,7 +2099,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const slotNow = (id: number) => { const k = next.findIndex((it) => ownedId(itemId(it.icon)) === id); return finished + 1 + next.slice(0, Math.max(0, k)).filter(isLeg).length; };
   // an item that grows while held goes first (firstBuys, stackingFirst): then the earliest pen slot is the 2nd
   const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-  const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0)) : null;
+  const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
   if (penNow) {
     const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id)!;
     const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
