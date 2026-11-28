@@ -163,3 +163,22 @@ Both were scored on the fair game-state test with whole-build agreement:
 Choosing the build first gives the same results and less than half the odd picks. The core constraint is what pulls
 in rare items: it forces a build around the best-scoring 3-item core, and when no real build holds that core, the
 later slots fall back to per-slot picks.
+
+### Three variants side by side (`core_order.py`)
+
+The variants:
+- **A core_first:** today.
+- **B build_first:** the best real build, with its core taken from the most played AramHex 3-item core inside it.
+- **C no_core:** the same build with no core at all, ordered by how often each item is bought inside a 3-item core.
+
+Both tests are fair (champion × team level lead strata):
+
+| | Whole build vs A | Opening (first 3) vs A | First three differ from A | Odd picks |
+|---|---|---|---|---|
+| A core_first | 0 | 0 | 0 | 64 of 921 |
+| B build_first | -0.3 ± 1.4 | +0.7 ± 0.8 | 102 of 172 | 27 of 925 |
+| C no_core | -0.3 ± 1.4 | +0.3 ± 0.8 | 103 of 172 | 27 of 925 |
+
+All three win the same within noise. B and C hold the same six items and differ only in their opening. In C, the
+in-game rules (must-haves, augment rushes, pen slot) would key on path positions 1 to 3, which is what B's core
+already is. The real difference is the odd items, which the core-first rule (A) brings in.
