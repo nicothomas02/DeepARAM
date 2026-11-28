@@ -156,6 +156,8 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `cast_empower_max_hp`, `cast_empower_max_hp_per_hsp` | Mercy's Strike: the attack after the bound cast deals a share of the target's max Health as magic damage, more with heal and shield power |
 | `mad_scientist` + `mad_ap_amp`, `mad_ad_amp`, `mad_hp_pct`, `mad_ah`, `mad_ms_pct` | Mad Scientist: each fight rolls one of its two forms, half the time each |
 | `trig_max_hp_per_ap` | a proc's share of the target's max Health that grows with AP (Upgrade Stormsurge: 10% + 2% per 100 AP) |
+| `low_target_amp`, `low_target_below` | more damage to enemies below a share of their max Health (Executioner) |
+| `onhit_magic_at_as`, `onhit_at_as` | on-hit magic damage while your attack speed is at a breakpoint or above (Lightning Strikes) |
 
 `data/augment_pools.json` lists the augments each champion can be offered, made by `tools/build_augment_pools.py` from every augment seen on that champion in the per-champion build stats (95 to 162 each). The optimizer only picks from the champion's own pool, and `--list --json` includes it. **Poro Stampede** (a quest augment) is modeled as already completed with 20 Poros fed: its Poro Charge spell fires 3 waves of Poros down the lane once per fight, each a wide, slow skillshot dealing 100-200 (by level) + 20 per Poro fed as physical damage, half to champions already hit (`poros_fed` in the augment changes the waves; the waves' length, width and spacing are estimates).
 

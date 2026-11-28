@@ -397,6 +397,37 @@ SPEC = {
            "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
                    "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
                    "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
+
+    # --- removed from Mayhem (data/removed, tools/build_removed_augments.py): values from the last patch each was in
+    1082: {"stats": {"ad": dv("AD"), "ah": dv("AbilityHaste"), "lethality": dv("Lethality")}},  # The Brutalizer
+    1346: {"stats": {"omnivamp": dv("OmniVamp")},  # Vampirism
+           "note": "its downside (no healing from allies, no Health regen) changes nothing in a simulated fight"},
+    1032: {"effects": {"low_target_amp": dv("BonusDamage"), "low_target_below": dv("HealthThreshold"), "kill_reset_basics": 0.001},
+           "note": "10% more damage below 30% Health; a kill resets basic abilities (kills only, assists not seen)"},  # Executioner
+    1052: {"effects": {"total_as_mult": dv("TotalASValue"), "onhit_magic_at_as": dv("OnHitDamage"), "onhit_at_as": dv("Breakpoint1")},
+           "note": "20% total attack speed; 40 on-hit magic damage while at 1.75 attacks per second or more"},  # Lightning Strikes
+    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_type": MAGIC,
+                       "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds")},
+           "note": "the 5 s burn (4% max Health) dealt when it lands; the game's 5 s cooldown is per cast, the simulator's "
+                   "one cooldown for all casts"},  # Tormentor
+    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_heal_": calc("TotalHeal")},
+           "note": "the game's 5 s cooldown is per cast, the simulator's one cooldown for all casts"},  # Guilty Pleasure
+    1108: {"effects": {"trig_on": TIMER, "trig_cd": dv("BaseCooldown"), "trig_first": dv("BombDelay"), "trig_type": TRUE,
+                       "trig_max_hp": dv("MaxHealthDamage"), "trig_around_me": dv("Radius"), "trig_cc": dv("KnockupDuration")},
+           "note": "the first bomb goes off 5 s into the fight, then every 25 s"},  # Self Destruct
+    1409: {"effects": {"trig_on": HIT, "trig_cd": dv("SpawnFrequency_Seconds"), "trig_type": TRUE, "trig_max_hp": dv("MaxHealthRatio")},
+           "note": "a Poro gathers every 3.5 s and all fire on your next hit: one Poro per 3.5 s while fighting; the "
+                   "knock back at 5 Poros is not modeled"},  # Poro Blaster
+    1086: {"effects": {"trig_on": HIT, "trig_min_range": dv("SnipeDistance"), "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
+                       "trig_": calc("Damage")},
+           "note": "its 1 s delay is not modeled"},  # Trueshot Prodigy
+    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02},
+           "note": "a 3 s burn of 2% max Health (client {0a242b94}) x 0.333 per second, applied every second and stacking: "
+                   "2% of your max Health per second once three are up, so from the start here"},  # Slow Cooker
+    1321: {"stats": {"as": dv("AS")}, "effects": {"trig_on": ATTACK, "trig_type": TRUE, "trig_": calc("MeleeItemCalcValue"),
+                                                  "trig_ranged": 0.5},
+           "note": "on-hit true damage 20-40 by level + 35% bonus Armor (melee); ranged 10-20 + 30% bonus Armor, here half "
+                   "the melee value (17.5% bonus Armor)"},  # Gash
 }
 
 # Listed with the reason they have no effect in a simulated fight.
