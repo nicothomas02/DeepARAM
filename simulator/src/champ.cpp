@@ -3168,7 +3168,8 @@ private:
         bool sky = false;
         if (get(fx_, "sky_cd") > 0 && t_ >= e->skyAt) {
             sky = true;
-            e->skyAt = t_ + get(fx_, "sky_cd");
+            // Upgrade Sundered Sky shortens the per-target cooldown (sky_cd_cut: 10 s -> 5 s).
+            e->skyAt = t_ + std::max(0.5, get(fx_, "sky_cd") - get(fx_, "sky_cd_cut"));
             if (!crit) { crit = true; hitMult = 1.0 + get(fx_, "sky_crit") * (critMult - 1.0); }
         }
         if (barrageLeft_ > 0 && t_ <= barrageUntil_) {

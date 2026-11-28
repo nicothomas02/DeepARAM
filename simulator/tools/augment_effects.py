@@ -417,6 +417,18 @@ SPEC = {
            "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "
                    "(0.5), which no text explains"},  # Upgrade Sword of Blossoming Dawn
 
+    # Upgrade Death's Dance: Ignore Pain delays 40% (ranged 15%) of damage taken, up from the item's 30% / 10%, and
+    # Defy heals 125% bonus AD, up from 100% (client MeleeItemCalcValue / RangeItemCalcValue, HealPercent and
+    # BonusHealPercentTT 0.25). Written as the extra over the item's own values (item_effects.json), which it adds to.
+    2157: {"requires_item": "deaths_dance",
+           "effects": {"delay_taken": 0.1, "delay_taken__ranged": 0.05, "trig_on": KILL, "trig_heal_bonus_ad": dv("BonusHealPercentTT")},
+           "note": "the extra over Death's Dance: delay 30% -> 40% (ranged 10% -> 15%), takedown heal 100% -> 125% bonus AD"},
+    # Upgrade Sundered Sky: Lightshield Strike's per-target cooldown 10 s -> 5 s and its missing-Health heal 4% -> 9%
+    # (client PerTargetCooldown, MissingHealthRatio; read as the new totals, the tooltip shows them that way).
+    2143: {"requires_item": "sundered_sky", "effects": {"sky_cd_cut": 5, "sky_heal_missing": 0.05},
+           "note": "per-target cooldown 10 -> 5 s and missing-Health heal 4% -> 9% (client values read as totals; "
+                   "written as the change to the item's own)"},
+
     # --- removed from Mayhem (data/removed, tools/build_removed_augments.py): values from the last patch each was in
     1082: {"stats": {"ad": dv("AD"), "ah": dv("AbilityHaste"), "lethality": dv("Lethality")}},  # The Brutalizer
     1346: {"stats": {"omnivamp": dv("OmniVamp")},  # Vampirism
@@ -501,7 +513,7 @@ NOT_MODELED = {
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
-                                       2095, 2128, 2141, 2143, 2157, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
+                                       2095, 2128, 2141, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
