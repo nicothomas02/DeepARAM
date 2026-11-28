@@ -29,8 +29,8 @@ jobs:
       matrix:
         k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Simulator
@@ -39,7 +39,7 @@ jobs:
         run: |
           python3 research/breakpoints/conv_breakpoints.py --augs "${{ inputs.augs }}" --shard "${{ matrix.k }}/12" \
             --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: shard-${{ matrix.k }}
           path: shard-${{ matrix.k }}.jsonl
@@ -49,8 +49,8 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           path: shards
       - name: Merge and analyse
