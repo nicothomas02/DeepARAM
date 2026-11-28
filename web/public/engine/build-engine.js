@@ -35,6 +35,7 @@ var DeepEngine = (() => {
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
+    DISABLES: () => DISABLES,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
     FIRST_BUYS: () => FIRST_BUYS,
@@ -94,6 +95,7 @@ var DeepEngine = (() => {
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
     classBuild: () => classBuild,
+    deadKinds: () => deadKinds,
     enemyMagic: () => enemyMagic,
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
@@ -5754,6 +5756,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
     critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated')." },
     augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too')." },
+    meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
@@ -6306,6 +6309,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
   var STACKING = /* @__PURE__ */ new Set([6697, 3084, 3070, 3004, 3003, 3119]);
   var BACK_TO_BASICS = /* @__PURE__ */ new Set([1004, 4]);
+  var DISABLES = {
+    1004: { kind: "ult", rule: "sealedUlt" },
+    4: { kind: "ult", rule: "sealedUlt" },
+    1134: { kind: "ranged", rule: "meleeOnly" },
+    134: { kind: "ranged", rule: "meleeOnly" }
+  };
+  var deadKinds = (taken) => new Map(taken.flatMap((a) => DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule]] : []));
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -6777,11 +6787,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("jgCrit");
       }
     }
-    const sealed = RULES.sealedUlt.on && !!k && taken.some((a) => BACK_TO_BASICS.has(a));
-    const ultGated = (it) => sealed && !!it?.icon && !owned.has(itemId(it.icon)) && tagsOf(it).includes("ult");
+    const dead = k ? deadKinds(taken) : /* @__PURE__ */ new Map();
+    const sealed = dead.size > 0;
+    const deadKind = (tags) => tags.some((t) => dead.has(t));
+    const appliedDead = () => {
+      for (const r of new Set(dead.values())) applied(r);
+    };
+    const ultGated = (it) => sealed && !!it?.icon && !owned.has(itemId(it.icon)) && deadKind(tagsOf(it));
     const lists4 = champ4 ? [...champ4.items ?? [], ...champ4.rest ?? [], ...champ4.full ?? [], ...(champ4.laterSlots ?? []).flatMap((x) => x.items)] : [];
     const champ = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
-    if (champ !== champ4) applied("sealedUlt");
+    if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
     const placedOff = /* @__PURE__ */ new Set();
@@ -6902,7 +6917,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const sub = pool.find((x) => x?.icon && !ultGated(x) && !build.some((b) => itemId(b.icon) === itemId(x.icon) || rules.clash(itemId(b.icon), itemId(x.icon))));
       if (sub) build.splice(j, 1, sub);
       else build.splice(j, 1);
-      applied("sealedUlt");
+      appliedDead();
     }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
@@ -6938,7 +6953,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (!top) continue;
         const id = Number(top[0]);
         if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
-        if (sealed && (k.items[top[0]] ?? []).includes("ult")) continue;
+        if (sealed && deadKind(k.items[top[0]] ?? [])) continue;
         const t = k.items[top[0]] ?? [];
         const pathAp = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ap") && !(k.items[String(itemId(x.icon))] ?? []).includes("ad")).length;
         const pathAd = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ad") && !(k.items[String(itemId(x.icon))] ?? []).includes("ap")).length;
@@ -6987,7 +7002,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
         const ids = build.map((it2) => itemId(it2.icon));
         if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
-        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && (k.items[String(i)] ?? []).includes("ult")) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
         if (id === void 0) continue;
         const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
