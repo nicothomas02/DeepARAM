@@ -207,6 +207,12 @@ export function fewPlayersSpell<T extends { pickRate: number; spells: { id: numb
   return top > 0 && r.pickRate < share * top;
 }
 
+/** The same spell rows with new-account pairs (fill.ts starterPair: Ghost + Barrier and the like, taken because Flash
+ *  isn't unlocked yet) after the rest, each group keeping its order: they stay in the table but never lead. */
+export function starterLast<T extends { starter?: boolean }>(rows: T[]): T[] {
+  return [...rows.filter((r) => !r.starter), ...rows.filter((r) => r.starter)];
+}
+
 /** The real games behind a row's DeepScore: pooled where earlier patches are pooled in, else the live patch's. */
 export const gamesOf = (r: { games?: number; pooled?: Pooled }): number | undefined => r.pooled?.games ?? r.games;
 
@@ -432,6 +438,9 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  * 173 champions: the per-slot path was a real build for only 66 (and won 2.0 pts less than the best followed real
  * build where it was); this one is a real build (boots aside) for 148, and a followed build holds the core for 165.
  */
+/** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
+const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+
 export function realFullPicks<T extends ItemRow>(
   core: ItemRow,
   builds: ItemRow[],
@@ -441,7 +450,9 @@ export function realFullPicks<T extends ItemRow>(
   size = 6,
   fits: (id: number) => boolean = () => true,
 ): T[] | null {
-  const n = (i: number) => (i >= 100000 ? i % 10000 : i);
+  // An item and the form it turns into are one item (engine TRANSFORMED_FROM): cores list what players buy
+  // (Whispering Circlet, Winter's Approach), six-item builds what they end the game with (Diadem of Songs, Fimbulwinter).
+  const n = (i: number) => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build

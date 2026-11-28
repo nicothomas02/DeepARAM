@@ -46,7 +46,11 @@
  "TahmKench": {
   "R": {
    "cooldown": 80,
-   "why": "Devour's cooldown is not in the spell record (120/100/80)"
+   "why": "Devour's cooldown is not in the spell record (120/100/80). An enemy with 3 An Acquired Taste stacks is suppressed while swallowed for up to 3 seconds (League wiki; game data EnemyDuration 3.0); the tooltip's Slowed is Tahm Kench himself, so the parser now leaves it out (champion deep review 2026-11-28)",
+   "cc": {
+    "type": "suppress",
+    "duration": 3.0
+   }
   },
   "Q": {
    "cc": {
@@ -222,7 +226,8 @@
    "hit_mults": {
     "ActiveDamageThatCanCrit": 0.1
    },
-   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack"
+   "why": "Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack",
+   "crits": true
   },
   "W": {
    "alt_calcs": [
@@ -232,7 +237,8 @@
   },
   "E": {
    "attack_cdr": 0.5,
-   "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
+   "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)",
+   "crits": true
   }
  },
  "Yasuo": {
@@ -314,7 +320,11 @@
    "hit_mults": {
     "MiniSwipeDamage": 5
    },
-   "why": "Snip Snip! snips 5 times at full stacks before the final cut"
+   "why": "Snip Snip! snips 5 times at full stacks before the final cut; the centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5), and a lone target stands in the centre",
+   "true_share": {
+    "MiniSwipeDamage": 0.5,
+    "FinalSwipeDamage": 0.5
+   }
   },
   "R": {
    "hit_mults": {
@@ -332,7 +342,8 @@
    "why": "Devastating Charge deals min to max damage by distance, not both; Devastating Charge grows from min to 2x over 1200 units travelled; Hecarim charges in from about half that, so 1.5x the minimum",
    "hit_mults": {
     "MinDamage": 1.5
-   }
+   },
+   "crits": true
   },
   "W": {
    "cast_time": 0,
@@ -382,6 +393,18 @@
   "Q": {
    "solo_mult": 2,
    "why": "Lay Waste deals double damage when it hits only one enemy (QSingleTargetDamage is twice QDamage)"
+  },
+  "W": {
+   "cc": {
+    "type": "slow",
+    "duration": 5.0,
+    "amount": 0.4
+   },
+   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Enemies that pass through the wall have their Magic Resist reduced by 25% for 5 seconds (League wiki; spell values MagicResistShred, DebuffDuration)",
+   "debuff": {
+    "duration": "DebuffDuration",
+    "mr_shred": "MagicResistShred"
+   }
   }
  },
  "Sion": {
@@ -511,6 +534,10 @@
   "Q": {
    "attack_reset": true,
    "why": "resets the basic attack timer"
+  },
+  "E": {
+   "crits": true,
+   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
   }
  },
  "Kayle": {
@@ -551,7 +578,8 @@
  "Blitzcrank": {
   "E": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer",
+   "crits": true
   },
   "R": {
    "hit_mults": {
@@ -572,16 +600,28 @@
  "Camille": {
   "Q": {
    "attack_reset": true,
+   "calcs": [
+    "BonusDamage",
+    "EmpoweredBonusDamage"
+   ],
    "hit_mults": {
-    "BonusDamage": 2
+    "BonusDamage": 1,
+    "EmpoweredBonusDamage": 2
    },
-   "why": "Precision Protocol resets the attack; Q1 and Q2 both land each cooldown (Q2 doubled if delayed)"
+   "true_share": {
+    "EmpoweredBonusDamage": {
+     "base": 0.36,
+     "per_level": 0.04
+    }
+   },
+   "why": "Precision Protocol resets the attack; Q1 and Q2 both land each cooldown. Q2 recast after 1.5s (QRampUpTime) deals the doubled bonus (QEmpoweredAmp 2, x2 more to offset the 0.5 second-number weight) and converts 36% + 4% per level (100% from 16) of it to true damage (wiki). The Q2 attack's own AD part stays a physical attack here, so true damage is slightly under-counted"
   }
  },
  "Darius": {
   "W": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer",
+   "crits": true
   },
   "Q": {
    "cast_time": 0.75,
@@ -647,7 +687,8 @@
     "TotalDamage": 1.25
    },
    "why": "Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin",
-   "spinning": true
+   "spinning": true,
+   "crits": true
   }
  },
  "Graves": {
@@ -765,7 +806,8 @@
    "alt_calcs": [
     "TotalDamage"
    ],
-   "why": "The Culling fires for 3 seconds, no attacks; 22 bullets per cast; TotalDamage is the bullet count, not damage"
+   "why": "The Culling fires for 3 seconds, no attacks; 22 bullets per cast; TotalDamage is the bullet count, not damage",
+   "crits": true
   }
  },
  "Nasus": {
@@ -898,7 +940,8 @@
    "hit_mults": {
     "TotalDamage": 2
    },
-   "why": "Boomerang Blade hits on the way out and back"
+   "why": "Boomerang Blade hits on the way out and back",
+   "crits": true
   },
   "E": {
    "heal": null,
@@ -971,7 +1014,8 @@
     "PhysicalDamagePerWave",
     "CritDamagePerWave"
    ],
-   "why": "Bullet Time channels for 3 seconds; the total is the whole channel; per-wave numbers are part of it"
+   "why": "Bullet Time channels for 3 seconds; the total is the whole channel; per-wave numbers are part of it",
+   "crits": true
   },
   "Q": {
    "alt_calcs": [
@@ -1068,13 +1112,15 @@
    },
    "cooldown": 15,
    "why": "Inferno Trigger: 2 seconds of shooting, no attacks; ten waves of shots; needs an S style rank, about once per 15 seconds of fighting",
-   "spinning": true
+   "spinning": true,
+   "crits": true
   },
   "Q": {
    "hit_mults": {
     "DamageCalc": 0.5
    },
-   "why": "Flair is one shot or one slash; the calc is listed twice"
+   "why": "Flair is one shot or one slash; the calc is listed twice",
+   "crits": true
   },
   "W": {
    "hit_mults": {
@@ -1114,13 +1160,18 @@
     "DamagePerBulletWithCrit": 5
    },
    "lock": 1.5,
-   "why": "about five bullets after a full charge"
+   "why": "about five bullets after a full charge",
+   "crits": true
   },
   "Q": {
    "hit_mults": {
     "FinalDamage": 2
    },
    "why": "Avengerang hits on the way out and on the way back"
+  },
+  "E": {
+   "crits": true,
+   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
   }
  },
  "Hwei": {
@@ -1291,7 +1342,12 @@
   },
   "R": {
    "cast_time": 0.25,
-   "why": "Spiraling Despair's cast time is 0.25 s"
+   "why": "Spiraling Despair's cast time is 0.25 s. Its aura applies a Despair stack every 0.25 s for 3 s, each slowing 10% (game data SlowPercentPerStack 10), up to 12 stacks (League wiki); slows cap at 99%, so the average over the 12 ticks is (10+20+...+90+99+99+99)/12 = 62% for 3 s (was 10% for 0.35 s, one stack) (champion deep review 2026-11-28)",
+   "cc": {
+    "type": "slow",
+    "duration": 3.0,
+    "amount": 0.62
+   }
   }
  },
  "Ahri": {
@@ -1368,6 +1424,31 @@
     "damage": 2
    },
    "why": "Twofold Hex hits going out and again when it returns"
+  },
+  "E": {
+   "geometry": {
+    "shape": "line",
+    "range": 825,
+    "width": 175
+   },
+   "why": "The Weirding blasts a line 825 long and 175 wide (League wiki; spell values AoELength, AoEWidth), parsed as a single-target cast; the 250-unit recoil goes away from the target, so no dash toward it"
+  },
+  "R": {
+   "cc": {
+    "type": "slow",
+    "duration": 2.0,
+    "amount": 0.3
+   },
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Between Worlds: Aurora leaps 25-250 units, then the shockwave slows by 30% for 2 seconds (League wiki; the parser read 1.5 s)"
+  },
+  "W": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger"
   }
  },
  "Belveth": {
@@ -1378,7 +1459,8 @@
    },
    "lock": 1.5,
    "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health",
-   "missing_amp": 1.0
+   "missing_amp": 1.0,
+   "crits": true
   },
   "R": {
    "cooldown": 60,
@@ -1428,6 +1510,10 @@
     "SecondaryDamage"
    ],
    "why": "Piercing Shot deals reduced damage only to targets after the first; a single target takes the initial damage only"
+  },
+  "R": {
+   "crits": true,
+   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
   }
  },
  "Chogath": {
@@ -1815,7 +1901,8 @@
     "TotalDamage",
     "SubesquentDamage"
    ],
-   "why": "against one target Alpha Strike deals SingleTotalDamage; the per-strike numbers are its parts"
+   "why": "against one target Alpha Strike deals SingleTotalDamage; the per-strike numbers are its parts",
+   "crits": true
   },
   "E": {
    "onhit_every": 1,
@@ -1829,9 +1916,9 @@
   "R": {
    "cc": {
     "type": "stun",
-    "duration": 1.5
+    "duration": 2.0
    },
-   "why": "Soul Shackles stuns for 1.5s, not 2"
+   "why": "Soul Shackles stuns for 2 s at rank 3 (League wiki: Stun Duration 1.5 to 2 seconds; game data StunDuration rank 3 = 2.0). Was 1.5 s, the rank 1 value (champion deep review 2026-11-28)"
   },
   "E": {
    "cc": null,
@@ -2052,9 +2139,9 @@
  "Ryze": {
   "Q": {
    "cooldown": 2.5,
-   "why": "Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload deals 50% more to enemies with Flux (RyzeE DamageAmp at rank 5), which in his E-Q-W-Q rotation is nearly every Q",
+   "why": "Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload on a Fluxed enemy deals 10/40/70/100% more by Realm Warp's rank (League wiki; game data OverloadDamageBonus), so 100% at R rank 3, and in his E-Q-W-Q rotation nearly every Q hits Flux. Was 1.5x from RyzeE DamageAmp, a number the tooltip no longer uses (champion deep review 2026-11-28)",
    "hit_mults": {
-    "QDamageCalc": 1.5
+    "QDamageCalc": 2.0
    }
   }
  },
@@ -2077,9 +2164,9 @@
    "cc": {
     "type": "slow",
     "duration": 1.5,
-    "amount": 0.6
+    "amount": 0.99
    },
-   "why": "Beat Drop cast time is 0.25 s (SeraphineECast); Stage Presence: every third basic ability echoes (casts again): +1/3 on average",
+   "why": "Beat Drop cast time is 0.25 s (SeraphineECast); slows by 99% for 1.5 s at rank 5 (League wiki; game data SlowValue 99, was 0.6), and roots targets that are already slowed or immobilized; Stage Presence: every third basic ability echoes (casts again): +1/3 on average",
    "cast_time": 0.25,
    "hit_mults": {
     "FinalDamage": 1.3333
@@ -2104,16 +2191,15 @@
    "why": "Knuckle Down empowers the next two attacks"
   },
   "W": {
-   "hit_mults": {
-    "DamageCalc": 1.5
+   "grit": {
+    "cap": 0.35,
+    "ratio": 0.2,
+    "per_100_bonus_ad": 0.25,
+    "hold": 4,
+    "decay": 0.3,
+    "shield_duration": 3
    },
-   "shield": {
-    "scaling": {
-     "const": 300
-    },
-    "duration": 3.0
-   },
-   "why": "Haymaker adds 25-50% of spent Grit as damage and shields for the Grit spent (approximate)"
+   "why": "Haymaker spends Grit: 100% of the damage taken after resists, each part fading 30%/s after 4s (ResourceDecayRate, AdrenalineStorageWindow), capped at 35% of max Health in Mayhem (Kiwi StoredHealth 0.35); shields for the Grit spent and adds 20% (Kiwi DamageConversionBase) + 25% per 100 bonus AD (wiki) of it as true damage to the 160 base (rank 5). Replaces the old flat 1.5x and 300 shield"
   },
   "E": {
    "cc": {
@@ -2133,6 +2219,10 @@
     "STDamage": 3
    },
    "why": "Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
+  },
+  "Q": {
+   "crits": true,
+   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
   }
  },
  "Shen": {
@@ -2294,7 +2384,8 @@
    "why": "melee crit version replaces the leap damage; Noxian Diplomacy leaps Talon to his target when out of melee range",
    "geometry": {
     "move": "dash"
-   }
+   },
+   "crits": true
   }
  },
  "Thresh": {
@@ -2427,7 +2518,22 @@
     "MinDamageTooltip"
    ],
    "lock": 1.0,
-   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge"
+   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line",
+   "geometry": {
+    "shape": "circle",
+    "range": 0,
+    "radius": 600,
+    "on_self": true
+   }
+  },
+  "R": {
+   "debuff": {
+    "duration": "Duration",
+    "damage_taken": "DamageAmp",
+    "own_hits": true,
+    "amp_true": false
+   },
+   "why": "Hemoplague: enemies hit take 10% more damage from all sources for 4 seconds, then the curse bursts for its damage, which it amplifies too (wiki: 350 x 1.1, + 77% AP); true damage is not amplified (wiki bug note); spell values DamageAmp, Duration"
   }
  },
  "Xayah": {
@@ -2445,7 +2551,8 @@
    "hit_mults": {
     "FeatherDamage": 3
    },
-   "why": "Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast"
+   "why": "Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast",
+   "crits": true
   }
  },
  "XinZhao": {
@@ -2453,7 +2560,8 @@
    "hit_mults": {
     "BonusDamage": 3
    },
-   "why": "Three Talon Strike empowers the next three attacks"
+   "why": "Three Talon Strike empowers the next three attacks",
+   "crits": true
   },
   "W": {
    "hit_mults": {
@@ -2484,7 +2592,13 @@
    "geometry": {
     "move": "dash"
    },
-   "why": "Soul Unbound dashes Yone's spirit forward"
+   "why": "Soul Unbound dashes Yone's spirit forward; for 5s (ReturnTimer) it stores 35% (rank 5 DeathmarkPercent) of the physical and magic damage he deals each champion after resists and deals it again as true damage when he returns",
+   "mark": {
+    "duration": 5,
+    "share": 0.35,
+    "type": "true",
+    "post_mitigation": true
+   }
   }
  },
  "Yuumi": {
@@ -3055,6 +3169,14 @@
   "Q": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
+  }
+ },
+ "Gangplank": {
+  "Q": {
+   "applies_onhit": true,
+   "can_crit": true,
+   "crits": true,
+   "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
   }
  }
 }

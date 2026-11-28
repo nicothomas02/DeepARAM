@@ -5,8 +5,12 @@ import { signedIn } from "./account-sync";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 import { getParam } from "./url-state";
 
-export const BRACKET_KEYS = ["all", "casual", "mid", "high"] as const;
+// Mid was merged into All players (Nico 2026-11-28, research/options-audit). A saved or
+// linked "mid" falls back to All players.
+export const BRACKET_KEYS = ["all", "casual", "high"] as const;
 export type BracketKey = (typeof BRACKET_KEYS)[number];
+export const BRACKET_LABEL: Record<BracketKey, string> = { all: "All players", casual: "Casual", high: "Top 5%" };
+const isKey = (b: string | null | undefined): b is BracketKey => !!b && (BRACKET_KEYS as readonly string[]).includes(b);
 
 /**
  * The visitor's skill bracket (Tier List picker, champion pages): ?bracket= from a shared link, else the remembered
@@ -17,9 +21,9 @@ export function useBracket(): [BracketKey, (b: BracketKey) => void] {
   const [bracket, setBracket] = useState<BracketKey>("all");
   useEffect(() => {
     const b = getParam("bracket");
-    if (b && (BRACKET_KEYS as readonly string[]).includes(b)) return setBracket(b as BracketKey);
+    if (isKey(b)) return setBracket(b);
     const saved = loadSettings().bracket;
-    if (saved !== "auto") return setBracket(saved);
+    if (isKey(saved)) return setBracket(saved);
     if (!signedIn()) return;
     let alive = true;
     fetch("/api/account", { cache: "no-store" })

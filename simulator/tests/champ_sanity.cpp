@@ -348,6 +348,30 @@ int main(int argc, char** argv) {
             CHECK(meanDps(lib, *kennen, cap, ksc, 600) > meanDps(lib, noRush, cap, ksc, 600),
                   "Lightning Rush's attack speed adds damage");
         }
+        // Crimson Pact (League wiki): 160% of AP as bonus Health, 3.33% of bonus Health as AP.
+        const ChampionKit* vlad = lib.find("Vladimir");
+        CHECK(vlad && vlad->kitEffects.count("hp_per_ap") && vlad->kitEffects.count("ap_per_bonus_hp"),
+              "Vladimir's Crimson Pact is in his kit");
+        if (vlad) {
+            ChampionKit noPact = *vlad;
+            noPact.kitEffects.clear();
+            const Scenario vsc = lib.scenarioFor(*vlad);
+            const double hp = traceFight(lib, *vlad, cap, vsc, 0).maxHp, without = traceFight(lib, noPact, cap, vsc, 0).maxHp;
+            CHECK(hp > without + 100, "Crimson Pact turns Vladimir's ability power into Health");
+        }
+        // Ability debuffs on enemies (League wiki): Wall of Pain cuts Magic Resist by 25% for 5 s;
+        // Hemoplague makes enemies take 10% more damage for 4 s, its own burst included.
+        auto dpsOf = [&](const ChampionKit& c) {
+            return summarize(runTrials(lib, c, cap, lib.scenarioFor(c), 0, 300)).meanDps;
+        };
+        auto withoutDebuff = [](ChampionKit c, char slot) {
+            for (auto& a : c.abilities)
+                if (a.slot == slot) a.debuffMr = a.debuffArmor = a.debuffAmp = 0;
+            return c;
+        };
+        const ChampionKit* karthus = lib.find("Karthus");
+        CHECK(karthus && dpsOf(*karthus) > dpsOf(withoutDebuff(*karthus, 'W')), "Wall of Pain's Magic Resist cut adds damage");
+        CHECK(vlad && dpsOf(*vlad) > dpsOf(withoutDebuff(*vlad, 'R')), "Hemoplague's damage amplification adds damage");
         const ChampionKit* mundo = lib.find("DrMundo");
         CHECK(mundo && !mundo->abilities[1].hits.empty() && mundo->abilities[1].hits[0].perSecond,
               "Heart Zapper deals its damage every second");
