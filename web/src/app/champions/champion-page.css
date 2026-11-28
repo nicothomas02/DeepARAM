@@ -2286,15 +2286,3 @@ button.cp-avoid-tag {
   cursor: pointer;
   font: inherit;
 }
-
-/* Split skill levels in the glance strip (Katarina's Q to 3 points before her E max) */
-.cp-glance-split {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-}
-.cp-glance-split sup {
-  font-size: 0.7em;
-  margin-left: 1px;
-  color: var(--muted, inherit);
-}

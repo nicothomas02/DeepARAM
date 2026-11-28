@@ -971,16 +971,6 @@ export default async function ChampionPage({
             )}
             {(pinnedSkill || glanceSkill) && (
               <span className="cp-glance-part">
-                {skillSplit && (
-                  // Split levels (Katarina, Kayn...): the first key's points before the max order, as the skill tile says
-                  <span className="cp-glance-split" title={`${skillSplit.first} ×${skillSplit.points}`}>
-                    <b className="cp-key" data-k={skillSplit.first}>
-                      {rankUpLabels(c.alias)?.[skillSplit.first] ? <T ns="items">{rankUpLabels(c.alias)![skillSplit.first]}</T> : skillSplit.first}
-                    </b>
-                    <sup>×{skillSplit.points}</sup>
-                    <span className="cp-sep" aria-hidden="true">›</span>
-                  </span>
-                )}
                 <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} />
               </span>
             )}
