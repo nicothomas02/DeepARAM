@@ -714,6 +714,17 @@ export type RerollAdvice = {
   hacked?: boolean;
 };
 
+/**
+ * The cards rerolled between two reads of the same screen (both the old cards and their replacements: neither can be
+ * rerolled again). Same screen = same number of cards (3, or 4 under Maestro) with at least one card kept. Two rerolls
+ * can fall between reads (6 of 50 card changes in the PC app's reads, 2026-11-28), so every changed card counts.
+ */
+export function rerolledBetween(prev: number[], next: number[]): number[] {
+  const kept = next.filter((id) => prev.includes(id));
+  if (prev.length < 3 || next.length !== prev.length || !kept.length || kept.length === next.length) return [];
+  return [...prev, ...next].filter((id) => !kept.includes(id));
+}
+
 /** offerWeights slope: weight 1 + OFFER_SLOPE x (pick-rate percentile at the tier - 0.5), fitted so the captured
  *  offers' mean percentile (0.57) comes out (2026-11-28, estimated). */
 export const OFFER_SLOPE = 0.84;

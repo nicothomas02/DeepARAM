@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RULES, offerWeightsFor, rankAugments, rerollAdvice, type Picks } from "@/lib/engine/build-engine";
+import { RULES, offerWeightsFor, rankAugments, rerollAdvice, rerolledBetween, type Picks } from "@/lib/engine/build-engine";
 
 // Augment reroll review (2026-11-28, thread "Check if reroll advice is right"): the reroll calls checked against the
 // app's own card reads (DeepARAM-PC archive/offers.jsonl, 42 single rerolls on 65 screens). The draw model held
@@ -84,5 +84,15 @@ describe("reroll advice", () => {
     } finally {
       RULES.offerWeights.on = false;
     }
+  });
+
+  it("tracks every card rerolled between two reads, also two at once (rerolledBetween)", () => {
+    expect(rerolledBetween([1, 2, 3], [1, 2, 4])).toEqual([3, 4]);
+    // Briar's first screen, 2026-11-28: Clown College kept, two cards rerolled before the next read
+    expect(rerolledBetween([1, 2, 3], [1, 5, 6]).sort()).toEqual([2, 3, 5, 6]);
+    expect(rerolledBetween([1, 2, 3], [4, 5, 6])).toEqual([]); // a new screen
+    expect(rerolledBetween([1, 2, 3], [1, 2, 3])).toEqual([]);
+    expect(rerolledBetween([], [1, 2, 3])).toEqual([]);
+    expect(rerolledBetween([1, 2, 3, 4], [1, 2, 3, 9])).toEqual([4, 9]); // Maestro's 4 cards
   });
 });

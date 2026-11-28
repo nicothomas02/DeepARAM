@@ -119,6 +119,7 @@ var DeepEngine = (() => {
     plan: () => plan,
     rankAugments: () => rankAugments,
     rerollAdvice: () => rerollAdvice,
+    rerolledBetween: () => rerolledBetween,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
     situationLabel: () => situationLabel,
@@ -6123,6 +6124,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const rare = rows.filter((a) => (pickRate.get(a.id) ?? -1) >= 0).sort((a, b) => pickRate.get(a.id) - pickRate.get(b.id));
     if (rare.length >= 2 && pickRate.get(rare[0].id) < pickRate.get(rare[1].id) * 0.8) return { id: rare[0].id, why: "fewer players take it" };
     return null;
+  }
+  function rerolledBetween(prev, next) {
+    const kept = next.filter((id) => prev.includes(id));
+    if (prev.length < 3 || next.length !== prev.length || !kept.length || kept.length === next.length) return [];
+    return [...prev, ...next].filter((id) => !kept.includes(id));
   }
   var OFFER_SLOPE = 0.84;
   function offerWeightsFor(picks, champ) {
