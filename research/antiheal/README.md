@@ -31,3 +31,12 @@ python3 research/antiheal/run_sim.py && python3 research/antiheal/analyze.py
 python3 research/antiheal/real.py && python3 research/antiheal/rank.py
 ```
 The archive (games + timelines) lives on the XPS in DeepARAM-PC/archive; it is private and not in this repo.
+
+## Follow-ups (2026-11-28)
+- Items and augments (`lift_collect.py`, `lift.py` -> `lift.json`): within-champion reach with vs without each
+  final item / augment, relative to the median item or augment (correlation, not proof). Top: Unending Despair
+  +4.1, Heartsteel +3.2, Liandry's +2.2, Thornmail +2.2 points of reach; Typhoon +2.5, Tank Engine +2.4,
+  Magic Missile +1.4. Tiers are about 2 points of reach apart.
+- Ranged poke vs Fang's 35% cut: ranged AD reach 0.666 vs melee 0.635 (needs +43% to break even). Simulator with
+  enemies hitting back (`run_sim_live.py`, `analyze_live.py` -> `fang_live_sim.json`): ranged 0.83 vs melee 0.93
+  enemies wounded at once over 18 s. Poke does not make up the gap.
