@@ -60,6 +60,7 @@ import {
   STICKERS,
   KIT_PAIR_RATE,
   AUGMENT_ITEMS,
+  TYPE_MIN,
 } from "@/lib/engine/build-engine";
 import { bundleEngine, ENGINE_OUT } from "../../scripts/build-engine.mjs";
 
@@ -376,6 +377,15 @@ describe("build engine", () => {
     expect(path("Jinx", [1067])).not.toContain(2502); // Rejuvenation: Unending Despair
     for (const [c, a] of [["Katarina", 3059], ["Zac", 1205], ["Rumble", 1205], ["Katarina", 1205]] as const)
       expect(path(c, [a]).filter((i) => TEAR.includes(i)), `${c} ${a}`).toEqual([]);
+    // a confirmed pair most holders follow only overrides the kit for an item with no damage type: Dual Wield -> Blade
+    // of the Ruined King (54% of holders) stays off Orianna and Ahri (AD under 1% of their legendaries), and stays an
+    // option for Lulu, whose players build AD
+    const dw = AUGMENT_ITEMS.find((x) => x.augment === 1225 && x.item === 3153)!;
+    expect(dw.rate).toBeGreaterThanOrEqual(KIT_PAIR_RATE);
+    for (const c of ["Orianna", "Ahri"]) expect(path(c, [1225]), c).not.toContain(3153);
+    expect(champs.find((x) => x.id === "Lulu")!.typeShare!.ad).toBeGreaterThanOrEqual(TYPE_MIN);
+    // Steel Your Heart -> Heartsteel (no damage type, 99%) still joins any champion
+    expect(path("Orianna", [1152])).toContain(3084);
   }, 30_000);
 
   it("a rushed item must fit the build's damage type unless ADAPt converts it", () => {

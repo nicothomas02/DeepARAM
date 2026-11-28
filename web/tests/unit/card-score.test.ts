@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alongCore, augmentPrior, followed, priorLeads, fullPicks, realFullPicks, laterItems, skipsBoots, slotItems, type ItemRow } from "@/lib/card-score";
+import { alongCore, augmentPrior, followed, priorLeads, fullPicks, realFullPicks, laterItems, scoreRows, skipsBoots, slotItems, type ItemRow } from "@/lib/card-score";
 
 describe("followed", () => {
   it("keeps a rare build from leading the list", () => {
@@ -134,5 +134,15 @@ describe("augment cross-champion prior", () => {
     const list = [row(1, 0.52, 150), row(2, 0.52, 150), row(3, 0.5, 6000), row(4, 0.49, 6000)];
     const out = priorLeads(list, (id) => (id === 1 ? 0.03 : id === 2 ? -0.03 : 0), fit);
     expect(out.get(1)!).toBeGreaterThan(out.get(2)!);
+  });
+});
+
+// Champion study 2026-11-28: Bel'Veth's skill order led with W>E>Q from 5 wins in 7 lobby games over Q>E>W's 14 of 21,
+// because a 0-of-2 and a 1-of-1 row had no noise of their own and made the list's spread look real.
+describe("scoreRows on a few-game list", () => {
+  it("doesn't let a 7-game row lead a 21-game one on a few points", () => {
+    const row = (name: string, wins: number, games: number) => ({ name, winRate: wins / games, pickRate: games / 47, games });
+    const out = scoreRows([row("QEW", 14, 21), row("EQW", 7, 16), row("WEQ", 5, 7), row("WQE", 0, 2), row("EWQ", 1, 1)]);
+    expect(out[0].name).toBe("QEW");
   });
 });

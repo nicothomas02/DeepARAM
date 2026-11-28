@@ -317,10 +317,13 @@ def test_trace_does_not_change_the_result(run_json, tmp_path):
 
 # Summons the replay draws: summon (u = its uid from 1000 up, x = model, a = how long it stays, ax/ay = where),
 # unsummon, sattack (u = the enemy it hits, by = its uid), and its uid in the pos triples while it's out.
-@pytest.mark.parametrize("champ, model", [("Ivern", "daisy"), ("Annie", "tibbers"), ("Viego", "viegosoul")])
-def test_trace_shows_summons(run_sim, tmp_path, champ, model):
+# Annie gets a fixed build: her searched best build can take Back To Basics, which seals Tibbers (her ultimate).
+@pytest.mark.parametrize("champ, model, extra", [("Ivern", "daisy", []),
+                                                 ("Annie", "tibbers", ["--items", "sorcerers,blackfire,lich_bane,rabadons,shadowflame,void_staff"]),
+                                                 ("Viego", "viegosoul", [])])
+def test_trace_shows_summons(run_sim, tmp_path, champ, model, extra):
     path = tmp_path / "t.json"
-    run_sim("mayhem_sim", ["--champ", champ, "--trials", "60", "--seed", "1", "--json", "--trace", path], check=True)
+    run_sim("mayhem_sim", ["--champ", champ, "--trials", "60", "--seed", "1", "--json", "--trace", path] + extra, check=True)
     ev = load_json(path)["events"]
     summons = [e for e in ev if e["k"] == "summon"]
     assert summons and all(e["x"] == model and e["u"] >= 1000 for e in summons), summons[:3]

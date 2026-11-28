@@ -13,6 +13,9 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
+import { TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { damageTypes } from "./damage-types";
+
 import { orderedCores } from "./champion-history";
 import {
   ITEM_TIERS,
@@ -32,6 +35,10 @@ import { matesOf, type Mate } from "./duos";
 import { officialStyleLabels } from "./build-tags";
 import { skillOrders } from "./skill-orders";
 import { archmageRoutes, ASHE, type ArchmageRoute } from "./archmage-route";
+
+// What each item gives (damage-types kinds), read once: the same for every champion.
+let kindsCache: Record<string, string[]> | null = null;
+const itemKinds = () => (kindsCache ??= damageTypes().items);
 
 // The ranked tables on a champion page (/champions/<Alias>): skill orders, item paths, augments,
 // teammates, Mayhem's ability changes and base stats. Every row with a win rate also carries its
@@ -96,7 +103,7 @@ const START_MIN_GAMES = 2000;
 /** One build style on the card: its own core, start, later and situational items, and its augments (estimated). */
 export type BuildOption = {
   style: string;
-  /** Share of the champion's games. */
+  /** Share of the champion's games: its style's share of their legendary buys (a niche build's own share of games). */
   share: number;
   games: number;
   winRate: number;
@@ -288,8 +295,16 @@ export function itemStyles(ro: string[]): string[] {
   if (r.has("onhit") || r.has("ap_onhit")) out.push("onhit");
   if (r.has("lethality")) out.push("lethality");
   if (r.has("ap") || r.has("ap_onhit") || r.has("ap_tank")) out.push("ap");
-  if ((r.has("ad") || r.has("ability_ad")) && !r.has("crit") && !r.has("lethality") && !r.has("onhit")) out.push("fighter");
+  // bruiser counts as AD, as in data/estimates/build_archetypes.py (champion study 2026-11-28: Sundered Sky, Sterak's
+  // Gage and Overlord's Bloodmail held no style, so AD bruisers' fighter share left them out)
+  if ((r.has("ad") || r.has("ability_ad") || r.has("bruiser")) && !r.has("crit") && !r.has("lethality") && !r.has("onhit")) out.push("fighter");
   return out;
+}
+
+/** The build styles an item counts toward on a build card: its damage styles, plus tank and enchanter. */
+export function buildStyles(ro: string[]): string[] {
+  const r = new Set(ro);
+  return [...itemStyles(ro), ...(r.has("tank") || r.has("ap_tank") ? ["tank"] : []), ...(r.has("support") ? ["enchanter"] : [])];
 }
 
 export function championPage(alias: string): ChampionPage | null {
@@ -522,10 +537,33 @@ export function championPage(alias: string): ChampionPage | null {
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     return { ...row, later, ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
+  // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
+  const typeShare = (() => {
+    const AD = ["ad", "crit", "lethality", "onhit", "ability_ad"], AP = ["ap", "ap_onhit"];
+    const n = { ap: 0, ad: 0 };
+    for (const r of single) {
+      if (r.tier !== "legendary") continue;
+      const ro = itemRoles(r.items[0]);
+      const ap = ro.some((x) => AP.includes(x)), ad = ro.some((x) => AD.includes(x));
+      if (ap !== ad) n[ap ? "ap" : "ad"] += r.pickRate;
+    }
+    const t = n.ap + n.ad;
+    return t ? { ap: Math.round((n.ap / t) * 1000) / 1000, ad: Math.round((n.ad / t) * 1000) / 1000 } : { ap: 0, ad: 0 };
+  })();
   // Augment-triggered swaps for a core (lib/augment-swaps.ts augmentSwaps): rule-based tips, labelled as such.
   const legendaryPool = single.filter((r) => r.tier === "legendary");
   // Best item DeepScore first among the augment tips too (Nico 2026-11-24: "sort by best at top").
   const swapScore = new Map(scoreSingles(legendaryPool).map((r) => [r.items[0], r.deepScore ?? -Infinity]));
+  // An augment tip of one damage type only where the champion's players build that type (TYPE_MIN, the engine's kitFit
+  // gate), unless the tip's augment converts types (ADAPt, EscAPADe): "With Dual Wield, 54% of players build Blade of
+  // the Ruined King" showed on Orianna, Ahri and Mel, who build AD in under 1% of their legendaries.
+  const kinds = itemKinds();
+  const tipFits = (sw: AugmentSwap) => {
+    const t = kinds[String(sw.item >= 100000 ? sw.item % 10000 : sw.item)] ?? [];
+    const p0 = t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : null;
+    if (!p0 || typeShare[p0] >= TYPE_MIN || (typeShare.ap === 0 && typeShare.ad === 0)) return true;
+    return sw.augments.some((a) => TO_AP.has(a) || TO_AD.has(a));
+  };
   const swapsFor = (c: ItemRow | undefined): AugmentSwap[] =>
     c
       ? augmentSwaps(
@@ -535,7 +573,8 @@ export function championPage(alias: string): ChampionPage | null {
           itemRoles,
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
-        ).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
+          typeShare,
+        ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
@@ -594,6 +633,32 @@ export function championPage(alias: string): ChampionPage | null {
       .map((a) => ({ style: a.style, deepScore: a === mainArch ? mainScore : scored.find((r) => r.style === a.style)?.deepScore }))
       .sort((x, y) => Number(!!archetypes.find((a) => a.style === x.style)?.niche) - Number(!!archetypes.find((a) => a.style === y.style)?.niche) || (y.deepScore ?? 0) - (x.deepScore ?? 0));
   })();
+  // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
+  // styles). The feed lists only a champion's top few 3-item cores, so the archetype's share (among those) put AP
+  // Ezreal at 93% where 41% of his typed buys are AP, and AP Ashe at 92% (champion study 2026-11-28). Niche builds
+  // keep their own share of games. Estimated: a buy share stands for a share of players.
+  const buyShare = (() => {
+    const n: Record<string, number> = {};
+    let t = 0;
+    for (const r of single) {
+      if (r.tier !== "legendary") continue;
+      const st = buildStyles(itemRoles(r.items[0]));
+      if (!st.length) continue;
+      t += r.pickRate;
+      for (const x of st) n[x] = (n[x] ?? 0) + r.pickRate / st.length;
+    }
+    // A style with no build of its own counts toward the champion's build of the same kind (crit and lethality
+    // Ezreal buy toward his AD build), the biggest one when there are two.
+    const kindOf = (x: string) => (x === "ap" || x === "enchanter" ? "ap" : x === "tank" ? "tank" : "ad");
+    const shown = archetypes.filter((a) => !a.niche).map((a) => a.style);
+    const out: Record<string, number> = Object.fromEntries(shown.map((x) => [x, n[x] ?? 0]));
+    for (const [x, v] of Object.entries(n)) {
+      if (shown.includes(x)) continue;
+      const to = shown.filter((y) => kindOf(y) === kindOf(x)).sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0))[0];
+      if (to) out[to] += v;
+    }
+    return (a: Archetype) => (a.niche || !t || !out[a.style] ? a.share : Math.round((out[a.style] / t) * 1000) / 1000);
+  })();
   const builds: BuildOption[] = !mainArch
     ? []
     : archScores
@@ -602,7 +667,7 @@ export function championPage(alias: string): ChampionPage | null {
           const augs = a.niche ? [...(a.triggers ?? [])] : Object.values(a.augments ?? {}).flat();
           const nicheOf = a.niche ? { niche: true, triggers: a.triggers ?? [] } : {};
           if (a === mainArch)
-            return { style: a.style, share: a.share, games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
+            return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
               core: core[0], start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
           const coreIds = (a.core ?? []).map(known);
           // A style whose core already holds boots (Bel'Veth: Gluttonous Greaves) gets no second pair.
@@ -611,7 +676,13 @@ export function championPage(alias: string): ChampionPage | null {
           const row: ItemRow = { items: coreIds, ...rated(a.win_rate, a.share), boots: bootsId, bootsAt: bootsId !== undefined ? (playedSlot ?? undefined) : undefined };
           const st = scoredStart.find((r) => startFollowed(r) && fits(row)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(row)(r)) ?? null;
           const ordered = buyingOrder(st ? startFirst(coreIds, st.items, itemParts, standalone) : coreIds, orderRows).items;
-          const c0: ItemRow = { ...row, items: ordered, rest: withoutClashes((a.later ?? []).map(known).filter((i) => !ordered.includes(i)), ordered).slice(0, 3) };
+          // The style's later items fill the path to six (core, boots and rest), then the champion's six-item builds holding
+          // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
+          // items, its 3-item core + boots + 3 later; fighter Ezreal four, no later items).
+          const room = Math.max(0, 6 - ordered.length - (bootsId !== undefined ? 1 : 0));
+          const fromLater = withoutClashes((a.later ?? []).map(known).filter((i) => !ordered.includes(i)), ordered).slice(0, room);
+          const filled = [...fromLater, ...withoutClashes(restOfBuild([...ordered, ...fromLater], bootsId, full, isBoots), [...ordered, ...fromLater])].slice(0, room);
+          const c0: ItemRow = { ...row, items: ordered, rest: filled };
           const c: ItemRow = withLater(c0);
           // The style's own starters only when they fit its build: the estimate falls back to the champion's most picked
           // starter of any style (crit Miss Fortune got Fated Ashes + Tear; champion review 2026-11-24, G4).
@@ -620,7 +691,7 @@ export function championPage(alias: string): ChampionPage | null {
           const driven = (r: ItemRow) => starting.some((x) => x.augment && x.items.length === r.items.length && x.items.every((i) => r.items.includes(i)));
           // A niche build with no start of its own begins like the champion's card (its players' starts aren't known apart).
           const start = st ?? (own && fits(row)(own) && !driven(own) ? own : null) ?? estimatedStart({ ...row, items: ordered }) ?? (a.niche ? cardStart : null);
-          return { style: a.style, share: a.share, games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: false, ...nicheOf,
+          return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: false, ...nicheOf,
             core: c, start, situational: situationalItems(c, single, full, traits), augmentSwaps: swapsFor(c), rush: rushParts(c.items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
         });
   // AP Ashe follows AramHex's Archmage guide (Nico 2026-11-24): the haste route, from her AP build's own items.
@@ -655,18 +726,7 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
-    typeShare: (() => {
-      const AD = ["ad", "crit", "lethality", "onhit", "ability_ad"], AP = ["ap", "ap_onhit"];
-      const n = { ap: 0, ad: 0 };
-      for (const r of single) {
-        if (r.tier !== "legendary") continue;
-        const ro = itemRoles(r.items[0]);
-        const ap = ro.some((x) => AP.includes(x)), ad = ro.some((x) => AD.includes(x));
-        if (ap !== ad) n[ap ? "ap" : "ad"] += r.pickRate;
-      }
-      const t = n.ap + n.ad;
-      return t ? { ap: Math.round((n.ap / t) * 1000) / 1000, ad: Math.round((n.ad / t) * 1000) / 1000 } : { ap: 0, ad: 0 };
-    })(),
+    typeShare,
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
     // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
     styleShare: (() => {
