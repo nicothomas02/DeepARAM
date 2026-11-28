@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "적중 시 효과를 적용하므로 적중할 때마다 재사용 대기시간도 줄어듭니다.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "위키 기준 회전 스킬이라 피해량이 늘고 재사용 대기시간도 줄어듭니다.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "치명타가 터지고 그 치명타로도 회복하므로 치명타 빌드는 이 스킬로도 회복합니다.",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q가 켜져 있는 동안 공격 사거리 100과 공격 속도 40%도 얻습니다."
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q가 켜져 있는 동안 공격 사거리 100과 공격 속도 40%도 얻습니다.",
+ "She can't cast her R while this augment's barrage is firing.": "이 증강의 연사가 나가는 동안에는 R을 쓸 수 없습니다."
 }

@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Applique les effets à l'impact, donc chaque coup réduit aussi tes délais de récupération.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Une compétence tournoyante selon le wiki, donc elle inflige plus de dégâts et revient plus vite.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Peut faire des coups critiques, et ces critiques soignent aussi : un build critique se soigne avec cette compétence.",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Tant que son Q est actif, elle gagne aussi 100 de portée d'attaque et 40 % de vitesse d'attaque."
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Tant que son Q est actif, elle gagne aussi 100 de portée d'attaque et 40 % de vitesse d'attaque.",
+ "She can't cast her R while this augment's barrage is firing.": "Elle ne peut pas lancer son R pendant la salve de cet augment."
 }

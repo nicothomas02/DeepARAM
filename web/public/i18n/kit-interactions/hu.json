@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Találati hatásokat alkalmaz, így minden találat a töltési idődet is csökkenti.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "A wiki szerint pörgő képesség, így több sebzést okoz és hamarabb újra elérhető.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kritikusat sebezhet, és ezek a kritikus találatok gyógyítanak is, így egy kritikus build ebből a képességből is gyógyul.",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Amíg a Q-ja aktív, 100 támadótávot és 40% támadási sebességet is kap."
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Amíg a Q-ja aktív, 100 támadótávot és 40% támadási sebességet is kap.",
+ "She can't cast her R while this augment's barrage is firing.": "Amíg ennek a fejlesztésnek a sortüze tart, nem használhatja az R-jét."
 }

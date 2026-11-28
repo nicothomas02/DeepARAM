@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "İsabet etkilerini uygular, bu yüzden her isabet bekleme sürelerini de kısaltır.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Wiki'ye göre dönen bir yetenek, bu yüzden daha fazla hasar verir ve daha çabuk hazır olur.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kritik vurabilir ve bu kritikler de iyileştirir, bu yüzden kritik dizilimi bu yetenekten de iyileşir.",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q'su açıkken ayrıca 100 saldırı menzili ve %40 saldırı hızı kazanır."
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q'su açıkken ayrıca 100 saldırı menzili ve %40 saldırı hızı kazanır.",
+ "She can't cast her R while this augment's barrage is firing.": "Bu güçlendirmenin atış yağmuru sürerken R'sini kullanamaz."
 }

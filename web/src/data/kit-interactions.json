@@ -761,6 +761,15 @@
    ],
    "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
    "confirmed": true
+  },
+  {
+   "champion": "Samira",
+   "augment": 2005,
+   "keys": [
+    "R"
+   ],
+   "text": "She can't cast her R while this augment's barrage is firing.",
+   "confirmed": true
   }
  ]
 }

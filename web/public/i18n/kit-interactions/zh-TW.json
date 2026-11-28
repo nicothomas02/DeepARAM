@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "會觸發攻擊特效，所以每次命中也會縮短你的冷卻。",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "據維基這是旋轉技能，所以傷害更高、冷卻更快。",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q持續期間她還獲得100攻擊距離和40%攻擊速度。"
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q持續期間她還獲得100攻擊距離和40%攻擊速度。",
+ "She can't cast her R while this augment's barrage is firing.": "這個強化符文的連射期間，她無法施放R。"
 }

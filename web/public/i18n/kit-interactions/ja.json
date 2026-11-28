@@ -77,5 +77,6 @@
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "通常攻撃時効果を発動するので、命中するたびにクールダウンも短くなる。",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "wikiによると回転スキルなので、ダメージが増えてクールダウンも短くなる。",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "クリティカルが発生し、そのクリティカルも回復するので、クリティカルビルドならこのスキルでも回復できる。",
- "While her Q is up she also gets 100 attack range and 40% attack speed.": "Qの効果中は、さらに通常攻撃の射程+100と攻撃速度+40%を得る。"
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Qの効果中は、さらに通常攻撃の射程+100と攻撃速度+40%を得る。",
+ "She can't cast her R while this augment's barrage is firing.": "このオーグメントの連射中はRを使えない。"
 }
