@@ -23,15 +23,21 @@ function matchRank(name: string, q: string, f: string) {
 
 /** The entries matching `query`, ranked. "kaisa" finds Kai'Sa, "monkey king" finds Wukong (by its page address)
  * and 阿狸 finds Ahri (by `alt`); a query that is only punctuation still matches as typed. `local` gives an entry's
- * name in the page's language. */
-export function rankSearch(items: SearchItem[], query: string, local: (i: SearchItem) => string = (i) => i.name) {
+ * name in the page's language. `words` gives an item's shop search words ("tabi" finds Plated Steelcaps); a match
+ * there ranks one step below the same match on a name. */
+export function rankSearch(
+  items: SearchItem[],
+  query: string,
+  local: (i: SearchItem) => string = (i) => i.name,
+  words: (i: SearchItem) => string[] = (i) => i.words ?? [],
+) {
   const q = query.trim().toLowerCase();
   const f = foldName(q);
   const ranked: { it: SearchItem; g: number; m: number; i: number }[] = [];
   items.forEach((it, i) => {
     const names = [it.name, local(it)];
     if (it.ref?.[0] === "champions") names.push(it.href.split("/").pop() ?? "", ...(it.alt ?? []));
-    const ms = names.map((n) => matchRank(n, q, f)).filter((m) => m >= 0);
+    const ms = [...names.map((n) => matchRank(n, q, f)), ...words(it).map((w) => matchRank(w, q, f)).filter((m) => m >= 0).map((m) => m + 1)].filter((m) => m >= 0);
     if (ms.length) ranked.push({ it, g: groupRank(it.group), m: Math.min(...ms), i });
   });
   return ranked.sort((a, b) => a.g - b.g || a.m - b.m || a.i - b.i).map((r) => r.it);
