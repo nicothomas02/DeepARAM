@@ -210,4 +210,13 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
       expect(new Set(keys).size, a).toBe(keys.length);
     }
   }, 120000);
+
+  it("shows an augment's item tip only where the champion's players build its damage type", () => {
+    // Dual Wield -> Blade of the Ruined King (AD) is a tip on Lulu (AD in about a quarter of her legendaries), not on
+    // Orianna or Ahri, who build AD in under 1%
+    const tip = (c: string) => championPage(c)!.augmentSwaps.some((s) => s.item === 3153 && s.augments.includes(1225));
+    expect(tip("Orianna")).toBe(false);
+    expect(tip("Ahri")).toBe(false);
+    expect(championPage("Lulu")!.typeShare.ad).toBeGreaterThan(0.03);
+  }, 120000);
 });
