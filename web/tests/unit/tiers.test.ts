@@ -131,3 +131,44 @@ describe("Fitted next-patch estimate", () => {
     expect(trueSpread([0.5, 0.5], [0.1, 0.1])).toBeGreaterThan(0);
   });
 });
+
+// Build rows (Nico 2026-11-28, "own row per build"; data/estimates/tier_splits.json, lib/tiers.ts SPLIT_GAP).
+describe("champStats build rows", () => {
+  const rows = Array.from({ length: 60 }, (_, i) => row(`C${i}`, 0.44 + i * 0.002, 0.05));
+  const plain = champStats(rows, new Set(["16.20"]), { "16.20": 40_000_000 });
+  const mid = "C30";
+
+  it("splits a champion whose builds' DeepScores differ by SPLIT_GAP or more, leaving everyone else's score alone", () => {
+    const out = champStats(rows, new Set(["16.20"]), { "16.20": 40_000_000 }, false, undefined, {
+      [mid]: [
+        { style: "enchanter", share: 0.4, lead: 0.03 },
+        { style: "ap", share: 0.6, lead: -0.02 },
+      ],
+    });
+    expect(out).toHaveLength(61);
+    const mine = out.filter((c) => c.name === mid);
+    expect(mine.map((c) => c.build).sort()).toEqual(["ap", "enchanter"]);
+    const ench = mine.find((c) => c.build === "enchanter")!;
+    const ap = mine.find((c) => c.build === "ap")!;
+    expect(ench.deepScore).toBeGreaterThan(ap.deepScore + 7);
+    expect(ench.win_rate).toBeCloseTo(0.44 + 30 * 0.002 + 0.03, 6);
+    expect(ench.pick_rate).toBeCloseTo(0.05 * 0.4, 6);
+    expect(ench.champ_win_rate).toBeCloseTo(0.44 + 30 * 0.002, 6);
+    // On the champions' own scale: nobody else's DeepScore moves.
+    for (const c of out.filter((c) => !c.build)) expect(c.deepScore).toBe(plain.find((p) => p.name === c.name)!.deepScore);
+    // Still best first.
+    out.forEach((c, i) => i && expect(c.score).toBeLessThanOrEqual(out[i - 1].score));
+  });
+
+  it("keeps one row when the builds score close together (Ashe's crit and AP)", () => {
+    const out = champStats(rows, new Set(["16.20"]), { "16.20": 40_000_000 }, false, undefined, {
+      [mid]: [
+        { style: "crit", share: 0.38, lead: 0.0017 },
+        { style: "ap", share: 0.62, lead: -0.001 },
+      ],
+    });
+    expect(out).toHaveLength(60);
+    expect(out.find((c) => c.name === mid)!.build).toBeUndefined();
+    expect(out.find((c) => c.name === mid)!.deepScore).toBe(plain.find((p) => p.name === mid)!.deepScore);
+  });
+});
