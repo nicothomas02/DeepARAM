@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "avantaj între build-urile terminate",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Avantajul între build-urile terminate compară obiectul cu celelalte build-uri complete ale campionilor săi, astfel încât un campion ale cărui meciuri terminate merg pur și simplu mai bine sau mai rău nu contează pentru sau împotriva lui. Locul {n} din {total} obiecte legendare după acest criteriu."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Avantajul între build-urile terminate compară obiectul cu celelalte build-uri complete ale campionilor săi, astfel încât un campion ale cărui meciuri terminate merg pur și simplu mai bine sau mai rău nu contează pentru sau împotriva lui. Locul {n} din {total} obiecte legendare după acest criteriu.",
+ "What it's built for": "Pentru ce se construiește",
+ "#{rank} of {of}": "#{rank} din {of}",
+ "{v} alive": "{v} în viață",
+ "{v} damage taken": "{v} daune primite",
+ "{v} damage blocked": "{v} daune blocate",
+ "{v} healing": "{v} vindecare",
+ "{v} shielding": "{v} scuturi",
+ "{v} heals and shields": "{v} vindecare și scuturi",
+ "{v} crowd control": "{v} control de mulțime",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Locul acestui obiect printre cele zece obiecte ținute cel mai des de fiecare campion, judecat după ce construiește rolul său: simulatorul joacă build-ul real cu și fără fiecare obiect, iar amestecul fiecărui rol de daune, daune primite, control de mulțime, vindecare și scuturi este ajustat pe ratele reale de victorie ale obiectelor (patch {patch}). Un rol al cărui amestec nu bate doar daunele pe două patch-uri este judecat după daune."
 }

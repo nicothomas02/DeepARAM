@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "ganho entre builds concluídas",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "O ganho entre builds concluídas compara o item com as outras builds completas dos seus campeões, então um campeão cujas partidas concluídas simplesmente vão melhor ou pior não conta a favor nem contra. Posição {n} de {total} itens lendários por esse critério."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "O ganho entre builds concluídas compara o item com as outras builds completas dos seus campeões, então um campeão cujas partidas concluídas simplesmente vão melhor ou pior não conta a favor nem contra. Posição {n} de {total} itens lendários por esse critério.",
+ "What it's built for": "Para que é construído",
+ "#{rank} of {of}": "nº {rank} de {of}",
+ "{v} alive": "{v} vivo",
+ "{v} damage taken": "{v} dano recebido",
+ "{v} damage blocked": "{v} dano bloqueado",
+ "{v} healing": "{v} cura",
+ "{v} shielding": "{v} escudos",
+ "{v} heals and shields": "{v} cura e escudos",
+ "{v} crowd control": "{v} controle de grupo",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Onde este item fica entre os dez itens mais mantidos por cada campeão, julgado pelo que a função dele constrói itens: o simulador joga a build real com e sem cada item, e a mistura de cada função entre dano, dano recebido, controle de grupo, cura e escudos é ajustada nas taxas de vitória reais dos itens (patch {patch}). Uma função cuja mistura não supera só o dano em dois patches é julgada por dano."
 }
