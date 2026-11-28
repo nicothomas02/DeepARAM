@@ -27,6 +27,7 @@ var DeepEngine = (() => {
     AUGMENT_SCREENS: () => AUGMENT_SCREENS,
     AUGMENT_SHIFT: () => AUGMENT_SHIFT,
     BACK_TO_BASICS: () => BACK_TO_BASICS,
+    BLOCKED_BY_ITEM: () => BLOCKED_BY_ITEM,
     BUILD_CHANGERS: () => BUILD_CHANGERS,
     CC_ITEMS: () => CC_ITEMS,
     COMBO_CAP: () => COMBO_CAP,
@@ -5732,7 +5733,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.25";
+  var ENGINE_VERSION = "1.4.26";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -5864,7 +5865,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var FLASH_AUGMENTS = /* @__PURE__ */ new Set(["flashy", "flash2", "flashbang"]);
   var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
   var REQUIRES = { 1187: [1116], 187: [116] };
-  var locked = (id, taken) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
+  var BLOCKED_BY_ITEM = { 1134: [3085], 134: [3085] };
+  var locked = (id, taken, items = []) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r)) || !!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 1e4));
   function augmentConflict(picks, taken, id) {
     if (!RULES.augmentConflicts.on) return null;
     const nm = (x) => picks.augments[x]?.[0] ?? "";
@@ -5996,7 +5998,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const gone = new Set(RULES.seenAugments.on ? opts.seen ?? [] : []);
     const left = /* @__PURE__ */ new Map();
     for (const [id] of own) {
-      if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
+      if (taken.includes(id) || gone.has(id) || locked(id, taken, opts.items)) continue;
       const r = picks.augments[id]?.[1] ?? "";
       left.set(r, (left.get(r) ?? 0) + 1);
     }
@@ -6021,7 +6023,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
             best = p;
             mate = other;
           }
-        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id], opts.items) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
@@ -6136,7 +6138,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const done = new Set(RULES.rerollOnce.on ? opts.rerolled ?? [] : []);
     const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
     const gone = /* @__PURE__ */ new Set([...taken, ...offered.map((o) => o.id), ...RULES.seenAugments.on ? opts.seen ?? [] : []]);
-    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
+    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => a.score);
     const pool = poolAt(r);
     if (pool.length < 5) return null;
     const low = Math.min(...pool);

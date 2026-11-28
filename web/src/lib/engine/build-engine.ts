@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.25";
+export const ENGINE_VERSION = "1.4.26";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -340,7 +340,12 @@ export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege
 /** Augments the game only offers once you hold another (wiki: Flashbang "cannot be rolled unless you have the Flashy
  *  augment"): without it they are never drawn, so they count in no reroll pool and as no combo partner. */
 export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
-export const locked = (id: number, taken: number[]) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
+/** Augments the game stops offering once you own an item (wiki note: Draw Your Sword "is not offered if the champion
+ *  has built Runaan's Hurricane"). */
+export const BLOCKED_BY_ITEM: Record<number, number[]> = { 1134: [3085], 134: [3085] };
+/** True when augment `id` can't be drawn now: it needs an augment you don't hold, or an item you own rules it out. */
+export const locked = (id: number, taken: number[], items: number[] = []) =>
+  (!!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r))) || (!!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 10000)));
 
 /** Why augment `id` can't work with what you took, or null (augmentConflicts). */
 export function augmentConflict(picks: Picks, taken: number[], id: number): string | null {
@@ -533,7 +538,7 @@ export function rankAugments(
   picks: Picks,
   champ: string,
   taken: number[],
-  opts: { lucky?: boolean; seen?: number[]; headliner?: string; tier?: string; stickers?: Record<string, number>; empower?: string | null } = {},
+  opts: { lucky?: boolean; seen?: number[]; headliner?: string; tier?: string; stickers?: Record<string, number>; empower?: string | null; items?: number[] } = {},
 ): RankedAugment[] {
   const ck = keyIn(picks.champions, champ);
   const own = ck ? picks.champions[ck] : [];
@@ -542,7 +547,7 @@ export function rankAugments(
   // The champion's augments left at each tier: a partner is one of these (tierOdds).
   const left = new Map<string, number>();
   for (const [id] of own) {
-    if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
+    if (taken.includes(id) || gone.has(id) || locked(id, taken, opts.items)) continue;
     const r = picks.augments[id]?.[1] ?? "";
     left.set(r, (left.get(r) ?? 0) + 1);
   }
@@ -568,7 +573,7 @@ export function rankAugments(
         if (taken.includes(other)) {
           bonus += p;
           if (p > best) { best = p; mate = other; }
-        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id], opts.items) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
@@ -734,7 +739,7 @@ export function rerollAdvice(
   ranked: RankedAugment[],
   offered: { id: number; score?: number | null; gold?: number | null }[],
   taken: number[],
-  opts: { seen?: number[]; rerolled?: number[]; headliner?: string } = {},
+  opts: { seen?: number[]; rerolled?: number[]; headliner?: string; items?: number[] } = {},
 ): RerollAdvice | null {
   if (!offered.length) return null;
   const tierOf = (id: number) => picks.augments[id]?.[1] ?? "";
@@ -746,7 +751,7 @@ export function rerollAdvice(
   // Command Line: the first reroll on a screen is hacked; using it turns the others back to normal.
   const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
   const gone = new Set([...taken, ...offered.map((o) => o.id), ...(RULES.seenAugments.on ? (opts.seen ?? []) : [])]);
-  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
+  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => a.score);
   const pool = poolAt(r);
   if (pool.length < 5) return null;
   const low = Math.min(...pool);

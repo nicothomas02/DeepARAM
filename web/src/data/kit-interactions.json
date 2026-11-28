@@ -359,6 +359,7 @@
    "champion": "Katarina",
    "augment": 1214,
    "keys": [
+    "P",
     "R"
    ],
    "text": "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner."
@@ -368,9 +369,10 @@
    "augment": 1214,
    "keys": [
     "Q",
+    "E",
     "R"
    ],
-   "text": "His Q axes and R count as spinning, so they deal more damage and come back sooner."
+   "text": "His Q axes, E and R count as spinning, so they deal more damage and come back sooner."
   },
   {
    "champion": "Samira",
@@ -528,6 +530,14 @@
    "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
   },
   {
+   "champion": "XinZhao",
+   "augment": 1214,
+   "keys": [
+    "R"
+   ],
+   "text": "His R is a spinning ability, so it deals more damage and comes back sooner."
+  },
+  {
    "champion": "Gangplank",
    "augment": 3018,
    "keys": [
@@ -631,6 +641,14 @@
     "P"
    ],
    "text": "She hops after every attack, so she keeps the full resistance stacks up."
+  },
+  {
+   "champion": "Kalista",
+   "augment": 1019,
+   "keys": [
+    "P"
+   ],
+   "text": "On her it gives 125% bonus attack speed instead of ability haste."
   },
   {
    "champion": "Swain",
