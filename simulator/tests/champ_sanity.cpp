@@ -348,6 +348,17 @@ int main(int argc, char** argv) {
             CHECK(meanDps(lib, *kennen, cap, ksc, 600) > meanDps(lib, noRush, cap, ksc, 600),
                   "Lightning Rush's attack speed adds damage");
         }
+        // Crimson Pact (League wiki): 160% of AP as bonus Health, 3.33% of bonus Health as AP.
+        const ChampionKit* vlad = lib.find("Vladimir");
+        CHECK(vlad && vlad->kitEffects.count("hp_per_ap") && vlad->kitEffects.count("ap_per_bonus_hp"),
+              "Vladimir's Crimson Pact is in his kit");
+        if (vlad) {
+            ChampionKit noPact = *vlad;
+            noPact.kitEffects.clear();
+            const Scenario vsc = lib.scenarioFor(*vlad);
+            const double hp = traceFight(lib, *vlad, cap, vsc, 0).maxHp, without = traceFight(lib, noPact, cap, vsc, 0).maxHp;
+            CHECK(hp > without + 100, "Crimson Pact turns Vladimir's ability power into Health");
+        }
         const ChampionKit* mundo = lib.find("DrMundo");
         CHECK(mundo && !mundo->abilities[1].hits.empty() && mundo->abilities[1].hits[0].perSecond,
               "Heart Zapper deals its damage every second");
