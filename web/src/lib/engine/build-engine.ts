@@ -849,7 +849,7 @@ export function offerWeightsFor(picks: Picks, champ?: string): (id: number) => n
   return (id) => w.get(id) ?? 1;
 }
 
-const NEXT_TIER: Record<string, string> = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
+export const NEXT_TIER: Record<string, string> = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
 /** hackedTierUp: points a hacked draw of this tier is worth above its own tier's scores, against the screen's cards
  *  (Transmute: Gold / Transmute: Prismatic vs a random draw of the tier they give, AramHex 16.23, 173 champions). */
 export const HACKED_TIER_UP: Record<string, number> = { gold: 0.5, prismatic: 1.1 };
