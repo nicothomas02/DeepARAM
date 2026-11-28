@@ -341,7 +341,7 @@ export default function Home() {
               ))}
             </div>
             <p className="card-note home-dps-note">
-              <T>Training dummy at 50% Health</T>
+              <T>Training dummy, full Health to zero</T>
             </p>
           </section>
         )}
