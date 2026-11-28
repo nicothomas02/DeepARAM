@@ -22,6 +22,10 @@ export type TeamFitData = {
   brackets?: Partial<Record<"casual" | "mid" | "high", Record<string, number>>>;
   /** The patch the brackets come from (the live one, or the one before until the live one has them). */
   bracketPatch?: string | null;
+  /** Expected pair synergy of two champions drawn by pick rate on the live patch (win-rate points / 100). Listed pairs
+   *  lean positive, so the raw sum of a team's ten pairs reads about +2.4 pts for an average team; Team edge subtracts
+   *  this per pair so 0 is an average team (archive check 2026-11-28, research/team-edge). */
+  pairMean?: number;
 };
 
 export type PairPart = { ally: string; boost: number; exact: boolean };
@@ -55,6 +59,19 @@ export function pairBoost(
       }
     }
   return { boost: n ? sum / n : 0, exact: false };
+}
+
+/** Team edge (champion select, both apps): the five champions' strength over 50% plus their ten pair synergies,
+ *  each pair measured against the average pair (`pairMean`), in win-rate points / 100. 0 = an average team. Checked on
+ *  1,250 archive games with each game's own patch: 1 pt of edge = 1.00 pt of win rate (95% CI 0.74-1.28). */
+export function teamEdge(d: TeamFitData, team: string[], strength = (a: string) => d.champions[a][0]): number {
+  const pm = d.pairMean ?? 0;
+  let v = 0;
+  team.forEach((a, i) => {
+    v += strength(a) - 0.5;
+    for (const b of team.slice(i + 1)) v += pairBoost(d, a, b).boost - pm;
+  });
+  return v;
 }
 
 /** Ranks `options` (every champion when empty) for a team that already has `allies`; best first.
