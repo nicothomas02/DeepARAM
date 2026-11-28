@@ -1,0 +1,140 @@
+"""The Simulator's augments against the League wiki's augment text (data/wiki/mayhem_augments.json and
+mayhem_augment_notes.json, from Module:MayhemAugmentData via data/wiki/mayhem_augments.py).
+
+The client files (tools/build_augments.py) set the numbers; these tests check the rules the wiki spells out
+and the numbers can't: what triggers an effect, and the melee/ranged split.
+"""
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from sim_paths import DATA_DIR, REPO, load_json
+
+WIKI = load_json(REPO / "data/wiki/mayhem_augments.json")
+NOTES = load_json(REPO / "data/wiki/mayhem_augment_notes.json")
+SIM = load_json(DATA_DIR / "augments.json")["augments"]
+ATTACK, ABILITY, HIT, IMMOBILIZE, DASH, TIMER, BOUND, CHANNEL = 1, 2, 3, 5, 6, 7, 10, 11
+
+
+def norm(name):
+    n = name.lower()
+    for p in ("pentakill: ", "quest: "):
+        n = n.replace(p, "")
+    return n.rstrip("!")
+
+
+WIKI_BY = {norm(k): v for k, v in WIKI.items()}
+NOTES_BY = {norm(k): v for k, v in NOTES.items()}
+
+
+def wiki(a):
+    return WIKI_BY.get(norm(a["name"]), "")
+
+
+# The wiki's opening words -> the trigger the simulator must use (trig_on codes, tools/augment_effects.py).
+TRIGGER_WORDS = [
+    (r"^(Basic attacks or abilities|Damaging basic attacks or abilities|Your damaging basic attacks and abilities"
+     r"|Basic attacks on-hit and ability hits)", {HIT}),
+    (r"^(Basic attacks on-hit|Your basic attacks|Your next basic attack|Basic attacks against|After casting an ability, "
+     r"your next basic attack)", {ATTACK}),
+    (r"^(Damaging abilities|Hitting an enemy champion with an ability|Your abilities apply on-hit|Dealing damage to an "
+     r"enemy champion with two separate abilities|Your ability hits)", {ABILITY, BOUND}),
+    (r"^Immobilizing or grounding", {IMMOBILIZE}),
+    (r"^(Dashing or blinking|After dashing)", {DASH}),
+    (r"^(Automatically cast|While in combat, automatically cast|Surrounds you)", {TIMER}),
+    (r"^For every second that you channel", {CHANNEL}),
+]
+
+
+def trig_augments():
+    return [(k, a) for k, a in SIM.items() if "trig_on" in (a.get("effects") or {})]
+
+
+@pytest.mark.parametrize("key,aug", trig_augments(), ids=[k for k, _ in trig_augments()])
+def test_trigger_matches_wiki_wording(key, aug):
+    text = wiki(aug)
+    for pattern, allowed in TRIGGER_WORDS:
+        if re.search(pattern, text):
+            assert aug["effects"]["trig_on"] in allowed, f"{aug['name']}: wiki says '{text[:80]}...'"
+            return
+    pytest.skip("no trigger wording the test reads")
+
+
+def test_trigger_wording_covers_most_augments():
+    """Guard against the wording table going stale: most triggered augments are checked."""
+    read = sum(1 for _, a in trig_augments() if any(re.search(p, wiki(a)) for p, _ in TRIGGER_WORDS))
+    assert read >= 25, read
+
+
+def test_twin_fire_fires_on_abilities():
+    # Wiki: "Damaging abilities against enemy champions launch..."; client tooltip: "On ability damage". It was
+    # modeled on attacks before.
+    assert SIM["twin_fire"]["effects"]["trig_on"] == ABILITY
+
+
+MELEE_RANGED = re.compile(r"(\d+(?:\.\d+)?)%? (?:to \d+(?:\.\d+)?%? )?\(melee\) / (\d+(?:\.\d+)?)%? (?:to \d+(?:\.\d+)?%? )?\(ranged\)")
+RANGED_KEYS = re.compile(r"(_ranged|__ranged)")
+
+
+@pytest.mark.parametrize("key", sorted(k for k, a in SIM.items() if MELEE_RANGED.search(wiki(a))))
+def test_melee_ranged_split_is_modeled(key):
+    """An augment the wiki gives melee and ranged values must carry a ranged value in the simulator, or no effect."""
+    a = SIM[key]
+    fx = {**(a.get("stats") or {}), **(a.get("effects") or {})}
+    if not fx:
+        pytest.skip("no effect in the simulator")
+    assert any(RANGED_KEYS.search(k) for k in fx), f"{a['name']}: {MELEE_RANGED.search(wiki(a)).group(0)}"
+
+
+@pytest.mark.parametrize("key,field", [("the_boom_and_the_bass", "trig_ranged"), ("takeem_down_down_down", "trig_ranged"),
+                                       ("third_times_the_harm", "trig_ranged"), ("juiced", "onhit_mana_ranged")])
+def test_ranged_share_matches_wiki(key, field):
+    """The ranged share (client mRangedMultiplier) equals the wiki's ranged/melee ratio."""
+    m = MELEE_RANGED.search(wiki(SIM[key]))
+    assert m, key
+    melee, ranged = float(m.group(1)), float(m.group(2))
+    assert SIM[key]["effects"][field] == pytest.approx(ranged / melee, abs=0.01)
+
+
+def test_symphony_of_war_ranged_values_match_wiki_notes():
+    notes = " ".join(NOTES_BY["symphony of war"])
+    m = re.search(r"13% to 18% \(melee\) / 8% to 12% \(ranged\)", notes)
+    assert m, notes
+    fx = SIM["symphony_of_war"]["effects"]
+    assert (fx["stack_as_l1"], fx["stack_as_l18"]) == (0.13, 0.18)
+    assert (fx["stack_as__ranged_l1"], fx["stack_as__ranged_l18"]) == (0.08, 0.12)
+    assert "10% (melee) / 8% (ranged)" in notes
+    assert (fx["stack2_full_vamp"], fx["stack2_full_vamp__ranged"]) == (0.1, 0.08)
+
+
+def test_endless_decimation_inner_ring():
+    text = wiki(SIM["endless_decimation"])
+    assert "460 radius" in text and "240 inner radius" in text and "50% damage" in text
+    fx = SIM["endless_decimation"]["effects"]
+    assert (fx["trig_around_me"], fx["trig_inner_radius"], fx["trig_inner_scale"]) == (460, 240, 0.5)
+    assert "minimum of 3 seconds" in text and fx["trig_cd_min"] == 3
+
+
+def test_jeweled_gauntlet_crit_per_ap():
+    assert "25% (+ 4.5% per 100 AP) critical strike chance" in wiki(SIM["jeweled_gauntlet"])
+    assert SIM["jeweled_gauntlet"]["effects"]["crit_per_ap"] == pytest.approx(0.045 / 100)
+
+
+def test_burn_sources_count_for_infernal_conduit():
+    """Wiki notes: Firebrand, Infernal Conduit and Pressure Cooker are Burn sources for its cooldown cut."""
+    line = next(n for n in NOTES_BY["infernal conduit"] if n.startswith("Eligible Augments for Burn"))
+    for name in re.split(r",\s*", line.split(":", 1)[1]):
+        key = next(k for k, a in SIM.items() if norm(a["name"]) == norm(name.strip()))
+        fx = SIM[key].get("effects") or {}
+        assert fx.get("trig_burn_ticks", 0) > 0 or fx.get("conduit_duration", 0) > 0, name
+
+
+def test_wiki_text_has_no_markup_left():
+    """The scraper turns every template into text and keeps its numbers (no {{...}}, file links or pipes)."""
+    for name, text in list(WIKI.items()) + [(k, " ".join(v)) for k, v in NOTES.items()]:
+        assert not re.search(r"\{\{|\}\}|\|link=|\dpx\||\[\[", text), name
+    assert "50 to 175 (melee) / 25 to 87.5 (ranged) (by level)" in WIKI["The Boom and the Bass"]
+    assert "44 to 320 (by level) (+ 140% bonus AD) (+ 76% AP)" in WIKI["Light 'em Up!"]
+    assert "Pressure Cooker" in WIKI  # the module's last entry

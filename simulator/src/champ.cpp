@@ -1095,6 +1095,20 @@ private:
         return out;
     }
 
+    // A "<key>__ranged" value replaces "<key>" for ranged champions (the client's ranged numbers, e.g. Symphony of
+    // War's Lethal Tempo and Conqueror heal); melee champions keep "<key>".
+    static Bag forRange(const Bag& b, bool ranged) {
+        static const std::string tag = "__ranged";
+        auto isRanged = [](const std::string& k) { return k.size() > tag.size() && k.compare(k.size() - tag.size(), tag.size(), tag) == 0; };
+        Bag out;
+        for (const auto& [k, v] : b)
+            if (!isRanged(k)) out[k] = v;
+        if (ranged)
+            for (const auto& [k, v] : b)
+                if (isRanged(k)) out[k.substr(0, k.size() - tag.size())] = v;
+        return out;
+    }
+
     static bool immobilizes(const Ability& a) { return !a.cc.empty() && a.cc != "slow" && a.cc != "silence"; }
 
     // Adaptive Force: Ability Power, or 0.6 bonus AD each when the build has more AD than AP.
@@ -1139,9 +1153,16 @@ private:
             hasImmobilize_ |= immobilizes(a);
         }
         double bestBlade = -1;
+        // Melee or ranged for the "__ranged" values: Draw Your Sword makes you melee, Kayle's kit ranged from level 6.
+        bool rangedFor = ch_.ranged;
         for (const Effect* e : effects) {
-            addBag(atLevel(e->stats), stats);
-            bags_.push_back(atLevel(e->effects));
+            if (get(e->effects, "sword_ad") > 0) rangedFor = false;
+            if (get(e->effects, "attack_range_set") > ch_.attackRange && sc_.level >= get(e->effects, "attack_range_level"))
+                rangedFor = true;
+        }
+        for (const Effect* e : effects) {
+            addBag(forRange(atLevel(e->stats), rangedFor), stats);
+            bags_.push_back(forRange(atLevel(e->effects), rangedFor));
             const Bag& f = bags_.back();
             addBag(f, fx_);
             if (lib_.items.count(e->key) && &lib_.items.at(e->key) == e) addBag(f, itemFx_);
@@ -1272,6 +1293,10 @@ private:
         bonusArmor_ = get(stats, "armor") + (hasDash_ ? get(fx_, "dash_armor") : 0.0) + rules_.mayhemResist(ch_.ranged);
         armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         bonusMr_ = get(stats, "mr") + (hasDash_ ? get(fx_, "dash_mr") : 0.0) + rules_.mayhemResist(ch_.ranged);
+        // "Increase your bonus armor / magic resistance by X%" (Fortified, Mystic Guard, Steadfaster Presence).
+        bonusArmor_ *= 1.0 + get(fx_, "bonus_armor_pct");
+        armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
+        bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct");
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
         // Resists-to-AD passives (Rammus' Spiked Shell: 15% of total armor and magic resist).
         bonusAd_ += get(fx_, "ad_per_armor") * armor_ + get(fx_, "ad_per_mr") * mr_;
@@ -2411,7 +2436,7 @@ private:
         const double conduitDur = get(fx_, "conduit_duration");
         if (conduitDur > 0 && e->alive && t_ >= e->conduitAt) {
             e->conduitAt = t_ + 1.0;
-            deal(e, get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
+            deal(e, get(fx_, "conduit_flat") + get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
             reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * conduitDur, 0.0, false);
         }
         if (!first) return;
@@ -2998,7 +3023,8 @@ private:
                    get(f, p + "own_hp") * maxHp_ + get(f, p + "bonus_hp") * bonusHp_ +
                    get(f, p + "bonus_armor") * bonusArmor_ + get(f, p + "bonus_mr") * bonusMr_ +
                    get(f, p + "max_mana") * maxMana_;
-        if (e) v += get(f, p + "max_hp") * e->maxHp + get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
+        if (e) v += (get(f, p + "max_hp") + get(f, p + "max_hp_per_ap") * ap_ + get(f, p + "max_hp_per_bonus_ad") * bonusAd_) * e->maxHp +
+                    get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
         return v;
     }
     DamageType typeOf(double code) const {
@@ -3040,10 +3066,20 @@ private:
         const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
         const DamageType type = typeOf(get(f, "trig_type", 1));
         const double onhit = get(f, "trig_onhit"), cc = get(f, "trig_cc");
+        // An inner ring that takes less (Endless Decimation: the handle's 240 radius takes 50%; only enemies on
+        // the outer edge heal you and cut the cooldown).
+        const double inner = get(f, "trig_inner_radius");
+        int outer = 0;
         for (Enemy* h : hit) {
             if (!h->alive) continue;
-            const double dmg = amountOf(f, "trig_", h) * scale * count * critF;
+            const bool inRing = inner > 0 && distTo(*h) < inner;
+            if (!inRing) ++outer;
+            const double dmg = amountOf(f, "trig_", h) * scale * count * critF * (inRing ? get(f, "trig_inner_scale", 1.0) : 1.0);
             if (dmg > 0) deal(h, dmg, type, SrcItems);
+            // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
+            // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
+            if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
+                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * get(f, "trig_burn_ticks"), 0.0, false);
             if (onhit > 0) {
                 applyOnHit(h, onhit * count);
                 // Ethereal Weapon: an ability's on-hit also triggers Mystic Punch (Nico 2026-11-20,
@@ -3058,7 +3094,10 @@ private:
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I');
-        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + get(f, "trig_heal_missing") * (maxHp_ - myHp_)) * scale * hsp_;
+        if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
+            ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
+        const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
+        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_;
         if (heal_ > 0) heal(heal_);
         return true;
     }
