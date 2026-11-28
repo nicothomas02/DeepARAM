@@ -80,6 +80,7 @@ FACTS = [
     ("Aurora", "R", "cc.duration", 2.0, "Between Worlds: slow them by 30% for 2 seconds"),
     ("Aurora", "R", "geometry.move", "dash", "Between Worlds: Aurora leaps in the target direction"),
     ("Aurora", "W", "geometry.move", "dash", "Across the Veil: Aurora hops in the target direction"),
+    ("Ambessa", "R", "geometry.move", "blink", "Public Execution: blinks behind the farthest enemy champion and seizes them"),
     ("Ryze", "Q", "hits.QDamageCalc.const", 310.0, "Overload: 75 to 155; Flux bonus 10 to 100% by Realm Warp's rank"),
 ]
 
