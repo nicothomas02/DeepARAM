@@ -356,9 +356,14 @@ describe("build engine", () => {
     expect(plan({ champ: listed, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     // nor a type its players don't build
     expect(plan({ champ: { ...champ, typeShare: { ap: 0.99, ad: 0.01 } }, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
-    // nor a mana item on a champion without mana (Tear items on Katarina, Zac, Rumble)
-    const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
+    // nor a Tear item on a champion without mana (Tear items on Katarina, Zac, Rumble)
+    const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, recipes: { ...k2.recipes, [String(id)]: [`#${id}`, 3000, [3070]] }, manaless: [champ.id] } as Kinds;
     expect(plan({ champ, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    // another mana item only when the champion's own builds list it (Malignance: 40% of Kennen's builds, 34% of Rumble's)
+    const k5 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
+    expect(plan({ champ, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: listed, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
+    expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
 
   it("an augment never adds an item that doesn't fit the kit (kitFit, 2026-11-28 replay of every archived moment)", async () => {
