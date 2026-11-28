@@ -21,8 +21,10 @@
   button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sub { color: var(--muted); font-size: 12px; }
-  #mine { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
-  #list { overflow-y: auto; border-right: 1px solid var(--line); padding: 8px; display: grid; gap: 4px; align-content: start; }
+  #mine { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 0; }
+  #side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px 8px 0; } .tools select { min-width: 0; width: 100%; } .tools #who { grid-column: 1 / -1; }
+  #list { overflow-y: auto; padding: 8px; display: grid; gap: 4px; align-content: start; flex: 1; }
   .g { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); width: 100%; }
   .g img.ch { width: 36px; height: 36px; border-radius: 8px; background: var(--raised); }
   .g .nm { font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
@@ -76,7 +78,7 @@
   dialog { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
   dialog::backdrop { background: rgb(0 0 0 / .85); }
   dialog img { display: block; max-width: 100vw; max-height: 100vh; }
-  @media (max-width: 760px) { #mine { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; } #list { border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 760px) { #mine { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; } #side { border-right: 0; border-bottom: 1px solid var(--line); } }
 </style>
 </head>
 <body>
@@ -88,7 +90,11 @@
   <button type="button" id="reload">Refresh</button>
   <span class="sub" id="status"></span>
 </header>
-<div id="mine"><nav id="list" aria-label="Games"></nav><main id="game"><p class="empty">Loading your games…</p></main></div>
+<div id="mine"><div id="side"><div class="tools">
+  <select id="sort" aria-label="Sort games"><option value="new">Latest first</option><option value="old">Earliest first</option><option value="champ">Champion A to Z</option><option value="data">Most data first</option><option value="long">Longest game first</option><option value="short">Shortest game first</option></select>
+  <select id="only" aria-label="Show"><option value="">All games</option><option value="w">Wins</option><option value="l">Losses</option><option value="rec">Recorded by the app</option><option value="gap">Missing some data</option></select>
+  <select id="who" aria-label="Champion"><option value="">All champions</option></select>
+</div><nav id="list" aria-label="Games"></nav></div><main id="game"><p class="empty">Loading your games…</p></main></div>
 <div id="older"></div>
 <dialog id="big"><img id="bigimg" alt="Full-size game screen"></dialog>
 <script>
@@ -139,10 +145,32 @@
   async function loadList() {
     const was = games[current]?.id;
     status.textContent = "Reading your games…";
-    try { games = await call("replay_games"); } catch (e) { games = []; }
+    try { all = await call("replay_games"); } catch (e) { all = []; }
     await feeds;
+    const who = document.getElementById("who"), pickedChamp = who.value;
+    const seen = [...new Set(all.map((g) => g.champ).filter(Boolean))].map((c) => [c, champ(c).name]).sort((a, b) => a[1].localeCompare(b[1]));
+    who.replaceChildren(new Option("All champions", ""), ...seen.map(([c, n]) => new Option(`${n} (${all.filter((g) => g.champ === c).length})`, c)));
+    who.value = seen.some(([c]) => String(c) === pickedChamp) ? pickedChamp : "";
+    renderList(was);
+  }
+
+  // Sorting and filters (Nico 2026-11-28), remembered on this PC.
+  const dataCount = (g) => Object.values(has(g)).filter(Boolean).length;
+  const ORDER = { new: (a, b) => (b.at ?? 0) - (a.at ?? 0), old: (a, b) => (a.at ?? 0) - (b.at ?? 0),
+    champ: (a, b) => champ(a.champ).name.localeCompare(champ(b.champ).name) || (b.at ?? 0) - (a.at ?? 0),
+    data: (a, b) => dataCount(b) - dataCount(a) || (b.at ?? 0) - (a.at ?? 0), long: (a, b) => (b.secs ?? 0) - (a.secs ?? 0), short: (a, b) => (a.secs ?? 1e9) - (b.secs ?? 1e9) };
+  const ONLY = { "": () => true, w: (g) => g.win === true, l: (g) => g.win === false, rec: (g) => has(g).reads || has(g).app, gap: (g) => dataCount(g) < KINDS.length };
+  const sortEl = document.getElementById("sort"), onlyEl = document.getElementById("only"), whoEl = document.getElementById("who");
+  try { const [a, b] = JSON.parse(localStorage.getItem("replay-sort") || "[]"); if (a in ORDER) sortEl.value = a; if (b in ONLY) onlyEl.value = b; } catch (e) {}
+  [sortEl, onlyEl, whoEl].forEach((e) => e.addEventListener("change", () => {
+    try { localStorage.setItem("replay-sort", JSON.stringify([sortEl.value, onlyEl.value])); } catch (x) {}
+    renderList(games[current]?.id);
+  }));
+  let all = [];
+  function renderList(was) {
+    games = all.filter((g) => ONLY[onlyEl.value](g) && (!whoEl.value || String(g.champ) === whoEl.value)).sort(ORDER[sortEl.value]);
     const list = document.getElementById("list"); list.replaceChildren();
-    if (!games.length) { document.getElementById("game").replaceChildren(el("p", "empty", "No games here yet. Each Mayhem game shows up after it ends.")); status.textContent = ""; return; }
+    if (!all.length) { document.getElementById("game").replaceChildren(el("p", "empty", "No games here yet. Each Mayhem game shows up after it ends.")); status.textContent = ""; return; }
     games.forEach((g, i) => {
       const b = el("button", "g"); b.type = "button";
       const mid = el("div"), nm = el("div", "nm");
@@ -157,7 +185,8 @@
       b.addEventListener("click", () => show(i));
       list.append(b);
     });
-    status.textContent = `${games.length} games`;
+    status.textContent = games.length === all.length ? `${all.length} games` : `${games.length} of ${all.length} games`;
+    if (!games.length) { list.append(el("p", "empty", "No games match.")); return; }
     // A refresh keeps the game being watched (and the player's place in it).
     const still = games.findIndex((g) => g.id === was);
     if (was && still >= 0) { current = still; [...document.querySelectorAll(".g")].forEach((c, k) => c.setAttribute("aria-pressed", String(k === still))); return; }
