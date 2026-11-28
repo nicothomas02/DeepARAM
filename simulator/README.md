@@ -148,6 +148,11 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | conversions | `ap_to_ad`, `ad_to_ap`, `crit_per_ap`, `as_per_ap`, `as_to_ah`, `ms_to_as` and similar; `ad_to_as` (bonus AD becomes attack speed), `as_to_crit` + `as_crit_rate` (part of bonus attack speed becomes crit damage), `mana_to_ap` (item mana becomes AP), `hp_to_lethality` (bonus HP becomes lethality), `ap_per_bonus_hp` |
 | `bonus_ad_pct`, `amp_q/w/e/r`, `ah_q/w/e/r` | more bonus AD; damage, healing and shielding or ability haste for one ability slot (the PBE's Pentakill augments) |
 | `trig_self_below`, `trig_ranged` | a proc that fires only while your HP is below a share; a scale for ranged champions |
+| `trig_inner_radius`, `trig_inner_scale`, `trig_cd_cut_per_outer`, `trig_cd_min` | an area with an inner ring that takes less (Endless Decimation: 240 of 460 at 50%); only enemies on the outer edge heal you and shorten the cooldown |
+| `trig_burn_ticks` | the proc is a Burn of this many ticks; with Infernal Conduit each tick cuts basic ability cooldowns (Firebrand, Pressure Cooker) |
+| `trig_max_hp_per_ap`, `trig_max_hp_per_bonus_ad` | target max-Health damage that grows with AP or bonus AD (Slime Time) |
+| `<key>__ranged` | replaces `<key>` for ranged champions (the client's ranged values: Symphony of War's Lethal Tempo and Conqueror heal) |
+| `bonus_armor_pct`, `bonus_mr_pct` | more bonus Armor or Magic Resist by a share (Fortified, Mystic Guard, Steadfaster Presence) |
 | `revive_*`, `invuln_*`, `start_shield_*` | revives (Hellbent), short invulnerability, a shield at the start of the fight |
 | `bonus_armor_pct`, `bonus_mr_pct`, `bonus_resist_pct`, `low_resist_threshold` + `low_resist_pct` | more of all bonus Armor / Magic Resist (Fortified, Mystic Guard); Steadfaster Presence's larger share below a Health threshold scales the damage taken there |
 | `mana_shield`, `mana_shield_cap`, `mana_shield_duration` | Blue Barrier: each cast shields you for a share of the mana it spent, capped per cast |

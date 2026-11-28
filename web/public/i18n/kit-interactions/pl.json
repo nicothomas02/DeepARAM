@@ -42,11 +42,10 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Jej R odrzuca wrogów, którzy wpadają na siebie lub na ściany, z dodatkowymi obrażeniami.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Jego Q to umiejętność wirująca, więc zadaje więcej obrażeń i szybciej wraca.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Jej R i podnoszenie sztyletów liczą się jako wirowanie, więc zadają więcej obrażeń, a R szybciej wraca.",
- "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Topory z Q, jego E i R liczą się jako wirowanie, więc zadają więcej obrażeń i szybciej wracają.",
+ "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Topory z Q i jego R liczą się jako wirowanie, więc zadają więcej obrażeń i szybciej wracają.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Jej W i R to umiejętności wirujące, więc zadają więcej obrażeń i szybciej wracają.",
  "His passive spin counts as spinning, so it deals more damage.": "Wir z jego biernej liczy się jako wirowanie, więc zadaje więcej obrażeń.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Jego Q może trafić krytycznie, więc dodatkowe obrażenia krytyczne mocno je wzmacniają.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Gdy jej Q jest aktywne, dostaje też 150 zasięgu ataku i 75% prędkości ataku.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "To bohaterka AP, która atakuje całą grę, więc każdy atak dostaje 75% jej AP.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Jego żołnierze uderzają z jego prędkością ataku, więc prędkość ataku przyspiesza ich ciosy.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Jej Q czyni ją bardzo szybką, więc zadaje więcej obrażeń wolniejszym wrogom.",
@@ -72,7 +71,14 @@
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Jej W wystrzeliwuje pociski przy każdym użyciu czaru przywoływacza, a odbicia szybciej odnawiają Znak.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Jej W wystrzeliwuje pociski przy każdym użyciu czaru przywoływacza, a szybszy Znak to więcej użyć.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Jej W wystrzeliwuje pociski przy każdym użyciu czaru przywoływacza, więc trzy ładunki Błysku to trzy salwy.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Topory z Q, jego E i R liczą się jako wirowanie, więc zadają więcej obrażeń i szybciej wracają.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "U niej daje 125% dodatkowej prędkości ataku zamiast przyspieszenia umiejętności.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Jego Q nakłada efekty przy trafieniu przy każdym cięciu, więc każde cięcie skraca jego czasy odnowienia.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Jej E liczy się w 65% jako obrażenia rozłożone w czasie, a każdy tik liczy się tylko, gdy pozostaje 600 lub więcej jednostek dalej.",
- "Already crits, so this augment adds only its crit chance here.": "Już trafia krytycznie, więc to ulepszenie dodaje tu tylko swoją szansę na trafienie krytyczne."
+ "Already crits, so this augment adds only its crit chance here.": "Już trafia krytycznie, więc to ulepszenie dodaje tu tylko swoją szansę na trafienie krytyczne.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Nakłada efekty przy trafieniu, więc każde trafienie skraca też twoje czasy odnowienia.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Według wiki to umiejętność wirująca, więc zadaje więcej obrażeń i szybciej się odnawia.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Może trafiać krytycznie, a te trafienia też leczą, więc build na krytyki leczy się z tej umiejętności.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Gdy jej Q jest aktywne, dostaje też 100 zasięgu ataku i 40% prędkości ataku.",
+ "She can't cast her R while this augment's barrage is firing.": "Nie może użyć R, dopóki trwa salwa tego ulepszenia."
 }

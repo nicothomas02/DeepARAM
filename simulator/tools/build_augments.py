@@ -122,6 +122,16 @@ def calc_coef_times_dv(calc, stat, stat_formula, name):
     return f
 
 
+def calc_part_times_dv(calc, part_type, field, name):
+    def f(s):
+        c = s.calc(calc)
+        for p in (c or {}).get("mFormulaParts") or []:
+            if p.get("__type") == part_type:
+                return p[field] * s.values[name], f"{calc} {part_type}.{field} x {name}"
+        return None, f"{calc} has no {part_type}"
+    return f
+
+
 def calc_part(calc, part_type, field):
     def f(s):
         c = s.calc(calc)
@@ -173,6 +183,7 @@ MAPPING = {
     "jeweled_gauntlet": {
         "stats.crit": dv("CritChance"),                  # the flat part of CritGranted
         "effects.ability_crit_damage": dv("CritDamage"),  # ability crits deal this share of damage
+        "effects.crit_per_ap": dv("CritConverRatio"),     # CritGranted's per-AP part: 4.5% per 100 AP
     },
     "dual_wield": {
         "effects.total_as_mult": dv("AttackSpeed"),       # "total Attack Speed"
@@ -183,6 +194,10 @@ MAPPING = {
         # The sim deals a whole burn per application: per-second coefficient x BleedDuration.
         "effects.conduit_ap": calc_coef_times_dv("BleedDamagePerSecond", STAT_AP, 0, "BleedDuration"),
         "effects.conduit_ad": calc_coef_times_dv("BleedDamagePerSecond", STAT_AD, STAT_FORMULA_BONUS, "BleedDuration"),
+        "effects.conduit_flat_l1": calc_part_times_dv("BleedDamagePerSecond", "ByCharLevelInterpolationCalculationPart",
+                                                      "mStartValue", "BleedDuration"),
+        "effects.conduit_flat_l18": calc_part_times_dv("BleedDamagePerSecond", "ByCharLevelInterpolationCalculationPart",
+                                                       "mEndValue", "BleedDuration"),
         "effects.conduit_duration": dv("BleedDuration"),
         "effects.conduit_cdr_per_tick": dv("FlatCooldownRefundPerTick"),
     },
@@ -208,9 +223,9 @@ NOTES = {
                    "death; " + f"{TANK_ENGINE_STACKS} late-game takedowns assumed",
     "magic_missile": "Up to {MaxHealthDamageTooltip:g}% max Health true damage in all; the sim assumes full "
                      "distance traveled",
-    "jeweled_gauntlet": "Also grants {CritConverRatio_pct:g}% crit chance per AP (CritGranted), not modeled",
-    "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s; "
-                        "the level-based part is not modeled",
+    "infernal_conduit": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for {BleedDuration:g} s, "
+                        "dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the "
+                        "duration; the client's numbers are used)",
 }
 
 
@@ -288,6 +303,14 @@ def resolve(spell, group):
                 raise ValueError(f"calc() on {k}: the key must end in _")
             for part, x in calc_amounts(spell, v.name).items():
                 out[k + part] = tidy(x * v.scale)
+        elif isinstance(v, AE.rmult):
+            c = spell.calc(v.name) or {}
+            m = c.get("mRangedMultiplier") or {}
+            if m.get("__type") != "NumberCalculationPart":
+                raise ValueError(f"{v.name} has no number mRangedMultiplier")
+            if v.times and v.times not in spell.values:
+                raise ValueError(f"DataValue {v.times} missing")
+            out[k] = tidy(m.get("mNumber", 1.0) * (spell.values[v.times] if v.times else 1.0))
         elif isinstance(v, AE.lvl):
             amounts = calc_amounts(spell, v.name)
             if set(amounts) - {"flat", "flat_l1", "flat_l18"}:

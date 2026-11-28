@@ -1,0 +1,72 @@
+name: Augment build sweep
+
+# Per-augment build model, batch 2 (augment deep review 2026-11-28, Nico: "explore how each augment can influence
+# build ... find breakpoints"). research/breakpoints/conv_breakpoints.py --augs mech: for every augment the simulator
+# models beyond flat stats and conversions, does holding it change which item should come next, per champion and
+# buy slot, with the items its real holders pull (augment-item-shift.json) as candidates? Research only: commits
+# research/breakpoints/mech_sweep.jsonl and mech_flips.txt; nothing in the engine reads them.
+# By hand only (12 shards, about an hour each).
+on:
+  workflow_dispatch:
+    inputs:
+      augs:
+        description: "conv or mech"
+        default: mech
+
+permissions:
+  contents: write
+
+concurrency:
+  group: augment-build-sweep
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        run: make -C simulator mayhem_sim
+      - name: Sweep shard
+        run: |
+          python3 research/breakpoints/conv_breakpoints.py --augs "${{ inputs.augs }}" --shard "${{ matrix.k }}/12" \
+            --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.k }}
+          path: shard-${{ matrix.k }}.jsonl
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: shards
+      - name: Merge and analyse
+        run: |
+          out="research/breakpoints/${{ inputs.augs }}_sweep.jsonl"
+          cat shards/*/*.jsonl > "$out"
+          wc -l "$out"
+          python3 research/breakpoints/conv_analyse.py "$out" > "research/breakpoints/${{ inputs.augs }}_flips.txt"
+          head -3 "research/breakpoints/${{ inputs.augs }}_flips.txt"
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/breakpoints/*_sweep.jsonl research/breakpoints/*_flips.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Augment build sweep (${{ inputs.augs }}, simulator)"
+            git pull --rebase --autostash
+            git push
+          fi
