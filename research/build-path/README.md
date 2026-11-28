@@ -56,3 +56,31 @@ Verdict: not shipped.
 - The 1% to 5% floor would be a hand-picked threshold.
 
 Retest when the archive is about 3x bigger.
+
+## Thin-data champions (2026-11-28, `coverage.py`)
+
+Nico asked whether real builds still test better on the least-played champions, whose top-10 six-item builds cover
+few games. Champions were split into thirds twice: by full-build coverage (3% to 47% of their games) and by games
+played. Each method was scored against today's path within each third, using only the champion's own data. Borrowing
+from similar champions was dropped at Nico's request, since every kit is unique.
+
+Lowest-coverage third (57 champions, coverage 3% to 10%), followers' win rate vs today, pp:
+
+| Method | vs today |
+|---|---|
+| chain | -7.2 ± 3.4 |
+| popular | -6.1 ± 3.3 |
+| cwr(5%) | -0.9 ± 3.7 |
+| shrunk | -0.6 ± 0.7 |
+| best_wr | +11.8 ± 6.5 (few followers; -8.0 ± 7.1 in the top third) |
+
+The switch points (today's path above coverage x, another method below it) were picked on half the games and scored
+on the other half:
+- cwr: +1.6 ± 2.0 and +2.0 ± 1.5.
+- chain: +0.2 ± 0.4 and -0.5 ± 0.5.
+- best_wr: +1.7 ± 1.1 and -5.8 ± 4.2.
+
+None is consistent.
+
+Verdict: today's real-build path holds up on thin-data champions. The popularity-based fills (chain, popular) do
+worst exactly there, and nothing beats today's path beyond noise. No change.
