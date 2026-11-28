@@ -16,8 +16,9 @@ describe("pairFits", () => {
 
   it("keeps Purist - Caster's Nashor's Tooth tip off a physical-damage champion on the site", () => {
     const pool = [{ items: [3115], pickRate: 0.01 }];
-    const args = [[{ id: purist.augment, name: "Purist - Caster", pickRate: 0.01 }], [3031], pool, () => [], (i: number) => (i === 3115 ? "Nashor's Tooth" : undefined), []] as const;
-    expect(augmentSwaps(...args, { ap: 0.02, ad: 0.98 }).some((s) => s.item === 3115)).toBe(false);
-    expect(augmentSwaps(...args, { ap: 0.95, ad: 0.05 }).some((s) => s.item === 3115)).toBe(true);
+    const swaps = (typeShare: { ap: number; ad: number }) =>
+      augmentSwaps([{ id: purist.augment, name: "Purist - Caster", pickRate: 0.01 }], [3031], pool, () => [], (i: number) => (i === 3115 ? "Nashor's Tooth" : undefined), [], typeShare);
+    expect(swaps({ ap: 0.02, ad: 0.98 }).some((s) => s.item === 3115)).toBe(false);
+    expect(swaps({ ap: 0.95, ad: 0.05 }).some((s) => s.item === 3115)).toBe(true);
   });
 });

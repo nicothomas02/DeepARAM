@@ -118,14 +118,14 @@ describe("every build style's path", () => {
   it("never plans more than six items (crit Bel'Veth had its 3-item core, boots and 3 later items)", async () => {
     const { champList } = await import("@/lib/champions");
     const size = (c: { items: number[]; boots?: number; rest?: number[] }) => c.items.length + (c.boots !== undefined ? 1 : 0) + (c.rest?.length ?? 0);
-    for (const { id } of champList()) for (const b of championPage(id).builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
+    for (const { id } of champList()) for (const b of championPage(id)!.builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
   });
   // Champion study 2026-11-28: the feed lists a champion's top two or three 3-item cores, so a style's share among
   // them showed AP Ezreal at 93% (41% of his typed buys are AP) and crit Ashe at 8%. Shares come from buys now.
   it("shares a champion's games between its builds as its players buy them", async () => {
     const { champList } = await import("@/lib/champions");
     for (const { id } of champList()) {
-      const regular = championPage(id).builds.filter((b) => !b.niche);
+      const regular = championPage(id)!.builds.filter((b) => !b.niche);
       expect(regular.reduce((t, b) => t + b.share, 0), id).toBeLessThanOrEqual(1.01);
     }
     const ez = championPage("Ezreal")!.builds;
