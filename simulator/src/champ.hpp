@@ -91,6 +91,11 @@ struct Ability {
     // planted Feather and needs one to cast.
     int feathers = 0;
     bool featherRecall = false;
+    // Its heal or shield can land on an ally (the game's text names allies): what Moonstone Renewer, Echoes of Helia
+    // and Ardent Censer react to. Self-only heals and shields (Garen W, Vladimir Q) don't.
+    bool ally = false;
+    // A heal or shield that only goes to an ally (Soraka W, Senna Q, Yuumi R): counted for the team, not on you.
+    Bag allyHeal, allyShield;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
