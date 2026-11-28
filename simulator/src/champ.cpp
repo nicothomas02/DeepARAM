@@ -2785,6 +2785,14 @@ private:
             for (Enemy* o : near(me_, get(fx_, "death_blast_radius", 500)))
                 deal(o, life * get(fx_, "death_blast_max_hp") * o->maxHp, DamageType::True, SrcItems);
         }
+        // DropBear: Tibbers lands where you die, damaging and stunning the enemies around you (his chase is not modeled).
+        // As Dive Bomber: one per life, scaled down for a short life, so dying sooner doesn't pay.
+        if (get(fx_, "death_aoe_radius") > 0)
+            for (Enemy* o : near(me_, get(fx_, "death_aoe_radius"))) {
+                const double life = rules_.deathBlastLife > 0 ? std::min(1.0, at / rules_.deathBlastLife) : 1.0;
+                deal(o, life * amountOf(fx_, "death_aoe_", o), DamageType::Magic, SrcItems);
+                ccEnemy(*o, get(fx_, "death_aoe_stun"), "stun");
+            }
         dead_ = true;
         res_.died = true;
         res_.timeAlive = at;

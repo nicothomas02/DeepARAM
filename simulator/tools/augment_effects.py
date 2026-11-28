@@ -428,6 +428,19 @@ SPEC = {
                                                   "trig_ranged": 0.5},
            "note": "on-hit true damage 20-40 by level + 35% bonus Armor (melee); ranged 10-20 + 30% bonus Armor, here half "
                    "the melee value (17.5% bonus Armor)"},  # Gash
+    1107: {"effects": {"trig_on": ATTACK, "trig_every": dv("ProcCadence"), "trig_onhit": 1},
+           "note": "every third attack applies on-hit effects again; the client's ProcMultiplier (1.5) is not in the text and "
+                   "not used"},  # Twice Thrice
+    1023: {"effects": {"trig_on": ATTACK, "trig_cd": dv("GRTriggerTime"), "trig_type": MAGIC,
+                       "trig_own_hp": dv("GRPercentHealthDamage", 0.01), "trig_heal_own_hp": dv("GRPercentHealthHeal"),
+                       "trig_ranged": dv("GRRangedPenaltyMod")},
+           "note": "Grasp of the Undying only: every 4 s in combat the next attack deals 3.5% of your max Health and heals "
+                   "1.2% (40% when ranged); its permanent Health and Fleet Footwork are not modeled"},  # Demon's Dance
+    2031: {"effects": {"death_aoe_radius": 300, "death_aoe_flat_l1": 250, "death_aoe_flat_l18": 750, "death_aoe_ap": 1.0,
+                       "death_aoe_stun": dv("StunDuration")},
+           "note": "on death 250-750 by level + 100% AP magic damage (client AoEDamage; its pen conversions are not modeled) "
+                   "and a 0.5 s stun around you; 300 radius from the impact particle (no spell value); Tibbers' chase is not "
+                   "modeled"},  # DropBear
 }
 
 # Listed with the reason they have no effect in a simulated fight.
