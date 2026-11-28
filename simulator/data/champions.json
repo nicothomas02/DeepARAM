@@ -9072,7 +9072,11 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Parrrley can critically strike and applies on-hit effects (wiki)"
+     ],
+     "applies_onhit": true,
+     "can_crit": true
     },
     {
      "slot": "W",
