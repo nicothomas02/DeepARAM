@@ -6361,7 +6361,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.30";
+  var ENGINE_VERSION = "1.4.32";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6392,7 +6392,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
     pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
-    splitAugments: { source: "assumption", on: true, why: "For the weaker-evidence splits (close to the standard order), an augment that favors one of the two abilities tips it: Bread and Butter/Jam/Cheese (+100 haste) or Pentakill HEAVY/POWER/THRASH (+20 haste, +10%) on the split's 3-point ability maxes that ability first; on the maxed ability, it's maxed from the start (no split). Kit logic, estimated: no data splits skill orders by augment. Nico approved 2026-11-24 (he asked for it)." },
+    splitAugments: { source: "assumption", on: false, why: `OFF (Nico chose 2026-11-28 "Turn it off"): for the weaker-evidence splits, an augment that favors one of the two abilities (Bread and Butter/Jam/Cheese, Pentakill HEAVY/POWER/THRASH) tipped it: that ability maxed first, or no split. Archive (other players, 1,268 games): Bread holders who switched their first max to the Bread ability won 36% (69) vs 51% for those who kept their champion's usual order (350), z -2.4; correlation, and too few on the 9 weak-split champions to test them alone. Off, the split and order stay whatever augment you take.` },
     augmentSkills: { source: "assumption", on: true, why: "A few champions max another ability first once they take an augment (Gwen: E>Q>W with Ethereal Weapon). Nico approved 2026-11-24 (he asked for it); no source splits skill orders by augment, so it's estimated." },
     styleSkills: { source: "data", on: true, why: "When the build switches to another style (an augment, your items or a niche build), the skill max order switches to that build's own, from the same players' games the site's build toggle shows (15 champions differ, e.g. Miss Fortune AP E>W>Q vs crit Q>W>E). An augment's own order and the Archmage route still come first." },
     augmentStart: { source: "data", on: true, why: "The starting items follow the first augment when its first-screen pickers mostly start something else and it at least doubles that start for the champion (Upgrade Stormsurge: Hextech Alternator; Wooglet's Witchcap: Needlessly Large Rod). From the archive's other players against the same champions' players, estimated. Nico asked for it 2026-11-24." },
@@ -7873,6 +7873,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         else path[j] = it;
         applied("ownedOffPath");
       }
+      const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+      if (myBoots !== void 0 && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+        const it = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${22e4 + myBoots}.png` };
+        const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+        if (j >= 0) path[j] = it;
+        else if (path.length < 6) path.push(it);
+        if (j >= 0 || path.includes(it)) {
+          applied("ownedOffPath");
+          if (!missing.length) {
+            coreItems = path.slice(0, coreItems.length);
+            rest = path.slice(coreItems.length);
+          }
+        }
+      }
       if (missing.length) {
         coreItems = path.slice(0, coreItems.length);
         rest = path.slice(coreItems.length);
@@ -8112,7 +8126,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+      const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });

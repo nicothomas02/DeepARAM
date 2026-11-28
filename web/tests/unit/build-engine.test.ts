@@ -13,6 +13,7 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  CRIT_AUGMENTS,
   FIRST_BUYS,
   firstBuyOrder,
   cardBuyOrder,
@@ -565,7 +566,23 @@ describe("build engine", () => {
     // as a first legendary too: Orianna's players don't build AD (typeShare), so no switch, the sell tip stays
     expect(sell([3020, 3031], 3000)).toEqual([expect.objectContaining({ item: 3031 })]);
     expect(sell([3031], 3000, [1205])).toHaveLength(0); // ADAPt turns its AD into AP
+    // a crit augment (Jeweled Gauntlet) makes a crit item work on the kit: no sell tip (replay: Kai'Sa told to sell IE)
+    expect(sell([3020, first, 3031], 3000, [...CRIT_AUGMENTS].slice(0, 1))).toHaveLength(0);
     expect(sell([3089], 3000)).toHaveLength(0); // on-type item
+  }, 30_000);
+
+  it("finished boots you own are the path's boots (replay audit: Kalista with Berserker's was shown other boots)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    for (const id of ["Kalista", "Veigar", "Orianna"]) {
+      const c = champs.find((x) => x.id === id)!;
+      const pathBoots = (c.items ?? []).map((it) => itemId(it.icon)).find((i) => k.boots.includes(i));
+      const other = k.boots.find((b) => b !== pathBoots && b !== 1001 && b !== 2422 && (k.recipes[b]?.[1] ?? 0) > 900)!;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: id, items: [other], gold: 0, t: 300 }, taken: [] });
+      const ids0 = p.path.map((x) => ownedId(itemId(x.icon)));
+      expect(ids0, id).toContain(other);
+      expect(ids0.filter((i) => k.boots.includes(i)), id).toHaveLength(1);
+    }
   }, 30_000);
 
   it("every finished item you own stays in the path, and the path never asks for more than six (ownedOffPath)", async () => {
@@ -1215,8 +1232,15 @@ describe("a magic kit's crit build waits for a crit augment (jgCrit)", () => {
 });
 
 describe("augments tip a weaker split (splitAugments)", () => {
-  it("maxes the favored ability and keeps the split otherwise", async () => {
-    const { splitFor } = await import("@/lib/engine/build-engine");
+  it("is off (Nico 2026-11-28): a Bread augment leaves the split and order alone", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    expect(RULES.splitAugments.on).toBe(false);
+    const weak = { first: "Q", points: 3, weak: true };
+    expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["W", "Q", "E"], split: weak, tipped: false });
+  });
+  it("when switched on, maxes the favored ability and keeps the split otherwise", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    RULES.splitAugments.on = true;
     const weak = { first: "Q", points: 3, weak: true };
     expect(splitFor(["W", "Q", "E"], weak, []).split).toEqual(weak);
     expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["Q", "W", "E"], split: undefined, tipped: true });
@@ -1225,6 +1249,7 @@ describe("augments tip a weaker split (splitAugments)", () => {
     expect(splitFor(["W", "Q", "E"], weak, [1151]).split).toEqual(weak);
     // Katarina and Kayn's splits aren't weak: augments don't move them.
     expect(splitFor(["E", "Q", "W"], { first: "Q", points: 3 }, [1103]).tipped).toBe(false);
+    RULES.splitAugments.on = false;
   });
 });
 

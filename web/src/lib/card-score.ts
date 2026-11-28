@@ -207,6 +207,12 @@ export function fewPlayersSpell<T extends { pickRate: number; spells: { id: numb
   return top > 0 && r.pickRate < share * top;
 }
 
+/** The same spell rows with new-account pairs (fill.ts starterPair: Ghost + Barrier and the like, taken because Flash
+ *  isn't unlocked yet) after the rest, each group keeping its order: they stay in the table but never lead. */
+export function starterLast<T extends { starter?: boolean }>(rows: T[]): T[] {
+  return [...rows.filter((r) => !r.starter), ...rows.filter((r) => r.starter)];
+}
+
 /** The real games behind a row's DeepScore: pooled where earlier patches are pooled in, else the live patch's. */
 export const gamesOf = (r: { games?: number; pooled?: Pooled }): number | undefined => r.pooled?.games ?? r.games;
 
