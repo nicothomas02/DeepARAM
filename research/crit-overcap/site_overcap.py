@@ -11,7 +11,8 @@ H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.d
 d = json.load(open(os.path.join(SIM, "data/items.json"))); d = d.get("items", d); key = {v["id"]: k for k, v in d.items()}
 E = json.load(open(f"{H}/augment_crit.json")); paths = json.load(open(f"{H}/card_paths.json")); ov = json.load(open(f"{H}/overlay_paths.json"))
 dd = json.load(open(f"{ROOT}/web/public/assets/dd/16.23.1/data/en_US/item.json"))["data"]
-cr = {int(k) % 10000: v["stats"].get("FlatCritChanceMod", 0) for k, v in dd.items()}; inm = {int(k) % 10000: v["name"] for k, v in dd.items()}
+cr = {int(k) % 10000: v["stats"].get("FlatCritChanceMod", 0) for k, v in dd.items()}; cr[3032] = 0.25  # Yun Tal: 0 in Data Dragon, passive stacks +25% (live client)
+inm = {int(k) % 10000: v["name"] for k, v in dd.items()}
 ch = json.load(open(f"{ROOT}/web/public/assets/dd/16.23.1/data/en_US/champion.json"))["data"]; nm = {v["key"]: (v["name"], k) for k, v in ch.values().__iter__().__class__ and ch.items()}
 SCEN = [("", 0), ("tank_it_or_leave_it", 1), ("its_critical", 2)]
 def dps(champ, ids, aug):

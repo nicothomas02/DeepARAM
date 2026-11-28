@@ -1,4 +1,16 @@
 {
+ "Sivir": {
+  "item": "Navori Flickerblade",
+  "avg_aug_crit": 18.5,
+  "no_crit_aug": 50,
+  "swap": "Kraken Slayer",
+  "gain_none_25_50": [
+   4.1,
+   13.4,
+   11.9
+  ],
+  "expected_gain": 8.5
+ },
  "Tristana": {
   "item": "Navori Flickerblade",
   "avg_aug_crit": 19.3,
