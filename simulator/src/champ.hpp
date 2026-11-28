@@ -31,6 +31,9 @@ struct Hit {
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
     double weight = 1.0;  // how much of this tooltip number counts per cast
+    // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
+    // Q recast), plus this much per champion level, capped at all of it.
+    double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
 };
@@ -96,6 +99,14 @@ struct Ability {
     // Marks the targets hit: for markDuration seconds, markShare of the damage you deal them is
     // dealt again as physical damage by this ability (Zed R).
     double markDuration = 0, markShare = 0;
+    // The mark's damage type (Zed R: physical) and whether it stores damage after resists (Yone E,
+    // which pops as true damage) rather than before.
+    DamageType markType = DamageType::Physical;
+    bool markPost = false;
+    // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
+    // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
+    // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.
+    double gritCap = 0, gritRatio = 0, gritPer100BonusAd = 0, gritHold = 4, gritDecay = 0.3, gritShieldDuration = 3;
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp and healing received.
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
@@ -223,6 +234,11 @@ struct Rules {
     // Enemies only hurt you while in reach, so their damage while in reach is scaled
     // up to keep a fight's total about where real games put it.
     double inRangeBoost = 1.0;
+    // Ranged champions whose abilities deal no physical damage (mages, enchanters) take only this
+    // share of their attack windows: real games give them about half the attack damage the fight
+    // otherwise does (archive_check.py: real physical share vs simulated attack share).
+    double casterAttackRate = 1.0;
+    double rangedAttackRate = 1.0;  // the same for every other ranged champion (marksmen)
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach
@@ -332,6 +348,7 @@ struct Result {
     int kills = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
+    std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
 };
 
 // One moment of a traced fight, for the animated replay. kind is one of:
@@ -388,6 +405,7 @@ struct Summary {
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;
     std::array<double, SrcCount> shareBySource{};
+    std::array<double, 3> shareByType{};  // physical, magic, true: checked against real post-game damage splits
 };
 Summary summarize(const std::vector<Result>& results);
 
