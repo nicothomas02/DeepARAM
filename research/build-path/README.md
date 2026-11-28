@@ -182,3 +182,13 @@ Both tests are fair (champion × team level lead strata):
 All three win the same within noise. B and C hold the same six items and differ only in their opening. In C, the
 in-game rules (must-haves, augment rushes, pen slot) would key on path positions 1 to 3, which is what B's core
 already is. The real difference is the odd items, which the core-first rule (A) brings in.
+
+## Core items: in game, and players after item 3 (2026-11-28)
+- `deviation.py`: 41% of archive players (5,075 with 5+ legendaries) leave the public build that matches their first
+  three after their 3rd legendary, about equally when behind, even or ahead (43/41/39%); 16% of the off-build items are
+  pure armor/MR. Leaving vs staying, fair test (champion x item count x level lead): -1.1 +- 1.7 pp, no difference.
+- `web/tests/unit/core-ingame.test.ts` (CORE_SIM=1): 692 simulated games (173 champions x 4, augments 1/7/11/15 from
+  the pool, buys of Next). Today vs a "loose core" engine copy (core = what you own + Next): same buys in 689/692 games;
+  churn per buy 0.06 vs 0.06, per augment 0.13 vs 0.13, reversals 6 vs 7, rush delay 0.33 vs 0.35 buys. The fixed core
+  changes almost nothing in game: rushes already go Next and must-have items hold. What the core decides is which
+  three items open the plan (core_order.py), i.e. the data source, not engine behavior.
