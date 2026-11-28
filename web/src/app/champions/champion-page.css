@@ -661,6 +661,15 @@ a.cp-what:hover .cp-name,
   background: var(--raised);
   font: 700 0.95rem var(--mono);
 }
+/* A split's first points (Katarina Q×3): the count sits small beside the key. */
+.cp-key-split {
+  grid-auto-flow: column;
+  gap: 0.1rem;
+}
+.cp-key-split small {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
 .cp-levels {
   display: inline-flex;
   flex-wrap: wrap;
