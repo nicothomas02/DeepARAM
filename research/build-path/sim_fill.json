@@ -1,0 +1,63 @@
+{
+ "all": {
+  "sim_dmg": [
+   4.3,
+   2.6
+  ],
+  "sim_all": [
+   1.3,
+   2.8
+  ],
+  "followers": {
+   "sim_dmg": 412,
+   "sim_all": 432,
+   "real_full": 1304
+  }
+ },
+ "coverage third 1": {
+  "sim_dmg": [
+   4.4,
+   7.5
+  ],
+  "sim_all": [
+   -3.9,
+   6.7
+  ],
+  "followers": {
+   "sim_dmg": 66,
+   "sim_all": 92,
+   "real_full": 256
+  }
+ },
+ "coverage third 2": {
+  "sim_dmg": [
+   6.3,
+   4.3
+  ],
+  "sim_all": [
+   4.7,
+   4.3
+  ],
+  "followers": {
+   "sim_dmg": 150,
+   "sim_all": 150,
+   "real_full": 404
+  }
+ },
+ "coverage third 3": {
+  "sim_dmg": [
+   2.0,
+   4.3
+  ],
+  "sim_all": [
+   0.6,
+   4.8
+  ],
+  "followers": {
+   "sim_dmg": 196,
+   "sim_all": 190,
+   "real_full": 644
+  }
+ },
+ "sim_dmg_real_build_share": 0.1
+}
