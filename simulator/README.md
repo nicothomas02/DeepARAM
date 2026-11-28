@@ -159,6 +159,7 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `low_target_amp`, `low_target_below` | more damage to enemies below a share of their max Health (Executioner) |
 | `onhit_magic_at_as`, `onhit_at_as` | on-hit magic damage while your attack speed is at a breakpoint or above (Lightning Strikes) |
 | `death_aoe_radius` + `death_aoe_*`, `death_aoe_stun` | DropBear: on death, damage (amount keys) and a stun around you, scaled for a short life like Dive Bomber |
+| `trig_heal_dealt` | a proc heals you for this share of the damage it dealt (Quantum Computing) |
 
 `data/augment_pools.json` lists the augments each champion can be offered, made by `tools/build_augment_pools.py` from every augment seen on that champion in the per-champion build stats (95 to 162 each). The optimizer only picks from the champion's own pool, and `--list --json` includes it. **Poro Stampede** (a quest augment) is modeled as already completed with 20 Poros fed: its Poro Charge spell fires 3 waves of Poros down the lane once per fight, each a wide, slow skillshot dealing 100-200 (by level) + 20 per Poro fed as physical damage, half to champions already hit (`poros_fed` in the augment changes the waves; the waves' length, width and spacing are estimates).
 

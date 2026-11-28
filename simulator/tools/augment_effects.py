@@ -441,6 +441,12 @@ SPEC = {
            "note": "on death 250-750 by level + 100% AP magic damage (client AoEDamage; its pen conversions are not modeled) "
                    "and a 0.5 s stun around you; 300 radius from the impact particle (no spell value); Tibbers' chase is not "
                    "modeled"},  # DropBear
+    1066: {"effects": {"trig_on": TIMER, "trig_cd": dv("AutoCastCooldown"), "trig_range": dv("BlastLength"), "trig_type": PHYS,
+                       "trig_": calc("BaseDamageTotal"), "trig_max_hp": dv("OuterConeMaxHPDamage"),
+                       "trig_heal_dealt": dv("OuterConeHealingRatio", 0.01)},
+           "note": "every 30 s a 650-range slash at your target: 200-350 by level + 75% bonus AD + 45% AP, + 10% max Health "
+                   "and a heal of 80% of the damage in the outer half, where the target is assumed to stand; the max-Health "
+                   "part's growth with AD, AP and bonus Health and the other enemies in the cone are not modeled"},  # Quantum Computing
 }
 
 # Listed with the reason they have no effect in a simulated fight.

@@ -3182,10 +3182,11 @@ private:
         const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
         const DamageType type = typeOf(get(f, "trig_type", 1));
         const double onhit = get(f, "trig_onhit"), cc = get(f, "trig_cc");
+        double dealt = 0;  // for trig_heal_dealt
         for (Enemy* h : hit) {
             if (!h->alive) continue;
             const double dmg = amountOf(f, "trig_", h) * scale * count * critF;
-            if (dmg > 0) deal(h, dmg, type, SrcItems);
+            if (dmg > 0) dealt += deal(h, dmg, type, SrcItems);
             if (onhit > 0) {
                 applyOnHit(h, onhit * count);
                 // Ethereal Weapon: an ability's on-hit also triggers Mystic Punch (Nico 2026-11-20,
@@ -3200,7 +3201,8 @@ private:
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I');
-        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + get(f, "trig_heal_missing") * (maxHp_ - myHp_)) * scale * hsp_;
+        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + get(f, "trig_heal_missing") * (maxHp_ - myHp_)) * scale * hsp_ +
+                             get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
         if (heal_ > 0) heal(heal_);
         return true;
     }
