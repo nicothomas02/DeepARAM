@@ -1,0 +1,96 @@
+name: Simulator patch data
+# Right after patch day (Nico chose 2026-11-28): moves the Simulator's game data and the champions' Mayhem modifiers
+# (damage dealt and taken, healing, shielding, tenacity, haste) to the new live patch within a couple of hours,
+# instead of waiting for the next morning's daily run. Modifiers: the wiki's tables (champions/build_modifiers.py),
+# with the Mayhem patch notes filling in what the wiki hasn't been edited for yet (champions/apply_mayhem_notes.py;
+# from the pre-patch wiki the notes rebuilt 26.23's post-patch values exactly). Simulator: the game data builders,
+# make test, the browser WASM, the Simulator tests (fight snapshots re-pinned, as every patch does), then a push to
+# main. Tuning, accuracy checks, best builds, replays and simulator/data/tuned_patch.txt stay with the daily run's
+# part B, which still sees tuned_patch.txt behind the live patch and finishes the job.
+on:
+  workflow_run:
+    workflows: ["Patch day"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulator-patch
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the Simulator's data behind the live patch?
+        id: fresh
+        run: |
+          live=$(python3 -c "import json;print(json.load(open('web/public/assets/manifest.json'))['patch'])")
+          data=$(cat simulator/data/data_patch.txt 2>/dev/null || cat simulator/data/tuned_patch.txt)
+          tuned=$(cat simulator/data/tuned_patch.txt)
+          echo "live=$live" >> "$GITHUB_OUTPUT"
+          if [ "$live" != "$data" ] && [ "$live" != "$tuned" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "Simulator data is on $data; live is $live"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Simulator data already on $live"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - name: Champion Mayhem modifiers (wiki, then the patch notes where the wiki lags)
+        if: steps.fresh.outputs.run == 'true'
+        run: |
+          python3 champions/build_modifiers.py || { echo "::warning::Wiki not read; keeping the saved modifiers"; git checkout -- data/wiki champions/modifiers.js; }
+          python3 champions/apply_mayhem_notes.py "${{ steps.fresh.outputs.live }}"
+      - name: Simulator game data for the new patch
+        if: steps.fresh.outputs.run == 'true'
+        working-directory: simulator
+        run: |
+          pip install xxhash pytest
+          python3 tools/build_champion_pool.py
+          python3 tools/build_items.py
+          python3 tools/build_augments.py
+          python3 tools/build_augment_pools.py
+          python3 tools/build_enemy_builds.py
+          make mayhem_sim
+          make test
+      - uses: mymindstorm/setup-emsdk@v14
+        if: steps.fresh.outputs.run == 'true'
+        with:
+          version: 4.0.12
+          actions-cache-folder: emsdk-cache
+      - name: Browser copy of the simulator (the data is embedded in the WASM)
+        if: steps.fresh.outputs.run == 'true'
+        run: |
+          make -C simulator wasm-mayhem
+          cp simulator/dist/mayhem_sim.js simulator/dist/mayhem_sim.wasm simulator/viewer/replay-data/
+          # New WASM: bump the replay cache key so browsers fetch it (index, team and the 3D full viewer)
+          v=$(sed -n 's/.*window.REPLAY_VERSION = "\([0-9]*\)".*/\1/p' simulator/viewer/index.html)
+          sed -i "s/window.REPLAY_VERSION = \"$v\"/window.REPLAY_VERSION = \"$((v+1))\"/" simulator/viewer/index.html simulator/viewer/team.html
+          python3 simulator/tools/make_full_viewer.py
+      - name: Simulator tests (fight snapshots re-pinned for the new numbers)
+        if: steps.fresh.outputs.run == 'true'
+        run: |
+          UPDATE_SNAPSHOTS=1 python3 -m pytest tests/simulator/test_sim_snapshots.py -q || true
+          python3 -m pytest tests/simulator -q
+          python3 -m pytest tests/data -q
+      - name: Push to main
+        if: steps.fresh.outputs.run == 'true'
+        run: |
+          echo "${{ steps.fresh.outputs.live }}" > simulator/data/data_patch.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add simulator/data data/wiki/mayhem_modifiers.json champions/modifiers.js simulator/viewer tests/simulator
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Simulator data for patch ${{ steps.fresh.outputs.live }} (before tuning)"
+            git pull --rebase --autostash
+            git push
+          fi
