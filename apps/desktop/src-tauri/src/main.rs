@@ -441,8 +441,14 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         scan_on && augscan::available(),
         None::<&str>,
     )?;
-    let second =
-        CheckMenuItem::with_id(app, "second", "Full screen (on a second monitor if there is one)", true, second_on, None::<&str>)?;
+    let second = CheckMenuItem::with_id(
+        app,
+        "second",
+        "Full screen (on a second monitor if there is one)",
+        true,
+        second_on,
+        None::<&str>,
+    )?;
     let gpu = CheckMenuItem::with_id(
         app,
         "gpu",
