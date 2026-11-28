@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SearchItem } from "@/components/SearchPalette";
+import { itemWords } from "@/lib/item-keywords";
 import { closestPages, rankSearch } from "@/lib/search-rank";
 
 const champ = (name: string, alias = name, alt?: string[]): SearchItem => ({ group: "Champions", name, hint: "", href: `/champions/${alias}`, ref: ["champions", alias], alt });
@@ -68,5 +69,22 @@ describe("Korean initial-consonant search", () => {
   it("finds a champion by its initials", () => {
     expect(rankSearch(ALL, "ㅋㅇㅌㄹ").map((i) => i.name)).toEqual(["Caitlyn"]);
     expect(rankSearch(ALL, "ㅇㄹ").map((i) => i.name)).toEqual(["Ahri"]);
+  });
+});
+
+describe("item shop search words", () => {
+  const item = (name: string, id: number, words?: string[]): SearchItem => ({ group: "Items", name, hint: "", href: `/items/${id}`, ref: ["items", String(id)], words });
+  const ITEMS = [item("Plated Steelcaps", 3047, itemWords(3047)), item("Blade of The Ruined King", 3153, itemWords(3153)), item("Tabi Test Sword", 1)];
+
+  it("reads the game's words, Mayhem copies included", () => {
+    expect(itemWords(3047)).toContain("ninja tabi");
+    expect(itemWords(223047)).toEqual(itemWords(3047));
+    expect(itemWords(3153)).toContain("bork");
+  });
+
+  it("finds items by them, below a name that matches the same way", () => {
+    expect(rankSearch(ITEMS, "bork").map((i) => i.name)).toEqual(["Blade of The Ruined King"]);
+    expect(rankSearch(ITEMS, "tabi").map((i) => i.name)).toEqual(["Tabi Test Sword", "Plated Steelcaps"]);
+    expect(rankSearch(ITEMS, "zzz")).toEqual([]);
   });
 });
