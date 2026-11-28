@@ -89,6 +89,7 @@ export const RULES: Record<string, Rule> = {
   headlinerScreens: { source: "game data", on: true, why: "Used once the app knows the headliner (wiki + Nico 2026-11-24). Maestro: 4 cards a screen, each rerollable once, so 8 chances to see a partner instead of 6. Command Line: screens are only Silver or Gold, so a Prismatic partner only comes from a reroll; the first reroll on a screen draws one tier higher (Silver to Gold, Gold to Prismatic). Debonair: the gold on a card only breaks a tie." },
   extraRound: { source: "data", on: true, why: "K/DA's extra augment is not a round: its screen opens at the next death once the 4 Photocards are in, so it falls between the regular rounds. Owner archive (24 K/DA games since 16.21, 225 players with a 5th augment; end-of-game augments are in pick order, and a regular round's tier is shared by the lobby): picked before round 2 for 10%, between rounds 2 and 3 for 18%, between 3 and 4 for 29%, after round 4 for 43%. So once the app passes extraTaken (extra picks among those taken) or extraScreen (the screen on offer is the extra one), the picks left count the regular rounds from the regular picks only, and the expected extra pick is used up. Without them nothing changes (research/headliners/kda_insert.py, 2026-11-28)." },
   hackedTierUp: { source: "data", on: true, why: "Command Line's hacked reroll draws one tier higher, and a card's score is its win rate above the champion's average, which every tier shares (the whole lobby gets the same tier), so the next tier's scores alone can't say how much better that tier is. Transmute does: Transmute: Prismatic (a Gold card that becomes a random Prismatic) scores +1.1 pts above a random Prismatic draw on the same champion (median of 173 champions, IQR 0.8 to 1.3), and Transmute: Gold (a Silver card that becomes a random Gold) +0.5 above a random Gold draw (IQR 0.2 to 0.8). So a hacked draw is worth that much more against the screen's own cards: a random Prismatic is about 1.2 pts better than a random Gold, a random Gold about the same as a random Silver. Correlated (who takes Transmute), estimated; research/headliners/command_line_value.py, 2026-11-28. Nico: 'pretty much always worth it to reroll on weakest augment'." },
+  stickerSynergy: { source: "game data", on: true, why: "A sticker's stats are worth more with an augment that converts or multiplies them (augment text, simulator/data/augments.json, verified rows only): Purist - Caster turns Yone's 40% attack speed into 26 haste; ADAPt turns Ezreal's AD into AP (x1.67, then +15% AP) and escAPADe his AP into AD (x0.6, then +15% AD), so both halves count; Blunt Force, Big Shot, Goliath and Hand of Baron raise bonus AD/AP; Goliath raises Sett's health 35% and Gift of the Drowned turns 5% of it into lethality (30 gold each: Serrated Dirk minus its AD); K'Sante's level adds one level step to by-level augments held (Witchful Thinking, Ominous Pact, Gift of the Drowned; values extrapolate past 18, archive 2026-11-28). Counts augments taken and the card the sticker is on. Prices stay estimates (Nico asked 2026-11-28, thread 'Test every headliner's effect on picks')." },
   heartsteelStickers: { source: "assumption", on: true, why: "HEARTSTEEL stickers add their estimated value to the augment they're on: stats the champion uses, priced at basic-item gold, 0.45 win-rate points per 1,000 gold (Deft/Recursion on builders vs non-builders). Nico approved estimates 2026-11-24." },
   transmuteDraw: { source: "assumption", on: true, why: "Transmute: Gold/Prismatic/Chaos and Pandora's Box draw at random, so their score moves with what is left to draw: the card's own DeepScore on the champion, plus how far the champion's augments still drawable at that tier (minus the ones taken or already shown) sit above or below the full list, times how much a pool's strength moves the card across champions (AramHex 16.21-16.23, 173 champions: Gold 0.34, Prismatic 0.61, Chaos 0.54 on every tier; Pandora's per draw as Prismatic). Pandora's also swaps every augment you hold for a random Prismatic: that draw minus each held augment's score, and held synergy bonuses are lost. The draw is from the champion's own augments: the game files keep per-champion augment pools with a fallback pool per tier, and in Nico's archive 66% of augments held after Pandora's Box sit in that champion's pool (normal picks 72%, a draw from all 314 augments ~21%); a pool's strength also predicts the card (r 0.69). Still estimated: whether the draw skips augments already shown, and that held augments' values add up. Nico approved 2026-11-24 (he asked for it)." },
   tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
@@ -644,17 +645,39 @@ export const STICKERS: Record<string, string> = {
   Sett: "+30 health per level",
   Yone: "+40% attack speed and +20 ability haste",
 };
-export const STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6 };
+export const STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6, lethality: 30 };
 export const POINTS_PER_1000_GOLD = 0.45;
 const AVERAGE_AUGMENT_POINTS = 1.0;
 const LEVEL_GOLD = 600;
 const STATS_AUGMENT = 1404; // Stats!: gain 2 Stat Anvils
 
+/**
+ * Augments that change what a sticker's stats are worth (stickerSynergy), from each augment's text
+ * (simulator/data/augments.json, verified rows): multipliers on bonus AD/AP/health, stat converters, and by-level
+ * stats that K'Sante's extra level moves one step further (1-18 slope, which holds past 18).
+ */
+export const STICKER_MODS: Record<number, { name: string; ad?: number; ap?: number; hp?: number; adToAp?: number; apToAd?: number;
+  asToAh?: number; hpToLethality?: number; perLevel?: { stat: "ap" | "lethality"; l1: number; l18: number } }> = {
+  1205: { name: "ADAPt", adToAp: 1.66666, ap: 0.15 },
+  1206: { name: "escAPADe", apToAd: 0.6, ad: 0.15 },
+  2018: { name: "Purist - Caster", asToAh: 0.65 },
+  1007: { name: "Blunt Force", ad: 0.2 },
+  3018: { name: "Big Shot", ad: 0.25 },
+  1041: { name: "Goliath", hp: 0.35, ad: 0.15, ap: 0.15 },
+  1389: { name: "Hand of Baron", ad: 0.25, ap: 0.25 },
+  3063: { name: "Gift of the Drowned", hpToLethality: 0.05, perLevel: { stat: "lethality", l1: 10, l18: 25 } },
+  1097: { name: "Witchful Thinking", perLevel: { stat: "ap", l1: 20, l18: 80 } },
+  1332: { name: "Ominous Pact", perLevel: { stat: "ap", l1: 75, l18: 150 } },
+};
+
 export type StickerValue = { member: string; gold: number; points: number; parts: { stat: string; gold: number; used: number }[]; why: string };
 
-/** The estimated value of a HEARTSTEEL sticker for this champion and build, picked at `level`. */
+/**
+ * The estimated value of a HEARTSTEEL sticker for this champion and build, picked at `level`. `held`: augments taken,
+ * plus the card the sticker is on (stickerSynergy).
+ */
 export function stickerValue(member: string, champ: OverlayChamp | null | undefined, kinds: Kinds | null | undefined,
-  picks: Picks | null | undefined, level = 1): StickerValue | null {
+  picks: Picks | null | undefined, level = 1, held: number[] = []): StickerValue | null {
   if (!STICKERS[member] || !champ) return null;
   const magic = kinds?.champions?.[champ.id] ?? kinds?.champions?.[keyIn(kinds?.champions, champ.id) ?? ""] ?? 0.5;
   const build = [...(champ.items ?? []), ...(champ.rest ?? [])].slice(0, 6).map((it) => itemId(it.icon));
@@ -664,11 +687,36 @@ export function stickerValue(member: string, champ: OverlayChamp | null | undefi
   const parts: StickerValue["parts"] = [];
   const add = (stat: string, gold: number, used: number) => parts.push({ stat, gold: Math.round(gold), used });
   let flat: number | null = null;
-  if (member === "Yone") { add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0); add("ability haste", 20 * STAT_GOLD.haste, builds("haste") ? 1 : 0); }
-  if (member === "Ezreal") { add("attack damage", 4 * avgLevel * STAT_GOLD.ad, 1 - magic); add("ability power", 4 * avgLevel * STAT_GOLD.ap, magic); }
-  if (member === "Sett") add("health", 30 * avgLevel * STAT_GOLD.hp, tanky ? 1 : 0.5);
+  const mods = RULES.stickerSynergy.on ? [...new Set(held)].map((id) => STICKER_MODS[id]).filter(Boolean) : [];
+  const has = (k: keyof (typeof STICKER_MODS)[number]) => mods.find((m) => m[k] !== undefined);
+  const mult = (k: "ad" | "ap" | "hp") => 1 + mods.reduce((t, m) => t + (m[k] ?? 0), 0);
+  const withs = (list: (typeof STICKER_MODS)[number][]) => (list.length ? ` with ${list.map((m) => m.name).join(" and ")}` : "");
+  if (member === "Yone") {
+    const purist = has("asToAh");
+    if (purist) add(`ability haste${withs([purist])}`, 40 * purist.asToAh! * STAT_GOLD.haste, 1);
+    else add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0);
+    add("ability haste", 20 * STAT_GOLD.haste, purist || builds("haste") ? 1 : 0);
+  }
+  if (member === "Ezreal") {
+    const ad = 4 * avgLevel, ap = 4 * avgLevel, toAp = has("adToAp"), toAd = has("apToAd");
+    const amp = mods.filter((m) => m.ad || m.ap);
+    if (toAp) add(`ability power${withs(amp)}`, (ap + ad * toAp.adToAp!) * mult("ap") * STAT_GOLD.ap, 1);
+    else if (toAd) add(`attack damage${withs(amp)}`, (ad + ap * toAd.apToAd!) * mult("ad") * STAT_GOLD.ad, 1);
+    else {
+      add(`attack damage${withs(amp.filter((m) => m.ad))}`, ad * mult("ad") * STAT_GOLD.ad, 1 - magic);
+      add(`ability power${withs(amp.filter((m) => m.ap))}`, ap * mult("ap") * STAT_GOLD.ap, magic);
+    }
+  }
+  if (member === "Sett") {
+    const hp = 30 * avgLevel * mult("hp"), gift = has("hpToLethality");
+    add(`health${withs(mods.filter((m) => m.hp))}`, hp * STAT_GOLD.hp, tanky || mult("hp") > 1 ? 1 : 0.5);
+    if (gift) add(`lethality${withs([gift])}`, hp * gift.hpToLethality! * STAT_GOLD.lethality, 1);
+  }
   if (member === "Kayn") add("omnivamp", 5 * STAT_GOLD.vamp, 1);
-  if (member === "K'Sante") add("a level", LEVEL_GOLD, 1);
+  if (member === "K'Sante") {
+    add("a level", LEVEL_GOLD, 1);
+    for (const m of mods) if (m.perLevel) add(`a level of ${m.name}`, ((m.perLevel.l18 - m.perLevel.l1) / 17) * STAT_GOLD[m.perLevel.stat], 1);
+  }
   if (member === "Aphelios") {
     const ck = keyIn(picks?.champions, champ.id);
     const row = ck ? picks!.champions[ck].find(([id]) => id === STATS_AUGMENT) : undefined;

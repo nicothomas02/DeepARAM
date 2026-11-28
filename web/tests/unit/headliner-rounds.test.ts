@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HACKED_TIER_UP, RULES, partnerOdds, picksLeft, rankAugments, regularLeft, rerollAdvice, type Picks } from "@/lib/engine/build-engine";
+import { HACKED_TIER_UP, RULES, STAT_GOLD, partnerOdds, stickerValue, type Kinds, type OverlayChamp, picksLeft, rankAugments, regularLeft, rerollAdvice, type Picks } from "@/lib/engine/build-engine";
 
 // Headliner tests (2026-11-28, thread "Test every headliner's effect on picks", research/headliners/).
 
@@ -66,6 +66,48 @@ describe("Command Line's hacked reroll is worth the tier above (hackedTierUp)", 
       expect(rerollAdvice(picks, ranked, offered, [])).toEqual(plainOn);
     } finally {
       RULES.hackedTierUp.on = true;
+    }
+  });
+});
+
+describe("HEARTSTEEL stickers with augments that convert or multiply their stats (stickerSynergy)", () => {
+  const icon = (id: number) => ({ name: String(id), icon: `/x/${id}.png` });
+  const kinds = { champions: { Mage: 1, Marksman: 0, Tank: 0 }, items: { "1": ["ap", "haste"], "2": ["ad", "as"], "3": ["armor"] }, boots: [], recipes: {} } as unknown as Kinds;
+  const mage = { id: "Mage", items: [icon(1)] } as OverlayChamp;
+  const adc = { id: "Marksman", items: [icon(2)] } as OverlayChamp;
+  const tank = { id: "Tank", items: [icon(3)] } as OverlayChamp;
+  const picks = { augments: {}, champions: {}, pairs: {}, styles: {} } as unknown as Picks;
+  const gold = (m: string, c: OverlayChamp, held: number[] = [], level = 1) => stickerValue(m, c, kinds, picks, level, held)!.gold;
+
+  it("Yone + Purist - Caster: the attack speed becomes 26 haste a mage uses", () => {
+    expect(gold("Yone", mage)).toBe(1000);
+    expect(gold("Yone", mage, [2018])).toBe(Math.round(40 * 0.65 * STAT_GOLD.haste) + 1000);
+  });
+
+  it("Ezreal + ADAPt / escAPADe: both halves count, converted and amplified", () => {
+    const avg = 9.5;
+    expect(gold("Ezreal", mage)).toBe(Math.round(4 * avg * STAT_GOLD.ap));
+    expect(gold("Ezreal", mage, [1205])).toBe(Math.round((4 * avg + 4 * avg * 1.66666) * 1.15 * STAT_GOLD.ap));
+    expect(gold("Ezreal", adc, [1206])).toBe(Math.round((4 * avg + 4 * avg * 0.6) * 1.15 * STAT_GOLD.ad));
+    expect(gold("Ezreal", adc, [1007])).toBeGreaterThan(gold("Ezreal", adc));
+  });
+
+  it("Sett + Goliath / Gift of the Drowned: more health, and lethality from it", () => {
+    expect(gold("Sett", tank, [1041])).toBe(Math.round(30 * 9.5 * 1.35 * STAT_GOLD.hp));
+    expect(gold("Sett", adc, [3063])).toBeGreaterThan(gold("Sett", adc));
+  });
+
+  it("K'Sante's level moves by-level augments one step", () => {
+    expect(gold("K'Sante", mage, [1097])).toBe(600 + Math.round((60 / 17) * STAT_GOLD.ap));
+  });
+
+  it("counts the card the sticker is on, ignores unrelated augments, and is a switch", () => {
+    expect(gold("Yone", mage, [1022])).toBe(gold("Yone", mage));
+    RULES.stickerSynergy.on = false;
+    try {
+      expect(gold("Yone", mage, [2018])).toBe(1000);
+    } finally {
+      RULES.stickerSynergy.on = true;
     }
   });
 });
