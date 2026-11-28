@@ -155,19 +155,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 210,
             base: 0.603,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           },
           mixed: {
             holders: 111,
             built: 110,
             base: 0.715,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 129,
             built: 127,
             base: 0.463,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           }
         }
       },
@@ -185,19 +188,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 129,
             base: 0.098,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 90,
             built: 23,
             base: 0.113,
-            fits: true
+            fits: true,
+            top_builder_share: 0.3
           },
           ad: {
             holders: 141,
             built: 3,
             base: 0.019,
-            fits: false
+            fits: false,
+            top_builder_share: 0.33
           }
         }
       },
@@ -215,19 +221,22 @@ var DeepEngine = (() => {
             holders: 99,
             built: 30,
             base: 0.03,
-            fits: true
+            fits: true,
+            top_builder_share: 0.27
           },
           mixed: {
             holders: 23,
             built: 4,
             base: 8e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 58,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           }
         }
       },
@@ -245,19 +254,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 106,
             base: 0.067,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           },
           mixed: {
             holders: 90,
             built: 10,
             base: 0.038,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 141,
             built: 4,
             base: 0.03,
-            fits: false
+            fits: false,
+            top_builder_share: 0.5
           }
         }
       },
@@ -275,19 +287,22 @@ var DeepEngine = (() => {
             holders: 305,
             built: 44,
             base: 0.016,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 30,
             built: 1,
             base: 0.031,
-            fits: false
+            fits: false,
+            top_builder_share: 1
           },
           ad: {
             holders: 17,
             built: 3,
             base: 0.07,
-            fits: true
+            fits: null,
+            top_builder_share: 0.67
           }
         }
       },
@@ -305,19 +320,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 123,
             base: 0.19,
-            fits: true
+            fits: true,
+            top_builder_share: 0.23
           },
           mixed: {
             holders: 22,
             built: 4,
             base: 0.027,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 28,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -335,19 +353,22 @@ var DeepEngine = (() => {
             holders: 306,
             built: 194,
             base: 0.309,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 39,
             built: 5,
             base: 0.018,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 8,
             built: 1,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -365,19 +386,22 @@ var DeepEngine = (() => {
             holders: 8,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           },
           mixed: {
             holders: 26,
             built: 1,
             base: 0,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 154,
             built: 35,
             base: 0.029,
-            fits: true
+            fits: true,
+            top_builder_share: 0.2
           }
         }
       },
@@ -395,19 +419,22 @@ var DeepEngine = (() => {
             holders: 301,
             built: 29,
             base: 0.011,
-            fits: true
+            fits: true,
+            top_builder_share: 0.24
           },
           mixed: {
             holders: 96,
             built: 48,
             base: 0.339,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 243,
             built: 180,
             base: 0.477,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           }
         }
       },
@@ -425,19 +452,22 @@ var DeepEngine = (() => {
             holders: 300,
             built: 128,
             base: 0.251,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 141,
             built: 73,
             base: 0.284,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 142,
             built: 59,
             base: 0.166,
-            fits: true
+            fits: true,
+            top_builder_share: 0.32
           }
         }
       },
@@ -455,19 +485,22 @@ var DeepEngine = (() => {
             holders: 155,
             built: 31,
             base: 0.039,
-            fits: true
+            fits: true,
+            top_builder_share: 0.06
           },
           mixed: {
             holders: 28,
             built: 5,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 26,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -485,19 +518,22 @@ var DeepEngine = (() => {
             holders: 11,
             built: 0,
             base: 0.025,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           mixed: {
             holders: 56,
             built: 3,
             base: 0.014,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 199,
             built: 30,
             base: 0.022,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -515,19 +551,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 36,
             base: 0.019,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 90,
             built: 33,
             base: 0.161,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           ad: {
             holders: 141,
             built: 64,
             base: 0.268,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -545,19 +584,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 109,
             base: 0.142,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 90,
             built: 20,
             base: 0.127,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 141,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           }
         }
       },
@@ -575,19 +617,22 @@ var DeepEngine = (() => {
             holders: 582,
             built: 386,
             base: 0.499,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 42,
             built: 24,
             base: 0.141,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 1,
             built: 0,
             base: 9e-3,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -605,19 +650,22 @@ var DeepEngine = (() => {
             holders: 60,
             built: 18,
             base: 0.042,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 18,
             built: 2,
             base: 0.036,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 6,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -635,19 +683,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 38,
             base: 0.04,
-            fits: true
+            fits: true,
+            top_builder_share: 0.47
           },
           mixed: {
             holders: 22,
             built: 0,
             base: 2e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           ad: {
             holders: 28,
             built: 0,
             base: 0,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -667,19 +718,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 9,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 111,
             built: 21,
             base: 0.087,
-            fits: true
+            fits: true,
+            top_builder_share: 0.67
           },
           ad: {
             holders: 129,
             built: 63,
             base: 0.27,
-            fits: true
+            fits: true,
+            top_builder_share: 0.38
           }
         }
       },
@@ -699,19 +753,22 @@ var DeepEngine = (() => {
             holders: 100,
             built: 31,
             base: 0.147,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 36,
             built: 15,
             base: 0.214,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 59,
             built: 19,
             base: 0.081,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           }
         }
       },
@@ -729,19 +786,22 @@ var DeepEngine = (() => {
             holders: 606,
             built: 351,
             base: 0.443,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 51,
             built: 19,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           ad: {
             holders: 23,
             built: 7,
             base: 0.048,
-            fits: true
+            fits: true,
+            top_builder_share: 0.29
           }
         }
       },
@@ -759,19 +819,22 @@ var DeepEngine = (() => {
             holders: 288,
             built: 69,
             base: 0.15,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 79,
             built: 29,
             base: 0.232,
-            fits: true
+            fits: true,
+            top_builder_share: 0.62
           },
           ad: {
             holders: 19,
             built: 7,
             base: 0.015,
-            fits: true
+            fits: true,
+            top_builder_share: 0.43
           }
         }
       },
@@ -789,19 +852,22 @@ var DeepEngine = (() => {
             holders: 17,
             built: 4,
             base: 0.045,
-            fits: true
+            fits: null,
+            top_builder_share: 0.75
           },
           mixed: {
             holders: 66,
             built: 46,
             base: 0.33,
-            fits: true
+            fits: true,
+            top_builder_share: 0.52
           },
           ad: {
             holders: 321,
             built: 278,
             base: 0.744,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           }
         }
       },
@@ -819,19 +885,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 12,
             base: 0.142,
-            fits: true
+            fits: null,
+            top_builder_share: 0.92
           },
           mixed: {
             holders: 90,
             built: 64,
             base: 0.332,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 264,
             built: 135,
             base: 0.396,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           }
         }
       },
@@ -849,19 +918,22 @@ var DeepEngine = (() => {
             holders: 244,
             built: 39,
             base: 0.064,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           mixed: {
             holders: 17,
             built: 6,
             base: 0.108,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 9,
             built: 2,
             base: 0.052,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           }
         }
       },
@@ -879,19 +951,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 8,
             base: 0.217,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 28,
             base: 0.302,
-            fits: true
+            fits: true,
+            top_builder_share: 0.64
           },
           ad: {
             holders: 253,
             built: 131,
             base: 0.356,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -909,19 +984,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 16,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.94
           },
           mixed: {
             holders: 90,
             built: 19,
             base: 0.068,
-            fits: true
+            fits: true,
+            top_builder_share: 0.63
           },
           ad: {
             holders: 264,
             built: 73,
             base: 0.181,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           }
         }
       },
@@ -940,19 +1018,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 24,
             base: 0.331,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 17,
             built: 10,
             base: 0.405,
-            fits: false
+            fits: false,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 18,
             built: 14,
             base: 0.182,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -971,19 +1052,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 11,
             base: 0.121,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 17,
             built: 9,
             base: 0.112,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           },
           ad: {
             holders: 18,
             built: 6,
             base: 0.097,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           }
         }
       },
@@ -1002,19 +1086,22 @@ var DeepEngine = (() => {
             holders: 47,
             built: 23,
             base: 0.323,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           },
           mixed: {
             holders: 4,
             built: 2,
             base: 0.013,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 12,
             built: 1,
             base: 0.012,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -1033,19 +1120,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 12,
             base: 0.373,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 8,
             base: 0.074,
-            fits: true
+            fits: null,
+            top_builder_share: 0.38
           },
           ad: {
             holders: 253,
             built: 34,
             base: 0.101,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           }
         }
       },
@@ -1064,24 +1154,27 @@ var DeepEngine = (() => {
             holders: 36,
             built: 6,
             base: 0.035,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           },
           mixed: {
             holders: 9,
             built: 2,
             base: 0.033,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 40,
             built: 6,
             base: 0.033,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       }
     ],
-    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base; null under 10 holders). data/estimates/augment_item_classes.py, 2026-11-28."
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; null under 10 holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28."
   };
 
   // src/data/augment-item-shift.json
@@ -6369,7 +6462,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
-    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
+    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
