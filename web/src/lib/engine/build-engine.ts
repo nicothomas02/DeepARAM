@@ -24,6 +24,7 @@ import augmentShiftData from "../../data/augment-item-shift.json";
 import typeSwitchData from "../../data/augment-type-switch.json";
 import augmentConvertersData from "../../data/augment-converters.json";
 import augmentLeanInData from "../../data/augment-lean-in.json";
+import critOvercapData from "../../data/crit-overcap.json";
 import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
 import { COMBO_CAP, COMBO_ODDS } from "./combo";
 import breakpointData from "../../data/breakpoints.json";
@@ -77,6 +78,7 @@ export const RULES: Record<string, Rule> = {
   meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
   sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
   jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
+  critOvercapWorth: { source: "assumption", on: true, why: "A crit item past 100% crit stays when its passive and stats still beat every non-crit option (Nico approved 2026-11-28: \"allow overcapping if it's worth it\"): simulator mean DPS of each crit build's path with It's Critical, the crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); 76 of 121 crit items keep (Zeri's Lord Dominik's, Caitlyn's, Yunara's), the rest swap to the option that gains most (Sivir's Navori +14.5%, Jhin +11%). Estimated: kit math." },
   critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
   skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
   pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
@@ -1706,6 +1708,8 @@ export function splitFor(order: string[] | undefined, split: OverlayChamp["skill
 /** Champions whose own passive turns crit over 100% into AD (Yasuo, Yone: 0.5 bonus AD per 1%, wiki). */
 export const CRIT_CONVERTERS = new Set(["yasuo", "yone"]);
 /** Augments that give crit chance (simulator/data/augments.json stats.crit, 25% or more): critCapAhead looks ahead with one. */
+/** Crit item at overcap vs its best non-crit swap, simulator (research/crit-overcap): champKey -> item -> [swap, gain %]. */
+export const CRIT_OVERCAP = (critOvercapData as { champions: Record<string, Record<string, [number, number]>> }).champions;
 export const CRIT_AUGMENTS = new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
 
 /** The champion's lists without the items `gated` says lose their value (sealedUlt): a gated core item gives its place
@@ -1917,11 +1921,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const ls = champ?.laterSlots ?? [];
       const list = [...r.alts, ...(ls.find((s) => s.slot === r.slot)?.items ?? []), ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...(champ?.later ?? [])];
       const held = pathIds().filter((i) => i !== itemId(r.it.icon));
-      const better = list
+      const ranked = list
         .filter((x, n) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !usedIds.has(itemId(x.icon))
           && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon))))
         .map((x, n) => ({ x, n }))
-        .sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        .sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n);
+      // Overcap when it pays (Nico 2026-11-28: "allow overcapping if it's worth it"): the simulator's verdict for this
+      // champion's crit item (research/crit-overcap) keeps it when no swap gains, and names the swap that gains most.
+      const verdict = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)]?.[String(itemId(r.it.icon))] : undefined;
+      if (verdict && verdict[1] <= 0) { applied("critOvercapWorth"); continue; }
+      const better = (verdict && ranked.find((c) => itemId(c.x.icon) === verdict[0])?.x) || ranked[0]?.x;
       if (!better) continue;
       usedIds.delete(itemId(r.it.icon));
       usedIds.add(itemId(better.icon));
