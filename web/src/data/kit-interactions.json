@@ -35,6 +35,14 @@
    "text": "Her spear is thrown from far away and hits harder with distance, and long hits refund 80% of its cooldown."
   },
   {
+   "champion": "MissFortune",
+   "augment": 1113,
+   "keys": [
+    "E"
+   ],
+   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away."
+  },
+  {
    "champion": "Nidalee",
    "augment": 2072,
    "keys": [
@@ -716,6 +724,14 @@
    ],
    "text": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.",
    "confirmed": false
+  },
+  {
+   "champion": "MasterYi",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns."
   }
  ]
 }

@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "她的W每次施放召唤师技能都会射出飞弹，而标记接冲刺算两次施放。",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "她的W每次施放召唤师技能都会射出飞弹，而每次弹射都会让标记更快转好。",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "她的W每次施放召唤师技能都会射出飞弹，标记转得越快，施放次数越多。",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召唤师技能都会射出飞弹，所以三层闪现就是三轮飞弹。"
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召唤师技能都会射出飞弹，所以三层闪现就是三轮飞弹。",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斩击都会触发攻击特效，所以每次斩击都会缩短他的冷却。",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持续伤害计为65%，并且每一跳只有在她保持600码以上距离时才算。"
 }

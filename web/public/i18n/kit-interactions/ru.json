@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Её W выпускает снаряды при каждом применении заклинания призывателя, а Метка и затем Рывок — это два применения.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Её W выпускает снаряды при каждом применении заклинания призывателя, а рикошеты быстрее возвращают Метку.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Её W выпускает снаряды при каждом применении заклинания призывателя, а более быстрая Метка — это больше применений.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Её W выпускает снаряды при каждом применении заклинания призывателя, так что три заряда Скачка — это три залпа."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Её W выпускает снаряды при каждом применении заклинания призывателя, так что три заряда Скачка — это три залпа.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Его Q применяет эффекты при попадании с каждым ударом, поэтому каждый удар сокращает его перезарядки.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Её E засчитывается на 65% как периодический урон, и каждый тик засчитывается, только пока она остаётся в 600 единицах или дальше."
 }

@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a Jelölés és utána a Roham pedig két használat.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a visszapattanások pedig hamarabb visszahozzák a Jelölést.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a gyorsabb Jelölés pedig több használatot jelent.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "A Q-ja minden csapásnál találati hatásokat alkalmaz, így minden csapás csökkenti a töltési idejét.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Az E-je 65%-kal számít időbeli sebzésként, és minden tick csak akkor számít, ha legalább 600 egység távolságban marad."
 }

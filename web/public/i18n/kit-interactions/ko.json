@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘며, 표식 후 돌진은 두 번 사용으로 친다.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘며, 튕길 때마다 표식이 더 빨리 돌아온다.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘며, 표식이 빨라지면 사용 횟수도 늘어난다.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘므로, 점멸 3충전은 세 번의 발사다."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘므로, 점멸 3충전은 세 번의 발사다.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q가 타격마다 적중 시 효과를 적용해 타격마다 재사용 대기시간이 줄어듭니다.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E는 지속 피해로 65%만 계산되며, 각 틱은 600 이상 떨어져 있을 때만 계산됩니다."
 }

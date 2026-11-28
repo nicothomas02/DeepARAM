@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Wはサモナースペルを使うたびに弾を放ち、マークからダッシュで2回分になる。",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Wはサモナースペルを使うたびに弾を放ち、跳ね返りでマークが早く戻る。",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Wはサモナースペルを使うたびに弾を放ち、マークが早く回るほど使用回数が増える。",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。"
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Qは一撃ごとに通常攻撃時効果を発動するので、一撃ごとにクールダウンが短くなる。",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Eは継続ダメージとして65%で計算され、各ティックは600ユニット以上離れている間だけ数えられる。"
 }

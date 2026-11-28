@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และ Mark ตามด้วย Dash นับเป็นสองครั้ง",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และการกระดอนทำให้ Mark กลับมาเร็วขึ้น",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และ Mark ที่คูลดาวน์เร็วขึ้นหมายถึงใช้ได้บ่อยขึ้น",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ ดังนั้น Flash สามชาร์จคือการยิงสามชุด"
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ ดังนั้น Flash สามชาร์จคือการยิงสามชุด",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q ของเขาใช้เอฟเฟกต์ออนฮิตทุกครั้งที่ฟัน จึงลดคูลดาวน์ของเขาทุกครั้งที่ฟัน",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E ของเธอนับ 65% เป็นความเสียหายต่อเนื่อง และแต่ละครั้งจะนับเฉพาะตอนที่เธออยู่ห่าง 600 หน่วยขึ้นไป"
 }

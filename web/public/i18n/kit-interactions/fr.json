@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, et Marque puis Ruée font deux lancers.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, et les ricochets ramènent Marque plus tôt.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, et une Marque plus rapide donne plus de lancers.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, donc trois charges de Saut éclair donnent trois salves."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, donc trois charges de Saut éclair donnent trois salves.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Son Q applique les effets à l'impact à chaque frappe, donc chaque frappe réduit ses délais de récupération.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Son E compte à 65 % comme dégâts sur la durée, et chaque tick ne compte que si elle reste à 600 unités ou plus."
 }
