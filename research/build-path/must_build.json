@@ -1,0 +1,19 @@
+{
+ "nocore_must vs today (pp, SE)": [
+  -0.6,
+  1.3
+ ],
+ "nocore vs today": [
+  -0.1,
+  1.2
+ ],
+ "paths missing a must-have": {
+  "real_full": 32,
+  "nocore": 28,
+  "nocore_must": 0
+ },
+ "nocore_must differs from nocore": 28,
+ "odd picks real_full": 64,
+ "odd picks nocore": 27,
+ "odd picks nocore_must": 20
+}

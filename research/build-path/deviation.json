@@ -1,0 +1,26 @@
+{
+ "players": 5075,
+ "leave share": 0.408,
+ "leave share by state (behind/even/ahead)": [
+  0.43,
+  0.408,
+  0.391
+ ],
+ "defensive share of off-build items": 0.155,
+ "leave minus stay, fair (pp, SE)": [
+  -1.1,
+  1.7
+ ],
+ "leave minus stay when behind": [
+  5.4,
+  5.9
+ ],
+ "leave minus stay when even": [
+  -2.2,
+  1.8
+ ],
+ "leave minus stay when ahead": [
+  4.2,
+  5.0
+ ]
+}

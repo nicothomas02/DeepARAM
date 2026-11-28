@@ -1,0 +1,11255 @@
+{
+ "Graves": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Axiom Arc",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -0.5,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -5.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -17.4,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.49,
+       0.579
+      ],
+      [
+       "Bloodthirster",
+       0.38,
+       0.571
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 2.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -0.2,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -7.1,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.49,
+       0.579
+      ],
+      [
+       "Bloodthirster",
+       0.38,
+       0.571
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -7.9,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -9.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.592
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -16.2,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.592,
+     "subs": [
+      [
+       6697,
+       0.49,
+       0.579
+      ],
+      [
+       "Bloodthirster",
+       0.38,
+       0.571
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Rengar": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Endless Hunger",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.0,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.599
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -5.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.595
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.13,
+       0.556
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -4.6,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.599
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -8.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.595
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.13,
+       0.556
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -14.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.614
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -17.0,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.599
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -26.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.614,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.595
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.13,
+       0.556
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Master Yi": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Death's Dance",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Death's Dance",
+    "loss_pct": -3.2,
+    "best_swap": "Experimental Hexplate",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -3.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -5.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -12.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -14.6,
+    "best_swap": "Navori Flickerblade",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.603
+      ],
+      [
+       "Navori Flickerblade",
+       0.2,
+       0.591
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -3.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -4.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -4.2,
+    "best_swap": "Experimental Hexplate",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -8.8,
+    "best_swap": "Navori Flickerblade",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.603
+      ],
+      [
+       "Navori Flickerblade",
+       0.2,
+       0.591
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -11.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -0.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -4.2,
+    "best_swap": "Experimental Hexplate",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -7.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -18.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.27,
+       0.645
+      ],
+      [
+       6697,
+       0.23,
+       0.67
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -22.7,
+    "best_swap": "Navori Flickerblade",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.657,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.603
+      ],
+      [
+       "Navori Flickerblade",
+       0.2,
+       0.591
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Draven": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Axiom Arc",
+   "Lord Dominik's Regards",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Axiom Arc",
+    "loss_pct": 1.1,
+    "best_swap": "Serpent's Fang",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 0.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -6.6,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.44,
+       0.608
+      ],
+      [
+       "Bloodthirster",
+       0.4,
+       0.583
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -6.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -11.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Axiom Arc",
+    "loss_pct": 0.8,
+    "best_swap": "Serpent's Fang",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 0.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -3.9,
+    "best_swap": "Bloodthirster",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.44,
+       0.608
+      ],
+      [
+       "Bloodthirster",
+       0.4,
+       0.583
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -6.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -11.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": 1.1,
+    "best_swap": "Serpent's Fang",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -8.2,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.44,
+       0.608
+      ],
+      [
+       "Bloodthirster",
+       0.4,
+       0.583
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -9.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -19.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.637,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.637
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Kha'Zix": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Endless Hunger",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": 0.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -6.3,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -11.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.593
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.25,
+       0.589
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.0,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -10.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.593
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.25,
+       0.589
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -11.3,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -11.5,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -23.3,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.597
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.597,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.593
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.25,
+       0.589
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Jayce": {
+  "path": [
+   "The Collector",
+   "Lord Dominik's Regards",
+   "Infinity Edge",
+   "Endless Hunger",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 1.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -2.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.4,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.548
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.546
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -4.5,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.548
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.546
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.6,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.548
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.19,
+       0.546
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -18.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.605,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.605
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Quinn": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Blade of The Ruined King",
+   "Voltaic Cyclosword"
+  ],
+  "base": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 4.3,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -3.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -3.6,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.551,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.22,
+       0.524
+      ],
+      [
+       "Bloodthirster",
+       0.19,
+       0.521
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 2.3,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -2.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -2.9,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.551,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.22,
+       0.524
+      ],
+      [
+       "Bloodthirster",
+       0.19,
+       0.521
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 20.6,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -3.0,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.551,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.22,
+       0.524
+      ],
+      [
+       "Bloodthirster",
+       0.19,
+       0.521
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -18.7,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -32.5,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -43.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.551,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Kayn": {
+  "path": [
+   "Death's Dance",
+   "Endless Hunger",
+   "Axiom Arc",
+   "The Collector",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.71,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.72,
+       0.604
+      ],
+      [
+       "Infinity Edge",
+       0.11,
+       0.589
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -4.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.613
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.603
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.0,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ],
+      [
+       "Infinity Edge",
+       0.2,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -17.3,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.606
+      ],
+      [
+       "Infinity Edge",
+       0.19,
+       0.582
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.71,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.72,
+       0.604
+      ],
+      [
+       "Infinity Edge",
+       0.11,
+       0.589
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -5.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.613
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.603
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.5,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ],
+      [
+       "Infinity Edge",
+       0.2,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -16.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.606
+      ],
+      [
+       "Infinity Edge",
+       0.19,
+       0.582
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.71,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -10.2,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ],
+      [
+       "Infinity Edge",
+       0.2,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -13.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.613
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.603
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -17.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.72,
+       0.604
+      ],
+      [
+       "Infinity Edge",
+       0.11,
+       0.589
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -28.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.606
+      ],
+      [
+       "Infinity Edge",
+       0.19,
+       0.582
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Sivir": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Navori Flickerblade",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 9.5,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 5.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.56,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "The Collector",
+       0.44,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.8,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.64,
+       0.505
+      ],
+      [
+       "The Collector",
+       0.14,
+       0.506
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.64,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.36,
+       0.502
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -7.3,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 9.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 6.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.56,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "The Collector",
+       0.44,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 4.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.64,
+       0.505
+      ],
+      [
+       "The Collector",
+       0.14,
+       0.506
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.64,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.36,
+       0.502
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -6.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 4.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.64,
+       0.505
+      ],
+      [
+       "The Collector",
+       0.14,
+       0.506
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -30.3,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.64,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.36,
+       0.502
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -31.7,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -38.5,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.56,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "The Collector",
+       0.44,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -55.6,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.558,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Yasuo": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Death's Dance",
+   "Infinity Edge",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.2,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.584
+      ],
+      [
+       "Blade of The Ruined King",
+       0.37,
+       0.571
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 0.0,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.573
+      ],
+      [
+       "Blade of The Ruined King",
+       0.34,
+       0.529
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -0.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.1,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.7,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.584
+      ],
+      [
+       "Blade of The Ruined King",
+       0.37,
+       0.571
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -0.5,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.573
+      ],
+      [
+       "Blade of The Ruined King",
+       0.34,
+       0.529
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.2,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.584
+      ],
+      [
+       "Blade of The Ruined King",
+       0.37,
+       0.571
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -6.8,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.662
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -8.3,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.16,
+     "keep_wr": 0.662,
+     "subs": [
+      [
+       3430,
+       0.5,
+       0.573
+      ],
+      [
+       "Blade of The Ruined King",
+       0.34,
+       0.529
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Akshan": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Rapid Firecannon",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.69,
+       0.438
+      ],
+      [
+       "Kraken Slayer",
+       0.15,
+       0.411
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -2.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -12.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.55,
+       0.501
+      ],
+      [
+       "Kraken Slayer",
+       0.21,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.69,
+       0.438
+      ],
+      [
+       "Kraken Slayer",
+       0.15,
+       0.411
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 2.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -2.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -11.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.55,
+       0.501
+      ],
+      [
+       "Kraken Slayer",
+       0.21,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.69,
+       0.438
+      ],
+      [
+       "Kraken Slayer",
+       0.15,
+       0.411
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -11.3,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -17.3,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -32.8,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.544,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -46.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.24,
+     "keep_wr": 0.544,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.55,
+       0.501
+      ],
+      [
+       "Kraken Slayer",
+       0.21,
+       0.511
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Tristana": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Navori Flickerblade",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 7.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 5.8,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.482
+      ],
+      [
+       "The Collector",
+       0.22,
+       0.492
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 3.9,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.22,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.54,
+       0.511
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -4.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.46,
+       0.51
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.9,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 5.9,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.482
+      ],
+      [
+       "The Collector",
+       0.22,
+       0.492
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 4.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.22,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.54,
+       0.511
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -3.1,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.46,
+       0.51
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 8.0,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.53,
+       0.482
+      ],
+      [
+       "The Collector",
+       0.22,
+       0.492
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -24.6,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -25.0,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.525,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -29.4,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.22,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.54,
+       0.511
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -41.5,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.525,
+     "subs": [
+      [
+       "The Collector",
+       0.46,
+       0.51
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Bel'Veth": {
+  "path": [
+   "Blade of The Ruined King",
+   "Death's Dance",
+   "Yun Tal Wildarrows",
+   "Infinity Edge",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 7.6,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 0.6,
+     "keep_wr": 0.691,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.4,
+       0.651
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 1.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.0,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -0.3,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.1,
+    "best_swap": "Bloodthirster",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 7.0,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 0.6,
+     "keep_wr": 0.691,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.4,
+       0.651
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.5,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 0.5,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -4.4,
+    "best_swap": "Bloodthirster",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 19.8,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 0.6,
+     "keep_wr": 0.691,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.4,
+       0.651
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 4.0,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.2,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -13.1,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.691,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Jhin": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Rapid Firecannon",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 7.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 4.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.23,
+       0.487
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.11,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": 1.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -11.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.2,
+       0.487
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 7.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 4.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.23,
+       0.487
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.11,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -0.1,
+    "best_swap": "Youmuu's Ghostblade",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -11.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.2,
+       0.487
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.6,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.54,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.23,
+       0.487
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -7.0,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.11,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -13.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -29.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.88,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.12,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Rapid Firecannon",
+    "loss_pct": -45.3,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.49,
+     "subs": [
+      [
+       6697,
+       0.2,
+       0.487
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Kindred": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Runaan's Hurricane",
+   "Yun Tal Wildarrows",
+   "Blade of The Ruined King"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 5.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 4.2,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 2.5,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.34,
+       0.548
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.518
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": 0.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -5.7,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 4.3,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 3.2,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 1.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.34,
+       0.548
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.518
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -0.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -6.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 25.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 11.4,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 7.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 4.7,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.34,
+       0.548
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.518
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.568,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Zeri": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 7.1,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.2,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 5.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -7.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.8,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 6.5,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 5.1,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -6.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 32.3,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 9.7,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 8.4,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 6.8,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Jinx": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 9.2,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 5.6,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "The Collector",
+       0.66,
+       0.51
+      ],
+      [
+       "Blade of The Ruined King",
+       0.17,
+       0.501
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.9,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.19,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.49,
+       0.479
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -5.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.9,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 4.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "The Collector",
+       0.66,
+       0.51
+      ],
+      [
+       "Blade of The Ruined King",
+       0.17,
+       0.501
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.19,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.49,
+       0.479
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -6.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 35.9,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 13.8,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 8.1,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "The Collector",
+       0.66,
+       0.51
+      ],
+      [
+       "Blade of The Ruined King",
+       0.17,
+       0.501
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 5.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.19,
+     "keep_wr": 0.537,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.49,
+       0.479
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.537,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Tryndamere": {
+  "path": [
+   "Blade of The Ruined King",
+   "Navori Flickerblade",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "The Collector"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.57,
+       0.544
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 1.0,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.48,
+       0.497
+      ],
+      [
+       "Heartsteel",
+       0.25,
+       0.506
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -7.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.53,
+       0.564
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.7,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.57,
+       0.544
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 0.1,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.48,
+       0.497
+      ],
+      [
+       "Heartsteel",
+       0.25,
+       0.506
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -7.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.53,
+       0.564
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 15.1,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.57,
+       0.544
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -2.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -8.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.53,
+       0.564
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -15.2,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Phantom Dancer",
+       0.48,
+       0.497
+      ],
+      [
+       "Heartsteel",
+       0.25,
+       0.506
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Briar": {
+  "path": [
+   "Death's Dance",
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.35,
+       0.567
+      ],
+      [
+       6697,
+       0.21,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.34,
+       0.574
+      ],
+      [
+       6697,
+       0.24,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -5.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -6.7,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.35,
+       0.567
+      ],
+      [
+       6697,
+       0.21,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.34,
+       0.574
+      ],
+      [
+       6697,
+       0.24,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.0,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.32,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.35,
+       0.567
+      ],
+      [
+       6697,
+       0.21,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.34,
+       0.574
+      ],
+      [
+       6697,
+       0.24,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -10.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -12.3,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.41,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       "Endless Hunger",
+       0.33,
+       0.572
+      ],
+      [
+       6697,
+       0.23,
+       0.575
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Lucian": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Axiom Arc",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -5.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.2,
+       0.58
+      ],
+      [
+       "Fiendhunter Bolts",
+       0.17,
+       0.598
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -6.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -13.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.2,
+       0.58
+      ],
+      [
+       "Fiendhunter Bolts",
+       0.17,
+       0.598
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.9,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -14.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -15.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.593
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -24.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.617,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.2,
+       0.58
+      ],
+      [
+       "Fiendhunter Bolts",
+       0.17,
+       0.598
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Vi": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Death's Dance",
+   "Lord Dominik's Regards",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 0.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -6.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.49,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.51,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -9.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -10.1,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -11.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.6,
+       0.564
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -0.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -6.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.49,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.51,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -10.7,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -10.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -12.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.6,
+       0.564
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -11.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.49,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.51,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -15.3,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -16.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.55,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.45,
+       0.578
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -28.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.31,
+     "keep_wr": 0.58,
+     "subs": [
+      [
+       6697,
+       0.6,
+       0.564
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Twitch": {
+  "path": [
+   "The Collector",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Fiendhunter Bolts",
+   "Blade of The Ruined King",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 4.6,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.7,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Fiendhunter Bolts",
+    "loss_pct": -8.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.549,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.21,
+       0.547
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -9.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 5.0,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Fiendhunter Bolts",
+    "loss_pct": -6.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.549,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.21,
+       0.547
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -7.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 21.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 14.1,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.549,
+     "subs": []
+    }
+   },
+   {
+    "item": "Fiendhunter Bolts",
+    "loss_pct": -10.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.79,
+     "keep_wr": 0.549,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.21,
+       0.547
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Shaco": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Voltaic Cyclosword",
+   "Lord Dominik's Regards",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 0.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -2.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -8.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -11.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.67,
+       0.507
+      ],
+      [
+       "Essence Reaver",
+       0.11,
+       0.526
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 0.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -7.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -8.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -11.3,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.67,
+       0.507
+      ],
+      [
+       "Essence Reaver",
+       0.11,
+       0.526
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -3.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -14.2,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -23.7,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.539
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -25.9,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.06,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       6697,
+       0.67,
+       0.507
+      ],
+      [
+       "Essence Reaver",
+       0.11,
+       0.526
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Samira": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.4,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.35,
+       0.516
+      ],
+      [
+       6697,
+       0.12,
+       0.561
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -0.2,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.51,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.43,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.9,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.6,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.35,
+       0.516
+      ],
+      [
+       6697,
+       0.12,
+       0.561
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.2,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.51,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.43,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 2.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": -0.2,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.47,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.35,
+       0.516
+      ],
+      [
+       6697,
+       0.12,
+       0.561
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -0.4,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.51,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.43,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.68,
+     "keep_wr": 0.53,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.23,
+       0.515
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Gangplank": {
+  "path": [
+   "Essence Reaver",
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Endless Hunger",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 1.7,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -3.6,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Axiom Arc",
+       0.33,
+       0.539
+      ],
+      [
+       6697,
+       0.3,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -4.6,
+    "best_swap": "Axiom Arc",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": -6.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.1,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 1.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -2.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -3.5,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Axiom Arc",
+       0.33,
+       0.539
+      ],
+      [
+       6697,
+       0.3,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -4.7,
+    "best_swap": "Axiom Arc",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": -6.9,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -2.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.1,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.579,
+     "subs": [
+      [
+       "Axiom Arc",
+       0.33,
+       0.539
+      ],
+      [
+       6697,
+       0.3,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -7.2,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": -10.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -12.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.579,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Corki": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Endless Hunger",
+   "Death's Dance"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -4.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -5.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -9.2,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.33,
+       0.579
+      ],
+      [
+       "Essence Reaver",
+       0.31,
+       0.573
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -10.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -11.1,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.53,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.47,
+       0.531
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -3.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -4.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -8.7,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.53,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.47,
+       0.531
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.7,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.33,
+       0.579
+      ],
+      [
+       "Essence Reaver",
+       0.31,
+       0.573
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -10.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.6,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.33,
+       0.579
+      ],
+      [
+       "Essence Reaver",
+       0.31,
+       0.573
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -12.2,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.53,
+     "keep_wr": 0.639,
+     "subs": [
+      [
+       "Bloodthirster",
+       0.47,
+       0.531
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -19.9,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -21.0,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -35.8,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.639,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Xayah": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Navori Flickerblade",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.6,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -8.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.7,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -8.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.2,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -2.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -11.2,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -19.7,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -23.8,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Caitlyn": {
+  "path": [
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "The Collector",
+   "Hexoptics C44",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.3,
+       0.488
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Hexoptics C44",
+    "loss_pct": -12.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.59,
+       0.481
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.18,
+       0.506
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.3,
+       0.488
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -0.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Hexoptics C44",
+    "loss_pct": -12.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.59,
+       0.481
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.18,
+       0.506
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.2,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.25,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.3,
+       0.488
+      ],
+      [
+       "Blade of The Ruined King",
+       0.24,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -30.0,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -39.5,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -57.7,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.534,
+     "subs": []
+    }
+   },
+   {
+    "item": "Hexoptics C44",
+    "loss_pct": -63.4,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.23,
+     "keep_wr": 0.534,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.59,
+       0.481
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.18,
+       0.506
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Sylas": {
+  "path": [
+   "Essence Reaver",
+   "Death's Dance",
+   "Void Staff",
+   "Infinity Edge"
+  ],
+  "base": [
+   {
+    "item": "Essence Reaver",
+    "loss_pct": 10.0,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 2.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Void Staff",
+    "loss_pct": 1.0,
+    "best_swap": "Shadowflame",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Essence Reaver",
+    "loss_pct": 7.9,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.7,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Void Staff",
+    "loss_pct": 0.7,
+    "best_swap": "Shadowflame",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Essence Reaver",
+    "loss_pct": 11.4,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 4.2,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Void Staff",
+    "loss_pct": -0.3,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.38,
+     "keep_wr": 0.527,
+     "subs": [
+      [
+       3430,
+       0.38,
+       0.527
+      ],
+      [
+       "Endless Hunger",
+       0.25,
+       0.504
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Aphelios": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Runaan's Hurricane",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.9,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.84,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.1,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.6,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.3,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -11.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.14,
+       0.476
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.84,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.1,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 2.7,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.3,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -10.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.14,
+       0.476
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 24.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.14,
+       0.476
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 5.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.84,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.1,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 4.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.4,
+    "best_swap": "Maw of Malmortius",
+    "real": {
+     "keep_share": 0.7,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.3,
+       0.489
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -8.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.89,
+     "keep_wr": 0.492,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.11,
+       0.47
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Nocturne": {
+  "path": [
+   "Axiom Arc",
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Voltaic Cyclosword"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.0,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -3.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -5.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -9.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.55,
+       0.582
+      ],
+      [
+       "Experimental Hexplate",
+       0.13,
+       0.525
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -5.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -9.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.55,
+       0.582
+      ],
+      [
+       "Experimental Hexplate",
+       0.13,
+       0.525
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.9,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -13.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -17.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.62
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Voltaic Cyclosword",
+    "loss_pct": -22.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.62,
+     "subs": [
+      [
+       6697,
+       0.55,
+       0.582
+      ],
+      [
+       "Experimental Hexplate",
+       0.13,
+       0.525
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Jarvan IV": {
+  "path": [
+   "Axiom Arc",
+   "Death's Dance",
+   "The Collector",
+   "Lord Dominik's Regards",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -4.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.4,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.546
+      ],
+      [
+       "Infinity Edge",
+       0.37,
+       0.537
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.533
+      ],
+      [
+       "Infinity Edge",
+       0.36,
+       0.519
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.0,
+    "best_swap": "Infinity Edge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -5.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -5.2,
+    "best_swap": "Eclipse",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.546
+      ],
+      [
+       "Infinity Edge",
+       0.37,
+       0.537
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -14.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.533
+      ],
+      [
+       "Infinity Edge",
+       0.36,
+       0.519
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.7,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -13.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.57
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -15.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.29,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ],
+      [
+       "Infinity Edge",
+       0.21,
+       0.565
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -16.2,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.13,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.546
+      ],
+      [
+       "Infinity Edge",
+       0.37,
+       0.537
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -25.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.14,
+     "keep_wr": 0.57,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.533
+      ],
+      [
+       "Infinity Edge",
+       0.36,
+       0.519
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Wukong": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Death's Dance",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.5,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.6,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.8,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.35,
+       0.52
+      ],
+      [
+       "Endless Hunger",
+       0.24,
+       0.506
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 4.0,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.7,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.1,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.35,
+       0.52
+      ],
+      [
+       "Endless Hunger",
+       0.24,
+       0.506
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 3.0,
+    "best_swap": "Essence Reaver",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -12.1,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.36,
+       0.528
+      ],
+      [
+       "Endless Hunger",
+       0.21,
+       0.512
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -17.2,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.27,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       6697,
+       0.35,
+       0.52
+      ],
+      [
+       "Endless Hunger",
+       0.24,
+       0.506
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Lee Sin": {
+  "path": [
+   "Death's Dance",
+   "Endless Hunger",
+   "The Collector",
+   "Lord Dominik's Regards",
+   "Infinity Edge"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -6.5,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.42,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.515
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -6.7,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -8.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.42,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.515
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -12.8,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -18.3,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -23.2,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.515
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.42,
+     "keep_wr": 0.515,
+     "subs": [
+      [
+       6697,
+       0.58,
+       0.515
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Yone": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Death's Dance",
+   "Infinity Edge",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.9,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.4,
+       0.546
+      ],
+      [
+       3430,
+       0.35,
+       0.558
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.2,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.3,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -2.3,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.5,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.4,
+       0.546
+      ],
+      [
+       3430,
+       0.35,
+       0.558
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -0.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.8,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -3.0,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.4,
+       0.546
+      ],
+      [
+       3430,
+       0.35,
+       0.558
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": 0.4,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -7.3,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": -9.4,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.558,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.31,
+       0.536
+      ],
+      [
+       3430,
+       0.19,
+       0.595
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Ambessa": {
+  "path": [
+   "Death's Dance",
+   "Endless Hunger",
+   "Lord Dominik's Regards",
+   "The Collector",
+   "Infinity Edge"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.2,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -9.0,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -10.3,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -16.3,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.9,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -15.2,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -26.0,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -33.6,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.59,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.59
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Pantheon": {
+  "path": [
+   "Death's Dance",
+   "Endless Hunger",
+   "The Collector",
+   "Lord Dominik's Regards"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -2.4,
+    "best_swap": "Infinity Edge",
+    "real": {
+     "keep_share": 0.34,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.4,
+       0.574
+      ],
+      [
+       "Infinity Edge",
+       0.14,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.4,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -12.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.41,
+       0.572
+      ],
+      [
+       "Infinity Edge",
+       0.24,
+       0.566
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -4.6,
+    "best_swap": "Infinity Edge",
+    "real": {
+     "keep_share": 0.34,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.4,
+       0.574
+      ],
+      [
+       "Infinity Edge",
+       0.14,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.9,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -12.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.41,
+       0.572
+      ],
+      [
+       "Infinity Edge",
+       0.24,
+       0.566
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -11.9,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.39,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.39,
+       0.569
+      ],
+      [
+       "Infinity Edge",
+       0.16,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -12.7,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.34,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.4,
+       0.574
+      ],
+      [
+       "Infinity Edge",
+       0.14,
+       0.555
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -20.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.3,
+     "keep_wr": 0.569,
+     "subs": [
+      [
+       6697,
+       0.41,
+       0.572
+      ],
+      [
+       "Infinity Edge",
+       0.24,
+       0.566
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Yunara": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 8.1,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 6.6,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.7,
+       0.469
+      ],
+      [
+       "The Collector",
+       0.13,
+       0.538
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 4.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -7.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.3,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 5.5,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.7,
+       0.469
+      ],
+      [
+       "The Collector",
+       0.13,
+       0.538
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 3.9,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -8.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 32.6,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 11.8,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 8.1,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.17,
+     "keep_wr": 0.539,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.7,
+       0.469
+      ],
+      [
+       "The Collector",
+       0.13,
+       0.538
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 7.0,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.539,
+     "subs": []
+    }
+   }
+  ]
+ },
+ "Garen": {
+  "path": [
+   "Stridebreaker",
+   "Phantom Dancer",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Dead Man's Plate"
+  ],
+  "base": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 5.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.5,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.57,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Phantom Dancer",
+    "loss_pct": -4.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Stridebreaker",
+    "loss_pct": -8.8,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dead Man's Plate",
+    "loss_pct": -12.9,
+    "best_swap": "Sterak's Gage",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Death's Dance",
+       0.34,
+       0.519
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.477
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 5.5,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.0,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.57,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Phantom Dancer",
+    "loss_pct": -2.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Stridebreaker",
+    "loss_pct": -7.9,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dead Man's Plate",
+    "loss_pct": -11.5,
+    "best_swap": "Sterak's Gage",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Death's Dance",
+       0.34,
+       0.519
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.477
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 5.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 3.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.57,
+       0.497
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Phantom Dancer",
+    "loss_pct": -9.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Stridebreaker",
+    "loss_pct": -16.4,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.54,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dead Man's Plate",
+    "loss_pct": -21.3,
+    "best_swap": "Sterak's Gage",
+    "real": {
+     "keep_share": 0.09,
+     "keep_wr": 0.54,
+     "subs": [
+      [
+       "Death's Dance",
+       0.34,
+       0.519
+      ],
+      [
+       "The Collector",
+       0.33,
+       0.477
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Nilah": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster",
+   "Navori Flickerblade"
+  ],
+  "base": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 3.0,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -8.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.38,
+       0.523
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.19,
+       0.54
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.8,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 0.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -9.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.38,
+       0.523
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.19,
+       0.54
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 5.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -11.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.37,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Immortal Shieldbow",
+       0.38,
+       0.523
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.19,
+       0.54
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": -11.8,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -11.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.77,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.12,
+       0.515
+      ],
+      [
+       "Yun Tal Wildarrows",
+       0.11,
+       0.508
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Smolder": {
+  "path": [
+   "Essence Reaver",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Spear of Shojin",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 1.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": -1.3,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Spear of Shojin",
+    "loss_pct": -3.5,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -8.5,
+    "best_swap": "The Collector",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.578,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.49,
+       0.52
+      ],
+      [
+       "Bloodthirster",
+       0.28,
+       0.531
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 2.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": -2.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Spear of Shojin",
+    "loss_pct": -3.8,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -7.2,
+    "best_swap": "Axiom Arc",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.578,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.49,
+       0.52
+      ],
+      [
+       "Bloodthirster",
+       0.28,
+       0.531
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 4.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Essence Reaver",
+    "loss_pct": 1.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Spear of Shojin",
+    "loss_pct": -3.0,
+    "best_swap": "Trinity Force",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.578,
+     "subs": []
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -9.3,
+    "best_swap": "Axiom Arc",
+    "real": {
+     "keep_share": 0.08,
+     "keep_wr": 0.578,
+     "subs": [
+      [
+       "Rapid Firecannon",
+       0.49,
+       0.52
+      ],
+      [
+       "Bloodthirster",
+       0.28,
+       0.531
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Talon": {
+  "path": [
+   "Axiom Arc",
+   "Lord Dominik's Regards",
+   "The Collector",
+   "Infinity Edge",
+   "Endless Hunger"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -4.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.552
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.15,
+       0.529
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.562
+      ],
+      [
+       "Death's Dance",
+       0.14,
+       0.546
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -4.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -8.9,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -15.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.552
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.15,
+       0.529
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.562
+      ],
+      [
+       "Death's Dance",
+       0.14,
+       0.546
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 5.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -14.2,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Axiom Arc",
+    "loss_pct": -15.5,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.568
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -26.4,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.18,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.57,
+       0.552
+      ],
+      [
+       "Voltaic Cyclosword",
+       0.15,
+       0.529
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.36,
+     "keep_wr": 0.568,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.562
+      ],
+      [
+       "Death's Dance",
+       0.14,
+       0.546
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Riven": {
+  "path": [
+   "Death's Dance",
+   "Endless Hunger",
+   "The Collector",
+   "Lord Dominik's Regards",
+   "Infinity Edge"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.6,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -1.1,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -7.5,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -14.7,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 2.3,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -7.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -8.0,
+    "best_swap": "Black Cleaver",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -14.8,
+    "best_swap": "Serylda's Grudge",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 4.4,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -14.3,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Death's Dance",
+    "loss_pct": -17.2,
+    "best_swap": "Ravenous Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Endless Hunger",
+    "loss_pct": -24.7,
+    "best_swap": "Profane Hydra",
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": null,
+    "best_swap": null,
+    "real": {
+     "keep_share": 0.5,
+     "keep_wr": 0.576,
+     "subs": [
+      [
+       6697,
+       0.5,
+       0.576
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Kog'Maw": {
+  "path": [
+   "Blade of The Ruined King",
+   "Guinsoo's Rageblade",
+   "Runaan's Hurricane",
+   "Terminus",
+   "Navori Flickerblade"
+  ],
+  "base": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 8.0,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Guinsoo's Rageblade",
+    "loss_pct": -1.0,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Terminus",
+    "loss_pct": -5.5,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -6.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -6.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.04,
+     "keep_wr": 0.546,
+     "subs": [
+      [
+       "Wit's End",
+       0.44,
+       0.493
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.482
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 6.3,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Guinsoo's Rageblade",
+    "loss_pct": -1.7,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Terminus",
+    "loss_pct": -6.8,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -8.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -10.1,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.04,
+     "keep_wr": 0.546,
+     "subs": [
+      [
+       "Wit's End",
+       0.44,
+       0.493
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.482
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Blade of The Ruined King",
+    "loss_pct": 16.0,
+    "best_swap": "Statikk Shiv",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 5.7,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Guinsoo's Rageblade",
+    "loss_pct": 2.2,
+    "best_swap": "Statikk Shiv",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Terminus",
+    "loss_pct": -4.8,
+    "best_swap": "Kraken Slayer",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.546,
+     "subs": []
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -9.3,
+    "best_swap": "Lord Dominik's Regards",
+    "real": {
+     "keep_share": 0.04,
+     "keep_wr": 0.546,
+     "subs": [
+      [
+       "Wit's End",
+       0.44,
+       0.493
+      ],
+      [
+       "Kraken Slayer",
+       0.34,
+       0.482
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Gwen": {
+  "path": [
+   "Dusk and Dawn",
+   "Nashor's Tooth",
+   "Shadowflame",
+   "Rabadon's Deathcap",
+   "Riftmaker",
+   "Void Staff"
+  ],
+  "base": [
+   {
+    "item": "Nashor's Tooth",
+    "loss_pct": 7.4,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "loss_pct": 7.2,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Void Staff",
+    "loss_pct": 6.9,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 0.28,
+     "keep_wr": 0.587,
+     "subs": [
+      [
+       "Spirit Visage",
+       0.45,
+       0.569
+      ],
+      [
+       "Zhonya's Hourglass",
+       0.27,
+       0.505
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Shadowflame",
+    "loss_pct": 3.2,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Riftmaker",
+    "loss_pct": -5.6,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dusk and Dawn",
+    "loss_pct": -7.1,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Void Staff",
+    "loss_pct": 12.4,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 0.28,
+     "keep_wr": 0.587,
+     "subs": [
+      [
+       "Spirit Visage",
+       0.45,
+       0.569
+      ],
+      [
+       "Zhonya's Hourglass",
+       0.27,
+       0.505
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Nashor's Tooth",
+    "loss_pct": 3.8,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "loss_pct": 3.4,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Shadowflame",
+    "loss_pct": 0.5,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Riftmaker",
+    "loss_pct": -10.4,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dusk and Dawn",
+    "loss_pct": -11.4,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   }
+  ]
+ }
+}

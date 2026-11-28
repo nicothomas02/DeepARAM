@@ -1,0 +1,33 @@
+{
+ "today": {
+  "games": 692,
+  "churnBuy": 248,
+  "buys": 4149,
+  "churnAug": 277,
+  "augs": 2076,
+  "reversals": 6,
+  "rushes": 234,
+  "rushDelay": 78,
+  "rushNever": 10,
+  "nextChangedByAug": 0,
+  "errors": 0
+ },
+ "loose": {
+  "games": 692,
+  "churnBuy": 250,
+  "buys": 4149,
+  "churnAug": 280,
+  "augs": 2076,
+  "reversals": 7,
+  "rushes": 233,
+  "rushDelay": 82,
+  "rushNever": 11,
+  "nextChangedByAug": 0,
+  "errors": 0
+ },
+ "diff": {
+  "games": 692,
+  "sameBuys": 689,
+  "sameFirst3": 689
+ }
+}

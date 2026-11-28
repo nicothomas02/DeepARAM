@@ -36,6 +36,21 @@ jobs:
       - name: Is a new patch out?
         id: check
         run: python3 web/scripts/patch_day.py
+      - name: Live patch still missing its Mayhem notes? Try again (Riot sometimes posts the page late)
+        if: steps.check.outputs.status == 'current'
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('web/public/assets/manifest.json'))['patch'])")
+          if python3 -c "import json,sys;d=json.load(open('data/official/patch_notes.json'));sys.exit(0 if any(p['gameVersion']=='$v' for p in d['patches']) else 1)"; then
+            echo "Notes for $v are in"; exit 0
+          fi
+          python3 data/official/patch_notes.py "$v" || { echo "Notes for $v still not posted"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/official/patch_notes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Mayhem patch notes for $v"
+          git pull --rebase --autostash
+          git push
       - name: Refresh art, names and game data for the new patch
         if: steps.check.outputs.status == 'ready'
         run: |
