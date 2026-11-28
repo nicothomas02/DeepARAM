@@ -61,6 +61,8 @@ struct State {
     /// (their seat in the game, no name), so a player can be compared to themselves over time (Nico 2026-11-28).
     /// Players who turned sharing on before that wording never send it unless they agree again.
     seat_ok: bool,
+    /// A player who already shared was asked once after a game whether to add the seat (yes or no).
+    seat_asked: bool,
     /// The one look further back since sharing was last turned on is done.
     backfilled: bool,
     /// The player's own line from each recent Mayhem game, newest last, kept on this computer only: what the
@@ -180,7 +182,7 @@ pub fn my_trends(app: AppHandle) -> Value {
     if !st.enabled {
         return json!({ "sharing": false, "games": [] });
     }
-    json!({ "sharing": true, "games": st.trends })
+    json!({ "sharing": true, "games": st.trends, "seat": st.seat_ok, "seatAsked": st.seat_asked })
 }
 
 /// The signed-in player's own line from a full match-history game, found by their puuid. None when they aren't in it.
@@ -220,13 +222,23 @@ pub fn own_line(game: &Value, puuid: &str) -> Option<Trend> {
 
 /// Called from ui/share.html with the player's answer.
 #[tauri::command]
-pub fn share_choice(app: AppHandle, enabled: bool) {
-    // ui/share.html lists "which of the ten players you were" under what's shared, so yes covers the seat too.
-    app.state::<Sharing>().update(|s| s.seat_ok = enabled);
+pub fn share_choice(app: AppHandle, enabled: bool, seat: Option<bool>) {
+    // ui/share.html and the review's invitation list "which of the ten players you were" as shared, so yes covers the
+    // seat too; a yes from a place that doesn't say so passes seat: false.
+    app.state::<Sharing>().update(|s| s.seat_ok = enabled && seat.unwrap_or(true));
     set(&app, enabled);
     if let Some(win) = app.get_webview_window("share") {
         let _ = win.close();
     }
+}
+
+/// A sharer's answer to the review's one-time question about also sharing which player they were.
+#[tauri::command]
+pub fn seat_choice(app: AppHandle, ok: bool) {
+    app.state::<Sharing>().update(|s| {
+        s.seat_ok = ok && s.enabled;
+        s.seat_asked = true;
+    });
 }
 
 /// Asks once, a moment after the first launch, whether the player wants to share.
