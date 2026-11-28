@@ -255,6 +255,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.spinning = a["spinning"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
         ab.canCrit = a["can_crit"].asBool(false);
+        ab.asCdPer = std::max(0.0, a["as_cd_per"].asNumber(0));
+        ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
+        ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
+        ab.featherRecall = a["feather_recall"].asBool(false);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -1048,7 +1052,7 @@ private:
     bool hasMissile_ = false, hasKraken_ = false, hasStorm_ = false, hasEclipse_ = false;
     // Shields on you: what's left of each and when it ends. Lifeline items (Sterak's Gage, Maw)
     // shield you once a fight when you drop low; they share one trigger, the strongest wins.
-    struct ShieldUp { double amount, until; };
+    struct ShieldUp { double amount, until; const void* src = nullptr; };
     std::vector<ShieldUp> shields_;
     std::vector<const Bag*> lifelines_;
     bool lifelineUsed_ = false;
@@ -1059,6 +1063,10 @@ private:
     double energize_ = 0, energizeLethUntil_ = -1, energizeLeth_ = 0;
     int focusN_ = 0, focusCast_ = -1, castId_ = 0;  // Spear of Shojin's Focused Will stacks; cast instances
     double focusUntil_ = -1, focusAt_ = -1;
+    // Xayah's Clean Cuts: stacks from casts that turn attacks into planted Feathers; feathers_ holds when each expires.
+    std::vector<double> feathers_;
+    int cleanCuts_ = 0;
+    double cleanCutsUntil_ = -1;
     char curSlot_ = 0;                              // the ability being cast ('R': Malignance's Hatefog)
     int seethe_ = 0, phantomN_ = 0;                 // Guinsoo's Rageblade's Seething Strike and Phantom stacks
     double lastAttackAt_ = -1e9;
@@ -2190,10 +2198,13 @@ private:
                        shields_.end());
         return dmg;
     }
-    void addShield(double amount, double duration, char slot) {
+    // src: a proc whose new shield replaces its old one instead of stacking (trig_shield_refresh).
+    void addShield(double amount, double duration, char slot, const void* src = nullptr) {
         if (dead_ || amount <= 0 || duration <= 0) return;
         amount *= ch_.mayhemShielding;  // Mayhem balance
-        shields_.push_back({amount, t_ + duration});
+        if (src) shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [src](const ShieldUp& sh) { return sh.src == src; }),
+                                shields_.end());
+        shields_.push_back({amount, t_ + duration, src});
         stackEvent(OnShield);
         if (trace_) {
             TraceEvent ev;
@@ -2665,9 +2676,13 @@ private:
         // Spear of Shojin's Focused Will: each earlier cast that dealt damage adds a stack (the cast that adds
         // one doesn't benefit from it).
         const double focus = 1.0 + get(fx_, "focus_amp") * focusN_;
+        // Bladecaller: every planted Feather hits, each 5% weaker than the last (10% floor), and crit chance adds
+        // up to 50% (League wiki). Feathers are assumed to fly back through the target.
+        const double featherF = a.featherRecall ? featherHits() * (1.0 + get(fx_, "feather_crit_amp") * std::min(1.0, crit_)) : 1.0;
+        if (a.featherRecall) feathers_.clear();
         // An ability that crits like an attack (Gangplank Q) uses your attack crit damage, unless abilities crit anyway.
         const double ownCrit = a.canCrit && get(fx_, "abilities_crit") <= 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
-        const double amp = abilityAmp_ * abilityCritFactor() * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus;
+        const double amp = abilityAmp_ * abilityCritFactor() * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus * featherF;
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;
@@ -2679,6 +2694,16 @@ private:
             ev.x = shot.aim.x; ev.y = shot.aim.y; ev.flight = shot.flight;
             record(ev);
             if (!a.summon.empty()) summonAt(a.summon, shot.aim, a.duration > 0 ? a.duration : 1.0, a.slot, false);
+        }
+        // "On spell cast" passives (Rite of Ruin): once per cast, whether it hits or not (League wiki: once per
+        // cast instance). After this cast's damage multiplier, so the stack it adds helps the next one.
+        stackEvent(OnCast);
+        trigger(OnCast, nullptr);
+        if (get(fx_, "feather_duration") > 0) {  // Clean Cuts: every cast adds stacks; some casts plant Feathers
+            for (int n = 0; n < a.feathers; ++n) feathers_.push_back(t_ + get(fx_, "feather_duration"));
+            cleanCuts_ = std::min(static_cast<int>(get(fx_, "feather_stacks_max", 5)),
+                                  (t_ < cleanCutsUntil_ ? cleanCuts_ : 0) + static_cast<int>(get(fx_, "feather_stacks_per_cast", 3)));
+            cleanCutsUntil_ = t_ + get(fx_, "feather_stacks_duration", 8);
         }
         // Pentakill's empowered slot also heals and shields for as much more as it amps damage.
         const double slotAmp = get(fx_, slotKey);
@@ -3007,6 +3032,10 @@ private:
             }
         trigger(OnAttack, e);
         if (crit) trigger(OnCrit, e);
+        if (cleanCuts_ > 0 && t_ < cleanCutsUntil_) {  // Clean Cuts: this attack shoots a Feather that stays planted
+            --cleanCuts_;
+            feathers_.push_back(t_ + get(fx_, "feather_duration"));
+        }
         // Seconds off an ability's cooldown per attack (Senna Q), and more on a crit (Tryndamere E).
         for (size_t j = 0; j < readyAt_.size(); ++j) {
             const double off = ch_.abilities[j].attackCdr + (crit ? ch_.abilities[j].critRefund : 0.0);
@@ -3369,12 +3398,27 @@ private:
         if (!hasPrimary() || P().uid != stackUid_) return 0;
         return castStack_[i].first == stackUid_ ? stackCount_ - castStack_[i].second : stackCount_;
     }
+    int liveFeathers() {
+        feathers_.erase(std::remove_if(feathers_.begin(), feathers_.end(), [this](double until) { return until <= t_; }),
+                        feathers_.end());
+        return static_cast<int>(feathers_.size());
+    }
+    // Bladecaller's hits from the planted Feathers, in full-damage units: 1, 0.95, 0.90... down to the floor.
+    double featherHits() {
+        const int n = liveFeathers();
+        double sum = 0;
+        for (int k = 0; k < n; ++k) sum += std::max(get(fx_, "feather_floor", 0.1), 1.0 - get(fx_, "feather_falloff", 0.05) * k);
+        return sum;
+    }
     double cooldownOf(const Ability& a) const {
-        return a.noHaste ? a.cooldown : a.cooldown * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
+        // Bonus attack speed shortens some cooldowns instead of haste (Yasuo and Yone Q: 1% per 1.67%).
+        const double asCut = a.asCdPer > 0 ? std::min(a.asCdMax, a.asCdPer * (bonusAs_ + tempAs_)) : 0.0;
+        if (a.noHaste) return a.cooldown * (1.0 - asCut);
+        return a.cooldown * (1.0 - asCut) * (1.0 - cdr_) * 100.0 / (100.0 + hasteFor(a));
     }
 
     // ---- Augment mechanics -------------------------------------------------------------
-    enum TrigOn { OnAttack = 1, OnAbility, OnHit, OnCrit, OnImmobilize, OnDash, OnTimer, OnKill, OnShield, OnBound, OnChannel, OnTaken };
+    enum TrigOn { OnAttack = 1, OnAbility, OnHit, OnCrit, OnImmobilize, OnDash, OnTimer, OnKill, OnShield, OnBound, OnChannel, OnTaken, OnCast };
 
     // An amount from "<p>flat", "<p>ap", "<p>bonus_ad"... keys (target-based ones need a target).
     double amountOf(const Bag& f, const std::string& p, const Enemy* e) const {
@@ -3413,6 +3457,7 @@ private:
         tr.counter = 0;
         ready = t_ + get(f, "trig_cd");
         scale *= get(f, "trig_scale", 1.0) * get(f, "trig_chance", 1.0) * (ranged_ ? get(f, "trig_ranged", 1.0) : 1.0);
+        if (get(f, "trig_chance_crit") > 0) scale *= std::min(1.0, crit_);  // Salvage the Wreckage: crit chance odds
         std::vector<Enemy*> hit;
         if (get(f, "trig_around_me") > 0) {
             hit = near(me_, get(f, "trig_around_me"));
@@ -3444,7 +3489,8 @@ private:
             if (cc > 0) ccEnemy(*h, cc, "stun");
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
-        if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I');
+        if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
+                                  get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + get(f, "trig_heal_missing") * (maxHp_ - myHp_)) * scale * hsp_;
         if (heal_ > 0) heal(heal_);
         return true;
@@ -4068,6 +4114,7 @@ Result Fight::run() {
             const Ability& a = ch_.abilities[i];
             if (!affordable(a, t_)) continue;  // out of mana or energy: wait for it to come back
             if (a.afterAttacks > 0 && stacksFor(i) < a.afterAttacks) continue;  // its stacks aren't built yet
+            if (a.featherRecall && liveFeathers() == 0) continue;  // Bladecaller needs a planted Feather
             if (a.refundOnly && !refundWanted(i)) continue;  // nothing on cooldown for Archmage to bring back
             const double need = needRange(a);
             if (distTo(P()) > need) {

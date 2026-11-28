@@ -121,6 +121,21 @@ def calc_level_breakpoint(name, level):
     return f
 
 
+def calc_part(name, what, stat=0, formula=0):
+    """One part of a multi-part tooltip calculation: "start"/"end" of its by-level interpolation, or "coef" of
+    the stat part with that mStat (0 AP, 2 AD) and mStatFormula (2 bonus) (Rite of Ruin's ShieldCalc)."""
+    def f(vals, calcs):
+        for p in calcs.get(name, {}).get("mFormulaParts", []):
+            t = p.get("__type", "")
+            if what in ("start", "end") and t == "ByCharLevelInterpolationCalculationPart":
+                return p.get("mStartValue" if what == "start" else "mEndValue")
+            if what == "coef" and t == "StatByCoefficientCalculationPart" and \
+                    p.get("mStat", 0) == stat and p.get("mStatFormula", 0) == formula:
+                return p.get("mCoefficient")
+        return None
+    return f
+
+
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
@@ -181,7 +196,10 @@ BIN_EFFECTS = {
     "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
     "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
     "abyssal_mask": {"magic_amp": dv("DamageAmp")},
-    "rite_of_ruin": {"stack_crit": dv("CritPerCast"), "stack_duration": dv("Duration")},
+    "rite_of_ruin": {"stack_crit": dv("CritPerCast"), "stack_duration": dv("Duration"),
+                     "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
+                     "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
+                     "trig_shield_duration": dv("ShieldDuration")},
     "blossoming_dawn": {"as_per_hsp": dv("ASPerHS")},
     "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
                "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),

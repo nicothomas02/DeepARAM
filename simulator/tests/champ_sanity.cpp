@@ -485,6 +485,43 @@ int main(int argc, char** argv) {
               "Riftmaker ramps, Horizon Focus and Shadowflame are conditional (no flat amp)");
         CHECK(near(fx("hubris", "stack_ad"), 2) && near(fx("hubris", "stack_first_ad"), 15),
               "Hubris (Mayhem copy): 15 AD + 2 per statue");
+        CHECK(near(fx("rite_of_ruin", "stack_on"), 13) && near(fx("rite_of_ruin", "stack_crit"), 0.025) &&
+                  near(fx("rite_of_ruin", "stack_max"), 8) && near(fx("rite_of_ruin", "trig_on"), 13) &&
+                  near(fx("rite_of_ruin", "trig_shield_flat_l1"), 70) && near(fx("rite_of_ruin", "trig_shield_flat_l18"), 210) &&
+                  near(fx("rite_of_ruin", "trig_shield_bonus_ad"), 0.25) && near(fx("rite_of_ruin", "trig_shield_ap"), 0.15) &&
+                  near(fx("rite_of_ruin", "trig_chance_crit"), 1),
+              "Rite of Ruin: 2.5% crit per cast up to 8; crit-chance odds of a 70-210 + 25% bonus AD + 15% AP shield per cast");
+        // Steel Tempest and Mortal Steel: 4 s, 1% shorter per 1.67% bonus attack speed up to 67%, no haste, can crit (wiki).
+        for (const char* name : {"Yasuo", "Yone"}) {
+            const ChampionKit* k = lib.find(name);
+            bool ok = false;
+            if (k)
+                for (const auto& a : k->abilities)
+                    if (a.slot == 'Q') ok = near(a.asCdPer, 0.6) && near(a.asCdMax, 0.6667) && a.noHaste && a.canCrit && a.appliesOnHit;
+            CHECK(ok, (std::string(name) + "'s Q cooldown shrinks with bonus attack speed, not haste, and it crits and applies on-hit").c_str());
+        }
+        {
+            const ChampionKit* yasuo = lib.find("Yasuo");
+            Scenario ys = lib.scenarioFor(*yasuo);
+            double shield = 0, castsFast = 0, castsSlow = 0;
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"rite_of_ruin", "infinity_edge"}, {}}, ys, 0, 300)) shield += f.shielded;
+            CHECK(shield > 0, "Rite of Ruin shields Yasuo on his casts (Salvage the Wreckage)");
+            Scenario fixed = ys;
+            fixed.untilDeath = false; fixed.fightMean = 12; fixed.fightSd = 0; fixed.fightMin = 12; fixed.fightMax = 12;
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"phantom_dancer", "berserkers"}, {}}, fixed, 0, 200)) castsFast += f.bySource[SrcQ];
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"berserkers"}, {}}, fixed, 0, 200)) castsSlow += f.bySource[SrcQ];
+            CHECK(castsFast > castsSlow, "more bonus attack speed means more Steel Tempest damage");
+        }
+        {
+            // Xayah's Bladecaller hits once per planted Feather (casts give Clean Cuts stacks, attacks plant them), so
+            // Navori's faster casts feed it.
+            const ChampionKit* xayah = lib.find("Xayah");
+            Scenario xs = lib.scenarioFor(*xayah);
+            double eNavori = 0, ePlain = 0;
+            for (const auto& f : runTrials(lib, *xayah, Build{{"yuntal", "navori"}, {}}, xs, 0, 300)) eNavori += f.bySource[SrcE];
+            for (const auto& f : runTrials(lib, *xayah, Build{{"yuntal", "infinity_edge"}, {}}, xs, 0, 300)) ePlain += f.bySource[SrcE];
+            CHECK(xayah && eNavori > ePlain, "Navori's faster casts plant more Feathers for Xayah's Bladecaller");
+        }
 
         // Every modeled passive changes the fight: the same build with the item's effects removed plays out differently.
         struct Case { const char* champ; std::vector<std::string> build; };
@@ -500,7 +537,7 @@ int main(int argc, char** argv) {
             {"Lux", {"horizon_focus"}}, {"Lux", {"malignance"}}, {"Lux", {"archangels"}}, {"Lux", {"seraphs"}},
             {"Lux", {"gunblade"}}, {"Lux", {"bloodletters"}}, {"Lux", {"abyssal_mask"}}, {"Lux", {"banshees"}},
             {"Lux", {"dusk_and_dawn"}}, {"Lux", {"diadem_of_songs"}}, {"Lux", {"blossoming_dawn", "moonstone"}},
-            {"Ezreal", {"manamune"}}, {"Ezreal", {"muramana"}}, {"Ezreal", {"rite_of_ruin"}},
+            {"Ezreal", {"manamune"}}, {"Ezreal", {"muramana"}}, {"Ezreal", {"rite_of_ruin"}}, {"Yasuo", {"rite_of_ruin"}},
             {"Malphite", {"warmogs"}}, {"Malphite", {"jaksho"}}, {"Malphite", {"kaenic"}}, {"Malphite", {"void_immolation"}},
             {"Malphite", {"fimbulwinter"}}, {"Malphite", {"winters_approach"}}, {"Darius", {"hubris"}}, {"Lux", {"cryptbloom", "ludens", "shadowflame", "rabadons"}}, {"Darius", {"deaths_dance", "steraks"}},
         };
