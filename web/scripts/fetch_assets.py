@@ -242,6 +242,40 @@ def fetch_three():
     print(f"three.js: {len(seen)} files (import map: \"three\" -> /assets/lib/three-0.160.0/build/three.module.js)")
 
 
+LITE_SPLASH = os.path.join(OUT, "splash-lite")
+
+
+def write_lite_splashes():
+    """A WebP copy of each champion splash for the places that show it faint behind text (Home's top
+    champion card): about a third of the JPEG's bytes. src/lib/champions.ts falls back to the JPEG when a copy
+    is missing, so a run without Pillow just leaves the existing copies as they are."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("lite splashes: Pillow missing, kept as they are")
+        return
+    src = os.path.join(OUT, "dd", "img", "champion", "splash")
+    if not os.path.isdir(src):
+        return
+    os.makedirs(LITE_SPLASH, exist_ok=True)
+    want, made = set(), 0
+    for f in os.listdir(src):
+        if not f.endswith(".jpg"):
+            continue
+        name = f[:-4] + ".webp"
+        want.add(name)
+        jpg, dst = os.path.join(src, f), os.path.join(LITE_SPLASH, name)
+        if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(jpg):
+            continue
+        with Image.open(jpg) as im:
+            im.convert("RGB").save(dst, "WEBP", quality=62, method=6)
+        made += 1
+    for f in os.listdir(LITE_SPLASH):
+        if f not in want:
+            os.remove(os.path.join(LITE_SPLASH, f))
+    print(f"lite splashes: {made} written, {len(want)} kept")
+
+
 def write_large_icon_list():
     """Augment small icons whose large (rarity-coloured) copy is mirrored, for src/lib/assets.ts."""
     have = []
@@ -493,6 +527,7 @@ def main():
     fetch_three()
     if args.models:
         fetch_models(args.refresh)
+    write_lite_splashes()
     write_large_icon_list()
     split = split_large()
 

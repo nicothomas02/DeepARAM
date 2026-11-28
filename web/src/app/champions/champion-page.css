@@ -2193,12 +2193,12 @@ button.cp-avoid-tag:focus::after {
 .cp-why b {
   font-weight: 600;
 }
-/* Skill bracket switch above the Augments list (BracketRates), each with the champion's win rate in it. */
+/* The champion's win rate in each skill bracket, above the Augments list (BracketRates). */
 .cp-brackets {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.5rem;
+  gap: 0.35rem 0.75rem;
   margin: 0;
   padding: 0.75rem 1rem 0;
   font-size: 0.875rem;
@@ -2207,27 +2207,8 @@ button.cp-avoid-tag:focus::after {
   color: var(--muted);
   cursor: help;
 }
-.cp-brackets button {
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.cp-brackets button small {
+.cp-brackets-rate small {
   color: var(--muted);
-}
-.cp-brackets button:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-.cp-brackets-note {
-  color: var(--muted);
-}
-.cp-brackets button[aria-pressed="true"] {
-  border-color: var(--accent, var(--fg));
-  background: color-mix(in srgb, var(--accent, var(--fg)) 14%, transparent);
 }
 
 /* AP Ashe with Archmage: one row per set of loop augments (lib/archmage-route.ts). */

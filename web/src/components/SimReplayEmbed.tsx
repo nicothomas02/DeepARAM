@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Embed from "@/components/Embed";
+import Skeleton from "@/components/Skeleton";
 import { useT } from "@/components/I18n";
 
 // "?r=2": the owner's browser may still hold the old owner-only full.html, which was cached privately for a day.
@@ -13,16 +14,20 @@ const LITE_KEY = "deeparam-sim-fewer-animations";
 // The 1v1 tab: the 3D replay (champion models) by default, or the 2D one with champion icons when the
 // visitor picks "Performance mode". Both run the same fights, panel, sounds and controls; only
 // the arena's drawing differs. The pick is remembered on this device.
+// The frame waits until the saved pick is read: rendering the 3D page first and swapping made Performance mode
+// visitors download three.js (and, on slow phones, the 4 MB map and first models) for a page they never see.
 export default function SimReplayEmbed() {
   const t = useT("simulator");
-  const [lite, setLite] = useState(false);
+  const [lite, setLite] = useState<boolean | null>(null);
   useEffect(() => {
+    let saved = false;
     try {
-      if (localStorage.getItem(LITE_KEY) === "1") setLite(true);
+      saved = localStorage.getItem(LITE_KEY) === "1";
       localStorage.removeItem("deeparam-sim-view");
     } catch {
       // Storage blocked: 3D stays the default.
     }
+    setLite(saved);
   }, []);
   const toggle = () => {
     const next = !lite;
@@ -34,14 +39,21 @@ export default function SimReplayEmbed() {
     }
   };
   const src = lite ? LITE : FULL;
+  const title = "Mayhem fight replay";
   return (
     <>
       <div className="sim-view-switch">
-        <button type="button" role="switch" aria-checked={lite} className="chip-toggle" onClick={toggle}>
+        <button type="button" role="switch" aria-checked={lite === true} className="chip-toggle" onClick={toggle}>
           {t("Performance mode")}
         </button>
       </div>
-      <Embed key={src} src={src} title="Mayhem fight replay" minHeight={900} />
+      {lite === null ? (
+        <div className="embed" data-loading="" style={{ minHeight: 900 }}>
+          <Skeleton kind="chart" label={`Loading ${title}…`} />
+        </div>
+      ) : (
+        <Embed key={src} src={src} title={title} minHeight={900} />
+      )}
     </>
   );
 }

@@ -397,6 +397,19 @@ def merge_builds(check, live):
     boots = ah.load(live, "boots") or {}
     cores = ah.load(live, "cores") or {}
     own_cores = "cores" not in ah.carried(live)
+    # A patch whose cores AramHex carried over from an earlier one (16.23 reuses 16.22's) takes that patch's own
+    # cores with that patch's own counts: real first-three-legendary orders, newer than the 101 cores the card fell back
+    # to (16.20-16.21 orders, or cores rebuilt from six-item builds). Cross-check 2026-11-28
+    # (research/path-crosscheck/core_source.py): graded on ARAMKit 16.23's most played cores, the card's core trailed
+    # an AramHex 16.22 pick by 1.35 pts [0.85, 1.9] where they differ (48 champions) and was outside 16.23's top five
+    # cores for 51 champions (45 with AramHex's).
+    core_patch = live
+    if not own_cores:
+        core_patch = next((p for p in ah.earlier(live, n=len(ah.patches()))
+                           if ah.load(p, "cores") and "cores" not in ah.carried(p)), None)
+        cores = (ah.load(core_patch, "cores") or {}) if core_patch else {}
+        own_cores = bool(cores)
+    core_items = (ah.load(core_patch, "items") or {}) if core_patch else {}
     # Augments pooled with earlier patches where nothing changed (common.pool); the site ranks on these by default.
     aug_hist = [ah.load(p, "augments") or {} for p in ah.earlier(live)]
     aug_changed = ah.changed_by_age(live)  # augments the Mayhem notes changed fade faster (common.POOL_DRIFT_CHANGED)
@@ -463,10 +476,22 @@ def merge_builds(check, live):
                                   if g >= MIN_ITEM_GAMES and int(i) not in boot_ids), key=lambda r: -r["games"])
             src["items.other"] = "aramhex"
         tc = cores.get(cid)
-        if own_cores and tc and ti:
-            den = ti["all"][0]
+        ci = core_items.get(cid)
+        if own_cores and tc and ti and ci:
+            den = ci["all"][0]
+            if core_patch != live:
+                # The feed's own core list stays for what needs every core players build, not three: the build
+                # styles' shares (data/estimates/build_archetypes.py) and the patch snapshots (data/cn/builds_history.py).
+                if "core_feed" not in it and src.get("items.core") != "aramhex":
+                    it["core_feed"] = it.get("core") or []
+                b["core_patch"] = core_patch
+            else:
+                b.pop("core_patch", None)
+                it.pop("core_feed", None)
             it["core"] = [dict(row(ids, g, w, den), ordered=True) for ids, g, w in sorted(tc, key=lambda c: -c[1])]
             src["items.core"] = "aramhex"
+        else:
+            b.pop("core_patch", None)
         for k in ("items.core", "items.other"):
             if src.get(k) == "aramhex" and k in (b.get("derived") or []):
                 b["derived"] = [x for x in b["derived"] if x != k]

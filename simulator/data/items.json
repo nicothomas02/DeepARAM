@@ -541,8 +541,11 @@
     "ah": 15,
     "mana": 500
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "awe_ad_max_mana": 0.02
+   },
+   "confidence": "verified",
+   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "black_cleaver": {
    "id": 3071,
@@ -1216,8 +1219,11 @@
     "ah": 25,
     "mana": 600
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "awe_ap_bonus_mana": 0.01
+   },
+   "confidence": "verified",
+   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "cosmic_drive": {
    "id": 4629,
@@ -1667,6 +1673,63 @@
    "effects": {},
    "confidence": "verified"
   },
+  "hubris": {
+   "id": 126697,
+   "name": "Hubris",
+   "slot": "legendary",
+   "cost": 2950,
+   "roles": [
+    "lethality"
+   ],
+   "stats": {
+    "ad": 55,
+    "ah": 10,
+    "lethality": 18
+   },
+   "effects": {},
+   "confidence": "verified",
+   "note": "Mayhem's copy (6697 isn't on the ARAM map); Eminence's takedown AD isn't counted"
+  },
+  "rite_of_ruin": {
+   "id": 123430,
+   "name": "Rite of Ruin",
+   "slot": "legendary",
+   "cost": 3000,
+   "roles": [
+    "ap",
+    "crit"
+   ],
+   "stats": {
+    "ap": 55,
+    "crit": 0.25,
+    "ah": 10
+   },
+   "effects": {
+    "ms_pct": 0.04
+   },
+   "confidence": "verified",
+   "note": "Mayhem's copy (3430 has other stats); Wrath and Ruin's spell-cast crit and Salvage the Wreckage's shield aren't counted"
+  },
+  "blossoming_dawn": {
+   "id": 124011,
+   "name": "Sword of Blossoming Dawn",
+   "slot": "legendary",
+   "cost": 2350,
+   "roles": [
+    "support"
+   ],
+   "stats": {
+    "ap": 45,
+    "hp": 200,
+    "ah": 15,
+    "mana_regen": 1
+   },
+   "effects": {
+    "heal_shield_power": 0.12
+   },
+   "confidence": "verified",
+   "note": "Mayhem's copy; Effervescence's attack speed and Peppermint's ally heal aren't counted"
+  },
   "endless_hunger": {
    "id": 2517,
    "name": "Endless Hunger",
@@ -1769,9 +1832,11 @@
     "ah": 15,
     "mana": 500
    },
-   "effects": {},
+   "effects": {
+    "awe_hp_bonus_mana": 0.15
+   },
    "confidence": "verified",
-   "note": "Fimbulwinter's shield isn't counted"
+   "note": "Fimbulwinter's shield isn't counted Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "dawncore": {
    "id": 6621,

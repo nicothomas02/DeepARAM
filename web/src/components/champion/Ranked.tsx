@@ -189,7 +189,9 @@ export function ItemName({
   );
 }
 
-export function Keys({ keys }: { keys: string[] }) {
+/** A skill order. `labels`: champions whose skill points buy stats instead of ranks (Aphelios, lib/rank-ups.ts)
+ * show the stat each key buys. */
+export function Keys({ keys, labels }: { keys: string[]; labels?: Record<string, string> | null }) {
   return (
     <span className="cp-keys">
       {keys.map((k, i) => (
@@ -200,7 +202,7 @@ export function Keys({ keys }: { keys: string[] }) {
             </span>
           )}
           <b className="cp-key" data-k={k}>
-            {k}
+            {labels?.[k] ? <T ns="items">{labels[k]}</T> : k}
           </b>
         </span>
       ))}
