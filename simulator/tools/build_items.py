@@ -84,26 +84,151 @@ def calc_number(name):
     return f
 
 
+def calc_stat_coef(name, scale=1.0):
+    """A tooltip calculation that is one stat times a constant (Runaan's BoltDamage: 0.6 AD)."""
+    def f(vals, calcs):
+        v = coef(vals, calcs)
+        return None if v is None else v * scale
+
+    def coef(vals, calcs):
+        parts = calcs.get(name, {}).get("mFormulaParts", [])
+        if len(parts) != 1:
+            return None
+        p = parts[0]
+        if "mCoefficient" in p:
+            return p["mCoefficient"]
+        return p.get("mSubpart", {}).get("mNumber")
+    return f
+
+
+def calc_level_breakpoint(name, level):
+    """A ByCharLevelBreakpoints calculation's value at `level` (Kraken Slayer's 150, +5 per level from 9)."""
+    def f(vals, calcs):
+        parts = calcs.get(name, {}).get("mFormulaParts", [])
+        if len(parts) != 1 or "mLevel1Value" not in parts[0]:
+            return None
+        v = parts[0]["mLevel1Value"]
+        bps = sorted(parts[0].get("mBreakpoints", []), key=lambda b: b["mLevel"])
+        for i, b in enumerate(bps):
+            if b["mLevel"] > level:
+                break
+            if "mAdditionalBonusAtThisLevel" in b:
+                v += b["mAdditionalBonusAtThisLevel"]
+            if "mBonusPerLevelAtAndAfter" in b:
+                stop = bps[i + 1]["mLevel"] if i + 1 < len(bps) else level + 1
+                v += b["mBonusPerLevelAtAndAfter"] * (min(level + 1, stop) - b["mLevel"])
+        return v
+    return f
+
+
+def calc_part(name, what, stat=0, formula=0):
+    """One part of a multi-part tooltip calculation: "start"/"end" of its by-level interpolation, or "coef" of
+    the stat part with that mStat (0 AP, 2 AD) and mStatFormula (2 bonus) (Rite of Ruin's ShieldCalc)."""
+    def f(vals, calcs):
+        for p in calcs.get(name, {}).get("mFormulaParts", []):
+            t = p.get("__type", "")
+            if what in ("start", "end") and t == "ByCharLevelInterpolationCalculationPart":
+                return p.get("mStartValue" if what == "start" else "mEndValue")
+            if what == "coef" and t == "StatByCoefficientCalculationPart" and \
+                    p.get("mStat", 0) == stat and p.get("mStatFormula", 0) == formula:
+                return p.get("mCoefficient")
+        return None
+    return f
+
+
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
 BIN_EFFECTS = {
     "navori": {"attack_cdr_pct": dv("CDRAmount")},
-    "runaans": {"bolts_ad": dv("BoltMinPercent", 0.01)},
+    # Runaan's BoltMinPercent (40) is left over from before 14.10: the bolts' formula is BoltDamage (0.6 AD).
+    "runaans": {"bolts_ad": calc_stat_coef("BoltDamage")},
     "collector": {"execute": dv("ExecuteThreshold")},
-    "essence_reaver": {"spellblade_cd": dv("SpellbladeCooldown")},
-    "stormrazor": {"storm_magic": calc_number("TotalProcDamage")},
-    # One value for every champion: the ranged one (the hand value was ARAM's ranged value).
-    "botrk": {"onhit_cur_hp": dv("RangedValue")},
-    "kraken": {"kraken_every": dv("AttackCount"), "kraken_missing_amp": dv("MaxAmpNumber", 1.0, -1.0)},
-    "rageblade": {"onhit_magic": dv("OnHitDamage")},
+    "essence_reaver": {"spellblade_cd": dv("SpellbladeCooldown"), "spellblade_base_ad": dv("BaseADRatio"),
+                       "spellblade_crit_flat": dv("CritChanceMultiplier")},
+    "stormrazor": {"energize_magic": calc_number("TotalProcDamage")},
+    "botrk": {"onhit_cur_hp": dv("MeleeValue"), "onhit_cur_hp~ranged": dv("RangedValue")},
+    # Kraken's ranged multiplier is 1.0 in Mayhem (0.8 elsewhere), so ranged champions use the same values.
+    "kraken": {"kraken_every": dv("AttackCount"), "kraken_missing_amp": dv("MaxAmpNumber", 1.0, -1.0),
+               "kraken_damage_b1": calc_level_breakpoint("DamageAmount", 1),
+               "kraken_damage_b18": calc_level_breakpoint("DamageAmount", 18)},
+    "rageblade": {"onhit_magic": dv("OnHitDamage"), "seethe_as": dv("AttackSpeedPerStack"), "seethe_max": dv("MaxStacks"),
+                  "seethe_duration": dv("BuffDuration")},
+    "terminus": {"juxta_pen": dv("PenPerHit"), "juxta_duration": dv("BuffDuration")},
+    "yuntal": {"flurry_as": dv("ASMod"), "flurry_duration": dv("ASDuration"), "flurry_cd": dv("Cooldown"),
+               "flurry_cdr_hit": dv("AACDR"), "flurry_cdr_crit": dv("CritCDR")},
+    "hexoptics": {"dist_amp_max": dv("MaxDamageAmp"), "dist_amp_range": dv("MaxRange")},
+    "fiendhunter_bolts": {"ah_r": dv("UltimateHaste"), "barrage_attacks": dv("NumberOfAttacks"), "barrage_as": dv("BonusAS"),
+                          "barrage_duration": dv("Duration"), "barrage_cd": dv("Cooldown"), "barrage_crit": dv("CritModifier"),
+                          "barrage_true": dv("BonusTrueDamage")},
+    "atmas": {"crit_per_bonus_hp": dv("BonusCritPerHundred", 0.01), "crit_bonus_hp_cap": dv("BonusCritCap")},
+    "lord_dominiks": {"giant_slayer_max": dv("MaxBonusDamagePercent"), "giant_slayer_hp": dv("MaxBonusHealth")},
+    "rapid_firecannon": {"energize_magic": dv("BonusDamage")},
+    "sundered_sky": {"sky_cd": dv("Cooldown"), "sky_crit": dv("CritModifier"), "sky_heal_base_ad": dv("HealBaseADRatio"),
+                     "sky_heal_base_ad~ranged": dv_product("HealBaseADRatio", "RangedHealMod"), "sky_heal_missing": dv("MissingHealthHeal")},
+    "ravenous": {"trig_ad": dv("ActiveADRatio"), "trig_cd": dv("Cooldown")},
+    "stridebreaker": {"trig_ad": dv("ADRatio"), "trig_cd": dv("Cooldown")},
+    "profane_hydra": {"trig_cd": dv("Cooldown")},
+    "titanic": {"onhit_own_hp": dv("PrimaryTargetHPRatio"), "onhit_own_hp~ranged": dv_product("PrimaryTargetHPRatio", "RangedEffectiveness"),
+                "cleave_own_hp": dv("SplashHPRatio"), "cleave_own_hp~ranged": dv_product("SplashHPRatio", "RangedEffectiveness"),
+                "trig_own_hp": dv("ActivePrimaryTargetHPRatio"), "trig_splash_own_hp": dv("ActiveSplashHPRatio"),
+                "trig_ranged": dv("RangedEffectiveness"), "trig_cd": dv("Cooldown")},
+    "ultra_hydra": {"cleave_own_hp": dv("OnHitTitanicSplashHPRatio"), "trig_own_hp": dv("ActivePrimaryTargetHPRatio"),
+                    "trig_splash_own_hp": dv("ActiveSplashHPRatio"), "trig_ad": dv("RavenousProfaneActiveADRatio"),
+                    "trig_splash_ad": dv("RavenousProfaneActiveADRatio"), "trig_ranged": dv("RangedEffectiveness"), "trig_cd": dv("Cooldown")},
+    "deaths_dance": {"delay_duration": dv("BleedDurationWorst"), "trig_heal_bonus_ad": dv("BonusADRatio")},
+    "shojin": {"focus_amp": dv("SpellDamageIncrease"), "focus_amp~ranged": dv_product("SpellDamageIncrease", "RangedMod"),
+               "focus_max": dv("StackCount"), "focus_duration": dv("StackDuration"), "ah_q": dv("AHBase"), "ah_w": dv("AHBase"),
+               "ah_e": dv("AHBase")},
+    "hullbreaker": {"trig_base_ad": dv("SkipperADRatio"), "trig_own_hp": dv("MaxStackDamageHPRatio"), "trig_ranged": dv("RangedSkipperADRatio")},
+    "hexplate": {"ah_r": dv("UltimateHaste"), "overdrive_as": dv("BonusASMelee", 0.01), "overdrive_as~ranged": dv("BonusASRanged", 0.01),
+                 "overdrive_duration": dv("HasteDuration"), "overdrive_cd": dv("Cooldown")},
+    "edge_of_night": {"spell_shield_cd": dv("Cooldown")},
+    "banshees": {"spell_shield_cd": dv("Cooldown")},
+    "voltaic": {"energize_cur_hp": dv("PercentCurrentHPMelee", 0.01), "energize_cur_hp~ranged": dv("PercentCurrentHPRanged", 0.01),
+                "energize_lethality": dv("LethalityBonusModMelee"), "energize_lethality~ranged": dv("LethalityBonusModRanged"),
+                "energize_lethality_duration": dv("LethalityBonusDuration")},
+    "cryptbloom": {"trig_heal_flat": dv("BaseHeal"), "trig_heal_ap": dv("HealAPRatio"), "trig_cd": dv("Cooldown")},
+    "shadowflame": {"low_hp_amp": dv("SpellItemDamageAmp"), "low_hp_amp_threshold": dv("HealthThreshold")},
+    "malignance": {"ah_r": dv("UltimateHaste")},
+    "bloodletters": {"vile_shred": dv("ShredPerStack"), "vile_max": dv("MaxStacks"), "vile_duration": dv("DebuffDuration")},
+    "warmogs": {"item_hp_amp": dv("HPAmp")},
+    "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
+    "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
+    "abyssal_mask": {"magic_amp": dv("DamageAmp")},
+    "rite_of_ruin": {"stack_crit": dv("CritPerCast"), "stack_duration": dv("Duration"),
+                     "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
+                     "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
+                     "trig_shield_duration": dv("ShieldDuration")},
+    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS")},
+    "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
+               "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),
+               "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},
+    "archangels": {"awe_ap_bonus_mana": dv("APFromMana")},
+    "seraphs": {"awe_ap_bonus_mana": dv("APFromMana"), "lifeline_max_mana": calc_stat_coef("ShieldValue"),
+                "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+    "manamune": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana")},
+    "muramana": {"awe_ad_max_mana": calc_stat_coef("BonusADFromMana"), "onhit_phys_max_mana": calc_stat_coef("OnHitDamage"),
+                 "trig_max_mana": calc_stat_coef("MeleeItemCalcValue"), "trig_max_mana~ranged": calc_stat_coef("RangedItemCalcValue")},
+    "winters_approach": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana")},
+    "fimbulwinter": {"awe_hp_bonus_mana": calc_stat_coef("BonusHPFromMana"), "trig_cd": dv("Cooldown"),
+                     "trig_shield_duration": dv("ShieldDuration")},
+    "whispering_circlet": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
+    "diadem_of_songs": {"hsp_pct_per_bonus_mana": calc_stat_coef("BonusHSPCalc")},
+    "dusk_and_dawn": {"spellblade_cd": dv("SpellbladeCooldown")},
+    "shieldbow": {"lifeline_flat_b1": calc_level_breakpoint("ShieldAmount", 1), "lifeline_flat_b18": calc_level_breakpoint("ShieldAmount", 18),
+                  "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("HealthThreshold")},
+    "void_immolation": {"aura_bonus_hp": dv("DamageToHealthPercentage")},
     "nashors": {"onhit_magic": dv("NashorsBaseValue"), "onhit_magic_ap": dv("NashorsAPValue")},
     "wits_end": {"onhit_magic": calc_number("OnHitDamage")},
-    "statikk": {"storm_magic": dv("ChainDamage")},
+    "statikk": {"energize_magic": dv("ChainDamage"), "energize_bonus": dv("BonusEnergizedStacks")},
     "black_cleaver": {"cleaver_shred": dv_product("ShredPerStack", "MaxStacks")},
     "trinity": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
-    "eclipse": {"maxhp_proc_cd": dv("Cooldown"), "proc_shield_flat": dv("MeleeBaseShield"),
-                "proc_shield_bonus_ad": dv("MeleeShieldADRatio"), "proc_shield_duration": dv("ShieldDuration"),
+    # Eclipse's Mayhem override MeleeShieldADRatio (0.5) names no value the shield formula reads: the formula
+    # uses MeleeBonusADShieldRatio (0.4, as the wiki shows).
+    "eclipse": {"maxhp_proc": dv("MeleePercMaxHP"), "maxhp_proc~ranged": dv_product("MeleePercMaxHP", "RangedPercMaxHPMult"),
+                "maxhp_proc_window": dv("WindowDuration"), "maxhp_proc_cd": dv("Cooldown"), "proc_shield_flat": dv("MeleeBaseShield"),
+                "proc_shield_bonus_ad": dv("MeleeBonusADShieldRatio"), "proc_shield_duration": dv("ShieldDuration"),
                 "shield_ranged": dv("RangedShieldMult")},
     "heartsteel": {"heartsteel_flat": dv("BaseDamage"), "heartsteel_own_hp": dv("MaxHPRatio"), "heartsteel_cd": dv("PerTargetCooldown")},
     "overlords_bloodmail": {"ad_per_bonus_hp": dv("HPToADPercentage")},
@@ -116,17 +241,23 @@ BIN_EFFECTS = {
             "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
             "shield_ranged": dv("RangedShieldMod")},
     "rabadons": {"ap_amp": dv("APAmp")},
-    "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration")},
+    "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration"),
+                 "ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "blackfire": {"burn_flat": dv("BurnFlatDamagePerSecond"), "burn_ap": dv("APRatio"),
                   "burn_duration": dv("BurnDuration")},
-    "ludens": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown")},
+    "ludens": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown"), "proc_targets": dv("MaxCharges"),
+               "proc_leftover_amp": dv("RepeatDamageReduction")},
     "stormsurge": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown")},
     "lich_bane": {"spellblade_base_ad": dv("SpellbladeADRatio"), "spellblade_ap": dv("LichBaneAPValue"),
                   "spellblade_cd": dv("SpellbladeCooldown")},
-    "riftmaker": {"damage_amp": dv("EternityDamageIncreaseMax")},
-    "horizon_focus": {"damage_amp": dv("DamageAmp")},
+    "riftmaker": {"ramp_amp_per_s": dv("EternityDamageIncreasePerSecond"), "ramp_amp_max": dv("EternityDamageIncreaseMax"),
+                  "ap_per_bonus_hp": dv("HealthToAPConversionPercent"), "ramp_omnivamp": dv("VampAmountMelee"),
+                  "ramp_omnivamp~ranged": dv("VampAmountRanged")},
+    "horizon_focus": {"hypershot_amp": dv("DamageAmp"), "hypershot_range": dv("SnipeRange"), "hypershot_duration": dv("BuffDuration")},
+    "haunting_guise": {"ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "rocketbelt": {"active_flat": dv("BaseDamage"), "active_ap": dv("APRatio"), "active_cd": dv("Cooldown")},
     "gunblade": {"active_cd": dv("Cooldown")},
+    "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
 }
 
@@ -183,9 +314,10 @@ BIN_STAT_EFFECTS = {
 }
 
 # item_effects.json group -> items.json slot. Only boots and legendaries go into the build search;
-# components, starters and the items augments hand out can be put in a build by hand.
+# components, starters, the items augments hand out and the items stacking items turn into (Muramana,
+# Seraph's Embrace, Fimbulwinter, Diadem of Songs) can be put in a build by hand.
 GROUPS = {"boots": "boots", "items": "legendary", "components": "component", "starters": "starter",
-          "rewards": "reward"}
+          "rewards": "reward", "transforms": "transformed"}
 
 
 def main():

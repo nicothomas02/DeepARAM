@@ -85,6 +85,12 @@ struct Ability {
     bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
+    // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).
+    double asCdPer = 0, asCdMax = 0;
+    // Xayah: Feathers this cast plants (Double Daggers 2, Featherstorm 5); feather_recall: Bladecaller hits once per
+    // planted Feather and needs one to cast.
+    int feathers = 0;
+    bool featherRecall = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
@@ -336,7 +342,7 @@ struct Library {
     // listed: the build was given by hand, so an empty one means no items at all.
     void equipEnemy(EnemyProfile& p, int level, bool listed = false) const;
     // The pick-weighted average enemy's HP, armor and magic resist at this level: the training dummy's defaults.
-    std::array<double, 3> averageEnemy(int level) const;
+    std::array<double, 4> averageEnemy(int level) const;  // HP, armor, MR, bonus HP
     void validate(const Build& b) const;
 
     json::Value enemyPool;
