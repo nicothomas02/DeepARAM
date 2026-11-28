@@ -674,6 +674,14 @@
    "text": "She hops after every attack, so she keeps the full resistance stacks up."
   },
   {
+   "champion": "Kalista",
+   "augment": 1019,
+   "keys": [
+    "P"
+   ],
+   "text": "On her it gives 125% bonus attack speed instead of ability haste."
+  },
+  {
    "champion": "Swain",
    "augment": 1015,
    "keys": [
