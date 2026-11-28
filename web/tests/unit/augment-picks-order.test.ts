@@ -21,7 +21,8 @@ describe("augment picks follow the champion page", () => {
     }
     expect(lists).toBeGreaterThan(300);
     expect(same / lists).toBeGreaterThan(0.99);
-  });
+    // ranks every champion's page (about 2 s alone, past 5 s on a loaded CI runner)
+  }, 30000);
   it("shows DeepScore, not a win-rate boost, where real games back the ranking", () => {
     const rows = Object.values(d.champions).flat();
     const real = rows.filter((r) => r[3] === 0 && r[2] >= 0);
