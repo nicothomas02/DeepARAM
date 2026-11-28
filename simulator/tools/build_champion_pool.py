@@ -904,7 +904,7 @@ def apply_fix(a, fix, spell_obj, base):
             for dk, dval in v.items():
                 if isinstance(dval, str):
                     x = abs(ev.dv(dval))
-                    share = dk != "duration" and not dk.endswith("_reduce")
+                    share = dk not in ("duration", "ramp") and not dk.endswith("_reduce")
                     dval = round(x / 100.0 if share and x > 1 else x, 4)
                 out[dk] = dval
             a["debuff"] = out

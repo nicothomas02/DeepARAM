@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_LANG, fill, LANG_EVENT, LANG_KEY, langInfo } from "@/lib/i18n";
 
 // The browser side of lib/i18n.ts. Pages render in English on the server; after hydration these swap in
@@ -112,6 +112,18 @@ export function useItemWords() {
 /** Translated text. `children` is the English wording (a plain string), which is also the dictionary key. */
 export function T({ children, ns, v }: { children: string; ns?: string; v?: Record<string, string | number> }) {
   return useT(ns)(children, v);
+}
+
+/** A one-word label made of two words (DeepScore) with a break point between them, so a narrow column heading
+ *  can wrap onto two lines ("Deep / Score") instead of running into the next column. Other labels pass through. */
+export function breakable(label: string): ReactNode {
+  const parts = label.replace(/([a-z])([A-Z])/g, "$1\n$2").split("\n");
+  return parts.length < 2 ? label : parts.flatMap((p, i) => (i ? [<wbr key={i} />, p] : [p]));
+}
+
+/** T for a column heading: the translation, with breakable()'s break point. */
+export function TH({ children, ns }: { children: string; ns?: string }) {
+  return <>{breakable(useT(ns)(children))}</>;
 }
 
 /** A champion, item or augment name in the page's language; `children` is the English name. */

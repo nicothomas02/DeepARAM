@@ -44,6 +44,7 @@ var DeepEngine = (() => {
     HEADLINER_EXTRA_PICKS: () => HEADLINER_EXTRA_PICKS,
     HEALERS: () => HEALERS,
     KING_ME: () => KING_ME,
+    KIT_PAIR_LIFT: () => KIT_PAIR_LIFT,
     KIT_PAIR_RATE: () => KIT_PAIR_RATE,
     LATE_BUYS: () => LATE_BUYS,
     LEAN_IN: () => LEAN_IN,
@@ -59,6 +60,8 @@ var DeepEngine = (() => {
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    QUEST_ITEMS: () => QUEST_ITEMS,
+    QUEST_REWARDS: () => QUEST_REWARDS,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -82,6 +85,7 @@ var DeepEngine = (() => {
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    TEAR_ITEMS: () => TEAR_ITEMS,
     TEAR_OF_THE_GODDESS: () => TEAR_OF_THE_GODDESS,
     TIER_ODDS: () => TIER_ODDS,
     TO_AD: () => TO_AD,
@@ -3536,45 +3540,87 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       ]
     },
     champions: {
+      aatrox: {
+        "3033": [
+          180,
+          50,
+          20,
+          20,
+          20,
+          50
+        ],
+        "3036": [
+          140,
+          40,
+          20,
+          20,
+          20,
+          40
+        ],
+        "3071": [
+          50,
+          30,
+          20,
+          20,
+          30,
+          20
+        ],
+        "6694": [
+          50,
+          30,
+          30,
+          30,
+          30,
+          40
+        ]
+      },
       ahri: {
         "3135": [
+          null,
           80,
-          80,
-          40,
+          100,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          120,
-          40,
-          60,
+          100,
+          null,
+          20,
           20,
           20
         ]
       },
       akali: {
         "3135": [
-          50,
+          70,
           70,
           50,
-          60,
+          50,
           50,
           60
         ],
         "3137": [
+          null,
           120,
-          120,
+          100,
           70,
-          60,
           50,
           60
         ]
       },
       akshan: {
+        "3033": [
+          100,
+          220,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          210,
+          80,
           null,
           null,
           null,
@@ -3600,6 +3646,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ]
       },
+      ambessa: {
+        "3033": [
+          110,
+          70,
+          20,
+          20,
+          30,
+          20
+        ],
+        "3036": [
+          90,
+          50,
+          20,
+          20,
+          30,
+          20
+        ],
+        "3071": [
+          60,
+          30,
+          20,
+          20,
+          30,
+          50
+        ],
+        "6694": [
+          60,
+          30,
+          20,
+          20,
+          30,
+          40
+        ]
+      },
       amumu: {
         "3135": [
           null,
@@ -3621,59 +3701,59 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       anivia: {
         "3135": [
           20,
-          50,
           20,
           20,
-          20,
-          60
+          30,
+          60,
+          20
         ],
         "3137": [
           20,
-          70,
           20,
           20,
           20,
-          60
+          90,
+          20
         ],
         "8010": [
-          null,
-          null,
+          20,
           null,
           20,
-          20,
-          null
+          null,
+          null,
+          20
         ]
       },
       annie: {
         "3135": [
-          70,
-          90,
-          220,
-          50,
-          60,
-          70
-        ],
-        "3137": [
-          170,
-          190,
           null,
           20,
           20,
+          80,
+          70,
           60
+        ],
+        "3137": [
+          null,
+          20,
+          20,
+          70,
+          50,
+          20
         ],
         "8010": [
           null,
           null,
-          null,
-          null,
           20,
-          null
+          null,
+          null,
+          20
         ]
       },
       aphelios: {
         "3033": [
+          110,
           null,
-          70,
           20,
           null,
           null,
@@ -3698,16 +3778,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30
         ],
         "3135": [
-          20,
           null,
+          20,
           null,
           60,
           110,
           160
         ],
         "3137": [
-          20,
           null,
+          20,
           null,
           50,
           120,
@@ -3732,72 +3812,72 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       aurelionsol: {
         "3135": [
-          80,
+          90,
+          20,
+          20,
           20,
           70,
-          40,
-          20,
-          30
+          70
         ],
         "3137": [
           null,
           20,
-          130,
-          40,
           20,
-          40
+          20,
+          90,
+          120
         ],
         "8010": [
           null,
-          20,
-          null,
           null,
           20,
+          20,
+          null,
           null
         ]
       },
       aurora: {
         "3135": [
-          60,
+          30,
           70,
-          50,
+          70,
           50,
           60,
           50
         ],
         "3137": [
-          120,
-          120,
-          70,
           50,
+          50,
+          50,
+          20,
           50,
           20
         ]
       },
       azir: {
         "3135": [
-          60,
-          150,
-          70,
+          100,
           20,
+          70,
+          60,
           20,
           30
         ],
         "3137": [
-          160,
           null,
-          130,
           20,
+          110,
+          80,
           20,
-          30
+          20
         ]
       },
       bard: {
         "3135": [
+          50,
           80,
-          30,
-          110,
-          null,
+          190,
+          120,
           70,
           50
         ],
@@ -3807,29 +3887,29 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30
+          20
         ]
       },
       belveth: {
         "3033": [
           null,
-          50,
           null,
+          70,
           null,
           20,
           null
         ],
         "3036": [
           null,
-          50,
           null,
+          60,
           100,
           20,
           null
         ],
         "3302": [
-          20,
-          190,
+          null,
+          170,
           null,
           30,
           20,
@@ -3838,34 +3918,34 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       blitzcrank: {
         "3135": [
+          null,
+          null,
+          null,
+          40,
           110,
-          110,
-          70,
-          60,
-          50,
-          null
+          100
         ],
         "3137": [
-          250,
-          70,
+          null,
+          null,
+          null,
           20,
-          40,
-          40,
-          null
+          20,
+          20
         ]
       },
       brand: {
         "3135": [
-          null,
           20,
-          70,
+          190,
           20,
+          60,
           50,
           40
         ],
         "3137": [
-          null,
           20,
+          null,
           20,
           20,
           40,
@@ -3873,40 +3953,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "8010": [
           null,
-          20,
           null,
           20,
+          null,
           null,
           null
         ]
       },
       briar: {
         "3033": [
-          200,
-          80,
-          190,
-          20,
-          70,
-          20
-        ],
-        "3036": [
-          110,
-          70,
           120,
-          20,
-          50,
-          20
-        ],
-        "3071": [
-          20,
-          60,
-          140,
-          20,
+          80,
+          30,
+          40,
           80,
           40
+        ],
+        "3036": [
+          100,
+          60,
+          30,
+          40,
+          60,
+          40
+        ],
+        "3071": [
+          40,
+          20,
+          20,
+          40,
+          150,
+          120
         ]
       },
       caitlyn: {
+        "3033": [
+          null,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
           190,
           null,
@@ -3917,25 +4005,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "6694": [
           null,
+          230,
           null,
-          130,
-          null,
+          140,
           110,
           50
         ]
       },
       camille: {
         "3033": [
-          60,
-          null,
+          240,
+          70,
           20,
           20,
           20,
           20
         ],
         "3036": [
+          150,
           50,
-          190,
           20,
           20,
           20,
@@ -3944,18 +4032,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       cassiopeia: {
         "3135": [
+          null,
+          80,
           20,
           20,
-          60,
-          90,
-          50,
+          70,
           50
         ],
         "8010": [
           null,
+          null,
           20,
-          null,
-          null,
+          20,
           null,
           null
         ]
@@ -3980,12 +4068,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       corki: {
         "6694": [
-          null,
+          150,
+          160,
           20,
-          60,
           160,
           50,
-          80
+          30
         ]
       },
       darius: {
@@ -3993,16 +4081,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          110,
-          50
+          70,
+          120,
+          60
         ],
         "3036": [
           null,
           null,
           null,
-          20,
-          80,
+          60,
+          90,
           50
         ],
         "3071": [
@@ -4010,36 +4098,52 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          90,
+          100,
           60
         ]
       },
       diana: {
         "3135": [
-          50,
+          null,
+          null,
+          30,
           70,
           50,
-          60,
-          60,
           50
         ],
         "3137": [
-          120,
-          120,
-          20,
+          null,
+          null,
           50,
-          60,
-          20
+          100,
+          90,
+          60
         ]
       },
       draven: {
-        "6694": [
-          null,
-          null,
-          140,
+        "3033": [
+          110,
+          70,
+          130,
+          40,
+          20,
+          60
+        ],
+        "3036": [
+          90,
           60,
-          100,
-          70
+          90,
+          40,
+          20,
+          60
+        ],
+        "6694": [
+          90,
+          80,
+          140,
+          40,
+          70,
+          60
         ]
       },
       drmundo: {
@@ -4055,24 +4159,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          100,
-          100
+          80,
+          130,
+          60
         ]
       },
       ekko: {
         "3135": [
+          20,
           80,
           70,
-          40,
           50,
           60,
           50
         ],
         "3137": [
-          null,
-          150,
           40,
+          150,
+          90,
           20,
           50,
           20
@@ -4080,97 +4184,97 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       elise: {
         "3135": [
-          40,
-          80,
-          60,
-          60,
           null,
-          50
+          70,
+          220,
+          70,
+          50,
+          60
         ],
         "3137": [
-          100,
-          70,
-          90,
-          20,
           null,
+          50,
+          null,
+          40,
+          20,
           60
         ]
       },
       evelynn: {
         "3135": [
-          40,
-          70,
           60,
-          null,
+          80,
+          70,
+          50,
           50,
           50
         ]
       },
       ezreal: {
         "3033": [
-          null,
-          null,
-          null,
-          120,
-          70,
-          80
+          40,
+          20,
+          20,
+          60,
+          50,
+          120
         ],
         "3036": [
-          null,
-          null,
-          null,
-          90,
-          60,
-          60
+          30,
+          20,
+          20,
+          50,
+          40,
+          90
         ],
         "3135": [
-          80,
-          20,
-          90,
+          null,
+          null,
+          null,
+          150,
           110,
-          140,
-          50
+          60
         ],
         "3137": [
           null,
-          20,
-          100,
-          150,
-          100,
-          20
+          null,
+          null,
+          30,
+          60,
+          30
         ],
         "6694": [
-          null,
-          null,
-          null,
-          100,
-          50,
-          70
+          60,
+          30,
+          20,
+          70,
+          70,
+          130
         ]
       },
       fiddlesticks: {
         "3135": [
-          40,
+          30,
           20,
-          70,
+          50,
+          60,
           30,
-          30,
-          20
+          30
         ],
         "3137": [
-          50,
+          60,
           20,
-          70,
-          20,
-          20,
+          80,
+          40,
+          30,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
-          80,
           20,
+          null,
+          null,
+          60,
           20
         ]
       },
@@ -4178,41 +4282,41 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3033": [
           null,
           20,
-          90,
           20,
+          70,
           20,
-          20
+          30
         ],
         "3036": [
           null,
           20,
-          70,
           20,
+          50,
           20,
-          20
+          30
         ],
         "3071": [
           150,
           50,
-          null,
+          30,
+          200,
           20,
-          20,
-          20
+          80
         ]
       },
       fizz: {
         "3135": [
+          20,
           70,
-          40,
-          70,
+          80,
           40,
           50,
           50
         ],
         "3137": [
-          220,
-          110,
-          110,
+          60,
+          150,
+          170,
           30,
           60,
           50
@@ -4237,6 +4341,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ]
       },
       gangplank: {
+        "3033": [
+          null,
+          70,
+          null,
+          50,
+          20,
+          20
+        ],
+        "3036": [
+          null,
+          60,
+          160,
+          20,
+          20,
+          20
+        ],
         "3137": [
           null,
           null,
@@ -4246,46 +4366,46 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null
         ],
         "6694": [
-          160,
           null,
-          220,
-          110,
           100,
-          70
+          null,
+          70,
+          70,
+          20
         ]
       },
       garen: {
         "3033": [
-          190,
-          20,
           null,
+          20,
+          230,
           60,
           20,
-          20
+          60
         ],
         "3036": [
-          160,
-          20,
           null,
+          20,
+          150,
           50,
           20,
-          20
+          50
         ],
         "3071": [
-          80,
-          20,
           null,
+          20,
+          200,
           90,
           20,
-          20
+          80
         ],
         "6694": [
-          80,
-          20,
           null,
+          20,
+          130,
           70,
           30,
-          20
+          70
         ]
       },
       gnar: {
@@ -4293,141 +4413,165 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          230,
-          null,
+          50,
+          70,
           20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          null,
+          190,
+          30
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          100,
+          null
         ],
         "3302": [
           null,
           null,
           null,
-          40,
+          110,
           null,
-          20
+          null
         ]
       },
       gragas: {
         "3135": [
-          60,
+          140,
           70,
-          50,
+          60,
           50,
           70,
           60
         ],
         "3137": [
-          180,
-          110,
+          null,
+          60,
+          40,
           20,
-          50,
           60,
           50
         ]
       },
       graves: {
+        "3033": [
+          90,
+          160,
+          null,
+          null,
+          null,
+          null
+        ],
         "6694": [
+          100,
+          120,
           null,
-          null,
-          200,
-          50,
-          110,
-          60
+          90,
+          70,
+          120
         ]
       },
       gwen: {
         "3135": [
-          70,
+          130,
           null,
-          80,
-          30,
           90,
+          30,
+          140,
           20
         ]
       },
       hecarim: {
         "3033": [
-          40,
           20,
-          30,
-          30,
-          70,
-          60
+          90,
+          20,
+          20,
+          60,
+          30
         ],
         "3036": [
-          30,
           20,
-          30,
-          30,
-          60,
-          50
+          70,
+          20,
+          20,
+          50,
+          30
         ],
         "3071": [
+          30,
+          null,
+          20,
+          20,
+          60,
+          30
+        ],
+        "6694": [
+          20,
           100,
           20,
           20,
-          30,
-          80,
-          80
-        ],
-        "6694": [
           60,
-          20,
-          20,
-          30,
-          70,
-          60
+          30
         ]
       },
       heimerdinger: {
         "3135": [
-          250,
+          210,
+          30,
+          70,
           20,
           50,
-          60,
-          70,
           30
         ],
         "3137": [
           null,
           20,
           20,
-          30,
           20,
+          40,
           20
         ],
         "8010": [
           null,
+          null,
+          null,
           20,
-          null,
-          null,
           null,
           20
         ]
       },
       hwei: {
         "3135": [
+          null,
+          20,
           40,
-          70,
-          80,
-          40,
+          60,
           40,
           40
         ],
         "3137": [
-          110,
-          130,
-          120,
+          null,
           20,
           20,
-          20
+          20,
+          30,
+          30
         ],
         "8010": [
           null,
-          null,
-          null,
           20,
           null,
-          20
+          null,
+          null,
+          null
         ]
       },
       illaoi: {
@@ -4435,9 +4579,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
           20,
-          20
+          20,
+          60
         ],
         "3071": [
           null,
@@ -4445,48 +4589,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          20
+          50
         ]
       },
       irelia: {
         "3033": [
-          20,
-          170,
+          70,
+          80,
           20,
           20,
           20,
           20
         ],
         "3036": [
-          20,
-          110,
+          50,
+          40,
           20,
           20,
           20,
           20
         ],
         "3071": [
-          null,
-          250,
-          30,
-          20,
           110,
+          180,
+          20,
+          20,
+          20,
           20
         ],
         "3135": [
           null,
           null,
           null,
-          140,
-          40,
+          null,
+          80,
           20
         ],
         "3302": [
-          20,
+          30,
           100,
           20,
           20,
-          110,
+          null,
           20
         ]
       },
@@ -4496,32 +4640,82 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           50,
-          80,
-          80
+          70,
+          70
         ],
         "3137": [
           null,
           null,
           null,
           40,
+          70,
+          60
+        ]
+      },
+      jarvaniv: {
+        "3033": [
+          50,
+          70,
+          20,
           60,
-          70
+          70,
+          20
+        ],
+        "3036": [
+          40,
+          60,
+          20,
+          60,
+          70,
+          20
+        ],
+        "3071": [
+          160,
+          110,
+          50,
+          130,
+          200,
+          50
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          null,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          50,
+          null,
+          60
+        ],
+        "6694": [
+          90,
+          80,
+          50,
+          80,
+          90,
+          50
         ]
       },
       jax: {
         "3033": [
-          90,
+          200,
+          null,
           20,
-          60,
-          20,
+          30,
           20,
           20
         ],
         "3036": [
-          70,
+          140,
+          null,
           20,
-          50,
-          20,
+          30,
           20,
           20
         ],
@@ -4529,69 +4723,95 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
+          20,
           null,
           20
         ],
         "3302": [
-          20,
+          60,
+          null,
           20,
           null,
           20,
-          20,
           20
+        ]
+      },
+      jayce: {
+        "3033": [
+          null,
+          40,
+          20,
+          90,
+          20,
+          100
+        ],
+        "3036": [
+          160,
+          30,
+          20,
+          70,
+          20,
+          90
+        ],
+        "3071": [
+          60,
+          30,
+          20,
+          180,
+          70,
+          null
         ]
       },
       jhin: {
         "3033": [
-          110,
-          60,
-          20,
-          20,
-          80,
-          40
-        ],
-        "3036": [
-          100,
-          50,
-          20,
-          20,
-          60,
-          40
+          70,
+          120,
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
-          120,
           70,
+          90,
+          null,
           20,
-          30,
-          80,
-          50
+          120,
+          60
         ]
       },
       jinx: {
         "3033": [
-          null,
+          110,
           20,
           null,
-          null,
-          null,
-          null
+          100,
+          100,
+          30
+        ],
+        "3036": [
+          90,
+          20,
+          220,
+          80,
+          70,
+          30
         ],
         "3302": [
-          220,
+          90,
           20,
           null,
           null,
           null,
-          null
+          20
         ],
         "6694": [
-          null,
+          170,
           20,
           null,
-          150,
-          100,
-          90
+          160,
+          60,
+          20
         ]
       },
       kaisa: {
@@ -4599,30 +4819,30 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
-          100,
-          null
+          140,
+          20,
+          100
         ],
         "3036": [
           null,
           null,
           null,
-          null,
           90,
-          null
+          20,
+          20
         ],
         "3135": [
-          170,
-          100,
-          50,
+          null,
+          20,
+          110,
           120,
           60,
           null
         ],
         "3137": [
           null,
-          50,
-          40,
+          null,
+          null,
           160,
           60,
           null
@@ -4632,50 +4852,66 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           30,
-          20,
-          130
+          40,
+          20
         ]
       },
       kalista: {
         "3033": [
           null,
-          null,
-          230,
+          40,
           20,
+          180,
           20,
           20
         ],
         "3036": [
-          60,
-          null,
-          120,
+          130,
+          30,
           20,
+          120,
           20,
           20
         ]
       },
       karma: {
         "3135": [
-          50,
+          80,
           70,
           50,
+          40,
           50,
-          60,
           60
         ],
         "3137": [
-          130,
+          210,
           80,
           60,
-          50,
-          50,
+          20,
+          20,
           20
         ]
       },
       karthus: {
+        "3135": [
+          60,
+          20,
+          60,
+          50,
+          30,
+          50
+        ],
         "3137": [
+          150,
+          20,
+          70,
           90,
-          120,
+          30,
+          60
+        ],
+        "8010": [
+          null,
+          20,
           null,
           null,
           null,
@@ -4684,27 +4920,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       kassadin: {
         "3135": [
-          70,
-          70,
-          20,
           50,
-          110,
-          30
+          80,
+          80,
+          40,
+          70,
+          110
         ],
         "3137": [
-          160,
-          20,
-          20,
+          100,
           30,
-          110,
-          20
+          60,
+          20,
+          50,
+          80
         ]
       },
       katarina: {
         "3036": [
           null,
-          100,
-          null,
+          90,
+          50,
           20,
           20,
           20
@@ -4736,46 +4972,90 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40
         ]
       },
-      kennen: {
-        "3135": [
-          60,
+      kayn: {
+        "3033": [
+          90,
+          30,
+          20,
+          80,
+          50,
+          20
+        ],
+        "3036": [
+          80,
+          30,
+          20,
           70,
           50,
+          20
+        ],
+        "3071": [
+          150,
+          30,
+          20,
+          90,
+          100,
+          60
+        ],
+        "6694": [
+          80,
+          30,
+          20,
+          70,
+          60,
+          60
+        ]
+      },
+      kennen: {
+        "3135": [
+          50,
+          70,
+          70,
           50,
           20,
           20
         ],
         "3137": [
+          80,
           110,
-          130,
-          70,
+          100,
           50,
           50,
           50
         ]
       },
-      kindred: {
+      khazix: {
         "3033": [
-          null,
-          70,
-          70,
+          80,
           40,
-          100,
-          120
+          20,
+          80,
+          20,
+          20
         ],
         "3036": [
-          null,
-          60,
-          60,
-          30,
           70,
-          90
+          40,
+          20,
+          70,
+          20,
+          20
+        ]
+      },
+      kindred: {
+        "3033": [
+          110,
+          null,
+          null,
+          null,
+          null,
+          null
         ],
         "3302": [
-          210,
-          150,
+          70,
           null,
-          190,
+          null,
+          null,
           null,
           null
         ]
@@ -4787,7 +5067,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           70,
-          20
+          40
         ],
         "3071": [
           null,
@@ -4795,25 +5075,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           80,
-          20
+          60
         ]
       },
       kogmaw: {
         "3033": [
-          null,
-          null,
+          210,
           null,
           20,
           null,
-          20
+          20,
+          120
         ],
         "3036": [
-          null,
-          null,
+          140,
           null,
           20,
           null,
-          20
+          20,
+          70
         ],
         "3135": [
           null,
@@ -4821,33 +5101,75 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           80,
           50,
-          20
+          30
         ],
         "3137": [
           null,
           null,
           null,
-          null,
-          60,
+          210,
+          50,
           20
+        ],
+        "3302": [
+          40,
+          null,
+          20,
+          null,
+          20,
+          100
         ]
       },
       leblanc: {
         "3135": [
-          50,
+          230,
           70,
-          40,
+          50,
           50,
           50,
           60
         ],
         "3137": [
-          120,
-          100,
-          30,
+          null,
+          50,
+          40,
           20,
           20,
           20
+        ]
+      },
+      leesin: {
+        "3033": [
+          80,
+          30,
+          20,
+          50,
+          20,
+          20
+        ],
+        "3036": [
+          70,
+          30,
+          20,
+          50,
+          20,
+          20
+        ],
+        "3071": [
+          140,
+          30,
+          30,
+          150,
+          40,
+          80
+        ],
+        "6694": [
+          80,
+          40,
+          30,
+          90,
+          40,
+          60
         ]
       },
       lillia: {
@@ -4857,14 +5179,14 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           90,
-          20
+          30
         ],
         "3137": [
           null,
           50,
           20,
           20,
-          110,
+          70,
           20
         ],
         "8010": [
@@ -4878,20 +5200,20 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lissandra: {
         "3135": [
-          60,
+          null,
           70,
+          60,
           30,
-          40,
           40,
           40
         ],
         "3137": [
-          160,
-          90,
-          30,
+          null,
+          70,
+          70,
+          20,
           40,
-          30,
-          30
+          20
         ]
       },
       locke: {
@@ -4914,17 +5236,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lucian: {
         "3033": [
-          210,
-          null,
+          80,
+          160,
           null,
           null,
           null,
           null
         ],
         "6694": [
-          160,
+          70,
+          130,
           null,
-          100,
           90,
           70,
           60
@@ -4932,17 +5254,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lux: {
         "3135": [
+          190,
+          70,
           50,
-          70,
-          70,
           40,
           50,
           70
         ],
         "3137": [
-          100,
-          130,
-          70,
+          null,
+          50,
+          40,
           20,
           20,
           60
@@ -4950,43 +5272,43 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       malphite: {
         "3135": [
-          50,
+          null,
+          null,
+          null,
+          30,
           80,
-          50,
-          50,
-          60,
           50
         ],
         "3137": [
-          130,
-          180,
-          60,
+          null,
+          null,
+          null,
           20,
-          50,
-          20
+          70,
+          40
         ]
       },
       malzahar: {
         "3135": [
           null,
-          30,
           20,
-          70,
+          40,
+          60,
           50,
           40
         ],
         "3137": [
           null,
           20,
-          20,
-          70,
+          30,
+          60,
           40,
           20
         ],
         "8010": [
           null,
-          null,
           20,
+          null,
           null,
           null,
           null
@@ -4997,15 +5319,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          130,
+          50,
+          140,
           20
         ],
         "3137": [
           null,
           null,
           null,
-          40,
+          20,
           90,
           20
         ],
@@ -5015,59 +5337,93 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          200
+          130
         ]
       },
       masteryi: {
         "3033": [
+          140,
+          170,
           null,
-          80,
-          80,
           20,
           80,
           20
         ],
         "3036": [
-          null,
-          70,
-          60,
+          110,
+          110,
+          150,
           20,
           60,
           20
         ],
         "3071": [
+          120,
           null,
-          180,
           null,
           20,
           null,
           30
         ],
         "3302": [
-          160,
-          80,
-          190,
+          30,
+          100,
+          null,
           20,
           null,
           20
         ],
         "6694": [
-          null,
-          110,
+          80,
           130,
+          240,
           20,
           150,
           20
         ]
       },
       mel: {
-        "3137": [
-          100,
+        "3135": [
           90,
+          70,
+          50,
+          70,
+          80,
+          50
+        ],
+        "3137": [
+          null,
           20,
+          20,
+          30,
+          80,
+          20
+        ],
+        "8010": [
           null,
           null,
-          null
+          null,
+          null,
+          null,
+          20
+        ]
+      },
+      milio: {
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          70,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          80,
+          120,
+          170
         ]
       },
       missfortune: {
@@ -5075,8 +5431,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          120,
+          80,
+          140,
           70
         ],
         "3036": [
@@ -5084,22 +5440,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          90,
+          100,
           60
         ],
         "3135": [
           null,
+          80,
           null,
           null,
-          140,
           20,
           20
         ],
         "3137": [
           null,
+          80,
           null,
           null,
-          150,
           20,
           20
         ],
@@ -5107,9 +5463,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          50,
-          90,
-          70
+          60,
+          110,
+          80
         ],
         "8010": [
           null,
@@ -5120,20 +5476,62 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null
         ]
       },
+      monkeyking: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          30,
+          50
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          40
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          20,
+          50,
+          120
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          80,
+          null
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          20,
+          60,
+          70
+        ]
+      },
       mordekaiser: {
         "3135": [
           null,
-          40,
+          20,
+          null,
           20,
           20,
-          60,
-          50
+          60
         ],
         "8010": [
           null,
           null,
-          20,
           null,
+          20,
           null,
           null
         ]
@@ -5142,26 +5540,78 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           30,
+          70,
           20,
           50,
-          70,
           30
         ],
         "3137": [
           null,
           40,
+          70,
           20,
-          50,
-          60,
+          40,
           20
         ],
         "8010": [
           null,
-          130,
+          120,
+          null,
           20,
           null,
-          null,
           30
+        ]
+      },
+      naafiri: {
+        "3033": [
+          80,
+          80,
+          50,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          70,
+          70,
+          50,
+          70,
+          20,
+          20
+        ],
+        "3071": [
+          110,
+          90,
+          50,
+          90,
+          60,
+          20
+        ],
+        "6694": [
+          80,
+          80,
+          50,
+          70,
+          60,
+          60
+        ]
+      },
+      nami: {
+        "3135": [
+          null,
+          null,
+          null,
+          40,
+          30,
+          20
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
         ]
       },
       nasus: {
@@ -5169,39 +5619,39 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          180,
           null,
+          190,
           20
         ],
         "3036": [
           null,
           null,
           null,
+          170,
           120,
-          150,
           20
         ],
         "3135": [
           null,
+          40,
           20,
-          90,
-          60,
-          20,
+          80,
+          30,
           30
         ],
         "3137": [
           160,
           20,
-          80,
-          30,
+          20,
+          40,
           20,
           20
         ],
         "8010": [
           null,
-          110,
-          null,
-          230,
+          220,
+          20,
+          180,
           20,
           null
         ]
@@ -5218,18 +5668,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       neeko: {
         "3135": [
-          50,
+          90,
           70,
           50,
-          50,
+          30,
           50,
           50
         ],
         "3137": [
-          120,
-          110,
-          70,
-          50,
+          null,
+          60,
+          40,
+          20,
           20,
           20
         ]
@@ -5238,33 +5688,69 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           50,
           70,
-          40,
+          50,
           50,
           70,
           60
         ],
         "3137": [
-          80,
+          70,
           20,
-          20,
+          40,
           20,
           60,
           50
         ]
       },
+      nilah: {
+        "3033": [
+          110,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      nocturne: {
+        "3033": [
+          60,
+          20,
+          60,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          50,
+          20,
+          60,
+          70,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          70,
+          90,
+          100,
+          70,
+          70
+        ]
+      },
       nunu: {
         "3135": [
-          50,
+          60,
           70,
-          50,
+          70,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          170,
-          80,
+          160,
+          110,
           50,
           50,
           50
@@ -5273,37 +5759,45 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       olaf: {
         "3033": [
           null,
-          20,
           null,
-          40,
           20,
-          20
+          40,
+          null,
+          null
         ],
         "3036": [
           null,
-          20,
           null,
-          30,
           20,
-          20
+          30,
+          null,
+          null
         ],
         "3071": [
           null,
-          20,
           null,
-          110,
           30,
-          20
+          70,
+          null,
+          null
         ]
       },
       orianna: {
+        "3135": [
+          null,
+          70,
+          60,
+          50,
+          50,
+          60
+        ],
         "3137": [
-          150,
-          130,
+          null,
+          70,
+          60,
           20,
-          null,
-          null,
-          null
+          20,
+          50
         ]
       },
       ornn: {
@@ -5311,8 +5805,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          80,
+          120,
+          70,
           null
         ],
         "3137": [
@@ -5320,8 +5814,104 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
+          60,
+          120
+        ]
+      },
+      pantheon: {
+        "3033": [
+          null,
+          null,
+          null,
+          110,
+          50,
+          20
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          90,
+          50,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          60,
           20,
-          80
+          30
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          60,
+          50,
+          40
+        ]
+      },
+      pyke: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          80,
+          20,
+          70,
+          20,
+          100
+        ]
+      },
+      qiyana: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          70,
+          50,
+          70,
+          70,
+          60
+        ]
+      },
+      quinn: {
+        "3033": [
+          100,
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       },
       reksai: {
@@ -5330,156 +5920,234 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          60,
-          20
+          20,
+          50
         ]
       },
       renata: {
         "3137": [
           null,
-          null,
+          20,
           null,
           20,
-          20,
+          100,
           null
         ]
       },
       renekton: {
         "3033": [
-          70,
-          20,
           null,
-          20,
-          50,
-          20
-        ],
-        "3036": [
-          60,
-          20,
-          null,
-          20,
-          40,
-          20
-        ],
-        "3071": [
-          40,
-          20,
-          null,
-          20,
-          50,
-          20
-        ],
-        "6694": [
           30,
           20,
-          null,
           20,
-          40,
-          20
+          20,
+          50
+        ],
+        "3036": [
+          null,
+          30,
+          20,
+          20,
+          20,
+          40
+        ],
+        "3071": [
+          null,
+          50,
+          20,
+          20,
+          20,
+          70
+        ],
+        "6694": [
+          null,
+          50,
+          20,
+          20,
+          20,
+          60
         ]
       },
       rengar: {
+        "3033": [
+          130,
+          70,
+          110,
+          20,
+          20,
+          20
+        ],
+        "3036": [
+          110,
+          60,
+          80,
+          20,
+          20,
+          20
+        ],
         "3137": [
           null,
           null,
           null,
           null,
-          230,
+          null,
           20
         ],
         "6694": [
-          90,
+          70,
+          40,
+          50,
           20,
-          150,
-          60,
+          20,
+          60
+        ]
+      },
+      riven: {
+        "3033": [
           90,
-          70
+          30,
+          20,
+          20,
+          20,
+          50
+        ],
+        "3036": [
+          80,
+          30,
+          20,
+          20,
+          20,
+          40
+        ],
+        "3071": [
+          120,
+          30,
+          20,
+          20,
+          30,
+          80
+        ],
+        "6694": [
+          80,
+          30,
+          30,
+          20,
+          30,
+          60
         ]
       },
       rumble: {
         "3135": [
-          50,
+          20,
           70,
-          30,
+          50,
           40,
           50,
           30
         ],
         "3137": [
-          60,
-          70,
-          20,
-          20,
-          40,
-          20
-        ]
-      },
-      senna: {
-        "3033": [
-          null,
-          70,
-          60,
-          30,
-          20,
-          20
-        ],
-        "3036": [
-          240,
-          60,
-          50,
-          30,
-          20,
-          20
-        ],
-        "3071": [
-          null,
-          90,
-          90,
-          70,
-          30,
-          20
-        ],
-        "3302": [
-          190,
-          120,
-          250,
-          150,
-          20,
-          20
-        ],
-        "6694": [
-          220,
-          60,
-          70,
-          40,
-          20,
-          20
-        ]
-      },
-      seraphine: {
-        "3135": [
           20,
           70,
           40,
-          null,
-          50,
-          40
-        ],
-        "3137": [
           20,
-          20,
-          20,
-          60,
-          50,
+          40,
           20
         ],
         "8010": [
           20,
           null,
-          50,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      ryze: {
+        "3135": [
+          null,
+          80,
+          80,
+          40,
+          40,
+          70
+        ],
+        "3137": [
+          null,
+          80,
+          60,
+          20,
+          20,
+          50
+        ]
+      },
+      samira: {
+        "3033": [
+          90,
+          220,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      senna: {
+        "3033": [
+          100,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          130,
+          null,
+          null,
+          100,
+          160,
+          20
+        ],
+        "3302": [
+          70,
+          null,
+          null,
           null,
           null,
           20
+        ],
+        "6694": [
+          70,
+          120,
+          null,
+          70,
+          110,
+          20
+        ]
+      },
+      seraphine: {
+        "3135": [
+          null,
+          40,
+          20,
+          50,
+          50,
+          40
+        ],
+        "3137": [
+          null,
+          40,
+          20,
+          80,
+          50,
+          30
+        ],
+        "8010": [
+          null,
+          null,
+          20,
+          null,
+          null,
+          null
         ]
       },
       sett: {
@@ -5487,92 +6155,116 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          80,
-          20
+          70,
+          50,
+          80
         ],
         "3036": [
           null,
           null,
           null,
-          50,
-          70,
-          20
+          60,
+          40,
+          60
         ],
         "3071": [
           null,
           null,
           null,
-          40,
-          70,
+          60,
+          50,
           20
         ],
         "6694": [
           null,
           null,
           null,
+          70,
           50,
-          60,
-          40
+          70
         ]
       },
       shaco: {
+        "3033": [
+          80,
+          80,
+          null,
+          20,
+          50,
+          20
+        ],
+        "3036": [
+          70,
+          70,
+          150,
+          20,
+          50,
+          20
+        ],
         "3135": [
           null,
           null,
           null,
+          50,
           60,
+          100
+        ],
+        "3137": [
           null,
-          120
+          null,
+          null,
+          50,
+          110,
+          null
         ],
         "6694": [
+          110,
+          120,
           null,
-          null,
-          170,
-          60,
-          90,
-          100
+          40,
+          100,
+          20
         ]
       },
       shyvana: {
         "3135": [
           null,
+          null,
+          null,
           20,
-          null,
-          100,
-          null,
-          50
+          90,
+          190
         ],
         "3137": [
+          null,
           40,
-          20,
-          50,
+          60,
           20,
           20,
           20
         ],
         "8010": [
           null,
+          null,
+          null,
           20,
-          null,
           160,
-          null,
-          20
+          null
         ]
       },
       singed: {
         "3135": [
           20,
           20,
-          20,
+          40,
           40,
           90,
           30
         ],
         "8010": [
-          20,
           null,
           20,
+          null,
           null,
           null,
           null
@@ -5585,7 +6277,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           70,
           110,
-          20
+          70
         ],
         "3036": [
           null,
@@ -5593,61 +6285,79 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           60,
           80,
-          20
+          60
         ]
       },
       sivir: {
-        "3033": [
-          null,
-          40,
-          null,
-          null,
-          null,
-          null
-        ],
         "3302": [
-          190,
-          100,
-          20,
+          180,
+          null,
+          null,
           null,
           160,
           null
         ],
         "6694": [
           null,
-          140,
           null,
           null,
+          160,
           70,
           110
         ]
       },
       smolder: {
+        "3033": [
+          160,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
         "3071": [
           null,
-          20,
           null,
+          20,
           20,
           20,
           60
         ],
         "6694": [
-          null,
+          130,
+          180,
           20,
-          200,
           20,
           20,
           50
         ]
       },
+      sona: {
+        "3135": [
+          null,
+          null,
+          null,
+          20,
+          40,
+          null
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          80,
+          null
+        ]
+      },
       swain: {
         "3135": [
           null,
-          20,
           null,
+          null,
+          30,
           20,
-          20,
-          40
+          20
         ],
         "8010": [
           null,
@@ -5655,21 +6365,21 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          null
+          20
         ]
       },
       sylas: {
         "3135": [
-          60,
-          40,
+          30,
+          70,
           70,
           80,
           20,
           20
         ],
         "3137": [
-          130,
-          20,
+          80,
+          40,
           20,
           20,
           20,
@@ -5685,67 +6395,117 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ]
       },
       syndra: {
+        "3135": [
+          null,
+          70,
+          50,
+          50,
+          60,
+          50
+        ],
         "3137": [
-          100,
-          90,
+          null,
+          80,
+          60,
           20,
-          null,
-          null,
-          null
+          50,
+          20
         ]
       },
       tahmkench: {
         "3135": [
           null,
           null,
-          null,
+          80,
           40,
           50,
-          50
+          70
         ],
         "3137": [
           null,
           null,
-          null,
+          110,
+          40,
           60,
-          100,
           80
         ]
       },
       taliyah: {
-        "3137": [
-          180,
-          130,
+        "3135": [
+          null,
           20,
+          70,
+          60,
+          40,
+          20
+        ],
+        "3137": [
           null,
-          null,
-          null
+          20,
+          70,
+          60,
+          30,
+          20
         ],
         "8010": [
           null,
           null,
-          20,
           null,
           null,
-          null
+          null,
+          20
+        ]
+      },
+      talon: {
+        "3033": [
+          90,
+          70,
+          50,
+          70,
+          80,
+          20
+        ],
+        "3036": [
+          80,
+          60,
+          50,
+          70,
+          80,
+          20
+        ],
+        "3071": [
+          180,
+          100,
+          50,
+          70,
+          80,
+          20
+        ],
+        "6694": [
+          120,
+          90,
+          50,
+          70,
+          80,
+          20
         ]
       },
       teemo: {
         "3135": [
-          60,
           20,
+          20,
+          60,
           70,
-          30,
-          40,
-          null
+          50,
+          130
         ],
         "3137": [
-          150,
           20,
-          100,
           20,
+          60,
+          70,
           40,
-          null
+          130
         ],
         "3302": [
           null,
@@ -5753,24 +6513,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          110
+          20
         ]
       },
       thresh: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          230,
+          130
+        ],
         "3135": [
           null,
           null,
           null,
-          40,
-          30,
+          70,
+          50,
           70
         ]
       },
       tristana: {
+        "3033": [
+          160,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          200,
+          40,
+          null,
           20,
-          170,
           null,
           null,
           null
@@ -5828,24 +6604,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       tryndamere: {
         "3033": [
-          null,
-          30,
-          150,
+          40,
+          110,
+          250,
           30,
           30,
           50
         ],
         "3036": [
-          null,
-          30,
-          110,
+          40,
+          80,
+          160,
           20,
           30,
           50
         ],
         "3071": [
+          130,
           null,
-          160,
           null,
           70,
           20,
@@ -5856,12 +6632,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
-          null
+          null,
+          20
         ],
         "3302": [
-          null,
-          60,
+          20,
+          200,
           null,
           140,
           20,
@@ -5878,18 +6654,18 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null
         ],
         "3135": [
-          60,
+          null,
           70,
-          50,
-          90,
+          70,
+          110,
           50,
           70
         ],
         "3137": [
-          160,
-          130,
-          110,
-          80,
+          null,
+          20,
+          40,
+          70,
           20,
           50
         ],
@@ -5904,26 +6680,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       twitch: {
         "3033": [
-          null,
+          120,
           20,
-          80,
+          null,
           60,
           30,
           100
         ],
         "3036": [
-          null,
+          100,
           20,
-          60,
+          null,
           50,
           30,
           80
         ],
         "3302": [
-          null,
+          110,
           20,
           null,
-          210,
+          null,
           220,
           null
         ]
@@ -5935,7 +6711,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           80,
           190,
-          80
+          50
         ],
         "3036": [
           null,
@@ -5943,20 +6719,20 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           70,
           130,
-          70
+          20
         ],
         "3135": [
-          130,
+          20,
           90,
-          30,
+          80,
           40,
           50,
           70
         ],
         "3137": [
-          null,
-          210,
-          20,
+          30,
+          190,
+          40,
           20,
           20,
           50
@@ -5964,7 +6740,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "8010": [
           null,
           null,
-          20,
+          null,
           null,
           20,
           null
@@ -5982,50 +6758,58 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       varus: {
         "3033": [
-          20,
-          110,
-          30,
           70,
-          160,
-          20
+          70,
+          20,
+          50,
+          40,
+          90
         ],
         "3036": [
+          60,
+          60,
           20,
-          100,
-          30,
           50,
-          110,
-          20
+          40,
+          70
         ],
         "3135": [
           null,
           null,
           null,
           null,
-          170,
-          70
+          null,
+          90
         ],
         "3137": [
           null,
           null,
           null,
           null,
+          140,
+          100
+        ],
+        "3302": [
+          50,
+          130,
+          20,
           null,
-          120
+          170,
+          null
         ],
         "6694": [
-          20,
-          110,
+          90,
+          90,
+          40,
+          90,
           60,
-          100,
-          null,
-          40
+          130
         ]
       },
       vayne: {
         "3033": [
           170,
-          20,
+          40,
           null,
           100,
           40,
@@ -6033,7 +6817,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3036": [
           110,
-          20,
+          40,
           null,
           80,
           30,
@@ -6042,16 +6826,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       veigar: {
         "3135": [
-          20,
-          70,
+          80,
           50,
-          20,
-          50,
+          80,
+          60,
+          40,
           50
         ],
         "3137": [
+          null,
           20,
-          130,
           60,
           20,
           20,
@@ -6059,26 +6843,34 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ]
       },
       velkoz: {
+        "3135": [
+          60,
+          30,
+          70,
+          50,
+          40,
+          40
+        ],
         "3137": [
-          null,
-          160,
+          180,
           20,
-          null,
-          null,
-          null
+          50,
+          40,
+          20,
+          20
         ],
         "8010": [
           null,
+          90,
           null,
           null,
           null,
-          150,
           null
         ]
       },
       vex: {
         "3135": [
-          40,
+          null,
           70,
           50,
           50,
@@ -6086,45 +6878,79 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50
         ],
         "3137": [
-          90,
-          130,
-          80,
+          null,
+          60,
+          40,
           20,
           60,
           20
         ]
       },
-      viktor: {
-        "3137": [
-          120,
-          130,
+      vi: {
+        "3033": [
+          60,
+          70,
+          110,
           20,
-          null,
-          null,
-          null
+          20,
+          20
         ],
-        "8010": [
+        "3036": [
+          50,
+          60,
+          80,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          120,
+          110,
           null,
+          40,
+          40,
+          20
+        ],
+        "6694": [
+          80,
+          70,
+          140,
+          40,
+          40,
+          20
+        ]
+      },
+      viktor: {
+        "3135": [
           null,
           20,
+          70,
+          50,
+          40,
+          50
+        ],
+        "3137": [
           null,
-          null,
-          null
+          20,
+          90,
+          60,
+          40,
+          50
         ]
       },
       vladimir: {
         "3135": [
-          40,
-          80,
+          100,
+          90,
           60,
           60,
           40,
           50
         ],
         "3137": [
-          20,
+          50,
           40,
-          30,
+          70,
           60,
           30,
           20
@@ -6142,17 +6968,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           null,
-          100,
+          null,
           90,
-          40,
+          80,
           null
         ],
         "3137": [
           null,
           null,
-          120,
-          120,
-          40,
+          null,
+          140,
+          190,
           null
         ],
         "3302": [
@@ -6170,41 +6996,57 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          180,
+          40,
           40
         ],
         "3302": [
           null,
-          70,
+          80,
+          null,
           20,
-          30,
           20,
           20
         ]
       },
       xayah: {
+        "3033": [
+          240,
+          20,
+          null,
+          60,
+          110,
+          30
+        ],
+        "3036": [
+          160,
+          20,
+          210,
+          50,
+          80,
+          30
+        ],
         "3302": [
-          230,
+          190,
+          20,
           null,
+          210,
           null,
-          null,
-          null,
-          null
+          30
         ]
       },
       xerath: {
         "3135": [
-          60,
+          null,
           70,
-          240,
-          50,
-          50,
+          60,
+          60,
+          40,
           50
         ],
         "3137": [
-          150,
-          130,
           null,
+          70,
+          60,
           50,
           40,
           60
@@ -6214,32 +7056,58 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3033": [
           null,
           null,
-          100,
           20,
-          80,
+          70,
+          20,
           20
         ],
         "3036": [
+          150,
           null,
-          null,
-          70,
           20,
-          70,
+          50,
+          20,
           20
         ],
         "3071": [
           null,
           null,
-          60,
           20,
-          80,
-          50
+          90,
+          30,
+          20
         ],
         "3302": [
           null,
           null,
-          null,
           50,
+          null,
+          null,
+          20
+        ]
+      },
+      yasuo: {
+        "3033": [
+          null,
+          20,
+          20,
+          150,
+          200,
+          90
+        ],
+        "3036": [
+          null,
+          20,
+          20,
+          110,
+          140,
+          60
+        ],
+        "3302": [
+          null,
+          20,
+          40,
+          null,
           null,
           null
         ]
@@ -6247,27 +7115,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       yone: {
         "3033": [
           null,
-          null,
-          30,
-          80,
           20,
-          40
+          20,
+          60,
+          210,
+          20
         ],
         "3036": [
           null,
-          230,
           20,
-          60,
           20,
-          40
+          50,
+          130,
+          20
         ],
         "3302": [
           null,
-          null,
           20,
+          40,
           null,
-          20,
-          20
+          null,
+          40
         ]
       },
       yorick: {
@@ -6285,12 +7153,20 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
+          70,
+          100,
+          50
+        ],
+        "3036": [
           null,
+          20,
           null,
-          null
+          60,
+          80,
+          50
         ],
         "3302": [
-          130,
+          220,
           20,
           null,
           null,
@@ -6298,30 +7174,48 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null
         ]
       },
-      zaahen: {
-        "3033": [
-          40,
-          20,
+      yuumi: {
+        "3135": [
+          null,
+          null,
+          null,
+          30,
+          30,
+          60
+        ],
+        "3137": [
+          null,
+          null,
           null,
           20,
-          60,
+          20,
+          40
+        ]
+      },
+      zaahen: {
+        "3033": [
+          110,
+          40,
+          20,
+          20,
+          50,
           70
         ],
         "3036": [
+          90,
           40,
           20,
-          null,
           20,
-          50,
+          40,
           60
         ],
         "3071": [
+          110,
           40,
-          20,
-          null,
-          20,
-          160,
-          120
+          30,
+          30,
+          130,
+          110
         ]
       },
       zac: {
@@ -6334,19 +7228,53 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30
         ]
       },
+      zed: {
+        "3033": [
+          110,
+          120,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          80,
+          90,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3071": [
+          70,
+          90,
+          50,
+          70,
+          60,
+          20
+        ],
+        "6694": [
+          70,
+          90,
+          50,
+          70,
+          60,
+          20
+        ]
+      },
       zeri: {
         "3033": [
           null,
-          null,
           20,
+          null,
           30,
           20,
           150
         ],
         "3036": [
           null,
-          null,
           20,
+          null,
           20,
           20,
           110
@@ -6354,16 +7282,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       ziggs: {
         "3135": [
-          40,
+          210,
+          20,
           70,
-          30,
-          90,
+          50,
           40,
           40
         ],
         "3137": [
-          60,
-          90,
+          null,
+          20,
           20,
           40,
           20,
@@ -6371,44 +7299,44 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "8010": [
           null,
-          null,
           20,
           null,
-          20,
+          null,
+          null,
           null
         ]
       },
       zilean: {
         "3135": [
-          60,
-          80,
-          40,
+          70,
+          70,
+          70,
           30,
-          20,
-          120
+          50,
+          20
         ],
         "3137": [
           130,
-          140,
+          200,
+          null,
           60,
-          50,
           20,
-          50
+          20
         ]
       },
       zoe: {
         "3135": [
-          40,
-          70,
-          40,
+          80,
           50,
+          50,
+          60,
           70,
           70
         ],
         "3137": [
-          60,
-          60,
-          30,
+          180,
+          50,
+          40,
           20,
           60,
           60
@@ -6416,26 +7344,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       zyra: {
         "3135": [
+          80,
+          20,
           70,
           20,
-          20,
-          70,
           50,
           40
         ],
         "3137": [
           170,
           20,
-          20,
+          50,
           20,
           40,
           20
         ],
         "8010": [
           null,
+          null,
+          null,
           20,
-          null,
-          null,
           null,
           null
         ]
@@ -6454,7 +7382,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.34";
+  var ENGINE_VERSION = "1.4.36";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6463,11 +7391,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ADAPT = 1205;
   var RULES = {
     // Backed by data or the game's own rules: on.
-    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games (Immolate and Hydras excepted)." },
+    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
     pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
@@ -6507,8 +7437,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
+    questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
-    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment, and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
     vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -6525,6 +7456,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -6572,9 +7504,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
   };
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-  function itemRules(k) {
+  function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    (RULES.itemLimits.on ? k?.limits ?? [] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
+    const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+      if (!g.by.some((a) => taken.includes(a))) return [g.items];
+      const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+      return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+    });
+    (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {
       clash: (a, b) => base2(a) !== base2(b) && (groups.get(base2(a)) ?? []).some((g) => (groups.get(base2(b)) ?? []).includes(g)),
@@ -7002,6 +7939,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PCT_HEALTH = /* @__PURE__ */ new Set(["aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"]);
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
+  var MERCURY = 3111;
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`) {
     const own = champ?.situational ?? [];
@@ -7035,9 +7973,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           augments: [c.by]
         });
     }
+    const t = triggers(k, fit, enemies);
+    const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+    if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+      extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const plain = (it) => !Array.isArray(it.augments);
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+      const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
+      const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
+      const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
+      if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
+    }
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
-    const t = triggers(k, fit, enemies);
     const has = new Set(taken.map(Number));
     const armor = (id) => (k.items[String(id)] ?? []).includes("armor");
     const out = list.map((it) => {
@@ -7065,6 +8014,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var TYPE_MIN = 0.03;
   var KIT_PAIR_RATE = 0.5;
+  var KIT_PAIR_LIFT = 0.2;
   var STYLE_SHARE = { ap: "ap", enchanter: "ap", crit: "crit", onhit: "onhit", lethality: "lethality", fighter: "fighter" };
   var STYLE_TYPE = { ap: "ap", enchanter: "ap", crit: "ad", onhit: "ad", lethality: "ad", fighter: "ad" };
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
@@ -7077,6 +8027,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     134: { kind: "ranged", rule: "meleeOnly" }
   };
   var deadKinds = (taken) => new Map(taken.flatMap((a) => DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule]] : []));
+  var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+  var QUEST_REWARDS = { 2141: 6668, 1361: 3069, 1156: 8002 };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -7280,19 +8232,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
     return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
   }
-  function skillUp(order, pts, level, taken, champ, eCap = 5, split) {
+  function skillUp(order, pts, level, taken, champ, eCap = 5, split, ranks) {
     const spent = pts.reduce((a, b) => a + b, 0);
     if (!order?.length || !pts.length || spent >= level) return "";
+    const max = ranks?.length === 4 ? ranks : [5, 5, 5, 3];
+    const rBasic = max[3] >= max[0];
     const noR = !R_PASSIVE.has(champKey(champ)) && taken.some((id) => BACK_TO_BASICS.has(id));
-    const rDue = [6, 11, 16].filter((l) => l <= level).length;
-    if (!noR && pts[3] < rDue) return "R";
-    const idx = { Q: 0, W: 1, E: 2 };
-    const cap = Math.min(5, Math.ceil(level / 2));
+    if (!rBasic) {
+      const opens = (max[3] >= 4 ? [1, 6, 11, 16] : max[3] === 1 ? [1] : [6, 11, 16]).slice(0, max[3]);
+      const rDue = opens.filter((l) => l <= level).length;
+      if (!noR && (pts[3] ?? 0) < rDue) return "R";
+    }
+    const idx = { Q: 0, W: 1, E: 2, R: 3 };
+    const cap = (key) => Math.min(max[idx[key]] ?? 5, Math.ceil(level / 2), key === "E" ? eCap : Infinity);
     const lead = split && RULES.skillSplits.on ? [split.first, ...order] : order;
     const first = level <= 3 && lead.find((key) => pts[idx[key]] === 0);
     if (first) return first;
-    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < Math.min(split.points, cap)) return split.first;
-    return order.find((key) => pts[idx[key]] < Math.min(cap, key === "E" ? eCap : 5)) || "";
+    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < cap(split.first) && pts[idx[split.first]] < split.points) return split.first;
+    return order.find((key) => idx[key] !== void 0 && (pts[idx[key]] ?? 0) < cap(key)) || "";
   }
   var METRIC_WORD = { damage: "damage to champions", healing: "healing", mitigated: "damage mitigated", cc: "crowd control", deaths: "deaths per 10 min" };
   function whyBest(id, champ, name, taken, why, profiles) {
@@ -7527,8 +8484,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
-    const rules0 = itemRules(k);
-    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && rules0.clash(a, b) };
+    const rules0 = itemRules(k, taken);
+    const partsMemo = /* @__PURE__ */ new Map();
+    const partsOf = (id) => {
+      const b0 = ownedId(id);
+      let got = partsMemo.get(b0);
+      if (got) return got;
+      got = /* @__PURE__ */ new Set();
+      partsMemo.set(b0, got);
+      const walk = (x) => {
+        for (const c of k?.recipes[String(x)]?.[2] ?? []) if (!got.has(ownedId(c))) {
+          got.add(ownedId(c));
+          walk(ownedId(c));
+        }
+      };
+      walk(b0);
+      return got;
+    };
+    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && !partsOf(a).has(ownedId(b)) && !partsOf(b).has(ownedId(a)) && rules0.clash(a, b) };
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
@@ -7567,8 +8540,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
-    const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const augPulled = (i) => {
+      const id = ownedId(i);
+      if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    };
     let forced = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
@@ -7582,7 +8560,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const pathTyped = typed("ap") !== typed("ad");
       const pure = (i) => tag(i, "ap") && !tag(i, "ad") ? "ap" : tag(i, "ad") && !tag(i, "ap") ? "ad" : "";
       const want = pathMagic ? "ad" : "ap";
-      const offTyped = off.filter((i) => pure(i) === want);
+      const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
       const inPath2 = fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -7600,7 +8578,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const cb = classBuild(picks, k, st, magic, rules);
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i)).length;
+          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if (offTyped.filter((i) => ids.has(i)).length >= Math.min(2, offTyped.length) && hit + switches.length > inPath2 && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
@@ -7615,7 +8593,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !(k.boots ?? []).includes(i) && !listed.has(i));
-      extra.forEach((i) => placedOff.add(i));
       for (const i of extra) {
         const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
         if (!row) break;
@@ -7689,6 +8666,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
+    const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
@@ -7706,8 +8684,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (noMana && t.includes("mana")) return false;
+      const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
+      if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
       const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
+      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
       if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
       const e = p;
       const share = champ0?.typeShare?.[e];
@@ -7800,7 +8780,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const did = itemId(champ.destiny.icon);
       const fin0 = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i)).length;
       const ids = build.map((it) => itemId(it.icon));
-      if (!fin0 && did !== null && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7810,6 +8796,57 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
+      }
+    }
+    const questAt = /* @__PURE__ */ new Map();
+    const questLive = /* @__PURE__ */ new Set();
+    if (RULES.questItems.on && k) for (const a of taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
+      if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const pureQ = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+      if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => pureQ(i) === "ap" && qAd > qAp || pureQ(i) === "ad" && qAp > qAd)) continue;
+      const missing = req.filter((i) => !has0(i));
+      if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
+      const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+      const free = (j) => {
+        const id = idOf(build[j]);
+        return !owned.has(id) && !bootIds.has(id) && !req.includes(id) && !claimed2.has(build[j]);
+      };
+      const loose = (j) => free(j) && !must.has(idOf(build[j]));
+      const head = build.slice(0, 6).filter((it) => !missing.includes(idOf(it)));
+      if (head.length + missing.length > 6 && head.filter((it) => free(build.indexOf(it))).length < head.length + missing.length - 6) continue;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      for (const i of missing) {
+        const at0 = build.findIndex((it2) => idOf(it2) === i);
+        if (at0 >= 0) build.splice(at0, 1);
+        if (build.slice(0, 6).length >= 6) {
+          const back = [...build.keys()].slice(0, 6).reverse();
+          const drop = back.find((j) => j >= coreLen && loose(j)) ?? back.find(loose) ?? back.find(free);
+          if (drop === void 0) break;
+          build.splice(drop, 1);
+        }
+        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
+        build.splice(Math.min(last + 1, build.length), 0, it);
+        questAt.set(it, `${augName0(a)} quest needs it`);
+        applied("questItems");
+      }
+      req.forEach((i) => questLive.add(i));
+      if (questAt.size) slotRows = null;
+    }
+    if (k) for (let j = build.length - 1; j >= 0; j--) {
+      const id = ownedId(itemId(build[j].icon));
+      if (owned.has(id) || bootIds.has(id)) continue;
+      if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) {
+        build.splice(j, 1);
+        applied("itemLimits");
       }
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
@@ -8048,7 +9085,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const isPen = (it) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
     const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
     const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-    const target = (id, taken0) => {
+    const target = (id, taken0, aug = false) => {
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
@@ -8060,11 +9097,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const out = RULES.augmentShift.on ? open.filter((p) => !taken0.has(p)).map((p) => [p, shiftOf(taken, itemId(p.icon)).build]).filter(([, b]) => b <= -0.05).sort((x, y) => x[1] - y[1])[0] : void 0;
       if (out) return out[0];
       if (!RULES.swapLastSlot.on) return null;
-      return [...open].reverse().find((p) => !taken0.has(p)) ?? null;
+      const free = [...open].reverse().filter((p) => !taken0.has(p));
+      if (RULES.swapKeepsPulled.on && aug) {
+        const keep = free.find((p) => !augPulled(itemId(p.icon)));
+        if (keep !== free[0]) applied("swapKeepsPulled");
+        return keep ?? null;
+      }
+      return free[0] ?? null;
     };
     const swaps = [];
     const pointers = [];
-    const claimed = /* @__PURE__ */ new Set();
+    const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
@@ -8076,12 +9119,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
+      if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
         continue;
       }
       if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-        const r = target(id, claimed);
+        const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
@@ -8148,14 +9193,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const b = route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
       const up = upgraded.get(itemId(it.icon));
       if (up) applied("upgradeLabel");
-      return [tm ? `Earlier: ${tm.because}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
+      const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
+      return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
     });
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
     if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
     const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : void 0, taken);
     if (sp.tipped) applied("splitAugments");
-    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split);
+    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
     if (point) tips.push({ rank: 1, kind: "skill", text: point });
     const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
     if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
@@ -8220,17 +9266,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
+        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+          tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+          applied("sellMismatch");
+        }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-        if (j >= 0 && placedOff.has(off[0])) {
+        if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
+          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else if (j >= coreItems.length) path.splice(j, 1);
+          else path.splice(j, 1);
         }
       }
     }
@@ -8260,7 +9309,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     })();
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
-      coreLen: coreItems.length,
+      // sellMismatch can take an item out of the core
+      coreLen: Math.min(coreItems.length, path.length),
       next,
       why,
       lit,
