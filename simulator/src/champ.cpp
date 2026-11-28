@@ -293,6 +293,16 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.markType = mt == "true" ? DamageType::True : mt == "magic" ? DamageType::Magic : DamageType::Physical;
             ab.markPost = a["mark"]["post_mitigation"].asBool(false);
         }
+        if (const json::Value& d = a["debuff"]; d.isObject()) {
+            ab.debuffDuration = std::max(0.0, d["duration"].asNumber(0));
+            ab.debuffMr = std::clamp(d["mr_shred"].asNumber(0), 0.0, 1.0);
+            ab.debuffArmor = std::clamp(d["armor_shred"].asNumber(0), 0.0, 1.0);
+            ab.debuffArmorFlat = std::max(0.0, d["armor_reduce"].asNumber(0));
+            ab.debuffMrFlat = std::max(0.0, d["mr_reduce"].asNumber(0));
+            ab.debuffAmp = std::max(0.0, d["damage_taken"].asNumber(0));
+            ab.debuffOwnHits = d["own_hits"].asBool(false);
+            ab.debuffAmpTrue = d["amp_true"].asBool(true);
+        }
         if (a["grit"].isObject()) {
             const json::Value& g = a["grit"];
             ab.gritCap = g["cap"].asNumber(0);
@@ -367,7 +377,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
-        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || healCast || ab.buffDuration > 0 || bareUlt || bareDash ||
+        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || ab.buffDuration > 0 || bareUlt || bareDash ||
                ab.placeholder || ab.petDuration > 0 || ab.refundOnly;
         return ab;
     };
@@ -914,6 +924,11 @@ struct Enemy {
     int combo = 0; double comboUntil = -1;  // Combo Breaker stacks
     bool antiHeal = false;  // its build applies Grievous Wounds (Morellonomicon, Thornmail...)
     double armor = 0, amp = 1;  // its own Armor and damage-taken factor, for armor shred that builds up
+    double mr = 0;              // its own Magic Resist, for a Magic Resist debuff
+    // Your ability's debuff on it (Karthus W, Vladimir R): until debuffUntil, its Magic Resist and Armor
+    // are cut by these shares and it takes debuffAmp more damage.
+    double debuffUntil = -1, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double markUntil = -1, markShare = 0;  // your mark on it (Zed R): a share of your damage is dealt again
@@ -1793,10 +1808,27 @@ private:
 
     // Physical damage taken per point: its Armor after shred and your penetration. Black Cleaver's
     // shred builds up with each physical hit (5 stacks).
-    double physMultOf(const Enemy& e) const {
+    // League wiki (Armor): a flat reduction comes off first and can take a resist below 0 (then
+    // damage taken is 2 - 100 / (100 - resist)); shares and penetration only cut a positive resist.
+    static double resistMult(double reduced, double cut, double flatPen) {
+        if (reduced < 0) return 2.0 - 100.0 / (100.0 - reduced);
+        return 100.0 / (100.0 + std::max(0.0, reduced * cut - flatPen));
+    }
+    double physMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
         const double cleaver = get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0;
-        const double armor = std::max(0.0, e.armor * (1.0 - get(fx_, "armor_shred")) * (1.0 - cleaver) * (1.0 - armorPen_) - lethality_);
-        return 100.0 / (100.0 + armor) * e.amp;
+        const double cut = (1.0 - get(fx_, "armor_shred")) * (1.0 - cleaver) * (1.0 - shred) * (1.0 - armorPen_);
+        return resistMult(e.armor - flat, cut, lethality_) * e.amp;
+    }
+    double magicMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
+        const double cut = (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - magicPenPct_);
+        return resistMult(e.mr - flat, cut, magicPen_) * e.amp;
+    }
+    // Damage taken per point while your ability's debuff is on it (shreds apply before penetration).
+    double debuffedMult(const Enemy& e, DamageType type) const {
+        const double base = type == DamageType::Physical ? (e.debuffArmor > 0 || e.debuffArmorFlat > 0 ? physMultOf(e, e.debuffArmor, e.debuffArmorFlat) : e.physMult)
+                            : type == DamageType::Magic  ? (e.debuffMr > 0 || e.debuffMrFlat > 0 ? magicMultOf(e, e.debuffMr, e.debuffMrFlat) : e.magicMult)
+                                                         : e.trueMult;
+        return type == DamageType::True && !e.debuffAmpTrue ? base : base * (1.0 + e.debuffAmp);
     }
 
     Enemy spawnEnemy(const EnemyProfile* prof) {
@@ -1809,11 +1841,10 @@ private:
         e.maxHp = p.hpSd > 0 ? std::max(0.5 * p.hp, targetRng_.normal(p.hp, p.hp * p.hpSd)) : p.hp;
         e.hp = e.maxHp;
         if (!prof && sc_.fixedTarget && sc_.dummyHp < 1) e.hp = sc_.dummyHp * e.maxHp;
-        const double mr = std::max(0.0, p.mr * (1.0 - get(fx_, "mr_shred")) * (1.0 - magicPenPct_) - magicPen_);
         const double amp = damageAmp_ * p.damageTaken;
-        e.armor = p.armor; e.amp = amp;
+        e.armor = p.armor; e.mr = p.mr; e.amp = amp;
         e.physMult = physMultOf(e);
-        e.magicMult = 100.0 / (100.0 + mr) * amp;
+        e.magicMult = magicMultOf(e);
         e.trueMult = amp;
         e.moveSpeed = p.moveSpeed;
         e.reach = p.reach;
@@ -2322,6 +2353,12 @@ private:
     enum ItemFx : int { FxNone = 0, FxOnHitMagic, FxOnHitPhys, FxKraken, FxStorm, FxHeartsteel, FxEclipse,
                         FxSpellblade, FxCleave, FxBurn, FxProc, FxDrain, FxAura, FxActive, FxCount };
     std::array<double, FxCount> vulnReady_{};
+    // A recast refreshes the debuff (the game doesn't stack the same ability's curse).
+    void applyDebuff(Enemy& e, const Ability& a) {
+        e.debuffUntil = t_ + a.debuffDuration;
+        e.debuffMr = a.debuffMr; e.debuffArmor = a.debuffArmor; e.debuffAmp = a.debuffAmp; e.debuffAmpTrue = a.debuffAmpTrue;
+        e.debuffArmorFlat = a.debuffArmorFlat; e.debuffMrFlat = a.debuffMrFlat;
+    }
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
         if (src == SrcR) target->ultHitAt = t_;  // RISE: the ultimate damaged it
@@ -2340,9 +2377,10 @@ private:
             raw *= 1.0 + std::min(0.5, msDiffAmp_ * std::max(0.0, effMs() - (target->moveSpeed > 0 ? target->moveSpeed : 345.0)));
         if (t_ < rWindowUntil_) raw *= 1.0 + rWindowAmp_;
         if (openAmp_ > 0 && t_ < firstHitAt_ + openFor_) raw *= 1.0 + openAmp_;  // First Strike
-        const double mult = type == DamageType::Physical ? target->physMult
-                            : type == DamageType::Magic  ? target->magicMult
-                                                         : target->trueMult;
+        const double mult = t_ < target->debuffUntil ? debuffedMult(*target, type)
+                            : type == DamageType::Physical ? target->physMult
+                            : type == DamageType::Magic    ? target->magicMult
+                                                           : target->trueMult;
         // Damage past the last of a target's Health is lost, except on the training dummy, which refills.
         const double dmg = sc_.fixedTarget ? raw * mult : std::min(target->hp, raw * mult);
         // A mark stores part of the (pre-mitigation, non-true) damage and pops it as physical damage.
@@ -2411,7 +2449,7 @@ private:
         if (trueExtra_ > 0 && type != DamageType::True && target->alive) deal(target, raw * trueExtra_, DamageType::True, src);
         // Amumu's Cursed Touch: cursed enemies take a share of the magic damage again as true damage.
         if (type == DamageType::Magic && target->alive && get(fx_, "magic_true_extra") > 0)
-            deal(target, raw * mult / std::max(1e-9, target->trueMult) * get(fx_, "magic_true_extra"), DamageType::True, SrcPassive);
+            deal(target, raw * mult / std::max(1e-9, t_ < target->debuffUntil ? debuffedMult(*target, DamageType::True) : target->trueMult) * get(fx_, "magic_true_extra"), DamageType::True, SrcPassive);
         return dmg;
     }
 
@@ -2667,6 +2705,7 @@ private:
             const bool isolated = !a.missingIsolated || targets.size() == 1 || heldDown(*e);
             const double byMissing = 1.0 + (isolated ? a.missingAmp : 0.0) * (a.missingMax > 0 ? std::min(missing, a.missingMax) : missing);
             const double solo = targets.size() == 1 ? a.soloMult : 1.0;
+            if (a.debuffDuration > 0 && a.debuffOwnHits) applyDebuff(*e, a);
             for (const auto& h : a.hits) {
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
@@ -2694,6 +2733,7 @@ private:
                         if (ch_.abilities[j].slot == 'R' && readyAt_[j] > t_ && readyAt_[j] < 1e17)
                             readyAt_[j] = std::max(t_, readyAt_[j] - get(fx_, "r_cdr_on_hit") * static_cast<double>(a.hits.size()));
             }
+            if (a.debuffDuration > 0 && !a.debuffOwnHits && e->alive) applyDebuff(*e, a);
             if (a.markDuration > 0 && e->alive) {
                 e->markUntil = t_ + a.markDuration;
                 e->markShare = a.markShare;

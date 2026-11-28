@@ -83,14 +83,14 @@ describe("engine regression suite (every champion, seeded games)", () => {
     const { steps, k } = await games();
     // Two different Tear items may share a path (engine 1.4.10, Nico 2026-11-27: Archangel's turns into Seraph's, then a
     // new Tear stacks; lib/engine/build-engine.ts TEAR_ITEMS). The same Tear item twice is still caught by the Set check.
-    const r0 = itemRules(k), tears = new Set([3003, 3004, 3119, 2526]);
-    const rules = { clash: (a: number, b: number) => !(tears.has(ownedId(a)) && tears.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && r0.clash(a, b) };
+    const tears = new Set([3003, 3004, 3119, 2526]);
+    const rulesFor = (taken: number[]) => { const r0 = itemRules(k, taken); return { clash: (a: number, b: number) => !(tears.has(ownedId(a)) && tears.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && r0.clash(a, b) }; };
     for (const { input, out } of steps) {
       const p = out.path.map((x) => itemId(x.icon));
       const at = `${input.game.champ} items ${input.game.items} taken ${input.taken}`;
       expect(p.length, at).toBeLessThanOrEqual(6);
       expect(new Set(p).size, at).toBe(p.length);
-      for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) expect(rules.clash(p[i], p[j]), `${at}: ${p[i]} + ${p[j]}`).toBe(false);
+      for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) expect(rulesFor(input.taken).clash(p[i], p[j]), `${at}: ${p[i]} + ${p[j]}`).toBe(false);
       expect(out.coreLen, at).toBeLessThanOrEqual(p.length);
     }
   }, 120_000);

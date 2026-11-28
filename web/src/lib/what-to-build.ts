@@ -4,7 +4,7 @@ import { join } from "node:path";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
 import { champList } from "./champions";
-import { augmentScores, byScore } from "./champion-augments";
+import { augmentScores, byScore, offeredAlone } from "./champion-augments";
 import { items, rewardItems } from "./items";
 import { readRepoJson } from "./repo-data";
 import { skillOrders } from "./skill-orders";
@@ -72,7 +72,7 @@ export function whatToBuildData(): HelperData {
     // Best of each rarity by the site's one augment ranking (lib/champion-augments.ts), as on the champion page.
     const order = byScore(augmentScores(id));
     for (const r of ["silver", "gold", "prismatic"])
-      augs[r] = (b?.augments?.[r] ?? []).filter((a) => NAMES[a.id]).map((a) => ({ id: a.id, pickRate: a.pick_rate, grade: a.grade })).sort(order).slice(0, 3).map((a) => a.id);
+      augs[r] = (b?.augments?.[r] ?? []).filter((a) => NAMES[a.id] && offeredAlone(a.id)).map((a) => ({ id: a.id, pickRate: a.pick_rate, grade: a.grade })).sort(order).slice(0, 3).map((a) => a.id);
     champions.push({ id, name, kind, best: pick(best), popular: best === popular ? null : pick(popular), boots, skills: skillOrders(Number(IDS[id]))?.all[0]?.max ?? [], augs });
   }
   for (const list of Object.values(SWAPS)) for (const ids of Object.values(list)) ids.forEach((i) => used.add(i));

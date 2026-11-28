@@ -104,7 +104,10 @@ def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=
     for style, rows in groups.items():
         share = sum(r["pick_rate"] for r in rows) / total
         wr = sum(r["pick_rate"] * r["win_rate"] for r in rows) / max(1e-9, sum(r["pick_rate"] for r in rows))
-        n = round(share * games)
+        # The games behind the style's cores: a core's pick rate is its share of all the champion's games. The share
+        # among the listed cores (the feed lists a few) gave crit Sylas 595,374 games for cores played in 44,415
+        # (champion review 2026-11-28), so its interval and DeepScore read as 13x surer than the games are.
+        n = round(sum(r["pick_rate"] for r in rows) * games)
         if share < min_share or wilson_half(wr, n) > max_half:
             continue
         core = max(rows, key=lambda r: r["pick_rate"])["items"]

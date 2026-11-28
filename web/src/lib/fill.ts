@@ -17,13 +17,15 @@ type FillFile = {
     { games: number; spells: { ids: number[]; games: number; pick_rate: number; win_rate: number | null; pooled?: { win_rate: number; games: number; patches: number } }[] }
   >;
 };
-type ClientSpell = { id: number; name: string; iconPath: string };
+type ClientSpell = { id: number; name: string; iconPath: string; summonerLevel?: number };
 
 export type SpellRow = Rated & {
   spells: { id: number; name: string; icon: string }[];
   games: number;
   /** Estimated pick rate only: winRate and lift are meaningless. */
   estimated: boolean;
+  /** Both spells unlock before Mark (a new account's pair): it never leads (starterLast in lib/card-score.ts). */
+  starter?: boolean;
 };
 
 const IDS = championIds as Record<string, number>;
@@ -39,7 +41,7 @@ function data(): FillFile | null {
   return cached;
 }
 
-let spellInfo: Map<number, { name: string; icon: string }> | undefined;
+let spellInfo: Map<number, { name: string; icon: string; level: number }> | undefined;
 /** A summoner spell's name and icon by id. */
 export function spell(id: number) {
   if (!spellInfo) {
@@ -48,6 +50,8 @@ export function spell(id: number) {
         s.id,
         {
           name: s.name,
+          // The account level the spell unlocks at (client data: Ghost and Heal 1, Barrier 4, Mark and Clarity 6, Flash 7).
+          level: s.summonerLevel ?? 0,
           // The client path, lowercased under the mirrored game-data folder, then its official copy.
           icon: official(`/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/${s.iconPath.replace("/lol-game-data/assets/", "").toLowerCase()}`),
         },
@@ -55,6 +59,19 @@ export function spell(id: number) {
     );
   }
   return spellInfo.get(id);
+}
+
+/**
+ * A pair a new account takes because it has neither Flash nor Mark yet: both spells unlock below Mark's account level
+ * (Ghost + Barrier, Ghost + Heal, Heal + Barrier; Mark unlocks at 6, Flash at 7). Spell study 2026-11-28
+ * (research/deep-review/spells): 30-78% of these pairs' games are players with no skill bracket (AramHex 16.21-16.22,
+ * vs 2-17% for every pair with Flash and 4-11% for Ghost + Mark), and in the top bracket Ghost + Barrier is 0.0002% of
+ * games. Their win rates say who takes them (Ghost + Barrier +4 to +5 pts on almost every champion, Ghost + Heal -6 to
+ * -9), not what the spells do, so they never lead a card.
+ */
+export function starterPair(ids: number[]): boolean {
+  const mark = spell(32)?.level ?? 0;
+  return mark > 0 && ids.every((id) => (spell(id)?.level ?? mark) < mark);
 }
 
 /** Whether the spells and game counts are estimates. */
@@ -87,6 +104,7 @@ export function fillSpells(alias: string, base: number): SpellRow[] {
         pickRate: s.pick_rate,
         lift: est ? 0 : s.win_rate! - base,
         estimated: est,
+        ...(starterPair(s.ids) ? { starter: true } : {}),
         ...(s.pooled ? { pooled: { winRate: s.pooled.win_rate, games: s.pooled.games, patches: s.pooled.patches } } : {}),
       },
     ];

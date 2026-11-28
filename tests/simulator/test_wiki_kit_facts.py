@@ -45,6 +45,18 @@ FACTS = [
     ("Karma", "R", "rank", 4, "Mantra: Karma starts with Mantra and ranks it at 6, 11 and 16"),
     ("Jayce", "Q", "rank", 6, "Jayce: his basic abilities each have 6 ranks"),
     ("Yuumi", "Q", "rank", 6, "Prowling Projectile: 6 ranks"),
+    ("Karthus", "W", "debuff.mr_shred", 0.25, "Wall of Pain: inflicted with 25% magic resistance reduction"),
+    ("Karthus", "W", "debuff.duration", 5.0, "Wall of Pain: for 5 seconds"),
+    ("Vladimir", "R", "debuff.damage_taken", 0.1, "Hemoplague: increasing the damage they take from all sources by 10%"),
+    ("Vladimir", "R", "debuff.duration", 4.0, "Hemoplague: infects enemies hit for 4 seconds"),
+    ("Vladimir", "R", "debuff.own_hits", True, "Hemoplague amplifies itself for an actual damage of 350*1.1"),
+    ("Vladimir", "R", "debuff.amp_true", False, "Hemoplague: true damage will however not be amplified (bug)"),
+    ("Vladimir", "E", "geometry.shape", "circle", "Tides of Blood: a nova of 15 blood bolts around himself"),
+    ("Vladimir", "E", "geometry.radius", 600.0, "Tides of Blood: 600 range of each blood missile"),
+    ("Aurora", "E", "geometry.width", 175.0, "The Weirding: blasts energy in a line, width 175"),
+    ("Aurora", "R", "cc.duration", 2.0, "Between Worlds: slow them by 30% for 2 seconds"),
+    ("Aurora", "R", "geometry.move", "dash", "Between Worlds: Aurora leaps in the target direction"),
+    ("Aurora", "W", "geometry.move", "dash", "Across the Veil: Aurora hops in the target direction"),
     ("Ryze", "Q", "hits.QDamageCalc.const", 310.0, "Overload: 75 to 155; Flux bonus 10 to 100% by Realm Warp's rank"),
 ]
 
