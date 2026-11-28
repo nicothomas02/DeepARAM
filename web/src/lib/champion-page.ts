@@ -5,7 +5,7 @@ import augmentNames from "@/data/augment-names.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -831,7 +831,10 @@ function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: It
   const ad = core.items.filter((i) => itemRoles(i).some((x) => ["ad", "crit", "lethality", "onhit", "ability_ad"].includes(x))).length;
   const ap = core.items.filter((i) => itemRoles(i).some((x) => x === "ap" || x === "ap_onhit")).length;
   const fit = traits && { ...traits, physical: ad || ap ? ad > ap : traits.physical };
-  const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit));
+  // The same flat game floor as a leading item (MIN_GAMES real games on this champion; Nico chose 2026-11-28): Sylas
+  // showed Wit's End (115 of ~600,000 games) and Mercurial Scimitar. An item that misses it can still light up in game
+  // when an augment you took pulls it (the engine's augment-driven situational entries, from augment holders' games).
+  const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit) && (gamesOf(r) ?? MIN_GAMES) >= MIN_GAMES);
   return situational(sameStyle(pool, core.items, itemClasses), itemSituation)
     .map((s) => ({ ...s, options: [...s.options].sort((x, y) => ds(y) - ds(x)) }))
     .sort((x, y) => ds(y.options[0]) - ds(x.options[0]));
