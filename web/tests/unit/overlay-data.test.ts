@@ -11,6 +11,7 @@ type Champ = {
   name: string;
   icon: string;
   skills: string[];
+  ranks?: number[];
   spells: Named[];
   items: Named[];
   augments: Record<"prismatic" | "gold" | "silver", Named[]>;
@@ -33,6 +34,14 @@ describe("overlay.json", async () => {
         for (const a of c.augments[r]) expect(a.icon).toMatch(/^\/icons\/augments\/\d+\.webp$/);
       }
     }
+  });
+
+  it("carries non-standard max ranks, so Udyr's R is maxed like a basic ability", () => {
+    const udyr = body.champions.find((c) => c.id === "Udyr")!;
+    expect(udyr.ranks).toEqual([6, 6, 6, 6]);
+    expect(udyr.skills).toContain("R");
+    expect(body.champions.find((c) => c.id === "Garen")!.ranks).toBeUndefined();
+    for (const c of body.champions) if (!c.ranks?.length || c.ranks[3] < c.ranks[0]) expect(c.skills).not.toContain("R");
   });
 
   it("matches the watch app's quick build", () => {

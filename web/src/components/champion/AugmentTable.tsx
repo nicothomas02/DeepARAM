@@ -6,7 +6,7 @@ import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useRef, useState, type DragEvent } from "react";
 import { KEPT, useKept } from "@/lib/kept";
 import PooledTag from "@/components/champion/PooledTag";
-import { Name, useDescription, useNames, useT } from "@/components/I18n";
+import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
@@ -200,7 +200,7 @@ export default function AugmentTable({
           setPage(0);
         }}
       >
-        {t(label)}
+        {breakable(t(label))}
         <span className="sort-mark" aria-hidden="true">
           {sortKey === key ? (sort.desc ? "↓" : "↑") : ""}
         </span>
