@@ -7036,3 +7036,5 @@ html[data-view="detailed"] .wr-ci {
 .patch-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .patch-mark-buff { color: var(--good, #3fb37f); border: 1px solid currentColor; }
 .patch-mark-nerf { color: var(--bad, #e0605b); border: 1px solid currentColor; }
+/* Tier List build rows (lib/tiers.ts SPLIT_GAP): the build's name after the champion's. */
+.build-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; color: var(--muted, #9aa3b2); border: 1px solid currentColor; }

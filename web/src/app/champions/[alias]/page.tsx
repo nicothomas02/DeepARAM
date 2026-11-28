@@ -986,6 +986,7 @@ export default async function ChampionPage({
           {p.builds.length > 1 ? (
             <StyleTabs
               whole
+              param="build"
               tabs={p.builds.map((b) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),

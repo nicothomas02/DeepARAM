@@ -8,7 +8,8 @@ import championNames from "@/data/champion-names.json";
 import { setParams } from "@/lib/url-state";
 import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
-import { useNames, useT } from "./I18n";
+import { T, useNames, useT } from "./I18n";
+import { ARCH_LABEL } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
 import WinRate, { NextPatch, Sampled } from "./WinRate";
@@ -38,6 +39,9 @@ export type Column = {
   rangeKeys?: [string, string];
   /** For "champion" columns: the row key holding a patch-day mark ("buff" or "nerf"), shown after the name. */
   markKey?: string;
+  /** For "champion" columns: the row key holding a build style (the Tier List's build rows, "ap"): its name shows after
+   *  the champion's, and the link opens the champion page on that build's tab (?build=). */
+  buildKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -99,6 +103,8 @@ function show(v: Row[string], format: Column["format"], pts: (n: string) => stri
 const ORDER = ["S", "A", "B", "C", "D"];
 /** Hover on a patch-day mark (components/ChampionTiers.tsx patchDay). */
 export const PATCH_MARK_WHY = "Changed in the new patch. Its numbers here are still from the last patch.";
+/** Hover on a Tier List build row's label (lib/tiers.ts SPLIT_GAP). */
+export const BUILD_ROW_WHY = "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.";
 
 /** Hover on a borderline tier (lib/tiers.ts tierEdges). */
 export const TIER_EDGE_WHY =
@@ -264,12 +270,12 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
   );
 }
 
-// A champion's name opens its page.
-function Champion({ id }: { id: string }) {
+// A champion's name opens its page (on one build's tab for a build row).
+function Champion({ id, build }: { id: string; build?: string }) {
   const name = useNames()("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
   const named = <Named key={id} src={`/icons/champions/${id}.webp`} name={name} />;
   return id in championIds ? (
-    <RowLink className="cell-link" href={`/champions/${id}`}>
+    <RowLink className="cell-link" href={build ? `/champions/${id}?build=${build}#build` : `/champions/${id}`}>
       {named}
     </RowLink>
   ) : (
@@ -489,7 +495,12 @@ export default function DataTable({
                   <td key={c.key} className={cls(c, cellClass(c, r[c.key]))}>
                     {c.format === "champion" ? (
                       <>
-                        <Champion id={String(r[c.key])} />
+                        <Champion id={String(r[c.key])} build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined} />
+                        {c.buildKey && r[c.buildKey] && (
+                          <small className="build-mark" title={t(BUILD_ROW_WHY)}>
+                            <T ns="champions">{ARCH_LABEL[String(r[c.buildKey])] ?? String(r[c.buildKey])}</T>
+                          </small>
+                        )}
                         {c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") && (
                           <small className={`patch-mark patch-mark-${r[c.markKey]}`} title={t(PATCH_MARK_WHY)}>
                             {t(r[c.markKey] === "buff" ? "Buffed" : "Nerfed")}
