@@ -164,6 +164,10 @@ stray tag; check the wiki text when a tag decides the build.
 - **Overflow on Nunu:** it raises W's cast cost only, not a per-second cost (Nico).
 - **Janna:** Group Hug makes E shield 3 allies at once (Nico).
 - **Infernal Conduit:** its burn can crit through Vulnerability, like Liandry's (Nico).
+- **Infernal Conduit burns (wiki):** persistent damage from any source but items counts as a Burn for its cooldown
+  cut (augment notes). Persistent per the ability notes: Mordekaiser's passive aura (Darkness Rise), Nidalee's W traps
+  (Bushwhack), Maokai's E saplings thrown into a bush, Shyvana's Dragon Form E field.
+- **Minionmancer pets (wiki):** the wiki lists Elise's spiderlings, Illaoi's tentacles and Maokai's saplings as pets.
 - **Fiddlesticks:** both the W drain and the R channel count for Don't Change the Channel, and the drain heal sets
   off Circle of Death (Nico).
 - **Pin Cushion:** very weak damage for a prismatic, worse still on melee champions with few attacks (Nico).

@@ -187,5 +187,7 @@
  "Top picker": "Paling sering dipilih oleh",
  "The champion who picks this augment most often.": "Champion yang paling sering memilih augment ini.",
  "Used for": "Untuk",
- "What it's for, in the Mayhem shop's own words.": "Kegunaannya, menurut toko Mayhem sendiri."
+ "What it's for, in the Mayhem shop's own words.": "Kegunaannya, menurut toko Mayhem sendiri.",
+ "Best with": "Terbaik dengan",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Tiga rekan tim terbaik tiap champion menurut peningkatan win rate: seberapa sering keduanya menang bersama dibanding perkiraan dari win rate masing-masing. Hanya rekan tim yang muncul di setidaknya 0,8% pertandingannya (seperti di halaman champion)."
 }

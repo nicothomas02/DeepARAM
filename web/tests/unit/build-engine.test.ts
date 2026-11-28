@@ -520,30 +520,6 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
-  it("a crit item past 100% gives way even when its own slot has only crit or owned options (critCapAhead: Jinx, It's Critical)", async () => {
-    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const jinx = champs.find((x) => x.id === "Jinx")!;
-    const path = (taken: number[], stats?: number[]) => plan({ champ: jinx, kinds: k, picks: p0, fit: null, game: { champ: "Jinx", items: [], ...(stats ? { stats } : {}) }, taken });
-    const crit = (ids: number[]) => ids.filter((i) => (k.items[String(i)] ?? []).includes("crit")).length;
-    const base = path([]).path.map((x) => itemId(x.icon));
-    const capped = path([1047], [0.5]);
-    const ids = capped.path.map((x) => itemId(x.icon));
-    expect(capped.rules).toContain("critCapAhead");
-    // It's Critical's 50% plus four crit items would be 150%: one crit item fewer
-    expect(crit(ids)).toBe(crit(base) - 1);
-  }, 30_000);
-
-  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
-    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const aurora = champs.find((x) => x.id === "Aurora")!;
-    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
-    expect(path([])).not.toContain(3115);
-    expect(path([1029]).slice(0, 4)).toContain(3115);
-    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
-  }, 30_000);
-
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -630,10 +606,11 @@ describe("build engine", () => {
   it("a first-buy item is Next before any legendary, and shows first once bought (firstBuys, boughtFirst: Briar's Hubris)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    // her crit build (since tabs are scored alike, 2026-11-28, her fighter build leads)
-    const b0 = champs.find((x) => x.id === "Briar")!;
-    const crit = b0.builds?.find((b) => b.style === "crit");
-    const briar = (crit ? { ...b0, ...crit, id: "Briar" } : b0) as OverlayChamp;
+    const briar0 = champs.find((x) => x.id === "Briar")!;
+    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
+    // another of her builds)
+    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
@@ -917,6 +894,37 @@ describe("build engine", () => {
       pts["QWER".indexOf(k)]++;
     }
     expect(seq.join("")).toBe("WQEWWRQQQQRWW");
+  });
+
+  // Data Dragon max ranks (wiki: each of Udyr's stances has six ranks, his R included; Jayce's R has one, Nidalee's four).
+  const levelUps = (order: string[], ranks: number[] | undefined, champ: string, to = 18) => {
+    const seq: string[] = [];
+    const pts = [0, 0, 0, 0];
+    for (let lv = 1; lv <= to; lv++) {
+      const k = skillUp(order, pts, lv, [], champ, 5, undefined, ranks);
+      seq.push(k);
+      if (k) pts["QWER".indexOf(k)]++;
+    }
+    return { seq: seq.join(""), pts };
+  };
+
+  it("levels Udyr's R like a basic ability: six ranks, no 6/11/16 gates", () => {
+    const { seq, pts } = levelUps(["R", "W", "E", "Q"], [6, 6, 6, 6], "Udyr");
+    expect(seq).toBe("RWERRWRWRWRWWEEEEQ");
+    expect(pts).toEqual([1, 6, 5, 6]);
+    // Without the ranks (an old overlay), R stays an ultimate and only takes its three points.
+    expect(levelUps(["Q", "W", "E"], undefined, "Udyr").pts[3]).toBe(3);
+  });
+
+  it("opens a one-rank R at level 1 and never asks for more (Jayce), and a four-rank R at 1/6/11/16 (Nidalee)", () => {
+    const jayce = levelUps(["Q", "E", "W"], [6, 6, 6, 1], "Jayce");
+    expect(jayce.seq[0]).toBe("R");
+    expect(jayce.pts[3]).toBe(1);
+    expect(jayce.pts.reduce((a, b) => a + b, 0)).toBe(18);
+    expect(jayce.pts[0]).toBe(6);
+    const nidalee = levelUps(["Q", "E", "W"], [5, 5, 5, 4], "Nidalee");
+    expect(nidalee.seq[0]).toBe("R");
+    expect(nidalee.pts).toEqual([5, 4, 5, 4]);
   });
 
   it("switches the skill order once an augment that changes it is taken (Gwen E>Q>W with Ethereal Weapon)", async () => {

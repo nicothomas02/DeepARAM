@@ -187,5 +187,7 @@
  "Top picker": "Πιο συχνά από",
  "The champion who picks this augment most often.": "Ο champion που επιλέγει πιο συχνά αυτό το augment.",
  "Used for": "Για τι",
- "What it's for, in the Mayhem shop's own words.": "Σε τι χρησιμεύει, με τα λόγια του ίδιου του καταστήματος του Mayhem."
+ "What it's for, in the Mayhem shop's own words.": "Σε τι χρησιμεύει, με τα λόγια του ίδιου του καταστήματος του Mayhem.",
+ "Best with": "Καλύτερα με",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Οι τρεις καλύτεροι συμπαίκτες κάθε champion κατά ενίσχυση ποσοστού νικών: πόσο περισσότερο κερδίζουν μαζί από ό,τι προβλέπουν τα δικά τους ποσοστά. Μόνο συμπαίκτες που έχει σε τουλάχιστον 0,8% των αγώνων του (όπως στις σελίδες των champion)."
 }

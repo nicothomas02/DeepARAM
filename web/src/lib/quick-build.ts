@@ -3,6 +3,8 @@
 // and /data/overlay.json (the desktop app's in-game overlay).
 import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
+import { skillRanks } from "./skill-orders";
+import championIds from "@/data/champion-ids.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
@@ -55,6 +57,8 @@ export type QuickBuild = {
   winRate: number | null;
   deepScore: number | null;
   skills: string[];
+  /** Q, W, E, R max ranks when they aren't 5/5/5/3 (Udyr 6/6/6/6, Jayce 6/6/6/1); the engine's level-up reminder. */
+  ranks?: number[];
   spells: Named[];
   /** Why a rare spell pair without Flash leads (data/estimates/rare_spell_reasons.json, Nico 2026-11-25): set only when
    *  the leading pair is a few-players pair and is the pair the reason was written for. The app shows it on hover. */
@@ -108,6 +112,8 @@ export type QuickBuild = {
   /** Share of the champion's typed legendary buys that are AP and AD (a build-mix share, not a win or pick rate). */
   typeShare?: { ap: number; ad: number };
   styleShare?: Record<string, number>;
+  /** Share of all the champion's legendary buys that are crit items (lib/champion-page.ts critShare). */
+  critShare?: number;
 };
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -167,6 +173,7 @@ export function quickBuilds(): QuickBuild[] {
       }),
       rush: rushIds.flatMap((i) => named(i) ?? []),
     });
+    const ranks = skillRanks(Number((championIds as Record<string, number>)[id]));
     const rawSpells = fillSpells(id, t?.winRate ?? p.winRate ?? 0.5);
     const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
     const spells = spellRows[0];
@@ -242,6 +249,7 @@ export function quickBuilds(): QuickBuild[] {
         winRate: t?.winRate ?? null,
         deepScore: t?.deepScore ?? null,
         skills: builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
+        ...(ranks ? { ranks } : {}),
         spells: spells?.spells.map((s) => ({ name: s.name, icon: s.icon ?? null })) ?? [],
         spellWhy,
         start,
@@ -257,6 +265,7 @@ export function quickBuilds(): QuickBuild[] {
         builds,
         typeShare: p.typeShare,
         styleShare: p.styleShare,
+        critShare: p.critShare,
         ...(arch ? { archmage: arch } : {}),
         ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
         ...(CHAMPION_SPLITS[id] && !droppedSplits().has(id) ? { skillSplit: CHAMPION_SPLITS[id] } : {}),

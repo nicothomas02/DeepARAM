@@ -1,0 +1,353 @@
+{
+ "start": [
+  "guardians_blade",
+  "tear"
+ ],
+ "path": [
+  "malignance",
+  "stormsurge"
+ ],
+ "options": 1476,
+ "budgets": {
+  "1400": {
+   "best": [
+    "guardians_blade",
+    "long_sword"
+   ],
+   "best_gain": 0.072,
+   "best_path_share": 0.73,
+   "best_onpath": [
+    "guardians_blade",
+    "long_sword"
+   ],
+   "onpath_gain": 0.072,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "long_sword"
+     ],
+     1300,
+     0.072
+    ],
+    [
+     [
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1350,
+     0.049
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade"
+     ],
+     1350,
+     0.041
+    ],
+    [
+     [
+      "guardians_blade",
+      "null_magic_mantle"
+     ],
+     1350,
+     0.02
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_blade"
+     ],
+     1250,
+     0.018
+    ]
+   ]
+  },
+  "1600": {
+   "best": [
+    "cloth_armor",
+    "guardians_blade",
+    "long_sword"
+   ],
+   "best_gain": 0.1,
+   "best_path_share": 0.59,
+   "best_onpath": [
+    "glowing_mote",
+    "guardians_blade",
+    "long_sword"
+   ],
+   "onpath_gain": 0.085,
+   "rule": [
+    "glowing_mote",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.009,
+   "top5": [
+    [
+     [
+      "cloth_armor",
+      "guardians_blade",
+      "long_sword"
+     ],
+     1600,
+     0.1
+    ],
+    [
+     [
+      "glowing_mote",
+      "guardians_blade",
+      "long_sword"
+     ],
+     1550,
+     0.085
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "sapphire_crystal"
+     ],
+     1600,
+     0.08
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword"
+     ],
+     1300,
+     0.072
+    ],
+    [
+     [
+      "glowing_mote",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1600,
+     0.058
+    ]
+   ]
+  },
+  "1750": {
+   "best": [
+    "guardians_blade",
+    "long_sword",
+    "long_sword"
+   ],
+   "best_gain": 0.151,
+   "best_path_share": 0.58,
+   "best_onpath": [
+    "amp_tome",
+    "guardians_blade",
+    "long_sword"
+   ],
+   "onpath_gain": 0.122,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.048,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "long_sword"
+     ],
+     1650,
+     0.151
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "ruby_crystal"
+     ],
+     1700,
+     0.135
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "long_sword"
+     ],
+     1700,
+     0.122
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "null_magic_mantle"
+     ],
+     1700,
+     0.101
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1750,
+     0.101
+    ]
+   ]
+  },
+  "1900": {
+   "best": [
+    "glowing_mote",
+    "guardians_blade",
+    "long_sword",
+    "long_sword"
+   ],
+   "best_gain": 0.161,
+   "best_path_share": 0.63,
+   "best_onpath": [
+    "amp_tome",
+    "guardians_blade",
+    "long_sword"
+   ],
+   "onpath_gain": 0.122,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.048,
+   "top5": [
+    [
+     [
+      "glowing_mote",
+      "guardians_blade",
+      "long_sword",
+      "long_sword"
+     ],
+     1900,
+     0.161
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "long_sword"
+     ],
+     1650,
+     0.151
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "ruby_crystal"
+     ],
+     1700,
+     0.135
+    ],
+    [
+     [
+      "cloth_armor",
+      "cloth_armor",
+      "guardians_blade",
+      "long_sword"
+     ],
+     1900,
+     0.123
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "long_sword"
+     ],
+     1700,
+     0.122
+    ]
+   ]
+  },
+  "2100": {
+   "best": [
+    "guardians_blade",
+    "long_sword",
+    "long_sword",
+    "long_sword"
+   ],
+   "best_gain": 0.229,
+   "best_path_share": 0.47,
+   "best_onpath": [
+    "guardians_blade",
+    "hextech_alternator"
+   ],
+   "onpath_gain": 0.17,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "sapphire_crystal",
+    "tear"
+   ],
+   "rule_gain": 0.058,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "long_sword",
+      "long_sword"
+     ],
+     2000,
+     0.229
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "long_sword",
+      "ruby_crystal"
+     ],
+     2050,
+     0.22
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "long_sword",
+      "long_sword"
+     ],
+     2050,
+     0.197
+    ],
+    [
+     [
+      "guardians_blade",
+      "long_sword",
+      "ruby_crystal",
+      "ruby_crystal"
+     ],
+     2100,
+     0.195
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "long_sword",
+      "ruby_crystal"
+     ],
+     2100,
+     0.187
+    ]
+   ]
+  }
+ },
+ "base_damage_per_life": 691,
+ "teams": [
+  "Malzahar:items=lost_chapter,Graves:items=long_sword+pickaxe,Udyr:items=amp_tome+fated_ashes,Caitlyn:items=long_sword+guardians_blade,Rumble:items=amp_tome+guardians_orb",
+  "Karthus:items=lost_chapter,Yasuo:items=cloak_of_agility+amp_tome,Twitch:items=serrated_dirk,Teemo:items=lost_chapter,Galio:items=ruby_crystal+guardians_horn"
+ ]
+}

@@ -5,7 +5,9 @@ The daily feed's skill orders are one generic list for every champion (Ezreal's 
 Q>E>W), so Nico chose on 2026-11-24 to use the level-ups of the OTHER nine players in his archived Mayhem lobbies
 instead (his own games are left out; champion review, reviews/champion-review-tracker.md G1). Shown as estimated.
 
-Max order: the order in which Q, W and E reach their most ranks. An ability counts as maxed when its level-up
+Max order: the order in which Q, W and E reach their most ranks. R joins them when the game ranks it like a basic
+ability (Data Dragon maxrank as high as Q's: Udyr, whose four stances all take six ranks, so AP Udyr's R-first max
+isn't lost; every other champion's R has 1-4 ranks and stays out). An ability counts as maxed when its level-up
 events reach the most any player of that champion put into it, so an ability that starts with a free rank (Zeri's
 Q) is maxed one event early. Only NORMAL level-ups; players who maxed fewer than two abilities are left out.
 Build style: the style of the player's final legendary items (build_archetypes.style_of), so Ashe's attack-speed
@@ -79,25 +81,45 @@ def players(archive):
     return out, games
 
 
+STANDARD_RANKS = [5, 5, 5, 3]
+
+
+def max_ranks():
+    """{champion id: [Q, W, E, R] max ranks} from Data Dragon (maxrank)."""
+    out = {}
+    for v in cm.load(cm.dd_file("champion.json"))["data"].values():
+        f = cm.dd_file(os.path.join("champion", v["id"] + ".json"))
+        if os.path.exists(f):
+            out[int(v["key"])] = [s["maxrank"] for s in cm.load(f)["data"][v["id"]]["spells"]]
+    return out
+
+
+def basic_slots(ranks):
+    """{champion id: the slots ranked as basic abilities}: Q, W, E, plus R when its maxrank is as high as Q's."""
+    return {c: "QWER" if len(r) == 4 and r[3] >= r[0] else "QWE" for c, r in ranks.items()}
+
+
 def build(archive):
     rows, games = players(archive)
+    ranks = max_ranks()
+    slots = basic_slots(ranks)
     cap = collections.defaultdict(collections.Counter)
     for c, _, _, s in rows:
-        for k in "QWE":
+        for k in slots.get(c, "QWE"):
             cap[c][k] = max(cap[c][k], s.count(k))
     # champion -> group ("all" or a style) -> max order -> [players, wins, Counter(levels)]
     agg = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0, collections.Counter()])))
     for c, win, style, s in rows:
-        count, order = collections.Counter(), []
+        count, order, basics = collections.Counter(), [], slots.get(c, "QWE")
         for k in s:
-            if k == "R":
+            if k not in basics:
                 continue
             count[k] += 1
             if count[k] == cap[c][k] and k not in order:
                 order.append(k)
         if len(order) < 2:
             continue
-        key = "".join(order + [k for k in "QWE" if k not in order])
+        key = "".join(order + [k for k in basics if k not in order])
         for group in ("all", style) if style else ("all",):
             r = agg[c][group][key]
             r[0] += 1
@@ -111,6 +133,10 @@ def build(archive):
                     for k, v in sorted(m.items(), key=lambda kv: -kv[1][0])]
         champions[str(c)] = {"all": rows_of(groups["all"]),
                              "styles": {st: rows_of(m) for st, m in sorted(groups.items()) if st != "all"}}
+        # Max ranks when they aren't the usual 5/5/5/3 (Udyr 6/6/6/6, Jayce 6/6/6/1, Nidalee 5/5/5/4): the apps' level-up
+        # reminder caps each ability by them, and an R with 4 ranks or 1 starts at level 1.
+        if ranks.get(c) and ranks[c] != STANDARD_RANKS:
+            champions[str(c)]["ranks"] = ranks[c]
     return {"note": "Skill max orders of the other players in the owner's archived Mayhem lobbies (owner left out), per "
                     "champion and per build style. games = players, wins = their wins. Built by skill_orders.py.",
             "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games,

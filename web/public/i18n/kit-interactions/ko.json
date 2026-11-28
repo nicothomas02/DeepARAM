@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "위키 기준 회전 스킬이라 피해량이 늘고 재사용 대기시간도 줄어듭니다.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "치명타가 터지고 그 치명타로도 회복하므로 치명타 빌드는 이 스킬로도 회복합니다.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q가 켜져 있는 동안 공격 사거리 100과 공격 속도 40%도 얻습니다.",
- "She can't cast her R while this augment's barrage is firing.": "이 증강의 연사가 나가는 동안에는 R을 쓸 수 없습니다."
+ "She can't cast her R while this augment's barrage is firing.": "이 증강의 연사가 나가는 동안에는 R을 쓸 수 없습니다.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q가 켜져 있는 동안 공격 사거리 150과 공격 속도 75%도 얻습니다.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "새끼 거미는 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "Her tentacles are pets, so they hit harder and last longer.": "촉수는 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "His saplings are pets, so they hit harder and last longer.": "묘목은 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "His W health stacks are permanent, so he gains twice as many.": "W의 체력 중첩은 영구적이라 두 배로 얻는다.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "패시브 오라는 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "W 덫은 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "수풀에 던진 묘목은 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "용 형태의 E는 불타는 지대를 남기고 이것이 화상으로 취급되어, 틱마다 기본 스킬 재사용 대기시간이 줄어든다."
 }
