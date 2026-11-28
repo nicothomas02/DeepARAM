@@ -75,5 +75,7 @@
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Su Q aplica efectos al impactar en cada golpe, así que cada golpe reduce sus enfriamientos.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Su E cuenta al 65% como daño en el tiempo, y cada tic solo cuenta mientras ella se mantenga a 600 unidades o más.",
  "Already crits, so this augment adds only its crit chance here.": "Ya puede ser crítico, así que este aumento solo suma aquí su probabilidad de crítico.",
- "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplica efectos al impactar, así que cada impacto también reduce tus enfriamientos."
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplica efectos al impactar, así que cada impacto también reduce tus enfriamientos.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Es una habilidad giratoria según la wiki, así que hace más daño y se recarga antes.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Puede ser crítico, y esos críticos también curan, así que una build de crítico se cura con esta habilidad."
 }

@@ -75,5 +75,7 @@
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斩击都会触发攻击特效，所以每次斩击都会缩短他的冷却。",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持续伤害计为65%，并且每一跳只有在她保持600码以上距离时才算。",
  "Already crits, so this augment adds only its crit chance here.": "本身就能暴击，所以这个强化符文在这里只增加它的暴击几率。",
- "Applies on-hit effects, so each hit also cuts your cooldowns.": "会触发攻击特效，所以每次命中也会缩短你的冷却。"
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "会触发攻击特效，所以每次命中也会缩短你的冷却。",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "据维基这是旋转技能，所以伤害更高、冷却更快。",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴击，而这些暴击也会回血，所以暴击出装能靠这个技能回血。"
 }
