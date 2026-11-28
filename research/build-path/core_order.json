@@ -1,0 +1,41 @@
+{
+ "A core_first": {
+  "build vs A": [
+   0,
+   0
+  ],
+  "opening vs A": [
+   0,
+   0
+  ],
+  "opening own (agree - not)": 1.9,
+  "first three differ from A": 0,
+  "odd picks": "64/921"
+ },
+ "B build_first": {
+  "build vs A": [
+   -0.3,
+   1.4
+  ],
+  "opening vs A": [
+   0.7,
+   0.8
+  ],
+  "opening own (agree - not)": 2.5,
+  "first three differ from A": 102,
+  "odd picks": "27/925"
+ },
+ "C no_core": {
+  "build vs A": [
+   -0.3,
+   1.4
+  ],
+  "opening vs A": [
+   0.3,
+   0.8
+  ],
+  "opening own (agree - not)": 2.2,
+  "first three differ from A": 103,
+  "odd picks": "27/925"
+ }
+}

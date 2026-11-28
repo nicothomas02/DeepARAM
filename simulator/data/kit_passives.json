@@ -7,6 +7,12 @@
   },
   "why": "Phenomenal Evil: 300 AP of stacks assumed by level 18"
  },
+ "KogMaw": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate from his own real games, not the caster rate (0.4): Kog'Maw is a ranged kit with no physical ability hits, but Bio-Arcane Barrage makes his attacks his main damage. In the 1,244 archived Mayhem games (66 Kog'Maw players) his team damage share gap is -2.0 points at 0.4, 0.0 at 0.55, +1.9 at 0.7 and +4.6 at 1.0, and his physical share (real 32.3%) is matched near 0.65 (27.5% at 0.4, 30.7% at 0.55, 33.3% at 0.7); 0.6 sits between the two (simulator/tools/archive_check.py, 2026-11-28)"
+ },
  "Senna": {
   "stats": {
    "ad_l1": 0,

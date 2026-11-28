@@ -82,6 +82,7 @@ struct Ability {
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
     bool refundOnly = false;
+    bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
     // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).
@@ -110,6 +111,15 @@ struct Ability {
     // which pops as true damage) rather than before.
     DamageType markType = DamageType::Physical;
     bool markPost = false;
+    // A debuff on the targets hit, for debuffDuration seconds: their Magic Resist and Armor are cut by
+    // these shares and they take debuffAmp more damage (Karthus W, Vladimir R). debuffOwnHits: the
+    // ability's own hits already count it (Hemoplague's damage is amplified by its own curse).
+    // debuffAmpTrue: the damage amplification covers true damage too (Hemoplague's doesn't, a known bug).
+    // debuffUpfront/debuffRamp: only that share of the shreds lands on cast and the rest comes in one
+    // even step a second over debuffRamp seconds (Trundle R: 20% on cast, +5% a second to 40% at 4 s).
+    // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
+    double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffUpfront = 1, debuffRamp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
     // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.

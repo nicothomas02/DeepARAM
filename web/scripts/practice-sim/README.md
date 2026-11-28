@@ -33,3 +33,23 @@ npx vite-node --config vitest.config.ts scripts/practice-sim/replay-flag.ts flag
 ```
 
 A flag that shows a real bug becomes a case in a unit test (the `input` object goes straight into `plan()`).
+
+## Self-play (nightly bug hunt)
+
+The page's draw and clock mechanics live in `src/lib/practice-game.ts` (bundled into the page as `window.Practice`), and
+`tests/unit/engine-selfplay.test.ts` plays the same game headless: an "engine" player that follows every Take, Reroll and
+Next, and a "random" one that takes, rerolls and buys off the path to reach states the engine wouldn't. Every call is
+checked (reroll advice on the screen and never a double reroll, no conflicting keep, no taken augment ranked, path of at
+most 6 with no duplicates, Next not owned, sell tips that make sense, finite numbers). Each failure is saved as a flag
+in the format above, so `replay-flag.ts` replays it.
+
+- Every pull request plays 24 games (seed 1) with the strict checks on, as part of the unit tests.
+- `.github/workflows/selfplay.yml` plays 10,000 new games a night (seed = run number) in report-only mode, runs the
+  engine-sanity rules on every moment, writes both tables to the run summary and uploads `cases/`, `summary.md`,
+  `steps.json` (engine-sanity rows `{g, champ, taken, game}`, for the test-case miner) and `sanity.json`.
+
+```sh
+ENGINE_SELFPLAY_GAMES=200 ENGINE_SELFPLAY_SEED=7 ENGINE_SELFPLAY_OUT=/tmp/sp ENGINE_SELFPLAY_STEPS=/tmp/sp/steps.json \
+  ENGINE_SELFPLAY_REPORT_ONLY=1 npx vitest run tests/unit/engine-selfplay.test.ts
+npx vite-node --config vitest.config.ts scripts/practice-sim/replay-flag.ts /tmp/sp/cases/<case>.json
+```

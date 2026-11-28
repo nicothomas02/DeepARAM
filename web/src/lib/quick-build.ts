@@ -3,11 +3,13 @@
 // and /data/overlay.json (the desktop app's in-game overlay).
 import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
+import { skillRanks } from "./skill-orders";
+import championIds from "@/data/champion-ids.json";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
-import { augmentScores, byScore as augmentOrder } from "@/lib/champion-augments";
+import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
 import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
-import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
 import { champList } from "@/lib/champions";
 import { fillSpells } from "@/lib/fill";
@@ -41,6 +43,12 @@ const droppedSplits = () =>
       .map(([k]) => k),
   ));
 
+/** The champion's split cue (lib/augment-skills.ts CHAMPION_SPLITS) unless the Mayhem re-test dropped it: the same rule
+ *  for the champion page's card and glance row as for the quick build and the apps. */
+export function championSplit(alias: string): SkillSplit | null {
+  return CHAMPION_SPLITS[alias] && !droppedSplits().has(alias) ? CHAMPION_SPLITS[alias] : null;
+}
+
 export const RARITIES = ["prismatic", "gold", "silver"] as const;
 export type Rarity = (typeof RARITIES)[number];
 export type Named = { name: string; icon: string | null; /** Riot's item or augment id (the Simulator maps builds by it). */ id?: number };
@@ -55,6 +63,8 @@ export type QuickBuild = {
   winRate: number | null;
   deepScore: number | null;
   skills: string[];
+  /** Q, W, E, R max ranks when they aren't 5/5/5/3 (Udyr 6/6/6/6, Jayce 6/6/6/1); the engine's level-up reminder. */
+  ranks?: number[];
   spells: Named[];
   /** Why a rare spell pair without Flash leads (data/estimates/rare_spell_reasons.json, Nico 2026-11-25): set only when
    *  the leading pair is a few-players pair and is the pair the reason was written for. The app shows it on hover. */
@@ -108,6 +118,8 @@ export type QuickBuild = {
   /** Share of the champion's typed legendary buys that are AP and AD (a build-mix share, not a win or pick rate). */
   typeShare?: { ap: number; ad: number };
   styleShare?: Record<string, number>;
+  /** Share of all the champion's legendary buys that are crit items (lib/champion-page.ts critShare). */
+  critShare?: number;
 };
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -167,8 +179,9 @@ export function quickBuilds(): QuickBuild[] {
       }),
       rush: rushIds.flatMap((i) => named(i) ?? []),
     });
+    const ranks = skillRanks(Number((championIds as Record<string, number>)[id]));
     const rawSpells = fillSpells(id, t?.winRate ?? p.winRate ?? 0.5);
-    const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+    const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
     const spells = spellRows[0];
     const rare = spells && fewPlayersSpell(spells, spellRows) ? rareSpellRow(id, spells.spells.map((s) => s.id)) : null;
     const spellWhy: SpellWhy | null =
@@ -183,7 +196,8 @@ export function quickBuilds(): QuickBuild[] {
     });
     // The site's one augment ranking for this champion (lib/champion-augments.ts), as on its page.
     const deep = augmentScores(id);
-    const byScore = [...p.augments].sort(augmentOrder(deep));
+    // Best picks only among augments the game offers on their own (offeredAlone: not Flashbang without Flashy).
+    const byScore = [...p.augments].filter((a) => offeredAlone(a.id)).sort(augmentOrder(deep));
     const augsOf = (ids?: number[]) => {
       const keep = ids ? byScore.filter((a) => ids.includes(a.id)) : [];
       const list = keep.length >= 3 ? keep : byScore;
@@ -241,6 +255,7 @@ export function quickBuilds(): QuickBuild[] {
         winRate: t?.winRate ?? null,
         deepScore: t?.deepScore ?? null,
         skills: builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
+        ...(ranks ? { ranks } : {}),
         spells: spells?.spells.map((s) => ({ name: s.name, icon: s.icon ?? null })) ?? [],
         spellWhy,
         start,
@@ -256,9 +271,10 @@ export function quickBuilds(): QuickBuild[] {
         builds,
         typeShare: p.typeShare,
         styleShare: p.styleShare,
+        critShare: p.critShare,
         ...(arch ? { archmage: arch } : {}),
         ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
-        ...(CHAMPION_SPLITS[id] && !droppedSplits().has(id) ? { skillSplit: CHAMPION_SPLITS[id] } : {}),
+        ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
         ...(augStarts.length ? { augmentStarts: augStarts } : {}),
         ...(rich.length ? { richStarts: rich } : {}),
       },

@@ -205,6 +205,17 @@ Augments are champion-wide in the feed, so an archetype's are the most picked wh
 (or have none), marked `augments_estimated`. The champion page's archetype switch and the overlay both read this file.
 Refreshed by fill.yml.
 
+## Tier List build rows (`tier_splits.json`)
+
+`tier_splits.py` lists champions whose builds (the champion page's build tabs, not niche) win so differently that one
+Tier List row would let the weaker build drag the stronger one down (Nico 2026-11-28: "own row per build"). Each build's
+`share` and `lead` come from the champion's legendary items held at game end (AramHex champion x item table), a lead
+being its items' win rate minus all of the champion's legendary items'. Listed: two or more builds at 15%+ of its buys,
+the best one's lead over the worst holds in the previous patch's top bracket and the rest of its players (or the
+previous patch as a whole) and the champion page's core win rates agree. The Tier List (web/src/lib/tiers.ts) then
+gives one row per build when their DeepScores differ by `SPLIT_GAP` (8) or more, scored on the champions' own scale.
+Estimated. Refreshed by fill.yml after the build archetypes.
+
 ## mechanism_profiles.json
 
 What each augment and item directly changes for the player holding it: the gap to the same champion in games of a

@@ -1,0 +1,134 @@
+60593 comparisons, 165 champions
+
+archive check (|sim move| >= 1 pt and holders' |z| >= 2): 40 agree, 15 contradict, 741 no signal
+
+## ADAPt
+  Rabadon's Deathcap           sim  +7.1 pts  flips up   7 down   0 of   90  holders z +2.7  agrees
+  Shadowflame                  sim  +5.5 pts  flips up   3 down   0 of   87  holders z  n/a  no archive signal
+  Wit's End                    sim  +5.2 pts  flips up   8 down   0 of   39  holders z  n/a  no archive signal
+  Manamune                     sim  +4.3 pts  flips up  21 down  12 of  270  holders z +21.4  agrees
+  Nashor's Tooth               sim  +4.2 pts  flips up  16 down   0 of  180  holders z  n/a  no archive signal
+  Atma's Reckoning             sim  +3.8 pts  flips up   0 down   0 of    3  holders z  n/a  no archive signal
+  Hexoptics C44                sim -11.4 pts  flips up   0 down   4 of   24  holders z  n/a  no archive signal
+  Hubris                       sim -11.6 pts  flips up   0 down   3 of   36  holders z  n/a  no archive signal
+  Yun Tal Wildarrows           sim -13.7 pts  flips up   0 down  12 of   51  holders z  n/a  no archive signal
+
+## Big Shot
+  Infinity Edge                sim +13.4 pts  flips up   0 down   0 of   12  holders z +4.4  agrees
+  Lord Dominik's Regards       sim  +9.9 pts  flips up   2 down   0 of   15  holders z +3.3  agrees
+  The Collector                sim  +9.5 pts  flips up   2 down   0 of   21  holders z -0.3  no archive signal
+  Essence Reaver               sim  +5.6 pts  flips up   5 down   1 of   93  holders z +1.9  no archive signal
+  Hexoptics C44                sim  +5.0 pts  flips up   8 down   0 of   66  holders z +1.3  no archive signal
+  Mortal Reminder              sim  +4.2 pts  flips up   3 down   0 of   69  holders z +1.6  no archive signal
+  Nashor's Tooth               sim  -9.6 pts  flips up   0 down   1 of   30  holders z  n/a  no archive signal
+  Wit's End                    sim -11.1 pts  flips up   0 down   5 of   51  holders z  n/a  no archive signal
+  Kraken Slayer                sim -11.9 pts  flips up   0 down  23 of   57  holders z  n/a  no archive signal
+
+## Eureka
+  Actualizer                   sim +10.4 pts  flips up   1 down   0 of    3  holders z  n/a  no archive signal
+  Rabadon's Deathcap           sim  +9.4 pts  flips up   4 down   0 of   87  holders z +9.1  agrees
+  Malignance                   sim  +8.6 pts  flips up  28 down   0 of  219  holders z +4.3  agrees
+  Blackfire Torch              sim  +8.5 pts  flips up  10 down   3 of  132  holders z +1.6  no archive signal
+  Rod of Ages                  sim  +7.2 pts  flips up  23 down   0 of  150  holders z  n/a  no archive signal
+  Luden's Echo                 sim  +6.6 pts  flips up  12 down   1 of  126  holders z  n/a  no archive signal
+  Navori Flickerblade          sim  -7.0 pts  flips up   0 down   4 of   33  holders z  n/a  no archive signal
+  Essence Reaver               sim  -8.4 pts  flips up   0 down   4 of   21  holders z  n/a  no archive signal
+  Trinity Force                sim -10.9 pts  flips up   0 down   4 of   15  holders z  n/a  no archive signal
+
+## Gift of the Drowned
+  Atma's Reckoning             sim +14.9 pts  flips up   3 down   0 of    9  holders z  n/a  no archive signal
+  Black Cleaver                sim +12.5 pts  flips up  21 down   1 of   87  holders z  n/a  no archive signal
+  Spear of Shojin              sim +12.3 pts  flips up  26 down   0 of   81  holders z  n/a  no archive signal
+  Trinity Force                sim +10.0 pts  flips up   7 down   0 of   42  holders z  n/a  no archive signal
+  Edge of Night                sim  +9.4 pts  flips up  42 down   1 of  120  holders z  n/a  no archive signal
+  Bloodletter's Curse          sim  +7.4 pts  flips up   2 down   0 of   21  holders z  n/a  no archive signal
+
+## Juiced
+  Archangel's Staff            sim  +5.8 pts  flips up  17 down   0 of  375  holders z +3.5  agrees
+  Malignance                   sim  +5.4 pts  flips up   6 down   0 of  129  holders z -0.0  no archive signal
+  Luden's Echo                 sim  +5.3 pts  flips up   8 down   1 of  114  holders z -0.8  no archive signal
+  Rod of Ages                  sim  +4.1 pts  flips up   5 down   0 of  156  holders z  n/a  no archive signal
+  Blackfire Torch              sim  +4.1 pts  flips up   2 down   0 of  135  holders z  n/a  no archive signal
+  Manamune                     sim  +3.9 pts  flips up   8 down   0 of  360  holders z +5.9  agrees
+
+## Lich Brain
+  Rylai's Crystal Scepter      sim  +1.4 pts  flips up   0 down   2 of   99  holders z  n/a  no archive signal
+  Bloodletter's Curse          sim  +1.4 pts  flips up   0 down   0 of  105  holders z +1.9  no archive signal
+  Cosmic Drive                 sim  +1.4 pts  flips up   0 down   0 of  105  holders z  n/a  no archive signal
+  Rod of Ages                  sim  +1.4 pts  flips up   0 down   0 of  150  holders z  n/a  no archive signal
+  Morellonomicon               sim  +1.3 pts  flips up   0 down   0 of  204  holders z  n/a  no archive signal
+  Riftmaker                    sim  +1.1 pts  flips up   0 down   1 of  243  holders z +3.7  agrees
+
+## Marksmage
+  Rabadon's Deathcap           sim +25.2 pts  flips up  16 down   0 of   84  holders z +5.0  agrees
+  Shadowflame                  sim +14.2 pts  flips up   5 down   0 of   99  holders z +3.4  agrees
+  Nashor's Tooth               sim  +7.1 pts  flips up  21 down   2 of  258  holders z +8.2  agrees
+  Zhonya's Hourglass           sim  +7.0 pts  flips up  15 down   0 of  240  holders z +2.1  agrees
+  Luden's Echo                 sim  +6.6 pts  flips up   5 down   1 of  186  holders z +3.5  agrees
+  Void Staff                   sim  +5.6 pts  flips up   3 down   3 of  186  holders z +2.4  agrees
+  Death's Dance                sim  -8.2 pts  flips up   0 down   6 of   27  holders z  n/a  no archive signal
+  Trinity Force                sim -12.8 pts  flips up   0 down   0 of   12  holders z  n/a  no archive signal
+  Essence Reaver               sim -14.3 pts  flips up   0 down   7 of   18  holders z -3.6  agrees
+
+## Mind to Matter
+  Luden's Echo                 sim  +0.2 pts  flips up   0 down   0 of  111  holders z  n/a  no archive signal
+  Archangel's Staff            sim  +0.2 pts  flips up   0 down   0 of  318  holders z +10.0  no archive signal
+  Rod of Ages                  sim  +0.2 pts  flips up   0 down   0 of  318  holders z +7.3  no archive signal
+  Malignance                   sim  +0.1 pts  flips up   0 down   0 of  123  holders z -1.5  no archive signal
+  Blackfire Torch              sim  +0.1 pts  flips up   0 down   0 of  126  holders z +0.3  no archive signal
+  Navori Flickerblade          sim  +0.0 pts  flips up   0 down   0 of   33  holders z  n/a  no archive signal
+
+## No Mana, No Problem
+  Luden's Echo                 sim  +4.7 pts  flips up  12 down   0 of  126  holders z  n/a  no archive signal
+  Rod of Ages                  sim  +3.6 pts  flips up   8 down   4 of  150  holders z  n/a  no archive signal
+  Malignance                   sim  +2.9 pts  flips up  12 down   3 of  126  holders z  n/a  no archive signal
+  Actualizer                   sim  +1.5 pts  flips up   0 down   0 of    3  holders z  n/a  no archive signal
+  Blackfire Torch              sim  +1.5 pts  flips up   8 down   4 of  132  holders z  n/a  no archive signal
+  Rabadon's Deathcap           sim  +1.5 pts  flips up   0 down   0 of   69  holders z  n/a  no archive signal
+
+## Purist - Caster
+  Malignance                   sim  +4.4 pts  flips up   3 down   1 of  126  holders z  n/a  no archive signal
+  Blackfire Torch              sim  +4.3 pts  flips up  11 down   3 of  351  holders z +1.8  no archive signal
+  Luden's Echo                 sim  +4.2 pts  flips up   3 down   2 of  123  holders z  n/a  no archive signal
+  Archangel's Staff            sim  +3.5 pts  flips up  12 down   2 of  183  holders z -1.7  no archive signal
+  Mercurial Scimitar           sim  +3.2 pts  flips up   1 down   0 of   33  holders z  n/a  no archive signal
+  Shadowflame                  sim  +3.1 pts  flips up   1 down   0 of   99  holders z +1.2  no archive signal
+  Navori Flickerblade          sim  -9.4 pts  flips up   1 down  12 of   42  holders z  n/a  no archive signal
+  Kraken Slayer                sim -10.0 pts  flips up   0 down  11 of   45  holders z  n/a  no archive signal
+  Yun Tal Wildarrows           sim -10.1 pts  flips up   0 down  20 of   81  holders z  n/a  no archive signal
+
+## Tickle Monster
+  Kraken Slayer                sim +13.2 pts  flips up   1 down   0 of   72  holders z  n/a  no archive signal
+  Blade of The Ruined King     sim  +7.7 pts  flips up  11 down   0 of   57  holders z  n/a  no archive signal
+  Guinsoo's Rageblade          sim  +7.2 pts  flips up   9 down   0 of   78  holders z  n/a  no archive signal
+  Hextech Gunblade             sim  +6.2 pts  flips up   6 down   0 of   54  holders z  n/a  no archive signal
+  Atma's Reckoning             sim  +5.0 pts  flips up   0 down   0 of    6  holders z  n/a  no archive signal
+  Statikk Shiv                 sim  +3.9 pts  flips up   7 down   2 of   84  holders z  n/a  no archive signal
+  Eclipse                      sim  -6.0 pts  flips up   0 down   0 of    6  holders z  n/a  no archive signal
+  Phantom Dancer               sim  -6.8 pts  flips up   0 down  12 of   69  holders z  n/a  no archive signal
+  Yun Tal Wildarrows           sim  -7.1 pts  flips up   1 down  11 of   69  holders z  n/a  no archive signal
+
+## escAPADe
+  Rabadon's Deathcap           sim +13.9 pts  flips up   9 down   0 of   60  holders z -2.7  CONTRADICTS
+  Shadowflame                  sim +13.4 pts  flips up  10 down   0 of   63  holders z -4.0  CONTRADICTS
+  Malignance                   sim +10.5 pts  flips up   1 down   0 of   30  holders z  n/a  no archive signal
+  Hextech Gunblade             sim  +9.1 pts  flips up  35 down   0 of  201  holders z +10.1  agrees
+  Zhonya's Hourglass           sim  +9.0 pts  flips up   2 down   0 of   69  holders z  n/a  no archive signal
+  Horizon Focus                sim  +8.1 pts  flips up   3 down   0 of   36  holders z  n/a  no archive signal
+  Trinity Force                sim  -3.8 pts  flips up   1 down   0 of   39  holders z  n/a  no archive signal
+  Terminus                     sim  -3.8 pts  flips up   0 down   1 of   66  holders z +0.2  no archive signal
+  Kraken Slayer                sim  -5.5 pts  flips up   2 down   0 of   78  holders z -1.0  no archive signal
+
+## Rabadon's Deathcap: earliest decision (2-4) where it ties or beats the planned item
+  ADAPt                  earlier   4  later   0  same  26 (champions)
+  Big Shot               earlier   0  later   0  same  10 (champions)
+  Eureka                 earlier   2  later   0  same  27 (champions)
+  Gift of the Drowned    earlier   0  later   1  same  18 (champions)
+  Juiced                 earlier   0  later   1  same  26 (champions)
+  Lich Brain             earlier   0  later   0  same  22 (champions)
+  Marksmage              earlier   6  later   0  same  22 (champions)
+  Mind to Matter         earlier   0  later   0  same  24 (champions)
+  No Mana, No Problem    earlier   0  later   0  same  23 (champions)
+  Purist - Caster        earlier   1  later   0  same  75 (champions)
+  Tickle Monster         earlier   2  later   1  same   8 (champions)
+  escAPADe               earlier   9  later   1  same  10 (champions)

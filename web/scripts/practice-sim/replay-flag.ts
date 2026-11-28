@@ -18,6 +18,8 @@ const ids = (l: { icon: string | null }[]) => l.map((x) => itemId(x.icon));
 console.log(`flag: ${flag.kind} "${flag.note}" (engine ${flag.engine} then, ${ENGINE_VERSION} now)`);
 console.log("path then", flag.out.path, "now", ids(out.path));
 console.log("next then", flag.out.next, "now", ids(out.next));
+console.log("tips then", JSON.stringify(flag.out.tips ?? null), "now", JSON.stringify(out.tips.filter((t) => t.kind !== "shop")));
+console.log("swaps now", JSON.stringify(out.swaps.map((s) => [itemId(s.item.icon), s.replaces ? itemId(s.replaces.icon) : null, s.label])));
 if (flag.screen) {
   const ck = keyIn(picks.champions, flag.champ)!;
   const ranked = rankAugments(picks, ck, flag.input.taken, { lucky: flag.input.lucky, seen: flag.seen, tier: flag.screen.tier });

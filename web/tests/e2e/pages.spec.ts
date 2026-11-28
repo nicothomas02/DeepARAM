@@ -228,6 +228,10 @@ test("Champions: tags behind a Filter button, Duos as a view, and Show more open
   await expect(page.locator("#tab-duos")).toHaveCount(0);
   await champs.locator(".champ-view button", { hasText: "Duos" }).click();
   await expect(page).toHaveURL(/cview=duos/);
+  // The default view gives each champion a row with its three best teammates; All pairs keeps the boost column.
+  await expect(champs.locator(".data-table th", { hasText: "Best with" }).first()).toBeVisible();
+  await expect(champs.locator(".data-table .mates").first().locator(".mate")).toHaveCount(3);
+  await champs.locator(".duos-bar button", { hasText: "All pairs" }).click();
   await expect(champs.locator(".data-table th", { hasText: "Win rate boost" }).first()).toBeVisible();
 });
 
@@ -358,10 +362,9 @@ test("champion header timeframe: live patch by default, then patches, sets or al
   await page.goto("/champions/Ashe");
   const pick = page.locator(".cp-tf-pick");
   await expect(pick.locator(".cp-tf-live")).toHaveCount(1);
-  // "{live}+" by default (the patch before at half weight); "{live} only" is the live patch alone.
-  await expect(pick.locator(".cp-tf-plus button").first()).toHaveAttribute("aria-pressed", "true");
-  await pick.locator(".cp-tf-plus button").nth(1).click();
-  await expect(page).toHaveURL(/tf=only/);
+  // The live patch alone, with its change since the patch before; the "{live}+ / {live} only" switch is gone (Nico
+  // 2026-11-28, options audit).
+  await expect(pick.locator(".cp-tf-plus")).toHaveCount(0);
   await expect(page.locator(".cp-strip").first()).toContainText("since");
   const liveStrip = await page.locator(".cp-strip").first().innerText();
   // All time: rates over every patch, and the card says which patches its builds cover.

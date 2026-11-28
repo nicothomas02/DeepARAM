@@ -896,6 +896,18 @@ def apply_fix(a, fix, spell_obj, base):
             lin, _ = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, notes).calc(v)
             if lin:
                 a["cooldown"] = round(lin.const(), 3)
+        elif k == "debuff":  # {duration, mr_shred, armor_shred, mr_reduce, armor_reduce, damage_taken, own_hits}:
+            # a number, or the name of one of the spell's own values, read at the level-18 rank (percent
+            # values become shares; duration and the flat *_reduce amounts stay as they are)
+            ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, set())
+            out = {}
+            for dk, dval in v.items():
+                if isinstance(dval, str):
+                    x = abs(ev.dv(dval))
+                    share = dk not in ("duration", "ramp") and not dk.endswith("_reduce")
+                    dval = round(x / 100.0 if share and x > 1 else x, 4)
+                out[dk] = dval
+            a["debuff"] = out
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
         elif k not in ("why", "variants"):

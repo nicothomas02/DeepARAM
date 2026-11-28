@@ -187,5 +187,7 @@
  "Top picker": "En çok seçen",
  "The champion who picks this augment most often.": "Bu güçlendirmeyi en sık seçen şampiyon.",
  "Used for": "Ne için",
- "What it's for, in the Mayhem shop's own words.": "Ne işe yaradığı, Mayhem mağazasının kendi sözleriyle."
+ "What it's for, in the Mayhem shop's own words.": "Ne işe yaradığı, Mayhem mağazasının kendi sözleriyle.",
+ "Best with": "En iyi uyum",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Her şampiyonun kazanma oranı artışına göre en iyi üç takım arkadaşı: ikisi birlikte, kendi kazanma oranlarının öngördüğünden ne kadar fazla kazanıyor. Yalnızca maçlarının en az %0,8'inde birlikte olduğu takım arkadaşları (şampiyon sayfalarındaki gibi)."
 }
