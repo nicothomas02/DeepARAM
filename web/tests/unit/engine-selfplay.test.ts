@@ -24,6 +24,14 @@ import { AUGMENT_LEVELS, GAME_LENGTH, at, cardPool, drawCard, drawScreen, legend
 // ENGINE_SELFPLAY_GAMES (default 24), ENGINE_SELFPLAY_SEED (default 1), ENGINE_SELFPLAY_OUT = folder for cases +
 // summary.md, ENGINE_SELFPLAY_STEPS = write every moment as an engine-sanity row ({g, champ, taken, game}) to this file,
 // ENGINE_SELFPLAY_REPORT_ONLY=1 = report strict failures without failing (the nightly run, .github/workflows/selfplay.yml).
+//
+// Headliners (thread "Test every headliner's effect on picks", 2026-11-28): half the games draw one from their own
+// seeded source (so the other games play exactly as before) and play its augment rules: Command Line (screens Silver
+// or Gold, the first reroll on a screen draws one tier higher), Maestro (4 cards a screen), K/DA (an extra screen
+// between the regular ones for 93% of players, where the owner archive puts it: before round 1 2%, after round 1 8%,
+// 2 18%, 3 29%, 4 43%), Superfans (a 5th screen after round 4 for 29%) and HEARTSTEEL (a member's sticker on a card a
+// third of the time, valued by stickerValue with the augments held). The engine gets the headliner, the extra-screen
+// fields and the sticker points, as the apps pass them.
 
 const GAMES = Number(process.env.ENGINE_SELFPLAY_GAMES ?? 24);
 const SEED = Number(process.env.ENGINE_SELFPLAY_SEED ?? 1);
@@ -56,6 +64,8 @@ async function play(d: Data) {
   const legend = (id: number) => cost(id) >= 2000 && !k.boots.includes(E.ownedId(id));
   const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => E.itemId(x.icon)).filter((i) => i > 0 && k.recipes[i]);
   let moments = 0, screens = 0, rerolls = 0;
+  const byHl = new Map<string, { games: number; screens: number; extra: number; stickers: number }>();
+  const tally = (h: string) => byHl.get(h) ?? (byHl.set(h, { games: 0, screens: 0, extra: 0, stickers: 0 }), byHl.get(h)!);
 
   for (let g = 1; g <= GAMES; g++) {
     // give the event loop a turn now and then, so vitest's worker can report progress on long runs (without it, a
@@ -83,6 +93,17 @@ async function play(d: Data) {
     const detours = [...ids(champ.situational), ...ids(champ.rest), ...(champ.laterSlots ?? []).flatMap((s) => ids(s.items))].filter(legend);
     const taken: number[] = [], seen: number[] = [], tiers: string[] = [], items: number[] = [];
     let prev: { path: string; quiet: boolean } | null = null;
+    // the headliner, from its own source so games without one play as before
+    const hr = rng(SEED * 31337 + g * 104729);
+    const headliner = hr() < 0.5 ? HEADLINERS[Math.floor(hr() * HEADLINERS.length)] : undefined;
+    const hl = headliner ? E.headlinerKey(headliner) : "";
+    let kdaAfter = -1;
+    if (hl === "kda" && hr() < 0.93) { let x = hr(); kdaAfter = KDA_AFTER.findIndex((p) => (x -= p) <= 0); if (kdaAfter < 0) kdaAfter = 4; }
+    const superfansExtra = hl === "superfans" && hr() < 0.29;
+    let extraTaken = 0, regular = 0;
+    const members = Object.keys(E.STICKERS);
+    const hlTally = tally(headliner ?? "none");
+    hlTally.games++;
 
     for (let t = 0; t <= length; t += 60) {
       const level = levelAt(t, u);
@@ -91,28 +112,43 @@ async function play(d: Data) {
       const game = (offer?: number[]): GameState => ({ champ: mine, items: [...items], level, t, gold: Math.floor(r() * 2500), dead: r() < 0.3,
         ...(offer ? { offer } : {}), allies: allies.map((a) => ({ champ: a, level })), enemies: enemyState });
 
-      // augment screens due at this level
-      while (taken.length < AUGMENT_LEVELS.length && level >= AUGMENT_LEVELS[taken.length]) {
-        const tier = screenTier(tiers, E.TIER_ODDS, r);
+      // one augment screen (extra = K/DA's or Superfans' extra screen, not a regular round)
+      const runScreen = (extra: boolean): boolean => {
+        let tier = extra ? screenTier([], E.TIER_ODDS, r) : screenTier(tiers, E.TIER_ODDS, r);
+        if (hl === "commandline" && tier === "prismatic") tier = "gold";
         const gone = () => new Set([...taken, ...seen]);
-        const cards = drawScreen(cardPool(pool, tierOf, tier, gone(), (id) => E.locked(id, taken)), weight, r).map((id) => ({ id, rerolled: false }));
-        if (cards.length < 3) soft.set(`thin pool: fewer than 3 ${tier} cards left`, (soft.get(`thin pool: fewer than 3 ${tier} cards left`) ?? 0) + 1);
-        if (!cards.length) break;
-        screens++;
+        const nCards = hl === "maestro" ? E.MAESTRO_CARDS : 3;
+        const cards = drawScreen(cardPool(pool, tierOf, tier, gone(), (id) => E.locked(id, taken)), weight, r, nCards).map((id) => ({ id, rerolled: false }));
+        if (cards.length < nCards) soft.set(`thin pool: fewer than ${nCards} ${tier} cards left`, (soft.get(`thin pool: fewer than ${nCards} ${tier} cards left`) ?? 0) + 1);
+        if (!cards.length) return false;
+        screens++; hlTally.screens++; if (extra) hlTally.extra++;
+        const xp = { extraTaken, extraScreen: extra };
+        const stickerOf = new Map<number, string>();
+        const stick = (id: number) => { if (hl === "heartsteel" && r() < 1 / 3) { stickerOf.set(id, pick(members)); hlTally.stickers++; } };
+        cards.forEach((c) => stick(c.id));
         let ranked: RankedAugment[] = [];
-        for (let step = 0; step < 4; step++) {
-          ranked = E.rankAugments(picks, ck, taken, { seen: [...seen], tier });
+        for (let step = 0; step < 2 * nCards; step++) {
+          const stickers: Record<number, number> = {};
+          for (const [id, m] of stickerOf) if (cards.some((c) => c.id === id)) {
+            const v = E.stickerValue(m, champ, k, picks, level, [...taken, id]);
+            if (v) stickers[id] = v.points;
+            if (v && (!Number.isFinite(v.points) || v.points < 0 || v.points > 10)) add("sticker value out of range", true, { member: m, id, value: v });
+          }
+          const left = E.picksLeft(taken.length, headliner, xp);
+          if (!Number.isFinite(left) || left < 0) add("picks left negative or not a number", true, { headliner, taken: [...taken], ...xp, left });
+          ranked = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, stickers, ...xp });
           const offerIds = cards.map((c) => c.id);
           const offered = ranked.filter((a) => offerIds.includes(a.id));
           const rerolled = cards.filter((c) => c.rerolled).map((c) => c.id);
-          const ropts = { seen: [...seen], rerolled, champ: mine };
+          const ropts = { seen: [...seen], rerolled, champ: mine, headliner };
           const rr = offered.length >= 2 ? E.rerollAdvice(picks, ranked, offered, taken, ropts) : null;
-          const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
+          const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], headliner: headliner ?? null, extra: xp, stickers,
+            screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
             out: { offer: offered.map((a) => ({ id: a.id, score: a.score, deep: a.deep, conflict: a.conflict ?? null })), reroll: rr } };
           // --- augment checks
           for (const a of ranked) if (taken.includes(a.id)) add("ranked an augment already taken", true, { ...ctx, id: a.id });
           if (offered.length < offerIds.length) add("offered card missing from the ranking", true, { ...ctx, missing: offerIds.filter((id) => !offered.some((a) => a.id === id)) });
-          for (const a of offered) if (a.deep > 100) add("DeepScore outside 0-100", true, { ...ctx, id: a.id });
+          for (const a of offered) if (a.deep > 100 || !Number.isFinite(a.score)) add("DeepScore outside 0-100", true, { ...ctx, id: a.id });
           if (rr) {
             if (!offerIds.includes(rr.best)) add("reroll advice best card not on screen", true, ctx);
             if (rr.action === "reroll" && (rr.card === null || !offerIds.includes(rr.card))) add("reroll advice names a card not on screen", true, ctx);
@@ -124,6 +160,7 @@ async function play(d: Data) {
             if (top && bestA && bestA.conflict) add("keeps a conflicting card", true, ctx);
             if (top && bestA && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
             if (!Number.isFinite(rr.gain) || rr.beats < 0 || rr.beats > 1) add("reroll numbers not finite", true, ctx);
+            if (!!rr.hacked !== (hl === "commandline" && !rerolled.length)) add("hacked reroll called on the wrong screen", true, ctx);
           }
           const ties = offered.length >= 2 ? E.nearTies(picks, ck, offered) : [];
           if (ties.some((id) => !offerIds.includes(id))) add("near tie not on screen", true, { ...ctx, ties });
@@ -137,16 +174,30 @@ async function play(d: Data) {
           if (j < 0) {
             const choice = player === "engine" ? (rr?.best ?? offered[0]?.id ?? cards[0].id) : pick(cards).id;
             seen.push(...cards.map((c) => c.id));
-            taken.push(choice); tiers.push(tier); newAug = true;
-            break;
+            taken.push(choice);
+            if (extra) extraTaken++; else tiers.push(tier);
+            return true;
           }
-          const nid = drawCard(cardPool(pool, tierOf, tier, new Set([...gone(), ...cards.map((c) => c.id)]), (id) => E.locked(id, taken)), weight, r);
+          // Command Line: the first reroll on a screen draws one tier higher
+          const drawTier = hl === "commandline" && !rerolled.length ? E.NEXT_TIER[tier] ?? tier : tier;
+          const nid = drawCard(cardPool(pool, tierOf, drawTier, new Set([...gone(), ...cards.map((c) => c.id)]), (id) => E.locked(id, taken)), weight, r);
           if (nid === null) { soft.set("reroll with nothing left to draw", (soft.get("reroll with nothing left to draw") ?? 0) + 1); cards[j].rerolled = true; continue; }
           seen.push(cards[j].id);
           cards[j] = { id: nid, rerolled: true };
+          stick(nid);
           rerolls++;
         }
+        return false;
+      };
+
+      // augment screens due at this level, with K/DA's extra one after its round and Superfans' after the last
+      if (kdaAfter === 0 && !extraTaken && runScreen(true)) newAug = true;
+      while (regular < AUGMENT_LEVELS.length && level >= AUGMENT_LEVELS[regular]) {
+        if (!runScreen(false)) break;
+        regular++; newAug = true;
+        if (kdaAfter === regular && !extraTaken && runScreen(true)) newAug = true;
       }
+      if (superfansExtra && regular === AUGMENT_LEVELS.length && !extraTaken && t + 60 > length && runScreen(true)) newAug = true;
 
       // the item plan this minute
       const input = { champ, kinds: k, picks, fit, game: game(), taken: [...taken] };
@@ -188,8 +239,12 @@ async function play(d: Data) {
       prev = { path: key, quiet: !bought };
     }
   }
-  return { cases, soft, steps, moments, screens, rerolls };
+  return { cases, soft, steps, moments, screens, rerolls, byHl };
 }
+
+const HEADLINERS = ["Command Line", "Maestro", "K/DA", "Superfans", "HEARTSTEEL"];
+/** Where K/DA's extra screen comes, by regular rounds already taken (owner archive, 225 players, extraRound). */
+const KDA_AFTER = [0.02, 0.08, 0.18, 0.29, 0.43];
 
 let cache: ReturnType<typeof play> | null = null;
 const games = () => (cache ??= load().then(play));
@@ -201,8 +256,14 @@ describe("self-play practice games (logic only)", () => {
     expect(screens).toBeGreaterThan(GAMES * 2);
   }, TIMEOUT);
 
+  it("plays the headliners' augment rules", async () => {
+    const { byHl } = await games();
+    expect(byHl.get("none")?.games).toBeGreaterThan(0);
+    expect([...byHl.keys()].filter((h) => h !== "none").length).toBeGreaterThanOrEqual(3);
+  }, TIMEOUT);
+
   it("never breaks a strict check; writes the cases and report", async () => {
-    const { cases, soft, steps, moments, screens, rerolls } = await games();
+    const { cases, soft, steps, moments, screens, rerolls, byHl } = await games();
     const strict = cases.filter((c) => c.strict);
     const byCheck = new Map<string, Case[]>();
     for (const c of cases) byCheck.set(c.check, [...(byCheck.get(c.check) ?? []), c]);
@@ -215,6 +276,10 @@ describe("self-play practice games (logic only)", () => {
       "|---|---|---|---|",
       ...[...byCheck].sort((a, b) => b[1].length - a[1].length).map(([kind, l]) => `| ${kind} | ${l.length} | ${new Set(l.map((c) => c.champ)).size} | ${l[0].strict ? "yes" : "no"} |`),
       ...[...soft].map(([kind, n]) => `| ${kind} | ${n} | | no |`),
+      "",
+      "| Headliner | Games | Screens | Extra screens | Stickers |",
+      "|---|---|---|---|---|",
+      ...[...byHl].map(([h, v]) => `| ${h} | ${v.games} | ${v.screens} | ${v.extra} | ${v.stickers} |`),
     ];
     if (OUT) {
       mkdirSync(join(OUT, "cases"), { recursive: true });
