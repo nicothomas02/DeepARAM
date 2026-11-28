@@ -41,7 +41,8 @@ for line in gzip.open(b["ARCH"], "rt"):
         a, o = tl(p["team"], int(t4 // 60)), tl(300 - p["team"], int(t4 // 60))
         if a is None or o is None: continue
         d = a - o
-        rows.append(dict(c=p["champ"], seq=seq, win=p["win"], st=0 if d < -0.5 else 2 if d > 0.5 else 1))
+        rows.append(dict(c=p["champ"], seq=seq, win=p["win"], st=0 if d < -0.5 else 2 if d > 0.5 else 1,
+                         augs=[a["augment"] for a in p.get("augments") or []]))
 
 def fair(m, rs):
     cells = collections.defaultdict(lambda: [[], []])
