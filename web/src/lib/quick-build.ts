@@ -4,7 +4,7 @@
 import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
-import { augmentScores, byScore as augmentOrder } from "@/lib/champion-augments";
+import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
 import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
 import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
@@ -183,7 +183,8 @@ export function quickBuilds(): QuickBuild[] {
     });
     // The site's one augment ranking for this champion (lib/champion-augments.ts), as on its page.
     const deep = augmentScores(id);
-    const byScore = [...p.augments].sort(augmentOrder(deep));
+    // Best picks only among augments the game offers on their own (offeredAlone: not Flashbang without Flashy).
+    const byScore = [...p.augments].filter((a) => offeredAlone(a.id)).sort(augmentOrder(deep));
     const augsOf = (ids?: number[]) => {
       const keep = ids ? byScore.filter((a) => ids.includes(a.id)) : [];
       const list = keep.length >= 3 ? keep : byScore;

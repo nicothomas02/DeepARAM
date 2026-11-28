@@ -105,6 +105,12 @@ struct Ability {
     // which pops as true damage) rather than before.
     DamageType markType = DamageType::Physical;
     bool markPost = false;
+    // A debuff on the targets hit, for debuffDuration seconds: their Magic Resist and Armor are cut by
+    // these shares and they take debuffAmp more damage (Karthus W, Vladimir R). debuffOwnHits: the
+    // ability's own hits already count it (Hemoplague's damage is amplified by its own curse).
+    // debuffAmpTrue: the damage amplification covers true damage too (Hemoplague's doesn't, a known bug).
+    double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0;
+    bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
     // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.

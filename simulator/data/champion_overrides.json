@@ -400,7 +400,11 @@
     "duration": 5.0,
     "amount": 0.4
    },
-   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Its 25% Magic Resist reduction is not modeled (champion deep review 2026-11-28)"
+   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Enemies that pass through the wall have their Magic Resist reduced by 25% for 5 seconds (League wiki; spell values MagicResistShred, DebuffDuration)",
+   "debuff": {
+    "duration": "DebuffDuration",
+    "mr_shred": "MagicResistShred"
+   }
   }
  },
  "Sion": {
@@ -1420,6 +1424,31 @@
     "damage": 2
    },
    "why": "Twofold Hex hits going out and again when it returns"
+  },
+  "E": {
+   "geometry": {
+    "shape": "line",
+    "range": 825,
+    "width": 175
+   },
+   "why": "The Weirding blasts a line 825 long and 175 wide (League wiki; spell values AoELength, AoEWidth), parsed as a single-target cast; the 250-unit recoil goes away from the target, so no dash toward it"
+  },
+  "R": {
+   "cc": {
+    "type": "slow",
+    "duration": 2.0,
+    "amount": 0.3
+   },
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Between Worlds: Aurora leaps 25-250 units, then the shockwave slows by 30% for 2 seconds (League wiki; the parser read 1.5 s)"
+  },
+  "W": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger"
   }
  },
  "Belveth": {
@@ -2489,7 +2518,22 @@
     "MinDamageTooltip"
    ],
    "lock": 1.0,
-   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge"
+   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line",
+   "geometry": {
+    "shape": "circle",
+    "range": 0,
+    "radius": 600,
+    "on_self": true
+   }
+  },
+  "R": {
+   "debuff": {
+    "duration": "Duration",
+    "damage_taken": "DamageAmp",
+    "own_hits": true,
+    "amp_true": false
+   },
+   "why": "Hemoplague: enemies hit take 10% more damage from all sources for 4 seconds, then the curse bursts for its damage, which it amplifies too (wiki: 350 x 1.1, + 77% AP); true damage is not amplified (wiki bug note); spell values DamageAmp, Duration"
   }
  },
  "Xayah": {
