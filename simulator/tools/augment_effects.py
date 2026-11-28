@@ -388,6 +388,11 @@ SPEC = {
            "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
                    "the target's max Health; its 300 range and 75% attack speed are not modeled; the game picks the ability "
                    "per champion, the simulator its best basic ability"},
+    1053: {"effects": {"mad_scientist": 1, "mad_ap_amp": dv("APAmp"), "mad_ad_amp": dv("ADAmp"), "mad_hp_pct": dv("HealthAmp"),
+                       "mad_ah": dv("Haste"), "mad_ms_pct": dv("MovespeedAmp")},
+           "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
+                   "adaptive force) and 20% more max Health (HealthAmp read as % max Health), or 70 ability haste and 40% move "
+                   "speed; size is not modeled"},
     3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
            "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
                    "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
@@ -401,7 +406,7 @@ NOT_MODELED = {
                                            2080, 2088],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,
                                        2095, 2128, 2141, 2143, 2157, 12317, 1343],
-    "dying, reviving or takedowns": [3081, 3121, 1053, 1326, 2026, 2031, 2032],
+    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125],
     "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2102, 2126, 2129, 2135, 2148],

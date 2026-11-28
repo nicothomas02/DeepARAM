@@ -1192,6 +1192,18 @@ private:
                 if (get(f, std::string(p) + "max") > 0) stacks_.push_back({&f, p});
             if (!e->bind.empty()) bound_.push_back({&f, static_cast<size_t>(-1), e->bind});
         }
+        // Mad Scientist: each life rolls one of two forms, half the time each (its own draw, so other fights don't shift).
+        if (get(fx_, "mad_scientist") > 0) {
+            Rng roll(targetSeed_ ^ 0x9e3779b97f4a7c15ULL, 7);
+            if (roll.chance(0.5)) {  // big: more AP and bonus AD, more Health
+                fx_["ap_amp"] += get(fx_, "mad_ap_amp");
+                fx_["bonus_ad_pct"] += get(fx_, "mad_ad_amp");
+                fx_["hp_pct"] += get(fx_, "mad_hp_pct");
+            } else {  // small: ability haste and move speed
+                stats["ah"] += get(fx_, "mad_ah");
+                fx_["ms_pct"] += get(fx_, "mad_ms_pct");
+            }
+        }
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;
         bonusAd_ = get(stats, "ad");
