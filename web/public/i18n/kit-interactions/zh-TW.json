@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "她的W和R是旋轉技能，所以傷害更高、冷卻更快。",
  "His passive spin counts as spinning, so it deals more damage.": "他的被動旋轉算作旋轉，所以傷害更高。",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "他的Q可以暴擊，額外的暴擊傷害讓它打得更痛。",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q持續期間她還獲得150攻擊距離和75%攻擊速度。",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "她是整場都在普攻的法師英雄，所以每次普攻都附帶她75%的魔法攻擊。",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "他的沙兵按他的攻擊速度出擊，所以攻速讓沙兵打得更快。",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "她的Q讓她非常快，所以對比她慢的敵人造成更多傷害。",
@@ -77,5 +76,6 @@
  "Already crits, so this augment adds only its crit chance here.": "本身就能暴擊，所以這個強化符文在這裡只增加它的暴擊機率。",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "會觸發攻擊特效，所以每次命中也會縮短你的冷卻。",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "據維基這是旋轉技能，所以傷害更高、冷卻更快。",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。"
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q持續期間她還獲得100攻擊距離和40%攻擊速度。"
 }

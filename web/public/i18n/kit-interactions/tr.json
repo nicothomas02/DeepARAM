@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W ve R'si dönen yetenekler, bu yüzden daha çok hasar verir ve daha erken hazır olur.",
  "His passive spin counts as spinning, so it deals more damage.": "Pasifindeki dönüş dönme sayılır, bu yüzden daha çok hasar verir.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q'su kritik vurabilir, bu yüzden ek kritik hasar onu çok daha güçlü yapar.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q'su açıkken ayrıca 150 saldırı menzili ve %75 saldırı hızı kazanır.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Bütün oyun saldıran bir YG şampiyonu, bu yüzden her saldırı YG'sinin %75'ini kazanır.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Askerleri onun saldırı hızıyla vurur, bu yüzden saldırı hızı onları hızlandırır.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q'su onu çok hızlı yapar, bu yüzden daha yavaş rakiplere daha çok hasar verir.",
@@ -77,5 +76,6 @@
  "Already crits, so this augment adds only its crit chance here.": "Zaten kritik vurabilir, bu yüzden bu güçlendirme burada yalnızca kritik şansını ekler.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "İsabet etkilerini uygular, bu yüzden her isabet bekleme sürelerini de kısaltır.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Wiki'ye göre dönen bir yetenek, bu yüzden daha fazla hasar verir ve daha çabuk hazır olur.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kritik vurabilir ve bu kritikler de iyileştirir, bu yüzden kritik dizilimi bu yetenekten de iyileşir."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kritik vurabilir ve bu kritikler de iyileştirir, bu yüzden kritik dizilimi bu yetenekten de iyileşir.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q'su açıkken ayrıca 100 saldırı menzili ve %40 saldırı hızı kazanır."
 }

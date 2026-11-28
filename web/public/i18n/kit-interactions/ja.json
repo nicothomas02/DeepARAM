@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "WとRは回転スキルなので、ダメージが増えクールダウンも短くなる。",
  "His passive spin counts as spinning, so it deals more damage.": "パッシブの回転攻撃は回転扱いなので、ダメージが増える。",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Qはクリティカルが発生するので、追加のクリティカルダメージで大幅に強くなる。",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Qの効果中は、さらに通常攻撃の射程+150と攻撃速度+75%を得る。",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "試合中ずっと通常攻撃をする魔力型チャンピオンなので、すべての通常攻撃に魔力の75%が乗る。",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "兵士は本人の攻撃速度で攻撃するので、攻撃速度で兵士の攻撃が速くなる。",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Qでとても速くなるので、遅い敵に対してより多くのダメージを与える。",
@@ -77,5 +76,6 @@
  "Already crits, so this augment adds only its crit chance here.": "もともとクリティカルが発生するため、このオーグメントはここではクリティカル率しか上乗せしない。",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "通常攻撃時効果を発動するので、命中するたびにクールダウンも短くなる。",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "wikiによると回転スキルなので、ダメージが増えてクールダウンも短くなる。",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "クリティカルが発生し、そのクリティカルも回復するので、クリティカルビルドならこのスキルでも回復できる。"
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "クリティカルが発生し、そのクリティカルも回復するので、クリティカルビルドならこのスキルでも回復できる。",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Qの効果中は、さらに通常攻撃の射程+100と攻撃速度+40%を得る。"
 }

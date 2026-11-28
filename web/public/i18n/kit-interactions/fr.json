@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Son W et son R sont des compétences tournoyantes, donc ils infligent plus de dégâts et reviennent plus vite.",
  "His passive spin counts as spinning, so it deals more damage.": "Le tourbillon de son passif compte comme tournoyant, donc il inflige plus de dégâts.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Son Q peut faire des coups critiques, donc les dégâts critiques en plus le rendent bien plus fort.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Tant que son Q est actif, elle gagne aussi 150 de portée d'attaque et 75 % de vitesse d'attaque.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "C'est une championne PA qui attaque toute la partie, donc chaque attaque gagne 75 % de sa PA.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Ses soldats frappent à sa vitesse d'attaque, donc la vitesse d'attaque les fait frapper plus vite.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Son Q la rend très rapide, donc elle inflige plus de dégâts que les ennemis plus lents.",
@@ -77,5 +76,6 @@
  "Already crits, so this augment adds only its crit chance here.": "Fait déjà des coups critiques, donc cet augment n'ajoute ici que ses chances de coup critique.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Applique les effets à l'impact, donc chaque coup réduit aussi tes délais de récupération.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Une compétence tournoyante selon le wiki, donc elle inflige plus de dégâts et revient plus vite.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Peut faire des coups critiques, et ces critiques soignent aussi : un build critique se soigne avec cette compétence."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Peut faire des coups critiques, et ces critiques soignent aussi : un build critique se soigne avec cette compétence.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Tant que son Q est actif, elle gagne aussi 100 de portée d'attaque et 40 % de vitesse d'attaque."
 }

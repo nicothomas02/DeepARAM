@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W-ul și R-ul ei sunt abilități rotitoare, așa că dau mai multe daune și revin mai repede.",
  "His passive spin counts as spinning, so it deals more damage.": "Rotirea din pasiva lui contează ca rotitoare, așa că dă mai multe daune.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q-ul lui poate da lovituri critice, așa că daunele critice în plus îl fac mult mai puternic.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Cât timp Q-ul ei e activ, primește și 150 de rază de atac și 75% viteză de atac.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "E o campioană de PA care atacă tot meciul, așa că fiecare atac primește 75% din PA-ul ei.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Soldații lui lovesc cu viteza lui de atac, așa că viteza de atac îi face să lovească mai repede.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q-ul o face foarte rapidă, așa că dă mai multe daune inamicilor mai lenți.",
@@ -77,5 +76,6 @@
  "Already crits, so this augment adds only its crit chance here.": "Dă deja lovituri critice, așa că această augmentare adaugă aici doar șansa ei de critic.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplică efectele la lovire, așa că fiecare lovitură îți scurtează și timpii de reîncărcare.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "O abilitate rotativă potrivit wiki, așa că dă mai multe daune și revine mai repede.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Poate da lovituri critice, iar acestea vindecă și ele, așa că un build de critic se vindecă din această abilitate."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Poate da lovituri critice, iar acestea vindecă și ele, așa că un build de critic se vindecă din această abilitate.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Cât timp Q-ul ei e activ, primește și 100 de rază de atac și 40% viteză de atac."
 }
