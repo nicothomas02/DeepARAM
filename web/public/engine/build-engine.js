@@ -109,6 +109,7 @@ var DeepEngine = (() => {
     mustHave: () => mustHave,
     nearTies: () => nearTies,
     ownedId: () => ownedId,
+    pairFits: () => pairFits,
     partnerOdds: () => partnerOdds,
     partnerPicks: () => partnerPicks,
     penSecond: () => penSecond,
@@ -144,7 +145,27 @@ var DeepEngine = (() => {
         rate: 0.991,
         base: 0.566,
         payoff: null,
-        holders: 450
+        holders: 450,
+        classes: {
+          ap: {
+            holders: 214,
+            built: 210,
+            base: 0.603,
+            fits: true
+          },
+          mixed: {
+            holders: 111,
+            built: 110,
+            base: 0.715,
+            fits: true
+          },
+          ad: {
+            holders: 129,
+            built: 127,
+            base: 0.463,
+            fits: true
+          }
+        }
       },
       {
         augment: 1029,
@@ -154,7 +175,27 @@ var DeepEngine = (() => {
         rate: 0.244,
         base: 0.081,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 129,
+            base: 0.098,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 23,
+            base: 0.113,
+            fits: true
+          },
+          ad: {
+            holders: 141,
+            built: 3,
+            base: 0.019,
+            fits: false
+          }
+        }
       },
       {
         augment: 1118,
@@ -164,7 +205,27 @@ var DeepEngine = (() => {
         rate: 0.207,
         base: 0.019,
         payoff: null,
-        holders: 179
+        holders: 179,
+        classes: {
+          ap: {
+            holders: 99,
+            built: 30,
+            base: 0.03,
+            fits: true
+          },
+          mixed: {
+            holders: 23,
+            built: 4,
+            base: 8e-3,
+            fits: true
+          },
+          ad: {
+            holders: 58,
+            built: 3,
+            base: 6e-3,
+            fits: true
+          }
+        }
       },
       {
         augment: 1029,
@@ -174,7 +235,27 @@ var DeepEngine = (() => {
         rate: 0.189,
         base: 0.053,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 106,
+            base: 0.067,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 10,
+            base: 0.038,
+            fits: true
+          },
+          ad: {
+            holders: 141,
+            built: 4,
+            base: 0.03,
+            fits: false
+          }
+        }
       },
       {
         augment: 1205,
@@ -184,7 +265,27 @@ var DeepEngine = (() => {
         rate: 0.137,
         base: 0.02,
         payoff: null,
-        holders: 351
+        holders: 351,
+        classes: {
+          ap: {
+            holders: 305,
+            built: 44,
+            base: 0.016,
+            fits: true
+          },
+          mixed: {
+            holders: 30,
+            built: 1,
+            base: 0.031,
+            fits: false
+          },
+          ad: {
+            holders: 17,
+            built: 3,
+            base: 0.07,
+            fits: true
+          }
+        }
       },
       {
         augment: 1311,
@@ -194,7 +295,27 @@ var DeepEngine = (() => {
         rate: 0.401,
         base: 0.156,
         payoff: null,
-        holders: 317
+        holders: 317,
+        classes: {
+          ap: {
+            holders: 267,
+            built: 123,
+            base: 0.19,
+            fits: true
+          },
+          mixed: {
+            holders: 22,
+            built: 4,
+            base: 0.027,
+            fits: true
+          },
+          ad: {
+            holders: 28,
+            built: 0,
+            base: 1e-3,
+            fits: false
+          }
+        }
       },
       {
         augment: 1044,
@@ -204,7 +325,27 @@ var DeepEngine = (() => {
         rate: 0.567,
         base: 0.262,
         payoff: null,
-        holders: 353
+        holders: 353,
+        classes: {
+          ap: {
+            holders: 306,
+            built: 194,
+            base: 0.309,
+            fits: true
+          },
+          mixed: {
+            holders: 39,
+            built: 5,
+            base: 0.018,
+            fits: true
+          },
+          ad: {
+            holders: 8,
+            built: 1,
+            base: 0,
+            fits: null
+          }
+        }
       },
       {
         augment: 1134,
@@ -214,7 +355,27 @@ var DeepEngine = (() => {
         rate: 0.195,
         base: 0.024,
         payoff: null,
-        holders: 185
+        holders: 185,
+        classes: {
+          ap: {
+            holders: 8,
+            built: 0,
+            base: 0,
+            fits: null
+          },
+          mixed: {
+            holders: 26,
+            built: 1,
+            base: 0,
+            fits: true
+          },
+          ad: {
+            holders: 154,
+            built: 35,
+            base: 0.029,
+            fits: true
+          }
+        }
       },
       {
         augment: 1048,
@@ -224,7 +385,27 @@ var DeepEngine = (() => {
         rate: 0.403,
         base: 0.238,
         payoff: null,
-        holders: 638
+        holders: 638,
+        classes: {
+          ap: {
+            holders: 301,
+            built: 29,
+            base: 0.011,
+            fits: true
+          },
+          mixed: {
+            holders: 96,
+            built: 48,
+            base: 0.339,
+            fits: true
+          },
+          ad: {
+            holders: 243,
+            built: 180,
+            base: 0.477,
+            fits: true
+          }
+        }
       },
       {
         augment: 1353,
@@ -234,7 +415,27 @@ var DeepEngine = (() => {
         rate: 0.449,
         base: 0.225,
         payoff: null,
-        holders: 579
+        holders: 579,
+        classes: {
+          ap: {
+            holders: 300,
+            built: 128,
+            base: 0.251,
+            fits: true
+          },
+          mixed: {
+            holders: 141,
+            built: 73,
+            base: 0.284,
+            fits: true
+          },
+          ad: {
+            holders: 142,
+            built: 59,
+            base: 0.166,
+            fits: true
+          }
+        }
       },
       {
         augment: 2018,
@@ -244,7 +445,27 @@ var DeepEngine = (() => {
         rate: 0.173,
         base: 0.031,
         payoff: null,
-        holders: 208
+        holders: 208,
+        classes: {
+          ap: {
+            holders: 155,
+            built: 31,
+            base: 0.039,
+            fits: true
+          },
+          mixed: {
+            holders: 28,
+            built: 5,
+            base: 0.017,
+            fits: true
+          },
+          ad: {
+            holders: 26,
+            built: 0,
+            base: 1e-3,
+            fits: false
+          }
+        }
       },
       {
         augment: 1206,
@@ -254,7 +475,27 @@ var DeepEngine = (() => {
         rate: 0.124,
         base: 0.021,
         payoff: null,
-        holders: 266
+        holders: 266,
+        classes: {
+          ap: {
+            holders: 11,
+            built: 0,
+            base: 0.025,
+            fits: false
+          },
+          mixed: {
+            holders: 56,
+            built: 3,
+            base: 0.014,
+            fits: true
+          },
+          ad: {
+            holders: 199,
+            built: 30,
+            base: 0.022,
+            fits: true
+          }
+        }
       },
       {
         augment: 1029,
@@ -264,7 +505,27 @@ var DeepEngine = (() => {
         rate: 0.209,
         base: 0.095,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 36,
+            base: 0.019,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 33,
+            base: 0.161,
+            fits: true
+          },
+          ad: {
+            holders: 141,
+            built: 64,
+            base: 0.268,
+            fits: true
+          }
+        }
       },
       {
         augment: 1029,
@@ -274,7 +535,27 @@ var DeepEngine = (() => {
         rate: 0.208,
         base: 0.105,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 109,
+            base: 0.142,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 20,
+            base: 0.127,
+            fits: true
+          },
+          ad: {
+            holders: 141,
+            built: 3,
+            base: 6e-3,
+            fits: true
+          }
+        }
       },
       {
         augment: 1030,
@@ -284,7 +565,27 @@ var DeepEngine = (() => {
         rate: 0.659,
         base: 0.464,
         payoff: null,
-        holders: 622
+        holders: 622,
+        classes: {
+          ap: {
+            holders: 582,
+            built: 386,
+            base: 0.499,
+            fits: true
+          },
+          mixed: {
+            holders: 42,
+            built: 24,
+            base: 0.141,
+            fits: true
+          },
+          ad: {
+            holders: 1,
+            built: 0,
+            base: 9e-3,
+            fits: null
+          }
+        }
       },
       {
         augment: 1324,
@@ -294,7 +595,27 @@ var DeepEngine = (() => {
         rate: 0.238,
         base: 0.034,
         payoff: null,
-        holders: 84
+        holders: 84,
+        classes: {
+          ap: {
+            holders: 60,
+            built: 18,
+            base: 0.042,
+            fits: true
+          },
+          mixed: {
+            holders: 18,
+            built: 2,
+            base: 0.036,
+            fits: true
+          },
+          ad: {
+            holders: 6,
+            built: 0,
+            base: 0,
+            fits: null
+          }
+        }
       },
       {
         augment: 1311,
@@ -304,7 +625,27 @@ var DeepEngine = (() => {
         rate: 0.12,
         base: 0.032,
         payoff: null,
-        holders: 317
+        holders: 317,
+        classes: {
+          ap: {
+            holders: 267,
+            built: 38,
+            base: 0.04,
+            fits: true
+          },
+          mixed: {
+            holders: 22,
+            built: 0,
+            base: 2e-3,
+            fits: false
+          },
+          ad: {
+            holders: 28,
+            built: 0,
+            base: 0,
+            fits: false
+          }
+        }
       },
       {
         augment: 1152,
@@ -316,7 +657,27 @@ var DeepEngine = (() => {
         payoff: {
           dmg: 0.23
         },
-        holders: 450
+        holders: 450,
+        classes: {
+          ap: {
+            holders: 214,
+            built: 9,
+            base: 0.017,
+            fits: true
+          },
+          mixed: {
+            holders: 111,
+            built: 21,
+            base: 0.087,
+            fits: true
+          },
+          ad: {
+            holders: 129,
+            built: 63,
+            base: 0.27,
+            fits: true
+          }
+        }
       },
       {
         augment: 1002,
@@ -328,7 +689,27 @@ var DeepEngine = (() => {
         payoff: {
           heal: 0.417
         },
-        holders: 195
+        holders: 195,
+        classes: {
+          ap: {
+            holders: 100,
+            built: 31,
+            base: 0.147,
+            fits: true
+          },
+          mixed: {
+            holders: 36,
+            built: 15,
+            base: 0.214,
+            fits: true
+          },
+          ad: {
+            holders: 59,
+            built: 19,
+            base: 0.081,
+            fits: true
+          }
+        }
       },
       {
         augment: 1390,
@@ -338,7 +719,27 @@ var DeepEngine = (() => {
         rate: 0.56,
         base: 0.401,
         payoff: null,
-        holders: 673
+        holders: 673,
+        classes: {
+          ap: {
+            holders: 606,
+            built: 351,
+            base: 0.443,
+            fits: true
+          },
+          mixed: {
+            holders: 51,
+            built: 19,
+            base: 0.131,
+            fits: true
+          },
+          ad: {
+            holders: 23,
+            built: 7,
+            base: 0.048,
+            fits: true
+          }
+        }
       },
       {
         augment: 1129,
@@ -348,7 +749,27 @@ var DeepEngine = (() => {
         rate: 0.275,
         base: 0.154,
         payoff: null,
-        holders: 382
+        holders: 382,
+        classes: {
+          ap: {
+            holders: 288,
+            built: 69,
+            base: 0.15,
+            fits: true
+          },
+          mixed: {
+            holders: 79,
+            built: 29,
+            base: 0.232,
+            fits: true
+          },
+          ad: {
+            holders: 19,
+            built: 7,
+            base: 0.015,
+            fits: true
+          }
+        }
       },
       {
         augment: 1356,
@@ -358,7 +779,27 @@ var DeepEngine = (() => {
         rate: 0.812,
         base: 0.636,
         payoff: null,
-        holders: 404
+        holders: 404,
+        classes: {
+          ap: {
+            holders: 17,
+            built: 4,
+            base: 0.045,
+            fits: true
+          },
+          mixed: {
+            holders: 66,
+            built: 46,
+            base: 0.33,
+            fits: true
+          },
+          ad: {
+            holders: 321,
+            built: 278,
+            base: 0.744,
+            fits: true
+          }
+        }
       },
       {
         augment: 1225,
@@ -368,7 +809,27 @@ var DeepEngine = (() => {
         rate: 0.54,
         base: 0.351,
         payoff: null,
-        holders: 389
+        holders: 389,
+        classes: {
+          ap: {
+            holders: 37,
+            built: 12,
+            base: 0.142,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 64,
+            base: 0.332,
+            fits: true
+          },
+          ad: {
+            holders: 264,
+            built: 135,
+            base: 0.396,
+            fits: true
+          }
+        }
       },
       {
         augment: 1056,
@@ -378,7 +839,27 @@ var DeepEngine = (() => {
         rate: 0.175,
         base: 0.064,
         payoff: null,
-        holders: 269
+        holders: 269,
+        classes: {
+          ap: {
+            holders: 244,
+            built: 39,
+            base: 0.064,
+            fits: true
+          },
+          mixed: {
+            holders: 17,
+            built: 6,
+            base: 0.108,
+            fits: true
+          },
+          ad: {
+            holders: 9,
+            built: 2,
+            base: 0.052,
+            fits: null
+          }
+        }
       },
       {
         augment: 2010,
@@ -388,7 +869,27 @@ var DeepEngine = (() => {
         rate: 0.517,
         base: 0.33,
         payoff: null,
-        holders: 323
+        holders: 323,
+        classes: {
+          ap: {
+            holders: 20,
+            built: 8,
+            base: 0.217,
+            fits: true
+          },
+          mixed: {
+            holders: 53,
+            built: 28,
+            base: 0.302,
+            fits: true
+          },
+          ad: {
+            holders: 253,
+            built: 131,
+            base: 0.356,
+            fits: true
+          }
+        }
       },
       {
         augment: 1225,
@@ -398,7 +899,27 @@ var DeepEngine = (() => {
         rate: 0.278,
         base: 0.148,
         payoff: null,
-        holders: 389
+        holders: 389,
+        classes: {
+          ap: {
+            holders: 37,
+            built: 16,
+            base: 0.131,
+            fits: true
+          },
+          mixed: {
+            holders: 90,
+            built: 19,
+            base: 0.068,
+            fits: true
+          },
+          ad: {
+            holders: 264,
+            built: 73,
+            base: 0.181,
+            fits: true
+          }
+        }
       },
       {
         augment: 3049,
@@ -409,7 +930,27 @@ var DeepEngine = (() => {
         base: 0.296,
         payoff: null,
         holders: 75,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 40,
+            built: 24,
+            base: 0.331,
+            fits: true
+          },
+          mixed: {
+            holders: 17,
+            built: 10,
+            base: 0.405,
+            fits: false
+          },
+          ad: {
+            holders: 18,
+            built: 14,
+            base: 0.182,
+            fits: true
+          }
+        }
       },
       {
         augment: 3049,
@@ -420,7 +961,27 @@ var DeepEngine = (() => {
         base: 0.107,
         payoff: null,
         holders: 75,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 40,
+            built: 11,
+            base: 0.121,
+            fits: true
+          },
+          mixed: {
+            holders: 17,
+            built: 9,
+            base: 0.112,
+            fits: true
+          },
+          ad: {
+            holders: 18,
+            built: 6,
+            base: 0.097,
+            fits: true
+          }
+        }
       },
       {
         augment: 2062,
@@ -431,7 +992,27 @@ var DeepEngine = (() => {
         base: 0.244,
         payoff: null,
         holders: 62,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 47,
+            built: 23,
+            base: 0.323,
+            fits: true
+          },
+          mixed: {
+            holders: 4,
+            built: 2,
+            base: 0.013,
+            fits: null
+          },
+          ad: {
+            holders: 12,
+            built: 1,
+            base: 0.012,
+            fits: true
+          }
+        }
       },
       {
         augment: 2010,
@@ -442,7 +1023,27 @@ var DeepEngine = (() => {
         base: 0.11,
         payoff: null,
         holders: 323,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 20,
+            built: 12,
+            base: 0.373,
+            fits: true
+          },
+          mixed: {
+            holders: 53,
+            built: 8,
+            base: 0.074,
+            fits: true
+          },
+          ad: {
+            holders: 253,
+            built: 34,
+            base: 0.101,
+            fits: true
+          }
+        }
       },
       {
         augment: 1026,
@@ -453,9 +1054,30 @@ var DeepEngine = (() => {
         base: 0.034,
         payoff: null,
         holders: 85,
-        check: "Nico's lead, tested in the archive 2026-11-25 (research/why-best/nico_leads.py): follow z 3.49 (Bonferroni gate 3.45), bought after the augment 71%, 10%+ of holders; Nico 2026-11-25: suggest it"
+        check: "Nico's lead, tested in the archive 2026-11-25 (research/why-best/nico_leads.py): follow z 3.49 (Bonferroni gate 3.45), bought after the augment 71%, 10%+ of holders; Nico 2026-11-25: suggest it",
+        classes: {
+          ap: {
+            holders: 36,
+            built: 6,
+            base: 0.035,
+            fits: true
+          },
+          mixed: {
+            holders: 9,
+            built: 2,
+            base: 0.033,
+            fits: null
+          },
+          ad: {
+            holders: 40,
+            built: 6,
+            base: 0.033,
+            fits: true
+          }
+        }
       }
-    ]
+    ],
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base; null under 10 holders). data/estimates/augment_item_classes.py, 2026-11-28."
   };
 
   // src/data/augment-item-shift.json
@@ -5728,7 +6350,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.24";
+  var ENGINE_VERSION = "1.4.25";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -5743,6 +6365,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
+    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -6241,7 +6864,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const prefix = ([...champ?.items ?? [], ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     const hasAd = [...champ?.items ?? [], ...champ?.rest ?? [], ...champ?.full ?? []].some((it) => it?.icon && (k.items[String(itemId(it.icon))] ?? []).includes("ad"));
     const fitsBuild = (id) => hasAd || taken.includes(ADAPT) || !(k.items[String(id)] ?? []).includes("ad");
-    const extra = RULES.augmentItems.on ? [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsBuild(x.item) && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsBuild(y.item)) === n).map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${22e4 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] })) : [];
+    const fitsPair = (x) => pairFits(x, champ?.typeShare) ?? fitsBuild(x.item);
+    const extra = RULES.augmentItems.on ? [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x) && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsPair(y)) === n).map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${22e4 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] })) : [];
     if (RULES.augmentShift.on && taken.length) {
       const pure = (t2) => t2.includes("ad") && !t2.includes("ap") ? "ad" : t2.includes("ap") && !t2.includes("ad") ? "ap" : "";
       const tags = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...champ?.full ?? []].map((it) => it?.icon ? pure(k.items[String(itemId(it.icon))] ?? []) : ""));
@@ -6308,6 +6932,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var TYPE_SWITCH = augment_type_switch_default.augments;
   var MIN_HOLDERS = 50;
   var AUGMENT_ITEMS = augment_items_default.pairs.filter((p) => p.holders >= MIN_HOLDERS);
+  function pairFits(p, typeShare) {
+    if (!RULES.pairFits.on || !typeShare || typeShare.ap + typeShare.ad <= 0) return null;
+    const kind = typeShare.ap >= 0.8 ? "ap" : typeShare.ap <= 0.2 ? "ad" : "mixed";
+    return p.classes?.[kind]?.fits ?? null;
+  }
   var PAYOFF_WORD = { dmg: "damage", heal: "healing", mitig: "damage mitigated" };
   function augmentItemWhy(p) {
     const pct = (x) => `${Math.round(x * 100)}%`;

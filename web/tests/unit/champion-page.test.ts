@@ -114,6 +114,14 @@ describe("DeepScore ranking of build lists", () => {
 });
 
 // Build styles on the card (Nico 2026-11-21: crit vs AP Ashe, everything follows the build, best DeepScore first).
+describe("every build style's path", () => {
+  it("never plans more than six items (crit Bel'Veth had its 3-item core, boots and 3 later items)", async () => {
+    const { champList } = await import("@/lib/champions");
+    const size = (c: { items: number[]; boots?: number; rest?: number[] }) => c.items.length + (c.boots !== undefined ? 1 : 0) + (c.rest?.length ?? 0);
+    for (const { id } of champList()) for (const b of championPage(id).builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
+  });
+});
+
 describe("champion card builds by style", () => {
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
