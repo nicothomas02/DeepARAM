@@ -285,9 +285,15 @@
     const all = await recBuilds;
     const b = all && all.champions && all.champions[champ.id.toLowerCase()];
     if (!b) { recBuilds = null; status(T("The recommended build isn't available here.")); return; }
-    const byId = (list, ids) => ids.map((id) => list.find((x) => x.id === id && !x.headliner)).filter(Boolean).map((x) => x.key);
+    // Mayhem sells some items under their own ids (Hubris 126697, Rite of Ruin 123430): a base id on the card finds
+    // that copy (any id from 100000 maps to id % 10000), after an exact match.
+    const base = (id) => (id >= 100000 ? id % 10000 : id);
+    const byId = (list, ids, mayhemCopies = false) =>
+      ids.map((id) => list.find((x) => x.id === id && !x.headliner) ||
+        (mayhemCopies ? list.find((x) => base(x.id) === base(id) && !x.headliner) : undefined))
+        .filter(Boolean).map((x) => x.key);
     const boots = new Set(meta.items.filter((i) => i.slot === "boots").map((i) => i.key));
-    let items = byId(meta.items, b.items);
+    let items = byId(meta.items, b.items, true);
     const boot = items.find((k) => boots.has(k));
     items = [...(boot ? [boot] : []), ...items.filter((k) => !boots.has(k)).slice(0, 5)];
     const augs = byId(meta.augments, b.augments).slice(0, augmentSlots());

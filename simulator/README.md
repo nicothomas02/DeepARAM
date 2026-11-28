@@ -105,7 +105,7 @@ Settings: `start_distance`, `enemy_spread` (fight), `dodge_chance` 0.75, `reacti
 
 ## Items and augments
 
-`data/item_effects.json` is hand-written: which items exist, which roles they suit, and their passives as effect keys. `tools/build_items.py` reads each item's name, cost and stats from the game's own item data on the live patch, and the passive numbers the item bin holds (`mDataValues`, with Riot's ARAM and then Mayhem overrides applied) replace the hand-written values; its `BIN_EFFECTS` table lists which effect key comes from which value. It writes `data/items.json`. The remaining passive values (for example Kraken's damage, Titanic's on-hit, Shojin's amp and Sunfire's aura) are tooltip values as best known and should be checked in game. Effect keys:
+`data/item_effects.json` is hand-written: which items exist, which roles they suit, and their passives as effect keys. `tools/build_items.py` reads each item's name, cost and stats from the game's own item data on the live patch, and the passive numbers the item bin holds (`mDataValues`, with Riot's ARAM and then Mayhem overrides applied) replace the hand-written values; its `BIN_EFFECTS` table lists which effect key comes from which value. It writes `data/items.json`. Every legendary's passive was checked against the League wiki's 16.23 text and the item bin on 2026-11-28 (`tests/champ_sanity.cpp` holds the wiki numbers); passives or parts not modeled say so in the item's `note`. Effect keys:
 
 | Key | Meaning |
 |---|---|
@@ -127,8 +127,31 @@ Settings: `start_distance`, `enemy_spread` (fight), `dodge_chance` 0.75, `reacti
 | `burn_*` | damage over time after an ability hits |
 | `proc_*`, `active_*` | Luden's-style procs and active items |
 | `aura_flat`, `aura_bonus_hp` | Sunfire-style aura damage per second |
+| `key~ranged` | replaces `key` for ranged champions (Blade of the Ruined King's 6%, Titanic's halves...) |
+| `key_b1`, `key_b18` | a value that holds to level 8 and grows evenly from 9 to 18 (the bin's level-9 breakpoints: Kraken Slayer, Immortal Shieldbow) |
+| `giant_slayer_max`, `giant_slayer_hp` | Lord Dominik's: more damage by the target's bonus Health, up to the max at this much |
+| `energized`, `energize_*` | Energized items (6 stacks per attack plus `energize_bonus`, 1 per 24 units moved, fires at 100): `energize_magic` (bouncing to `energize_targets`; Statikk's grow at levels 6/10/14), `energize_cur_hp`, `energize_lethality`; `energize_on_ability` lets ability damage fire it (Voltaic) |
+| `seethe_*`, `phantom_after` | Rageblade: attack speed per attack (4 stacks, lost after a pause); Phantom Hit only at full stacks |
+| `flurry_*` | Yun Tal: attack speed on attacking, its cooldown cut by each attack and more by crits |
+| `barrage_*` | Fiendhunter Bolts: attacks after your ultimate gain attack speed and crit (or deal true damage on a crit) |
+| `overdrive_*` | Experimental Hexplate: attack speed after your ultimate |
+| `sky_*` | Sundered Sky: a crit and heal on the first attack on each champion per cooldown |
+| `juxta_*` | Terminus: armor and magic penetration per Light/Dark pair of hits |
+| `vile_*` | Bloodletter's Curse: MR reduction stacks from ability and passive magic damage |
+| `focus_*` | Spear of Shojin: ability damage per stack, one per damaging cast |
+| `ramp_amp_*`, `ramp_omnivamp` | Riftmaker, Liandry's, Haunting Guise: damage up per second in combat, to a cap (omnivamp at the cap) |
+| `hypershot_*` | Horizon Focus: ability damage from far marks the target to take more damage |
+| `dist_amp_*` | Hexoptics C44: basic damage up by distance |
+| `low_hp_amp*` | Shadowflame: magic and true damage crit targets below a Health share |
+| `delay_taken`, `delay_duration` | Death's Dance: part of the damage taken comes in over a few seconds; a kill clears it |
+| `resist_boost(_after)` | Jak'Sho: more bonus resists after a few seconds in combat |
+| `magic_shield_own_hp` | Kaenic Rookern: a max-Health shield against magic damage |
+| `spell_shield_cd`, `spell_shield_reset` | a spell shield; champion damage restarts its timer (Banshee's, Edge of Night) |
+| `item_hp_amp`, `awe_ad_max_mana`, `awe_ap_bonus_mana`, `awe_hp_bonus_mana`, `hsp_pct_per_bonus_mana`, `crit_per_bonus_hp`, `ah_per_bonus_ad`, `as_per_hsp` | stat conversions (Warmog's, Manamune, Archangel's, Winter's Approach, Diadem, Atma's, Endless Hunger, Blossoming Dawn) |
+| `stack_crit`, `stack_first_ad` | stacking buffs: crit per stack (Rite of Ruin), extra AD on the first stack (Hubris) |
+| `trig_splash_*`, `trig_base_ad` | trigger amounts for the other enemies hit (Titanic, Ultra Hydra) and by base AD (Hullbreaker) |
 
-`item_effects.json` lists every item the Howling Abyss shop sells (consumables aside) plus the items augments hand out, in groups: `boots`, `items` (legendaries), `components`, `starters` and `rewards`. Only boots and legendaries go into the build search; the rest can be put in a build by hand. Move speed, tenacity and heal and shield power come from the item bin as the effect keys `ms`, `ms_pct`, `tenacity` and `heal_shield_power`.
+`item_effects.json` lists every item the Howling Abyss shop sells (consumables aside) plus the items augments hand out, in groups: `boots`, `items` (legendaries), `components`, `starters`, `rewards` and `transforms` (Muramana, Seraph's Embrace, Fimbulwinter and Diadem of Songs, the items Mana Charge items become, at the bin's full mana; the untransformed items count only their own mana). Only boots and legendaries go into the build search; the rest can be put in a build by hand. Move speed, tenacity and heal and shield power come from the item bin as the effect keys `ms`, `ms_pct`, `tenacity` and `heal_shield_power`.
 
 Items that share a group in `item_effects.json` (`group`: Last Whisper, Blight, Hydra, Lifeline, Magical Opus) can't be in one build, as in the game: `--items` with two of them is an error and the build search skips such pairs. Move speed goes through the game's soft caps (above 415 only 80% counts, above 490 only 50%).
 

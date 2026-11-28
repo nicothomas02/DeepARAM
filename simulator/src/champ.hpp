@@ -309,7 +309,7 @@ struct Library {
     // listed: the build was given by hand, so an empty one means no items at all.
     void equipEnemy(EnemyProfile& p, int level, bool listed = false) const;
     // The pick-weighted average enemy's HP, armor and magic resist at this level: the training dummy's defaults.
-    std::array<double, 3> averageEnemy(int level) const;
+    std::array<double, 4> averageEnemy(int level) const;  // HP, armor, MR, bonus HP
     void validate(const Build& b) const;
 
     json::Value enemyPool;
