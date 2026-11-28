@@ -517,12 +517,9 @@
     if (JSON.stringify(ids) === JSON.stringify(offer)) return false;
     const taken = game ? getTaken(game) : [];
     if (ids.length) {
-      // A card that changed while the other two stayed was rerolled: neither it nor its replacement can be again.
-      const kept = ids.filter((id) => offer.includes(id));
-      // (3 cards, or 4 under Maestro)
-      if (offer.length >= 3 && ids.length === offer.length && kept.length === ids.length - 1) {
-        for (const id of [...offer, ...ids]) if (!kept.includes(id)) rerolled.add(id);
-      }
+      // Cards that changed while at least one stayed were rerolled: neither they nor their replacements can be again
+      // (engine rerolledBetween: two rerolls can fall between reads, so every changed card counts).
+      for (const id of window.DeepEngine.rerolledBetween(offer, ids)) rerolled.add(id);
       ids.forEach((id) => seen.add(id));
       sawOffer = true;
     } else if (offer.length && game) { closedAt = game.t; owed = Math.max(0, owed - 1); }
@@ -611,7 +608,7 @@
   document.addEventListener("toggle", (e) => { if (e.target.matches?.("details.best")) bestOpen = e.target.open; }, true);
   const resetTrack = () => { seen = new Set(); rerolled = new Set(); };
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [] });
   // The site's tier colours (S red, A orange, B yellow, C blue, D grey), on the number alone (Nico: one value).
   const tierCls = (ds) => `t-${deepTier(ds).toLowerCase()}`;
 

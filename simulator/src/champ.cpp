@@ -253,7 +253,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.noHaste = a["no_haste"].asBool(false);
         ab.refundOnly = a["cast_for_refund"].asBool(false);
         ab.spinning = a["spinning"].asBool(false);
+        ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
+        ab.canCrit = a["can_crit"].asBool(false);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -1117,6 +1119,20 @@ private:
         return out;
     }
 
+    // A "<key>__ranged" value replaces "<key>" for ranged champions (the client's ranged numbers, e.g. Symphony of
+    // War's Lethal Tempo and Conqueror heal); melee champions keep "<key>".
+    static Bag forRange(const Bag& b, bool ranged) {
+        static const std::string tag = "__ranged";
+        auto isRanged = [](const std::string& k) { return k.size() > tag.size() && k.compare(k.size() - tag.size(), tag.size(), tag) == 0; };
+        Bag out;
+        for (const auto& [k, v] : b)
+            if (!isRanged(k)) out[k] = v;
+        if (ranged)
+            for (const auto& [k, v] : b)
+                if (isRanged(k)) out[k.substr(0, k.size() - tag.size())] = v;
+        return out;
+    }
+
     static bool immobilizes(const Ability& a) { return !a.cc.empty() && a.cc != "slow" && a.cc != "silence"; }
 
     // Adaptive Force: Ability Power, or 0.6 bonus AD each when the build has more AD than AP.
@@ -1161,9 +1177,16 @@ private:
             hasImmobilize_ |= immobilizes(a);
         }
         double bestBlade = -1;
+        // Melee or ranged for the "__ranged" values: Draw Your Sword makes you melee, Kayle's kit ranged from level 6.
+        bool rangedFor = ch_.ranged;
         for (const Effect* e : effects) {
-            addBag(atLevel(e->stats), stats);
-            bags_.push_back(atLevel(e->effects));
+            if (get(e->effects, "sword_ad") > 0) rangedFor = false;
+            if (get(e->effects, "attack_range_set") > ch_.attackRange && sc_.level >= get(e->effects, "attack_range_level"))
+                rangedFor = true;
+        }
+        for (const Effect* e : effects) {
+            addBag(forRange(atLevel(e->stats), rangedFor), stats);
+            bags_.push_back(forRange(atLevel(e->effects), rangedFor));
             const Bag& f = bags_.back();
             addBag(f, fx_);
             if (lib_.items.count(e->key) && &lib_.items.at(e->key) == e) addBag(f, itemFx_);
@@ -1191,6 +1214,16 @@ private:
         }
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;
+        // Awe (wiki): Manamune / Muramana 2% maximum mana as bonus AD, Archangel's 1% and Seraph's 2% bonus mana as AP,
+        // Winter's Approach / Fimbulwinter 15% bonus mana as health. Manaflow's grown mana is not counted (no stacks).
+        // Before the conversions below, so ADAPt also turns Awe's AD into AP; with No Mana, No Problem items give no
+        // mana, so only the champion's own mana counts. Mana champions only (items give energy champions no mana).
+        if (ch_.resource == 1) {
+            const double itemMana = get(fx_, "mana_to_ap") > 0 ? 0.0 : get(stats, "mana");
+            stats["ad"] += get(fx_, "awe_ad_max_mana") * (ch_.mana + ch_.manaG * g + itemMana);
+            stats["ap"] += get(fx_, "awe_ap_bonus_mana") * itemMana;
+            stats["hp"] += get(fx_, "awe_hp_bonus_mana") * itemMana;
+        }
         bonusAd_ = get(stats, "ad");
         ap_ = get(stats, "ap");
         // AP that grows with level (Witchful Thinking: ap_min at level 1 up to ap_max at 18).
@@ -1276,12 +1309,17 @@ private:
         mana_ = maxMana_;
         manaT_ = 0;
         costMult_ = 1.0 + get(fx_, "cost_mult");
+        // Vladimir's Crimson Pact: 160% of his ability power as bonus Health and 3.33% of his bonus
+        // Health as ability power; the two do not feed each other (League wiki), so each reads the
+        // other stat before this conversion.
+        const double pactHp = get(fx_, "hp_per_ap") * ap_;
         bonusHp_ = get(stats, "hp") + (hasImmobilize_ ? get(fx_, "cc_hp") : 0.0) +
-                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0);
+                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0) + pactHp;
         const double baseHp = ch_.hp + ch_.hpG * g + rules_.mayhemHp(sc_.level, ch_.ranged);  // Mayhem bonus base health
-        maxHp_ = (baseHp + bonusHp_) * (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        const double hpScale = (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        maxHp_ = (baseHp + bonusHp_) * hpScale;
         bonusHp_ = maxHp_ - baseHp;
-        ap_ += get(fx_, "ap_per_bonus_hp") * bonusHp_ * (1.0 + get(fx_, "ap_amp"));  // Lich Brain
+        ap_ += get(fx_, "ap_per_bonus_hp") * (bonusHp_ - pactHp * hpScale) * (1.0 + get(fx_, "ap_amp"));  // Lich Brain, Crimson Pact
         double hpLethality = 0;
         if (get(fx_, "hp_to_lethality") > 0) {  // Gift of the Drowned: bonus Health becomes Lethality
             hpLethality = get(fx_, "hp_to_lethality") * bonusHp_;
@@ -1294,6 +1332,10 @@ private:
         bonusArmor_ = get(stats, "armor") + (hasDash_ ? get(fx_, "dash_armor") : 0.0) + rules_.mayhemResist(ch_.ranged);
         armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         bonusMr_ = get(stats, "mr") + (hasDash_ ? get(fx_, "dash_mr") : 0.0) + rules_.mayhemResist(ch_.ranged);
+        // "Increase your bonus armor / magic resistance by X%" (Fortified, Mystic Guard, Steadfaster Presence).
+        bonusArmor_ *= 1.0 + get(fx_, "bonus_armor_pct");
+        armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
+        bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct");
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
         // Resists-to-AD passives (Rammus' Spiked Shell: 15% of total armor and magic resist).
         bonusAd_ += get(fx_, "ad_per_armor") * armor_ + get(fx_, "ad_per_mr") * mr_;
@@ -2451,7 +2493,7 @@ private:
         const double conduitDur = get(fx_, "conduit_duration");
         if (conduitDur > 0 && e->alive && t_ >= e->conduitAt) {
             e->conduitAt = t_ + 1.0;
-            deal(e, get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
+            deal(e, get(fx_, "conduit_flat") + get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
             reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * conduitDur, 0.0, false);
         }
         if (!first) return;
@@ -2497,8 +2539,13 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
-        // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage.
-        const double amp = abilityAmp_ * abilityCritFactor() * spellAmp * (1.0 + crit_ * spellCrit);
+        // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
+        // changes an ability that can already crit (wiki notes). One that crits like an attack (can_crit: Gangplank Q)
+        // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
+        const bool alreadyCrits = a.crits || a.canCrit;
+        if (alreadyCrits) spellCrit = 0;
+        const double ownCrit = a.canCrit ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        const double amp = abilityAmp_ * (alreadyCrits ? 1.0 : abilityCritFactor()) * ownCrit * spellAmp * (1.0 + crit_ * spellCrit);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;
@@ -3048,7 +3095,8 @@ private:
                    get(f, p + "own_hp") * maxHp_ + get(f, p + "bonus_hp") * bonusHp_ +
                    get(f, p + "bonus_armor") * bonusArmor_ + get(f, p + "bonus_mr") * bonusMr_ +
                    get(f, p + "max_mana") * maxMana_;
-        if (e) v += get(f, p + "max_hp") * e->maxHp + get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
+        if (e) v += (get(f, p + "max_hp") + get(f, p + "max_hp_per_ap") * ap_ + get(f, p + "max_hp_per_bonus_ad") * bonusAd_) * e->maxHp +
+                    get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
         return v;
     }
     DamageType typeOf(double code) const {
@@ -3090,10 +3138,20 @@ private:
         const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
         const DamageType type = typeOf(get(f, "trig_type", 1));
         const double onhit = get(f, "trig_onhit"), cc = get(f, "trig_cc");
+        // An inner ring that takes less (Endless Decimation: the handle's 240 radius takes 50%; only enemies on
+        // the outer edge heal you and cut the cooldown).
+        const double inner = get(f, "trig_inner_radius");
+        int outer = 0;
         for (Enemy* h : hit) {
             if (!h->alive) continue;
-            const double dmg = amountOf(f, "trig_", h) * scale * count * critF;
+            const bool inRing = inner > 0 && distTo(*h) < inner;
+            if (!inRing) ++outer;
+            const double dmg = amountOf(f, "trig_", h) * scale * count * critF * (inRing ? get(f, "trig_inner_scale", 1.0) : 1.0);
             if (dmg > 0) deal(h, dmg, type, SrcItems);
+            // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
+            // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
+            if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
+                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * get(f, "trig_burn_ticks"), 0.0, false);
             if (onhit > 0) {
                 applyOnHit(h, onhit * count);
                 // Ethereal Weapon: an ability's on-hit also triggers Mystic Punch (Nico 2026-11-20,
@@ -3108,7 +3166,10 @@ private:
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I');
-        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + get(f, "trig_heal_missing") * (maxHp_ - myHp_)) * scale * hsp_;
+        if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
+            ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
+        const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
+        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_;
         if (heal_ > 0) heal(heal_);
         return true;
     }

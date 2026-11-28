@@ -1,6 +1,98 @@
 {
  "source": "wiki.leagueoflegends.com Template:Data pages on each champion's page",
  "fetched": "2026-11-28",
+ "spin_to_win": {
+  "eligible": {
+   "Ahri": [
+    "W",
+    "R"
+   ],
+   "Amumu": [
+    "E"
+   ],
+   "Ambessa": [
+    "E"
+   ],
+   "Darius": [
+    "Q"
+   ],
+   "Draven": [
+    "Q",
+    "E",
+    "R"
+   ],
+   "Garen": [
+    "E"
+   ],
+   "Hecarim": [
+    "Q"
+   ],
+   "Jax": [
+    "E"
+   ],
+   "Katarina": [
+    "P",
+    "R"
+   ],
+   "Kayn": [
+    "Q"
+   ],
+   "Lillia": [
+    "Q"
+   ],
+   "Naafiri": [
+    "E"
+   ],
+   "Nocturne": [
+    "P"
+   ],
+   "Rammus": [
+    "Q"
+   ],
+   "Renekton": [
+    "Q",
+    "E"
+   ],
+   "RekSai": [
+    "Q"
+   ],
+   "Riven": [
+    "Q"
+   ],
+   "Samira": [
+    "W",
+    "R"
+   ],
+   "Sylas": [
+    "P"
+   ],
+   "MonkeyKing": [
+    "R"
+   ],
+   "Tryndamere": [
+    "E"
+   ],
+   "XinZhao": [
+    "R"
+   ],
+   "Zed": [
+    "E"
+   ]
+  },
+  "pending": {
+   "Akshan": [
+    "Q",
+    "E"
+   ],
+   "Lillia": [
+    "W",
+    "E"
+   ],
+   "Poppy": [
+    "R"
+   ]
+  }
+ },
  "champions": {
   "Aatrox": {
    "name": "Aatrox",
@@ -11758,15 +11850,15 @@
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Randuin's Omen",
-       "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
-      },
-      {
        "item": "Ravenous Hydra",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Stridebreaker",
+       "item": "Randuin's Omen",
+       "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
+      },
+      {
+       "item": "Profane Hydra",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
@@ -11774,7 +11866,7 @@
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Profane Hydra",
+       "item": "Stridebreaker",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       }
      ],

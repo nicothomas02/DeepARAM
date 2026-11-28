@@ -42,11 +42,10 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "她的R會推開敵人，讓他們撞到彼此或牆上，造成額外傷害。",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "他的Q是旋轉技能，所以傷害更高、冷卻更快。",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "她的R和撿起匕首都算作旋轉，所以傷害更高，R的冷卻也更快。",
- "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "他的Q飛斧、E和R都算作旋轉，所以傷害更高、冷卻更快。",
+ "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "他的Q飛斧和R都算作旋轉，所以傷害更高、冷卻更快。",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "她的W和R是旋轉技能，所以傷害更高、冷卻更快。",
  "His passive spin counts as spinning, so it deals more damage.": "他的被動旋轉算作旋轉，所以傷害更高。",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "他的Q可以暴擊，額外的暴擊傷害讓它打得更痛。",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q持續期間她還獲得150攻擊距離和75%攻擊速度。",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "她是整場都在普攻的法師英雄，所以每次普攻都附帶她75%的魔法攻擊。",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "他的沙兵按他的攻擊速度出擊，所以攻速讓沙兵打得更快。",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "她的Q讓她非常快，所以對比她慢的敵人造成更多傷害。",
@@ -72,7 +71,14 @@
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "她的W每次施放召喚師技能都會射出飛彈，而每次彈射都會讓標記更快轉好。",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "她的W每次施放召喚師技能都會射出飛彈，標記轉得越快，施放次數越多。",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召喚師技能都會射出飛彈，所以三層閃現就是三輪飛彈。",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "他的Q飛斧、E和R都算作旋轉，所以傷害更高、冷卻更快。",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "在她身上改為提供125%額外攻擊速度，而不是技能急速。",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斬擊都會觸發攻擊特效，所以每次斬擊都會縮短他的冷卻。",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持續傷害計為65%，且每一跳只有在她保持600碼以上距離時才算。",
- "Already crits, so this augment adds only its crit chance here.": "本身就能暴擊，所以這個強化符文在這裡只增加它的暴擊機率。"
+ "Already crits, so this augment adds only its crit chance here.": "本身就能暴擊，所以這個強化符文在這裡只增加它的暴擊機率。",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "會觸發攻擊特效，所以每次命中也會縮短你的冷卻。",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "據維基這是旋轉技能，所以傷害更高、冷卻更快。",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q持續期間她還獲得100攻擊距離和40%攻擊速度。",
+ "She can't cast her R while this augment's barrage is firing.": "這個強化符文的連射期間，她無法施放R。"
 }
