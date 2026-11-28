@@ -1192,6 +1192,16 @@ private:
         }
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;
+        // Awe (wiki): Manamune / Muramana 2% maximum mana as bonus AD, Archangel's 1% and Seraph's 2% bonus mana as AP,
+        // Winter's Approach / Fimbulwinter 15% bonus mana as health. Manaflow's grown mana is not counted (no stacks).
+        // Before the conversions below, so ADAPt also turns Awe's AD into AP; with No Mana, No Problem items give no
+        // mana, so only the champion's own mana counts. Mana champions only (items give energy champions no mana).
+        if (ch_.resource == 1) {
+            const double itemMana = get(fx_, "mana_to_ap") > 0 ? 0.0 : get(stats, "mana");
+            stats["ad"] += get(fx_, "awe_ad_max_mana") * (ch_.mana + ch_.manaG * g + itemMana);
+            stats["ap"] += get(fx_, "awe_ap_bonus_mana") * itemMana;
+            stats["hp"] += get(fx_, "awe_hp_bonus_mana") * itemMana;
+        }
         bonusAd_ = get(stats, "ad");
         ap_ = get(stats, "ap");
         // AP that grows with level (Witchful Thinking: ap_min at level 1 up to ap_max at 18).

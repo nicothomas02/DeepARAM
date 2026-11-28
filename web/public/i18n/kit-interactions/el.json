@@ -42,11 +42,10 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Το R της σπρώχνει τους εχθρούς, που πέφτουν ο ένας πάνω στον άλλο ή σε τοίχους, για επιπλέον ζημιά.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Το Q του είναι περιστροφική ικανότητα, οπότε κάνει περισσότερη ζημιά και επανέρχεται νωρίτερα.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Το R της και το μάζεμα των στιλέτων μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και το R επανέρχεται νωρίτερα.",
- "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Τα τσεκούρια του Q, το E και το R του μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
+ "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Τα τσεκούρια του Q και το R του μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Το W και το R της είναι περιστροφικές ικανότητες, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
  "His passive spin counts as spinning, so it deals more damage.": "Η περιστροφή της παθητικής του μετρά ως περιστροφική, οπότε κάνει περισσότερη ζημιά.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Το Q του μπορεί να κάνει κρίσιμο, οπότε η επιπλέον κρίσιμη ζημιά το κάνει πολύ πιο δυνατό.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Όσο είναι ενεργό το Q της, παίρνει επίσης 150 εμβέλεια επίθεσης και 75% ταχύτητα επίθεσης.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Είναι πρωταθλήτρια AP που επιτίθεται όλο το παιχνίδι, οπότε κάθε επίθεση παίρνει το 75% του AP της.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Οι στρατιώτες του χτυπούν με τη δική του ταχύτητα επίθεσης, οπότε η ταχύτητα επίθεσης τους κάνει πιο γρήγορους.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Το Q της την κάνει πολύ γρήγορη, οπότε κάνει περισσότερη ζημιά σε πιο αργούς εχθρούς.",
@@ -72,10 +71,14 @@
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, και οι αναπηδήσεις φέρνουν το Σημάδι πίσω νωρίτερα.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, και πιο γρήγορο Σημάδι σημαίνει περισσότερες χρήσεις.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, άρα τρία φορτία Flash σημαίνουν τρεις ριπές.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Τα τσεκούρια του Q, το E και το R του μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "Σε αυτήν δίνει 125% επιπλέον ταχύτητα επίθεσης αντί για επιτάχυνση ικανοτήτων.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Το Q του εφαρμόζει εφέ χτυπήματος σε κάθε χτύπημα, οπότε κάθε χτύπημα μειώνει τους χρόνους επαναφόρτισής του.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Το E της μετρά στο 65% ως ζημιά με την πάροδο του χρόνου, και κάθε χτύπημα μετρά μόνο όσο μένει 600 ή περισσότερες μονάδες μακριά.",
  "Already crits, so this augment adds only its crit chance here.": "Ήδη κάνει κρίσιμα, οπότε αυτή η ενίσχυση προσθέτει εδώ μόνο την πιθανότητα κρίσιμου.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Εφαρμόζει εφέ χτυπήματος, οπότε κάθε χτύπημα μειώνει και τους χρόνους επαναφόρτισής σου.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Περιστροφική ικανότητα σύμφωνα με το wiki, οπότε κάνει περισσότερη ζημιά και επανέρχεται πιο γρήγορα.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Μπορεί να κάνει κρίσιμα, και αυτά τα κρίσιμα θεραπεύουν επίσης, οπότε ένα build κρίσιμων θεραπεύεται από αυτή την ικανότητα."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Μπορεί να κάνει κρίσιμα, και αυτά τα κρίσιμα θεραπεύουν επίσης, οπότε ένα build κρίσιμων θεραπεύεται από αυτή την ικανότητα.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Όσο είναι ενεργό το Q της, παίρνει επίσης 100 εμβέλεια επίθεσης και 40% ταχύτητα επίθεσης.",
+ "She can't cast her R while this augment's barrage is firing.": "Δεν μπορεί να χρησιμοποιήσει το R της όσο ρίχνει η καταιγίδα βολών αυτής της ενίσχυσης."
 }
