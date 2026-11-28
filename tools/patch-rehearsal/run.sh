@@ -35,7 +35,7 @@ step() {
   local soft=0
   if [ "$1" = "--soft" ]; then soft=1; shift; fi   # a soft step's failure is reported but doesn't fail the rehearsal
   local name=$1; shift
-  local log="$OUT/logs/$(echo "$name" | tr ' /' '__').log"
+  local log="$OUT/logs/$(echo "$name" | tr -c "A-Za-z0-9._-" "_" | sed "s/_*$//").log"
   local t0=$(date +%s)
   ( "$@" ) > "$log" 2>&1
   local rc=$? dt=$(( $(date +%s) - t0 ))
