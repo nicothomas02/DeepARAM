@@ -78,8 +78,7 @@ def main():
         a, item = pr["augment"], pr["item"]
         augs = {a, a - 1000} if 1000 <= a < 2000 else {a}
         out = {}
-        for k in ("ap", "mixed", "ad"):
-            h = [r for r in rows if r[0] == k and r[2] & augs]
+        def judge(h):
             built = sum(1 for r in h if item in r[3])
             exp = 0.0
             for ch, n in collections.Counter(r[1] for r in h).items():
@@ -87,13 +86,26 @@ def main():
                 if rest:
                     exp += n * sum(1 for r in rest if item in r[3]) / len(rest)
             b = exp / len(h) if h else 0.0
-            fits = None if len(h) < MIN_HOLDERS else wilson_low(built, len(h)) > b
-            out[k] = {"holders": len(h), "built": built, "base": round(b, 3), "fits": fits}
+            return built, b, (None if len(h) < MIN_HOLDERS else wilson_low(built, len(h)) > b)
+
+        for k in ("ap", "mixed", "ad"):
+            h = [r for r in rows if r[0] == k and r[2] & augs]
+            built, b, fits = judge(h)
+            # One champion can't carry a kind (Items thread 2026-11-28: 11 of the 12 mages building BotRK with Dual
+            # Wield were Kai'Sa, ap 0.82 but 18% AD): a "holds" must survive leaving out the champion with the most
+            # builders; if it doesn't, or too few holders are left, the kind has no verdict (null).
+            top = collections.Counter(r[1] for r in h if item in r[3]).most_common(1)
+            if fits and top:
+                _, _, without = judge([r for r in h if r[1] != top[0][0]])
+                if not without:
+                    fits = None
+            out[k] = {"holders": len(h), "built": built, "base": round(b, 3), "fits": fits,
+                      "top_builder_share": round(top[0][1] / built, 2) if top and built else 0}
         pr["classes"] = out
     data["classes_note"] = ("classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or "
                             "less, mixed between), holders, how many built the item, the same champions' rate without the "
-                            "augment, and fits (one-sided 95% lower bound above that base; null under "
-                            f"{MIN_HOLDERS} holders). data/estimates/augment_item_classes.py, 2026-11-28.")
+                            "augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; "
+                            f"null under {MIN_HOLDERS} holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28.")
     with open(PAIRS, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")

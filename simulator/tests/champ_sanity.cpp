@@ -366,12 +366,29 @@ int main(int argc, char** argv) {
         };
         auto withoutDebuff = [](ChampionKit c, char slot) {
             for (auto& a : c.abilities)
-                if (a.slot == slot) a.debuffMr = a.debuffArmor = a.debuffAmp = 0;
+                if (a.slot == slot) a.debuffMr = a.debuffArmor = a.debuffAmp = a.debuffMrFlat = a.debuffArmorFlat = 0;
             return c;
         };
         const ChampionKit* karthus = lib.find("Karthus");
         CHECK(karthus && dpsOf(*karthus) > dpsOf(withoutDebuff(*karthus, 'W')), "Wall of Pain's Magic Resist cut adds damage");
         CHECK(vlad && dpsOf(*vlad) > dpsOf(withoutDebuff(*vlad, 'R')), "Hemoplague's damage amplification adds damage");
+        // Resist cuts (League wiki): Caustic Spittle 15-27% Armor and Magic Resist in ARAM, Radiant Blast
+        // 15% of both, Allure 35-45% Magic Resist, all for 4 s; flat cuts: Thrill of the Hunt 15-25
+        // Armor for 4 s, Gatling Gun up to 20 Armor and Magic Resist.
+        struct Cut { const char* champ; char slot; double mr, armor, mrFlat, armorFlat; const char* what; };
+        for (const Cut& c : {Cut{"KogMaw", 'Q', 0.27, 0.27, 0, 0, "Caustic Spittle"}, Cut{"Kayle", 'Q', 0.15, 0.15, 0, 0, "Radiant Blast"},
+                             Cut{"Evelynn", 'W', 0.45, 0, 0, 0, "Allure"}, Cut{"Rengar", 'R', 0, 0, 0, 25, "Thrill of the Hunt"},
+                             Cut{"Corki", 'E', 0, 0, 20, 20, "Gatling Gun"}}) {
+            const ChampionKit* k = lib.find(c.champ);
+            const Ability* ab = nullptr;
+            if (k)
+                for (const auto& a : k->abilities)
+                    if (a.slot == c.slot) ab = &a;
+            CHECK(ab && std::abs(ab->debuffMr - c.mr) < 1e-6 && std::abs(ab->debuffArmor - c.armor) < 1e-6 &&
+                      std::abs(ab->debuffMrFlat - c.mrFlat) < 1e-6 && std::abs(ab->debuffArmorFlat - c.armorFlat) < 1e-6,
+                  (std::string(c.what) + "'s resist cut matches the wiki").c_str());
+            CHECK(k && dpsOf(*k) > dpsOf(withoutDebuff(*k, c.slot)), (std::string(c.what) + "'s resist cut adds damage").c_str());
+        }
         const ChampionKit* mundo = lib.find("DrMundo");
         CHECK(mundo && !mundo->abilities[1].hits.empty() && mundo->abilities[1].hits[0].perSecond,
               "Heart Zapper deals its damage every second");
