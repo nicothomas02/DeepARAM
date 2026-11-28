@@ -42,7 +42,7 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "她的R会推开敌人，让他们撞到彼此或墙上，造成额外伤害。",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "他的Q是旋转技能，所以伤害更高、冷却更快。",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "她的R和捡起匕首都算作旋转，所以伤害更高，R的冷却也更快。",
- "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "他的Q飞斧和R都算作旋转，所以伤害更高、冷却更快。",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "他的Q飞斧、E和R都算作旋转，所以伤害更高、冷却更快。",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "她的W和R是旋转技能，所以伤害更高、冷却更快。",
  "His passive spin counts as spinning, so it deals more damage.": "他的被动旋转算作旋转，所以伤害更高。",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "他的Q可以暴击，额外的暴击伤害让它打得更痛。",
@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "她的W每次施放召唤师技能都会射出飞弹，而标记接冲刺算两次施放。",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "她的W每次施放召唤师技能都会射出飞弹，而每次弹射都会让标记更快转好。",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "她的W每次施放召唤师技能都会射出飞弹，标记转得越快，施放次数越多。",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召唤师技能都会射出飞弹，所以三层闪现就是三轮飞弹。"
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召唤师技能都会射出飞弹，所以三层闪现就是三轮飞弹。",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斩击都会触发攻击特效，所以每次斩击都会缩短他的冷却。",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持续伤害计为65%，并且每一跳只有在她保持600码以上距离时才算。"
 }
