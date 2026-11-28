@@ -7382,7 +7382,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.35";
+  var ENGINE_VERSION = "1.4.36";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -8232,19 +8232,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
     return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
   }
-  function skillUp(order, pts, level, taken, champ, eCap = 5, split) {
+  function skillUp(order, pts, level, taken, champ, eCap = 5, split, ranks) {
     const spent = pts.reduce((a, b) => a + b, 0);
     if (!order?.length || !pts.length || spent >= level) return "";
+    const max = ranks?.length === 4 ? ranks : [5, 5, 5, 3];
+    const rBasic = max[3] >= max[0];
     const noR = !R_PASSIVE.has(champKey(champ)) && taken.some((id) => BACK_TO_BASICS.has(id));
-    const rDue = [6, 11, 16].filter((l) => l <= level).length;
-    if (!noR && pts[3] < rDue) return "R";
-    const idx = { Q: 0, W: 1, E: 2 };
-    const cap = Math.min(5, Math.ceil(level / 2));
+    if (!rBasic) {
+      const opens = (max[3] >= 4 ? [1, 6, 11, 16] : max[3] === 1 ? [1] : [6, 11, 16]).slice(0, max[3]);
+      const rDue = opens.filter((l) => l <= level).length;
+      if (!noR && (pts[3] ?? 0) < rDue) return "R";
+    }
+    const idx = { Q: 0, W: 1, E: 2, R: 3 };
+    const cap = (key) => Math.min(max[idx[key]] ?? 5, Math.ceil(level / 2), key === "E" ? eCap : Infinity);
     const lead = split && RULES.skillSplits.on ? [split.first, ...order] : order;
     const first = level <= 3 && lead.find((key) => pts[idx[key]] === 0);
     if (first) return first;
-    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < Math.min(split.points, cap)) return split.first;
-    return order.find((key) => pts[idx[key]] < Math.min(cap, key === "E" ? eCap : 5)) || "";
+    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < cap(split.first) && pts[idx[split.first]] < split.points) return split.first;
+    return order.find((key) => idx[key] !== void 0 && (pts[idx[key]] ?? 0) < cap(key)) || "";
   }
   var METRIC_WORD = { damage: "damage to champions", healing: "healing", mitigated: "damage mitigated", cc: "crowd control", deaths: "deaths per 10 min" };
   function whyBest(id, champ, name, taken, why, profiles) {
@@ -9196,7 +9201,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
     const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : void 0, taken);
     if (sp.tipped) applied("splitAugments");
-    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split);
+    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
     if (point) tips.push({ rank: 1, kind: "skill", text: point });
     const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
     if (shop) tips.push({ rank: 0, kind: "shop", text: shop });

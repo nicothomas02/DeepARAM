@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "ตามวิกิเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "ติดคริติคอลได้ และคริติคอลนั้นก็ฮีลด้วย บิลด์คริติคอลจึงฮีลจากสกิลนี้ได้",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 100 และความเร็วโจมตี 40%",
- "She can't cast her R while this augment's barrage is firing.": "ระหว่างที่ออคเมนต์นี้กำลังยิงรัว เธอใช้ R ไม่ได้"
+ "She can't cast her R while this augment's barrage is firing.": "ระหว่างที่ออคเมนต์นี้กำลังยิงรัว เธอใช้ R ไม่ได้",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 150 และความเร็วโจมตี 75%",
+ "Her spiderlings are pets, so they hit harder and last longer.": "แมงมุมน้อยของเธอนับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "Her tentacles are pets, so they hit harder and last longer.": "หนวดของเธอนับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "His saplings are pets, so they hit harder and last longer.": "ต้นกล้าของเขานับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "His W health stacks are permanent, so he gains twice as many.": "สแตกพลังชีวิตจาก W ของเขาเป็นแบบถาวร จึงได้เพิ่มเป็นสองเท่า",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "ออร่าติดตัวของเขาสร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเขา",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "กับดัก W ของเธอสร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเธอ",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "ต้นกล้าที่เขาโยนเข้าพุ่มไม้สร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเขา",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "ในร่างมังกร E ของเธอทิ้งพื้นที่ไฟลุกไว้ซึ่งนับเป็นการเผาไหม้ ทุกครั้งที่ติดจึงลดคูลดาวน์สกิลพื้นฐานของเธอ"
 }

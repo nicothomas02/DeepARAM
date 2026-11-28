@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Une compétence tournoyante selon le wiki, donc elle inflige plus de dégâts et revient plus vite.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Peut faire des coups critiques, et ces critiques soignent aussi : un build critique se soigne avec cette compétence.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Tant que son Q est actif, elle gagne aussi 100 de portée d'attaque et 40 % de vitesse d'attaque.",
- "She can't cast her R while this augment's barrage is firing.": "Elle ne peut pas lancer son R pendant la salve de cet augment."
+ "She can't cast her R while this augment's barrage is firing.": "Elle ne peut pas lancer son R pendant la salve de cet augment.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Tant que son Q est actif, elle gagne aussi 150 de portée d'attaque et 75 % de vitesse d'attaque.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Ses bébés araignées sont des familiers, donc ils frappent plus fort et tiennent plus longtemps.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Ses tentacules sont des familiers, donc ils frappent plus fort et tiennent plus longtemps.",
+ "His saplings are pets, so they hit harder and last longer.": "Ses jeunes pousses sont des familiers, donc elles frappent plus fort et tiennent plus longtemps.",
+ "His W health stacks are permanent, so he gains twice as many.": "Ses cumuls de PV du W sont permanents, donc il en gagne deux fois plus.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Son aura passive inflige des dégâts sur la durée, elle compte donc comme une brûlure et chaque tick réduit les délais de récupération de ses compétences de base.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Ses pièges du W infligent des dégâts sur la durée, ils comptent donc comme des brûlures et chaque tick réduit les délais de récupération de ses compétences de base.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Ses jeunes pousses lancées dans un buisson infligent des dégâts sur la durée, elles comptent donc comme des brûlures et chaque tick réduit les délais de récupération de ses compétences de base.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "En forme de dragon, son E laisse une zone en feu qui compte comme une brûlure, donc chaque tick réduit les délais de récupération de ses compétences de base."
 }
