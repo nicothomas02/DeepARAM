@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-28T19:08:35+00:00",
+  "built_at": "2026-11-28T19:40:59+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -14702,8 +14702,12 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Its 25% Magic Resist reduction is not modeled (champion deep review 2026-11-28)"
-     ]
+      "hand override: Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Enemies that pass through the wall have their Magic Resist reduced by 25% for 5 seconds (League wiki; spell values MagicResistShred, DebuffDuration)"
+     ],
+     "debuff": {
+      "duration": 5.0,
+      "mr_shred": 0.25
+     }
     },
     {
      "slot": "E",
@@ -37189,9 +37193,9 @@
      "area": "aoe",
      "duration": 0.0,
      "geometry": {
-      "shape": "line",
-      "range": 600.0,
-      "radius": 0.0,
+      "shape": "circle",
+      "range": 0,
+      "radius": 600,
       "width": 40.0,
       "angle": 0.0,
       "speed": 0,
@@ -37225,7 +37229,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Tides of Blood: min and max charge are alternatives; model the standard full 1s charge"
+      "hand override: Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line"
      ]
     },
     {
@@ -37266,7 +37270,15 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Hemoplague: enemies hit take 10% more damage from all sources for 4 seconds, then the curse bursts for its damage, which it amplifies too (wiki: 350 x 1.1, + 77% AP); true damage is not amplified (wiki bug note); spell values DamageAmp, Duration"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "damage_taken": 0.1,
+      "own_hits": true,
+      "amp_true": false
+     }
     }
    ],
    "parse_quality": "good",
