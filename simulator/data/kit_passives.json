@@ -26,9 +26,9 @@
    "armor_l1": 0,
    "armor_l18": 70,
    "ap_l1": 0,
-   "ap_l18": 52
+   "ap_l18": 70
   },
-  "why": "Damnation: 70 souls assumed by level 18 (1 armor and 0.75 AP each)"
+  "why": "Damnation: 70 souls assumed by level 18 (an estimate; ARAM doubles the souls each pickup gives, SoulsToGainOnPickUp 2), each 1 bonus armor and 1 AP (League wiki: \"For each stack, Thresh gains 1 ability power and 1 bonus armor\"; game data StatValuePerSoul 1.0; was 0.75 AP)"
  },
  "Chogath": {
   "stats": {
@@ -310,5 +310,12 @@
    "magic_pen_pct_kit": 0.15
   },
   "why": "Death's Grasp passive: 15% magic penetration at rank 5"
+ },
+ "Vladimir": {
+  "effects": {
+   "hp_per_ap": 1.6,
+   "ap_per_bonus_hp": 0.0333
+  },
+  "why": "Crimson Pact: 3.33% of bonus Health as ability power and 160% of ability power as bonus Health; the two do not stack with each other (League wiki: \"gains (3.333% bonus health) as ability power and (160% AP) as bonus health. These two bonuses do not stack with each other\"). Was not modeled (champion deep review 2026-11-28)"
  }
 }

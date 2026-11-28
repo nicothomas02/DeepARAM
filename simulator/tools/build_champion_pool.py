@@ -63,6 +63,32 @@ MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifi
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
+# The ranks of the champion being parsed, where its kit differs from RANKS (level18_ranks).
+CUR_RANKS = {}
+
+
+def rank_for(slot):
+    return CUR_RANKS.get(slot, RANKS.get(slot, 1))
+
+
+def level_count(spell_obj):
+    """How many ranks the game's own level-up tooltip lists for an ability (mTooltipData LevelUp levelCount)."""
+    sp = (spell_obj or {}).get("mSpell") or {}
+    return ((((sp.get("mClientData") or {}).get("mTooltipData") or {}).get("mLists") or {}).get("LevelUp") or {}).get("levelCount")
+
+
+def level18_ranks(spell_objs):
+    """Each ability's rank at level 18. Most kits are 5/5/5/3 (RANKS), but some list other rank counts in the
+    game's level-up tooltip: Karma's Mantra, Elise's and Nidalee's forms have 4 ranks (they begin the game with one),
+    Jayce's Q/W/E and Yuumi's Q have 6 (League wiki: "Jayce begins the game with Transform but cannot increase its
+    rank"; "Yuumi starts with a skill point in You and Me! and Prowling Projectile instead has 6 ranks"). Those
+    counts are used when the ranks that take skill points fit level 18's 18 points plus one starting rank; Udyr's
+    four 6-rank stances (24) don't, so his keep the defaults. Slots without a level-up list keep RANKS."""
+    counts = {slot: level_count(obj) for slot, obj in spell_objs.items()}
+    counts = {slot: n for slot, n in counts.items() if isinstance(n, int) and n > 0}
+    if not counts or sum(counts.values()) > 19:
+        return {}
+    return {slot: n for slot, n in counts.items() if n != RANKS.get(slot)}
 DEFAULT_COOLDOWN, DEFAULT_R_COOLDOWN = 8.0, 90.0
 DEFAULT_OVERRIDES = os.path.join(DATA, "champion_overrides.json")
 DEFAULT_ANIMS = os.path.join(HERE, "..", "viewer", "replay-data", "anims.json")
@@ -229,8 +255,10 @@ class Evaluator:
                 v += per
             return Lin({"const": v})
         if t == "ByCharLevelFormulaCalculationPart":
+            # values[i] is the number at champion level i (values[0] is level 0: Katarina's
+            # passive is 0 there, Lux's Illumination 30 at level 1 and 200 at 18 per the wiki).
             vals = p.get("values") or [0.0]
-            return Lin({"const": float(vals[min(LEVEL - 1, len(vals) - 1)])})
+            return Lin({"const": float(vals[min(LEVEL, len(vals) - 1)])})
         if t == "SumOfSubPartsCalculationPart":
             r = Lin()
             for s in p.get("mSubparts") or []:
@@ -352,7 +380,7 @@ def round_lin(lin):
 
 def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
     spell = spell_obj.get("mSpell") or {}
-    rank = RANKS.get(slot, 1)
+    rank = rank_for(slot)
     notes = set()
     ev = Evaluator(spell, rank, base_stats, notes)
     text = clean(resolve_includes(tooltip_for(spell, strings), strings))
@@ -480,29 +508,97 @@ CC_KINDS = [("suppress", r"suppress", 1.5), ("stun", r"stun", 1.0), ("knockup", 
             ("silence", r"silenc", 1.25), ("slow", r"slow", 1.5)]
 
 
+def slow_amount(sentence, ev):
+    """The slow's strength as a fraction, from the sentence after the slow tag: first a slow or speed
+    number ("@SlowPercentage*-100@%", a negative fraction shown as a percent; "@SpeedSteal@%";
+    "@MoveSpeedMod@"), else the first other percent that is not a health or damage share (Renata E's
+    plain "30%"). "between @A@ and @B@%" takes the middle, like damage ranges. A slow "decaying
+    over" its duration counts at half, the average of a linear decay. Before this, a multiplier in
+    the reference broke the match and 52 slows fell back to 30% (Lissandra Q is 36%, Lulu Q 80%)."""
+    def value(m):
+        lin = ev.calc(m.group(1))[0]
+        eff = re.fullmatch(r"effect(\d+)amount", m.group(1).lower())
+        if lin is None and eff:  # older spells keep the slow in mEffectAmount (Vel'Koz R's "@Effect3Amount@%")
+            vals = ((ev.spell.get("mEffectAmount") or [{}] * 99)[int(eff.group(1)) - 1] or {}).get("value") or []
+            lin = Lin({"const": float(vals[min(ev.rank, len(vals) - 1)])}) if vals else None
+        if lin is None or lin.const() == 0:  # a stat-scaled slow (Poppy Q) keeps its base part
+            return None
+        v = abs(lin.const() * (float(m.group(2)) if m.group(2) else 1.0))
+        return v / 100.0 if v > 1 else v
+    ref = r"@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.]+?)(?:\*(-?[0-9.]+))?@"  # Jayce Q: @spell.JayceToTheSkies:Slow*-100@
+    amt = None
+    for m in re.finditer(ref, sentence):
+        if re.search(r"slow|speed", m.group(1), re.I) and not re.search(r"duration|time|haste", m.group(1), re.I):
+            amt = value(m)
+            if amt is not None:
+                rng = re.match(r"\s*and\s*" + ref, sentence[m.end():])
+                if re.search(r"between\s*$", sentence[:m.start()]) and rng and value(rng) is not None:
+                    amt = (amt + value(rng)) / 2
+                break
+    if amt is None:
+        for m in re.finditer(ref + r"\s*%|(?<![@\w.])([0-9]+(?:\.[0-9]+)?)\s*%", sentence):
+            if re.search(r"health|damage", sentence[m.end():m.end() + 30], re.I):
+                continue
+            if m.group(3):
+                amt = float(m.group(3)) / 100.0
+            elif not re.search(r"duration|time", m.group(1), re.I):
+                amt = value(m)
+            if amt is not None:
+                break
+    if amt is None:
+        return 0.3
+    if re.search(r"\bdecay", sentence, re.I):
+        amt *= 0.5
+    return round(min(0.9, amt), 3)
+
+
 def parse_cc(text, ev):
     """The strongest crowd control an ability's tooltip names, and how long it lasts."""
     tags = [m for m in re.finditer(r"<status>([^<]+)</status>", text)]
     for kind, pat, default in CC_KINDS:
-        hit = next((m for m in tags if re.search(pat, m.group(1), re.I)), None)
+        # "Slowing himself" (Varus Q while charging) and "Vladimir is Slowed" (E at full charge)
+        # are on the caster, not crowd control on enemies.
+        hit = next((m for m in tags if re.search(pat, m.group(1), re.I)
+                    and not re.match(r"\s*(?:him|her|it|them)sel(?:f|ves)\b", text[m.end():m.end() + 20], re.I)
+                    and not re.search(r"(?:\b[Hh]e|\b[Ss]he|\b[A-Z][a-z']+)\s+is\s*$", text[max(0, m.start() - 40):m.start()])), None)
         if not hit:
             continue
         # The duration is usually the next "...Duration@" number in the same sentence.
         dur = None
         sentence = text[hit.end():hit.end() + 220].split(". ")[0]
-        for ref in re.finditer(r"@([A-Za-z0-9_.]+?)(?:\*[0-9.]+)?@", sentence):
+        for ref in re.finditer(r"@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.]+?)(?:\*[0-9.]+)?@", sentence):
             name = ref.group(1)
-            if re.search(r"duration|time", name, re.I) and not re.search(r"cooldown|recharge", name, re.I):
+            # "...Length" too: Thresh Q's stun is TauntLength (1.5 s, was the 1 s default).
+            if re.search(r"duration|time|length", name, re.I) and not re.search(r"cooldown|recharge", name, re.I):
                 lin, _ = ev.calc(name)
                 if lin is not None and lin.is_const() and 0.1 <= lin.const() <= 5:
                     dur = lin.const()
+                    # "for up to @MaxStunDuration@ seconds based on distance" (Xerath E, 0.75 to
+                    # 2.25 s): the middle of the min-max range, as for damage ranges.
+                    other = re.sub(r"^(max|min)", lambda x: "min" if x.group(1).lower() == "max" else "max", name.lower())
+                    lo, _ = ev.calc(other) if other != name.lower() else (None, None)
+                    if lo is not None and lo.is_const() and lo.const() > 0:
+                        dur = (dur + lo.const()) / 2
                     break
+        if dur is None:
+            # Not in the sentence: a value named for this crowd control and its duration anywhere
+            # in the spell (TwistedFate's gold card "StunDuration", Ryze W "RootDuration").
+            # A plain "<cc>Duration" wins; otherwise only a single such name (Aatrox Q's
+            # "QKnockupDuration"), since two (Lux E's zone and linger) leave the choice open.
+            names = [n for n in sorted(set(ev.values) | set(ev.calcs_lower))
+                     if re.search(pat, n, re.I) and re.search(r"duration|length", n, re.I)
+                     and not re.search(r"cooldown|recharge", n, re.I)]
+            plain = [n for n in names if re.fullmatch(r"(?:base)?(?:" + pat + r")[a-z]*(?:duration|length)", n, re.I)]
+            plain += [n for n in ("ccduration",) if n in ev.values]  # Ryze W roots for its CCDuration
+            plain.sort(key=lambda n: not n.startswith(pat.split("|")[0]))  # Zoe E: sleep before drowsy
+            pick = plain[:1] or (names if len(names) == 1 else [])
+            for name in pick:
+                lin, _ = ev.calc(name)
+                if lin is not None and 0.1 <= lin.const() <= 5:
+                    dur = lin.const()
         out = {"type": kind, "duration": round(dur if dur is not None else default, 3)}
         if kind == "slow":
-            m = re.search(r"@([A-Za-z0-9_]*slow[A-Za-z0-9_]*)@\s*%", sentence, re.I)
-            lin = ev.calc(m.group(1))[0] if m else None
-            amt = lin.const() if lin is not None and lin.is_const() else 30.0
-            out["amount"] = round(min(0.9, amt / 100.0 if amt > 1 else amt), 3)
+            out["amount"] = slow_amount(sentence, ev)
         return out
     return None
 
@@ -632,7 +728,7 @@ def parse_geometry(spell, slot, area, attack_range):
     """Where an ability reaches and what it covers, in game units, from the targeter
     the game draws when aiming it (mTargeterDefinitions), falling back to the spell's
     own cast range, radius and line width. Missile speed 0 means it lands at once."""
-    rank = RANKS.get(slot, 1)
+    rank = rank_for(slot)
     targeting = (spell.get("mTargetingTypeData") or {}).get("__type", "")
     targeters = ((spell.get("mClientData") or {}).get("mTargeterDefinitions")) or []
     by_type = {}
@@ -761,7 +857,7 @@ def eval_hits(specs, spell_obj, slot, base):
             out.append({"alt": False, "per_second": False, "target": "flat", **h})
             continue
         notes = set()
-        ev = Evaluator((spell_obj or {}).get("mSpell") or {}, RANKS.get(slot, 1), base, notes)
+        ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(slot), base, notes)
         lin, _ = ev.calc(h["calc"])
         mult = h.get("mult", 1.0)
         out.append({"calc": h["calc"], "type": h.get("type", "magic"),
@@ -783,6 +879,10 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 for stat, amt in v.get(h["calc"], {}).items():
                     h["scaling"][stat] = round_coef(h["scaling"].get(stat, 0) + amt)
+        elif k == "true_share":  # {calc name: share or {base, per_level}} dealt as true damage (Gwen Q centre)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h["true_share"] = v[h["calc"]]
         elif k == "alt_calcs":  # damage numbers that replace the main hit rather than add to it
             for h in a["hits"]:
                 if h["calc"] in v:
@@ -793,7 +893,7 @@ def apply_fix(a, fix, spell_obj, base):
             a["hits"] = eval_hits(v, spell_obj, a["slot"], base)
         elif k == "cooldown_calc":  # a cooldown kept in one of the spell's formulas
             notes = set()
-            lin, _ = Evaluator((spell_obj or {}).get("mSpell") or {}, RANKS.get(a["slot"], 1), base, notes).calc(v)
+            lin, _ = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, notes).calc(v)
             if lin:
                 a["cooldown"] = round(lin.const(), 3)
         elif k == "pet" and isinstance(v, dict):
@@ -950,6 +1050,10 @@ def main():
             base["mana"] = level_stat(res["pool"], res["pool_per_level"])
         spell_paths = record.get("spells") or []
         abilities, notes, spell_objs = [], [], {}
+        CUR_RANKS.clear()
+        CUR_RANKS.update(level18_ranks({slot: find_spell(bin_data, path) for slot, path in zip("QWER", spell_paths)}))
+        if CUR_RANKS:
+            notes.append("ranks at level 18 from the game's level-up tooltips: " + ", ".join(f"{k} {v}" for k, v in CUR_RANKS.items()))
         for slot, path in zip("QWER", spell_paths):
             obj = find_spell(bin_data, path)
             spell_objs[slot] = obj

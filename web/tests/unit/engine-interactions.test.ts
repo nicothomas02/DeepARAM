@@ -220,7 +220,7 @@ describe("armor vs marksmen (armorVsMarksmen)", () => {
   }, 300_000);
 });
 
-describe("Draw Your Sword makes you melee (meleeSword)", () => {
+describe("Draw Your Sword makes you melee (meleeOnly)", () => {
   // Wiki item data: Runaan's Hurricane "Can only be purchased on ranged champions"; Draw Your Sword: "Become melee".
   // Archive: 0 of 189 holders bought Runaan's after taking it.
   it("no unbought Runaan's Hurricane once Draw Your Sword is taken; an owned one stays", async () => {
