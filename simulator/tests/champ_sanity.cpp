@@ -488,6 +488,124 @@ int main(int argc, char** argv) {
         CHECK(zed && ultDamage(lib) > ultDamage(noFlux), "Axiom Arc's takedown refund lets the ultimate deal more");
     }
 
+    {
+        // Item passives hold the 16.23 values the League wiki and the item bin (Mayhem over ARAM) give.
+        auto fx = [&](const char* item, const char* key) {
+            const auto it = lib.items.find(item);
+            if (it == lib.items.end()) return -1.0;
+            const auto v = it->second.effects.find(key);
+            return v == it->second.effects.end() ? 0.0 : v->second;
+        };
+        auto near = [](double a, double b) { return std::fabs(a - b) < 1e-3; };
+        CHECK(near(fx("botrk", "onhit_cur_hp"), 0.09) && near(fx("botrk", "onhit_cur_hp~ranged"), 0.06),
+              "Blade of the Ruined King: 9% current Health on-hit, 6% ranged");
+        CHECK(near(fx("essence_reaver", "spellblade_base_ad"), 1.25) && near(fx("essence_reaver", "spellblade_crit_flat"), 50) &&
+                  near(fx("essence_reaver", "spellblade_bonus_ad"), 0),
+              "Essence Reaver: 125% base AD + 0.5 per 1% crit, no bonus AD part");
+        CHECK(near(fx("titanic", "onhit_own_hp"), 0.01) && near(fx("titanic", "cleave_own_hp"), 0.03) &&
+                  near(fx("titanic", "trig_own_hp"), 0.04) && near(fx("titanic", "trig_splash_own_hp"), 0.09),
+              "Titanic Hydra: 1% max Health on-hit, 3% to others; Titanic Crescent 4% and 9%");
+        CHECK(near(fx("ultra_hydra", "onhit_own_hp"), 0) && near(fx("ultra_hydra", "cleave_ad"), 0.8) &&
+                  near(fx("ultra_hydra", "cleave_own_hp"), 0.02),
+              "Ultra Hydra: Ultra Cleave is 80% AD + 2% max Health to OTHER enemies only");
+        CHECK(near(fx("eclipse", "maxhp_proc"), 0.08) && near(fx("eclipse", "maxhp_proc~ranged"), 0.05) &&
+                  near(fx("eclipse", "proc_shield_bonus_ad"), 0.4),
+              "Eclipse: 8% (ranged 5%) max Health, shield 150 + 40% bonus AD");
+        CHECK(near(fx("void_immolation", "aura_bonus_hp"), 0.035), "Void Immolation burns for 3.5% bonus Health");
+        CHECK(near(fx("ludens", "proc_targets"), 6) && near(fx("ludens", "proc_leftover_amp"), 0.2),
+              "Luden's Echo: 6 charges, each unused one +20% on the target (double alone)");
+        CHECK(near(fx("runaans", "bolts_ad"), 0.6) && near(fx("runaans", "bolts_onhit"), 1),
+              "Runaan's Hurricane: bolts deal 60% AD and apply on-hit");
+        CHECK(near(fx("kraken", "kraken_damage_b1"), 150) && near(fx("kraken", "kraken_damage_b18"), 200),
+              "Kraken Slayer: 150 damage, +5 a level from 9 (200 at 18)");
+        CHECK(near(fx("shojin", "focus_amp"), 0.03) && near(fx("shojin", "focus_max"), 4) && near(fx("shojin", "ability_amp"), 0),
+              "Spear of Shojin: Focused Will 3% a stack up to 4, not a flat amp");
+        CHECK(near(fx("statikk", "energize_magic"), 70) && near(fx("rapid_firecannon", "energize_magic"), 40) &&
+                  near(fx("stormrazor", "energize_magic"), 100),
+              "Energized items: Statikk 70 (Mayhem), Rapid Firecannon 40, Stormrazor 100");
+        CHECK(near(fx("terminus", "onhit_magic_bonus_ad"), 0.1) && near(fx("terminus", "juxta_pen"), 0.1),
+              "Terminus: 30 + 10% bonus AD + 10% AP on-hit, 10% pen per Light/Dark pair");
+        CHECK(near(fx("riftmaker", "damage_amp"), 0) && near(fx("riftmaker", "ramp_amp_max"), 0.08) &&
+                  near(fx("horizon_focus", "damage_amp"), 0) && near(fx("shadowflame", "damage_amp"), 0),
+              "Riftmaker ramps, Horizon Focus and Shadowflame are conditional (no flat amp)");
+        CHECK(near(fx("hubris", "stack_ad"), 2) && near(fx("hubris", "stack_first_ad"), 15),
+              "Hubris (Mayhem copy): 15 AD + 2 per statue");
+        CHECK(near(fx("rite_of_ruin", "stack_on"), 13) && near(fx("rite_of_ruin", "stack_crit"), 0.025) &&
+                  near(fx("rite_of_ruin", "stack_max"), 8) && near(fx("rite_of_ruin", "trig_on"), 13) &&
+                  near(fx("rite_of_ruin", "trig_shield_flat_l1"), 70) && near(fx("rite_of_ruin", "trig_shield_flat_l18"), 210) &&
+                  near(fx("rite_of_ruin", "trig_shield_bonus_ad"), 0.25) && near(fx("rite_of_ruin", "trig_shield_ap"), 0.15) &&
+                  near(fx("rite_of_ruin", "trig_chance_crit"), 1),
+              "Rite of Ruin: 2.5% crit per cast up to 8; crit-chance odds of a 70-210 + 25% bonus AD + 15% AP shield per cast");
+        // Steel Tempest and Mortal Steel: 4 s, 1% shorter per 1.67% bonus attack speed up to 67%, no haste, can crit (wiki).
+        for (const char* name : {"Yasuo", "Yone"}) {
+            const ChampionKit* k = lib.find(name);
+            bool ok = false;
+            if (k)
+                for (const auto& a : k->abilities)
+                    if (a.slot == 'Q') ok = near(a.asCdPer, 0.6) && near(a.asCdMax, 0.6667) && a.noHaste && a.canCrit && a.appliesOnHit;
+            CHECK(ok, (std::string(name) + "'s Q cooldown shrinks with bonus attack speed, not haste, and it crits and applies on-hit").c_str());
+        }
+        {
+            const ChampionKit* yasuo = lib.find("Yasuo");
+            Scenario ys = lib.scenarioFor(*yasuo);
+            double shield = 0, castsFast = 0, castsSlow = 0;
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"rite_of_ruin", "infinity_edge"}, {}}, ys, 0, 300)) shield += f.shielded;
+            CHECK(shield > 0, "Rite of Ruin shields Yasuo on his casts (Salvage the Wreckage)");
+            Scenario fixed = ys;
+            fixed.untilDeath = false; fixed.fightMean = 12; fixed.fightSd = 0; fixed.fightMin = 12; fixed.fightMax = 12;
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"phantom_dancer", "berserkers"}, {}}, fixed, 0, 200)) castsFast += f.bySource[SrcQ];
+            for (const auto& f : runTrials(lib, *yasuo, Build{{"berserkers"}, {}}, fixed, 0, 200)) castsSlow += f.bySource[SrcQ];
+            CHECK(castsFast > castsSlow, "more bonus attack speed means more Steel Tempest damage");
+        }
+        {
+            // Xayah's Bladecaller hits once per planted Feather (casts give Clean Cuts stacks, attacks plant them), so
+            // Navori's faster casts feed it.
+            const ChampionKit* xayah = lib.find("Xayah");
+            Scenario xs = lib.scenarioFor(*xayah);
+            double eNavori = 0, ePlain = 0;
+            for (const auto& f : runTrials(lib, *xayah, Build{{"yuntal", "navori"}, {}}, xs, 0, 300)) eNavori += f.bySource[SrcE];
+            for (const auto& f : runTrials(lib, *xayah, Build{{"yuntal", "infinity_edge"}, {}}, xs, 0, 300)) ePlain += f.bySource[SrcE];
+            CHECK(xayah && eNavori > ePlain, "Navori's faster casts plant more Feathers for Xayah's Bladecaller");
+        }
+
+        // Every modeled passive changes the fight: the same build with the item's effects removed plays out differently.
+        struct Case { const char* champ; std::vector<std::string> build; };
+        const Case cases[] = {
+            {"Jinx", {"lord_dominiks"}}, {"Jinx", {"rapid_firecannon"}}, {"Jinx", {"runaans"}}, {"Jinx", {"stormrazor"}},
+            {"Jinx", {"yuntal"}}, {"Jinx", {"hexoptics"}}, {"Jinx", {"fiendhunter_bolts"}}, {"Jinx", {"botrk"}},
+            {"Jinx", {"kraken"}}, {"Jinx", {"rageblade"}}, {"Jinx", {"terminus"}}, {"Jinx", {"statikk"}},
+            {"Darius", {"essence_reaver"}}, {"Darius", {"sundered_sky"}}, {"Darius", {"ravenous"}}, {"Darius", {"titanic"}},
+            {"Darius", {"profane_hydra"}}, {"Darius", {"stridebreaker"}}, {"Darius", {"deaths_dance"}}, {"Darius", {"shojin"}},
+            {"Darius", {"eclipse"}}, {"Darius", {"hullbreaker"}}, {"Darius", {"hexplate"}}, {"Darius", {"atmas"}},
+            {"Darius", {"endless_hunger"}}, {"Darius", {"ultra_hydra"}}, {"Darius", {"voltaic"}}, {"Darius", {"edge_of_night"}},
+            {"Lux", {"shadowflame"}}, {"Lux", {"liandrys"}}, {"Lux", {"ludens"}}, {"Lux", {"riftmaker"}},
+            {"Lux", {"horizon_focus"}}, {"Lux", {"malignance"}}, {"Lux", {"archangels"}}, {"Lux", {"seraphs"}},
+            {"Lux", {"gunblade"}}, {"Lux", {"bloodletters"}}, {"Lux", {"abyssal_mask"}}, {"Lux", {"banshees"}},
+            {"Lux", {"dusk_and_dawn"}}, {"Lux", {"diadem_of_songs"}}, {"Lux", {"blossoming_dawn", "moonstone"}},
+            {"Ezreal", {"manamune"}}, {"Ezreal", {"muramana"}}, {"Ezreal", {"rite_of_ruin"}}, {"Yasuo", {"rite_of_ruin"}},
+            {"Malphite", {"warmogs"}}, {"Malphite", {"jaksho"}}, {"Malphite", {"kaenic"}}, {"Malphite", {"void_immolation"}},
+            {"Malphite", {"fimbulwinter"}}, {"Malphite", {"winters_approach"}}, {"Darius", {"hubris"}}, {"Lux", {"cryptbloom", "ludens", "shadowflame", "rabadons"}}, {"Darius", {"deaths_dance", "steraks"}},
+        };
+        for (const auto& c : cases) {
+            const ChampionKit* k = lib.find(c.champ);
+            if (!k) { CHECK(false, c.champ); continue; }
+            Scenario s5 = lib.scenarioFor(*k);
+            s5.teamSize = 5;
+            Library off = lib;
+            off.items.at(c.build[0]).effects = {};
+            for (const char* st : {"ms", "ms_pct", "tenacity", "heal_shield_power"})  // stats the bin gives as effects stay
+                if (lib.items.at(c.build[0]).effects.count(st)) off.items.at(c.build[0]).effects[st] = lib.items.at(c.build[0]).effects.at(st);
+            auto sig = [&](const Library& l) {
+                double v = 0;
+                for (const auto& f : runTrials(l, *k, Build{c.build, {}}, s5, 0, 200))
+                    v += f.totalDamage + f.damageTaken + f.shielded + f.healed + f.timeAlive + f.mitigated;
+                return v;
+            };
+            const std::string msg = c.build[0] + "'s passive changes " + c.champ + "'s fights";
+            CHECK(std::fabs(sig(lib) - sig(off)) > 1e-6 * std::max(1.0, sig(lib)), msg.c_str());
+        }
+    }
+
     std::printf("\n%s (%d failure%s)\n", failures ? "FAILED" : "PASSED", failures, failures == 1 ? "" : "s");
     return failures ? 1 : 0;
 }
