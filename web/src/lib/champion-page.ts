@@ -13,7 +13,7 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, OWNER_AUGMENT_ITEMS, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -613,6 +613,7 @@ export function championPage(alias: string): ChampionPage | null {
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
           typeShare,
+          OWNER_AUGMENT_ITEMS[alias.toLowerCase().replace(/[^a-z]/g, "")],
         ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {

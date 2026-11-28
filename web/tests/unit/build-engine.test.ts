@@ -520,6 +520,16 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
+  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const aurora = champs.find((x) => x.id === "Aurora")!;
+    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
+    expect(path([])).not.toContain(3115);
+    expect(path([1029]).slice(0, 4)).toContain(3115);
+    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
+  }, 30_000);
+
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

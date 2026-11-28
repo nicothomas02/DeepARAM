@@ -55,6 +55,7 @@ var DeepEngine = (() => {
     MEASURED_SWITCHES: () => MEASURED_SWITCHES,
     MIN_HOLDERS: () => MIN_HOLDERS,
     OFFER_SLOPE: () => OFFER_SLOPE,
+    OWNER_AUGMENT_ITEMS: () => OWNER_AUGMENT_ITEMS,
     OwnedItems: () => OwnedItems,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
@@ -6412,6 +6413,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
+    ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +2-3% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 590 vs 559 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
@@ -7048,6 +7050,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RUSH_Z_EARLY = 2;
   var RUSH_LIFT = 0.15;
   var SHIFT_SWAP_MIN = 0.1;
+  var OWNER_AUGMENT_ITEMS = { aurora: { 1029: [3115] } };
   var CONVERTERS = augment_converters_default.pairs;
   var TO_AP = /* @__PURE__ */ new Set([1205, 205]);
   var TO_AD = /* @__PURE__ */ new Set([1206, 206]);
@@ -7673,6 +7676,21 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const words = { Health: "health", Armor: "armor", SpellBlock: "magic resist", AbilityHaste: "ability haste", AttackSpeed: "attack speed", CriticalStrike: "crit", Mana: "mana", ArmorPenetration: "lethality" };
         return { name: l.name, kind: l.kit.join(", "), champs: null, does: `Scales with ${l.kit.map((t) => words[t]).filter(Boolean).join(" and ") || "it"}`, items, on: true };
       };
+      const mine = RULES.ownerAugmentItems.on ? OWNER_AUGMENT_ITEMS[champKey(game.champ)] : void 0;
+      for (const a of taken) for (const id of mine?.[a] ?? []) {
+        const ids = build.map((it2) => itemId(it2.icon));
+        if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids].some((o) => rules.clash(o, id))) continue;
+        const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+        const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        if (j === void 0) build.splice(Math.min(coreLen, build.length), 0, it);
+        else {
+          const [moved] = build.splice(j, 1, it);
+          build.splice(Math.min(coreLen, build.length), 0, moved);
+        }
+        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Fits this augment" });
+        applied("ownerAugmentItems");
+      }
       for (const a of taken) {
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
