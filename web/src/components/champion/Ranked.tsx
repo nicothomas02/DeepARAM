@@ -191,12 +191,30 @@ export function ItemName({
 
 /** A skill order. `labels`: champions whose skill points buy stats instead of ranks (Aphelios, lib/rank-ups.ts)
  * show the stat each key buys. */
-export function Keys({ keys, labels }: { keys: string[]; labels?: Record<string, string> | null }) {
+/** A max order as keys (Q › E › W). `split`: points that go into one ability before the order (Katarina: Q to 3), shown
+ *  as a leading Q×3 key so a split reads at a glance wherever the order is shown. */
+export function Keys({
+  keys,
+  labels,
+  split,
+}: {
+  keys: string[];
+  labels?: Record<string, string> | null;
+  split?: { first: string; points: number } | null;
+}) {
   return (
-    <span className="cp-keys">
+    <span className="cp-keys" title={split ? `First ${split.first} to ${split.points} points, then ${keys.join(" › ")}` : undefined}>
+      {split && (
+        <span>
+          <b className="cp-key cp-key-split" data-k={split.first}>
+            {labels?.[split.first] ? <T ns="items">{labels[split.first]}</T> : split.first}
+            <small>×{split.points}</small>
+          </b>
+        </span>
+      )}
       {keys.map((k, i) => (
         <span key={i}>
-          {i > 0 && (
+          {(i > 0 || split) && (
             <span className="cp-sep" aria-hidden="true">
               ›
             </span>
