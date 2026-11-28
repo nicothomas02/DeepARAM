@@ -245,6 +245,14 @@
   "E": {
    "cooldown": 6,
    "why": "Sweeping Blade can't dash through the same target for 6s at rank 5; in a duel that is its effective cooldown"
+  },
+  "Q": {
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.6667,
+   "can_crit": true,
+   "applies_onhit": true,
+   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
   }
  },
  "Jinx": {
@@ -1466,6 +1474,12 @@
    },
    "why": "Lacerate spins around Ambessa (325 radius) and spins again at the end of the Drakehound's Step dash she always follows it with",
    "spinning": true
+  },
+  "R": {
+   "geometry": {
+    "move": "blink"
+   },
+   "why": "Public Execution: Ambessa blinks behind the farthest enemy champion in the line and seizes them (League wiki), so blink augments (Swift and Safe, Shadow Runner, Dashing) count it. Her innate Drakehound's Step dash after Q/W/E isn't counted: it needs a move or attack command during the lockout"
   }
  },
  "AurelionSol": {
@@ -2623,14 +2637,32 @@
    "geometry": {
     "speed": 2400
    },
-   "why": "Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast"
+   "feathers": 2,
+   "why": "Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast; plants 2 Feathers (wiki)"
   },
   "E": {
-   "hit_mults": {
-    "FeatherDamage": 3
+   "feather_recall": true,
+   "area": "single",
+   "geometry": {
+    "shape": "single",
+    "on_self": false,
+    "radius": 0,
+    "range": 1000
    },
-   "why": "Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast",
+   "why": "Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)",
    "crits": true
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "as": 0.55,
+    "attack_mult": 1.25
+   },
+   "why": "Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
+  },
+  "R": {
+   "feathers": 5,
+   "why": "Featherstorm throws 5 Feathers that stay planted (wiki)"
   }
  },
  "XinZhao": {
@@ -2664,7 +2696,12 @@
    "hit_mults": {
     "QDamage": 0.5
    },
-   "why": "Mortal Steel's single strike is listed twice and counted twice"
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.6667,
+   "can_crit": true,
+   "applies_onhit": true,
+   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
   },
   "E": {
    "geometry": {
@@ -2677,6 +2714,12 @@
     "type": "true",
     "post_mitigation": true
    }
+  },
+  "W": {
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.5714,
+   "why": "Spirit Cleave: cooldown 14 s cut by bonus attack speed (bin WAttackSpeedCDPercent 0.6, up to WAttackSpeedCDMax 57.1%), not by ability haste"
   }
  },
  "Yuumi": {

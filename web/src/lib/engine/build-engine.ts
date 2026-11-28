@@ -24,6 +24,7 @@ import augmentShiftData from "../../data/augment-item-shift.json";
 import typeSwitchData from "../../data/augment-type-switch.json";
 import augmentConvertersData from "../../data/augment-converters.json";
 import augmentLeanInData from "../../data/augment-lean-in.json";
+import critOvercapData from "../../data/crit-overcap.json";
 import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
 import { COMBO_CAP, COMBO_ODDS } from "./combo";
 import breakpointData from "../../data/breakpoints.json";
@@ -33,7 +34,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.36";
+export const ENGINE_VERSION = "1.4.39";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -77,6 +78,7 @@ export const RULES: Record<string, Rule> = {
   meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
   sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
   jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
+  critOvercapWorth: { source: "assumption", on: true, why: "Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: \"allow overcapping if it's worth it\", \"compare all crit items before making decision\"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py): 76 of 121 crit items keep; Infinity Edge and Lord Dominik's mostly keep (Jinx LDR -9.7%), Navori often gives way (Sivir +12.7% to Kraken Slayer). Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math." },
   critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
   skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
   pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
@@ -104,11 +106,12 @@ export const RULES: Record<string, Rule> = {
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
   augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
   pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
+  ownerAugmentItems: { source: "assumption", on: true, why: "Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: \"even if increase is slight\"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated." },
   converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
   sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
   questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
   augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
-  kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment, and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+  kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment, and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
   leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
   ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
   vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -231,6 +234,8 @@ export type Kinds = {
   substitutes?: number[][];
   /** Champions that don't use mana (Data Dragon partype). */
   manaless?: string[];
+  /** Melee champions (Data Dragon base attack range). */
+  melee?: string[];
 };
 /** team-fit.json */
 export type Fit = { champions: Record<string, [number, string[]]> };
@@ -1274,6 +1279,8 @@ export const SHIFT_SWAP_MIN = 0.1;
 /** Converter augments (data/estimates/augment_converters.py): the kind of item the augment re-prices and the items of
  *  that kind its holders build most; `on` is false if archive players following it did clearly worse. */
 export type Converter = { name: string; kind: string; champs: "ap" | "ad" | null; does: string; items: number[]; on: boolean };
+/** Owner picks by champion (champKey) and augment id: RULES.ownerAugmentItems. */
+export const OWNER_AUGMENT_ITEMS: Record<string, Record<number, number[]>> = { aurora: { 1029: [3115] } };
 export const CONVERTERS = (augmentConvertersData as unknown as { pairs: Record<string, Converter> }).pairs;
 /** ADAPt (AD -> AP) and EscAPADe (AP -> AD), both id generations. */
 export const TO_AP = new Set([1205, 205]), TO_AD = new Set([1206, 206]);
@@ -1781,6 +1788,8 @@ export function splitFor(order: string[] | undefined, split: OverlayChamp["skill
 /** Champions whose own passive turns crit over 100% into AD (Yasuo, Yone: 0.5 bonus AD per 1%, wiki). */
 export const CRIT_CONVERTERS = new Set(["yasuo", "yone"]);
 /** Augments that give crit chance (simulator/data/augments.json stats.crit, 25% or more): critCapAhead looks ahead with one. */
+/** Crit item at overcap vs its best non-crit swap, simulator (research/crit-overcap): champKey -> item -> [swap, gain %]. */
+export const CRIT_OVERCAP = (critOvercapData as unknown as { champions: Record<string, Record<string, [number, number]>> }).champions;
 export const CRIT_AUGMENTS = new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
 
 /** The champion's lists without the items `gated` says lose their value (sealedUlt): a gated core item gives its place
@@ -1970,7 +1979,10 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // Ahead (critCapAhead): with a crit augment taken, the crit the path's unbought crit items will add (25% each, the
   // 16.23 legendaries) counts too, so a crit item that would land past 100% gives way before it's bought.
   const ahead = RULES.critCapAhead.on && taken.some((a) => CRIT_AUGMENTS.has(a));
-  if (slotRows && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+  // A champion in the simulator's overcap table (critOvercapWorth) is handled over the whole path below, where every
+  // unbought crit item competes for the swap, not only the one that lands past 100%.
+  const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : undefined;
+  if (slotRows && k && RULES.critCap.on && !overcapTable && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
     const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
     const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
     const synergy = (it: Named) => {
@@ -1987,13 +1999,17 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const before = coreCrit + slotRows.slice(0, n).filter((x) => isCrit(x.it) && !owned.has(itemId(x.it.icon))).length;
       const live = critNow >= 0.995;
       if (!live && !(ahead && critNow + 0.25 * before >= 0.995)) continue;
-      const list = [...r.alts, ...((champ?.laterSlots ?? []).find((s) => s.slot === r.slot)?.items ?? [])];
+      // that slot's options first, then the other later slots' and the later list (Jinx with It's Critical: every
+      // slot-4 option is crit or already on the path, so Lord Dominik's stayed at 150% crit)
+      const ls = champ?.laterSlots ?? [];
+      const list = [...r.alts, ...(ls.find((s) => s.slot === r.slot)?.items ?? []), ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...(champ?.later ?? [])];
       const held = pathIds().filter((i) => i !== itemId(r.it.icon));
-      const better = list
+      const ranked = list
         .filter((x, n) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !usedIds.has(itemId(x.icon))
           && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon))))
         .map((x, n) => ({ x, n }))
-        .sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        .sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n);
+      const better = ranked[0]?.x;
       if (!better) continue;
       usedIds.delete(itemId(r.it.icon));
       usedIds.add(itemId(better.icon));
@@ -2027,6 +2043,36 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     if (sub) build.splice(j, 1, sub); else build.splice(j, 1);
     appliedDead();
   }
+  // Overcap when it pays (critOvercapWorth; Nico 2026-11-28: "allow overcapping if it's worth it", "compare all crit
+  // items before making decision"): count the unbought crit items that would land past 100% (live crit, plus 25% for
+  // each unbought crit item ahead of them with a crit augment), then swap that many of the path's unbought crit items,
+  // core included, picking the ones whose simulator swap gains most (research/crit-overcap: Sivir's Navori +12.7%;
+  // Infinity Edge and Lord Dominik's mostly lose when swapped, so they stay). No gain anywhere: overcap stays.
+  if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+    const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
+    const open = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
+    const over = open.filter((_, n) => critNow + (critNow >= 0.995 ? 0 : 0.25) * n >= 0.995).length;
+    const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+    const swaps = open
+      .map((j) => ({ j, v: overcapTable[String(itemId(build[j].icon))] }))
+      .filter((x) => x.v && x.v[1] > 0)
+      .sort((a, b) => b.v![1] - a.v![1]);
+    let done = 0;
+    for (const { j, v } of swaps) {
+      if (done >= over) break;
+      const id = v![0];
+      const ids = build.map((it) => itemId(it.icon));
+      if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids.filter((_, x) => x !== j)].some((o) => rules.clash(o, id))) continue;
+      const was = build[j], it: Named = { name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png` };
+      build[j] = it;
+      // a later slot's pick (the path reads later slots from slotRows) swaps the same way, keeping the crit item as its option
+      const row = slotRows?.find((r) => r.it === was || itemId(r.it.icon) === itemId(was.icon));
+      if (row) { row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== id)].slice(0, 2); row.it = it; }
+      done++;
+      applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
+    }
+    if (over > done) applied("critOvercapWorth");
+  }
   const coreLen = picked.core ?? (champ?.items ?? []).length;
   // Rush (augmentRush): an augment whose holders build one item far more AND earlier (augment-item-shift.json, real
   // lobbies: build z >= 3, early z >= 2, +15 pts build share, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's
@@ -2039,6 +2085,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const ownIds = new Set([champ0, ...(champ0?.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []),
     ...(b?.later ?? []), ...(b?.laterSlots ?? []).flatMap((x) => x.items)]).map((it) => ownedId(itemId(it.icon))));
   const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
+  const melee = !!k?.melee?.some((a) => champKey(a) === champKey(game.champ));
   // Tear items stack and turn with mana spent, so a champion without mana never fills them. Other mana items only when
   // the champion's own builds list them: Malignance is built by 40% of Kennen's and 34% of Rumble's players, Blackfire
   // Torch by 10% of Rumble's (AramHex 16.22 + 16.23), but nothing shows that No Mana, No Problem's conversion works
@@ -2050,6 +2097,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     if (noMana && needsMana(i)) return false;
     if (ownIds.has(ownedId(i))) return true;
     if (noMana && t.includes("mana")) return false;
+    // an item whose headline works only on ranged attacks (Runaan's bolts) is wasted on a melee champion (replay
+    // 2026-11-28: Double Tap put Runaan's in Gangplank's, Briar's and Master Yi's core)
+    if (melee && t.includes("ranged")) return false;
     // a crit item needs the crit style among the champion's own buys (critShare: crit items over all its legendary
     // buys, else styleShare) or a crit augment: a tank's AD share (Bloodmail, Bandlepipes) let Critical Missile rush
     // Infinity Edge on Braum, Rammus and Taric (out-of-pool sweep 2026-11-28; styleShare's styled-only denominator is a
@@ -2125,6 +2175,20 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const words: Record<string, string> = { Health: "health", Armor: "armor", SpellBlock: "magic resist", AbilityHaste: "ability haste", AttackSpeed: "attack speed", CriticalStrike: "crit", Mana: "mana", ArmorPenetration: "lethality" };
       return { name: l.name, kind: l.kit.join(", "), champs: null, does: `Scales with ${l.kit.map((t) => words[t]).filter(Boolean).join(" and ") || "it"}`, items, on: true };
     };
+    // ownerAugmentItems: an item the owner picked for this champion with this augment joins the core first, the same
+    // way (Aurora with Ethereal Weapon: Nashor's Tooth; the converter then adds Lich Bane next to it).
+    const mine = RULES.ownerAugmentItems.on ? OWNER_AUGMENT_ITEMS[champKey(game.champ)] : undefined;
+    for (const a of taken) for (const id of mine?.[a] ?? []) {
+      const ids = build.map((it) => itemId(it.icon));
+      if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids].some((o) => rules.clash(o, id))) continue;
+      const it: Named = { name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png` };
+      const claimed = new Set([...rushed, ...converted].map((r) => r.item));
+      const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed.has(build[x]) && !must.has(itemId(build[x].icon)));
+      if (j === undefined) build.splice(Math.min(coreLen, build.length), 0, it);
+      else { const [moved] = build.splice(j, 1, it); build.splice(Math.min(coreLen, build.length), 0, moved); }
+      converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Fits this augment" });
+      applied("ownerAugmentItems");
+    }
     for (const a of taken) {
       const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : undefined) ?? lean(a);
       if (!cv?.on || (cv.champs === "ap" && !magic) || (cv.champs === "ad" && magic)) continue;

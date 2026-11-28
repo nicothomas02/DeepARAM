@@ -40,38 +40,38 @@
  "Aurora": {
   "card": {
    "3 items": {
-    "none": 272,
-    "ethereal 1.5s": 272,
-    "ethereal 1s": 272
+    "none": 220,
+    "ethereal 1.5s": 220,
+    "ethereal 1s": 220
    },
    "full": {
-    "none": 471,
-    "ethereal 1.5s": 471,
-    "ethereal 1s": 471
+    "none": 382,
+    "ethereal 1.5s": 382,
+    "ethereal 1s": 382
    }
   },
   "Nashor's + Lich Bane": {
    "3 items": {
-    "none": 326,
-    "ethereal 1.5s": 333,
-    "ethereal 1s": 334
+    "none": 239,
+    "ethereal 1.5s": 247,
+    "ethereal 1s": 247
    },
    "full": {
-    "none": 580,
-    "ethereal 1.5s": 591,
-    "ethereal 1s": 591
+    "none": 431,
+    "ethereal 1.5s": 446,
+    "ethereal 1s": 446
    }
   },
   "Dusk and Dawn + Nashor's": {
    "3 items": {
-    "none": 305,
-    "ethereal 1.5s": 312,
-    "ethereal 1s": 312
+    "none": 217,
+    "ethereal 1.5s": 223,
+    "ethereal 1s": 223
    },
    "full": {
-    "none": 551,
-    "ethereal 1.5s": 563,
-    "ethereal 1s": 563
+    "none": 397,
+    "ethereal 1.5s": 405,
+    "ethereal 1s": 405
    }
   }
  },
@@ -116,38 +116,38 @@
  "Gwen": {
   "card": {
    "3 items": {
-    "none": 251,
-    "ethereal 1.5s": 261,
-    "ethereal 1s": 262
+    "none": 264,
+    "ethereal 1.5s": 274,
+    "ethereal 1s": 275
    },
    "full": {
-    "none": 491,
-    "ethereal 1.5s": 510,
-    "ethereal 1s": 514
+    "none": 505,
+    "ethereal 1.5s": 524,
+    "ethereal 1s": 527
    }
   },
   "Shadowflame first": {
    "3 items": {
-    "none": 242,
-    "ethereal 1.5s": 242,
-    "ethereal 1s": 242
+    "none": 258,
+    "ethereal 1.5s": 258,
+    "ethereal 1s": 258
    },
    "full": {
-    "none": 491,
-    "ethereal 1.5s": 510,
-    "ethereal 1s": 514
+    "none": 505,
+    "ethereal 1.5s": 524,
+    "ethereal 1s": 527
    }
   },
   "Riftmaker first": {
    "3 items": {
-    "none": 230,
-    "ethereal 1.5s": 230,
-    "ethereal 1s": 230
+    "none": 245,
+    "ethereal 1.5s": 245,
+    "ethereal 1s": 245
    },
    "full": {
-    "none": 491,
-    "ethereal 1.5s": 510,
-    "ethereal 1s": 514
+    "none": 505,
+    "ethereal 1.5s": 524,
+    "ethereal 1s": 527
    }
   }
  }

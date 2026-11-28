@@ -661,6 +661,15 @@ a.cp-what:hover .cp-name,
   background: var(--raised);
   font: 700 0.95rem var(--mono);
 }
+/* A split's first points (Katarina Q×3): the count sits small beside the key. */
+.cp-key-split {
+  grid-auto-flow: column;
+  gap: 0.1rem;
+}
+.cp-key-split small {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
 .cp-levels {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2147,7 +2156,8 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 
 /* "Few players" on a high-scoring legendary that the build leaves out; tap or hover for why. */
 button.cp-few-tag,
-button.cp-avoid-tag {
+button.cp-avoid-tag,
+button.cp-pooled-tag {
   position: relative;
   border: 0;
   cursor: help;
@@ -2156,7 +2166,9 @@ button.cp-avoid-tag {
 button.cp-few-tag:hover::after,
 button.cp-few-tag:focus::after,
 button.cp-avoid-tag:hover::after,
-button.cp-avoid-tag:focus::after {
+button.cp-avoid-tag:focus::after,
+button.cp-pooled-tag:hover::after,
+button.cp-pooled-tag:focus::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 6px);
@@ -2209,6 +2221,15 @@ button.cp-avoid-tag:focus::after {
 }
 .cp-brackets-rate small {
   color: var(--muted);
+}
+
+/* "{patch}+" label: what the builds and augments count (PooledTag). Muted, not gold: it's information, not a pick. */
+button.cp-pooled-tag {
+  color: var(--muted);
+  font-weight: 500;
+}
+.cp-filters .cp-pooled-tag {
+  align-self: center;
 }
 
 /* AP Ashe with Archmage: one row per set of loop augments (lib/archmage-route.ts). */

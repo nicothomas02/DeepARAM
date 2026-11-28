@@ -75,7 +75,7 @@ const lin = (c) => Math.pow(Math.max(0, c), 2.2);  // the game blends in screen 
 const DEG = Math.PI / 180;
 
 const V = { o: new THREE.Vector3(), p: new THREE.Vector3(), f: new THREE.Vector3(), r: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0),
-  cr: new THREE.Vector3(), cu: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(),
+  cr: new THREE.Vector3(), cu: new THREE.Vector3(), bf: new THREE.Vector3(), br: new THREE.Vector3(), bu: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(),
   m: new THREE.Matrix4(), basis: new THREE.Matrix4(), e: new THREE.Euler(), q: new THREE.Quaternion(), v: new THREE.Vector3(), s: new THREE.Vector3(), zero: new THREE.Vector3() };
 const C4 = [0, 0, 0, 0], S1 = [0];
 
@@ -110,6 +110,10 @@ const effects = {
       const at = q.at || q.from;
       const from = toWorld(at.x, at.y, W, H, new THREE.Vector3());
       const to = q.to ? toWorld(q.to.x, q.to.y, W, H, new THREE.Vector3()) : null;
+      // A beam's ends when they aren't the part's own place: the caster (src) and where it points (end).
+      const qq = q.src || q.end ? Object.assign({}, q, {
+        src: q.src ? toWorld(q.src.x, q.src.y, W, H, new THREE.Vector3()) : null,
+        end: q.end ? toWorld(q.end.x, q.end.y, W, H, new THREE.Vector3()) : null }) : q;
       if (q.dir && (q.dir.x || q.dir.y)) { toWorld(at.x + q.dir.x, at.y + q.dir.y, W, H, V.b); V.f.subVectors(V.b, from); }
       else if (to) V.f.subVectors(to, from);
       else V.f.set(1, 0, 0);
@@ -121,7 +125,7 @@ const effects = {
       V.basis.makeBasis(V.r, V.up, V.f);
       for (const si of roles[q.role]) {
         const sys = c.data.systems[si];
-        for (let ei = 0; ei < sys.emitters.length; ei++) this.emit(c, sys.emitters[ei], si * 64 + ei, q, from, to, g);
+        for (let ei = 0; ei < sys.emitters.length; ei++) this.emit(c, sys.emitters[ei], si * 64 + ei, qq, from, to, g);
       }
     }
     for (const c of champs.values()) if (c) for (const k in c.layers) {
@@ -135,6 +139,7 @@ const effects = {
 
   emit(c, e, seed, q, from, to, g) {
     const data = c.data, t = q.t - (e.delay || 0);
+    this.current = c;
     if (t < 0) return;
     // Which particles are alive at t: a burst, or a stream at its rate for the emitter's lifetime
     // (or for as long as the part lasts, for one that runs until stopped).
@@ -153,6 +158,13 @@ const effects = {
     const cols = (e.div && e.div[0]) || 1, rows = (e.div && e.div[1]) || 1, frames = e.n || cols * rows;
     const mesh = e.k === "m" ? data.meshes[e.mesh] : null;
     if (e.k === "t") return this.trail(L, e, q, from, to, g, fx / AW, (fx + fw) / AW, 1 - (fy + fh) / AH, 1 - fy / AH);
+    if (e.k === "l") {
+      for (let k = first; k <= last; k++) {
+        const age = t - (step ? k * step : 0);
+        if (age >= 0 && age < life) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
+      }
+      return;
+    }
     for (let k = first; k <= last; k++) {
       const birth = step ? k * step : 0, age = t - birth;
       if (age < 0 || age >= life) continue;
@@ -244,6 +256,92 @@ const effects = {
       L.idx[L.ni++] = nv; L.idx[L.ni++] = nv + 1; L.idx[L.ni++] = nv + 2; L.idx[L.ni++] = nv; L.idx[L.ni++] = nv + 2; L.idx[L.ni++] = nv + 3;
       L.nv += 4;
     }
+  },
+
+  // A beam: a ribbon from the caster to where the effect points (a missile's head, the end of a line,
+  // the target hit), turned to face the camera along its length (Thresh's chain, Xerath's Q, Zeri's shots).
+  // Its texture runs along it, repeating every `tile` game units and scrolling at `scroll` repeats a second.
+  beam(L, e, q, from, to, g, age, u, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k) {
+    const src = q.src ? V.a.copy(q.src) : V.a.copy(from);
+    let end = null;
+    if (q.role === "missile" && to && q.dur > 0) end = V.b.lerpVectors(from, to, Math.min(1, Math.max(0, q.t) / q.dur));
+    else if (q.end) end = V.b.copy(q.end);
+    else if (to) end = V.b.copy(to);
+    else if (q.src) end = V.b.copy(from);
+    if (!end) return;
+    // Offsets in the caster's frame (x right, y up, z forward), then lifted off the floor.
+    if (e.src) src.add(V.v.set(e.src[0], e.src[1], e.src[2]).applyMatrix4(V.basis).multiplyScalar(g));
+    if (e.dst) end.add(V.v.set(e.dst[0], e.dst[1], e.dst[2]).applyMatrix4(V.basis).multiplyScalar(g));
+    const lift = Math.max(0, (e.off ? e.off[1] : 0) + (q.h === undefined ? 100 : Math.max(q.h, 60))) * g;
+    src.y += lift; end.y += lift;
+    V.v.subVectors(end, src);
+    const len = V.v.length();
+    if (len < 1e-4) return;
+    const colr = sample(e.col, u, C4) || [1, 1, 1, 1];
+    const fade = q.alpha === undefined ? 1 : q.alpha;
+    const cr = lin(colr[0]), cg = lin(colr[1]), cb = lin(colr[2]), ca = Math.max(0, Math.min(1, colr[3] * fade));
+    if (ca <= 0.002) return;
+    const grow = (sample(e.st, u, S1) || [1])[0];
+    const w = Math.abs(e.size[0]) * grow * g / 2;
+    // Across the ribbon: square to its direction on screen.
+    const sx = V.v.dot(V.cr), sy = V.v.dot(V.cu), n = Math.hypot(sx, sy) || 1;
+    V.p.copy(V.cr).multiplyScalar(-sy / n * w).addScaledVector(V.cu, sx / n * w);
+    const fr = frames > 1 ? ((e.rf ? Math.floor(rand(seed, k, 11) * frames) : 0) + (e.fps ? Math.floor(age * e.fps) : Math.floor(u * frames))) % frames : 0;
+    const cw = fw / cols, ch = fh / rows, ux = fx + (fr % cols) * cw, uy = fy + (Math.floor(fr / cols) % rows) * ch;
+    const u0 = ux / AW, u1 = (ux + cw) / AW, vTop = 1 - uy / AH, vBot = 1 - (uy + ch) / AH;
+    if (e.mesh !== undefined) return this.meshBeam(L, e, src, len, grow, g, u0, u1, vBot, vTop, cr, cg, cb, ca);
+    // Repeats along the length (in game units), shifted by the scroll; at most 32 pieces.
+    const glen = len / g, tile = e.tile && glen / e.tile <= 32 ? e.tile : glen;
+    const phase = e.scroll ? (((age * e.scroll) % 1) + 1) % 1 : 0;
+    for (let a = -phase * tile; a < glen; a += tile) {
+      const s0 = Math.max(0, a), s1 = Math.min(glen, a + tile);
+      if (s1 - s0 < 1e-3) continue;
+      if (L.nv + 4 > MAX_V || L.ni + 6 > MAX_I) return;
+      const f0 = (s0 - a) / tile, f1 = (s1 - a) / tile;   // where in the texture this piece starts and ends
+      const v0 = vBot + (vTop - vBot) * f0, v1 = vBot + (vTop - vBot) * f1;
+      const k0 = s0 / glen, k1 = s1 / glen, nv = L.nv, P = L.pos, U = L.uv, C = L.col;
+      const pts = [[k0, 1, u0, v0], [k0, -1, u1, v0], [k1, -1, u1, v1], [k1, 1, u0, v1]];
+      for (let i = 0; i < 4; i++) {
+        const [kk, side, uu, vv] = pts[i];
+        P[(nv + i) * 3] = src.x + V.v.x * kk + V.p.x * side;
+        P[(nv + i) * 3 + 1] = src.y + V.v.y * kk + V.p.y * side;
+        P[(nv + i) * 3 + 2] = src.z + V.v.z * kk + V.p.z * side;
+        U[(nv + i) * 2] = uu; U[(nv + i) * 2 + 1] = vv;
+        C[(nv + i) * 4] = cr; C[(nv + i) * 4 + 1] = cg; C[(nv + i) * 4 + 2] = cb; C[(nv + i) * 4 + 3] = ca;
+      }
+      L.idx[L.ni++] = nv; L.idx[L.ni++] = nv + 1; L.idx[L.ni++] = nv + 2; L.idx[L.ni++] = nv; L.idx[L.ni++] = nv + 2; L.idx[L.ni++] = nv + 3;
+      L.nv += 4;
+    }
+  },
+
+  // A mesh beam (Vel'Koz's R, Aurelion Sol's Q): the mesh scaled across its width (x) and height (y),
+  // and its length (z) stretched from one end of the beam to the other. V.v holds the beam (src -> end).
+  meshBeam(L, e, src, len, grow, g, u0, u1, v0, v1, cr, cg, cb, ca) {
+    const mesh = this.current.data.meshes[e.mesh];
+    if (!mesh) return;
+    const P = mesh.p, UV = mesh.uv, n = P.length / 3;
+    if (L.nv + n > MAX_V || L.ni + mesh.i.length > MAX_I) return;
+    if (mesh.zr === undefined) {
+      let lo = Infinity, hi = -Infinity;
+      for (let i = 2; i < P.length; i += 3) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); }
+      mesh.zr = [lo, Math.max(lo + 1e-3, hi)];
+    }
+    const [z0, z1] = mesh.zr;
+    const F = V.bf.copy(V.v).divideScalar(len), R = V.br.crossVectors(V.up, F);
+    if (R.lengthSq() < 1e-8) R.set(1, 0, 0);
+    R.normalize();
+    const U = V.bu.crossVectors(F, R).normalize();
+    const sx = e.size[0] * grow * g, sy = (e.size[1] || e.size[0]) * grow * g, nv = L.nv;
+    for (let i = 0; i < n; i++) {
+      const k = (P[i * 3 + 2] - z0) / (z1 - z0), x = P[i * 3] * sx, y = P[i * 3 + 1] * sy, o = (nv + i) * 3;
+      L.pos[o] = src.x + V.v.x * k + R.x * x + U.x * y;
+      L.pos[o + 1] = src.y + V.v.y * k + R.y * x + U.y * y;
+      L.pos[o + 2] = src.z + V.v.z * k + R.z * x + U.z * y;
+      L.uv[(nv + i) * 2] = u0 + UV[i * 2] * (u1 - u0); L.uv[(nv + i) * 2 + 1] = v1 - UV[i * 2 + 1] * (v1 - v0);
+      L.col[(nv + i) * 4] = cr; L.col[(nv + i) * 4 + 1] = cg; L.col[(nv + i) * 4 + 2] = cb; L.col[(nv + i) * 4 + 3] = ca;
+    }
+    for (const i of mesh.i) L.idx[L.ni++] = nv + i;
+    L.nv += n;
   },
 
   // A trail: one ribbon behind a missile, from where it was a lifetime ago to where it is now.
