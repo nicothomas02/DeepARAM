@@ -542,11 +542,12 @@
       // a close first (an empty offer), so the cards before and after it never sat side by side (Nico 2026-11-27:
       // the reroll cue stayed on a card already rerolled).
       const before = offer.length >= 3 ? offer : lastScreen;
-      const kept = ids.filter((id) => before.includes(id));
+      // One or more cards swapped while at least one stayed (engine 1.4.26: 6 of 50 changes were two at once).
       // (3 cards, or 4 under Maestro)
-      if (before.length >= 3 && ids.length === before.length && kept.length === ids.length - 1) {
-        for (const id of [...before, ...ids]) if (!kept.includes(id)) rerolled.add(id);
-      }
+      const kept = ids.filter((id) => before.includes(id));
+      const swapped = E.rerolledBetween ? E.rerolledBetween(before, ids)
+        : before.length >= 3 && ids.length === before.length && kept.length === ids.length - 1 ? [...before, ...ids].filter((id) => !kept.includes(id)) : [];
+      swapped.forEach((id) => rerolled.add(id));
       if (ids.length >= 3) lastScreen = ids;
       ids.forEach((id) => seen.add(id));
       sawOffer = true;
@@ -643,7 +644,7 @@
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { lucky, seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [] });
   function rerollAdvice(d, all, offered, taken) {
-    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: game?.headliner, items: game?.items ?? [] });
+    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: game?.headliner, items: game?.items ?? [], champ: game?.champ });
     if (!a) return { html: "", card: null };
     // In game only a glance (Nico 2026-11-24: a few seconds per alt-tab): the cue, with the reason on hover.
     const plain = (id) => d.augments[id]?.[0] ?? `#${id}`;
