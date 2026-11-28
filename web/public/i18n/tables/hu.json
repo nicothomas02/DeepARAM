@@ -185,5 +185,7 @@
  "Nerfed": "Gyengítve",
  "Changed in the new patch. Its numbers here are still from the last patch.": "Az új patchben változott. A számai itt még az előző patchből vannak.",
  "Top picker": "Leggyakrabban választja",
- "The champion who picks this augment most often.": "A hős, aki ezt az augmentet a leggyakrabban választja."
+ "The champion who picks this augment most often.": "A hős, aki ezt az augmentet a leggyakrabban választja.",
+ "Used for": "Mire jó",
+ "What it's for, in the Mayhem shop's own words.": "Mire való, a Mayhem bolt saját szavaival."
 }
