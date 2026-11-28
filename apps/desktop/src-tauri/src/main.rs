@@ -576,6 +576,7 @@ fn main() {
             replay::replay_game,
             replay::replay_png,
             replay::replay_history,
+            replay::replay_history_part,
             phone::companion_prefs
         ])
         // Must come first: a second launch focuses the running app instead of opening another.

@@ -401,6 +401,10 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
             let body = json!(crate::replay::replay_history(app.clone())).to_string();
             return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
         }
+        "invoke/replay_history_part" => {
+            let body = json!(crate::replay::replay_history_part(app.clone(), arg(query, "name"))).to_string();
+            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
+        }
         _ => {}
     }
     // A saved offer picture, as the file itself: offers/<game>/<name>.png.

@@ -257,62 +257,105 @@ pub fn replay_png(app: AppHandle, id: String, name: String) -> Option<String> {
 }
 
 /// The older games' page (tools/replay on GitHub, every archived game through the app's code), from the owner's
-/// private feed: refreshed when the copy here is over 6 hours old, kept when offline.
+/// private feed: refreshed when the copy here is over 6 hours old, kept when offline. The page is split (the
+/// archive's app screens are over 1 GB as text, more than a browser holds): it asks for main.txt and v<n>.txt, which
+/// replay.html hands it through `replay_history_part`.
 #[tauri::command(async)]
 pub fn replay_history(app: AppHandle) -> Option<String> {
     let base = app.path().app_data_dir().ok()?;
     base.join("record-offers").exists().then_some(())?;
-    let file = base.join("replay-history.html");
+    let dir = base.join("replay-history");
+    let file = dir.join(HISTORY_PAGE);
     let stale = fs::metadata(&file)
         .and_then(|m| m.modified())
         .ok()
         .and_then(|t| t.elapsed().ok())
         .is_none_or(|age| age > Duration::from_secs(6 * 3600));
     if stale {
-        fetch_history(&app, &file);
+        fetch_history(&app, &dir);
     }
     fs::read_to_string(&file).ok()
 }
 
+/// One data file of the older games' page: main.txt or v<n>.txt, nothing else.
+#[tauri::command(async)]
+pub fn replay_history_part(app: AppHandle, name: String) -> Option<String> {
+    history_part_name(&name).then_some(())?;
+    let base = app.path().app_data_dir().ok()?;
+    base.join("record-offers").exists().then_some(())?;
+    fs::read_to_string(base.join("replay-history").join(name)).ok()
+}
+
+fn history_part_name(name: &str) -> bool {
+    name == "main.txt"
+        || name
+            .strip_prefix('v')
+            .and_then(|n| n.strip_suffix(".txt"))
+            .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+}
+
+const HISTORY_PAGE: &str = "app-replay.html";
 #[cfg(windows)]
 const HISTORY_RELEASE: &str = "https://api.github.com/repos/nicothomas02/DeepARAM-PC/releases/tags/replay-history";
-#[cfg(windows)]
-const HISTORY_ASSET: &str = "app-replay.html";
 
+/// Downloads the page and its data files into a fresh folder, then swaps it in whole, so a half download never
+/// mixes two versions.
 #[cfg(windows)]
-fn fetch_history(app: &AppHandle, file: &Path) {
+fn fetch_history(app: &AppHandle, dir: &Path) {
     use crate::updater::{get, owner_key};
     let Some(key) = owner_key(app) else { return };
     let Some(rel) = get(HISTORY_RELEASE, Some(&key), false).and_then(|mut r| r.body_mut().read_json::<Value>().ok())
     else {
         return;
     };
-    let Some(url) = rel["assets"]
+    let assets: Vec<(String, String)> = rel["assets"]
         .as_array()
-        .and_then(|a| a.iter().find(|x| x["name"].as_str() == Some(HISTORY_ASSET)))
-        .and_then(|x| x["url"].as_str())
-    else {
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| Some((x["name"].as_str()?.to_owned(), x["url"].as_str()?.to_owned())))
+                .filter(|(n, _)| n == HISTORY_PAGE || history_part_name(n))
+                .collect()
+        })
+        .unwrap_or_default();
+    if !assets.iter().any(|(n, _)| n == HISTORY_PAGE) || !assets.iter().any(|(n, _)| n == "main.txt") {
         return;
-    };
-    let Some(text) = get(url, Some(&key), true)
-        .and_then(|mut r| r.body_mut().with_config().limit(200 * 1024 * 1024).read_to_string().ok())
-    else {
+    }
+    let tmp = dir.with_extension("part");
+    let _ = fs::remove_dir_all(&tmp);
+    if fs::create_dir_all(&tmp).is_err() {
         return;
-    };
-    if text.contains("<title>App replay</title>") {
-        let tmp = file.with_extension("part");
-        if fs::write(&tmp, text).is_ok() {
-            let _ = fs::rename(&tmp, file);
+    }
+    for (name, url) in &assets {
+        let Some(text) = get(url, Some(&key), true)
+            .and_then(|mut r| r.body_mut().with_config().limit(200 * 1024 * 1024).read_to_string().ok())
+        else {
+            let _ = fs::remove_dir_all(&tmp);
+            return;
+        };
+        if (name == HISTORY_PAGE && !text.contains("<title>App replay</title>"))
+            || fs::write(tmp.join(name), text).is_err()
+        {
+            let _ = fs::remove_dir_all(&tmp);
+            return;
         }
     }
+    let _ = fs::remove_dir_all(dir);
+    let _ = fs::rename(&tmp, dir);
 }
 
 #[cfg(not(windows))]
-fn fetch_history(_app: &AppHandle, _file: &Path) {}
+fn fetch_history(_app: &AppHandle, _dir: &Path) {}
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn history_part_names() {
+        assert!(history_part_name("main.txt") && history_part_name("v0.txt") && history_part_name("v28.txt"));
+        assert!(!history_part_name("v.txt") && !history_part_name("v1.html") && !history_part_name("../main.txt"));
+        assert!(!history_part_name("v1/../x.txt") && !history_part_name("app-replay.html"));
+    }
 
     fn game() -> Value {
         json!({

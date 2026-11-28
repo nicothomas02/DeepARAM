@@ -377,7 +377,11 @@
     box.replaceChildren(el("p", "empty", "Loading older games (the first time downloads them)…"));
     let html = null; try { html = await call("replay_history"); } catch (e) {}
     if (!html) { olderLoaded = false; box.replaceChildren(el("p", "empty", "Older games aren't downloaded yet. They come from your private feed; try again in a minute.")); return; }
-    const f = el("iframe"); f.title = "Older games"; f.srcdoc = html; box.replaceChildren(f);
+    // The page asks for its data files (main.txt, then v<n>.txt as games open); here they come from the app.
+    window.histPart = (name) => call("replay_history_part", { name });
+    const shim = `<script>{const F=window.fetch;window.fetch=(u,o)=>{const n=String(u);return /^(main|v\\d+)\\.txt$/.test(n)?parent.histPart(n).then((t)=>{if(t==null)throw new Error(n);return new Response(t);}):F(u,o);};}<\/script>`;
+    const doc = /^\s*<!doctype html>/i.test(html) ? html.replace(/^(\s*<!doctype html>)/i, `$1${shim}`) : shim + html;
+    const f = el("iframe"); f.title = "Older games"; f.srcdoc = doc; box.replaceChildren(f);
   }
   const tabMine = document.getElementById("tab-mine"), tabOlder = document.getElementById("tab-older");
   function tab(older) {

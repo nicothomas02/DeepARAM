@@ -302,7 +302,8 @@ pub fn watch(app: AppHandle) {
                 let s = sharing.state.lock().unwrap();
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
-            let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
+            let me =
+                lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
             let (backfilled, seat_ok) = {
                 let s = sharing.state.lock().unwrap();
                 (s.backfilled, s.seat_ok)
@@ -490,7 +491,9 @@ fn anonymise(game: &Value, seat: Option<&str>) -> Option<Value> {
         keys.map(|k| num(&s[k.as_str()])).filter(|v| *v > 0).collect()
     };
     let mine = seat.and_then(|puuid| {
-        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?["participantId"].as_u64()
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?
+            ["participantId"]
+            .as_u64()
     });
     let mut players: Vec<(bool, Value)> = game["participants"]
         .as_array()?
