@@ -58,6 +58,7 @@ var DeepEngine = (() => {
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
     QUEST_ITEMS: () => QUEST_ITEMS,
+    QUEST_REWARDS: () => QUEST_REWARDS,
     RANGED_ONLY: () => RANGED_ONLY,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -6330,6 +6331,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var DRAW_YOUR_SWORD = /* @__PURE__ */ new Set([1134, 134]);
   var RANGED_ONLY = /* @__PURE__ */ new Set([3085]);
   var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+  var QUEST_REWARDS = { 2141: 6668, 1361: 3069, 1156: 8002 };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -6814,7 +6816,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const augPulled = (i) => {
       const id = ownedId(i);
       if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
-      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
       return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
     };
     let forced = null;
@@ -7099,6 +7101,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
       req.forEach((i) => questLive.add(i));
       if (questAt.size) slotRows = null;
+    }
+    if (k) for (let j = build.length - 1; j >= 0; j--) {
+      const id = ownedId(itemId(build[j].icon));
+      if (owned.has(id) || bootIds.has(id)) continue;
+      if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) {
+        build.splice(j, 1);
+        applied("itemLimits");
+      }
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
     const isOwned = (it) => owned.has(itemId(it.icon)) || hasBoots && bootIds.has(itemId(it.icon));
@@ -7485,7 +7495,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && (champ0?.typeShare?.[pure(i)] ?? 0) < TYPE_MIN);
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !taken.some((a) => QUEST_REWARDS[a] === i) && (champ0?.typeShare?.[pure(i)] ?? 0) < TYPE_MIN);
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");

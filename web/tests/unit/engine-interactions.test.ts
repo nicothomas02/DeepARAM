@@ -236,3 +236,24 @@ describe("Draw Your Sword makes you melee (meleeSword)", () => {
     expect(seen).toBeGreaterThan(5);
   }, 300_000);
 });
+
+describe("a finished quest", () => {
+  // Wiki: on completing the quest the items "convert ... into" Wooglet's Witchcap / Void Immolation / Ultra Hydra (Data
+  // Dragon 16.23: 228002, 223069, 226668); timelines show the quest items destroyed at that moment. The engine must
+  // not ask for them again.
+  it("never asks to rebuy the items a quest converted", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const reward: Record<number, number> = { 1156: 228002, 1361: 223069, 2141: 226668 };
+    let seen = 0;
+    for (const c of champs) for (const [aug, req] of Object.entries(QUEST_ITEMS)) {
+      const game: GameState = { champ: c.id, items: [reward[Number(aug)]], level: 14, t: 900, gold: 3000, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [Number(aug)] });
+      const open = [...out.next, ...out.swaps.map((s) => s.item)].map((x) => ownedId(itemId(x.icon)));
+      expect(open.filter((i) => req.includes(i)), `${c.id} ${aug}: path ${out.path.map((x) => itemId(x.icon))}`).toEqual([]);
+      expect(out.path.map((x) => ownedId(itemId(x.icon))), c.id).toContain(ownedId(reward[Number(aug)]));
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(300);
+  }, 300_000);
+});

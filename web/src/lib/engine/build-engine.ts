@@ -997,6 +997,8 @@ export const DRAW_YOUR_SWORD = new Set([1134, 134]);
 export const RANGED_ONLY = new Set([3085]);
 /** Quest augments whose requirement is owning these items (questItems; the augment's own text). */
 export const QUEST_ITEMS: Record<number, number[]> = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+/** What each quest converts its items into (the augment's text; Data Dragon 16.23 ids 226668, 223069, 228002). */
+export const QUEST_REWARDS: Record<number, number> = { 2141: 6668, 1361: 3069, 1156: 8002 };
 // Champions whose R has a passive that works once R has a point (Riot's R descriptions), so Back to Basics still
 // levels R; for the rest it takes R's only use away (Nico 2026-11-20).
 export const R_PASSIVE = new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
@@ -1668,7 +1670,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const augPulled = (i: number) => {
     const id = ownedId(i);
     if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
-    if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || (RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id))
+    if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || (RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id))
       || (RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id))
       || (RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id)))) return true;
     return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
@@ -1987,6 +1989,14 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     }
     req.forEach((i) => questLive.add(i));
     if (questAt.size) slotRows = null;
+  }
+  // An unbought build item that can't be owned with something you have leaves (later picks already give way, the
+  // core didn't): Locke's core kept Zhonya's after Wooglet's quest turned his Zhonya's into Wooglet's Witchcap, which
+  // shares its Stasis limit (2026-11-28). Boots are the boots rules' call.
+  if (k) for (let j = build.length - 1; j >= 0; j--) {
+    const id = ownedId(itemId(build[j].icon));
+    if (owned.has(id) || bootIds.has(id)) continue;
+    if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) { build.splice(j, 1); applied("itemLimits"); }
   }
   // Plain Boots and Slightly Magical Boots are tier 1: owning them still leaves the build's boots to buy (replay QA
   // 2026-11-24: "Build done" with plain Boots while the build's Sorcerer's Shoes were still owed).
@@ -2431,6 +2441,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
     // nor one an augment you took called for (augPulled), when it fits the kit
     const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i))
+      // nor a quest's reward: the quest items are gone, the reward is what they became
+      && !taken.some((a) => QUEST_REWARDS[a] === i)
       // and never a type the champion's players build (typeShare >= TYPE_MIN): Galio's tank and fighter cores read AD
       // (Bandlepipes, Shojin, Bloodmail) while 99% of his typed buys are AP, so Rylai's got the sell tip (2026-11-28)
       && (champ0?.typeShare?.[pure(i) as "ap" | "ad"] ?? 0) < TYPE_MIN);
