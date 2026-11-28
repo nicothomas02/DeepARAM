@@ -56,6 +56,7 @@ var DeepEngine = (() => {
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    QUEST_ITEMS: () => QUEST_ITEMS,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
     RULES: () => RULES,
@@ -5728,7 +5729,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.24";
+  var ENGINE_VERSION = "1.4.25";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -5737,7 +5738,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ADAPT = 1205;
   var RULES = {
     // Backed by data or the game's own rules: on.
-    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games (Immolate and Hydras excepted)." },
+    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
@@ -5779,6 +5780,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
+    questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel), and never a mana item on a champion without mana (even one its builds list). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
@@ -5839,9 +5841,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
   };
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-  function itemRules(k) {
+  function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    (RULES.itemLimits.on ? k?.limits ?? [] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
+    const lifted = (k?.liftedLimits ?? []).filter((g) => !g.by.some((a) => taken.includes(a))).map((g) => g.items);
+    (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {
       clash: (a, b) => base2(a) !== base2(b) && (groups.get(base2(a)) ?? []).some((g) => (groups.get(base2(b)) ?? []).includes(g)),
@@ -6302,6 +6305,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
   var STACKING = /* @__PURE__ */ new Set([6697, 3084, 3070, 3004, 3003, 3119]);
   var BACK_TO_BASICS = /* @__PURE__ */ new Set([1004, 4]);
+  var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -6745,7 +6749,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
-    const rules0 = itemRules(k);
+    const rules0 = itemRules(k, taken);
     const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && rules0.clash(a, b) };
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
@@ -6782,6 +6786,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     let slotRows = laterPicks(champ, owned, rules);
     const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const augPulled = (i) => {
+      const id = ownedId(i);
+      if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    };
     let forced = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
@@ -6795,7 +6805,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const pathTyped = typed("ap") !== typed("ad");
       const pure = (i) => tag(i, "ap") && !tag(i, "ad") ? "ap" : tag(i, "ad") && !tag(i, "ap") ? "ad" : "";
       const want = pathMagic ? "ad" : "ap";
-      const offTyped = off.filter((i) => pure(i) === want);
+      const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
       const inPath2 = fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -6813,7 +6823,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const cb = classBuild(picks, k, st, magic, rules);
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i)).length;
+          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if (offTyped.filter((i) => ids.has(i)).length >= Math.min(2, offTyped.length) && hit + switches.length > inPath2 && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
@@ -6902,6 +6912,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
+    const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
@@ -7004,7 +7015,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const did = itemId(champ.destiny.icon);
       const fin0 = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i)).length;
       const ids = build.map((it) => itemId(it.icon));
-      if (!fin0 && did !== null && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7015,6 +7032,43 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
       }
+    }
+    const questAt = /* @__PURE__ */ new Map();
+    const questLive = /* @__PURE__ */ new Set();
+    if (RULES.questItems.on && k) for (const a of taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
+      if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const missing = req.filter((i) => !has0(i));
+      if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
+      const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+      const free = (j) => {
+        const id = idOf(build[j]);
+        return !owned.has(id) && !bootIds.has(id) && !req.includes(id) && !claimed2.has(build[j]);
+      };
+      const loose = (j) => free(j) && !must.has(idOf(build[j]));
+      const head = build.slice(0, 6).filter((it) => !missing.includes(idOf(it)));
+      if (head.length + missing.length > 6 && head.filter((it) => free(build.indexOf(it))).length < head.length + missing.length - 6) continue;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      for (const i of missing) {
+        const at0 = build.findIndex((it2) => idOf(it2) === i);
+        if (at0 >= 0) build.splice(at0, 1);
+        if (build.slice(0, 6).length >= 6) {
+          const back = [...build.keys()].slice(0, 6).reverse();
+          const drop = back.find((j) => j >= coreLen && loose(j)) ?? back.find(loose) ?? back.find(free);
+          if (drop === void 0) break;
+          build.splice(drop, 1);
+        }
+        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
+        build.splice(Math.min(last + 1, build.length), 0, it);
+        questAt.set(it, `${augName0(a)} quest needs it`);
+        applied("questItems");
+      }
+      req.forEach((i) => questLive.add(i));
+      if (questAt.size) slotRows = null;
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
     const isOwned = (it) => owned.has(itemId(it.icon)) || hasBoots && bootIds.has(itemId(it.icon));
@@ -7254,7 +7308,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     };
     const swaps = [];
     const pointers = [];
-    const claimed = /* @__PURE__ */ new Set();
+    const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
@@ -7328,7 +7382,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const b = route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
       const up = upgraded.get(itemId(it.icon));
       if (up) applied("upgradeLabel");
-      return [tm ? `Earlier: ${tm.because}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
+      const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
+      return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
     });
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
@@ -7398,7 +7453,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });

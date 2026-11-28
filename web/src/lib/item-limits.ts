@@ -13,17 +13,21 @@ export type ItemLimit = { group: string; max: number; items: number[] };
 const base = (id: number) => (id >= 100000 ? id % 10000 : id);
 
 /**
- * Groups the archive shows players holding two of at once in Mayhem (2026-11-23, every player of 1,245 archived games,
- * purchases minus sells): Sunfire Aegis with Hollow Radiance (88 players) and two Hydras (90, mostly with the Ultra
- * Hydra augment). Mayhem's augments lift these, so they aren't enforced. Every other group: no player ever held two,
- * and none of 101's 1,730 public full builds holds two.
+ * Groups an augment lifts (its own text, arammayhem.com 2026-11-28): Icathia's Fall "you can purchase 2 Immolate
+ * Items" (quest: Sunfire Aegis and Hollow Radiance), Ultra Hydra's quest needs Ravenous, Profane and Titanic Hydra.
+ * Archive, every player of 12,440 (purchases): 84 of 88 Icathia's Fall holders and 77 of 86 Ultra Hydra holders held
+ * all of them; without the augment (or a Transmute that could have rolled it) only 3 players ever held two Immolate
+ * items and 3 two Hydras. So the shop enforces these groups unless you took the augment (2026-11-23 they were left
+ * unenforced everywhere, so Upgrade Immolate gave Leona Sunfire with Hollow Radiance and Upgrade Ravenous Hydra gave
+ * Garen Ravenous with Stridebreaker).
  */
-export const UNENFORCED = new Set(["ImmolateItems", "CleaveItems"]);
+export const LIFTED_BY: Record<string, number[]> = { ImmolateItems: [1361], CleaveItems: [2141] };
 
-export function limitIndex(limits: ItemLimit[] = limitsData as ItemLimit[]): Map<number, number[]> {
+/** The groups indexed by item; a group an augment in `taken` lifts (LIFTED_BY) is left out. */
+export function limitIndex(limits: ItemLimit[] = limitsData as ItemLimit[], taken: number[] = []): Map<number, number[]> {
   const byItem = new Map<number, number[]>();
   limits.forEach((g, k) => {
-    if (UNENFORCED.has(g.group)) return;
+    if (LIFTED_BY[g.group]?.some((a) => taken.includes(a))) return;
     // Boots are one slot anyway; components (Sheen, Tear) build into their group's finished items, so only finished
     // items clash in practice and the rule is applied to whatever the build lists.
     for (const id of g.items) byItem.set(base(id), [...(byItem.get(base(id)) ?? []), k]);

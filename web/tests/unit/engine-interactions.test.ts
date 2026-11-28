@@ -1,0 +1,106 @@
+import { describe, expect, it } from "vitest";
+import { GET as overlayGET } from "@/app/data/overlay.json/route";
+import { GET as kindsGET } from "@/app/data/damage-types.json/route";
+import { GET as picksGET } from "@/app/data/augment-picks.json/route";
+import { GET as fitGET } from "@/app/data/team-fit.json/route";
+import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
+
+// Champion x augment x item interactions (interaction sweep 2026-11-28, thread "Find champion, augment and item
+// interaction bugs"). Every champion takes each of its top pool augments plus every augment that lifts an item limit
+// or sets an item quest, with no items and with its first core item, and must keep these promises whatever the day's
+// data says:
+//  - never two items of a limit group an augment lifts unless that augment is taken (Upgrade Immolate gave Leona
+//    Sunfire with Hollow Radiance; Upgrade Ravenous Hydra gave Garen Ravenous with Stridebreaker)
+//  - a quest augment's items come as a set (Galio's Wooglet's path had Zhonya's and no Rabadon's)
+//  - buying what Next says never makes the next plan drop it, tell you to sell it, or flip the build switch (Cho'Gath
+//    was told to rush Lich Bane for Ethereal Weapon and then to sell it; Ashe's Wooglet's AP switch undid itself)
+
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
+const LIFTERS = Object.values(LIFTED_BY).flat();
+
+type Step = { champ: OverlayChamp; game: GameState; taken: number[]; out: Plan };
+let cache: Promise<{ steps: Step[]; k: Kinds; picks: Picks; fit: Fit }> | null = null;
+function sweep() {
+  return (cache ??= (async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    const steps: Step[] = [];
+    for (const c of champs) {
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
+      const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
+      const special = new Set([...LIFTERS, ...Object.keys(QUEST_ITEMS).map(Number), 1319, 2140, 1029, 1044, 3081]);
+      const augs = [...new Set([...pool.slice(0, 10), ...pool.filter((a) => special.has(a))])];
+      const core = (c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && legend(i));
+      for (const a of augs) for (const items of [[], core.slice(0, 1)]) {
+        const game: GameState = { champ: c.id, items, level: 6 + items.length * 3, t: 300 + items.length * 300, gold: 0 };
+        steps.push({ champ: c, game, taken: [a], out: plan({ champ: c, kinds: k, picks, fit, game, taken: [a] }) });
+      }
+    }
+    return { steps, k, picks, fit };
+  })());
+}
+
+describe("item limits an augment lifts", () => {
+  it("Immolate and Hydra groups hold unless Icathia's Fall or Ultra Hydra is taken", () => {
+    expect(clashes(3068, 6664)).toBe(true); // Sunfire Aegis + Hollow Radiance
+    expect(clashes(3074, 3748)).toBe(true); // Ravenous + Titanic
+    expect(clashes(3074, 6631)).toBe(true); // Ravenous + Stridebreaker
+    expect(clashes(3068, 6664, limitIndex(undefined, [1361]))).toBe(false);
+    expect(clashes(3074, 6698, limitIndex(undefined, [2141]))).toBe(false);
+    expect(clashes(3074, 6698, limitIndex(undefined, [1361]))).toBe(true);
+  });
+  it("the engine reads the same rule from damage-types.json", async () => {
+    const k = (await kindsJSON()) as Kinds;
+    expect(itemRules(k).clash(3068, 6664)).toBe(true);
+    expect(itemRules(k, [1361]).clash(3068, 6664)).toBe(false);
+    expect(itemRules(k, [2141]).clash(3748, 6698)).toBe(false);
+    expect(itemRules(k, [2141]).clash(3068, 6664)).toBe(true);
+  });
+});
+
+describe("engine interaction sweep (every champion, its pool augments)", () => {
+  it("never puts two items of a lifted group in a path without the augment that lifts it", async () => {
+    const { steps, k } = await sweep();
+    expect(steps.length).toBeGreaterThan(1000);
+    const groups = (k.liftedLimits ?? []).map((g) => ({ items: new Set(g.items), by: g.by }));
+    expect(groups.length).toBeGreaterThan(0);
+    for (const s of steps) {
+      const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
+      for (const g of groups) if (!g.by.some((a) => s.taken.includes(a)))
+        expect(path.filter((i) => g.items.has(i)).length, `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toBeLessThanOrEqual(1);
+    }
+  }, 300_000);
+
+  it("a quest augment's items come as a set", async () => {
+    const { steps } = await sweep();
+    let seen = 0;
+    for (const s of steps) for (const a of s.taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
+      if (!req.some((i) => path.includes(i))) continue;
+      seen++;
+      expect(req.filter((i) => !path.includes(i)), `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toEqual([]);
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+
+  it("buying what Next says keeps it: no drop, no sell tip, no switch flip", async () => {
+    const { steps, k, picks, fit } = await sweep();
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    for (const s of steps) {
+      const nx = s.out.next[0] ? itemId(s.out.next[0].icon) : 0;
+      if (!nx || !legend(nx)) continue;
+      const game = { ...s.game, items: [...s.game.items, nx] };
+      const o2 = plan({ champ: s.champ, kinds: k, picks, fit, game, taken: s.taken });
+      const p2 = o2.path.map((x) => ownedId(itemId(x.icon)));
+      const at = `${s.champ.id} taken ${s.taken} items ${s.game.items} bought ${nx}: path ${s.out.path.map((x) => itemId(x.icon))} -> ${p2}`;
+      expect(p2, at).toContain(ownedId(nx));
+      expect(o2.tips.filter((t) => t.kind === "sell" && ownedId(t.item!) === ownedId(nx)), at).toEqual([]);
+      expect(o2.switched?.style ?? null, at).toBe(s.out.switched?.style ?? null);
+    }
+  }, 300_000);
+});
