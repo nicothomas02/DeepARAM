@@ -689,7 +689,7 @@ describe("build engine", () => {
     const lists = [...(ryze0.items ?? []), ...(ryze0.rest ?? []), ...(ryze0.later ?? []), ...(ryze0.laterSlots ?? []).flatMap((x) => x.items)];
     // (or nowhere: the build-first path ends on boots, so it's added here as a later pick)
     const rod = lists.find((it) => ownedId(itemId(it.icon)) === 6657)!;
-    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119) ?? { ...rod, name: "Winter's Approach", icon: rod.icon.replace(/\d+(?=\.png)/, String(220000 + 3119)) };
+    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119) ?? { ...rod, name: "Winter's Approach", icon: (rod.icon ?? "").replace(/\d+(?=\.png)/, String(220000 + 3119)) };
     expect(ownedId(itemId(fimb.icon))).toBe(3119);
     const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
     const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
