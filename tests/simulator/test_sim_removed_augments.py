@@ -28,3 +28,25 @@ def test_removed_augment_runs_and_matters(run_sim):
 def test_live_data_does_not_list_removed_augments(run_sim):
     out = json.loads(run_sim("mayhem_sim", ["--list", "--json"], check=True).stdout)
     assert "critical_missile" not in {a["key"] for a in out["augments"]}
+
+
+def _member(run_sim, champ, items, augs):
+    args = ["--game-data", "data/removed", "--any-augments", "--champ", champ, "--allies", "", "--items", items, *FAST]
+    if augs:
+        args += ["--augs", augs]
+    return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["members"][0]["summary"]
+
+
+def test_adamant_stacks_resists_mid_fight(run_sim):
+    # Adamant (1327): each immobilize gives 2-10 Armor and MR for 10 s; incoming damage follows the new resists.
+    base = _member(run_sim, "Nautilus", "sunfire,thornmail,jaksho", "")
+    with_aug = _member(run_sim, "Nautilus", "sunfire,thornmail,jaksho", "adamant")
+    assert with_aug["damage_mitigated"] > base["damage_mitigated"] * 1.02
+    assert with_aug["time_alive"] > base["time_alive"]
+
+
+def test_frost_wraith_roots_count_as_crowd_control(run_sim):
+    # Frost Wraith (1039): a timed 1.25 s root around you (trig_root).
+    base = _member(run_sim, "Lux", "ludens,shadowflame,rabadons", "")
+    with_aug = _member(run_sim, "Lux", "ludens,shadowflame,rabadons", "frost_wraith")
+    assert with_aug["cc_seconds"] > base["cc_seconds"]

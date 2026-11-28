@@ -1027,7 +1027,7 @@ private:
     struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
     std::vector<Trig> trigs_;
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
-    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0; };
+    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
     // Augments on one of your abilities (spell_bind): which ability it picked.
     struct Bound { const Bag* fx = nullptr; size_t idx = static_cast<size_t>(-1); std::string kind; };
@@ -1574,6 +1574,26 @@ private:
         const double mr = std::max(0.0, mr_ * (1.0 - p->magicPenPct) - p->magicPen);
         return (p->physShare * 100.0 / (100.0 + armor) + (1.0 - p->physShare) * 100.0 / (100.0 + mr)) * p->power;
     }
+    // The share of the enemy team's damage your Armor and MR let through, weighted by each enemy's damage share.
+    double teamMitigation() const {
+        double m = 0;
+        if (sc_.teamDrivenDamage && !team_.empty() && teamShare_ > 0)
+            for (const auto* e : team_) m += e->damageShare / teamShare_ * throughOf(e);
+        else if (!team_.empty())
+            for (const auto* e : team_) m += throughOf(e) / static_cast<double>(team_.size());
+        else
+            m = throughOf(nullptr);
+        return m;
+    }
+    // Armor or MR changed mid-fight (Adamant's stacks): incoming damage follows.
+    void refreshMitigation() {
+        const double m = teamMitigation();
+        if (mitigation_ > 0 && m > 0) {
+            incomingDps_ *= m / mitigation_;
+            throughResists_ = std::clamp(throughResists_ * m / mitigation_, 1e-6, 1.0);
+        }
+        mitigation_ = m;
+    }
     // Its share of the enemies' damage on you.
     double damageWeightOf(const EnemyProfile* p, size_t n) const {
         const double w = p && teamShare_ > 0 ? p->damageShare / teamShare_ : 1.0 / static_cast<double>(n);
@@ -1620,15 +1640,9 @@ private:
         }
         // Each enemy's damage after your Armor and MR (less its penetration), scaled by how hard
         // its build hits at this level.
-        auto through = [&](const EnemyProfile* p) { return throughOf(p); };
-        double mitigation = 0;
-        if (sc_.teamDrivenDamage && !team_.empty() && share > 0)
-            for (const auto* e : team_) mitigation += e->damageShare / share * through(e);
-        else if (!team_.empty())
-            for (const auto* e : team_) mitigation += through(e) / static_cast<double>(team_.size());
-        else
-            mitigation = through(nullptr);
-        teamShare_ = share; mitigation_ = mitigation;
+        teamShare_ = share;
+        const double mitigation = teamMitigation();
+        mitigation_ = mitigation;
         incomingDps_ = incomingRoll_ * sc_.damageTakenFactor * teamDamage * mitigation * rules_.inRangeBoost * incomingMult_;
         // The share of enemy damage your Armor and Magic Resist let through, for damage mitigated.
         double unresisted = 0;
@@ -2281,6 +2295,21 @@ private:
         if (trace_) {
             TraceEvent ev;
             ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = a.cc; ev.amount = until; ev.total = res_.ccDealt;
+            record(ev);
+        }
+    }
+    // A root from an item or augment: the enemy can't move but still attacks and casts (counted as 0.75 hard CC,
+    // like an ability's root).
+    void rootEnemy(Enemy& e, double duration) {
+        if (!e.alive || duration <= 0) return;
+        duration = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), duration, false);
+        const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
+        res_.ccDealt += added;
+        res_.ccHard += added * 0.75;
+        e.rootUntil = std::max(e.rootUntil, t_ + duration);
+        if (trace_) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = "root"; ev.amount = e.rootUntil; ev.total = res_.ccDealt;
             record(ev);
         }
     }
@@ -3303,6 +3332,7 @@ private:
                     if (&other != &tr && get(*other.fx, "trig_onhit_aug") > 0) fireTrig(other, h, 1.0);
             }
             if (cc > 0) ccEnemy(*h, cc, "stun");
+            if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I');
@@ -3333,7 +3363,11 @@ private:
             const double as = get(f, s.p + "as"), ms = get(f, s.p + "ms"), af = get(f, s.p + "af");
             ap_ += ap; bonusAd_ += ad; ad_ += ad;
             if (af > 0) addAdaptive(af, &ap, &ad);
-            s.ap += ap; s.ad += ad; s.as += as; s.ms += ms;
+            // Armor and Magic Resist per stack (Adamant): bonus resists while the stacks last.
+            const double ar = get(f, s.p + "armor"), mr = get(f, s.p + "mr");
+            armor_ += ar; bonusArmor_ += ar; mr_ += mr; bonusMr_ += mr;
+            if (ar != 0 || mr != 0) refreshMitigation();
+            s.ap += ap; s.ad += ad; s.as += as; s.ms += ms; s.armor += ar; s.mr += mr;
             tempAs_ += as;
             moveSpeed_ += ms;
             if (as != 0 || (ms != 0 && msToAs_ > 0)) updateAs();
@@ -3342,6 +3376,8 @@ private:
     void expireStack(Stack& s) {
         if (s.n == 0 || s.expire < 0 || t_ < s.expire) return;
         ap_ -= s.ap; bonusAd_ -= s.ad; ad_ -= s.ad; tempAs_ -= s.as; moveSpeed_ -= s.ms;
+        armor_ -= s.armor; bonusArmor_ -= s.armor; mr_ -= s.mr; bonusMr_ -= s.mr;
+        if (s.armor != 0 || s.mr != 0) refreshMitigation();
         const double ready = s.readyAt;
         s = Stack{s.fx, s.p};
         s.readyAt = ready;

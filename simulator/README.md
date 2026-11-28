@@ -143,7 +143,7 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 |---|---|
 | plain stats, `*_l1`/`*_l18` | flat stats, or values that scale linearly with level |
 | `trig_on` + `trig_*` | a proc on attack, ability, hit, crit, immobilize, dash, timer, kill, shield, channel or damage taken: damage (`trig_flat`, `trig_ap`, `trig_ad`, `trig_max_hp`...), heal (`trig_heal_*`), shield (`trig_shield_*`), CC, with cooldown, every-Nth, per-target and radius options |
-| `stack_on` + `stack_*` | stacks gained on an event, each giving AP, AD, attack speed or move speed, with a cap and duration |
+| `stack_on` + `stack_*` | stacks gained on an event, each giving AP, AD, attack speed, move speed, Armor or MR (`stack_armor`, `stack_mr`: incoming damage is recomputed as they change, Adamant), with a cap and duration |
 | `spell_bind` + `spell_*` | buffs to one ability: the best basic ability by damage per cooldown of the kind named (any, aoe, missile, cc, buff, dash) |
 | conversions | `ap_to_ad`, `ad_to_ap`, `crit_per_ap`, `as_per_ap`, `as_to_ah`, `ms_to_as` and similar; `ad_to_as` (bonus AD becomes attack speed), `as_to_crit` + `as_crit_rate` (part of bonus attack speed becomes crit damage), `mana_to_ap` (item mana becomes AP), `hp_to_lethality` (bonus HP becomes lethality), `ap_per_bonus_hp` |
 | `bonus_ad_pct`, `amp_q/w/e/r`, `ah_q/w/e/r` | more bonus AD; damage, healing and shielding or ability haste for one ability slot (the PBE's Pentakill augments) |
@@ -165,6 +165,7 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `onhit_magic_at_as`, `onhit_at_as` | on-hit magic damage while your attack speed is at a breakpoint or above (Lightning Strikes) |
 | `death_aoe_radius` + `death_aoe_*`, `death_aoe_stun` | DropBear: on death, damage (amount keys) and a stun around you, scaled for a short life like Dive Bomber |
 | `trig_heal_dealt` | a proc heals you for this share of the damage it dealt (Quantum Computing) |
+| `trig_root` | a proc roots the enemies it hits for this long: they can't move but still act (Frost Wraith) |
 
 `data/augment_pools.json` lists the augments each champion can be offered, made by `tools/build_augment_pools.py` from every augment seen on that champion in the per-champion build stats (95 to 162 each). The optimizer only picks from the champion's own pool, and `--list --json` includes it. **Poro Stampede** (a quest augment) is modeled as already completed with 20 Poros fed: its Poro Charge spell fires 3 waves of Poros down the lane once per fight, each a wide, slow skillshot dealing 100-200 (by level) + 20 per Poro fed as physical damage, half to champions already hit (`poros_fed` in the augment changes the waves; the waves' length, width and spacing are estimates).
 

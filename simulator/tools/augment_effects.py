@@ -472,6 +472,16 @@ SPEC = {
            "note": "Press the Attack's burst only (120-360, read as level 1 to 18, + 40% bonus AD + 30% AP on every third "
                    "attack on a target); its 15% damage amp for 5 s and Hail of Blades' attack speed are not modeled, so it "
                    "is undervalued"},  # Cerberus
+    1039: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"),
+                       "trig_root": dv("RootDuration")},
+           "note": "every 6.5 s roots enemies within 450 for 1.25 s: they can't move but still attack and cast. The "
+                   "simulator's incoming damage doesn't depend on where enemies stand, so it only counts as crowd control "
+                   "(and holds enemies in your areas); its peel against melee divers is not modeled"},  # Frost Wraith
+    1327: {"effects": {"stack_on": IMMOBILIZE, "stack_max": dv("MaxStacks"), "stack_duration": dv("AugDuration"),
+                       "stack_cd": dv("SpellIDCD"), "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
+           "note": "2-10 Armor and Magic Resist by level per immobilize for 10 s, up to 10 stacks; the client's 5 s lockout "
+                   "is per ability, read here as one lockout for all abilities, so champions with several immobilizes are "
+                   "undervalued"},  # Adamant
     # Slime Time: an autocast burst around you; the slime blob's heal needs walking over it.
     3262: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"), "trig_type": MAGIC,
                        "trig_": calc("BaseDamage"), "trig_max_hp_l1": 0.03, "trig_max_hp_l18": 0.08,
