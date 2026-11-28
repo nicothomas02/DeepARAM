@@ -339,7 +339,8 @@ SPEC = {
     3053: {"spell_bind": "any", "stats": {"hp": lvl("{b6bcdeac}", 0.5)},
            "note": "the Health lasts while the ability does, counted as half of it all fight; takedown growth and "
                    "the slow aren't modeled"},
-    3059: {"effects": {"mana_to_ap": 0.08, "ap_amp": dv("APAmp")}},
+    3059: {"effects": {"mana_to_ap": 0.1, "ap_amp": dv("APAmp")},
+           "note": "1 AP per 10 item mana (tooltip calculations {f717dc88}/{8e5ab46a}; wiki the same; was 0.08)"},
     3075: {"spell_bind": "any", "effects": {"spell_amp": lvl("DamageAmp")},
            "note": "the knockback on yourself isn't modeled"},
     3039: {"effects": {"trig_on": TIMER, "trig_self_below": dv("HealthPercentTrigger"), "trig_cd": dv("AuraCooldown"),

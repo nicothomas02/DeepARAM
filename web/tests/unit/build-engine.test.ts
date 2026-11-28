@@ -61,6 +61,7 @@ import {
   KIT_PAIR_RATE,
   laterPicks,
   AUGMENT_ITEMS,
+  TYPE_MIN,
 } from "@/lib/engine/build-engine";
 import { bundleEngine, ENGINE_OUT } from "../../scripts/build-engine.mjs";
 
@@ -357,9 +358,14 @@ describe("build engine", () => {
     expect(plan({ champ: listed, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     // nor a type its players don't build
     expect(plan({ champ: { ...champ, typeShare: { ap: 0.99, ad: 0.01 } }, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
-    // nor a mana item on a champion without mana (Tear items on Katarina, Zac, Rumble)
-    const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
+    // nor a Tear item on a champion without mana (Tear items on Katarina, Zac, Rumble)
+    const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, recipes: { ...k2.recipes, [String(id)]: [`#${id}`, 3000, [3070]] }, manaless: [champ.id] } as Kinds;
     expect(plan({ champ, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    // another mana item only when the champion's own builds list it (Malignance: 40% of Kennen's builds, 34% of Rumble's)
+    const k5 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
+    expect(plan({ champ, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: listed, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
+    expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
 
   it("a later slot with nothing left to give passes its place to the next slot (laterPicks keeps six items)", () => {
@@ -380,6 +386,15 @@ describe("build engine", () => {
     expect(path("Jinx", [1067])).not.toContain(2502); // Rejuvenation: Unending Despair
     for (const [c, a] of [["Katarina", 3059], ["Zac", 1205], ["Rumble", 1205], ["Katarina", 1205]] as const)
       expect(path(c, [a]).filter((i) => TEAR.includes(i)), `${c} ${a}`).toEqual([]);
+    // a confirmed pair most holders follow only overrides the kit for an item with no damage type: Dual Wield -> Blade
+    // of the Ruined King (54% of holders) stays off Orianna and Ahri (AD under 1% of their legendaries), and stays an
+    // option for Lulu, whose players build AD
+    const dw = AUGMENT_ITEMS.find((x) => x.augment === 1225 && x.item === 3153)!;
+    expect(dw.rate).toBeGreaterThanOrEqual(KIT_PAIR_RATE);
+    for (const c of ["Orianna", "Ahri"]) expect(path(c, [1225]), c).not.toContain(3153);
+    expect(champs.find((x) => x.id === "Lulu")!.typeShare!.ad).toBeGreaterThanOrEqual(TYPE_MIN);
+    // Steel Your Heart -> Heartsteel (no damage type, 99%) still joins any champion
+    expect(path("Orianna", [1152])).toContain(3084);
   }, 30_000);
 
   it("a rushed item must fit the build's damage type unless ADAPt converts it", () => {

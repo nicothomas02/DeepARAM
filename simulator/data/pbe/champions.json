@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-25T15:30:29+00:00",
+  "built_at": "2026-11-28T18:32:57+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -5262,8 +5262,8 @@
        "type": "physical",
        "calc": "BonusDamage",
        "scaling": {
-        "const": 106.08,
-        "bonus_ad": 0.8
+        "const": 53.04,
+        "bonus_ad": 0.4
        },
        "target": "flat",
        "per_second": false,
@@ -5273,17 +5273,21 @@
        "type": "physical",
        "calc": "EmpoweredBonusDamage",
        "scaling": {
-        "const": 106.08,
-        "bonus_ad": 0.8
+        "const": 212.16,
+        "bonus_ad": 1.6
        },
        "target": "flat",
        "per_second": false,
-       "alt": true
+       "alt": false,
+       "true_share": {
+        "base": 0.36,
+        "per_level": 0.04
+       }
       }
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Precision Protocol resets the attack; Q1 and Q2 both land each cooldown (Q2 doubled if delayed)"
+      "hand override: Precision Protocol resets the attack; Q1 and Q2 both land each cooldown. Q2 recast after 1.5s (QRampUpTime) deals the doubled bonus (QEmpoweredAmp 2, x2 more to offset the 0.5 second-number weight) and converts 36% + 4% per level (100% from 16) of it to true damage (wiki). The Q2 attack's own AD part stays a physical attack here, so true damage is slightly under-counted"
      ],
      "attack_reset": true
     },
@@ -10206,7 +10210,8 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "true_share": 0.5
       },
       {
        "type": "magic",
@@ -10217,14 +10222,15 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "true_share": 0.5
       }
      ],
      "mode_overrides": [
       "ARAM:APRatio"
      ],
      "notes": [
-      "hand override: Snip Snip! snips 5 times at full stacks before the final cut"
+      "hand override: Snip Snip! snips 5 times at full stacks before the final cut; the centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5), and a lone target stands in the centre"
      ]
     },
     {
@@ -28748,7 +28754,7 @@
        "type": "true",
        "calc": "DamageCalc",
        "scaling": {
-        "const": 240.0
+        "const": 160.0
        },
        "target": "flat",
        "per_second": false,
@@ -28761,13 +28767,15 @@
      ],
      "notes": [
       "ARAM cooldown",
-      "hand override: Haymaker adds 25-50% of spent Grit as damage and shields for the Grit spent (approximate)"
+      "hand override: Haymaker spends Grit: 100% of the damage taken after resists, each part fading 30%/s after 4s (ResourceDecayRate, AdrenalineStorageWindow), capped at 35% of max Health in Mayhem (Kiwi StoredHealth 0.35); shields for the Grit spent and adds 20% (Kiwi DamageConversionBase) + 25% per 100 bonus AD (wiki) of it as true damage to the 160 base (rank 5). Replaces the old flat 1.5x and 300 shield"
      ],
-     "shield": {
-      "scaling": {
-       "const": 300
-      },
-      "duration": 3.0
+     "grit": {
+      "cap": 0.35,
+      "ratio": 0.2,
+      "per_100_bonus_ad": 0.25,
+      "hold": 4,
+      "decay": 0.3,
+      "shield_duration": 3
      }
     },
     {
@@ -39115,8 +39123,14 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Soul Unbound dashes Yone's spirit forward"
-     ]
+      "hand override: Soul Unbound dashes Yone's spirit forward; for 5s (ReturnTimer) it stores 35% (rank 5 DeathmarkPercent) of the physical and magic damage he deals each champion after resists and deals it again as true damage when he returns"
+     ],
+     "mark": {
+      "duration": 5,
+      "share": 0.35,
+      "type": "true",
+      "post_mitigation": true
+     }
     },
     {
      "slot": "R",

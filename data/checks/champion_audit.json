@@ -1,0 +1,3406 @@
+{
+ "patch": "26.23",
+ "champions": 173,
+ "counts": {
+  "thin": 638,
+  "damage": 40,
+  "ranged": 1
+ },
+ "findings": [
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Aatrox",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Ahri",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Ahri",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Ahri",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 100% magic-damage champion"
+  },
+  {
+   "champion": "Akali",
+   "check": "thin",
+   "what": "Luden's Echo (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Akali",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Akshan",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Alistar",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Alistar",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Alistar",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Alistar",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Warmog's Armor (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Ambessa",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Amumu",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Anivia",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Annie",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Annie",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Annie",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Aphelios",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Aphelios",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Aphelios",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Ashe",
+   "check": "thin",
+   "what": "Hexoptics C44 (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Ashe",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.1% of games"
+  },
+  {
+   "champion": "Ashe",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Ashe",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "AurelionSol",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "AurelionSol",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Azir",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Azir",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Azir",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Azir",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 98% magic-damage champion"
+  },
+  {
+   "champion": "Bard",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Bard",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Bard",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Bard",
+   "check": "thin",
+   "what": "Locket of the Iron Solari (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Belveth",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Belveth",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Belveth",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Belveth",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Belveth",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 2% magic-damage champion"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Fimbulwinter (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Locket of the Iron Solari (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Zeke's Convergence (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Shurelya's Battlesong (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Mikael's Blessing (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Blitzcrank",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Brand",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Brand",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Braum",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Braum",
+   "check": "thin",
+   "what": "Rabadon's Deathcap (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Braum",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Briar",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Briar",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Briar",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Briar",
+   "check": "thin",
+   "what": "Guinsoo's Rageblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Caitlyn",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Caitlyn",
+   "check": "thin",
+   "what": "Statikk Shiv (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Caitlyn",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Caitlyn",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Caitlyn",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Camille",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Camille",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Camille",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Camille",
+   "check": "thin",
+   "what": "Black Cleaver (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Cassiopeia",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Cassiopeia",
+   "check": "thin",
+   "what": "Warmog's Armor (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Cassiopeia",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Cassiopeia",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Cassiopeia",
+   "check": "thin",
+   "what": "Heartsteel (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Chogath",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Chogath",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Chogath",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Voltaic Cyclosword (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Axiom Arc (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Corki",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 1% magic-damage champion"
+  },
+  {
+   "champion": "Darius",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Darius",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Darius",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Darius",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "thin",
+   "what": "Bloodletter's Curse (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Diana",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Sundered Sky (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Death's Dance (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "DrMundo",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Draven",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Draven",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Draven",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Ekko",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Ekko",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Elise",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Evelynn",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Evelynn",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Ezreal",
+   "check": "thin",
+   "what": "Voltaic Cyclosword (path) bought in 0.6% of games"
+  },
+  {
+   "champion": "Ezreal",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Ezreal",
+   "check": "thin",
+   "what": "Terminus (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Ezreal",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Ezreal",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "FiddleSticks",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "FiddleSticks",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "FiddleSticks",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "FiddleSticks",
+   "check": "thin",
+   "what": "Warmog's Armor (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "FiddleSticks",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Fiora",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Fiora",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Fiora",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Fiora",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Fizz",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Fizz",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Fizz",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Fizz",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Fizz",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Galio",
+   "check": "thin",
+   "what": "Knight's Vow (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Galio",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Galio",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Galio",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Gangplank",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Gangplank",
+   "check": "thin",
+   "what": "Navori Flickerblade (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Gangplank",
+   "check": "thin",
+   "what": "Blade of The Ruined King (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Gangplank",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Gangplank",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Garen",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Garen",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Garen",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Garen",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Gnar",
+   "check": "thin",
+   "what": "Horizon Focus (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Gnar",
+   "check": "thin",
+   "what": "Hextech Gunblade (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Gnar",
+   "check": "thin",
+   "what": "Liandry's Torment (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Gnar",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Gnar",
+   "check": "thin",
+   "what": "Morellonomicon (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Gragas",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Graves",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Graves",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Graves",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Bloodletter's Curse (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Gwen",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Hecarim",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Hecarim",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Hecarim",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Hecarim",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Heimerdinger",
+   "check": "thin",
+   "what": "Stormsurge (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Illaoi",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Illaoi",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Illaoi",
+   "check": "damage",
+   "what": "Dusk and Dawn (situational) on a 1% magic-damage champion"
+  },
+  {
+   "champion": "Illaoi",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Illaoi",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Irelia",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Irelia",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Ivern",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Ivern",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Ivern",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Ivern",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Ivern",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 96% magic-damage champion"
+  },
+  {
+   "champion": "Ivern",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Janna",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Janna",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Janna",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "thin",
+   "what": "Bloodthirster (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "JarvanIV",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 8% magic-damage champion"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Mortal Reminder (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Jax",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Jayce",
+   "check": "thin",
+   "what": "Hextech Gunblade (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "Jayce",
+   "check": "thin",
+   "what": "Profane Hydra (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Jayce",
+   "check": "thin",
+   "what": "Bloodthirster (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Jayce",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Jayce",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Jhin",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Jhin",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Jhin",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Jhin",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Jinx",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Jinx",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "KSante",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "KSante",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "KSante",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kaisa",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Kaisa",
+   "check": "thin",
+   "what": "Hextech Gunblade (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Kaisa",
+   "check": "thin",
+   "what": "Morellonomicon (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Kalista",
+   "check": "thin",
+   "what": "Immortal Shieldbow (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Kalista",
+   "check": "thin",
+   "what": "Death's Dance (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Kalista",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Kalista",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 0% magic-damage champion"
+  },
+  {
+   "champion": "Kalista",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Karma",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Karma",
+   "check": "thin",
+   "what": "Frozen Heart (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Karma",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Karma",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Karma",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Karthus",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Kassadin",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Kassadin",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Kassadin",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Mortal Reminder (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Katarina",
+   "check": "damage",
+   "what": "Rylai's Crystal Scepter (situational) on a 16% magic-damage champion"
+  },
+  {
+   "champion": "Kayle",
+   "check": "thin",
+   "what": "Stormsurge (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "Kayle",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kayle",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Kayle",
+   "check": "thin",
+   "what": "Morellonomicon (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kayle",
+   "check": "ranged",
+   "what": "ranged-only items on a melee champion: Runaan's Hurricane"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Kayn",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Kennen",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Kennen",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kennen",
+   "check": "damage",
+   "what": "Terminus (situational) on a 98% magic-damage champion"
+  },
+  {
+   "champion": "Kennen",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Kennen",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Kennen",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 98% magic-damage champion"
+  },
+  {
+   "champion": "Khazix",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Khazix",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Kindred",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kindred",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kindred",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "KogMaw",
+   "check": "thin",
+   "what": "Hexoptics C44 (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "KogMaw",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "KogMaw",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "KogMaw",
+   "check": "thin",
+   "what": "Death's Dance (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "KogMaw",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Leblanc",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Leblanc",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "LeeSin",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "LeeSin",
+   "check": "thin",
+   "what": "Dead Man's Plate (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "LeeSin",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "LeeSin",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Leona",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Leona",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Leona",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Leona",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Lillia",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Lillia",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Lillia",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Lillia",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Lissandra",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Lissandra",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Lissandra",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Locke",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Lucian",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Lucian",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Lulu",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Lux",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Lux",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Malphite",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Malphite",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Malzahar",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Malzahar",
+   "check": "thin",
+   "what": "Lich Bane (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Malzahar",
+   "check": "thin",
+   "what": "Stormsurge (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Malzahar",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Maokai",
+   "check": "thin",
+   "what": "Knight's Vow (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Maokai",
+   "check": "damage",
+   "what": "Overlord's Bloodmail (slot option) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Maokai",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Maokai",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Maokai",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "MasterYi",
+   "check": "thin",
+   "what": "Axiom Arc (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "MasterYi",
+   "check": "thin",
+   "what": "Immortal Shieldbow (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "MasterYi",
+   "check": "thin",
+   "what": "Warmog's Armor (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "MasterYi",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Mel",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Mel",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Mel",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 100% magic-damage champion"
+  },
+  {
+   "champion": "Milio",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Milio",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Milio",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Milio",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "MissFortune",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Mordekaiser",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Morgana",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Morgana",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Morgana",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Morgana",
+   "check": "thin",
+   "what": "Heartsteel (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Naafiri",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Naafiri",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Naafiri",
+   "check": "thin",
+   "what": "Heartsteel (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Nami",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Nami",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Nami",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Nami",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Nami",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Black Cleaver (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Nasus",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Nautilus",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nautilus",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Nautilus",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Neeko",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Neeko",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Neeko",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Neeko",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Neeko",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nidalee",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Nilah",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nilah",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Nocturne",
+   "check": "thin",
+   "what": "Guinsoo's Rageblade (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Nunu",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Nunu",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Nunu",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Nunu",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Olaf",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Olaf",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Olaf",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Olaf",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Olaf",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Orianna",
+   "check": "thin",
+   "what": "Horizon Focus (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Orianna",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Orianna",
+   "check": "thin",
+   "what": "Heartsteel (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Orianna",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Orianna",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Ornn",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Ornn",
+   "check": "thin",
+   "what": "Locket of the Iron Solari (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Pantheon",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Pantheon",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Pantheon",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Pantheon",
+   "check": "thin",
+   "what": "Dead Man's Plate (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Pantheon",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Poppy",
+   "check": "thin",
+   "what": "Knight's Vow (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Poppy",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Poppy",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Poppy",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Pyke",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Pyke",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Qiyana",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Qiyana",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Quinn",
+   "check": "thin",
+   "what": "Youmuu's Ghostblade (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Quinn",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Quinn",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Rakan",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Rakan",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Rakan",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Rakan",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Rammus",
+   "check": "damage",
+   "what": "Overlord's Bloodmail (slot option) on a 95% magic-damage champion"
+  },
+  {
+   "champion": "Rammus",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Rammus",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Rammus",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 95% magic-damage champion"
+  },
+  {
+   "champion": "Rammus",
+   "check": "thin",
+   "what": "Rabadon's Deathcap (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "RekSai",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "RekSai",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "RekSai",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 14% magic-damage champion"
+  },
+  {
+   "champion": "Rell",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Rell",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "thin",
+   "what": "Rod of Ages (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Renata",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 96% magic-damage champion"
+  },
+  {
+   "champion": "Renekton",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Renekton",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Renekton",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Renekton",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Rengar",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 2% magic-damage champion"
+  },
+  {
+   "champion": "Riven",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Riven",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Riven",
+   "check": "thin",
+   "what": "Dead Man's Plate (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Riven",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Rumble",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Rumble",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Rumble",
+   "check": "thin",
+   "what": "Horizon Focus (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Rumble",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Rumble",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Ryze",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Ryze",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Ryze",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Ryze",
+   "check": "thin",
+   "what": "Overlord's Bloodmail (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Ryze",
+   "check": "damage",
+   "what": "Overlord's Bloodmail (situational) on a 99% magic-damage champion"
+  },
+  {
+   "champion": "Ryze",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Samira",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Samira",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Samira",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Sejuani",
+   "check": "thin",
+   "what": "Knight's Vow (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Sejuani",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sejuani",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Sejuani",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Sejuani",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "damage",
+   "what": "Staff of Flowing Water (slot option) on a 1% magic-damage champion"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Thornmail (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Frozen Heart (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Mikael's Blessing (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Rabadon's Deathcap (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "damage",
+   "what": "Rabadon's Deathcap (situational) on a 1% magic-damage champion"
+  },
+  {
+   "champion": "Senna",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Senna",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 1% magic-damage champion"
+  },
+  {
+   "champion": "Seraphine",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Sett",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sett",
+   "check": "thin",
+   "what": "Hollow Radiance (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Sett",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sett",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Shaco",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Shaco",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Shaco",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Locket of the Iron Solari (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Rabadon's Deathcap (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Shen",
+   "check": "thin",
+   "what": "Infinity Edge (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Shyvana",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Shyvana",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 87% magic-damage champion"
+  },
+  {
+   "champion": "Singed",
+   "check": "thin",
+   "what": "Stormsurge (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Singed",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Singed",
+   "check": "thin",
+   "what": "Malignance (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "Singed",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sion",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Sion",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Sion",
+   "check": "thin",
+   "what": "Kraken Slayer (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Sivir",
+   "check": "thin",
+   "what": "Fiendhunter Bolts (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Sivir",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Sivir",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Sivir",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sivir",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 0% magic-damage champion"
+  },
+  {
+   "champion": "Skarner",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Skarner",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Skarner",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Skarner",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Skarner",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 86% magic-damage champion"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.9% of games"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Navori Flickerblade (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Smolder",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Sona",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Sona",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Sona",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Sona",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Imperial Mandate (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Soraka",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Luden's Echo (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Swain",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Sylas",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.8% of games"
+  },
+  {
+   "champion": "Sylas",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Sylas",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Sylas",
+   "check": "damage",
+   "what": "Mercurial Scimitar (situational) on a 94% magic-damage champion"
+  },
+  {
+   "champion": "Sylas",
+   "check": "thin",
+   "what": "Mortal Reminder (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Sylas",
+   "check": "damage",
+   "what": "Mortal Reminder (situational) on a 94% magic-damage champion"
+  },
+  {
+   "champion": "Sylas",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Syndra",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Syndra",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "TahmKench",
+   "check": "thin",
+   "what": "Knight's Vow (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "TahmKench",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "TahmKench",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "TahmKench",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "TahmKench",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Taliyah",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Taliyah",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Talon",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Taric",
+   "check": "thin",
+   "what": "Fimbulwinter (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Taric",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Taric",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Taric",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Taric",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Teemo",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Teemo",
+   "check": "thin",
+   "what": "Blade of The Ruined King (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Teemo",
+   "check": "damage",
+   "what": "Blade of The Ruined King (situational) on a 93% magic-damage champion"
+  },
+  {
+   "champion": "Teemo",
+   "check": "thin",
+   "what": "Guinsoo's Rageblade (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Thresh",
+   "check": "thin",
+   "what": "Zeke's Convergence (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Thresh",
+   "check": "thin",
+   "what": "Bandlepipes (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Thresh",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Tristana",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Tristana",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Tristana",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Locket of the Iron Solari (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Mikael's Blessing (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Zhonya's Hourglass (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Trundle",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Tryndamere",
+   "check": "thin",
+   "what": "Hexoptics C44 (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Tryndamere",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Tryndamere",
+   "check": "thin",
+   "what": "Terminus (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Tryndamere",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Tryndamere",
+   "check": "damage",
+   "what": "Dusk and Dawn (situational) on a 7% magic-damage champion"
+  },
+  {
+   "champion": "TwistedFate",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Twitch",
+   "check": "damage",
+   "what": "Rylai's Crystal Scepter (situational) on a 13% magic-damage champion"
+  },
+  {
+   "champion": "Udyr",
+   "check": "thin",
+   "what": "Luden's Echo (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Udyr",
+   "check": "thin",
+   "what": "Banshee's Veil (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Udyr",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Udyr",
+   "check": "thin",
+   "what": "Actualizer (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Udyr",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Urgot",
+   "check": "thin",
+   "what": "Frozen Heart (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Urgot",
+   "check": "thin",
+   "what": "Sundered Sky (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Varus",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Varus",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Varus",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Varus",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Vayne",
+   "check": "thin",
+   "what": "Endless Hunger (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Vayne",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Vayne",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Veigar",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Veigar",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Veigar",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Velkoz",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Vex",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vi",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vi",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vi",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Viego",
+   "check": "thin",
+   "what": "Edge of Night (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Viego",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Viego",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Viego",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Viktor",
+   "check": "thin",
+   "what": "Horizon Focus (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Viktor",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Viktor",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Vladimir",
+   "check": "thin",
+   "what": "Luden's Echo (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vladimir",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vladimir",
+   "check": "thin",
+   "what": "Force of Nature (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Vladimir",
+   "check": "thin",
+   "what": "Banshee's Veil (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Guinsoo's Rageblade (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "Volibear",
+   "check": "thin",
+   "what": "Morellonomicon (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Warwick",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Warwick",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Warwick",
+   "check": "thin",
+   "what": "Mortal Reminder (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "thin",
+   "what": "Navori Flickerblade (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "MonkeyKing",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 3% magic-damage champion"
+  },
+  {
+   "champion": "Xayah",
+   "check": "thin",
+   "what": "Immortal Shieldbow (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Xayah",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Xayah",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Xerath",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.2% of games"
+  },
+  {
+   "champion": "XinZhao",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "XinZhao",
+   "check": "thin",
+   "what": "Immortal Shieldbow (situational) bought in 0.1% of games"
+  },
+  {
+   "champion": "XinZhao",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "XinZhao",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "XinZhao",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Yasuo",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
+  },
+  {
+   "champion": "Yasuo",
+   "check": "thin",
+   "what": "Navori Flickerblade (slot option) bought in 1.0% of games"
+  },
+  {
+   "champion": "Yasuo",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 1.0% of games"
+  },
+  {
+   "champion": "Yasuo",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Yasuo",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Yone",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.7% of games"
+  },
+  {
+   "champion": "Yone",
+   "check": "thin",
+   "what": "Frozen Heart (situational) bought in 0.0% of games"
+  },
+  {
+   "champion": "Yorick",
+   "check": "thin",
+   "what": "Sterak's Gage (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Yorick",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Yorick",
+   "check": "thin",
+   "what": "Ravenous Hydra (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Yunara",
+   "check": "thin",
+   "what": "Maw of Malmortius (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Yunara",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 2% magic-damage champion"
+  },
+  {
+   "champion": "Yunara",
+   "check": "damage",
+   "what": "Rabadon's Deathcap (situational) on a 2% magic-damage champion"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Diadem of Songs (path) bought in 0.0% of games"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Zeke's Convergence (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Abyssal Mask (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Lich Bane (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Yuumi",
+   "check": "thin",
+   "what": "Unending Despair (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Voltaic Cyclosword (path) bought in 0.9% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Profane Hydra (slot option) bought in 0.6% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Serylda's Grudge (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Iceborn Gauntlet (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
+  },
+  {
+   "champion": "Zaahen",
+   "check": "thin",
+   "what": "Chempunk Chainsword (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Zac",
+   "check": "thin",
+   "what": "Protoplasm Harness (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Zac",
+   "check": "thin",
+   "what": "Knight's Vow (situational) bought in 0.4% of games"
+  },
+  {
+   "champion": "Zac",
+   "check": "thin",
+   "what": "Dusk and Dawn (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Zac",
+   "check": "thin",
+   "what": "Rylai's Crystal Scepter (situational) bought in 0.5% of games"
+  },
+  {
+   "champion": "Zeri",
+   "check": "thin",
+   "what": "Maw of Malmortius (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Zeri",
+   "check": "thin",
+   "what": "Wit's End (situational) bought in 0.7% of games"
+  },
+  {
+   "champion": "Zeri",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Zeri",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.9% of games"
+  },
+  {
+   "champion": "Zeri",
+   "check": "damage",
+   "what": "Nashor's Tooth (situational) on a 5% magic-damage champion"
+  },
+  {
+   "champion": "Zoe",
+   "check": "thin",
+   "what": "Hextech Gunblade (situational) bought in 0.3% of games"
+  },
+  {
+   "champion": "Zoe",
+   "check": "thin",
+   "what": "Nashor's Tooth (situational) bought in 0.8% of games"
+  },
+  {
+   "champion": "Zyra",
+   "check": "thin",
+   "what": "Cosmic Drive (slot option) bought in 0.3% of games"
+  },
+  {
+   "champion": "Zyra",
+   "check": "thin",
+   "what": "Rite of Ruin (slot option) bought in 0.5% of games"
+  },
+  {
+   "champion": "Zyra",
+   "check": "thin",
+   "what": "Stormsurge (situational) bought in 0.7% of games"
+  }
+ ]
+}
