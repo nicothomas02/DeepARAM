@@ -57,6 +57,12 @@ struct State {
     /// Tries at that move so far. New games are shared under the key while it's pending, so a failing move never
     /// stops sharing (before 0.3.17 it did).
     migrate_tries: u32,
+    /// The player agreed to sharing under the wording that says which of the ten players they were is shared too
+    /// (their seat in the game, no name), so a player can be compared to themselves over time (Nico 2026-11-28).
+    /// Players who turned sharing on before that wording never send it unless they agree again.
+    seat_ok: bool,
+    /// A player who already shared was asked once after a game whether to add the seat (yes or no).
+    seat_asked: bool,
     /// The one look further back since sharing was last turned on is done.
     backfilled: bool,
     /// The player's own line from each recent Mayhem game, newest last, kept on this computer only: what the
@@ -176,7 +182,7 @@ pub fn my_trends(app: AppHandle) -> Value {
     if !st.enabled {
         return json!({ "sharing": false, "games": [] });
     }
-    json!({ "sharing": true, "games": st.trends })
+    json!({ "sharing": true, "games": st.trends, "seat": st.seat_ok, "seatAsked": st.seat_asked })
 }
 
 /// The signed-in player's own line from a full match-history game, found by their puuid. None when they aren't in it.
@@ -216,11 +222,23 @@ pub fn own_line(game: &Value, puuid: &str) -> Option<Trend> {
 
 /// Called from ui/share.html with the player's answer.
 #[tauri::command]
-pub fn share_choice(app: AppHandle, enabled: bool) {
+pub fn share_choice(app: AppHandle, enabled: bool, seat: Option<bool>) {
+    // ui/share.html and the review's invitation list "which of the ten players you were" as shared, so yes covers the
+    // seat too; a yes from a place that doesn't say so passes seat: false.
+    app.state::<Sharing>().update(|s| s.seat_ok = enabled && seat.unwrap_or(true));
     set(&app, enabled);
     if let Some(win) = app.get_webview_window("share") {
         let _ = win.close();
     }
+}
+
+/// A sharer's answer to the review's one-time question about also sharing which player they were.
+#[tauri::command]
+pub fn seat_choice(app: AppHandle, ok: bool) {
+    app.state::<Sharing>().update(|s| {
+        s.seat_ok = ok && s.enabled;
+        s.seat_asked = true;
+    });
 }
 
 /// Asks once, a moment after the first launch, whether the player wants to share.
@@ -243,7 +261,7 @@ fn open_question(app: &AppHandle) {
     }
     let _ = WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into()))
         .title("See your trends")
-        .inner_size(460.0, 720.0)
+        .inner_size(460.0, 800.0)
         .resizable(false)
         .minimizable(false)
         .maximizable(false)
@@ -286,7 +304,11 @@ pub fn watch(app: AppHandle) {
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
             let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
-            let backfilled = sharing.state.lock().unwrap().backfilled;
+            let (backfilled, seat_ok) = {
+                let s = sharing.state.lock().unwrap();
+                (s.backfilled, s.seat_ok)
+            };
+            let seat = if seat_ok { me.as_deref() } else { None };
             let Some(recent) = recent_mayhem(&lcu, if backfilled { RECENT } else { BACKFILL }) else { continue };
             let mut ids: Vec<u64> = pending.iter().map(|(id, _)| *id).collect();
             // Trends only want the newest games; older ones are read just to be sent.
@@ -310,7 +332,7 @@ pub fn watch(app: AppHandle) {
                         continue;
                     }
                     done.push(id);
-                    if let Some(clean) = anonymise(&game) {
+                    if let Some(clean) = anonymise(&game, seat) {
                         games.push(clean);
                     }
                 }
@@ -454,8 +476,10 @@ fn platform_for(region: &str) -> Option<&'static str> {
 }
 
 /// A game with no names, Riot IDs or account ids, players in a fixed order so the sharer can't be picked out
-/// by position. None when the game is missing what makes it usable. Mirrors importer/mayhem_import.py.
-fn anonymise(game: &Value) -> Option<Value> {
+/// by position. With `seat` (the sharer's puuid, only when they agreed to it), `me` says which player in that order
+/// is the sharer: an index, never a name or id. None when the game is missing what makes it usable. Mirrors
+/// importer/mayhem_import.py.
+fn anonymise(game: &Value, seat: Option<&str>) -> Option<Value> {
     let id = game["gameId"].as_u64()?;
     let version: Vec<&str> = game["gameVersion"].as_str()?.split('.').collect();
     let created = game["gameCreation"].as_u64().filter(|c| *c > 0)?;
@@ -466,13 +490,17 @@ fn anonymise(game: &Value) -> Option<Value> {
     let present = |s: &Value, keys: &mut dyn Iterator<Item = String>| -> Vec<u64> {
         keys.map(|k| num(&s[k.as_str()])).filter(|v| *v > 0).collect()
     };
-    let mut players: Vec<Value> = game["participants"]
+    let mine = seat.and_then(|puuid| {
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?["participantId"].as_u64()
+    });
+    let mut players: Vec<(bool, Value)> = game["participants"]
         .as_array()?
         .iter()
         .map(|p| {
             let s = &p["stats"];
+            let is_me = mine.is_some() && p["participantId"].as_u64() == mine;
             let multi = ["doubleKills", "tripleKills", "quadraKills", "pentaKills"].map(|k| num(&s[k]));
-            json!({
+            let line = json!({
                 "team": num(&p["teamId"]), "champ": num(&p["championId"]), "win": s["win"].as_bool().unwrap_or(false),
                 "k": num(&s["kills"]), "d": num(&s["deaths"]), "a": num(&s["assists"]),
                 "dmg": num(&s["totalDamageDealtToChampions"]), "taken": num(&s["totalDamageTaken"]), "heal": num(&s["totalHeal"]),
@@ -485,10 +513,13 @@ fn anonymise(game: &Value) -> Option<Value> {
                 "spells": [num(&p["spell1Id"]), num(&p["spell2Id"])],
                 "styles": [num(&s["perkPrimaryStyle"]), num(&s["perkSubStyle"])],
                 "perks": present(s, &mut (0..6).map(|i| format!("perk{i}"))),
-            })
+            });
+            (is_me, line)
         })
         .collect();
-    players.sort_by_key(|p| (num(&p["team"]), num(&p["champ"])));
+    players.sort_by_key(|(_, p)| (num(&p["team"]), num(&p["champ"])));
+    let me = players.iter().position(|(m, _)| *m);
+    let players: Vec<Value> = players.into_iter().map(|(_, p)| p).collect();
     let teams: Vec<Value> = game["teams"]
         .as_array()
         .map(|ts| {
@@ -506,7 +537,7 @@ fn anonymise(game: &Value) -> Option<Value> {
         })
         .unwrap_or_default();
     let duration = num(&game["gameDuration"]);
-    Some(json!({
+    let mut out = json!({
         "id": id.to_string(),
         "platform": game["platformId"].as_str().unwrap_or("").to_lowercase(),
         "patch": format!("{}.{}", version[0], version[1]),
@@ -515,7 +546,11 @@ fn anonymise(game: &Value) -> Option<Value> {
         "duration": if duration > 20_000 { (duration + 500) / 1000 } else { duration },
         "teams": teams,
         "players": players,
-    }))
+    });
+    if let Some(i) = me {
+        out["me"] = json!(i);
+    }
+    Some(out)
 }
 
 /// A Unix time in seconds as YYYY-MM-DD (UTC).
@@ -751,7 +786,7 @@ mod tests {
             ],
             "teams": [{"teamId": 100, "win": "Win", "towerKills": 4}, {"teamId": 200, "win": "Fail"}]
         });
-        let clean = anonymise(&game).unwrap();
+        let clean = anonymise(&game, None).unwrap();
         let text = clean.to_string();
         for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
             assert!(!text.contains(secret), "{secret} leaked: {text}");
@@ -763,5 +798,14 @@ mod tests {
         assert_eq!(clean["players"][0]["augs"], json!([1012, 1044]));
         assert_eq!(clean["players"][1]["items"], json!([3089]));
         assert_eq!(clean["teams"][0]["win"], true);
+        assert!(clean.get("me").is_none());
+        // Agreed to share the seat: only an index into the fixed order, still no names or ids.
+        let seated = anonymise(&game, Some("abc-123")).unwrap();
+        assert_eq!(seated["me"], 0);
+        let text = seated.to_string();
+        for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
+            assert!(!text.contains(secret), "{secret} leaked: {text}");
+        }
+        assert!(anonymise(&game, Some("stranger")).unwrap().get("me").is_none());
     }
 }
