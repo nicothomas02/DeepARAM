@@ -84,6 +84,11 @@ def pair(job):
     build = [k] + [x for x in its if x != k]
     build = build[:N]
     kind = SCORE.get(champ) or rs.default_score(champ, SUBS)
+    # SIM_ROLE=class: tanks by what they soak, juggernauts by damage and soak (role_scores keeps "damage" for them
+    # because it tracked public results better; the simulator has no win to fold in).
+    if os.environ.get("SIM_ROLE") == "class" and kind == "damage":
+        main = (SUBS.get(champ) or ("",))[0]
+        kind = "frontline" if main in ("Vanguard", "Warden") else "bruiser" if main == "Juggernaut" else kind
     try:
         a = outcome(run(champ, build, ags), kind)
         b = outcome(run(champ, build, ags + [f"destiny_{item}"]), kind)
@@ -98,7 +103,7 @@ jobs = [(int(c), int(i), n) for c, d in des.items() for i, (n, _) in d["items"].
 with ThreadPoolExecutor(4) as ex:
     res = [r for r in ex.map(pair, jobs) if r]
 shutil.rmtree(tmp)
-json.dump(res, open(os.path.join(os.path.dirname(__file__), f"sim_value_T{int(T)}_N{N}.json"), "w"))
+json.dump(res, open(os.path.join(os.path.dirname(__file__), f"sim_value_T{int(T)}_N{N}{os.environ.get('SIM_ROLE') and '_class' or ''}.json"), "w"))
 acc = {}
 for c, i, n, kind, g in res:
     a = acc.setdefault(i, [0, 0.0, 0])
