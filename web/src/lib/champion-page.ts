@@ -61,6 +61,8 @@ type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: numb
 type Builds = {
   /** The AramHex patch the real counts come from (data/aramhex/merge.py). */
   aramhex_patch?: string;
+  /** Set when the cores are an earlier AramHex patch's own (the live patch carried them over). */
+  core_patch?: string;
   items?: Partial<
     Record<"starting" | "boots" | "core" | "other" | "full_builds", Raw[]>
   >;
@@ -581,9 +583,14 @@ export function championPage(alias: string): ChampionPage | null {
   };
   const cardStart = page0Start ?? (core[0] ? estimatedStart(core[0]) : null);
   const overlap = (a: number[], b: number[]) => a.filter((i) => b.some((j) => base10k(j) === base10k(i))).length;
-  const mainArch = core[0] && archetypes.length > 1
-    ? archetypes.reduce((best, a) => (overlap(a.core ?? [], core[0].items) > overlap(best.core ?? [], core[0].items) ? a : best))
-    : null;
+  // The style the card's core belongs to: most items shared with a style's core, then with its later items (a core
+  // no style's core holds, Gnar's Heartsteel + Warmog's + Overlord's, is tank by its later items, not the first
+  // style listed, which read it as AP; path cross-check 2026-11-28).
+  const fitOf = (a: Archetype) => overlap(a.core ?? [], core[0]?.items ?? []) * 10 + overlap(a.later ?? [], core[0]?.items ?? []);
+  // A core no style shares an item with gets no style toggle rather than a wrong label (Malphite's tank core
+  // against his AP and enchanter styles).
+  const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
+  const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
   // Each style's DeepScore is its build's, scored together with the champion's cores: the card's own core with its
   // games, the other styles with all of their style's games.
   const archScores = (() => {
@@ -710,7 +717,9 @@ export function championPage(alias: string): ChampionPage | null {
     modifiers,
     stats: client?.stats ?? null,
     skillsStale: false,
-    coreFromEarlier,
+    // Cores from an earlier patch's real buying orders also count: AramHex's newest own cores when the live patch
+    // carries them over (data/aramhex/merge.py core_patch).
+    coreFromEarlier: coreFromEarlier || (!early && !!b?.core_patch),
     coreDerived: !early && !!b?.derived?.includes("items.core"),
     buildsEstimated: !!early,
   };

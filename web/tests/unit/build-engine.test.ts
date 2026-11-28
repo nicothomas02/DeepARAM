@@ -874,8 +874,12 @@ describe("build engine", () => {
     const ahri = champs.find((x) => x.id === "Ahri");
     // Normal gold: nothing changes.
     expect(startFor(ahri, [], 1400, k)).toMatchObject({ filled: false, start: ahri?.start });
-    // Debonair +1,000: Lost Chapter for Luden's Echo, Guardian's Orb kept.
-    expect(names(ahri, [], 2400)).toEqual(expect.arrayContaining(["Guardian's Orb", "Lost Chapter"]));
+    // Debonair +1,000: a part of the first core item (Lost Chapter for Luden's Echo, Fated Ashes for Blackfire Torch),
+    // Guardian's Orb kept.
+    const firstParts = new Set<number>(k.recipes[String(itemId(ahri!.items![0].icon))]?.[2] ?? []);
+    const rich = startFor(ahri, [], 2400, k).start.map((s) => itemId(s.icon));
+    expect(names(ahri, [], 2400)).toEqual(expect.arrayContaining(["Guardian's Orb"]));
+    expect(rich.some((i) => firstParts.has(i))).toBe(true);
     // Upgrade Stormsurge (+500) and Debonair (+1,000): the whole Stormsurge.
     expect(ahri?.augmentStarts?.find((a) => a.augment === 3150)?.toward).toBe(4646);
     expect(names(ahri, [3150], 2900)).toEqual(["Stormsurge"]);

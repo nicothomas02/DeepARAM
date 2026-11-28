@@ -87,7 +87,9 @@ def wilson_half(p, n):
 
 def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=MAX_HALF_WIDTH):
     items = b.get("items") or {}
-    cores = items.get("core") or []
+    # Every core the feed lists (data/aramhex/merge.py keeps it as core_feed when the card's cores are AramHex's top
+    # three from an earlier patch): a style's share needs all the cores players build.
+    cores = items.get("core_feed") or items.get("core") or []
     champ_wr = stats.get("win_rate") or 0.5
     games = (stats.get("pick_rate") or 0) * matches
     groups = defaultdict(list)
