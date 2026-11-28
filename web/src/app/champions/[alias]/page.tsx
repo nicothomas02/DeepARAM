@@ -26,7 +26,7 @@ import { championAliases, championSummary, champList, livePlus, type RadarAxis }
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
-import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { buildLabel } from "@/lib/build-labels";
 import {
@@ -600,7 +600,7 @@ export default async function ChampionPage({
   // their most-picked-first order.
   // Real spell pairs (AramHex) lead only with a real following, the same 1/4 rule as builds, so a pair a few percent
   // of players take can't top the card on win rate alone (Ghost + Barrier over Flash on Ahri).
-  const spells = spellsEstimated ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+  const spells = spellsEstimated ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
   const bestSpells = spells[0];
   // The champion's own reason for its rare leading pair (lib/rare-spells.ts); other rows keep the generic line.
   const spellWhyOf = (r: (typeof spells)[number]) =>
