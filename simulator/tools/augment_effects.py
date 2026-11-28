@@ -362,14 +362,21 @@ SPEC = {
            "note": "20 stacks from earlier fights assumed (+200 true damage)"},
     3058: {"effects": {"ad_to_as": dv("CalcASVal"), "trig_on": ATTACK, "trig_onhit_aug": 1, "trig_type": MAGIC, "trig_flat": lvl("{8577d32c}")}},
     3063: {"stats": {"lethality": lvl("{18255baa}")}, "effects": {"hp_to_lethality": 0.05}},
-    3055: {"effects": {"ah_r": lvl("{fb3096a9}")}},
+    3055: {"effects": {"ah_r": lvl("UltimateHaste")}},
     3132: {"stats": {"ad": dv("InitialFlatAD"), "ap": dv("InitialFlatAP")},
            "effects": {"bonus_ad_pct": 0.3, "ap_amp": 0.3, "total_as_mult": 0.3, "ms_pct": -0.15},
            "note": "4 Burden stacks assumed: +30% bonus AD, AP and attack speed, 15% less move speed"},
     3150: {"requires_item": "stormsurge",
-           "effects": {"trig_on": HIT, "trig_cd": 30, "trig_type": MAGIC, "trig_radius": dv("BlastRadius"), "trig_max_hp": 0.16},
-           "note": "Squall's blast on Stormsurge's 30 s cooldown, with 300 AP (10% + 6% max Health) assumed; the Gold "
-                   "has no effect"},
+           "effects": {"trig_on": HIT, "trig_cd": 30, "trig_type": MAGIC, "trig_radius": dv("BlastRadius"), "trig_max_hp": 0.1,
+                       "trig_max_hp_per_ap": 0.0002},
+           "note": "Squall's blast (10% + 2% per 100 AP of the target's max Health, wiki) on Stormsurge's 30 s cooldown; the "
+                   "secondary blasts on champions it hits and the Gold are not modeled"},
+    3265: {"stats": {"armor": dv("FlatArmor")}, "effects": {"bonus_armor_pct": dv("BonusArmorPercent")}},
+    3264: {"stats": {"mr": dv("FlatMR")}, "effects": {"bonus_mr_pct": dv("BonusMRPercent")}},
+    3263: {"effects": {"tenacity": dv("PassiveTenacity"), "bonus_resist_pct": dv("PassiveResistPercent"),
+                       "low_resist_threshold": dv("EmpoweredHealthPercent"), "low_resist_pct": dv("EmpoweredResistPercent")},
+           "note": "the doubled tenacity below 40% Health is not modeled (crowd control is drawn before the fight); "
+                   "the doubled resists are"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.

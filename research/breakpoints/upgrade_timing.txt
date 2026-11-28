@@ -1,0 +1,39 @@
+
+## Upgrade Collector (50 champions with it in their pool who build the item)
+first slot the item wins, with the augment: {1: 15, 2: 8, 3: 14, 4: 6, 5: 4, None: 3}
+                          without it:       {1: 15, 2: 7, 3: 15, 4: 6, 5: 3, 6: 1, None: 3}
+augment moves it earlier for 2 of 50: Zeri collector 6->5, Corki collector 3->2
+augment's gain on the item, % damage per second by slot (median): {1: 0.5, 2: 0.7, 3: 0.9, 4: 1.2, 5: 1.2, 6: 1.3}
+archive, The Collector: holders build it +50 pts (z 22.8), early +5 pts (z 2.8), 288 holders
+
+## Upgrade Infinity Edge (40 champions with it in their pool who build the item)
+first slot the item wins, with the augment: {1: 38, 2: 1, None: 1}
+                          without it:       {1: 38, 5: 1, None: 1}
+augment moves it earlier for 1 of 40: Vayne infinity_edge 5->2
+augment's gain on the item, % damage per second by slot (median): {1: 0.3, 2: 0.6, 3: 0.5, 4: 0.4, 5: 0.3, 6: 0.4}
+archive, Infinity Edge: holders build it +31 pts (z 19.7), early +29 pts (z 16.0), 600 holders
+
+## Upgrade Ravenous Hydra (31 champions with it in their pool who build the item)
+first slot the item wins, with the augment: {1: 27, 2: 3, 3: 1}
+                          without it:       {1: 22, 2: 7, 3: 2}
+augment moves it earlier for 5 of 31: MasterYi ravenous 2->1, Viego ravenous 3->1, Shaco ravenous 2->1, Garen ravenous 2->1, Nilah ravenous 2->1
+augment's gain on the item, % damage per second by slot (median): {1: 3.4, 2: 4.5, 3: 5.3, 4: 5.5, 5: 5.0, 6: 4.1}
+archive, Ravenous Hydra: holders build it +50 pts (z 27.9), early +15 pts (z 4.6), 62 holders
+
+## Upgrade Sheen (125 champions with it in their pool who build the item)
+first slot the item wins, with the augment: {1: 58, 2: 26, 3: 17, 4: 13, 5: 1, 6: 2, None: 8}
+                          without it:       {1: 41, 2: 22, 3: 18, 4: 16, 5: 7, 6: 5, None: 16}
+augment moves it earlier for 40 of 125: Ahri lich_bane 6->3, Hecarim trinity 2->1, Quinn essence_reaver -->3, Syndra lich_bane 5->1, AurelionSol dusk_and_dawn -->2, Zoe lich_bane 4->3, Kaisa dusk_and_dawn 2->1, Velkoz lich_bane 5->2, Akshan essence_reaver -->2, Taliyah lich_bane 4->2, Tristana essence_reaver -->2, Belveth trinity -->1, MissFortune lich_bane 5->2, Jinx essence_reaver -->4, Viego trinity 3->1, Senna essence_reaver 5->4, Lucian essence_reaver 5->3, Evelynn lich_bane 4->1, Kassadin lich_bane 3->2, Gangplank essence_reaver 3->1, Taric iceborn 2->1, Veigar lich_bane 2->1, Caitlyn essence_reaver 6->3, Elise lich_bane 2->1, Orianna lich_bane 4->1
+augment's gain on the item, % damage per second by slot (median): {1: 4.4, 2: 4.1, 3: 4.1, 4: 4.2, 5: 4.2, 6: 3.5}
+archive, Lich Bane: holders build it +8 pts (z 6.5), early +7 pts (z 2.1), 257 holders
+archive, Dusk and Dawn: holders build it +6 pts (z 4.5), early +6 pts (z 1.8), 257 holders
+archive, Essence Reaver: holders build it +8 pts (z 5.6), early +4 pts (z 2.3), 257 holders
+archive, Trinity Force: holders build it +11 pts (z 7.0), early +0 pts (z 0.0), 257 holders
+archive, Iceborn Gauntlet: holders build it +4 pts (z 4.3), early +0 pts (z 0.6), 257 holders
+
+## Upgrade Stormsurge (90 champions with it in their pool who build the item)
+first slot the item wins, with the augment: {1: 87, 2: 2, None: 1}
+                          without it:       {1: 67, 2: 6, 3: 6, 4: 4, 5: 1, 6: 1, None: 5}
+augment moves it earlier for 22 of 90: AurelionSol stormsurge 2->1, Zyra stormsurge 2->1, Zeri stormsurge -->1, MissFortune stormsurge 5->1, Morgana stormsurge 3->2, Jax stormsurge 2->1, Azir stormsurge 4->1, Twitch stormsurge -->1, Karthus stormsurge 4->1, Anivia stormsurge 3->2, Shaco stormsurge -->1, Gangplank stormsurge -->1, Sylas stormsurge 2->1, Brand stormsurge 4->1, Leblanc stormsurge 4->1, Heimerdinger stormsurge 2->1, Nasus stormsurge 2->1, Udyr stormsurge 3->1, Kennen stormsurge 3->1, Lillia stormsurge 3->1, Aurora stormsurge 3->1, KogMaw stormsurge 6->1
+augment's gain on the item, % damage per second by slot (median): {1: 24.2, 2: 22.4, 3: 21.1, 4: 19.0, 5: 18.1, 6: 16.6}
+archive, Stormsurge: holders build it +52 pts (z 19.9), early +9 pts (z 3.0), 110 holders

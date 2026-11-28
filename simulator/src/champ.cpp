@@ -991,6 +991,7 @@ private:
     std::vector<std::pair<double, const Ability*>> buffs_;
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
+    double lowResistAt_ = 0, lowResistMult_ = 1;
     double msDiffAmp_ = 0, hsp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1270,9 +1271,26 @@ private:
         bonusAd_ += get(fx_, "ad_per_bonus_hp") * bonusHp_ + get(fx_, "base_ad_pct") * baseAd_;
         ad_ = baseAd_ + bonusAd_;
         bonusArmor_ = get(stats, "armor") + (hasDash_ ? get(fx_, "dash_armor") : 0.0) + rules_.mayhemResist(ch_.ranged);
-        armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         bonusMr_ = get(stats, "mr") + (hasDash_ ? get(fx_, "dash_mr") : 0.0) + rules_.mayhemResist(ch_.ranged);
+        // Percent bonus resists (Fortified, Mystic Guard, Steadfaster Presence) multiply all bonus Armor / MR.
+        const double rawBonusArmor = bonusArmor_, rawBonusMr = bonusMr_;
+        bonusArmor_ *= 1.0 + get(fx_, "bonus_armor_pct") + get(fx_, "bonus_resist_pct");
+        bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct") + get(fx_, "bonus_resist_pct");
+        armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
+        // Below a Health share (Steadfaster Presence: 40%) the percent becomes low_resist_pct: damage taken there is
+        // scaled by the ratio of what gets through with and without it (average enemy damage split).
+        lowResistAt_ = get(fx_, "low_resist_threshold");
+        lowResistMult_ = 1.0;
+        if (lowResistAt_ > 0) {
+            const double pct = get(fx_, "low_resist_pct"), ps = sc_.enemyPhysShare;
+            const double a0 = ch_.armor + ch_.armorG * g, m0 = ch_.mr + ch_.mrG * g;
+            const double aLow = a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct);
+            const double mLow = m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct);
+            const double now = ps * 100.0 / (100.0 + armor_) + (1.0 - ps) * 100.0 / (100.0 + mr_);
+            const double low = ps * 100.0 / (100.0 + aLow) + (1.0 - ps) * 100.0 / (100.0 + mLow);
+            lowResistMult_ = now > 0 ? low / now : 1.0;
+        }
         // Resists-to-AD passives (Rammus' Spiked Shell: 15% of total armor and magic resist).
         bonusAd_ += get(fx_, "ad_per_armor") * armor_ + get(fx_, "ad_per_mr") * mr_;
         ad_ = baseAd_ + bonusAd_;
@@ -1843,7 +1861,8 @@ private:
             if (now < invulnUntil_) dps = burst = 0;
             if (dps <= 0 && burst <= 0) res_.mitigated += rawTick;  // invulnerable
             if (dps > 0 || burst > 0) {
-                const double lost = absorb(dps * dt + burst, now);
+                const double lowMult = lowResistAt_ > 0 && myHp_ < lowResistAt_ * maxHp_ ? lowResistMult_ : 1.0;
+                const double lost = absorb((dps * dt + burst) * lowMult, now);
                 // Everything the enemies threw at you that didn't come off your Health.
                 res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
                 if (lost >= myHp_) {
@@ -2998,7 +3017,7 @@ private:
                    get(f, p + "own_hp") * maxHp_ + get(f, p + "bonus_hp") * bonusHp_ +
                    get(f, p + "bonus_armor") * bonusArmor_ + get(f, p + "bonus_mr") * bonusMr_ +
                    get(f, p + "max_mana") * maxMana_;
-        if (e) v += get(f, p + "max_hp") * e->maxHp + get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
+        if (e) v += (get(f, p + "max_hp") + get(f, p + "max_hp_per_ap") * ap_) * e->maxHp + get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
         return v;
     }
     DamageType typeOf(double code) const {
