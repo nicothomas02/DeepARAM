@@ -1,0 +1,150 @@
+{
+ "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read by live tabs or apps.",
+ "built": "2026-11-28T19:01:29Z",
+ "versions": {
+  "live": "16.23",
+  "pbe": "16.24"
+ },
+ "changes": {
+  "items": [],
+  "champions": [
+   {
+    "champion": "Akshan",
+    "kind": "changed",
+    "lines": [
+     "abilities[0].hits[0].scaling.bonus_ad: 1.4 -> 1.6"
+    ]
+   }
+  ],
+  "augments": [
+   {
+    "key": "surge_field",
+    "id": 2134,
+    "name": "Surge Field",
+    "kind": "new",
+    "modeled": false,
+    "note": "No effect in the simulator: its values couldn't be read"
+   }
+  ],
+  "pools": [
+   {
+    "augment": "surge_field",
+    "gained": 173,
+    "lost": 0
+   }
+  ]
+ },
+ "builds": [
+  {
+   "champion": "Akshan",
+   "live": {
+    "items": [
+     "berserkers",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "seryldas",
+     "yuntal"
+    ],
+    "augments": [
+     "heavy_is_the_crown",
+     "symphony_of_war",
+     "dual_wield",
+     "giant_slayer"
+    ],
+    "dps": 1289.9,
+    "ci95": 8.7
+   },
+   "pbe": {
+    "items": [
+     "berserkers",
+     "collector",
+     "infinity_edge",
+     "lord_dominiks",
+     "seryldas",
+     "yuntal"
+    ],
+    "augments": [
+     "heavy_is_the_crown",
+     "symphony_of_war",
+     "dual_wield",
+     "giant_slayer"
+    ],
+    "dps": 1294.4,
+    "ci95": 8.7
+   },
+   "same_build_pbe_dps": 1294.4,
+   "change_alone_pct": 0.35,
+   "best_build_changes": false
+  }
+ ],
+ "pen_breakpoints": [
+  {
+   "champion": "Akshan",
+   "pen": 3033,
+   "item": "Mortal Reminder",
+   "live_clear": {},
+   "pbe_clear": {},
+   "live_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "pbe_wins_from": {
+    "1": null,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": null
+   },
+   "engine_changes": false
+  },
+  {
+   "champion": "Akshan",
+   "pen": 3302,
+   "item": "Terminus",
+   "live_clear": {
+    "1": 210
+   },
+   "pbe_clear": {
+    "1": 220
+   },
+   "live_wins_from": {
+    "1": 210,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": 20
+   },
+   "pbe_wins_from": {
+    "1": 220,
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": null,
+    "6": 20
+   },
+   "engine_changes": true
+  }
+ ],
+ "fresh_start": [],
+ "flags": [
+  "New augment Surge Field: the simulator has no effect for it (No effect in the simulator: its values couldn't be read), so simulated builds ignore it; the engine ranks it from game data only (augment prior on day 1)."
+ ],
+ "checked_ok": [
+  "Surge Field returns: last seen 16.20 (1,693,265 picks). Pooling won't carry those old games into the new patch (the chain breaks at the missing patches), so day 1 uses the augment prior.",
+  "Server-side Mayhem modifiers (damage dealt/taken etc.) are not in client files, so the PBE can't show them; they arrive with the patch notes on patch day (data/official/patch_notes.py) and reset those champions."
+ ],
+ "summary": {
+  "best_builds_change": [],
+  "pen_breakpoints_change": [
+   "Akshan:3302"
+  ],
+  "flags": 1
+ }
+}
