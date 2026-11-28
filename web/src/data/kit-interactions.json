@@ -41,7 +41,8 @@
    "keys": [
     "E"
    ],
-   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away."
+   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.",
+   "confirmed": true
   },
   {
    "champion": "Nidalee",
@@ -132,7 +133,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her packmates count as pets, so the whole pack hits harder."
+   "text": "Her packmates count as pets, so the whole pack hits harder.",
+   "confirmed": true
   },
   {
    "champion": "Vayne",
@@ -140,7 +142,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies."
+   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "MonkeyKing",
@@ -172,7 +175,8 @@
    "keys": [
     "W"
    ],
-   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies."
+   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "DrMundo",
@@ -247,7 +251,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner."
+   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner.",
+   "confirmed": true
   },
   {
    "champion": "Chogath",
@@ -288,7 +293,8 @@
    "keys": [
     "R"
    ],
-   "text": "Each R in a row costs more mana, so chained casts give bigger shields."
+   "text": "Each R in a row costs more mana, so chained casts give bigger shields.",
+   "confirmed": true
   },
   {
    "champion": "Cassiopeia",
@@ -606,7 +612,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q makes her very fast, so she deals more damage than slower enemies."
+   "text": "Her Q makes her very fast, so she deals more damage than slower enemies.",
+   "confirmed": true
   },
   {
    "champion": "Singed",
@@ -723,7 +730,8 @@
    "keys": [
     "P"
    ],
-   "text": "He explodes on death anyway, so this adds a second big blast."
+   "text": "He explodes on death anyway, so this adds a second big blast.",
+   "confirmed": true
   },
   {
    "champion": "Zoe",
