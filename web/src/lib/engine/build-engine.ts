@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.24";
+export const ENGINE_VERSION = "1.4.25";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -331,7 +331,11 @@ export const ULTIMATE_AUGMENTS = new Set(["arcaneaxiom", "canttouchthis", "feyma
 /** Augments that need the Mark summoner spell, the Flash summoner spell, or replace a summoner spell with their own. */
 export const MARK_AUGMENTS = new Set(["biggestsnowballever", "holysnowball", "pinball", "snowblast", "snowday"]);
 export const FLASH_AUGMENTS = new Set(["flashy", "flash2", "flashbang"]);
-export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+/** Augments the game only offers once you hold another (wiki: Flashbang "cannot be rolled unless you have the Flashy
+ *  augment"): without it they are never drawn, so they count in no reroll pool and as no combo partner. */
+export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
+export const locked = (id: number, taken: number[]) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
 
 /** Why augment `id` can't work with what you took, or null (augmentConflicts). */
 export function augmentConflict(picks: Picks, taken: number[], id: number): string | null {
@@ -533,7 +537,7 @@ export function rankAugments(
   // The champion's augments left at each tier: a partner is one of these (tierOdds).
   const left = new Map<string, number>();
   for (const [id] of own) {
-    if (taken.includes(id) || gone.has(id)) continue;
+    if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
     const r = picks.augments[id]?.[1] ?? "";
     left.set(r, (left.get(r) ?? 0) + 1);
   }
@@ -559,7 +563,7 @@ export function rankAugments(
         if (taken.includes(other)) {
           bonus += p;
           if (p > best) { best = p; mate = other; }
-        } else if (!gone.has(other) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
@@ -737,7 +741,7 @@ export function rerollAdvice(
   // Command Line: the first reroll on a screen is hacked; using it turns the others back to normal.
   const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
   const gone = new Set([...taken, ...offered.map((o) => o.id), ...(RULES.seenAugments.on ? (opts.seen ?? []) : [])]);
-  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id)).map((a) => a.score);
+  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
   const pool = poolAt(r);
   if (pool.length < 5) return null;
   const low = Math.min(...pool);
@@ -980,9 +984,11 @@ export function augmentItemWhy(p: Pick<AugmentItem, "augmentName" | "itemName" |
   const gain = Object.entries(p.payoff ?? {}).map(([k, v]) => `${v > 0 ? "+" : "-"}${pct(Math.abs(v))} ${PAYOFF_WORD[k] ?? k}`).join(", ");
   return `With ${p.augmentName}, ${pct(p.rate)} of players build ${p.itemName} (${pct(p.base)} without it)${gain ? `; about ${gain} (estimated)` : ""}.`;
 }
-// "Upgrade X" augments and the items they upgrade (the augment's own name; Immolate and Sheen name item families).
+// "Upgrade X" augments and the items they upgrade, as the wiki text lists them (Upgrade Zhonya's: Seeker's Armguard and
+// Zhonya's; Upgrade Immolate: Bami's Cinder, Hollow Radiance, Sunfire Aegis, not Unending Despair, whose Anguish isn't
+// Immolate; Upgrade Sheen: every Spellblade item, Sheen included). Quest-only items (Wooglet's, Void Immolation) are left out.
 export const UPGRADES: Record<number, number[]> = {
-  1318: [3157], 1319: [3068, 6664, 2502], 1320: [6676], 1336: [3031], 1379: [4011], 1996: [3078, 3100, 6662, 3508, 2510],
+  1318: [3157, 2420], 1319: [3068, 6664, 6660], 1320: [6676], 1336: [3031], 1379: [4011], 1996: [3078, 3100, 6662, 3508, 2510, 3057],
   2140: [3074], 2143: [6610], 2157: [6333], 3150: [4646],
 };
 export const WEAPON_OF_DESTINY = 3081;

@@ -56,6 +56,7 @@ var DeepEngine = (() => {
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
     RULES: () => RULES,
@@ -104,6 +105,7 @@ var DeepEngine = (() => {
     keyIn: () => keyIn,
     lateBuyOrder: () => lateBuyOrder,
     laterPicks: () => laterPicks,
+    locked: () => locked,
     luckyBuild: () => luckyBuild,
     luckyOrder: () => luckyOrder,
     mustHave: () => mustHave,
@@ -5728,7 +5730,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.24";
+  var ENGINE_VERSION = "1.4.25";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -5857,7 +5859,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ULTIMATE_AUGMENTS = /* @__PURE__ */ new Set(["arcaneaxiom", "canttouchthis", "feymagic", "finalform", "itskillingtime", "jeweledbracelet", "moshmonster", "rise", "stuckinherewithme", "ultimateawakening", "ultimaterecursion", "ultimaterevolution", "ultimateunstoppable"]);
   var MARK_AUGMENTS = /* @__PURE__ */ new Set(["biggestsnowballever", "holysnowball", "pinball", "snowblast", "snowday"]);
   var FLASH_AUGMENTS = /* @__PURE__ */ new Set(["flashy", "flash2", "flashbang"]);
-  var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+  var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+  var REQUIRES = { 1187: [1116], 187: [116] };
+  var locked = (id, taken) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
   function augmentConflict(picks, taken, id) {
     if (!RULES.augmentConflicts.on) return null;
     const nm = (x) => picks.augments[x]?.[0] ?? "";
@@ -5989,7 +5993,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const gone = new Set(RULES.seenAugments.on ? opts.seen ?? [] : []);
     const left = /* @__PURE__ */ new Map();
     for (const [id] of own) {
-      if (taken.includes(id) || gone.has(id)) continue;
+      if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
       const r = picks.augments[id]?.[1] ?? "";
       left.set(r, (left.get(r) ?? 0) + 1);
     }
@@ -6014,7 +6018,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
             best = p;
             mate = other;
           }
-        } else if (!gone.has(other) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
@@ -6129,7 +6133,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const done = new Set(RULES.rerollOnce.on ? opts.rerolled ?? [] : []);
     const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
     const gone = /* @__PURE__ */ new Set([...taken, ...offered.map((o) => o.id), ...RULES.seenAugments.on ? opts.seen ?? [] : []]);
-    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id)).map((a) => a.score);
+    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
     const pool = poolAt(r);
     if (pool.length < 5) return null;
     const low = Math.min(...pool);
@@ -6315,12 +6319,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return `With ${p.augmentName}, ${pct(p.rate)} of players build ${p.itemName} (${pct(p.base)} without it)${gain ? `; about ${gain} (estimated)` : ""}.`;
   }
   var UPGRADES = {
-    1318: [3157],
-    1319: [3068, 6664, 2502],
+    1318: [3157, 2420],
+    1319: [3068, 6664, 6660],
     1320: [6676],
     1336: [3031],
     1379: [4011],
-    1996: [3078, 3100, 6662, 3508, 2510],
+    1996: [3078, 3100, 6662, 3508, 2510, 3057],
     2140: [3074],
     2143: [6610],
     2157: [6333],
