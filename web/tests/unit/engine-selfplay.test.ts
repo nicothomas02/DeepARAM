@@ -44,7 +44,7 @@ async function load(): Promise<Data> {
   return { champs, k: (await kindsGET().json()) as Kinds, picks: (await picksGET().json()) as Picks, fit: (await fitGET().json()) as Fit & TeamFitData };
 }
 
-function play(d: Data) {
+async function play(d: Data) {
   const { champs, k, picks, fit } = d;
   const cases: Case[] = [];
   const soft = new Map<string, number>();
@@ -58,6 +58,9 @@ function play(d: Data) {
   let moments = 0, screens = 0, rerolls = 0;
 
   for (let g = 1; g <= GAMES; g++) {
+    // give the event loop a turn now and then, so vitest's worker can report progress on long runs (without it, a
+    // 1,500-game run on a slow machine ends with "Timeout calling onTaskUpdate")
+    if (g % 25 === 0) await new Promise((res) => setImmediate(res));
     const r: Rng = rng(SEED * 100003 + g * 7919);
     const player = g % 2 ? "engine" : "random";
     const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
