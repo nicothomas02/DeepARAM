@@ -477,6 +477,49 @@ def merge_builds(check, live):
     return n
 
 
+def merge_first_days(check, live):
+    """A new patch's first days: 101 has opened the live patch but AramHex hasn't published it yet (it updates every
+    2-4 days). The live builds stay on 101, but two things don't need the live patch's real counts and would
+    otherwise vanish until AramHex catches up (patch-day rehearsal, 2026-11-28): starting items pooled with earlier
+    patches (pool_starts), and the start each augment leads to when taken first (mark_augment_starts; the apps switch
+    the start to it). A champion's games are estimated as the patch's matches (data/stats/games.json) x its 101 pick
+    rate (on 16.23 that matched AramHex's real counts within about 3% at the median, 10-20% at the ends), an
+    augment's as that x its pick rate on the champion, the way start_history turns earlier patches' pick rates into
+    games. Nothing here touches win rates or the augment lists."""
+    games = read_json(GAMES)["patches"].get(live, {}) if os.path.exists(GAMES) else {}
+    matches = games.get("matches") or 0
+    champs = read_json(os.path.join(ROOT, "data", "cn", "champions.json")).get("champions", [])
+    pick = {str(c["champion_id"]): c.get("pick_rate") or 0 for c in champs}
+    if not matches or not pick:
+        return 0
+    starts_hist = start_history(live)
+    a_starts = augment_starts()
+    n = 0
+    for name in sorted(os.listdir(BUILDS)):
+        if not name[:-5].isdigit():
+            continue
+        cid = name[:-5]
+        g_all = int(round(matches * pick.get(cid, 0)))
+        if not g_all:
+            continue
+        path = os.path.join(BUILDS, name)
+        b = read_json(path)
+        it = b.get("items") or {}
+        if not it.get("starting"):
+            continue
+        pool_starts(it["starting"], g_all, cid, starts_hist)
+        augs = {r["id"]: {"games": int(round(g_all * (r.get("pick_rate") or 0)))} for r in (b.get("augments") or {}).get("all", [])}
+        by_aug = mark_augment_starts(it["starting"], augs, a_starts)
+        it.pop("augment_starts", None)
+        if by_aug:
+            b["augment_starts"] = by_aug
+        else:
+            b.pop("augment_starts", None)
+        write_json(path, b, check, compact=True)
+        n += 1
+    return n
+
+
 def merge_spells(check, live):
     sp = ah.load(live, "spells")
     heroes = ah.load(live, "heroes") or {}
@@ -546,7 +589,9 @@ def main():
         merge_spells(a.check, live)
         print(f"live patch {live}: AramHex builds for {nb} champions")
     else:
-        print(f"live patch {live}: AramHex doesn't have it yet, the live tables stay on 101")
+        nf = merge_first_days(a.check, live)
+        print(f"live patch {live}: AramHex doesn't have it yet, the live tables stay on 101 "
+              f"(starts pooled and augment starts kept for {nf} champions)")
     print(f"patches with AramHex champion rates: {', '.join(sorted(done, key=vkey))}")
     print(("would change" if a.check else "changed") + f" {len(changed)} files")
     return 0
