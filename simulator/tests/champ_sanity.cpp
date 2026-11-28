@@ -568,6 +568,46 @@ int main(int argc, char** argv) {
             CHECK(xayah && eNavori > ePlain, "Navori's faster casts plant more Feathers for Xayah's Bladecaller");
         }
 
+        // Support items (item bin 16.23 + client tooltips): ally heals and shields count in heal_shield_out.
+        CHECK(near(fx("moonstone", "ally_chain_heal"), 0.3) && near(fx("moonstone", "ally_chain_shield"), 0.35),
+              "Moonstone Renewer: an ally heal chains 30%, a shield 35%");
+        CHECK(near(fx("echoes_of_helia", "soul_rate"), 0.3) && near(fx("echoes_of_helia", "soul_min"), 10) &&
+                  near(fx("echoes_of_helia", "soul_max_l1"), 80) && near(fx("echoes_of_helia", "soul_max_l18"), 250),
+              "Echoes of Helia: 30% of pre-mitigation damage as Soul Charges, 80 + 10 per level at most, spent from 10");
+        CHECK(near(fx("locket", "active_cd"), 75) && near(fx("locket", "active_shield_b1"), 290) &&
+                  near(fx("locket", "active_shield_b18"), 360) && near(fx("locket", "active_shield_duration"), 2.5),
+              "Locket: 290 shield, +7 per level from 9 (360), 2.5 s, 75 s cooldown in Mayhem");
+        CHECK(near(fx("redemption", "active_heal_l1"), 150) && near(fx("redemption", "active_heal_l18"), 350) &&
+                  near(fx("redemption", "active_max_hp_true"), 0.1) && near(fx("redemption", "active_cd"), 90),
+              "Redemption: 150-350 heal, 10% max Health true damage, 90 s");
+        CHECK(near(fx("mikaels", "active_heal_l1"), 100) && near(fx("mikaels", "active_heal_l18"), 250) && near(fx("mikaels", "active_cd"), 120),
+              "Mikael's Blessing: 100-250 heal on an ally, 120 s");
+        CHECK(near(fx("ardent_censer", "censer_as"), 0.25) && near(fx("ardent_censer", "censer_onhit"), 20) &&
+                  near(fx("ardent_censer", "censer_duration"), 6),
+              "Ardent Censer: 25% attack speed and 20 magic on-hit for 6 s");
+        CHECK(near(fx("imperial_mandate", "immob_vuln"), 0.07) && near(fx("imperial_mandate", "immob_vuln_duration"), 4) &&
+                  near(fx("imperial_mandate", "immob_ah"), 20),
+              "Imperial Mandate: 7% Vulnerable for 4 s on immobilize, 20 haste for immobilizing abilities");
+        CHECK(near(fx("zekes", "trig_flat"), 150) && near(fx("zekes", "trig_around_me"), 350) && near(fx("zekes", "trig_ult"), 1),
+              "Zeke's Convergence: the ultimate's storm, 30 magic per second for 5 s within 350");
+        {
+            // Soraka's Astral Infusion heals allies only: cast, counted for the team, never on herself.
+            const ChampionKit* soraka = lib.find("Soraka");
+            bool w = false;
+            if (soraka)
+                for (const auto& a : soraka->abilities)
+                    if (a.slot == 'W') w = a.ally && !a.allyHeal.empty() && a.heal.empty();
+            CHECK(w, "Soraka W is an ally-only heal (cast, counted in heal_shield_out, not on herself)");
+            Scenario ss = lib.scenarioFor(*soraka);
+            auto out = [&](const std::vector<std::string>& b) {
+                double v = 0;
+                for (const auto& f : runTrials(lib, *soraka, Build{b, {}}, ss, 0, 300)) v += f.healShieldOut;
+                return v;
+            };
+            const double plain = out({"dawncore"}), moon = out({"dawncore", "moonstone"}), helia = out({"dawncore", "echoes_of_helia"});
+            CHECK(plain > 0 && moon > plain && helia > plain, "Moonstone's chain and Helia's Soul Charges add to Soraka's heals for the team");
+        }
+
         // Every modeled passive changes the fight: the same build with the item's effects removed plays out differently.
         struct Case { const char* champ; std::vector<std::string> build; };
         const Case cases[] = {
@@ -584,6 +624,8 @@ int main(int argc, char** argv) {
             {"Lux", {"dusk_and_dawn"}}, {"Lux", {"diadem_of_songs"}}, {"Lux", {"blossoming_dawn", "moonstone"}},
             {"Ezreal", {"manamune"}}, {"Ezreal", {"muramana"}}, {"Ezreal", {"rite_of_ruin"}}, {"Yasuo", {"rite_of_ruin"}},
             {"Malphite", {"warmogs"}}, {"Malphite", {"jaksho"}}, {"Malphite", {"kaenic"}}, {"Malphite", {"void_immolation"}},
+            {"Soraka", {"moonstone"}}, {"Soraka", {"echoes_of_helia"}}, {"Soraka", {"ardent_censer"}}, {"Soraka", {"locket"}},
+            {"Soraka", {"redemption"}}, {"Soraka", {"mikaels"}}, {"Nami", {"imperial_mandate"}}, {"Alistar", {"zekes"}},
             {"Malphite", {"fimbulwinter"}}, {"Malphite", {"winters_approach"}}, {"Darius", {"hubris"}}, {"Lux", {"cryptbloom", "ludens", "shadowflame", "rabadons"}}, {"Darius", {"deaths_dance", "steraks"}},
         };
         for (const auto& c : cases) {
@@ -598,7 +640,7 @@ int main(int argc, char** argv) {
             auto sig = [&](const Library& l) {
                 double v = 0;
                 for (const auto& f : runTrials(l, *k, Build{c.build, {}}, s5, 0, 200))
-                    v += f.totalDamage + f.damageTaken + f.shielded + f.healed + f.timeAlive + f.mitigated;
+                    v += f.totalDamage + f.damageTaken + f.shielded + f.healed + f.timeAlive + f.mitigated + f.healShieldOut;
                 return v;
             };
             const std::string msg = c.build[0] + "'s passive changes " + c.champ + "'s fights";

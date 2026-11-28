@@ -109,6 +109,10 @@ def calc_level_breakpoint(name, level):
             return None
         v = parts[0]["mLevel1Value"]
         bps = sorted(parts[0].get("mBreakpoints", []), key=lambda b: b["mLevel"])
+        # a step every level from level 2 up to the first breakpoint (Echoes of Helia's MaxCharges: 80 + 10 per level)
+        first = bps[0]["mLevel"] if bps else level + 1
+        if level >= 2:
+            v += parts[0].get("mInitialBonusPerLevel", 0) * (min(level + 1, first) - 2)
         for i, b in enumerate(bps):
             if b["mLevel"] > level:
                 break
@@ -196,6 +200,20 @@ BIN_EFFECTS = {
     "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
     "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
     "abyssal_mask": {"magic_amp": dv("DamageAmp")},
+    # Support items: their ally heals and shields count in heal_shield_out (champ.cpp allyCare, item actives).
+    "moonstone": {"ally_chain_heal": dv("ChainHeal"), "ally_chain_shield": dv("ChainShield")},
+    "echoes_of_helia": {"soul_rate": dv("DamageStorageRate"), "soul_conversion": dv("ChargeToHealConversion"),
+                        "soul_min": dv("MinimumHealToTrigger"), "soul_max_l1": calc_level_breakpoint("MaxCharges", 1),
+                        "soul_max_l18": calc_level_breakpoint("MaxCharges", 18)},
+    "ardent_censer": {"censer_as": dv("AttackSpeedMin"), "censer_onhit": dv("OnHitMin"), "censer_duration": dv("Duration")},
+    "imperial_mandate": {"immob_vuln": dv("DamageAmp"), "immob_vuln_duration": dv("DamageAmpDuration"),
+                         "immob_ah": dv("ImmobilizingAbilityAH")},
+    "locket": {"active_cd": dv("Cooldown"), "active_shield_b1": calc_level_breakpoint("ShieldAmount", 1),
+               "active_shield_b18": calc_level_breakpoint("ShieldAmount", 18), "active_shield_duration": dv("ShieldDuration")},
+    "redemption": {"active_cd": dv("Cooldown"), "active_heal_l1": dv("HealMin"), "active_heal_l18": dv("HealMax"),
+                   "active_max_hp_true": dv("DamageToChampions"), "active_radius": dv("AOESize")},
+    "mikaels": {"active_cd": dv("Cooldown"), "active_heal_l1": dv("HealAmountMin"), "active_heal_l18": dv("HealAmountMax")},
+    "zekes": {"trig_flat": dv_product("DamagePerSecond", "Duration"), "trig_around_me": dv("StormRadius"), "trig_cd": dv("Cooldown")},
     "rite_of_ruin": {"stack_crit": dv("CritPerCast"), "stack_duration": dv("Duration"),
                      "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
                      "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
