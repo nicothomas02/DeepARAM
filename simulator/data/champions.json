@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-20T22:01:35+00:00",
+  "built_at": "2026-11-28T19:08:35+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -75,7 +75,7 @@
      "cast_time": 0.0,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 0.25
      },
      "targeting": "Direction",
      "area": "line",
@@ -536,7 +536,7 @@
      "cc": {
       "type": "slow",
       "duration": 0.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -1398,7 +1398,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.495
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -3178,7 +3178,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 80.0,
      "targeting": "Direction",
@@ -3341,7 +3341,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.25
      },
      "cost": 110.0,
      "targeting": "LocationClamped",
@@ -4049,7 +4049,6 @@
      "rank": 5,
      "cooldown": 15.0,
      "cast_time": 0.0,
-     "cc": null,
      "cost": 75.0,
      "targeting": "Self",
      "area": "aoe",
@@ -4072,7 +4071,8 @@
      "buff": {
       "duration": 5,
       "as": 0.7
-     }
+     },
+     "cc": null
     },
     {
      "slot": "E",
@@ -4360,7 +4360,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 0.25,
       "amount": 0.6
      },
      "cost": 100.0,
@@ -4510,7 +4510,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.7
+      "amount": 0.35
      },
      "cost": 65.0,
      "targeting": "Location",
@@ -4596,7 +4596,7 @@
      "cast_time": 0.5,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 0.6
      },
      "cost": 100.0,
      "targeting": "Location",
@@ -4644,7 +4644,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 186.0
+        "const": 196.0
        },
        "target": "flat",
        "per_second": false,
@@ -5308,7 +5308,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.8
+      "amount": 0.4
      },
      "cost": 70.0,
      "targeting": "Direction",
@@ -5795,7 +5795,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.5
+      "amount": 0.25
      },
      "cost": 30.0,
      "targeting": "Self",
@@ -6715,7 +6715,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "heal": {
       "scaling": {
@@ -7128,7 +7128,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.6
      },
      "cost": 90.0,
      "targeting": "Location",
@@ -7490,7 +7490,7 @@
     {
      "slot": "R",
      "name": "EliseR",
-     "rank": 3,
+     "rank": 4,
      "cooldown": 3.0,
      "cast_time": 0.0,
      "targeting": "Self",
@@ -7512,7 +7512,9 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [
+    "ranks at level 18 from the game's level-up tooltips: R 4"
+   ]
   },
   {
    "id": "Evelynn",
@@ -8585,7 +8587,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.6
      },
      "cost": 95.0,
      "targeting": "Area",
@@ -9511,8 +9513,8 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 2.0,
+      "amount": 0.35
      },
      "targeting": "Location",
      "area": "aoe",
@@ -9597,8 +9599,8 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 0.5,
+      "amount": 0.8
      },
      "targeting": "Area",
      "area": "aoe",
@@ -9746,7 +9748,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.75
      },
      "cost": 80.0,
      "targeting": "Area",
@@ -10030,7 +10032,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 0.5,
       "amount": 0.5
      },
      "cost": 90.0,
@@ -10316,7 +10318,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.6
      },
      "cost": 100.0,
      "targeting": "Direction",
@@ -11510,8 +11512,8 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.1
+      "duration": 3.0,
+      "amount": 0.62
      },
      "cost": 100.0,
      "targeting": "Direction",
@@ -11552,7 +11554,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Spiraling Despair's cast time is 0.25 s"
+      "hand override: Spiraling Despair's cast time is 0.25 s. Its aura applies a Despair stack every 0.25 s for 3 s, each slowing 10% (game data SlowPercentPerStack 10), up to 12 stacks (League wiki); slows cap at 99%, so the average over the 12 ticks is (10+20+...+90+99+99+99)/12 = 62% for 3 s (was 10% for 0.35 s, one stack) (champion deep review 2026-11-28)"
      ]
     }
    ],
@@ -11734,7 +11736,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.8
      },
      "cost": 55.0,
      "targeting": "Location",
@@ -12180,7 +12182,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.6
      },
      "shield": {
       "scaling": {
@@ -12411,7 +12413,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.36
      },
      "cost": 70.0,
      "targeting": "",
@@ -12613,7 +12615,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.35
      },
      "shield": {
       "scaling": {
@@ -13057,13 +13059,13 @@
     {
      "slot": "Q",
      "name": "JayceToTheSkies",
-     "rank": 5,
-     "cooldown": 8.0,
+     "rank": 6,
+     "cooldown": 6.0,
      "cast_time": 0.125,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 2.0,
+      "amount": 0.6
      },
      "cost": 40.0,
      "targeting": "",
@@ -13084,7 +13086,7 @@
        "type": "physical",
        "calc": "Damage",
        "scaling": {
-        "const": 260.0,
+        "const": 310.0,
         "bonus_ad": 1.35
        },
        "target": "flat",
@@ -13098,7 +13100,7 @@
     {
      "slot": "W",
      "name": "JayceStaticField",
-     "rank": 5,
+     "rank": 6,
      "cooldown": 10.0,
      "cast_time": 0,
      "cost": 40.0,
@@ -13119,7 +13121,7 @@
        "type": "magic",
        "calc": "Damage",
        "scaling": {
-        "const": 380.0,
+        "const": 440.0,
         "ap": 1.0
        },
        "target": "flat",
@@ -13137,12 +13139,12 @@
     {
      "slot": "E",
      "name": "JayceThunderingBlow",
-     "rank": 5,
-     "cooldown": 12.0,
+     "rank": 6,
+     "cooldown": 10.0,
      "cast_time": 0.25,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 0.35
      },
      "cost": 55.0,
      "targeting": "",
@@ -13172,7 +13174,7 @@
        "type": "magic",
        "calc": "PercHPDamage",
        "scaling": {
-        "const": 0.192
+        "const": 0.22
        },
        "target": "target_max_hp",
        "per_second": false,
@@ -13206,7 +13208,9 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [
+    "ranks at level 18 from the game's level-up tooltips: Q 6, W 6, E 6"
+   ]
   },
   {
    "id": "Jhin",
@@ -13345,7 +13349,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.35
      },
      "cost": 30.0,
      "targeting": "Area",
@@ -13388,7 +13392,7 @@
      "cc": {
       "type": "slow",
       "duration": 0.5,
-      "amount": 0.3
+      "amount": 0.8
      },
      "cost": 100.0,
      "targeting": "Cone",
@@ -13769,7 +13773,7 @@
      "lock": 0.5,
      "cc": {
       "type": "stun",
-      "duration": 0.5
+      "duration": 1.125
      },
      "cost": 60.0,
      "targeting": "Direction",
@@ -14266,7 +14270,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.42
      },
      "cost": 30.0,
      "targeting": "SelfAoe",
@@ -14322,7 +14326,7 @@
      "cast_time": 0.0,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 2.0
      },
      "cost": 100.0,
      "targeting": "Self",
@@ -14407,7 +14411,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 80.0,
      "targeting": "Location",
@@ -14516,8 +14520,8 @@
     {
      "slot": "R",
      "name": "KarmaMantra",
-     "rank": 3,
-     "cooldown": 36.0,
+     "rank": 4,
+     "cooldown": 34.0,
      "cast_time": 0.0,
      "cc": {
       "type": "slow",
@@ -14543,7 +14547,7 @@
        "type": "magic",
        "calc": "RQImpactDamage",
        "scaling": {
-        "const": 140.0,
+        "const": 190.0,
         "ap": 0.3
        },
        "target": "flat",
@@ -14554,7 +14558,7 @@
        "type": "magic",
        "calc": "RQFieldDamage",
        "scaling": {
-        "const": 220.0,
+        "const": 310.0,
         "ap": 0.5
        },
        "target": "flat",
@@ -14572,6 +14576,7 @@
    ],
    "parse_quality": "good",
    "notes": [
+    "ranks at level 18 from the game's level-up tooltips: R 4",
     "no Mayhem damage dealt/taken modifiers listed"
    ],
    "kit": {
@@ -14690,8 +14695,8 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.8
+      "duration": 5.0,
+      "amount": 0.4
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -14708,7 +14713,9 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Its 25% Magic Resist reduction is not modeled (champion deep review 2026-11-28)"
+     ]
     },
     {
      "slot": "E",
@@ -15263,7 +15270,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 223.7538,
+        "const": 240.0154,
         "bonus_ad": 0.6,
         "ap": 1.0
        },
@@ -15679,7 +15686,7 @@
      "cast_time": 0.55,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 1.0
      },
      "cost": 60.0,
      "targeting": "AreaClamped",
@@ -16248,7 +16255,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 134.0,
+        "const": 141.0,
         "bonus_ad": 0.5
        },
        "target": "flat",
@@ -16865,7 +16872,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 0.25,
       "amount": 0.6
      },
      "cost": 100.0,
@@ -17379,7 +17386,7 @@
      "cc": {
       "type": "slow",
       "duration": 4.0,
-      "amount": 0.75
+      "amount": 0.375
      },
      "cost": 50.0,
      "targeting": "SelfAoe",
@@ -17654,7 +17661,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "stun",
-      "duration": 1.0
+      "duration": 1.75
      },
      "cost": 100.0,
      "targeting": "Area",
@@ -17848,7 +17855,7 @@
      "cc": {
       "type": "slow",
       "duration": 3.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 70.0,
      "targeting": "LocationClamped",
@@ -18011,7 +18018,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.36
      },
      "cost": 75.0,
      "targeting": "Location",
@@ -18362,7 +18369,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.495
      },
      "cost": 100.0,
      "targeting": "Location",
@@ -18715,7 +18722,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -19019,7 +19026,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 1.0,
       "amount": 0.45
      },
      "cost": 110.0,
@@ -19106,7 +19113,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 190.0,
+        "const": 200.0,
         "ap": 0.35
        },
        "target": "flat",
@@ -19181,7 +19188,7 @@
      "cc": {
       "type": "slow",
       "duration": 3.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 90.0,
      "targeting": "",
@@ -19714,7 +19721,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.45
      },
      "cost": 80.0,
      "targeting": "Location",
@@ -19771,7 +19778,7 @@
      "cast_time": 0.0,
      "cc": {
       "type": "root",
-      "duration": 0.75
+      "duration": 1.5
      },
      "cost": 100.0,
      "targeting": "Location",
@@ -20651,7 +20658,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 80.0,
      "targeting": "AreaClamped",
@@ -21230,7 +21237,7 @@
      "cast_time": 0.35,
      "cc": {
       "type": "stun",
-      "duration": 1.5
+      "duration": 2.0
      },
      "cost": 100.0,
      "targeting": "SelfAoe",
@@ -21271,7 +21278,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Soul Shackles stuns for 1.5s, not 2"
+      "hand override: Soul Shackles stuns for 2 s at rank 3 (League wiki: Stun Duration 1.5 to 2 seconds; game data StunDuration rank 3 = 2.0). Was 1.5 s, the rank 1 value (champion deep review 2026-11-28)"
      ]
     }
    ],
@@ -21504,7 +21511,7 @@
      "lock": 0.75,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 0.25,
       "amount": 0.3
      },
      "shield": {
@@ -21731,7 +21738,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.35
      },
      "cost": 75.0,
      "targeting": "",
@@ -21772,7 +21779,7 @@
      "cast_time": 0.5,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 0.5
      },
      "cost": 100.0,
      "targeting": "Direction",
@@ -22168,7 +22175,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.25,
-      "amount": 0.3
+      "amount": 0.25
      },
      "cost": 90.0,
      "targeting": "SelfAoe",
@@ -22426,7 +22433,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "root",
-      "duration": 1.5
+      "duration": 2.25
      },
      "cost": 80.0,
      "targeting": "Direction",
@@ -22677,7 +22684,7 @@
     {
      "slot": "R",
      "name": "AspectOfTheCougar",
-     "rank": 3,
+     "rank": 4,
      "cooldown": 6,
      "cast_time": 0.25,
      "targeting": "Self",
@@ -22740,7 +22747,9 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [
+    "ranks at level 18 from the game's level-up tooltips: R 4"
+   ]
   },
   {
    "id": "Nilah",
@@ -23086,7 +23095,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "fear",
-      "duration": 1.25
+      "duration": 2.25
      },
      "cost": 80.0,
      "targeting": "",
@@ -23401,8 +23410,8 @@
      "lock": 3.0,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 3.0,
+      "amount": 0.5
      },
      "shield": {
       "scaling": {
@@ -23506,8 +23515,8 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 3.0,
-      "amount": 0.3
+      "duration": 2.0,
+      "amount": 0.5
      },
      "cost": 70.0,
      "targeting": "Direction",
@@ -23768,7 +23777,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.2
      },
      "cost": 80.0,
      "targeting": "Self",
@@ -24397,7 +24406,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 100.0,
      "targeting": "AreaClamped",
@@ -24496,8 +24505,8 @@
      "cast_time": 0.332,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 0.5,
+      "amount": 0.32
      },
      "cost": 55.0,
      "targeting": "Location",
@@ -24568,7 +24577,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.25
      },
      "cost": 50.0,
      "targeting": "SelfAoe",
@@ -24872,7 +24881,7 @@
      "cast_time": 0.275,
      "cc": {
       "type": "stun",
-      "duration": 1.0
+      "duration": 1.25
      },
      "cost": 40.0,
      "targeting": "Location",
@@ -26839,7 +26848,7 @@
        "type": "magic",
        "calc": "TotalDamageEmpowered",
        "scaling": {
-        "const": 210.0,
+        "const": 220.0,
         "ap": 0.8
        },
        "target": "flat",
@@ -27533,9 +27542,9 @@
        "type": "magic",
        "calc": "QDamageCalc",
        "scaling": {
-        "const": 232.5,
-        "ap": 0.825,
-        "bonus_mana": 0.03
+        "const": 310.0,
+        "ap": 1.1,
+        "bonus_mana": 0.04
        },
        "target": "flat",
        "per_second": false,
@@ -27544,7 +27553,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload deals 50% more to enemies with Flux (RyzeE DamageAmp at rank 5), which in his E-Q-W-Q rotation is nearly every Q"
+      "hand override: Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload on a Fluxed enemy deals 10/40/70/100% more by Realm Warp's rank (League wiki; game data OverloadDamageBonus), so 100% at R rank 3, and in his E-Q-W-Q rotation nearly every Q hits Flux. Was 1.5x from RyzeE DamageAmp, a number the tooltip no longer uses (champion deep review 2026-11-28)"
      ]
     },
     {
@@ -27555,7 +27564,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "root",
-      "duration": 1.25
+      "duration": 1.5
      },
      "cost": 90.0,
      "targeting": "",
@@ -28231,7 +28240,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.15
      },
      "heal": null,
      "cost": 110.0,
@@ -28582,7 +28591,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.6
+      "amount": 0.99
      },
      "cost": 60.0,
      "targeting": "Direction",
@@ -28612,7 +28621,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Beat Drop cast time is 0.25 s (SeraphineECast); Stage Presence: every third basic ability echoes (casts again): +1/3 on average"
+      "hand override: Beat Drop cast time is 0.25 s (SeraphineECast); slows by 99% for 1.5 s at rank 5 (League wiki; game data SlowValue 99, was 0.6), and roots targets that are already slowed or immobilized; Stage Presence: every third basic ability echoes (casts again): +1/3 on average"
      ]
     },
     {
@@ -28911,7 +28920,7 @@
        "type": "physical",
        "calc": "RightPunchBonus",
        "scaling": {
-        "const": 85.0,
+        "const": 90.0,
         "bonus_ad": 0.55
        },
        "target": "flat",
@@ -29576,7 +29585,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 2.0,
       "amount": 0.3
      },
      "targeting": "Area",
@@ -29659,7 +29668,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "fear",
-      "duration": 1.25
+      "duration": 0.75
      },
      "targeting": "Area",
      "area": "aoe",
@@ -30139,7 +30148,7 @@
      "lock": 3,
      "cc": {
       "type": "stun",
-      "duration": 0.75
+      "duration": 1.25
      },
      "cost": 100.0,
      "targeting": "Location",
@@ -30435,7 +30444,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 30.0,
      "targeting": "Self",
@@ -30509,7 +30518,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.2
      },
      "shield": {
       "scaling": {
@@ -30779,7 +30788,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.35
      },
      "cost": 70.0,
      "targeting": "Direction",
@@ -30868,7 +30877,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "heal": null,
      "cost": 100.0,
@@ -31082,7 +31091,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 65.0,
      "targeting": "SelfAoe",
@@ -31508,7 +31517,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 80.0,
      "targeting": "Location",
@@ -31588,7 +31597,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.25
      },
      "heal": null,
      "cost": 100.0,
@@ -31721,7 +31730,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.35
      },
      "cost": 55.0,
      "targeting": "Location",
@@ -32310,11 +32319,6 @@
      "rank": 3,
      "cooldown": 80,
      "cast_time": 0.0,
-     "cc": {
-      "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
-     },
      "shield": {
       "scaling": {
        "const": 950.0,
@@ -32361,8 +32365,12 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 90s",
-      "hand override: Devour's cooldown is not in the spell record (120/100/80)"
-     ]
+      "hand override: Devour's cooldown is not in the spell record (120/100/80). An enemy with 3 An Acquired Taste stacks is suppressed while swallowed for up to 3 seconds (League wiki; game data EnemyDuration 3.0); the tooltip's Slowed is Tahm Kench himself, so the parser now leaves it out (champion deep review 2026-11-28)"
+     ],
+     "cc": {
+      "type": "suppress",
+      "duration": 3.0
+     }
     }
    ],
    "passives": [
@@ -32722,7 +32730,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.0,
-      "amount": 0.3
+      "amount": 0.6
      },
      "cost": 70.0,
      "targeting": "Cone",
@@ -33365,7 +33373,7 @@
      "cast_time": 0.5,
      "cc": {
       "type": "stun",
-      "duration": 1.0
+      "duration": 1.5
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -33547,7 +33555,7 @@
        "type": "magic",
        "calc": "FlayPassive",
        "scaling": {
-        "const": 142,
+        "const": 119,
         "bonus_ad": 0.25
        },
        "target": "flat",
@@ -33563,7 +33571,7 @@
      "armor_l1": 0,
      "armor_l18": 70,
      "ap_l1": 0,
-     "ap_l18": 52
+     "ap_l18": 70
     }
    }
   },
@@ -33652,7 +33660,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 50.0,
      "targeting": "Area",
@@ -34085,7 +34093,7 @@
      "cc": {
       "type": "slow",
       "duration": 3.25,
-      "amount": 0.3
+      "amount": 0.5
      },
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -34493,7 +34501,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 70.0,
      "targeting": "Area",
@@ -34834,8 +34842,8 @@
      "cast_time": 0.0,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 2.0,
+      "amount": 0.21
      },
      "cost": 40.0,
      "targeting": "Self",
@@ -34958,7 +34966,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.25,
-      "amount": 0.3
+      "amount": 0.65
      },
      "cost": 70.0,
      "targeting": "Location",
@@ -34998,7 +35006,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.9
      },
      "targeting": "Self",
      "area": "aoe",
@@ -35218,11 +35226,6 @@
      "cooldown": 12.0,
      "cast_time": 0.0,
      "lock": 0.625,
-     "cc": {
-      "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
-     },
      "cost": 70.0,
      "targeting": "Direction",
      "area": "line",
@@ -35344,7 +35347,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 90.0,
      "targeting": "AreaClamped",
@@ -35906,7 +35909,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.6,
-      "amount": 0.3
+      "amount": 0.35
      },
      "cost": 60.0,
      "targeting": "Location",
@@ -36035,7 +36038,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.2
      },
      "cost": 100.0,
      "targeting": "Direction",
@@ -36236,7 +36239,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 110.0,
      "targeting": "LocationClamped",
@@ -37157,7 +37160,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.4
      },
      "heal": {
       "scaling": {
@@ -37203,7 +37206,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.6
      },
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -37292,7 +37295,13 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "hp_per_ap": 1.6,
+     "ap_per_bonus_hp": 0.0333
+    }
+   }
   },
   {
    "id": "Volibear",
@@ -37448,7 +37457,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.4
      },
      "shield": {
       "scaling": {
@@ -37505,8 +37514,8 @@
      "cast_time": 0.0,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
+      "duration": 1.0,
+      "amount": 0.25
      },
      "heal": {
       "scaling": {
@@ -38283,11 +38292,6 @@
      "cooldown": 5.0,
      "cast_time": 0.125,
      "lock": 1.5,
-     "cc": {
-      "type": "slow",
-      "duration": 1.5,
-      "amount": 0.3
-     },
      "cost": 120.0,
      "targeting": "Direction",
      "area": "line",
@@ -38328,7 +38332,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.5,
-      "amount": 0.3
+      "amount": 0.25
      },
      "cost": 120.0,
      "targeting": "Area",
@@ -38380,7 +38384,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "stun",
-      "duration": 2.25
+      "duration": 1.5
      },
      "cost": 80.0,
      "targeting": "Location",
@@ -38569,7 +38573,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 40.0,
      "targeting": "Direction",
@@ -39721,15 +39725,15 @@
     {
      "slot": "Q",
      "name": "YuumiQ",
-     "rank": 5,
+     "rank": 6,
      "cooldown": 6.5,
      "cast_time": 0.0,
      "cc": {
       "type": "slow",
-      "duration": 1.5,
+      "duration": 1.0,
       "amount": 0.2
      },
-     "cost": 70.0,
+     "cost": 75.0,
      "targeting": "Location",
      "area": "aoe",
      "duration": 1.0,
@@ -39747,7 +39751,7 @@
        "type": "magic",
        "calc": "TotalMissileDamage",
        "scaling": {
-        "const": 200.0,
+        "const": 235.0,
         "ap": 0.2
        },
        "target": "flat",
@@ -39758,7 +39762,7 @@
        "type": "magic",
        "calc": "TotalMissileDamageEmpowered",
        "scaling": {
-        "const": 300.0,
+        "const": 355.0,
         "ap": 0.3
        },
        "target": "flat",
@@ -39770,7 +39774,7 @@
        "calc": "OnHitDamageCalc",
        "scaling": {
         "ap": 0.05,
-        "const": 18.0
+        "const": 20.0
        },
        "target": "flat",
        "per_second": false,
@@ -39826,7 +39830,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.25,
-      "amount": 0.3
+      "amount": 0.1
      },
      "heal": null,
      "cost": 100.0,
@@ -39863,6 +39867,7 @@
    ],
    "parse_quality": "good",
    "notes": [
+    "ranks at level 18 from the game's level-up tooltips: Q 6",
     "no Mayhem damage dealt/taken modifiers listed"
    ],
    "kit": {
@@ -40346,7 +40351,7 @@
      "lock": 0.55,
      "cc": {
       "type": "knockup",
-      "duration": 0.75
+      "duration": 1.0
      },
      "targeting": "Area",
      "area": "aoe",
@@ -40539,7 +40544,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.4
      },
      "cost": 40.0,
      "targeting": "SelfAoe",
@@ -40745,7 +40750,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.0,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 90.0,
      "targeting": "WallDetection",
@@ -41024,7 +41029,7 @@
      "cc": {
       "type": "slow",
       "duration": 1.5,
-      "amount": 0.3
+      "amount": 0.5
      },
      "cost": 110.0,
      "targeting": "Area",
@@ -41263,7 +41268,7 @@
      "cc": {
       "type": "slow",
       "duration": 2.5,
-      "amount": 0.3
+      "amount": 0.9
      },
      "cost": 50.0,
      "targeting": "",
@@ -41453,7 +41458,7 @@
      "cast_time": 0.3,
      "cc": {
       "type": "sleep",
-      "duration": 1.5
+      "duration": 2.25
      },
      "cost": 80.0,
      "targeting": "Location",

@@ -1309,12 +1309,17 @@ private:
         mana_ = maxMana_;
         manaT_ = 0;
         costMult_ = 1.0 + get(fx_, "cost_mult");
+        // Vladimir's Crimson Pact: 160% of his ability power as bonus Health and 3.33% of his bonus
+        // Health as ability power; the two do not feed each other (League wiki), so each reads the
+        // other stat before this conversion.
+        const double pactHp = get(fx_, "hp_per_ap") * ap_;
         bonusHp_ = get(stats, "hp") + (hasImmobilize_ ? get(fx_, "cc_hp") : 0.0) +
-                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0);
+                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0) + pactHp;
         const double baseHp = ch_.hp + ch_.hpG * g + rules_.mayhemHp(sc_.level, ch_.ranged);  // Mayhem bonus base health
-        maxHp_ = (baseHp + bonusHp_) * (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        const double hpScale = (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        maxHp_ = (baseHp + bonusHp_) * hpScale;
         bonusHp_ = maxHp_ - baseHp;
-        ap_ += get(fx_, "ap_per_bonus_hp") * bonusHp_ * (1.0 + get(fx_, "ap_amp"));  // Lich Brain
+        ap_ += get(fx_, "ap_per_bonus_hp") * (bonusHp_ - pactHp * hpScale) * (1.0 + get(fx_, "ap_amp"));  // Lich Brain, Crimson Pact
         double hpLethality = 0;
         if (get(fx_, "hp_to_lethality") > 0) {  // Gift of the Drowned: bonus Health becomes Lethality
             hpLethality = get(fx_, "hp_to_lethality") * bonusHp_;

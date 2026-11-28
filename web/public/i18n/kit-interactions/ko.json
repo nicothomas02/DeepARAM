@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W와 R은 회전 스킬이라 피해가 늘고 더 빨리 돌아옵니다.",
  "His passive spin counts as spinning, so it deals more damage.": "기본 지속 효과의 회전 공격이 회전으로 취급되어 피해가 늘어납니다.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q는 치명타가 터질 수 있어서 추가 치명타 피해로 훨씬 강해집니다.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q가 켜져 있는 동안 공격 사거리 150과 공격 속도 75%도 얻습니다.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "게임 내내 기본 공격을 하는 주문력 챔피언이라 모든 공격에 주문력의 75%가 붙습니다.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "병사가 본인의 공격 속도로 공격하므로, 공격 속도가 병사의 공격을 빠르게 합니다.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q로 매우 빨라지므로 느린 적에게 더 많은 피해를 줍니다.",
@@ -76,5 +75,10 @@
  "On her it gives 125% bonus attack speed instead of ability haste.": "칼리스타는 스킬 가속 대신 추가 공격 속도 125%를 얻습니다.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q가 타격마다 적중 시 효과를 적용해 타격마다 재사용 대기시간이 줄어듭니다.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E는 지속 피해로 65%만 계산되며, 각 틱은 600 이상 떨어져 있을 때만 계산됩니다.",
- "Already crits, so this augment adds only its crit chance here.": "이미 치명타가 터지므로 이 증강은 여기서 치명타 확률만 더해 줍니다."
+ "Already crits, so this augment adds only its crit chance here.": "이미 치명타가 터지므로 이 증강은 여기서 치명타 확률만 더해 줍니다.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "적중 시 효과를 적용하므로 적중할 때마다 재사용 대기시간도 줄어듭니다.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "위키 기준 회전 스킬이라 피해량이 늘고 재사용 대기시간도 줄어듭니다.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "치명타가 터지고 그 치명타로도 회복하므로 치명타 빌드는 이 스킬로도 회복합니다.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q가 켜져 있는 동안 공격 사거리 100과 공격 속도 40%도 얻습니다.",
+ "She can't cast her R while this augment's barrage is firing.": "이 증강의 연사가 나가는 동안에는 R을 쓸 수 없습니다."
 }

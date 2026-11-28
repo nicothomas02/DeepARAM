@@ -46,7 +46,11 @@
  "TahmKench": {
   "R": {
    "cooldown": 80,
-   "why": "Devour's cooldown is not in the spell record (120/100/80)"
+   "why": "Devour's cooldown is not in the spell record (120/100/80). An enemy with 3 An Acquired Taste stacks is suppressed while swallowed for up to 3 seconds (League wiki; game data EnemyDuration 3.0); the tooltip's Slowed is Tahm Kench himself, so the parser now leaves it out (champion deep review 2026-11-28)",
+   "cc": {
+    "type": "suppress",
+    "duration": 3.0
+   }
   },
   "Q": {
    "cc": {
@@ -389,6 +393,14 @@
   "Q": {
    "solo_mult": 2,
    "why": "Lay Waste deals double damage when it hits only one enemy (QSingleTargetDamage is twice QDamage)"
+  },
+  "W": {
+   "cc": {
+    "type": "slow",
+    "duration": 5.0,
+    "amount": 0.4
+   },
+   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Its 25% Magic Resist reduction is not modeled (champion deep review 2026-11-28)"
   }
  },
  "Sion": {
@@ -1326,7 +1338,12 @@
   },
   "R": {
    "cast_time": 0.25,
-   "why": "Spiraling Despair's cast time is 0.25 s"
+   "why": "Spiraling Despair's cast time is 0.25 s. Its aura applies a Despair stack every 0.25 s for 3 s, each slowing 10% (game data SlowPercentPerStack 10), up to 12 stacks (League wiki); slows cap at 99%, so the average over the 12 ticks is (10+20+...+90+99+99+99)/12 = 62% for 3 s (was 10% for 0.35 s, one stack) (champion deep review 2026-11-28)",
+   "cc": {
+    "type": "slow",
+    "duration": 3.0,
+    "amount": 0.62
+   }
   }
  },
  "Ahri": {
@@ -1870,9 +1887,9 @@
   "R": {
    "cc": {
     "type": "stun",
-    "duration": 1.5
+    "duration": 2.0
    },
-   "why": "Soul Shackles stuns for 1.5s, not 2"
+   "why": "Soul Shackles stuns for 2 s at rank 3 (League wiki: Stun Duration 1.5 to 2 seconds; game data StunDuration rank 3 = 2.0). Was 1.5 s, the rank 1 value (champion deep review 2026-11-28)"
   },
   "E": {
    "cc": null,
@@ -2093,9 +2110,9 @@
  "Ryze": {
   "Q": {
    "cooldown": 2.5,
-   "why": "Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload deals 50% more to enemies with Flux (RyzeE DamageAmp at rank 5), which in his E-Q-W-Q rotation is nearly every Q",
+   "why": "Ryze's passive refunds Overload's cooldown whenever he casts W or E; Overload on a Fluxed enemy deals 10/40/70/100% more by Realm Warp's rank (League wiki; game data OverloadDamageBonus), so 100% at R rank 3, and in his E-Q-W-Q rotation nearly every Q hits Flux. Was 1.5x from RyzeE DamageAmp, a number the tooltip no longer uses (champion deep review 2026-11-28)",
    "hit_mults": {
-    "QDamageCalc": 1.5
+    "QDamageCalc": 2.0
    }
   }
  },
@@ -2118,9 +2135,9 @@
    "cc": {
     "type": "slow",
     "duration": 1.5,
-    "amount": 0.6
+    "amount": 0.99
    },
-   "why": "Beat Drop cast time is 0.25 s (SeraphineECast); Stage Presence: every third basic ability echoes (casts again): +1/3 on average",
+   "why": "Beat Drop cast time is 0.25 s (SeraphineECast); slows by 99% for 1.5 s at rank 5 (League wiki; game data SlowValue 99, was 0.6), and roots targets that are already slowed or immobilized; Stage Presence: every third basic ability echoes (casts again): +1/3 on average",
    "cast_time": 0.25,
    "hit_mults": {
     "FinalDamage": 1.3333

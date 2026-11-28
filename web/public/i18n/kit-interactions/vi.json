@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W và R của cô là kỹ năng xoay, nên gây nhiều sát thương hơn và hồi nhanh hơn.",
  "His passive spin counts as spinning, so it deals more damage.": "Cú xoay nội tại của hắn được tính là xoay, nên gây nhiều sát thương hơn.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q của hắn có thể chí mạng, nên sát thương chí mạng cộng thêm khiến nó mạnh hơn nhiều.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Khi Q đang bật cô còn nhận thêm 150 tầm đánh và 75% tốc độ đánh.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Cô là tướng phép đánh thường cả trận, nên mỗi đòn đánh nhận 75% sức mạnh phép của cô.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Lính cát của hắn đánh theo tốc độ đánh của hắn, nên tốc độ đánh giúp chúng đánh nhanh hơn.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q giúp cô rất nhanh, nên cô gây nhiều sát thương hơn lên kẻ địch chậm hơn.",
@@ -76,5 +75,10 @@
  "On her it gives 125% bonus attack speed instead of ability haste.": "Với cô, nó cho 125% tốc độ đánh cộng thêm thay vì điểm hồi kỹ năng.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q của hắn áp dụng hiệu ứng đòn đánh ở mỗi nhát chém, nên mỗi nhát chém giảm thời gian hồi chiêu của hắn.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E của cô ấy được tính 65% là sát thương theo thời gian, và mỗi nhịp chỉ được tính khi cô ấy đứng cách 600 đơn vị trở lên.",
- "Already crits, so this augment adds only its crit chance here.": "Vốn đã có thể chí mạng, nên lõi nâng cấp này ở đây chỉ cộng thêm tỉ lệ chí mạng."
+ "Already crits, so this augment adds only its crit chance here.": "Vốn đã có thể chí mạng, nên lõi nâng cấp này ở đây chỉ cộng thêm tỉ lệ chí mạng.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Áp dụng hiệu ứng đòn đánh, nên mỗi lần trúng cũng giảm thời gian hồi chiêu của bạn.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Theo wiki đây là kỹ năng xoay, nên gây thêm sát thương và hồi chiêu nhanh hơn.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Có thể chí mạng, và các đòn chí mạng đó cũng hồi máu, nên lối lên chí mạng hồi máu từ kỹ năng này.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Khi Q đang bật cô còn nhận thêm 100 tầm đánh và 40% tốc độ đánh.",
+ "She can't cast her R while this augment's barrage is firing.": "Cô ấy không thể dùng R khi loạt đạn của lõi nâng cấp này đang bắn."
 }

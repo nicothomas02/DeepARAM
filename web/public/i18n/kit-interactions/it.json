@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "La sua W e la R sono abilità rotanti, quindi infliggono più danni e tornano prima.",
  "His passive spin counts as spinning, so it deals more damage.": "La rotazione della sua passiva conta come rotante, quindi infligge più danni.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "La sua Q può infliggere critici, quindi i danni critici extra la rendono molto più forte.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Finché la sua Q è attiva ottiene anche 150 di gittata d'attacco e il 75% di velocità d'attacco.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "È una campionessa da potere magico che attacca tutta la partita, quindi ogni attacco ottiene il 75% del suo potere magico.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "I suoi soldati colpiscono alla sua velocità d'attacco, quindi la velocità d'attacco li fa colpire più spesso.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "La sua Q la rende molto veloce, quindi infligge più danni ai nemici più lenti.",
@@ -76,5 +75,10 @@
  "On her it gives 125% bonus attack speed instead of ability haste.": "Su di lei dà il 125% di velocità d'attacco bonus invece della velocità abilità.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "La sua Q applica gli effetti sul colpo a ogni fendente, quindi ogni fendente riduce le sue ricariche.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "La sua E conta al 65% come danno nel tempo, e ogni tick conta solo finché lei resta a 600 o più unità di distanza.",
- "Already crits, so this augment adds only its crit chance here.": "Può già infliggere critici, quindi questo potenziamento qui aggiunge solo la sua probabilità di critico."
+ "Already crits, so this augment adds only its crit chance here.": "Può già infliggere critici, quindi questo potenziamento qui aggiunge solo la sua probabilità di critico.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Applica gli effetti sul colpo, quindi ogni colpo riduce anche le tue ricariche.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Un'abilità rotante secondo la wiki, quindi infligge più danni e torna disponibile prima.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Può infliggere critici, e quei critici curano anche, quindi una build critico si cura con questa abilità.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Finché la sua Q è attiva ottiene anche 100 di gittata d'attacco e il 40% di velocità d'attacco.",
+ "She can't cast her R while this augment's barrage is firing.": "Non può lanciare la sua R mentre la raffica di questo potenziamento è in corso."
 }

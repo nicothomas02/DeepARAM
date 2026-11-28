@@ -574,13 +574,13 @@
      "type": "magic",
      "calc": "FlayPassive",
      "scaling": {
-      "const": 142,
+      "const": 119,
       "bonus_ad": 0.25
      },
      "target": "flat"
     }
    ],
-   "why": "Flay passive: every basic attack deals bonus magic damage, 1.7 per Soul (70 Souls assumed, as in kit_passives) plus an AD ratio that charges to 210% AD over 10s without attacking; attacking about every 1.2s keeps it near 25% AD"
+   "why": "Flay passive: every basic attack deals bonus magic damage, 1.7 per Soul (game data DmgPerSoul 1.7; 70 Souls assumed, as in kit_passives: 119, was 142) plus an AD ratio that charges to 210% AD over 10s without attacking; attacking about every 1.2s keeps it near 25% AD"
   }
  ],
  "Milio": [
