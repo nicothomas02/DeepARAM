@@ -1167,8 +1167,15 @@ describe("a magic kit's crit build waits for a crit augment (jgCrit)", () => {
 });
 
 describe("augments tip a weaker split (splitAugments)", () => {
-  it("maxes the favored ability and keeps the split otherwise", async () => {
-    const { splitFor } = await import("@/lib/engine/build-engine");
+  it("is off (Nico 2026-11-28): a Bread augment leaves the split and order alone", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    expect(RULES.splitAugments.on).toBe(false);
+    const weak = { first: "Q", points: 3, weak: true };
+    expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["W", "Q", "E"], split: weak, tipped: false });
+  });
+  it("when switched on, maxes the favored ability and keeps the split otherwise", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    RULES.splitAugments.on = true;
     const weak = { first: "Q", points: 3, weak: true };
     expect(splitFor(["W", "Q", "E"], weak, []).split).toEqual(weak);
     expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["Q", "W", "E"], split: undefined, tipped: true });
@@ -1177,6 +1184,7 @@ describe("augments tip a weaker split (splitAugments)", () => {
     expect(splitFor(["W", "Q", "E"], weak, [1151]).split).toEqual(weak);
     // Katarina and Kayn's splits aren't weak: augments don't move them.
     expect(splitFor(["E", "Q", "W"], { first: "Q", points: 3 }, [1103]).tipped).toBe(false);
+    RULES.splitAugments.on = false;
   });
 });
 
