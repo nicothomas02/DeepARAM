@@ -5,7 +5,7 @@ import augmentNames from "@/data/augment-names.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -13,7 +13,7 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -451,7 +451,44 @@ export function championPage(alias: string): ChampionPage | null {
     )),
     MIN_FOLLOWING,
   );
-  const withBootsCore = noBoots ? scoredCore : withBoots(scoredCore, full, boots, timing, playedSlot ?? undefined);
+  // Build first (Nico chose 2026-11-28, research/build-path/core_order.py + must_build.py): the card's path starts
+  // from the best real six-item build (DeepScore, with a following) that holds every must-have item (held at game end
+  // by 50%+ of the champion's players, engine mustHave), else the best real build. Its core is the most played core
+  // inside that build; when none sits inside, its three legendaries players buy earliest (item_slots.json), in buying
+  // order. Live card paths before vs after (research/build-path/card_fair.py, held-out archive games, fair test):
+  // +0.3 +- 1.2 pts (a tie), paths missing a must-have 37 -> 5, odd picks (items under 5% of players) 18 -> 6.
+  const must = [...mustHave(alias)].map(boughtForm);
+  const fullTop = Math.max(0, ...full.map((r) => r.pickRate));
+  const legendary = (i: number) => itemTier(i) === "legendary";
+  const followedFull = full.filter((r) => r.pickRate >= MIN_FOLLOWING * fullTop && r.items.filter(legendary).length >= 3 && withoutClashes(r.items).length === r.items.length);
+  const holdsAll = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
+  // Equal DeepScores can't be told apart: the build more players finish, then the one holding the most played core.
+  const topCore = [...scoredCore].sort((a, b) => b.pickRate - a.pickRate)[0];
+  const holdsTop = (r: ItemRow) => (topCore && holdsAll(r, topCore.items.filter((i) => itemTier(i) !== "boots")) ? 1 : 0);
+  const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0) || b.pickRate - a.pickRate || holdsTop(b) - holdsTop(a);
+  const buildPick = [...followedFull].sort(byScore).find((r) => holdsAll(r, must)) ?? [...followedFull].sort(byScore)[0];
+  const buildCore = ((): ItemRow[] => {
+    if (!buildPick) return scoredCore;
+    const inside = scoredCore.filter((r) => holdsAll(buildPick, r.items.filter((i) => itemTier(i) !== "boots")));
+    if (inside.length) {
+      const top = [...inside].sort((a, b) => b.pickRate - a.pickRate)[0];
+      return [top, ...scoredCore.filter((r) => r !== top)];
+    }
+    const slotsOf = readRepoJson<{ all: SlotCounts; champions: Record<string, SlotCounts> }>("data/estimates/item_slots.json");
+    const meanSlot = (i: number) => {
+      const own = slotsOf?.champions[String(id)]?.[String(i % 10000)] ?? [], all0 = slotsOf?.all[String(i % 10000)] ?? [];
+      const n = (xs: number[]) => xs.reduce((t, x) => t + x, 0);
+      const w = (xs: number[]) => xs.reduce((t, x, k) => t + x * k, 0);
+      const prior = n(all0) ? 10 / n(all0) : 0;
+      const den = n(own) + prior * n(all0);
+      return den ? (w(own) + prior * w(all0)) / den : 9;
+    };
+    // in the form players buy (Archangel's, not the Seraph's Embrace it turns into)
+    const three = buildPick.items.filter(legendary).map((i) => (boughtForm(i) !== i % 10000 ? boughtForm(i) : i)).sort((a, b) => meanSlot(a) - meanSlot(b)).slice(0, 3);
+    const row: ItemRow = { ...buildPick, items: buyingOrder(three, orderRows).items };
+    return [row, ...scoredCore];
+  })();
+  const withBootsCore = noBoots ? buildCore : withBoots(buildCore, full, boots, timing, playedSlot ?? undefined);
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
   // Rite of Ruin), and a starter's parts build into the first item or the boots, or are standalone starters (Tear,
@@ -534,7 +571,7 @@ export function championPage(alias: string): ChampionPage | null {
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
-    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits) ?? fullPicks(row, bySlot ?? undefined, later);
+    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits, must) ?? fullPicks(row, bySlot ?? undefined, later);
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     return { ...row, later, ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };

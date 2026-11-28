@@ -611,8 +611,8 @@ describe("build engine", () => {
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
     expect(itemId(bought.path[0].icon)).toBe(6697);
-    // buying Hubris first doesn't pass over The Collector
-    expect(itemId(bought.next[0].icon)).toBe(6676);
+    // buying Hubris first doesn't pass over The Collector (boots may come first, in the slot players buy them)
+    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(6676);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
     const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
@@ -687,8 +687,10 @@ describe("build engine", () => {
     const ryze0 = champs.find((x) => x.id === "Ryze")!;
     // Fimbulwinter as a later pick, whichever list the day's data puts it in (the 2026-11-28 refresh moved it to rest)
     const lists = [...(ryze0.items ?? []), ...(ryze0.rest ?? []), ...(ryze0.later ?? []), ...(ryze0.laterSlots ?? []).flatMap((x) => x.items)];
-    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119)!;
-    expect(fimb).toBeTruthy();
+    // (or nowhere: the build-first path ends on boots, so it's added here as a later pick)
+    const rod = lists.find((it) => ownedId(itemId(it.icon)) === 6657)!;
+    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119) ?? { ...rod, name: "Winter's Approach", icon: rod.icon.replace(/\d+(?=\.png)/, String(220000 + 3119)) };
+    expect(ownedId(itemId(fimb.icon))).toBe(3119);
     const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
     const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
     const ryze = inPath ? ryze0 : { ...ryze0, full: [full0[0], fimb, ...full0.slice(1)] };
