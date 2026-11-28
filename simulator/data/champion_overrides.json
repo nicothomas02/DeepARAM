@@ -1216,9 +1216,12 @@
  "Senna": {
   "Q": {
    "lock": 0,
-   "why": "Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit)",
+   "why": "Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit); the heal still counts for allies (ally_only)",
    "heal": null,
-   "attack_cdr": 1.0
+   "attack_cdr": 1.0,
+   "ally_only": [
+    "heal"
+   ]
   }
  },
  "Akshan": {
@@ -1924,6 +1927,10 @@
     "amount": 0.4
    },
    "why": "Beartrap on a Rope tethers and yanks; it is not a 2.5s knockup"
+  },
+  "R": {
+   "ally": false,
+   "why": "Chaaaaaaaarge!!!'s shield is Kled's own; the text names allies only for the speed trail (not an ally shield for Moonstone, Helia, Ardent)"
   }
  },
  "Leblanc": {
@@ -2742,7 +2749,10 @@
      "type": "magic"
     }
    ],
-   "why": "no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total"
+   "why": "no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total; the heal still counts for allies (ally_only)",
+   "ally_only": [
+    "heal"
+   ]
   },
   "E": {
    "hits": [],
@@ -2809,7 +2819,10 @@
  "Soraka": {
   "W": {
    "heal": null,
-   "why": "no self-heal: W heals allies only"
+   "why": "no self-heal: W heals allies only; the heal still counts for allies (ally_only: heal_shield_out, Moonstone, Helia, Ardent)",
+   "ally_only": [
+    "heal"
+   ]
   },
   "E": {
    "hits": [

@@ -260,6 +260,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
         ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
         ab.featherRecall = a["feather_recall"].asBool(false);
+        ab.ally = a["ally"].asBool(false);
+        if (a["ally_heal"].isObject()) ab.allyHeal = bagOf(a["ally_heal"]["scaling"]);
+        if (a["ally_shield"].isObject()) ab.allyShield = bagOf(a["ally_shield"]["scaling"]);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -367,8 +370,11 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         // casting R work; a dash with no damage still carries you (and sets off dash augments).
         const bool bareUlt = ab.hits.empty() && ab.slot == 'R';
         const bool bareDash = ab.hits.empty() && ab.geo.move != Move::None;
+        // A heal or shield for allies with no damage (Soraka W, Milio W, Kayle W) is cast on cooldown: a Mayhem team
+        // always has someone to heal, and supports' items react to it (Moonstone, Helia, Ardent).
+        const bool allyCast = ab.hits.empty() && ab.ally && (!ab.heal.empty() || !ab.allyHeal.empty() || !ab.allyShield.empty());
         // Shield-only abilities (Lux W, Janna E) are cast on yourself.
-        if (ab.hits.empty() && (!ab.shield.empty() || ab.buffDuration > 0 || healCast || bareUlt) && ab.geo.move == Move::None) {
+        if (ab.hits.empty() && (!ab.shield.empty() || ab.buffDuration > 0 || healCast || bareUlt || allyCast) && ab.geo.move == Move::None) {
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
@@ -383,7 +389,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
-        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || ab.buffDuration > 0 || bareUlt || bareDash ||
+        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || allyCast || ab.buffDuration > 0 || bareUlt || bareDash ||
                ab.placeholder || ab.petDuration > 0 || ab.refundOnly;
         return ab;
     };
@@ -944,6 +950,7 @@ struct Enemy {
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
+    double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
     double vileUntil = -1, juxtaUntil = -1, hypershotUntil = -1, skyAt = 0, eclipseHitAt = -1;
     int eclipseCast = -1;        // the cast instance of its last Ever Rising Moon stack (one stack per cast)
@@ -1096,6 +1103,8 @@ private:
     int cleanCuts_ = 0;
     double cleanCutsUntil_ = -1;
     char curSlot_ = 0;                              // the ability being cast ('R': Malignance's Hatefog)
+    double soul_ = 0;                               // Echoes of Helia's Soul Charges
+    double censerUntil_ = -1;                       // Ardent Censer's Sanctify on you
     int seethe_ = 0, phantomN_ = 0;                 // Guinsoo's Rageblade's Seething Strike and Phantom stacks
     double lastAttackAt_ = -1e9;
     double flurryReady_ = 0, flurryUntil_ = -1;     // Yun Tal Wildarrows' Flurry
@@ -2343,6 +2352,34 @@ private:
         if (dead_ || amount <= 0) return;
         res_.healShieldOut += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
     }
+    // A heal or shield you put on an ally (an ability whose text names allies, or a support item's active), and
+    // what the support items do with it (item bin 16.23 + client tooltips):
+    // - Moonstone Renewer's Starlit Grace chains it to another ally: 30% of a heal, 35% of a shield (ally_chain_*).
+    // - Echoes of Helia's Soul Siphon: 30% of your pre-mitigation damage to champions is stored as Soul Charges
+    //   (80 + 10 per level at most); healing or shielding an ally spends them all to heal that ally, from 10.
+    // - Ardent Censer's Sanctify: you and that ally get 25% attack speed and 20 magic on-hit for 6 s (only your
+    //   half counts here; the ally's damage isn't simulated).
+    // Allies aren't simulated, but a Mayhem team always has four, so these count whatever team_size says (like
+    // produced() for an ability's heal).
+    void allyCare(double amount, bool shield) {
+        if (dead_ || amount <= 0) return;
+        const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
+        if (chain > 0) produced(amount * chain, shield);
+        if (get(fx_, "soul_rate") > 0 && soul_ >= get(fx_, "soul_min")) {
+            produced(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_, false);
+            soul_ = 0;
+        }
+        if (get(fx_, "censer_duration") > 0) {
+            if (t_ >= censerUntil_) { tempAs_ += get(fx_, "censer_as"); updateAs(); }
+            censerUntil_ = t_ + get(fx_, "censer_duration");
+        }
+    }
+    void expireCenser() {
+        if (censerUntil_ < 0 || t_ < censerUntil_) return;
+        censerUntil_ = -1;
+        tempAs_ -= get(fx_, "censer_as");
+        updateAs();
+    }
     void heal(double amount) {
         if (dead_ || amount <= 0) return;
         amount *= (1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
@@ -2539,6 +2576,9 @@ private:
         if (t_ < rWindowUntil_) raw *= 1.0 + rWindowAmp_;
         if (openAmp_ > 0 && t_ < firstHitAt_ + openFor_) raw *= 1.0 + openAmp_;  // First Strike
         raw *= itemDamageMult(*target, type, src, physicalAttack);
+        if (t_ < target->vulnUntil) raw *= 1.0 + target->vulnAmp;  // Imperial Mandate's Vulnerable mark
+        if (get(fx_, "soul_rate") > 0)  // Echoes of Helia: Soul Charges from pre-mitigation damage, up to the cap
+            soul_ = std::min(get(fx_, "soul_max"), soul_ + get(fx_, "soul_rate") * raw);
         if (dynamicResists_) {  // penetration and reduction that come and go (Terminus, Bloodletter's, Voltaic)
             target->physMult = physMultOf(*target);
             target->magicMult = magicMultOf(*target);
@@ -2865,6 +2905,7 @@ private:
         const double slotAmp = get(fx_, slotKey);
         const double slotHsp = slotAmp ? hsp_ * (1 + slotAmp) : hsp_;
         if (!a.shield.empty()) produced(scaled(a.shield) * slotHsp, true), addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
+        if (a.ally && !a.shield.empty()) allyCare(scaled(a.shield) * slotHsp, true);
         double gritBonus = 0;
         if (a.gritCap > 0) {  // Sett W: spend the stored Grit
             const double g = gritNow(a, t_);
@@ -2873,6 +2914,9 @@ private:
             gritBonus = g * (a.gritRatio + a.gritPer100BonusAd * bonusAd_ / 100.0);
         }
         if (!a.heal.empty()) produced(scaled(a.heal) * slotHsp, false), heal(scaled(a.heal) * slotHsp);
+        if (a.ally && !a.heal.empty()) allyCare(scaled(a.heal) * slotHsp, false);
+        if (!a.allyHeal.empty()) produced(scaled(a.allyHeal) * slotHsp, false), allyCare(scaled(a.allyHeal) * slotHsp, false);
+        if (!a.allyShield.empty()) produced(scaled(a.allyShield) * slotHsp, true), allyCare(scaled(a.allyShield) * slotHsp, true);
         // Tripleshot, Spell Split: the ability also hits a few more enemies near the target, for less.
         std::vector<std::pair<Enemy*, double>> targets;
         // Abilities whose projectiles share themselves out (Ahri's fires, Brand's bounces) deal the same
@@ -2945,7 +2989,13 @@ private:
             }
             if (!a.cc.empty() && e->alive) {
                 applyCc(*e, a);
-                if (immobilizes(a)) trigger(OnImmobilize, e);
+                if (immobilizes(a)) {
+                    trigger(OnImmobilize, e);
+                    if (get(fx_, "immob_vuln") > 0) {  // Imperial Mandate's Command: 7% Vulnerable for 4 s
+                        e->vulnUntil = t_ + get(fx_, "immob_vuln_duration");
+                        e->vulnAmp = get(fx_, "immob_vuln");
+                    }
+                }
             }
             onAbilityDamage(e, first);
             if (!a.hits.empty() && e->alive) {
@@ -3059,6 +3109,7 @@ private:
     void applyOnHit(Enemy* e, double scale) {
         if (!e || !e->alive) return;
         double magic = get(fx_, "onhit_magic") + get(fx_, "onhit_magic_ap") * ap_ + get(fx_, "onhit_magic_bonus_ad") * bonusAd_;
+        if (t_ < censerUntil_) magic += get(fx_, "censer_onhit");  // Ardent Censer's Sanctify
         if (ch_.resource == 1 && get(fx_, "onhit_mana") > 0)  // Juiced: a share of max mana (less when ranged)
             magic += get(fx_, "onhit_mana") * maxMana_ * (ranged_ ? get(fx_, "onhit_mana_ranged", 1.0) : 1.0);
         if (get(fx_, "onhit_magic_at_as") > 0 && attackSpeed_ >= get(fx_, "onhit_at_as"))  // Lightning Strikes: at 1.75 attacks/s
@@ -3567,6 +3618,7 @@ private:
         double h = noGeneral ? 0.0 : ah_;
         h += a.slot == 'Q' ? get(fx_, "ah_q") : a.slot == 'W' ? get(fx_, "ah_w") : a.slot == 'E' ? get(fx_, "ah_e") : get(fx_, "ah_r");
         if (a.geo.move != Move::None) h += get(fx_, "ah_dash");
+        if (immobilizes(a)) h += get(fx_, "immob_ah");  // Imperial Mandate's Control
         if (a.spinning) h += get(fx_, "spin_ah");  // Spin To Win
         for (const auto& bd : bound_)
             if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a) h += get(*bd.fx, "spell_ah");
@@ -3739,6 +3791,7 @@ private:
     }
     void tickStacks() {
         expireItemBuffs();
+        expireCenser();
         for (auto& s : stacks_) expireStack(s);
         bool changed = false;
         for (size_t i = 0; i < buffs_.size();) {
@@ -4382,8 +4435,28 @@ Result Fight::run() {
 
         for (auto& p : actives_) {
             if (t_ >= p.readyAt && hasPrimary() && distTo(P()) <= 700) {
-                p.readyAt = t_ + get(*p.fx, "active_cd") * 100.0 / (100.0 + get(fx_, "item_haste"));
-                deal(&P(), get(*p.fx, "active_flat") + get(*p.fx, "active_ap") * ap_, DamageType::Magic, SrcItems, false, FxActive);
+                const Bag& f = *p.fx;
+                p.readyAt = t_ + get(f, "active_cd") * 100.0 / (100.0 + get(fx_, "item_haste"));
+                deal(&P(), get(f, "active_flat") + get(f, "active_ap") * ap_, DamageType::Magic, SrcItems, false, FxActive);
+                // Redemption's Intervention: a share of max Health as true damage to enemy champions in the circle.
+                if (get(f, "active_max_hp_true") > 0) {
+                    std::vector<Enemy*> hit = near(P().pos, get(f, "active_radius", 550), &P());
+                    hit.push_back(&P());
+                    for (Enemy* o : hit) deal(o, get(f, "active_max_hp_true") * o->maxHp, DamageType::True, SrcItems, false, FxActive);
+                }
+                // Support actives (Locket, Redemption, Mikael's): a heal or shield for allies, on cooldown once the
+                // fight is on; active_self: you are in it too.
+                const double hl = get(f, "active_heal") * hsp_, sh = get(f, "active_shield") * hsp_;
+                if (hl > 0) {
+                    produced(hl, false);
+                    allyCare(hl, false);
+                    if (get(f, "active_self") > 0) heal(hl);
+                }
+                if (sh > 0) {
+                    produced(sh, true);
+                    allyCare(sh, true);
+                    if (get(f, "active_self") > 0) addShield(sh, get(f, "active_shield_duration"), 'I');
+                }
             }
         }
         // Augments that go off on their own every so often (Ok Boomerang, FireFox...).

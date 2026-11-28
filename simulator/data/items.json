@@ -2077,9 +2077,13 @@
     "ah": 15,
     "mana_regen": 1.5
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "mark and ally damage aren't counted"
+   "effects": {
+    "immob_vuln": 0.07,
+    "immob_vuln_duration": 4,
+    "immob_ah": 20
+   },
+   "confidence": "approx",
+   "note": "Control: 20 ability haste for abilities that immobilize. Command: immobilizing an enemy champion marks it 7% Vulnerable for 4 s (counted for your own damage; allies' damage isn't simulated)."
   },
   "mikaels": {
    "id": 3222,
@@ -2095,9 +2099,13 @@
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.12
+    "heal_shield_power": 0.12,
+    "active_cd": 120,
+    "active_heal_l1": 100,
+    "active_heal_l18": 250
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Purify: an ally champion is cleansed and healed 100 to 250 (by level, bin AmountToHeal), 120 s cooldown; counted in heal_shield_out on cooldown once the fight is on (assumes an ally needs it each time), never on yourself."
   },
   "knights_vow": {
    "id": 3109,
@@ -2113,7 +2121,8 @@
     "ah": 10
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "note": "Sacrifice (14% of your Worthy ally's damage taken redirected to you, heal for 12% of their damage to champions) isn't counted: allies aren't simulated."
   },
   "redemption": {
    "id": 3107,
@@ -2129,9 +2138,16 @@
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "active_cd": 90,
+    "active_heal_l1": 150,
+    "active_heal_l18": 350,
+    "active_self": 1,
+    "active_max_hp_true": 0.1,
+    "active_radius": 550
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Intervention: 150 to 350 Health (by level, bin HealAmount) to allies and 10% max Health true damage to enemy champions in 550, 90 s cooldown; the 2.5 s delay isn't modeled. The heal counts once in heal_shield_out (you are in the circle)."
   },
   "bandlepipes": {
    "id": 2524,
@@ -2182,8 +2198,15 @@
     "ah": 20,
     "mana_regen": 1.25
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "soul_rate": 0.3,
+    "soul_conversion": 1,
+    "soul_min": 10,
+    "soul_max_l1": 80,
+    "soul_max_l18": 250
+   },
+   "confidence": "approx",
+   "note": "Soul Siphon: 30% of pre-mitigation damage to champions becomes Soul Charges, at most 80 + 10 per level (bin MaxCharges, not in the tooltip); healing or shielding an ally spends them all to heal that ally (from 10). Heal and Shield Power counted on that heal (unconfirmed)."
   },
   "moonstone": {
    "id": 6617,
@@ -2199,8 +2222,12 @@
     "ah": 20,
     "mana_regen": 1.25
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "ally_chain_heal": 0.3,
+    "ally_chain_shield": 0.35
+   },
+   "confidence": "approx",
+   "note": "Starlit Grace: healing or shielding an ally chains 30% of a heal / 35% of a shield to another ally (not you), counted in heal_shield_out for abilities whose text names allies and support item actives."
   },
   "ardent_censer": {
    "id": 3504,
@@ -2216,9 +2243,13 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "censer_as": 0.25,
+    "censer_onhit": 20,
+    "censer_duration": 6
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Sanctify: healing or shielding an ally gives you both 25% attack speed and 20 magic on-hit for 6 s; your half counted, the ally's damage isn't simulated."
   },
   "locket": {
    "id": 3190,
@@ -2234,8 +2265,15 @@
     "mr": 30,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "active_cd": 75,
+    "active_shield_b1": 290,
+    "active_shield_b18": 360,
+    "active_shield_duration": 2.5,
+    "active_self": 1
+   },
+   "confidence": "approx",
+   "note": "Devotion: nearby allies and you get a 290 shield, +7 per level from 9 (360 at 18, bin ShieldAmount), 75 s cooldown in Mayhem (90 elsewhere); it decays over 2.5 s, counted as a full 2.5 s shield. Counted once in heal_shield_out."
   },
   "zekes": {
    "id": 3050,
@@ -2251,9 +2289,16 @@
     "mr": 25,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "Frostfire Tempest isn't counted"
+   "effects": {
+    "trig_on": 13,
+    "trig_ult": 1,
+    "trig_around_me": 350,
+    "trig_flat": 150,
+    "trig_type": 1,
+    "trig_cd": 45
+   },
+   "confidence": "approx",
+   "note": "Frostfire Tempest: casting your ultimate starts a 350-radius storm around you for 5 s, 30 magic damage per second (counted as 150 at the cast to enemies within 350) and a 30% slow (not counted); the bin's 45 s cooldown isn't in the tooltip."
   },
   "shurelyas": {
    "id": 2065,
