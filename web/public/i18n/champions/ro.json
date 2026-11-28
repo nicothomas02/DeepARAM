@@ -376,5 +376,6 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Ai deja augmenturi? Apasă + sau trage-le în sloturi ca să vezi care dintre celelalte se potrivesc.",
  "Select {name} as one of your augments.": "Alege {name} ca unul dintre augmenturile tale.",
  "Select as one of your augments.": "Alege ca unul dintre augmenturile tale.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Estimat: un partener confirmat e încă în pool cât timp mai sunt alegeri."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Estimat: un partener confirmat e încă în pool cât timp mai sunt alegeri.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ înseamnă meciurile din acest patch plus patch-urile anterioare în care rezultatele unei alegeri nu s-au schimbat, cu cea mai mare pondere pe {patch}. Se aplică build-urilor, augmentărilor, obiectelor și vrăjilor. Rata de victorie, rata de alegere și tier-ul folosesc doar patch-ul {patch}."
 }

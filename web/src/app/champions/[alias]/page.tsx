@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
-import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS } from "@/lib/augment-skills";
+import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
+import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
@@ -19,6 +20,7 @@ import { tierOfScore } from "@/lib/deepscore-scale";
 
 import BuildWhy from "@/components/champion/BuildWhy";
 import BracketRates from "@/components/champion/BracketRates";
+import PooledTag from "@/components/champion/PooledTag";
 import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
@@ -584,7 +586,7 @@ export default async function ChampionPage({
   // Nico's per-champion order (lib/augment-skills.ts) replaces the best order on the cards; it has no stats of its own.
   const pinnedSkill = CHAMPION_SKILLS[c.alias] ?? null;
   // Nico's split (Katarina: Q to 3, then max E), shown before the order.
-  const skillSplit = CHAMPION_SPLITS[c.alias] ?? null;
+  const skillSplit = championSplit(c.alias);
   const detail = detailDate();
   const rawSpells = fillSpells(c.alias, c.winRate ?? 0.5);
   const spellsEstimated = rawSpells.some((r) => r.estimated);
@@ -864,7 +866,8 @@ export default async function ChampionPage({
             {detail && (
               <>
                 {" · "}
-                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />
+                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />{" "}
+                <PooledTag patch={patchName(c.patch)} />
               </>
             )}
           </span>
@@ -971,7 +974,7 @@ export default async function ChampionPage({
             )}
             {(pinnedSkill || glanceSkill) && (
               <span className="cp-glance-part">
-                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} />
+                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} split={skillSplit} />
               </span>
             )}
           </a>
@@ -986,6 +989,7 @@ export default async function ChampionPage({
           {p.builds.length > 1 ? (
             <StyleTabs
               whole
+              param="build"
               tabs={p.builds.map((b) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
@@ -1035,7 +1039,7 @@ export default async function ChampionPage({
                   <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed

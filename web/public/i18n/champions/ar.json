@@ -376,5 +376,6 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "لديك تعزيزات بالفعل؟ اضغط + أو اسحبها إلى خاناتك لترى أيّ التعزيزات الأخرى يتوافق معها.",
  "Select {name} as one of your augments.": "اختر {name} كأحد تعزيزاتك.",
  "Select as one of your augments.": "اختر كأحد تعزيزاتك.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "تقديري: شريك مؤكد لا يزال متاحًا ما دامت هناك اختيارات متبقية."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "تقديري: شريك مؤكد لا يزال متاحًا ما دامت هناك اختيارات متبقية.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ تعني مباريات هذا التحديث مع التحديثات السابقة التي لم تتغير فيها نتائج الاختيار، مع ترجيح {patch}. يشمل ذلك البنيات والتعزيزات والعناصر والتعاويذ. أما نسبة الفوز ونسبة الاختيار والمستوى فتعتمد على التحديث {patch} وحده."
 }
