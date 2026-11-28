@@ -14,5 +14,15 @@
   9.2,
   250
  ],
+ "enemy armor items <= 2 (squishy third)": [
+  -1.2,
+  3.4,
+  1115
+ ],
+ "enemy armor items >= 3 (armored third)": [
+  3.0,
+  4.1,
+  1041
+ ],
  "champions": 33
 }
