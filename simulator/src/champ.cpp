@@ -254,6 +254,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.refundOnly = a["cast_for_refund"].asBool(false);
         ab.spinning = a["spinning"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
+        ab.canCrit = a["can_crit"].asBool(false);
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -1341,14 +1342,19 @@ private:
         mana_ = maxMana_;
         manaT_ = 0;
         costMult_ = 1.0 + get(fx_, "cost_mult");
+        // Vladimir's Crimson Pact: 160% of his ability power as bonus Health and 3.33% of his bonus
+        // Health as ability power; the two do not feed each other (League wiki), so each reads the
+        // other stat before this conversion.
+        const double pactHp = get(fx_, "hp_per_ap") * ap_;
         bonusHp_ = get(stats, "hp") + (hasImmobilize_ ? get(fx_, "cc_hp") : 0.0) +
-                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0);
+                   (ch_.resource == 1 ? get(fx_, "mana_to_hp") * maxMana_ : 0.0) + pactHp;
         const double baseHp = ch_.hp + ch_.hpG * g + rules_.mayhemHp(sc_.level, ch_.ranged);  // Mayhem bonus base health
         // Warmog's Vitality: more bonus Health from items.
         bonusHp_ += get(fx_, "item_hp_amp") * itemHp_;
-        maxHp_ = (baseHp + bonusHp_) * (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        const double hpScale = (1.0 + get(fx_, "hp_pct") + sword * get(fx_, "sword_hp")) * (1.0 + get(fx_, "hp_mult"));
+        maxHp_ = (baseHp + bonusHp_) * hpScale;
         bonusHp_ = maxHp_ - baseHp;
-        ap_ += get(fx_, "ap_per_bonus_hp") * bonusHp_ * (1.0 + get(fx_, "ap_amp"));  // Lich Brain
+        ap_ += get(fx_, "ap_per_bonus_hp") * (bonusHp_ - pactHp * hpScale) * (1.0 + get(fx_, "ap_amp"));  // Lich Brain, Crimson Pact
         double hpLethality = 0;
         if (get(fx_, "hp_to_lethality") > 0) {  // Gift of the Drowned: bonus Health becomes Lethality
             hpLethality = get(fx_, "hp_to_lethality") * bonusHp_;
@@ -2659,7 +2665,9 @@ private:
         // Spear of Shojin's Focused Will: each earlier cast that dealt damage adds a stack (the cast that adds
         // one doesn't benefit from it).
         const double focus = 1.0 + get(fx_, "focus_amp") * focusN_;
-        const double amp = abilityAmp_ * abilityCritFactor() * spellAmp * (1.0 + crit_ * spellCrit) * focus;
+        // An ability that crits like an attack (Gangplank Q) uses your attack crit damage, unless abilities crit anyway.
+        const double ownCrit = a.canCrit && get(fx_, "abilities_crit") <= 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        const double amp = abilityAmp_ * abilityCritFactor() * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus;
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;

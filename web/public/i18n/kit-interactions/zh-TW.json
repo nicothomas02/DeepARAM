@@ -74,5 +74,8 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召喚師技能都會射出飛彈，所以三層閃現就是三輪飛彈。",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斬擊都會觸發攻擊特效，所以每次斬擊都會縮短他的冷卻。",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持續傷害計為65%，且每一跳只有在她保持600碼以上距離時才算。",
- "Already crits, so this augment adds only its crit chance here.": "本身就能暴擊，所以這個強化符文在這裡只增加它的暴擊機率。"
+ "Already crits, so this augment adds only its crit chance here.": "本身就能暴擊，所以這個強化符文在這裡只增加它的暴擊機率。",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "會觸發攻擊特效，所以每次命中也會縮短你的冷卻。",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "據維基這是旋轉技能，所以傷害更高、冷卻更快。",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。"
 }

@@ -74,5 +74,8 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "تطلق W الخاصة بها قذائفها مع كل تعويذة استدعاء، لذا ثلاث شحنات من الوميض تعني ثلاث رشقات.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "تطبّق مهارة Q تأثيرات الضربة عند كل ضربة، لذا تقلّص كل ضربة فترات تهدئته.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "تُحسب مهارة E بنسبة 65% كضرر مستمر، ولا تُحسب كل نبضة إلا إذا بقيت على بعد 600 وحدة أو أكثر.",
- "Already crits, so this augment adds only its crit chance here.": "تضرب ضربات حرجة أصلًا، لذا لا يضيف هذا المعزز هنا إلا فرصة الضربة الحرجة."
+ "Already crits, so this augment adds only its crit chance here.": "تضرب ضربات حرجة أصلًا، لذا لا يضيف هذا المعزز هنا إلا فرصة الضربة الحرجة.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "تطبّق تأثيرات الضربة، لذا تقلّص كل إصابة فترات تهدئتك أيضًا.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "قدرة دوّارة بحسب الويكي، لذا تُلحق ضررًا أكبر وتعود أسرع.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "يمكنها توجيه ضربات حرجة، وتلك الضربات تشفي أيضًا، لذا تُشفى بنية الضربات الحرجة من هذه القدرة."
 }
