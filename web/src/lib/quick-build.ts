@@ -4,10 +4,10 @@
 import { clashWith } from "./item-limits";
 import { readRepoJson } from "./repo-data";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, type SkillSplit } from "./augment-skills";
-import { augmentScores, byScore as augmentOrder } from "@/lib/champion-augments";
+import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
 import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
-import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
 import { champList } from "@/lib/champions";
 import { fillSpells } from "@/lib/fill";
@@ -170,7 +170,7 @@ export function quickBuilds(): QuickBuild[] {
       rush: rushIds.flatMap((i) => named(i) ?? []),
     });
     const rawSpells = fillSpells(id, t?.winRate ?? p.winRate ?? 0.5);
-    const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+    const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
     const spells = spellRows[0];
     const rare = spells && fewPlayersSpell(spells, spellRows) ? rareSpellRow(id, spells.spells.map((s) => s.id)) : null;
     const spellWhy: SpellWhy | null =
@@ -185,7 +185,8 @@ export function quickBuilds(): QuickBuild[] {
     });
     // The site's one augment ranking for this champion (lib/champion-augments.ts), as on its page.
     const deep = augmentScores(id);
-    const byScore = [...p.augments].sort(augmentOrder(deep));
+    // Best picks only among augments the game offers on their own (offeredAlone: not Flashbang without Flashy).
+    const byScore = [...p.augments].filter((a) => offeredAlone(a.id)).sort(augmentOrder(deep));
     const augsOf = (ids?: number[]) => {
       const keep = ids ? byScore.filter((a) => ids.includes(a.id)) : [];
       const list = keep.length >= 3 ? keep : byScore;

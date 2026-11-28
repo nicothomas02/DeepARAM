@@ -27,7 +27,7 @@ import { championAliases, championSummary, champList, type RadarAxis } from "@/l
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
-import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { buildLabel } from "@/lib/build-labels";
 import {
@@ -83,7 +83,7 @@ import {
 import { itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
-import { augmentScores, byScore, rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
 import { SITUATIONS } from "@/lib/situations";
 import StyleTabs from "@/components/champion/StyleTabs";
 import { tiedWith } from "@/lib/build-plan";
@@ -249,7 +249,7 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).slice(0, 3);
+  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id)).slice(0, 3);
   const augs = best.length
     ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
@@ -552,6 +552,9 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
     }))
     .sort(byScore(scores));
+  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy). The table
+  // below still lists every augment.
+  const pickRows = augRows.filter((a) => offeredAlone(a.id));
   const synergyPairs = augmentSynergy(c.alias, augRows.map((a) => a.id));
   // The Augment synergies panel: a short, curated list (Nico 2026-11-24: "don't need as many as 32… realistic, compounding,
   // not repeated"). Confirmed-mechanic pairs that add to each other, both augments taken by at least a quarter as many of
@@ -589,7 +592,7 @@ export default async function ChampionPage({
   // their most-picked-first order.
   // Real spell pairs (AramHex) lead only with a real following, the same 1/4 rule as builds, so a pair a few percent
   // of players take can't top the card on win rate alone (Ghost + Barrier over Flash on Ahri).
-  const spells = spellsEstimated ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+  const spells = spellsEstimated ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
   const bestSpells = spells[0];
   // The champion's own reason for its rare leading pair (lib/rare-spells.ts); other rows keep the generic line.
   const spellWhyOf = (r: (typeof spells)[number]) =>
@@ -692,8 +695,8 @@ export default async function ChampionPage({
   // Augments for a style: the champion's ranking, kept to those whose build tags fit the style (estimated).
   const styleAugs = (ids: number[]) => {
     const keep = new Set(ids);
-    const fit = augRows.filter((a) => keep.has(a.id));
-    return fit.length >= 3 ? fit : augRows;
+    const fit = pickRows.filter((a) => keep.has(a.id));
+    return fit.length >= 3 ? fit : pickRows;
   };
   // AP Ashe with Archmage (lib/archmage-route.ts): the haste that keeps Hawkshot and R refreshing each other, the items
   // that reach it first, then the rest of the build.
@@ -832,7 +835,7 @@ export default async function ChampionPage({
   // The glance row follows the card's default build (the first tab: best DeepScore).
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
-  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : augRows;
+  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
   const matches = matchesByPatch();
 
   return (
@@ -1000,7 +1003,7 @@ export default async function ChampionPage({
               }))}
             />
           ) : (
-            cardTiles(bestStart, augRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
+            cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
           )}
       </section>
       </TfCard>

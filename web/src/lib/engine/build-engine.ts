@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.30";
+export const ENGINE_VERSION = "1.4.35";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -64,7 +64,7 @@ export const RULES: Record<string, Rule> = {
   mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
-  pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
+  pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
   nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -80,7 +80,7 @@ export const RULES: Record<string, Rule> = {
   critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
   skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
   pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
-  splitAugments: { source: "assumption", on: true, why: "For the weaker-evidence splits (close to the standard order), an augment that favors one of the two abilities tips it: Bread and Butter/Jam/Cheese (+100 haste) or Pentakill HEAVY/POWER/THRASH (+20 haste, +10%) on the split's 3-point ability maxes that ability first; on the maxed ability, it's maxed from the start (no split). Kit logic, estimated: no data splits skill orders by augment. Nico approved 2026-11-24 (he asked for it)." },
+  splitAugments: { source: "assumption", on: false, why: "OFF (Nico chose 2026-11-28 \"Turn it off\"): for the weaker-evidence splits, an augment that favors one of the two abilities (Bread and Butter/Jam/Cheese, Pentakill HEAVY/POWER/THRASH) tipped it: that ability maxed first, or no split. Archive (other players, 1,268 games): Bread holders who switched their first max to the Bread ability won 36% (69) vs 51% for those who kept their champion's usual order (350), z -2.4; correlation, and too few on the 9 weak-split champions to test them alone. Off, the split and order stay whatever augment you take." },
   augmentSkills: { source: "assumption", on: true, why: "A few champions max another ability first once they take an augment (Gwen: E>Q>W with Ethereal Weapon). Nico approved 2026-11-24 (he asked for it); no source splits skill orders by augment, so it's estimated." },
   styleSkills: { source: "data", on: true, why: "When the build switches to another style (an augment, your items or a niche build), the skill max order switches to that build's own, from the same players' games the site's build toggle shows (15 champions differ, e.g. Miss Fortune AP E>W>Q vs crit Q>W>E). An augment's own order and the Archmage route still come first." },
   augmentStart: { source: "data", on: true, why: "The starting items follow the first augment when its first-screen pickers mostly start something else and it at least doubles that start for the champion (Upgrade Stormsurge: Hextech Alternator; Wooglet's Witchcap: Needlessly Large Rod). From the archive's other players against the same champions' players, estimated. Nico asked for it 2026-11-24." },
@@ -1098,7 +1098,7 @@ export const TYPE_SWITCH = (typeSwitchData as unknown as { augments: Record<stri
 export type AugmentItem = {
   augment: number; augmentName: string; item: number; itemName: string; rate: number; base: number; payoff: Record<string, number> | null; holders: number;
   /** Per kind of champion (ap / mixed / ad by typeShare): whether the pattern holds there (data/estimates/augment_item_classes.py). */
-  classes?: Record<string, { holders: number; built: number; base: number; fits: boolean | null }>;
+  classes?: Record<string, { holders: number; built: number; base: number; fits: boolean | null; top_builder_share?: number }>;
 };
 /** A with-vs-without comparison needs enough augment games: pairs with fewer holders are dropped (2026-11-23, owner-games
  *  reliance review; hides none of today's 26, the fewest is Protein Shake at 84). */
@@ -1471,9 +1471,10 @@ const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
  * item beats the core's planned item there; a slot counts only when it's a clear breakpoint (loses at that slot's
  * typical resist, wins above it). The enemy's resist at a later slot is projected from how tanky they are now (live
  * resist over usual at this level) times that slot's typical resist. Earlier: the earliest open slot it wins, only
- * vs a team tankier than usual. Later: when it loses where it is and wins at a later slot.
+ * vs a team tankier than usual. Later: when it loses where it is and wins at a later slot, up to `last` (the path's last
+ * legendary slot).
  */
-export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1): { id: number; slot: number; why: string } | null {
+export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: number }, ids: number[], finished = 0, at: (id: number) => number = () => 3, from = finished + 1, last = 6): { id: number; slot: number; why: string } | null {
   const bp = PEN_BP[champKey(game.champ)];
   const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
   if (!bp || !st) return null;
@@ -1491,7 +1492,8 @@ export function penSecond(game: { champ: string; enemies?: Enemy[]; level?: numb
       if (clear(s) && q >= cut && wins(s))
         return { id, slot: s, why: `Enemy ${name} about ${Math.round(got)}: it beats your planned item as your ${ORD[s - 1]} item from about ${w[s - 1]} (simulator, estimated).` };
     if (d <= 6 && clear(d) && !wins(d))
-      for (let s = d + 1; s <= 6; s++)
+      // a later slot only up to the path's last legendary (Bard 2026-11-28: "wins as your 6th" on a five-legendary path)
+      for (let s = d + 1; s <= Math.min(6, last); s++)
         if (wins(s)) return { id, slot: s, why: `Enemy ${name} only about ${Math.round(got)}: your planned item does more as your ${ORD[d - 1]}; this wins as your ${ORD[s - 1]} (simulator, estimated).` };
   }
   return null;
@@ -2234,7 +2236,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const slotNow = (id: number) => { const k = next.findIndex((it) => ownedId(itemId(it.icon)) === id); return finished + 1 + next.slice(0, Math.max(0, k)).filter(isLeg).length; };
   // an item that grows while held goes first (firstBuys, stackingFirst): then the earliest pen slot is the 2nd
   const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-  const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0)) : null;
+  const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
   if (penNow) {
     const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id)!;
     const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
@@ -2299,6 +2301,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       if (j === undefined) path.push(it);
       else path[j] = it;
       applied("ownedOffPath");
+    }
+    // Finished boots you own are the path's boots (replay audit 2026-11-28: in 19,471 of 31,581 real moments with
+    // finished boots the path showed another pair, e.g. Kalista owning Berserker's shown Gluttonous Greaves)
+    const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+    if (myBoots !== undefined && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+      const it: Named = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${220000 + myBoots}.png` };
+      const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+      if (j >= 0) path[j] = it;
+      else if (path.length < 6) path.push(it);
+      if (j >= 0 || path.includes(it)) { applied("ownedOffPath"); if (!missing.length) { coreItems = path.slice(0, coreItems.length); rest = path.slice(coreItems.length); } }
     }
     if (missing.length) {
       coreItems = path.slice(0, coreItems.length);
@@ -2597,7 +2609,10 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
     const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
     // nor one an augment you took called for (augPulled), when it fits the kit
+    // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
+    const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
     const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i))
+      && !(critAug && (k.items[String(i)] ?? []).includes("crit"))
       // nor a quest's reward: the quest items are gone, the reward is what they became
       && !taken.some((a) => QUEST_REWARDS[a] === i));
     const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;

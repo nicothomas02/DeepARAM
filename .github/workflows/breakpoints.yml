@@ -38,11 +38,17 @@ jobs:
       - name: Did patch day move the site to a new patch?
         id: fresh
         run: |
-          # Patch day runs many times a day and only pushes "Live patch ..." when one shipped
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || git log --since='6 hours ago' --format=%s | grep -q '^Live patch'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          # Patch day runs every 20 minutes from Tuesday to Friday. research/item-timing/patch.txt is the patch the last
+          # rerun covered, so each patch gets exactly one rerun, also when the site was moved to it by hand
+          # (before 2026-11-28 this looked for a "Live patch" commit in the last 6 hours and reran after every
+          # Patch day run in that window).
+          live=$(python3 -c "import json;print(json.load(open('web/public/assets/manifest.json'))['patch'])")
+          done=$(cat research/item-timing/patch.txt 2>/dev/null || echo none)
+          echo "live=$live" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$live" != "$done" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "Breakpoints were last run for $done; live is $live"
           else
-            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Breakpoints already cover $live"
           fi
       - name: Simulator with this patch's item numbers
         if: steps.fresh.outputs.run == 'true'
@@ -72,11 +78,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/src/data/pen-breakpoints.json research/item-timing/pen_breakpoints.json web/public/engine apps/desktop/ui/engine.js
+          echo "${{ steps.fresh.outputs.live }}" > research/item-timing/patch.txt
+          git add web/src/data/pen-breakpoints.json research/item-timing/pen_breakpoints.json web/public/engine apps/desktop/ui/engine.js research/item-timing/patch.txt
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else
-            git commit -m "Breakpoints for the new patch (simulator rerun)"
+            git commit -m "Breakpoints for patch ${{ steps.fresh.outputs.live }} (simulator rerun)"
             git pull --rebase --autostash
             git push
           fi

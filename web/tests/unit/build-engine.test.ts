@@ -13,6 +13,7 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  CRIT_AUGMENTS,
   FIRST_BUYS,
   firstBuyOrder,
   cardBuyOrder,
@@ -565,7 +566,23 @@ describe("build engine", () => {
     // as a first legendary too: Orianna's players don't build AD (typeShare), so no switch, the sell tip stays
     expect(sell([3020, 3031], 3000)).toEqual([expect.objectContaining({ item: 3031 })]);
     expect(sell([3031], 3000, [1205])).toHaveLength(0); // ADAPt turns its AD into AP
+    // a crit augment (Jeweled Gauntlet) makes a crit item work on the kit: no sell tip (replay: Kai'Sa told to sell IE)
+    expect(sell([3020, first, 3031], 3000, [...CRIT_AUGMENTS].slice(0, 1))).toHaveLength(0);
     expect(sell([3089], 3000)).toHaveLength(0); // on-type item
+  }, 30_000);
+
+  it("finished boots you own are the path's boots (replay audit: Kalista with Berserker's was shown other boots)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    for (const id of ["Kalista", "Veigar", "Orianna"]) {
+      const c = champs.find((x) => x.id === id)!;
+      const pathBoots = (c.items ?? []).map((it) => itemId(it.icon)).find((i) => k.boots.includes(i));
+      const other = k.boots.find((b) => b !== pathBoots && b !== 1001 && b !== 2422 && (k.recipes[b]?.[1] ?? 0) > 900)!;
+      const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: id, items: [other], gold: 0, t: 300 }, taken: [] });
+      const ids0 = p.path.map((x) => ownedId(itemId(x.icon)));
+      expect(ids0, id).toContain(other);
+      expect(ids0.filter((i) => k.boots.includes(i)), id).toHaveLength(1);
+    }
   }, 30_000);
 
   it("every finished item you own stays in the path, and the path never asks for more than six (ownedOffPath)", async () => {
@@ -594,8 +611,8 @@ describe("build engine", () => {
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
     expect(itemId(bought.path[0].icon)).toBe(6697);
-    // buying Hubris first doesn't pass over The Collector
-    expect(itemId(bought.next[0].icon)).toBe(6676);
+    // buying Hubris first doesn't pass over The Collector (boots may come first, in the slot players buy them)
+    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(6676);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
     const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };
@@ -670,8 +687,10 @@ describe("build engine", () => {
     const ryze0 = champs.find((x) => x.id === "Ryze")!;
     // Fimbulwinter as a later pick, whichever list the day's data puts it in (the 2026-11-28 refresh moved it to rest)
     const lists = [...(ryze0.items ?? []), ...(ryze0.rest ?? []), ...(ryze0.later ?? []), ...(ryze0.laterSlots ?? []).flatMap((x) => x.items)];
-    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119)!;
-    expect(fimb).toBeTruthy();
+    // (or nowhere: the build-first path ends on boots, so it's added here as a later pick)
+    const rod = lists.find((it) => ownedId(itemId(it.icon)) === 6657)!;
+    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119) ?? { ...rod, name: "Winter's Approach", icon: (rod.icon ?? "").replace(/\d+(?=\.png)/, String(220000 + 3119)) };
+    expect(ownedId(itemId(fimb.icon))).toBe(3119);
     const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
     const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
     const ryze = inPath ? ryze0 : { ...ryze0, full: [full0[0], fimb, ...full0.slice(1)] };
@@ -1215,8 +1234,15 @@ describe("a magic kit's crit build waits for a crit augment (jgCrit)", () => {
 });
 
 describe("augments tip a weaker split (splitAugments)", () => {
-  it("maxes the favored ability and keeps the split otherwise", async () => {
-    const { splitFor } = await import("@/lib/engine/build-engine");
+  it("is off (Nico 2026-11-28): a Bread augment leaves the split and order alone", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    expect(RULES.splitAugments.on).toBe(false);
+    const weak = { first: "Q", points: 3, weak: true };
+    expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["W", "Q", "E"], split: weak, tipped: false });
+  });
+  it("when switched on, maxes the favored ability and keeps the split otherwise", async () => {
+    const { splitFor, RULES } = await import("@/lib/engine/build-engine");
+    RULES.splitAugments.on = true;
     const weak = { first: "Q", points: 3, weak: true };
     expect(splitFor(["W", "Q", "E"], weak, []).split).toEqual(weak);
     expect(splitFor(["W", "Q", "E"], weak, [1103])).toMatchObject({ order: ["Q", "W", "E"], split: undefined, tipped: true });
@@ -1225,6 +1251,7 @@ describe("augments tip a weaker split (splitAugments)", () => {
     expect(splitFor(["W", "Q", "E"], weak, [1151]).split).toEqual(weak);
     // Katarina and Kayn's splits aren't weak: augments don't move them.
     expect(splitFor(["E", "Q", "W"], { first: "Q", points: 3 }, [1103]).tipped).toBe(false);
+    RULES.splitAugments.on = false;
   });
 });
 

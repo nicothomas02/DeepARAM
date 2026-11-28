@@ -17,8 +17,8 @@ on:
   workflow_dispatch:
     inputs:
       games:
-        description: "Games to play (about 1 s each on a runner)"
-        default: "1500"
+        description: "Games to play (about 30 a second on a runner)"
+        default: "10000"
       seed:
         description: "Seed (empty = the run number)"
         default: ""
@@ -33,7 +33,7 @@ concurrency:
 jobs:
   selfplay:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: web
@@ -48,7 +48,7 @@ jobs:
       - run: echo "OUT=$RUNNER_TEMP/selfplay" >> "$GITHUB_ENV"
       - name: Play games
         env:
-          ENGINE_SELFPLAY_GAMES: ${{ inputs.games || '1500' }}
+          ENGINE_SELFPLAY_GAMES: ${{ inputs.games || '10000' }}
           ENGINE_SELFPLAY_SEED: ${{ inputs.seed || github.run_number }}
           ENGINE_SELFPLAY_REPORT_ONLY: "1"
         run: |
