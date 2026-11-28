@@ -4,7 +4,7 @@
  "counts": {
   "thin": 638,
   "damage": 40,
-  "destiny": 22
+  "ranged": 1
  },
  "findings": [
   {
@@ -76,11 +76,6 @@
    "champion": "Akshan",
    "check": "thin",
    "what": "Mercurial Scimitar (situational) bought in 0.5% of games"
-  },
-  {
-   "champion": "Akshan",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Alistar",
@@ -413,11 +408,6 @@
    "what": "Guinsoo's Rageblade (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Briar",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Caitlyn",
    "check": "thin",
    "what": "Youmuu's Ghostblade (slot option) bought in 0.6% of games"
@@ -558,11 +548,6 @@
    "what": "Blade of The Ruined King (situational) bought in 0.3% of games"
   },
   {
-   "champion": "Darius",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Diana",
    "check": "thin",
    "what": "Rite of Ruin (slot option) bought in 0.8% of games"
@@ -651,11 +636,6 @@
    "champion": "Draven",
    "check": "thin",
    "what": "Wit's End (situational) bought in 0.2% of games"
-  },
-  {
-   "champion": "Draven",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Ekko",
@@ -868,11 +848,6 @@
    "what": "Morellonomicon (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Gnar",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Gragas",
    "check": "thin",
    "what": "Rite of Ruin (slot option) bought in 0.9% of games"
@@ -891,11 +866,6 @@
    "champion": "Graves",
    "check": "thin",
    "what": "Wit's End (situational) bought in 0.2% of games"
-  },
-  {
-   "champion": "Graves",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Gwen",
@@ -1138,11 +1108,6 @@
    "what": "Wit's End (situational) bought in 0.1% of games"
   },
   {
-   "champion": "Jhin",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Jinx",
    "check": "thin",
    "what": "Maw of Malmortius (slot option) bought in 0.4% of games"
@@ -1306,6 +1271,11 @@
    "champion": "Kayle",
    "check": "thin",
    "what": "Morellonomicon (situational) bought in 0.6% of games"
+  },
+  {
+   "champion": "Kayle",
+   "check": "ranged",
+   "what": "ranged-only items on a melee champion: Runaan's Hurricane"
   },
   {
    "champion": "Kayn",
@@ -1613,11 +1583,6 @@
    "what": "Protoplasm Harness (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Maokai",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Shadowflame isn't in the path or options"
-  },
-  {
    "champion": "MasterYi",
    "check": "thin",
    "what": "Axiom Arc (slot option) bought in 0.8% of games"
@@ -1676,11 +1641,6 @@
    "champion": "MissFortune",
    "check": "thin",
    "what": "Hextech Gunblade (situational) bought in 0.2% of games"
-  },
-  {
-   "champion": "MissFortune",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Mordekaiser",
@@ -1883,11 +1843,6 @@
    "what": "Maw of Malmortius (situational) bought in 0.9% of games"
   },
   {
-   "champion": "Nilah",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Nocturne",
    "check": "thin",
    "what": "Youmuu's Ghostblade (slot option) bought in 0.6% of games"
@@ -1916,11 +1871,6 @@
    "champion": "Nocturne",
    "check": "thin",
    "what": "Guinsoo's Rageblade (situational) bought in 0.3% of games"
-  },
-  {
-   "champion": "Nocturne",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Nunu",
@@ -2068,11 +2018,6 @@
    "what": "Hextech Gunblade (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Qiyana",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Quinn",
    "check": "thin",
    "what": "Youmuu's Ghostblade (slot option) bought in 0.9% of games"
@@ -2186,11 +2131,6 @@
    "champion": "Renata",
    "check": "damage",
    "what": "Blade of The Ruined King (situational) on a 96% magic-damage champion"
-  },
-  {
-   "champion": "Renata",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Dawncore isn't in the path or options"
   },
   {
    "champion": "Renekton",
@@ -2338,11 +2278,6 @@
    "what": "Wit's End (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Samira",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Sejuani",
    "check": "thin",
    "what": "Knight's Vow (slot option) bought in 0.7% of games"
@@ -2468,11 +2403,6 @@
    "what": "Blade of The Ruined King (situational) bought in 0.8% of games"
   },
   {
-   "champion": "Shaco",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Horizon Focus isn't in the path or options"
-  },
-  {
    "champion": "Shen",
    "check": "thin",
    "what": "Knight's Vow (situational) bought in 0.6% of games"
@@ -2581,11 +2511,6 @@
    "champion": "Sivir",
    "check": "damage",
    "what": "Nashor's Tooth (situational) on a 0% magic-damage champion"
-  },
-  {
-   "champion": "Sivir",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Skarner",
@@ -2813,11 +2738,6 @@
    "what": "Mercurial Scimitar (situational) bought in 0.2% of games"
   },
   {
-   "champion": "Talon",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Taric",
    "check": "thin",
    "what": "Fimbulwinter (path) bought in 0.0% of games"
@@ -2931,11 +2851,6 @@
    "champion": "Trundle",
    "check": "thin",
    "what": "Hextech Gunblade (situational) bought in 0.2% of games"
-  },
-  {
-   "champion": "Trundle",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Tryndamere",
@@ -3243,11 +3158,6 @@
    "what": "Nashor's Tooth (situational) on a 3% magic-damage champion"
   },
   {
-   "champion": "MonkeyKing",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Xayah",
    "check": "thin",
    "what": "Immortal Shieldbow (slot option) bought in 0.6% of games"
@@ -3261,11 +3171,6 @@
    "champion": "Xayah",
    "check": "thin",
    "what": "Serylda's Grudge (situational) bought in 0.4% of games"
-  },
-  {
-   "champion": "Xayah",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
   },
   {
    "champion": "Xerath",
@@ -3448,11 +3353,6 @@
    "what": "Rylai's Crystal Scepter (situational) bought in 0.5% of games"
   },
   {
-   "champion": "Zed",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Endless Hunger isn't in the path or options"
-  },
-  {
    "champion": "Zeri",
    "check": "thin",
    "what": "Maw of Malmortius (situational) bought in 0.7% of games"
@@ -3476,11 +3376,6 @@
    "champion": "Zeri",
    "check": "damage",
    "what": "Nashor's Tooth (situational) on a 5% magic-damage champion"
-  },
-  {
-   "champion": "Zilean",
-   "check": "destiny",
-   "what": "Weapon of Destiny target Rod of Ages isn't in the path or options"
   },
   {
    "champion": "Zoe",

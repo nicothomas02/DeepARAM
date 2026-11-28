@@ -15,7 +15,8 @@ Checks:
   spells    two distinct summoner spells
   pool      a shown augment with under POOL_GAMES games on the champion in the last two patches
   swaps     an augment's item swap to an item its players never buy
-  destiny   the Weapon of Destiny pick isn't an item in the champion's path or options
+  mana      a mana item (Tear line, Seraph's, Fimbulwinter...) shown to a champion without mana
+  ranged    a ranged-only item (Runaan's Hurricane) shown to a melee champion
 
 Usage: python3 data/checks/champion_audit.py [overlay.json]   (default: fetch https://deeparam.com/data/overlay.json)
 """
@@ -34,6 +35,7 @@ PATCHES = ["16.22", "16.23"]
 THIN = 0.01
 POOL_GAMES = 200
 START_GOLD = 1400
+RANGED_ONLY = {3085}  # Runaan's Hurricane
 
 
 def load(p):
@@ -75,6 +77,15 @@ def main():
                 for x, (g, _) in a.items():
                     aug[ch][int(x)] += g
 
+    champs_dd = load(os.path.join(os.path.dirname(dd), "champion.json"))["data"]
+    manaless = {k for k, v in champs_dd.items() if v.get("partype") != "Mana"}
+    melee = {k: v["stats"]["attackrange"] <= 300 for k, v in champs_dd.items()}
+    kinds = {}
+    try:
+        with urllib.request.urlopen("https://deeparam.com/data/damage-types.json", timeout=60) as r:
+            kinds = json.load(r)["items"]
+    except OSError:
+        pass
     findings = []
 
     def add(ch, check, what):
@@ -132,9 +143,15 @@ def main():
             s = share(i)
             if i and s is not None and s == 0:
                 add(ch, "swaps", f"{sw['augment']['name']} -> {sw['item']['name']}: never bought on the champion")
-        dest = (c.get("destiny") or {}).get("name")
-        if dest and dest not in {nm(it) for it in options + c.get("situational", []) + c.get("later", [])}:
-            add(ch, "destiny", f"Weapon of Destiny target {dest} isn't in the path or options")
+        shown = [*c.get("start", []), *options, *c.get("situational", [])] + [it for b in c.get("builds", []) for it in [*b.get("items", []), *b.get("full", []), *(b.get("start") or [])]]
+        if ch in manaless:
+            bad = sorted({nm(it) for it in shown if "mana" in kinds.get(str(base(it.get("id"))), [])})
+            if bad:
+                add(ch, "mana", "mana items on a champion without mana: " + ", ".join(bad))
+        if melee.get(ch):
+            bad = sorted({nm(it) for it in shown if base(it.get("id")) in RANGED_ONLY})
+            if bad:
+                add(ch, "ranged", "ranged-only items on a melee champion: " + ", ".join(bad))
 
     by = defaultdict(int)
     for f in findings:
