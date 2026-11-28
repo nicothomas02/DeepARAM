@@ -75,30 +75,28 @@
   .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
   .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 1px solid var(--good); vertical-align: -1px; margin-right: 4px; }
   .legend i.m { border: 1px dashed var(--bad); }
-  #older { flex: 1; display: none; min-height: 0; }
-  #older iframe { width: 100%; height: 100%; border: 0; }
+  /* An archived game: the archive replay page, in the same place as a recorded game's view. */
+  #older { min-height: 0; grid-column: 2; grid-row: 1; } #older[hidden], #game[hidden] { display: none; }
+  #older iframe { width: 100%; height: 100%; border: 0; display: block; }
   .empty { color: var(--muted); padding: 24px; }
   dialog { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
   dialog::backdrop { background: rgb(0 0 0 / .85); }
   dialog img { display: block; max-width: 100vw; max-height: 100vh; }
-  @media (max-width: 760px) { #mine { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; } #side { border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 760px) { #mine { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; } #older { grid-column: 1; grid-row: 2; } #side { border-right: 0; border-bottom: 1px solid var(--line); } }
 </style>
 </head>
 <body>
 <header>
   <h1>Replay</h1>
-  <button type="button" id="tab-mine" aria-pressed="true">My games</button>
-  <button type="button" id="tab-older" aria-pressed="false">Older games (to Nov 27)</button>
   <button type="button" id="rand">Random game</button>
   <button type="button" id="reload">Refresh</button>
   <span class="sub" id="status"></span>
 </header>
 <div id="mine"><div id="side"><div class="tools">
   <select id="sort" aria-label="Sort games"><option value="new">Latest first</option><option value="old">Earliest first</option><option value="champ">Champion A to Z</option><option value="data">Most data first</option><option value="long">Longest game first</option><option value="short">Shortest game first</option></select>
-  <select id="only" aria-label="Show"><option value="">All games</option><option value="w">Wins</option><option value="l">Losses</option><option value="rec">Recorded by the app</option><option value="gap">Missing some data</option></select>
+  <select id="only" aria-label="Show"><option value="">All games</option><option value="w">Wins</option><option value="l">Losses</option><option value="rec">Recorded by the app</option><option value="arch">Archive replays</option><option value="gap">Missing some data</option></select>
   <select id="who" aria-label="Champion"><option value="">All champions</option></select>
-</div><nav id="list" aria-label="Games"></nav></div><main id="game"><p class="empty">Loading your games…</p></main></div>
-<div id="older"></div>
+</div><nav id="list" aria-label="Games"></nav></div><main id="game"><p class="empty">Loading your games…</p></main><div id="older" hidden></div></div>
 <dialog id="big"><img id="bigimg" alt="Full-size game screen"></dialog>
 <script>
   const SITE = "https://deeparam.com";
@@ -156,6 +154,11 @@
     status.textContent = "Reading your games…";
     try { all = await call("replay_games"); } catch (e) { all = []; }
     await feeds;
+    // Every archived game (the old app's archive, replayed through today's app) joins the same list (Nico 2026-11-28:
+    // one list). A game the app recorded itself is shown from its recording, not twice.
+    const arch = await archiveGames();
+    const mine = new Set(all.map((g) => String(g.id)));
+    all = all.concat(arch.filter((g) => !mine.has(String(g.arch))));
     const who = document.getElementById("who"), pickedChamp = who.value;
     const seen = [...new Set(all.map((g) => g.champ).filter(Boolean))].map((c) => [c, champ(c).name]).sort((a, b) => a[1].localeCompare(b[1]));
     who.replaceChildren(new Option("All champions", ""), ...seen.map(([c, n]) => new Option(`${n} (${all.filter((g) => g.champ === c).length})`, c)));
@@ -163,12 +166,32 @@
     renderList(was);
   }
 
+  // The archive's game list (main.txt of the older games' page), kept to what the list shows.
+  let archCache = null;
+  async function archiveGames() {
+    if (archCache) return archCache;
+    try {
+      const b64 = await call("replay_history_part", { name: "main.txt" });
+      if (!b64) return [];
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const d = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      const byName = {}; for (const [id, c] of Object.entries(champs)) { byName[c.name.toLowerCase()] = +id; byName[c.alias.toLowerCase()] = +id; }
+      const augId = Object.fromEntries(Object.entries(augNames).map(([id, n]) => [n.toLowerCase(), +id]));
+      archCache = (d.games ?? []).map((g) => ({ id: "arch-" + g.id, arch: g.id, champ: byName[String(g.champ).toLowerCase()] ?? 0, champName: g.champ,
+        win: g.win, secs: g.duration, at: Date.parse(g.date + "T12:00:00Z"), augs: (g.augs ?? []).map((a) => augId[String(a).toLowerCase()]).filter(Boolean), flags: g.flags?.length ?? 0, files: [] }));
+    } catch (e) { archCache = null; return []; }
+    return archCache;
+  }
+  // Game ids grow with time on a server, so they order games exactly (the archive only knows each game's day).
+  const gid = (g) => Number(g.arch ?? g.id);
+  const byTime = (a, b) => { const x = gid(a), y = gid(b); return Number.isFinite(x) && Number.isFinite(y) ? x - y : (a.at ?? 0) - (b.at ?? 0); };
+
   // Sorting and filters (Nico 2026-11-28), remembered on this PC.
   const dataCount = (g) => Object.values(has(g)).filter(Boolean).length;
-  const ORDER = { new: (a, b) => (b.at ?? 0) - (a.at ?? 0), old: (a, b) => (a.at ?? 0) - (b.at ?? 0),
+  const ORDER = { new: (a, b) => (b.id === "current") - (a.id === "current") || byTime(b, a), old: (a, b) => (a.id === "current") - (b.id === "current") || byTime(a, b),
     champ: (a, b) => champ(a.champ).name.localeCompare(champ(b.champ).name) || (b.at ?? 0) - (a.at ?? 0),
     data: (a, b) => dataCount(b) - dataCount(a) || (b.at ?? 0) - (a.at ?? 0), long: (a, b) => (b.secs ?? 0) - (a.secs ?? 0), short: (a, b) => (a.secs ?? 1e9) - (b.secs ?? 1e9) };
-  const ONLY = { "": () => true, w: (g) => g.win === true, l: (g) => g.win === false, rec: (g) => has(g).reads || has(g).app, gap: (g) => dataCount(g) < KINDS.length };
+  const ONLY = { "": () => true, w: (g) => g.win === true, l: (g) => g.win === false, rec: (g) => !g.arch && (has(g).reads || has(g).app), arch: (g) => !!g.arch, gap: (g) => !g.arch && dataCount(g) < KINDS.length };
   const sortEl = document.getElementById("sort"), onlyEl = document.getElementById("only"), whoEl = document.getElementById("who");
   try { const [a, b] = JSON.parse(localStorage.getItem("replay-sort") || "[]"); if (a in ORDER) sortEl.value = a; if (b in ONLY) onlyEl.value = b; } catch (e) {}
   [sortEl, onlyEl, whoEl].forEach((e) => e.addEventListener("change", () => {
@@ -183,13 +206,13 @@
     games.forEach((g, i) => {
       const b = el("button", "g"); b.type = "button";
       const mid = el("div"), nm = el("div", "nm");
-      nm.append(el("span", null, g.id === "current" ? "This game" : champ(g.champ).name), el("span", "sub", g.at && g.at < 9e15 ? `${day(g.at)} ${hm(g.at)}` : ""));
+      nm.append(el("span", null, g.id === "current" ? "This game" : g.champ ? champ(g.champ).name : g.champName ?? "Unknown champion"), el("span", "sub", g.at && g.at < 9e15 ? (g.arch ? day(g.at) : `${day(g.at)} ${hm(g.at)}`) : ""));
       const augs = el("div", "augs"); (g.augs ?? []).forEach((a) => augs.append(img(`${SITE}/icons/augments/${a}.webp`)));
       mid.append(nm, augs);
       const right = el("div"), h = has(g);
       right.append(el("div", "res " + (g.win === true ? "win" : g.win === false ? "loss" : "sub"), g.win === true ? "Win" : g.win === false ? "Loss" : g.id === "current" ? "Live" : "—"));
-      const dots = el("div", "dots"); KINDS.forEach(([k, label]) => { const d = el("i", h[k] ? "on" : ""); d.title = label + (h[k] ? "" : ": missing"); dots.append(d); });
-      right.append(dots);
+      if (g.arch) right.append(el("div", "sub", g.flags ? `${g.flags} flag${g.flags === 1 ? "" : "s"}` : "replay"));
+      else { const dots = el("div", "dots"); KINDS.forEach(([k, label]) => { const d = el("i", h[k] ? "on" : ""); d.title = label + (h[k] ? "" : ": missing"); dots.append(d); }); right.append(dots); }
       b.append(champImg(g.champ, "ch"), mid, right);
       b.addEventListener("click", () => show(i));
       list.append(b);
@@ -289,6 +312,8 @@
     const g = games[i], root = document.getElementById("game");
     [...document.querySelectorAll(".g")].forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
     try { localStorage.setItem("replay-game", g.id); } catch (e) {}
+    root.hidden = !!g.arch; document.getElementById("older").hidden = !g.arch;
+    if (g.arch) { showArchived(g.arch); return; }
     root.replaceChildren(el("p", "empty", "Loading…"));
     let d; try { d = await call("replay_game", { id: g.id }); } catch (e) { d = null; }
     if (current !== i) return;
@@ -368,33 +393,34 @@
     }
   }
 
-  // Older games: the old PC app's archive replayed through the app's code on GitHub, one page from the owner feed.
-  let olderLoaded = false;
-  async function showOlder() {
+  // An archived game: the archive replay page (loaded once, its own list hidden) opened at that game.
+  let olderFrame = null;
+  async function showArchived(id) {
     const box = document.getElementById("older");
-    if (olderLoaded) return;
-    olderLoaded = true;
-    box.replaceChildren(el("p", "empty", "Loading older games (the first time downloads them)…"));
-    let html = null; try { html = await call("replay_history"); } catch (e) {}
-    if (!html) { olderLoaded = false; box.replaceChildren(el("p", "empty", "Older games aren't downloaded yet. They come from your private feed; try again in a minute.")); return; }
-    // The page asks for its data files (main.txt, then v<n>.txt as games open); here they come from the app.
-    window.histPart = (name) => call("replay_history_part", { name });
-    const shim = `<script>{const F=window.fetch;window.fetch=(u,o)=>{const n=String(u);return /^(main|v\\d+)\\.txt$/.test(n)?parent.histPart(n).then((t)=>{if(t==null)throw new Error(n);return new Response(t);}):F(u,o);};}<\/script>`;
-    const doc = /^\s*<!doctype html>/i.test(html) ? html.replace(/^(\s*<!doctype html>)/i, `$1${shim}`) : shim + html;
-    const f = el("iframe"); f.title = "Older games"; f.srcdoc = doc; box.replaceChildren(f);
+    if (!olderFrame) {
+      box.replaceChildren(el("p", "empty", "Loading the archive (the first time downloads it)…"));
+      let html = null; try { html = await call("replay_history"); } catch (e) {}
+      if (!html) { box.replaceChildren(el("p", "empty", "The archive isn't downloaded yet. It comes from your private feed; try again in a minute.")); return; }
+      // The page asks for its data files (main.txt, then v<n>.txt as games open); here they come from the app.
+      window.histPart = (name) => call("replay_history_part", { name });
+      const shim = `<script>{const F=window.fetch;window.fetch=(u,o)=>{const n=String(u);return /^(main|v\\d+)\\.txt$/.test(n)?parent.histPart(n).then((t)=>{if(t==null)throw new Error(n);return new Response(t);}):F(u,o);};}<\/script><style>.top select,#rand,main>h1,#sub{display:none!important}</style>`;
+      const doc = /^\s*<!doctype html>/i.test(html) ? html.replace(/^(\s*<!doctype html>)/i, `$1${shim}`) : shim + html;
+      olderFrame = el("iframe"); olderFrame.title = "Archived game replay"; olderFrame.srcdoc = doc; box.replaceChildren(olderFrame);
+    }
+    // Its list is ready once the data is in: then open the game through its own picker.
+    for (let k = 0; k < 120; k++) {
+      const d = olderFrame.contentDocument, pick = d?.getElementById("pick");
+      if (pick && pick.options.length > 1) {
+        const res = d.getElementById("res"), who = d.getElementById("who"), sort = d.getElementById("sort");
+        if (![...pick.options].some((o) => o.value === String(id))) { res.value = ""; who.value = ""; sort.onchange?.(); }
+        pick.value = String(id); pick.onchange?.();
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
   }
-  const tabMine = document.getElementById("tab-mine"), tabOlder = document.getElementById("tab-older");
-  function tab(older) {
-    tabMine.setAttribute("aria-pressed", String(!older)); tabOlder.setAttribute("aria-pressed", String(older));
-    document.getElementById("mine").style.display = older ? "none" : "";
-    document.getElementById("older").style.display = older ? "block" : "none";
-    document.getElementById("rand").disabled = older;
-    if (older) showOlder();
-  }
-  tabMine.addEventListener("click", () => tab(false));
-  tabOlder.addEventListener("click", () => tab(true));
   document.getElementById("rand").addEventListener("click", () => { const others = games.map((_, i) => i).filter((i) => i !== current); if (others.length) show(others[Math.floor(Math.random() * others.length)]); });
-  document.getElementById("reload").addEventListener("click", () => { olderLoaded = false; loadList(); });
+  document.getElementById("reload").addEventListener("click", () => loadList());
   window.addEventListener("focus", () => { if (Date.now() - (window._lastList ?? 0) > 60000) { window._lastList = Date.now(); loadList(); } });
   window._lastList = Date.now();
   loadList();
