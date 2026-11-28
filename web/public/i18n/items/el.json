@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "όφελος ανάμεσα σε ολοκληρωμένα build",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Το όφελος ανάμεσα σε ολοκληρωμένα build συγκρίνει το αντικείμενο με τα άλλα ολοκληρωμένα build των ηρώων του, ώστε ένας ήρωας του οποίου τα ολοκληρωμένα παιχνίδια απλώς πάνε καλύτερα ή χειρότερα να μη μετρά υπέρ ή κατά του. Κατατάσσεται {n} από {total} θρυλικά αντικείμενα με αυτό το κριτήριο."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Το όφελος ανάμεσα σε ολοκληρωμένα build συγκρίνει το αντικείμενο με τα άλλα ολοκληρωμένα build των ηρώων του, ώστε ένας ήρωας του οποίου τα ολοκληρωμένα παιχνίδια απλώς πάνε καλύτερα ή χειρότερα να μη μετρά υπέρ ή κατά του. Κατατάσσεται {n} από {total} θρυλικά αντικείμενα με αυτό το κριτήριο.",
+ "What it's built for": "Για τι χτίζεται",
+ "#{rank} of {of}": "#{rank} από {of}",
+ "{v} alive": "{v} ζωντανός",
+ "{v} damage taken": "{v} ζημιά που δέχτηκε",
+ "{v} damage blocked": "{v} ζημιά που μπλοκαρίστηκε",
+ "{v} healing": "{v} θεραπεία",
+ "{v} shielding": "{v} ασπίδες",
+ "{v} heals and shields": "{v} θεραπεία και ασπίδες",
+ "{v} crowd control": "{v} έλεγχος πλήθους",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Πού κατατάσσεται αυτό το αντικείμενο ανάμεσα στα δέκα αντικείμενα που κρατά πιο συχνά κάθε ήρωας, με κριτήριο τι χτίζει ο ρόλος του: ο προσομοιωτής τρέχει το πραγματικό build με και χωρίς κάθε αντικείμενο, και το μείγμα κάθε ρόλου σε ζημιά, ζημιά που δέχεται, έλεγχο πλήθους, θεραπεία και ασπίδες προσαρμόζεται στα πραγματικά ποσοστά νίκης των αντικειμένων (patch {patch}). Ένας ρόλος του οποίου το μείγμα δεν ξεπερνά μόνο τη ζημιά σε δύο patch κρίνεται με βάση τη ζημιά."
 }

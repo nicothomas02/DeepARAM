@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "完成ビルド内での上昇",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "完成ビルド内での上昇は、そのアイテムを使うチャンピオンの他の完成ビルドと比較するため、完成した試合がたまたま良かったり悪かったりするチャンピオンの影響を受けません。この基準で伝説級アイテム{total}個中{n}位です。"
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "完成ビルド内での上昇は、そのアイテムを使うチャンピオンの他の完成ビルドと比較するため、完成した試合がたまたま良かったり悪かったりするチャンピオンの影響を受けません。この基準で伝説級アイテム{total}個中{n}位です。",
+ "What it's built for": "何のために積むか",
+ "#{rank} of {of}": "{of}中{rank}位",
+ "{v} alive": "生存{v}",
+ "{v} damage taken": "被ダメージ{v}",
+ "{v} damage blocked": "軽減ダメージ{v}",
+ "{v} healing": "回復{v}",
+ "{v} shielding": "シールド{v}",
+ "{v} heals and shields": "回復とシールド{v}",
+ "{v} crowd control": "CC{v}",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "各チャンピオンが最も多く持つ10個のアイテムの中でのこのアイテムの順位。そのロールがアイテムを積む目的で評価します。シミュレーターは実際のビルドを各アイテムあり・なしで実行し、ダメージ、被ダメージ、CC、回復、シールドのロールごとの配分は実際のアイテム勝率に合わせています(パッチ{patch})。2つのパッチでダメージ単独を上回らないロールはダメージで評価します。"
 }

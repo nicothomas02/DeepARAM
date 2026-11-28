@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "zysk wśród ukończonych buildów",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Zysk wśród ukończonych buildów porównuje przedmiot z innymi ukończonymi buildami jego bohaterów, więc bohater, którego ukończone gry po prostu idą lepiej lub gorzej, nie liczy się za ani przeciw. Miejsce {n} z {total} przedmiotów legendarnych według tego kryterium."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Zysk wśród ukończonych buildów porównuje przedmiot z innymi ukończonymi buildami jego bohaterów, więc bohater, którego ukończone gry po prostu idą lepiej lub gorzej, nie liczy się za ani przeciw. Miejsce {n} z {total} przedmiotów legendarnych według tego kryterium.",
+ "What it's built for": "Do czego się go buduje",
+ "#{rank} of {of}": "#{rank} z {of}",
+ "{v} alive": "{v} przy życiu",
+ "{v} damage taken": "{v} otrzymanych obrażeń",
+ "{v} damage blocked": "{v} zablokowanych obrażeń",
+ "{v} healing": "{v} leczenia",
+ "{v} shielding": "{v} tarcz",
+ "{v} heals and shields": "{v} leczenia i tarcz",
+ "{v} crowd control": "{v} kontroli tłumu",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Miejsce tego przedmiotu wśród dziesięciu przedmiotów najczęściej trzymanych przez każdego bohatera, oceniane według tego, do czego jego rola buduje przedmioty: symulator gra jego prawdziwy build z każdym przedmiotem i bez niego, a mieszanka obrażeń, otrzymanych obrażeń, kontroli tłumu, leczenia i tarcz dla każdej roli jest dopasowana do prawdziwych współczynników zwycięstw przedmiotów (patch {patch}). Rola, której mieszanka nie wypada lepiej niż same obrażenia na dwóch patchach, jest oceniana według obrażeń."
 }
