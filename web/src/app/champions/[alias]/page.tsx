@@ -23,7 +23,7 @@ import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, livePlus, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
@@ -82,7 +82,6 @@ import {
 } from "@/lib/fill";
 import { itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
-import { bracketAugmentScores } from "@/lib/bracket-augments";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { augmentScores, byScore, rankedAugments } from "@/lib/champion-augments";
 import { SITUATIONS } from "@/lib/situations";
@@ -345,9 +344,6 @@ export default async function ChampionPage({
   );
   if (!c || !p) notFound();
   const all = champList();
-  // The header's default "{live}+" numbers (lib/champions.ts livePlus); "{live} only" shows the live patch's.
-  const plusAll = livePlus().stats;
-  const plus = plusAll.find((x) => x.name === c.alias) ?? null;
   const info = p.itemInfo;
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
@@ -534,15 +530,8 @@ export default async function ChampionPage({
   );
   // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts).
   const scores = augmentScores(c.alias);
-  // The augment list by skill bracket, live patch only (lib/bracket-augments.ts); null hides the bracket switch.
-  const bracketMaps = bracketAugmentScores(c.alias);
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
   const everywhere = Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore]));
-  const bracketAugs = bracketMaps
-    ? Object.fromEntries(Object.entries(bracketMaps).map(([b, m]) => [b, Object.fromEntries(m!)]))
-    : null;
-  // The same on the live patch's games alone, for the table's "This patch only" switch.
-  const patchScores = augmentScores(c.alias, true);
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
   const pickStages = championAugmentStages(p.augments);
   const augRows = p.augments
@@ -555,7 +544,6 @@ export default async function ChampionPage({
       pooled: undefined,
       stages: pickStages.get(a.id),
       deepScore: scores.get(a.id),
-      patchScore: patchScores.get(a.id),
       // The win rate boost and the DeepScore hover's win-rate-point lead are for the signed-in owner only (Riot's
       // developer policy, lib/owner-view.ts): AugmentTable fetches them after sign-in.
       lift: undefined,
@@ -908,13 +896,6 @@ export default async function ChampionPage({
               alias={c.alias}
               patches={c.patches}
               matches={matches}
-              plus={
-                plus ? (
-                  <span className={`cp-tier chip tier-${plus.tier.toLowerCase()}`} title="Tier">
-                    {plus.tier}
-                  </span>
-                ) : undefined
-              }
             >
               <span className={`cp-tier chip tier-${c.tier.toLowerCase()}`} title="Tier">
                 {c.tier}
@@ -927,27 +908,6 @@ export default async function ChampionPage({
             alias={c.alias}
             patches={c.patches}
             matches={matches}
-            plus={
-              plus ? (
-                <div className="cp-strip">
-                  <Cell
-                    value={<WinRate p={plus.win_rate} n={plus.sample} />}
-                    label="Win rate"
-                    tone={plus.win_rate >= 0.52 ? "up" : plus.win_rate <= 0.48 ? "down" : undefined}
-                  />
-                  <Cell value={pct(plus.pick_rate)} label="Pick rate" />
-                  {plus.total > 0 && <Cell value={`~${plus.total.toLocaleString("en-US")}`} label="Games" />}
-                  <div className="cp-cell">
-                    <b>#{plus.rank}</b>
-                    <small>
-                      <T ns={NS} v={{ n: plusAll.length }}>
-                        {"of {n} by DeepScore"}
-                      </T>
-                    </small>
-                  </div>
-                </div>
-              ) : undefined
-            }
           >
                 <div className="cp-strip">
                 <Cell
@@ -1069,10 +1029,10 @@ export default async function ChampionPage({
               {(() => {
                 const br = championBrackets(c.alias, c.patch);
                 return br ? (
-                  <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} active={!!bracketAugs} patch={patchName(c.patch)} />
+                  <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} patch={patchName(c.patch)} brackets={bracketAugs ?? undefined} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed
