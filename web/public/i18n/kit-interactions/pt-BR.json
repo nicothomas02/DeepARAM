@@ -73,5 +73,6 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "O W dela dispara os projéteis a cada feitiço de invocador usado, e um Marcar mais rápido dá mais usos.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "O W dela dispara os projéteis a cada feitiço de invocador usado, então três cargas de Flash são três rajadas.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "O Q dele aplica efeitos ao acertar em cada golpe, então cada golpe reduz as recargas dele.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "O E dela conta a 65% como dano ao longo do tempo, e cada tique só conta enquanto ela fica a 600 unidades ou mais."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "O E dela conta a 65% como dano ao longo do tempo, e cada tique só conta enquanto ela fica a 600 unidades ou mais.",
+ "Already crits, so this augment adds only its crit chance here.": "Já pode dar acerto crítico, então este aprimoramento só acrescenta aqui sua chance de crítico."
 }
