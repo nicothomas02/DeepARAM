@@ -15,6 +15,8 @@ import json, subprocess, sys, os, glob
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIM = os.path.join(ROOT, "simulator", "mayhem_sim")
+# SIM_GAME_DATA=data/pbe runs the same math on the PBE patch's numbers (simulator/tools/pbe_preview.py); unset = live
+GAME_DATA = ["--game-data", os.environ["SIM_GAME_DATA"]] if os.environ.get("SIM_GAME_DATA") else []
 # Archive medians at each legendary decision (owner archive, all ten players, 12k player rows per slot; 2026-11-28):
 # decision for the Nth legendary -> (your level, enemy health, armor, MR)
 STATE = {1: (1, 621, 29.6, 36.4), 2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
@@ -29,7 +31,7 @@ names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 
 def dps(champ, items, lvl, hp, ar, mr):
     out = subprocess.run([SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", "300", "--seed", "7", "--json",
-                          "--set", f"level={lvl},enemy_level={lvl},fixed_target=1,target_hp={hp},target_armor={ar},target_mr={mr},until_death=0"],
+                          "--set", f"level={lvl},enemy_level={lvl},fixed_target=1,target_hp={hp},target_armor={ar},target_mr={mr},until_death=0"] + GAME_DATA,
                          capture_output=True, text=True, cwd=os.path.dirname(SIM))
     try: return json.loads(out.stdout)["builds"][0]["summary"]["mean_dps"]
     except Exception: return None
