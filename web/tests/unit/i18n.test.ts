@@ -49,8 +49,10 @@ describe("before-paint script", () => {
 });
 
 describe("dictionaries", () => {
-  // Official names and descriptions only list what differs from English (fetch_names.py, fetch_descriptions.py).
-  const namespaces = readdirSync(I18N).filter((d) => d !== "names" && d !== "descriptions");
+  // Official names, descriptions and item search words only list what differs from English (fetch_names.py,
+  // fetch_descriptions.py, fetch_item_keywords.py).
+  const OFFICIAL = ["names", "descriptions", "item-keywords"];
+  const namespaces = readdirSync(I18N).filter((d) => !OFFICIAL.includes(d));
   const others = LANGS.filter((l) => l.code !== "en");
 
   it.each(namespaces)("%s: every language has every English key, with the same placeholders", (ns) => {
@@ -61,6 +63,10 @@ describe("dictionaries", () => {
       expect(missing, `${ns}/${l.code}.json`).toEqual([]);
       for (const [k, v] of Object.entries(d)) expect(placeholders(v), `${ns}/${l.code}.json: ${k}`).toEqual(placeholders(k));
     }
+  });
+
+  it("every language but English has its item search words file", () => {
+    for (const l of others) expect(Object.keys(JSON.parse(readFileSync(join(I18N, "item-keywords", `${l.code}.json`), "utf8"))).length, l.code).toBeGreaterThan(0);
   });
 
   it("every language has its official names file", () => {

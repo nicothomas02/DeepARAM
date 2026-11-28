@@ -7,6 +7,7 @@ import { augmentHref } from "./augments";
 import { foldName } from "./fold";
 import { augmentTiers } from "./augment-tiers";
 import { itemPages } from "./item-pages";
+import { itemWords } from "./item-keywords";
 import { readRepoCsv, readRepoJson } from "./repo-data";
 import { navPages } from "./tabs";
 import { champStats, type PatchRow } from "./tiers";
@@ -125,7 +126,10 @@ export function searchItems(): SearchItem[] {
       icon: `/icons/augments/${r.augment_id}.webp`,
       ref: ["augments", r.augment_id] as SearchItem["ref"],
     }));
-  const builtItems = itemPages().map((i) => ({ group: "Items", name: i.name, hint: i.cost ? `${i.cost} gold` : "Item", href: `/items/${i.slug}`, icon: i.icon, ref: ["items", String(i.id)] as SearchItem["ref"] }));
+  const builtItems = itemPages().map((i) => {
+    const words = itemWords(i.id);
+    return { group: "Items", name: i.name, hint: i.cost ? `${i.cost} gold` : "Item", href: `/items/${i.slug}`, icon: i.icon, ref: ["items", String(i.id)] as SearchItem["ref"], ...(words.length ? { words } : {}) };
+  });
   return [
     ...pages,
     ...champs.sort((a, b) => a.name.localeCompare(b.name)),
