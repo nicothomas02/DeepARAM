@@ -6361,7 +6361,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.30";
+  var ENGINE_VERSION = "1.4.31";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -7873,6 +7873,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         else path[j] = it;
         applied("ownedOffPath");
       }
+      const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+      if (myBoots !== void 0 && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+        const it = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${22e4 + myBoots}.png` };
+        const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+        if (j >= 0) path[j] = it;
+        else if (path.length < 6) path.push(it);
+        if (j >= 0 || path.includes(it)) {
+          applied("ownedOffPath");
+          if (!missing.length) {
+            coreItems = path.slice(0, coreItems.length);
+            rest = path.slice(coreItems.length);
+          }
+        }
+      }
       if (missing.length) {
         coreItems = path.slice(0, coreItems.length);
         rest = path.slice(coreItems.length);
@@ -8112,7 +8126,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+      const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });

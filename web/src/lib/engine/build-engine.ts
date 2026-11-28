@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.30";
+export const ENGINE_VERSION = "1.4.31";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -2163,6 +2163,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       else path[j] = it;
       applied("ownedOffPath");
     }
+    // Finished boots you own are the path's boots (replay audit 2026-11-28: in 19,471 of 31,581 real moments with
+    // finished boots the path showed another pair, e.g. Kalista owning Berserker's shown Gluttonous Greaves)
+    const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+    if (myBoots !== undefined && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+      const it: Named = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${220000 + myBoots}.png` };
+      const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+      if (j >= 0) path[j] = it;
+      else if (path.length < 6) path.push(it);
+      if (j >= 0 || path.includes(it)) { applied("ownedOffPath"); if (!missing.length) { coreItems = path.slice(0, coreItems.length); rest = path.slice(coreItems.length); } }
+    }
     if (missing.length) {
       coreItems = path.slice(0, coreItems.length);
       rest = path.slice(coreItems.length);
@@ -2443,7 +2453,10 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // moments sold an item the path keeps, e.g. Twisted Fate's Rapid Firecannon)
     const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
     const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+    // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
+    const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
+    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i)
+      && !(critAug && (k.items[String(i)] ?? []).includes("crit")));
     const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
     if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
       tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
