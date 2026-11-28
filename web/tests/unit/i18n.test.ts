@@ -49,8 +49,10 @@ describe("before-paint script", () => {
 });
 
 describe("dictionaries", () => {
-  // Official names and descriptions only list what differs from English (fetch_names.py, fetch_descriptions.py).
-  const namespaces = readdirSync(I18N).filter((d) => d !== "names" && d !== "descriptions");
+  // Official names, descriptions, item search words and item labels come from the game, not this dictionary
+  // (fetch_names.py, fetch_descriptions.py, fetch_item_keywords.py).
+  const OFFICIAL = ["names", "descriptions", "item-keywords", "item-labels"];
+  const namespaces = readdirSync(I18N).filter((d) => !OFFICIAL.includes(d));
   const others = LANGS.filter((l) => l.code !== "en");
 
   it.each(namespaces)("%s: every language has every English key, with the same placeholders", (ns) => {
@@ -60,6 +62,15 @@ describe("dictionaries", () => {
       const missing = Object.keys(en).filter((k) => !d[k]?.trim());
       expect(missing, `${ns}/${l.code}.json`).toEqual([]);
       for (const [k, v] of Object.entries(d)) expect(placeholders(v), `${ns}/${l.code}.json: ${k}`).toEqual(placeholders(k));
+    }
+  });
+
+  it("every language but English has its item search words and item labels files", () => {
+    for (const l of others) {
+      expect(Object.keys(JSON.parse(readFileSync(join(I18N, "item-keywords", `${l.code}.json`), "utf8"))).length, l.code).toBeGreaterThan(0);
+      const labels = JSON.parse(readFileSync(join(I18N, "item-labels", `${l.code}.json`), "utf8"));
+      expect(Object.keys(labels.labels).length, l.code).toBeGreaterThan(50);
+      expect(labels.terms.length, l.code).toBeGreaterThan(0);
     }
   });
 

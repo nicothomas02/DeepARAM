@@ -185,5 +185,7 @@
  "Nerfed": "弱体化",
  "Changed in the new patch. Its numbers here are still from the last patch.": "新しいパッチで変更されました。ここでの数値はまだ前のパッチのものです。",
  "Top picker": "最多ピック",
- "The champion who picks this augment most often.": "このオーグメントを最もよく選ぶチャンピオン。"
+ "The champion who picks this augment most often.": "このオーグメントを最もよく選ぶチャンピオン。",
+ "Used for": "用途",
+ "What it's for, in the Mayhem shop's own words.": "Mayhemのショップ自身による用途の説明。"
 }
