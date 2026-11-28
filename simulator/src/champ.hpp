@@ -357,6 +357,7 @@ struct Result {
     double duration = 0, totalDamage = 0, primaryDamage = 0, timeAlive = 0, damageTaken = 0, shielded = 0;
     double mitigated = 0;  // damage your Armor, Magic Resist, shields and damage reduction kept off your Health
     double healed = 0;     // Health you restored to yourself
+    double healShieldOut = 0;  // heals and shields your abilities and items produce, before overhealing or unused shield (for you or allies)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
@@ -417,6 +418,7 @@ struct Summary {
     double damagePerFight = 0;     // damage you deal in one fight (one life in fights that last until you die)
     // Per fight, on average: Health lost, damage mitigated, Health restored, seconds of crowd control dealt.
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
+    double healShieldOut = 0;  // per fight, Result::healShieldOut
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).

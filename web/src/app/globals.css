@@ -3289,6 +3289,21 @@ html[data-motion="reduce"] .btn:hover {
 .rank.builders a {
   grid-template-columns: 24px minmax(0, 1fr) 6.5rem 6rem;
 }
+/* What it's built for (/items/<slug>): the change in the result the role leans on sits under the champion's name, so
+   a long label ("+1.1 s crowd control") never runs past the card on a narrow screen. */
+.item-purpose .rank.builders a {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  row-gap: 0.125rem;
+}
+.item-purpose .rank.builders .icon {
+  grid-row: span 2;
+}
+.item-purpose .purpose-r {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font: 500 0.8125rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 560px) {
   /* Phones: narrower number columns and tighter gaps, so champion names show in full. */
   .rank.builders a {

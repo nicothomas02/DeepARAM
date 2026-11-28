@@ -1,0 +1,146 @@
+{
+ "patch": "16.22",
+ "trials": 1000,
+ "pairs": 1702,
+ "champions": 173,
+ "roles": {
+  "assassin": {
+   "champions": 17,
+   "damage_alone": 0.32,
+   "alive_alone": 0.282,
+   "taken_alone": 0.168,
+   "mitigated_alone": 0.029,
+   "healing_alone": 0.313,
+   "shielding_alone": 0.086,
+   "heal_shield_out_alone": 0.238,
+   "cc_alone": 0.172,
+   "combined_held_out": 0.042,
+   "weights": {
+    "damage": 0.126,
+    "alive": -0.0926,
+    "taken": 0.0265,
+    "mitigated": 0.0164,
+    "healing": 0.0245,
+    "shielding": -0.0177,
+    "heal_shield_out": 0.565,
+    "cc": 0.1313
+   },
+   "other_patch_weights": 0.229
+  },
+  "fighter": {
+   "champions": 50,
+   "damage_alone": 0.423,
+   "alive_alone": 0.214,
+   "taken_alone": 0.05,
+   "mitigated_alone": -0.013,
+   "healing_alone": 0.258,
+   "shielding_alone": 0.033,
+   "heal_shield_out_alone": 0.333,
+   "cc_alone": 0.143,
+   "combined_held_out": 0.439,
+   "weights": {
+    "damage": 0.3752,
+    "alive": -0.1397,
+    "taken": -0.0602,
+    "mitigated": -0.0257,
+    "healing": -0.0234,
+    "shielding": 0.0135,
+    "heal_shield_out": 0.3075,
+    "cc": 0.055
+   },
+   "other_patch_weights": 0.485
+  },
+  "mage": {
+   "champions": 35,
+   "damage_alone": 0.397,
+   "alive_alone": 0.199,
+   "taken_alone": 0.154,
+   "mitigated_alone": -0.092,
+   "healing_alone": 0.266,
+   "shielding_alone": 0.088,
+   "heal_shield_out_alone": 0.097,
+   "cc_alone": 0.247,
+   "combined_held_out": 0.46,
+   "weights": {
+    "damage": 0.3475,
+    "alive": -0.211,
+    "taken": 0.0856,
+    "mitigated": 0.0105,
+    "healing": 0.1793,
+    "shielding": 0.0727,
+    "heal_shield_out": -0.0167,
+    "cc": 0.0767
+   },
+   "other_patch_weights": 0.475
+  },
+  "marksman": {
+   "champions": 29,
+   "damage_alone": 0.185,
+   "alive_alone": 0.171,
+   "taken_alone": 0.176,
+   "mitigated_alone": 0.114,
+   "healing_alone": 0.186,
+   "shielding_alone": -0.025,
+   "heal_shield_out_alone": 0.032,
+   "cc_alone": 0.084,
+   "combined_held_out": 0.093,
+   "weights": {
+    "damage": 0.0791,
+    "alive": 0.0773,
+    "taken": 0.0549,
+    "mitigated": -0.1579,
+    "healing": 0.0401,
+    "shielding": -0.2365,
+    "heal_shield_out": 0.3032,
+    "cc": 0.0511
+   },
+   "other_patch_weights": 0.18
+  },
+  "support": {
+   "champions": 18,
+   "damage_alone": -0.292,
+   "alive_alone": -0.208,
+   "taken_alone": -0.063,
+   "mitigated_alone": -0.215,
+   "healing_alone": -0.081,
+   "shielding_alone": -0.036,
+   "heal_shield_out_alone": -0.038,
+   "cc_alone": 0.036,
+   "combined_held_out": 0.228,
+   "weights": {
+    "damage": -0.38,
+    "alive": 0.1354,
+    "taken": -0.0929,
+    "mitigated": -0.1381,
+    "healing": 0.0328,
+    "shielding": -0.0586,
+    "heal_shield_out": -0.0046,
+    "cc": 0.1577
+   },
+   "other_patch_weights": 0.371
+  },
+  "tank": {
+   "champions": 24,
+   "damage_alone": 0.18,
+   "alive_alone": 0.312,
+   "taken_alone": 0.521,
+   "mitigated_alone": -0.128,
+   "healing_alone": 0.143,
+   "shielding_alone": 0.159,
+   "heal_shield_out_alone": 0.22,
+   "cc_alone": 0.381,
+   "combined_held_out": 0.54,
+   "weights": {
+    "damage": -0.0915,
+    "alive": 0.1606,
+    "taken": 0.1272,
+    "mitigated": -0.2348,
+    "healing": 0.1565,
+    "shielding": 0.0752,
+    "heal_shield_out": 0.0169,
+    "cc": 0.1373
+   },
+   "other_patch_weights": 0.564
+  }
+ }
+}
