@@ -28,3 +28,31 @@ Reading (correlational; the archive is small):
 
 `../type-switch/style_cutoff.py`: no data-picked cutoff for the build switch. Below a 12% style share, continuing
 and reverting win within noise in every bucket (n 18 to 158 per arm).
+
+## Hybrid: chaining plus win rate (2026-11-28, `hybrid.py`)
+
+Nico asked whether to balance chaining with the best win rate items, using lolalytics as reference. Lolalytics shows
+a core, then Item 4, 5 and 6 slots with each slot's options sorted by win rate, plus a "Most Common Build" /
+"Highest Win Build" switch and "Extrapolated Sets". Its pages don't say whether the slots are conditioned on the
+core or what sample floor they use.
+
+Two hybrids were tested, each starting from the same core:
+
+- **cwr(c):** item N's win rate given items 1..N-1, among the next items players build at least c of the time.
+- **mix(b):** single-item win rate + b × log(conditional share).
+
+Each parameter was picked on half the games and scored on the other half.
+
+| | Followers' win rate vs today, pp | Rebuilds hidden real build | Path is a real build |
+|---|---|---|---|
+| cwr(5%), all games | +2.0 ± 1.5 | 0.38 (today 0.48) | 56% (today 84%) |
+| held out, fold 1 (picked cwr 1%) | +0.7 ± 2.0 | | |
+| held out, fold 2 (picked cwr 5%) | +2.7 ± 1.7 | | |
+| mix(b), best b | -0.1 ± 2.8 | | |
+
+Verdict: not shipped.
+- cwr leans better on outcomes (about +1.7 pp held out, about 1.3 SE), which is not significant.
+- Its paths are less coherent: fewer of them are real builds, and they rebuild hidden real builds worse.
+- The 1% to 5% floor would be a hand-picked threshold.
+
+Retest when the archive is about 3x bigger.

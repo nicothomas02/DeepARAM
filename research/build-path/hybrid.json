@@ -1,0 +1,66 @@
+{
+ "all": {
+  "cwr(0.01)": {
+   "vs_real_full_pp": 1.8,
+   "se": 1.5,
+   "followers": 895
+  },
+  "cwr(0.02)": {
+   "vs_real_full_pp": 1.6,
+   "se": 1.5,
+   "followers": 951
+  },
+  "cwr(0.05)": {
+   "vs_real_full_pp": 2.0,
+   "se": 1.5,
+   "followers": 1057
+  },
+  "cwr(0.1)": {
+   "vs_real_full_pp": -0.3,
+   "se": 1.4,
+   "followers": 1167
+  },
+  "cwr(0.2)": {
+   "vs_real_full_pp": -0.8,
+   "se": 1.4,
+   "followers": 1453
+  },
+  "mix(0.002)": {
+   "vs_real_full_pp": -0.1,
+   "se": 2.8,
+   "followers": 297
+  },
+  "mix(0.005)": {
+   "vs_real_full_pp": -2.8,
+   "se": 2.0,
+   "followers": 698
+  },
+  "mix(0.01)": {
+   "vs_real_full_pp": -0.5,
+   "se": 1.5,
+   "followers": 1184
+  },
+  "mix(0.02)": {
+   "vs_real_full_pp": -1.2,
+   "se": 1.5,
+   "followers": 1484
+  },
+  "mix(0.05)": {
+   "vs_real_full_pp": -2.0,
+   "se": 1.3,
+   "followers": 1708
+  }
+ },
+ "folds": [
+  {
+   "picked": "cwr(0.01)",
+   "held_out_vs_real_full_pp": 0.7,
+   "se": 2.0
+  },
+  {
+   "picked": "cwr(0.05)",
+   "held_out_vs_real_full_pp": 2.7,
+   "se": 1.7
+  }
+ ]
+}

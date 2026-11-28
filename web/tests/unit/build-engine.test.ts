@@ -623,7 +623,14 @@ describe("build engine", () => {
   it("a second, different Tear item follows only once the first has turned (Nico 2026-11-27, Ryze)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const ryze = champs.find((x) => x.id === "Ryze")!;
+    const ryze0 = champs.find((x) => x.id === "Ryze")!;
+    // Fimbulwinter as a later pick, whichever list the day's data puts it in (the 2026-11-28 refresh moved it to rest)
+    const lists = [...(ryze0.items ?? []), ...(ryze0.rest ?? []), ...(ryze0.later ?? []), ...(ryze0.laterSlots ?? []).flatMap((x) => x.items)];
+    const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119)!;
+    expect(fimb).toBeTruthy();
+    const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
+    const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
+    const ryze = inPath ? ryze0 : { ...ryze0, full: [full0[0], fimb, ...full0.slice(1)] };
     const at = (items: number[]) => plan({ champ: ryze, kinds: k, picks: p0, fit: null, game: { champ: "Ryze", items, gold: 3000 }, taken: [] });
     const tear = new Set([3003, 3004, 3119, 2526]);
     // Archangel's Staff still stacking: Fimbulwinter stays in the path but isn't Next
@@ -631,7 +638,9 @@ describe("build engine", () => {
     expect(stacking.path.map((x) => ownedId(itemId(x.icon)))).toEqual(expect.arrayContaining([3003, 3119]));
     expect(stacking.next.some((x) => tear.has(ownedId(itemId(x.icon))))).toBe(false);
     // once it turned into Seraph's Embrace, the second Tear item can be Next
-    const turned = at([6657, 3008, 3040, 3110, 4633]);
+    // (with the rest of the core bought, so it's the next open item)
+    const core = (ryze.items ?? []).map((it) => ownedId(itemId(it.icon))).filter((i) => !tear.has(i) && i !== 3040);
+    const turned = at([...new Set([...core, 3040, 3110])]);
     expect(turned.next.map((x) => ownedId(itemId(x.icon)))).toContain(3119);
     // never the same Tear item twice
     const ids2 = turned.path.map((x) => ownedId(itemId(x.icon)));
