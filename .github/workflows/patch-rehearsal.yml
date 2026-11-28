@@ -1,0 +1,64 @@
+name: Patch-day rehearsal
+# Runs every patch-day step (patch-day.yml, then the site build and tests, and the breakpoints item refresh) against
+# the test server's build, which is next patch's, so what would break on patch day shows up the week before
+# (tools/patch-rehearsal/README.md). Pushes nothing. The step table lands in the run's summary; a failed step fails
+# the run, and GitHub emails it. Scheduled on Mondays, and only when a patch is due within 9 days (two Mondays per
+# patch: one with the test server mid-cycle, one with Riot's patch notes about to be posted).
+on:
+  schedule:
+    - cron: "17 16 * * 1"
+  pull_request:
+    paths: [".github/workflows/patch-rehearsal.yml", "tools/patch-rehearsal/**"]
+  workflow_dispatch:
+    inputs:
+      breakpoints:
+        description: "Also run the full pen and shred breakpoint sweep (about an hour)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patch-rehearsal
+  cancel-in-progress: true
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Is a patch due within 9 days?
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime
+          s = json.load(open("data/patch-schedule.json"))
+          today = datetime.date.today()
+          soon = [p for p in s["patches"] if 0 <= (datetime.date.fromisoformat(p["date"]) - today).days <= 9]
+          print("run=" + ("true" if soon else "false"))
+          PY
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule' || steps.due.outputs.run == 'true'
+        with:
+          node-version: 22
+      - name: Rehearse patch day on the test server's build
+        if: github.event_name != 'schedule' || steps.due.outputs.run == 'true'
+        env:
+          REHEARSAL_BREAKPOINTS: ${{ inputs.breakpoints && '1' || '0' }}
+        run: |
+          pip install xxhash pytest pillow
+          bash tools/patch-rehearsal/run.sh "$RUNNER_TEMP/rehearsal"
+      - name: Step table
+        if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
+        run: cat "$RUNNER_TEMP/rehearsal/summary.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
+        with:
+          name: patch-rehearsal
+          path: ${{ runner.temp }}/rehearsal
+          retention-days: 14

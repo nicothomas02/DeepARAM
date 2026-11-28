@@ -64,7 +64,9 @@ describe("augment lists follow the wiki text", () => {
   });
 
   it("every live Upgrade augment is in UPGRADES", () => {
-    const live = Object.keys(JSON.parse(readFileSync("../data/aramhex/patches/16.23/augment_info.json", "utf8")));
+    // The newest patch AramHex has (was pinned to 16.23, which would have kept checking 16.23's pool after a patch).
+    const latest = JSON.parse(readFileSync("../data/aramhex/patches/index.json", "utf8")).latest;
+    const live = Object.keys(JSON.parse(readFileSync(`../data/aramhex/patches/${latest}/augment_info.json`, "utf8")));
     const upgrades = live.filter((id) => /^Upgrade /.test(NAMES[id] ?? ""));
     expect(upgrades.filter((id) => !UPGRADES[Number(id)])).toEqual([]);
   });
