@@ -31,5 +31,5 @@ describe("augment picks follow the champion page", () => {
     const rows = backed.flatMap((alias) => d.champions[alias]);
     const real = rows.filter((r) => r[3] === 0 && r[2] >= 0);
     expect(real.length / rows.length).toBeGreaterThan(0.9);
-  });
+  }, 30_000); // reads every champion's rows (restores #821's timeout, lost in a queue merge)
 });

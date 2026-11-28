@@ -1,0 +1,208 @@
+{
+ "about": "Upgrade augments whose simulator timing moves the upgraded item earlier on this champion (research/breakpoints/upgrade_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot it wins with the augment, without = without it (null: never). Only augments Nico approved: Upgrade Sheen (2026-11-28).",
+ "made": "2026-11-28",
+ "augments": {
+  "1996": {
+   "ahri": {
+    "item": 3100,
+    "slot": 3,
+    "without": 6
+   },
+   "hecarim": {
+    "item": 3078,
+    "slot": 1,
+    "without": 2
+   },
+   "quinn": {
+    "item": 3508,
+    "slot": 3,
+    "without": null
+   },
+   "syndra": {
+    "item": 3100,
+    "slot": 1,
+    "without": 5
+   },
+   "aurelionsol": {
+    "item": 2510,
+    "slot": 2,
+    "without": null
+   },
+   "zoe": {
+    "item": 3100,
+    "slot": 3,
+    "without": 4
+   },
+   "kaisa": {
+    "item": 2510,
+    "slot": 1,
+    "without": 2
+   },
+   "velkoz": {
+    "item": 3100,
+    "slot": 2,
+    "without": 5
+   },
+   "akshan": {
+    "item": 3508,
+    "slot": 2,
+    "without": null
+   },
+   "taliyah": {
+    "item": 3100,
+    "slot": 2,
+    "without": 4
+   },
+   "tristana": {
+    "item": 3508,
+    "slot": 2,
+    "without": null
+   },
+   "belveth": {
+    "item": 3078,
+    "slot": 1,
+    "without": null
+   },
+   "missfortune": {
+    "item": 3100,
+    "slot": 2,
+    "without": 5
+   },
+   "jinx": {
+    "item": 3508,
+    "slot": 4,
+    "without": null
+   },
+   "viego": {
+    "item": 3078,
+    "slot": 1,
+    "without": 3
+   },
+   "senna": {
+    "item": 3508,
+    "slot": 4,
+    "without": 5
+   },
+   "lucian": {
+    "item": 3508,
+    "slot": 3,
+    "without": 5
+   },
+   "evelynn": {
+    "item": 3100,
+    "slot": 1,
+    "without": 4
+   },
+   "kassadin": {
+    "item": 3100,
+    "slot": 2,
+    "without": 3
+   },
+   "gangplank": {
+    "item": 3508,
+    "slot": 1,
+    "without": 3
+   },
+   "taric": {
+    "item": 6662,
+    "slot": 1,
+    "without": 2
+   },
+   "veigar": {
+    "item": 3100,
+    "slot": 1,
+    "without": 2
+   },
+   "caitlyn": {
+    "item": 3508,
+    "slot": 3,
+    "without": 6
+   },
+   "elise": {
+    "item": 3100,
+    "slot": 1,
+    "without": 2
+   },
+   "orianna": {
+    "item": 3100,
+    "slot": 1,
+    "without": 4
+   },
+   "rumble": {
+    "item": 3100,
+    "slot": 1,
+    "without": 3
+   },
+   "vayne": {
+    "item": 3508,
+    "slot": 2,
+    "without": 5
+   },
+   "leblanc": {
+    "item": 3100,
+    "slot": 3,
+    "without": 6
+   },
+   "nidalee": {
+    "item": 3100,
+    "slot": 1,
+    "without": 2
+   },
+   "heimerdinger": {
+    "item": 3100,
+    "slot": 1,
+    "without": 2
+   },
+   "gragas": {
+    "item": 3100,
+    "slot": 4,
+    "without": 5
+   },
+   "vladimir": {
+    "item": 3100,
+    "slot": 1,
+    "without": 3
+   },
+   "ezreal": {
+    "item": 3078,
+    "slot": 2,
+    "without": null
+   },
+   "garen": {
+    "item": 3078,
+    "slot": 2,
+    "without": 3
+   },
+   "aurora": {
+    "item": 2510,
+    "slot": 6,
+    "without": null
+   },
+   "smolder": {
+    "item": 3508,
+    "slot": 2,
+    "without": 3
+   },
+   "malzahar": {
+    "item": 3100,
+    "slot": 1,
+    "without": 3
+   },
+   "hwei": {
+    "item": 3100,
+    "slot": 3,
+    "without": 4
+   },
+   "kogmaw": {
+    "item": 2510,
+    "slot": 5,
+    "without": 6
+   },
+   "lux": {
+    "item": 3100,
+    "slot": 1,
+    "without": 4
+   }
+  }
+ }
+}
