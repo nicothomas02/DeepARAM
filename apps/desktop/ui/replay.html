@@ -54,7 +54,10 @@
   .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .controls input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
   .controls time { font-variant-numeric: tabular-nums; min-width: 9em; color: var(--muted); font-size: 12px; }
-  .round { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+  .round { border-top: 1px solid var(--line); padding-top: 10px; } .round[open] > *:not(summary) { margin-top: 8px; }
+  .round > summary, .player > summary { cursor: pointer; list-style: none; } .round > summary::-webkit-details-marker, .player > summary::-webkit-details-marker { display: none; }
+  .round > summary::before, .player > summary::before { content: "▸"; color: var(--muted); margin-right: 4px; } .round[open] > summary::before, .player[open] > summary::before { content: "▾"; }
+  .player > summary { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
   .rhead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .verdict { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; align-items: center; }
   .verdict b { color: var(--muted); font-weight: 500; }
@@ -100,7 +103,13 @@
 <script>
   const SITE = "https://deeparam.com";
   const T = window.__TAURI_INTERNALS__;
-  const call = (cmd, args) => (T ? T.invoke(cmd, args) : Promise.reject(new Error("not in the app")));
+  // In the app window, the app's commands; on the phone (the PC app serves this page over Wi-Fi), the same answers
+  // over HTTP.
+  const call = (cmd, args = {}) => {
+    if (T) return T.invoke(cmd, args);
+    const q = new URLSearchParams(args).toString();
+    return fetch(`invoke/${cmd}${q ? "?" + q : ""}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  };
   const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const img = (src, cls, alt = "") => { const i = el("img", cls); i.src = src; i.alt = alt; i.loading = "lazy"; i.addEventListener("error", () => i.remove()); return i; };
   const status = document.getElementById("status");
@@ -232,14 +241,14 @@
   function shot(id, name, alt) {
     const b = el("button", "shot"); b.type = "button"; b.setAttribute("aria-label", "Open " + alt + " full size");
     b.append(el("span", null, "Loading picture…"));
-    b.load = () => call("replay_png", { id, name }).then((src) => { if (!src) { b.firstChild.textContent = "Picture not saved"; return; } const i = el("img"); i.src = src; i.alt = alt; b.replaceChildren(i); b.onclick = () => { bigimg.src = src; big.showModal(); }; }).catch(() => (b.firstChild.textContent = "Picture not saved"));
+    b.load = () => (T ? call("replay_png", { id, name }) : Promise.resolve(`png/${encodeURIComponent(id)}/${encodeURIComponent(name)}`)).then((src) => { if (!src) { b.firstChild.textContent = "Picture not saved"; return; } const i = el("img"); i.src = src; i.alt = alt; b.replaceChildren(i); b.onclick = () => { bigimg.src = src; big.showModal(); }; }).catch(() => (b.firstChild.textContent = "Picture not saved"));
     seen.observe(b);
     return b;
   }
 
   // The companion as it looked: its recorded screens played into the real page, which runs cut off from the app.
   function player(lines) {
-    const box = el("section", "player"); box.append(el("h2", null, "What the app showed"));
+    const box = el("details", "player"); box.append(el("summary", null, "What the app showed (play the game back)"));
     const frame = el("iframe"); frame.title = "The companion as it looked at this moment";
     const ctl = el("div", "controls"), prev = el("button", null, "◀"), next = el("button", null, "▶"), range = el("input"), time = el("time");
     prev.type = next.type = "button"; prev.setAttribute("aria-label", "Previous screen"); next.setAttribute("aria-label", "Next screen");
@@ -270,9 +279,8 @@
     prev.addEventListener("click", () => go(target - 1));
     next.addEventListener("click", () => go(target + 1));
     jump.addEventListener("change", () => { if (jump.value !== "") go(+jump.value); jump.value = ""; });
-    start();
-    const first = lines.findIndex((l) => l.js.startsWith("window.showGame"));
-    go(first >= 0 ? first : 0);
+    // Loaded the first time it's opened, so a closed player costs nothing.
+    box.addEventListener("toggle", () => { if (box.open && !frame.src) { start(); const first = lines.findIndex((l) => l.js.startsWith("window.showGame")); go(first >= 0 ? first : 0); } });
     return box;
   }
 
@@ -319,9 +327,12 @@
       lg.append(el("span", "tag tg", "Take"), el("span", "tag ti", "Reroll"), el("span", null, "what the app told you"));
       sec.append(lg);
       rs.forEach((r, k) => {
-        const box = el("article", "round"), rh = el("div", "rhead");
+        const box = el("details", "round"), rh = el("summary", "rhead");
         const [v, cls] = !r.closed ? ["Still open", "ti"] : !truth.length ? ["Your pick not known yet", "tm"] : r.truth == null ? [r.marked ? "Wrong, real pick never read" : "Real pick never read", "tb"] : r.marked === r.truth ? ["Caught", "tg"] : r.marked ? ["Marked wrong", "tb"] : ["Missed pick", "tw"];
         rh.append(el("strong", null, "Round " + (k + 1)), el("span", "sub", hms(r.start)), el("span", "tag " + cls, v));
+        // Only rounds with a problem start open (Nico 2026-11-28); a caught pick opens on a tap.
+        box.open = cls !== "tg";
+        if (r.truth) rh.append(aug(r.truth));
         const vd = el("div", "verdict");
         vd.append(el("b", null, "You took"), r.truth ? aug(r.truth) : el("span", "sub", truth.length ? "not on any screen the app read" : "waiting for the post-game stats"), el("b", null, "App marked"), r.marked ? aug(r.marked) : el("span", "sub", "nothing"));
         box.append(rh, vd);

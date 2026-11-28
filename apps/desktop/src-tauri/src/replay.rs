@@ -235,6 +235,14 @@ pub fn replay_game(app: AppHandle, id: String) -> Value {
     })
 }
 
+/// One saved offer picture's bytes (only .png names inside the game's folder).
+pub fn png_bytes(app: &AppHandle, id: &str, name: &str) -> Option<Vec<u8>> {
+    let dir = game_dir(app, id)?;
+    let safe = name.ends_with(".png")
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.');
+    safe.then(|| fs::read(dir.join(name)).ok()).flatten()
+}
+
 /// One saved offer picture, as a data URL (only .png names inside the game's folder).
 #[tauri::command(async)]
 pub fn replay_png(app: AppHandle, id: String, name: String) -> Option<String> {

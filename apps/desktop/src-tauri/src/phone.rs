@@ -299,6 +299,25 @@ awake(); document.addEventListener("visibilitychange", awake);
 
 const MANIFEST: &str = r##"{"name":"DeepARAM","short_name":"DeepARAM","start_url":"./","scope":"./","display":"standalone","background_color":"#090b0f","theme_color":"#090b0f","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}"##;
 
+/// The replay page as its own Home Screen app on the phone.
+const REPLAY_MANIFEST: &str = r##"{"name":"DeepARAM replay","short_name":"Replay","start_url":"replay.html","scope":"./","display":"standalone","background_color":"#090b0f","theme_color":"#090b0f","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}"##;
+const REPLAY_HEAD: &str = r##"<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Replay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="replay.webmanifest">"##;
+
+/// One query value, percent-decoded for the plain ids and file names the replay sends.
+fn arg(query: &str, key: &str) -> String {
+    query
+        .split('&')
+        .find_map(|kv| kv.strip_prefix(&format!("{key}=")))
+        .unwrap_or("")
+        .replace("%2F", "/")
+        .replace("%20", " ")
+}
+
 fn reply(stream: &mut TcpStream, status: &str, mime: &str, body: &[u8]) {
     let head = format!(
         "HTTP/1.1 {status}\r\nContent-Type: {mime}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
@@ -365,7 +384,32 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
         "manifest.webmanifest" => {
             return reply(&mut stream, "200 OK", "application/manifest+json", MANIFEST.as_bytes())
         }
+        "replay.webmanifest" => {
+            return reply(&mut stream, "200 OK", "application/manifest+json", REPLAY_MANIFEST.as_bytes())
+        }
+        // The replay window's calls, for the same page on the phone (Nico 2026-11-28: "all in one place", on his
+        // iPhone Duo). Owner only, like the window: the commands answer nothing without `record-offers`.
+        "invoke/replay_games" => {
+            let body = json!(crate::replay::replay_games(app.clone())).to_string();
+            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
+        }
+        "invoke/replay_game" => {
+            let body = crate::replay::replay_game(app.clone(), arg(query, "id")).to_string();
+            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
+        }
+        "invoke/replay_history" => {
+            let body = json!(crate::replay::replay_history(app.clone())).to_string();
+            return reply(&mut stream, "200 OK", "application/json", body.as_bytes());
+        }
         _ => {}
+    }
+    // A saved offer picture, as the file itself: offers/<game>/<name>.png.
+    if let Some(pic) = file.strip_prefix("png/") {
+        let (id, name) = pic.split_once('/').unwrap_or(("", ""));
+        return match crate::replay::png_bytes(app, id, name) {
+            Some(b) => reply(&mut stream, "200 OK", "image/png", &b),
+            None => reply(&mut stream, "404 Not Found", "text/plain", b"not found"),
+        };
     }
     let file = if file.is_empty() { "companion.html" } else { file };
     // Only the companion and what it loads: never the main window's page, and nothing outside the app's files.
@@ -376,8 +420,12 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
         return reply(&mut stream, "404 Not Found", "text/plain", b"not found");
     };
     let mut bytes = asset.bytes().to_vec();
-    if file == "companion.html" {
+    // The companion follows the live game, except inside the replay, which plays a recorded one into it.
+    if file == "companion.html" && !query.split('&').any(|kv| kv == "replay") {
         bytes = phone_page(&String::from_utf8_lossy(&bytes)).into_bytes();
+    }
+    if file == "replay.html" {
+        bytes = String::from_utf8_lossy(&bytes).replacen("</head>", &format!("{REPLAY_HEAD}\n</head>"), 1).into_bytes();
     }
     reply(&mut stream, "200 OK", asset.mime_type(), &bytes);
 }
