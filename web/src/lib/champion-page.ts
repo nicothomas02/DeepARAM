@@ -195,6 +195,9 @@ export type ChampionPage = {
   typeShare: { ap: number; ad: number };
   /** Share of the champion's styled legendary buys per build style (crit, onhit, lethality, ap, fighter). */
   styleShare: Record<string, number>;
+  /** Share of ALL the champion's legendary buys that are crit items: styleShare's denominator is only styled buys,
+   *  so for tanks it is a handful of picks (K'Sante crit 67%); this one says whether its players build crit at all. */
+  critShare: number;
   skills: SkillRow[];
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
@@ -680,6 +683,15 @@ export function championPage(alias: string): ChampionPage | null {
         for (const x of st) n[x] += r.pickRate;
       }
       return Object.fromEntries(Object.entries(n).map(([x, v]) => [x, t ? Math.round((v / t) * 1000) / 1000 : 0]));
+    })(),
+    critShare: (() => {
+      let c = 0, t = 0;
+      for (const r of single) {
+        if (r.tier !== "legendary") continue;
+        t += r.pickRate;
+        if (itemRoles(r.items[0]).includes("crit")) c += r.pickRate;
+      }
+      return t ? Math.round((c / t) * 1000) / 1000 : 0;
     })(),
     boots: noBoots ? [] : boots,
     core,

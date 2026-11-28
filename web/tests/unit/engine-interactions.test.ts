@@ -311,7 +311,8 @@ describe("crit items need the crit style (kitFit)", () => {
     const crit = (i: number) => (k.items[String(i)] ?? []).includes("crit");
     let seen = 0;
     for (const c of champs) {
-      if ((c.styleShare?.crit ?? 1) >= TYPE_MIN) continue;
+      // critShare (all legendary buys) where the overlay has it: tanks' styleShare is a handful of styled picks
+      if ((c.critShare ?? c.styleShare?.crit ?? 1) >= TYPE_MIN) continue;
       const own = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? []), ...(c.laterSlots ?? []).flatMap((x) => x.items), ...(c.builds ?? []).flatMap((b) => [...(b.items ?? []), ...(b.rest ?? []), ...(b.full ?? [])])].map((x) => ownedId(itemId(x.icon)));
       if (own.some(crit)) continue;
       seen++;

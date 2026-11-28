@@ -178,6 +178,8 @@ export type OverlayChamp = {
   start?: Named[];
   /** Share of the champion's typed legendary buys that are AP and AD (site lib/champion-page.ts typeShare). */
   typeShare?: { ap: number; ad: number };
+  /** Share of all the champion's legendary buys that are crit items (site lib/champion-page.ts critShare). */
+  critShare?: number;
   /** Share of the champion's styled legendary buys per build style (site lib/champion-page.ts styleShare). */
   styleShare?: Record<string, number>;
   /** Build styles, best DeepScore first; nearBest: its win rate's 95% range overlaps the best's (Feeling lucky). */
@@ -1860,7 +1862,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // a crit item needs the crit style among the champion's own buys (styleShare, the switch gate's TYPE_MIN) or a
     // crit augment: a tank's AD share (Bloodmail, Bandlepipes) let Critical Missile rush Infinity Edge on Braum, Rammus
     // and Taric (out-of-pool sweep 2026-11-28)
-    const cs = champ0?.styleShare?.crit;
+    // (critShare over all legendary buys when the overlay has it: styleShare's styled-only denominator is a handful
+    // of picks for tanks, K'Sante crit 67%, Braum 5%)
+    const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
     if (RULES.kitFit.on && t.includes("crit") && cs !== undefined && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
     const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
     if (!p) return false;
