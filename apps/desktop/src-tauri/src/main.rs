@@ -141,6 +141,15 @@ fn owner_pc(app: AppHandle) -> bool {
     app.path().app_data_dir().is_ok_and(|d| d.join("record-offers").exists())
 }
 
+/// One whole line appended to a recording in a single write, one writer at a time: `writeln!` on a file writes in
+/// pieces, and two threads appending at once left a line cut into another (inputs.jsonl, NicoPC 2026-11-28).
+pub fn append_line(f: &mut std::fs::File, line: &str) -> std::io::Result<()> {
+    use std::io::Write;
+    static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    f.write_all(format!("{line}\n").as_bytes())
+}
+
 /// Owner recording: what the companion showed (its augment picks on a screen, the item path), a line each time it
 /// changes, to offers/shown.jsonl with the wall clock, so the capture review shows it beside each round (Nico
 /// 2026-11-28). Nothing is written without the `record-offers` file.
@@ -153,9 +162,8 @@ fn shown_log(app: AppHandle, line: serde_json::Value) {
     let dir = base.join("offers");
     let _ = std::fs::create_dir_all(&dir);
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
-    use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("shown.jsonl")) {
-        let _ = writeln!(f, "{}", serde_json::json!({"t": ms, "shown": line}));
+        let _ = append_line(&mut f, &serde_json::json!({"t": ms, "shown": line}).to_string());
     }
 }
 
@@ -434,7 +442,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let second =
-        CheckMenuItem::with_id(app, "second", "Full screen on a second monitor", true, second_on, None::<&str>)?;
+        CheckMenuItem::with_id(app, "second", "Full screen (on a second monitor if there is one)", true, second_on, None::<&str>)?;
     let gpu = CheckMenuItem::with_id(
         app,
         "gpu",

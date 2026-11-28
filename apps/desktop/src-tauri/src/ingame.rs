@@ -126,9 +126,8 @@ fn input_log(app: &AppHandle, line: serde_json::Value) {
     }
     let dir = base.join("offers");
     let _ = std::fs::create_dir_all(&dir);
-    use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("inputs.jsonl")) {
-        let _ = writeln!(f, "{line}");
+        let _ = crate::append_line(&mut f, &line.to_string());
     }
 }
 
@@ -181,9 +180,8 @@ fn record(app: &AppHandle, e: &augtrack::Event) {
         augtrack::Event::Late(id) => serde_json::json!({"t": ms, "late": id}),
         augtrack::Event::Hud { pick, replaced } => serde_json::json!({"t": ms, "hud": pick, "replaced": replaced}),
     };
-    use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("offers.jsonl")) {
-        let _ = writeln!(f, "{line}");
+        let _ = crate::append_line(&mut f, &line.to_string());
     }
 }
 

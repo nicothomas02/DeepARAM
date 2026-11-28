@@ -427,7 +427,15 @@ fn to_second_screen(app: &AppHandle) {
         .and_then(|p| rects.iter().position(|r| (r.0, r.1) == (p.position().x, p.position().y)))
         .unwrap_or(0);
     let game = augscan::game_window().map(|(x, y, w, h)| (x + w / 2, y + h / 2));
-    let Some(i) = other_monitor(&rects, game, primary) else { return };
+    let Some(i) = other_monitor(&rects, game, primary) else {
+        // One screen (Nico's XPS, 2026-11-28: "automatic fullscreen"): full screen there too, but only before the
+        // game is up (champion select), never popping over a running game.
+        if game.is_none() && !win.is_fullscreen().unwrap_or(false) {
+            let _ = win.set_fullscreen(true);
+            let _ = win.eval("window.setFull && window.setFull(true)");
+        }
+        return;
+    };
     let _ = win.set_fullscreen(false);
     let _ = win.set_position(PhysicalPosition::new(rects[i].0 + 40, rects[i].1 + 40));
     let _ = win.set_fullscreen(true);

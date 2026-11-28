@@ -60,7 +60,7 @@ fn record(kind: &str, script: &str) {
     let Some(path) = RECORD.lock().unwrap().clone() else { return };
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
-        let _ = writeln!(f, "{}", json!({"t": ms, "kind": kind, "js": script}));
+        let _ = crate::append_line(&mut f, &json!({"t": ms, "kind": kind, "js": script}).to_string());
     }
 }
 
