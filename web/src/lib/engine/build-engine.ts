@@ -1709,7 +1709,7 @@ export function splitFor(order: string[] | undefined, split: OverlayChamp["skill
 export const CRIT_CONVERTERS = new Set(["yasuo", "yone"]);
 /** Augments that give crit chance (simulator/data/augments.json stats.crit, 25% or more): critCapAhead looks ahead with one. */
 /** Crit item at overcap vs its best non-crit swap, simulator (research/crit-overcap): champKey -> item -> [swap, gain %]. */
-export const CRIT_OVERCAP = (critOvercapData as { champions: Record<string, Record<string, [number, number]>> }).champions;
+export const CRIT_OVERCAP = (critOvercapData as unknown as { champions: Record<string, Record<string, [number, number]>> }).champions;
 export const CRIT_AUGMENTS = new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
 
 /** The champion's lists without the items `gated` says lose their value (sealedUlt): a gated core item gives its place
