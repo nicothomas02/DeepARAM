@@ -5,7 +5,7 @@ import { loadSettings } from "@/lib/settings";
 import { BRACKET_LABEL, useBracket, type BracketKey } from "@/lib/bracket-pref";
 import { getParam, setParams } from "@/lib/url-state";
 import DataTable, { type Column } from "./DataTable";
-import { champStats, TIER_HELP, type PatchRow } from "@/lib/tiers";
+import { champStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tiers";
 import Skeleton from "@/components/Skeleton";
 import { tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
 import { useT } from "./I18n";
@@ -29,7 +29,7 @@ const DEEP: Column = {
   format: "deepscore",
   hint: TIER_HELP,
 };
-const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark" };
+const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build" };
 
 const CHANGE: Column = {
   key: "change",
@@ -126,6 +126,9 @@ type Props = {
    *  patch is out but its games aren't in yet, a notice says the numbers are the last patch's and changed champions get
    *  a Buffed or Nerfed mark. No estimated numbers. */
   patchDay?: { schedule: PatchSchedule; changes: Record<string, Record<string, "buff" | "nerf">> };
+  /** Champions whose builds get their own rows when the live patch is in view (data/estimates/tier_splits.json, by
+   *  name; lib/tiers.ts SPLIT_GAP). Nico 2026-11-28: "own row per build". */
+  splits?: TierSplits;
 };
 
 const BRACKET_LABELS = Object.entries(BRACKET_LABEL) as [string, string][];
@@ -141,6 +144,7 @@ export default function ChampionTiers({
   reliance = {},
   brackets = {},
   patchDay,
+  splits,
 }: Props) {
   const t = useT("tier-list");
   const tt = useT("tags");
@@ -232,15 +236,20 @@ export default function ChampionTiers({
         ? new Map(champStats(prevRows, new Set([before])).map((c) => [c.name, c]))
         : null;
     const bMatches = bRows && one ? { ...matches, [one]: bracketsHere![activeBracket]!.matches } : matches;
-    return champStats(bRows ?? rows, picked, bMatches).map((c) => {
+    // Build rows only with the live patch in view: the builds' leads are the live patch's.
+    return champStats(bRows ?? rows, picked, bMatches, false, undefined, picked.has(live) ? splits : undefined).map((c) => {
       const was = prev?.get(c.name);
-      // tier_was lets the table slide a changed tier in from the previous patch's (DataTable).
+      const g = games?.[c.name];
+      // tier_was lets the table slide a changed tier in from the previous patch's (DataTable); a build row had none.
+      // A build row's change is its champion's: the leads are the live patch's alone.
       return {
         ...c,
-        change: was === undefined ? null : c.win_rate - was.win_rate,
-        tier_was: was?.tier ?? null,
+        id: c.build ? `${c.name}:${c.build}` : c.name,
+        build: c.build ?? null,
+        change: was === undefined ? null : (c.champ_win_rate ?? c.win_rate) - was.win_rate,
+        tier_was: c.build ? null : (was?.tier ?? null),
         patch_mark: marks?.[c.name] ?? null,
-        games: one === live && activeBracket === "all" ? (games?.[c.name] ?? null) : null,
+        games: one === live && activeBracket === "all" && g != null ? Math.round(g * (c.build_share ?? 1)) : null,
         archetype: (tags[c.name] ?? [])
           .filter((t) => tagInfo[t]?.kind !== "play")
           .join(","),
@@ -270,6 +279,7 @@ export default function ChampionTiers({
     marks,
     bracketsHere,
     borrowed,
+    splits,
   ]);
 
   // Archetype filter (?tag=Mage,Poke): a champion shows when it has every picked tag. Tiers and

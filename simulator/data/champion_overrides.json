@@ -1466,6 +1466,12 @@
    },
    "why": "Lacerate spins around Ambessa (325 radius) and spins again at the end of the Drakehound's Step dash she always follows it with",
    "spinning": true
+  },
+  "R": {
+   "geometry": {
+    "move": "blink"
+   },
+   "why": "Public Execution: Ambessa blinks behind the farthest enemy champion in the line and seizes them (League wiki), so blink augments (Swift and Safe, Shadow Runner, Dashing) count it. Her innate Drakehound's Step dash after Q/W/E isn't counted: it needs a move or attack command during the lockout"
   }
  },
  "AurelionSol": {
