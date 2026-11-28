@@ -35,10 +35,12 @@ for k, p in paths.items():
     if not over: continue
     cands = sorted({c for v in ov.values() if v["champ"] == name for c in v["cands"] if cr.get(c, 0) == 0 and c not in p})
     if not cands: continue
-    todo.append((name, sk, p, over, cands, E[name][2] / 100, e))
-    for aug, _ in SCEN:
-        jobs[(sk, tuple(p), aug)] = None
-        for c in cands: jobs[(sk, tuple(c if i == over else i for i in p), aug)] = None
+    crits = [i for i in p if cr.get(i, 0) > 0]  # every crit item competes (Nico 2026-11-28), not only the one past 100%
+    for ci in crits:
+        todo.append((name, sk, p, ci, cands, E[name][2] / 100, e))
+        for aug, _ in SCEN:
+            jobs[(sk, tuple(p), aug)] = None
+            for c in cands: jobs[(sk, tuple(c if i == ci else i for i in p), aug)] = None
 with ThreadPoolExecutor(8) as ex:
     for j, v in zip(jobs, ex.map(lambda j: dps(j[0], list(j[1]), j[2]), jobs)): jobs[j] = v
 out = {}
@@ -54,8 +56,8 @@ for name, sk, p, over, cands, lam, e in todo:
         if None in g: continue
         ev = sum(wi * gi for wi, gi in zip(w, g))
         if best is None or ev > best[1]: best = (c, ev, g)
-    if best:
+    if best and (name not in out or best[1] > out[name]["expected_gain"]):
         out[name] = {"item": inm[over], "avg_aug_crit": round(100 * e, 1), "no_crit_aug": round(100 * w[0]), "swap": inm[best[0]],
                      "gain_none_25_50": [round(x, 1) for x in best[2]], "expected_gain": round(best[1], 1)}
-        print(name, out[name])
+for name, v in out.items(): print(name, v)
 json.dump(out, open(f"{H}/site_overcap.json", "w"), indent=1)

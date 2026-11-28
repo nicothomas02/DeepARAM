@@ -12,64 +12,64 @@
   "expected_gain": 8.5
  },
  "Tristana": {
-  "item": "Navori Flickerblade",
+  "item": "The Collector",
   "avg_aug_crit": 19.3,
   "no_crit_aug": 48,
   "swap": "Axiom Arc",
   "gain_none_25_50": [
-   -8.1,
-   -3.5,
-   -3.4
+   -4.6,
+   -0.1,
+   -0.4
   ],
-  "expected_gain": -5.7
+  "expected_gain": -2.3
  },
  "Tryndamere": {
-  "item": "The Collector",
+  "item": "Navori Flickerblade",
   "avg_aug_crit": 12.4,
   "no_crit_aug": 64,
   "swap": "The Bloodthirster",
   "gain_none_25_50": [
-   -4.6,
-   -3.8,
-   -4.2
+   -2.8,
+   -2.8,
+   -2.1
   ],
-  "expected_gain": -4.3
+  "expected_gain": -2.7
  },
  "Twitch": {
-  "item": "Lord Dominik's Regards",
+  "item": "Fiendhunter Bolts",
   "avg_aug_crit": 17.1,
   "no_crit_aug": 52,
   "swap": "Axiom Arc",
   "gain_none_25_50": [
-   -8.5,
-   -9.0,
-   -8.3
+   3.1,
+   2.8,
+   2.4
   ],
-  "expected_gain": -8.6
+  "expected_gain": 2.9
  },
  "Gangplank": {
-  "item": "Lord Dominik's Regards",
+  "item": "The Collector",
   "avg_aug_crit": 23.0,
   "no_crit_aug": 42,
   "swap": "Serpent's Fang",
   "gain_none_25_50": [
-   -15.3,
-   -9.5,
-   -9.5
+   -7.1,
+   -1.4,
+   -1.6
   ],
-  "expected_gain": -11.9
+  "expected_gain": -3.8
  },
  "Caitlyn": {
-  "item": "Lord Dominik's Regards",
+  "item": "Hexoptics C44",
   "avg_aug_crit": 23.2,
   "no_crit_aug": 42,
   "swap": "Axiom Arc",
   "gain_none_25_50": [
-   -16.5,
-   -10.7,
-   -10.6
+   -0.5,
+   7.2,
+   7.0
   ],
-  "expected_gain": -13.1
+  "expected_gain": 3.9
  },
  "Akshan": {
   "item": "Rapid Firecannon",
@@ -108,16 +108,16 @@
   "expected_gain": 8.1
  },
  "Lucian": {
-  "item": "Lord Dominik's Regards",
+  "item": "The Collector",
   "avg_aug_crit": 26.1,
   "no_crit_aug": 37,
   "swap": "Serpent's Fang",
   "gain_none_25_50": [
-   -15.7,
-   -16.4,
-   -12.2
+   -5.3,
+   -5.9,
+   -0.6
   ],
-  "expected_gain": -15.0
+  "expected_gain": -4.3
  },
  "Xayah": {
   "item": "Navori Flickerblade",
@@ -132,15 +132,15 @@
   "expected_gain": -3.3
  },
  "Nilah": {
-  "item": "Navori Flickerblade",
+  "item": "The Collector",
   "avg_aug_crit": 21.1,
   "no_crit_aug": 45,
   "swap": "Blade of The Ruined King",
   "gain_none_25_50": [
-   5.1,
-   11.0,
-   10.0
+   8.4,
+   13.9,
+   13.7
   ],
-  "expected_gain": 8.1
+  "expected_gain": 11.4
  }
 }

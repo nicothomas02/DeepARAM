@@ -542,6 +542,14 @@ describe("build engine", () => {
     expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critCapAhead");
+    // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
+    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    const yunara = champs.find((x) => x.id === "Yunara")!;
+    const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
+    const yBase = yp([]), yCap = yp([1047], [0.5]);
+    expect(yBase).toContain(3085);
+    expect(yCap).not.toContain(3085);
+    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
   }, 30_000);
 
   it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {

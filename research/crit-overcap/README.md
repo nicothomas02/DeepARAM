@@ -11,12 +11,17 @@ influence build we show". Mayhem turns crit past 100% into 0.75 Adaptive Force p
 - `overcap_table.py` -> web/src/data/crit-overcap.json: in game (It's Critical), crit item vs its best non-crit swap.
   The engine's crit cap (critOvercapWorth) swaps only on a gain.
 - `site_overcap.py` -> `site_overcap.json`: website card paths with average augment crit (Yun Tal counted at its
-  stacked +25%; Data Dragon lists 0). 12 of 42 crit champions' paths
-  pass 100% at their 4th crit item, by 11-26%. Simulator, weighted by how often they hold 0 / 1 / 2+ crit augments:
-  keeping the crit item wins for 7 (Caitlyn LDR -13.1% if swapped, Lucian -15.0, Gangplank -11.9, Twitch -8.6,
-  Tristana -5.7, Tryndamere -4.3, Xayah -3.3). The other 5 (Akshan, Jhin, Senna, Nilah, Sivir) gain from the swap even with
-  no crit augment, so that's the simulator preferring another item, not overcap, and real builds pick the crit item.
-  Verdict: average augment crit doesn't change the website path.
+  stacked +25%; Data Dragon lists 0). 12 of 42 crit champions' paths pass 100%, by 11-26%. Every crit item in the path
+  competes (Nico 2026-11-28: "compare all crit items before making decision"): each one swapped for each non-crit
+  option, simulator, weighted by how often players hold 0 / 1 / 2+ crit augments; the best swap per champion:
+  - No swap gains (keep every crit item): Tristana, Tryndamere, Gangplank, Lucian, Xayah (Navori -3.3%: its cooldown
+    passive keeps it on Xayah).
+  - Gains only with a crit augment, a real overcap case: Caitlyn's Hexoptics C44 -> Axiom Arc (-0.5% with none, +7.2%
+    with one; +3.9% expected).
+  - Gains even with no crit augment, so the simulator prefers another item regardless of overcap and real builds pick
+    the crit item: Sivir (Navori), Akshan and Jhin (Rapid Firecannon), Senna (Statikk Shiv), Nilah (Collector),
+    Twitch (Fiendhunter Bolts).
+  Verdict: no website path change; Caitlyn's is the one candidate (simulator only).
 
 ## Anvils and other non-item crit (Nico's live recordings, 60 games, 2026-11-10 to 11-27)
 
