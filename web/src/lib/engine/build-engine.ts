@@ -24,6 +24,7 @@ import augmentShiftData from "../../data/augment-item-shift.json";
 import typeSwitchData from "../../data/augment-type-switch.json";
 import augmentConvertersData from "../../data/augment-converters.json";
 import augmentLeanInData from "../../data/augment-lean-in.json";
+import upgradeTimingData from "../../data/upgrade-timing.json";
 import critOvercapData from "../../data/crit-overcap.json";
 import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
 import { COMBO_CAP, COMBO_ODDS } from "./combo";
@@ -34,7 +35,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.39";
+export const ENGINE_VERSION = "1.4.40";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -104,6 +105,7 @@ export const RULES: Record<string, Rule> = {
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
+  upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
   augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
   pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
   ownerAugmentItems: { source: "assumption", on: true, why: "Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: \"even if increase is slight\"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated." },
@@ -1256,6 +1258,8 @@ export function slotCue(
  *  and pairs where following the pull did clearly worse (z >= 3), which no rule may push. */
 export type LeanIn = { name: string; items: number[]; how: "measured" | "kit" | null; kit: string[]; scaling: boolean; blocked: number[]; blockedVsSquishy?: number[] };
 export const LEAN_IN = (augmentLeanInData as unknown as { pairs: Record<string, LeanIn> }).pairs;
+// Simulator Upgrade timing per augment and champion (champKey): the upgraded item and the slot it wins from.
+const UPGRADE_TIMING = (upgradeTimingData as { augments: Record<string, Record<string, { item: number; slot: number }>> }).augments;
 const SHIFT_ALL = (augmentShiftData as { pairs: Record<string, Record<string, number[]>> }).pairs;
 const dropPairs = (drop: (a: string, i: number) => boolean): Record<string, Record<string, number[]>> =>
   Object.fromEntries(Object.entries(SHIFT_ALL).map(([a, m]) => [a, Object.fromEntries(Object.entries(m).filter(([i]) => !drop(a, Number(i))))]));
@@ -2077,7 +2081,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // Rush (augmentRush): an augment whose holders build one item far more AND earlier (augment-item-shift.json, real
   // lobbies: build z >= 3, early z >= 2, +15 pts build share, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's
   // -> Zhonya's) puts that item in the core and makes it Next. Smaller pulls only nudge the order (augmentShift).
-  const rushed: { item: Named; by: number }[] = [];
+  const rushed: { item: Named; by: number; sim?: boolean }[] = [];
   const augName0 = (id: number) => picks?.augments[id]?.[0] ?? `#${id}`;
   const converted: { item: Named; by: number; does: string }[] = [];
   const must = mustHave(game.champ);
@@ -2123,9 +2127,12 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   if (RULES.augmentRush.on && k) {
     const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     for (const a of taken) {
-      const top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {})
+      let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {})
         .filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)))
         .sort((x, y) => y[1][4] - x[1][4])[0];
+      // upgradeTiming: no data rush, but the simulator times the upgraded item earlier on this champion
+      const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : undefined;
+      if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) { top = [String(timed.item), []]; applied("upgradeTiming"); }
       if (!top) continue;
       const id = Number(top[0]);
       if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
@@ -2151,7 +2158,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const pos = flex !== undefined ? flex : must.size && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon))) ? coreLen : coreLen - 1;
       if (flex === undefined && pos === coreLen) applied("mustCore");
       build.splice(Math.min(Math.max(pos, 0), build.length), 0, it);
-      rushed.push({ item: it, by: a });
+      rushed.push({ item: it, by: a, sim: !!timed && Number(top[0]) === timed.item });
       applied("augmentRush");
     }
     // the path then follows this re-planned list, not the per-slot picks (they'd list the rushed item twice)
@@ -2339,7 +2346,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   }
   for (const r of [...rushed].reverse()) {
     const idx = next.findIndex((it) => itemId(it.icon) === itemId(r.item.icon));
-    if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(r.by)}: players who take it rush this`);
+    if (idx >= 0 && !timing.some((t) => t.item === next[idx]))
+      front(idx, r.sim ? `${augName(r.by)}: worth buying next here (simulator, estimated)` : `${augName(r.by)}: players who take it rush this`);
   }
   const upgraded = new Map<number, string>();
   for (const a of taken) for (const id of UPGRADES[a] ?? []) if (RULES.upgradeLabel.on) upgraded.set(id, augName(a));

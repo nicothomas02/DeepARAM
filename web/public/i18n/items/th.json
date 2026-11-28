@@ -106,5 +106,15 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "ผลดีภายในบิลด์ที่ทำครบ",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "ผลดีภายในบิลด์ที่ทำครบจะเทียบไอเทมกับบิลด์ที่ทำครบอื่น ๆ ของแชมเปี้ยนที่ใช้มัน แชมเปี้ยนที่เกมซึ่งทำบิลด์ครบมักไปได้ดีหรือแย่กว่าอยู่แล้วจึงไม่ส่งผลดีหรือผลเสียต่อไอเทม อยู่อันดับ {n} จาก {total} ไอเทมระดับตำนานตามเกณฑ์นี้"
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "ผลดีภายในบิลด์ที่ทำครบจะเทียบไอเทมกับบิลด์ที่ทำครบอื่น ๆ ของแชมเปี้ยนที่ใช้มัน แชมเปี้ยนที่เกมซึ่งทำบิลด์ครบมักไปได้ดีหรือแย่กว่าอยู่แล้วจึงไม่ส่งผลดีหรือผลเสียต่อไอเทม อยู่อันดับ {n} จาก {total} ไอเทมระดับตำนานตามเกณฑ์นี้",
+ "What it's built for": "ซื้อไว้เพื่ออะไร",
+ "#{rank} of {of}": "อันดับ {rank} จาก {of}",
+ "{v} alive": "{v} รอดชีวิต",
+ "{v} damage taken": "{v} ความเสียหายที่ได้รับ",
+ "{v} damage blocked": "{v} ความเสียหายที่กันได้",
+ "{v} healing": "{v} การฮีล",
+ "{v} shielding": "{v} โล่",
+ "{v} heals and shields": "{v} ฮีลและโล่",
+ "{v} crowd control": "{v} การควบคุม",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "อันดับของไอเทมนี้ในบรรดาไอเทมสิบชิ้นที่แชมเปียนแต่ละตัวถือบ่อยที่สุด ตัดสินจากสิ่งที่บทบาทของแชมเปียนซื้อไอเทมเพื่อมัน: ตัวจำลองเล่นบิลด์จริงทั้งแบบมีและไม่มีแต่ละไอเทม และสัดส่วนของความเสียหาย ความเสียหายที่ได้รับ การควบคุม การฮีล และโล่ของแต่ละบทบาทปรับจากอัตราชนะจริงของไอเทม (แพตช์ {patch}) บทบาทที่ส่วนผสมไม่ดีกว่าความเสียหายอย่างเดียวในสองแพตช์จะถูกตัดสินจากความเสียหาย"
 }

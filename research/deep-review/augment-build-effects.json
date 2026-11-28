@@ -1,0 +1,2188 @@
+[
+ {
+  "augment": "All For You",
+  "id": 1141,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "hsp"
+  ],
+  "holders": 179,
+  "pulls": [
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 12.6,
+    "z": 5.4,
+    "early_pts": 2.1,
+    "z_early": 0.9,
+    "fits": []
+   },
+   {
+    "item": "Dawncore",
+    "id": 6621,
+    "build_pts": 12.4,
+    "z": 4.9,
+    "early_pts": -2.3,
+    "z_early": -1.5,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 11.9,
+    "z": 4.9,
+    "early_pts": 1.0,
+    "z_early": 0.4,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Echoes of Helia",
+    "id": 6620,
+    "build_pts": 7.2,
+    "z": 3.2,
+    "early_pts": -3.1,
+    "z_early": -0.9,
+    "fits": []
+   },
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": -5.5,
+    "z": -3.4,
+    "early_pts": 0.0,
+    "z_early": 1.8,
+    "fits": []
+   },
+   {
+    "item": "Luden's Echo",
+    "id": 6655,
+    "build_pts": -7.4,
+    "z": -3.8,
+    "early_pts": -3.0,
+    "z_early": -1.7,
+    "fits": []
+   }
+  ],
+  "text": "Your heals and shields on allied champions are increased in effectiveness by 30%."
+ },
+ {
+  "augment": "Arcane Axiom",
+  "id": 3118,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 51,
+  "pulls": [],
+  "text": "Scoring a takedown against an enemy champion within 3 seconds of damaging them refunds 15 to 30 (by level) of your ultimate ability's total cooldown."
+ },
+ {
+  "augment": "Biggest Snowball Ever",
+  "id": 1329,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ad",
+   "ah",
+   "ap",
+   "slow"
+  ],
+  "holders": 185,
+  "pulls": [],
+  "text": "Upgrades your into a massive snowball, empowering it with an increased size radius and the ability to pass through non-champions. The snowball additionally explodes upon impact of the target hit to deal 200 to 350 (by level) (+ 100% bonus AD) (+ 60% AP) magic damage to all nearby enemies, knock them up for 0.75 seconds, and slow them by 20% for 2 seconds. Additionally, your cooldown is reduced equivalent to 100 ability haste. If is not equipped, you will be prompted to replace one of your summoner spells with . Non-champions hit by the snowball are stunned for 1.25 seconds."
+ },
+ {
+  "augment": "Blade Waltz",
+  "id": 1006,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ad",
+   "ah",
+   "ap",
+   "onhit"
+  ],
+  "holders": 135,
+  "pulls": [],
+  "text": "Replace a summoner spell with 20px|link= Blade Waltz. Blade Waltz: Blink to the target enemy champion. You then blink to the nearest other enemy champion every 0.25 seconds over the next 1.75 seconds, blinking up to 7 additional times. The last blink targets the primary target. Each time you blink to an enemy, deal 30 to 150 (by level) (+ 10% bonus AD) (+ 6% AP) physical damage to them and apply on-hit effects at 50% effectiveness, up to a total of 30*6 to 150*6 (by level) (+ % bonus AD) (+ % AP) (45 second cooldown). While Blade Waltz is active, you are untargetable and unable to act. This effect will end prematurely if there are no longer any nearby valid targets to blink to. An enemy can be blinked to more than once if there are no other valid targets in range."
+ },
+ {
+  "augment": "Blue Barrier",
+  "id": 3051,
+  "sim": "No effect in the simulator: it depends on an effect the simulator doesn't model yet",
+  "rewards": [
+   "mana"
+  ],
+  "holders": 53,
+  "pulls": [],
+  "text": "Gain a shield equal to 200 to 450 (by level) of mana spent for 1.5 seconds. Shields can stack between multiple triggers of this effect, though not refreshing the duration of previous shields. Each shield instance is capped at a strength of 300 to 800 (by level)."
+ },
+ {
+  "augment": "Brass Blast",
+  "id": 3071,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 21,
+  "pulls": [
+   {
+    "item": "Malignance",
+    "id": 3118,
+    "build_pts": 6.0,
+    "z": 3.1,
+    "early_pts": 0.0,
+    "z_early": 1.5,
+    "fits": []
+   }
+  ],
+  "text": "Replace a summoner spell with '. 20px|link= Brass Blast -"
+ },
+ {
+  "augment": "Chain Reaction",
+  "id": 2078,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 52,
+  "pulls": [],
+  "text": "Upgrades one of your champion's abilities that has a knock back effect, empowering the ability to trigger a chain reaction effect when displaced champions hit other champions or terrain within 200 units. If a knocked back champion collides with another enemy champion during their displacement, the champions they collided with are dealt 100 to 400 (by level) magic damage and knocked up for 0.5 seconds. If they collide with terrain during their displacement, they will rebound to take 150 to 800 (by level) magic damage and become knocked up for 0.75 seconds and stunned for 0.5 seconds. The knock up duration is increased to up to 1.1 seconds based on how long the ability's cooldown is. If the upgraded ability is an ultimate, this effect deals 250% damage, increasing the champion collision damage to 100*2.5 to 400*2.5 (by level) and the terrain collision damage to 150*2.5 to 800*2.5 (by level)."
+ },
+ {
+  "augment": "Empowered By The Faithful",
+  "id": 2004,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "hsp"
+  ],
+  "holders": 70,
+  "pulls": [
+   {
+    "item": "Ardent Censer",
+    "id": 3504,
+    "build_pts": 17.7,
+    "z": 5.9,
+    "early_pts": 2.5,
+    "z_early": 0.9,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 13.4,
+    "z": 4.8,
+    "early_pts": 2.4,
+    "z_early": 0.8,
+    "fits": []
+   },
+   {
+    "item": "Dawncore",
+    "id": 6621,
+    "build_pts": 10.5,
+    "z": 3.5,
+    "early_pts": -2.7,
+    "z_early": -1.6,
+    "fits": [
+     "hsp"
+    ]
+   }
+  ],
+  "text": "Granting a heal or shield to an allied champion blesses them for 8 seconds. Whenever a blessed ally damages an enemy champion, you generate a stack of Devotion, stacking up to 50 times. Upon reaching maximum stacks, you unleash a shockwave that expands from your location in a massive radius and deals 50 to 300 (by level) (+ 750% heal and shield power) magic damage to enemies hit. Enemy champions damaged below a percentage of their maximum health equal to 25% of your heal and shield power are executed."
+ },
+ {
+  "augment": "Enchanting Butterflies",
+  "id": 3163,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ap",
+   "hp",
+   "hsp"
+  ],
+  "holders": 36,
+  "pulls": [
+   {
+    "item": "Staff of Flowing Water",
+    "id": 6616,
+    "build_pts": 10.9,
+    "z": 4.3,
+    "early_pts": -2.3,
+    "z_early": -1.0,
+    "fits": [
+     "ap",
+     "hsp"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 9.2,
+    "z": 3.2,
+    "early_pts": -4.9,
+    "z_early": -1.6,
+    "fits": [
+     "hp",
+     "hsp"
+    ]
+   }
+  ],
+  "text": "Healing or shielding an allied champion causes a Butterfly to gather around you, up to 7. While you have Butterflies, your next instance of damage against an enemy champion fires all of your collected Butterflies at them, with the first one dealing 50 to 100 (by level) (+ 10% AP) (+ 1% bonus health) (+ 3 per 1% heal and shield power) magic damage and all subsequent Butterflies dealingfor a total damage of 50+(50*0.75*6) to 100+(100*0.75*6) (by level) (+ % AP) (+ % bonus health) (+ per 1% heal and shield power)."
+ },
+ {
+  "augment": "Flash 2",
+  "id": 1348,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 12,
+  "pulls": [],
+  "text": "Replace a summoner spell with '. Additionally, gain 70 summoner spell haste."
+ },
+ {
+  "augment": "Flashbang",
+  "id": 1187,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ad",
+   "ah",
+   "ap",
+   "slow"
+  ],
+  "holders": 20,
+  "pulls": [],
+  "text": "Using creates an explosion around the blink location that deals 70 to 240 (by level) (+ 70% AD) (+ 60% AP) magic damage to nearby enemies and slows them by 35% for 1.25 seconds. Additionally, the cooldown of your resets upon your death. This augment cannot be rolled unless you have the Flashy augment. If is not equipped, you will be prompted to replace one of your summoner spells with ."
+ },
+ {
+  "augment": "Flashy",
+  "id": 1116,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 133,
+  "pulls": [],
+  "text": "Your now has 3 charges with a between casts (120 seconds recharge time for all 3 charges). If is not equipped, you will be prompted to replace one of your summoner spells with ."
+ },
+ {
+  "augment": "Fortified",
+  "id": 3265,
+  "sim": "modeled",
+  "rewards": [
+   "armor"
+  ],
+  "holders": 0,
+  "pulls": [],
+  "text": "Increase your bonus armor by 25%. Additionally, gain 20 bonus armor."
+ },
+ {
+  "augment": "Fruitify",
+  "id": 3121,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "hp",
+   "mana"
+  ],
+  "holders": 27,
+  "pulls": [
+   {
+    "item": "Knight's Vow",
+    "id": 3109,
+    "build_pts": 4.3,
+    "z": 3.6,
+    "early_pts": 0.0,
+    "z_early": -0.4,
+    "fits": [
+     "hp"
+    ]
+   }
+  ],
+  "text": "Enemy champions that you score a takedown against drop 3/4/5/6 (by level) Honeyfruit at the location of their death for 10 seconds. You and allied champions can step over a Honeyfruit to consume it, healing for 6% of maximum health and restoring 6% of maximum mana as well as 10 energy and Fury (if applicable)."
+ },
+ {
+  "augment": "Get Jinxed",
+  "id": 3004,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 62,
+  "pulls": [],
+  "text": "Replace a summoner spell with '. 20px|link= Get Jinxed!:"
+ },
+ {
+  "augment": "Group Hug",
+  "id": 3149,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "hsp"
+  ],
+  "holders": 0,
+  "pulls": [],
+  "text": "Upgrades one of your champion's abilities that can target allied champions and has a heal or shield effect, empowering the ability's cast to also target two of the closest allied champions within 600 units of the primary target."
+ },
+ {
+  "augment": "Growth Spurt",
+  "id": 1401,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 111,
+  "pulls": [
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": -5.4,
+    "z": -3.0,
+    "early_pts": 0.0,
+    "z_early": -0.0,
+    "fits": []
+   }
+  ],
+  "text": "Replace a summoner spell with '. 20px|link= Growth Spurt:"
+ },
+ {
+  "augment": "Holy Snowball",
+  "id": 1392,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 56,
+  "pulls": [],
+  "text": "After using the spell from , you become invulnerable for 1.5 seconds upon arrival. Additionally, your cooldown is reduced equivalent to 100 ability haste. If is not equipped, you will be prompted to replace one of your summoner spells with ."
+ },
+ {
+  "augment": "Homeguard",
+  "id": 1105,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 228,
+  "pulls": [
+   {
+    "item": "Yun Tal Wildarrows",
+    "id": 3032,
+    "build_pts": -3.1,
+    "z": -3.3,
+    "early_pts": 0.0,
+    "z_early": 0.2,
+    "fits": []
+   }
+  ],
+  "text": "Gain 100% bonus movement speed. This bonus is lost for 6 seconds after taking damage."
+ },
+ {
+  "augment": "Icathia's Fall",
+  "id": 1361,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "immolate"
+  ],
+  "holders": 88,
+  "pulls": [
+   {
+    "item": "Sunfire Aegis",
+    "id": 3068,
+    "build_pts": 57.8,
+    "z": 29.5,
+    "early_pts": 4.6,
+    "z_early": 1.4,
+    "fits": [
+     "immolate"
+    ]
+   },
+   {
+    "item": "Hollow Radiance",
+    "id": 6664,
+    "build_pts": 53.4,
+    "z": 23.2,
+    "early_pts": 6.0,
+    "z_early": 1.7,
+    "fits": [
+     "immolate"
+    ]
+   },
+   {
+    "item": "Sundered Sky",
+    "id": 6610,
+    "build_pts": -5.1,
+    "z": -3.2,
+    "early_pts": 0.0,
+    "z_early": -1.5,
+    "fits": []
+   }
+  ],
+  "text": "quest (Augment_ARAM_Quest_VoidImmolation): upgrades an Immolate item into Void Immolation"
+ },
+ {
+  "augment": "Ice Cold",
+  "id": 1044,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [
+   "ms",
+   "slow"
+  ],
+  "holders": 353,
+  "pulls": [
+   {
+    "item": "Rylai's Crystal Scepter",
+    "id": 3116,
+    "build_pts": 25.6,
+    "z": 15.4,
+    "early_pts": 8.4,
+    "z_early": 3.2,
+    "fits": [
+     "slow"
+    ]
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": 6.4,
+    "z": 3.5,
+    "early_pts": -4.2,
+    "z_early": -1.7,
+    "fits": []
+   },
+   {
+    "item": "Zhonya's Hourglass",
+    "id": 3157,
+    "build_pts": -6.1,
+    "z": -3.7,
+    "early_pts": -1.7,
+    "z_early": -0.5,
+    "fits": []
+   }
+  ],
+  "text": "Your slowing effects reduce the movement speed of targets by an additional 75."
+ },
+ {
+  "augment": "It's Go Time",
+  "id": 2125,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 31,
+  "pulls": [],
+  "text": "Upgrades one of your champion's abilities that has a duration-based effect, empowering the ability to grant 25 to 45 (by level) bonus movement speed for the effect's duration."
+ },
+ {
+  "augment": "Kill Secured",
+  "id": 2026,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 88,
+  "pulls": [],
+  "text": "Gain 60% bonus movement speed towards enemy champions below 40% of their maximum health."
+ },
+ {
+  "augment": "Lil' Extra Help",
+  "id": 2096,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [
+   "as"
+  ],
+  "holders": 121,
+  "pulls": [
+   {
+    "item": "Malignance",
+    "id": 3118,
+    "build_pts": -4.8,
+    "z": -3.1,
+    "early_pts": 0.0,
+    "z_early": 0.6,
+    "fits": []
+   }
+  ],
+  "text": "Upgrades one of your champion's abilities that has an effect which empowers your basic attacks for a duration, further enhancing the attacks by granting you 150 (melee) / 100 (ranged) bonus attack range and 75% (melee) / 40% (ranged) bonus attack speed while the effect is active."
+ },
+ {
+  "augment": "Mad Scientist",
+  "id": 1053,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "ah",
+   "hp",
+   "ms"
+  ],
+  "holders": 212,
+  "pulls": [
+   {
+    "item": "Blade of The Ruined King",
+    "id": 3153,
+    "build_pts": -4.0,
+    "z": -3.0,
+    "early_pts": 0.0,
+    "z_early": 0.0,
+    "fits": []
+   }
+  ],
+  "text": "Upon acquiring this augment and each time you respawn, gain either 30% adaptive force, 20% bonus health, and 40% increased size or 70 ability haste, 40% bonus movement speed, and 40% reduced size."
+ },
+ {
+  "augment": "Mercy's Strike",
+  "id": 2133,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "as",
+   "hsp"
+  ],
+  "holders": 83,
+  "pulls": [
+   {
+    "item": "Runaan's Hurricane",
+    "id": 3085,
+    "build_pts": 5.9,
+    "z": 3.8,
+    "early_pts": 0.0,
+    "z_early": -2.3,
+    "fits": [
+     "as"
+    ]
+   },
+   {
+    "item": "Guinsoo's Rageblade",
+    "id": 3124,
+    "build_pts": 4.1,
+    "z": 3.0,
+    "early_pts": 0.0,
+    "z_early": -0.8,
+    "fits": [
+     "as"
+    ]
+   }
+  ],
+  "text": "Upgrades one of your champion's abilities, empowering the ability's cast to enhance your next basic attack. The enhanced attack has 300 bonus range, gains 75% bonus attack speed, and deals bonus magic damage equal to 3% (+ 2% per 10% heal and shield power) of the target's maximum health. If the target is a turret, the damage is modified to 2.5% of the target's maximum health bonus magic damage."
+ },
+ {
+  "augment": "Minionmancer",
+  "id": 1104,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "hp"
+  ],
+  "holders": 48,
+  "pulls": [],
+  "text": "Your pets deal 40% increased damage as well as gain 40% bonus health and size."
+ },
+ {
+  "augment": "Multishot",
+  "id": 2055,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [],
+  "holders": 67,
+  "pulls": [],
+  "text": "Assigns quests that require you to hit enemy champions with a specific ability's missile a number of times (counts up to 1 hit per champion per cast instance). There are six quest tiers, and each completed tier rewards you with an additional missile fired on the ability's cast. The reward effect also modifies the ability to fire all of its missiles in a cone. Subsequent missile hits from the same cast against the same enemy deal 30% damage. Hit requirements as denoted below are rounded down to whole numbers, with a minimum value of 1."
+ },
+ {
+  "augment": "Mystic Guard",
+  "id": 3264,
+  "sim": "modeled",
+  "rewards": [
+   "mr"
+  ],
+  "holders": 0,
+  "pulls": [],
+  "text": "Increase your bonus magic resistance by 25%. Additionally, gain 20 bonus magic resistance."
+ },
+ {
+  "augment": "Nature is Healing",
+  "id": 2043,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 62,
+  "pulls": [],
+  "text": "Upon entering a patch of brush, you are healed forover 1.5 seconds (20 second cooldown per brush patch)."
+ },
+ {
+  "augment": "Nightstalking",
+  "id": 1326,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 283,
+  "pulls": [
+   {
+    "item": "The Collector",
+    "id": 6676,
+    "build_pts": 7.0,
+    "z": 3.6,
+    "early_pts": 4.5,
+    "z_early": 2.0,
+    "fits": []
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": -3.4,
+    "z": -3.0,
+    "early_pts": 0.0,
+    "z_early": -1.2,
+    "fits": []
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": -3.2,
+    "z": -3.4,
+    "early_pts": 0.0,
+    "z_early": -1.4,
+    "fits": []
+   }
+  ],
+  "text": "Scoring a takedown against an enemy champion within 3 seconds of damaging them renders you invisible for 1.5 seconds, during which you also gain 40% bonus movement speed. Attacking or casting abilites ends the stealth immediately."
+ },
+ {
+  "augment": "One Hit Wonder",
+  "id": 3060,
+  "sim": "No effect in the simulator: it depends on an effect the simulator doesn't model yet",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 41,
+  "pulls": [
+   {
+    "item": "Cosmic Drive",
+    "id": 4629,
+    "build_pts": 7.4,
+    "z": 6.2,
+    "early_pts": 0.0,
+    "z_early": 0.7,
+    "fits": [
+     "ah"
+    ]
+   },
+   {
+    "item": "Imperial Mandate",
+    "id": 4005,
+    "build_pts": 2.9,
+    "z": 3.6,
+    "early_pts": 0.0,
+    "z_early": -0.7,
+    "fits": [
+     "ah"
+    ]
+   }
+  ],
+  "text": "The cooldown of one of your champion's abilities is no longer affected by ability haste. In return, that ability now deals 7.5% increased damage per 10 ability haste you have."
+ },
+ {
+  "augment": "Overextender",
+  "id": 2119,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [],
+  "holders": 22,
+  "pulls": [],
+  "text": "Your launch with the Cannon Launcher is now empowered, increasing the launch range by 12,000 units and the impact damage by 50%, as well as the travel speed by a significant amount. Additionally, your is now functional and is upgraded to . This augment is only available on the 20px|link= Butcher's Bridge map. Total launch range is 18,500 units, reduced to 16,500 after your team's Outer turret is destroyed. Increased impact damage is 120*1.5 to 460*1.5 (by level) magic damage."
+ },
+ {
+  "augment": "Pandora's Box",
+  "id": 12317,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [],
+  "holders": 101,
+  "pulls": [],
+  "text": "Gain one random Prismatic-tier augment. Additionally, your current augments transform into an equal number of completely random Prismatic-tier ones."
+ },
+ {
+  "augment": "Pin Cushion",
+  "id": 2135,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 32,
+  "pulls": [],
+  "text": "Upgrades one of your champion's abilities that has a duration-based effect, empowering it to cause basic attacks during the ability's effect to apply Nail stacks against enemy champions. At the end of the ability's duration, or if you die, the stacks on all targets are consumed, dealing 20 to 60 (by level) physical damage per Nail stack on the target. If this effect would deal lethal damage to the target, the stacks are consumed immediately. Additionally, once a target's stacks are consumed, you gain 10 bonus movement speed per consumed stack for 3 seconds."
+ },
+ {
+  "augment": "Pinball",
+  "id": 1358,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 140,
+  "pulls": [
+   {
+    "item": "Infinity Edge",
+    "id": 3031,
+    "build_pts": -4.4,
+    "z": -3.0,
+    "early_pts": 0.0,
+    "z_early": -1.3,
+    "fits": []
+   }
+  ],
+  "text": "Your is empowered to instead throw a pinball, which deals 100 to 500 (by level) bonus true damage and ricochets off of terrain that it collides with. Each time the pinball ricochets, its remaining travel distance is reset, it increases in radius by 25%, deals 20% increased damage, and reduces remaining cooldown by 30%. The pinball can ricochet up to 4 times, for a maximum radius increase of 100% and a damage increase of 80%. Additionally, your cooldown is reduced equivalent to 50 ability haste. If is not equipped, you will be prompted to replace one of your summoner spells with ."
+ },
+ {
+  "augment": "Poltergeist",
+  "id": 1347,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 48,
+  "pulls": [],
+  "text": "Replace a summoner spell with '. 20px|link= Poltergeist:"
+ },
+ {
+  "augment": "Pressure Cooker",
+  "id": 2102,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [
+   "burn",
+   "hp"
+  ],
+  "holders": 152,
+  "pulls": [
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": 14.7,
+    "z": 6.0,
+    "early_pts": 0.9,
+    "z_early": 0.9,
+    "fits": [
+     "hp"
+    ]
+   },
+   {
+    "item": "Sunfire Aegis",
+    "id": 3068,
+    "build_pts": 6.5,
+    "z": 3.4,
+    "early_pts": 6.2,
+    "z_early": 1.9,
+    "fits": [
+     "hp"
+    ]
+   },
+   {
+    "item": "Unending Despair",
+    "id": 2502,
+    "build_pts": 8.3,
+    "z": 3.2,
+    "early_pts": -1.4,
+    "z_early": -0.4,
+    "fits": [
+     "hp"
+    ]
+   },
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": -4.1,
+    "z": -3.1,
+    "early_pts": 0.0,
+    "z_early": -0.3,
+    "fits": []
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -4.7,
+    "z": -3.3,
+    "early_pts": 0.0,
+    "z_early": -1.0,
+    "fits": []
+   }
+  ],
+  "text": "burn aura: damage over time scaling with 1% of your maximum health, 5% burn vamp, range grows 300/500/600"
+ },
+ {
+  "augment": "Quickstep",
+  "id": 2064,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [],
+  "holders": 56,
+  "pulls": [],
+  "text": "Upgrades one of your champion's abilities, empowering the ability's cast to cause you to dash up to 350 units towards your cursor."
+ },
+ {
+  "augment": "RISE",
+  "id": 3159,
+  "sim": "No effect in the simulator: it depends on an effect the simulator doesn't model yet",
+  "rewards": [],
+  "holders": 11,
+  "pulls": [],
+  "text": "Your ultimate ability now gains a recast for 5 seconds if you kill an enemy champion within 3 seconds of damaging them with the spell. This may occur up to 2 times from the ultimate's initial cast, for a total of two recasts. The recast mimics the active effects of the ultimate ability as it was initially cast, but causes it to also deal 25% more damage than the previous cast."
+ },
+ {
+  "augment": "Searing Dawn",
+  "id": 1072,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 120,
+  "pulls": [
+   {
+    "item": "Morellonomicon",
+    "id": 3165,
+    "build_pts": 6.8,
+    "z": 3.9,
+    "early_pts": -1.8,
+    "z_early": -1.1,
+    "fits": [
+     "ah"
+    ]
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": 6.3,
+    "z": 3.1,
+    "early_pts": -2.4,
+    "z_early": -0.7,
+    "fits": []
+   },
+   {
+    "item": "Imperial Mandate",
+    "id": 4005,
+    "build_pts": 4.6,
+    "z": 3.0,
+    "early_pts": 6.6,
+    "z_early": 2.3,
+    "fits": [
+     "ah"
+    ]
+   }
+  ],
+  "text": "Gain Sunlight. Sunlight: Your damaging abilities mark enemies, causing them to take 40 to 200 (by level) bonus magic damage from your ally's next basic attack or ability hit against them (0.75-second cooldown per target)."
+ },
+ {
+  "augment": "Shadow Runner",
+  "id": 1073,
+  "sim": "No effect in the simulator: it depends on movement or brush",
+  "rewards": [
+   "ms"
+  ],
+  "holders": 322,
+  "pulls": [
+   {
+    "item": "Voltaic Cyclosword",
+    "id": 6699,
+    "build_pts": 5.6,
+    "z": 4.1,
+    "early_pts": -2.1,
+    "z_early": -0.6,
+    "fits": []
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": -3.9,
+    "z": -3.4,
+    "early_pts": 1.1,
+    "z_early": 0.8,
+    "fits": []
+   }
+  ],
+  "text": "After dashing, blinking, or exiting stealth, gain 300 bonus movement speed for 2 seconds."
+ },
+ {
+  "augment": "Shark Bait",
+  "id": 2032,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [
+   "ms",
+   "slow"
+  ],
+  "holders": 42,
+  "pulls": [],
+  "text": "Upon taking fatal damage, you become a Shark Bait, causing you to enter a zombie state for 3.5 seconds, during which your movement speed is set to a static 400, you gain ghosting, and enemies within 400 units of you are slowed by 40%. At the end of the duration, a massive shark emerges from beneath you that lets out a powerful chomp (400 radius), dealing 120 to 350 (by level) (+ 30% of target's missing health) magic damage to all enemies within the area and knocking them up for 1 second. While under the zombie state, you are able to move and become invulnerable, untargetable, and immune to crowd control, but you are also rendered unable to declare basic attacks, cast abilities, use summoner spells, and activate items."
+ },
+ {
+  "augment": "Slime Time",
+  "id": 3262,
+  "sim": "No effect in the simulator: it depends on an effect the simulator doesn't model yet",
+  "rewards": [
+   "ah",
+   "hp"
+  ],
+  "holders": 0,
+  "pulls": [],
+  "text": "Automatically cast Unstable Matter, releasing a burst of slime in a 450 radius around you and dealing 40 to 80 (by level) magic damage to enemies hit (6 second cooldown). Additionally, hitting a champion secretes a slime blob toward a nearby location. Both you and enemy champions can interact with the blob by moving over it; you may consume it to heal yourself for 6 to 15 (by level) of your maximum health, while an enemy may destroy it to deny the effect."
+ },
+ {
+  "augment": "Snowday",
+  "id": 2088,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 82,
+  "pulls": [],
+  "text": "Your deals 100% increased damage and has its cooldown reduced equivalent to 100 ability haste. If is not equipped, you will be prompted to replace one of your summoner spells with ."
+ },
+ {
+  "augment": "Sonata",
+  "id": 1420,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ah",
+   "ap",
+   "ms"
+  ],
+  "holders": 219,
+  "pulls": [
+   {
+    "item": "Ardent Censer",
+    "id": 3504,
+    "build_pts": 11.9,
+    "z": 5.6,
+    "early_pts": -2.5,
+    "z_early": -0.8,
+    "fits": [
+     "ap",
+     "ms"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 11.0,
+    "z": 5.2,
+    "early_pts": 0.2,
+    "z_early": 0.1,
+    "fits": []
+   },
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 8.3,
+    "z": 4.1,
+    "early_pts": 4.8,
+    "z_early": 1.9,
+    "fits": [
+     "ah",
+     "ap"
+    ]
+   },
+   {
+    "item": "Dawncore",
+    "id": 6621,
+    "build_pts": 6.5,
+    "z": 3.1,
+    "early_pts": -1.9,
+    "z_early": -1.1,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Imperial Mandate",
+    "id": 4005,
+    "build_pts": -4.7,
+    "z": -3.0,
+    "early_pts": -1.1,
+    "z_early": -0.4,
+    "fits": [
+     "ah",
+     "ap"
+    ]
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -7.0,
+    "z": -3.7,
+    "early_pts": -3.8,
+    "z_early": -1.3,
+    "fits": [
+     "ap"
+    ]
+   }
+  ],
+  "text": "Alternate between automatically casting a modified version of Aria of Perseverance and modified Song of Celerity, with the former being cast first (10 second cooldown). Aria of Perseverance: Heal yourself for 60 (+ 60% AP) and send out a tone to the allied champion within 1000 units that heals them for the same amount. Additionally, generate an that grants you and tagged allied champions a 80 (+ 40% AP) shield for 1.5 seconds. Song of Celerity: Gain 30% bonus movement speed for 7 seconds. If you take damage during this time, the duration ends prematurely once or if 3 seconds have elapsed. Additionally, generate an that grants tagged allied champions 20% bonus movement speed for 3 seconds."
+ },
+ {
+  "augment": "Sonic Boom",
+  "id": 1076,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ah",
+   "slow"
+  ],
+  "holders": 148,
+  "pulls": [
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 13.5,
+    "z": 5.5,
+    "early_pts": 6.9,
+    "z_early": 2.7,
+    "fits": [
+     "ah"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 11.7,
+    "z": 4.5,
+    "early_pts": 3.5,
+    "z_early": 1.2,
+    "fits": []
+   },
+   {
+    "item": "Bandlepipes",
+    "id": 2524,
+    "build_pts": 5.6,
+    "z": 3.8,
+    "early_pts": 0.0,
+    "z_early": -1.1,
+    "fits": [
+     "ah",
+     "slow"
+    ]
+   },
+   {
+    "item": "Malignance",
+    "id": 3118,
+    "build_pts": -5.5,
+    "z": -3.2,
+    "early_pts": 0.0,
+    "z_early": -0.5,
+    "fits": [
+     "ah"
+    ]
+   }
+  ],
+  "text": "Granting a buff, heal, or shield to your ally deals 30 to 150 (by level) true damage to enemies within 450 units of them and slows targets by 30% for 2 seconds (2 second cooldown)."
+ },
+ {
+  "augment": "Sound Barrier",
+  "id": 3025,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ah",
+   "hsp",
+   "ms"
+  ],
+  "holders": 10,
+  "pulls": [],
+  "text": "Your shields on yourself or allies grant ghosting and 20 to 40 (by level) (+ 0.5% per 1% heal and shield power) bonus movement speed that decays over 1.5 seconds (1.5-second cooldown per target)."
+ },
+ {
+  "augment": "Spin Me Right Round",
+  "id": 1386,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [
+   "ad",
+   "ah",
+   "as",
+   "onhit"
+  ],
+  "holders": 25,
+  "pulls": [
+   {
+    "item": "Jak'Sho, The Protean",
+    "id": 6665,
+    "build_pts": 5.7,
+    "z": 3.2,
+    "early_pts": 0.0,
+    "z_early": -1.1,
+    "fits": []
+   },
+   {
+    "item": "Terminus",
+    "id": 3302,
+    "build_pts": 3.1,
+    "z": 3.2,
+    "early_pts": 0.0,
+    "z_early": -0.5,
+    "fits": [
+     "ad",
+     "as",
+     "onhit"
+    ]
+   }
+  ],
+  "text": "Replace a summoner spell with Heroic Swing (, starts post-effect). Heroic Swing - Active: You can activate Heroic Swing three times before the ability goes on cooldown, and you can use the third cast only after 0.5 seconds of the second cast. An attack or movement command may be inputted to use the second and third casts. 20px|link= First Cast: Fire a hook in the target direction that embeds in the first terrain hit for 2 seconds. Heroic Swing's second cast can be used while the hook is attached. If the hook fails to attach or you become immobilized, grounded, or polymorphed within the duration, Heroic Swing is cancelled and placed on full cooldown. 20px|link= Second Cast: Swing around the terrain in either a clockwise or counterclockwise direction based on the position of the cursor , stopping upon colliding with an enemy champion or terrain. While swinging, fire at the nearest visible enemy within your (minimum 400 units) every to deal them 15 to 75 (by level) (+ 15% AD) (1 + 0.3 per 100% bonus attack speed) physical damage and apply on-hit effects for each shot, with on-hit damage reduced to 25% effectiveness. The dash will be interrupted if you are affected by any immobilizing or polymorphing crowd control during the dash. Third Cast: End the swing by jumping to the target location and fire one last shot at a nearby visible enemy."
+ },
+ {
+  "augment": "Spirit Bomb",
+  "id": 2104,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "ap",
+   "hsp"
+  ],
+  "holders": 71,
+  "pulls": [
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 11.3,
+    "z": 4.0,
+    "early_pts": 2.3,
+    "z_early": 0.8,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Staff of Flowing Water",
+    "id": 6616,
+    "build_pts": 10.5,
+    "z": 3.8,
+    "early_pts": 1.2,
+    "z_early": 0.5,
+    "fits": [
+     "ap",
+     "hsp"
+    ]
+   },
+   {
+    "item": "Ardent Censer",
+    "id": 3504,
+    "build_pts": 11.3,
+    "z": 3.6,
+    "early_pts": 1.7,
+    "z_early": 0.6,
+    "fits": [
+     "ap",
+     "hsp"
+    ]
+   }
+  ],
+  "text": "Your healing and shielding on yourself or allies builds up a Spirit Bomb on top of you. Once you have healed and shielded a combined total of 200 to 3000 (by level), you toss the Spirit Bomb onto the allied champion over 1.1 seconds. Upon impact, the Spirit Bomb explodes in a 475 radius to heal allied champions within the area for 12% (+ 2.5% per 100 AP) of their missing health and grants them a shield for 2 seconds that absorbs damage equal to 15% (+ 2% per 100 AP) of their current health. Healing and shielding from this effect do not count toward the Spirit Bomb's trigger condition."
+ },
+ {
+  "augment": "Stackosaurus Rex",
+  "id": 1204,
+  "sim": "No effect in the simulator: it depends on doubles permanent stacks, which the simulator assumes at a fixed count",
+  "rewards": [],
+  "holders": 41,
+  "pulls": [
+   {
+    "item": "Iceborn Gauntlet",
+    "id": 6662,
+    "build_pts": 3.3,
+    "z": 3.0,
+    "early_pts": 0.0,
+    "z_early": 0.3,
+    "fits": []
+   }
+  ],
+  "text": "Increase the number of permanent stacks you gain from abilities by 100%."
+ },
+ {
+  "augment": "Steadfaster Presence",
+  "id": 3263,
+  "sim": "modeled",
+  "rewards": [
+   "armor",
+   "mr"
+  ],
+  "holders": 0,
+  "pulls": [],
+  "text": "Gain 20% tenacity and increase your bonus armor and bonus magic resistance by 16%. While below 40% maximum health, these bonuses are doubled to 40% tenacity and 32% increased bonus armor and magic resistance."
+ },
+ {
+  "augment": "Terrain'd",
+  "id": 2129,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [
+   "ap"
+  ],
+  "holders": 28,
+  "pulls": [
+   {
+    "item": "Bloodletter's Curse",
+    "id": 8010,
+    "build_pts": 7.1,
+    "z": 6.5,
+    "early_pts": 0.0,
+    "z_early": 0.0,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": 11.2,
+    "z": 4.4,
+    "early_pts": 1.1,
+    "z_early": 0.4,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Imperial Mandate",
+    "id": 4005,
+    "build_pts": 9.3,
+    "z": 4.0,
+    "early_pts": -2.4,
+    "z_early": -1.8,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Blackfire Torch",
+    "id": 2503,
+    "build_pts": 6.5,
+    "z": 3.6,
+    "early_pts": 0.0,
+    "z_early": 0.4,
+    "fits": [
+     "ap"
+    ]
+   }
+  ],
+  "text": "Upgrades one of your champion's abilities that spawns terrain, empowering the ability to deal 20 to 180 (by level) (+ 20% AP) magic damage to enemies near the terrain. This damage is increasedif the ability is an ultimate."
+ },
+ {
+  "augment": "Totentanz",
+  "id": 3079,
+  "sim": "No effect in the simulator: it depends on summoner spells, Snowball or Flash",
+  "rewards": [],
+  "holders": 23,
+  "pulls": [
+   {
+    "item": "Voltaic Cyclosword",
+    "id": 6699,
+    "build_pts": 5.7,
+    "z": 3.3,
+    "early_pts": 0.0,
+    "z_early": -2.2,
+    "fits": []
+   },
+   {
+    "item": "Youmuu's Ghostblade",
+    "id": 3142,
+    "build_pts": 3.4,
+    "z": 3.2,
+    "early_pts": 0.0,
+    "z_early": -0.5,
+    "fits": []
+   }
+  ],
+  "text": "Replace a summoner spell with '. 20px|link= A Dance with Death:"
+ },
+ {
+  "augment": "Transmute: Chaos",
+  "id": 1243,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [],
+  "holders": 185,
+  "pulls": [],
+  "text": "Gain two completely random augments, excluding the other two offerings in your current assortment."
+ },
+ {
+  "augment": "Transmute: Prismatic",
+  "id": 1238,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [],
+  "holders": 844,
+  "pulls": [
+   {
+    "item": "Blackfire Torch",
+    "id": 2503,
+    "build_pts": -2.4,
+    "z": -3.2,
+    "early_pts": 0.4,
+    "z_early": 0.2,
+    "fits": []
+   }
+  ],
+  "text": "Gain one random Prismatic-tier augment."
+ },
+ {
+  "augment": "Ultimate Recursion",
+  "id": 3055,
+  "sim": "modeled",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 76,
+  "pulls": [
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": 8.0,
+    "z": 3.2,
+    "early_pts": -3.9,
+    "z_early": -1.3,
+    "fits": []
+   }
+  ],
+  "text": "Gain 50 ultimate haste."
+ },
+ {
+  "augment": "Urf's Champion",
+  "id": 1154,
+  "sim": "No effect in the simulator: it depends on abilities the simulator can't tell apart",
+  "rewards": [],
+  "holders": 106,
+  "pulls": [],
+  "text": "quest (Augment_ARAM_Quest_UrfsChampion)"
+ },
+ {
+  "augment": "Wee Woo Wee Woo",
+  "id": 1005,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "hsp",
+   "ms"
+  ],
+  "holders": 120,
+  "pulls": [
+   {
+    "item": "Staff of Flowing Water",
+    "id": 6616,
+    "build_pts": 17.5,
+    "z": 7.5,
+    "early_pts": -3.6,
+    "z_early": -1.4,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Ardent Censer",
+    "id": 3504,
+    "build_pts": 18.5,
+    "z": 6.8,
+    "early_pts": -7.4,
+    "z_early": -2.5,
+    "fits": [
+     "hsp",
+     "ms"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 16.0,
+    "z": 5.9,
+    "early_pts": 4.5,
+    "z_early": 1.5,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 13.4,
+    "z": 5.2,
+    "early_pts": 6.0,
+    "z_early": 2.2,
+    "fits": []
+   },
+   {
+    "item": "Dawncore",
+    "id": 6621,
+    "build_pts": 13.8,
+    "z": 5.0,
+    "early_pts": -2.1,
+    "z_early": -1.3,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Luden's Echo",
+    "id": 6655,
+    "build_pts": -6.0,
+    "z": -3.0,
+    "early_pts": 0.0,
+    "z_early": 1.2,
+    "fits": []
+   }
+  ],
+  "text": "Gain key=% (by level) (based on target ally's missing health) bonus movement speed while facing toward nearby allied champions, lingering for 2 seconds after no longer facing them. Your heals and shields are also increased by key=% (by level)."
+ },
+ {
+  "augment": "Windspeaker's Blessing",
+  "id": 1095,
+  "sim": "No effect in the simulator: it depends on allies",
+  "rewards": [
+   "armor",
+   "hsp",
+   "mr"
+  ],
+  "holders": 107,
+  "pulls": [
+   {
+    "item": "Moonstone Renewer",
+    "id": 6617,
+    "build_pts": 15.7,
+    "z": 6.3,
+    "early_pts": 1.3,
+    "z_early": 0.5,
+    "fits": []
+   },
+   {
+    "item": "Dawncore",
+    "id": 6621,
+    "build_pts": 10.3,
+    "z": 3.9,
+    "early_pts": -1.5,
+    "z_early": -0.9,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Whispering Circlet",
+    "id": 2526,
+    "build_pts": 10.0,
+    "z": 3.9,
+    "early_pts": 0.1,
+    "z_early": 0.0,
+    "fits": [
+     "hsp"
+    ]
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -7.4,
+    "z": -3.4,
+    "early_pts": 0.0,
+    "z_early": -0.3,
+    "fits": []
+   }
+  ],
+  "text": "Your heals and shields on yourself or allies grant the target 30 to 60 (by level) bonus armor and bonus magic resistance for 3 seconds."
+ },
+ {
+  "augment": "Donation",
+  "id": 1384,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [],
+  "holders": 206,
+  "pulls": [
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": 6.1,
+    "z": 3.3,
+    "early_pts": -4.0,
+    "z_early": -1.4,
+    "fits": []
+   },
+   {
+    "item": "Stormsurge",
+    "id": 4646,
+    "build_pts": 4.7,
+    "z": 3.3,
+    "early_pts": -5.4,
+    "z_early": -1.6,
+    "fits": []
+   },
+   {
+    "item": "Void Staff",
+    "id": 3135,
+    "build_pts": 4.4,
+    "z": 3.1,
+    "early_pts": -1.8,
+    "z_early": -1.2,
+    "fits": []
+   }
+  ],
+  "text": "Gain 1750 gold upon acquiring this augment."
+ },
+ {
+  "augment": "Transmute: Gold",
+  "id": 1237,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [],
+  "holders": 327,
+  "pulls": [
+   {
+    "item": "The Collector",
+    "id": 6676,
+    "build_pts": -3.5,
+    "z": -3.0,
+    "early_pts": 1.9,
+    "z_early": 0.8,
+    "fits": []
+   }
+  ],
+  "text": "Gain one random Gold-tier augment."
+ },
+ {
+  "augment": "Ultra Hydra",
+  "id": 2141,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "hydra"
+  ],
+  "holders": 86,
+  "pulls": [
+   {
+    "item": "Profane Hydra",
+    "id": 6698,
+    "build_pts": 59.2,
+    "z": 54.1,
+    "early_pts": 10.5,
+    "z_early": 4.0,
+    "fits": [
+     "hydra",
+     "named"
+    ]
+   },
+   {
+    "item": "Titanic Hydra",
+    "id": 3748,
+    "build_pts": 56.8,
+    "z": 40.4,
+    "early_pts": 6.5,
+    "z_early": 2.2,
+    "fits": [
+     "hydra",
+     "named"
+    ]
+   },
+   {
+    "item": "Ravenous Hydra",
+    "id": 3074,
+    "build_pts": 57.7,
+    "z": 38.5,
+    "early_pts": 11.2,
+    "z_early": 3.5,
+    "fits": [
+     "hydra",
+     "named"
+    ]
+   },
+   {
+    "item": "Infinity Edge",
+    "id": 3031,
+    "build_pts": -6.9,
+    "z": -3.2,
+    "early_pts": -11.5,
+    "z_early": -4.1,
+    "fits": []
+   },
+   {
+    "item": "Sundered Sky",
+    "id": 6610,
+    "build_pts": -9.3,
+    "z": -4.3,
+    "early_pts": 0.0,
+    "z_early": -3.6,
+    "fits": []
+   }
+  ],
+  "text": "You can now purchase Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra in spite of the item limit imposed by Hydra. Purchasing a Legendary-tier Hydra item (excluding Stridebreaker) grants you a Tiamat for free. Quest: Obtain Profane Hydra, Ravenous Hydra, and Titanic Hydra. Reward: Upon completing your Quest, convert the items you obtained for the quest into Ultra Hydra."
+ },
+ {
+  "augment": "Upgrade Collector",
+  "id": 1320,
+  "sim": "modeled",
+  "rewards": [],
+  "holders": 288,
+  "pulls": [
+   {
+    "item": "The Collector",
+    "id": 6676,
+    "build_pts": 49.7,
+    "z": 22.8,
+    "early_pts": 5.2,
+    "z_early": 2.8,
+    "fits": [
+     "named"
+    ]
+   },
+   {
+    "item": "Serylda's Grudge",
+    "id": 6694,
+    "build_pts": 4.3,
+    "z": 3.1,
+    "early_pts": -8.2,
+    "z_early": -2.6,
+    "fits": []
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": -2.9,
+    "z": -3.2,
+    "early_pts": 0.0,
+    "z_early": 0.4,
+    "fits": []
+   },
+   {
+    "item": "Sundered Sky",
+    "id": 6610,
+    "build_pts": -2.9,
+    "z": -3.2,
+    "early_pts": 0.0,
+    "z_early": -1.4,
+    "fits": []
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "id": 3085,
+    "build_pts": -3.9,
+    "z": -3.3,
+    "early_pts": -3.8,
+    "z_early": -1.3,
+    "fits": []
+   },
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": -2.8,
+    "z": -3.3,
+    "early_pts": 0.0,
+    "z_early": -0.9,
+    "fits": []
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": -3.0,
+    "z": -3.6,
+    "early_pts": 0.0,
+    "z_early": -0.7,
+    "fits": []
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -4.0,
+    "z": -3.9,
+    "early_pts": 0.0,
+    "z_early": -0.5,
+    "fits": []
+   }
+  ],
+  "text": "Upgrades The Collector, empowering Death to have its execution threshold increased by 0.5% each time you kill an enemy champion, capped at a threshold of 12.5% of the target's maximum health, and Taxes to generate a further 25 gold (total 50 gold) from kills. Additionally, gain 250 gold."
+ },
+ {
+  "augment": "Upgrade Death's Dance",
+  "id": 2157,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "ad"
+  ],
+  "holders": 80,
+  "pulls": [
+   {
+    "item": "Death's Dance",
+    "id": 6333,
+    "build_pts": 36.0,
+    "z": 11.7,
+    "early_pts": 8.5,
+    "z_early": 2.8,
+    "fits": [
+     "ad",
+     "named"
+    ]
+   },
+   {
+    "item": "Ravenous Hydra",
+    "id": 3074,
+    "build_pts": 5.2,
+    "z": 3.0,
+    "early_pts": 0.0,
+    "z_early": 0.4,
+    "fits": [
+     "ad"
+    ]
+   }
+  ],
+  "text": "Upgrades Death's Dance, empowering Ignore Pain with an increased damage reduction of 40% (melee) / 15% (ranged) and Defy with an increased heal AD ratio of 125% bonus AD. Defy's healing is also granted instantly upon the passive effect being triggered rather than over 2 seconds. Additionally, gain 250 gold."
+ },
+ {
+  "augment": "Upgrade Immolate",
+  "id": 1319,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "immolate"
+  ],
+  "holders": 148,
+  "pulls": [
+   {
+    "item": "Sunfire Aegis",
+    "id": 3068,
+    "build_pts": 31.5,
+    "z": 18.2,
+    "early_pts": 3.5,
+    "z_early": 1.0,
+    "fits": [
+     "immolate",
+     "named"
+    ]
+   },
+   {
+    "item": "Hollow Radiance",
+    "id": 6664,
+    "build_pts": 26.3,
+    "z": 11.8,
+    "early_pts": 7.8,
+    "z_early": 2.3,
+    "fits": [
+     "immolate",
+     "named"
+    ]
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": 10.9,
+    "z": 4.5,
+    "early_pts": 0.6,
+    "z_early": 0.6,
+    "fits": []
+   },
+   {
+    "item": "Warmog's Armor",
+    "id": 3083,
+    "build_pts": 7.9,
+    "z": 3.0,
+    "early_pts": -9.4,
+    "z_early": -2.9,
+    "fits": []
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -4.9,
+    "z": -3.4,
+    "early_pts": 0.0,
+    "z_early": 0.0,
+    "fits": []
+   }
+  ],
+  "text": "Upgrades Bami's Cinder, Hollow Radiance, Sunfire Aegis, and Void Immolation, empowering Immolate to additionally grant you 12 gold per tick for each enemy champion afflicted by its effect. Additionally, gain 250 gold."
+ },
+ {
+  "augment": "Upgrade Infinity Edge",
+  "id": 1336,
+  "sim": "modeled",
+  "rewards": [
+   "crit"
+  ],
+  "holders": 600,
+  "pulls": [
+   {
+    "item": "Infinity Edge",
+    "id": 3031,
+    "build_pts": 30.6,
+    "z": 19.7,
+    "early_pts": 28.9,
+    "z_early": 16.0,
+    "fits": [
+     "crit",
+     "named"
+    ]
+   },
+   {
+    "item": "Bloodthirster",
+    "id": 3072,
+    "build_pts": 10.8,
+    "z": 7.3,
+    "early_pts": -2.5,
+    "z_early": -1.7,
+    "fits": []
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "id": 3036,
+    "build_pts": 6.6,
+    "z": 4.1,
+    "early_pts": -3.5,
+    "z_early": -1.8,
+    "fits": [
+     "crit"
+    ]
+   },
+   {
+    "item": "Maw of Malmortius",
+    "id": 3156,
+    "build_pts": 2.1,
+    "z": 3.3,
+    "early_pts": -3.4,
+    "z_early": -1.6,
+    "fits": []
+   },
+   {
+    "item": "Manamune",
+    "id": 3004,
+    "build_pts": -2.2,
+    "z": -3.1,
+    "early_pts": -9.9,
+    "z_early": -3.3,
+    "fits": []
+   },
+   {
+    "item": "Nashor's Tooth",
+    "id": 3115,
+    "build_pts": -2.0,
+    "z": -3.6,
+    "early_pts": 0.0,
+    "z_early": -0.4,
+    "fits": []
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "id": 3032,
+    "build_pts": -5.1,
+    "z": -4.1,
+    "early_pts": 0.4,
+    "z_early": 0.2,
+    "fits": []
+   },
+   {
+    "item": "Malignance",
+    "id": 3118,
+    "build_pts": -2.6,
+    "z": -4.2,
+    "early_pts": 0.0,
+    "z_early": -0.4,
+    "fits": []
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": -2.8,
+    "z": -4.6,
+    "early_pts": 0.0,
+    "z_early": 0.2,
+    "fits": []
+   },
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": -3.4,
+    "z": -4.8,
+    "early_pts": 0.0,
+    "z_early": -0.6,
+    "fits": []
+   },
+   {
+    "item": "Blackfire Torch",
+    "id": 2503,
+    "build_pts": -3.0,
+    "z": -4.9,
+    "early_pts": 0.0,
+    "z_early": 0.4,
+    "fits": []
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": -5.0,
+    "z": -6.2,
+    "early_pts": 0.0,
+    "z_early": -1.1,
+    "fits": []
+   },
+   {
+    "item": "Liandry's Torment",
+    "id": 6653,
+    "build_pts": -4.6,
+    "z": -6.3,
+    "early_pts": 0.0,
+    "z_early": -0.6,
+    "fits": []
+   }
+  ],
+  "text": "Upgrades Infinity Edge, empowering it to gain Excoriate. Additionally, gain 500 gold. Excoriate: Gain a random amount of bonus critical strike damage that scales up to 50% of your critical strike chance, with the value of this amount changing every 0.25 seconds."
+ },
+ {
+  "augment": "Upgrade Ravenous Hydra",
+  "id": 2140,
+  "sim": "modeled",
+  "rewards": [
+   "ah",
+   "hydra"
+  ],
+  "holders": 62,
+  "pulls": [
+   {
+    "item": "Ravenous Hydra",
+    "id": 3074,
+    "build_pts": 50.0,
+    "z": 27.9,
+    "early_pts": 14.6,
+    "z_early": 4.6,
+    "fits": [
+     "ah",
+     "hydra",
+     "named"
+    ]
+   }
+  ],
+  "text": "Upgrades Ravenous Hydra, increasing its life steal stat to 20% and empowering Cleave to trigger its effect on ability hits against enemies (1 second cooldown per ability). Additionally, gain 500 gold."
+ },
+ {
+  "augment": "Upgrade Sheen",
+  "id": 1996,
+  "sim": "modeled",
+  "rewards": [
+   "spellblade"
+  ],
+  "holders": 257,
+  "pulls": [
+   {
+    "item": "Trinity Force",
+    "id": 3078,
+    "build_pts": 11.4,
+    "z": 7.0,
+    "early_pts": 0.0,
+    "z_early": 0.0,
+    "fits": [
+     "spellblade"
+    ]
+   },
+   {
+    "item": "Lich Bane",
+    "id": 3100,
+    "build_pts": 7.6,
+    "z": 6.5,
+    "early_pts": 7.0,
+    "z_early": 2.1,
+    "fits": [
+     "spellblade"
+    ]
+   },
+   {
+    "item": "Essence Reaver",
+    "id": 3508,
+    "build_pts": 7.8,
+    "z": 5.6,
+    "early_pts": 3.9,
+    "z_early": 2.3,
+    "fits": [
+     "spellblade"
+    ]
+   },
+   {
+    "item": "Dusk and Dawn",
+    "id": 2510,
+    "build_pts": 6.1,
+    "z": 4.5,
+    "early_pts": 5.5,
+    "z_early": 1.8,
+    "fits": [
+     "spellblade"
+    ]
+   },
+   {
+    "item": "Iceborn Gauntlet",
+    "id": 6662,
+    "build_pts": 3.6,
+    "z": 4.3,
+    "early_pts": 0.0,
+    "z_early": 0.6,
+    "fits": [
+     "spellblade"
+    ]
+   }
+  ],
+  "text": "Upgrades all Spellblade items, empowering the passive effect to deal additional bonus physical damage equal to 4% of the target's maximum health and heal you for 3.5% of the target's maximum health. Additionally, gain 250 gold."
+ },
+ {
+  "augment": "Upgrade Stormsurge",
+  "id": 3150,
+  "sim": "modeled",
+  "rewards": [
+   "ap"
+  ],
+  "holders": 110,
+  "pulls": [
+   {
+    "item": "Stormsurge",
+    "id": 4646,
+    "build_pts": 52.0,
+    "z": 19.9,
+    "early_pts": 9.2,
+    "z_early": 3.0,
+    "fits": [
+     "ap",
+     "named"
+    ]
+   },
+   {
+    "item": "Shadowflame",
+    "id": 4645,
+    "build_pts": 10.4,
+    "z": 3.5,
+    "early_pts": -1.1,
+    "z_early": -0.3,
+    "fits": [
+     "ap"
+    ]
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "id": 3089,
+    "build_pts": 9.2,
+    "z": 3.1,
+    "early_pts": -5.5,
+    "z_early": -1.9,
+    "fits": [
+     "ap"
+    ]
+   }
+  ],
+  "text": "Upgrades Stormsurge, empowering Squall to strike the area around the primary target with lightning (350 radius) after its delay, dealing magic damage equal to 10% (+ 2% per 100 AP) of the target's maximum health to enemies hit. Enemy champions hit by the blast are also inflicted with Squall, causing lightning to strike the area around them after the same delay, dealing the same damage. Subsequent blasts from these secondary targets do not inflict Squall to champions hit. Additionally, gain 500 gold. Squall's electric field from the target dying before the lightning strike does not apply this augment's effects."
+ },
+ {
+  "augment": "Upgrade Sundered Sky",
+  "id": 2143,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "ah"
+  ],
+  "holders": 30,
+  "pulls": [
+   {
+    "item": "Sundered Sky",
+    "id": 6610,
+    "build_pts": 24.7,
+    "z": 8.1,
+    "early_pts": 8.9,
+    "z_early": 3.1,
+    "fits": [
+     "ah",
+     "named"
+    ]
+   }
+  ],
+  "text": "Upgrades Sundered Sky, empowering Lightshield Strike with an increased heal health ratio of 9% of your missing health and a reduced cooldown of 5 seconds. Additionally, gain 500 gold."
+ },
+ {
+  "augment": "Upgrade Sword of Blossoming Dawn",
+  "id": 1379,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "as"
+  ],
+  "holders": 31,
+  "pulls": [
+   {
+    "item": "Runaan's Hurricane",
+    "id": 3085,
+    "build_pts": 10.6,
+    "z": 6.6,
+    "early_pts": 0.0,
+    "z_early": 1.4,
+    "fits": [
+     "as"
+    ]
+   }
+  ],
+  "text": "Upgrades Sword of Blossoming Dawn, empowering Peppermint to have its healing increased by 250%. Additionally, you gain 100% bonus attack speed."
+ },
+ {
+  "augment": "Upgrade Zhonya's",
+  "id": 1318,
+  "sim": "No effect in the simulator: it depends on gold, items or random augments",
+  "rewards": [
+   "ah",
+   "ms",
+   "stasis"
+  ],
+  "holders": 259,
+  "pulls": [
+   {
+    "item": "Zhonya's Hourglass",
+    "id": 3157,
+    "build_pts": 58.2,
+    "z": 29.2,
+    "early_pts": 17.9,
+    "z_early": 7.5,
+    "fits": [
+     "stasis",
+     "named"
+    ]
+   },
+   {
+    "item": "Heartsteel",
+    "id": 3084,
+    "build_pts": -3.8,
+    "z": -3.3,
+    "early_pts": 0.0,
+    "z_early": 1.2,
+    "fits": []
+   },
+   {
+    "item": "Spirit Visage",
+    "id": 3065,
+    "build_pts": -3.5,
+    "z": -3.3,
+    "early_pts": 0.0,
+    "z_early": -0.9,
+    "fits": [
+     "ah"
+    ]
+   },
+   {
+    "item": "Riftmaker",
+    "id": 4633,
+    "build_pts": -4.5,
+    "z": -3.4,
+    "early_pts": 1.6,
+    "z_early": 0.6,
+    "fits": [
+     "ah"
+    ]
+   }
+  ],
+  "text": "Upgrades Seeker's Armguard, Wooglet's Witchcap, and Zhonya's Hourglass, empowering Stasis to cleanse you of all crowd control and allow you to move during its active effect, during which time you also gain 50% bonus movement speed. Additionally, the cooldown of Stasis is reduced to 45 seconds."
+ },
+ {
+  "augment": "Weapon of Destiny",
+  "id": 3081,
+  "sim": "No effect in the simulator: it depends on dying, reviving or takedowns",
+  "rewards": [],
+  "holders": 163,
+  "pulls": [
+   {
+    "item": "Endless Hunger",
+    "id": 2517,
+    "build_pts": 8.3,
+    "z": 7.3,
+    "early_pts": 7.0,
+    "z_early": 2.7,
+    "fits": []
+   },
+   {
+    "item": "Stormsurge",
+    "id": 4646,
+    "build_pts": 4.8,
+    "z": 3.2,
+    "early_pts": -4.6,
+    "z_early": -1.5,
+    "fits": []
+   },
+   {
+    "item": "Death's Dance",
+    "id": 6333,
+    "build_pts": 4.8,
+    "z": 3.2,
+    "early_pts": 5.3,
+    "z_early": 1.8,
+    "fits": []
+   },
+   {
+    "item": "The Collector",
+    "id": 6676,
+    "build_pts": -5.6,
+    "z": -3.2,
+    "early_pts": 0.3,
+    "z_early": 0.2,
+    "fits": []
+   }
+  ],
+  "text": "Upon acquiring this augment, the first eligible Legendary item in your inventory is granted the Weapon of Destiny passive effect. Weapon of Destiny: Scoring a takedown against an enemy champion within 3 seconds of damaging them permanently increases the gold value of all on this item by exactly 200 gold, shared equally among them. This item can no longer be sold. Weapon of Destiny scans each item slot in your inventory (from slots 1-6) for an eligible Legendary item, granting the passive effect to the first eligible item that is found."
+ }
+]
