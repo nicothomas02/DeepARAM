@@ -3,8 +3,9 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
+import augmentShift from "@/data/augment-item-shift.json";
 
 // Champion x augment x item interactions (interaction sweep 2026-11-28, thread "Find champion, augment and item
 // interaction bugs"). Every champion takes each of its top pool augments plus every augment that lifts an item limit
@@ -28,11 +29,16 @@ function sweep() {
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
     const steps: Step[] = [];
+    const inPool = new Set(Object.values(picks.champions).flatMap((l) => l.map((x) => x[0])));
+    const outOfPool = [...new Set([...AUGMENT_ITEMS.map((x) => x.augment), ...Object.keys(CONVERTERS).map(Number), ...Object.keys(TYPE_SWITCH).map(Number), ...Object.keys(augmentShift.pairs).map(Number)])]
+      .filter((a) => a >= 1000 && !inPool.has(a));
     for (const c of champs) {
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
       const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
       const special = new Set([...LIFTERS, ...Object.keys(QUEST_ITEMS).map(Number), 1319, 2140, 1029, 1044, 3081]);
-      const augs = [...new Set([...pool.slice(0, 10), ...pool.filter((a) => special.has(a))])];
+      // plus every augment the engine has data for that no current pool offers (Critical Missile and others from
+      // older patches: Riot brings augments back, Nico 2026-11-28), so their rules stay tested
+      const augs = [...new Set([...pool.slice(0, 10), ...pool.filter((a) => special.has(a)), ...outOfPool])];
       const core = (c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && legend(i));
       for (const a of augs) for (const items of [[], core.slice(0, 1)]) {
         const game: GameState = { champ: c.id, items, level: 6 + items.length * 3, t: 300 + items.length * 300, gold: 0 };
@@ -292,5 +298,26 @@ describe("owning a part keeps the item", () => {
       expect(o2.path.map((x) => ownedId(itemId(x.icon))), `${s.champ.id} taken ${s.taken} holds ${part} of ${nx}`).toContain(nx);
     }
     expect(seen).toBeGreaterThan(500);
+  }, 300_000);
+});
+
+describe("crit items need the crit style (kitFit)", () => {
+  // Out-of-pool sweep 2026-11-28 (Critical Missile, removed but Riot brings augments back): Ivern and Renata got
+  // Infinity Edge rushed. A crit item an augment adds needs the crit style among the champion's own buys (styleShare
+  // >= TYPE_MIN) or a crit augment, unless the champion's own builds list it.
+  it("no added crit item for a champion whose players never build crit", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const crit = (i: number) => (k.items[String(i)] ?? []).includes("crit");
+    let seen = 0;
+    for (const c of champs) {
+      if ((c.styleShare?.crit ?? 1) >= TYPE_MIN) continue;
+      const own = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? []), ...(c.laterSlots ?? []).flatMap((x) => x.items), ...(c.builds ?? []).flatMap((b) => [...(b.items ?? []), ...(b.rest ?? []), ...(b.full ?? [])])].map((x) => ownedId(itemId(x.icon)));
+      if (own.some(crit)) continue;
+      seen++;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 3, t: 180, gold: 1500, enemies: [] }, taken: [1356] });
+      expect(out.path.map((x) => ownedId(itemId(x.icon))).filter(crit), c.id).toEqual([]);
+    }
+    expect(seen).toBeGreaterThan(10);
   }, 300_000);
 });

@@ -1857,6 +1857,11 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // holders are mostly crit champions who build it anyway (64% without), so it put Infinity Edge on Yuumi (real
     // replay 2026-11-28)
     if (AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i))) return true;
+    // a crit item needs the crit style among the champion's own buys (styleShare, the switch gate's TYPE_MIN) or a
+    // crit augment: a tank's AD share (Bloodmail, Bandlepipes) let Critical Missile rush Infinity Edge on Braum, Rammus
+    // and Taric (out-of-pool sweep 2026-11-28)
+    const cs = champ0?.styleShare?.crit;
+    if (RULES.kitFit.on && t.includes("crit") && cs !== undefined && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
     const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
     if (!p) return false;
     // ADAPt and EscAPADe turn one type into the other, so either type then works

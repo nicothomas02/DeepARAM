@@ -6973,6 +6973,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (noMana && t.includes("mana")) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i))) return true;
+      const cs = champ0?.styleShare?.crit;
+      if (RULES.kitFit.on && t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
       const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
       if (!p) return false;
       if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
