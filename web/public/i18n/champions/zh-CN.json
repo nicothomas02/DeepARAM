@@ -405,5 +405,6 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "已经有强化符文了？按 + 或拖到栏位里，看看其余哪些与它们搭配。",
  "Select {name} as one of your augments.": "选择{name}作为你的强化符文之一。",
  "Select as one of your augments.": "选择作为你的强化符文之一。",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "估算：只要还有选择次数，已确认的搭档仍在池中。"
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "估算：只要还有选择次数，已确认的搭档仍在池中。",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ 指本版本的对局，加上该选择结果没有变化的更早版本，并以 {patch} 为最主要权重。适用于出装、强化、装备和召唤师技能。胜率、选取率和梯度只使用 {patch} 版本。"
 }

@@ -1,0 +1,1334 @@
+{
+ "items": [
+  {
+   "id": 3504,
+   "name": "Ardent Censer",
+   "lift_vs_median": 0.046,
+   "se": 0.0138,
+   "games": 282,
+   "champs": 11
+  },
+  {
+   "id": 2502,
+   "name": "Unending Despair",
+   "lift_vs_median": 0.0408,
+   "se": 0.0053,
+   "games": 705,
+   "champs": 38
+  },
+  {
+   "id": 3084,
+   "name": "Heartsteel",
+   "lift_vs_median": 0.0322,
+   "se": 0.0049,
+   "games": 1796,
+   "champs": 68
+  },
+  {
+   "id": 3071,
+   "name": "Black Cleaver",
+   "lift_vs_median": 0.03,
+   "se": 0.0116,
+   "games": 199,
+   "champs": 16
+  },
+  {
+   "id": 2501,
+   "name": "Overlord's Bloodmail",
+   "lift_vs_median": 0.0272,
+   "se": 0.0081,
+   "games": 292,
+   "champs": 26
+  },
+  {
+   "id": 6620,
+   "name": "Echoes of Helia",
+   "lift_vs_median": 0.023,
+   "se": 0.0187,
+   "games": 155,
+   "champs": 10
+  },
+  {
+   "id": 3075,
+   "name": "Thornmail",
+   "lift_vs_median": 0.0221,
+   "se": 0.0048,
+   "games": 810,
+   "champs": 45
+  },
+  {
+   "id": 6653,
+   "name": "Liandry's Torment",
+   "lift_vs_median": 0.0216,
+   "se": 0.0044,
+   "games": 1714,
+   "champs": 56
+  },
+  {
+   "id": 4629,
+   "name": "Cosmic Drive",
+   "lift_vs_median": 0.0178,
+   "se": 0.0111,
+   "games": 122,
+   "champs": 11
+  },
+  {
+   "id": 3065,
+   "name": "Spirit Visage",
+   "lift_vs_median": 0.0172,
+   "se": 0.0056,
+   "games": 766,
+   "champs": 54
+  },
+  {
+   "id": 4633,
+   "name": "Riftmaker",
+   "lift_vs_median": 0.0121,
+   "se": 0.0083,
+   "games": 474,
+   "champs": 29
+  },
+  {
+   "id": 6617,
+   "name": "Moonstone Renewer",
+   "lift_vs_median": 0.0107,
+   "se": 0.0096,
+   "games": 486,
+   "champs": 14
+  },
+  {
+   "id": 6655,
+   "name": "Luden's Echo",
+   "lift_vs_median": 0.0107,
+   "se": 0.0046,
+   "games": 1421,
+   "champs": 53
+  },
+  {
+   "id": 3085,
+   "name": "Runaan's Hurricane",
+   "lift_vs_median": 0.0104,
+   "se": 0.0069,
+   "games": 607,
+   "champs": 21
+  },
+  {
+   "id": 3124,
+   "name": "Guinsoo's Rageblade",
+   "lift_vs_median": 0.0102,
+   "se": 0.0077,
+   "games": 406,
+   "champs": 20
+  },
+  {
+   "id": 8010,
+   "name": "Bloodletter's Curse",
+   "lift_vs_median": 0.0094,
+   "se": 0.008,
+   "games": 156,
+   "champs": 13
+  },
+  {
+   "id": 6675,
+   "name": "Navori Flickerblade",
+   "lift_vs_median": 0.0091,
+   "se": 0.0096,
+   "games": 272,
+   "champs": 9
+  },
+  {
+   "id": 3110,
+   "name": "Frozen Heart",
+   "lift_vs_median": 0.0088,
+   "se": 0.0124,
+   "games": 139,
+   "champs": 17
+  },
+  {
+   "id": 3115,
+   "name": "Nashor's Tooth",
+   "lift_vs_median": 0.0087,
+   "se": 0.0071,
+   "games": 382,
+   "champs": 27
+  },
+  {
+   "id": 6616,
+   "name": "Staff of Flowing Water",
+   "lift_vs_median": 0.0087,
+   "se": 0.011,
+   "games": 162,
+   "champs": 9
+  },
+  {
+   "id": 3033,
+   "name": "Mortal Reminder",
+   "lift_vs_median": 0.0084,
+   "se": 0.0055,
+   "games": 417,
+   "champs": 38
+  },
+  {
+   "id": 3748,
+   "name": "Titanic Hydra",
+   "lift_vs_median": 0.0082,
+   "se": 0.01,
+   "games": 209,
+   "champs": 19
+  },
+  {
+   "id": 3153,
+   "name": "Blade of The Ruined King",
+   "lift_vs_median": 0.0075,
+   "se": 0.0041,
+   "games": 1365,
+   "champs": 50
+  },
+  {
+   "id": 6694,
+   "name": "Serylda's Grudge",
+   "lift_vs_median": 0.0066,
+   "se": 0.0077,
+   "games": 348,
+   "champs": 17
+  },
+  {
+   "id": 3036,
+   "name": "Lord Dominik's Regards",
+   "lift_vs_median": 0.0065,
+   "se": 0.0053,
+   "games": 882,
+   "champs": 45
+  },
+  {
+   "id": 6657,
+   "name": "Rod of Ages",
+   "lift_vs_median": 0.0056,
+   "se": 0.0052,
+   "games": 551,
+   "champs": 26
+  },
+  {
+   "id": 2503,
+   "name": "Blackfire Torch",
+   "lift_vs_median": 0.0054,
+   "se": 0.0053,
+   "games": 1101,
+   "champs": 41
+  },
+  {
+   "id": 2530,
+   "name": "Diadem of Songs",
+   "lift_vs_median": 0.0052,
+   "se": 0.0077,
+   "games": 551,
+   "champs": 16
+  },
+  {
+   "id": 6621,
+   "name": "Dawncore",
+   "lift_vs_median": 0.005,
+   "se": 0.0134,
+   "games": 248,
+   "champs": 12
+  },
+  {
+   "id": 4628,
+   "name": "Horizon Focus",
+   "lift_vs_median": 0.0046,
+   "se": 0.0108,
+   "games": 149,
+   "champs": 14
+  },
+  {
+   "id": 3135,
+   "name": "Void Staff",
+   "lift_vs_median": 0.0036,
+   "se": 0.0047,
+   "games": 838,
+   "champs": 62
+  },
+  {
+   "id": 3121,
+   "name": "Fimbulwinter",
+   "lift_vs_median": 0.0035,
+   "se": 0.0084,
+   "games": 403,
+   "champs": 25
+  },
+  {
+   "id": 3146,
+   "name": "Hextech Gunblade",
+   "lift_vs_median": 0.0034,
+   "se": 0.009,
+   "games": 158,
+   "champs": 16
+  },
+  {
+   "id": 3083,
+   "name": "Warmog's Armor",
+   "lift_vs_median": 0.0032,
+   "se": 0.0058,
+   "games": 747,
+   "champs": 40
+  },
+  {
+   "id": 3814,
+   "name": "Edge of Night",
+   "lift_vs_median": 0.0019,
+   "se": 0.01,
+   "games": 148,
+   "champs": 12
+  },
+  {
+   "id": 6695,
+   "name": "Serpent's Fang",
+   "lift_vs_median": 0.0018,
+   "se": 0.009,
+   "games": 301,
+   "champs": 31
+  },
+  {
+   "id": 6665,
+   "name": "Jak'Sho, The Protean",
+   "lift_vs_median": 0.0013,
+   "se": 0.0056,
+   "games": 401,
+   "champs": 38
+  },
+  {
+   "id": 6692,
+   "name": "Eclipse",
+   "lift_vs_median": 0.001,
+   "se": 0.0088,
+   "games": 315,
+   "champs": 20
+  },
+  {
+   "id": 3116,
+   "name": "Rylai's Crystal Scepter",
+   "lift_vs_median": 0.0001,
+   "se": 0.0069,
+   "games": 803,
+   "champs": 29
+  },
+  {
+   "id": 6664,
+   "name": "Hollow Radiance",
+   "lift_vs_median": 0.0,
+   "se": 0.0066,
+   "games": 263,
+   "champs": 25
+  },
+  {
+   "id": 3042,
+   "name": "Muramana",
+   "lift_vs_median": -0.0,
+   "se": 0.0107,
+   "games": 503,
+   "champs": 16
+  },
+  {
+   "id": 3078,
+   "name": "Trinity Force",
+   "lift_vs_median": -0.0006,
+   "se": 0.0073,
+   "games": 407,
+   "champs": 19
+  },
+  {
+   "id": 3302,
+   "name": "Terminus",
+   "lift_vs_median": -0.0007,
+   "se": 0.0056,
+   "games": 287,
+   "champs": 20
+  },
+  {
+   "id": 6610,
+   "name": "Sundered Sky",
+   "lift_vs_median": -0.0016,
+   "se": 0.0049,
+   "games": 602,
+   "champs": 31
+  },
+  {
+   "id": 3107,
+   "name": "Redemption",
+   "lift_vs_median": -0.002,
+   "se": 0.0089,
+   "games": 161,
+   "champs": 11
+  },
+  {
+   "id": 2523,
+   "name": "Hexoptics C44",
+   "lift_vs_median": -0.0023,
+   "se": 0.0101,
+   "games": 162,
+   "champs": 13
+  },
+  {
+   "id": 6697,
+   "name": "Hubris",
+   "lift_vs_median": -0.0025,
+   "se": 0.0071,
+   "games": 1068,
+   "champs": 47
+  },
+  {
+   "id": 3165,
+   "name": "Morellonomicon",
+   "lift_vs_median": -0.0027,
+   "se": 0.0063,
+   "games": 403,
+   "champs": 37
+  },
+  {
+   "id": 2517,
+   "name": "Endless Hunger",
+   "lift_vs_median": -0.0029,
+   "se": 0.0086,
+   "games": 316,
+   "champs": 24
+  },
+  {
+   "id": 3040,
+   "name": "Seraph's Embrace",
+   "lift_vs_median": -0.003,
+   "se": 0.0047,
+   "games": 537,
+   "champs": 40
+  },
+  {
+   "id": 4011,
+   "name": "Sword of Blossoming Dawn",
+   "lift_vs_median": -0.0045,
+   "se": 0.0149,
+   "games": 159,
+   "champs": 13
+  },
+  {
+   "id": 2510,
+   "name": "Dusk and Dawn",
+   "lift_vs_median": -0.0052,
+   "se": 0.0097,
+   "games": 473,
+   "champs": 20
+  },
+  {
+   "id": 3089,
+   "name": "Rabadon's Deathcap",
+   "lift_vs_median": -0.0055,
+   "se": 0.0035,
+   "games": 2634,
+   "champs": 88
+  },
+  {
+   "id": 3087,
+   "name": "Statikk Shiv",
+   "lift_vs_median": -0.0056,
+   "se": 0.0085,
+   "games": 280,
+   "champs": 17
+  },
+  {
+   "id": 3161,
+   "name": "Spear of Shojin",
+   "lift_vs_median": -0.0056,
+   "se": 0.0064,
+   "games": 336,
+   "champs": 17
+  },
+  {
+   "id": 6333,
+   "name": "Death's Dance",
+   "lift_vs_median": -0.006,
+   "se": 0.0057,
+   "games": 832,
+   "champs": 45
+  },
+  {
+   "id": 4005,
+   "name": "Imperial Mandate",
+   "lift_vs_median": -0.0062,
+   "se": 0.009,
+   "games": 183,
+   "champs": 11
+  },
+  {
+   "id": 3032,
+   "name": "Yun Tal Wildarrows",
+   "lift_vs_median": -0.0065,
+   "se": 0.0055,
+   "games": 465,
+   "champs": 17
+  },
+  {
+   "id": 3072,
+   "name": "Bloodthirster",
+   "lift_vs_median": -0.007,
+   "se": 0.0055,
+   "games": 742,
+   "champs": 33
+  },
+  {
+   "id": 6673,
+   "name": "Immortal Shieldbow",
+   "lift_vs_median": -0.0071,
+   "se": 0.0123,
+   "games": 131,
+   "champs": 8
+  },
+  {
+   "id": 6672,
+   "name": "Kraken Slayer",
+   "lift_vs_median": -0.0083,
+   "se": 0.0046,
+   "games": 507,
+   "champs": 29
+  },
+  {
+   "id": 3094,
+   "name": "Rapid Firecannon",
+   "lift_vs_median": -0.0101,
+   "se": 0.0079,
+   "games": 317,
+   "champs": 14
+  },
+  {
+   "id": 3143,
+   "name": "Randuin's Omen",
+   "lift_vs_median": -0.0114,
+   "se": 0.0075,
+   "games": 279,
+   "champs": 33
+  },
+  {
+   "id": 4401,
+   "name": "Force of Nature",
+   "lift_vs_median": -0.0116,
+   "se": 0.0111,
+   "games": 128,
+   "champs": 19
+  },
+  {
+   "id": 3508,
+   "name": "Essence Reaver",
+   "lift_vs_median": -0.0118,
+   "se": 0.0088,
+   "games": 325,
+   "champs": 12
+  },
+  {
+   "id": 3142,
+   "name": "Youmuu's Ghostblade",
+   "lift_vs_median": -0.0126,
+   "se": 0.0116,
+   "games": 131,
+   "champs": 11
+  },
+  {
+   "id": 3053,
+   "name": "Sterak's Gage",
+   "lift_vs_median": -0.0132,
+   "se": 0.0104,
+   "games": 245,
+   "champs": 21
+  },
+  {
+   "id": 4645,
+   "name": "Shadowflame",
+   "lift_vs_median": -0.0144,
+   "se": 0.0038,
+   "games": 2107,
+   "champs": 75
+  },
+  {
+   "id": 3118,
+   "name": "Malignance",
+   "lift_vs_median": -0.0147,
+   "se": 0.0059,
+   "games": 981,
+   "champs": 45
+  },
+  {
+   "id": 3091,
+   "name": "Wit's End",
+   "lift_vs_median": -0.0152,
+   "se": 0.0067,
+   "games": 272,
+   "champs": 20
+  },
+  {
+   "id": 3031,
+   "name": "Infinity Edge",
+   "lift_vs_median": -0.0154,
+   "se": 0.0046,
+   "games": 2237,
+   "champs": 50
+  },
+  {
+   "id": 3100,
+   "name": "Lich Bane",
+   "lift_vs_median": -0.0158,
+   "se": 0.0059,
+   "games": 435,
+   "champs": 32
+  },
+  {
+   "id": 4646,
+   "name": "Stormsurge",
+   "lift_vs_median": -0.0159,
+   "se": 0.0056,
+   "games": 861,
+   "champs": 49
+  },
+  {
+   "id": 3157,
+   "name": "Zhonya's Hourglass",
+   "lift_vs_median": -0.0161,
+   "se": 0.0046,
+   "games": 669,
+   "champs": 57
+  },
+  {
+   "id": 6699,
+   "name": "Voltaic Cyclosword",
+   "lift_vs_median": -0.0168,
+   "se": 0.0092,
+   "games": 263,
+   "champs": 13
+  },
+  {
+   "id": 6676,
+   "name": "The Collector",
+   "lift_vs_median": -0.0181,
+   "se": 0.0048,
+   "games": 1546,
+   "champs": 51
+  },
+  {
+   "id": 6696,
+   "name": "Axiom Arc",
+   "lift_vs_median": -0.0211,
+   "se": 0.0065,
+   "games": 466,
+   "champs": 23
+  },
+  {
+   "id": 3046,
+   "name": "Phantom Dancer",
+   "lift_vs_median": -0.0239,
+   "se": 0.0086,
+   "games": 143,
+   "champs": 13
+  },
+  {
+   "id": 2504,
+   "name": "Kaenic Rookern",
+   "lift_vs_median": -0.0284,
+   "se": 0.0079,
+   "games": 303,
+   "champs": 26
+  }
+ ],
+ "augments": [
+  {
+   "id": 1346,
+   "name": "Vampirism",
+   "lift_vs_median": 0.0495,
+   "se": 0.009,
+   "games": 183,
+   "champs": 32
+  },
+  {
+   "id": 1032,
+   "name": "Executioner",
+   "lift_vs_median": 0.0365,
+   "se": 0.0083,
+   "games": 145,
+   "champs": 27
+  },
+  {
+   "id": 1076,
+   "name": "Sonic Boom",
+   "lift_vs_median": 0.0307,
+   "se": 0.0105,
+   "games": 141,
+   "champs": 13
+  },
+  {
+   "id": 1087,
+   "name": "Typhoon",
+   "lift_vs_median": 0.0254,
+   "se": 0.0057,
+   "games": 257,
+   "champs": 28
+  },
+  {
+   "id": 1205,
+   "name": "ADAPt",
+   "lift_vs_median": 0.0248,
+   "se": 0.0069,
+   "games": 258,
+   "champs": 41
+  },
+  {
+   "id": 1353,
+   "name": "Tank Engine",
+   "lift_vs_median": 0.0241,
+   "se": 0.0054,
+   "games": 494,
+   "champs": 40
+  },
+  {
+   "id": 1105,
+   "name": "Homeguard",
+   "lift_vs_median": 0.019,
+   "se": 0.0093,
+   "games": 127,
+   "champs": 26
+  },
+  {
+   "id": 1151,
+   "name": "Bread and Cheese",
+   "lift_vs_median": 0.0187,
+   "se": 0.0084,
+   "games": 128,
+   "champs": 25
+  },
+  {
+   "id": 1310,
+   "name": "Clown College",
+   "lift_vs_median": 0.0173,
+   "se": 0.0073,
+   "games": 124,
+   "champs": 20
+  },
+  {
+   "id": 1068,
+   "name": "Recursion",
+   "lift_vs_median": 0.0167,
+   "se": 0.0066,
+   "games": 350,
+   "champs": 59
+  },
+  {
+   "id": 1058,
+   "name": "Mystic Punch",
+   "lift_vs_median": 0.0158,
+   "se": 0.0074,
+   "games": 206,
+   "champs": 32
+  },
+  {
+   "id": 1013,
+   "name": "Celestial Body",
+   "lift_vs_median": 0.0141,
+   "se": 0.0066,
+   "games": 256,
+   "champs": 30
+  },
+  {
+   "id": 1133,
+   "name": "Magic Missile",
+   "lift_vs_median": 0.0136,
+   "se": 0.0046,
+   "games": 716,
+   "champs": 62
+  },
+  {
+   "id": 1996,
+   "name": "Upgrade Sheen",
+   "lift_vs_median": 0.0135,
+   "se": 0.0083,
+   "games": 195,
+   "champs": 24
+  },
+  {
+   "id": 1071,
+   "name": "Scopier Weapons",
+   "lift_vs_median": 0.0132,
+   "se": 0.0054,
+   "games": 564,
+   "champs": 41
+  },
+  {
+   "id": 1129,
+   "name": "Marksmage",
+   "lift_vs_median": 0.0131,
+   "se": 0.0056,
+   "games": 302,
+   "champs": 36
+  },
+  {
+   "id": 1238,
+   "name": "Transmute: Prismatic",
+   "lift_vs_median": 0.0124,
+   "se": 0.0046,
+   "games": 737,
+   "champs": 112
+  },
+  {
+   "id": 1038,
+   "name": "From Beginning To End",
+   "lift_vs_median": 0.0123,
+   "se": 0.0084,
+   "games": 255,
+   "champs": 40
+  },
+  {
+   "id": 1056,
+   "name": "Mind to Matter",
+   "lift_vs_median": 0.0096,
+   "se": 0.0085,
+   "games": 178,
+   "champs": 27
+  },
+  {
+   "id": 1022,
+   "name": "Deft",
+   "lift_vs_median": 0.0095,
+   "se": 0.0058,
+   "games": 327,
+   "champs": 31
+  },
+  {
+   "id": 1388,
+   "name": "Infinite Recursion",
+   "lift_vs_median": 0.0091,
+   "se": 0.0075,
+   "games": 262,
+   "champs": 43
+  },
+  {
+   "id": 1237,
+   "name": "Transmute: Gold",
+   "lift_vs_median": 0.0077,
+   "se": 0.0094,
+   "games": 124,
+   "champs": 25
+  },
+  {
+   "id": 1181,
+   "name": "Heavy Hitter",
+   "lift_vs_median": 0.0071,
+   "se": 0.006,
+   "games": 408,
+   "champs": 41
+  },
+  {
+   "id": 1007,
+   "name": "Blunt Force",
+   "lift_vs_median": 0.007,
+   "se": 0.0066,
+   "games": 365,
+   "champs": 52
+  },
+  {
+   "id": 1041,
+   "name": "Goliath",
+   "lift_vs_median": 0.0068,
+   "se": 0.0069,
+   "games": 336,
+   "champs": 40
+  },
+  {
+   "id": 1113,
+   "name": "Skilled Sniper",
+   "lift_vs_median": 0.0067,
+   "se": 0.0073,
+   "games": 330,
+   "champs": 29
+  },
+  {
+   "id": 1152,
+   "name": "Steel Your Heart",
+   "lift_vs_median": 0.0061,
+   "se": 0.0076,
+   "games": 382,
+   "champs": 38
+  },
+  {
+   "id": 1322,
+   "name": "Get Excited!",
+   "lift_vs_median": 0.0059,
+   "se": 0.0072,
+   "games": 250,
+   "champs": 40
+  },
+  {
+   "id": 1103,
+   "name": "Bread And Butter",
+   "lift_vs_median": 0.0052,
+   "se": 0.0082,
+   "games": 178,
+   "champs": 34
+  },
+  {
+   "id": 1138,
+   "name": "Goredrink",
+   "lift_vs_median": 0.005,
+   "se": 0.0061,
+   "games": 420,
+   "champs": 60
+  },
+  {
+   "id": 1149,
+   "name": "Impassable",
+   "lift_vs_median": 0.0049,
+   "se": 0.0084,
+   "games": 132,
+   "champs": 19
+  },
+  {
+   "id": 1097,
+   "name": "Witchful Thinking",
+   "lift_vs_median": 0.0046,
+   "se": 0.0056,
+   "games": 468,
+   "champs": 60
+  },
+  {
+   "id": 1180,
+   "name": "Big Brain",
+   "lift_vs_median": 0.0046,
+   "se": 0.0081,
+   "games": 180,
+   "champs": 30
+  },
+  {
+   "id": 1195,
+   "name": "Giant Slayer",
+   "lift_vs_median": 0.0041,
+   "se": 0.0062,
+   "games": 402,
+   "champs": 53
+  },
+  {
+   "id": 2006,
+   "name": "Dropkick",
+   "lift_vs_median": 0.004,
+   "se": 0.0083,
+   "games": 187,
+   "champs": 27
+  },
+  {
+   "id": 1098,
+   "name": "With Haste",
+   "lift_vs_median": 0.0037,
+   "se": 0.0091,
+   "games": 145,
+   "champs": 25
+  },
+  {
+   "id": 1019,
+   "name": "Dashing",
+   "lift_vs_median": 0.0035,
+   "se": 0.0073,
+   "games": 179,
+   "champs": 21
+  },
+  {
+   "id": 1225,
+   "name": "Dual Wield",
+   "lift_vs_median": 0.0021,
+   "se": 0.007,
+   "games": 333,
+   "champs": 27
+  },
+  {
+   "id": 1037,
+   "name": "First-Aid Kit",
+   "lift_vs_median": 0.0013,
+   "se": 0.0084,
+   "games": 183,
+   "champs": 12
+  },
+  {
+   "id": 1045,
+   "name": "Infernal Conduit",
+   "lift_vs_median": 0.0013,
+   "se": 0.0073,
+   "games": 353,
+   "champs": 35
+  },
+  {
+   "id": 1044,
+   "name": "Ice Cold",
+   "lift_vs_median": 0.0013,
+   "se": 0.0085,
+   "games": 280,
+   "champs": 32
+  },
+  {
+   "id": 2100,
+   "name": "Pursuit of Haste",
+   "lift_vs_median": 0.0011,
+   "se": 0.0081,
+   "games": 140,
+   "champs": 27
+  },
+  {
+   "id": 1092,
+   "name": "Vulnerability",
+   "lift_vs_median": 0.0001,
+   "se": 0.0104,
+   "games": 145,
+   "champs": 22
+  },
+  {
+   "id": 1073,
+   "name": "Shadow Runner",
+   "lift_vs_median": 0.0,
+   "se": 0.0073,
+   "games": 271,
+   "champs": 29
+  },
+  {
+   "id": 1211,
+   "name": "It's Killing Time",
+   "lift_vs_median": -0.0006,
+   "se": 0.0076,
+   "games": 354,
+   "champs": 46
+  },
+  {
+   "id": 1134,
+   "name": "Draw Your Sword",
+   "lift_vs_median": -0.0016,
+   "se": 0.0105,
+   "games": 166,
+   "champs": 20
+  },
+  {
+   "id": 1344,
+   "name": "Final Form",
+   "lift_vs_median": -0.0019,
+   "se": 0.0066,
+   "games": 202,
+   "champs": 32
+  },
+  {
+   "id": 1063,
+   "name": "Outlaw's Grit",
+   "lift_vs_median": -0.0019,
+   "se": 0.0084,
+   "games": 211,
+   "champs": 26
+  },
+  {
+   "id": 1170,
+   "name": "Scoped Weapons",
+   "lift_vs_median": -0.0024,
+   "se": 0.0077,
+   "games": 224,
+   "champs": 27
+  },
+  {
+   "id": 1084,
+   "name": "Thread the Needle",
+   "lift_vs_median": -0.0027,
+   "se": 0.0059,
+   "games": 327,
+   "champs": 59
+  },
+  {
+   "id": 1220,
+   "name": "Fan The Hammer",
+   "lift_vs_median": -0.003,
+   "se": 0.0094,
+   "games": 175,
+   "champs": 22
+  },
+  {
+   "id": 1077,
+   "name": "Soul Siphon",
+   "lift_vs_median": -0.003,
+   "se": 0.0062,
+   "games": 359,
+   "champs": 29
+  },
+  {
+   "id": 1136,
+   "name": "Slap Around",
+   "lift_vs_median": -0.004,
+   "se": 0.0073,
+   "games": 203,
+   "champs": 29
+  },
+  {
+   "id": 1048,
+   "name": "Jeweled Gauntlet",
+   "lift_vs_median": -0.004,
+   "se": 0.0057,
+   "games": 513,
+   "champs": 65
+  },
+  {
+   "id": 1115,
+   "name": "Scopiest Weapons",
+   "lift_vs_median": -0.0041,
+   "se": 0.0075,
+   "games": 275,
+   "champs": 30
+  },
+  {
+   "id": 1051,
+   "name": "Light 'Em Up!",
+   "lift_vs_median": -0.0041,
+   "se": 0.0088,
+   "games": 155,
+   "champs": 21
+  },
+  {
+   "id": 1356,
+   "name": "Critical Missile",
+   "lift_vs_median": -0.0049,
+   "se": 0.0055,
+   "games": 387,
+   "champs": 26
+  },
+  {
+   "id": 1030,
+   "name": "Eureka",
+   "lift_vs_median": -0.0054,
+   "se": 0.0053,
+   "games": 597,
+   "champs": 61
+  },
+  {
+   "id": 1326,
+   "name": "Nightstalking",
+   "lift_vs_median": -0.0057,
+   "se": 0.0092,
+   "games": 199,
+   "champs": 23
+  },
+  {
+   "id": 1415,
+   "name": "Twin Fire",
+   "lift_vs_median": -0.0062,
+   "se": 0.0078,
+   "games": 245,
+   "champs": 32
+  },
+  {
+   "id": 1141,
+   "name": "All For You",
+   "lift_vs_median": -0.0063,
+   "se": 0.0129,
+   "games": 161,
+   "champs": 11
+  },
+  {
+   "id": 1336,
+   "name": "Upgrade Infinity Edge",
+   "lift_vs_median": -0.0065,
+   "se": 0.0062,
+   "games": 554,
+   "champs": 35
+  },
+  {
+   "id": 1323,
+   "name": "Cruelty",
+   "lift_vs_median": -0.0074,
+   "se": 0.0095,
+   "games": 160,
+   "champs": 25
+  },
+  {
+   "id": 1081,
+   "name": "Tap Dancer",
+   "lift_vs_median": -0.0074,
+   "se": 0.0079,
+   "games": 215,
+   "champs": 28
+  },
+  {
+   "id": 1320,
+   "name": "Upgrade Collector",
+   "lift_vs_median": -0.0075,
+   "se": 0.0073,
+   "games": 244,
+   "champs": 33
+  },
+  {
+   "id": 1390,
+   "name": "Phenomenal Evil",
+   "lift_vs_median": -0.0079,
+   "se": 0.005,
+   "games": 610,
+   "champs": 66
+  },
+  {
+   "id": 1047,
+   "name": "It's Critical",
+   "lift_vs_median": -0.0082,
+   "se": 0.0093,
+   "games": 182,
+   "champs": 30
+  },
+  {
+   "id": 1328,
+   "name": "Critical Rhythm",
+   "lift_vs_median": -0.0086,
+   "se": 0.0064,
+   "games": 324,
+   "champs": 29
+  },
+  {
+   "id": 1018,
+   "name": "Courage of the Colossus",
+   "lift_vs_median": -0.0095,
+   "se": 0.0109,
+   "games": 155,
+   "champs": 17
+  },
+  {
+   "id": 1375,
+   "name": "Soul Eater",
+   "lift_vs_median": -0.0096,
+   "se": 0.0077,
+   "games": 217,
+   "champs": 27
+  },
+  {
+   "id": 1420,
+   "name": "Sonata",
+   "lift_vs_median": -0.0098,
+   "se": 0.0096,
+   "games": 169,
+   "champs": 15
+  },
+  {
+   "id": 1311,
+   "name": "Overflow",
+   "lift_vs_median": -0.0102,
+   "se": 0.0075,
+   "games": 228,
+   "champs": 35
+  },
+  {
+   "id": 1318,
+   "name": "Upgrade Zhonya's",
+   "lift_vs_median": -0.011,
+   "se": 0.008,
+   "games": 194,
+   "champs": 31
+  },
+  {
+   "id": 1080,
+   "name": "Tank It Or Leave It",
+   "lift_vs_median": -0.0114,
+   "se": 0.0094,
+   "games": 159,
+   "champs": 21
+  },
+  {
+   "id": 1373,
+   "name": "Shrink Engine",
+   "lift_vs_median": -0.0115,
+   "se": 0.0069,
+   "games": 196,
+   "champs": 35
+  },
+  {
+   "id": 2010,
+   "name": "Double Tap",
+   "lift_vs_median": -0.0117,
+   "se": 0.0082,
+   "games": 294,
+   "champs": 28
+  },
+  {
+   "id": 1029,
+   "name": "Ethereal Weapon",
+   "lift_vs_median": -0.0118,
+   "se": 0.0059,
+   "games": 518,
+   "champs": 66
+  },
+  {
+   "id": 2132,
+   "name": "Warlock Juicebox",
+   "lift_vs_median": -0.0147,
+   "se": 0.0058,
+   "games": 487,
+   "champs": 54
+  },
+  {
+   "id": 3176,
+   "name": "3176",
+   "lift_vs_median": -0.0148,
+   "se": 0.0094,
+   "games": 158,
+   "champs": 33
+  },
+  {
+   "id": 1206,
+   "name": "escAPADe",
+   "lift_vs_median": -0.0165,
+   "se": 0.0105,
+   "games": 183,
+   "champs": 29
+  },
+  {
+   "id": 2018,
+   "name": "Purist - Caster",
+   "lift_vs_median": -0.0166,
+   "se": 0.0116,
+   "games": 120,
+   "champs": 21
+  },
+  {
+   "id": 1004,
+   "name": "Back To Basics",
+   "lift_vs_median": -0.0177,
+   "se": 0.0089,
+   "games": 152,
+   "champs": 25
+  },
+  {
+   "id": 2087,
+   "name": "Archmage",
+   "lift_vs_median": -0.0222,
+   "se": 0.0103,
+   "games": 165,
+   "champs": 26
+  },
+  {
+   "id": 2103,
+   "name": "From Downtown",
+   "lift_vs_median": -0.0238,
+   "se": 0.009,
+   "games": 130,
+   "champs": 19
+  },
+  {
+   "id": 2083,
+   "name": "Tooth Fairy",
+   "lift_vs_median": -0.0241,
+   "se": 0.0089,
+   "games": 198,
+   "champs": 30
+  },
+  {
+   "id": 1156,
+   "name": "Wooglet's Witchcap",
+   "lift_vs_median": -0.0289,
+   "se": 0.0091,
+   "games": 206,
+   "champs": 36
+  },
+  {
+   "id": 2116,
+   "name": "Pursuit of Power",
+   "lift_vs_median": -0.0357,
+   "se": 0.0098,
+   "games": 126,
+   "champs": 26
+  }
+ ]
+}

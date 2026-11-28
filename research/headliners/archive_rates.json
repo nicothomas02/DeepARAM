@@ -1,0 +1,1469 @@
+{
+ "games": 1211,
+ "median_minutes": 17.8,
+ "gold_per_minute": {
+  "1": 45,
+  "2": 718,
+  "3": 789,
+  "4": 830,
+  "5": 835,
+  "6": 831,
+  "7": 824,
+  "8": 834,
+  "9": 841,
+  "10": 837,
+  "11": 832,
+  "12": 818,
+  "13": 813,
+  "14": 1102,
+  "15": 1087,
+  "16": 1058,
+  "17": 1026,
+  "18": 1004,
+  "19": 994,
+  "20": 965,
+  "21": 973,
+  "22": 976,
+  "23": 992,
+  "24": 967,
+  "25": 952,
+  "26": 979,
+  "27": 917,
+  "28": 921,
+  "29": 1074
+ },
+ "level_at_minute": {
+  "0": 1.0,
+  "1": 3.0,
+  "2": 4.0,
+  "3": 5.0,
+  "4": 6.0,
+  "5": 7.0,
+  "6": 8.0,
+  "7": 9.0,
+  "8": 10.0,
+  "9": 11.0,
+  "10": 12.0,
+  "11": 13.0,
+  "12": 14.0,
+  "13": 14.0,
+  "14": 15.0,
+  "15": 16.0,
+  "16": 17.0,
+  "17": 17.0,
+  "18": 18.0,
+  "19": 18.0,
+  "20": 18.0,
+  "21": 18.0,
+  "22": 18.0,
+  "23": 18.0,
+  "24": 18.0,
+  "25": 18.0,
+  "26": 18.0,
+  "27": 18.0,
+  "28": 18.0,
+  "29": 18.0
+ },
+ "legendary_level": {
+  "1": 6,
+  "2": 10.0,
+  "3": 14,
+  "4": 16,
+  "5": 18,
+  "6": 18
+ },
+ "legendary_minute": {
+  "1": 4.0,
+  "2": 8.2,
+  "3": 11.9,
+  "4": 14.9,
+  "5": 17.2,
+  "6": 18.6
+ },
+ "champions": {
+  "800": {
+   "games": 102,
+   "name": "Mel",
+   "role": "mage",
+   "deaths_pm": 0.462,
+   "kills_pm": 0.768,
+   "takedowns_pm": 1.968
+  },
+  "104": {
+   "games": 76,
+   "name": "Graves",
+   "role": "marksman",
+   "deaths_pm": 0.619,
+   "kills_pm": 0.844,
+   "takedowns_pm": 1.92
+  },
+  "150": {
+   "games": 51,
+   "name": "Gnar",
+   "role": "fighter",
+   "deaths_pm": 0.619,
+   "kills_pm": 0.475,
+   "takedowns_pm": 1.813
+  },
+  "45": {
+   "games": 74,
+   "name": "Veigar",
+   "role": "mage",
+   "deaths_pm": 0.515,
+   "kills_pm": 0.473,
+   "takedowns_pm": 1.828
+  },
+  "429": {
+   "games": 52,
+   "name": "Kalista",
+   "role": "marksman",
+   "deaths_pm": 0.621,
+   "kills_pm": 0.779,
+   "takedowns_pm": 1.871
+  },
+  "804": {
+   "games": 141,
+   "name": "Yunara",
+   "role": "marksman",
+   "deaths_pm": 0.565,
+   "kills_pm": 0.73,
+   "takedowns_pm": 1.977
+  },
+  "163": {
+   "games": 48,
+   "name": "Taliyah",
+   "role": "mage",
+   "deaths_pm": 0.559,
+   "kills_pm": 0.539,
+   "takedowns_pm": 1.982
+  },
+  "86": {
+   "games": 68,
+   "name": "Garen",
+   "role": "fighter",
+   "deaths_pm": 0.64,
+   "kills_pm": 0.58,
+   "takedowns_pm": 1.681
+  },
+  "121": {
+   "games": 59,
+   "name": "Khazix",
+   "role": "assassin",
+   "deaths_pm": 0.621,
+   "kills_pm": 0.872,
+   "takedowns_pm": 1.812
+  },
+  "29": {
+   "games": 93,
+   "name": "Twitch",
+   "role": "marksman",
+   "deaths_pm": 0.653,
+   "kills_pm": 0.787,
+   "takedowns_pm": 2.005
+  },
+  "350": {
+   "games": 75,
+   "name": "Yuumi",
+   "role": "support",
+   "deaths_pm": 0.253,
+   "kills_pm": 0.181,
+   "takedowns_pm": 2.374
+  },
+  "203": {
+   "games": 53,
+   "name": "Kindred",
+   "role": "marksman",
+   "deaths_pm": 0.59,
+   "kills_pm": 0.674,
+   "takedowns_pm": 1.75
+  },
+  "516": {
+   "games": 36,
+   "name": "Ornn",
+   "role": "tank",
+   "deaths_pm": 0.548,
+   "kills_pm": 0.371,
+   "takedowns_pm": 1.751
+  },
+  "134": {
+   "games": 104,
+   "name": "Syndra",
+   "role": "mage",
+   "deaths_pm": 0.456,
+   "kills_pm": 0.536,
+   "takedowns_pm": 1.843
+  },
+  "222": {
+   "games": 116,
+   "name": "Jinx",
+   "role": "marksman",
+   "deaths_pm": 0.589,
+   "kills_pm": 0.665,
+   "takedowns_pm": 1.954
+  },
+  "39": {
+   "games": 71,
+   "name": "Irelia",
+   "role": "fighter",
+   "deaths_pm": 0.698,
+   "kills_pm": 0.62,
+   "takedowns_pm": 1.781
+  },
+  "26": {
+   "games": 55,
+   "name": "Zilean",
+   "role": "support",
+   "deaths_pm": 0.434,
+   "kills_pm": 0.311,
+   "takedowns_pm": 1.979
+  },
+  "64": {
+   "games": 78,
+   "name": "LeeSin",
+   "role": "fighter",
+   "deaths_pm": 0.633,
+   "kills_pm": 0.605,
+   "takedowns_pm": 2.041
+  },
+  "145": {
+   "games": 135,
+   "name": "Kaisa",
+   "role": "marksman",
+   "deaths_pm": 0.503,
+   "kills_pm": 0.669,
+   "takedowns_pm": 1.807
+  },
+  "51": {
+   "games": 122,
+   "name": "Caitlyn",
+   "role": "marksman",
+   "deaths_pm": 0.574,
+   "kills_pm": 0.73,
+   "takedowns_pm": 1.853
+  },
+  "42": {
+   "games": 59,
+   "name": "Corki",
+   "role": "marksman",
+   "deaths_pm": 0.569,
+   "kills_pm": 0.766,
+   "takedowns_pm": 1.987
+  },
+  "82": {
+   "games": 59,
+   "name": "Mordekaiser",
+   "role": "fighter",
+   "deaths_pm": 0.653,
+   "kills_pm": 0.543,
+   "takedowns_pm": 1.863
+  },
+  "147": {
+   "games": 89,
+   "name": "Seraphine",
+   "role": "support",
+   "deaths_pm": 0.451,
+   "kills_pm": 0.425,
+   "takedowns_pm": 2.506
+  },
+  "56": {
+   "games": 35,
+   "name": "Nocturne",
+   "role": "fighter",
+   "deaths_pm": 0.664,
+   "kills_pm": 0.68,
+   "takedowns_pm": 1.658
+  },
+  "142": {
+   "games": 70,
+   "name": "Zoe",
+   "role": "mage",
+   "deaths_pm": 0.503,
+   "kills_pm": 0.576,
+   "takedowns_pm": 1.883
+  },
+  "50": {
+   "games": 90,
+   "name": "Swain",
+   "role": "mage",
+   "deaths_pm": 0.525,
+   "kills_pm": 0.448,
+   "takedowns_pm": 1.953
+  },
+  "53": {
+   "games": 104,
+   "name": "Blitzcrank",
+   "role": "tank",
+   "deaths_pm": 0.626,
+   "kills_pm": 0.322,
+   "takedowns_pm": 1.777
+  },
+  "887": {
+   "games": 87,
+   "name": "Gwen",
+   "role": "fighter",
+   "deaths_pm": 0.553,
+   "kills_pm": 0.673,
+   "takedowns_pm": 1.834
+  },
+  "4": {
+   "games": 95,
+   "name": "TwistedFate",
+   "role": "mage",
+   "deaths_pm": 0.571,
+   "kills_pm": 0.501,
+   "takedowns_pm": 1.861
+  },
+  "254": {
+   "games": 34,
+   "name": "Vi",
+   "role": "fighter",
+   "deaths_pm": 0.711,
+   "kills_pm": 0.582,
+   "takedowns_pm": 1.76
+  },
+  "31": {
+   "games": 84,
+   "name": "Chogath",
+   "role": "tank",
+   "deaths_pm": 0.533,
+   "kills_pm": 0.554,
+   "takedowns_pm": 1.753
+  },
+  "117": {
+   "games": 53,
+   "name": "Lulu",
+   "role": "support",
+   "deaths_pm": 0.403,
+   "kills_pm": 0.163,
+   "takedowns_pm": 2.228
+  },
+  "102": {
+   "games": 64,
+   "name": "Shyvana",
+   "role": "fighter",
+   "deaths_pm": 0.578,
+   "kills_pm": 0.558,
+   "takedowns_pm": 1.85
+  },
+  "236": {
+   "games": 111,
+   "name": "Lucian",
+   "role": "marksman",
+   "deaths_pm": 0.614,
+   "kills_pm": 0.874,
+   "takedowns_pm": 1.95
+  },
+  "75": {
+   "games": 58,
+   "name": "Nasus",
+   "role": "fighter",
+   "deaths_pm": 0.567,
+   "kills_pm": 0.5,
+   "takedowns_pm": 1.889
+  },
+  "200": {
+   "games": 48,
+   "name": "Belveth",
+   "role": "fighter",
+   "deaths_pm": 0.663,
+   "kills_pm": 0.638,
+   "takedowns_pm": 1.748
+  },
+  "99": {
+   "games": 104,
+   "name": "Lux",
+   "role": "mage",
+   "deaths_pm": 0.406,
+   "kills_pm": 0.399,
+   "takedowns_pm": 2.155
+  },
+  "25": {
+   "games": 119,
+   "name": "Morgana",
+   "role": "support",
+   "deaths_pm": 0.447,
+   "kills_pm": 0.366,
+   "takedowns_pm": 2.181
+  },
+  "8": {
+   "games": 63,
+   "name": "Vladimir",
+   "role": "mage",
+   "deaths_pm": 0.579,
+   "kills_pm": 0.561,
+   "takedowns_pm": 1.802
+  },
+  "21": {
+   "games": 124,
+   "name": "MissFortune",
+   "role": "marksman",
+   "deaths_pm": 0.528,
+   "kills_pm": 0.596,
+   "takedowns_pm": 1.958
+  },
+  "76": {
+   "games": 81,
+   "name": "Nidalee",
+   "role": "assassin",
+   "deaths_pm": 0.408,
+   "kills_pm": 0.546,
+   "takedowns_pm": 1.932
+  },
+  "136": {
+   "games": 114,
+   "name": "AurelionSol",
+   "role": "mage",
+   "deaths_pm": 0.577,
+   "kills_pm": 0.575,
+   "takedowns_pm": 2.026
+  },
+  "115": {
+   "games": 69,
+   "name": "Ziggs",
+   "role": "mage",
+   "deaths_pm": 0.482,
+   "kills_pm": 0.471,
+   "takedowns_pm": 1.949
+  },
+  "27": {
+   "games": 102,
+   "name": "Singed",
+   "role": "tank",
+   "deaths_pm": 0.639,
+   "kills_pm": 0.393,
+   "takedowns_pm": 2.047
+  },
+  "103": {
+   "games": 118,
+   "name": "Ahri",
+   "role": "mage",
+   "deaths_pm": 0.476,
+   "kills_pm": 0.511,
+   "takedowns_pm": 1.889
+  },
+  "202": {
+   "games": 136,
+   "name": "Jhin",
+   "role": "marksman",
+   "deaths_pm": 0.526,
+   "kills_pm": 0.769,
+   "takedowns_pm": 2.0
+  },
+  "111": {
+   "games": 91,
+   "name": "Nautilus",
+   "role": "tank",
+   "deaths_pm": 0.582,
+   "kills_pm": 0.349,
+   "takedowns_pm": 1.975
+  },
+  "875": {
+   "games": 103,
+   "name": "Sett",
+   "role": "fighter",
+   "deaths_pm": 0.604,
+   "kills_pm": 0.568,
+   "takedowns_pm": 1.824
+  },
+  "126": {
+   "games": 112,
+   "name": "Jayce",
+   "role": "fighter",
+   "deaths_pm": 0.597,
+   "kills_pm": 0.702,
+   "takedowns_pm": 2.071
+  },
+  "23": {
+   "games": 37,
+   "name": "Tryndamere",
+   "role": "fighter",
+   "deaths_pm": 0.681,
+   "kills_pm": 0.58,
+   "takedowns_pm": 1.801
+  },
+  "498": {
+   "games": 95,
+   "name": "Xayah",
+   "role": "marksman",
+   "deaths_pm": 0.511,
+   "kills_pm": 0.752,
+   "takedowns_pm": 1.904
+  },
+  "157": {
+   "games": 81,
+   "name": "Yasuo",
+   "role": "fighter",
+   "deaths_pm": 0.678,
+   "kills_pm": 0.548,
+   "takedowns_pm": 1.722
+  },
+  "518": {
+   "games": 53,
+   "name": "Neeko",
+   "role": "mage",
+   "deaths_pm": 0.534,
+   "kills_pm": 0.452,
+   "takedowns_pm": 1.745
+  },
+  "120": {
+   "games": 65,
+   "name": "Hecarim",
+   "role": "fighter",
+   "deaths_pm": 0.719,
+   "kills_pm": 0.774,
+   "takedowns_pm": 2.079
+  },
+  "38": {
+   "games": 44,
+   "name": "Kassadin",
+   "role": "assassin",
+   "deaths_pm": 0.611,
+   "kills_pm": 0.715,
+   "takedowns_pm": 1.877
+  },
+  "41": {
+   "games": 85,
+   "name": "Gangplank",
+   "role": "fighter",
+   "deaths_pm": 0.532,
+   "kills_pm": 0.789,
+   "takedowns_pm": 1.878
+  },
+  "902": {
+   "games": 58,
+   "name": "Milio",
+   "role": "support",
+   "deaths_pm": 0.366,
+   "kills_pm": 0.17,
+   "takedowns_pm": 2.38
+  },
+  "526": {
+   "games": 57,
+   "name": "Rell",
+   "role": "tank",
+   "deaths_pm": 0.583,
+   "kills_pm": 0.348,
+   "takedowns_pm": 2.212
+  },
+  "63": {
+   "games": 111,
+   "name": "Brand",
+   "role": "mage",
+   "deaths_pm": 0.599,
+   "kills_pm": 0.519,
+   "takedowns_pm": 1.92
+  },
+  "7": {
+   "games": 52,
+   "name": "Leblanc",
+   "role": "assassin",
+   "deaths_pm": 0.583,
+   "kills_pm": 0.667,
+   "takedowns_pm": 1.876
+  },
+  "267": {
+   "games": 110,
+   "name": "Nami",
+   "role": "support",
+   "deaths_pm": 0.352,
+   "kills_pm": 0.201,
+   "takedowns_pm": 2.379
+  },
+  "80": {
+   "games": 61,
+   "name": "Pantheon",
+   "role": "fighter",
+   "deaths_pm": 0.647,
+   "kills_pm": 0.692,
+   "takedowns_pm": 1.859
+  },
+  "246": {
+   "games": 93,
+   "name": "Qiyana",
+   "role": "assassin",
+   "deaths_pm": 0.617,
+   "kills_pm": 0.799,
+   "takedowns_pm": 1.819
+  },
+  "92": {
+   "games": 57,
+   "name": "Riven",
+   "role": "fighter",
+   "deaths_pm": 0.624,
+   "kills_pm": 0.662,
+   "takedowns_pm": 1.832
+  },
+  "24": {
+   "games": 50,
+   "name": "Jax",
+   "role": "fighter",
+   "deaths_pm": 0.749,
+   "kills_pm": 0.645,
+   "takedowns_pm": 1.776
+  },
+  "523": {
+   "games": 53,
+   "name": "Aphelios",
+   "role": "marksman",
+   "deaths_pm": 0.6,
+   "kills_pm": 0.805,
+   "takedowns_pm": 1.823
+  },
+  "89": {
+   "games": 68,
+   "name": "Leona",
+   "role": "tank",
+   "deaths_pm": 0.633,
+   "kills_pm": 0.302,
+   "takedowns_pm": 1.948
+  },
+  "154": {
+   "games": 51,
+   "name": "Zac",
+   "role": "tank",
+   "deaths_pm": 0.615,
+   "kills_pm": 0.415,
+   "takedowns_pm": 1.833
+  },
+  "101": {
+   "games": 77,
+   "name": "Xerath",
+   "role": "mage",
+   "deaths_pm": 0.436,
+   "kills_pm": 0.48,
+   "takedowns_pm": 1.985
+  },
+  "68": {
+   "games": 50,
+   "name": "Rumble",
+   "role": "fighter",
+   "deaths_pm": 0.63,
+   "kills_pm": 0.627,
+   "takedowns_pm": 1.959
+  },
+  "85": {
+   "games": 33,
+   "name": "Kennen",
+   "role": "mage",
+   "deaths_pm": 0.648,
+   "kills_pm": 0.536,
+   "takedowns_pm": 1.662
+  },
+  "67": {
+   "games": 106,
+   "name": "Vayne",
+   "role": "marksman",
+   "deaths_pm": 0.615,
+   "kills_pm": 0.744,
+   "takedowns_pm": 1.716
+  },
+  "107": {
+   "games": 78,
+   "name": "Rengar",
+   "role": "assassin",
+   "deaths_pm": 0.747,
+   "kills_pm": 0.758,
+   "takedowns_pm": 1.692
+  },
+  "110": {
+   "games": 101,
+   "name": "Varus",
+   "role": "marksman",
+   "deaths_pm": 0.551,
+   "kills_pm": 0.743,
+   "takedowns_pm": 1.874
+  },
+  "30": {
+   "games": 94,
+   "name": "Karthus",
+   "role": "mage",
+   "deaths_pm": 0.81,
+   "kills_pm": 0.616,
+   "takedowns_pm": 2.169
+  },
+  "15": {
+   "games": 100,
+   "name": "Sivir",
+   "role": "marksman",
+   "deaths_pm": 0.552,
+   "kills_pm": 0.581,
+   "takedowns_pm": 2.139
+  },
+  "777": {
+   "games": 62,
+   "name": "Yone",
+   "role": "fighter",
+   "deaths_pm": 0.654,
+   "kills_pm": 0.603,
+   "takedowns_pm": 1.751
+  },
+  "91": {
+   "games": 39,
+   "name": "Talon",
+   "role": "assassin",
+   "deaths_pm": 0.699,
+   "kills_pm": 0.848,
+   "takedowns_pm": 1.894
+  },
+  "61": {
+   "games": 85,
+   "name": "Orianna",
+   "role": "mage",
+   "deaths_pm": 0.441,
+   "kills_pm": 0.502,
+   "takedowns_pm": 2.246
+  },
+  "20": {
+   "games": 49,
+   "name": "Nunu",
+   "role": "tank",
+   "deaths_pm": 0.66,
+   "kills_pm": 0.545,
+   "takedowns_pm": 2.193
+  },
+  "235": {
+   "games": 140,
+   "name": "Senna",
+   "role": "support",
+   "deaths_pm": 0.473,
+   "kills_pm": 0.478,
+   "takedowns_pm": 2.306
+  },
+  "105": {
+   "games": 70,
+   "name": "Fizz",
+   "role": "assassin",
+   "deaths_pm": 0.706,
+   "kills_pm": 0.697,
+   "takedowns_pm": 1.834
+  },
+  "83": {
+   "games": 23,
+   "name": "Yorick",
+   "role": "fighter",
+   "deaths_pm": 0.49,
+   "kills_pm": 0.454,
+   "takedowns_pm": 1.791
+  },
+  "555": {
+   "games": 91,
+   "name": "Pyke",
+   "role": "support",
+   "deaths_pm": 0.513,
+   "kills_pm": 0.756,
+   "takedowns_pm": 1.725
+  },
+  "9": {
+   "games": 48,
+   "name": "Fiddlesticks",
+   "role": "mage",
+   "deaths_pm": 0.651,
+   "kills_pm": 0.541,
+   "takedowns_pm": 1.782
+  },
+  "90": {
+   "games": 74,
+   "name": "Malzahar",
+   "role": "mage",
+   "deaths_pm": 0.515,
+   "kills_pm": 0.441,
+   "takedowns_pm": 1.805
+  },
+  "421": {
+   "games": 21,
+   "name": "RekSai",
+   "role": "fighter",
+   "deaths_pm": 0.604,
+   "kills_pm": 0.498,
+   "takedowns_pm": 1.873
+  },
+  "876": {
+   "games": 104,
+   "name": "Lillia",
+   "role": "fighter",
+   "deaths_pm": 0.534,
+   "kills_pm": 0.516,
+   "takedowns_pm": 1.799
+  },
+  "3": {
+   "games": 89,
+   "name": "Galio",
+   "role": "tank",
+   "deaths_pm": 0.617,
+   "kills_pm": 0.433,
+   "takedowns_pm": 2.069
+  },
+  "84": {
+   "games": 64,
+   "name": "Akali",
+   "role": "assassin",
+   "deaths_pm": 0.619,
+   "kills_pm": 0.685,
+   "takedowns_pm": 1.767
+  },
+  "81": {
+   "games": 125,
+   "name": "Ezreal",
+   "role": "marksman",
+   "deaths_pm": 0.516,
+   "kills_pm": 0.643,
+   "takedowns_pm": 1.852
+  },
+  "799": {
+   "games": 25,
+   "name": "Ambessa",
+   "role": "fighter",
+   "deaths_pm": 0.709,
+   "kills_pm": 0.718,
+   "takedowns_pm": 1.917
+  },
+  "16": {
+   "games": 88,
+   "name": "Soraka",
+   "role": "support",
+   "deaths_pm": 0.354,
+   "kills_pm": 0.165,
+   "takedowns_pm": 2.356
+  },
+  "412": {
+   "games": 109,
+   "name": "Thresh",
+   "role": "support",
+   "deaths_pm": 0.56,
+   "kills_pm": 0.364,
+   "takedowns_pm": 2.149
+  },
+  "901": {
+   "games": 109,
+   "name": "Smolder",
+   "role": "marksman",
+   "deaths_pm": 0.564,
+   "kills_pm": 0.64,
+   "takedowns_pm": 2.001
+  },
+  "897": {
+   "games": 27,
+   "name": "KSante",
+   "role": "tank",
+   "deaths_pm": 0.631,
+   "kills_pm": 0.49,
+   "takedowns_pm": 1.881
+  },
+  "79": {
+   "games": 59,
+   "name": "Gragas",
+   "role": "fighter",
+   "deaths_pm": 0.549,
+   "kills_pm": 0.485,
+   "takedowns_pm": 1.786
+  },
+  "517": {
+   "games": 80,
+   "name": "Sylas",
+   "role": "mage",
+   "deaths_pm": 0.646,
+   "kills_pm": 0.692,
+   "takedowns_pm": 1.909
+  },
+  "950": {
+   "games": 35,
+   "name": "Naafiri",
+   "role": "assassin",
+   "deaths_pm": 0.642,
+   "kills_pm": 0.744,
+   "takedowns_pm": 1.776
+  },
+  "14": {
+   "games": 80,
+   "name": "Sion",
+   "role": "tank",
+   "deaths_pm": 0.7,
+   "kills_pm": 0.549,
+   "takedowns_pm": 1.941
+  },
+  "57": {
+   "games": 71,
+   "name": "Maokai",
+   "role": "tank",
+   "deaths_pm": 0.587,
+   "kills_pm": 0.364,
+   "takedowns_pm": 2.095
+  },
+  "266": {
+   "games": 83,
+   "name": "Aatrox",
+   "role": "fighter",
+   "deaths_pm": 0.592,
+   "kills_pm": 0.622,
+   "takedowns_pm": 1.751
+  },
+  "1": {
+   "games": 52,
+   "name": "Annie",
+   "role": "mage",
+   "deaths_pm": 0.615,
+   "kills_pm": 0.486,
+   "takedowns_pm": 2.077
+  },
+  "119": {
+   "games": 69,
+   "name": "Draven",
+   "role": "marksman",
+   "deaths_pm": 0.596,
+   "kills_pm": 0.81,
+   "takedowns_pm": 1.78
+  },
+  "18": {
+   "games": 88,
+   "name": "Tristana",
+   "role": "marksman",
+   "deaths_pm": 0.647,
+   "kills_pm": 0.672,
+   "takedowns_pm": 1.742
+  },
+  "11": {
+   "games": 47,
+   "name": "MasterYi",
+   "role": "fighter",
+   "deaths_pm": 0.737,
+   "kills_pm": 0.869,
+   "takedowns_pm": 1.792
+  },
+  "2": {
+   "games": 24,
+   "name": "Olaf",
+   "role": "fighter",
+   "deaths_pm": 0.733,
+   "kills_pm": 0.683,
+   "takedowns_pm": 1.844
+  },
+  "432": {
+   "games": 45,
+   "name": "Bard",
+   "role": "support",
+   "deaths_pm": 0.462,
+   "kills_pm": 0.406,
+   "takedowns_pm": 1.946
+  },
+  "5": {
+   "games": 57,
+   "name": "XinZhao",
+   "role": "fighter",
+   "deaths_pm": 0.719,
+   "kills_pm": 0.581,
+   "takedowns_pm": 1.831
+  },
+  "10": {
+   "games": 78,
+   "name": "Kayle",
+   "role": "marksman",
+   "deaths_pm": 0.571,
+   "kills_pm": 0.562,
+   "takedowns_pm": 2.105
+  },
+  "22": {
+   "games": 144,
+   "name": "Ashe",
+   "role": "marksman",
+   "deaths_pm": 0.547,
+   "kills_pm": 0.504,
+   "takedowns_pm": 1.84
+  },
+  "34": {
+   "games": 37,
+   "name": "Anivia",
+   "role": "mage",
+   "deaths_pm": 0.484,
+   "kills_pm": 0.427,
+   "takedowns_pm": 1.828
+  },
+  "98": {
+   "games": 83,
+   "name": "Shen",
+   "role": "tank",
+   "deaths_pm": 0.57,
+   "kills_pm": 0.448,
+   "takedowns_pm": 2.23
+  },
+  "223": {
+   "games": 97,
+   "name": "TahmKench",
+   "role": "tank",
+   "deaths_pm": 0.514,
+   "kills_pm": 0.499,
+   "takedowns_pm": 1.886
+  },
+  "106": {
+   "games": 59,
+   "name": "Volibear",
+   "role": "fighter",
+   "deaths_pm": 0.711,
+   "kills_pm": 0.539,
+   "takedowns_pm": 1.829
+  },
+  "233": {
+   "games": 70,
+   "name": "Briar",
+   "role": "fighter",
+   "deaths_pm": 0.761,
+   "kills_pm": 0.645,
+   "takedowns_pm": 1.9
+  },
+  "78": {
+   "games": 51,
+   "name": "Poppy",
+   "role": "tank",
+   "deaths_pm": 0.617,
+   "kills_pm": 0.433,
+   "takedowns_pm": 1.851
+  },
+  "77": {
+   "games": 49,
+   "name": "Udyr",
+   "role": "fighter",
+   "deaths_pm": 0.721,
+   "kills_pm": 0.541,
+   "takedowns_pm": 1.884
+  },
+  "888": {
+   "games": 53,
+   "name": "Renata",
+   "role": "support",
+   "deaths_pm": 0.461,
+   "kills_pm": 0.205,
+   "takedowns_pm": 2.116
+  },
+  "904": {
+   "games": 52,
+   "name": "Zaahen",
+   "role": "fighter",
+   "deaths_pm": 0.637,
+   "kills_pm": 0.557,
+   "takedowns_pm": 1.802
+  },
+  "54": {
+   "games": 125,
+   "name": "Malphite",
+   "role": "tank",
+   "deaths_pm": 0.634,
+   "kills_pm": 0.558,
+   "takedowns_pm": 1.845
+  },
+  "36": {
+   "games": 87,
+   "name": "DrMundo",
+   "role": "tank",
+   "deaths_pm": 0.572,
+   "kills_pm": 0.501,
+   "takedowns_pm": 1.789
+  },
+  "37": {
+   "games": 83,
+   "name": "Sona",
+   "role": "support",
+   "deaths_pm": 0.424,
+   "kills_pm": 0.24,
+   "takedowns_pm": 2.51
+  },
+  "40": {
+   "games": 71,
+   "name": "Janna",
+   "role": "support",
+   "deaths_pm": 0.348,
+   "kills_pm": 0.172,
+   "takedowns_pm": 2.292
+  },
+  "234": {
+   "games": 54,
+   "name": "Viego",
+   "role": "fighter",
+   "deaths_pm": 0.671,
+   "kills_pm": 0.736,
+   "takedowns_pm": 1.671
+  },
+  "893": {
+   "games": 120,
+   "name": "Aurora",
+   "role": "mage",
+   "deaths_pm": 0.501,
+   "kills_pm": 0.62,
+   "takedowns_pm": 1.944
+  },
+  "28": {
+   "games": 41,
+   "name": "Evelynn",
+   "role": "assassin",
+   "deaths_pm": 0.515,
+   "kills_pm": 0.67,
+   "takedowns_pm": 1.748
+  },
+  "245": {
+   "games": 80,
+   "name": "Ekko",
+   "role": "assassin",
+   "deaths_pm": 0.579,
+   "kills_pm": 0.756,
+   "takedowns_pm": 1.986
+  },
+  "141": {
+   "games": 52,
+   "name": "Kayn",
+   "role": "fighter",
+   "deaths_pm": 0.698,
+   "kills_pm": 0.624,
+   "takedowns_pm": 1.729
+  },
+  "240": {
+   "games": 19,
+   "name": "Kled",
+   "role": "fighter",
+   "deaths_pm": 0.595,
+   "kills_pm": 0.553,
+   "takedowns_pm": 1.982
+  },
+  "62": {
+   "games": 54,
+   "name": "MonkeyKing",
+   "role": "fighter",
+   "deaths_pm": 0.601,
+   "kills_pm": 0.611,
+   "takedowns_pm": 1.883
+  },
+  "427": {
+   "games": 26,
+   "name": "Ivern",
+   "role": "support",
+   "deaths_pm": 0.375,
+   "kills_pm": 0.151,
+   "takedowns_pm": 2.087
+  },
+  "122": {
+   "games": 68,
+   "name": "Darius",
+   "role": "fighter",
+   "deaths_pm": 0.623,
+   "kills_pm": 0.709,
+   "takedowns_pm": 1.78
+  },
+  "55": {
+   "games": 114,
+   "name": "Katarina",
+   "role": "assassin",
+   "deaths_pm": 0.691,
+   "kills_pm": 0.734,
+   "takedowns_pm": 1.892
+  },
+  "17": {
+   "games": 81,
+   "name": "Teemo",
+   "role": "marksman",
+   "deaths_pm": 0.577,
+   "kills_pm": 0.493,
+   "takedowns_pm": 1.855
+  },
+  "166": {
+   "games": 74,
+   "name": "Akshan",
+   "role": "marksman",
+   "deaths_pm": 0.613,
+   "kills_pm": 0.815,
+   "takedowns_pm": 1.793
+  },
+  "143": {
+   "games": 74,
+   "name": "Zyra",
+   "role": "mage",
+   "deaths_pm": 0.49,
+   "kills_pm": 0.398,
+   "takedowns_pm": 1.864
+  },
+  "19": {
+   "games": 33,
+   "name": "Warwick",
+   "role": "fighter",
+   "deaths_pm": 0.713,
+   "kills_pm": 0.602,
+   "takedowns_pm": 1.789
+  },
+  "133": {
+   "games": 33,
+   "name": "Quinn",
+   "role": "marksman",
+   "deaths_pm": 0.619,
+   "kills_pm": 0.744,
+   "takedowns_pm": 1.836
+  },
+  "35": {
+   "games": 133,
+   "name": "Shaco",
+   "role": "assassin",
+   "deaths_pm": 0.559,
+   "kills_pm": 0.74,
+   "takedowns_pm": 1.847
+  },
+  "60": {
+   "games": 53,
+   "name": "Elise",
+   "role": "assassin",
+   "deaths_pm": 0.541,
+   "kills_pm": 0.547,
+   "takedowns_pm": 1.767
+  },
+  "711": {
+   "games": 40,
+   "name": "Vex",
+   "role": "mage",
+   "deaths_pm": 0.582,
+   "kills_pm": 0.572,
+   "takedowns_pm": 2.022
+  },
+  "74": {
+   "games": 61,
+   "name": "Heimerdinger",
+   "role": "mage",
+   "deaths_pm": 0.514,
+   "kills_pm": 0.458,
+   "takedowns_pm": 1.866
+  },
+  "268": {
+   "games": 44,
+   "name": "Azir",
+   "role": "mage",
+   "deaths_pm": 0.588,
+   "kills_pm": 0.609,
+   "takedowns_pm": 1.901
+  },
+  "43": {
+   "games": 79,
+   "name": "Karma",
+   "role": "mage",
+   "deaths_pm": 0.44,
+   "kills_pm": 0.284,
+   "takedowns_pm": 2.052
+  },
+  "895": {
+   "games": 26,
+   "name": "Nilah",
+   "role": "fighter",
+   "deaths_pm": 0.629,
+   "kills_pm": 0.776,
+   "takedowns_pm": 2.029
+  },
+  "32": {
+   "games": 58,
+   "name": "Amumu",
+   "role": "tank",
+   "deaths_pm": 0.718,
+   "kills_pm": 0.37,
+   "takedowns_pm": 1.884
+  },
+  "360": {
+   "games": 65,
+   "name": "Samira",
+   "role": "marksman",
+   "deaths_pm": 0.7,
+   "kills_pm": 0.983,
+   "takedowns_pm": 1.901
+  },
+  "96": {
+   "games": 62,
+   "name": "KogMaw",
+   "role": "marksman",
+   "deaths_pm": 0.586,
+   "kills_pm": 0.627,
+   "takedowns_pm": 2.048
+  },
+  "6": {
+   "games": 31,
+   "name": "Urgot",
+   "role": "fighter",
+   "deaths_pm": 0.685,
+   "kills_pm": 0.514,
+   "takedowns_pm": 1.72
+  },
+  "69": {
+   "games": 41,
+   "name": "Cassiopeia",
+   "role": "mage",
+   "deaths_pm": 0.581,
+   "kills_pm": 0.604,
+   "takedowns_pm": 1.863
+  },
+  "238": {
+   "games": 77,
+   "name": "Zed",
+   "role": "assassin",
+   "deaths_pm": 0.625,
+   "kills_pm": 0.776,
+   "takedowns_pm": 1.799
+  },
+  "59": {
+   "games": 74,
+   "name": "JarvanIV",
+   "role": "fighter",
+   "deaths_pm": 0.692,
+   "kills_pm": 0.552,
+   "takedowns_pm": 2.371
+  },
+  "114": {
+   "games": 39,
+   "name": "Fiora",
+   "role": "fighter",
+   "deaths_pm": 0.677,
+   "kills_pm": 0.559,
+   "takedowns_pm": 1.774
+  },
+  "13": {
+   "games": 73,
+   "name": "Ryze",
+   "role": "mage",
+   "deaths_pm": 0.562,
+   "kills_pm": 0.673,
+   "takedowns_pm": 1.896
+  },
+  "112": {
+   "games": 54,
+   "name": "Viktor",
+   "role": "mage",
+   "deaths_pm": 0.508,
+   "kills_pm": 0.585,
+   "takedowns_pm": 2.08
+  },
+  "58": {
+   "games": 45,
+   "name": "Renekton",
+   "role": "fighter",
+   "deaths_pm": 0.625,
+   "kills_pm": 0.604,
+   "takedowns_pm": 1.855
+  },
+  "221": {
+   "games": 94,
+   "name": "Zeri",
+   "role": "marksman",
+   "deaths_pm": 0.527,
+   "kills_pm": 0.741,
+   "takedowns_pm": 1.964
+  },
+  "161": {
+   "games": 66,
+   "name": "Velkoz",
+   "role": "mage",
+   "deaths_pm": 0.481,
+   "kills_pm": 0.51,
+   "takedowns_pm": 1.902
+  },
+  "113": {
+   "games": 26,
+   "name": "Sejuani",
+   "role": "tank",
+   "deaths_pm": 0.64,
+   "kills_pm": 0.426,
+   "takedowns_pm": 1.89
+  },
+  "910": {
+   "games": 55,
+   "name": "Hwei",
+   "role": "mage",
+   "deaths_pm": 0.484,
+   "kills_pm": 0.573,
+   "takedowns_pm": 2.387
+  },
+  "127": {
+   "games": 50,
+   "name": "Lissandra",
+   "role": "mage",
+   "deaths_pm": 0.641,
+   "kills_pm": 0.551,
+   "takedowns_pm": 2.095
+  },
+  "131": {
+   "games": 45,
+   "name": "Diana",
+   "role": "fighter",
+   "deaths_pm": 0.669,
+   "kills_pm": 0.678,
+   "takedowns_pm": 1.91
+  },
+  "497": {
+   "games": 32,
+   "name": "Rakan",
+   "role": "support",
+   "deaths_pm": 0.541,
+   "kills_pm": 0.274,
+   "takedowns_pm": 2.113
+  },
+  "33": {
+   "games": 31,
+   "name": "Rammus",
+   "role": "tank",
+   "deaths_pm": 0.671,
+   "kills_pm": 0.381,
+   "takedowns_pm": 1.853
+  },
+  "201": {
+   "games": 39,
+   "name": "Braum",
+   "role": "tank",
+   "deaths_pm": 0.576,
+   "kills_pm": 0.312,
+   "takedowns_pm": 2.248
+  },
+  "48": {
+   "games": 68,
+   "name": "Trundle",
+   "role": "fighter",
+   "deaths_pm": 0.543,
+   "kills_pm": 0.443,
+   "takedowns_pm": 2.087
+  },
+  "420": {
+   "games": 38,
+   "name": "Illaoi",
+   "role": "fighter",
+   "deaths_pm": 0.6,
+   "kills_pm": 0.438,
+   "takedowns_pm": 1.74
+  },
+  "12": {
+   "games": 64,
+   "name": "Alistar",
+   "role": "tank",
+   "deaths_pm": 0.599,
+   "kills_pm": 0.339,
+   "takedowns_pm": 2.121
+  },
+  "44": {
+   "games": 25,
+   "name": "Taric",
+   "role": "support",
+   "deaths_pm": 0.592,
+   "kills_pm": 0.286,
+   "takedowns_pm": 2.421
+  },
+  "164": {
+   "games": 34,
+   "name": "Camille",
+   "role": "fighter",
+   "deaths_pm": 0.669,
+   "kills_pm": 0.548,
+   "takedowns_pm": 1.826
+  },
+  "72": {
+   "games": 25,
+   "name": "Skarner",
+   "role": "tank",
+   "deaths_pm": 0.614,
+   "kills_pm": 0.426,
+   "takedowns_pm": 1.977
+  },
+  "805": {
+   "games": 64,
+   "name": "Locke",
+   "role": "assassin",
+   "deaths_pm": 0.659,
+   "kills_pm": 0.851,
+   "takedowns_pm": 1.837
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong.",
+ "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R).",
  "TwistedFate": {
   "E": {
    "onhit_every": 4,
@@ -245,6 +245,14 @@
   "E": {
    "cooldown": 6,
    "why": "Sweeping Blade can't dash through the same target for 6s at rank 5; in a duel that is its effective cooldown"
+  },
+  "Q": {
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.6667,
+   "can_crit": true,
+   "applies_onhit": true,
+   "why": "Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
   }
  },
  "Jinx": {
@@ -400,7 +408,11 @@
     "duration": 5.0,
     "amount": 0.4
    },
-   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Its 25% Magic Resist reduction is not modeled (champion deep review 2026-11-28)"
+   "why": "Wall of Pain slows by 40-80% (80% at rank 5) for 5 seconds, decaying over the duration (League wiki), so 40% on average over 5 s; the tooltip's 'decaying over the duration' left the 1.5 s default. Enemies that pass through the wall have their Magic Resist reduced by 25% for 5 seconds (League wiki; spell values MagicResistShred, DebuffDuration)",
+   "debuff": {
+    "duration": "DebuffDuration",
+    "mr_shred": "MagicResistShred"
+   }
   }
  },
  "Sion": {
@@ -421,7 +433,11 @@
     "duration": 2.5,
     "amount": 0.5
    },
-   "why": "Roar of the Slayer slows champions; knockup only from a knocked-back minion"
+   "why": "Roar of the Slayer slows champions; knockup only from a knocked-back minion; Roar of the Slayer: the first enemy hit is inflicted with 25% armor reduction for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)",
+   "debuff": {
+    "duration": "ArmorShredDuration",
+    "armor_shred": "ArmorShred"
+   }
   },
   "Q": {
    "hits": [
@@ -451,6 +467,14 @@
     "TotalHealthDamage": 0.5
    },
    "why": "Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredAmount",
+    "mr_shred": "ShredAmount"
+   },
+   "why": "Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)"
   }
  },
  "Zilean": {
@@ -547,6 +571,14 @@
     "EPassiveTotalDamage": 0
    },
    "why": "Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredPercent",
+    "mr_shred": "ShredPercent"
+   },
+   "why": "Radiant Blast: targets struck have 15% reduced Armor and Magic Resist for 4 seconds, applied after the damage (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Taric": {
@@ -682,9 +714,13 @@
    "hit_mults": {
     "TotalDamage": 1.25
    },
-   "why": "Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin",
+   "why": "Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin; Judgment: enemy champions hit 6 times are inflicted with 25% armor reduction for 6 seconds, refreshed on the 7th hit; Garen spins at least 7 times, all on a lone target (League wiki; spell values ShredAmount, ShredDuration, StacksToShred). Counted from the cast, so its last ~3 s are left out",
    "spinning": true,
-   "crits": true
+   "crits": true,
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredAmount"
+   }
   }
  },
  "Graves": {
@@ -834,6 +870,13 @@
     "radius": 400
    },
    "why": "Fury of the Sands burns nearby enemies for 2.5% (+0.5% per 100 AP) max HP per 0.5s tick, but capped at MaxDamageCap 240 per second, which a level-18 Nasus always reaches: 240/s for about 10 of its 15s in a typical duel (the uncapped %HP x10 was over twice that); radius is at least MinAoERadius 400"
+  },
+  "E": {
+   "debuff": {
+    "duration": 6.0,
+    "armor_shred": "ArmorShredPercent"
+   },
+   "why": "Spirit Fire: the fire remains 5 seconds inflicting 30 to 50% armor reduction on enemies within, lingering for 1 second, so 6 seconds on a target that stays in it (League wiki; spell values ArmorShredPercent, Duration 5 + 1)"
   }
  },
  "Nautilus": {
@@ -896,6 +939,13 @@
     "TotalEmpoweredDamage"
    ],
    "why": "empowered (Ferocity) version replaces the normal one"
+  },
+  "R": {
+   "debuff": {
+    "duration": "ArmorShredDuration",
+    "armor_reduce": "ArmorShred"
+   },
+   "why": "Thrill of the Hunt: the leap's attack then reduces the target's Armor by a flat 15-25 for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
   }
  },
  "Riven": {
@@ -957,12 +1007,26 @@
     "duration": 0.1,
     "amount": 0.75
    }
+  },
+  "R": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ArmorMRShred",
+    "mr_shred": "ArmorMRShred",
+    "upfront": "PercentOfDamageAndShredUpfront",
+    "ramp": "DurationOfDrainForTooltip"
+   },
+   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
   }
  },
  "MonkeyKing": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Crushing Blow: deals its damage and then inflicts 10 to 30% armor reduction for 3 seconds (League wiki; spell values ArmorShredPercent, ShredDuration)",
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ArmorShredPercent"
+   }
   },
   "R": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
@@ -981,6 +1045,13 @@
   "R": {
    "heal": null,
    "why": "no self-heal: those numbers are the Maiden's, not a heal"
+  },
+  "E": {
+   "debuff": {
+    "duration": "MarkDuration",
+    "armor_shred": "ArmorShred"
+   },
+   "why": "Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration)"
   }
  },
  "RekSai": {
@@ -1403,6 +1474,12 @@
    },
    "why": "Lacerate spins around Ambessa (325 radius) and spins again at the end of the Drakehound's Step dash she always follows it with",
    "spinning": true
+  },
+  "R": {
+   "geometry": {
+    "move": "blink"
+   },
+   "why": "Public Execution: Ambessa blinks behind the farthest enemy champion in the line and seizes them (League wiki), so blink augments (Swift and Safe, Shadow Runner, Dashing) count it. Her innate Drakehound's Step dash after Q/W/E isn't counted: it needs a move or attack command during the lockout"
   }
  },
  "AurelionSol": {
@@ -1420,6 +1497,31 @@
     "damage": 2
    },
    "why": "Twofold Hex hits going out and again when it returns"
+  },
+  "E": {
+   "geometry": {
+    "shape": "line",
+    "range": 825,
+    "width": 175
+   },
+   "why": "The Weirding blasts a line 825 long and 175 wide (League wiki; spell values AoELength, AoEWidth), parsed as a single-target cast; the 250-unit recoil goes away from the target, so no dash toward it"
+  },
+  "R": {
+   "cc": {
+    "type": "slow",
+    "duration": 2.0,
+    "amount": 0.3
+   },
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Between Worlds: Aurora leaps 25-250 units, then the shockwave slows by 30% for 2 seconds (League wiki; the parser read 1.5 s)"
+  },
+  "W": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger"
   }
  },
  "Belveth": {
@@ -1473,6 +1575,14 @@
     "WallHitDamage"
    ],
    "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredPercent",
+    "mr_shred": "ShredPercent"
+   },
+   "why": "Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Caitlyn": {
@@ -1549,6 +1659,13 @@
     "PercentHealthEmpoweredTOOLTIP"
    ],
    "why": "Whiplash deals the base or the empowered (Demonshade) damage, not both; both %HP hits were counting fully"
+  },
+  "W": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "mr_shred": "MRShred"
+   },
+   "why": "Allure: a matured mark (2.5 s) charms and cuts a champion's Magic Resist by 35-45% for 4 seconds (League wiki; spell values MRShred, ShredDuration). The cut counts for the hit that pops the mark; here it starts at the cast, so its 4 s window sits 2.5 s early"
   }
  },
  "Galio": {
@@ -1979,7 +2096,11 @@
   },
   "Q": {
    "cooldown": 5,
-   "why": "Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws"
+   "why": "Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws; Undertow: enemy champions hit are inflicted with 20% armor reduction for 4 seconds (League wiki; spell values ShredAmount, DebuffDuration)",
+   "debuff": {
+    "duration": "DebuffDuration",
+    "armor_shred": "ShredAmount"
+   }
   },
   "W": {
    "attack_reset": true,
@@ -2489,7 +2610,22 @@
     "MinDamageTooltip"
    ],
    "lock": 1.0,
-   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge"
+   "why": "Tides of Blood: min and max charge are alternatives; model the standard full 1s charge; Tides of Blood releases a nova of 15 blood bolts around Vladimir, 600 range each, hitting every enemy around him once (League wiki); the bolt width (mLineWidth) made the parser read a single 40-wide line",
+   "geometry": {
+    "shape": "circle",
+    "range": 0,
+    "radius": 600,
+    "on_self": true
+   }
+  },
+  "R": {
+   "debuff": {
+    "duration": "Duration",
+    "damage_taken": "DamageAmp",
+    "own_hits": true,
+    "amp_true": false
+   },
+   "why": "Hemoplague: enemies hit take 10% more damage from all sources for 4 seconds, then the curse bursts for its damage, which it amplifies too (wiki: 350 x 1.1, + 77% AP); true damage is not amplified (wiki bug note); spell values DamageAmp, Duration"
   }
  },
  "Xayah": {
@@ -2501,14 +2637,32 @@
    "geometry": {
     "speed": 2400
    },
-   "why": "Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast"
+   "feathers": 2,
+   "why": "Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast; plants 2 Feathers (wiki)"
   },
   "E": {
-   "hit_mults": {
-    "FeatherDamage": 3
+   "feather_recall": true,
+   "area": "single",
+   "geometry": {
+    "shape": "single",
+    "on_self": false,
+    "radius": 0,
+    "range": 1000
    },
-   "why": "Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast",
+   "why": "Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)",
    "crits": true
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "as": 0.55,
+    "attack_mult": 1.25
+   },
+   "why": "Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
+  },
+  "R": {
+   "feathers": 5,
+   "why": "Featherstorm throws 5 Feathers that stay planted (wiki)"
   }
  },
  "XinZhao": {
@@ -2542,7 +2696,12 @@
    "hit_mults": {
     "QDamage": 0.5
    },
-   "why": "Mortal Steel's single strike is listed twice and counted twice"
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.6667,
+   "can_crit": true,
+   "applies_onhit": true,
+   "why": "Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
   },
   "E": {
    "geometry": {
@@ -2555,6 +2714,12 @@
     "type": "true",
     "post_mitigation": true
    }
+  },
+  "W": {
+   "no_haste": true,
+   "as_cd_per": 0.6,
+   "as_cd_max": 0.5714,
+   "why": "Spirit Cleave: cooldown 14 s cut by bonus attack speed (bin WAttackSpeedCDPercent 0.6, up to WAttackSpeedCDMax 57.1%), not by ability haste"
   }
  },
  "Yuumi": {
@@ -2714,6 +2879,13 @@
     "move": "dash"
    },
    "why": "Cataclysm leaps Jarvan onto the target"
+  },
+  "Q": {
+   "debuff": {
+    "duration": 3.0,
+    "armor_shred": "BaseARShred"
+   },
+   "why": "Dragon Strike: enemies hit are inflicted with 10 to 26% armor reduction for 3 seconds, applied after the damage, so the lance itself doesn't benefit (League wiki; spell value BaseARShred)"
   }
  },
  "Volibear": {
@@ -3003,6 +3175,15 @@
    "cooldown": 20,
    "attack_cdr": 2,
    "why": "Missile Barrage: every third missile is the big one (double damage), so 4/3 of the small one on average; a charge recharges in 20s, cut by 2s per attack on a champion, so missiles come as fast as Corki attacks"
+  },
+  "E": {
+   "debuff": {
+    "duration": 6,
+    "armor_reduce": "ShredMax",
+    "mr_reduce": "ShredMax",
+    "own_hits": true
+   },
+   "why": "Gatling Gun: each tick stacks a flat 3-5 Armor and Magic Resist reduction, up to 4 stacks (12-20, spell value ShredMax), full after 1 second; stacks last 2 s and refresh while the 4 s spray hits, so 6 s from the cast (League wiki). The spray's own damage counts the full reduction, a little high for its first second"
   }
  },
  "Aphelios": {

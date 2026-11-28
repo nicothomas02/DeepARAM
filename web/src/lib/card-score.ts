@@ -182,12 +182,15 @@ export const MIN_FOLLOWING = 0.25;
  */
 export const MIN_GAMES = 1000;
 /**
- * Spell pairs lead from fewer games (Nico chose 2026-11-24, "Spells to 100, rest stay"). Same backtest, 16.21-16.23,
- * 321 champion-patches, card's top pair vs 1,000 games: 100 games +0.74 pts next patch on full data, +0.30 on data
- * thinned to 10% (250: +0.68 / +0.03; 500: +0.38 / -0.06; no minimum hurt early, -0.19). Items, boots, cores and
- * starters gained nothing measurable below 1,000, so they keep it.
+ * Real games a spell pair needs to lead (pooled games where earlier patches are pooled in). Nico chose 100 on
+ * 2026-11-24 from a next-patch backtest; that backtest's gain came mostly from new-account pairs (Ghost + Barrier),
+ * which never lead since 2026-11-28 (starterLast). Rerun without them (spell study 2026-11-28,
+ * research/deep-review/spells §6), AramHex 16.21-16.23, card's pick vs the most common pair, total gain per champion
+ * next patch: trained on 16.21+16.22 pooled as the site does, 100 games +0.12 ± 0.11 pts, 2,000 +0.32 ± 0.05; on one
+ * patch, 100 +0.23 / +0.38, 2,000 +0.32 / +0.32 (within noise). Rare leads that are not Cleanse + Flash lost next patch
+ * at 100 (-0.34 ± 0.47) and held at 2,000 (+0.51 ± 0.23).
  */
-export const SPELL_MIN_GAMES = 100;
+export const SPELL_MIN_GAMES = 2000;
 /** Fallback share for single items and boots without real game counts (Nico chose 5% on 2026-11-24). */
 export const ITEM_FOLLOWING = 0.05;
 /** Fallback share for spell pairs without real game counts (Nico chose 2% on 2026-11-24). */
@@ -196,15 +199,24 @@ export const SPELL_FOLLOWING = 0.02;
 /** Flash's summoner spell id. */
 export const FLASH = 4;
 /** A spell pair without Flash that well under a quarter of the most-taken pair's players take (Nico 2026-11-24,
- *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows. */
+ *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows.
+ *  `flashToo`: a Flash pair counts too (the card's leading pair: Cleanse + Flash leads 20+ cards at 0.1-2% of players,
+ *  spell study 2026-11-28); the full table keeps tagging only pairs without Flash. */
 export function fewPlayersSpell<T extends { pickRate: number; spells: { id: number }[]; estimated?: boolean }>(
   r: T,
   rows: T[],
   share = 0.25,
+  flashToo = false,
 ): boolean {
-  if (r.estimated || r.spells.some((s) => s.id === FLASH)) return false;
+  if (r.estimated || (!flashToo && r.spells.some((s) => s.id === FLASH))) return false;
   const top = Math.max(0, ...rows.map((x) => x.pickRate));
   return top > 0 && r.pickRate < share * top;
+}
+
+/** The same spell rows with new-account pairs (fill.ts starterPair: Ghost + Barrier and the like, taken because Flash
+ *  isn't unlocked yet) after the rest, each group keeping its order: they stay in the table but never lead. */
+export function starterLast<T extends { starter?: boolean }>(rows: T[]): T[] {
+  return [...rows.filter((r) => !r.starter), ...rows.filter((r) => r.starter)];
 }
 
 /** The real games behind a row's DeepScore: pooled where earlier patches are pooled in, else the live patch's. */
@@ -434,6 +446,8 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  */
 /** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
 const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+/** The item a player buys for an item id (Mayhem copies and transformed forms folded: Seraph's Embrace -> Archangel's). */
+export const boughtForm = (i: number): number => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
 
 export function realFullPicks<T extends ItemRow>(
   core: ItemRow,
@@ -443,17 +457,20 @@ export function realFullPicks<T extends ItemRow>(
   isBoots: (id: number) => boolean,
   size = 6,
   fits: (id: number) => boolean = () => true,
+  /** Must-have items (engine mustHave): a followed build holding all of them comes first (build first, 2026-11-28). */
+  must: number[] = [],
 ): T[] | null {
   // An item and the form it turns into are one item (engine TRANSFORMED_FROM): cores list what players buy
   // (Whispering Circlet, Winter's Approach), six-item builds what they end the game with (Diadem of Songs, Fimbulwinter).
-  const n = (i: number) => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
+  const n = boughtForm;
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build
   const fol = builds.filter((r) => r.items.length >= size && r.pickRate >= MIN_FOLLOWING * top
     && r.items.every((i) => core.items.some((c) => n(c) === n(i)) || isBoots(i) || fits(i)));
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0);
-  const pick = fol.filter((r) => holds(r, core.items)).sort(byScore)[0];
+  const withCore = fol.filter((r) => holds(r, core.items)).sort(byScore);
+  const pick = withCore.find((r) => holds(r, must)) ?? withCore[0];
   if (!pick) return null;
   const room = Math.max(0, size - core.items.length - (core.boots !== undefined ? 1 : 0));
   const slotOf = (i: number) => {

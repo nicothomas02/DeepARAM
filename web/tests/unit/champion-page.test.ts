@@ -93,16 +93,22 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
-  it("orders Yasuo's core the way players buy it (Yun Tal, Rite of Ruin, Death's Dance), with a start that builds into it", () => {
+  it("orders Yasuo's core the way players buy it (Rite of Ruin first, from his best real build), with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3032, 3430, 6333]);
+    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
+    // Blade of the Ruined King), in buying order: Rite of Ruin, which 71% hold and every top build opens with
+    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3430, 3153, 3031]);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });
 
-  it("keeps tear builds the six-item builds can't show (Kassadin: Rod of Ages + Archangel's Staff)", () => {
+  it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
+    // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item
+    const ryze = championPage("Ryze")!;
+    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657, 3003]));
     const p = championPage("Kassadin")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3003]));
+    // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
+    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
     // Annie's earlier cores are still backed by today's six-item builds, so they stay too (see the Yunara case).
     expect(championPage("Annie")!.coreFromEarlier).toBe(true);
   });
@@ -179,6 +185,19 @@ describe("champion card builds by style", () => {
 
   it("has no build tabs for a one-style champion", () => {
     expect(championPage("Annie")!.builds).toEqual([]);
+  });
+
+  // Champion review 2026-11-28: tank Pantheon (Heartsteel + Warmog's + Overlord's) is one of AramHex's top cores but
+  // wasn't in the feed's, and a 0.5% crit core counted as 8% of his games.
+  it("builds styles from AramHex's top cores too, sized by legendary buys, with their own cores' games", () => {
+    const pantheon = championPage("Pantheon")!;
+    expect(pantheon.builds.map((b) => b.style)).toContain("tank");
+    const tank = pantheon.builds.find((b) => b.style === "tank")!;
+    expect(tank.core.items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3084, 3083]));
+    // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
+    expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
+    const crit = pantheon.builds.find((b) => b.style === "crit")!;
+    expect(crit.games).toBeLessThan(50000);
   });
 });
 

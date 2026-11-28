@@ -145,3 +145,50 @@ best_wr stays ahead, but its picks fail the sanity check:
 
 Those are items that go with winning in held-at-game-end data, not a believable best item for 36 different kits. Not
 shipped. Next: pre-register best_wr and chain and test them on 16.24 games that no test here has used.
+## Keep the core item system? (2026-11-28, `core_test.py`)
+
+Today the path is the best ordered 3-item core (AramHex), then the best real six-item build that holds it. Two
+alternatives were tested without the core constraint:
+- **nocore:** the best real six-item build.
+- **nocore_pop:** the most played real six-item build.
+
+Both were scored on the fair game-state test with whole-build agreement:
+
+| | vs today, pp | thin third | Paths that differ | Odd picks (items under 5% of players hold) |
+|---|---|---|---|---|
+| today (core first) | 0 | 0 | | 64 of 921 |
+| nocore | -0.1 ± 1.2 | +2.3 ± 2.4 | 68 of 172 | 27 of 925 |
+| nocore_pop | -2.3 ± 1.6 | -1.8 ± 3.2 | 155 of 172 | 12 of 890 |
+
+Choosing the build first gives the same results and less than half the odd picks. The core constraint is what pulls
+in rare items: it forces a build around the best-scoring 3-item core, and when no real build holds that core, the
+later slots fall back to per-slot picks.
+
+### Three variants side by side (`core_order.py`)
+
+The variants:
+- **A core_first:** today.
+- **B build_first:** the best real build, with its core taken from the most played AramHex 3-item core inside it.
+- **C no_core:** the same build with no core at all, ordered by how often each item is bought inside a 3-item core.
+
+Both tests are fair (champion × team level lead strata):
+
+| | Whole build vs A | Opening (first 3) vs A | First three differ from A | Odd picks |
+|---|---|---|---|---|
+| A core_first | 0 | 0 | 0 | 64 of 921 |
+| B build_first | -0.3 ± 1.4 | +0.7 ± 0.8 | 102 of 172 | 27 of 925 |
+| C no_core | -0.3 ± 1.4 | +0.3 ± 0.8 | 103 of 172 | 27 of 925 |
+
+All three win the same within noise. B and C hold the same six items and differ only in their opening. In C, the
+in-game rules (must-haves, augment rushes, pen slot) would key on path positions 1 to 3, which is what B's core
+already is. The real difference is the odd items, which the core-first rule (A) brings in.
+
+## Core items: in game, and players after item 3 (2026-11-28)
+- `deviation.py`: 41% of archive players (5,075 with 5+ legendaries) leave the public build that matches their first
+  three after their 3rd legendary, about equally when behind, even or ahead (43/41/39%); 16% of the off-build items are
+  pure armor/MR. Leaving vs staying, fair test (champion x item count x level lead): -1.1 +- 1.7 pp, no difference.
+- `web/tests/unit/core-ingame.test.ts` (CORE_SIM=1): 692 simulated games (173 champions x 4, augments 1/7/11/15 from
+  the pool, buys of Next). Today vs a "loose core" engine copy (core = what you own + Next): same buys in 689/692 games;
+  churn per buy 0.06 vs 0.06, per augment 0.13 vs 0.13, reversals 6 vs 7, rush delay 0.33 vs 0.35 buys. The fixed core
+  changes almost nothing in game: rushes already go Next and must-have items hold. What the core decides is which
+  three items open the plan (core_order.py), i.e. the data source, not engine behavior.

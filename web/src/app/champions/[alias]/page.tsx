@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
-import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS } from "@/lib/augment-skills";
+import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
+import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
@@ -19,6 +20,7 @@ import { tierOfScore } from "@/lib/deepscore-scale";
 
 import BuildWhy from "@/components/champion/BuildWhy";
 import BracketRates from "@/components/champion/BracketRates";
+import PooledTag from "@/components/champion/PooledTag";
 import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
@@ -27,7 +29,7 @@ import { championAliases, championSummary, champList, type RadarAxis } from "@/l
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
-import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { closeCall, fewPlayersSpell, FLASH, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { buildLabel } from "@/lib/build-labels";
 import {
@@ -83,7 +85,7 @@ import {
 import { itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
 import { augmentTiers } from "@/lib/augment-tiers";
-import { augmentScores, byScore, rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
 import { SITUATIONS } from "@/lib/situations";
 import StyleTabs from "@/components/champion/StyleTabs";
 import { tiedWith } from "@/lib/build-plan";
@@ -249,7 +251,7 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).slice(0, 3);
+  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id)).slice(0, 3);
   const augs = best.length
     ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
@@ -552,6 +554,9 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
     }))
     .sort(byScore(scores));
+  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy). The table
+  // below still lists every augment.
+  const pickRows = augRows.filter((a) => offeredAlone(a.id));
   const synergyPairs = augmentSynergy(c.alias, augRows.map((a) => a.id));
   // The Augment synergies panel: a short, curated list (Nico 2026-11-24: "don't need as many as 32… realistic, compounding,
   // not repeated"). Confirmed-mechanic pairs that add to each other, both augments taken by at least a quarter as many of
@@ -581,7 +586,7 @@ export default async function ChampionPage({
   // Nico's per-champion order (lib/augment-skills.ts) replaces the best order on the cards; it has no stats of its own.
   const pinnedSkill = CHAMPION_SKILLS[c.alias] ?? null;
   // Nico's split (Katarina: Q to 3, then max E), shown before the order.
-  const skillSplit = CHAMPION_SPLITS[c.alias] ?? null;
+  const skillSplit = championSplit(c.alias);
   const detail = detailDate();
   const rawSpells = fillSpells(c.alias, c.winRate ?? 0.5);
   const spellsEstimated = rawSpells.some((r) => r.estimated);
@@ -589,7 +594,7 @@ export default async function ChampionPage({
   // their most-picked-first order.
   // Real spell pairs (AramHex) lead only with a real following, the same 1/4 rule as builds, so a pair a few percent
   // of players take can't top the card on win rate alone (Ghost + Barrier over Flash on Ahri).
-  const spells = spellsEstimated ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+  const spells = spellsEstimated ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
   const bestSpells = spells[0];
   // The champion's own reason for its rare leading pair (lib/rare-spells.ts); other rows keep the generic line.
   const spellWhyOf = (r: (typeof spells)[number]) =>
@@ -667,7 +672,7 @@ export default async function ChampionPage({
             {bestSpells ? (
               <>
                 <Spells r={bestSpells} />
-                {fewPlayersSpell(bestSpells, spells) && <FewPlayers spellPickRate={bestSpells.pickRate} {...spellWhyOf(bestSpells)} />}
+                {fewPlayersSpell(bestSpells, spells, 0.25, true) && <FewPlayers spellPickRate={bestSpells.pickRate} spellFlash={bestSpells.spells.some((s) => s.id === FLASH)} {...spellWhyOf(bestSpells)} />}
                 {!spellsEstimated && closeCall(spells) && <CloseCall />}
                 <small className="cp-stale-tag">
                   <T ns={NS}>Estimated</T>
@@ -692,8 +697,8 @@ export default async function ChampionPage({
   // Augments for a style: the champion's ranking, kept to those whose build tags fit the style (estimated).
   const styleAugs = (ids: number[]) => {
     const keep = new Set(ids);
-    const fit = augRows.filter((a) => keep.has(a.id));
-    return fit.length >= 3 ? fit : augRows;
+    const fit = pickRows.filter((a) => keep.has(a.id));
+    return fit.length >= 3 ? fit : pickRows;
   };
   // AP Ashe with Archmage (lib/archmage-route.ts): the haste that keeps Hawkshot and R refreshing each other, the items
   // that reach it first, then the rest of the build.
@@ -832,7 +837,7 @@ export default async function ChampionPage({
   // The glance row follows the card's default build (the first tab: best DeepScore).
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
-  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : augRows;
+  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
   const matches = matchesByPatch();
 
   return (
@@ -861,7 +866,8 @@ export default async function ChampionPage({
             {detail && (
               <>
                 {" · "}
-                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />
+                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />{" "}
+                <PooledTag patch={patchName(c.patch)} />
               </>
             )}
           </span>
@@ -968,7 +974,7 @@ export default async function ChampionPage({
             )}
             {(pinnedSkill || glanceSkill) && (
               <span className="cp-glance-part">
-                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} />
+                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} split={skillSplit} />
               </span>
             )}
           </a>
@@ -983,6 +989,7 @@ export default async function ChampionPage({
           {p.builds.length > 1 ? (
             <StyleTabs
               whole
+              param="build"
               tabs={p.builds.map((b) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
@@ -1000,7 +1007,7 @@ export default async function ChampionPage({
               }))}
             />
           ) : (
-            cardTiles(bestStart, augRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
+            cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
           )}
       </section>
       </TfCard>
@@ -1032,7 +1039,7 @@ export default async function ChampionPage({
                   <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed

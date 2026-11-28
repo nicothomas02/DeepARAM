@@ -1,0 +1,29 @@
+{
+ "nocore": {
+  "all": [
+   -0.1,
+   1.2
+  ],
+  "thin third": [
+   2.3,
+   2.4
+  ],
+  "paths that differ from today's": 68,
+  "odd picks (under 5% hold)": "27/925"
+ },
+ "nocore_pop": {
+  "all": [
+   -2.3,
+   1.6
+  ],
+  "thin third": [
+   -1.8,
+   3.2
+  ],
+  "paths that differ from today's": 155,
+  "odd picks (under 5% hold)": "12/890"
+ },
+ "real_full": {
+  "odd picks (under 5% hold)": "64/921"
+ }
+}
