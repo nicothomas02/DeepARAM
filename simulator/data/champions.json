@@ -17007,6 +17007,11 @@
    "notes": [],
    "death": {
     "act": 4
+   },
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
    }
   },
   {

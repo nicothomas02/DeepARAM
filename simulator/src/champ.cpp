@@ -1392,6 +1392,9 @@ private:
         casterKit_ = ch_.ranged && std::none_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) {
             return std::any_of(ab.hits.begin(), ab.hits.end(), [](const Hit& h) { return h.type == DamageType::Physical; });
         });
+        // A kit's own attack rate, measured from its real games, wins over the caster and ranged rates.
+        attackRate_ = get(ch_.kitEffects, "attack_rate") > 0 ? std::clamp(get(ch_.kitEffects, "attack_rate"), 0.05, 1.0)
+                    : casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0;
         hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");
         rWindowAmp_ = get(fx_, "r_window_amp");
@@ -3292,6 +3295,7 @@ private:
     std::vector<std::pair<double, double>> grit_;
     bool hasGrit_ = false;
     bool casterKit_ = false;  // ranged, and no ability deals physical damage (Rules::casterAttackRate)
+    double attackRate_ = 1.0;  // share of attack windows used: kit attack_rate, else the caster or ranged rate
     double gritNow(const Ability& a, double now) const {
         double g = 0;
         for (const auto& [at, amt] : grit_)
@@ -3882,8 +3886,7 @@ Result Fight::run() {
         if (t_ >= duration_ || advance(t_)) break;
         nextAttack_ = start + 1.0 / attackSpeed_;
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
-        if (const double rate = casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0; rate < 1.0)
-            nextAttack_ += (1.0 / rate - 1.0) / attackSpeed_;
+        if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
         if (!hasPrimary()) continue;  // the target fell during the wind-up
         basicAttack(wu);
         // Jhin: after the last round of ammunition, no attack until the reload is done.
