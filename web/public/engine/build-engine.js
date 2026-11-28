@@ -8246,8 +8246,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         for (const s of swaps) if (s.replaces) s.at = path.findIndex((p) => itemId(p.icon) === itemId(s.item.icon));
         coreItems = path.slice(0, Math.max(Math.min(path.length, coreItems.length), ...path.map((it, i) => core0.has(it) ? i + 1 : 0)));
         rest = path.slice(coreItems.length);
+        const took = new Map(swaps.filter((x) => x.replaces && bootIds.has(itemId(x.item.icon)) && bootIds.has(itemId(x.replaces.icon))).map((x) => [itemId(x.item.icon), order.get(itemId(x.replaces.icon))]));
         const at = (it) => {
           if (!swapAt.has(it)) return order.get(itemId(it.icon)) ?? Infinity;
+          const own = took.get(itemId(it.icon));
+          if (own !== void 0) return own;
           const after = path.slice(path.indexOf(it) + 1).find((p) => !isOwned(p) && !swapAt.has(p) && !bootIds.has(itemId(p.icon)));
           return after ? (order.get(itemId(after.icon)) ?? Infinity) - 0.5 : Infinity;
         };
