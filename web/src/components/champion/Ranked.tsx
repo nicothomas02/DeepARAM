@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { Name, T } from "@/components/I18n";
+import { Name, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
@@ -57,7 +57,7 @@ export function Head({
       </span>
       {cols.map((c) => (
         <span key={c}>
-          <T ns={NS}>{c}</T>
+          <TH ns={NS}>{c}</TH>
         </span>
       ))}
     </div>
