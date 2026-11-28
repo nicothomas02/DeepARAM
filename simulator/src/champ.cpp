@@ -3457,7 +3457,12 @@ private:
             if (s.n >= get(f, s.p + "max")) continue;
             ++s.n;
             double ap = get(f, s.p + "ap"), ad = get(f, s.p + "ad") + (s.n == 1 ? get(f, s.p + "first_ad") : 0.0);
-            const double as = get(f, s.p + "as"), ms = get(f, s.p + "ms"), af = get(f, s.p + "af"), crit = get(f, s.p + "crit");
+            const double as = get(f, s.p + "as"), ms = get(f, s.p + "ms");
+            // Crit from stacks (Rite of Ruin) is doubled by Yasuo's and Yone's passives like any crit, and past
+            // 100% it becomes Adaptive Force (the Mayhem rule above); the stack keeps both so they expire together.
+            const double rawCrit = get(f, s.p + "crit") * (1.0 + get(fx_, "crit_chance_mult"));
+            const double crit = std::max(0.0, std::min(rawCrit, 1.0 - crit_));
+            const double af = get(f, s.p + "af") + (rawCrit - crit) * 100.0 * rules_.critOverflowAf;
             ap_ += ap; bonusAd_ += ad; ad_ += ad; crit_ += crit; s.crit += crit;
             if (af > 0) addAdaptive(af, &ap, &ad);
             s.ap += ap; s.ad += ad; s.as += as; s.ms += ms;
