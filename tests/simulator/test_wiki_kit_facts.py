@@ -53,6 +53,10 @@ FACTS = [
     ("Vladimir", "R", "debuff.amp_true", False, "Hemoplague: true damage will however not be amplified (bug)"),
     ("Vladimir", "E", "geometry.shape", "circle", "Tides of Blood: a nova of 15 blood bolts around himself"),
     ("Vladimir", "E", "geometry.radius", 600.0, "Tides of Blood: 600 range of each blood missile"),
+    ("Aurora", "E", "geometry.width", 175.0, "The Weirding: blasts energy in a line, width 175"),
+    ("Aurora", "R", "cc.duration", 2.0, "Between Worlds: slow them by 30% for 2 seconds"),
+    ("Aurora", "R", "geometry.move", "dash", "Between Worlds: Aurora leaps in the target direction"),
+    ("Aurora", "W", "geometry.move", "dash", "Across the Veil: Aurora hops in the target direction"),
     ("Ryze", "Q", "hits.QDamageCalc.const", 310.0, "Overload: 75 to 155; Flux bonus 10 to 100% by Realm Warp's rank"),
 ]
 

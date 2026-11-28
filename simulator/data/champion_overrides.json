@@ -1404,6 +1404,31 @@
     "damage": 2
    },
    "why": "Twofold Hex hits going out and again when it returns"
+  },
+  "E": {
+   "geometry": {
+    "shape": "line",
+    "range": 825,
+    "width": 175
+   },
+   "why": "The Weirding blasts a line 825 long and 175 wide (League wiki; spell values AoELength, AoEWidth), parsed as a single-target cast; the 250-unit recoil goes away from the target, so no dash toward it"
+  },
+  "R": {
+   "cc": {
+    "type": "slow",
+    "duration": 2.0,
+    "amount": 0.3
+   },
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Between Worlds: Aurora leaps 25-250 units, then the shockwave slows by 30% for 2 seconds (League wiki; the parser read 1.5 s)"
+  },
+  "W": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger"
   }
  },
  "Belveth": {
