@@ -541,8 +541,11 @@
     "ah": 15,
     "mana": 500
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "awe_ad_max_mana": 0.02
+   },
+   "confidence": "verified",
+   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "black_cleaver": {
    "id": 3071,
@@ -911,8 +914,11 @@
     "ah": 20,
     "lethality": 18
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "kill_refund_r": 0.1,
+    "kill_refund_r_lethality": 0.0025
+   },
+   "confidence": "likely"
   },
   "umbral_glaive": {
    "id": 3179,
@@ -1213,8 +1219,11 @@
     "ah": 25,
     "mana": 600
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "awe_ap_bonus_mana": 0.01
+   },
+   "confidence": "verified",
+   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "cosmic_drive": {
    "id": 4629,
@@ -1766,9 +1775,11 @@
     "ah": 15,
     "mana": 500
    },
-   "effects": {},
+   "effects": {
+    "awe_hp_bonus_mana": 0.15
+   },
    "confidence": "verified",
-   "note": "Fimbulwinter's shield isn't counted"
+   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
   },
   "dawncore": {
    "id": 6621,

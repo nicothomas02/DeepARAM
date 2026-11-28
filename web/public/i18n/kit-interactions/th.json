@@ -42,11 +42,10 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "R ของเธอผลักศัตรูถอยไป ทำให้ชนกันเองหรือชนกำแพง ได้ความเสียหายเพิ่ม",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Q ของเขาเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "R และการเก็บมีดของเธอนับเป็นการหมุน จึงสร้างความเสียหายมากขึ้นและ R คูลดาวน์เร็วขึ้น",
- "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "ขวาน Q, E และ R ของเขานับเป็นการหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
+ "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "ขวาน Q และ R ของเขานับเป็นการหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W และ R ของเธอเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
  "His passive spin counts as spinning, so it deals more damage.": "การหมุนจากพาสซีฟของเขานับเป็นการหมุน จึงสร้างความเสียหายมากขึ้น",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q ของเขาติดคริติคอลได้ ความเสียหายคริเพิ่มเติมจึงทำให้แรงขึ้นมาก",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 150 และความเร็วโจมตี 75%",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "เธอเป็นแชมเปี้ยนเวทที่โจมตีตลอดเกม การโจมตีทุกครั้งจึงได้ 75% ของพลังเวทเธอ",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "ทหารทรายของเขาโจมตีตามความเร็วโจมตีของเขา ความเร็วโจมตีจึงทำให้ตีเร็วขึ้น",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q ทำให้เธอเร็วมาก จึงสร้างความเสียหายมากขึ้นต่อศัตรูที่ช้ากว่า",
@@ -72,6 +71,14 @@
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และการกระดอนทำให้ Mark กลับมาเร็วขึ้น",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และ Mark ที่คูลดาวน์เร็วขึ้นหมายถึงใช้ได้บ่อยขึ้น",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ ดังนั้น Flash สามชาร์จคือการยิงสามชุด",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "ขวาน Q, E และ R ของเขานับเป็นการหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "สำหรับเธอจะได้ความเร็วโจมตีเพิ่ม 125% แทน Ability Haste",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q ของเขาใช้เอฟเฟกต์ออนฮิตทุกครั้งที่ฟัน จึงลดคูลดาวน์ของเขาทุกครั้งที่ฟัน",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E ของเธอนับ 65% เป็นความเสียหายต่อเนื่อง และแต่ละครั้งจะนับเฉพาะตอนที่เธออยู่ห่าง 600 หน่วยขึ้นไป"
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E ของเธอนับ 65% เป็นความเสียหายต่อเนื่อง และแต่ละครั้งจะนับเฉพาะตอนที่เธออยู่ห่าง 600 หน่วยขึ้นไป",
+ "Already crits, so this augment adds only its crit chance here.": "ติดคริติคอลได้อยู่แล้ว ออคเมนต์นี้จึงเพิ่มให้แค่โอกาสคริติคอลเท่านั้น",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "ใช้เอฟเฟกต์ออนฮิต จึงลดคูลดาวน์ของคุณทุกครั้งที่โดน",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "ตามวิกิเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "ติดคริติคอลได้ และคริติคอลนั้นก็ฮีลด้วย บิลด์คริติคอลจึงฮีลจากสกิลนี้ได้",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 100 และความเร็วโจมตี 40%",
+ "She can't cast her R while this augment's barrage is firing.": "ระหว่างที่ออคเมนต์นี้กำลังยิงรัว เธอใช้ R ไม่ได้"
 }

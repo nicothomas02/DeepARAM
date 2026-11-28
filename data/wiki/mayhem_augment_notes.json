@@ -1,0 +1,194 @@
+{
+ "BEES!!!": [
+  "The damage dealt by this augment counts as persistent area damage, thus it is able to trigger spell effects."
+ ],
+ "Brass Blast": [
+  "Brass Blast uses quick casting by default, which requires the active to be held and the recast to occur on release.",
+  "The cone has an initial radius of 700 units.",
+  "Knock back speed is 1300."
+ ],
+ "Dashing": [
+  "On Kalista, this augment instead grants her 125% bonus attack speed."
+ ],
+ "Dawnbringer's Resolve": [
+  "This effect will still trigger if damage is taken while below 50% maximum health."
+ ],
+ "Draw Your Sword": [
+  "This augment is not offered if the champion has built Runaan's Hurricane."
+ ],
+ "Echo Cast": [
+  "Clone movement speed is 1000.",
+  "Clone has a maximum lifetime of 7 seconds."
+ ],
+ "Enchanting Butterflies": [
+  "The Butterflies will orbit in a 150 radius around you."
+ ],
+ "Escape Plan": [
+  "This effect will still trigger if damage is taken while below 35% maximum health."
+ ],
+ "From Beginning to End": [
+  "Dark Harvest",
+  "Base damage changed to 50 to 100 (by level).",
+  "Damage per soul changed to 20.",
+  "Bonus AD ratio changed to 35% bonus AD.",
+  "AP ratio changed to 25% AP.",
+  "Gain 8 Souls if this is not your first augment.",
+  "First Strike",
+  "Base gold increased to 20 gold from 15 gold (ARAM override value).",
+  "Bonus damage increased to 10% from 7%."
+ ],
+ "Get Jinxed": [
+  "The rocket has a collision radius of 50 units on terrain and 150 units against champions.",
+  "Once propelled, the rocket travels at an initial speed of 250 for the first 0.5 seconds, before accelerating to 750. After another 1.5 seconds, it decelerates to a near halt at a speed of 50 for 0.6 seconds, then instantly accelerates to 1400 for the remainder of its flight."
+ ],
+ "Impassable": [
+  "Aftershock",
+  "Cooldown reduced to 15 seconds from 20.",
+  "Glacial Augment",
+  "Cooldown reduced to 15 seconds from 25."
+ ],
+ "Infernal Conduit": [
+  "Damage over time effects from all sources except items (bug) count as Burn sources for triggering the cooldown reduction.",
+  "Eligible Augments for Burn: Firebrand, Infernal Conduit, Pressure Cooker"
+ ],
+ "Jeweled Bracelet": [
+  "Jeweled Bracelet has no effect if the damage of the ultimate ability can already critically strike."
+ ],
+ "Jeweled Gauntlet": [
+  "The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects. (bug)",
+  "Jeweled Gauntlet has no effect on abilities that can already critically strike."
+ ],
+ "King Me": [
+  "King Me cannot upgrade Wooglet's Witchcap."
+ ],
+ "Mind to Matter": [
+  "Maximum bonus health granted by this effect is capped at 99,999 bonus health."
+ ],
+ "One Hit Wonder": [
+  "The cooldown of the ability can still be reduced by basic ability haste as well as augments that grant haste on them — either on a exclusive or specific basis — which includes the following augments: Bread and Butter/Cheese/Jam, Dashing, Pursuit of Haste, Pentakill: DOOM/HEAVY/POWER/THRASH, and Spin To Win.",
+  "These same sources of haste will also not count for the damage increase ratio."
+ ],
+ "Phenomenal Evil": [
+  "The 40 bonus stacks for selecting this augment as not your first augment are given once the first stack is earned."
+ ],
+ "Quest: Icathia's Fall": [
+  "While you have Void Immolation, you will be imposed with Immolate's item limit.",
+  "When gaining Bami's Cinder, you will lose an Ruby Crystal or a Glowing Mote in your inventory as it will get upgraded with no gold returned back to you. (bug)"
+ ],
+ "Quest: Urf's Champion": [
+  "The Golden Spatula",
+  "Attack damage changed to 90.",
+  "Ability power changed to 110.",
+  "Attack speed changed to 40%.",
+  "Armor changed to 20.",
+  "Magic resistance changed to 20.",
+  "Movement speed changed to 10%.",
+  "Critical strike chance changed to 15%.",
+  "Health changed to 200.",
+  "Base health regeneration changed to 50%.",
+  "Mana changed to 200.",
+  "Base mana regeneration changed to 100%.",
+  "Life steal changed to 10%.",
+  "Unique Passive - Doing Something:",
+  "Burn radius changed to 400 units.",
+  "Increased mana regeneration changed to 10%.",
+  "Increased energy regeneration changed to 20%.",
+  "Removed: No longer reduces the remaining cooldowns of your abilities by 0.2 seconds every 0.25 seconds."
+ ],
+ "Quest: Wooglet's Witchcap": [
+  "Wooglet's Witchcap",
+  "Stasis cooldown changed to 60 seconds.",
+  "Wooglet's Witchcap cannot be upgraded by King Me."
+ ],
+ "Recoil": [
+  "Dash speed is 1500."
+ ],
+ "Salvation": [
+  "This effect will still trigger if damage is taken while below 50% maximum health."
+ ],
+ "Slap Around": [
+  "If the bonus attack damage and the ability power of the unit are equal, the stat granted is always bonus AD. (bug)"
+ ],
+ "Soul Siphon": [
+  "Any damage from Critical strikes will heal, including those from non-basic attack sources (Noxian Diplomacy, Volley, etc)."
+ ],
+ "Spin To Win": [
+  "Eligible Abilities: Fox-Fire and Spirit Rush, Tantrum, Lacerate, Decimate, Spinning Axe, Stand Aside, and Whirling Death, Judgment, Rampage, Counter Strike, Voracity and Death Lotus, Reaping Slash, Blooming Blows, Eviscerate, Umbra Blades, Powerball, Cull the Meek and Slice and Dice, Queen's Wrath, Broken Wings, Blade Whirl and Inferno Trigger, Petricite Burst, Cyclone, Spinning Slash, Crescent Guard, Shadow Slash",
+  "(pending test): Avengerang and Heroic Swing, Watch Out! Eep! and Swirlseed, Keeper's Verdict, etc."
+ ],
+ "Spirit Bomb": [
+  "The toss range for the Spirit Bomb is global; it will target the lowest-health ally on the map."
+ ],
+ "Stuck in Here With Me": [
+  "On Katarina, this augment will activate at the start of R channel."
+ ],
+ "Symphony of War": [
+  "Conqueror",
+  "Adaptive force per stack changed to 3 to 5.5 adaptive force.",
+  "Healing changed to 10% (melee) / 8% (ranged) of damage dealt.",
+  "Lethal Tempo",
+  "Bonus attack speed per stack changed to 13% to 18% (melee) / 8% to 12% (ranged) (by level).",
+  "Maximum bonus attack speed changed to 78% to 108% (melee) / 48% to 72% (ranged) (by level)."
+ ],
+ "Terrain'd": [
+  "The damage dealt by this augment counts as area damage, thus it is able to trigger spell effects."
+ ],
+ "Totentanz": [
+  "The health threshold cannot be modified nor exceeded by any means.",
+  "The pull towards the rift is a forced displacement.",
+  "While being pulled into the rift, the champion is rendered untargetable and unable to act."
+ ],
+ "Triggered Inferno": [
+  "The Style stack count and corresponding symbol letter (see above) is indicated underneath your champion's model.",
+  "Samira cannot use Inferno Trigger during Triggered Inferno."
+ ],
+ "Ultra Hydra": [
+  "While you have Ultra Hydra, you will be imposed with Hydra's item limit.",
+  "Hydra items cannot be sold while equipped with this augment.",
+  "While equipped with this augment, the passive and active effects of all Hydra items are no longer considered unique.",
+  "The Cleave passive effects of Tiamat, Profane Hydra, Ravenous Hydra, and Titanic Hydra will all trigger at the same time, creating multiple damaging area of effects with each attack if multiple Hydra items are in the inventory.",
+  "The cooldowns of the active effects are not shared; activating the active effect of one Hydra item does not place the others on cooldown."
+ ],
+ "Upgrade Immolate": [
+  "Clones do not count as valid targets for the effect."
+ ],
+ "Upgrade Stormsurge": [
+  "The item upgrade is permanent and is not lost if this augment is removed or replaced."
+ ],
+ "Upgrade Zhonya's": [
+  "The active cannot be used while affected by cast-inhibiting crowd control despite cleansing the user."
+ ],
+ "Vulnerability": [
+  "Vulnerability can roll a critical strike simultaneously with Jeweled Gauntlet and Jeweled Bracelet.",
+  "(pending test) How does it stack with each of them? Additively or multiplicatively?",
+  "The interaction between Jeweled Gauntlet and Vulnerability may behave incorrectly with persistent area damage effects. (bug)",
+  "Vulnerability has no effect if the source of the item damage or damage or time effect can already critically strike."
+ ],
+ "Weapon of Destiny": [
+  "Statistics' gold value and eligible stats to be increased for the item:",
+  "50 gold per 1 point of ability haste.",
+  "20 gold per 1 point of ability power.",
+  "33.333 gold per 1 point of attack damage.",
+  "25 gold per 1% of attack speed.",
+  "20 gold per 1 point of armor.",
+  "20 gold per 1 point of magic resistance.",
+  "40 gold per 1% of critical strike chance.",
+  "166.666 gold per 1% of critical strike damage.",
+  "50 gold per 1 point of lethality.",
+  "66.666 gold per 1 point of flat magic penetration.",
+  "66.666 gold per 1% of percentage armor penetration.",
+  "111.111 gold per 1% of percentage magic penetration.",
+  "40 gold per 1% of life steal.",
+  "40 gold per 1% of omnivamp.",
+  "66.666 gold per 1% of percentage movement speed.",
+  "50 gold per 1% of heal and shield power.",
+  "2.666 gold per 1 point of health.",
+  "1 gold per 1 point of mana.",
+  "Weapon of Destiny's interaction with the Quest: Wooglet's Witchcap augment:",
+  "If Weapon of Destiny upgrades Rabadon's Deathcap or Zhonya's Hourglass, and the quest is completed afterward, the upgrade is transferred to Wooglet's Witchcap. The number of takedowns/stat upgrades from the previously upgraded item will carry over.",
+  "Weapon of Destiny's interaction with the Ultra Hydra augment:",
+  "If Weapon of Destiny upgrades Profane Hydra, Ravenous Hydra, or Titanic Hydra, and the quest is completed afterward, the upgrade is transferred to Ultra Hydra. The number of takedowns/stat upgrades from the previously upgraded item will carry over.",
+  "The Golden Spatula is not an eligible item for Weapon of Destiny's passive effect. Ultra Hydra, Void Immolation, and Wooglet's Witchcap are however eligible items and can be granted the passive despite not being Legendary items.",
+  "(pending test) Weapon of Destiny's interaction with Quest: Icathia's Fall quest completion when Sunfire Aegis / Hollow Radiance are already upgraded beforehand."
+ ]
+}

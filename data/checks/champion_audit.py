@@ -38,6 +38,9 @@ START_GOLD = 1400
 RANGED_ONLY = {3085}  # Runaan's Hurricane
 
 
+# Same as web/src/lib/engine/build-engine.ts TRANSFORMED_FROM (transformed item -> the item it turns from).
+TRANSFORMED_FROM = {3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154}
+
 def load(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -95,7 +98,10 @@ def main():
         ch = c["id"]
         key = ch if ch in games else str(alias_id.get(ch, ch))
         n = games.get(key, 0)
-        share = lambda i: buys[key].get(base(i), 0) / n if n else None
+        # A transformed item (Seraph's, Muramana, Fimbulwinter, Diadem of Songs, Feral Flare) never shows in
+        # end-of-game items as itself: its buys are the source item's (engine TRANSFORMED_FROM). Diadem of Songs
+        # read 0% on every champion for this reason, not a gap in the source data.
+        share = lambda i: (buys[key].get(base(i), 0) + buys[key].get(TRANSFORMED_FROM.get(base(i), -1), 0)) / n if n else None
         nm = lambda it: it.get("name", "?")
         path = [*c.get("items", []), *c.get("full", [])]  # the card's path: core (with boots) + one pick per later slot
         ids = [base(it.get("id")) for it in path]
