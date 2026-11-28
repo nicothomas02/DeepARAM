@@ -297,6 +297,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.debuffDuration = std::max(0.0, d["duration"].asNumber(0));
             ab.debuffMr = std::clamp(d["mr_shred"].asNumber(0), 0.0, 1.0);
             ab.debuffArmor = std::clamp(d["armor_shred"].asNumber(0), 0.0, 1.0);
+            ab.debuffArmorFlat = std::max(0.0, d["armor_reduce"].asNumber(0));
+            ab.debuffMrFlat = std::max(0.0, d["mr_reduce"].asNumber(0));
             ab.debuffAmp = std::max(0.0, d["damage_taken"].asNumber(0));
             ab.debuffOwnHits = d["own_hits"].asBool(false);
             ab.debuffAmpTrue = d["amp_true"].asBool(true);
@@ -921,7 +923,7 @@ struct Enemy {
     double mr = 0;              // its own Magic Resist, for a Magic Resist debuff
     // Your ability's debuff on it (Karthus W, Vladimir R): until debuffUntil, its Magic Resist and Armor
     // are cut by these shares and it takes debuffAmp more damage.
-    double debuffUntil = -1, debuffMr = 0, debuffArmor = 0, debuffAmp = 0;
+    double debuffUntil = -1, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
     double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
@@ -1775,14 +1777,20 @@ private:
 
     // Physical damage taken per point: its Armor after shred and your penetration. Black Cleaver's
     // shred builds up with each physical hit (5 stacks).
-    double physMultOf(const Enemy& e, double shred = 0.0) const {
-        const double cleaver = get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0;
-        const double armor = std::max(0.0, e.armor * (1.0 - get(fx_, "armor_shred")) * (1.0 - cleaver) * (1.0 - shred) * (1.0 - armorPen_) - lethality_);
-        return 100.0 / (100.0 + armor) * e.amp;
+    // League wiki (Armor): a flat reduction comes off first and can take a resist below 0 (then
+    // damage taken is 2 - 100 / (100 - resist)); shares and penetration only cut a positive resist.
+    static double resistMult(double reduced, double cut, double flatPen) {
+        if (reduced < 0) return 2.0 - 100.0 / (100.0 - reduced);
+        return 100.0 / (100.0 + std::max(0.0, reduced * cut - flatPen));
     }
-    double magicMultOf(const Enemy& e, double shred = 0.0) const {
-        const double mr = std::max(0.0, e.mr * (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - magicPenPct_) - magicPen_);
-        return 100.0 / (100.0 + mr) * e.amp;
+    double physMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
+        const double cleaver = get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0;
+        const double cut = (1.0 - get(fx_, "armor_shred")) * (1.0 - cleaver) * (1.0 - shred) * (1.0 - armorPen_);
+        return resistMult(e.armor - flat, cut, lethality_) * e.amp;
+    }
+    double magicMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
+        const double cut = (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - magicPenPct_);
+        return resistMult(e.mr - flat, cut, magicPen_) * e.amp;
     }
     // Damage taken per point while your ability's debuff is on it (shreds apply before penetration).
     // A shred that builds up has its on-cast share, plus an even step for each full second since.
@@ -1793,8 +1801,8 @@ private:
     }
     double debuffedMult(const Enemy& e, DamageType type) const {
         const double k = debuffShare(e);
-        const double base = type == DamageType::Physical ? (e.debuffArmor > 0 ? physMultOf(e, e.debuffArmor * k) : e.physMult)
-                            : type == DamageType::Magic  ? (e.debuffMr > 0 ? magicMultOf(e, e.debuffMr * k) : e.magicMult)
+        const double base = type == DamageType::Physical ? (e.debuffArmor > 0 || e.debuffArmorFlat > 0 ? physMultOf(e, e.debuffArmor * k, e.debuffArmorFlat * k) : e.physMult)
+                            : type == DamageType::Magic  ? (e.debuffMr > 0 || e.debuffMrFlat > 0 ? magicMultOf(e, e.debuffMr * k, e.debuffMrFlat * k) : e.magicMult)
                                                          : e.trueMult;
         return type == DamageType::True && !e.debuffAmpTrue ? base : base * (1.0 + e.debuffAmp);
     }
@@ -2298,6 +2306,7 @@ private:
         e.debuffUntil = t_ + a.debuffDuration;
         e.debuffMr = a.debuffMr; e.debuffArmor = a.debuffArmor; e.debuffAmp = a.debuffAmp; e.debuffAmpTrue = a.debuffAmpTrue;
         e.debuffStart = t_; e.debuffUpfront = a.debuffUpfront; e.debuffRamp = a.debuffRamp;
+        e.debuffArmorFlat = a.debuffArmorFlat; e.debuffMrFlat = a.debuffMrFlat;
     }
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;

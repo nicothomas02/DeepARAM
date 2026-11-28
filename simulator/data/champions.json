@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-28T19:55:27+00:00",
+  "built_at": "2026-11-28T21:09:57+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -6063,7 +6063,15 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Gatling Gun: each tick stacks a flat 3-5 Armor and Magic Resist reduction, up to 4 stacks (12-20, spell value ShredMax), full after 1 second; stacks last 2 s and refresh while the 4 s spray hits, so 6 s from the cast (League wiki). The spray's own damage counts the full reduction, a little high for its first second"
+     ],
+     "debuff": {
+      "duration": 6,
+      "armor_reduce": 20.0,
+      "mr_reduce": 20.0,
+      "own_hits": true
+     }
     },
     {
      "slot": "R",
@@ -7666,7 +7674,13 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Allure: a matured mark (2.5 s) charms and cuts a champion's Magic Resist by 35-45% for 4 seconds (League wiki; spell values MRShred, ShredDuration). The cut counts for the hit that pops the mark; here it starts at the cast, so its 4 s window sits 2.5 s early"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "mr_shred": 0.45
+     }
     },
     {
      "slot": "E",
@@ -15406,7 +15420,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Radiant Blast: targets struck have 15% reduced Armor and Magic Resist for 4 seconds, applied after the damage (League wiki; spell values ShredPercent, ShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.15,
+      "mr_shred": 0.15
+     }
     },
     {
      "slot": "W",
@@ -16851,7 +16872,14 @@
      "mode_overrides": [
       "ARAM:ShredAmount"
      ],
-     "notes": []
+     "notes": [
+      "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.27,
+      "mr_shred": 0.27
+     }
     },
     {
      "slot": "W",
@@ -26990,8 +27018,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
-     ]
+      "ARAM cooldown",
+      "hand override: Thrill of the Hunt: the leap's attack then reduces the target's Armor by a flat 15-25 for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_reduce": 25.0
+     }
     }
    ],
    "parse_quality": "good",
