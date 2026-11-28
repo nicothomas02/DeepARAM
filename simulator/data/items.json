@@ -1249,7 +1249,9 @@
     "ap": 105,
     "armor": 50
    },
-   "effects": {},
+   "effects": {
+    "stasis_duration": 2.5
+   },
    "confidence": "verified"
   },
   "banshees": {

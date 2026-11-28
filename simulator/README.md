@@ -121,6 +121,7 @@ Settings: `start_distance`, `enemy_spread` (fight), `dodge_chance` 0.75, `reacti
 | `cleaver_shred` | Black Cleaver: armor reduction that builds up over 5 physical hits on each enemy |
 | `grievous` | the item applies Grievous Wounds: an enemy carrying it cuts your healing by 40% while it can reach you |
 | `tenacity` | shortens crowd control on you (not knock-ups) |
+| `stasis_duration` | Zhonya's Stasis: used on the hit that would kill you, once a fight; that hit is avoided and you are invulnerable and can't act for the duration |
 | `healing_received` | more healing from every source (Spirit Visage) |
 | `ability_amp`, `ap_amp`, `damage_amp` | damage or AP multipliers |
 | `maxhp_proc(_cd)` | max-HP damage proc with a cooldown |

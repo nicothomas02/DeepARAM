@@ -116,6 +116,7 @@ BIN_EFFECTS = {
             "lifeline_duration": dv("ShieldDuration"), "lifeline_threshold": dv("LowHealthThreshold"),
             "shield_ranged": dv("RangedShieldMod")},
     "rabadons": {"ap_amp": dv("APAmp")},
+    "zhonyas": {"stasis_duration": dv("Duration")},
     "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration")},
     "blackfire": {"burn_flat": dv("BurnFlatDamagePerSecond"), "burn_ap": dv("APRatio"),
                   "burn_duration": dv("BurnDuration")},

@@ -992,6 +992,7 @@ private:
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
     double lowResistAt_ = 0, lowResistMult_ = 1;
+    bool stasisUsed_ = false;
     double msDiffAmp_ = 0, hsp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1865,6 +1866,18 @@ private:
                 const double lost = absorb((dps * dt + burst) * lowMult, now);
                 // Everything the enemies threw at you that didn't come off your Health.
                 res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
+                if (lost >= myHp_ && get(fx_, "stasis_duration") > 0 && !stasisUsed_) {
+                    // Zhonya's Stasis: used on the hit that would kill (once a fight; its cooldown outlasts one),
+                    // invulnerable and unable to act for its duration, the hit is avoided.
+                    stasisUsed_ = true;
+                    const double until = now + get(fx_, "stasis_duration");
+                    invulnUntil_ = std::max(invulnUntil_, until);
+                    cc_.push_back({now, until});
+                    res_.mitigated += rawTick;
+                    recordSelf(now, "defy");
+                    recordPositions(now, false);
+                    continue;
+                }
                 if (lost >= myHp_) {
                     const double at = burst > 0 ? now : now - dt + myHp_ / dps;
                     res_.damageTaken += myHp_;
