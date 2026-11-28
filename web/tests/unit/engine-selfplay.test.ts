@@ -191,7 +191,7 @@ async function play(d: Data) {
   return { cases, soft, steps, moments, screens, rerolls };
 }
 
-let cache: Promise<ReturnType<typeof play>> | null = null;
+let cache: ReturnType<typeof play> | null = null;
 const games = () => (cache ??= load().then(play));
 
 describe("self-play practice games (logic only)", () => {
