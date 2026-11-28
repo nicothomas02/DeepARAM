@@ -11,12 +11,12 @@ Checks:
   damage    an AP-only item on a champion whose players deal under 20% magic damage, or an AD-only one on a champion
             over 80% magic (typeShare), unless its players buy it in at least 2% of games
   start     starting items cost more than 1,400 gold (Mayhem's starting gold)
-  skills    the skill order isn't a permutation of Q, W, E
+  skills    the skill order isn't a permutation of Q, W, E (or Q, W, E, R when R has as many ranks as Q: Udyr)
   spells    two distinct summoner spells
   pool      a shown augment with under POOL_GAMES games on the champion in the last two patches
   swaps     an augment's item swap to an item its players never buy
   mana      a mana item (Tear line, Seraph's, Fimbulwinter...) shown to a champion without mana
-  ranged    a ranged-only item (Runaan's Hurricane) shown to a melee champion
+  ranged    a ranged-only item (Runaan's Hurricane) shown to a melee champion (not Kayle, Jayce, Nidalee: ranged forms)
 
 Usage: python3 data/checks/champion_audit.py [overlay.json]   (default: fetch https://deeparam.com/data/overlay.json)
 """
@@ -79,7 +79,18 @@ def main():
 
     champs_dd = load(os.path.join(os.path.dirname(dd), "champion.json"))["data"]
     manaless = {k for k, v in champs_dd.items() if v.get("partype") != "Mana"}
-    melee = {k: v["stats"]["attackrange"] <= 300 for k, v in champs_dd.items()}
+    # Wiki: Kayle "Level 6 - Arisen: becomes ranged" (525), Jayce "Cannon Stance ... becoming ranged with 500 attack
+    # range", Nidalee "Human Form: gaining ranged attacks with 525 range". Data Dragon lists only their melee range.
+    TURNS_RANGED = {"Kayle", "Jayce", "Nidalee"}
+    melee = {k: v["stats"]["attackrange"] <= 300 and k not in TURNS_RANGED for k, v in champs_dd.items()}
+    # Data Dragon max ranks: R levels like a basic ability when its maxrank is at least Q's (Udyr: 6 ranks each).
+    r_basic = set()
+    for k in champs_dd:
+        f = os.path.join(os.path.dirname(dd), "champion", k + ".json")
+        if os.path.exists(f):
+            sp = load(f)["data"][k]["spells"]
+            if len(sp) == 4 and sp[3]["maxrank"] >= sp[0]["maxrank"]:
+                r_basic.add(k)
     kinds = {}
     try:
         with urllib.request.urlopen("https://deeparam.com/data/damage-types.json", timeout=60) as r:
@@ -128,7 +139,7 @@ def main():
         if not c.get("start"):
             add(ch, "start", "no starting items")
         sk = c.get("skills") or []
-        if sorted(sk) != ["E", "Q", "W"]:
+        if sorted(sk) != (["E", "Q", "R", "W"] if ch in r_basic and "R" in sk else ["E", "Q", "W"]):
             add(ch, "skills", f"skill order {sk}")
         sp = [s.get("name") for s in c.get("spells", [])]
         if len(sp) != 2 or len(set(sp)) != 2:
