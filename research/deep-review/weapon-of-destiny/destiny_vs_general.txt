@@ -1,0 +1,25 @@
+AramHex 16.23: item, WoD games, WoD lift, general lift on the same champions, gap (points)
+Sword of Blossoming Dawn        1640   +7.6   +8.4   -0.8
+Blade of The Ruined King      117750   +4.4   +0.3   +4.1
+Liandry's Torment              17362   +4.1   +0.4   +3.7
+Endless Hunger                584771   +3.8   +3.8   +0.1
+Rabadon's Deathcap              2292   +3.6   +1.6   +2.0
+Blackfire Torch                 1657   +3.2   +0.4   +2.9
+Youmuu's Ghostblade             1606   +3.2   +0.8   +2.4
+Dawncore                       27865   +3.1   +2.6   +0.5
+Yun Tal Wildarrows             31171   +2.6   +1.6   +1.0
+Statikk Shiv                   14442   +2.3   +1.4   +0.9
+Stormsurge                    170798   +2.1   -0.3   +2.4
+Malignance                      2536   +2.0   -0.0   +2.1
+Shadowflame                    41848   +2.0   +0.1   +1.9
+Cryptbloom                      2221   +1.8   +0.3   +1.6
+Rod of Ages                    46667   +1.8   +0.4   +1.4
+Hextech Gunblade               10733   +1.6   +0.1   +1.6
+Void Staff                      1049   +1.5   +0.3   +1.2
+Lord Dominik's Regards          2466   +1.0   +2.2   -1.2
+Dusk and Dawn                   5774   +0.9   +2.1   -1.1
+Jak'Sho, The Protean           12014   +0.9   +0.1   +0.8
+Heartsteel                    204395   +0.8   +0.6   +0.1
+Horizon Focus                  24566   -0.4   -0.2   -0.1
+Nashor's Tooth                  1546   -3.4   -1.2   -2.1
+Imperial Mandate                3081   -4.8   -0.5   -4.3

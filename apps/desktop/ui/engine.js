@@ -3481,6 +3481,216 @@ var DeepEngine = (() => {
     }
   };
 
+  // src/data/upgrade-timing.json
+  var upgrade_timing_default = {
+    about: "Upgrade augments whose simulator timing moves the upgraded item earlier on this champion (research/breakpoints/upgrade_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot it wins with the augment, without = without it (null: never). Only augments Nico approved: Upgrade Sheen (2026-11-28).",
+    made: "2026-11-28",
+    augments: {
+      "1996": {
+        ahri: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        hecarim: {
+          item: 3078,
+          slot: 1,
+          without: 2
+        },
+        quinn: {
+          item: 3508,
+          slot: 3,
+          without: null
+        },
+        syndra: {
+          item: 3100,
+          slot: 1,
+          without: 5
+        },
+        aurelionsol: {
+          item: 2510,
+          slot: 2,
+          without: null
+        },
+        zoe: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kaisa: {
+          item: 2510,
+          slot: 1,
+          without: 2
+        },
+        velkoz: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        akshan: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        taliyah: {
+          item: 3100,
+          slot: 2,
+          without: 4
+        },
+        tristana: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        belveth: {
+          item: 3078,
+          slot: 1,
+          without: null
+        },
+        missfortune: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        jinx: {
+          item: 3508,
+          slot: 4,
+          without: null
+        },
+        viego: {
+          item: 3078,
+          slot: 1,
+          without: 3
+        },
+        senna: {
+          item: 3508,
+          slot: 4,
+          without: 5
+        },
+        lucian: {
+          item: 3508,
+          slot: 3,
+          without: 5
+        },
+        evelynn: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        kassadin: {
+          item: 3100,
+          slot: 2,
+          without: 3
+        },
+        gangplank: {
+          item: 3508,
+          slot: 1,
+          without: 3
+        },
+        taric: {
+          item: 6662,
+          slot: 1,
+          without: 2
+        },
+        veigar: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        caitlyn: {
+          item: 3508,
+          slot: 3,
+          without: 6
+        },
+        elise: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        orianna: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        rumble: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        vayne: {
+          item: 3508,
+          slot: 2,
+          without: 5
+        },
+        leblanc: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        nidalee: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        heimerdinger: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        gragas: {
+          item: 3100,
+          slot: 4,
+          without: 5
+        },
+        vladimir: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        ezreal: {
+          item: 3078,
+          slot: 2,
+          without: null
+        },
+        garen: {
+          item: 3078,
+          slot: 2,
+          without: 3
+        },
+        aurora: {
+          item: 2510,
+          slot: 6,
+          without: null
+        },
+        smolder: {
+          item: 3508,
+          slot: 2,
+          without: 3
+        },
+        malzahar: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        hwei: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kogmaw: {
+          item: 2510,
+          slot: 5,
+          without: 6
+        },
+        lux: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        }
+      }
+    }
+  };
+
   // src/data/crit-overcap.json
   var crit_overcap_default = { about: "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap: [swap item, simulator mean DPS gain %]. Estimated; research/crit-overcap/overcap_table.py.", champions: { akshan: { "6676": [3072, -2.9], "3031": [3072, -7.4], "3036": [3072, -11.4] }, aphelios: { "6676": [3153, 9.7], "3031": [3153, 4.3], "3036": [3153, -1.6], "3085": [3153, 15.2] }, ashe: { "3032": [3153, 7.3], "3036": [3153, 1.1], "3031": [3153, 1.9], "3085": [3153, 18.1], "2512": [3153, 16.6] }, belveth: { "3031": [3072, -2.1], "3032": [3072, -0.5], "3036": [3072, -6.1] }, caitlyn: { "6676": [6696, 0.7], "2523": [6696, 6.9], "3031": [6696, -4.7], "3036": [6696, -9.3], "3094": [6696, 6.9] }, corki: { "6676": [6696, -1.3], "3031": [6694, -6.1], "3036": [6694, -5.1], "3508": [6696, 1] }, gangplank: { "3508": [3142, 1.4], "6676": [3142, 1.3], "3031": [3142, -4.2], "3036": [3142, -8.8] }, garen: { "3046": [6333, -3.7], "3031": [3156, -11.3], "3036": [3078, -8.5] }, jhin: { "6676": [3142, 0.2], "3031": [3142, -5], "3036": [3142, -10.6], "3094": [3142, 13.6] }, jinx: { "6676": [3072, -0.8], "3085": [3072, 1], "3031": [3072, -5.5], "3036": [3072, -9.7] }, kindred: { "6676": [3302, -4.5], "3031": [3302, -8.3], "3036": [6672, -1.7], "3085": [6672, 11] }, lucian: { "6676": [6695, -0.6], "3031": [6695, -4.5], "3036": [6695, -12.2] }, masteryi: { "6676": [3124, 2], "3031": [3124, -1.2], "3036": [3124, -4.1] }, missfortune: { "3031": [3115, -11.6], "3036": [3115, -11.8], "6676": [3115, -3.5], "3094": [3115, 6.1] }, nilah: { "6676": [6695, -0.4], "3031": [6695, -6.7], "3036": [3153, 1.5], "6673": [3153, 17.4], "6675": [6695, -1.8] }, olaf: { "2512": [3153, 8.5], "3031": [3153, 0.1], "3046": [3153, 3.3], "3036": [3153, -0.2], "6675": [3153, 3.9] }, quinn: { "6676": [6672, 10.1], "3031": [6672, 5.9], "3036": [6672, 0.4] }, samira: { "6676": [3814, -2.6], "3031": [3814, -7.2], "3036": [3814, -12.1] }, senna: { "6676": [6694, 16.7], "3031": [6694, 12.6], "3036": [3814, -12.7], "3094": [3814, 4.2] }, sivir: { "3032": [6672, 2.3], "3031": [6672, 2.3], "3036": [6672, -1.3], "6675": [6672, 12.7] }, smolder: { "3508": [3072, -1.9], "3031": [3072, -7.4], "3036": [3072, -6], "3094": [3072, 8.9] }, tristana: { "6676": [6696, -6], "3031": [6696, -11.1], "3036": [3814, -11.1], "6675": [3814, -6] }, trundle: { "2523": [3302, 3.5], "3508": [3302, -0.7], "3032": [3302, -3.8], "3031": [3302, -4.7], "3036": [3302, -6.6] }, tryndamere: { "6675": [3074, -0.3], "3031": [3074, -3], "3046": [3072, -5.7], "3036": [3074, -7.7] }, twitch: { "6676": [6696, -1.6], "3085": [6696, -1.2], "3031": [6696, -6.4], "3036": [6696, -9.9] }, varus: { "6676": [3814, -2.4], "3031": [3814, -6.7], "3085": [3814, -0.3], "3036": [3814, -11.4] }, vayne: { "2512": [3072, -5.5], "3031": [3072, -7.6], "6676": [3072, -4.3], "3036": [3072, -8.3] }, viego: { "6676": [6696, 0.2], "3031": [6696, -2.5], "3036": [6696, -8] }, xayah: { "6676": [3072, -3.3], "3031": [6695, -10.1], "3036": [3072, -10.1], "6675": [6695, -5] }, yunara: { "3032": [6672, 2.5], "3085": [6672, 11.5], "3031": [6672, 3.1], "3036": [6672, -0.2] }, zeri: { "3032": [3153, 4.9], "3085": [3153, 14.6], "3031": [3153, 4.6], "3036": [3153, 2.6] } } };
 
@@ -7391,7 +7601,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.39";
+  var ENGINE_VERSION = "1.4.40";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -7447,6 +7657,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
+    upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
@@ -8144,6 +8355,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return null;
   }
   var LEAN_IN = augment_lean_in_default.pairs;
+  var UPGRADE_TIMING = upgrade_timing_default.augments;
   var SHIFT_ALL = augment_item_shift_default.pairs;
   var dropPairs = (drop) => Object.fromEntries(Object.entries(SHIFT_ALL).map(([a, m]) => [a, Object.fromEntries(Object.entries(m).filter(([i]) => !drop(a, Number(i))))]));
   var SHIFT_VS_FRONT = dropPairs((a, i) => RULES.leanIn.on && !!LEAN_IN[a]?.blocked.includes(i));
@@ -8793,7 +9005,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (RULES.augmentRush.on && k) {
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       for (const a of taken) {
-        const top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : void 0;
+        if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) {
+          top = [String(timed.item), []];
+          applied("upgradeTiming");
+        }
         if (!top) continue;
         const id = Number(top[0]);
         if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
@@ -8816,7 +9033,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const pos = flex !== void 0 ? flex : must.size && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon))) ? coreLen : coreLen - 1;
         if (flex === void 0 && pos === coreLen) applied("mustCore");
         build.splice(Math.min(Math.max(pos, 0), build.length), 0, it);
-        rushed.push({ item: it, by: a });
+        rushed.push({ item: it, by: a, sim: !!timed && Number(top[0]) === timed.item });
         applied("augmentRush");
       }
       if (rushed.length) slotRows = null;
@@ -9005,7 +9222,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     for (const r of [...rushed].reverse()) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(r.item.icon));
-      if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(r.by)}: players who take it rush this`);
+      if (idx >= 0 && !timing.some((t) => t.item === next[idx]))
+        front(idx, r.sim ? `${augName(r.by)}: worth buying next here (simulator, estimated)` : `${augName(r.by)}: players who take it rush this`);
     }
     const upgraded = /* @__PURE__ */ new Map();
     for (const a of taken) for (const id of UPGRADES[a] ?? []) if (RULES.upgradeLabel.on) upgraded.set(id, augName(a));

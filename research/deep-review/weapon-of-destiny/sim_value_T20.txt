@@ -1,0 +1,24 @@
+T=20 takedowns, first 4 items, 182 of 183 champion x Weapon pairs
+Rod of Ages                    46667 games   2 champs  role-outcome gain  +40.6%
+Blackfire Torch                 1657 games   1 champs  role-outcome gain  +38.8%
+Blade of The Ruined King      117750 games  15 champs  role-outcome gain  +38.7%
+Rabadon's Deathcap              2292 games   2 champs  role-outcome gain  +37.9%
+Malignance                      2536 games   2 champs  role-outcome gain  +37.4%
+Youmuu's Ghostblade             1606 games   1 champs  role-outcome gain  +36.1%
+Lord Dominik's Regards          2466 games   1 champs  role-outcome gain  +34.9%
+Shadowflame                    41848 games   7 champs  role-outcome gain  +31.4%
+Sword of Blossoming Dawn        1640 games   1 champs  role-outcome gain  +30.4%
+Yun Tal Wildarrows             31171 games   2 champs  role-outcome gain  +29.9%
+Endless Hunger                584771 games  52 champs  role-outcome gain  +27.5%
+Dawncore                       27865 games   9 champs  role-outcome gain  +26.6%
+Heartsteel                    204395 games  27 champs  role-outcome gain  +26.1%
+Jak'Sho, The Protean           12014 games   6 champs  role-outcome gain  +24.5%
+Stormsurge                    170798 games  31 champs  role-outcome gain  +20.5%
+Hextech Gunblade               10733 games   4 champs  role-outcome gain  +20.4%
+Statikk Shiv                   14442 games   3 champs  role-outcome gain  +20.1%
+Dusk and Dawn                   5774 games   4 champs  role-outcome gain  +20.1%
+Liandry's Torment              17362 games   6 champs  role-outcome gain  +19.1%
+Nashor's Tooth                  1546 games   1 champs  role-outcome gain  +14.8%
+Horizon Focus                  24566 games   3 champs  role-outcome gain  +14.3%
+Void Staff                      1049 games   1 champs  role-outcome gain  +11.6%
+Imperial Mandate                3081 games   1 champs  role-outcome gain  +10.9%

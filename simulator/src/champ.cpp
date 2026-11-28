@@ -468,6 +468,12 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     }
     const std::string dir = dirOf(rulesPath);
     const std::string game = gameDir.empty() ? dir : gameDir;
+    // A game-data dir may hold only some files (data/removed: augments only); the rest come from the live data.
+    // A dir without even augments.json is a wrong path: no fallback, so it fails loudly.
+    const bool partial = game != dir && std::ifstream(game + "/augments.json").good();
+    auto gameFile = [&](const std::string& name) {
+        return partial && !std::ifstream(game + "/" + name) ? dir + "/" + name : game + "/" + name;
+    };
     const json::Value root = json::parse(readFile(rulesPath));
     const json::Value& r = root["rules"];
     lib.rules.critMult = ruleValue(r, "base_crit_multiplier", 2.0);
@@ -545,7 +551,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     os.smartFinalTrials = static_cast<int>(sm["final_trials"].asNumber(os.smartFinalTrials));
 
     lib.scenario = Scenario::fromJson(root["scenario"]);
-    const json::Value champs = json::parse(readFile(game + "/champions.json"));
+    const json::Value champs = json::parse(readFile(gameFile("champions.json")));
     for (const auto& c : champs["champions"].arr) {
         lib.champions.push_back(loadChampion(c, lib.rules));
         lib.mayhemDamageTaken[lib.champions.back().championId] = lib.champions.back().damageTaken;
@@ -559,8 +565,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             if (!combo.empty()) Library::setCombo(c, combo);
         }
     }
-    lib.items = loadEffects(json::parse(readFile(game + "/items.json"))["items"], "legendary");
-    lib.augments = loadEffects(json::parse(readFile(game + "/augments.json"))["augments"], "augment");
+    lib.items = loadEffects(json::parse(readFile(gameFile("items.json")))["items"], "legendary");
+    lib.augments = loadEffects(json::parse(readFile(gameFile("augments.json")))["augments"], "augment");
     const std::string pool = root["scenario"]["enemy_pool"].asString();
     if (!pool.empty()) lib.enemyPool = json::parse(readFile(dir + "/" + pool));
     // Headliner pieces and stat shards (data/headliners.json): extra "augments" tagged with their headliner.
@@ -942,6 +948,7 @@ struct Enemy {
     double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
+    double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
@@ -1040,7 +1047,7 @@ private:
     struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
     std::vector<Trig> trigs_;
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
-    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0; };
+    struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
     // Augments on one of your abilities (spell_bind): which ability it picked.
     struct Bound { const Bag* fx = nullptr; size_t idx = static_cast<size_t>(-1); std::string kind; };
@@ -1053,6 +1060,8 @@ private:
     std::vector<std::pair<double, const Ability*>> buffs_;
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
+    double lowResistAt_ = 0, lowResistMult_ = 1;
+    bool stasisUsed_ = false;
     double msDiffAmp_ = 0, hsp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1290,6 +1299,18 @@ private:
                 if (get(f, std::string(p) + "max") > 0) stacks_.push_back({&f, p});
             if (!e->bind.empty()) bound_.push_back({&f, static_cast<size_t>(-1), e->bind});
         }
+        // Mad Scientist: each life rolls one of two forms, half the time each (its own draw, so other fights don't shift).
+        if (get(fx_, "mad_scientist") > 0) {
+            Rng roll(targetSeed_ ^ 0x9e3779b97f4a7c15ULL, 7);
+            if (roll.chance(0.5)) {  // big: more AP and bonus AD, more Health
+                fx_["ap_amp"] += get(fx_, "mad_ap_amp");
+                fx_["bonus_ad_pct"] += get(fx_, "mad_ad_amp");
+                fx_["hp_pct"] += get(fx_, "mad_hp_pct");
+            } else {  // small: ability haste and move speed
+                stats["ah"] += get(fx_, "mad_ah");
+                fx_["ms_pct"] += get(fx_, "mad_ms_pct");
+            }
+        }
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;
         // Awe (wiki): Manamune / Muramana 2% maximum mana as bonus AD, Archangel's 1% and Seraph's 2% bonus mana as AP,
@@ -1416,13 +1437,26 @@ private:
         }
         ad_ = baseAd_ + bonusAd_;
         bonusArmor_ = get(stats, "armor") + (hasDash_ ? get(fx_, "dash_armor") : 0.0) + rules_.mayhemResist(ch_.ranged);
-        armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         bonusMr_ = get(stats, "mr") + (hasDash_ ? get(fx_, "dash_mr") : 0.0) + rules_.mayhemResist(ch_.ranged);
-        // "Increase your bonus armor / magic resistance by X%" (Fortified, Mystic Guard, Steadfaster Presence).
-        bonusArmor_ *= 1.0 + get(fx_, "bonus_armor_pct");
+        // Percent bonus resists (Fortified, Mystic Guard, Steadfaster Presence) multiply all bonus Armor / MR.
+        const double rawBonusArmor = bonusArmor_, rawBonusMr = bonusMr_;
+        bonusArmor_ *= 1.0 + get(fx_, "bonus_armor_pct") + get(fx_, "bonus_resist_pct");
+        bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct") + get(fx_, "bonus_resist_pct");
         armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
-        bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct");
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
+        // Below a Health share (Steadfaster Presence: 40%) the percent becomes low_resist_pct: damage taken there is
+        // scaled by the ratio of what gets through with and without it (average enemy damage split).
+        lowResistAt_ = get(fx_, "low_resist_threshold");
+        lowResistMult_ = 1.0;
+        if (lowResistAt_ > 0) {
+            const double pct = get(fx_, "low_resist_pct"), ps = sc_.enemyPhysShare;
+            const double a0 = ch_.armor + ch_.armorG * g, m0 = ch_.mr + ch_.mrG * g;
+            const double aLow = a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct);
+            const double mLow = m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct);
+            const double now = ps * 100.0 / (100.0 + armor_) + (1.0 - ps) * 100.0 / (100.0 + mr_);
+            const double low = ps * 100.0 / (100.0 + aLow) + (1.0 - ps) * 100.0 / (100.0 + mLow);
+            lowResistMult_ = now > 0 ? low / now : 1.0;
+        }
         // Resists-to-AD passives (Rammus' Spiked Shell: 15% of total armor and magic resist).
         bonusAd_ += get(fx_, "ad_per_armor") * armor_ + get(fx_, "ad_per_mr") * mr_;
         ad_ = baseAd_ + bonusAd_;
@@ -1619,6 +1653,15 @@ private:
         const double mr = std::max(0.0, mr_ * (1.0 - p->magicPenPct) - p->magicPen);
         return (p->physShare * 100.0 / (100.0 + armor) + (1.0 - p->physShare) * 100.0 / (100.0 + mr)) * p->power;
     }
+    // Armor or MR changed mid-fight (Adamant's stacks): incoming damage follows.
+    void refreshMitigation() {
+        const double m = teamMitigation();
+        if (mitigation_ > 0 && m > 0) {
+            incomingDps_ *= m / mitigation_;
+            throughResists_ = std::clamp(throughResists_ * m / mitigation_, 1e-6, 1.0);
+        }
+        mitigation_ = m;
+    }
     // Its share of the enemies' damage on you.
     double damageWeightOf(const EnemyProfile* p, size_t n) const {
         const double w = p && teamShare_ > 0 ? p->damageShare / teamShare_ : 1.0 / static_cast<double>(n);
@@ -1665,15 +1708,9 @@ private:
         }
         // Each enemy's damage after your Armor and MR (less its penetration), scaled by how hard
         // its build hits at this level.
-        auto through = [&](const EnemyProfile* p) { return throughOf(p); };
-        double mitigation = 0;
-        if (sc_.teamDrivenDamage && !team_.empty() && share > 0)
-            for (const auto* e : team_) mitigation += e->damageShare / share * through(e);
-        else if (!team_.empty())
-            for (const auto* e : team_) mitigation += through(e) / static_cast<double>(team_.size());
-        else
-            mitigation = through(nullptr);
-        teamShare_ = share; mitigation_ = mitigation;
+        teamShare_ = share;
+        const double mitigation = teamMitigation();
+        mitigation_ = mitigation;
         incomingDps_ = incomingRoll_ * sc_.damageTakenFactor * teamDamage * mitigation * rules_.inRangeBoost * incomingMult_;
         // The share of enemy damage your Armor and Magic Resist let through, for damage mitigated.
         double unresisted = 0;
@@ -2051,7 +2088,8 @@ private:
             for (const auto& [end, rate] : delayed_) bleed += rate * std::clamp(end - (now - dt), 0.0, dt);
             delayed_.erase(std::remove_if(delayed_.begin(), delayed_.end(), [&](const auto& d) { return d.first <= now; }), delayed_.end());
             if (now < invulnUntil_) bleed = 0;
-            double incoming = dps * dt + burst;
+            const double lowMult = lowResistAt_ > 0 && myHp_ < lowResistAt_ * maxHp_ ? lowResistMult_ : 1.0;
+            double incoming = (dps * dt + burst) * lowMult;
             if (const double share = get(fx_, "delay_taken"); share > 0 && incoming > 0) {
                 const double dur = get(fx_, "delay_duration", 3);
                 delayed_.push_back({now + dur, incoming * share / dur});
@@ -2063,6 +2101,18 @@ private:
                 const double lost = absorb(incoming, now);
                 // Everything the enemies threw at you that didn't come off your Health.
                 res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
+                if (lost >= myHp_ && get(fx_, "stasis_duration") > 0 && !stasisUsed_) {
+                    // Zhonya's Stasis: used on the hit that would kill (once a fight; its cooldown outlasts one),
+                    // invulnerable and unable to act for its duration, the hit is avoided.
+                    stasisUsed_ = true;
+                    const double until = now + get(fx_, "stasis_duration");
+                    invulnUntil_ = std::max(invulnUntil_, until);
+                    cc_.push_back({now, until});
+                    res_.mitigated += rawTick;
+                    recordSelf(now, "defy");
+                    recordPositions(now, false);
+                    continue;
+                }
                 if (lost >= myHp_) {
                     const double at = burst > 0 || dps <= 0 ? now : now - dt + myHp_ / (incoming / dt);
                     res_.damageTaken += myHp_;
@@ -2382,6 +2432,21 @@ private:
             record(ev);
         }
     }
+    // A root from an item or augment: the enemy can't move but still attacks and casts (counted as 0.75 hard CC,
+    // like an ability's root).
+    void rootEnemy(Enemy& e, double duration) {
+        if (!e.alive || duration <= 0) return;
+        duration = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), duration, false);
+        const double added = std::max(0.0, t_ + duration - std::max(t_, e.rootUntil));
+        res_.ccDealt += added;
+        res_.ccHard += added * 0.75;
+        e.rootUntil = std::max(e.rootUntil, t_ + duration);
+        if (trace_) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = "root"; ev.amount = e.rootUntil; ev.total = res_.ccDealt;
+            record(ev);
+        }
+    }
     // Crowd control from an item or augment: the enemy can't act for a while.
     void ccEnemy(Enemy& e, double duration, const char* kind) {
         if (!e.alive || duration <= 0) return;
@@ -2398,6 +2463,10 @@ private:
     }
     bool executeHit_ = false;
     double spellShieldAt_ = 0, abilityCleaveAt_ = 0;  // Veil of Warding, Upgrade Ravenous Hydra: when each is back
+    double riseUntil_ = -1, riseSaved_ = 0;  // RISE: a recast is up until then; the ultimate's own cooldown meanwhile
+    int riseCount_ = 0;                      // recasts granted since the ultimate's last first cast
+    const Bag* mercy_ = nullptr;  // Mercy's Strike: armed by the bound cast, spent by the next attack
+    bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
     void onKill(Enemy* target) {
@@ -2420,6 +2489,17 @@ private:
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] > t_ && readyAt_[i] < 1e17)
                     readyAt_[i] = std::max(t_, readyAt_[i] - (get(fx_, "kill_refund_r") + get(fx_, "kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
+        // RISE: a kill within 3 s of your ultimate hitting the target gives the ultimate a recast for 5 s (up to 2 from
+        // one cast), each recast 25% stronger than the cast before. The recast leaves the ultimate's cooldown as it was.
+        if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") &&
+            target->ultHitAt >= 0 && target->ultHitAt >= t_ - get(fx_, "rise_window", 3))
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot == 'R' && readyAt_[i] < 1e17) {
+                    if (!castingR_) { riseSaved_ = readyAt_[i]; readyAt_[i] = t_; }  // mid-cast: set when the cast ends
+                    riseUntil_ = t_ + get(fx_, "rise_duration", 5);
+                    ++riseCount_;
+                    break;
+                }
         // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
         if (get(fx_, "kill_blast_cur_hp") > 0)
             for (Enemy* o : near(target->pos, get(fx_, "kill_blast_radius", 500)))
@@ -2479,6 +2559,7 @@ private:
     }
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
+        if (src == SrcR) target->ultHitAt = t_;  // RISE: the ultimate damaged it
         if (firstHitAt_ < 0) firstHitAt_ = t_;
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
@@ -2488,6 +2569,8 @@ private:
                 vulnReady_[static_cast<size_t>(itemFx)] = t_ + vulnCd_;
             }
         }
+        if (get(fx_, "low_target_amp") > 0 && target->hp < get(fx_, "low_target_below") * target->maxHp)
+            raw *= 1.0 + get(fx_, "low_target_amp");  // Executioner: more damage to enemies below a Health share
         if (msDiffAmp_ > 0)  // Don't Blink: more damage the faster you are than the target
             raw *= 1.0 + std::min(0.5, msDiffAmp_ * std::max(0.0, effMs() - (target->moveSpeed > 0 ? target->moveSpeed : 345.0)));
         if (t_ < rWindowUntil_) raw *= 1.0 + rWindowAmp_;
@@ -2770,7 +2853,7 @@ private:
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
             const Bag& f = *bd.fx;
-            spellAmp += get(f, "spell_amp");
+            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * ah_;  // One Hit Wonder: per general haste
             spellCrit = std::max(spellCrit, get(f, "spell_crit"));
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
@@ -2780,6 +2863,7 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
+        if (a.slot == 'R' && riseCast_) spellAmp *= std::pow(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
         // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
         // changes an ability that can already crit (wiki notes). One that crits like an attack (can_crit: Gangplank Q)
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
@@ -2960,6 +3044,7 @@ private:
                 for (auto& tr : trigs_)
                     if (tr.fx == bd.fx && static_cast<int>(get(*tr.fx, "trig_on")) == OnBound) fireTrig(tr, hitOne, 1.0);
                 stackEvent(OnBound, bd.fx);  // Flow of Spirit: a buff on casting the bound ability
+                if (get(*bd.fx, "cast_empower_max_hp") > 0) mercy_ = bd.fx;  // Mercy's Strike: the next attack is empowered
             }
         if (a.lock > 0)  // Don't Change the Channel: a shield for every second of channeling
             for (auto& tr : trigs_)
@@ -3027,6 +3112,8 @@ private:
         if (t_ < censerUntil_) magic += get(fx_, "censer_onhit");  // Ardent Censer's Sanctify
         if (ch_.resource == 1 && get(fx_, "onhit_mana") > 0)  // Juiced: a share of max mana (less when ranged)
             magic += get(fx_, "onhit_mana") * maxMana_ * (ranged_ ? get(fx_, "onhit_mana_ranged", 1.0) : 1.0);
+        if (get(fx_, "onhit_magic_at_as") > 0 && attackSpeed_ >= get(fx_, "onhit_at_as"))  // Lightning Strikes: at 1.75 attacks/s
+            magic += get(fx_, "onhit_magic_at_as");
         const double itemMagic = get(itemFx_, "onhit_magic") + get(itemFx_, "onhit_magic_ap") * ap_ + get(itemFx_, "onhit_magic_bonus_ad") * bonusAd_;
         deal(e, scale * itemMagic, DamageType::Magic, SrcItems, false, FxOnHitMagic);
         deal(e, scale * (magic - itemMagic), DamageType::Magic, SrcItems);
@@ -3048,6 +3135,14 @@ private:
             for (Enemy* o : near(me_, get(fx_, "death_blast_radius", 500)))
                 deal(o, life * get(fx_, "death_blast_max_hp") * o->maxHp, DamageType::True, SrcItems);
         }
+        // DropBear: Tibbers lands where you die, damaging and stunning the enemies around you (his chase is not modeled).
+        // As Dive Bomber: one per life, scaled down for a short life, so dying sooner doesn't pay.
+        if (get(fx_, "death_aoe_radius") > 0)
+            for (Enemy* o : near(me_, get(fx_, "death_aoe_radius"))) {
+                const double life = rules_.deathBlastLife > 0 ? std::min(1.0, at / rules_.deathBlastLife) : 1.0;
+                deal(o, life * amountOf(fx_, "death_aoe_", o), DamageType::Magic, SrcItems);
+                ccEnemy(*o, get(fx_, "death_aoe_stun"), "stun");
+            }
         dead_ = true;
         res_.died = true;
         res_.timeAlive = at;
@@ -3213,6 +3308,13 @@ private:
             if (get(f, "spellblade_onhit") > 0) applyOnHit(e, get(f, "spellblade_onhit"));
             spellbladeArmed_ = false;
             spellbladeReady_ = t_ + get(f, "spellblade_cd");
+        }
+        // Mercy's Strike: the attack after the bound cast deals a share of the target's max Health (more with heal and
+        // shield power) as magic damage. Its 300 range and 75% attack speed for that attack are not modeled.
+        if (mercy_ && e->alive) {
+            deal(e, (get(*mercy_, "cast_empower_max_hp") + get(*mercy_, "cast_empower_max_hp_per_hsp") * (hsp_ - 1)) * e->maxHp,
+                 DamageType::Magic, SrcItems);
+            mercy_ = nullptr;
         }
         // Dual Wield: a second, weaker bolt with partial on-hit.
         if (get(fx_, "second_bolt") > 0 && e->alive) {
@@ -3509,7 +3611,11 @@ private:
     // Ability haste on one ability: the build's, plus haste for that slot, dashes or the
     // augment on it; Ult Bot puts all of it (half again) on the ultimate.
     double hasteFor(const Ability& a) const {
-        double h = ah_;
+        // One Hit Wonder: the chosen ability ignores general ability haste (its own slot's haste still counts)
+        bool noGeneral = false;
+        for (const auto& bd : bound_)
+            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) noGeneral = true;
+        double h = noGeneral ? 0.0 : ah_;
         h += a.slot == 'Q' ? get(fx_, "ah_q") : a.slot == 'W' ? get(fx_, "ah_w") : a.slot == 'E' ? get(fx_, "ah_e") : get(fx_, "ah_r");
         if (a.geo.move != Move::None) h += get(fx_, "ah_dash");
         if (immobilizes(a)) h += get(fx_, "immob_ah");  // Imperial Mandate's Control
@@ -3603,13 +3709,14 @@ private:
         // the outer edge heal you and cut the cooldown).
         const double inner = get(f, "trig_inner_radius");
         int outer = 0;
+        double dealt = 0;  // for trig_heal_dealt
         for (Enemy* h : hit) {
             if (!h->alive) continue;
             const bool inRing = inner > 0 && distTo(*h) < inner;
             if (!inRing) ++outer;
             const double dmg = amountOf(f, splash && h != e ? "trig_splash_" : "trig_", h) * scale * count * critF *
                                (inRing ? get(f, "trig_inner_scale", 1.0) : 1.0);
-            if (dmg > 0) deal(h, dmg, type, SrcItems);
+            if (dmg > 0) dealt += deal(h, dmg, type, SrcItems);
             // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
             // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
             if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
@@ -3625,6 +3732,7 @@ private:
                     if (&other != &tr && get(*other.fx, "trig_onhit_aug") > 0) fireTrig(other, h, 1.0);
             }
             if (cc > 0) ccEnemy(*h, cc, "stun");
+            if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
@@ -3632,7 +3740,8 @@ private:
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
             ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
-        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_;
+        const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
+                             get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
         if (heal_ > 0) produced(heal_, false), heal(heal_);
         return true;
     }
@@ -3660,7 +3769,11 @@ private:
             const double af = get(f, s.p + "af") + (rawCrit - crit) * 100.0 * rules_.critOverflowAf;
             ap_ += ap; bonusAd_ += ad; ad_ += ad; crit_ += crit; s.crit += crit;
             if (af > 0) addAdaptive(af, &ap, &ad);
-            s.ap += ap; s.ad += ad; s.as += as; s.ms += ms;
+            // Armor and Magic Resist per stack (Adamant): bonus resists while the stacks last.
+            const double ar = get(f, s.p + "armor"), mr = get(f, s.p + "mr");
+            armor_ += ar; bonusArmor_ += ar; mr_ += mr; bonusMr_ += mr;
+            if (ar != 0 || mr != 0) refreshMitigation();
+            s.ap += ap; s.ad += ad; s.as += as; s.ms += ms; s.armor += ar; s.mr += mr;
             tempAs_ += as;
             moveSpeed_ += ms;
             if (as != 0 || (ms != 0 && msToAs_ > 0)) updateAs();
@@ -3669,6 +3782,8 @@ private:
     void expireStack(Stack& s) {
         if (s.n == 0 || s.expire < 0 || t_ < s.expire) return;
         ap_ -= s.ap; bonusAd_ -= s.ad; ad_ -= s.ad; tempAs_ -= s.as; moveSpeed_ -= s.ms; crit_ -= s.crit;
+        armor_ -= s.armor; bonusArmor_ -= s.armor; mr_ -= s.mr; bonusMr_ -= s.mr;
+        if (s.armor != 0 || s.mr != 0) refreshMitigation();
         const double ready = s.readyAt;
         s = Stack{s.fx, s.p};
         s.readyAt = ready;
@@ -4248,6 +4363,12 @@ Result Fight::run() {
             recordFocus();
         }
 
+        // RISE: a recast not used in time is gone; the ultimate goes back to its own cooldown.
+        if (riseUntil_ >= 0 && t_ > riseUntil_) {
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot == 'R') readyAt_[i] = std::max(readyAt_[i], riseSaved_);
+            riseUntil_ = -1;
+        }
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
@@ -4277,9 +4398,27 @@ Result Fight::run() {
             if (t_ >= duration_ || advance(t_)) break;
             if (!hasPrimary()) primary_ = nearestAlive(me_);
             spend(costOf(a), t_ - ct);
+            // Blue Barrier: a shield worth a share of the mana the cast spent, capped per cast
+            if (ch_.resource == 1 && get(fx_, "mana_shield") > 0 && costOf(a) > 0)
+                addShield(std::min(get(fx_, "mana_shield") * costOf(a), get(fx_, "mana_shield_cap", 1e9)) * hsp_,
+                          get(fx_, "mana_shield_duration"), 'I');
+            // RISE: a recast uses the pending recast and keeps the ultimate's own cooldown; a first cast starts a new chain
+            riseCast_ = a.slot == 'R' && riseUntil_ >= 0;
+            if (a.slot == 'R') {
+                if (riseCast_) riseUntil_ = -1;
+                else riseCount_ = 0;
+            }
+            castingR_ = a.slot == 'R';
             if (primary_ >= 0) castAbility(i, ct);
+            castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a);
+            if (a.slot == 'R') {
+                const double own = riseCast_ ? riseSaved_ : readyAt_[i];
+                if (riseUntil_ >= 0) { riseSaved_ = own; readyAt_[i] = t_; }  // this cast's kill armed a recast
+                else readyAt_[i] = own;
+                riseCast_ = false;
+            }
             afterCast(i);
             kitAfterCast(i);
             if (a.lock > 0) {
