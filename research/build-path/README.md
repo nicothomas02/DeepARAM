@@ -145,3 +145,21 @@ best_wr stays ahead, but its picks fail the sanity check:
 
 Those are items that go with winning in held-at-game-end data, not a believable best item for 36 different kits. Not
 shipped. Next: pre-register best_wr and chain and test them on 16.24 games that no test here has used.
+## Keep the core item system? (2026-11-28, `core_test.py`)
+
+Today the path is the best ordered 3-item core (AramHex), then the best real six-item build that holds it. Two
+alternatives were tested without the core constraint:
+- **nocore:** the best real six-item build.
+- **nocore_pop:** the most played real six-item build.
+
+Both were scored on the fair game-state test with whole-build agreement:
+
+| | vs today, pp | thin third | Paths that differ | Odd picks (items under 5% of players hold) |
+|---|---|---|---|---|
+| today (core first) | 0 | 0 | | 64 of 921 |
+| nocore | -0.1 ± 1.2 | +2.3 ± 2.4 | 68 of 172 | 27 of 925 |
+| nocore_pop | -2.3 ± 1.6 | -1.8 ± 3.2 | 155 of 172 | 12 of 890 |
+
+Choosing the build first gives the same results and less than half the odd picks. The core constraint is what pulls
+in rare items: it forces a build around the best-scoring 3-item core, and when no real build holds that core, the
+later slots fall back to per-slot picks.
