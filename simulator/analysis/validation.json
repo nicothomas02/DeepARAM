@@ -1,34 +1,34 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.643,
+  "rho": 0.638,
   "n": 173,
   "ci95": [
-   0.535,
-   0.733
+   0.528,
+   0.729
   ]
  },
  "taken_vs_tank_share": {
-  "rho": 0.81,
+  "rho": 0.811,
   "n": 173,
   "ci95": [
-   0.733,
-   0.863
+   0.735,
+   0.864
   ]
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.651,
+   "rho": 0.648,
    "n": 173,
    "ci95": [
-    0.539,
-    0.738
+    0.534,
+    0.735
    ]
   },
-  "r2_log": 0.74,
+  "r2_log": 0.738,
   "calibration_slope": 0.984,
-  "mae_points": 1.67,
-  "dps_coefficient": 0.259,
+  "mae_points": 1.68,
+  "dps_coefficient": 0.258,
   "bins": [
    {
     "n": 34,
@@ -59,20 +59,20 @@
    },
    {
     "n": 35,
-    "predicted": 21.25,
-    "real": 21.37,
+    "predicted": 21.24,
+    "real": 21.3,
     "real_ci95": [
-     20.81,
-     21.93
+     20.74,
+     21.86
     ]
    },
    {
     "n": 35,
-    "predicted": 22.46,
-    "real": 21.36,
+    "predicted": 22.45,
+    "real": 21.43,
     "real_ci95": [
-     20.78,
-     21.94
+     20.85,
+     22.01
     ]
    }
   ]
@@ -109,16 +109,16 @@
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.32,
+    "rho": 0.299,
     "n": 50,
     "ci95": [
-     0.01,
-     0.561
+     -0.011,
+     0.546
     ]
    },
-   "raw_bias": 0.094,
+   "raw_bias": 0.103,
    "raw_bias_se": 0.036,
-   "resid_sd": 0.099
+   "resid_sd": 0.101
   },
   {
    "role": "mage",
@@ -176,9 +176,9 @@
      0.855
     ]
    },
-   "raw_bias": -0.4,
-   "raw_bias_se": 0.057,
-   "resid_sd": 0.12
+   "raw_bias": -0.399,
+   "raw_bias_se": 0.056,
+   "resid_sd": 0.119
   }
  ],
  "underrated": [
@@ -201,7 +201,7 @@
   {
    "champion": "Swain",
    "role": "mage",
-   "residual": 0.29,
+   "residual": 0.28,
    "factor": 1.33,
    "real_share": 21.2,
    "sim_dps": 208
@@ -223,28 +223,28 @@
    "sim_dps": 490
   },
   {
-   "champion": "Sion",
-   "role": "tank",
-   "residual": 0.22,
-   "factor": 1.25,
-   "real_share": 20.6,
-   "sim_dps": 254
-  },
-  {
    "champion": "Lillia",
    "role": "fighter",
    "residual": 0.22,
-   "factor": 1.24,
+   "factor": 1.25,
    "real_share": 23.3,
    "sim_dps": 382
   },
   {
    "champion": "Hecarim",
    "role": "fighter",
-   "residual": 0.21,
+   "residual": 0.22,
    "factor": 1.24,
    "real_share": 23.2,
    "sim_dps": 376
+  },
+  {
+   "champion": "Sion",
+   "role": "tank",
+   "residual": 0.22,
+   "factor": 1.24,
+   "real_share": 20.6,
+   "sim_dps": 261
   },
   {
    "champion": "Rumble",
@@ -332,7 +332,7 @@
    "champion": "Kayle",
    "role": "marksman",
    "residual": -0.2,
-   "factor": 0.81,
+   "factor": 0.82,
    "real_share": 18.8,
    "sim_dps": 894
   },
@@ -576,13 +576,13 @@
   }
  ],
  "history_current": {
-  "spearman": 0.643,
+  "spearman": 0.638,
   "ci95": [
-   0.535,
-   0.733
+   0.528,
+   0.729
   ],
-  "role_adjusted": 0.651,
-  "taken": 0.81,
+  "role_adjusted": 0.648,
+  "taken": 0.811,
   "n": 173
  }
 }
