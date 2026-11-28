@@ -379,6 +379,11 @@ SPEC = {
                    "the doubled resists are"},
     3051: {"effects": {"mana_shield": lvl("{fbcf6ee7}"), "mana_shield_cap": lvl("ShieldMax"),
                        "mana_shield_duration": dv("ShieldDuration")}},
+    3118: {"effects": {"kill_refund_r": lvl("UltimateRefund")},
+           "note": "takedowns within 3 s of damaging the champion; the simulator counts your kills, not assists"},
+    3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
+           "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
+                   "the simulator its best basic ability by damage per cooldown"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.
@@ -388,7 +393,7 @@ NOT_MODELED = {
                                            2080, 2088],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,
                                        2095, 2128, 2141, 2143, 2157, 12317, 1343],
-    "dying, reviving or takedowns": [3081, 3118, 3121, 1053, 1326, 2026, 2031, 2032],
+    "dying, reviving or takedowns": [3081, 3121, 1053, 1326, 2026, 2031, 2032],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125],
     "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2102, 2126, 2129, 2135, 2148],

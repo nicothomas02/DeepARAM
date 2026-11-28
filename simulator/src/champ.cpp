@@ -2519,7 +2519,7 @@ private:
         for (const auto& bd : bound_) {
             if (bd.idx != idx) continue;
             const Bag& f = *bd.fx;
-            spellAmp += get(f, "spell_amp");
+            spellAmp += get(f, "spell_amp") + get(f, "spell_amp_per_ah") * ah_;  // One Hit Wonder: per general haste
             spellCrit = std::max(spellCrit, get(f, "spell_crit"));
             extraTargets += get(f, "spell_extra_targets");
             extraAmp = std::max(extraAmp, get(f, "spell_extra_amp"));
@@ -3053,7 +3053,11 @@ private:
     // Ability haste on one ability: the build's, plus haste for that slot, dashes or the
     // augment on it; Ult Bot puts all of it (half again) on the ultimate.
     double hasteFor(const Ability& a) const {
-        double h = ah_;
+        // One Hit Wonder: the chosen ability ignores general ability haste (its own slot's haste still counts)
+        bool noGeneral = false;
+        for (const auto& bd : bound_)
+            if (bd.idx < ch_.abilities.size() && &ch_.abilities[bd.idx] == &a && get(*bd.fx, "spell_no_haste") > 0) noGeneral = true;
+        double h = noGeneral ? 0.0 : ah_;
         h += a.slot == 'Q' ? get(fx_, "ah_q") : a.slot == 'W' ? get(fx_, "ah_w") : a.slot == 'E' ? get(fx_, "ah_e") : get(fx_, "ah_r");
         if (a.geo.move != Move::None) h += get(fx_, "ah_dash");
         if (a.spinning) h += get(fx_, "spin_ah");  // Spin To Win
