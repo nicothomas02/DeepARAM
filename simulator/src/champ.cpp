@@ -188,6 +188,12 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         hit.perSecond = h["per_second"].asBool(false);
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
+        if (h["true_share"].isObject()) {
+            hit.trueShare = h["true_share"]["base"].asNumber(0);
+            hit.trueSharePerLevel = h["true_share"]["per_level"].asNumber(0);
+        } else {
+            hit.trueShare = h["true_share"].asNumber(0);
+        }
         return hit;
     };
     for (const auto& p : c["passives"].arr) {
@@ -281,6 +287,18 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         if (a["mark"].isObject()) {
             ab.markDuration = a["mark"]["duration"].asNumber(0);
             ab.markShare = a["mark"]["share"].asNumber(0);
+            const std::string mt = a["mark"]["type"].asString("physical");
+            ab.markType = mt == "true" ? DamageType::True : mt == "magic" ? DamageType::Magic : DamageType::Physical;
+            ab.markPost = a["mark"]["post_mitigation"].asBool(false);
+        }
+        if (a["grit"].isObject()) {
+            const json::Value& g = a["grit"];
+            ab.gritCap = g["cap"].asNumber(0);
+            ab.gritRatio = g["ratio"].asNumber(0);
+            ab.gritPer100BonusAd = g["per_100_bonus_ad"].asNumber(0);
+            ab.gritHold = g["hold"].asNumber(4);
+            ab.gritDecay = g["decay"].asNumber(0.3);
+            ab.gritShieldDuration = g["shield_duration"].asNumber(3);
         }
         if (a["buff"].isObject()) {
             const json::Value& b = a["buff"];
@@ -455,6 +473,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.hitbox = m["hitbox_radius"].asNumber(lib.rules.hitbox);
     lib.rules.laneHalfWidth = m["lane_half_width"].asNumber(lib.rules.laneHalfWidth);
     lib.rules.inRangeBoost = m["in_range_damage_boost"].asNumber(lib.rules.inRangeBoost);
+    lib.rules.casterAttackRate = std::clamp(m["caster_attack_rate"].asNumber(lib.rules.casterAttackRate), 0.05, 1.0);
+    lib.rules.rangedAttackRate = std::clamp(m["ranged_attack_rate"].asNumber(lib.rules.rangedAttackRate), 0.05, 1.0);
     lib.rules.focusRamp = m["focus_ramp"].asNumber(lib.rules.focusRamp);
     lib.rules.deathBlastLife = m["death_blast_life"].asNumber(lib.rules.deathBlastLife);
     lib.rules.focusFromContact = m["focus_from_contact"].asNumber(0) > 0;
@@ -889,6 +909,8 @@ struct Enemy {
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double markUntil = -1, markShare = 0;  // your mark on it (Zed R): a share of your damage is dealt again
     Source markSrc = SrcR;
+    DamageType markType = DamageType::Physical;
+    bool markPost = false;
     std::vector<double> castReady;  // its own abilities: when each is next up
     double attackClock = 0;         // its attacks on you, for thorns (Thornmail)
 };
@@ -1309,6 +1331,11 @@ private:
         // Yuumi rides an ally: no attacks of her own. She is untargetable while attached, but the fight
         // still lasts as long as her ally's (she is knocked off when it dies), so her damage taken stays.
         attached_ = get(ch_.kitEffects, "attached") > 0;
+        grit_.clear();
+        casterKit_ = ch_.ranged && std::none_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) {
+            return std::any_of(ab.hits.begin(), ab.hits.end(), [](const Hit& h) { return h.type == DamageType::Physical; });
+        });
+        hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");
         rWindowAmp_ = get(fx_, "r_window_amp");
         openAmp_ = get(fx_, "open_amp");
@@ -2212,7 +2239,9 @@ private:
         // Damage past the last of a target's Health is lost, except on the training dummy, which refills.
         const double dmg = sc_.fixedTarget ? raw * mult : std::min(target->hp, raw * mult);
         // A mark stores part of the (pre-mitigation, non-true) damage and pops it as physical damage.
-        const double marked = t_ < target->markUntil && type != DamageType::True && !inMark_ ? raw * target->markShare : 0.0;
+        // Yone E stores damage after resists and pops it as true damage: raw * mult, undone by deal's true mult below.
+        const double marked = t_ < target->markUntil && type != DamageType::True && !inMark_
+                                  ? raw * target->markShare * (target->markPost ? mult : 1.0) : 0.0;
         double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0);
         if (!stacks_.empty()) vamp += fullStackVamp();
         if (get(fx_, "vamp_missing") > 0)  // Ominous Pact: grows with missing Health, full at 30% Health
@@ -2224,6 +2253,7 @@ private:
             target->physMult = physMultOf(*target);
         }
         res_.bySource[src] += dmg;
+        res_.byType[static_cast<size_t>(type)] += dmg;
         res_.totalDamage += dmg;
         if (res_.firstHit < 0) res_.firstHit = t_;
         if (t_ < res_.firstHit + kShortFight) res_.inShort += dmg;
@@ -2235,6 +2265,7 @@ private:
         if (execute > 0 && !sc_.fixedTarget && target->hp > 0 && target->hp < execute * target->maxHp) {
             executed = target->hp;
             res_.bySource[src] += target->hp;
+            res_.byType[static_cast<size_t>(type)] += target->hp;
             res_.totalDamage += target->hp;
             if (t_ < res_.firstHit + kShortFight) res_.inShort += target->hp;
             if (t_ < res_.firstHit + kLongFight) res_.inLong += target->hp;
@@ -2266,7 +2297,7 @@ private:
         }
         if (marked > 0 && target->alive) {
             inMark_ = true;
-            deal(target, marked, DamageType::Physical, target->markSrc);
+            deal(target, marked, target->markType, target->markSrc);
             inMark_ = false;
         }
         // Glass Cannon: extra true damage on top.
@@ -2382,6 +2413,15 @@ private:
         return s;
     }
 
+    // One hit of an ability or passive: its own type, less the share it deals as true damage.
+    double dealHit(Enemy* target, double raw, const Hit& h, Source src) {
+        const double ts = std::clamp(h.trueShare + h.trueSharePerLevel * sc_.level, 0.0, 1.0);
+        if (ts <= 0 || h.type == DamageType::True) return deal(target, raw, h.type, src);
+        double d = ts < 1 ? deal(target, raw * (1 - ts), h.type, src) : 0.0;
+        if (target->alive) d += deal(target, raw * ts, DamageType::True, src);
+        return d;
+    }
+
     double hitRaw(const Hit& h, const Enemy& e) const {
         double v = scaled(h.scaling);
         switch (h.target) {
@@ -2475,6 +2515,13 @@ private:
         const double slotAmp = get(fx_, slotKey);
         const double slotHsp = slotAmp ? hsp_ * (1 + slotAmp) : hsp_;
         if (!a.shield.empty()) addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
+        double gritBonus = 0;
+        if (a.gritCap > 0) {  // Sett W: spend the stored Grit
+            const double g = gritNow(a, t_);
+            grit_.clear();
+            if (g > 0) addShield(g * slotHsp, a.gritShieldDuration, a.slot);
+            gritBonus = g * (a.gritRatio + a.gritPer100BonusAd * bonusAd_ / 100.0);
+        }
         if (!a.heal.empty()) heal(scaled(a.heal) * slotHsp);
         // Tripleshot, Spell Split: the ability also hits a few more enemies near the target, for less.
         std::vector<std::pair<Enemy*, double>> targets;
@@ -2516,9 +2563,10 @@ private:
                     raw *= std::min(a.duration > 0 ? a.duration : rules_.dotDuration, cooldownOf(a));
                 }
                 executeHit_ = h.target == HitTarget::MissingHp;
-                dealt += deal(e, raw, h.type, src);
+                dealt += dealHit(e, raw, h, src);
                 executeHit_ = false;
             }
+            if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
                 if (get(fx_, "ability_cleave_cd") > 0 && t_ >= abilityCleaveAt_) {
@@ -2537,6 +2585,8 @@ private:
                 e->markUntil = t_ + a.markDuration;
                 e->markShare = a.markShare;
                 e->markSrc = src;
+                e->markType = a.markType;
+                e->markPost = a.markPost;
             }
             if (!a.cc.empty() && e->alive) {
                 applyCc(*e, a);
@@ -2566,7 +2616,7 @@ private:
         if (recast > 0)
             for (auto& [e, w] : targets)
                 for (const auto& h : a.hits)
-                    if (e->alive && !h.perSecond) dealt += deal(e, hitRaw(h, *e) * amp * w * recast, h.type, src);
+                    if (e->alive && !h.perSecond) dealt += dealHit(e, hitRaw(h, *e) * amp * w * recast, h, src);
         if (spellVamp > 0) heal(dealt * spellVamp * hsp_);  // Siphon
         if (fear > 0)  // Terror
             for (Enemy* e : near(me_, fearRadius)) ccEnemy(*e, fear, "fear");
@@ -2832,7 +2882,7 @@ private:
                 stacks = r.first;
             }
             const double spin = a->spinning ? 1 + get(fx_, a->slot == 'R' ? "spin_amp_r" : "spin_amp") : 1;  // Spin To Win
-            for (const auto& h : a->hits) deal(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin, h.type, src);
+            for (const auto& h : a->hits) dealHit(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin, h, src);
         }
     }
 
@@ -2869,7 +2919,7 @@ private:
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)
-                    if (t->alive) deal(t, hitRaw(h, *t), h.type, SrcPassive);
+                    if (t->alive) dealHit(t, hitRaw(h, *t), h, SrcPassive);
         }
     }
     // Abilities charge "after using an Ability" passives (Riven, Zoe, Lucian...).
@@ -3136,9 +3186,26 @@ private:
     }
 
     // Damage reached you at `now`: low-Health heals (Dawnbringer's Resolve) and damage-taken triggers.
+    // Grit (Sett W) stored from the damage you took: each part counts fully for gritHold seconds,
+    // then fades by gritDecay of itself a second; the total is capped at gritCap of max Health.
+    std::vector<std::pair<double, double>> grit_;
+    bool hasGrit_ = false;
+    bool casterKit_ = false;  // ranged, and no ability deals physical damage (Rules::casterAttackRate)
+    double gritNow(const Ability& a, double now) const {
+        double g = 0;
+        for (const auto& [at, amt] : grit_)
+            g += amt * std::clamp(1.0 - a.gritDecay * std::max(0.0, now - at - a.gritHold), 0.0, 1.0);
+        return std::min(g, a.gritCap * maxHp_);
+    }
+
     void afterDamageTaken(double now, double taken) {
         const double keep = t_;
         t_ = now;
+        if (hasGrit_ && taken > 0) {
+            grit_.emplace_back(now, taken);
+            // Parts older than any Grit can last (hold + 1/decay, 7.4 s for Sett) are gone.
+            while (!grit_.empty() && now - grit_.front().first > 12.0) grit_.erase(grit_.begin());
+        }
         if (get(fx_, "low_heal_max_hp") > 0 && myHp_ < get(fx_, "low_heal_threshold") * maxHp_ && now >= lowHealReady_) {
             lowHealReady_ = now + get(fx_, "low_heal_cd");
             heal(get(fx_, "low_heal_max_hp") * maxHp_);
@@ -3713,6 +3780,9 @@ Result Fight::run() {
         t_ += wu;
         if (t_ >= duration_ || advance(t_)) break;
         nextAttack_ = start + 1.0 / attackSpeed_;
+        // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
+        if (const double rate = casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0; rate < 1.0)
+            nextAttack_ += (1.0 / rate - 1.0) / attackSpeed_;
         if (!hasPrimary()) continue;  // the target fell during the wind-up
         basicAttack(wu);
         // Jhin: after the last round of ammunition, no attack until the reload is done.
@@ -3796,6 +3866,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.shielding += r.shielded;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
+        for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
     }
     const double n = static_cast<double>(dps.size());
     // Damage per second is all the damage over all the seconds fought, not the average of each
@@ -3830,6 +3901,8 @@ Summary summarize(const std::vector<Result>& results) {
     s.longDps /= n;
     if (total > 0)
         for (auto& x : s.shareBySource) x /= total;
+    if (total > 0)
+        for (auto& x : s.shareByType) x /= total;
     return s;
 }
 
