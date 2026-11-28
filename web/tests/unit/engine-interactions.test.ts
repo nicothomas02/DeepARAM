@@ -257,3 +257,40 @@ describe("a finished quest", () => {
     expect(seen).toBeGreaterThan(300);
   }, 300_000);
 });
+
+describe("kitFit pairs need the augment to move the rate", () => {
+  // Real replay 2026-11-28: Yuumi with Critical Missile got Infinity Edge as a swap. Critical Missile -> Infinity Edge
+  // is 81% of holders, but 64% without it: the holders are crit champions. A pair fits any champion only with a 20+ pt
+  // lift (the sanity test's bar); otherwise the item must fit the kit like any other.
+  it("an AP enchanter gets no Infinity Edge from Critical Missile", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    let seen = 0;
+    for (const c of champs) {
+      if ((c.typeShare?.ad ?? 1) >= TYPE_MIN) continue;
+      seen++;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 13, t: 600, gold: 0, enemies: [] }, taken: [1356] });
+      const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item)].map((x) => ownedId(itemId(x.icon)));
+      expect(ids, c.id).not.toContain(3031);
+    }
+    expect(seen).toBeGreaterThan(10);
+  }, 300_000);
+});
+
+describe("owning a part keeps the item", () => {
+  // Real replay 2026-11-28: Malphite with Armored Impact lost Thornmail once he held Bramble Vest (they share a limit
+  // group, but you build one into the other).
+  it("holding a component of the next item never drops that item", async () => {
+    const { steps, k, picks, fit } = await sweep();
+    let seen = 0;
+    for (const s of steps.filter((_, i) => i % 3 === 0)) {
+      const nx = s.out.next[0] ? ownedId(itemId(s.out.next[0].icon)) : 0;
+      const part = (k.recipes[String(nx)]?.[2] ?? []).map(ownedId).find((p) => (k.recipes[String(p)]?.[1] ?? 0) > 0 && !k.boots.includes(p));
+      if (!nx || !part || k.boots.includes(nx)) continue;
+      seen++;
+      const o2 = plan({ champ: s.champ, kinds: k, picks, fit, game: { ...s.game, items: [...s.game.items, part] }, taken: s.taken });
+      expect(o2.path.map((x) => ownedId(itemId(x.icon))), `${s.champ.id} taken ${s.taken} holds ${part} of ${nx}`).toContain(nx);
+    }
+    expect(seen).toBeGreaterThan(500);
+  }, 300_000);
+});
