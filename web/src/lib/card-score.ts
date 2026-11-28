@@ -71,7 +71,10 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   // more, e.g. Guardian's Blade). Without games (estimates), pick rate stands in.
   const games = list.map((r) => (r as { games?: number }).games ?? 0);
   if (games.every((g) => g > 0)) {
-    const vs = list.map((r, i) => (r.winRate * (1 - r.winRate)) / games[i]);
+    // Each row's noise at the list's average win rate: a row's own rate gives a 0-of-2 or 1-of-1 row no noise at all,
+    // which read the spread of a few-game list as real and left a 5-of-7 skill order nearly unshrunk over 14 of 21
+    // (champion study 2026-11-28: Bel'Veth's card led with W>E>Q from 7 lobby games).
+    const vs = list.map((r, i) => (mean * (1 - mean)) / games[i]);
     const tau2 = trueSpread(list.map((r) => r.winRate), vs);
     const bounds = list.map((r, i) => {
       // bound (Nico 2026-11-23, analysis/scoring/RESULTS.md): rank on the estimate minus one typical miss, as the Tier

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pairBoost, rankPicks, type TeamFitData } from "@/lib/team-fit-score";
+import { pairBoost, rankPicks, teamEdge, type TeamFitData } from "@/lib/team-fit-score";
 
 const data: TeamFitData = {
   patch: "16.9",
@@ -54,5 +54,27 @@ describe("team-fit.json for the desktop app", () => {
     const d = teamFitData();
     expect(d.ids?.Ashe).toBe(22);
     expect(Object.keys(d.ids ?? {}).length).toBeGreaterThan(150);
+  });
+});
+
+describe("Team edge (champion select)", () => {
+  const d: TeamFitData = {
+    patch: "26.23",
+    champions: { A: [0.52, ["Burst"]], B: [0.49, ["Burst"]], C: [0.5, ["Burst"]], D: [0.5, ["Burst"]], E: [0.5, ["Burst"]] },
+    pairs: { "A B": 0.01 },
+    archetypes: { "Burst+Burst": 0.002 },
+    pairMean: 0.002,
+  };
+  it("is the five strengths plus ten pairs, each pair against the average pair", () => {
+    // strengths +2 -1 = +1 pt; pairs: A B +1 pt over the average, the other nine are the archetype average (0 over it)
+    expect(teamEdge(d, ["A", "B", "C", "D", "E"])).toBeCloseTo(0.01 + (0.01 - 0.002), 6);
+    expect(teamEdge({ ...d, pairs: {} }, ["C", "D", "E", "A", "B"])).toBeCloseTo(0.01, 6);
+  });
+  it("reads 0 for an average team on the live data: pairMean is the pick-weighted average pair", async () => {
+    const { teamFitData } = await import("@/lib/team-fit");
+    const live = teamFitData();
+    // Listed pairs lean positive (about +0.24 pts a pair on 26.23); a missing or wild value would shift every team.
+    expect(live.pairMean).toBeGreaterThan(0);
+    expect(live.pairMean).toBeLessThan(0.01);
   });
 });

@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "A W-je és az R-je pörgő képességek, így több sebzést okoznak és hamarabb visszatérnek.",
  "His passive spin counts as spinning, so it deals more damage.": "A passzívja pörgésnek számít, így több sebzést okoz.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "A Q-ja kritikusat sebezhet, így az extra kritikus sebzés sokkal erősebbé teszi.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Amíg a Q-ja aktív, 150 támadótávot és 75% támadási sebességet is kap.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "KE-hős, aki egész meccsen támad, így minden támadása a KE-je 75%-át kapja.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "A katonái az ő támadási sebességével döfnek, így a támadási sebesség felgyorsítja őket.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "A Q-ja nagyon gyorssá teszi, így több sebzést okoz a lassabb ellenfeleknek.",
@@ -71,5 +70,15 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a Jelölés és utána a Roham pedig két használat.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a visszapattanások pedig hamarabb visszahozzák a Jelölést.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a gyorsabb Jelölés pedig több használatot jelent.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "A Q baltái, az E-je és az R-je pörgésnek számítanak, így több sebzést okoznak és hamarabb visszatérnek.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "Nála képességgyorsítás helyett 125% bónusz támadási sebességet ad.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "A Q-ja minden csapásnál találati hatásokat alkalmaz, így minden csapás csökkenti a töltési idejét.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Az E-je 65%-kal számít időbeli sebzésként, és minden tick csak akkor számít, ha legalább 600 egység távolságban marad.",
+ "Already crits, so this augment adds only its crit chance here.": "Már most is kritikusat sebezhet, így ez a fejlesztés itt csak a kritikus esélyét adja hozzá.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Találati hatásokat alkalmaz, így minden találat a töltési idődet is csökkenti.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "A wiki szerint pörgő képesség, így több sebzést okoz és hamarabb újra elérhető.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Kritikusat sebezhet, és ezek a kritikus találatok gyógyítanak is, így egy kritikus build ebből a képességből is gyógyul.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Amíg a Q-ja aktív, 100 támadótávot és 40% támadási sebességet is kap.",
+ "She can't cast her R while this augment's barrage is firing.": "Amíg ennek a fejlesztésnek a sortüze tart, nem használhatja az R-jét."
 }
