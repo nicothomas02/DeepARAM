@@ -42,7 +42,7 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Το R της σπρώχνει τους εχθρούς, που πέφτουν ο ένας πάνω στον άλλο ή σε τοίχους, για επιπλέον ζημιά.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Το Q του είναι περιστροφική ικανότητα, οπότε κάνει περισσότερη ζημιά και επανέρχεται νωρίτερα.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Το R της και το μάζεμα των στιλέτων μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και το R επανέρχεται νωρίτερα.",
- "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Τα τσεκούρια του Q και το R του μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Τα τσεκούρια του Q, το E και το R του μετρούν ως περιστροφές, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Το W και το R της είναι περιστροφικές ικανότητες, οπότε κάνουν περισσότερη ζημιά και επανέρχονται νωρίτερα.",
  "His passive spin counts as spinning, so it deals more damage.": "Η περιστροφή της παθητικής του μετρά ως περιστροφική, οπότε κάνει περισσότερη ζημιά.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Το Q του μπορεί να κάνει κρίσιμο, οπότε η επιπλέον κρίσιμη ζημιά το κάνει πολύ πιο δυνατό.",
@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, και το Σημάδι και μετά η Εφόρμηση είναι δύο χρήσεις.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, και οι αναπηδήσεις φέρνουν το Σημάδι πίσω νωρίτερα.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, και πιο γρήγορο Σημάδι σημαίνει περισσότερες χρήσεις.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, άρα τρία φορτία Flash σημαίνουν τρεις ριπές."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Το W της ρίχνει τα βλήματά του σε κάθε ξόρκι επικαλεστή, άρα τρία φορτία Flash σημαίνουν τρεις ριπές.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Το Q του εφαρμόζει εφέ χτυπήματος σε κάθε χτύπημα, οπότε κάθε χτύπημα μειώνει τους χρόνους επαναφόρτισής του.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Το E της μετρά στο 65% ως ζημιά με την πάροδο του χρόνου, και κάθε χτύπημα μετρά μόνο όσο μένει 600 ή περισσότερες μονάδες μακριά."
 }

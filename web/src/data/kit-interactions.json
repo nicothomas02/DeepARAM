@@ -35,6 +35,14 @@
    "text": "Her spear is thrown from far away and hits harder with distance, and long hits refund 80% of its cooldown."
   },
   {
+   "champion": "MissFortune",
+   "augment": 1113,
+   "keys": [
+    "E"
+   ],
+   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away."
+  },
+  {
    "champion": "Nidalee",
    "augment": 2072,
    "keys": [
@@ -368,9 +376,10 @@
    "augment": 1214,
    "keys": [
     "Q",
+    "E",
     "R"
    ],
-   "text": "His Q axes and R count as spinning, so they deal more damage and come back sooner."
+   "text": "His Q axes, E and R count as spinning, so they deal more damage and come back sooner."
   },
   {
    "champion": "Samira",
@@ -526,6 +535,14 @@
     "Q"
    ],
    "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+  },
+  {
+   "champion": "XinZhao",
+   "augment": 1214,
+   "keys": [
+    "R"
+   ],
+   "text": "His R is a spinning ability, so it deals more damage and comes back sooner."
   },
   {
    "champion": "Gangplank",
@@ -707,6 +724,14 @@
    ],
    "text": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.",
    "confirmed": false
+  },
+  {
+   "champion": "MasterYi",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns."
   }
  ]
 }
