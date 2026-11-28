@@ -84,3 +84,44 @@ None is consistent.
 
 Verdict: today's real-build path holds up on thin-data champions. The popularity-based fills (chain, popular) do
 worst exactly there, and nothing beats today's path beyond noise. No change.
+
+## Is the outcome test accurate? (2026-11-28, `metric_audit.py`)
+
+The old test compared players who hold 2+ of the path's late items with everyone else. That has a game-length bias.
+- Followers finish more legendaries: 5.39 against 5.06 for real_full's followers.
+- Win rate moves with item count, and not in a straight line: +3.0 pp vs the champion at 3 legendaries, +0.9 at 4,
+  -0.2 at 5 and +0.5 at 6.
+
+New tests:
+- **strat:** players with 5+ legendaries only, compared within champion × legendary count. Agreement means half or
+  more of items 4..n are on the path.
+- **core:** strat, limited to players who opened with 2+ of the path's core items.
+- **16.19+:** the same tests on recent patches only.
+
+All results are vs today's real_full path, in pp, with a champion bootstrap:
+
+| Method | old | strat | core | strat, 16.19+ | strat, thin third |
+|---|---|---|---|---|---|
+| chain | -2.2 ± 1.4 | +2.7 ± 1.6 | +4.1 ± 2.2 | +2.8 ± 3.3 | -1.2 ± 3.6 |
+| popular | -2.1 ± 1.4 | +3.2 ± 1.7 | +4.3 ± 2.4 | +2.5 ± 3.9 | +1.3 ± 3.7 |
+| cwr(5%) | +2.1 ± 1.6 | +2.5 ± 1.4 | +3.6 ± 2.2 | +2.8 ± 3.3 | -0.9 ± 2.2 |
+| shrunk | +0.3 ± 0.4 | -0.2 ± 0.2 | -0.1 ± 0.2 | +0.6 ± 0.6 | -1.2 ± 1.0 |
+| best_wr | +2.5 ± 4.0 | +6.8 ± 2.9 | +5.0 ± 4.2 | +11.0 ± 5.8 | +11.6 ± 5.0 |
+| sim_dmg | +4.4 ± 2.7 | +3.9 ± 2.3 | +3.3 ± 3.2 | -0.9 ± 5.0 | -4.8 ± 6.0 |
+
+What changes:
+- "Chaining loses" was the length bias. Under the stratified test, chain and popular are no worse than today's path,
+  and slightly better (within about 2 SE).
+- best_wr is the only method ahead in every column of the stratified and core tests. 490 players agree with it.
+
+What doesn't change: nothing clears the bar for shipping yet.
+- About 18 comparisons were run per test, so one 2.3 SE result is expected by chance.
+- The bigger limit is circularity. AramHex counts items held at game end, and so does the archive outcome. Items that
+  players buy or keep when they're already winning look good in both, whatever the item does. best_wr picks exactly
+  those, so its lead may be that loop and not the items.
+
+Better tests to build next:
+1. Score each item at purchase time against the game state then (gold or level lead from the timeline frames), so
+   "bought while ahead" is controlled.
+2. Pre-register best_wr and test it on games that weren't used here (patch 16.24 on).
+3. Add the role scores from #780. They need the post-game stats, which live in the PC archive, not this one.
