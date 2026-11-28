@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.25";
+export const ENGINE_VERSION = "1.4.26";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -149,6 +149,8 @@ export type OverlayChamp = {
   id: string;
   name?: string;
   skills?: string[];
+  /** Q, W, E, R max ranks when not 5/5/5/3 (site lib/skill-orders.ts skillRanks): Udyr's R ranks like a basic ability. */
+  ranks?: number[];
   items?: Named[];
   rest?: Named[];
   full?: Named[];
@@ -1225,20 +1227,28 @@ export function buyNow(k: Kinds, nextId: number, owned: Set<number>, gold: numbe
 }
 
 /** On level-up: where the point goes. R at 6, 11 and 16; with Back to Basics only when R has a passive. */
-export function skillUp(order: string[] | undefined, pts: number[], level: number, taken: number[], champ: string, eCap = 5, split?: { first: string; points: number }): string {
+export function skillUp(order: string[] | undefined, pts: number[], level: number, taken: number[], champ: string, eCap = 5, split?: { first: string; points: number }, ranks?: number[]): string {
   const spent = pts.reduce((a, b) => a + b, 0);
   if (!order?.length || !pts.length || spent >= level) return "";
+  // Max ranks from Data Dragon (overlay `ranks`, set only when not 5/5/5/3). An R with as many ranks as Q is a basic
+  // ability (Udyr's four stances, six ranks each): it is in the max order and has no 6/11/16 gates. An R with four ranks
+  // (Nidalee, Elise, Karma) or one (Jayce) opens at level 1.
+  const max = ranks?.length === 4 ? ranks : [5, 5, 5, 3];
+  const rBasic = max[3] >= max[0];
   const noR = !R_PASSIVE.has(champKey(champ)) && taken.some((id) => BACK_TO_BASICS.has(id));
-  const rDue = [6, 11, 16].filter((l) => l <= level).length;
-  if (!noR && pts[3] < rDue) return "R";
-  const idx: Record<string, number> = { Q: 0, W: 1, E: 2 };
-  const cap = Math.min(5, Math.ceil(level / 2));
+  if (!rBasic) {
+    const opens = (max[3] >= 4 ? [1, 6, 11, 16] : max[3] === 1 ? [1] : [6, 11, 16]).slice(0, max[3]);
+    const rDue = opens.filter((l) => l <= level).length;
+    if (!noR && (pts[3] ?? 0) < rDue) return "R";
+  }
+  const idx: Record<string, number> = { Q: 0, W: 1, E: 2, R: 3 };
+  const cap = (key: string) => Math.min(max[idx[key]] ?? 5, Math.ceil(level / 2), key === "E" ? eCap : Infinity);
   const lead = split && RULES.skillSplits.on ? [split.first, ...order] : order;
   const first = level <= 3 && lead.find((key) => pts[idx[key]] === 0);
   if (first) return first;
   // A split (Katarina: Q to 3, then max E): the split ability first, up to its points.
-  if (split && RULES.skillSplits.on && idx[split.first] !== undefined && pts[idx[split.first]] < Math.min(split.points, cap)) return split.first;
-  return order.find((key) => pts[idx[key]] < Math.min(cap, key === "E" ? eCap : 5)) || "";
+  if (split && RULES.skillSplits.on && idx[split.first] !== undefined && pts[idx[split.first]] < cap(split.first) && pts[idx[split.first]] < split.points) return split.first;
+  return order.find((key) => idx[key] !== undefined && (pts[idx[key]] ?? 0) < cap(key)) || "";
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -2267,7 +2277,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
   const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : undefined, taken);
   if (sp.tipped) applied("splitAugments");
-  const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split);
+  const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
   if (point) tips.push({ rank: 1, kind: "skill", text: point });
   const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
   if (shop) tips.push({ rank: 0, kind: "shop", text: shop });

@@ -11,11 +11,13 @@ export const dynamic = "force-static";
 
 export function GET() {
   const destiny = new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }]));
-  const champions = quickBuilds().map(({ id, name, skills, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare }) => ({
+  const champions = quickBuilds().map(({ id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare }) => ({
     id,
     name,
     icon: `/icons/champions/${id}.webp`,
     skills,
+    // Q, W, E, R max ranks when not 5/5/5/3 (Udyr's R ranks like a basic ability): the level-up reminder's caps.
+    ...(ranks ? { ranks } : {}),
     spells,
     // A rare leading spell pair's reason (Nico 2026-11-25), hover only in the app; null for most champions.
     ...(spellWhy ? { spellWhy } : {}),
