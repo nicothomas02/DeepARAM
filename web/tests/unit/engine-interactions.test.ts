@@ -18,7 +18,7 @@ import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 
 const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
-const LIFTERS = Object.values(LIFTED_BY).flat();
+const LIFTERS = Object.values(LIFTED_BY).flatMap((g) => g.by);
 
 type Step = { champ: OverlayChamp; game: GameState; taken: number[]; out: Plan };
 let cache: Promise<{ steps: Step[]; k: Kinds; picks: Picks; fit: Fit }> | null = null;
@@ -51,6 +51,10 @@ describe("item limits an augment lifts", () => {
     expect(clashes(3068, 6664, limitIndex(undefined, [1361]))).toBe(false);
     expect(clashes(3074, 6698, limitIndex(undefined, [2141]))).toBe(false);
     expect(clashes(3074, 6698, limitIndex(undefined, [1361]))).toBe(true);
+    // wiki: Ultra Hydra lifts the limit for Tiamat and the three Hydras only; Icathia's Fall for Sunfire and Hollow only
+    expect(clashes(3074, 6631, limitIndex(undefined, [2141]))).toBe(true); // Stridebreaker stays limited
+    expect(clashes(3077, 3748, limitIndex(undefined, [2141]))).toBe(false); // Tiamat with Titanic
+    expect(clashes(6660, 3068, limitIndex(undefined, [1361]))).toBe(true); // Bami's Cinder stays limited
   });
   it("the engine reads the same rule from damage-types.json", async () => {
     const k = (await kindsJSON()) as Kinds;
@@ -58,6 +62,9 @@ describe("item limits an augment lifts", () => {
     expect(itemRules(k, [1361]).clash(3068, 6664)).toBe(false);
     expect(itemRules(k, [2141]).clash(3748, 6698)).toBe(false);
     expect(itemRules(k, [2141]).clash(3068, 6664)).toBe(true);
+    expect(itemRules(k, [2141]).clash(6631, 3074)).toBe(true);
+    expect(itemRules(k, [2141]).clash(6698, 3074)).toBe(false);
+    expect(itemRules(k, [1361]).clash(6660, 6664)).toBe(true);
   });
 });
 
@@ -65,12 +72,16 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
   it("never puts two items of a lifted group in a path without the augment that lifts it", async () => {
     const { steps, k } = await sweep();
     expect(steps.length).toBeGreaterThan(1000);
-    const groups = (k.liftedLimits ?? []).map((g) => ({ items: new Set(g.items), by: g.by }));
+    const groups = (k.liftedLimits ?? []).map((g) => ({ items: new Set(g.items), by: g.by, lift: new Set(g.lift ?? g.items) }));
     expect(groups.length).toBeGreaterThan(0);
     for (const s of steps) {
       const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
-      for (const g of groups) if (!g.by.some((a) => s.taken.includes(a)))
-        expect(path.filter((i) => g.items.has(i)).length, `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toBeLessThanOrEqual(1);
+      for (const g of groups) {
+        const inG = path.filter((i) => g.items.has(i));
+        const lifted = g.by.some((a) => s.taken.includes(a)) ? inG.filter((i) => g.lift.has(i)) : [];
+        // at most one item of the group, or only items the taken augment lifts
+        if (inG.length > 1) expect(lifted.length, `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toBe(inG.length);
+      }
     }
   }, 300_000);
 

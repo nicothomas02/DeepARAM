@@ -23,8 +23,9 @@ export type DamageTypes = {
   recipes: Record<string, [string, number, number[]]>;
   /** The game's "own only one" groups (item ids, last four digits) the build engine enforces (lib/item-limits.ts). */
   limits: number[][];
-  /** Groups the shop enforces unless you took an augment that lifts them (Icathia's Fall: Immolate; Ultra Hydra: Hydras). */
-  liftedLimits: { items: number[]; by: number[] }[];
+  /** Groups the shop enforces unless you took an augment that lifts them for `lift` (Icathia's Fall: Sunfire Aegis and
+   *  Hollow Radiance; Ultra Hydra: Tiamat and three Hydras, not Stridebreaker). */
+  liftedLimits: { items: number[]; by: number[]; lift: number[] }[];
   /** Role substitutes, rarely built together: a swap replaces its substitute (data/item-substitutes.json). */
   substitutes: number[][];
   /** Champions that don't use mana (Data Dragon partype other than "Mana": Energy, Fury, Blood Well, none...). */
@@ -80,7 +81,7 @@ export function damageTypes(): DamageTypes {
     // groups an augment lifts, separate so an older engine bundle (which knows no lift) keeps reading `limits` as before
     liftedLimits: (limits as { group: string; items: number[] }[])
       .filter((g) => LIFTED_BY[g.group])
-      .map((g) => ({ items: [...new Set(g.items.map((i) => (i >= 100000 ? i % 10000 : i)))], by: LIFTED_BY[g.group] })),
+      .map((g) => ({ items: [...new Set(g.items.map((i) => (i >= 100000 ? i % 10000 : i)))], by: LIFTED_BY[g.group].by, lift: LIFTED_BY[g.group].items })),
     substitutes: substitutes.pairs,
     manaless: [],
   };

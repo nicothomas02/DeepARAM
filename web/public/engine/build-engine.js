@@ -5844,7 +5844,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
   function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    const lifted = (k?.liftedLimits ?? []).filter((g) => !g.by.some((a) => taken.includes(a))).map((g) => g.items);
+    const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+      if (!g.by.some((a) => taken.includes(a))) return [g.items];
+      const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+      return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+    });
     (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {

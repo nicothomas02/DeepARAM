@@ -210,7 +210,7 @@ export type Kinds = {
   recipes: Record<string, [string, number, number[]]>;
   limits?: number[][];
   /** Limit groups an augment lifts (Icathia's Fall: two Immolate items; Ultra Hydra: the Hydras): enforced unless taken. */
-  liftedLimits?: { items: number[]; by: number[] }[];
+  liftedLimits?: { items: number[]; by: number[]; lift?: number[] }[];
   substitutes?: number[][];
   /** Champions that don't use mana (Data Dragon partype). */
   manaless?: string[];
@@ -288,7 +288,13 @@ const champKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 export type ItemRules = { clash: (a: number, b: number) => boolean; substitute: (a: number, b: number) => boolean };
 export function itemRules(k: Kinds | null | undefined, taken: number[] = []): ItemRules {
   const groups = new Map<number, number[]>();
-  const lifted = (k?.liftedLimits ?? []).filter((g) => !g.by.some((a) => taken.includes(a))).map((g) => g.items);
+  // a lifted group (its augment taken) still holds for its other items: each lifted item gets a group of its own that
+  // every unlifted member shares, so two lifted items never clash and an unlifted one clashes with all of them
+  const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+    if (!g.by.some((a) => taken.includes(a))) return [g.items];
+    const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+    return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+  });
   (RULES.itemLimits.on ? [...(k?.limits ?? []), ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base(id), [...(groups.get(base(id)) ?? []), n])));
   const subs = new Set((RULES.substitutes.on ? (k?.substitutes ?? []) : []).map(([a, b]) => `${Math.min(base(a), base(b))}-${Math.max(base(a), base(b))}`));
   return {
