@@ -54,6 +54,7 @@ var DeepEngine = (() => {
     MARK_AUGMENTS: () => MARK_AUGMENTS,
     MEASURED_SWITCHES: () => MEASURED_SWITCHES,
     MIN_HOLDERS: () => MIN_HOLDERS,
+    OFFER_SLOPE: () => OFFER_SLOPE,
     OwnedItems: () => OwnedItems,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
@@ -116,6 +117,7 @@ var DeepEngine = (() => {
     luckyOrder: () => luckyOrder,
     mustHave: () => mustHave,
     nearTies: () => nearTies,
+    offerWeightsFor: () => offerWeightsFor,
     ownedId: () => ownedId,
     pairFits: () => pairFits,
     partnerOdds: () => partnerOdds,
@@ -126,6 +128,7 @@ var DeepEngine = (() => {
     plan: () => plan,
     rankAugments: () => rankAugments,
     rerollAdvice: () => rerollAdvice,
+    rerolledBetween: () => rerolledBetween,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
     situationLabel: () => situationLabel,
@@ -6358,7 +6361,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.28";
+  var ENGINE_VERSION = "1.4.30";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6411,6 +6414,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
+    augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
@@ -6423,6 +6427,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOrder: { source: "game data", on: true, why: "The shown path follows the same order as Next for the items you haven't bought (augment pulls, rushes, timing), so the core is a starting point that moves with your augments, not a fixed list. Nico 2026-11-24: the core is only a default baseline." },
     // Design choices Nico hasn't picked yet: kept as they were.
     rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
+    rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
+    rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
+    offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
@@ -6755,6 +6762,30 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (rare.length >= 2 && pickRate.get(rare[0].id) < pickRate.get(rare[1].id) * 0.8) return { id: rare[0].id, why: "fewer players take it" };
     return null;
   }
+  function rerolledBetween(prev, next) {
+    const kept = next.filter((id) => prev.includes(id));
+    if (prev.length < 3 || next.length !== prev.length || !kept.length || kept.length === next.length) return [];
+    return [...prev, ...next].filter((id) => !kept.includes(id));
+  }
+  var OFFER_SLOPE = 0.84;
+  function offerWeightsFor(picks, champ) {
+    const ck = RULES.offerWeights.on && champ ? keyIn(picks.champions, champ) : void 0;
+    if (!ck) return () => 1;
+    const rows = picks.champions[ck];
+    const byTier = /* @__PURE__ */ new Map();
+    for (const [id, , , , , pr = -1] of rows) {
+      const t = picks.augments[id]?.[1] ?? "";
+      if (pr >= 0) byTier.set(t, [...byTier.get(t) ?? [], pr]);
+    }
+    const w = /* @__PURE__ */ new Map();
+    for (const [id, , , , , pr = -1] of rows) {
+      const list = byTier.get(picks.augments[id]?.[1] ?? "") ?? [];
+      if (pr < 0 || list.length < 2) continue;
+      const pct = (list.filter((x) => x < pr).length + 0.5 * list.filter((x) => x === pr).length) / list.length;
+      w.set(id, 1 + OFFER_SLOPE * (pct - 0.5));
+    }
+    return (id) => w.get(id) ?? 1;
+  }
   var NEXT_TIER = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
   function rerollAdvice(picks, ranked, offered, taken, opts = {}) {
     if (!offered.length) return null;
@@ -6765,26 +6796,33 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const done = new Set(RULES.rerollOnce.on ? opts.rerolled ?? [] : []);
     const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
     const gone = /* @__PURE__ */ new Set([...taken, ...offered.map((o) => o.id), ...RULES.seenAugments.on ? opts.seen ?? [] : []]);
-    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => a.score);
+    const dead = (id) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
+    const weightAt = offerWeightsFor(picks, opts.champ);
+    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => ({ x: dead(a.id) ? -Infinity : a.score, raw: a.score, w: weightAt(a.id) }));
     const pool = poolAt(r);
     if (pool.length < 5) return null;
-    const low = Math.min(...pool);
+    const low = Math.min(...pool.map((p) => p.x).filter(Number.isFinite));
     const scoreOf = (o) => o.score ?? ranked.find((a) => a.id === o.id)?.score ?? low;
-    const v = offered.map(scoreOf);
+    const raw = offered.map(scoreOf);
+    const v = offered.every((o) => dead(o.id)) ? raw : raw.map((x, j) => dead(offered[j].id) ? -Infinity : x);
     const best = Math.max(...v);
+    const after = (draw, keep) => draw.reduce((t, d) => t + d.w * (Number.isFinite(d.x) || Number.isFinite(keep) ? Math.max(keep, d.x) : d.raw), 0) / draw.reduce((t, d) => t + d.w, 0);
+    const bestJ0 = v.indexOf(best);
+    const othersOpen = (j) => RULES.rerollOrder.on && !hacked && offered.some((o, k) => k !== j && !done.has(o.id));
     let pick = -1, gain = 0;
     v.forEach((_, j) => {
       if (done.has(offered[j].id)) return;
+      if (j === bestJ0 && othersOpen(j)) return;
       const draw = hacked ? poolAt(NEXT_TIER[tierOf(offered[j].id)] ?? "") : poolAt(tierOf(offered[j].id));
       if (draw.length < 5) return;
       const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-      const g = draw.reduce((t, x) => t + Math.max(keep, x), 0) / draw.length - best;
+      const g = after(draw, keep) - best;
       if (g > gain) {
         gain = g;
         pick = j;
       }
     });
-    const beats = pool.filter((x) => x > best).length / pool.length;
+    const beats = pool.filter((p) => p.x > best).length / pool.length;
     const min = RULES.rerollMinGain.on ? REROLL_GAIN : 0;
     const same = (x) => Math.round(x * 10) === Math.round(best * 10);
     const tied = offered.map((o, k) => ({ o, k })).filter((x) => same(v[x.k]));
@@ -6798,7 +6836,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (j === bestJ) {
           const draw = hacked ? poolAt(NEXT_TIER[tierOf(o.id)] ?? "") : poolAt(tierOf(o.id));
           const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-          const g = draw.length >= 5 ? draw.reduce((t, x) => t + Math.max(keep, x), 0) / draw.length - best : -Infinity;
+          const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
           cards[o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
         } else cards[o.id] = done.has(o.id) ? "done" : "reroll";
       });
@@ -7127,16 +7165,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const fullRest = (champ?.full ?? []).filter((it) => it?.icon && !used.includes(itemId(it.icon)));
     const room = Math.max(0, 6 - (champ?.items ?? []).length);
     const out = [];
-    [...slots].sort((a, b) => a.slot - b.slot).slice(0, room).forEach((s, n) => {
+    for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
+      if (out.length >= room) break;
+      const n = out.length;
       const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));
       const it = free.find((x) => owned.has(itemId(x.icon))) ?? free[0];
-      if (!it) return;
+      if (!it) continue;
       used.push(itemId(it.icon));
       out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
-    });
+    }
     return out.length ? out : null;
   }
   function buyNow(k, nextId, owned, gold) {
@@ -7638,8 +7678,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
         const ids = build.map((it2) => itemId(it2.icon));
         if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
-        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
-        if (id === void 0) continue;
+        const early = (i) => {
+          if (!RULES.augmentItemsEarly.on) return true;
+          const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
+          return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+        };
+        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+        if (id === void 0) {
+          if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !early(i))) applied("augmentItemsEarly");
+          continue;
+        }
         const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
@@ -7956,6 +8004,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           at = legs[slot - 1] ?? path.length;
         }
         at = Math.max(at, ...path.map((p, j) => isOwned(p) ? j + 1 : 0));
+        if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
+          const early = (s.item.augments ?? []).some((a) => {
+            const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1e3)] ?? {})[String(ownedId(id))];
+            return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+          });
+          if (!early) {
+            at = Math.min(core0.size, path.length);
+            applied("augmentItemsEarly");
+          }
+        }
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why} Instead of ${s.replaces.name}.`);
         s.at = at;
@@ -8049,7 +8107,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       };
       const cores = [champ0?.items ?? [], ...(champ0?.builds ?? []).map((b) => b.items ?? [])];
       const own0 = cores.flat().map((it) => pure(itemId(it.icon))).filter(Boolean);
-      const type = own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
+      const ts = champ0?.typeShare;
+      const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));

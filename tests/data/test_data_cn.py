@@ -163,7 +163,10 @@ def test_build_files_shape(builds):
         assert b["id"] == cid
         dt.date.fromisoformat(b["date"])
         assert set(b["augments"]) == {"all", "silver", "gold", "prismatic"}
-        assert set(b["items"]) == {"starting", "boots", "core", "other", "full_builds"}
+        # core_feed: the feed's own cores, kept by data/aramhex/merge.py when the card's cores are an earlier AramHex
+        # patch's (b["core_patch"]); only then.
+        assert set(b["items"]) - {"core_feed"} == {"starting", "boots", "core", "other", "full_builds"}
+        assert ("core_feed" in b["items"]) <= bool(b.get("core_patch")), cid
         for rows in b["augments"].values():
             for a in rows:
                 assert isinstance(a["id"], int) and is_rate(a["pick_rate"]), cid
