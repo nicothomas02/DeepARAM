@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Její W a R jsou točivé schopnosti, takže dávají víc poškození a dřív se vrátí.",
  "His passive spin counts as spinning, so it deals more damage.": "Točení jeho pasivky se počítá jako točivé, takže dává víc poškození.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Jeho Q může zasáhnout kriticky, takže kritické poškození navíc ho výrazně posílí.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Dokud běží její Q, získá také 150 dosahu útoku a 75 % rychlosti útoku.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Je to AP šampionka, která útočí celou hru, takže každý útok získá 75 % její AP.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Jeho vojáci útočí jeho rychlostí útoku, takže rychlost útoku zrychlí jejich údery.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Její Q ji dělá velmi rychlou, takže pomalejším nepřátelům dává víc poškození.",
@@ -79,5 +78,7 @@
  "Already crits, so this augment adds only its crit chance here.": "Už kriticky zasahuje, takže toto vylepšení zde přidá jen svou šanci na kritický zásah.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplikuje efekty při zásahu, takže každý zásah zkracuje i tvé přebíjení.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Podle wiki je to točivá schopnost, takže dává víc poškození a dřív se dobije.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Dokud běží její Q, získá také 100 dosahu útoku a 40 % rychlosti útoku.",
+ "She can't cast her R while this augment's barrage is firing.": "Během palby tohoto vylepšení nemůže seslat své R."
 }

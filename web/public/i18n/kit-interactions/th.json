@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W และ R ของเธอเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
  "His passive spin counts as spinning, so it deals more damage.": "การหมุนจากพาสซีฟของเขานับเป็นการหมุน จึงสร้างความเสียหายมากขึ้น",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q ของเขาติดคริติคอลได้ ความเสียหายคริเพิ่มเติมจึงทำให้แรงขึ้นมาก",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 150 และความเร็วโจมตี 75%",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "เธอเป็นแชมเปี้ยนเวทที่โจมตีตลอดเกม การโจมตีทุกครั้งจึงได้ 75% ของพลังเวทเธอ",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "ทหารทรายของเขาโจมตีตามความเร็วโจมตีของเขา ความเร็วโจมตีจึงทำให้ตีเร็วขึ้น",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Q ทำให้เธอเร็วมาก จึงสร้างความเสียหายมากขึ้นต่อศัตรูที่ช้ากว่า",
@@ -79,5 +78,7 @@
  "Already crits, so this augment adds only its crit chance here.": "ติดคริติคอลได้อยู่แล้ว ออคเมนต์นี้จึงเพิ่มให้แค่โอกาสคริติคอลเท่านั้น",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "ใช้เอฟเฟกต์ออนฮิต จึงลดคูลดาวน์ของคุณทุกครั้งที่โดน",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "ตามวิกิเป็นสกิลหมุน จึงสร้างความเสียหายมากขึ้นและคูลดาวน์เร็วขึ้น",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "ติดคริติคอลได้ และคริติคอลนั้นก็ฮีลด้วย บิลด์คริติคอลจึงฮีลจากสกิลนี้ได้"
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "ติดคริติคอลได้ และคริติคอลนั้นก็ฮีลด้วย บิลด์คริติคอลจึงฮีลจากสกิลนี้ได้",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "ระหว่างที่ Q ทำงาน เธอยังได้ระยะโจมตี 100 และความเร็วโจมตี 40%",
+ "She can't cast her R while this augment's barrage is firing.": "ระหว่างที่ออคเมนต์นี้กำลังยิงรัว เธอใช้ R ไม่ได้"
 }

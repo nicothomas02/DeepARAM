@@ -116,6 +116,15 @@ describe("wiki kit facts", () => {
     expect(keysOf("Caitlyn")).toEqual([]); // her R scales with crit chance but never crits
   });
 
+  it("quotes Lil' Extra Help's ranged numbers for ranged Tristana (wiki: 150 melee / 100 ranged range, 75% / 40% speed)", () => {
+    const desc = JSON.parse(readFileSync(join(process.cwd(), "..", "data", "wiki", "mayhem_augments.json"), "utf8"))["Lil' Extra Help"] as string;
+    const m = desc.match(/(\d+) \(melee\) \/ (\d+) \(ranged\) bonus attack range and (\d+)% \(melee\) \/ (\d+)% \(ranged\)/);
+    expect(m).toBeTruthy();
+    const row = allKitInteractions().find((x) => x.champion === "Tristana" && x.text.includes("attack range"))!;
+    expect(row.text).toContain(`${m![2]} attack range`);
+    expect(row.text).toContain(`${m![4]}% attack speed`);
+  });
+
   it("lets a hand-written row win over a generated one for the same pair", () => {
     const pairs = allKitInteractions().map((x) => `${x.champion.toLowerCase()}/${x.augment}`);
     expect(new Set(pairs).size).toBe(pairs.length);

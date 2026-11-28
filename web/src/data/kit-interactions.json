@@ -16,7 +16,8 @@
    "keys": [
     "W"
    ],
-   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W."
+   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W.",
+   "confirmed": true
   },
   {
    "champion": "Jayce",
@@ -582,7 +583,8 @@
    "keys": [
     "Q"
    ],
-   "text": "While her Q is up she also gets 150 attack range and 75% attack speed."
+   "text": "While her Q is up she also gets 100 attack range and 40% attack speed.",
+   "confirmed": true
   },
   {
    "champion": "Kayle",
@@ -629,7 +631,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns."
+   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns.",
+   "confirmed": true
   },
   {
    "champion": "Morgana",
@@ -671,7 +674,8 @@
    "keys": [
     "P"
    ],
-   "text": "She hops after every attack, so she keeps the full resistance stacks up."
+   "text": "She hops after every attack, so she keeps the full resistance stacks up.",
+   "confirmed": true
   },
   {
    "champion": "Kalista",
@@ -764,6 +768,15 @@
     "Q"
    ],
    "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Samira",
+   "augment": 2005,
+   "keys": [
+    "R"
+   ],
+   "text": "She can't cast her R while this augment's barrage is firing.",
    "confirmed": true
   }
  ]

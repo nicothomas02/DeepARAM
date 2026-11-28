@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Её W и R — вращающиеся умения, поэтому наносят больше урона и быстрее перезаряжаются.",
  "His passive spin counts as spinning, so it deals more damage.": "Вращение его пассивного умения считается вращением, поэтому наносит больше урона.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Его Q может наносить критический урон, поэтому доп. критический урон делает его гораздо сильнее.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Пока действует её Q, она также получает 150 дальности атаки и 75% скорости атаки.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Она чемпион с силой умений, который атакует всю игру, поэтому каждая атака получает 75% её силы умений.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Его солдаты бьют с его скоростью атаки, поэтому скорость атаки ускоряет их удары.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Её Q делает её очень быстрой, поэтому она наносит больше урона более медленным врагам.",
@@ -79,5 +78,7 @@
  "Already crits, so this augment adds only its crit chance here.": "Уже может наносить критический урон, поэтому это усиление добавляет здесь только свой шанс крита.",
  "Applies on-hit effects, so each hit also cuts your cooldowns.": "Применяет эффекты при попадании, поэтому каждое попадание сокращает и твои перезарядки.",
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "По данным вики это вращающееся умение, поэтому оно наносит больше урона и быстрее перезаряжается.",
- "Can crit, and those crits heal too, so a crit build heals off this ability.": "Может наносить критический урон, и эти криты тоже лечат, поэтому сборка на крит лечится и от этого умения."
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Может наносить критический урон, и эти криты тоже лечат, поэтому сборка на крит лечится и от этого умения.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Пока действует её Q, она также получает 100 дальности атаки и 40% скорости атаки.",
+ "She can't cast her R while this augment's barrage is firing.": "Она не может применить R, пока идёт залп этого усиления."
 }
