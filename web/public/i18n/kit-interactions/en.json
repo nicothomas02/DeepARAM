@@ -74,5 +74,8 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.",
- "Already crits, so this augment adds only its crit chance here.": "Already crits, so this augment adds only its crit chance here."
+ "Already crits, so this augment adds only its crit chance here.": "Already crits, so this augment adds only its crit chance here.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "A spinning ability per the wiki, so it deals more damage and comes back sooner.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Can crit, and those crits heal too, so a crit build heals off this ability."
 }

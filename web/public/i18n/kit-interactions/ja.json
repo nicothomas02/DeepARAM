@@ -74,5 +74,8 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Qは一撃ごとに通常攻撃時効果を発動するので、一撃ごとにクールダウンが短くなる。",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Eは継続ダメージとして65%で計算され、各ティックは600ユニット以上離れている間だけ数えられる。",
- "Already crits, so this augment adds only its crit chance here.": "もともとクリティカルが発生するため、このオーグメントはここではクリティカル率しか上乗せしない。"
+ "Already crits, so this augment adds only its crit chance here.": "もともとクリティカルが発生するため、このオーグメントはここではクリティカル率しか上乗せしない。",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "通常攻撃時効果を発動するので、命中するたびにクールダウンも短くなる。",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "wikiによると回転スキルなので、ダメージが増えてクールダウンも短くなる。",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "クリティカルが発生し、そのクリティカルも回復するので、クリティカルビルドならこのスキルでも回復できる。"
 }
