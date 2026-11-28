@@ -128,6 +128,8 @@ struct Closed {
     level: u32,
     low: bool,
     unmarked: bool,
+    /// It was K/DA's extra screen
+    extra: bool,
 }
 
 #[derive(Debug, Default)]
@@ -145,6 +147,12 @@ pub struct Tracker {
     pub window: bool,
     /// Screens owed (levels reached, start screen) not yet closed
     pub owed: u32,
+    /// The screen up now is K/DA's extra one: it opened with no regular round owed (engine `extraScreen`)
+    pub extra_screen: bool,
+    /// K/DA extra screens closed this game (engine `extraTaken`): not counted in `rounds`
+    pub extra_taken: u32,
+    kda: bool,
+    extra_sent: Option<(bool, u32)>,
     width: f64,
     reached: Vec<(u32, f64)>,
     last_lvl: u32,
@@ -252,7 +260,8 @@ impl Tracker {
                 self.owed += 1;
             }
         }
-        if headliner == Headliner::Kda {
+        self.kda = headliner == Headliner::Kda;
+        if self.kda {
             for l in 16..=20 {
                 if self.last_lvl < l && l <= level {
                     self.reached.push((l, now));
@@ -270,7 +279,11 @@ impl Tracker {
         self.window = game_time < 90.0
             || self.reached.iter().any(|&(_, at)| now - at < 60.0)
             || !self.offer.is_empty()
-            || (self.owed > 0 && (dead || now - self.alive_at < 15.0));
+            || (self.owed > 0 && (dead || now - self.alive_at < 15.0))
+            // K/DA's extra screen opens at the next death once the 4 Photocards are in, at any level: owner archive
+            // (24 K/DA games, 225 players) has it mid-game for 57% (before round 2 10%, R2-R3 18%, R3-R4 29%, after
+            // R4 43%), so under K/DA every death is read (thread "Test every headliner's effect on picks")
+            || (self.kda && dead);
         self.window
     }
 
@@ -415,7 +428,14 @@ impl Tracker {
             // the same cards again just after a close (alt-tab, card flip): that close was early. Same screen, same
             // round, and the last click on it still counts
             self.offer = ids.clone();
-            if !ids.iter().all(|&i| is_band(i)) {
+            if self.closed.as_ref().is_some_and(|c| c.extra) {
+                // K/DA's extra screen back: not taken yet
+                self.extra_taken = self.extra_taken.saturating_sub(1);
+                self.extra_screen = true;
+                if let Some(c) = self.closed.as_mut() {
+                    c.extra = false;
+                }
+            } else if !ids.iter().all(|&i| is_band(i)) {
                 self.rounds = self.rounds.saturating_sub(1);
                 self.owed += 1;
             }
@@ -452,20 +472,25 @@ impl Tracker {
                     replaced: true,
                     cols: false,
                 });
-                if !old.iter().all(|&i| is_band(i)) {
-                    self.owed = self.owed.saturating_sub(1);
-                    self.rounds += 1;
-                }
+                let extra = self.count_close(&old);
                 self.closed = Some(Closed {
                     cards: old.clone(),
                     at: now,
                     level: self.level,
                     low: false,
                     unmarked: click.is_none(),
+                    extra,
                 });
                 self.close_marked = None;
                 self.replaced_at = now;
                 self.last_click = None;
+            }
+            if old.is_empty() || !old.iter().any(|a| ids.contains(a)) {
+                // a new screen with no regular round owed, under K/DA: the extra screen (one per game)
+                self.extra_screen = self.kda
+                    && self.owed == 0
+                    && self.extra_taken == 0
+                    && !ids.iter().all(|&i| is_band(i));
             }
             self.offer = ids.clone();
             self.last_click = carry_click(self.last_click.take(), &self.card_clicks, &old, &ids);
@@ -525,17 +550,14 @@ impl Tracker {
                 replaced: false,
                 cols: false,
             });
-            let band = offer.iter().all(|&i| is_band(i));
-            if !band {
-                self.owed = self.owed.saturating_sub(1);
-                self.rounds += 1;
-            }
+            let extra = self.count_close(&offer);
             self.closed = Some(Closed {
                 cards: offer,
                 at: now,
                 level: self.level,
                 low: now - self.low_at < LOW_WAIT + 4.0,
                 unmarked: click.is_none(),
+                extra,
             });
             self.offer.clear();
             self.misses = 0;
@@ -543,6 +565,29 @@ impl Tracker {
                 r.1 = f64::NEG_INFINITY;
             }
         }
+    }
+
+    /// A screen closed: a regular round (owed one fewer, one more round), Pentakill's cards (nothing), or K/DA's extra
+    /// screen (one more extra pick). Returns whether it was the extra screen.
+    fn count_close(&mut self, cards: &[i64]) -> bool {
+        let extra = std::mem::take(&mut self.extra_screen);
+        if extra {
+            self.extra_taken += 1;
+        } else if !cards.iter().all(|&i| is_band(i)) {
+            self.owed = self.owed.saturating_sub(1);
+            self.rounds += 1;
+        }
+        extra
+    }
+
+    /// K/DA's extra-screen state (`extra_screen`, `extra_taken`) when it changed since the last call, under K/DA only:
+    /// what the companion passes to the engine (extraScreen, extraTaken).
+    pub fn extra_changed(&mut self) -> Option<(bool, u32)> {
+        let now = (self.extra_screen, self.extra_taken);
+        (self.kda && self.extra_sent != Some(now)).then(|| {
+            self.extra_sent = Some(now);
+            now
+        })
     }
 
     /// Marks the card the last click landed on, when it was on these cards. Returns its index.

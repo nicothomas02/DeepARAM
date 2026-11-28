@@ -641,11 +641,16 @@
   let lastScreen = [];
   let bestOpen = false;
   document.addEventListener("toggle", (e) => { if (e.target.matches?.("details.best")) bestOpen = e.target.open; }, true);
-  const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; };
+  // K/DA's extra screen, from the app's tracker (engine #849): the screen up is the extra one, and extra picks taken.
+  // Sent under K/DA only; otherwise nothing is passed and the ranking is as before.
+  let kdaX = null;
+  const kdaPicks = () => (kdaX ? { extraScreen: !!kdaX.screen, extraTaken: kdaX.taken || 0 } : {});
+  window.setExtraPicks = (x) => { kdaX = x && typeof x === "object" ? x : null; if (game) renderAugments(); };
+  const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; kdaX = null; };
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [] });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [], ...kdaPicks() });
   function rerollAdvice(d, all, offered, taken) {
-    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: game?.headliner, items: game?.items ?? [], champ: game?.champ });
+    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: game?.headliner, items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
     if (!a) return { html: "", card: null };
     // In game only a glance (Nico 2026-11-24: a few seconds per alt-tab): the cue, with the reason on hover.
     const plain = (id) => d.augments[id]?.[0] ?? `#${id}`;

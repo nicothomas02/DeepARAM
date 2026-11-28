@@ -321,6 +321,16 @@ pub fn show_offer(app: &AppHandle, offer: &[i64]) {
     }
 }
 
+/// K/DA's extra screen (engine #849): whether the screen up is the extra one, and how many extra picks are taken, so
+/// the picks left count the regular rounds only.
+pub fn extra_picks(app: &AppHandle, screen: bool, taken: u32) {
+    let js = format!("window.setExtraPicks && window.setExtraPicks({})", json!({"screen": screen, "taken": taken}));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
 /// The augment the player picked, learned from the card they clicked: the companion marks it taken by itself.
 pub fn auto_taken(app: &AppHandle, id: i64) {
     let js = format!("window.autoTaken && window.autoTaken({id})");

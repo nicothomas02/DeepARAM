@@ -479,10 +479,13 @@ fn scan(app: &AppHandle) {
             }
             partial.get_or_insert_with(Vec::new);
         }
-        (std::mem::take(&mut s.track.events), now)
+        (std::mem::take(&mut s.track.events), now, s.track.extra_changed())
     };
-    let (events, now) = events;
+    let (events, now, extra) = events;
     publish(app, events);
+    if let Some((screen, taken)) = extra {
+        companion::extra_picks(app, screen, taken);
+    }
     // after the tracker's turn, so the picture never holds it up
     if let Some(lines) = &partial {
         partial_read(app, now, lines);
