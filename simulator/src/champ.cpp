@@ -2337,6 +2337,12 @@ private:
         t_ = keep;
     }
 
+    // A heal or shield your ability or item makes, counted in full whoever it lands on: what a support's
+    // Heal and Shield Power and haste buy for the team, which your own Health bar caps (Result::healShieldOut).
+    void produced(double amount, bool shield) {
+        if (dead_ || amount <= 0) return;
+        res_.healShieldOut += amount * (shield ? ch_.mayhemShielding : ch_.mayhemHealing);
+    }
     void heal(double amount) {
         if (dead_ || amount <= 0) return;
         amount *= (1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
@@ -2858,7 +2864,7 @@ private:
         // Pentakill's empowered slot also heals and shields for as much more as it amps damage.
         const double slotAmp = get(fx_, slotKey);
         const double slotHsp = slotAmp ? hsp_ * (1 + slotAmp) : hsp_;
-        if (!a.shield.empty()) addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
+        if (!a.shield.empty()) produced(scaled(a.shield) * slotHsp, true), addShield(scaled(a.shield) * slotHsp, a.shieldDuration, a.slot);
         double gritBonus = 0;
         if (a.gritCap > 0) {  // Sett W: spend the stored Grit
             const double g = gritNow(a, t_);
@@ -2866,7 +2872,7 @@ private:
             if (g > 0) addShield(g * slotHsp, a.gritShieldDuration, a.slot);
             gritBonus = g * (a.gritRatio + a.gritPer100BonusAd * bonusAd_ / 100.0);
         }
-        if (!a.heal.empty()) heal(scaled(a.heal) * slotHsp);
+        if (!a.heal.empty()) produced(scaled(a.heal) * slotHsp, false), heal(scaled(a.heal) * slotHsp);
         // Tripleshot, Spell Split: the ability also hits a few more enemies near the target, for less.
         std::vector<std::pair<Enemy*, double>> targets;
         // Abilities whose projectiles share themselves out (Ahri's fires, Brand's bounces) deal the same
@@ -3677,14 +3683,14 @@ private:
             if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
-        if (shield > 0) addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
+        if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
                                   get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
             ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
-        if (heal_ > 0) heal(heal_);
+        if (heal_ > 0) produced(heal_, false), heal(heal_);
         return true;
     }
 
@@ -4168,7 +4174,7 @@ private:
                 if (a.petSustain > 0) petUntil_ = std::max(petUntil_, at + a.petSustain);
                 for (Enemy* o : in) {
                     for (const auto& h : a.petHits) deal(o, hitRaw(h, *o) * abilityAmp_, h.type, src);
-                    if (!a.petHeal.empty()) heal(scaled(a.petHeal) * hsp_);
+                    if (!a.petHeal.empty()) produced(scaled(a.petHeal) * hsp_, false), heal(scaled(a.petHeal) * hsp_);
                 }
                 if (a.petSlamEvery > 0 && ++petStreak_ >= a.petSlamEvery && at >= petSlamAt_) {
                     petStreak_ = 0;
@@ -4501,6 +4507,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.ccSeconds += r.ccDealt;
         s.ccHardSeconds += r.ccHard;
         s.shielding += r.shielded;
+        s.healShieldOut += r.healShieldOut;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -4532,6 +4539,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.damageMitigated /= n;
     s.healing /= n;
     s.shielding /= n;
+    s.healShieldOut /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;
