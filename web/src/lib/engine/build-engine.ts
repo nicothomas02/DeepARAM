@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.24";
+export const ENGINE_VERSION = "1.4.25";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -1179,17 +1179,22 @@ export function laterPicks(champ: OverlayChamp | undefined, owned: Set<number>, 
   // Six items in all, boots included, as on the site's card (lib/card-score.ts fullPicks).
   const room = Math.max(0, 6 - (champ?.items ?? []).length);
   const out: { slot: number; it: Named; alts: Named[] }[] = [];
-  [...slots].sort((a, b) => a.slot - b.slot).slice(0, room).forEach((s, n) => {
+  // A slot with nothing left to give (all its options taken or in a limit group with an item already in: Back To Basics
+  // drops Malignance, and Zilean's 5th-slot options Cryptbloom and Void Staff share a group) is skipped, and the next
+  // slot fills the place, so the path still has six items (2026-11-28 replay: 5-item paths with Back To Basics).
+  for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
+    if (out.length >= room) break;
+    const n = out.length;
     // the full path's pick, with the slot's own row for it when it has one (that row carries the near-tie flag)
     const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
     const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
     const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
     const free = items.filter((it) => ok(itemId(it.icon)));
     const it = free.find((x) => owned.has(itemId(x.icon))) ?? free[0];
-    if (!it) return;
+    if (!it) continue;
     used.push(itemId(it.icon));
     out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
-  });
+  }
   return out.length ? out : null;
 }
 

@@ -59,6 +59,7 @@ import {
   stickerValue,
   STICKERS,
   KIT_PAIR_RATE,
+  laterPicks,
   AUGMENT_ITEMS,
 } from "@/lib/engine/build-engine";
 import { bundleEngine, ENGINE_OUT } from "../../scripts/build-engine.mjs";
@@ -359,6 +360,14 @@ describe("build engine", () => {
     // nor a mana item on a champion without mana (Tear items on Katarina, Zac, Rumble)
     const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
     expect(plan({ champ, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+  });
+
+  it("a later slot with nothing left to give passes its place to the next slot (laterPicks keeps six items)", () => {
+    // slot 5's only options: one already in the path, one in its limit group (Zilean with Back To Basics, 2026-11-28 replay)
+    const c: OverlayChamp = { id: "Ashe", items: [item(3006), item(3031), item(3046)], full: [item(3036)],
+      laterSlots: [{ slot: 4, items: [item(3036)] }, { slot: 5, items: [item(3036), item(3302)] }, { slot: 6, items: [item(6333)] }] };
+    const r = laterPicks(c, new Set(), itemRules(kinds));
+    expect(r?.map((x) => itemId(x.it.icon))).toEqual([3036, 6333]);
   });
 
   it("an augment never adds an item that doesn't fit the kit (kitFit, 2026-11-28 replay of every archived moment)", async () => {

@@ -5728,7 +5728,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.24";
+  var ENGINE_VERSION = "1.4.25";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6478,16 +6478,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const fullRest = (champ?.full ?? []).filter((it) => it?.icon && !used.includes(itemId(it.icon)));
     const room = Math.max(0, 6 - (champ?.items ?? []).length);
     const out = [];
-    [...slots].sort((a, b) => a.slot - b.slot).slice(0, room).forEach((s, n) => {
+    for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
+      if (out.length >= room) break;
+      const n = out.length;
       const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));
       const it = free.find((x) => owned.has(itemId(x.icon))) ?? free[0];
-      if (!it) return;
+      if (!it) continue;
       used.push(itemId(it.icon));
       out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
-    });
+    }
     return out.length ? out : null;
   }
   function buyNow(k, nextId, owned, gold) {
