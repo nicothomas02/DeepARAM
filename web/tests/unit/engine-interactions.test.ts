@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 
 // Champion x augment x item interactions (interaction sweep 2026-11-28, thread "Find champion, augment and item
@@ -113,5 +113,79 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
       expect(o2.tips.filter((t) => t.kind === "sell" && ownedId(t.item!) === ownedId(nx)), at).toEqual([]);
       expect(o2.switched?.style ?? null, at).toBe(s.out.switched?.style ?? null);
     }
+  }, 300_000);
+});
+
+describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {
+  // Real replay 2026-11-28: "Vs magic damage" lit in 6,415 moments, and Mercury's Treads (a proven counter) was never
+  // offered because no champion files it as situational. Every champion whose path has boots now gets it, in place of
+  // the boots, unless it already owns other boots.
+  it("every champion with boots in its path gets Mercury's vs five mages, and never once other boots are owned", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c);
+    const enemies = mages.map((c) => ({ champ: c, items: [], level: 10 }));
+    const boots = new Set(k.boots);
+    let seen = 0;
+    for (const c of champs) {
+      const own = (c.items ?? []).map((x) => itemId(x.icon));
+      const pathBoots = own.find((i) => boots.has(i));
+      if (!pathBoots || pathBoots === 3111) continue;
+      const game: GameState = { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      const merc = out.path.some((x) => itemId(x.icon) === 3111) || out.swaps.some((s) => itemId(s.item.icon) === 3111);
+      // two other swaps can fill the swap slots first
+      if (out.swaps.length < 2) expect(merc, `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      if (merc) seen++;
+      expect(out.path.filter((x) => boots.has(itemId(x.icon))).length, c.id).toBeLessThanOrEqual(1);
+      // owning the build's boots: no Mercury's on top
+      const o2 = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [pathBoots] }, taken: [] });
+      expect(o2.swaps.some((s) => itemId(s.item.icon) === 3111) || o2.path.some((x) => itemId(x.icon) === 3111), `${c.id} owns ${pathBoots}`).toBe(false);
+    }
+    expect(seen).toBeGreaterThan(100);
+  }, 300_000);
+});
+
+describe("Mercury's Treads and augment boots", () => {
+  it("Don't Blink's Boots of Swiftness stays; Mercury's doesn't replace it", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => ({ champ: c, items: [], level: 10 }));
+    let seen = 0;
+    for (const c of champs) {
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies: mages }, taken: [1026] });
+      const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
+      if (!ids.includes(3009)) continue;
+      seen++;
+      expect(out.path.map((x) => itemId(x.icon)), c.id).not.toContain(3111);
+      expect(out.swaps.map((s) => itemId(s.item.icon)), c.id).not.toContain(3111);
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe("sell tips (sellMismatch) on real-game shapes", () => {
+  // Real replay 2026-11-28 (all 10 players of 1,250 archived games): "Sell Bandlepipes for Boots of Swiftness" with a
+  // slot free, and AP Galio told to sell Rylai's because his tank and fighter cores read AD. A sell tip never names
+  // an item of a type the champion's players build, never sells for boots, and the path never keeps what it sells.
+  it("never sells a type the champion's players build, never for boots, never an item the path keeps", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
+    let tips = 0;
+    for (const c of champs) for (const off of [3116, 3089, 3031, 6676, 2524]) for (const gold of [0, 3000]) {
+      const game: GameState = { champ: c.id, items: [off], level: 9, t: 540, gold, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      const path = out.path.map((x) => ownedId(itemId(x.icon)));
+      for (const t of out.tips.filter((x) => x.kind === "sell")) {
+        tips++;
+        const at = `${c.id} owns ${off} gold ${gold}: ${t.text} path ${path}`;
+        expect(path, at).not.toContain(ownedId(t.item!));
+        expect(k.boots.includes(out.next[0] ? itemId(out.next[0].icon) : 0), at).toBe(false);
+        const p = pure(ownedId(t.item!));
+        if (p && c.typeShare) expect(c.typeShare[p as "ap" | "ad"], at).toBeLessThan(TYPE_MIN);
+      }
+    }
+    expect(tips).toBeGreaterThan(0);
   }, 300_000);
 });

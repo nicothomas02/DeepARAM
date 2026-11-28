@@ -5744,6 +5744,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
@@ -6243,6 +6244,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PCT_HEALTH = /* @__PURE__ */ new Set(["aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"]);
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
+  var MERCURY = 3111;
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`) {
     const own = champ?.situational ?? [];
@@ -6275,9 +6277,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           augments: [c.by]
         });
     }
+    const t = triggers(k, fit, enemies);
+    const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+    if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+      extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
-    const t = triggers(k, fit, enemies);
     const has = new Set(taken.map(Number));
     const armor = (id) => (k.items[String(id)] ?? []).includes("armor");
     const out = list.map((it) => {
@@ -6789,7 +6794,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (champ !== champ4) applied("sealedUlt");
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
-    const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
     const augPulled = (i) => {
       const id = ownedId(i);
@@ -6843,7 +6847,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !(k.boots ?? []).includes(i) && !listed.has(i));
-      extra.forEach((i) => placedOff.add(i));
       for (const i of extra) {
         const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
         if (!row) break;
@@ -7331,6 +7334,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
       if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
@@ -7465,20 +7469,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && (champ0?.typeShare?.[pure(i)] ?? 0) < TYPE_MIN);
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0])) {
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
         if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
           applied("sellMismatch");
         }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-        if (j >= 0 && placedOff.has(off[0])) {
+        if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
+          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else if (j >= coreItems.length) path.splice(j, 1);
+          else path.splice(j, 1);
         }
       }
     }
@@ -7508,7 +7512,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     })();
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
-      coreLen: coreItems.length,
+      // sellMismatch can take an item out of the core
+      coreLen: Math.min(coreItems.length, path.length),
       next,
       why,
       lit,

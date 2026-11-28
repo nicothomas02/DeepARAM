@@ -13,7 +13,9 @@ import augmentItems from "@/data/augment-items.json";
 // (tools/replay/engine_steps.py), or "synth" for a synthetic sweep that needs no private data: every champion x every
 // augment in its pool x three item states (none at level 3; its first core item at 9; one legendary of the other damage
 // type at 9, Infinity Edge or Rabadon's), against two fixed enemy teams. Without it the suite is skipped.
-// ENGINE_SANITY_STRICT=1 fails on any flag.
+// ENGINE_SANITY_STRICT=1 fails on any flag. ENGINE_SANITY_ROWS = a JSONL file of every flagged moment (game, champion,
+// minute, flag, item) plus each moment's Next, to join with what that player bought and how the game went (outside
+// the repo: the steps are private).
 const FILE = process.env.ENGINE_SANITY_STEPS;
 type Raw = { g: number; champ: string; taken: number[]; game: GameState };
 const JEWELED = new Set([1048, 48]);
@@ -76,7 +78,10 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       return s;
     };
     const flags = new Map<string, { n: number; champs: Map<string, number>; ex: string[] }>();
-    const flag = (kind: string, champ: string, ex: string) => {
+    const rows: string[] = [];
+    let cur: Raw | null = null;
+    const flag = (kind: string, champ: string, ex: string, item?: number) => {
+      if (cur) rows.push(JSON.stringify({ g: cur.g, champ, t: cur.game.t, kind, item: item ?? null }));
       const f = flags.get(kind) ?? { n: 0, champs: new Map<string, number>(), ex: [] as string[] };
       f.n++; f.champs.set(champ, (f.champs.get(champ) ?? 0) + 1); if (f.ex.length < 6 && !f.ex.some((e) => e.startsWith(champ + " "))) f.ex.push(`${champ} ${ex}`);
       flags.set(kind, f);
@@ -87,6 +92,8 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       if (!champ) continue;
       const out = plan({ champ, kinds: k, picks, fit, game: { ...s.game, champ: champ.id }, taken: s.taken });
       n++;
+      cur = s;
+      if (process.env.ENGINE_SANITY_ROWS && out.next[0]) rows.push(JSON.stringify({ g: s.g, champ: champ.id, t: s.game.t, kind: "next", item: ownedId(itemId(out.next[0].icon)) }));
       const owned = new Set(s.game.items.map((i) => ownedId(i)));
       const ownedLeg = [...owned].filter(legend);
       const path = out.path.map((x) => ownedId(itemId(x.icon)));
@@ -104,35 +111,36 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
         const d = dmg(i);
         if (!legend(i) || d === "none" || d === "hybrid" || kind === "mixed" || d === kind) continue;
         const explained = ownedTypes.has(d) || switchTo.has(d) || out.switched || (d === "ad" && [...augStyles].some((x) => ["crit", "onhit", "lethality", "fighter"].includes(String(x)))) || (d === "ap" && augStyles.has("ap"));
-        if (!explained) flag(kn.has(i) ? "off-type item (in a public build)" : "off-type item (in no public build)", champ.id, `${i} ${at}`);
+        if (!explained) flag(kn.has(i) ? "off-type item (in a public build)" : "off-type item (in no public build)", champ.id, `${i} ${at}`, i);
       }
       // 2. crit items on an ability champion with no crit source (Jeweled Gauntlet, a crit augment, owned crit)
-      if (apShare >= 0.6) for (const i of open) if (tags(i).has("crit") && legend(i) && !s.taken.some((a) => JEWELED.has(a)) && !augStyles.has("crit") && !ownedLeg.some((o) => tags(o).has("crit"))) flag("crit item, no crit source", champ.id, `${i} ${at}`);
+      if (apShare >= 0.6) for (const i of open) if (tags(i).has("crit") && legend(i) && !s.taken.some((a) => JEWELED.has(a)) && !augStyles.has("crit") && !ownedLeg.some((o) => tags(o).has("crit"))) flag("crit item, no crit source", champ.id, `${i} ${at}`, i);
       // 3. any unbought item that no public build of the champion uses and that no rule explains (lit, swap, timing)
       const lit = new Set([...out.lit.map((l) => ownedId(itemId(l.item.icon))), ...out.swaps.map((x) => ownedId(itemId(x.item.icon)))]);
       for (const i of open) if (legend(i) && !kn.has(i) && !lit.has(i)) {
         const w = out.why[path.indexOf(i)] ?? "";
         const rule = /quest needs it/.test(w) ? "a quest" : /^Switched to/.test(w) ? `a style switch: ${w.match(/^Switched to (\w+)/)?.[1]}` : /^Earlier: /.test(w) ? `an augment rush: ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /players usually buy it|most played build/.test(w) ? "the card's own order" : /^With /.test(w) ? "an augment swap" : "other";
-        flag(`item in no public build (from ${rule})`, champ.id, `${i} why "${w.slice(0, 90)}" ${at}`);
+        flag(`item in no public build (from ${rule})`, champ.id, `${i} why "${w.slice(0, 90)}" ${at}`, i);
       }
       // 4. sell tips: selling your only finished legendary, or a sell tip while the plan could re-plan around it
-      for (const t of out.tips) if (t.kind === "sell" && path.includes(ownedId(t.item!))) flag("sell tip for an item the path keeps", champ.id, `${t.item} ${at}`);
+      for (const t of out.tips) if (t.kind === "sell" && path.includes(ownedId(t.item!))) flag("sell tip for an item the path keeps", champ.id, `${t.item} ${at}`, t.item);
       for (const t of out.tips) if (t.kind === "sell") {
-        if (ownedLeg.length === 1) flag("sell tip on your only legendary", champ.id, `${t.item} ${at}`);
-        else flag("sell tip", champ.id, `${t.item} ${at}`);
+        if (ownedLeg.length === 1) flag("sell tip on your only legendary", champ.id, `${t.item} ${at}`, t.item);
+        else flag("sell tip", champ.id, `${t.item} ${at}`, t.item);
       }
       // 5. Back To Basics: an unbought item that leans on the ultimate
-      if (s.taken.some((a) => BACK_TO_BASICS.has(a))) for (const i of open) if (tags(i).has("ult")) flag("ult item with Back To Basics", champ.id, `${i} ${at}`);
+      if (s.taken.some((a) => BACK_TO_BASICS.has(a))) for (const i of open) if (tags(i).has("ult")) flag("ult item with Back To Basics", champ.id, `${i} ${at}`, i);
       // 8. Tear items on a champion without mana
       const res = resource.get(champ.id.toLowerCase());
-      if (res !== undefined && res !== "Mana") for (const i of open) if (TEAR.has(i)) flag(`mana item on a ${res || "resourceless"} champion`, champ.id, `${i} ${at}`);
+      if (res !== undefined && res !== "Mana") for (const i of open) if (TEAR.has(i)) flag(`mana item on a ${res || "resourceless"} champion`, champ.id, `${i} ${at}`, i);
       // 6. an augment whose players nearly all build one item (Steel Your Heart -> Heartsteel), item missing
-      for (const p of pairs) if (s.taken.includes(p.augment) && !path.includes(p.item) && !owned.has(p.item) && open.length > 0 && kn.has(p.item)) flag(`augment item missing (${p.augmentName} -> ${p.itemName})`, champ.id, at);
+      for (const p of pairs) if (s.taken.includes(p.augment) && !path.includes(p.item) && !owned.has(p.item) && open.length > 0 && kn.has(p.item)) flag(`augment item missing (${p.augmentName} -> ${p.itemName})`, champ.id, at, p.item);
       // 7. an augment after which players build the other damage type, and the path still has none of it
       for (const to of switchTo) if (kind !== "mixed" && to !== kind && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
     }
     const summary = Object.fromEntries([...flags].sort((a, b) => b[1].n - a[1].n).map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size, top: [...f.champs].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, x]) => `${c} ${x}`), examples: f.ex }]));
     console.log(JSON.stringify({ plans: n, flags: summary }, null, 1));
+    if (process.env.ENGINE_SANITY_ROWS) writeFileSync(process.env.ENGINE_SANITY_ROWS, rows.join("\n") + "\n");
     if (process.env.ENGINE_SANITY_OUT) writeFileSync(process.env.ENGINE_SANITY_OUT, JSON.stringify({ plans: n, flags: Object.fromEntries([...flags].map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size }])) }));
     expect(n).toBeGreaterThan(0);
     if (process.env.ENGINE_SANITY_STRICT) expect([...flags.keys()]).toEqual([]);

@@ -61,6 +61,7 @@ export const RULES: Record<string, Rule> = {
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
   provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+  mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
@@ -878,6 +879,7 @@ export const PCT_HEALTH = new Set(["aatrox", "kogmaw", "reksai", "sett", "shen",
 const VOW_OWNERS = new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
 /** Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn. */
 export const CC_ITEMS = new Set([3111, 3140, 3139, 6035]);
+const MERCURY = 3111;
 /** Fortified, Mystic Guard, Steadfaster Presence: what each multiplies. */
 export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
 
@@ -922,9 +924,16 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
       extra.push({ name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png`, when: `With ${augName(c.by)}`,
         why: `With ${augName(c.by)}, ${Math.round(c.pull * 100)}% more players build it (estimated)`, augments: [c.by] });
   }
+  const t = triggers(k, fit, enemies);
+  // Mercury's Treads passed the mechanism test vs magic-heavy teams (research/counter-items Step 3: -5 +- 2 pts magic
+  // share taken), but no champion files it as situational, so the proven swap never fired (real replay 2026-11-28:
+  // "Vs magic damage" lit in 6,415 moments, 2,250 with no answer). A champion whose build has boots gets it as that
+  // situation's option; it takes the boots' place (Boots limit group), never once other boots are owned.
+  const builds = [...(champ?.items ?? [])].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+  if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+    extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${220000 + MERCURY}.png`, when: "Vs magic damage" });
   const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
   if (!list.length) return [];
-  const t = triggers(k, fit, enemies);
   const has = new Set(taken.map(Number));
   const armor = (id: number) => (k.items[String(id)] ?? []).includes("armor");
   const out: LitItem[] = list.map((it) => {
@@ -1624,7 +1633,6 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   if (champ !== champ4) applied("sealedUlt");
   const bootIds = new Set(k?.boots ?? []);
   let slotRows = laterPicks(champ, owned, rules);
-  const placedOff = new Set<number>();  // off-path items you own that ownedOffPath put in later slots
   if (slotRows && RULES.itemLimits.on) applied("itemLimits");
   // Off the path (ownedReplan): off-path items of the other damage type than the path, plus augments that point to that
   // type, outnumbering the path items you own, switch what's left to the style build that holds the most of what you own.
@@ -1703,7 +1711,6 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const listed = new Set([...(champ?.items ?? []), ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
     const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !(k.boots ?? []).includes(i) && !listed.has(i));
-    extra.forEach((i) => placedOff.add(i));
     for (const i of extra) {
       const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
       if (!row) break;
@@ -2230,6 +2237,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     }
     // never two swaps of one limit group (Amumu with ADAPt: Dusk and Dawn and Lich Bane, both Spellblade)
     if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+    // Mercury's Treads never takes the place of boots an augment called for (Don't Blink -> Boots of Swiftness)
+    if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
     // a quest's items come as a set (questItems) or not at all: one or two Hydras for an Ultra Hydra the path can't
     // finish pay nothing (synthetic games 2026-11-28: AP Shyvana got Ravenous and Profane as swaps)
     if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
@@ -2396,12 +2405,17 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
     const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
     // nor one an augment you took called for (augPulled), when it fits the kit
-    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)));
+    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i))
+      // and never a type the champion's players build (typeShare >= TYPE_MIN): Galio's tank and fighter cores read AD
+      // (Bandlepipes, Shojin, Bloodmail) while 99% of his typed buys are AP, so Rylai's got the sell tip (2026-11-28)
+      && (champ0?.typeShare?.[pure(i) as "ap" | "ad"] ?? 0) < TYPE_MIN);
     const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
     // The path leaves the item out whatever your gold; only the tip waits until selling it buys the next item now
     // (synthetic games 2026-11-28: with the drop tied to gold, Mel's path showed Blade of the Ruined King one minute and
     // Shadowflame the next as her gold moved, with nothing bought)
-    if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0])) {
+    // never for boots (real replay 2026-11-28: "Sell Bandlepipes for Boots of Swiftness" with a slot free; the full
+    // inventory tip has the same rule): boots don't replace the item's damage
+    if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
       applied("sellMismatch");
       if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
@@ -2409,11 +2423,13 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       }
       // the path no longer keeps what the tip sells (replay audit 2026-11-28: ownedOffPath placed it in a later slot in
       // 346 moments, so the card showed the item the tip said to sell); the item it displaced comes back
+      // wherever it sits (real replay 2026-11-28: Rabadon's kept in the path when the path held it for another reason
+      // than ownedOffPath, while the tip said to sell it)
       const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-      if (j >= 0 && placedOff.has(off[0])) {
+      if (j >= 0) {
         const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-        const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
-        if (back) path[j] = back; else if (j >= coreItems.length) path.splice(j, 1);
+        const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
+        if (back) path[j] = back; else path.splice(j, 1);
       }
     }
   }
@@ -2438,7 +2454,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   })();
   return {
     path: path.map((it) => heldForm(it, game.items, k)),
-    coreLen: coreItems.length,
+    // sellMismatch can take an item out of the core
+    coreLen: Math.min(coreItems.length, path.length),
     next,
     why,
     lit,
