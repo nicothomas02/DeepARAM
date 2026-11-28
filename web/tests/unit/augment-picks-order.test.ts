@@ -22,7 +22,8 @@ describe("augment picks follow the champion page", () => {
     }
     expect(lists).toBeGreaterThan(300);
     expect(same / lists).toBeGreaterThan(0.99);
-  });
+    // ranks every champion's page (about 2 s alone, past 5 s on a loaded CI runner)
+  }, 30000);
   it("shows DeepScore, not a win-rate boost, where real games back the ranking", () => {
     const backed = Object.keys(d.champions).filter((alias) => augmentScores(alias).real);
     // A new patch's first days: no champion has real games yet, and every row is an estimate (patch-day rehearsal).

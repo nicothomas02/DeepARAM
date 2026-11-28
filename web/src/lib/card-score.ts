@@ -440,6 +440,8 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  */
 /** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
 const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+/** The item a player buys for an item id (Mayhem copies and transformed forms folded: Seraph's Embrace -> Archangel's). */
+export const boughtForm = (i: number): number => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
 
 export function realFullPicks<T extends ItemRow>(
   core: ItemRow,
@@ -449,17 +451,20 @@ export function realFullPicks<T extends ItemRow>(
   isBoots: (id: number) => boolean,
   size = 6,
   fits: (id: number) => boolean = () => true,
+  /** Must-have items (engine mustHave): a followed build holding all of them comes first (build first, 2026-11-28). */
+  must: number[] = [],
 ): T[] | null {
   // An item and the form it turns into are one item (engine TRANSFORMED_FROM): cores list what players buy
   // (Whispering Circlet, Winter's Approach), six-item builds what they end the game with (Diadem of Songs, Fimbulwinter).
-  const n = (i: number) => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
+  const n = boughtForm;
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build
   const fol = builds.filter((r) => r.items.length >= size && r.pickRate >= MIN_FOLLOWING * top
     && r.items.every((i) => core.items.some((c) => n(c) === n(i)) || isBoots(i) || fits(i)));
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0);
-  const pick = fol.filter((r) => holds(r, core.items)).sort(byScore)[0];
+  const withCore = fol.filter((r) => holds(r, core.items)).sort(byScore);
+  const pick = withCore.find((r) => holds(r, must)) ?? withCore[0];
   if (!pick) return null;
   const room = Math.max(0, size - core.items.length - (core.boots !== undefined ? 1 : 0));
   const slotOf = (i: number) => {

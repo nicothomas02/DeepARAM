@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 
 export function GET() {
   const destiny = new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }]));
-  const champions = quickBuilds().map(({ id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare }) => ({
+  const champions = quickBuilds().map(({ id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare }) => ({
     id,
     name,
     icon: `/icons/champions/${id}.webp`,
@@ -47,6 +47,8 @@ export function GET() {
     ...(typeShare ? { typeShare } : {}),
     // The same per build style (crit, onhit, lethality, ap, fighter): the switch only goes to a style they build.
     ...(styleShare ? { styleShare } : {}),
+    // Of all its legendary buys, the share that are crit items: an augment's crit item needs the champion to build crit.
+    ...(critShare !== undefined ? { critShare } : {}),
     // The champion's best Weapon of Destiny item (real games): the build engine makes it the first legendary once
     // Weapon of Destiny is taken.
     destiny: destiny.get(id) ?? null,

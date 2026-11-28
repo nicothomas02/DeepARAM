@@ -44,6 +44,7 @@ var DeepEngine = (() => {
     HEADLINER_EXTRA_PICKS: () => HEADLINER_EXTRA_PICKS,
     HEALERS: () => HEALERS,
     KING_ME: () => KING_ME,
+    KIT_PAIR_LIFT: () => KIT_PAIR_LIFT,
     KIT_PAIR_RATE: () => KIT_PAIR_RATE,
     LATE_BUYS: () => LATE_BUYS,
     LEAN_IN: () => LEAN_IN,
@@ -59,6 +60,8 @@ var DeepEngine = (() => {
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    QUEST_ITEMS: () => QUEST_ITEMS,
+    QUEST_REWARDS: () => QUEST_REWARDS,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -82,6 +85,7 @@ var DeepEngine = (() => {
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    TEAR_ITEMS: () => TEAR_ITEMS,
     TEAR_OF_THE_GODDESS: () => TEAR_OF_THE_GODDESS,
     TIER_ODDS: () => TIER_ODDS,
     TO_AD: () => TO_AD,
@@ -162,19 +166,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 210,
             base: 0.603,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           },
           mixed: {
             holders: 111,
             built: 110,
             base: 0.715,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 129,
             built: 127,
             base: 0.463,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           }
         }
       },
@@ -192,19 +199,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 129,
             base: 0.098,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 90,
             built: 23,
             base: 0.113,
-            fits: true
+            fits: true,
+            top_builder_share: 0.3
           },
           ad: {
             holders: 141,
             built: 3,
             base: 0.019,
-            fits: false
+            fits: false,
+            top_builder_share: 0.33
           }
         }
       },
@@ -222,19 +232,22 @@ var DeepEngine = (() => {
             holders: 99,
             built: 30,
             base: 0.03,
-            fits: true
+            fits: true,
+            top_builder_share: 0.27
           },
           mixed: {
             holders: 23,
             built: 4,
             base: 8e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 58,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           }
         }
       },
@@ -252,19 +265,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 106,
             base: 0.067,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           },
           mixed: {
             holders: 90,
             built: 10,
             base: 0.038,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 141,
             built: 4,
             base: 0.03,
-            fits: false
+            fits: false,
+            top_builder_share: 0.5
           }
         }
       },
@@ -282,19 +298,22 @@ var DeepEngine = (() => {
             holders: 305,
             built: 44,
             base: 0.016,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 30,
             built: 1,
             base: 0.031,
-            fits: false
+            fits: false,
+            top_builder_share: 1
           },
           ad: {
             holders: 17,
             built: 3,
             base: 0.07,
-            fits: true
+            fits: null,
+            top_builder_share: 0.67
           }
         }
       },
@@ -312,19 +331,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 123,
             base: 0.19,
-            fits: true
+            fits: true,
+            top_builder_share: 0.23
           },
           mixed: {
             holders: 22,
             built: 4,
             base: 0.027,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 28,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -342,19 +364,22 @@ var DeepEngine = (() => {
             holders: 306,
             built: 194,
             base: 0.309,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 39,
             built: 5,
             base: 0.018,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 8,
             built: 1,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -372,19 +397,22 @@ var DeepEngine = (() => {
             holders: 8,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           },
           mixed: {
             holders: 26,
             built: 1,
             base: 0,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 154,
             built: 35,
             base: 0.029,
-            fits: true
+            fits: true,
+            top_builder_share: 0.2
           }
         }
       },
@@ -402,19 +430,22 @@ var DeepEngine = (() => {
             holders: 301,
             built: 29,
             base: 0.011,
-            fits: true
+            fits: true,
+            top_builder_share: 0.24
           },
           mixed: {
             holders: 96,
             built: 48,
             base: 0.339,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 243,
             built: 180,
             base: 0.477,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           }
         }
       },
@@ -432,19 +463,22 @@ var DeepEngine = (() => {
             holders: 300,
             built: 128,
             base: 0.251,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 141,
             built: 73,
             base: 0.284,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 142,
             built: 59,
             base: 0.166,
-            fits: true
+            fits: true,
+            top_builder_share: 0.32
           }
         }
       },
@@ -462,19 +496,22 @@ var DeepEngine = (() => {
             holders: 155,
             built: 31,
             base: 0.039,
-            fits: true
+            fits: true,
+            top_builder_share: 0.06
           },
           mixed: {
             holders: 28,
             built: 5,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 26,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -492,19 +529,22 @@ var DeepEngine = (() => {
             holders: 11,
             built: 0,
             base: 0.025,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           mixed: {
             holders: 56,
             built: 3,
             base: 0.014,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 199,
             built: 30,
             base: 0.022,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -522,19 +562,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 36,
             base: 0.019,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 90,
             built: 33,
             base: 0.161,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           ad: {
             holders: 141,
             built: 64,
             base: 0.268,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -552,19 +595,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 109,
             base: 0.142,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 90,
             built: 20,
             base: 0.127,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 141,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           }
         }
       },
@@ -582,19 +628,22 @@ var DeepEngine = (() => {
             holders: 582,
             built: 386,
             base: 0.499,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 42,
             built: 24,
             base: 0.141,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 1,
             built: 0,
             base: 9e-3,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -612,19 +661,22 @@ var DeepEngine = (() => {
             holders: 60,
             built: 18,
             base: 0.042,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 18,
             built: 2,
             base: 0.036,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 6,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -642,19 +694,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 38,
             base: 0.04,
-            fits: true
+            fits: true,
+            top_builder_share: 0.47
           },
           mixed: {
             holders: 22,
             built: 0,
             base: 2e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           ad: {
             holders: 28,
             built: 0,
             base: 0,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -674,19 +729,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 9,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 111,
             built: 21,
             base: 0.087,
-            fits: true
+            fits: true,
+            top_builder_share: 0.67
           },
           ad: {
             holders: 129,
             built: 63,
             base: 0.27,
-            fits: true
+            fits: true,
+            top_builder_share: 0.38
           }
         }
       },
@@ -706,19 +764,22 @@ var DeepEngine = (() => {
             holders: 100,
             built: 31,
             base: 0.147,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 36,
             built: 15,
             base: 0.214,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 59,
             built: 19,
             base: 0.081,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           }
         }
       },
@@ -736,19 +797,22 @@ var DeepEngine = (() => {
             holders: 606,
             built: 351,
             base: 0.443,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 51,
             built: 19,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           ad: {
             holders: 23,
             built: 7,
             base: 0.048,
-            fits: true
+            fits: true,
+            top_builder_share: 0.29
           }
         }
       },
@@ -766,19 +830,22 @@ var DeepEngine = (() => {
             holders: 288,
             built: 69,
             base: 0.15,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 79,
             built: 29,
             base: 0.232,
-            fits: true
+            fits: true,
+            top_builder_share: 0.62
           },
           ad: {
             holders: 19,
             built: 7,
             base: 0.015,
-            fits: true
+            fits: true,
+            top_builder_share: 0.43
           }
         }
       },
@@ -796,19 +863,22 @@ var DeepEngine = (() => {
             holders: 17,
             built: 4,
             base: 0.045,
-            fits: true
+            fits: null,
+            top_builder_share: 0.75
           },
           mixed: {
             holders: 66,
             built: 46,
             base: 0.33,
-            fits: true
+            fits: true,
+            top_builder_share: 0.52
           },
           ad: {
             holders: 321,
             built: 278,
             base: 0.744,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           }
         }
       },
@@ -826,19 +896,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 12,
             base: 0.142,
-            fits: true
+            fits: null,
+            top_builder_share: 0.92
           },
           mixed: {
             holders: 90,
             built: 64,
             base: 0.332,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 264,
             built: 135,
             base: 0.396,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           }
         }
       },
@@ -856,19 +929,22 @@ var DeepEngine = (() => {
             holders: 244,
             built: 39,
             base: 0.064,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           mixed: {
             holders: 17,
             built: 6,
             base: 0.108,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 9,
             built: 2,
             base: 0.052,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           }
         }
       },
@@ -886,19 +962,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 8,
             base: 0.217,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 28,
             base: 0.302,
-            fits: true
+            fits: true,
+            top_builder_share: 0.64
           },
           ad: {
             holders: 253,
             built: 131,
             base: 0.356,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -916,19 +995,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 16,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.94
           },
           mixed: {
             holders: 90,
             built: 19,
             base: 0.068,
-            fits: true
+            fits: true,
+            top_builder_share: 0.63
           },
           ad: {
             holders: 264,
             built: 73,
             base: 0.181,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           }
         }
       },
@@ -947,19 +1029,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 24,
             base: 0.331,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 17,
             built: 10,
             base: 0.405,
-            fits: false
+            fits: false,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 18,
             built: 14,
             base: 0.182,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -978,19 +1063,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 11,
             base: 0.121,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 17,
             built: 9,
             base: 0.112,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           },
           ad: {
             holders: 18,
             built: 6,
             base: 0.097,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           }
         }
       },
@@ -1009,19 +1097,22 @@ var DeepEngine = (() => {
             holders: 47,
             built: 23,
             base: 0.323,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           },
           mixed: {
             holders: 4,
             built: 2,
             base: 0.013,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 12,
             built: 1,
             base: 0.012,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -1040,19 +1131,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 12,
             base: 0.373,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 8,
             base: 0.074,
-            fits: true
+            fits: null,
+            top_builder_share: 0.38
           },
           ad: {
             holders: 253,
             built: 34,
             base: 0.101,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           }
         }
       },
@@ -1071,24 +1165,27 @@ var DeepEngine = (() => {
             holders: 36,
             built: 6,
             base: 0.035,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           },
           mixed: {
             holders: 9,
             built: 2,
             base: 0.033,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 40,
             built: 6,
             base: 0.033,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       }
     ],
-    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base; null under 10 holders). data/estimates/augment_item_classes.py, 2026-11-28."
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; null under 10 holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28."
   };
 
   // src/data/augment-item-shift.json
@@ -6361,7 +6458,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.33";
+  var ENGINE_VERSION = "1.4.35";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6370,13 +6467,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ADAPT = 1205;
   var RULES = {
     // Backed by data or the game's own rules: on.
-    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games (Immolate and Hydras excepted)." },
+    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
-    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
+    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -6414,8 +6513,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
+    questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
-    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment, and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
     vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -6432,6 +6532,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -6479,9 +6580,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
   };
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-  function itemRules(k) {
+  function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    (RULES.itemLimits.on ? k?.limits ?? [] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
+    const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+      if (!g.by.some((a) => taken.includes(a))) return [g.items];
+      const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+      return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+    });
+    (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {
       clash: (a, b) => base2(a) !== base2(b) && (groups.get(base2(a)) ?? []).some((g) => (groups.get(base2(b)) ?? []).includes(g)),
@@ -6909,6 +7015,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PCT_HEALTH = /* @__PURE__ */ new Set(["aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"]);
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
+  var MERCURY = 3111;
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`) {
     const own = champ?.situational ?? [];
@@ -6942,9 +7049,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           augments: [c.by]
         });
     }
+    const t = triggers(k, fit, enemies);
+    const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+    if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+      extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const plain = (it) => !Array.isArray(it.augments);
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+      const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
+      const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
+      const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
+      if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
+    }
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
-    const t = triggers(k, fit, enemies);
     const has = new Set(taken.map(Number));
     const armor = (id) => (k.items[String(id)] ?? []).includes("armor");
     const out = list.map((it) => {
@@ -6972,6 +7090,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var TYPE_MIN = 0.03;
   var KIT_PAIR_RATE = 0.5;
+  var KIT_PAIR_LIFT = 0.2;
   var STYLE_SHARE = { ap: "ap", enchanter: "ap", crit: "crit", onhit: "onhit", lethality: "lethality", fighter: "fighter" };
   var STYLE_TYPE = { ap: "ap", enchanter: "ap", crit: "ad", onhit: "ad", lethality: "ad", fighter: "ad" };
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
@@ -6984,6 +7103,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     134: { kind: "ranged", rule: "meleeOnly" }
   };
   var deadKinds = (taken) => new Map(taken.flatMap((a) => DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule]] : []));
+  var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+  var QUEST_REWARDS = { 2141: 6668, 1361: 3069, 1156: 8002 };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -7439,8 +7560,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
-    const rules0 = itemRules(k);
-    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && rules0.clash(a, b) };
+    const rules0 = itemRules(k, taken);
+    const partsMemo = /* @__PURE__ */ new Map();
+    const partsOf = (id) => {
+      const b0 = ownedId(id);
+      let got = partsMemo.get(b0);
+      if (got) return got;
+      got = /* @__PURE__ */ new Set();
+      partsMemo.set(b0, got);
+      const walk = (x) => {
+        for (const c of k?.recipes[String(x)]?.[2] ?? []) if (!got.has(ownedId(c))) {
+          got.add(ownedId(c));
+          walk(ownedId(c));
+        }
+      };
+      walk(b0);
+      return got;
+    };
+    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && !partsOf(a).has(ownedId(b)) && !partsOf(b).has(ownedId(a)) && rules0.clash(a, b) };
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
@@ -7479,8 +7616,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
-    const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const augPulled = (i) => {
+      const id = ownedId(i);
+      if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    };
     let forced = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
@@ -7494,7 +7636,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const pathTyped = typed("ap") !== typed("ad");
       const pure = (i) => tag(i, "ap") && !tag(i, "ad") ? "ap" : tag(i, "ad") && !tag(i, "ap") ? "ad" : "";
       const want = pathMagic ? "ad" : "ap";
-      const offTyped = off.filter((i) => pure(i) === want);
+      const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
       const inPath2 = fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -7512,7 +7654,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const cb = classBuild(picks, k, st, magic, rules);
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i)).length;
+          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if (offTyped.filter((i) => ids.has(i)).length >= Math.min(2, offTyped.length) && hit + switches.length > inPath2 && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
@@ -7527,7 +7669,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !(k.boots ?? []).includes(i) && !listed.has(i));
-      extra.forEach((i) => placedOff.add(i));
       for (const i of extra) {
         const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
         if (!row) break;
@@ -7601,6 +7742,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
+    const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
@@ -7618,8 +7760,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (noMana && t.includes("mana")) return false;
+      const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
+      if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
       const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
+      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
       if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
       const e = p;
       const share = champ0?.typeShare?.[e];
@@ -7712,7 +7856,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const did = itemId(champ.destiny.icon);
       const fin0 = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i)).length;
       const ids = build.map((it) => itemId(it.icon));
-      if (!fin0 && did !== null && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7722,6 +7872,57 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
+      }
+    }
+    const questAt = /* @__PURE__ */ new Map();
+    const questLive = /* @__PURE__ */ new Set();
+    if (RULES.questItems.on && k) for (const a of taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
+      if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const pureQ = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+      if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => pureQ(i) === "ap" && qAd > qAp || pureQ(i) === "ad" && qAp > qAd)) continue;
+      const missing = req.filter((i) => !has0(i));
+      if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
+      const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+      const free = (j) => {
+        const id = idOf(build[j]);
+        return !owned.has(id) && !bootIds.has(id) && !req.includes(id) && !claimed2.has(build[j]);
+      };
+      const loose = (j) => free(j) && !must.has(idOf(build[j]));
+      const head = build.slice(0, 6).filter((it) => !missing.includes(idOf(it)));
+      if (head.length + missing.length > 6 && head.filter((it) => free(build.indexOf(it))).length < head.length + missing.length - 6) continue;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      for (const i of missing) {
+        const at0 = build.findIndex((it2) => idOf(it2) === i);
+        if (at0 >= 0) build.splice(at0, 1);
+        if (build.slice(0, 6).length >= 6) {
+          const back = [...build.keys()].slice(0, 6).reverse();
+          const drop = back.find((j) => j >= coreLen && loose(j)) ?? back.find(loose) ?? back.find(free);
+          if (drop === void 0) break;
+          build.splice(drop, 1);
+        }
+        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
+        build.splice(Math.min(last + 1, build.length), 0, it);
+        questAt.set(it, `${augName0(a)} quest needs it`);
+        applied("questItems");
+      }
+      req.forEach((i) => questLive.add(i));
+      if (questAt.size) slotRows = null;
+    }
+    if (k) for (let j = build.length - 1; j >= 0; j--) {
+      const id = ownedId(itemId(build[j].icon));
+      if (owned.has(id) || bootIds.has(id)) continue;
+      if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) {
+        build.splice(j, 1);
+        applied("itemLimits");
       }
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
@@ -7960,7 +8161,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const isPen = (it) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
     const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
     const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-    const target = (id, taken0) => {
+    const target = (id, taken0, aug = false) => {
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
@@ -7972,11 +8173,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const out = RULES.augmentShift.on ? open.filter((p) => !taken0.has(p)).map((p) => [p, shiftOf(taken, itemId(p.icon)).build]).filter(([, b]) => b <= -0.05).sort((x, y) => x[1] - y[1])[0] : void 0;
       if (out) return out[0];
       if (!RULES.swapLastSlot.on) return null;
-      return [...open].reverse().find((p) => !taken0.has(p)) ?? null;
+      const free = [...open].reverse().filter((p) => !taken0.has(p));
+      if (RULES.swapKeepsPulled.on && aug) {
+        const keep = free.find((p) => !augPulled(itemId(p.icon)));
+        if (keep !== free[0]) applied("swapKeepsPulled");
+        return keep ?? null;
+      }
+      return free[0] ?? null;
     };
     const swaps = [];
     const pointers = [];
-    const claimed = /* @__PURE__ */ new Set();
+    const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
@@ -7988,12 +8195,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
+      if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
         continue;
       }
       if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-        const r = target(id, claimed);
+        const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
@@ -8060,7 +8269,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const b = route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
       const up = upgraded.get(itemId(it.icon));
       if (up) applied("upgradeLabel");
-      return [tm ? `Earlier: ${tm.because}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
+      const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
+      return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
     });
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
@@ -8132,17 +8342,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
+        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+          tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+          applied("sellMismatch");
+        }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-        if (j >= 0 && placedOff.has(off[0])) {
+        if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
+          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else if (j >= coreItems.length) path.splice(j, 1);
+          else path.splice(j, 1);
         }
       }
     }
@@ -8172,7 +8385,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     })();
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
-      coreLen: coreItems.length,
+      // sellMismatch can take an item out of the core
+      coreLen: Math.min(coreItems.length, path.length),
       next,
       why,
       lit,
