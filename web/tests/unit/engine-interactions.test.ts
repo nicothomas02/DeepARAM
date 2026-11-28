@@ -33,6 +33,7 @@ function sweep() {
     const outOfPool = [...new Set([...AUGMENT_ITEMS.map((x) => x.augment), ...Object.keys(CONVERTERS).map(Number), ...Object.keys(TYPE_SWITCH).map(Number), ...Object.keys(augmentShift.pairs).map(Number)])]
       .filter((a) => a >= 1000 && !inPool.has(a));
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
       const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
       const special = new Set([...LIFTERS, ...Object.keys(QUEST_ITEMS).map(Number), 1319, 2140, 1029, 1044, 3081]);
@@ -81,6 +82,7 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
     const groups = (k.liftedLimits ?? []).map((g) => ({ items: new Set(g.items), by: g.by, lift: new Set(g.lift ?? g.items) }));
     expect(groups.length).toBeGreaterThan(0);
     for (const s of steps) {
+      await new Promise((r) => setImmediate(r));
       const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
       for (const g of groups) {
         const inG = path.filter((i) => g.items.has(i));
@@ -109,6 +111,7 @@ describe("engine interaction sweep (every champion, its pool augments)", () => {
     const { steps, k, picks, fit } = await sweep();
     const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
     for (const s of steps) {
+      await new Promise((r) => setImmediate(r));
       const nx = s.out.next[0] ? itemId(s.out.next[0].icon) : 0;
       if (!nx || !legend(nx)) continue;
       const game = { ...s.game, items: [...s.game.items, nx] };
@@ -134,6 +137,7 @@ describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {
     const boots = new Set(k.boots);
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       const own = (c.items ?? []).map((x) => itemId(x.icon));
       const pathBoots = own.find((i) => boots.has(i));
       if (!pathBoots || pathBoots === 3111) continue;
@@ -159,6 +163,7 @@ describe("Mercury's Treads and augment boots", () => {
     const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => ({ champ: c, items: [], level: 10 }));
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies: mages }, taken: [1026] });
       const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
       if (!ids.includes(3009)) continue;
@@ -208,6 +213,7 @@ describe("armor vs marksmen (armorVsMarksmen)", () => {
     const armor = (i: number) => (k.items[String(i)] ?? []).includes("armor") && (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i);
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       if (marks.includes(c.id)) continue;
       const lists = [...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => itemId(x.icon));
       if (!lists.some(armor)) continue;
@@ -228,6 +234,7 @@ describe("Draw Your Sword makes you melee (meleeOnly)", () => {
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       const lists = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => ownedId(itemId(x.icon)));
       if (!lists.includes(3085)) continue;
       seen++;
@@ -273,6 +280,7 @@ describe("kitFit pairs need the augment to move the rate", () => {
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       if ((c.typeShare?.ad ?? 1) >= TYPE_MIN) continue;
       seen++;
       const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 13, t: 600, gold: 0, enemies: [] }, taken: [1356] });
@@ -290,6 +298,7 @@ describe("owning a part keeps the item", () => {
     const { steps, k, picks, fit } = await sweep();
     let seen = 0;
     for (const s of steps.filter((_, i) => i % 3 === 0)) {
+      await new Promise((r) => setImmediate(r));
       const nx = s.out.next[0] ? ownedId(itemId(s.out.next[0].icon)) : 0;
       const part = (k.recipes[String(nx)]?.[2] ?? []).map(ownedId).find((p) => (k.recipes[String(p)]?.[1] ?? 0) > 0 && !k.boots.includes(p));
       if (!nx || !part || k.boots.includes(nx)) continue;
@@ -311,6 +320,7 @@ describe("crit items need the crit style (kitFit)", () => {
     const crit = (i: number) => (k.items[String(i)] ?? []).includes("crit");
     let seen = 0;
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       // critShare (all legendary buys) where the overlay has it: tanks' styleShare is a handful of styled picks
       if ((c.critShare ?? c.styleShare?.crit ?? 1) >= TYPE_MIN) continue;
       const own = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? []), ...(c.laterSlots ?? []).flatMap((x) => x.items), ...(c.builds ?? []).flatMap((b) => [...(b.items ?? []), ...(b.rest ?? []), ...(b.full ?? [])])].map((x) => ownedId(itemId(x.icon)));
@@ -334,6 +344,9 @@ describe("an augment's swap keeps what another augment calls for (swapKeepsPulle
     for (const c of champs) {
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
       const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
+      // hand the worker back its event loop between champions: a long synchronous sweep times out vitest's RPC
+      // ("Timeout calling onTaskUpdate") on the slower CI runners
+      await new Promise((r) => setImmediate(r));
       for (const p of pairs) {
         if (!pool.includes(p.augment)) continue;
         for (const other of pool.filter((a) => a !== p.augment)) {
