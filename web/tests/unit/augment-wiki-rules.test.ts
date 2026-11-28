@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import augmentNames from "@/data/augment-names.json";
-import { FLASH_AUGMENTS, MARK_AUGMENTS, SPELL_AUGMENTS, UPGRADES, REQUIRES, locked, rerollAdvice, rankAugments, type Picks } from "@/lib/engine/build-engine";
+import { FLASH_AUGMENTS, MARK_AUGMENTS, SPELL_AUGMENTS, ULTIMATE_AUGMENTS, augmentConflict, UPGRADES, REQUIRES, locked, rerollAdvice, rankAugments, type Picks } from "@/lib/engine/build-engine";
 
 // The engine's hand-kept augment lists, checked against the wiki's own augment text (data/wiki/mayhem_augments.json,
 // Module:MayhemAugmentData) and the game's item text, so an augment added or reworded by a patch can't silently fall
@@ -20,6 +20,28 @@ describe("augment lists follow the wiki text", () => {
     expect(takesSlot.length).toBeGreaterThan(10);
     const missing = takesSlot.filter((k) => !MARK_AUGMENTS.has(k) && !FLASH_AUGMENTS.has(k) && !SPELL_AUGMENTS.has(k));
     expect(missing).toEqual([]);
+  });
+
+  it("every augment that only works through your ultimate clashes with Back To Basics", () => {
+    // Augments whose text names the ultimate but that keep most of their value without it: Back To Basics itself,
+    // Jeweled Gauntlet (all abilities crit), Spin To Win (spin abilities; more on an ultimate), Chain Reaction and
+    // Terrain'd (an upgraded ability; more if it's the ultimate).
+    const partial = new Set(["backtobasics", "jeweledgauntlet", "spintowin", "chainreaction", "terraind"]);
+    const named = Object.entries(WIKI).filter(([, t]) => /ultimate/i.test(t)).map(([n]) => key(n)).filter((k) => !partial.has(k));
+    expect(named.length).toBeGreaterThan(12);
+    expect(named.filter((k) => !ULTIMATE_AUGMENTS.has(k))).toEqual([]);
+    // Every listed one is a real augment name (catches typos), and Terror (always on the ultimate) is in.
+    const all = new Set(Object.keys(WIKI).map(key));
+    expect([...ULTIMATE_AUGMENTS].filter((k) => !all.has(k))).toEqual([]);
+    expect(ULTIMATE_AUGMENTS.has("terror")).toBe(true);
+  });
+
+  it("DOOM and Terror go last once Back To Basics is taken, and the other way round", () => {
+    const picks = { augments: { 1004: ["Back To Basics", "prismatic"], 3173: ["DOOM", "gold"], 2065: ["Terror", "gold"], 1022: ["Deft", "silver"] }, champions: {}, pairs: {} } as unknown as Picks;
+    expect(augmentConflict(picks, [1004], 3173)).toMatch(/seals your ultimate/);
+    expect(augmentConflict(picks, [3173], 1004)).toMatch(/seals your ultimate/);
+    expect(augmentConflict(picks, [1004], 2065)).toMatch(/seals your ultimate/);
+    expect(augmentConflict(picks, [1004], 1022)).toBeNull();
   });
 
   it("every item an Upgrade augment names is one the wiki text lists (by name or by its passive family)", () => {
