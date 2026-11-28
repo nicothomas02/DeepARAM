@@ -189,3 +189,50 @@ describe("sell tips (sellMismatch) on real-game shapes", () => {
     expect(tips).toBeGreaterThan(0);
   }, 300_000);
 });
+
+describe("armor vs marksmen (armorVsMarksmen)", () => {
+  // Real replay 2026-11-28: "Vs auto attacks" lit in 1,793 moments; in 610 the champion's own build lists had an armor
+  // legendary that was never offered because none was filed as situational (Karthus, Aurora, Tryndamere, Master Yi).
+  it("a champion whose build lists hold an armor legendary gets one vs three marksmen", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const marks = Object.entries(fit.champions ?? {}).filter(([, v]) => v[1].includes("Marksman")).slice(0, 3).map(([c]) => c);
+    expect(marks.length).toBe(3);
+    const enemies = [...marks, "Garen", "Darius"].map((c) => ({ champ: c, items: [], level: 10 }));
+    const armor = (i: number) => (k.items[String(i)] ?? []).includes("armor") && (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i);
+    let seen = 0;
+    for (const c of champs) {
+      if (marks.includes(c.id)) continue;
+      const lists = [...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => itemId(x.icon));
+      if (!lists.some(armor)) continue;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies }, taken: [] });
+      const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
+      if (out.swaps.length < 2) expect(ids.some(armor), `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+});
+
+describe("Draw Your Sword makes you melee (meleeSword)", () => {
+  // Wiki item data: Runaan's Hurricane "Can only be purchased on ranged champions"; Draw Your Sword: "Become melee".
+  // Archive: 0 of 189 holders bought Runaan's after taking it.
+  it("no unbought Runaan's Hurricane once Draw Your Sword is taken; an owned one stays", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    let seen = 0;
+    for (const c of champs) {
+      const lists = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => ownedId(itemId(x.icon)));
+      if (!lists.includes(3085)) continue;
+      seen++;
+      const game: GameState = { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [1134] });
+      const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item), ...out.next].map((x) => ownedId(itemId(x.icon)));
+      expect(ids, `${c.id} path ${out.path.map((x) => itemId(x.icon))}`).not.toContain(3085);
+      expect(out.path.length, c.id).toBeGreaterThanOrEqual(5);
+      const own = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [3085] }, taken: [1134] });
+      expect(own.path.map((x) => ownedId(itemId(x.icon))), c.id).toContain(3085);
+    }
+    expect(seen).toBeGreaterThan(5);
+  }, 300_000);
+});

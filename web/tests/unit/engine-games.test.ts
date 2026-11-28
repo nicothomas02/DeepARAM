@@ -65,6 +65,19 @@ function playGames({ champs, k, picks, fit }: Awaited<ReturnType<typeof load>>, 
       const uLevel = r(), uBuy = r(), length = at(LENGTH, r());
       const buyAt = LEGENDARY_AT.map((q) => at(q, Math.min(0.95, Math.max(0.05, uBuy + (r() - 0.5) * 0.2))));
       const enemyBuy = enemies.map(() => r());
+      // each enemy takes four cards from its own pool, weighted by pick rate (so enemy Big Brain / Don't Change the
+      // Channel light the shield answers as they would in a real game), one at each augment level
+      const enemyAugs = enemies.map((e) => {
+        const ek = Object.keys(picks.champions).find((x) => x.toLowerCase() === e.id.toLowerCase());
+        const ep = (ek ? picks.champions[ek] : []).map((x) => ({ id: x[0], w: Math.max(x[5] ?? 0.01, 0.002) }));
+        const got: number[] = [];
+        while (got.length < AUGMENT_LEVELS.length && got.length < ep.length) {
+          const cand = ep.filter((p) => !got.includes(p.id));
+          let x = r() * cand.reduce((s0, p) => s0 + p.w, 0);
+          got.push((cand.find((p) => (x -= p.w) <= 0) ?? cand[cand.length - 1]).id);
+        }
+        return got;
+      });
       const detours = [...ids(c.situational), ...ids(c.rest), ...(c.laterSlots ?? []).flatMap((s) => ids(s.items))];
       const taken: number[] = [], seen: number[] = [], items: number[] = [];
       let boughtLeg = 0, prev: Plan | null = null;
@@ -95,7 +108,7 @@ function playGames({ champs, k, picks, fit }: Awaited<ReturnType<typeof load>>, 
         }
         const enemyState = enemies.map((e, i) => {
           const done = LEGENDARY_AT.filter((q) => at(q, enemyBuy[i]) <= t).length;
-          return { champ: e.id, items: ids(e.items).filter((x) => legend(x)).slice(0, done), level };
+          return { champ: e.id, items: ids(e.items).filter((x) => legend(x)).slice(0, done), level, augments: enemyAugs[i].filter((_, j) => level >= AUGMENT_LEVELS[j]) };
         });
         const game: GameState = { champ: c.id, items: [...items], level, t, gold: Math.floor(r() * 2500), dead: r() < 0.3,
           enemies: enemyState, allies: allies.map((a) => ({ champ: a.id, level })) };
@@ -182,11 +195,11 @@ describe("synthetic full games (logic only)", () => {
       const quiet = b.bought === null && !c.newAug;
       if (!quiet) continue;
       const pb = idsOf(b.out), pc = idsOf(c.out);
-      const enemyChanged = JSON.stringify(b.input.game.enemies?.map((e) => e.items)) !== JSON.stringify(c.input.game.enemies?.map((e) => e.items));
+      const enemyChanged = JSON.stringify(b.input.game.enemies?.map((e) => [e.items, e.augments])) !== JSON.stringify(c.input.game.enemies?.map((e) => [e.items, e.augments]));
       const levelChanged = b.input.game.level !== c.input.game.level;
       if (pb.join() !== pc.join()) {
         const setSame = [...pb].sort().join() === [...pc].sort().join();
-        const cause = enemyChanged ? "enemy items" : levelChanged ? "level" : "nothing (time/gold/dead only)";
+        const cause = enemyChanged ? "enemy items or augments" : levelChanged ? "level" : "nothing (time/gold/dead only)";
         flag(`path ${setSame ? "reordered" : "changed"} with no buy or augment (${cause})`, `${at} ${pb} -> ${pc}`);
       }
       if ((b.out.switched?.style ?? "") !== (c.out.switched?.style ?? "")) flag("build switch changed with no buy or augment", `${at} ${b.out.switched?.style} -> ${c.out.switched?.style}`);

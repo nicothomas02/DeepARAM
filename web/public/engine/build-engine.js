@@ -35,6 +35,7 @@ var DeepEngine = (() => {
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
+    DRAW_YOUR_SWORD: () => DRAW_YOUR_SWORD,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
     FIRST_BUYS: () => FIRST_BUYS,
@@ -57,6 +58,7 @@ var DeepEngine = (() => {
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
     QUEST_ITEMS: () => QUEST_ITEMS,
+    RANGED_ONLY: () => RANGED_ONLY,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
     RULES: () => RULES,
@@ -5745,6 +5747,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
+    meleeSword: { source: "game data", on: true, why: "Draw Your Sword makes you melee, and Runaan's Hurricane can only be bought by ranged champions (wiki item data); archive: 0 of 189 holders bought it after taking the augment. Not yet bought, it leaves the path and the slot takes the champion's next listed item." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
@@ -6281,6 +6285,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
     if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
       extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const plain = (it) => !Array.isArray(it.augments);
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+      const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
+      const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
+      const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
+      if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
+    }
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
     const has = new Set(taken.map(Number));
@@ -6315,6 +6327,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
   var STACKING = /* @__PURE__ */ new Set([6697, 3084, 3070, 3004, 3003, 3119]);
   var BACK_TO_BASICS = /* @__PURE__ */ new Set([1004, 4]);
+  var DRAW_YOUR_SWORD = /* @__PURE__ */ new Set([1134, 134]);
+  var RANGED_ONLY = /* @__PURE__ */ new Set([3085]);
   var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
@@ -6788,10 +6802,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
     }
     const sealed = RULES.sealedUlt.on && !!k && taken.some((a) => BACK_TO_BASICS.has(a));
-    const ultGated = (it) => sealed && !!it?.icon && !owned.has(itemId(it.icon)) && tagsOf(it).includes("ult");
+    const melee = RULES.meleeSword.on && !!k && taken.some((a) => DRAW_YOUR_SWORD.has(a));
+    const ultGated = (it) => !!it?.icon && !owned.has(itemId(it.icon)) && (sealed && tagsOf(it).includes("ult") || melee && RANGED_ONLY.has(ownedId(itemId(it.icon))));
+    const gate = sealed || melee;
     const lists4 = champ4 ? [...champ4.items ?? [], ...champ4.rest ?? [], ...champ4.full ?? [], ...(champ4.laterSlots ?? []).flatMap((x) => x.items)] : [];
-    const champ = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
-    if (champ !== champ4) applied("sealedUlt");
+    const champ = gate && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
+    if (champ !== champ4) applied(melee && lists4.some((it) => it?.icon && RANGED_ONLY.has(ownedId(itemId(it.icon)))) ? "meleeSword" : "sealedUlt");
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
@@ -6910,13 +6926,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       applied(picked.niche ? "nicheBuilds" : forced && picked.because === forced.because ? "ownedReplan" : RULES.augmentReplan.on ? "augmentReplan" : "measuredReplan");
     }
     const build = [...picked.list];
-    if (sealed) for (let j = build.length - 1; j >= 0; j--) {
+    if (gate) for (let j = build.length - 1; j >= 0; j--) {
       if (!ultGated(build[j])) continue;
       const pool = [...champ?.full ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...champ?.rest ?? [], ...champ?.later ?? []];
       const sub = pool.find((x) => x?.icon && !ultGated(x) && !build.some((b) => itemId(b.icon) === itemId(x.icon) || rules.clash(itemId(b.icon), itemId(x.icon))));
       if (sub) build.splice(j, 1, sub);
       else build.splice(j, 1);
-      applied("sealedUlt");
+      applied(sealed ? "sealedUlt" : "meleeSword");
     }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
