@@ -368,9 +368,10 @@
    "augment": 1214,
    "keys": [
     "Q",
+    "E",
     "R"
    ],
-   "text": "His Q axes and R count as spinning, so they deal more damage and come back sooner."
+   "text": "His Q axes, E and R count as spinning, so they deal more damage and come back sooner."
   },
   {
    "champion": "Samira",
@@ -526,6 +527,14 @@
     "Q"
    ],
    "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+  },
+  {
+   "champion": "XinZhao",
+   "augment": 1214,
+   "keys": [
+    "R"
+   ],
+   "text": "His R is a spinning ability, so it deals more damage and comes back sooner."
   },
   {
    "champion": "Gangplank",
