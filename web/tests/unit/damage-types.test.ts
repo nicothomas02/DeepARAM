@@ -17,6 +17,20 @@ describe("damage types feed", () => {
     expect(k.items["3073"]).toContain("ult"); // Experimental Hexplate works through the ultimate
   });
 
+  it("reads each item as Mayhem's shop sells it, from the holder's own stats", async () => {
+    const k = await feed();
+    // Rite of Ruin: the Mayhem copy (123430) differs from the base copy's "Rite Of Ruin" only in case
+    expect(k.recipes["3430"]?.[0]).toBe("Rite of Ruin");
+    expect(k.recipes["3430"]?.[1]).toBeGreaterThanOrEqual(2000);
+    // attack speed a passive gives allies isn't the holder's: Ardent Censer is an AP item, Bandlepipes no damage item
+    expect(k.items["3504"]).toContain("ap");
+    expect(k.items["3504"]).not.toContain("ad");
+    expect(k.items["3504"]).not.toContain("as");
+    expect(k.items["2524"] ?? []).not.toContain("ad");
+    expect(k.items["3115"]).toEqual(expect.arrayContaining(["ap", "as"])); // Nashor's Tooth's own attack speed stays
+    expect(k.items["3039"]).toContain("haste"); // Atma's Reckoning: own stat without a shop category
+  });
+
   it("reads each champion's damage type from measured games where there are enough", async () => {
     const k = await feed();
     expect(k.champions.Qiyana).toBeLessThan(0.5); // Data Dragon rates her all magic

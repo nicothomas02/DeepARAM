@@ -2,11 +2,13 @@ import "server-only";
 import championIds from "@/data/champion-ids.json";
 import { readRepoJson } from "./repo-data";
 
-// Champion win and pick rates by skill bracket (casual, mid, top 5%), for the Tier List's bracket filter.
+// Champion win and pick rates by skill bracket (casual, top 5%), for the Tier List's bracket filter.
 // Brackets come from a rating built from who beat whom in each region, not official ranks, and only some patches
 // have them (data/aramhex/fetch.py). Players without a rating count only in "All players".
 
-export const BRACKETS = ["casual", "mid", "high"] as const;
+// Mid was merged into All players (Nico 2026-11-28, research/options-audit: rank correlation .955 with All players,
+// 0.17 pts average cost of ignoring it).
+export const BRACKETS = ["casual", "high"] as const;
 export type Bracket = (typeof BRACKETS)[number];
 /** Per patch, per bracket: matches (bracket games / 10, so pick rates sum to 10 like the main table) and each
  *  champion's [win rate, pick rate]. */

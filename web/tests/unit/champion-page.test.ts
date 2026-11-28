@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
+import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { MIN_FOLLOWING } from "@/lib/card-score";
@@ -109,7 +110,10 @@ describe("DeepScore ranking of build lists", () => {
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items[0] % 10000).toBe(3032);
+    // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
+    // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
+    expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
+    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
   });
 });
 
@@ -135,6 +139,19 @@ describe("every build style's path", () => {
 });
 
 describe("champion card builds by style", () => {
+  it("labels the card's own core with a style it shares items with (Gnar's Heartsteel core is tank, not AP)", () => {
+    const gnar = championPage("Gnar")!;
+    const main = gnar.builds.find((b) => b.main);
+    if (main && main.core.items.some((i) => i % 10000 === 3084)) expect(main.style).toBe("tank");
+    for (const { id } of champList()) {
+      const p = championPage(id);
+      const m = p?.builds.find((b) => b.main);
+      if (!p || !m) continue;
+      // the main build's items are the card's core (the style row only lends its label)
+      expect(m.core.items, id).toEqual(p.core[0].items);
+    }
+  });
+
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
     const styles = p.builds.map((b) => b.style);
@@ -209,5 +226,14 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
       const keys = championPage(a)!.starting.map((r) => [...r.items].sort((x, y) => x - y).join("+"));
       expect(new Set(keys).size, a).toBe(keys.length);
     }
+  }, 120000);
+
+  it("shows an augment's item tip only where the champion's players build its damage type", () => {
+    // Dual Wield -> Blade of the Ruined King (AD) is a tip on Lulu (AD in about a quarter of her legendaries), not on
+    // Orianna or Ahri, who build AD in under 1%
+    const tip = (c: string) => championPage(c)!.augmentSwaps.some((s) => s.item === 3153 && s.augments.includes(1225));
+    expect(tip("Orianna")).toBe(false);
+    expect(tip("Ahri")).toBe(false);
+    expect(championPage("Lulu")!.typeShare.ad).toBeGreaterThan(0.03);
   }, 120000);
 });

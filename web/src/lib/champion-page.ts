@@ -5,7 +5,7 @@ import augmentNames from "@/data/augment-names.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -13,6 +13,9 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
+import { TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { damageTypes } from "./damage-types";
+
 import { orderedCores } from "./champion-history";
 import {
   ITEM_TIERS,
@@ -32,6 +35,10 @@ import { matesOf, type Mate } from "./duos";
 import { officialStyleLabels } from "./build-tags";
 import { skillOrders } from "./skill-orders";
 import { archmageRoutes, ASHE, type ArchmageRoute } from "./archmage-route";
+
+// What each item gives (damage-types kinds), read once: the same for every champion.
+let kindsCache: Record<string, string[]> | null = null;
+const itemKinds = () => (kindsCache ??= damageTypes().items);
 
 // The ranked tables on a champion page (/champions/<Alias>): skill orders, item paths, augments,
 // teammates, Mayhem's ability changes and base stats. Every row with a win rate also carries its
@@ -61,6 +68,8 @@ type Raw = { items: number[]; pick_rate: number; win_rate?: number; games?: numb
 type Builds = {
   /** The AramHex patch the real counts come from (data/aramhex/merge.py). */
   aramhex_patch?: string;
+  /** Set when the cores are an earlier AramHex patch's own (the live patch carried them over). */
+  core_patch?: string;
   items?: Partial<
     Record<"starting" | "boots" | "core" | "other" | "full_builds", Raw[]>
   >;
@@ -547,6 +556,16 @@ export function championPage(alias: string): ChampionPage | null {
   const legendaryPool = single.filter((r) => r.tier === "legendary");
   // Best item DeepScore first among the augment tips too (Nico 2026-11-24: "sort by best at top").
   const swapScore = new Map(scoreSingles(legendaryPool).map((r) => [r.items[0], r.deepScore ?? -Infinity]));
+  // An augment tip of one damage type only where the champion's players build that type (TYPE_MIN, the engine's kitFit
+  // gate), unless the tip's augment converts types (ADAPt, EscAPADe): "With Dual Wield, 54% of players build Blade of
+  // the Ruined King" showed on Orianna, Ahri and Mel, who build AD in under 1% of their legendaries.
+  const kinds = itemKinds();
+  const tipFits = (sw: AugmentSwap) => {
+    const t = kinds[String(sw.item >= 100000 ? sw.item % 10000 : sw.item)] ?? [];
+    const p0 = t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : null;
+    if (!p0 || typeShare[p0] >= TYPE_MIN || (typeShare.ap === 0 && typeShare.ad === 0)) return true;
+    return sw.augments.some((a) => TO_AP.has(a) || TO_AD.has(a));
+  };
   const swapsFor = (c: ItemRow | undefined): AugmentSwap[] =>
     c
       ? augmentSwaps(
@@ -557,7 +576,7 @@ export function championPage(alias: string): ChampionPage | null {
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
           typeShare,
-        ).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
+        ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
@@ -603,9 +622,14 @@ export function championPage(alias: string): ChampionPage | null {
   };
   const cardStart = page0Start ?? (core[0] ? estimatedStart(core[0]) : null);
   const overlap = (a: number[], b: number[]) => a.filter((i) => b.some((j) => base10k(j) === base10k(i))).length;
-  const mainArch = core[0] && archetypes.length > 1
-    ? archetypes.reduce((best, a) => (overlap(a.core ?? [], core[0].items) > overlap(best.core ?? [], core[0].items) ? a : best))
-    : null;
+  // The style the card's core belongs to: most items shared with a style's core, then with its later items (a core
+  // no style's core holds, Gnar's Heartsteel + Warmog's + Overlord's, is tank by its later items, not the first
+  // style listed, which read it as AP; path cross-check 2026-11-28).
+  const fitOf = (a: Archetype) => overlap(a.core ?? [], core[0]?.items ?? []) * 10 + overlap(a.later ?? [], core[0]?.items ?? []);
+  // A core no style shares an item with gets no style toggle rather than a wrong label (Malphite's tank core
+  // against his AP and enchanter styles).
+  const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
+  const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
   // Each style's DeepScore is its build's, scored together with the champion's cores: the card's own core with its
   // games, the other styles with all of their style's games.
   const archScores = (() => {
@@ -753,7 +777,9 @@ export function championPage(alias: string): ChampionPage | null {
     modifiers,
     stats: client?.stats ?? null,
     skillsStale: false,
-    coreFromEarlier,
+    // Cores from an earlier patch's real buying orders also count: AramHex's newest own cores when the live patch
+    // carries them over (data/aramhex/merge.py core_patch).
+    coreFromEarlier: coreFromEarlier || (!early && !!b?.core_patch),
     coreDerived: !early && !!b?.derived?.includes("items.core"),
     buildsEstimated: !!early,
   };
@@ -874,7 +900,10 @@ function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: It
   const ad = core.items.filter((i) => itemRoles(i).some((x) => ["ad", "crit", "lethality", "onhit", "ability_ad"].includes(x))).length;
   const ap = core.items.filter((i) => itemRoles(i).some((x) => x === "ap" || x === "ap_onhit")).length;
   const fit = traits && { ...traits, physical: ad || ap ? ad > ap : traits.physical };
-  const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit));
+  // The same flat game floor as a leading item (MIN_GAMES real games on this champion; Nico chose 2026-11-28): Sylas
+  // showed Wit's End (115 of ~600,000 games) and Mercurial Scimitar. An item that misses it can still light up in game
+  // when an augment you took pulls it (the engine's augment-driven situational entries, from augment holders' games).
+  const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit) && (gamesOf(r) ?? MIN_GAMES) >= MIN_GAMES);
   return situational(sameStyle(pool, core.items, itemClasses), itemSituation)
     .map((s) => ({ ...s, options: [...s.options].sort((x, y) => ds(y) - ds(x)) }))
     .sort((x, y) => ds(y.options[0]) - ds(x.options[0]));

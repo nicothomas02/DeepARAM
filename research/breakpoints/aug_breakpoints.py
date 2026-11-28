@@ -16,6 +16,8 @@ import json, subprocess, sys, os, glob
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SIM = os.path.join(ROOT, "simulator", "mayhem_sim")
+# SIM_GAME_DATA=data/pbe runs the same math on the PBE patch's numbers (simulator/tools/pbe_preview.py); unset = live
+GAME_DATA = ["--game-data", os.environ["SIM_GAME_DATA"]] if os.environ.get("SIM_GAME_DATA") else []
 STATE = {2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
 # augments whose simulator effect is a flat stat (simulator/data/augments.json "stats"); conversions and procs excluded
 STAT_AUGS = {1022, 1047, 1048, 1004, 3018, 3048, 1118, 1328, 2010, 3063, 3132, 1388, 3123, 3094, 3134, 1390, 1068, 1373,
@@ -37,6 +39,7 @@ def dps(champ, items, st, aug=None):
     cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", "200", "--seed", "7", "--json",
            "--set", f"level={lvl},enemy_level={lvl},fixed_target=1,target_hp={hp},target_armor={ar},target_mr={mr},until_death=0"]
     if aug: cmd[5:5] = ["--augs", aug]
+    cmd += GAME_DATA
     out = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SIM))
     try: return json.loads(out.stdout)["builds"][0]["summary"]["mean_dps"]
     except Exception: return None

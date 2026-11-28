@@ -34,6 +34,9 @@ def snapshot(builds):
     out = {}
     for b in builds:
         items = dict(b.get("items") or {})
+        # The feed's own cores, not AramHex's earlier-patch ones the live card shows (data/aramhex/merge.py core_feed).
+        if items.get("core_feed") is not None:
+            items["core"] = items.pop("core_feed")
         # Core builds and single items rebuilt from the six-item builds: redo them with today's rule (builds.py), so
         # old snapshots match the live page.
         derived = b.get("derived") or []

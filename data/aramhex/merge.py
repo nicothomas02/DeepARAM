@@ -397,6 +397,19 @@ def merge_builds(check, live):
     boots = ah.load(live, "boots") or {}
     cores = ah.load(live, "cores") or {}
     own_cores = "cores" not in ah.carried(live)
+    # A patch whose cores AramHex carried over from an earlier one (16.23 reuses 16.22's) takes that patch's own
+    # cores with that patch's own counts: real first-three-legendary orders, newer than the 101 cores the card fell back
+    # to (16.20-16.21 orders, or cores rebuilt from six-item builds). Cross-check 2026-11-28
+    # (research/path-crosscheck/core_source.py): graded on ARAMKit 16.23's most played cores, the card's core trailed
+    # an AramHex 16.22 pick by 1.35 pts [0.85, 1.9] where they differ (48 champions) and was outside 16.23's top five
+    # cores for 51 champions (45 with AramHex's).
+    core_patch = live
+    if not own_cores:
+        core_patch = next((p for p in ah.earlier(live, n=len(ah.patches()))
+                           if ah.load(p, "cores") and "cores" not in ah.carried(p)), None)
+        cores = (ah.load(core_patch, "cores") or {}) if core_patch else {}
+        own_cores = bool(cores)
+    core_items = (ah.load(core_patch, "items") or {}) if core_patch else {}
     # Augments pooled with earlier patches where nothing changed (common.pool); the site ranks on these by default.
     aug_hist = [ah.load(p, "augments") or {} for p in ah.earlier(live)]
     aug_changed = ah.changed_by_age(live)  # augments the Mayhem notes changed fade faster (common.POOL_DRIFT_CHANGED)
@@ -463,15 +476,70 @@ def merge_builds(check, live):
                                   if g >= MIN_ITEM_GAMES and int(i) not in boot_ids), key=lambda r: -r["games"])
             src["items.other"] = "aramhex"
         tc = cores.get(cid)
-        if own_cores and tc and ti:
-            den = ti["all"][0]
+        ci = core_items.get(cid)
+        if own_cores and tc and ti and ci:
+            den = ci["all"][0]
+            if core_patch != live:
+                # The feed's own core list stays for what needs every core players build, not three: the build
+                # styles' shares (data/estimates/build_archetypes.py) and the patch snapshots (data/cn/builds_history.py).
+                if "core_feed" not in it and src.get("items.core") != "aramhex":
+                    it["core_feed"] = it.get("core") or []
+                b["core_patch"] = core_patch
+            else:
+                b.pop("core_patch", None)
+                it.pop("core_feed", None)
             it["core"] = [dict(row(ids, g, w, den), ordered=True) for ids, g, w in sorted(tc, key=lambda c: -c[1])]
             src["items.core"] = "aramhex"
+        else:
+            b.pop("core_patch", None)
         for k in ("items.core", "items.other"):
             if src.get(k) == "aramhex" and k in (b.get("derived") or []):
                 b["derived"] = [x for x in b["derived"] if x != k]
         b["sources"] = src
         b["aramhex_patch"] = live
+        write_json(path, b, check, compact=True)
+        n += 1
+    return n
+
+
+def merge_first_days(check, live):
+    """A new patch's first days: 101 has opened the live patch but AramHex hasn't published it yet (it updates every
+    2-4 days). The live builds stay on 101, but two things don't need the live patch's real counts and would
+    otherwise vanish until AramHex catches up (patch-day rehearsal, 2026-11-28): starting items pooled with earlier
+    patches (pool_starts), and the start each augment leads to when taken first (mark_augment_starts; the apps switch
+    the start to it). A champion's games are estimated as the patch's matches (data/stats/games.json) x its 101 pick
+    rate (on 16.23 that matched AramHex's real counts within about 3% at the median, 10-20% at the ends), an
+    augment's as that x its pick rate on the champion, the way start_history turns earlier patches' pick rates into
+    games. Nothing here touches win rates or the augment lists."""
+    games = read_json(GAMES)["patches"].get(live, {}) if os.path.exists(GAMES) else {}
+    matches = games.get("matches") or 0
+    champs = read_json(os.path.join(ROOT, "data", "cn", "champions.json")).get("champions", [])
+    pick = {str(c["champion_id"]): c.get("pick_rate") or 0 for c in champs}
+    if not matches or not pick:
+        return 0
+    starts_hist = start_history(live)
+    a_starts = augment_starts()
+    n = 0
+    for name in sorted(os.listdir(BUILDS)):
+        if not name[:-5].isdigit():
+            continue
+        cid = name[:-5]
+        g_all = int(round(matches * pick.get(cid, 0)))
+        if not g_all:
+            continue
+        path = os.path.join(BUILDS, name)
+        b = read_json(path)
+        it = b.get("items") or {}
+        if not it.get("starting"):
+            continue
+        pool_starts(it["starting"], g_all, cid, starts_hist)
+        augs = {r["id"]: {"games": int(round(g_all * (r.get("pick_rate") or 0)))} for r in (b.get("augments") or {}).get("all", [])}
+        by_aug = mark_augment_starts(it["starting"], augs, a_starts)
+        it.pop("augment_starts", None)
+        if by_aug:
+            b["augment_starts"] = by_aug
+        else:
+            b.pop("augment_starts", None)
         write_json(path, b, check, compact=True)
         n += 1
     return n
@@ -546,7 +614,9 @@ def main():
         merge_spells(a.check, live)
         print(f"live patch {live}: AramHex builds for {nb} champions")
     else:
-        print(f"live patch {live}: AramHex doesn't have it yet, the live tables stay on 101")
+        nf = merge_first_days(a.check, live)
+        print(f"live patch {live}: AramHex doesn't have it yet, the live tables stay on 101 "
+              f"(starts pooled and augment starts kept for {nf} champions)")
     print(f"patches with AramHex champion rates: {', '.join(sorted(done, key=vkey))}")
     print(("would change" if a.check else "changed") + f" {len(changed)} files")
     return 0
