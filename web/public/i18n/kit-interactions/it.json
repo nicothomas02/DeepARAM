@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Un'abilità rotante secondo la wiki, quindi infligge più danni e torna disponibile prima.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Può infliggere critici, e quei critici curano anche, quindi una build critico si cura con questa abilità.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Finché la sua Q è attiva ottiene anche 100 di gittata d'attacco e il 40% di velocità d'attacco.",
- "She can't cast her R while this augment's barrage is firing.": "Non può lanciare la sua R mentre la raffica di questo potenziamento è in corso."
+ "She can't cast her R while this augment's barrage is firing.": "Non può lanciare la sua R mentre la raffica di questo potenziamento è in corso.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Finché la sua Q è attiva ottiene anche 150 di gittata d'attacco e il 75% di velocità d'attacco.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "I suoi ragnetti sono famigli, quindi colpiscono più forte e durano di più.",
+ "Her tentacles are pets, so they hit harder and last longer.": "I suoi tentacoli sono famigli, quindi colpiscono più forte e durano di più.",
+ "His saplings are pets, so they hit harder and last longer.": "I suoi germogli sono famigli, quindi colpiscono più forte e durano di più.",
+ "His W health stacks are permanent, so he gains twice as many.": "Le cariche di salute della sua W sono permanenti, quindi ne ottiene il doppio.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "La sua aura passiva infligge danni nel tempo, quindi conta come bruciatura e ogni tick riduce le ricariche delle sue abilità base.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Le trappole della sua W infliggono danni nel tempo, quindi contano come bruciature e ogni tick riduce le ricariche delle sue abilità base.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "I suoi germogli lanciati in un cespuglio infliggono danni nel tempo, quindi contano come bruciature e ogni tick riduce le ricariche delle sue abilità base.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "In forma di drago la sua E lascia un'area in fiamme che conta come bruciatura, quindi ogni tick riduce le ricariche delle sue abilità base."
 }

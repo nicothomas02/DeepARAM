@@ -187,5 +187,7 @@
  "Top picker": "Чаще всех берёт",
  "The champion who picks this augment most often.": "Чемпион, который чаще всех берёт этот аугмент.",
  "Used for": "Назначение",
- "What it's for, in the Mayhem shop's own words.": "Для чего предмет, по словам самого магазина Mayhem."
+ "What it's for, in the Mayhem shop's own words.": "Для чего предмет, по словам самого магазина Mayhem.",
+ "Best with": "Лучше всего с",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Три лучших союзника каждого чемпиона по приросту винрейта: насколько чаще они побеждают вместе, чем предсказывают их собственные винрейты. Только союзники, которые встречаются хотя бы в 0,8% его игр (как на страницах чемпионов)."
 }
