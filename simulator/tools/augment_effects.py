@@ -398,6 +398,10 @@ SPEC = {
                    "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
                    "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
 
+    1379: {"requires_item": "blossoming_dawn", "stats": {"as": dv("AttackSpeed")},
+           "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "
+                   "(0.5), which no text explains"},  # Upgrade Sword of Blossoming Dawn
+
     # --- removed from Mayhem (data/removed, tools/build_removed_augments.py): values from the last patch each was in
     1082: {"stats": {"ad": dv("AD"), "ah": dv("AbilityHaste"), "lethality": dv("Lethality")}},  # The Brutalizer
     1346: {"stats": {"omnivamp": dv("OmniVamp")},  # Vampirism
@@ -460,7 +464,7 @@ NOT_MODELED = {
     "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
-    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,
+    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
                                        2095, 2128, 2141, 2143, 2157, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],

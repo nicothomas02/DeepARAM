@@ -10,14 +10,14 @@ without and with the augment. X "wins" at a slot when it beats y by MARGIN %. Th
 wins with the augment (breakpoint_none: without it); "planned" means X is already the path's item at that slot. Fights
 are five-enemy team fights at each decision's level (not one fixed target), so area (Ravenous, Stormsurge)
 and execute (Collector) upgrades count.
-    python3 research/breakpoints/upgrade_timing.py [--out research/breakpoints/upgrade_timing.jsonl] [--procs 4]
+    python3 research/breakpoints/upgrade_timing.py [--out research/breakpoints/upgrade_timing.jsonl] [--procs 4] [--only aug_key]
 Estimated (simulator). upgrade_analyse.py compares the breakpoints with how early real holders build X
 (web/src/data/augment-item-shift.json, early pull).
 """
 import json, subprocess, sys, os, glob
 from multiprocessing import Pool
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SIM = os.path.join(ROOT, "simulator", "mayhem_sim")
+SIM = os.environ.get("SIM") or os.path.join(ROOT, "simulator", "mayhem_sim")  # SIM: a copy, safe from rebuilds
 # decision -> (level, enemy HP, armor, MR), as aug_breakpoints.py (archive state per legendary decision)
 STATE = {1: (1, 621, 29.6, 36.4), 2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
 MARGIN = 2.0
@@ -33,7 +33,7 @@ SPELLBLADE = {ID[k] for k in ("trinity", "lich_bane", "essence_reaver", "iceborn
 # Upgrade augments with a simulator effect: augment key -> items it upgrades (simulator ids)
 UPG = {}
 for k, a in AUGS.items():
-    if not k.startswith("upgrade_") or not a.get("effects"): continue
+    if not k.startswith("upgrade_") or not (a.get("effects") or a.get("stats")): continue
     if a.get("requires_item"): UPG[k] = (a["id"], {ID[a["requires_item"]]})
     elif k == "upgrade_sheen": UPG[k] = (a["id"], SPELLBLADE)
 POOL = json.load(open(os.path.join(ROOT, "simulator/data/augment_pools.json")))["pools"]
@@ -104,7 +104,15 @@ if __name__ == "__main__":
         try: return "id" in json.load(open(os.path.join(ROOT, "data/cn/builds", f)))
         except ValueError: return False
     files = [f for f in files if ok(f)]
+    # --only aug_key: recompute that augment's rows and keep the others already in the output
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    keep = []
+    if only:
+        for k in list(UPG):
+            if k != only: del UPG[k]
+        if os.path.exists(out): keep = [l for l in open(out) if json.loads(l)["aug"] != only]
     with open(out, "w") as fo, Pool(procs) as pool:
+        fo.writelines(keep)
         for n, rows in enumerate(pool.imap_unordered(job, files)):
             for r in rows: fo.write(json.dumps(r) + "\n")
             fo.flush(); print(n, len(files), len(rows), flush=True)
