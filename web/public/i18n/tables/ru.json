@@ -185,5 +185,7 @@
  "Nerfed": "Ослаблен",
  "Changed in the new patch. Its numbers here are still from the last patch.": "Изменён в новом патче. Цифры здесь пока из прошлого патча.",
  "Top picker": "Чаще всех берёт",
- "The champion who picks this augment most often.": "Чемпион, который чаще всех берёт этот аугмент."
+ "The champion who picks this augment most often.": "Чемпион, который чаще всех берёт этот аугмент.",
+ "Used for": "Назначение",
+ "What it's for, in the Mayhem shop's own words.": "Для чего предмет, по словам самого магазина Mayhem."
 }
