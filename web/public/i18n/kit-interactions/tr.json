@@ -42,7 +42,7 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "R'si rakipleri geri iter, birbirlerine veya duvarlara çarpıp ek hasar alırlar.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "Q'su dönen bir yetenek, bu yüzden daha çok hasar verir ve daha erken hazır olur.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "R'si ve hançerlerini alması dönme sayılır, bu yüzden daha çok hasar verir ve R'si daha erken hazır olur.",
- "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "Q baltaları ve R'si dönme sayılır, bu yüzden daha çok hasar verir ve daha erken hazır olur.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Q baltaları, E'si ve R'si dönme sayılır, bu yüzden daha çok hasar verir ve daha erken hazır olur.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "W ve R'si dönen yetenekler, bu yüzden daha çok hasar verir ve daha erken hazır olur.",
  "His passive spin counts as spinning, so it deals more damage.": "Pasifindeki dönüş dönme sayılır, bu yüzden daha çok hasar verir.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Q'su kritik vurabilir, bu yüzden ek kritik hasar onu çok daha güçlü yapar.",
@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "W'si her sihirdar büyüsü kullanımında mermilerini atar ve İşaret ardından Atılma iki kullanımdır.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "W'si her sihirdar büyüsü kullanımında mermilerini atar ve sekmeler İşaret'i daha erken geri getirir.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W'si her sihirdar büyüsü kullanımında mermilerini atar ve daha hızlı İşaret daha çok kullanım demektir.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W'si her sihirdar büyüsü kullanımında mermilerini atar, yani üç Sıçra yükü üç atış demektir."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W'si her sihirdar büyüsü kullanımında mermilerini atar, yani üç Sıçra yükü üç atış demektir.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q'su her vuruşta isabet etkilerini uygular, bu yüzden her vuruş bekleme sürelerini kısaltır.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E'si zamanla hasar olarak %65 sayılır ve her tik yalnızca 600 birim veya daha uzakta kaldığı sürece sayılır."
 }

@@ -42,7 +42,7 @@
  "Her R pushes enemies back, so they crash into each other or walls for extra damage.": "Her R pushes enemies back, so they crash into each other or walls for extra damage.",
  "His Q is a spinning ability, so it deals more damage and comes back sooner.": "His Q is a spinning ability, so it deals more damage and comes back sooner.",
  "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.": "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.",
- "His Q axes and R count as spinning, so they deal more damage and come back sooner.": "His Q axes and R count as spinning, so they deal more damage and come back sooner.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.",
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Her W and R are spinning abilities, so they deal more damage and come back sooner.",
  "His passive spin counts as spinning, so it deals more damage.": "His passive spin counts as spinning, so it deals more damage.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "His Q can crit, so the extra crit damage makes it hit much harder.",
@@ -71,5 +71,7 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away."
 }
