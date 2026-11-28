@@ -429,6 +429,21 @@ describe("build engine", () => {
     expect(run([]).rules).not.toContain("converterItems");
   }, 30_000);
 
+  it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    expect(k.melee).toEqual(expect.arrayContaining(["Gangplank", "MasterYi", "Briar"]));
+    expect(k.items["3085"]).toContain("ranged");
+    const own = (c: OverlayChamp) => new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []), ...(b?.later ?? [])]).map((x) => itemId(x.icon)! % 220000));
+    const hits: string[] = [];
+    for (const c of champs.filter((x) => k.melee!.includes(x.id) && !own(x).has(3085)))
+      for (const aug of [2010, 1029]) {
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
+        if (p.path.some((x) => itemId(x.icon)! % 220000 === 3085)) hits.push(`${c.id} ${aug}`);
+      }
+    expect(hits).toEqual([]);
+  }, 60_000);
+
   it("ADAPt never pushes Manamune or Muramana into a mage's core (augmentItemsEarly, Nico 2026-11-28)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
