@@ -2546,7 +2546,7 @@ html[data-device="mobile"] .site-header-inner {
   accent-color: var(--accent);
 }
 
-/* Narrow screens (a split iPhone Duo is ~320px): two patches per row so the picker stays on screen. */
+/* Narrow screens (360px and under): two patches per row so the picker stays on screen. */
 @media (max-width: 360px) {
   .patch-pick-list,
   .patch-pick-set {
@@ -5545,6 +5545,44 @@ html[data-patch-new] .chip[data-dir="up"]::after {
   gap: 0.75rem;
   margin-bottom: 1rem;
 }
+/* The Duos tab's best partners (DataTable "mates"): each teammate's icon, name and boost in one row; names drop on
+   phones so the three fit. */
+.mates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+}
+.mate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.mate img {
+  flex: none;
+  border-radius: 7px;
+  background: var(--raised);
+}
+.mate-boost {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875em;
+}
+.mate-boost.delta-up { color: var(--good); }
+.mate-boost.delta-down { color: var(--bad); }
+.mate-boost.delta-up::before { content: "▲ "; font-size: 0.7em; }
+.mate-boost.delta-down::before { content: "▼ "; font-size: 0.7em; }
+.mate-short { display: none; }
+@media (max-width: 640px) {
+  .mates { flex-wrap: nowrap; gap: 0.6rem; }
+  .mate .nm, .mate-full { display: none; }
+  .mate-short { display: inline; }
+  .mate { gap: 0.25rem; }
+  .mate img { width: 22px; height: 22px; }
+  /* The row's own champion wraps its name, so the three teammates keep one line. */
+  td:has(+ td .mates) .champ .nm { white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
+}
 .items-count {
   color: var(--muted);
   font-size: 0.875rem;
@@ -6564,7 +6602,7 @@ html[data-view="detailed"] .wr-ci {
   }
 }
 
-/* Open foldable (iPhone Duo unfolded, about 890 x 626) and phones held sideways: the screen is wide but
+/* Open foldable (iPhone Duo unfolded, 951 x 669 points) and phones held sideways: the screen is wide but
    short, so the floating bottom bar would cover a sixth of it. The tabs move up into the header like on
    a computer, and the bottom bar goes away. Tall screens (phones upright, iPads upright) keep the bar. */
 @media (orientation: landscape) and (min-width: 740px) and (max-height: 760px) {
@@ -7036,3 +7074,5 @@ html[data-view="detailed"] .wr-ci {
 .patch-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; }
 .patch-mark-buff { color: var(--good, #3fb37f); border: 1px solid currentColor; }
 .patch-mark-nerf { color: var(--bad, #e0605b); border: 1px solid currentColor; }
+/* Tier List build rows (lib/tiers.ts SPLIT_GAP): the build's name after the champion's. */
+.build-mark { margin-left: 0.4rem; padding: 0 0.35rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; vertical-align: middle; color: var(--muted, #9aa3b2); border: 1px solid currentColor; }

@@ -372,6 +372,21 @@ int main(int argc, char** argv) {
         const ChampionKit* karthus = lib.find("Karthus");
         CHECK(karthus && dpsOf(*karthus) > dpsOf(withoutDebuff(*karthus, 'W')), "Wall of Pain's Magic Resist cut adds damage");
         CHECK(vlad && dpsOf(*vlad) > dpsOf(withoutDebuff(*vlad, 'R')), "Hemoplague's damage amplification adds damage");
+        // Armor and Magic Resist shreds from the fighters and tanks review (League wiki values).
+        for (auto [name, slot] : std::vector<std::pair<const char*, char>>{
+                 {"JarvanIV", 'Q'}, {"Nasus", 'E'}, {"Trundle", 'R'}, {"Garen", 'E'},
+                 {"MonkeyKing", 'Q'}, {"Olaf", 'Q'}, {"Sion", 'E'}, {"Briar", 'Q'}, {"Yorick", 'E'}}) {
+            const ChampionKit* c = lib.find(name);
+            const std::string msg = std::string(name) + " " + slot + "'s shred adds damage";
+            CHECK(c && dpsOf(*c) > dpsOf(withoutDebuff(*c, slot)), msg.c_str());
+        }
+        // Subjugate's shred builds up: 20% on cast, +5% a second to 40%, so less than all 40% at once.
+        if (const ChampionKit* trundle = lib.find("Trundle")) {
+            ChampionKit instant = *trundle;
+            for (auto& a : instant.abilities)
+                if (a.slot == 'R') a.debuffUpfront = 1, a.debuffRamp = 0;
+            CHECK(dpsOf(instant) > dpsOf(*trundle), "Subjugate's shred builds up over the drain");
+        }
         // Resist cuts (League wiki): Caustic Spittle 15-27% Armor and Magic Resist in ARAM, Radiant Blast
         // 15% of both, Allure 35-45% Magic Resist, all for 4 s; flat cuts: Thrill of the Hunt 15-25
         // Armor for 4 s, Gatling Gun up to 20 Armor and Magic Resist.

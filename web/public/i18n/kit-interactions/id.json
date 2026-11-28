@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Skill berputar menurut wiki, jadi damage-nya lebih besar dan cooldown-nya lebih cepat.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Bisa critical, dan critical itu juga menyembuhkan, jadi build critical ikut heal dari skill ini.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Selama Q-nya aktif, ia juga mendapat 100 attack range dan 40% attack speed.",
- "She can't cast her R while this augment's barrage is firing.": "Dia tidak bisa memakai R selama rentetan tembakan augment ini berlangsung."
+ "She can't cast her R while this augment's barrage is firing.": "Dia tidak bisa memakai R selama rentetan tembakan augment ini berlangsung.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Selama Q-nya aktif, ia juga mendapat 150 attack range dan 75% attack speed.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Laba-laba kecilnya dihitung sebagai pet, jadi pukulannya lebih keras dan lebih awet.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Tentakelnya dihitung sebagai pet, jadi pukulannya lebih keras dan lebih awet.",
+ "His saplings are pets, so they hit harder and last longer.": "Tunasnya dihitung sebagai pet, jadi pukulannya lebih keras dan lebih awet.",
+ "His W health stacks are permanent, so he gains twice as many.": "Stack health dari W-nya permanen, jadi dia dapat dua kali lipat.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Aura pasifnya memberi damage seiring waktu, jadi dihitung sebagai burn dan setiap tick memangkas cooldown skill dasarnya.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Jebakan W-nya memberi damage seiring waktu, jadi dihitung sebagai burn dan setiap tick memangkas cooldown skill dasarnya.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Tunas yang dia lempar ke semak memberi damage seiring waktu, jadi dihitung sebagai burn dan setiap tick memangkas cooldown skill dasarnya.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "Dalam wujud naga, E-nya meninggalkan area terbakar yang dihitung sebagai burn, jadi setiap tick memangkas cooldown skill dasarnya."
 }
