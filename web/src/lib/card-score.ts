@@ -182,12 +182,15 @@ export const MIN_FOLLOWING = 0.25;
  */
 export const MIN_GAMES = 1000;
 /**
- * Spell pairs lead from fewer games (Nico chose 2026-11-24, "Spells to 100, rest stay"). Same backtest, 16.21-16.23,
- * 321 champion-patches, card's top pair vs 1,000 games: 100 games +0.74 pts next patch on full data, +0.30 on data
- * thinned to 10% (250: +0.68 / +0.03; 500: +0.38 / -0.06; no minimum hurt early, -0.19). Items, boots, cores and
- * starters gained nothing measurable below 1,000, so they keep it.
+ * Real games a spell pair needs to lead (pooled games where earlier patches are pooled in). Nico chose 100 on
+ * 2026-11-24 from a next-patch backtest; that backtest's gain came mostly from new-account pairs (Ghost + Barrier),
+ * which never lead since 2026-11-28 (starterLast). Rerun without them (spell study 2026-11-28,
+ * research/deep-review/spells §6), AramHex 16.21-16.23, card's pick vs the most common pair, total gain per champion
+ * next patch: trained on 16.21+16.22 pooled as the site does, 100 games +0.12 ± 0.11 pts, 2,000 +0.32 ± 0.05; on one
+ * patch, 100 +0.23 / +0.38, 2,000 +0.32 / +0.32 (within noise). Rare leads that are not Cleanse + Flash lost next patch
+ * at 100 (-0.34 ± 0.47) and held at 2,000 (+0.51 ± 0.23).
  */
-export const SPELL_MIN_GAMES = 100;
+export const SPELL_MIN_GAMES = 2000;
 /** Fallback share for single items and boots without real game counts (Nico chose 5% on 2026-11-24). */
 export const ITEM_FOLLOWING = 0.05;
 /** Fallback share for spell pairs without real game counts (Nico chose 2% on 2026-11-24). */
@@ -196,13 +199,16 @@ export const SPELL_FOLLOWING = 0.02;
 /** Flash's summoner spell id. */
 export const FLASH = 4;
 /** A spell pair without Flash that well under a quarter of the most-taken pair's players take (Nico 2026-11-24,
- *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows. */
+ *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows.
+ *  `flashToo`: a Flash pair counts too (the card's leading pair: Cleanse + Flash leads 20+ cards at 0.1-2% of players,
+ *  spell study 2026-11-28); the full table keeps tagging only pairs without Flash. */
 export function fewPlayersSpell<T extends { pickRate: number; spells: { id: number }[]; estimated?: boolean }>(
   r: T,
   rows: T[],
   share = 0.25,
+  flashToo = false,
 ): boolean {
-  if (r.estimated || r.spells.some((s) => s.id === FLASH)) return false;
+  if (r.estimated || (!flashToo && r.spells.some((s) => s.id === FLASH))) return false;
   const top = Math.max(0, ...rows.map((x) => x.pickRate));
   return top > 0 && r.pickRate < share * top;
 }
