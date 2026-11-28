@@ -16,7 +16,8 @@
    "keys": [
     "W"
    ],
-   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W."
+   "text": "Her W can crit, and those crits heal too, so a crit build heals off every W.",
+   "confirmed": true
   },
   {
    "champion": "Jayce",
@@ -33,6 +34,15 @@
     "Q"
    ],
    "text": "Her spear is thrown from far away and hits harder with distance, and long hits refund 80% of its cooldown."
+  },
+  {
+   "champion": "MissFortune",
+   "augment": 1113,
+   "keys": [
+    "E"
+   ],
+   "text": "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.",
+   "confirmed": true
   },
   {
    "champion": "Nidalee",
@@ -123,7 +133,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her packmates count as pets, so the whole pack hits harder."
+   "text": "Her packmates count as pets, so the whole pack hits harder.",
+   "confirmed": true
   },
   {
    "champion": "Vayne",
@@ -131,7 +142,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies."
+   "text": "Her Q empowers her next attack, so that attack hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "MonkeyKing",
@@ -163,7 +175,8 @@
    "keys": [
     "W"
    ],
-   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies."
+   "text": "His W empowers his next attack, so it hits harder and splashes nearby enemies.",
+   "confirmed": true
   },
   {
    "champion": "DrMundo",
@@ -238,7 +251,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner."
+   "text": "His Q gives twice the stacks, so he reaches his stack goals much sooner.",
+   "confirmed": true
   },
   {
    "champion": "Chogath",
@@ -279,7 +293,8 @@
    "keys": [
     "R"
    ],
-   "text": "Each R in a row costs more mana, so chained casts give bigger shields."
+   "text": "Each R in a row costs more mana, so chained casts give bigger shields.",
+   "confirmed": true
   },
   {
    "champion": "Cassiopeia",
@@ -353,24 +368,29 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Katarina",
    "augment": 1214,
    "keys": [
+    "P",
     "R"
    ],
-   "text": "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner."
+   "text": "Her R and her dagger pickups count as spinning, so they deal more damage and her R comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Draven",
    "augment": 1214,
    "keys": [
     "Q",
+    "E",
     "R"
    ],
-   "text": "His Q axes and R count as spinning, so they deal more damage and come back sooner."
+   "text": "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Samira",
@@ -379,7 +399,8 @@
     "W",
     "R"
    ],
-   "text": "Her W and R are spinning abilities, so they deal more damage and come back sooner."
+   "text": "Her W and R are spinning abilities, so they deal more damage and come back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Sylas",
@@ -387,7 +408,8 @@
    "keys": [
     "P"
    ],
-   "text": "His passive spin counts as spinning, so it deals more damage."
+   "text": "His passive spin counts as spinning, so it deals more damage.",
+   "confirmed": true
   },
   {
    "champion": "Garen",
@@ -395,7 +417,8 @@
    "keys": [
     "E"
    ],
-   "text": "His E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Hecarim",
@@ -403,7 +426,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Lillia",
@@ -411,7 +435,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Renekton",
@@ -420,7 +445,8 @@
     "Q",
     "E"
    ],
-   "text": "His Q and E are spinning abilities, so they deal more damage and come back sooner."
+   "text": "His Q and E are spinning abilities, so they deal more damage and come back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Darius",
@@ -428,7 +454,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Ambessa",
@@ -436,7 +463,8 @@
    "keys": [
     "E"
    ],
-   "text": "Her E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "Her E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "MonkeyKing",
@@ -444,7 +472,8 @@
    "keys": [
     "R"
    ],
-   "text": "His R is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His R is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Zed",
@@ -452,7 +481,8 @@
    "keys": [
     "E"
    ],
-   "text": "His E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Riven",
@@ -460,7 +490,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "RekSai",
@@ -468,7 +499,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "Her Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Jax",
@@ -476,7 +508,8 @@
    "keys": [
     "E"
    ],
-   "text": "His E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Tryndamere",
@@ -484,7 +517,8 @@
    "keys": [
     "E"
    ],
-   "text": "His E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Nocturne",
@@ -492,7 +526,8 @@
    "keys": [
     "P"
    ],
-   "text": "His passive spin counts as spinning, so it deals more damage."
+   "text": "His passive spin counts as spinning, so it deals more damage.",
+   "confirmed": true
   },
   {
    "champion": "Ahri",
@@ -501,7 +536,8 @@
     "W",
     "R"
    ],
-   "text": "Her W and R are spinning abilities, so they deal more damage and come back sooner."
+   "text": "Her W and R are spinning abilities, so they deal more damage and come back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Naafiri",
@@ -509,7 +545,8 @@
    "keys": [
     "E"
    ],
-   "text": "Her E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "Her E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Amumu",
@@ -517,7 +554,8 @@
    "keys": [
     "E"
    ],
-   "text": "His E is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His E is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Rammus",
@@ -525,7 +563,17 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner."
+   "text": "His Q is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
+  },
+  {
+   "champion": "XinZhao",
+   "augment": 1214,
+   "keys": [
+    "R"
+   ],
+   "text": "His R is a spinning ability, so it deals more damage and comes back sooner.",
+   "confirmed": true
   },
   {
    "champion": "Gangplank",
@@ -541,7 +589,8 @@
    "keys": [
     "Q"
    ],
-   "text": "While her Q is up she also gets 150 attack range and 75% attack speed."
+   "text": "While her Q is up she also gets 100 attack range and 40% attack speed.",
+   "confirmed": true
   },
   {
    "champion": "Kayle",
@@ -563,7 +612,8 @@
    "keys": [
     "Q"
    ],
-   "text": "Her Q makes her very fast, so she deals more damage than slower enemies."
+   "text": "Her Q makes her very fast, so she deals more damage than slower enemies.",
+   "confirmed": true
   },
   {
    "champion": "Singed",
@@ -588,7 +638,8 @@
    "keys": [
     "P"
    ],
-   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns."
+   "text": "Her passive damage over time counts as a burn, so each tick takes time off her cooldowns.",
+   "confirmed": true
   },
   {
    "champion": "Morgana",
@@ -630,7 +681,16 @@
    "keys": [
     "P"
    ],
-   "text": "She hops after every attack, so she keeps the full resistance stacks up."
+   "text": "She hops after every attack, so she keeps the full resistance stacks up.",
+   "confirmed": true
+  },
+  {
+   "champion": "Kalista",
+   "augment": 1019,
+   "keys": [
+    "P"
+   ],
+   "text": "On her it gives 125% bonus attack speed instead of ability haste."
   },
   {
    "champion": "Swain",
@@ -670,7 +730,8 @@
    "keys": [
     "P"
    ],
-   "text": "He explodes on death anyway, so this adds a second big blast."
+   "text": "He explodes on death anyway, so this adds a second big blast.",
+   "confirmed": true
   },
   {
    "champion": "Zoe",
@@ -707,6 +768,24 @@
    ],
    "text": "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.",
    "confirmed": false
+  },
+  {
+   "champion": "MasterYi",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Samira",
+   "augment": 2005,
+   "keys": [
+    "R"
+   ],
+   "text": "She can't cast her R while this augment's barrage is firing.",
+   "confirmed": true
   }
  ]
 }

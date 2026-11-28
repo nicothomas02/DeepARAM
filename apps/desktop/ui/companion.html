@@ -276,9 +276,9 @@
     return n ? sum / n : 0;
   }
   // Champion strength by skill bracket, like the site's Tier List picker (Nico 2026-11-23): All players by default,
-  // Casual / Mid / Top 5% on a toggle, remembered on this computer.
-  const BRACKETS = [["all", "All players"], ["casual", "Casual"], ["mid", "Mid"], ["high", "Top 5%"]];
-  let bracket = (() => { try { return localStorage.getItem("bracket") || "all"; } catch { return "all"; } })();
+  // Casual / Top 5% on a toggle, remembered on this computer. Mid was merged into All players (Nico 2026-11-28).
+  const BRACKETS = [["all", "All players"], ["casual", "Casual"], ["high", "Top 5%"]];
+  let bracket = (() => { try { const b = localStorage.getItem("bracket"); return BRACKETS.some(([k]) => k === b) ? b : "all"; } catch { return "all"; } })();
   const strengthOf = (d, id) => (bracket !== "all" ? d.brackets?.[bracket]?.[id] : undefined) ?? d.champions[id][0];
   let lastPick = null;
   // "Your record" (Nico 2026-11-24, only the player's own games): the player's record on
@@ -312,15 +312,6 @@
     }).sort((a, b) => b.score - a.score);
   }
 
-
-  // Set before the game, never during it (no taps in game, Nico 2026-11-24): Feeling lucky, and the patch switch
-  // where pooling earlier patches changes this champion's augment ranking.
-  function gameSettings(ap, me) {
-    const ck = me ? keyIn(ap?.champions, me) : undefined;
-    const pv = ap?.patch ?? "This patch";
-    const patch = ck && ap?.only?.[ck] ? [[false, `${pv}+`], [true, `${pv} only`]].map(([o, l]) => `<button class="chip br pt${o === onlyPatch ? " on" : ""}" data-o="${o ? 1 : 0}" title="${o ? "Ranks augments on this patch's games alone" : "Includes similar recent patches, weighted toward this one"}">${esc(l)}</button>`).join("") : "";
-    return `<h2>For this game</h2><div class="filters"><button class="chip lucky${lucky ? " on" : ""}" title="Ranks augments that can complete a combo much higher, and leans toward less-played augments and builds when they are about as strong">I'm feeling lucky</button>${patch}</div>`;
-  }
 
   window.showPick = async ({ allies, mine, bench, rerolls = 0, playable = [] }) => {
     lastGame = null;
@@ -380,7 +371,11 @@
     const str = (a) => strengthOf(d, a) - 0.5;
     const pb = new Map();
     const pr = (a, b) => { const k = a < b ? a + " " + b : b + " " + a; if (!pb.has(k)) pb.set(k, pairBoost(d, a, b)); return pb.get(k); };
-    const teamScore = (t) => t.reduce((v, a, i) => v + str(a) + t.slice(i + 1).reduce((u, b) => u + pr(a, b), 0), 0);
+    // Each pair counts against the average pair (team-fit.json pairMean, about +0.24 pts): listed pairs lean positive,
+    // so without it an average team read about +2.4 (archive check 2026-11-28). Same for every team, so the best team
+    // and its gain don't change.
+    const pm = d.pairMean ?? 0;
+    const teamScore = (t) => t.reduce((v, a, i) => v + str(a) + t.slice(i + 1).reduce((u, b) => u + pr(a, b) - pm, 0), 0);
     let bestTeam = null;
     if (pool.length >= 5 && pool.length <= 20) {
       const pick = (from, acc) => {
@@ -391,7 +386,9 @@
     }
     const nowTeam = [...team, ...(mineA ? [mineA] : [])];
     // Headline team number (Nico 2026-11-24): strength + pair synergy, the only team measure that beat chance out of
-    // sample; composition features (frontline, damage mix, hard CC, marksmen, dive) didn't. Bands: −3 and +6.
+    // sample; composition features (frontline, damage mix, hard CC, marksmen, dive) didn't. 2026-11-28 check on 1,250
+    // archive games with each game's own patch: 1 pt of edge = 1.00 pt of win rate (CI 0.74-1.28). Bands ±5: below
+    // −5 won 41%, middle 51%, +5 or more won 60%.
     const teamNow = nowTeam.length >= 5 && nowTeam.every((a) => d.champions[a]) ? teamScore(nowTeam) : null;
     let bestHtml = "";
     if (bestTeam && nowTeam.length >= 5) {
@@ -439,15 +436,14 @@
       ${hero(me, me ? esc(label(me)) : "Champion select", me ? "Champion select" : "Waiting for your champion", "", true)}
       ${planHtml}
       ${tryHtml}
-      ${team.length ? `<h2>Your team</h2><div class="teamline"><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.06 ? "up" : teamNow < -0.03 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
+      ${team.length ? `<h2>Your team</h2><div class="teamline"><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.05 ? "up" : teamNow < -0.05 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
       ${gap ? `<div class="cue gold" title="${esc(gap)}">${ico("warn")} ${esc(gapShort)}</div>` : ""}
       <h2>Your choices, best first</h2>
       ${Object.keys(d.brackets ?? {}).length ? `<div class="filters" title="Skill brackets come from a rating built from game results, not official ranks.${d.bracketPatch && d.bracketPatch !== d.patch ? ` This patch's brackets aren't out yet, so they use patch ${esc(d.bracketPatch)}.` : ""}">${BRACKETS.filter(([b]) => b === "all" || d.brackets[b]).map(([b, l]) => `<button class="chip br${b === bracket ? " on" : ""}" data-b="${b}">${l}</button>`).join("")}</div>` : ""}
       ${can.size ? `<div class="filters"><button class="chip own${ownedOnly ? " on" : ""}" title="Only champions you own or that are free this week: the bench and trades need one of those">Only champions I can play</button>${filterOn && hidden ? `<span class="why" title="Champions in this select you can't take">${hidden} hidden</span>` : ""}</div>` : ""}
       ${rows || `<p class="note">Waiting for your champion and bench…</p>`}
       ${rollHtml}
-      ${bestHtml}
-      ${gameSettings(ap, me)}`);
+      ${bestHtml}`);
   };
 
   function chart(points, from) {
@@ -521,12 +517,9 @@
     if (JSON.stringify(ids) === JSON.stringify(offer)) return false;
     const taken = game ? getTaken(game) : [];
     if (ids.length) {
-      // A card that changed while the other two stayed was rerolled: neither it nor its replacement can be again.
-      const kept = ids.filter((id) => offer.includes(id));
-      // (3 cards, or 4 under Maestro)
-      if (offer.length >= 3 && ids.length === offer.length && kept.length === ids.length - 1) {
-        for (const id of [...offer, ...ids]) if (!kept.includes(id)) rerolled.add(id);
-      }
+      // Cards that changed while at least one stayed were rerolled: neither they nor their replacements can be again
+      // (engine rerolledBetween: two rerolls can fall between reads, so every changed card counts).
+      for (const id of window.DeepEngine.rerolledBetween(offer, ids)) rerolled.add(id);
       ids.forEach((id) => seen.add(id));
       sawOffer = true;
     } else if (offer.length && game) { closedAt = game.t; owed = Math.max(0, owed - 1); }
@@ -606,19 +599,16 @@
   // web/src/lib/engine/build-engine.ts), the same one Nico's PC app and the site use, so they can't drift. This page
   // only reads the game and draws.
   const E = window.DeepEngine;
-  // "I'm feeling lucky" (Nico 2026-11-22): combos weigh much more, for chasing rare synergies. Off by default;
-  // remembered on this PC.
-  let lucky = (() => { try { return localStorage.getItem("lucky") === "1"; } catch { return false; } })();
+  // "I'm feeling lucky" and the "16.23+ / 16.23 only" switch were removed (Nico 2026-11-28, site
+  // research/options-audit): lucky changed the top augment on 4% of screens for -0.06 pts a game, and the live patch
+  // alone ranked augments worse than the pooled default.
   // Per game: every augment shown on a card (it can't come back) and the cards already rerolled (once each).
   let seen = new Set(), rerolled = new Set();
   let bestOpen = false;
   document.addEventListener("toggle", (e) => { if (e.target.matches?.("details.best")) bestOpen = e.target.open; }, true);
   const resetTrack = () => { seen = new Set(); rerolled = new Set(); };
-  // "16.23+" (default: earlier patches pooled in where nothing changed, as the site) / "16.23 only" (Nico 2026-11-24).
-  let onlyPatch = (() => { try { return localStorage.getItem("patchOnly") === "1"; } catch { return false; } })();
-  const picksView = (d, ck) => (onlyPatch && d?.only?.[ck] ? { ...d, champions: { ...d.champions, [ck]: d.only[ck] } } : d);
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { lucky, seen: [...seen], tier, headliner: game?.headliner });
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [] });
   // The site's tier colours (S red, A orange, B yellow, C blue, D grey), on the number alone (Nico: one value).
   const tierCls = (ds) => `t-${deepTier(ds).toLowerCase()}`;
 
@@ -643,9 +633,7 @@
     const [d0] = await Promise.all([loadPicks(), loadMech()]);
     const ck = keyIn(d0?.champions, game.champ);
     if (!d0 || !ck) { box.innerHTML = `<p class="note">No augment ranking for this champion yet.</p>`; return; }
-    const d = picksView(d0, ck);
-    const pv = d0.patch ?? "This patch";
-    const settings = [lucky ? "Feeling lucky" : "", onlyPatch && d0.only?.[ck] ? `${pv} only` : ""].filter(Boolean);
+    const d = d0;
     const taken = getTaken(game);
     const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
@@ -711,8 +699,7 @@
     document.querySelector(".cols")?.classList.toggle("offer-up", offered.length > 0);
     box.innerHTML = `${took}
       ${offered.length ? `<div class="offer">${offered.map(card).join("")}</div>` : ""}
-      ${shown.length ? `<details class="best"${bestOpen ? " open" : ""}><summary><h2>Often taken${offered.length ? ` <span class="tag">not offered</span>` : ""}</h2></summary><div class="${offered.length ? "dim" : ""}">${shown.map(row).join("")}</div></details>` : ""}
-      ${settings.length ? `<div class="why" title="Set in champion select">${esc(settings.join(" · "))}</div>` : ""}`;
+      ${shown.length ? `<details class="best"${bestOpen ? " open" : ""}><summary><h2>Often taken${offered.length ? ` <span class="tag">not offered</span>` : ""}</h2></summary><div class="${offered.length ? "dim" : ""}">${shown.map(row).join("")}</div></details>` : ""}`;
   }
 
   const enemyMagic = (k, enemies) => E.enemyMagic(k, enemies);
@@ -743,7 +730,7 @@
     const champ = d?.champions?.find((c) => c.id.toLowerCase() === game.champ.toLowerCase());
     if (champ?.items?.[0]?.icon) iconPrefix = champ.items[0].icon.replace(/\d+\.png$/, "");
     renderFoes(k);
-    const p = E.plan({ champ, kinds: k, picks: picksView(picks, keyIn(picks?.champions, game.champ)), fit: fitData, game, taken: getTaken(game), lucky, why: whyData, profiles: mechData });
+    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game, taken: getTaken(game), why: whyData, profiles: mechData });
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);
@@ -959,15 +946,6 @@
   // The app's page rules block inline handlers (onclick=, onerror=), so these listen on the document instead.
   document.addEventListener("click", (e) => {
     if (e.target.closest?.(".hero .fs")) fullScreen();
-    const pt = e.target.closest?.(".chip.pt");
-    if (pt) {
-      onlyPatch = pt.dataset.o === "1";
-      try { localStorage.setItem("patchOnly", onlyPatch ? "1" : "0"); } catch {}
-      document.querySelectorAll(".chip.pt").forEach((x) => x.classList.toggle("on", (x.dataset.o === "1") === onlyPatch));
-      renderAugments();
-      renderItems();
-      return;
-    }
     const own = e.target.closest?.(".chip.own");
     if (own) {
       ownedOnly = !ownedOnly;
@@ -980,14 +958,6 @@
       bracket = br.dataset.b;
       try { localStorage.setItem("bracket", bracket); } catch {}
       if (lastPick) window.showPick(lastPick);
-    }
-    const l = e.target.closest?.(".chip.lucky");
-    if (l) {
-      lucky = !lucky;
-      l.classList.toggle("on", lucky);
-      try { localStorage.setItem("lucky", lucky ? "1" : "0"); } catch {}
-      renderAugments();
-      renderItems();
     }
   });
   // The page rules also drop style="" attributes (Tauri's nonce turns off 'unsafe-inline'), which left the bars

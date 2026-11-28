@@ -185,5 +185,7 @@
  "Nerfed": "削弱",
  "Changed in the new patch. Its numbers here are still from the last patch.": "在新版本中有調整。這裡的數字仍來自上個版本。",
  "Top picker": "最常選用",
- "The champion who picks this augment most often.": "最常選這個強化符文的英雄。"
+ "The champion who picks this augment most often.": "最常選這個強化符文的英雄。",
+ "Used for": "用途",
+ "What it's for, in the Mayhem shop's own words.": "這件裝備的用途，取自 Mayhem 商店自己的說法。"
 }

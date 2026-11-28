@@ -46,7 +46,6 @@
  "Her W and R are spinning abilities, so they deal more damage and come back sooner.": "Su W y su R son habilidades giratorias, así que hacen más daño y vuelven antes.",
  "His passive spin counts as spinning, so it deals more damage.": "El giro de su pasiva cuenta como giratorio, así que hace más daño.",
  "His Q can crit, so the extra crit damage makes it hit much harder.": "Su Q puede ser crítico, así que el daño crítico extra lo hace golpear mucho más fuerte.",
- "While her Q is up she also gets 150 attack range and 75% attack speed.": "Mientras su Q está activa, también gana 150 de alcance de ataque y 75 % de velocidad de ataque.",
  "She is an AP champion who attacks all game, so every attack gets 75% of her AP.": "Es una campeona de PH que ataca toda la partida, así que cada ataque gana el 75 % de su PH.",
  "His soldiers strike at his attack speed, so attack speed makes them hit faster.": "Sus soldados golpean a su velocidad de ataque, así que la velocidad de ataque los hace golpear más rápido.",
  "Her Q makes her very fast, so she deals more damage than slower enemies.": "Su Q la hace muy rápida, así que hace más daño que los enemigos más lentos.",
@@ -71,5 +70,15 @@
  "Her W fires its bolts on every summoner spell cast, and Mark then Dash is two casts.": "Su W dispara sus proyectiles con cada hechizo de invocador, y Marcar y luego Embestida son dos usos.",
  "Her W fires its bolts on every summoner spell cast, and ricochets bring Mark back sooner.": "Su W dispara sus proyectiles con cada hechizo de invocador, y los rebotes recuperan Marcar antes.",
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Su W dispara sus proyectiles con cada hechizo de invocador, y un Marcar más rápido da más usos.",
- "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Su W dispara sus proyectiles con cada hechizo de invocador, así que tres cargas de Destello son tres ráfagas."
+ "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Su W dispara sus proyectiles con cada hechizo de invocador, así que tres cargas de Destello son tres ráfagas.",
+ "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Las hachas de su Q, su E y su R cuentan como giros, así que hacen más daño y vuelven antes.",
+ "On her it gives 125% bonus attack speed instead of ability haste.": "En ella da 125% de velocidad de ataque adicional en vez de aceleración de habilidades.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Su Q aplica efectos al impactar en cada golpe, así que cada golpe reduce sus enfriamientos.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Su E cuenta al 65% como daño en el tiempo, y cada tic solo cuenta mientras ella se mantenga a 600 unidades o más.",
+ "Already crits, so this augment adds only its crit chance here.": "Ya puede ser crítico, así que este aumento solo suma aquí su probabilidad de crítico.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplica efectos al impactar, así que cada impacto también reduce tus enfriamientos.",
+ "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Es una habilidad giratoria según la wiki, así que hace más daño y se recarga antes.",
+ "Can crit, and those crits heal too, so a crit build heals off this ability.": "Puede ser crítico, y esos críticos también curan, así que una build de crítico se cura con esta habilidad.",
+ "While her Q is up she also gets 100 attack range and 40% attack speed.": "Mientras su Q está activa, también gana 100 de alcance de ataque y 40 % de velocidad de ataque.",
+ "She can't cast her R while this augment's barrage is firing.": "No puede usar su R mientras dispara la ráfaga de este aumento."
 }

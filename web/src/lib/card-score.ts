@@ -71,7 +71,10 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   // more, e.g. Guardian's Blade). Without games (estimates), pick rate stands in.
   const games = list.map((r) => (r as { games?: number }).games ?? 0);
   if (games.every((g) => g > 0)) {
-    const vs = list.map((r, i) => (r.winRate * (1 - r.winRate)) / games[i]);
+    // Each row's noise at the list's average win rate: a row's own rate gives a 0-of-2 or 1-of-1 row no noise at all,
+    // which read the spread of a few-game list as real and left a 5-of-7 skill order nearly unshrunk over 14 of 21
+    // (champion study 2026-11-28: Bel'Veth's card led with W>E>Q from 7 lobby games).
+    const vs = list.map((r, i) => (mean * (1 - mean)) / games[i]);
     const tau2 = trueSpread(list.map((r) => r.winRate), vs);
     const bounds = list.map((r, i) => {
       // bound (Nico 2026-11-23, analysis/scoring/RESULTS.md): rank on the estimate minus one typical miss, as the Tier
@@ -435,6 +438,9 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  * 173 champions: the per-slot path was a real build for only 66 (and won 2.0 pts less than the best followed real
  * build where it was); this one is a real build (boots aside) for 148, and a followed build holds the core for 165.
  */
+/** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
+const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+
 export function realFullPicks<T extends ItemRow>(
   core: ItemRow,
   builds: ItemRow[],
@@ -444,7 +450,9 @@ export function realFullPicks<T extends ItemRow>(
   size = 6,
   fits: (id: number) => boolean = () => true,
 ): T[] | null {
-  const n = (i: number) => (i >= 100000 ? i % 10000 : i);
+  // An item and the form it turns into are one item (engine TRANSFORMED_FROM): cores list what players buy
+  // (Whispering Circlet, Winter's Approach), six-item builds what they end the game with (Diadem of Songs, Fimbulwinter).
+  const n = (i: number) => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build

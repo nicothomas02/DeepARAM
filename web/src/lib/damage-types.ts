@@ -5,6 +5,7 @@ import { readRepoJson } from "./repo-data";
 import limits from "@/data/item-limits.json";
 import substitutes from "@/data/item-substitutes.json";
 import { UNENFORCED } from "./item-limits";
+import itemGroups from "@/data/item-groups.json";
 
 // What kind of damage each champion deals and what each finished item gives, for the desktop app's enemy-aware
 // damage line (apps/desktop companion.html): the enemy team's mix of physical and magic damage, from their champions
@@ -15,7 +16,7 @@ export type DamageTypes = {
   /** alias -> the share of the champion's damage that's magic, 0 to 1 (Data Dragon's attack and magic ratings) */
   champions: Record<string, number>;
   /** item id (last four digits, so Mayhem's copies match) -> what it gives: "ad", "ap", "armor", "mr", "crit", "as",
-   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate) */
+   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate), "ranged" (ranged attacks only) */
   items: Record<string, string[]>;
   /** boots ids (last four digits), to tell whether the player has bought boots yet */
   boots: number[];
@@ -38,6 +39,7 @@ type DdItem = {
   from?: string[];
   maps?: Record<string, boolean>;
   description?: string;
+  plaintext?: string;
 };
 
 /** Games a champion needs in the measured split before it replaces Data Dragon's ratings. */
@@ -55,6 +57,25 @@ const KIND: [string, string[]][] = [
   ["magicpen", ["MagicPenetration"]],
   ["mana", ["Mana"]],
 ];
+
+/** The holder's own stats (the shop's stat lines) -> kind. A shop category can come from a passive that helps allies
+ *  instead (below), and some own stats have no category (Atma's Reckoning's haste, Ultra Hydra's lethality). */
+const STAT_KIND: Record<string, string> = {
+  "Attack Damage": "ad", "Ability Power": "ap", Armor: "armor", "Magic Resist": "mr", "Critical Strike Chance": "crit",
+  "Attack Speed": "as", "Ability Haste": "haste", Lethality: "armorpen", "Armor Penetration": "armorpen",
+  "Magic Penetration": "magicpen", Mana: "mana",
+};
+const ownStats = (description = "") =>
+  (description.match(/<stats>(.*?)<\/stats>/)?.[1] ?? "")
+    .split(/<br\s*\/?>/)
+    // each line is "<attention>40</attention> Attack Damage": the stat's name follows the last tag
+    .map((l) => STAT_KIND[l.slice(l.lastIndexOf(">") + 1).replace(/^[\d.,%+\s]+/, "").trim()])
+    .filter(Boolean);
+
+/** Item ids ARAM Mayhem's shop lists (web/scripts/fetch_item_groups.py, the mode's own item lists). */
+const MAYHEM_SHOP = new Set(
+  Object.entries(itemGroups as Record<string, { m?: number }>).filter(([, v]) => v.m).map(([id]) => id),
+);
 
 export function damageTypes(): DamageTypes {
   const dir = `web/public/assets/dd/${ddVersion}/data/en_US`;
@@ -107,10 +128,18 @@ export function damageTypes(): DamageTypes {
   // (else the lowest copy) names the item, and a copy with another name never fills its entry (2026-11-28 replay of
   // every archived game: 36 items carried another item's stats, so owning Heartsteel read as AD and re-planned Akali's
   // build to Enchanter).
-  const named = new Map<number, string | undefined>();
-  for (const [id, it] of Object.entries(items).sort((a, b) => Number(a[0]) - Number(b[0]))) {
-    if (!named.has(short(id))) named.set(short(id), it.name);
-    else if (named.get(short(id)) !== it.name) continue;
+  // The copy Mayhem's shop sells comes first (126697 Hubris and 123430 Rite of Ruin, whose base ids aren't on the ARAM
+  // map: 3430 has other stats), and names compare without case: Rite of Ruin's base copy is "Rite Of Ruin", so the
+  // Mayhem copy was skipped and the engine had no recipe for it (1 million games in 16.23; 71% of Yasuo players
+  // finish it): never counted as a finished item, a full slot, or a swap.
+  const named = new Map<number, string>();
+  const order = Object.entries(items).sort(
+    (a, b) => Number(MAYHEM_SHOP.has(b[0])) - Number(MAYHEM_SHOP.has(a[0])) || Number(a[0]) - Number(b[0]),
+  );
+  for (const [id, it] of order) {
+    const name = (it.name ?? "").toLowerCase();
+    if (!named.has(short(id))) named.set(short(id), name);
+    else if (named.get(short(id)) !== name) continue;
     // Every item the ARAM shop sells, with what it's built from, so the app can say what your gold buys now.
     if (
       it.maps?.["12"] &&
@@ -128,12 +157,19 @@ export function damageTypes(): DamageTypes {
     if (boots && !out.boots.includes(Number(id) % 10000))
       out.boots.push(Number(id) % 10000);
     if (!boots && ((it.gold?.total ?? 0) < 2000 || it.into?.length)) continue;
-    const kinds = KIND.filter(([, tags]) =>
-      tags.some((t) => it.tags?.includes(t)),
-    ).map(([k]) => k);
+    // The shop's AttackSpeed category also marks attack speed a passive gives allies (Ardent Censer's Sanctify,
+    // Bandlepipes' Fanfare): it counts (and implies AD) only when the item's own stats give attack speed. Their buyers
+    // (AramHex 16.22 + 16.23): Ardent Censer 88% magic damage, enchanters; Bandlepipes tanks and supports, so neither
+    // is an AD item (both read AD, Bandlepipes as AD only).
+    const own = ownStats(it.description);
+    const tags = (it.tags ?? []).filter((t) => t !== "AttackSpeed" || own.includes("as"));
+    const kinds = KIND.filter(([k, cats]) => cats.some((t) => tags.includes(t)) || own.includes(k)).map(([k]) => k);
     // "ult": the item's passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance,
     // Experimental Hexplate, Zeke's, Fiendhunter Bolts), so Back To Basics, which seals the ultimate, empties it.
     if (/Ultimate/.test(it.description ?? "")) kinds.push("ult");
+    // "ranged": the item's headline effect only works on ranged attacks (shop summary starts "Ranged attacks":
+    // Runaan's Hurricane's bolts), so Draw Your Sword, which makes you melee, empties it.
+    if (/^Ranged attacks\b/.test(it.plaintext ?? "")) kinds.push("ranged");
     if (kinds.length && !out.items[String(short(id))]) out.items[String(short(id))] = kinds;
   }
   return out;
