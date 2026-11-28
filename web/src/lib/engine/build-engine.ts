@@ -87,6 +87,8 @@ export const RULES: Record<string, Rule> = {
   extraAugments: { source: "data", on: true, why: "Headliners that add augment picks count them as picks left for combo potential: K/DA +0.93 (it gives a 5th augment, never a 6th (Nico); in 21 archive games that look like K/DA, 196 of 210 players had a 5th. Pentakill's empowerments are recorded as augments (3176 at the start; HEAVY, POWER or THRASH at 18), so they don't count), Superfans +0.29 (its 5th augment comes at level 21, which 29% of players reached in the 33 games above level 18). Used once the app knows the headliner; Nico asked 2026-11-24." },
   screenTiers: { source: "game data", on: true, why: "Wiki (ARAM: Mayhem): every player gets the same tier on a screen, and the first two screens are never both Silver. Archive since 16.21: after a Silver first screen the second was Gold 15 times, Prismatic 15, Silver 0. So when the first screen is Silver, a Silver partner has one screen fewer to come." },
   headlinerScreens: { source: "game data", on: true, why: "Used once the app knows the headliner (wiki + Nico 2026-11-24). Maestro: 4 cards a screen, each rerollable once, so 8 chances to see a partner instead of 6. Command Line: screens are only Silver or Gold, so a Prismatic partner only comes from a reroll; the first reroll on a screen draws one tier higher (Silver to Gold, Gold to Prismatic). Debonair: the gold on a card only breaks a tie." },
+  extraRound: { source: "data", on: true, why: "K/DA's extra augment is not a round: its screen opens at the next death once the 4 Photocards are in, so it falls between the regular rounds. Owner archive (24 K/DA games since 16.21, 225 players with a 5th augment; end-of-game augments are in pick order, and a regular round's tier is shared by the lobby): picked before round 2 for 10%, between rounds 2 and 3 for 18%, between 3 and 4 for 29%, after round 4 for 43%. So once the app passes extraTaken (extra picks among those taken) or extraScreen (the screen on offer is the extra one), the picks left count the regular rounds from the regular picks only, and the expected extra pick is used up. Without them nothing changes (research/headliners/kda_insert.py, 2026-11-28)." },
+  hackedTierUp: { source: "data", on: true, why: "Command Line's hacked reroll draws one tier higher, and a card's score is its win rate above the champion's average, which every tier shares (the whole lobby gets the same tier), so the next tier's scores alone can't say how much better that tier is. Transmute does: Transmute: Prismatic (a Gold card that becomes a random Prismatic) scores +1.1 pts above a random Prismatic draw on the same champion (median of 173 champions, IQR 0.8 to 1.3), and Transmute: Gold (a Silver card that becomes a random Gold) +0.5 above a random Gold draw (IQR 0.2 to 0.8). So a hacked draw is worth that much more against the screen's own cards: a random Prismatic is about 1.2 pts better than a random Gold, a random Gold about the same as a random Silver. Correlated (who takes Transmute), estimated; research/headliners/command_line_value.py, 2026-11-28. Nico: 'pretty much always worth it to reroll on weakest augment'." },
   heartsteelStickers: { source: "assumption", on: true, why: "HEARTSTEEL stickers add their estimated value to the augment they're on: stats the champion uses, priced at basic-item gold, 0.45 win-rate points per 1,000 gold (Deft/Recursion on builders vs non-builders). Nico approved estimates 2026-11-24." },
   transmuteDraw: { source: "assumption", on: true, why: "Transmute: Gold/Prismatic/Chaos and Pandora's Box draw at random, so their score moves with what is left to draw: the card's own DeepScore on the champion, plus how far the champion's augments still drawable at that tier (minus the ones taken or already shown) sit above or below the full list, times how much a pool's strength moves the card across champions (AramHex 16.21-16.23, 173 champions: Gold 0.34, Prismatic 0.61, Chaos 0.54 on every tier; Pandora's per draw as Prismatic). Pandora's also swaps every augment you hold for a random Prismatic: that draw minus each held augment's score, and held synergy bonuses are lost. The draw is from the champion's own augments: the game files keep per-champion augment pools with a fallback pool per tier, and in Nico's archive 66% of augments held after Pandora's Box sit in that champion's pool (normal picks 72%, a draw from all 314 augments ~21%); a pool's strength also predicts the card (r 0.69). Still estimated: whether the draw skips augments already shown, and that held augments' values add up. Nico approved 2026-11-24 (he asked for it)." },
   tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
@@ -419,10 +421,24 @@ export function luckyOrder<T extends { score: number }>(list: T[], se: (x: T) =>
 /** A headliner's name as a key: "K/DA" -> "kda", "Command Line" -> "commandline". */
 export const headlinerKey = (h?: string | null): string => (h ?? "").toLowerCase().replace(/[^a-z]/g, "");
 
-/** Picks still to come after the one being made: the regular screens left, plus what the headliner adds on average. */
-export function picksLeft(taken: number, headliner?: string): number {
+/** Headliner extra screens in the count (extraRound): `extraTaken` of the picks taken came from one (K/DA's screen opens
+ *  at the next death once the 4 Photocards are in, between the regular rounds), and `extraScreen` says the screen on
+ *  offer is one. */
+export type ExtraPicks = { extraTaken?: number; extraScreen?: boolean };
+
+/** Regular screens still to come after the one being made (extraRound: K/DA's extra pick isn't a round). */
+export function regularLeft(taken: number, x: ExtraPicks = {}): number {
+  if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS - 1 - taken);
+  return Math.max(0, AUGMENT_SCREENS - (taken - (x.extraTaken ?? 0)) - (x.extraScreen ? 0 : 1));
+}
+
+/** Picks still to come after the one being made: the regular screens left, plus what the headliner adds on average
+ *  (minus the extra picks already made or being made). */
+export function picksLeft(taken: number, headliner?: string, x: ExtraPicks = {}): number {
   const extra = RULES.extraAugments.on && headliner ? HEADLINER_EXTRA_PICKS[headlinerKey(headliner)] ?? 0 : 0;
-  return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+  if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+  const used = (x.extraTaken ?? 0) + (x.extraScreen ? 1 : 0);
+  return regularLeft(taken, x) + Math.max(0, extra - used);
 }
 
 /** Chance of each tier on a later screen, from the archive since 16.21 (all players; every player gets the same tier on a
@@ -450,7 +466,7 @@ export const SCREEN_DRAWS = 6;
  * champion's augments left at that tier). `tier` is the screen on offer. Command Line screens are only Silver or Gold;
  * Maestro shows 8 cards.
  */
-export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string } = {}): number {
+export function partnerOdds(taken: number, rarity: string, pool: number, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
   if (!rarity || pool <= 0) return 0;
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
   const draws = hl === "maestro" ? SCREEN_DRAWS * (MAESTRO_CARDS / 3) : SCREEN_DRAWS;
@@ -461,12 +477,15 @@ export function partnerOdds(taken: number, rarity: string, pool: number, opts: {
     return rarity === "prismatic" || sg <= 0 ? 0 : (t[rarity] ?? 0) / sg;
   };
   const screens: { p: number; w: number }[] = [];
-  const regular = Math.max(0, AUGMENT_SCREENS - 1 - taken);
+  const regular = regularLeft(taken, opts);
+  // the regular screen after the one on offer follows its tier (an extra screen's tier says nothing about the next round)
+  const firstNext = opts.tier && !(RULES.extraRound.on && opts.extraScreen);
+  const regularTaken = taken - (RULES.extraRound.on ? opts.extraTaken ?? 0 : 0);
   for (let k = 0; k < regular; k++) {
-    const t = k === 0 && opts.tier ? (taken === 0 ? TIER_ODDS.second[opts.tier] : TIER_ODDS.next[opts.tier]) ?? TIER_ODDS.later : TIER_ODDS.later;
+    const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier!] : TIER_ODDS.next[opts.tier!]) ?? TIER_ODDS.later : TIER_ODDS.later;
     screens.push({ p: odds(t), w: 1 });
   }
-  const extra = picksLeft(taken, opts.headliner) - regular;
+  const extra = picksLeft(taken, opts.headliner, opts) - regular;
   if (extra > 0) screens.push({ p: odds(TIER_ODDS.later), w: extra });
   // An extra screen that comes only some of the time counts that share of its chance.
   return 1 - screens.reduce((miss, s) => miss * (1 - s.w * s.p * shown), 1);
@@ -480,10 +499,10 @@ export const MAESTRO_CARDS = 4;
  * the picks left, minus the second screen for a Silver one when the first screen (`tier`) is Silver; none for a
  * Prismatic one under Command Line; 4/3 as many under Maestro.
  */
-export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string } = {}): number {
-  let n = picksLeft(taken, opts.headliner);
+export function partnerPicks(taken: number, rarity: string | undefined, opts: { tier?: string; headliner?: string } & ExtraPicks = {}): number {
+  let n = picksLeft(taken, opts.headliner, opts);
   const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
-  if (RULES.screenTiers.on && taken === 0 && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
+  if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
   if (hl === "commandline" && rarity === "prismatic") n = 0;
   if (hl === "maestro") n *= MAESTRO_CARDS / 3;
   return n;
@@ -545,7 +564,7 @@ export function rankAugments(
   picks: Picks,
   champ: string,
   taken: number[],
-  opts: { lucky?: boolean; seen?: number[]; headliner?: string; tier?: string; stickers?: Record<string, number>; empower?: string | null; items?: number[] } = {},
+  opts: { lucky?: boolean; seen?: number[]; headliner?: string; tier?: string; stickers?: Record<string, number>; empower?: string | null; items?: number[] } & ExtraPicks = {},
 ): RankedAugment[] {
   const ck = keyIn(picks.champions, champ);
   const own = ck ? picks.champions[ck] : [];
@@ -768,6 +787,9 @@ export function offerWeightsFor(picks: Picks, champ?: string): (id: number) => n
 }
 
 const NEXT_TIER: Record<string, string> = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
+/** hackedTierUp: points a hacked draw of this tier is worth above its own tier's scores, against the screen's cards
+ *  (Transmute: Gold / Transmute: Prismatic vs a random draw of the tier they give, AramHex 16.23, 173 champions). */
+export const HACKED_TIER_UP: Record<string, number> = { gold: 0.5, prismatic: 1.1 };
 
 /**
  * Reroll or keep. Rerolling a card swaps it for one drawn evenly from this champion's pool at the card's tier (every
@@ -797,8 +819,10 @@ export function rerollAdvice(
   const dead = (id: number) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
   // offerWeights (estimated, Nico chose 2026-11-28): an augment's chance in a draw grows with its pick-rate percentile at its tier
   const weightAt = offerWeightsFor(picks, opts.champ);
-  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items))
-    .map((a) => ({ x: dead(a.id) ? -Infinity : a.score, raw: a.score, w: weightAt(a.id) }));
+  const poolAt = (tier: string, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items))
+    .map((a) => ({ x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
+  // hackedTierUp: a hacked draw (one tier higher) against this screen's cards
+  const hackedAt = (tier: string) => { const t = NEXT_TIER[tier] ?? ""; return poolAt(t, RULES.hackedTierUp.on && t !== tier ? HACKED_TIER_UP[t] ?? 0 : 0); };
   const pool = poolAt(r);
   if (pool.length < 5) return null;
   const low = Math.min(...pool.map((p) => p.x).filter(Number.isFinite));
@@ -819,7 +843,7 @@ export function rerollAdvice(
   v.forEach((_, j) => {
     if (done.has(offered[j].id)) return;
     if (j === bestJ0 && othersOpen(j)) return;
-    const draw = hacked ? poolAt(NEXT_TIER[tierOf(offered[j].id)] ?? "") : poolAt(tierOf(offered[j].id));
+    const draw = hacked ? hackedAt(tierOf(offered[j].id)) : poolAt(tierOf(offered[j].id));
     if (draw.length < 5) return;
     const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
     const g = after(draw, keep) - best;
@@ -841,7 +865,7 @@ export function rerollAdvice(
     offered.forEach((o, j) => {
       if (j === bestJ) {
         // the best card's own reroll: the expected best of the screen afterwards, against keeping it
-        const draw = hacked ? poolAt(NEXT_TIER[tierOf(o.id)] ?? "") : poolAt(tierOf(o.id));
+        const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
         const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
         const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
         cards![o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
