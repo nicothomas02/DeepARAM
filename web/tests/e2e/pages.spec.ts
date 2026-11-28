@@ -406,6 +406,20 @@ test("the Simulator opens in 3D even with the old owner switch's saved 2D pick",
   await expect(page.locator("iframe").first()).toHaveAttribute("src", /^\/embed\/simulator\/index\.html/);
 });
 
+test("Performance mode never loads the 3D page or its files first", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("deeparam-sim-fewer-animations", "1"));
+  const heavy: string[] = [];
+  page.on("request", (r) => {
+    if (/\/embed\/simulator\/full|\/assets\/lib\/three-|\.glb/.test(r.url())) heavy.push(r.url());
+  });
+  await page.goto("/simulator");
+  const toggle = page.getByRole("switch", { name: "Performance mode" });
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator("iframe").first()).toHaveAttribute("src", /^\/embed\/simulator\/index\.html/);
+  await page.waitForTimeout(1500);
+  expect(heavy).toEqual([]);
+});
+
 test("patch history groups by set, recaps list added and removed augments only where a patch has them, and the champion list offers the set", async ({ page }) => {
   // The live patch's set, from the same patch list the pages read
   const patches = readFileSync("../data/cn/history/patches.csv", "utf8").trim().split("\n").slice(1).map((l) => l.split(",")[0]);
