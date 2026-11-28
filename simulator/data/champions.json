@@ -15406,14 +15406,7 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [
-      "hand override: Radiant Blast: targets struck are inflicted with 15% reduced armor and magic resistance for 4 seconds (League wiki; spell values ShredPercent, ShredDuration)"
-     ],
-     "debuff": {
-      "duration": 4.0,
-      "armor_shred": 0.15,
-      "mr_shred": 0.15
-     }
+     "notes": []
     },
     {
      "slot": "W",

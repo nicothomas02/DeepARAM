@@ -555,14 +555,6 @@
     "EPassiveTotalDamage": 0
    },
    "why": "Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
-  },
-  "Q": {
-   "debuff": {
-    "duration": "ShredDuration",
-    "armor_shred": "ShredPercent",
-    "mr_shred": "ShredPercent"
-   },
-   "why": "Radiant Blast: targets struck are inflicted with 15% reduced armor and magic resistance for 4 seconds (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Taric": {

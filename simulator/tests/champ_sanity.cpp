@@ -374,7 +374,7 @@ int main(int argc, char** argv) {
         CHECK(vlad && dpsOf(*vlad) > dpsOf(withoutDebuff(*vlad, 'R')), "Hemoplague's damage amplification adds damage");
         // Armor and Magic Resist shreds from the fighters and tanks review (League wiki values).
         for (auto [name, slot] : std::vector<std::pair<const char*, char>>{
-                 {"JarvanIV", 'Q'}, {"Nasus", 'E'}, {"Trundle", 'R'}, {"Garen", 'E'}, {"Kayle", 'Q'},
+                 {"JarvanIV", 'Q'}, {"Nasus", 'E'}, {"Trundle", 'R'}, {"Garen", 'E'},
                  {"MonkeyKing", 'Q'}, {"Olaf", 'Q'}, {"Sion", 'E'}, {"Briar", 'Q'}, {"Yorick", 'E'}}) {
             const ChampionKit* c = lib.find(name);
             const std::string msg = std::string(name) + " " + slot + "'s shred adds damage";
