@@ -7557,7 +7557,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const before = coreCrit + slotRows.slice(0, n).filter((x) => isCrit(x.it) && !owned.has(itemId(x.it.icon))).length;
         const live = critNow >= 0.995;
         if (!live && !(ahead && critNow + 0.25 * before >= 0.995)) continue;
-        const list = [...r.alts, ...(champ?.laterSlots ?? []).find((s) => s.slot === r.slot)?.items ?? []];
+        const ls = champ?.laterSlots ?? [];
+        const list = [...r.alts, ...ls.find((s) => s.slot === r.slot)?.items ?? [], ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...champ?.later ?? []];
         const held = pathIds().filter((i) => i !== itemId(r.it.icon));
         const better = list.filter((x, n2) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n2 && !usedIds.has(itemId(x.icon)) && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n2) => ({ x, n: n2 })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
         if (!better) continue;

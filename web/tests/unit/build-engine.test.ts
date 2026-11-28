@@ -520,6 +520,20 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
+  it("a crit item past 100% gives way even when its own slot has only crit or owned options (critCapAhead: Jinx, It's Critical)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const jinx = champs.find((x) => x.id === "Jinx")!;
+    const path = (taken: number[], stats?: number[]) => plan({ champ: jinx, kinds: k, picks: p0, fit: null, game: { champ: "Jinx", items: [], ...(stats ? { stats } : {}) }, taken });
+    const crit = (ids: number[]) => ids.filter((i) => (k.items[String(i)] ?? []).includes("crit")).length;
+    const base = path([]).path.map((x) => itemId(x.icon));
+    const capped = path([1047], [0.5]);
+    const ids = capped.path.map((x) => itemId(x.icon));
+    expect(capped.rules).toContain("critCapAhead");
+    // It's Critical's 50% plus four crit items would be 150%: one crit item fewer
+    expect(crit(ids)).toBe(crit(base) - 1);
+  }, 30_000);
+
   it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

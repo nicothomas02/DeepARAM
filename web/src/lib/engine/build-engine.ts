@@ -1832,7 +1832,10 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const before = coreCrit + slotRows.slice(0, n).filter((x) => isCrit(x.it) && !owned.has(itemId(x.it.icon))).length;
       const live = critNow >= 0.995;
       if (!live && !(ahead && critNow + 0.25 * before >= 0.995)) continue;
-      const list = [...r.alts, ...((champ?.laterSlots ?? []).find((s) => s.slot === r.slot)?.items ?? [])];
+      // that slot's options first, then the other later slots' and the later list (Jinx with It's Critical: every
+      // slot-4 option is crit or already on the path, so Lord Dominik's stayed at 150% crit)
+      const ls = champ?.laterSlots ?? [];
+      const list = [...r.alts, ...(ls.find((s) => s.slot === r.slot)?.items ?? []), ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...(champ?.later ?? [])];
       const held = pathIds().filter((i) => i !== itemId(r.it.icon));
       const better = list
         .filter((x, n) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n && !usedIds.has(itemId(x.icon))
