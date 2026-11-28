@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W'si her sihirdar büyüsü kullanımında mermilerini atar ve daha hızlı İşaret daha çok kullanım demektir.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W'si her sihirdar büyüsü kullanımında mermilerini atar, yani üç Sıçra yükü üç atış demektir.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q'su her vuruşta isabet etkilerini uygular, bu yüzden her vuruş bekleme sürelerini kısaltır.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E'si zamanla hasar olarak %65 sayılır ve her tik yalnızca 600 birim veya daha uzakta kaldığı sürece sayılır."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E'si zamanla hasar olarak %65 sayılır ve her tik yalnızca 600 birim veya daha uzakta kaldığı sürece sayılır.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Örümcekçikleri evcil yaratık sayılır, bu yüzden daha sert vurur ve daha uzun dayanırlar.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Dokunaçları evcil yaratık sayılır, bu yüzden daha sert vurur ve daha uzun dayanırlar.",
+ "His saplings are pets, so they hit harder and last longer.": "Fidanları evcil yaratık sayılır, bu yüzden daha sert vurur ve daha uzun dayanırlar.",
+ "His W health stacks are permanent, so he gains twice as many.": "W'den gelen can yükleri kalıcıdır, bu yüzden iki katı kazanır.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Pasif aurası zamanla hasar verir, bu yüzden yanma sayılır ve her tik temel yeteneklerinin bekleme sürelerini kısaltır.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "W tuzakları zamanla hasar verir, bu yüzden yanma sayılır ve her tik temel yeteneklerinin bekleme sürelerini kısaltır.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Çalılığa attığı fidanlar zamanla hasar verir, bu yüzden yanma sayılır ve her tik temel yeteneklerinin bekleme sürelerini kısaltır.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "Ejderha formunda E'si yanan bir alan bırakır; bu yanma sayılır, bu yüzden her tik temel yeteneklerinin bekleme sürelerini kısaltır."
 }

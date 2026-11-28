@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ และ Mark ที่คูลดาวน์เร็วขึ้นหมายถึงใช้ได้บ่อยขึ้น",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W ของเธอยิงกระสุนทุกครั้งที่ใช้สกิลซัมมอนเนอร์ ดังนั้น Flash สามชาร์จคือการยิงสามชุด",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q ของเขาใช้เอฟเฟกต์ออนฮิตทุกครั้งที่ฟัน จึงลดคูลดาวน์ของเขาทุกครั้งที่ฟัน",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E ของเธอนับ 65% เป็นความเสียหายต่อเนื่อง และแต่ละครั้งจะนับเฉพาะตอนที่เธออยู่ห่าง 600 หน่วยขึ้นไป"
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E ของเธอนับ 65% เป็นความเสียหายต่อเนื่อง และแต่ละครั้งจะนับเฉพาะตอนที่เธออยู่ห่าง 600 หน่วยขึ้นไป",
+ "Her spiderlings are pets, so they hit harder and last longer.": "แมงมุมน้อยของเธอนับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "Her tentacles are pets, so they hit harder and last longer.": "หนวดของเธอนับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "His saplings are pets, so they hit harder and last longer.": "ต้นกล้าของเขานับเป็นสัตว์เลี้ยง จึงตีแรงขึ้นและอึดขึ้น",
+ "His W health stacks are permanent, so he gains twice as many.": "สแตกพลังชีวิตจาก W ของเขาเป็นแบบถาวร จึงได้เพิ่มเป็นสองเท่า",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "ออร่าติดตัวของเขาสร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเขา",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "กับดัก W ของเธอสร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเธอ",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "ต้นกล้าที่เขาโยนเข้าพุ่มไม้สร้างความเสียหายต่อเนื่อง จึงนับเป็นการเผาไหม้ และทุกครั้งที่ติดจะลดคูลดาวน์สกิลพื้นฐานของเขา",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "ในร่างมังกร E ของเธอทิ้งพื้นที่ไฟลุกไว้ซึ่งนับเป็นการเผาไหม้ ทุกครั้งที่ติดจึงลดคูลดาวน์สกิลพื้นฐานของเธอ"
 }

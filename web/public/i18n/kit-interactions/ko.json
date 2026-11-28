@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘며, 표식이 빨라지면 사용 횟수도 늘어난다.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W는 소환사 주문을 쓸 때마다 투사체를 쏘므로, 점멸 3충전은 세 번의 발사다.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q가 타격마다 적중 시 효과를 적용해 타격마다 재사용 대기시간이 줄어듭니다.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E는 지속 피해로 65%만 계산되며, 각 틱은 600 이상 떨어져 있을 때만 계산됩니다."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E는 지속 피해로 65%만 계산되며, 각 틱은 600 이상 떨어져 있을 때만 계산됩니다.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "새끼 거미는 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "Her tentacles are pets, so they hit harder and last longer.": "촉수는 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "His saplings are pets, so they hit harder and last longer.": "묘목은 소환수로 취급되어 더 세게 때리고 더 오래 버틴다.",
+ "His W health stacks are permanent, so he gains twice as many.": "W의 체력 중첩은 영구적이라 두 배로 얻는다.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "패시브 오라는 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "W 덫은 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "수풀에 던진 묘목은 지속 피해라 화상으로 취급되고, 틱마다 기본 스킬 재사용 대기시간이 줄어든다.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "용 형태의 E는 불타는 지대를 남기고 이것이 화상으로 취급되어, 틱마다 기본 스킬 재사용 대기시간이 줄어든다."
 }

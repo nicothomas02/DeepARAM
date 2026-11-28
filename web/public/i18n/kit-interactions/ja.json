@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Wはサモナースペルを使うたびに弾を放ち、マークが早く回るほど使用回数が増える。",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Wはサモナースペルを使うたびに弾を放つので、フラッシュ3チャージで3回分になる。",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Qは一撃ごとに通常攻撃時効果を発動するので、一撃ごとにクールダウンが短くなる。",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Eは継続ダメージとして65%で計算され、各ティックは600ユニット以上離れている間だけ数えられる。"
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Eは継続ダメージとして65%で計算され、各ティックは600ユニット以上離れている間だけ数えられる。",
+ "Her spiderlings are pets, so they hit harder and last longer.": "子グモはペット扱いなので、与ダメージと耐久が上がる。",
+ "Her tentacles are pets, so they hit harder and last longer.": "触手はペット扱いなので、与ダメージと耐久が上がる。",
+ "His saplings are pets, so they hit harder and last longer.": "苗木はペット扱いなので、与ダメージと耐久が上がる。",
+ "His W health stacks are permanent, so he gains twice as many.": "Wの体力スタックは永続なので、得られる量が2倍になる。",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "パッシブのオーラは継続ダメージなので燃焼として扱われ、ティックごとに通常スキルのクールダウンが短くなる。",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Wの罠は継続ダメージなので燃焼として扱われ、ティックごとに通常スキルのクールダウンが短くなる。",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "茂みに投げた苗木は継続ダメージなので燃焼として扱われ、ティックごとに通常スキルのクールダウンが短くなる。",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "ドラゴン形態のEは燃える地面を残し、これが燃焼として扱われるので、ティックごとに通常スキルのクールダウンが短くなる。"
 }

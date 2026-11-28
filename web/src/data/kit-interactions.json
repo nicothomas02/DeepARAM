@@ -732,6 +732,78 @@
     "Q"
    ],
    "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns."
+  },
+  {
+   "champion": "Elise",
+   "augment": 1104,
+   "keys": [
+    "P"
+   ],
+   "text": "Her spiderlings are pets, so they hit harder and last longer.",
+   "confirmed": true
+  },
+  {
+   "champion": "Illaoi",
+   "augment": 1104,
+   "keys": [
+    "P"
+   ],
+   "text": "Her tentacles are pets, so they hit harder and last longer.",
+   "confirmed": true
+  },
+  {
+   "champion": "Maokai",
+   "augment": 1104,
+   "keys": [
+    "E"
+   ],
+   "text": "His saplings are pets, so they hit harder and last longer.",
+   "confirmed": true
+  },
+  {
+   "champion": "Sion",
+   "augment": 1204,
+   "keys": [
+    "W"
+   ],
+   "text": "His W health stacks are permanent, so he gains twice as many.",
+   "confirmed": true
+  },
+  {
+   "champion": "Mordekaiser",
+   "augment": 1045,
+   "keys": [
+    "P"
+   ],
+   "text": "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Nidalee",
+   "augment": 1045,
+   "keys": [
+    "W"
+   ],
+   "text": "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Maokai",
+   "augment": 1045,
+   "keys": [
+    "E"
+   ],
+   "text": "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.",
+   "confirmed": true
+  },
+  {
+   "champion": "Shyvana",
+   "augment": 1045,
+   "keys": [
+    "E"
+   ],
+   "text": "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.",
+   "confirmed": true
   }
  ]
 }

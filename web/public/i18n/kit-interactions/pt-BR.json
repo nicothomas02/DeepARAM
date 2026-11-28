@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "O W dela dispara os projéteis a cada feitiço de invocador usado, e um Marcar mais rápido dá mais usos.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "O W dela dispara os projéteis a cada feitiço de invocador usado, então três cargas de Flash são três rajadas.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "O Q dele aplica efeitos ao acertar em cada golpe, então cada golpe reduz as recargas dele.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "O E dela conta a 65% como dano ao longo do tempo, e cada tique só conta enquanto ela fica a 600 unidades ou mais."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "O E dela conta a 65% como dano ao longo do tempo, e cada tique só conta enquanto ela fica a 600 unidades ou mais.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Suas aranhinhas são mascotes, então batem mais forte e duram mais.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Seus tentáculos são mascotes, então batem mais forte e duram mais.",
+ "His saplings are pets, so they hit harder and last longer.": "Suas mudas são mascotes, então batem mais forte e duram mais.",
+ "His W health stacks are permanent, so he gains twice as many.": "Os acúmulos de vida do W são permanentes, então ele ganha o dobro.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "A aura passiva dele causa dano ao longo do tempo, então conta como queimadura e cada tick reduz a recarga das habilidades básicas dele.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "As armadilhas do W dela causam dano ao longo do tempo, então contam como queimaduras e cada tick reduz a recarga das habilidades básicas dela.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "As mudas dele jogadas num arbusto causam dano ao longo do tempo, então contam como queimaduras e cada tick reduz a recarga das habilidades básicas dele.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "Na forma de dragão, o E dela deixa uma área em chamas que conta como queimadura, então cada tick reduz a recarga das habilidades básicas dela."
 }

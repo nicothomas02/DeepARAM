@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W của cô bắn đạn mỗi lần dùng phép bổ trợ, và Đánh Dấu hồi nhanh hơn nghĩa là dùng nhiều hơn.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W của cô bắn đạn mỗi lần dùng phép bổ trợ, nên ba lượt Tốc Biến là ba loạt bắn.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q của hắn áp dụng hiệu ứng đòn đánh ở mỗi nhát chém, nên mỗi nhát chém giảm thời gian hồi chiêu của hắn.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E của cô ấy được tính 65% là sát thương theo thời gian, và mỗi nhịp chỉ được tính khi cô ấy đứng cách 600 đơn vị trở lên."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E của cô ấy được tính 65% là sát thương theo thời gian, và mỗi nhịp chỉ được tính khi cô ấy đứng cách 600 đơn vị trở lên.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Nhện con của cô ấy được tính là thú triệu hồi, nên đánh mạnh hơn và trụ lâu hơn.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Xúc tu của cô ấy được tính là thú triệu hồi, nên đánh mạnh hơn và trụ lâu hơn.",
+ "His saplings are pets, so they hit harder and last longer.": "Cây non của anh ấy được tính là thú triệu hồi, nên đánh mạnh hơn và trụ lâu hơn.",
+ "His W health stacks are permanent, so he gains twice as many.": "Cộng dồn máu từ W của anh ấy là vĩnh viễn, nên anh ấy nhận gấp đôi.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Hào quang nội tại của anh ấy gây sát thương theo thời gian, nên được tính là thiêu đốt và mỗi nhịp giảm hồi chiêu các kỹ năng cơ bản của anh ấy.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Bẫy W của cô ấy gây sát thương theo thời gian, nên được tính là thiêu đốt và mỗi nhịp giảm hồi chiêu các kỹ năng cơ bản của cô ấy.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Cây non anh ấy ném vào bụi gây sát thương theo thời gian, nên được tính là thiêu đốt và mỗi nhịp giảm hồi chiêu các kỹ năng cơ bản của anh ấy.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "Ở dạng rồng, E của cô ấy để lại vùng lửa được tính là thiêu đốt, nên mỗi nhịp giảm hồi chiêu các kỹ năng cơ bản của cô ấy."
 }

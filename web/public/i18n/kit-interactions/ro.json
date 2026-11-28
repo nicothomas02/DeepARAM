@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "W-ul ei trage proiectilele la fiecare vrajă de invocator folosită, iar un Marcaj mai rapid înseamnă mai multe folosiri.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "W-ul ei trage proiectilele la fiecare vrajă de invocator folosită, deci trei încărcături de Flash înseamnă trei salve.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Q-ul lui aplică efectele la lovire la fiecare lovitură, așa că fiecare lovitură îi scurtează timpii de reîncărcare.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E-ul ei contează la 65% ca daune în timp, iar fiecare tic contează doar cât timp rămâne la 600 de unități sau mai mult."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "E-ul ei contează la 65% ca daune în timp, iar fiecare tic contează doar cât timp rămâne la 600 de unități sau mai mult.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Păianjenii ei sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Tentaculele ei sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "His saplings are pets, so they hit harder and last longer.": "Puieții lui sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "His W health stacks are permanent, so he gains twice as many.": "Cumulurile de viață din W sunt permanente, deci primește de două ori mai multe.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Aura lui pasivă dă daune în timp, deci contează ca arsură și fiecare tic scurtează reîncărcarea abilităților lui de bază.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Capcanele din W dau daune în timp, deci contează ca arsuri și fiecare tic scurtează reîncărcarea abilităților ei de bază.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Puieții lui aruncați într-un tufiș dau daune în timp, deci contează ca arsuri și fiecare tic scurtează reîncărcarea abilităților lui de bază.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "În forma de dragon, E-ul ei lasă o zonă în flăcări care contează ca arsură, deci fiecare tic scurtează reîncărcarea abilităților ei de bază."
 }

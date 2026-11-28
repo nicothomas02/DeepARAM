@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "她的W每次施放召唤师技能都会射出飞弹，标记转得越快，施放次数越多。",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "她的W每次施放召唤师技能都会射出飞弹，所以三层闪现就是三轮飞弹。",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "他的Q每次斩击都会触发攻击特效，所以每次斩击都会缩短他的冷却。",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持续伤害计为65%，并且每一跳只有在她保持600码以上距离时才算。"
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "她的E按持续伤害计为65%，并且每一跳只有在她保持600码以上距离时才算。",
+ "Her spiderlings are pets, so they hit harder and last longer.": "她的小蜘蛛算作宠物，所以伤害更高、更耐打。",
+ "Her tentacles are pets, so they hit harder and last longer.": "她的触手算作宠物，所以伤害更高、更耐打。",
+ "His saplings are pets, so they hit harder and last longer.": "他的树苗算作宠物，所以伤害更高、更耐打。",
+ "His W health stacks are permanent, so he gains twice as many.": "他W的生命值层数是永久的，所以获得翻倍。",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "他的被动光环造成持续伤害，算作灼烧，每跳都会缩短他基础技能的冷却。",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "她W的陷阱造成持续伤害，算作灼烧，每跳都会缩短她基础技能的冷却。",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "他扔进草丛的树苗造成持续伤害，算作灼烧，每跳都会缩短他基础技能的冷却。",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "龙形态下她的E会留下燃烧区域，算作灼烧，所以每跳都会缩短她基础技能的冷却。"
 }

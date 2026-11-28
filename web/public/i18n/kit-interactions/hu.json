@@ -73,5 +73,13 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, a gyorsabb Jelölés pedig több használatot jelent.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "A Q-ja minden csapásnál találati hatásokat alkalmaz, így minden csapás csökkenti a töltési idejét.",
- "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Az E-je 65%-kal számít időbeli sebzésként, és minden tick csak akkor számít, ha legalább 600 egység távolságban marad."
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Az E-je 65%-kal számít időbeli sebzésként, és minden tick csak akkor számít, ha legalább 600 egység távolságban marad.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "A pókocskái háziállatnak számítanak, így nagyobbat ütnek és tovább bírják.",
+ "Her tentacles are pets, so they hit harder and last longer.": "A csápjai háziállatnak számítanak, így nagyobbat ütnek és tovább bírják.",
+ "His saplings are pets, so they hit harder and last longer.": "A csemetéi háziállatnak számítanak, így nagyobbat ütnek és tovább bírják.",
+ "His W health stacks are permanent, so he gains twice as many.": "A W-ből kapott életerő-töltései tartósak, így kétszer annyit kap.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "A passzív aurája idővel sebez, ezért égésnek számít, és minden tick csökkenti az alapképességei töltési idejét.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "A W csapdái idővel sebeznek, ezért égésnek számítanak, és minden tick csökkenti az alapképességei töltési idejét.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "A bokorba dobott csemetéi idővel sebeznek, ezért égésnek számítanak, és minden tick csökkenti az alapképességei töltési idejét.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "Sárkányalakban az E-je égő területet hagy, ami égésnek számít, így minden tick csökkenti az alapképességei töltési idejét."
 }
