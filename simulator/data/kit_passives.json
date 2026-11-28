@@ -323,5 +323,17 @@
    "ap_per_bonus_hp": 0.0333
   },
   "why": "Crimson Pact: 3.33% of bonus Health as ability power and 160% of ability power as bonus Health; the two do not stack with each other (League wiki: \"gains (3.333% bonus health) as ability power and (160% AP) as bonus health. These two bonuses do not stack with each other\"). Was not modeled (champion deep review 2026-11-28)"
+ },
+ "Xayah": {
+  "effects": {
+   "feather_duration": 6,
+   "feather_stacks_per_cast": 3,
+   "feather_stacks_max": 5,
+   "feather_stacks_duration": 8,
+   "feather_falloff": 0.05,
+   "feather_floor": 0.1,
+   "feather_crit_amp": 0.5
+  },
+  "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted"
  }
 }
