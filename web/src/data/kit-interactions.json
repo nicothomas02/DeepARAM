@@ -731,7 +731,8 @@
    "keys": [
     "Q"
    ],
-   "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns."
+   "text": "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.",
+   "confirmed": true
   }
  ]
 }

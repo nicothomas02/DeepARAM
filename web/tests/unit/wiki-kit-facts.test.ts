@@ -9,7 +9,7 @@ import { rankUpLabels } from "@/lib/rank-ups";
 
 // Rules that rest on niche wiki facts, checked against the wiki's own ability text (data/wiki/kit_facts.json,
 // refreshed by data/wiki/kit_facts.py). Nico 2026-11-28: "understand even the most niche details from the wiki".
-type Ability = { slot: string; name: string; crit: "scales" | "can" | null };
+type Ability = { slot: string; name: string; crit: "scales" | "can" | null; onhit?: { effectiveness: number[] } };
 type Champ = { name: string; abilities: Ability[]; conversions?: string[]; rank_ups?: Record<string, string> };
 const FACTS = JSON.parse(readFileSync(join(process.cwd(), "..", "data", "wiki", "kit_facts.json"), "utf8")).champions as Record<string, Champ>;
 
@@ -40,7 +40,8 @@ describe("wiki kit facts", () => {
   });
 
   it("adds Jeweled Gauntlet and Bracelet rows only on abilities the wiki says can already crit", () => {
-    const rows = (wikiRows as { interactions: { champion: string; augment: number; keys: string[] }[] }).interactions;
+    const rows = (wikiRows as { interactions: { champion: string; augment: number; keys: string[] }[] }).interactions
+      .filter((r) => r.augment !== 1058);
     expect(rows.length).toBeGreaterThan(10);
     for (const r of rows) {
       expect([1048, 3123]).toContain(r.augment);
@@ -58,6 +59,32 @@ describe("wiki kit facts", () => {
     expect(has("Lucian", 3123, "R")).toBe(true);
     expect(has("Jhin", 3123, "R")).toBe(false);
     expect(has("MissFortune", 1048, "Q")).toBe(false);
+  });
+
+  it("adds Mystic Punch rows on exactly the abilities that apply on-hit (Nico 2026-11-28: they trigger it)", () => {
+    const rows = (wikiRows as { interactions: { champion: string; augment: number; keys: string[] }[] }).interactions
+      .filter((r) => r.augment === 1058);
+    const expected = Object.entries(FACTS)
+      .map(([alias, c]) => [alias, [...new Set(c.abilities.filter((a) => a.onhit && "QWER".includes(a.slot) && a.slot).map((a) => a.slot))]] as const)
+      .filter(([, keys]) => keys.length);
+    expect(rows.length).toBe(expected.length);
+    for (const [alias, keys] of expected) {
+      const r = rows.find((x) => x.champion === alias);
+      expect(r?.keys.slice().sort(), alias).toEqual(keys.slice().sort());
+    }
+    // Wiki: Fiora's Lunge, Yasuo's Steel Tempest and Ezreal's Mystic Shot apply on-hit; Nocturne's and Samira's
+    // on-hits come only from their innate empowered attacks, which are basic attacks anyway.
+    const keysOf = (c: string) => rows.find((r) => r.champion === c)?.keys ?? [];
+    expect(keysOf("Fiora")).toContain("Q");
+    expect(keysOf("Yasuo")).toContain("Q");
+    expect(keysOf("Ezreal")).toContain("Q");
+    expect(keysOf("Nocturne")).toEqual([]);
+    expect(keysOf("Samira")).toEqual([]);
+    // Master Yi keeps his hand-written row, now confirmed.
+    const yi = allKitInteractions().filter((x) => x.champion === "MasterYi" && x.augment === 1058);
+    expect(yi).toHaveLength(1);
+    expect(yi[0].confirmed).toBe(true);
+    expect(yi[0].source).toBeUndefined();
   });
 
   it("lets a hand-written row win over a generated one for the same pair", () => {

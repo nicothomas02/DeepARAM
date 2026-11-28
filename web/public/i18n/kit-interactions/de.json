@@ -74,5 +74,6 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Ihr W feuert seine Geschosse bei jeder Beschwörerzauber-Nutzung, also bringen drei Blitz-Ladungen drei Salven.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Sein Q löst bei jedem Schlag Treffereffekte aus, daher verkürzt jeder Schlag seine Abklingzeiten.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Ihr E zählt als Schaden über Zeit zu 65 %, und jeder Tick zählt nur, solange sie 600 oder mehr Einheiten entfernt bleibt.",
- "Already crits, so this augment adds only its crit chance here.": "Trifft bereits kritisch, daher bringt diese Verstärkung hier nur ihre kritische Trefferchance."
+ "Already crits, so this augment adds only its crit chance here.": "Trifft bereits kritisch, daher bringt diese Verstärkung hier nur ihre kritische Trefferchance.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Löst Treffereffekte aus, daher verkürzt jeder Treffer auch deine Abklingzeiten."
 }

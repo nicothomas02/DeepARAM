@@ -74,5 +74,6 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Su W dispara sus proyectiles con cada hechizo de invocador, así que tres cargas de Destello son tres ráfagas.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Su Q aplica efectos al impactar en cada golpe, así que cada golpe reduce sus enfriamientos.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Su E cuenta al 65% como daño en el tiempo, y cada tic solo cuenta mientras ella se mantenga a 600 unidades o más.",
- "Already crits, so this augment adds only its crit chance here.": "Ya puede ser crítico, así que este aumento solo suma aquí su probabilidad de crítico."
+ "Already crits, so this augment adds only its crit chance here.": "Ya puede ser crítico, así que este aumento solo suma aquí su probabilidad de crítico.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplica efectos al impactar, así que cada impacto también reduce tus enfriamientos."
 }

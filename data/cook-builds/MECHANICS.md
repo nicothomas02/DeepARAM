@@ -28,6 +28,8 @@ stray tag; check the wiki text when a tag decides the build.
   ultimate (Nico).
 - **Ethereal Weapon:** ability on-hits trigger Mystic Punch (Nico), and on-hit augments too (Firebrand, Light 'Em Up,
   Tickle Monster...), which opens a lot of combinations (Nico).
+- **Mystic Punch:** an ability that applies on-hit effects on its own (Master Yi's Q, Fiora's Q, Yasuo's Q, Ezreal's
+  Q) triggers it too, despite the text's "basic attacks" (Nico, 2026-11-28). Kit notes come from data/wiki/kit_facts.py.
 - **Mystic Punch:** its game value `MinCDR = 0.5` is not a half-cooldown cap: Hecarim with Ethereal Weapon + Mystic
   Punch casts Q nonstop (Nico). The Simulator reads it as a 0.5-second floor on what's left of a cooldown.
 - **Skilled Sniper:** Ziggs' Satchel Charge gets the full 80% refund (Nico).

@@ -74,5 +74,6 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Její W vystřelí střely při každém použití vyvolávačova kouzla, takže tři náboje Záblesku jsou tři salvy.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Jeho Q aplikuje efekty při zásahu při každém úderu, takže každý úder zkracuje jeho přebíjení.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Její E se počítá na 65 % jako poškození v čase a každý tik se počítá, jen když zůstane 600 a více jednotek daleko.",
- "Already crits, so this augment adds only its crit chance here.": "Už kriticky zasahuje, takže toto vylepšení zde přidá jen svou šanci na kritický zásah."
+ "Already crits, so this augment adds only its crit chance here.": "Už kriticky zasahuje, takže toto vylepšení zde přidá jen svou šanci na kritický zásah.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Aplikuje efekty při zásahu, takže každý zásah zkracuje i tvé přebíjení."
 }

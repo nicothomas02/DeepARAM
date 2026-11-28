@@ -74,5 +74,6 @@
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "A W-je minden idézővarázslatnál kilövi a lövedékeit, így három Villanás-töltet három sorozat.",
  "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "A Q-ja minden csapásnál találati hatásokat alkalmaz, így minden csapás csökkenti a töltési idejét.",
  "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Az E-je 65%-kal számít időbeli sebzésként, és minden tick csak akkor számít, ha legalább 600 egység távolságban marad.",
- "Already crits, so this augment adds only its crit chance here.": "Már most is kritikusat sebezhet, így ez a fejlesztés itt csak a kritikus esélyét adja hozzá."
+ "Already crits, so this augment adds only its crit chance here.": "Már most is kritikusat sebezhet, így ez a fejlesztés itt csak a kritikus esélyét adja hozzá.",
+ "Applies on-hit effects, so each hit also cuts your cooldowns.": "Találati hatásokat alkalmaz, így minden találat a töltési idődet is csökkenti."
 }

@@ -233,6 +233,332 @@
    "text": "Already crits, so this augment adds only its crit chance here.",
    "confirmed": true,
    "source": "wiki"
+  },
+  {
+   "champion": "Akshan",
+   "augment": 1058,
+   "keys": [
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Aphelios",
+   "augment": 1058,
+   "keys": [
+    "Q",
+    "R"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Ashe",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Azir",
+   "augment": 1058,
+   "keys": [
+    "W"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Belveth",
+   "augment": 1058,
+   "keys": [
+    "Q",
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Briar",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Elise",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Evelynn",
+   "augment": 1058,
+   "keys": [
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Ezreal",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Fiora",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Fizz",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Gangplank",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Irelia",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Katarina",
+   "augment": 1058,
+   "keys": [
+    "E",
+    "R"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Kayle",
+   "augment": 1058,
+   "keys": [
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Locke",
+   "augment": 1058,
+   "keys": [
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "MasterYi",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "MissFortune",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Pantheon",
+   "augment": 1058,
+   "keys": [
+    "W"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Renekton",
+   "augment": 1058,
+   "keys": [
+    "W"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Senna",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Smolder",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Twitch",
+   "augment": 1058,
+   "keys": [
+    "R"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Urgot",
+   "augment": 1058,
+   "keys": [
+    "W"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Viego",
+   "augment": 1058,
+   "keys": [
+    "Q",
+    "R"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Volibear",
+   "augment": 1058,
+   "keys": [
+    "W"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Warwick",
+   "augment": 1058,
+   "keys": [
+    "Q",
+    "R"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Yasuo",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Yone",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Zaahen",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Zac",
+   "augment": 1058,
+   "keys": [
+    "Q"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
+  },
+  {
+   "champion": "Zeri",
+   "augment": 1058,
+   "keys": [
+    "Q",
+    "E"
+   ],
+   "text": "Applies on-hit effects, so each hit also cuts your cooldowns.",
+   "confirmed": true,
+   "source": "wiki"
   }
  ]
 }
