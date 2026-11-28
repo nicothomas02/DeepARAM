@@ -11,7 +11,8 @@ Writes data/aramhex/patches/<patch>/ with [games, wins] pairs:
   heroes.json        {champion: [g, w]}
   augments.json      {champion: {augment: [g, w]}}
   spells.json        {champion: {"4+32": [g, w]}}           (pairs with at least MIN_SPELL_GAMES)
-  items.json         {champion: {"all": [g, w], "items": {item: [g, w]}}}   finished items (no item augments)
+  items.json         {champion: {"all": [g, w], "items": {item: [g, w]}}}   finished items (no item augments); a
+                     transformed item (Seraph's, Muramana, Fimbulwinter, Diadem) counts under the item it came from
   boots.json         {champion: {"all": [g, w], "items": {boots: [g, w]}}}  boots held at game end
   cores.json         {champion: [[items...], g, w]}          ordered, first three legendary items
   destiny.json       {champion: {"all": [g, w or null], "items": {item: [g, w]}}}  Weapon of Destiny's first legendary
@@ -41,6 +42,52 @@ MIN_SPELL_GAMES = 30
 MIN_ITEM_GAMES = 30
 # Boots: everything Boots (1001) builds into, in AramHex's own item data.
 BOOTS_ROOT = "1001"
+# The game's own item data (CommunityDragon copy hosted by the site): specialRecipe says which item an item transforms
+# from (Seraph's Embrace <- Archangel's Staff, Muramana <- Manamune, Fimbulwinter <- Winter's Approach, Diadem of Songs
+# <- Whispering Circlet).
+ITEM_LIST = os.path.join(HERE, "..", "..", "web", "public", "assets", "cd", "latest", "plugins", "rcp-be-lol-game-data",
+                         "global", "default", "v1", "items.json")
+
+
+def transforms():
+    """{transformed item id: the item it transforms from}, from the game's specialRecipe field."""
+    try:
+        with open(ITEM_LIST) as f:
+            return {str(it["id"]): str(it["specialRecipe"]) for it in json.load(f)
+                    if it.get("specialRecipe") and it["specialRecipe"] != it["id"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def with_transformed(clean, raw, recipe):
+    """AramHex's hero_items.json (the 'clean' table) leaves out transformed items: no Seraph's Embrace, Muramana,
+    Fimbulwinter or Diadem of Songs on any champion, so their buyers vanished and only players who never finished the
+    transform stayed under Archangel's / Manamune / Winter's Approach / Whispering Circlet (Ryze's Archangel's read
+    1.6% of games at 38% won; the raw table has Seraph's on most Ryze players). hero_items_raw.json has them. Each
+    transformed item's games and wins are added to the item it came from, scaled to the clean table's population by
+    that champion's own base-item ratio (clean / raw games of the base item; the whole-table ratio when the base has
+    fewer than 300 raw games). A player can't hold both (one item becomes the other). Rows are [games, wins]."""
+    if not raw or not recipe:
+        return clean
+    out = {}
+    for h, rows in clean.items():
+        rows = dict(rows)
+        rraw = raw.get(h) or {}
+        tot_c = sum(r[0] for r in rows.values())
+        tot_r = sum(int(r["games"]) for i, r in rraw.items() if i in rows)
+        for t, base in recipe.items():
+            r = rraw.get(t)
+            if not r or t in rows or not int(r["games"]):
+                continue
+            b_raw = int((rraw.get(base) or {}).get("games", 0))
+            b_clean = rows.get(base, [0, 0])[0]
+            k = b_clean / b_raw if b_raw >= 300 else (tot_c / tot_r if tot_r else 0)
+            if not k:
+                continue
+            g, w = rows.get(base, [0, 0])
+            rows[base] = [g + round(int(r["games"]) * k), w + round(int(r["wins"]) * k)]
+        out[h] = rows
+    return out
 
 
 def get(src, path):
@@ -84,10 +131,13 @@ def convert(src, ds, prev_hashes):
     carried = []
     items = load("hero_items.json")
     denom = load("equipment_recommendation_heroes.json")
+    recipe = transforms()
     if items and denom:
+        rows = with_transformed({h: {i: gw(r) for i, r in v.items()} for h, v in items.items()},
+                                load("hero_items_raw.json"), recipe)
         dump(os.path.join(out, "items.json"), {
-            h: {"all": gw(denom[h]), "items": {i: gw(r) for i, r in v.items() if r["games"] >= MIN_ITEM_GAMES}}
-            for h, v in items.items() if h in denom})
+            h: {"all": gw(denom[h]), "items": {i: r for i, r in v.items() if r[0] >= MIN_ITEM_GAMES}}
+            for h, v in rows.items() if h in denom})
         written.append("items")
     hold = load("hero_item_holdings.json")
     eq = load("equipment_heroes.json")
@@ -150,9 +200,11 @@ def convert(src, ds, prev_hashes):
         bit = load(f"bands/{band}/hero_items.json")
         bden = load(f"bands/{band}/equipment_recommendation_heroes.json")
         if bit and bden:
+            brows = with_transformed({h: {i: gw(r) for i, r in v.items()} for h, v in bit.items()},
+                                     load(f"bands/{band}/hero_items_raw.json"), recipe)
             dump(os.path.join(out, "bands", band, "items.json"), {
-                h: {"all": gw(bden[h]), "items": {i: gw(r) for i, r in v.items() if r["games"] >= MIN_ITEM_GAMES}}
-                for h, v in bit.items() if h in bden})
+                h: {"all": gw(bden[h]), "items": {i: r for i, r in v.items() if r[0] >= MIN_ITEM_GAMES}}
+                for h, v in brows.items() if h in bden})
         bhold = load(f"bands/{band}/hero_item_holdings.json")
         beq = load(f"bands/{band}/equipment_heroes.json")
         if bhold and beq and boots_ids:

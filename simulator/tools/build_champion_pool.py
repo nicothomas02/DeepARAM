@@ -879,6 +879,10 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 for stat, amt in v.get(h["calc"], {}).items():
                     h["scaling"][stat] = round_coef(h["scaling"].get(stat, 0) + amt)
+        elif k == "true_share":  # {calc name: share or {base, per_level}} dealt as true damage (Gwen Q centre)
+            for h in a["hits"]:
+                if h["calc"] in v:
+                    h["true_share"] = v[h["calc"]]
         elif k == "alt_calcs":  # damage numbers that replace the main hit rather than add to it
             for h in a["hits"]:
                 if h["calc"] in v:
