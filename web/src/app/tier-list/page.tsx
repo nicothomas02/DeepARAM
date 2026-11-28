@@ -30,6 +30,7 @@ import Intro from "@/components/Intro";
 import { T } from "@/components/I18n";
 import HowRankings from "@/components/HowRankings";
 import ItemIndex from "@/components/ItemIndex";
+import { itemWords } from "@/lib/item-keywords";
 import { PICK_TAG_SHARE } from "@/lib/augment-policy";
 import { augmentStages, championAugmentReliance, itemEstimate, powerCurveLists } from "@/lib/estimates";
 import { itemPages } from "@/lib/item-pages";
@@ -265,6 +266,7 @@ export default function TierListPage() {
       popularity,
       tier,
       deepScore,
+      words: itemWords(id).join(" "),
       winRate: est?.winRate ?? null,
       lift: est?.lift ?? null,
       buildShare: est?.buildShare ?? null,

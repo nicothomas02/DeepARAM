@@ -514,6 +514,7 @@ def main():
     if args.refresh:  # the other languages' champion, item and augment names follow the patch too
         subprocess.run([sys.executable, os.path.join(HERE, "fetch_names.py")], check=False)
         subprocess.run([sys.executable, os.path.join(HERE, "fetch_item_groups.py")], check=False)
+        subprocess.run([sys.executable, os.path.join(HERE, "fetch_item_keywords.py")], check=False)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { ITEM_TAGS, TAG_GROUPS, itemTag } from "@/lib/item-tags";
 import { ITEM_TIER_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { getParam, setParams } from "@/lib/url-state";
-import { useNames, useT } from "./I18n";
+import { useItemWords, useNames, useT } from "./I18n";
 
 // Items index (the Tier List's Items tab, ?tab=items&itag=crit,as&iq=…; the params are prefixed so they don't
 // clash with the champion table's), laid out like the Champions tab: colour-coded tag filters under a "Filter by
@@ -32,6 +32,8 @@ type Item = {
   granted: boolean;
   /** Estimated share of its builds at the 1st, 2nd and 3rd item slot. */
   slots: number[];
+  /** The game's own shop search words in English ("ninja tabi"), so search finds items by them too. */
+  words?: string;
 };
 
 // Quick filters above the tag fold: the build slot it's usually bought at (a quarter or more of its builds there,
@@ -78,6 +80,7 @@ export default function ItemIndex({ items }: { items: Item[] }) {
   const t = useT("items");
   const tr = t; // for maps whose item is named t
   const names = useNames();
+  const localWords = useItemWords();
   const name = (i: Item) => names("items", i.id, i.name);
   const [picked, setPicked] = useState<string[]>([]);
   const [query, setQuery] = useState("");
@@ -108,10 +111,10 @@ export default function ItemIndex({ items }: { items: Item[] }) {
         inCat(i) &&
         (!slot || (i.slots[Number(slot)] ?? 0) >= 0.25) &&
         (!noGranted || (!i.granted && i.tier !== "reward")) &&
-        (!q || textMatches(`${i.name} ${name(i)}`.toLowerCase(), q)),
+        (!q || textMatches(`${i.name} ${name(i)} ${i.words ?? ""} ${localWords(i.id)}`.toLowerCase(), q)),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps -- name follows names
-  }, [items, picked, query, names, slot, cat, noGranted]);
+  }, [items, picked, query, names, localWords, slot, cat, noGranted]);
   const count = (key: string) => shown.filter((i) => i.tags.includes(key)).length;
 
   const toggle = (key: string) => {
