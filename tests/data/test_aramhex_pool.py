@@ -30,6 +30,13 @@ def test_builds_carry_pooled_augments():
     with open(os.path.join(ROOT, "data", "cn", "builds", "202.json")) as f:
         b = json.load(f)
     rows = b["augments"]["all"]
+    live = ah.live_patch()
+    if not ah.has(live, "augments"):
+        # A new patch's first days (patch-day rehearsal 2026-11-28): 101 has opened the patch, AramHex hasn't published
+        # it yet (it updates every 2-4 days), so merge.py leaves the live builds on 101: no real games, nothing to pool.
+        assert b.get("aramhex_patch") != live
+        assert not any("pooled" in r or "games" in r for r in rows)
+        return
     pooled = [r for r in rows if "pooled" in r]
     assert pooled, "no pooled augment rows on Jhin"
     for r in pooled:
