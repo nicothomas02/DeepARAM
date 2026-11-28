@@ -15,7 +15,7 @@ import type { Rated } from "./card-score";
  */
 export type SkillOrderRow = Rated & { max: string[]; levels: string[]; deepScore?: number; games: number };
 type Raw = { max: string; games: number; wins: number; levels: string };
-type File = { champions: Record<string, { all: Raw[]; styles: Record<string, Raw[]> }> };
+type File = { champions: Record<string, { all: Raw[]; styles: Record<string, Raw[]>; ranks?: number[] }> };
 
 /** A build style uses its own orders once this many of its players have them; else the champion's. */
 export const MIN_STYLE_PLAYERS = 20;
@@ -43,4 +43,10 @@ export function skillOrders(id: number): { all: SkillOrderRow[]; styles: Record<
   for (const [style, raw] of Object.entries(c.styles ?? {}))
     if (raw.reduce((s, r) => s + r.games, 0) >= MIN_STYLE_PLAYERS) styles[style] = score(raw);
   return { all: score(c.all ?? []), styles };
+}
+
+/** The champion's Q, W, E and R max ranks (Data Dragon), only when they aren't the usual 5/5/5/3: Udyr's four stances
+ *  take six ranks each, so his R is maxed like a basic ability; Nidalee's R has four ranks from level 1. */
+export function skillRanks(id: number): number[] | null {
+  return readRepoJson<File>("data/estimates/skill_orders.json")?.champions[String(id)]?.ranks ?? null;
 }

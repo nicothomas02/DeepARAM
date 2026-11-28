@@ -187,5 +187,7 @@
  "Top picker": "Più scelto da",
  "The champion who picks this augment most often.": "Il campione che sceglie più spesso questo augment.",
  "Used for": "A cosa serve",
- "What it's for, in the Mayhem shop's own words.": "A cosa serve, con le parole del negozio di Mayhem."
+ "What it's for, in the Mayhem shop's own words.": "A cosa serve, con le parole del negozio di Mayhem.",
+ "Best with": "Ideale con",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "I tre migliori compagni di ogni campione per aumento del tasso di vittoria: quanto vincono di più insieme rispetto a quanto prevedono i loro tassi. Solo compagni presenti in almeno lo 0,8% delle sue partite (come nelle pagine dei campioni)."
 }

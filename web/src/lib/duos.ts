@@ -14,7 +14,7 @@ import { championTagData, championTags } from "./champion-tags";
 //
 // delta: the pair's synergy, how much more it wins than the two champions' own win rates predict
 // (lib/synergy.ts); the pair's raw win rate isn't shown, it mostly echoes the two champions' own. pick_rate: how often the first champion has the second as a teammate.
-// The champion with the bigger share of its team's damage is listed first.
+// The champion with the bigger share of its team's damage is listed first. pick_rate_b: the same the other way round.
 //
 // delta (shown as "Win rate boost"): the pair's synergy, adjusted for how often it's played, the same
 // confidence step the champion DeepScore uses (lib/tiers.ts). A pair's games are its pick rate times the first
@@ -41,6 +41,8 @@ export type DuoRow = {
   pair: string;
   delta: number;
   pick_rate: number;
+  /** How often the second champion has the first as a teammate (the Duos tab's best partners per champion). */
+  pick_rate_b: number;
   roles: string;
   noCC: string;
   games: number | null;
@@ -214,6 +216,7 @@ function build() {
         pair: `${x} ${y}`,
         delta: measured,
         pick_rate: withMate(first, second),
+        pick_rate_b: withMate(second, first),
         roles: [roles.get(first), roles.get(second)].filter(Boolean).join(" + "),
         // Marked when neither champion can lock an enemy down (lib/cc.ts).
         noCC: pairLacksHardCC(x, y) ? "No hard CC" : "",

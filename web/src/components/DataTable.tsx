@@ -20,7 +20,7 @@ import type { TagInfo } from "@/lib/tag-info";
 export type Column = {
   key: string;
   label: string;
-  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags";
+  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates";
   sortable?: boolean;
   /** For "augment" columns: the row key holding the augment id, for its icon; for "item" and "ability" columns, the
    *  icon's address. "items" columns hold several items: names, icons (iconKey) and pages (hrefKey), each joined by "|". */
@@ -126,7 +126,7 @@ function TierChip({ tier, was, edge }: { tier: string; was: Row[string] | undefi
 
 // Numbers get a colour where it means something: win rates above or below an even 50%, and changes up or down.
 function cellClass(c: Column, v: Row[string]) {
-  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags"].includes(c.format)) return "";
+  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format)) return "";
   const n = Number(v);
   if (v === null || v === "" || Number.isNaN(n)) return "num";
   if (c.format === "pct" && /win/.test(c.key)) return n >= 0.52 ? "num wr-high" : n <= 0.48 ? "num wr-low" : "num";
@@ -274,6 +274,44 @@ function Champion({ id }: { id: string }) {
     </RowLink>
   ) : (
     named
+  );
+}
+
+// A champion's best teammates (the Duos tab's default view): each "id:boost" in the cell, joined by "|", shown as the
+// teammate's icon and name (icon only on phones) with its win rate boost; each opens the teammate's page.
+function Mates({ cell, pts }: { cell: string; pts: (n: string) => string }) {
+  const names = useNames();
+  return (
+    <span className="mates">
+      {cell
+        .split("|")
+        .filter(Boolean)
+        .map((m) => {
+          const [id, d] = m.split(":");
+          const name = names("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
+          const boost = show(Number(d), "pts", pts);
+          const body = (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/icons/champions/${id}.webp`} alt="" width={24} height={24} loading="lazy" />
+              <span className="nm">{name}</span>
+              <span className={Number(d) >= 0 ? "mate-boost delta-up" : "mate-boost delta-down"}>
+                <span className="mate-full">{boost}</span>
+                <span className="mate-short">{tenths(Math.abs(Number(d)))}</span>
+              </span>
+            </>
+          );
+          return id in championIds ? (
+            <RowLink key={id} className="cell-link mate" href={`/champions/${id}`} title={`${name}: ${boost}`}>
+              {body}
+            </RowLink>
+          ) : (
+            <span key={id} className="mate" title={`${name}: ${boost}`}>
+              {body}
+            </span>
+          );
+        })}
+    </span>
   );
 }
 
@@ -459,7 +497,7 @@ export default function DataTable({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags"].includes(c.format) ? "num" : "")}
+                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format) ? "num" : "")}
                   aria-sort={c.sortable !== false && sort.key === (c.sortKey ?? c.key) ? (sort.desc ? "descending" : "ascending") : undefined}
                 >
                   {c.sortable === false ? (
@@ -496,6 +534,8 @@ export default function DataTable({
                           </small>
                         )}
                       </>
+                    ) : c.format === "mates" ? (
+                      <Mates cell={String(r[c.key] ?? "")} pts={pts} />
                     ) : c.format === "champion-icon" ? (
                       r[c.key] ? <ChampionIcon id={String(r[c.key])} /> : "–"
                     ) : c.format === "item" ? (

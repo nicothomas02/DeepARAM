@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "O abilitate rotativă potrivit wiki, așa că dă mai multe daune și revine mai repede.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Poate da lovituri critice, iar acestea vindecă și ele, așa că un build de critic se vindecă din această abilitate.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Cât timp Q-ul ei e activ, primește și 100 de rază de atac și 40% viteză de atac.",
- "She can't cast her R while this augment's barrage is firing.": "Nu își poate folosi R-ul cât timp trage salva acestei augmentări."
+ "She can't cast her R while this augment's barrage is firing.": "Nu își poate folosi R-ul cât timp trage salva acestei augmentări.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Cât timp Q-ul ei e activ, primește și 150 de rază de atac și 75% viteză de atac.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Păianjenii ei sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Tentaculele ei sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "His saplings are pets, so they hit harder and last longer.": "Puieții lui sunt animale de companie, deci lovesc mai tare și rezistă mai mult.",
+ "His W health stacks are permanent, so he gains twice as many.": "Cumulurile de viață din W sunt permanente, deci primește de două ori mai multe.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Aura lui pasivă dă daune în timp, deci contează ca arsură și fiecare tic scurtează reîncărcarea abilităților lui de bază.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Capcanele din W dau daune în timp, deci contează ca arsuri și fiecare tic scurtează reîncărcarea abilităților ei de bază.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Puieții lui aruncați într-un tufiș dau daune în timp, deci contează ca arsuri și fiecare tic scurtează reîncărcarea abilităților lui de bază.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "În forma de dragon, E-ul ei lasă o zonă în flăcări care contează ca arsură, deci fiecare tic scurtează reîncărcarea abilităților ei de bază."
 }

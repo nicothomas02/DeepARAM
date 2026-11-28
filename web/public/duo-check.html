@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f17">
+<title>Screen check</title>
+<!-- Hidden, unlinked test page (Nico, 2026-11-28): measures how much of a folded iPhone Duo's screen Safari gives
+     a web page, to decide whether the site's tab bar could run down the right edge instead of along the bottom.
+     The red line is the page's own right edge; the green line is where iOS says content is safe (safe-area inset). -->
+<style>
+  :root { color-scheme: dark; --sr: env(safe-area-inset-right, 0px); --sl: env(safe-area-inset-left, 0px);
+          --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b0f17; color: #e8ecf4; font: 16px/1.4 -apple-system, system-ui, sans-serif; }
+  main { padding: calc(var(--st) + 16px) calc(var(--sr) + 28px) calc(var(--sb) + 24px) calc(var(--sl) + 16px); }
+  h1 { font-size: 1.3rem; margin: 0 0 0.4rem; }
+  p { margin: 0.4rem 0; color: #aab3c5; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-variant-numeric: tabular-nums; }
+  td { padding: 0.3rem 0; border-bottom: 1px solid #1f2736; vertical-align: top; }
+  td:last-child { text-align: right; font-weight: 600; padding-left: 0.6rem; overflow-wrap: anywhere; }
+  .verdict { padding: 0.7rem 0.8rem; border-radius: 10px; background: #151c2a; font-weight: 600; margin: 0.6rem 0; }
+  button { font: inherit; color: #0b0f17; background: #7cc4ff; border: 0; border-radius: 999px; padding: 0.55rem 1rem; margin: 0.3rem 0.4rem 0.3rem 0; }
+  button.ghost { background: #1f2736; color: #e8ecf4; }
+  .key span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 0.35rem; }
+  /* The page's own right edge (fixed at right: 0). */
+  .edge { position: fixed; top: 0; bottom: 0; right: 0; width: 6px; background: #ff4d4f; z-index: 5; }
+  /* Where iOS says content is safe from the camera and system bars. */
+  .safe { position: fixed; top: 0; bottom: 0; right: var(--sr); width: 3px; background: #3ddc84; z-index: 4; }
+  /* A sample vertical tab bar, the way the site's bar would sit on the right. */
+  .rail { position: fixed; z-index: 6; right: 0; top: 50%; transform: translateY(-50%);
+          display: none; flex-direction: column; gap: 6px; padding: 10px 6px; padding-right: calc(6px + var(--rail-pad, 0px));
+          background: rgba(21, 28, 42, 0.92); border: 1px solid #2a3446; border-right: 0; border-radius: 18px 0 0 18px; }
+  .rail.on { display: flex; }
+  .rail.safe-pos { right: var(--sr); border-right: 1px solid #2a3446; border-radius: 18px; }
+  .rail b { display: grid; place-items: center; width: 52px; height: 48px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; color: #cfd6e4; }
+  .rail b:first-child { background: #233049; color: #7cc4ff; }
+  #copied { color: #3ddc84; margin-left: 0.3rem; }
+</style>
+</head>
+<body>
+<div class="edge" aria-hidden="true"></div>
+<div class="safe" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-hidden="true"><b>Home</b><b>Tiers</b><b>Sim</b><b>Kitchen</b><b>More</b></nav>
+<main>
+  <h1>Screen check</h1>
+  <p>Open this with the phone folded, upright and then sideways. Look at the right edge of the screen:</p>
+  <p class="key"><span style="background:#ff4d4f"></span>Red line: the farthest right a web page can draw.</p>
+  <p class="key"><span style="background:#3ddc84"></span>Green line: where iOS says it's safe (clear of the camera and system bars).</p>
+  <p>If the red line touches the glass with nothing past it, a right-side bar can reach the edge.</p>
+  <div class="verdict" id="verdict">Measuring…</div>
+  <div>
+    <button type="button" id="railEdge">Sample bar at red line</button>
+    <button type="button" id="railSafe" class="ghost">Sample bar at green line</button>
+    <button type="button" id="railOff" class="ghost">Hide bar</button>
+  </div>
+  <table id="t"></table>
+  <button type="button" id="copy">Copy results</button><span id="copied" aria-live="polite"></span>
+  <p>Send a screenshot (folded upright and sideways), or tap Copy results and paste it in the chat.</p>
+</main>
+<script>
+(function () {
+  var probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+  document.body.appendChild(probe);
+  var rows = [];
+  function px(v) { return Math.round(parseFloat(v) || 0); }
+  function measure() {
+    var cs = getComputedStyle(probe);
+    var ins = { top: px(cs.paddingTop), right: px(cs.paddingRight), bottom: px(cs.paddingBottom), left: px(cs.paddingLeft) };
+    var landscape = innerWidth > innerHeight;
+    var sw = Math.max(screen.width, screen.height), sh = Math.min(screen.width, screen.height);
+    var screenW = landscape ? sw : sh, screenH = landscape ? sh : sw;
+    var vv = window.visualViewport;
+    var edge = document.querySelector(".edge").getBoundingClientRect();
+    var gap = screenW - innerWidth;
+    rows = [
+      ["Held", landscape ? "sideways" : "upright"],
+      ["Page width x height", innerWidth + " x " + innerHeight],
+      ["Visible area", vv ? Math.round(vv.width) + " x " + Math.round(vv.height) : "n/a"],
+      ["Screen width x height", screenW + " x " + screenH],
+      ["Screen width the page doesn't get", gap + " px"],
+      ["Safe area top / right / bottom / left", ins.top + " / " + ins.right + " / " + ins.bottom + " / " + ins.left],
+      ["Red line's right edge", Math.round(edge.right) + " px"],
+      ["Pixel ratio", window.devicePixelRatio],
+      ["Standalone (Home Screen app)", (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "yes" : "no"],
+      ["Browser", navigator.userAgent]
+    ];
+    document.getElementById("t").innerHTML = rows.map(function (r) {
+      return "<tr><td>" + r[0] + "</td><td>" + String(r[1]).replace(/</g, "&lt;") + "</td></tr>";
+    }).join("");
+    var v;
+    if (gap > 2) v = "The page is " + gap + " px narrower than the screen: Safari or iOS keeps a strip for itself, so the red line can't reach the glass on that side.";
+    else if (ins.right > 0) v = "The page reaches the full screen width, but iOS marks " + ins.right + " px on the right as unsafe (camera or system bar). Check whether anything covers the red line.";
+    else v = "The page reaches the full screen width and nothing on the right is marked unsafe: a right-side bar could sit at the edge. Check the red line touches the glass.";
+    document.getElementById("verdict").textContent = v;
+  }
+  var rail = document.getElementById("rail");
+  document.getElementById("railEdge").onclick = function () { rail.className = "rail on"; };
+  document.getElementById("railSafe").onclick = function () { rail.className = "rail on safe-pos"; };
+  document.getElementById("railOff").onclick = function () { rail.className = "rail"; };
+  document.getElementById("copy").onclick = function () {
+    var text = "Screen check\n" + document.getElementById("verdict").textContent + "\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+    var done = function () { document.getElementById("copied").textContent = "Copied"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy this:", text); });
+    else prompt("Copy this:", text);
+  };
+  addEventListener("resize", measure);
+  addEventListener("orientationchange", function () { setTimeout(measure, 300); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", measure);
+  measure();
+})();
+</script>
+</body>
+</html>
