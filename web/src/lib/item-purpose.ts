@@ -52,8 +52,8 @@ export function itemPurpose(
     .flatMap(([champ, c]) => {
       const e = c.items[String(id)];
       if (!e) return [];
-      // A role with no result that tracks real games on its own is left out: supports, until their items' heals
-      // and shields for allies are simulated (Moonstone, Locket, Redemption...), when their rank would mislead.
+      // A role with no result that tracks real games on its own is left out, since its rank would mislead
+      // (supports were, until their items' heals and shields for allies were simulated: #864).
       const keys = DATA.roles[c.role]?.shown ?? [];
       if (!keys.length) return [];
       const alias = ALIAS.get(champ.toLowerCase()) ?? champ;
