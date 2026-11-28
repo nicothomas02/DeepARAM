@@ -16,7 +16,7 @@ export type DamageTypes = {
   /** alias -> the share of the champion's damage that's magic, 0 to 1 (Data Dragon's attack and magic ratings) */
   champions: Record<string, number>;
   /** item id (last four digits, so Mayhem's copies match) -> what it gives: "ad", "ap", "armor", "mr", "crit", "as",
-   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate) */
+   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate), "ranged" (ranged attacks only) */
   items: Record<string, string[]>;
   /** boots ids (last four digits), to tell whether the player has bought boots yet */
   boots: number[];
@@ -39,6 +39,7 @@ type DdItem = {
   from?: string[];
   maps?: Record<string, boolean>;
   description?: string;
+  plaintext?: string;
 };
 
 /** Games a champion needs in the measured split before it replaces Data Dragon's ratings. */
@@ -165,6 +166,9 @@ export function damageTypes(): DamageTypes {
     // "ult": the item's passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance,
     // Experimental Hexplate, Zeke's, Fiendhunter Bolts), so Back To Basics, which seals the ultimate, empties it.
     if (/Ultimate/.test(it.description ?? "")) kinds.push("ult");
+    // "ranged": the item's headline effect only works on ranged attacks (shop summary starts "Ranged attacks":
+    // Runaan's Hurricane's bolts), so Draw Your Sword, which makes you melee, empties it.
+    if (/^Ranged attacks\b/.test(it.plaintext ?? "")) kinds.push("ranged");
     if (kinds.length && !out.items[String(short(id))]) out.items[String(short(id))] = kinds;
   }
   return out;

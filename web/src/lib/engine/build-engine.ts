@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.25";
+export const ENGINE_VERSION = "1.4.26";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -71,6 +71,7 @@ export const RULES: Record<string, Rule> = {
   archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
   critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated')." },
   augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too')." },
+  meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
   sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
   jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
   critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
@@ -89,7 +90,7 @@ export const RULES: Record<string, Rule> = {
   transmuteDraw: { source: "assumption", on: true, why: "Transmute: Gold/Prismatic/Chaos and Pandora's Box draw at random, so their score moves with what is left to draw: the card's own DeepScore on the champion, plus how far the champion's augments still drawable at that tier (minus the ones taken or already shown) sit above or below the full list, times how much a pool's strength moves the card across champions (AramHex 16.21-16.23, 173 champions: Gold 0.34, Prismatic 0.61, Chaos 0.54 on every tier; Pandora's per draw as Prismatic). Pandora's also swaps every augment you hold for a random Prismatic: that draw minus each held augment's score, and held synergy bonuses are lost. The draw is from the champion's own augments: the game files keep per-champion augment pools with a fallback pool per tier, and in Nico's archive 66% of augments held after Pandora's Box sit in that champion's pool (normal picks 72%, a draw from all 314 augments ~21%); a pool's strength also predicts the card (r 0.69). Still estimated: whether the draw skips augments already shown, and that held augments' values add up. Nico approved 2026-11-24 (he asked for it)." },
   tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
   nearTies: { source: "data", on: true, why: "Cards on offer within the 95% noise band of the best (1.96 x their combined standard error) are shown as 'either is fine'. Engine scorecard on 9,399 archive picks since 16.21 (other players, game state at pick time controlled): a gap outside the band predicts wins (+0.043 log-odds per point, z 5.0); inside it, which side you're on doesn't (above -2.7 vs below -1.3 pts, se 1.7). Nico approved trying it 2026-11-24." },
-  augmentConflicts: { source: "game data", on: true, why: "An augment that can't work with one you took goes last, with the reason (wiki augment text): Back to Basics seals your ultimate, so augments that need your ultimate cast are dead with it; ADAPt and EscAPADe convert opposite ways; you have two summoner spell slots, so Mark augments, Flash augments and augments that replace a spell can't all fit. Nico asked 2026-11-24; the longer list of possible anti-synergies is in research/augment-conflicts for his review." },
+  augmentConflicts: { source: "game data", on: true, why: "An augment that can't work with one you took goes last, with the reason (wiki augment text): Back to Basics seals your ultimate, so augments that need your ultimate cast are dead with it (Terror and Pentakill's DOOM added 2026-11-28, Nico: yes); ADAPt and EscAPADe convert opposite ways; you have two summoner spell slots, so Mark augments, Flash augments and augments that replace a spell can't all fit. Nico asked 2026-11-24; the longer list of possible anti-synergies is in research/augment-conflicts for his review." },
   slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the earliest item of your build path you own (+1,000 gold of stats goes on your most important item). Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
@@ -329,11 +330,19 @@ export type RankedAugment = {
 
 const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 /** Augments that only work when you cast your ultimate (or add ultimate haste). */
-export const ULTIMATE_AUGMENTS = new Set(["arcaneaxiom", "canttouchthis", "feymagic", "finalform", "itskillingtime", "jeweledbracelet", "moshmonster", "rise", "stuckinherewithme", "ultimateawakening", "ultimaterecursion", "ultimaterevolution", "ultimateunstoppable"]);
+/** Augments that only work through your ultimate (wiki text names it; tests/unit/augment-wiki-rules.test.ts checks the
+ *  list against every augment that names the ultimate), so Back To Basics, which seals it, leaves them nothing.
+ *  Terror: always rolls on the ultimate (Nico, data/cook-builds/MECHANICS.md). DOOM: Pentakill's ultimate Empower
+ *  (Nico 2026-11-28: "Yes about back to basics and doom"). */
+export const ULTIMATE_AUGMENTS = new Set(["arcaneaxiom", "canttouchthis", "doom", "feymagic", "finalform", "itskillingtime", "jeweledbracelet", "moshmonster", "rise", "stuckinherewithme", "terror", "ultimateawakening", "ultimaterecursion", "ultimaterevolution", "ultimateunstoppable"]);
 /** Augments that need the Mark summoner spell, the Flash summoner spell, or replace a summoner spell with their own. */
 export const MARK_AUGMENTS = new Set(["biggestsnowballever", "holysnowball", "pinball", "snowblast", "snowday"]);
 export const FLASH_AUGMENTS = new Set(["flashy", "flash2", "flashbang"]);
-export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+export const SPELL_AUGMENTS = new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
+/** Augments the game only offers once you hold another (wiki: Flashbang "cannot be rolled unless you have the Flashy
+ *  augment"): without it they are never drawn, so they count in no reroll pool and as no combo partner. */
+export const REQUIRES: Record<number, number[]> = { 1187: [1116], 187: [116] };
+export const locked = (id: number, taken: number[]) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
 
 /** Why augment `id` can't work with what you took, or null (augmentConflicts). */
 export function augmentConflict(picks: Picks, taken: number[], id: number): string | null {
@@ -535,7 +544,7 @@ export function rankAugments(
   // The champion's augments left at each tier: a partner is one of these (tierOdds).
   const left = new Map<string, number>();
   for (const [id] of own) {
-    if (taken.includes(id) || gone.has(id)) continue;
+    if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
     const r = picks.augments[id]?.[1] ?? "";
     left.set(r, (left.get(r) ?? 0) + 1);
   }
@@ -561,7 +570,7 @@ export function rankAugments(
         if (taken.includes(other)) {
           bonus += p;
           if (p > best) { best = p; mate = other; }
-        } else if (!gone.has(other) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
@@ -739,7 +748,7 @@ export function rerollAdvice(
   // Command Line: the first reroll on a screen is hacked; using it turns the others back to normal.
   const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
   const gone = new Set([...taken, ...offered.map((o) => o.id), ...(RULES.seenAugments.on ? (opts.seen ?? []) : [])]);
-  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id)).map((a) => a.score);
+  const poolAt = (tier: string) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
   const pool = poolAt(r);
   if (pool.length < 5) return null;
   const low = Math.min(...pool);
@@ -959,6 +968,16 @@ export const STYLE_NAMES: Record<string, string> = { crit: "Crit", onhit: "On-hi
 // Items that grow with time or takedowns: first while no legendary is finished (PC 1.22.0, under audit).
 export const STACKING = new Set([6697, 3084, 3070, 3004, 3003, 3119]);
 export const BACK_TO_BASICS = new Set([1004, 4]);
+/** Augments that switch an item kind off for good (damage-types kinds), and the rule that acts on it: Back To Basics
+ *  seals the ultimate ("ult" items: sealedUlt); Draw Your Sword makes you melee ("ranged" items: meleeOnly). Items of
+ *  a dead kind leave the path until owned. */
+export const DISABLES: Record<number, { kind: string; rule: string }> = {
+  1004: { kind: "ult", rule: "sealedUlt" }, 4: { kind: "ult", rule: "sealedUlt" },
+  1134: { kind: "ranged", rule: "meleeOnly" }, 134: { kind: "ranged", rule: "meleeOnly" },
+};
+/** The item kinds the augments you took switch off (DISABLES), with their rules on. */
+export const deadKinds = (taken: number[]): Map<string, string> =>
+  new Map(taken.flatMap((a) => (DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule] as [string, string]] : [])));
 // Champions whose R has a passive that works once R has a point (Riot's R descriptions), so Back to Basics still
 // levels R; for the rest it takes R's only use away (Nico 2026-11-20).
 export const R_PASSIVE = new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
@@ -982,9 +1001,11 @@ export function augmentItemWhy(p: Pick<AugmentItem, "augmentName" | "itemName" |
   const gain = Object.entries(p.payoff ?? {}).map(([k, v]) => `${v > 0 ? "+" : "-"}${pct(Math.abs(v))} ${PAYOFF_WORD[k] ?? k}`).join(", ");
   return `With ${p.augmentName}, ${pct(p.rate)} of players build ${p.itemName} (${pct(p.base)} without it)${gain ? `; about ${gain} (estimated)` : ""}.`;
 }
-// "Upgrade X" augments and the items they upgrade (the augment's own name; Immolate and Sheen name item families).
+// "Upgrade X" augments and the items they upgrade, as the wiki text lists them (Upgrade Zhonya's: Seeker's Armguard and
+// Zhonya's; Upgrade Immolate: Bami's Cinder, Hollow Radiance, Sunfire Aegis, not Unending Despair, whose Anguish isn't
+// Immolate; Upgrade Sheen: every Spellblade item, Sheen included). Quest-only items (Wooglet's, Void Immolation) are left out.
 export const UPGRADES: Record<number, number[]> = {
-  1318: [3157], 1319: [3068, 6664, 2502], 1320: [6676], 1336: [3031], 1379: [4011], 1996: [3078, 3100, 6662, 3508, 2510],
+  1318: [3157, 2420], 1319: [3068, 6664, 6660], 1320: [6676], 1336: [3031], 1379: [4011], 1996: [3078, 3100, 6662, 3508, 2510, 3057],
   2140: [3074], 2143: [6610], 2157: [6333], 3150: [4646],
 };
 export const WEAPON_OF_DESTINY = 3081;
@@ -1606,12 +1627,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const other = (champ3.builds ?? []).filter((b) => b.items?.length && !b.items.some(adCrit)).sort((a, b) => (b.deepScore ?? 0) - (a.deepScore ?? 0))[0];
     if (other) { champ4 = { ...champ3, ...other, id: champ3.id, builds: champ3.builds, destiny: champ3.destiny, skills: other.skills ?? champ3.skills }; applied("jgCrit"); }
   }
-  // Back To Basics seals the ultimate (sealedUlt): items that work through it leave the path until owned.
-  const sealed = RULES.sealedUlt.on && !!k && taken.some((a) => BACK_TO_BASICS.has(a));
-  const ultGated = (it: Named) => sealed && !!it?.icon && !owned.has(itemId(it.icon)) && tagsOf(it).includes("ult");
+  // Back To Basics seals the ultimate (sealedUlt), Draw Your Sword makes you melee (meleeOnly): items of the kind they
+  // switch off (DISABLES) leave the path until owned.
+  const dead = k ? deadKinds(taken) : new Map<string, string>();
+  const sealed = dead.size > 0;
+  const deadKind = (tags: string[]) => tags.some((t) => dead.has(t));
+  const appliedDead = () => { for (const r of new Set(dead.values())) applied(r); };
+  const ultGated = (it: Named) => sealed && !!it?.icon && !owned.has(itemId(it.icon)) && deadKind(tagsOf(it));
   const lists4 = champ4 ? [...(champ4.items ?? []), ...(champ4.rest ?? []), ...(champ4.full ?? []), ...(champ4.laterSlots ?? []).flatMap((x) => x.items)] : [];
   const champ: OverlayChamp | undefined = sealed && champ4 && lists4.some(ultGated) ? withoutGated(champ4, ultGated, rules) : champ4;
-  if (champ !== champ4) applied("sealedUlt");
+  if (champ !== champ4) appliedDead();
   const bootIds = new Set(k?.boots ?? []);
   let slotRows = laterPicks(champ, owned, rules);
   const placedOff = new Set<number>();  // off-path items you own that ownedOffPath put in later slots
@@ -1757,7 +1782,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const pool = [...(champ?.full ?? []), ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...(champ?.rest ?? []), ...(champ?.later ?? [])];
     const sub = pool.find((x) => x?.icon && !ultGated(x) && !build.some((b) => itemId(b.icon) === itemId(x.icon) || rules.clash(itemId(b.icon), itemId(x.icon))));
     if (sub) build.splice(j, 1, sub); else build.splice(j, 1);
-    applied("sealedUlt");
+    appliedDead();
   }
   const coreLen = picked.core ?? (champ?.items ?? []).length;
   // Rush (augmentRush): an augment whose holders build one item far more AND earlier (augment-item-shift.json, real
@@ -1803,7 +1828,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       if (!top) continue;
       const id = Number(top[0]);
       if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
-      if (sealed && (k.items[top[0]] ?? []).includes("ult")) continue;
+      if (sealed && deadKind(k.items[top[0]] ?? [])) continue;
       // only an item of the build's damage type (no Wooglet's -> Zhonya's on an AD build) unless ADAPt converts it
       const t = k.items[top[0]] ?? [];
       const pathAp = build.filter((x) => (k.items[String(itemId(x.icon))] ?? []).includes("ap") && !(k.items[String(itemId(x.icon))] ?? []).includes("ad")).length;
@@ -1855,7 +1880,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const ids = build.map((it) => itemId(it.icon));
       // already building one of its items: nothing to add
       if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
-      const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && (k.items[String(i)] ?? []).includes("ult")) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+      const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
       if (id === undefined) continue;
       const it: Named = { name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png` };
       // it takes the last core place you haven't bought and no other augment claimed; that item moves just past the core

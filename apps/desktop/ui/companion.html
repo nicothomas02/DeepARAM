@@ -1120,7 +1120,7 @@
     if (await invoke("share_status").catch(() => true)) return;
     const save = (x) => { try { localStorage.setItem("shareInvite", JSON.stringify({ ...st, ...x })); } catch {} };
     save({ n: st.n + 1, at: Date.now() });
-    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments and the result only, never your name or account. You can turn it off any time from the tray, which removes what was sent.
+    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments, the result and which of the ten players you were, never your name or account. You can turn it off any time from the tray, which removes what was sent.
       <div class="filters" data-style="margin:10px 0 0"><button class="chip on" data-share="yes">Share my games</button><button class="chip" data-share="later">Not now</button><button class="chip" data-share="never">Don't ask again</button></div></div>`;
     box.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => {
       const v = b.dataset.share;
@@ -1204,10 +1204,22 @@
       box.innerHTML = `<div class="box why" title="Sharing sends your Mayhem games with no name or account. Your trends are worked out and kept on this computer.">${ico("up")} Share your games to see your trends here: damage share, kill participation, deaths and your champions over your last 20 games.
         <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-share="yes">Share my games</button></div></div>`;
       box.querySelector("[data-share]")?.addEventListener("click", () => {
-        invoke("share_choice", { enabled: true }).catch(() => {});
+        invoke("share_choice", { enabled: true, seat: false }).catch(() => {});
         box.innerHTML = `<div class="box">Thanks! Sharing is on. Your trends fill in from your recent games within a few minutes.</div>`;
       });
       return;
+    }
+    // Players who turned sharing on before it included their seat are asked once, after a game, never in one.
+    if (!t.seat && !t.seatAsked && !document.querySelector("#invite .invite")) {
+      const ask = document.getElementById("invite");
+      if (ask) {
+        ask.innerHTML = `<div class="box why seatask">Also share which of the ten players you were in each game? No name or account, just your place in the game, so DeepARAM's stats can follow how players improve on a champion. It goes when you turn sharing off.
+          <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-seat="1">Yes, include it</button><button class="chip" data-seat="0">No thanks</button></div></div>`;
+        ask.querySelectorAll("[data-seat]").forEach((b) => b.addEventListener("click", () => {
+          invoke("seat_choice", { ok: b.dataset.seat === "1" }).catch(() => {});
+          ask.innerHTML = "";
+        }));
+      }
     }
     const games = (t.games ?? []).slice(-20);
     if (games.length < 3) {

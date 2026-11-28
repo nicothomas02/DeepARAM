@@ -10,12 +10,40 @@ import augmentItems from "@/data/augment-items.json";
 
 // Sanity flags on real archived games (Nico 2026-11-28: "test all past matches to find issues"). Each check is a
 // generic rule about the item, the kit and the augments, not a list of cases. ENGINE_SANITY_STEPS = the private steps file
-// (tools/replay/engine_steps.py); without it the suite is skipped. ENGINE_SANITY_STRICT=1 fails on any flag.
+// (tools/replay/engine_steps.py), or "synth" for a synthetic sweep that needs no private data: every champion x every
+// augment in its pool x three item states (none at level 3; its first core item at 9; one legendary of the other damage
+// type at 9, Infinity Edge or Rabadon's), against two fixed enemy teams. Without it the suite is skipped.
+// ENGINE_SANITY_STRICT=1 fails on any flag.
 const FILE = process.env.ENGINE_SANITY_STEPS;
 type Raw = { g: number; champ: string; taken: number[]; game: GameState };
 const JEWELED = new Set([1048, 48]);
 /** Tear items: they stack and scale with mana spent, so a champion with no mana never fills them. */
 const TEAR = new Set([3003, 3004, 3040, 3042, 3119, 3121]);
+
+function synth(champs: OverlayChamp[], k: Kinds, picks: Picks): Raw[] {
+  const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0);
+  const teams = [["Malphite", "Leona", "Jinx", "Lux", "Darius"], ["Soraka", "Ahri", "Ezreal", "Garen", "Brand"]];
+  const byId = new Map(champs.map((c) => [c.id, c]));
+  const pure = (i: number) => { const t = k.items[String(i % 10000)] ?? []; return t.includes("ap") && !t.includes("ad") ? "ap" : (t.includes("ad") || t.includes("crit")) && !t.includes("ap") ? "ad" : ""; };
+  const out: Raw[] = [];
+  for (const c of champs) {
+    const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
+    const pool = (ck ? picks.champions[ck] : []).map((r) => r[0]);
+    const core = ids(c.items);
+    const first = core.find((i) => !k.boots.includes(i % 10000));
+    const own = core.map(pure).filter(Boolean);
+    const off = own.filter((x) => x === "ap").length >= own.length / 2 ? 3031 : 3089;
+    const states: [number[], number][] = [[[], 3], [first ? [first] : [], 9], [[off], 9]];
+    pool.forEach((aug, ai) => {
+      for (const [items, level] of states) {
+        const team = teams[ai % 2].filter((e) => byId.has(e));
+        out.push({ g: 0, champ: c.id, taken: [aug], game: { champ: c.id, items, level, gold: 1500, t: level * 60, dead: true, allies: [],
+          enemies: team.map((e) => ({ champ: e, items: ids(byId.get(e)!.items).slice(0, level > 5 ? 2 : 0), level })) } as GameState });
+      }
+    });
+  }
+  return out;
+}
 
 describe.skipIf(!FILE)("engine sanity on real archived games", () => {
   it("flags nonsensical recommendations", async () => {
@@ -27,7 +55,7 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
     const ddVer = existsSync(ddDir) ? (JSON.parse(readFileSync(join(process.cwd(), "src/data/dd-version.json"), "utf8")) as { version?: string }).version : undefined;
     const ddChamps = ddVer && existsSync(join(ddDir, ddVer, "data/en_US/champion.json")) ? (JSON.parse(readFileSync(join(ddDir, ddVer, "data/en_US/champion.json"), "utf8")) as { data: Record<string, { partype: string }> }).data : {};
     const resource = new Map(Object.entries(ddChamps).map(([kk, v]) => [kk.toLowerCase(), v.partype]));
-    const raw = JSON.parse(readFileSync(FILE!, "utf8")) as Raw[];
+    const raw = FILE === "synth" ? synth(champs, k, picks) : (JSON.parse(readFileSync(FILE!, "utf8")) as Raw[]);
     const tags = (id: number) => new Set(k.items[String(ownedId(id))] ?? []);
     const dmg = (id: number) => { const t = tags(id); const ad = t.has("ad") || t.has("crit") || t.has("armorpen"); const ap = t.has("ap") || t.has("magicpen"); return ad && !ap ? "ad" : ap && !ad ? "ap" : ad && ap ? "hybrid" : "none"; };
     const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
