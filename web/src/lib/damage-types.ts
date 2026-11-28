@@ -68,7 +68,8 @@ const STAT_KIND: Record<string, string> = {
 const ownStats = (description = "") =>
   (description.match(/<stats>(.*?)<\/stats>/)?.[1] ?? "")
     .split(/<br\s*\/?>/)
-    .map((l) => STAT_KIND[l.replace(/<[^>]+>/g, "").replace(/^[\d.,%+\s]+/, "").trim()])
+    // each line is "<attention>40</attention> Attack Damage": the stat's name follows the last tag
+    .map((l) => STAT_KIND[l.slice(l.lastIndexOf(">") + 1).replace(/^[\d.,%+\s]+/, "").trim()])
     .filter(Boolean);
 
 /** Item ids ARAM Mayhem's shop lists (web/scripts/fetch_item_groups.py, the mode's own item lists). */
