@@ -1123,11 +1123,11 @@
     if (await invoke("share_status").catch(() => true)) return;
     const save = (x) => { try { localStorage.setItem("shareInvite", JSON.stringify({ ...st, ...x })); } catch {} };
     save({ n: st.n + 1, at: Date.now() });
-    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments, the result and which of the ten players you were, never your name or account. You can turn it off any time from the tray, which removes what was sent.
+    box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments, the augment cards read on your screen, the result and which of the ten players you were, never your name or account. You can turn it off any time from the tray, which removes what was sent.
       <div class="filters" data-style="margin:10px 0 0"><button class="chip on" data-share="yes">Share my games</button><button class="chip" data-share="later">Not now</button><button class="chip" data-share="never">Don't ask again</button></div></div>`;
     box.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => {
       const v = b.dataset.share;
-      if (v === "yes") invoke("share_choice", { enabled: true }).catch(() => {});
+      if (v === "yes") invoke("share_choice", { enabled: true, offers: true }).catch(() => {});
       if (v === "never") save({ never: true });
       box.innerHTML = v === "yes" ? `<div class="box">Thanks! Sharing is on. Your trends fill in from your recent games within a few minutes. The tray's "Share match data" turns it off.</div>` : "";
     }));
@@ -1220,6 +1220,19 @@
           <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-seat="1">Yes, include it</button><button class="chip" data-seat="0">No thanks</button></div></div>`;
         ask.querySelectorAll("[data-seat]").forEach((b) => b.addEventListener("click", () => {
           invoke("seat_choice", { ok: b.dataset.seat === "1" }).catch(() => {});
+          ask.innerHTML = "";
+        }));
+      }
+    }
+    // Sharers who already share their seat are asked once, after a game, whether to add the augment cards the app
+    // read (Nico 2026-11-28: real offer rates). Never during a game; no means never.
+    else if (t.seat && !t.offers && !t.offersAsked && !document.querySelector("#invite .invite")) {
+      const ask = document.getElementById("invite");
+      if (ask) {
+        ask.innerHTML = `<div class="box why seatask">Also share the augment cards DeepARAM read on your screen each round, rerolls included? Just the cards, so DeepARAM can learn how often each augment is offered on each champion. They go when you turn sharing off.
+          <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-offers="1">Yes, include them</button><button class="chip" data-offers="0">No thanks</button></div></div>`;
+        ask.querySelectorAll("[data-offers]").forEach((b) => b.addEventListener("click", () => {
+          invoke("offers_choice", { ok: b.dataset.offers === "1" }).catch(() => {});
           ask.innerHTML = "";
         }));
       }
