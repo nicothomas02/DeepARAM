@@ -9,6 +9,9 @@ decision are the champion's own often-built damage items plus every item the aug
 builds (web/src/data/augment-item-shift.json, build lift >= 3 pts, 50+ holders), so an item the augment "unlocks" is
 tried even when the champion's players never build it.
     python3 research/breakpoints/conv_breakpoints.py [--out research/breakpoints/conv_sweep.jsonl] [--procs 4] [--fresh]
+        [--augs conv|mech] [--shard K/N]
+--augs mech: every other augment the simulator models (all except the flat-stat set of aug_breakpoints.py and the
+conversions), the second batch of the per-augment build model. --shard K/N: champions K, K+N, ... only (GitHub matrix).
 Estimated (simulator); conv_analyse.py checks each result against how real holders build.
 """
 import json, os, sys
@@ -18,7 +21,9 @@ import aug_breakpoints as ab
 CONV = {1205, 1206, 3058, 2018, 3018, 3063, 3059, 3094, 1056, 1129, 1030, 2016}
 SLOTS = (2, 3, 4)
 ab.STATE = {s: ab.STATE[s] for s in SLOTS}
-AKEY = {a["id"]: a["key"] for a in ab.lst["augments"] if a.get("modeled") and a["id"] in CONV}
+MODE = sys.argv[sys.argv.index("--augs") + 1] if "--augs" in sys.argv else "conv"
+WANT = (lambda i: i in CONV) if MODE == "conv" else (lambda i: i >= 1000 and i not in CONV and i not in ab.STAT_AUGS)
+AKEY = {a["id"]: a["key"] for a in ab.lst["augments"] if a.get("modeled") and WANT(a["id"])}
 SHIFT = json.load(open(os.path.join(ab.ROOT, "web/src/data/augment-item-shift.json")))["pairs"]
 PULLS = {aid: [int(i) for i, v in SHIFT.get(str(aid), {}).items() if v[0] >= 0.03 and v[2] >= 50 and int(i) in ab.KEY]
          for aid in AKEY}
@@ -77,6 +82,9 @@ if __name__ == "__main__":
     if os.path.exists(out) and "--fresh" not in sys.argv:
         done = {json.loads(l)["id"] for l in open(out) if l.strip()}
     files = [f for f in sorted(os.listdir(os.path.join(ab.ROOT, "data/cn/builds"))) if f.endswith(".json") and f[:-5].isdigit() and int(f[:-5]) not in done]
+    if "--shard" in sys.argv:
+        k, n = map(int, sys.argv[sys.argv.index("--shard") + 1].split("/"))
+        files = files[k::n]
     with open(out, "w" if "--fresh" in sys.argv else "a") as fh, Pool(procs) as p:
         for i, rows in enumerate(p.imap_unordered(job, files)):
             for r in rows: fh.write(json.dumps(r) + "\n")
