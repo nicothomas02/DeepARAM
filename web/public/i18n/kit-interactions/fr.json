@@ -73,5 +73,8 @@
  "Her W fires its bolts on every summoner spell cast, and the faster Mark means more casts.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, et une Marque plus rapide donne plus de lancers.",
  "Her W fires its bolts on every summoner spell cast, so three Flash charges mean three volleys.": "Son W tire ses projectiles à chaque sort d'invocateur lancé, donc trois charges de Saut éclair donnent trois salves.",
  "His Q axes, E and R count as spinning, so they deal more damage and come back sooner.": "Les haches de son Q, son E et son R comptent comme des tourbillons, donc ils infligent plus de dégâts et reviennent plus vite.",
- "On her it gives 125% bonus attack speed instead of ability haste.": "Sur elle, il donne 125% de vitesse d'attaque supplémentaire au lieu de l'accélération de compétence."
+ "On her it gives 125% bonus attack speed instead of ability haste.": "Sur elle, il donne 125% de vitesse d'attaque supplémentaire au lieu de l'accélération de compétence.",
+ "His Q applies on-hit effects on every strike, so each strike cuts his cooldowns.": "Son Q applique les effets à l'impact à chaque frappe, donc chaque frappe réduit ses délais de récupération.",
+ "Her E counts at 65% as damage over time, and each tick counts only while she stays 600 or more units away.": "Son E compte à 65 % comme dégâts sur la durée, et chaque tick ne compte que si elle reste à 600 unités ou plus.",
+ "Already crits, so this augment adds only its crit chance here.": "Fait déjà des coups critiques, donc cet augment n'ajoute ici que ses chances de coup critique."
 }

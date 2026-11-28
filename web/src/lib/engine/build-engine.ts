@@ -33,7 +33,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.26";
+export const ENGINE_VERSION = "1.4.28";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -62,6 +62,7 @@ export const RULES: Record<string, Rule> = {
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
   provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
+  pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
   nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -99,7 +100,7 @@ export const RULES: Record<string, Rule> = {
   pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
   converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
   sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
-  kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel), and never a mana item on a champion without mana (even one its builds list). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+  kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
   leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
   ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
   vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -119,7 +120,7 @@ export const RULES: Record<string, Rule> = {
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
-  shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 25% ranged and the current shield on the first hit; wiki). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
+  shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
   firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -261,6 +262,8 @@ const base = (id: number) => id % 10000;
 export const TRANSFORMED_FROM: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
 /** The id an inventory item counts as for "do you own it": the base id, a transformed item as its source. */
 export const ownedId = (id: number) => TRANSFORMED_FROM[base(id)] ?? base(id);
+/** Tear of the Goddess: the items built from it (and their turned forms) stack with mana spent. */
+export const TEAR_OF_THE_GODDESS = 3070;
 const TRANSFORMED_NAMES: Record<number, string> = { 3040: "Seraph's Embrace", 3042: "Muramana", 3121: "Fimbulwinter", 2530: "Diadem of Songs", 3160: "Feral Flare" };
 /** A path item shown in the form you hold (Nico 2026-11-25, Ryze replay): Archangel's Staff in the path shows as
  *  Seraph's Embrace once it turned, and a path that names Fimbulwinter shows Winter's Approach while that's what you have. */
@@ -899,11 +902,13 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
   // have ADAPt and Jeweled Gauntlet"; replay QA: Infinity Edge shown to Orianna with Jeweled Gauntlet alone).
   const hasAd = [...(champ?.items ?? []), ...(champ?.rest ?? []), ...(champ?.full ?? [])].some((it) => it?.icon && (k.items[String(itemId(it.icon))] ?? []).includes("ad"));
   const fitsBuild = (id: number) => hasAd || taken.includes(ADAPT) || !(k.items[String(id)] ?? []).includes("ad");
+  // Where the archive measured the pattern on this kind of champion, that decides (pairFits); else the type guard.
+  const fitsPair = (x: AugmentItem) => pairFits(x, champ?.typeShare) ?? fitsBuild(x.item);
   const extra: Situational[] = RULES.augmentItems.on
     ? [...AUGMENT_ITEMS]
         .sort((x, y) => y.rate - x.rate)
-        .filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsBuild(x.item)
-          && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsBuild(y.item)) === n)
+        .filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x)
+          && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsPair(y)) === n)
         .map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${220000 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] }))
     : [];
   // Every other augment you took: items its holders finish clearly more often than the same champion's players
@@ -992,11 +997,26 @@ export const MEASURED_SWITCHES: Record<number, string> = { 1029: "onhit" };
  *  research/type-switch/augment_type_switch.py). */
 export const TYPE_SWITCH = (typeSwitchData as unknown as { augments: Record<string, { to: "ap" | "ad"; name: string; z: number }> }).augments;
 // Confirmed augment -> item follow patterns (data/augment-items.json, shared with the site's lib/build-plan.ts).
-export type AugmentItem = { augment: number; augmentName: string; item: number; itemName: string; rate: number; base: number; payoff: Record<string, number> | null; holders: number };
+export type AugmentItem = {
+  augment: number; augmentName: string; item: number; itemName: string; rate: number; base: number; payoff: Record<string, number> | null; holders: number;
+  /** Per kind of champion (ap / mixed / ad by typeShare): whether the pattern holds there (data/estimates/augment_item_classes.py). */
+  classes?: Record<string, { holders: number; built: number; base: number; fits: boolean | null }>;
+};
 /** A with-vs-without comparison needs enough augment games: pairs with fewer holders are dropped (2026-11-23, owner-games
  *  reliance review; hides none of today's 26, the fewest is Protein Shake at 84). */
 export const MIN_HOLDERS = 50;
 export const AUGMENT_ITEMS: AugmentItem[] = (augmentItemsData.pairs as AugmentItem[]).filter((p) => p.holders >= MIN_HOLDERS);
+/**
+ * Whether a pattern holds on this kind of champion (pairFits): measured over all champions, some don't carry over
+ * (Purist - Caster -> Nashor's Tooth: 0 of 26 physical-damage holders; Dual Wield -> Blade of the Ruined King does on
+ * mages, 12 of 37 vs 14%). true or false where the archive measured it on that kind, null where too few holders
+ * (callers then keep their own damage-type guard). Champion deep review 2026-11-28.
+ */
+export function pairFits(p: Pick<AugmentItem, "classes">, typeShare: { ap: number; ad: number } | undefined): boolean | null {
+  if (!RULES.pairFits.on || !typeShare || typeShare.ap + typeShare.ad <= 0) return null;
+  const kind = typeShare.ap >= 0.8 ? "ap" : typeShare.ap <= 0.2 ? "ad" : "mixed";
+  return p.classes?.[kind]?.fits ?? null;
+}
 const PAYOFF_WORD: Record<string, string> = { dmg: "damage", heal: "healing", mitig: "damage mitigated" };
 /** "With Draw Your Sword, 19% of players build Death's Dance (2% without it)." Payoff words only where measured. */
 export function augmentItemWhy(p: Pick<AugmentItem, "augmentName" | "itemName" | "rate" | "base" | "payoff">): string {
@@ -1078,7 +1098,7 @@ export const SHIFT_SWAP_MIN = 0.1;
 export type Converter = { name: string; kind: string; champs: "ap" | "ad" | null; does: string; items: number[]; on: boolean };
 export const CONVERTERS = (augmentConvertersData as unknown as { pairs: Record<string, Converter> }).pairs;
 /** ADAPt (AD -> AP) and EscAPADe (AP -> AD), both id generations. */
-const TO_AP = new Set([1205, 205]), TO_AD = new Set([1206, 206]);
+export const TO_AP = new Set([1205, 205]), TO_AD = new Set([1206, 206]);
 /** Measured enough to drop "(estimated)": z >= 4 with 50+ holders. */
 const shiftSure = (v: number[] | undefined, at: 0 | 1) => !!v && Math.abs(v[4 + at]) >= 4 && v[2 + at] >= 50;
 /** Sum of the taken augments' pulls on an item: [build, early, the augment pulling hardest early, sure]. */
@@ -1798,16 +1818,23 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const ownIds = new Set([champ0, ...(champ0?.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []),
     ...(b?.later ?? []), ...(b?.laterSlots ?? []).flatMap((x) => x.items)]).map((it) => ownedId(itemId(it.icon))));
   const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
+  // Tear items stack and turn with mana spent, so a champion without mana never fills them. Other mana items only when
+  // the champion's own builds list them: Malignance is built by 40% of Kennen's and 34% of Rumble's players, Blackfire
+  // Torch by 10% of Rumble's (AramHex 16.22 + 16.23), but nothing shows that No Mana, No Problem's conversion works
+  // without a mana bar, so Rod of Ages stays out for Katarina or Zac.
+  const needsMana = (i: number) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
   const kitFit = (i: number) => {
     if (!RULES.kitFit.on || !k) return true;
     const t = k.items[String(i)] ?? [];
-    if (noMana && t.includes("mana")) return false;
+    if (noMana && needsMana(i)) return false;
     if (ownIds.has(ownedId(i))) return true;
-    // a confirmed pair most holders follow (data/augment-items.json, rate 50%+: Steel Your Heart -> Heartsteel 99%,
-    // Armored Impact -> Thornmail 64%) is archive-backed for any champion
-    if (AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i))) return true;
+    if (noMana && t.includes("mana")) return false;
     const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-    if (!p) return false;
+    // an item with no damage type from a confirmed pair most holders follow (data/augment-items.json, rate 50%+: Steel
+    // Your Heart -> Heartsteel 99%, Armored Impact -> Thornmail 64%) is archive-backed for any champion. A typed item
+    // still needs its type below: Dual Wield -> Blade of the Ruined King (54% of holders) put an AD item in Orianna's
+    // and Ahri's path, whose players build AD in under 1% of their legendaries (item deep review 2026-11-28).
+    if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
     // ADAPt and EscAPADe turn one type into the other, so either type then works
     if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
     const e = p;

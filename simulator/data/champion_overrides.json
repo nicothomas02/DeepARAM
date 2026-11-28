@@ -316,7 +316,11 @@
    "hit_mults": {
     "MiniSwipeDamage": 5
    },
-   "why": "Snip Snip! snips 5 times at full stacks before the final cut"
+   "why": "Snip Snip! snips 5 times at full stacks before the final cut; the centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5), and a lone target stands in the centre",
+   "true_share": {
+    "MiniSwipeDamage": 0.5,
+    "FinalSwipeDamage": 0.5
+   }
   },
   "R": {
    "hit_mults": {
@@ -580,10 +584,21 @@
  "Camille": {
   "Q": {
    "attack_reset": true,
+   "calcs": [
+    "BonusDamage",
+    "EmpoweredBonusDamage"
+   ],
    "hit_mults": {
-    "BonusDamage": 2
+    "BonusDamage": 1,
+    "EmpoweredBonusDamage": 2
    },
-   "why": "Precision Protocol resets the attack; Q1 and Q2 both land each cooldown (Q2 doubled if delayed)"
+   "true_share": {
+    "EmpoweredBonusDamage": {
+     "base": 0.36,
+     "per_level": 0.04
+    }
+   },
+   "why": "Precision Protocol resets the attack; Q1 and Q2 both land each cooldown. Q2 recast after 1.5s (QRampUpTime) deals the doubled bonus (QEmpoweredAmp 2, x2 more to offset the 0.5 second-number weight) and converts 36% + 4% per level (100% from 16) of it to true damage (wiki). The Q2 attack's own AD part stays a physical attack here, so true damage is slightly under-counted"
   }
  },
  "Darius": {
@@ -2130,16 +2145,15 @@
    "why": "Knuckle Down empowers the next two attacks"
   },
   "W": {
-   "hit_mults": {
-    "DamageCalc": 1.5
+   "grit": {
+    "cap": 0.35,
+    "ratio": 0.2,
+    "per_100_bonus_ad": 0.25,
+    "hold": 4,
+    "decay": 0.3,
+    "shield_duration": 3
    },
-   "shield": {
-    "scaling": {
-     "const": 300
-    },
-    "duration": 3.0
-   },
-   "why": "Haymaker adds 25-50% of spent Grit as damage and shields for the Grit spent (approximate)"
+   "why": "Haymaker spends Grit: 100% of the damage taken after resists, each part fading 30%/s after 4s (ResourceDecayRate, AdrenalineStorageWindow), capped at 35% of max Health in Mayhem (Kiwi StoredHealth 0.35); shields for the Grit spent and adds 20% (Kiwi DamageConversionBase) + 25% per 100 bonus AD (wiki) of it as true damage to the 160 base (rank 5). Replaces the old flat 1.5x and 300 shield"
   },
   "E": {
    "cc": {
@@ -2517,7 +2531,13 @@
    "geometry": {
     "move": "dash"
    },
-   "why": "Soul Unbound dashes Yone's spirit forward"
+   "why": "Soul Unbound dashes Yone's spirit forward; for 5s (ReturnTimer) it stores 35% (rank 5 DeathmarkPercent) of the physical and magic damage he deals each champion after resists and deals it again as true damage when he returns",
+   "mark": {
+    "duration": 5,
+    "share": 0.35,
+    "type": "true",
+    "post_mitigation": true
+   }
   }
  },
  "Yuumi": {
@@ -3092,8 +3112,10 @@
  },
  "Gangplank": {
   "Q": {
+   "applies_onhit": true,
+   "can_crit": true,
    "crits": true,
-   "why": "can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+   "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
   }
  }
 }

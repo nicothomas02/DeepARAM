@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-25T15:30:29+00:00",
+  "built_at": "2026-11-28T18:32:57+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -9078,9 +9078,11 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
+      "hand override: Parrrley can critically strike and applies on-hit effects (wiki)"
      ],
-     "crits": true
+     "crits": true,
+     "applies_onhit": true,
+     "can_crit": true
     },
     {
      "slot": "W",

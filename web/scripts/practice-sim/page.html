@@ -1,0 +1,799 @@
+<title>Mayhem Practice Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Mona+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one phone-width column (max 720px), sticky game bar on top, sections stacked by importance:
+   offer, items, clock, team, log. Dark first like the DeepARAM apps; light uses the site's palette. */
+:root {
+  color-scheme: dark;
+  --bg: #090b0f; --surface: #11151c; --raised: #181d26; --fg: #e8ecf2; --muted: #8b94a3; --line: #232a37;
+  --accent: #5cc0ff; --accent-ink: #04131d; --good: #4cc98b; --bad: #f0776f; --gold: #e0b45c; --silver: #a3adbb;
+  --prismatic: linear-gradient(100deg, #9fe7ff, #c9b8ff 40%, #ffb8e0 70%, #ffe2a3);
+  --ds-s: #e0573f; --ds-a: #f0913a; --ds-b: #e6c24a; --ds-c: #7fb6e8;
+  --owner: #c9a2ff;
+  --depth: inset 0 1px 0 rgb(255 255 255 / .05), 0 1px 2px rgb(0 0 0 / .4), 0 4px 12px rgb(0 0 0 / .3);
+  --sans: "Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque", "Mona Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #dce1e7; --surface: #e8ecf0; --raised: #d6dce3; --fg: #1f252e; --muted: #48515e; --line: #c6ced8;
+    --accent: #09659d; --accent-ink: #ffffff; --good: #197048; --bad: #a83831; --gold: #80601a; --silver: #59626e;
+    --ds-s: #c2412b; --ds-a: #b8640f; --ds-b: #8a6d00; --ds-c: #2f6fa8; --owner: #6b3fb5;
+    --depth: inset 0 1px 0 rgb(255 255 255 / .85), 0 1px 2px rgb(31 41 55 / .07), 0 4px 10px rgb(31 41 55 / .07);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #dce1e7; --surface: #e8ecf0; --raised: #d6dce3; --fg: #1f252e; --muted: #48515e; --line: #c6ced8;
+  --accent: #09659d; --accent-ink: #ffffff; --good: #197048; --bad: #a83831; --gold: #80601a; --silver: #59626e;
+  --ds-s: #c2412b; --ds-a: #b8640f; --ds-b: #8a6d00; --ds-c: #2f6fa8; --owner: #6b3fb5;
+  --depth: inset 0 1px 0 rgb(255 255 255 / .85), 0 1px 2px rgb(31 41 55 / .07), 0 4px 10px rgb(31 41 55 / .07);
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); font-size: 15px; line-height: 1.4; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+#app { max-width: 720px; margin: 0 auto; padding-block: 8px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); }
+section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sub { color: var(--muted); font-size: 13px; }
+.row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--depth); }
+button { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; min-height: 40px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+button.pri { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
+button.ghost { background: transparent; }
+button.sm { min-height: 32px; padding: 4px 10px; font-size: 13px; border-radius: 8px; }
+button.on { border-color: var(--accent); color: var(--accent); }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-height: 40px; }
+input[type=search] { width: 100%; }
+textarea { width: 100%; min-height: 70px; resize: vertical; }
+.num { font-variant-numeric: tabular-nums; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary h2::after { content: " ▸"; }
+details[open] > summary h2::after { content: " ▾"; }
+
+/* icons from sprite sheets */
+.ic { display: inline-block; flex: none; background-repeat: no-repeat; border-radius: 8px; background-color: var(--raised); }
+.ic.champs { background-image: url("sprites/champs.webp"); }
+.ic.augs { background-image: url("sprites/augs.webp"); border-radius: 10px; }
+.ic.items { background-image: url("sprites/items.webp"); border-radius: 6px; }
+.ic.miss { background: var(--raised); }
+.s24 { width: 24px; height: 24px; } .s28 { width: 28px; height: 28px; } .s36 { width: 36px; height: 36px; } .s40 { width: 40px; height: 40px; } .s44 { width: 44px; height: 44px; } .s52 { width: 52px; height: 52px; }
+
+/* DeepScore */
+.ds { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 20px; min-width: 2ch; text-align: right; }
+.ds.sm { font-size: 14px; }
+.t-S { color: var(--ds-s); } .t-A { color: var(--ds-a); } .t-B { color: var(--ds-b); } .t-C { color: var(--ds-c); } .t-D { color: var(--muted); }
+.pts.up { color: var(--good); } .pts.down { color: var(--bad); } .pts.flat { color: var(--muted); }
+.owner { color: var(--owner); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; margin-inline: -4px; padding-inline: 4px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+.bar .who { display: flex; flex-direction: column; min-width: 0; }
+.bar .who b { font-family: var(--display); font-size: 18px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.stat small { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.stat b { font-variant-numeric: tabular-nums; font-size: 16px; }
+.flagbtn { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+
+/* champ select */
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; min-height: 0; border-radius: 12px; font-size: 11px; color: var(--muted); }
+.slot .ic { width: 44px; height: 44px; }
+.slot.me { border-color: var(--accent); color: var(--fg); }
+.slot span.n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opt { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); width: 100%; text-align: left; min-height: 56px; }
+.opt.best { border-color: var(--accent); }
+.opt.roll { border-style: dashed; }
+.opt.roll.up { border-color: var(--gold); }
+.pickn { display: flex; gap: 14px; text-align: right; }
+.pickn small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.pickn b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.edge { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.edge .big { font-family: var(--display); font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.dice { width: 40px; height: 40px; border-radius: 8px; background: var(--raised); display: grid; place-items: center; font-size: 22px; flex: none; }
+
+/* augment offer */
+.offer { display: flex; flex-direction: column; gap: 8px; }
+.card { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--depth); position: relative; }
+.card[data-r=silver] { border-left: 4px solid var(--silver); }
+.card[data-r=gold] { border-left: 4px solid var(--gold); }
+.card[data-r=prismatic] { border-left: 4px solid transparent; background-image: linear-gradient(var(--surface), var(--surface)), var(--prismatic); background-origin: border-box; background-clip: padding-box, border-box; }
+.card.pick { outline: 2px solid var(--accent); outline-offset: -1px; }
+.card .name { font-weight: 700; }
+.card .desc { color: var(--muted); font-size: 13px; }
+.verd { font-weight: 800; font-size: 13px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.verd.take { background: var(--good); color: var(--bg); }
+.verd.either { background: color-mix(in srgb, var(--good) 25%, transparent); color: var(--good); }
+.verd.reroll { background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--gold); }
+.verd.done { color: var(--muted); border: 1px solid var(--line); }
+.cue { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+.cue.bad { color: var(--bad); } .cue.syn { color: var(--good); } .cue.combo { color: var(--gold); }
+.cardact { display: flex; gap: 8px; }
+.cardact button { flex: 1; }
+.tierpick { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 6px; background: var(--raised); color: var(--muted); }
+.tag.silver { color: var(--silver); } .tag.gold { color: var(--gold); } .tag.prismatic { background: var(--prismatic); color: #241b33; }
+
+/* items */
+.path { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+.corebox { display: flex; gap: 6px; padding: 14px 6px 6px; border: 1px dashed var(--muted); border-radius: 10px; position: relative; }
+.corebox::before { content: "Core"; position: absolute; top: 0; left: 6px; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tile { position: relative; padding: 0; min-height: 0; border: 0; background: none; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 46px; }
+.tile .ic { width: 44px; height: 44px; }
+.tile.owned .ic { box-shadow: 0 0 0 2px var(--good); }
+.tile.owned::after { content: "✓"; position: absolute; top: -4px; right: -2px; background: var(--good); color: var(--bg); border-radius: 999px; font-size: 10px; width: 16px; height: 16px; display: grid; place-items: center; font-weight: 800; }
+.tile.next .ic { box-shadow: 0 0 0 2px var(--accent); }
+.tile .prog { width: 44px; height: 4px; border-radius: 2px; background: var(--raised); overflow: hidden; }
+.tile .prog i { display: block; height: 100%; background: var(--accent); }
+.tile small { font-size: 10px; color: var(--accent); font-weight: 700; }
+.inv { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.inv button { padding: 4px; min-height: 52px; display: grid; place-items: center; border-radius: 10px; }
+.inv .empty { color: var(--muted); font-size: 12px; }
+.line { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
+.line .why { color: var(--muted); font-size: 12px; }
+.lbl { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--raised); color: var(--accent); white-space: nowrap; }
+.keys b { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--raised); font-size: 13px; }
+.split { height: 10px; border-radius: 5px; overflow: hidden; display: flex; background: var(--raised); }
+.split i { display: block; height: 100%; }
+
+/* clock */
+.clock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button { min-width: 40px; padding: 4px; }
+
+/* log */
+.log { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.log .e { display: flex; gap: 8px; }
+.log .e .when { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; width: 64px; }
+
+/* sheet */
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .5); z-index: 20; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 82vh; overflow: auto; background: var(--surface); border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; padding-block: 14px calc(18px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 10px; }
+.sheet .inner { max-width: 720px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.grid button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 11px; min-height: 0; background: transparent; border-color: transparent; }
+.grid button span.n { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 30; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; max-width: calc(100vw - 32px); }
+.loading { min-height: 60vh; display: grid; place-items: center; text-align: center; color: var(--muted); }
+pre.json { font-size: 11px; max-height: 200px; overflow: auto; background: var(--raised); padding: 8px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; }
+@media (prefers-reduced-motion: no-preference) { .card, .opt { transition: border-color .15s; } }
+</style>
+
+<div id="app"><div class="loading"><div><h1>Mayhem Practice Game</h1><p>Loading the engine and this patch's data…</p></div></div></div>
+<div id="layer"></div>
+
+<script>
+//ENGINE
+</script>
+<script>
+//TEAMFIT
+</script>
+<script>
+"use strict";
+// Practice game (owner tool): play champion select and a whole Mayhem game by hand, with the shared build engine's
+// live calls (DeepScore, Take/Reroll, the item path, swaps). The game clock follows the synthetic game generator
+// (web/tests/unit/engine-games.test.ts): levels per minute and legendary buy times from 12,570 archived players.
+const E = window.DeepEngine, TF = window.TeamFit;
+const LEVEL_BY_MIN = [[1, 1, 1], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 7], [7, 7, 8], [8, 8, 9], [9, 9, 10], [9, 10, 11],
+  [10, 11, 12], [11, 12, 13], [12, 13, 14], [13, 14, 15], [14, 14, 15], [14, 15, 16], [15, 16, 17], [16, 17, 18], [17, 18, 18], [17, 18, 18]];
+const LEGENDARY_AT = [[176, 238, 347], [382, 491, 617], [582, 716, 850], [761, 897, 1004], [889, 1035, 1157], [943, 1119, 1292]];
+const AUGMENT_LEVELS = [1, 7, 11, 15];
+const PACES = { slow: 0.15, typical: 0.5, fast: 0.85 };
+const TIERS = ["silver", "gold", "prismatic"];
+const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
+const at = ([a, b, c], u) => (u < 0.5 ? a + (b - a) * ((u - 0.1) / 0.4) : b + (c - b) * ((u - 0.5) / 0.4));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pts = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x * 100).toFixed(1)}`;
+const ptsCls = (x, band = 0.005) => (x >= band ? "up" : x <= -band ? "down" : "flat");
+const deepTier = (ds) => (ds >= 70 ? "S" : ds >= 59 ? "A" : ds >= 44 ? "B" : ds >= 32 ? "C" : "D");
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) ?? "null"); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const wpick = (list, w) => { let x = Math.random() * list.reduce((s, p) => s + w(p), 0); for (const p of list) if ((x -= w(p)) <= 0) return p; return list[list.length - 1]; };
+
+let D = null, SP = null, CH = [], byAlias = new Map(), ICON = new Map();
+let S = null;            // { phase, sel, G, opts }
+let undo = [];
+let ui = { sheet: null, open: new Set(["why"]), expand: null, toast: null, flagCount: null, flags: [] };
+
+// ---------------------------------------------------------------- data
+async function load() {
+  const get = (f) => fetch(f).then((r) => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
+  const [overlay, kinds, picks, fit, why, profiles, owner, desc, sprites] = await Promise.all(
+    ["overlay", "kinds", "picks", "fit", "why", "profiles", "owner", "desc"].map((n) => get(`data/${n}.json`)).concat([get("sprites/sprites.json")]));
+  D = { overlay, kinds, picks, fit, why, profiles, owner, desc };
+  SP = sprites;
+  CH = overlay.champions.filter((c) => fit.champions[c.id]).sort((a, b) => (a.name ?? a.id).localeCompare(b.name ?? b.id));
+  byAlias = new Map(overlay.champions.map((c) => [c.id, c]));
+  // item id -> the icon the data uses for it (The Collector's icon is 667666, Mayhem copies are 22xxxx)
+  const walk = (x) => {
+    if (Array.isArray(x)) return x.forEach(walk);
+    if (!x || typeof x !== "object") return;
+    if (typeof x.icon === "string" && /\/img\/item\/\d+\.png$/.test(x.icon)) { const n = iconNum(x.icon); if (SP.items.map[String(n)] !== undefined && !ICON.has(E.itemId(x.icon))) ICON.set(E.itemId(x.icon), n); }
+    for (const v of Object.values(x)) if (v && typeof v === "object") walk(v);
+  };
+  walk(overlay.champions);
+}
+const cname = (a) => byAlias.get(a)?.name ?? a;
+const aname = (id) => D.picks.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+const atier = (id) => D.picks.augments[id]?.[1] ?? "";
+const iname = (id) => D.kinds.recipes[E.ownedId(id)]?.[0] ?? D.kinds.recipes[id % 10000]?.[0] ?? `#${id}`;
+const icost = (id) => D.kinds.recipes[id % 10000]?.[1] ?? 0;
+const legend = (id) => icost(E.ownedId(id)) >= 2000 && !D.kinds.boots.includes(E.ownedId(id));
+const isBoots = (id) => D.kinds.boots.includes(E.ownedId(id));
+const ck = (alias) => E.keyIn(D.picks.champions, alias);
+
+function spr(kind, key, cls = "s40", title = "") {
+  const s = SP[kind], i = s?.map[String(key)];
+  const t = title ? ` title="${esc(title)}" aria-label="${esc(title)}"` : ` aria-hidden="true"`;
+  if (i === undefined) return `<span class="ic miss ${cls}"${t}></span>`;
+  const x = i % s.cols, y = Math.floor(i / s.cols);
+  return `<span class="ic ${kind} ${cls}"${t} style="background-size:${s.cols * 100}% ${s.rows * 100}%;background-position:${s.cols > 1 ? (x / (s.cols - 1)) * 100 : 0}% ${s.rows > 1 ? (y / (s.rows - 1)) * 100 : 0}%"></span>`;
+}
+const champIc = (a, cls = "s40") => spr("champs", a, cls, cname(a));
+const augIc = (id, cls = "s44") => spr("augs", id, cls, aname(id));
+const iconNum = (icon) => Number((String(icon ?? "").match(/(\d+)\.png$/) ?? [])[1]) || 0;
+const itemKey = (id) => ICON.get(id % 10000) ?? ICON.get(E.ownedId(id)) ?? (SP.items.map[String(220000 + (id % 10000))] !== undefined ? 220000 + (id % 10000) : id % 10000);
+const itemIc = (id, cls = "s40") => spr("items", itemKey(id), cls, iname(id));
+const namedIc = (n, cls = "s40") => { const k = iconNum(n.icon); return spr("items", SP.items.map[String(k)] !== undefined ? k : itemKey(E.itemId(n.icon)), cls, n.name); };
+
+// ---------------------------------------------------------------- team fit (champion select)
+function fitData() {
+  const f = D.fit, b = S.opts.bracket;
+  if (b === "all" || !f.brackets?.[b]) return f;
+  const champions = {};
+  for (const [a, v] of Object.entries(f.champions)) champions[a] = [f.brackets[b][a] ?? v[0], v[1]];
+  return { ...f, champions };
+}
+const teamEdge = (team) => (team.length === 5 && team.every((a) => fitData().champions[a]) ? TF.teamEdge(fitData(), team) : null);
+const band = (x) => (x === null ? "flat" : x >= 0.05 ? "up" : x <= -0.05 ? "down" : "flat");
+
+// ---------------------------------------------------------------- state
+function newSelect(random = true) {
+  const all = shuffle(CH.map((c) => c.id));
+  const n = S?.opts.benchSize ?? 4;
+  return { mine: all[0], allies: all.slice(1, 5), enemies: all.slice(5, 10), bench: all.slice(10, 10 + n), rerolls: S?.opts.rerolls ?? 1, random };
+}
+function defaults() {
+  return { phase: "select", opts: { bracket: "all", benchSize: 4, rerolls: 1, pace: "typical", lucky: true, auto: true }, sel: null, G: null };
+}
+function save() { store.set("practice-v1", S); }
+function snap() { undo.push(JSON.stringify(S)); if (undo.length > 60) undo.shift(); }
+function doUndo() { const s = undo.pop(); if (s) { S = JSON.parse(s); save(); render(); toast("Undone"); } }
+function toast(t) { ui.toast = t; renderLayer(); clearTimeout(toast.h); toast.h = setTimeout(() => { ui.toast = null; renderLayer(); }, 1800); }
+
+function startGame() {
+  const s = S.sel;
+  const u = PACES[S.opts.pace] ?? 0.5;
+  S.G = {
+    champ: s.mine, allies: [...s.allies], enemies: s.enemies.map((e) => ({ champ: e, u: Math.random(), extra: [], removed: [] })),
+    t: 0, level: 1, u, uBuy: Math.min(0.95, Math.max(0.05, u + (Math.random() - 0.5) * 0.2)), gold: 0, dead: false,
+    items: [], taken: [], seen: [], tiers: [], screen: null, log: [], forcedTier: null,
+  };
+  S.phase = "game";
+  logE("start", `Game started as ${cname(s.mine)}. Team edge ${fmtEdge(teamEdge([...s.allies, s.mine]))}, enemy ${fmtEdge(teamEdge(s.enemies))}.`);
+  maybeScreen();
+}
+const fmtEdge = (x) => (x === null ? "n/a" : pts(x));
+function logE(kind, text, extra) { S.G.log.push({ t: S.G.t, level: S.G.level, kind, text, ...(extra ? { engine: extra } : {}) }); }
+
+// ---------------------------------------------------------------- game mechanics
+const levelAt = (t) => Math.max(1, Math.min(18, Math.round(at(LEVEL_BY_MIN[Math.min(LEVEL_BY_MIN.length - 1, Math.floor(t / 60))], S.G.u))));
+function enemyItems(e) {
+  const c = byAlias.get(e.champ);
+  const done = LEGENDARY_AT.filter((q) => at(q, e.u) <= S.G.t).length;
+  const card = (c?.items ?? []).map((x) => E.itemId(x.icon)).filter((i) => i > 0 && D.kinds.recipes[i] && legend(i)).slice(0, done);
+  return [...card.filter((i) => !e.removed.includes(i)), ...e.extra].slice(0, 6);
+}
+function gameState() {
+  const G = S.G;
+  return {
+    champ: G.champ, items: [...G.items], level: G.level, t: G.t, gold: G.gold, dead: G.dead,
+    offer: G.screen ? G.screen.cards.map((c) => c.id) : undefined,
+    allies: G.allies.map((a) => ({ champ: a, level: G.level })),
+    enemies: G.enemies.map((e) => ({ champ: e.champ, items: enemyItems(e), level: G.level })),
+  };
+}
+function drawTier() {
+  const G = S.G, n = G.taken.length, o = E.TIER_ODDS;
+  const odds = n === 0 ? o.later : n === 1 ? o.second[G.tiers[0]] ?? o.later : o.next[G.tiers[n - 1]] ?? o.later;
+  return wpick(TIERS.filter((t) => (odds[t] ?? 0) > 0), (t) => odds[t]);
+}
+function pool(tier, exclude = []) {
+  const G = S.G, k = ck(G.champ);
+  const gone = new Set([...G.taken, ...G.seen, ...exclude]);
+  return (k ? D.picks.champions[k] : []).map((r) => r[0]).filter((id) => atier(id) === tier && !gone.has(id) && !E.locked(id, G.taken));
+}
+function drawCard(tier, exclude) {
+  const p = pool(tier, exclude);
+  if (!p.length) return null;
+  const w = E.offerWeightsFor(D.picks, S.G.champ);
+  return wpick(p, w);
+}
+function openScreen(tier) {
+  const G = S.G;
+  const cards = [];
+  for (let i = 0; i < 3; i++) { const id = drawCard(tier, cards.map((c) => c.id)); if (id !== null) cards.push({ id, rerolled: false, was: null }); }
+  G.screen = { tier, n: G.taken.length + 1, cards };
+}
+function maybeScreen() {
+  const G = S.G;
+  if (G.screen || G.taken.length >= AUGMENT_LEVELS.length || G.level < AUGMENT_LEVELS[G.taken.length]) return false;
+  openScreen(G.forcedTier ?? drawTier());
+  G.forcedTier = null;
+  return true;
+}
+function advance(minutes, stopAtScreen = true) {
+  const G = S.G;
+  if (G.screen) { toast("Pick an augment first"); return; }
+  snap();
+  for (let m = 0; m < minutes; m++) {
+    G.t += 60;
+    G.level = Math.max(G.level, levelAt(G.t));
+    if (S.opts.auto) autoBuy();
+    if (maybeScreen() && stopAtScreen) break;
+    if (G.t >= 40 * 60) break;
+  }
+  save(); render();
+}
+function toNextScreen() {
+  const G = S.G;
+  if (G.screen) { toast("Pick an augment first"); return; }
+  if (G.taken.length >= AUGMENT_LEVELS.length) { toast("All four augments taken"); return; }
+  advance(40);
+}
+function autoBuy() {
+  const G = S.G;
+  const legs = G.items.filter(legend).length;
+  if (legs < 6 && G.t >= at(LEGENDARY_AT[legs], G.uBuy) && G.items.length < 6) {
+    const p = runPlan();
+    const nx = p.next.map((x) => E.itemId(x.icon)).find((i) => legend(i) && !G.items.some((o) => E.ownedId(o) === E.ownedId(i)))
+      ?? p.path.map((x) => E.itemId(x.icon)).find((i) => legend(i) && !G.items.some((o) => E.ownedId(o) === E.ownedId(i)));
+    if (nx) { G.items.push(nx); logE("buy", `Auto: bought ${iname(nx)} (the engine's Next).`, { next: p.next.map((x) => E.itemId(x.icon)), path: p.path.map((x) => E.itemId(x.icon)) }); }
+  }
+  if (G.items.filter(legend).length >= 1 && !G.items.some(isBoots) && G.items.length < 6) {
+    const p = runPlan();
+    const b = p.path.map((x) => E.itemId(x.icon)).find(isBoots);
+    if (b) { G.items.push(b); logE("buy", `Auto: bought ${iname(b)} (boots in the path).`); }
+  }
+}
+function buy(id, why = "") {
+  const G = S.G;
+  if (G.items.length >= 6) { toast("Inventory full: tap an item to sell it first"); return; }
+  if (G.items.some((o) => E.ownedId(o) === E.ownedId(id))) { toast("Already owned"); return; }
+  snap();
+  const p = runPlan();
+  const nx = p.next.map((x) => E.itemId(x.icon));
+  G.items.push(id);
+  logE("buy", `Bought ${iname(id)}${why ? ` (${why})` : ""}. Next was ${nx.map(iname).join(", ") || "none"}.`, { next: nx, path: p.path.map((x) => E.itemId(x.icon)) });
+  save(); render();
+}
+function sell(i) { const G = S.G; snap(); const id = G.items.splice(i, 1)[0]; logE("sell", `Sold ${iname(id)}.`); save(); render(); }
+
+// ---------------------------------------------------------------- engine calls
+function runPlan() {
+  const G = S.G;
+  return E.plan({ champ: byAlias.get(G.champ), kinds: D.kinds, picks: D.picks, fit: D.fit, game: gameState(), taken: [...G.taken], lucky: S.opts.lucky, why: D.why, profiles: D.profiles });
+}
+function augCalls() {
+  const G = S.G, k = ck(G.champ);
+  if (!k) return null;
+  const sc = G.screen;
+  const ranked = E.rankAugments(D.picks, k, G.taken, { lucky: S.opts.lucky, seen: [...G.seen], tier: sc?.tier });
+  const curve = (D.picks.champions[k] ?? []).filter((r) => (r[2] ?? -1) >= 0).map((r) => [r[1] * 100, r[2]]).sort((x, y) => x[0] - y[0]);
+  const ctxDeep = (a) => {
+    if (typeof a.score !== "number" || curve.length < 2) return a.deep >= 0 ? a.deep : null;
+    const x = a.score; const j = curve.findIndex((c) => c[0] >= x);
+    if (j === 0) return curve[0][1];
+    if (j < 0) { const [p0, p1] = [curve[curve.length - 2], curve[curve.length - 1]]; return Math.min(100, Math.round(p1[1] + (x - p1[0]) * (p1[1] - p0[1]) / Math.max(1e-6, p1[0] - p0[0]))); }
+    const [x0, y0] = curve[j - 1], [x1, y1] = curve[j];
+    return Math.round(y0 + (x - x0) * (y1 - y0) / Math.max(1e-6, x1 - x0));
+  };
+  if (!sc) return { ranked, ctxDeep };
+  const ids = sc.cards.map((c) => c.id);
+  const offered = [...ranked.filter((a) => ids.includes(a.id)), ...ids.filter((id) => !ranked.some((a) => a.id === id)).map((id) => ({ id, score: null, boost: null, deep: -1, mate: null, combo: null, potential: 0 }))];
+  const rerolled = sc.cards.filter((c) => c.rerolled).map((c) => c.id);
+  const rr = offered.length >= 2 ? E.rerollAdvice(D.picks, ranked, offered, G.taken, { seen: [...G.seen], rerolled, champ: G.champ }) : null;
+  const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(D.picks, k, offered) : [];
+  const tb = ties.length ? E.tieBreak(D.picks, k, [offered[0].id, ...ties], ranked, { allies: G.allies, fit: D.fit }) : null;
+  const best = rr?.best ?? offered[0]?.id;
+  const verdict = (id) => {
+    if (rr?.cards) {
+      const c = rr.cards[id];
+      if (id === best) return c === "reroll" ? "reroll" : ties.length ? "either" : "take";
+      if (ties.includes(id)) return "either";
+      return c === "reroll" ? "reroll" : "done";
+    }
+    if (rr?.action === "reroll" && rr.card === id) return "reroll";
+    return id === best ? (ties.length ? "either" : "take") : ties.includes(id) ? "either" : "";
+  };
+  return { ranked, ctxDeep, offered, rr, ties, tb, best, verdict };
+}
+function rawWR(id) {
+  const r = D.owner.winRates?.[E.keyIn(D.owner.winRates, S.G?.champ ?? S.sel?.mine)]?.[id];
+  if (!r) return "";
+  const [w, g, b] = r;
+  return `<span class="owner" title="Owner only: real win rate and games with this augment on this champion; boost = win-rate points over the champion's average">WR ${w === null ? "?" : (w * 100).toFixed(1) + "%"} · ${g === null ? "?" : g >= 1000 ? (g / 1000).toFixed(1) + "k" : g} games${b !== null ? ` · boost ${pts(b)}` : ""}</span>`;
+}
+
+// ---------------------------------------------------------------- actions
+function take(id) {
+  const G = S.G, c = augCalls();
+  snap();
+  const sc = G.screen;
+  const calls = sc.cards.map((x) => ({ id: x.id, ds: c.ctxDeep(c.offered.find((a) => a.id === x.id) ?? { deep: -1 }), v: c.verdict(x.id) }));
+  const followed = c.best === id;
+  logE("augment", `${sc.tier[0].toUpperCase() + sc.tier.slice(1)} screen ${sc.n}: took ${aname(id)}. Engine: ${calls.map((x) => `${aname(x.id)} ${x.ds ?? "–"}${x.v ? ` ${x.v}` : ""}`).join(", ")}.${followed ? "" : " (off the engine's pick)"}`,
+    { cards: calls, best: c.best, reroll: c.rr ? { action: c.rr.action, card: c.rr.card, gain: c.rr.gain, beats: c.rr.beats } : null, ties: c.ties });
+  G.seen.push(...sc.cards.map((x) => x.id), ...sc.cards.filter((x) => x.was).map((x) => x.was));
+  G.seen = [...new Set(G.seen)];
+  G.taken.push(id);
+  G.tiers.push(sc.tier);
+  G.screen = null;
+  maybeScreen();
+  save(); render();
+}
+function reroll(j) {
+  const G = S.G, sc = G.screen, card = sc.cards[j];
+  if (card.rerolled) return;
+  const c = augCalls();
+  const v = c.verdict(card.id);
+  const nid = drawCard(sc.tier, [...sc.cards.map((x) => x.id), ...sc.cards.map((x) => x.was).filter(Boolean)]);
+  if (nid === null) { toast("No augment left to draw at this tier"); return; }
+  snap();
+  G.seen.push(card.id);
+  logE("reroll", `Rerolled ${aname(card.id)} → ${aname(nid)}. Engine said ${v || "nothing"} for it${c.rr?.action === "reroll" ? ` (expected +${c.rr.gain.toFixed(2)})` : ""}.`, { from: card.id, to: nid, verdict: v });
+  sc.cards[j] = { id: nid, rerolled: true, was: card.id };
+  save(); render();
+}
+function retier(tier) { const G = S.G; snap(); G.seen.push(...G.screen.cards.map((c) => c.id)); openScreen(tier); logE("tier", `Screen redrawn at ${tier} (manual).`); save(); render(); }
+
+// ---------------------------------------------------------------- render: champion select
+function renderSelect() {
+  const s = S.sel, d = fitData();
+  const team = [...s.allies, s.mine];
+  const options = [s.mine, ...s.bench];
+  const ranked = TF.rankPicks(d, s.allies, [...new Set(options)]).map((p) => ({ ...p, kind: p.id === s.mine ? "yours" : "bench" }));
+  for (const a of s.allies) {
+    const rest = [...s.allies.filter((x) => x !== a), s.mine];
+    const r = TF.rankPicks(d, rest, [a])[0];
+    if (r) ranked.push({ ...r, kind: "trade" });
+  }
+  ranked.sort((x, y) => y.score - x.score);
+  const cur = ranked.find((p) => p.kind === "yours");
+  const used = new Set([...team, ...s.bench, ...s.enemies]);
+  const rollPool = CH.map((c) => c.id).filter((a) => !used.has(a) && d.champions[a]);
+  const rr = TF.rankPicks(d, s.allies, rollPool);
+  const avgT = rr.length ? rr.reduce((t, p) => t + p.strength + p.fit, 0) / rr.length : 0;
+  const avgS = rr.length ? rr.reduce((t, p) => t + p.strength, 0) / rr.length : 0;
+  const beat = cur && rr.length ? rr.filter((p) => p.strength + p.fit > cur.strength + cur.fit).length / rr.length : null;
+  const mineE = teamEdge(team), theirE = teamEdge(s.enemies);
+  const me = byAlias.get(s.mine);
+  const k = ck(s.mine);
+  const best = k ? E.rankAugments(D.picks, k, [], { lucky: S.opts.lucky, seen: [] }).filter((a) => a.deep >= 0 && !PENTA[a.id]).sort((x, y) => y.deep - x.deep).slice(0, 10) : [];
+  const slot = (a, role, i, cls = "") => `<button class="slot${cls}" data-act="pickslot" data-role="${role}" data-i="${i}" title="Change ${esc(cname(a))}">${champIc(a, "s44")}<span class="n">${esc(cname(a))}</span></button>`;
+  const opt = (p, i) => `<button class="opt${i === 0 && p.kind !== "yours" ? " best" : ""}" data-act="choose" data-id="${p.id}" data-kind="${p.kind}">${champIc(p.id)}
+      <div class="grow"><div><b>${esc(cname(p.id))}</b> <span class="sub">${p.kind === "yours" ? "yours" : p.kind === "trade" ? "⇄ teammate's" : "bench"}</span></div>
+      <div class="sub">${p.parts.filter((x) => Math.abs(x.boost) >= 0.005).sort((x, y) => Math.abs(y.boost) - Math.abs(x.boost)).slice(0, 2).map((x) => `${esc(cname(x.ally))} ${pts(x.boost)}${x.exact ? "" : "*"}`).join(" · ") || "no notable pairs"}</div></div>
+      <div class="pickn"><span><small>Team</small><b class="pts ${ptsCls(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span><span><small>Solo</small><b>${pts(p.strength)}</b></span></div></button>`;
+  return `
+  <header class="row" style="padding-top:8px"><div class="grow"><h1>Champion select</h1><div class="sub">Engine ${esc(E.ENGINE_VERSION)} · patch ${esc(D.fit.patch ?? D.overlay.patch ?? "")} · ${esc(S.opts.bracket === "all" ? "All players" : S.opts.bracket === "high" ? "Top 5%" : S.opts.bracket)}</div></div>
+    <button class="sm" data-act="undo" ${undo.length ? "" : "disabled"}>Undo</button><button class="sm flagbtn" data-act="flag">Flag</button></header>
+  <section class="box">
+    <div class="row wrap" style="justify-content:space-between">
+      <div class="edge"><span class="big pts ${band(mineE)}">${mineE === null ? "–" : pts(mineE)}</span><span class="sub">Team edge</span></div>
+      <div class="edge"><span class="sub">Enemy</span><b class="num pts ${band(theirE)}">${theirE === null ? "–" : pts(theirE)}</b><span class="sub">Teams</span><b class="num pts ${mineE !== null && theirE !== null ? ptsCls(mineE - theirE, 0.02) : "flat"}">${mineE !== null && theirE !== null ? pts(mineE - theirE) : "–"}</b></div>
+    </div>
+    <div class="sub">Strength over 50% plus the ten pair synergies against the average pair, in win-rate points. ±5 bands. Pairs marked * come from the two champions' archetypes.</div>
+  </section>
+  <section><h2>Your team</h2><div class="slots">${s.allies.map((a, i) => slot(a, "ally", i)).join("")}${slot(s.mine, "mine", 0, " me")}</div></section>
+  <section><div class="row"><h2 class="grow">Bench</h2><button class="sm" data-act="addbench">Add</button></div>
+    <div class="chips">${s.bench.length ? s.bench.map((a, i) => `<button class="slot" style="width:64px" data-act="pickslot" data-role="bench" data-i="${i}">${champIc(a, "s36")}<span class="n">${esc(cname(a))}</span></button>`).join("") : `<span class="sub">Empty. Rerolls and teammates fill it in a real game.</span>`}</div></section>
+  <section><h2>Your options</h2>
+    ${ranked.map(opt).join("")}
+    <button class="opt roll${cur && avgT > cur.strength + cur.fit ? " up" : ""}" data-act="creroll" ${s.rerolls > 0 && rollPool.length ? "" : "disabled"}><span class="dice">🎲</span>
+      <div class="grow"><b>Reroll</b> <span class="sub">×${s.rerolls}</span><div class="sub">Average of ${rr.length} champions not in this select${beat !== null ? `, ${Math.round(beat * 100)}% beat yours` : ""}</div></div>
+      <div class="pickn"><span><small>Team</small><b class="pts ${ptsCls(avgT)}">${pts(avgT)}</b></span><span><small>Solo</small><b>${pts(avgS)}</b></span></div></button>
+    <div class="row wrap"><span class="sub">Rerolls</span><div class="stepper"><button class="sm" data-act="rerolls" data-d="-1">−</button><b class="num">${s.rerolls}</b><button class="sm" data-act="rerolls" data-d="1">+</button></div></div>
+  </section>
+  <section><h2>Enemy team</h2><div class="slots">${s.enemies.map((a, i) => slot(a, "enemy", i)).join("")}</div></section>
+  ${me ? `<section><h2>Plan for ${esc(cname(s.mine))}</h2><div class="box row wrap"><span class="keys">${(me.skills ?? []).map((x) => `<b>${esc(x)}</b>`).join(" › ")}</span>
+    <div class="path">${(me.start ?? []).map((it) => namedIc(it, "s28")).join("")}<span class="corebox">${(me.items ?? []).map((it) => namedIc(it, "s36")).join("")}</span>${(me.full ?? []).slice(0, Math.max(0, 6 - (me.items ?? []).length)).map((it) => namedIc(it, "s36")).join("")}</div></div></section>` : ""}
+  ${best.length ? `<details ${ui.open.has("csaug") ? "open" : ""} data-key="csaug"><summary><h2>Best augments</h2></summary><div class="offer" style="margin-top:8px">${best.map((a) => `<div class="row box">${augIc(a.id, "s36")}<div class="grow"><div><b>${esc(aname(a.id))}</b> <span class="tag ${atier(a.id)}">${atier(a.id)}</span></div>${rawWR(a.id)}</div><span class="ds sm t-${deepTier(a.deep)}">${a.deep}</span></div>`).join("")}</div></details>` : ""}
+  <section class="box"><h2>Setup</h2>
+    <div class="row wrap"><span class="sub" style="width:90px">Strength</span><div class="seg">${[["all", "All players"], ["high", "Top 5%"], ["mid", "Mid"], ["casual", "Casual"]].map(([v, l]) => `<button data-act="opt" data-k="bracket" data-v="${v}" class="${S.opts.bracket === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="row wrap"><span class="sub" style="width:90px">Bench size</span><div class="seg">${[0, 2, 4, 8].map((v) => `<button data-act="opt" data-k="benchSize" data-v="${v}" class="${S.opts.benchSize === v ? "on" : ""}">${v}</button>`).join("")}</div></div>
+    <div class="row wrap"><span class="sub" style="width:90px">Game pace</span><div class="seg">${Object.keys(PACES).map((v) => `<button data-act="opt" data-k="pace" data-v="${v}" class="${S.opts.pace === v ? "on" : ""}">${v}</button>`).join("")}</div></div>
+    <div class="row wrap"><span class="sub" style="width:90px">Feeling lucky</span><div class="seg">${[[true, "On (PC app)"], [false, "Off"]].map(([v, l]) => `<button data-act="opt" data-k="lucky" data-v="${v}" class="${S.opts.lucky === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+  </section>
+  <div class="row"><button class="grow" data-act="deal">Deal a random select</button><button class="pri grow" data-act="start">Lock in ${esc(cname(s.mine))}</button></div>`;
+}
+
+// ---------------------------------------------------------------- render: game
+function renderGame() {
+  const G = S.G;
+  const p = runPlan();
+  const c = augCalls();
+  const myE = teamEdge([...G.allies, G.champ]), thE = teamEdge(G.enemies.map((e) => e.champ));
+  const sc = G.screen;
+  const owned = new E.OwnedItems(G.items);
+  const nextId = p.next[0] ? E.itemId(p.next[0].icon) : null;
+  const progress = (id) => { const r = D.kinds.recipes[id]; if (!r) return 0; const parts = r[2] ?? []; const have = parts.filter((x) => G.items.some((o) => E.ownedId(o) === x)).reduce((t, x) => t + icost(x), 0); return Math.min(1, have / Math.max(1, r[1])); };
+  const tile = (n, i) => {
+    const id = E.itemId(n.icon), own = owned.has(id), nx = id === nextId && !own;
+    return `<button class="tile${own ? " owned" : ""}${nx ? " next" : ""}" data-act="${own ? "noop" : "buy"}" data-id="${id}" title="${esc(n.name)}${p.reasons[i]?.text ? "\n" + esc(p.reasons[i].text) : ""}">${namedIc(n, "s44")}${nx ? `<span class="prog"><i style="width:${Math.round(progress(id) * 100)}%"></i></span><small>Next</small>` : ""}</button>`;
+  };
+  const core = p.path.slice(0, p.coreLen), rest = p.path.slice(p.coreLen);
+  const magic = E.enemyMagic(D.kinds, gameState().enemies);
+  const ds = (a) => c.ctxDeep(a);
+  const VERD = { take: "✓ Take", either: "≈ Take", reroll: "↻ Reroll", done: "Rerolled" };
+  const card = (x, j) => {
+    const a = c.offered.find((o) => o.id === x.id) ?? { id: x.id, deep: -1 };
+    const v = c.verdict(x.id), d0 = ds(a);
+    const isPick = x.id === c.best;
+    return `<div class="card${isPick ? " pick" : ""}" data-r="${atier(x.id)}">
+      <div class="row">${augIc(x.id)}
+        <div class="grow"><div class="name">${esc(aname(x.id))}</div>
+          <div class="chips">${a.conflict ? `<span class="cue bad">⚠ Conflicts: ${esc(a.conflict)}</span>` : a.mate != null ? `<span class="cue syn">+ ${esc(aname(a.mate))}</span>` : a.combo != null && a.potential >= 0.3 ? `<span class="cue combo">⚡ ${esc(aname(a.combo))} +${a.potential.toFixed(1)}</span>` : ""}${typeof a.draw === "number" && Math.abs(a.draw) >= 0.1 ? `<span class="cue">🎲 ${a.draw > 0 ? "+" : ""}${a.draw.toFixed(1)}</span>` : ""}${x.rerolled ? `<span class="cue">from ${esc(aname(x.was))}</span>` : ""}</div>
+          ${rawWR(x.id)}</div>
+        <div style="text-align:right">${v ? `<div class="verd ${v}">${VERD[v]}</div>` : ""}<div class="ds t-${d0 === null ? "D" : deepTier(d0)}" title="DeepScore in this game${a.deep >= 0 ? ` (on this champion: ${a.deep})` : ""}">${d0 ?? "–"}</div></div></div>
+      ${ui.expand === x.id ? `<div class="desc">${esc(D.desc.augments?.[x.id] ?? D.desc.augments?.[x.id + 1000] ?? "No description in the data.")}<br><span class="num">score ${typeof a.score === "number" ? a.score.toFixed(2) : "–"} · boost ${a.boost != null ? a.boost.toFixed(2) : "–"} · deep ${a.deep}</span></div>` : ""}
+      <div class="cardact"><button class="sm ghost" data-act="expand" data-id="${x.id}">${ui.expand === x.id ? "Less" : "Info"}</button><button class="sm" data-act="reroll" data-j="${j}" ${x.rerolled ? "disabled" : ""}>${x.rerolled ? "Rerolled" : "Reroll"}</button><button class="sm pri" data-act="take" data-id="${x.id}">Take</button></div>
+    </div>`;
+  };
+  const notOffered = c.ranked.filter((a) => !(sc?.cards ?? []).some((x) => x.id === a.id) && !G.seen.includes(a.id) && !G.taken.includes(a.id) && !PENTA[a.id]).slice(0, 8);
+  const swapRow = (s) => `<button class="line opt" style="min-height:48px" data-act="buy" data-id="${E.itemId(s.item.icon)}" data-why="swap">${namedIc(s.item, "s36")}<span class="grow"><b>${esc(s.item.name)}</b> <span class="lbl">${esc(s.label)}</span><div class="why">${s.replaces ? `Instead of ${esc(s.replaces.name)}. ` : ""}${esc(s.why)}</div></span>${s.replaces ? namedIc(s.replaces, "s28") : ""}</button>`;
+  const ptrRow = (s) => `<button class="line opt" style="min-height:48px;opacity:.8" data-act="buy" data-id="${E.itemId(s.item.icon)}" data-why="pointer">${namedIc(s.item, "s28")}<span class="grow">${esc(s.item.name)} <span class="lbl">${esc(s.label)}</span><div class="why">${esc(s.why)}</div></span></button>`;
+  const legs = G.items.filter(legend).length;
+  const nextBuyAt = legs < 6 ? at(LEGENDARY_AT[legs], G.uBuy) : null;
+  return `
+  <div class="bar">${champIc(G.champ, "s40")}
+    <div class="who grow"><b>${esc(cname(G.champ))}</b><span class="sub num">Lv ${G.level} · ${clock(G.t)}${G.dead ? " · dead" : ""}</span></div>
+    <div class="stat" title="Teams: your Team edge minus theirs"><small>Teams</small><b class="pts ${myE !== null && thE !== null ? ptsCls(myE - thE, 0.02) : "flat"}">${myE !== null && thE !== null ? pts(myE - thE) : "–"}</b></div>
+    <button class="sm" data-act="undo" ${undo.length ? "" : "disabled"} aria-label="Undo">↶</button>
+    <button class="sm flagbtn" data-act="flag">Flag</button>
+  </div>
+
+  ${sc ? `<section><div class="row"><h2 class="grow">Augment ${sc.n} of 4 · <span class="tag ${sc.tier}">${sc.tier}</span></h2></div>
+    ${c.rr ? `<div class="sub">${c.rr.action === "reroll" ? `Engine: reroll ${esc(aname(c.rr.card))} first, worth about +${c.rr.gain.toFixed(2)}.` : `Engine: keep ${esc(aname(c.rr.best))}; its own reroll is unlikely to help${Object.values(c.rr.cards ?? {}).includes("reroll") ? ", and the other cards' rerolls cost nothing" : ""}.`} ${Math.round(c.rr.beats * 100)}% of ${esc(cname(G.champ))}'s ${esc(c.rr.rarity)} augments beat ${esc(aname(c.rr.best))}.${c.ties.length ? ` About equal: ${c.ties.map((t) => esc(aname(t))).join(", ")}${c.tb ? `; can't decide, ${esc(aname(c.tb.id))} (${esc(c.tb.why)})` : ""}.` : ""}</div>` : `<div class="sub">No reroll advice (pool too small to judge).</div>`}
+    <div class="offer">${sc.cards.map(card).join("") || `<div class="box sub">No augment left at this tier for this champion.</div>`}</div>
+    <div class="tierpick"><span class="sub">Redraw this screen as</span>${TIERS.map((t) => `<button class="sm" data-act="retier" data-v="${t}">${t}</button>`).join("")}</div>
+  </section>` : ""}
+
+  <section><div class="row"><h2 class="grow">Items</h2><button class="sm" data-act="shop">Shop</button>${nextId ? `<button class="sm pri" data-act="buy" data-id="${nextId}" data-why="Next">Buy Next</button>` : ""}</div>
+    <div class="box" style="display:flex;flex-direction:column;gap:10px">
+      <div class="path">${core.length ? `<span class="corebox">${core.map((n, i) => tile(n, i)).join("")}</span>` : ""}${rest.map((n, i) => tile(n, i + p.coreLen)).join("")}</div>
+      ${p.switched ? `<div class="line"><span class="lbl">Build</span><span class="grow">${esc(E.STYLE_NAMES?.[p.switched.style] ?? p.switched.style)} build <span class="why">${esc(p.switched.because)}</span></span></div>` : ""}
+      ${p.luckyStyle ? `<div class="line"><span class="lbl">Lucky</span><span class="why">Feeling lucky picked the ${esc(p.luckyStyle)} build.</span></div>` : ""}
+      ${p.timing.map((x) => `<div class="line">${namedIc(x.item, "s24")}<span class="lbl">↑ Earlier</span><span class="why grow">${esc(x.because)}</span></div>`).join("")}
+      ${p.slotCue ? `<div class="line">${namedIc(p.slotCue.item, "s24")}<span class="lbl">→ slot 1</span><span class="why grow">${esc(p.slotCue.why)}</span></div>` : ""}
+      ${(p.breakpoints ?? []).filter((b) => b.passed).slice(0, 3).map((b) => `<div class="line">${b.kind === "item" ? itemIc(b.id, "s24") : augIc(b.id, "s24")}<span class="lbl">↑ ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "Armor"}</span><span class="why grow">${esc(b.why)} (estimated)</span></div>`).join("")}
+      ${p.tips.filter((t) => t.kind !== "shop").map((t) => `<div class="line">${t.item ? itemIc(t.item, "s24") : ""}<span class="lbl">${esc(t.kind)}</span><span class="why grow">${esc(t.text)}</span></div>`).join("")}
+      ${(p.skills ?? []).length ? `<div class="line"><span class="lbl">Skills</span><span class="keys">${p.skills.map((x) => `<b>${esc(x)}</b>`).join(" › ")}</span>${p.skillSplit ? `<span class="why">${esc(p.skillSplit.first)} to ${p.skillSplit.points} first</span>` : ""}${p.empower ? `<span class="why">Empower ${esc(p.empower)}</span>` : ""}</div>` : ""}
+    </div>
+    ${p.swaps.length ? `<h2>Swaps</h2>${p.swaps.map(swapRow).join("")}` : ""}
+    ${p.pointers.length ? `<details ${ui.open.has("ptr") ? "open" : ""} data-key="ptr"><summary><h2>Situational pointers (${p.pointers.length})</h2></summary><div class="offer" style="margin-top:6px">${p.pointers.map(ptrRow).join("")}</div></details>` : ""}
+    <h2>Inventory <span class="sub" style="text-transform:none;letter-spacing:0">· tap to sell</span></h2>
+    <div class="inv">${Array.from({ length: 6 }, (_, i) => G.items[i] !== undefined ? `<button data-act="sell" data-i="${i}" title="Sell ${esc(iname(G.items[i]))}">${itemIc(G.items[i], "s40")}</button>` : `<button class="empty" data-act="shop">+</button>`).join("")}</div>
+    <details ${ui.open.has("why") ? "open" : ""} data-key="why"><summary><h2>Why each item</h2></summary><div class="offer" style="margin-top:6px">${p.path.map((n, i) => `<div class="line">${namedIc(n, "s24")}<span class="grow">${esc(n.name)}<div class="why">${esc(p.reasons[i]?.text ?? p.why[i] ?? "")}${p.reasons[i]?.estimated && !/estimated/.test(p.reasons[i]?.text ?? "") ? " (estimated)" : ""}</div></span></div>`).join("")}</div></details>
+  </section>
+
+  <section><h2>Game clock</h2>
+    <div class="clock"><button data-act="adv" data-m="1">+1 min</button><button data-act="adv" data-m="3">+3 min</button><button class="pri" data-act="tonext" ${G.taken.length >= 4 ? "disabled" : ""}>Next augment</button></div>
+    <div class="box" style="display:flex;flex-direction:column;gap:8px">
+      <div class="row wrap"><span class="sub" style="width:84px">Level</span><div class="stepper"><button class="sm" data-act="lvl" data-d="-1">−</button><b class="num">${G.level}</b><button class="sm" data-act="lvl" data-d="1">+</button></div><span class="sub">next augment at ${AUGMENT_LEVELS[G.taken.length] ?? "–"}</span></div>
+      <div class="row wrap"><span class="sub" style="width:84px">Gold</span><div class="stepper"><button class="sm" data-act="gold" data-d="-500">−500</button><b class="num">${G.gold}</b><button class="sm" data-act="gold" data-d="500">+500</button></div><button class="sm ${G.dead ? "on" : ""}" data-act="dead">${G.dead ? "Dead" : "Alive"}</button></div>
+      <div class="row wrap"><span class="sub" style="width:84px">Auto-buy</span><button class="sm ${S.opts.auto ? "on" : ""}" data-act="auto">${S.opts.auto ? "On" : "Off"}</button><span class="sub">${S.opts.auto ? `Buys the engine's Next at real buy times${nextBuyAt !== null ? `; next legendary at ${clock(nextBuyAt)}` : ""}.` : "You buy everything by hand."}</span></div>
+      <div class="row wrap"><span class="sub" style="width:84px">Taken</span>${G.taken.length ? G.taken.map((id) => `<span class="row" style="gap:4px">${augIc(id, "s28")}<span class="sub">${esc(aname(id))}</span></span>`).join("") : `<span class="sub">None yet</span>`}</div>
+    </div>
+  </section>
+
+  ${!sc ? `<details ${ui.open.has("next") ? "open" : ""} data-key="next"><summary><h2>Best augments for the next screen</h2></summary><div class="offer" style="margin-top:6px">${notOffered.map((a) => `<div class="row box">${augIc(a.id, "s36")}<div class="grow"><div><b>${esc(aname(a.id))}</b> <span class="tag ${atier(a.id)}">${atier(a.id)}</span></div>${rawWR(a.id)}</div><span class="ds sm t-${ds(a) === null ? "D" : deepTier(ds(a))}">${ds(a) ?? "–"}</span></div>`).join("")}</div></details>` : ""}
+
+  <section><h2>Enemy team <span class="sub" style="text-transform:none;letter-spacing:0">· tap to edit items</span></h2>
+    ${magic !== null ? `<div class="split" title="Enemy damage: ${Math.round(magic * 100)}% magic"><i style="width:${magic * 100}%;background:var(--accent)"></i><i style="flex:1;background:var(--bad)"></i></div><div class="sub">${Math.round(magic * 100)}% magic · ${Math.round((1 - magic) * 100)}% physical</div>` : ""}
+    ${G.enemies.map((e, i) => `<button class="opt" data-act="enemy" data-i="${i}">${champIc(e.champ, "s36")}<span class="grow"><b>${esc(cname(e.champ))}</b><div class="path" style="margin-top:4px">${enemyItems(e).map((x) => itemIc(x, "s24")).join("") || `<span class="sub">No legendaries yet</span>`}</div></span></button>`).join("")}
+    <div class="row"><span class="sub">Allies</span>${G.allies.map((a) => champIc(a, "s28")).join("")}<span class="sub">Team edge ${myE === null ? "–" : pts(myE)} vs ${thE === null ? "–" : pts(thE)}</span></div>
+  </section>
+
+  <section><h2>Game log</h2><div class="log box">${[...G.log].reverse().map((e) => `<div class="e"><span class="when">${clock(e.t)} · ${e.level}</span><span>${esc(e.text)}</span></div>`).join("")}</div></section>
+
+  <details ${ui.open.has("rules") ? "open" : ""} data-key="rules"><summary><h2>Engine details</h2></summary><div class="box sub" style="margin-top:6px">Engine ${esc(E.ENGINE_VERSION)} · data patch ${esc(D.overlay.patch ?? "")} · rules used: ${esc(p.rules.join(", "))}</div></details>
+  <div class="row"><button class="grow" data-act="newgame">New champion select</button></div>`;
+}
+
+// ---------------------------------------------------------------- sheets
+function renderSheet() {
+  const sh = ui.sheet;
+  if (!sh) return "";
+  let body = "";
+  if (sh.kind === "champ") {
+    const s = S.sel, used = new Set([s.mine, ...s.allies, ...s.bench, ...s.enemies]);
+    const q = (sh.q ?? "").toLowerCase();
+    const list = CH.filter((c) => (!used.has(c.id) || c.id === sh.cur) && (c.name ?? c.id).toLowerCase().includes(q));
+    body = `<h3>Pick a champion</h3><input type="search" id="q-champ" placeholder="Search champions" value="${esc(sh.q ?? "")}" autocomplete="off">
+      <div class="grid">${list.map((c) => `<button data-act="setchamp" data-id="${c.id}">${champIc(c.id, "s44")}<span class="n">${esc(c.name ?? c.id)}</span></button>`).join("")}</div>
+      ${sh.role === "bench" ? `<button data-act="rmbench">Remove from bench</button>` : ""}`;
+  } else if (sh.kind === "shop" || sh.kind === "enemyadd") {
+    const q = (sh.q ?? "").toLowerCase();
+    const ids = Object.keys(D.kinds.recipes).map(Number).filter((id) => icost(id) >= (q ? 0 : 900) && iname(id).toLowerCase().includes(q)).sort((a, b) => icost(b) - icost(a)).slice(0, 120);
+    body = `<h3>${sh.kind === "shop" ? "Buy an item" : `Add an item to ${esc(cname(S.G.enemies[sh.i].champ))}`}</h3><input type="search" id="q-item" placeholder="Search items" value="${esc(sh.q ?? "")}" autocomplete="off">
+      <div class="grid">${ids.map((id) => `<button data-act="${sh.kind === "shop" ? "shopbuy" : "enemybuy"}" data-id="${id}">${itemIc(id, "s40")}<span class="n">${esc(iname(id))}</span></button>`).join("")}</div>`;
+  } else if (sh.kind === "enemy") {
+    const e = S.G.enemies[sh.i];
+    body = `<h3>${esc(cname(e.champ))}</h3><div class="sub">Builds its own card's legendaries on the game clock. Remove one or add any item to test counters and breakpoints.</div>
+      <div class="offer">${enemyItems(e).map((id) => `<div class="line box">${itemIc(id, "s36")}<span class="grow">${esc(iname(id))}</span><button class="sm" data-act="enemyrm" data-id="${id}">Remove</button></div>`).join("") || `<div class="sub">No items yet.</div>`}</div>
+      <button data-act="enemyaddopen" data-i="${sh.i}">Add item</button>`;
+  } else if (sh.kind === "flag") {
+    const kinds = ["Augment pick", "Reroll", "Item path", "Swap", "Team edge", "Other"];
+    body = `<h3>Flag this moment</h3><div class="sub">Saves the whole game state, the engine's calls and the log, so it can be replayed as a test case.</div>
+      <div class="chips">${kinds.map((k) => `<button class="sm ${sh.k === k ? "on" : ""}" data-act="flagkind" data-v="${k}">${k}</button>`).join("")}</div>
+      <textarea id="flag-note" placeholder="What looks wrong? (e.g. should reroll Ethereal Weapon here)">${esc(sh.note ?? "")}</textarea>
+      <div class="row"><button class="grow" data-act="flagcopy">Copy JSON</button><button class="pri grow" data-act="flagsave">Save flag</button></div>
+      <div class="sub">${ui.flagCount === null ? "Saved flags: connecting…" : ui.flagCount === "off" ? "Saving needs the page open on claude.ai. Copy JSON works anywhere." : `Saved flags: ${ui.flagCount}`}</div>
+      ${ui.flags.slice(0, 5).map((f) => `<div class="line box"><span class="lbl">${esc(f.kind)}</span><span class="grow">${esc(cname(f.champ))}: ${esc(f.note || "no note")}</span><span class="sub num">${esc(new Date(f.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</span></div>`).join("")}`;
+  }
+  return `<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="inner"><div class="row"><span class="grow"></span><button class="sm ghost" data-act="close">Close</button></div>${body}</div></div>`;
+}
+function renderLayer() {
+  document.getElementById("layer").innerHTML = renderSheet() + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : "");
+}
+function render() {
+  const app = document.getElementById("app");
+  const y = window.scrollY;
+  app.innerHTML = S.phase === "select" ? renderSelect() : renderGame();
+  window.scrollTo(0, y);
+  renderLayer();
+}
+
+// ---------------------------------------------------------------- flags
+let db = null, dl = null;
+function flagPayload(kind, note) {
+  const G = S.G;
+  const base = { v: 1, at: Date.now(), engine: E.ENGINE_VERSION, patch: D.overlay.patch ?? null, kind, note, phase: S.phase, opts: S.opts };
+  if (S.phase === "select") {
+    const s = S.sel;
+    return { ...base, champ: s.mine, select: s, teamEdge: teamEdge([...s.allies, s.mine]), enemyEdge: teamEdge(s.enemies) };
+  }
+  const p = runPlan(), c = augCalls();
+  const ids = (l) => l.map((x) => E.itemId(x.icon));
+  return { ...base, champ: G.champ,
+    // plan() input, minus the data files: plan({ champ: overlay[champ], kinds, picks, fit, game, taken, lucky, why, profiles })
+    input: { game: gameState(), taken: [...G.taken], lucky: S.opts.lucky },
+    seen: [...G.seen], tiers: [...G.tiers], screen: G.screen,
+    out: {
+      path: ids(p.path), coreLen: p.coreLen, next: ids(p.next), swaps: p.swaps.map((s) => ({ item: E.itemId(s.item.icon), replaces: s.replaces ? E.itemId(s.replaces.icon) : null, label: s.label, kind: s.kind })),
+      pointers: p.pointers.map((s) => E.itemId(s.item.icon)), switched: p.switched, tips: p.tips, rules: p.rules,
+      ranked: c.ranked.slice(0, 12).map((a) => [a.id, +a.score.toFixed(3), a.deep, c.ctxDeep(a)]),
+      offer: c.offered ? c.offered.map((a) => ({ id: a.id, score: a.score, ds: c.ctxDeep(a), verdict: c.verdict(a.id), conflict: a.conflict ?? null })) : null,
+      reroll: c.rr ?? null, ties: c.ties ?? null,
+    },
+    log: G.log };
+}
+async function flagSave() {
+  const sh = ui.sheet, note = document.getElementById("flag-note")?.value ?? "";
+  const data = flagPayload(sh.k ?? "Other", note);
+  if (db) {
+    try { await db.collection("flags").add(JSON.parse(JSON.stringify(data))); ui.sheet = null; toast("Flag saved"); return; }
+    catch (e) { toast(`Couldn't save (${e?.code ?? "error"}): copy it instead`); }
+  }
+  if (dl) { try { await dl.save({ filename: `practice-flag-${data.at}.json`, data: JSON.stringify(data, null, 1) }); ui.sheet = null; toast("Flag downloaded"); return; } catch {} }
+  flagCopy();
+}
+async function flagCopy() {
+  const sh = ui.sheet, note = document.getElementById("flag-note")?.value ?? "";
+  const txt = JSON.stringify(flagPayload(sh?.k ?? "Other", note));
+  try { await navigator.clipboard.writeText(txt); toast("Copied"); }
+  catch { ui.sheet = { kind: "flag", ...sh, note }; renderLayer(); const ta = document.getElementById("flag-note"); if (ta) { ta.value = txt; ta.select(); } toast("Select all and copy"); }
+}
+async function connect() {
+  try {
+    const c = window.claude;
+    if (!c?.use) { ui.flagCount = "off"; return; }
+    db = await c.use("db");
+    dl = await c.use("downloads");
+    if (!db) { ui.flagCount = "off"; if (ui.sheet?.kind === "flag") renderLayer(); }
+    if (db) db.collection("flags").orderBy("at", "desc").limit(50).onSnapshot((snap) => {
+      ui.flagCount = snap.size; ui.flags = snap.docs.map((d) => d.data() ?? {});
+      if (ui.sheet?.kind === "flag") renderLayer();
+    }, () => { ui.flagCount = "unavailable"; });
+  } catch {}
+}
+
+// ---------------------------------------------------------------- events
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.act, id = Number(b.dataset.id), G = S.G, s = S.sel;
+  const keepNote = () => { if (ui.sheet?.kind === "flag") ui.sheet.note = document.getElementById("flag-note")?.value ?? ""; };
+  switch (a) {
+    case "noop": return;
+    case "undo": doUndo(); return;
+    case "flag": ui.sheet = { kind: "flag", k: S.phase === "select" ? "Team edge" : G?.screen ? "Augment pick" : "Item path" }; renderLayer(); return;
+    case "flagkind": keepNote(); ui.sheet.k = b.dataset.v; renderLayer(); return;
+    case "flagsave": flagSave(); return;
+    case "flagcopy": flagCopy(); return;
+    case "close": ui.sheet = null; renderLayer(); return;
+    case "deal": snap(); S.sel = newSelect(); save(); render(); return;
+    case "start": snap(); startGame(); save(); window.scrollTo(0, 0); render(); return;
+    case "newgame": snap(); S.phase = "select"; S.G = null; S.sel = newSelect(); save(); window.scrollTo(0, 0); render(); return;
+    case "opt": { snap(); const k = b.dataset.k, v = b.dataset.v; S.opts[k] = k === "benchSize" ? Number(v) : k === "lucky" ? v === "true" : v; save(); render(); return; }
+    case "rerolls": snap(); s.rerolls = Math.max(0, s.rerolls + Number(b.dataset.d)); save(); render(); return;
+    case "choose": {
+      const kind = b.dataset.kind, c = b.dataset.id;
+      if (kind === "yours") return;
+      snap();
+      if (kind === "bench") { s.bench[s.bench.indexOf(c)] = s.mine; s.mine = c; }
+      else { s.allies[s.allies.indexOf(c)] = s.mine; s.mine = c; }
+      save(); render(); return;
+    }
+    case "creroll": {
+      const used = new Set([s.mine, ...s.allies, ...s.bench, ...s.enemies]);
+      const poolC = CH.map((c) => c.id).filter((x) => !used.has(x));
+      if (!poolC.length || s.rerolls <= 0) return;
+      snap(); s.bench.push(s.mine); s.mine = poolC[Math.floor(Math.random() * poolC.length)]; s.rerolls--; save(); render(); return;
+    }
+    case "addbench": ui.sheet = { kind: "champ", role: "bench", i: s.bench.length, q: "" }; renderLayer(); return;
+    case "pickslot": { const role = b.dataset.role, i = Number(b.dataset.i); const cur = role === "mine" ? s.mine : role === "ally" ? s.allies[i] : role === "enemy" ? s.enemies[i] : s.bench[i]; ui.sheet = { kind: "champ", role, i, cur, q: "" }; renderLayer(); return; }
+    case "setchamp": {
+      const sh = ui.sheet, c = b.dataset.id;
+      snap();
+      if (sh.role === "mine") s.mine = c; else if (sh.role === "ally") s.allies[sh.i] = c; else if (sh.role === "enemy") s.enemies[sh.i] = c; else s.bench[sh.i] = c;
+      ui.sheet = null; save(); render(); return;
+    }
+    case "rmbench": snap(); s.bench.splice(ui.sheet.i, 1); ui.sheet = null; save(); render(); return;
+    case "take": take(id); return;
+    case "reroll": reroll(Number(b.dataset.j)); return;
+    case "retier": retier(b.dataset.v); return;
+    case "expand": ui.expand = ui.expand === id ? null : id; render(); return;
+    case "buy": buy(id, b.dataset.why ?? "from the path"); return;
+    case "sell": sell(Number(b.dataset.i)); return;
+    case "shop": ui.sheet = { kind: "shop", q: "" }; renderLayer(); return;
+    case "shopbuy": ui.sheet = null; buy(id, "from the shop"); return;
+    case "adv": advance(Number(b.dataset.m)); return;
+    case "tonext": toNextScreen(); return;
+    case "lvl": { snap(); G.level = Math.max(1, Math.min(18, G.level + Number(b.dataset.d))); maybeScreen(); save(); render(); return; }
+    case "gold": snap(); G.gold = Math.max(0, G.gold + Number(b.dataset.d)); save(); render(); return;
+    case "dead": snap(); G.dead = !G.dead; save(); render(); return;
+    case "auto": snap(); S.opts.auto = !S.opts.auto; save(); render(); return;
+    case "enemy": ui.sheet = { kind: "enemy", i: Number(b.dataset.i) }; renderLayer(); return;
+    case "enemyaddopen": ui.sheet = { kind: "enemyadd", i: Number(b.dataset.i), q: "" }; renderLayer(); return;
+    case "enemybuy": { snap(); const e = G.enemies[ui.sheet.i]; e.removed = e.removed.filter((x) => x !== id); if (!enemyItems(e).includes(id)) e.extra.push(id); logE("enemy", `${cname(e.champ)} given ${iname(id)} (manual).`); ui.sheet = { kind: "enemy", i: ui.sheet.i }; save(); render(); return; }
+    case "enemyrm": { snap(); const e = G.enemies[ui.sheet.i]; if (e.extra.includes(id)) e.extra = e.extra.filter((x) => x !== id); else e.removed.push(id); logE("enemy", `${cname(e.champ)} lost ${iname(id)} (manual).`); save(); render(); return; }
+  }
+});
+document.addEventListener("toggle", (e) => { const k = e.target?.dataset?.key; if (k) { if (e.target.open) ui.open.add(k); else ui.open.delete(k); } }, true);
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q-champ" || e.target.id === "q-item") {
+    ui.sheet.q = e.target.value;
+    const pos = e.target.selectionStart;
+    renderLayer();
+    const el = document.getElementById(e.target.id); el.focus(); try { el.setSelectionRange(pos, pos); } catch {}
+  }
+});
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  try { await load(); }
+  catch (e) { document.getElementById("app").innerHTML = `<div class="loading"><div><h1>Couldn't load the data</h1><p>${esc(e.message)}. Reload the page to try again.</p></div></div>`; return; }
+  const saved = store.get("practice-v1");
+  S = saved && saved.opts && (saved.sel || saved.G) && (!saved.G || byAlias.has(saved.G.champ)) ? saved : defaults();
+  if (!S.sel) S.sel = newSelect();
+  render();
+  connect();
+})();
+</script>

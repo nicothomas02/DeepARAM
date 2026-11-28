@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
 import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS } from "@/lib/augment-skills";
+import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { Breadcrumbs } from "@/components/JsonLd";
@@ -760,7 +761,7 @@ export default async function ChampionPage({
             )}
           </div>
         )}
-        <Keys keys={pinnedSkill ?? skill!.max} />
+        <Keys keys={pinnedSkill ?? skill!.max} labels={rankUpLabels(c.alias)} />
         {!pinnedSkill && skill && (
           <div className="cp-mini">
             <RatedCells r={skill} />
@@ -770,7 +771,7 @@ export default async function ChampionPage({
           <div key={a.augment} className="cp-aug-skill">
             <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
             <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
-            <Keys keys={a.skills} />
+            <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
           </div>
         ))}
         <small className="cp-stale-tag">
@@ -1007,7 +1008,7 @@ export default async function ChampionPage({
             )}
             {(pinnedSkill || glanceSkill) && (
               <span className="cp-glance-part">
-                <Keys keys={pinnedSkill ?? glanceSkill!.max} />
+                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} />
               </span>
             )}
           </a>
@@ -1359,7 +1360,7 @@ export default async function ChampionPage({
               <ShowMore total={p.skills.length} limit={5}>
                 {p.skills.map((s, i) => (
                   <Row key={i} rank={i + 1} cells={<RatedCells r={s} />}>
-                    <Keys keys={s.max} />
+                    <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
                     {i > 0 && tiedWith(p.skills[0], s) && (
                       <small className="cp-tied" title="Within noise of the top pick: either is fine.">
                         <T ns={NS}>Tied</T>

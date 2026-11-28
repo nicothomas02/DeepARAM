@@ -1,6 +1,6 @@
 // Augment-triggered item swaps for the champion card (server only: it reads the build engine's augment -> item
 // patterns, which would pull the whole engine into the browser if it sat in lib/build-plan.ts with the card helpers).
-import { AUGMENT_ITEMS, augmentItemWhy } from "./engine/build-engine";
+import { AUGMENT_ITEMS, augmentItemWhy, pairFits, type AugmentItem } from "./engine/build-engine";
 import { upgradeSwaps } from "./build-plan";
 
 /** An item to swap in once you've taken one of these augments (Nico, 2026-11-23: situational items that rely on
@@ -31,12 +31,13 @@ export const MEASURED_CHANGERS = new Set<number>([
  *  same champions without the augment, mostly after taking it. Nico 2026-11-23: these are the only augment -> item
  *  tips; payoff words only where a gain was measured (Steel Your Heart -> Bloodmail, Apex Inventor -> Unending
  *  Despair). What players do with the augment, not a win effect. Shared with the build engine (lib/engine). */
-export const ITEM_CHANGERS: { ids: number[]; item: number; rate: number; why: string }[] = AUGMENT_ITEMS.map((p) => ({
+export const ITEM_CHANGERS: { ids: number[]; item: number; rate: number; why: string; classes?: AugmentItem["classes"] }[] = AUGMENT_ITEMS.map((p) => ({
   // Some augments also carry a short id (Draw Your Sword 1134 and 134).
   ids: p.augment >= 1000 && p.augment < 2000 ? [p.augment, p.augment - 1000] : [p.augment],
   item: p.item,
   rate: p.rate,
   why: augmentItemWhy(p),
+  classes: p.classes,
 }));
 
 /**
@@ -53,6 +54,7 @@ export function augmentSwaps(
   rolesOf: (id: number) => string[],
   nameOf: (id: number) => string | undefined,
   upgradeIds: number[],
+  typeShare?: { ap: number; ad: number },
 ): AugmentSwap[] {
   const out: AugmentSwap[] = [];
   const has = new Set(build);
@@ -86,7 +88,8 @@ export function augmentSwaps(
   const tipped = new Set<number>();
   for (const c of [...ITEM_CHANGERS].sort((x, y) => y.rate - x.rate)) {
     const ids = c.ids.filter((i) => own.has(i));
-    if (ids.length && !tipped.has(ids[0]) && !has.has(c.item) && nameOf(c.item) && !out.some((o) => o.item === c.item) && holds(c, ids)) {
+    // ...and only on a kind of champion the pattern holds on, where the archive measured that (pairFits).
+    if (ids.length && !tipped.has(ids[0]) && !has.has(c.item) && nameOf(c.item) && !out.some((o) => o.item === c.item) && holds(c, ids) && pairFits(c, typeShare) !== false) {
       out.push({ augments: ids, item: c.item, kind: "style", why: c.why });
       tipped.add(ids[0]);
     }

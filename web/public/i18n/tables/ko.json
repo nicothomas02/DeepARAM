@@ -185,5 +185,7 @@
  "Nerfed": "하향",
  "Changed in the new patch. Its numbers here are still from the last patch.": "새 패치에서 변경되었습니다. 여기 수치는 아직 이전 패치 기준입니다.",
  "Top picker": "가장 많이 고른 챔피언",
- "The champion who picks this augment most often.": "이 증강을 가장 자주 고르는 챔피언."
+ "The champion who picks this augment most often.": "이 증강을 가장 자주 고르는 챔피언.",
+ "Used for": "용도",
+ "What it's for, in the Mayhem shop's own words.": "Mayhem 상점이 직접 알려 주는 용도입니다."
 }
