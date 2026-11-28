@@ -125,3 +125,23 @@ Better tests to build next:
    "bought while ahead" is controlled.
 2. Pre-register best_wr and test it on games that weren't used here (patch 16.24 on).
 3. Add the role scores from #780. They need the post-game stats, which live in the PC archive, not this one.
+
+### Purchase-time state (`metric_audit.py`, test "state")
+
+Each stratum is also split by the team level lead at the minute of the 4th legendary. Game state is the strongest
+factor in the whole test: win rate is 26% when behind (1,014 players), 48% when even and 74% when ahead (1,441).
+
+Results vs today's path:
+- best_wr: +5.8 ± 2.9 overall, +9.3 ± 5.4 in the thin third, +7.1 ± 6.6 on 16.19+.
+- chain: +2.3 ± 1.5.
+- popular: +3.0 ± 1.8.
+- shrunk: about 0.
+
+best_wr stays ahead, but its picks fail the sanity check:
+- Endless Hunger in 36 champions' paths.
+- Rite of Ruin in 26.
+- Madred's Bloodrazor in 14.
+- Overlord's Bloodmail in 12.
+
+Those are items that go with winning in held-at-game-end data, not a believable best item for 36 different kits. Not
+shipped. Next: pre-register best_wr and chain and test them on 16.24 games that no test here has used.

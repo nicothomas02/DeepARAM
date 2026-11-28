@@ -12,6 +12,9 @@ New tests, same paths, same held-out archive:
   core      strat, but only players who opened with 2+ of the path's three core items (same start, so the
             comparison is the later choices).
   recent    strat on patches 16.19+ only (closest to the 16.23 inputs).
+  state     strat, with each stratum also split by the game state when the 4th legendary was bought: the team's
+            mean level minus the enemy team's at that minute (behind < -0.5, even, ahead > +0.5). Nico 2026-11-20:
+            levels matter more than gold in Mayhem. Controls for items bought because the game was already won.
 Each is reported vs today's real_full path, champion bootstrap (300).
     python3 research/build-path/metric_audit.py
 """
@@ -29,13 +32,24 @@ order = sorted(cov, key=cov.get); thin = set(order[: len(order) // 3])
 rows = []
 for line in gzip.open(h["g"]["ARCH"], "rt"):
     gm = json.loads(line); patch = gm["patch"]
+    lvl = {p["pid"]: {f[0]: f[1] for f in p["frames"]} for p in gm["players"]}
+    def team_lvl(team, m):
+        v = [lvl[q["pid"]].get(m) for q in gm["players"] if q["team"] == team]
+        v = [x for x in v if x is not None]; return sum(v) / len(v) if v else None
     for p in gm["players"]:
         if p["champ"] not in champs: continue
-        seq = []
+        seq, t4 = [], None
         for e in p["items"]:
             i = B(e[2])
-            if e[1] == "purchased" and i in FIN and i not in seq: seq.append(i)
-        rows.append(dict(c=p["champ"], seq=seq, win=p["win"], patch=patch))
+            if e[1] == "purchased" and i in FIN and i not in seq:
+                seq.append(i)
+                if len(seq) == 4: t4 = e[0]
+        lead = None
+        if t4 is not None:
+            m = int(t4 // 60); a = team_lvl(p["team"], m); o = team_lvl(300 - p["team"], m)
+            if a is not None and o is not None: lead = a - o
+        state = None if lead is None else (0 if lead < -0.5 else 2 if lead > 0.5 else 1)
+        rows.append(dict(c=p["champ"], seq=seq, win=p["win"], patch=patch, state=state))
 recent = lambda r: tuple(map(int, r["patch"].split("."))) >= (16, 19)
 
 def old(m, rs):
@@ -46,7 +60,7 @@ def old(m, rs):
         (hi if len(set(paths[m].get(r["c"], [])[3:]) & set(r["seq"])) >= 2 else lo).append(x)
     return (sum(hi) / len(hi) - sum(lo) / len(lo)) if hi and lo else 0.0
 
-def strat(m, rs, core=False):
+def strat(m, rs, core=False, state=False):
     cells = collections.defaultdict(lambda: [[], []])
     for r in rs:
         seq = r["seq"]
@@ -54,7 +68,8 @@ def strat(m, rs, core=False):
         P = paths[m][r["c"]]
         if core and len(set(P[:3]) & set(seq[:3])) < 2: continue
         late = seq[3:]; agree = len(set(P[3:]) & set(late)) / len(late)
-        cells[(r["c"], min(len(seq), 6))][agree >= 0.5].append(r["win"])
+        if state and r["state"] is None: continue
+        cells[(r["c"], min(len(seq), 6), r["state"] if state else 0)][agree >= 0.5].append(r["win"])
     num = den = 0
     for (a, f) in cells.values():
         if a and f:
@@ -79,6 +94,10 @@ for m in ("real_full", "chain", "popular"):
 wr_by_n = collections.defaultdict(list)
 for r in rows:
     if len(r["seq"]) >= 3: wr_by_n[min(len(r["seq"]), 6)].append(r["win"] - champs[r["c"]]["p0"])
+st = collections.defaultdict(list)
+for r in rows:
+    if r["state"] is not None: st[r["state"]].append(r["win"])
+print("win by level state at 4th legendary (behind/even/ahead)", {k: (len(v), round(sum(v) / len(v), 3)) for k, v in sorted(st.items())})
 print("win vs champion by legendaries finished", {n: round(100 * sum(v) / len(v), 1) for n, v in sorted(wr_by_n.items())})
 
 out = {}
@@ -87,6 +106,7 @@ tests = {
     "old": lambda m, rs: old(m, rs),
     "strat": lambda m, rs: strat(m, rs),
     "core": lambda m, rs: strat(m, rs, True),
+    "state": lambda m, rs: strat(m, rs, state=True),
 }
 for name, fn in tests.items():
     for lab, rs in (("all", rows), ("thin third", [r for r in rows if r["c"] in thin]), ("16.19+", [r for r in rows if recent(r)])):
