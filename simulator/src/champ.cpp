@@ -300,6 +300,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.debuffAmp = std::max(0.0, d["damage_taken"].asNumber(0));
             ab.debuffOwnHits = d["own_hits"].asBool(false);
             ab.debuffAmpTrue = d["amp_true"].asBool(true);
+            ab.debuffUpfront = std::clamp(d["upfront"].asNumber(1), 0.0, 1.0);
+            ab.debuffRamp = std::max(0.0, d["ramp"].asNumber(0));
         }
         if (a["grit"].isObject()) {
             const json::Value& g = a["grit"];
@@ -920,6 +922,7 @@ struct Enemy {
     // Your ability's debuff on it (Karthus W, Vladimir R): until debuffUntil, its Magic Resist and Armor
     // are cut by these shares and it takes debuffAmp more damage.
     double debuffUntil = -1, debuffMr = 0, debuffArmor = 0, debuffAmp = 0;
+    double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double markUntil = -1, markShare = 0;  // your mark on it (Zed R): a share of your damage is dealt again
@@ -1782,9 +1785,16 @@ private:
         return 100.0 / (100.0 + mr) * e.amp;
     }
     // Damage taken per point while your ability's debuff is on it (shreds apply before penetration).
+    // A shred that builds up has its on-cast share, plus an even step for each full second since.
+    double debuffShare(const Enemy& e) const {
+        if (e.debuffRamp <= 0) return 1.0;
+        const double steps = std::min(e.debuffRamp, std::floor(t_ - e.debuffStart + 1e-9));
+        return e.debuffUpfront + (1.0 - e.debuffUpfront) * steps / e.debuffRamp;
+    }
     double debuffedMult(const Enemy& e, DamageType type) const {
-        const double base = type == DamageType::Physical ? (e.debuffArmor > 0 ? physMultOf(e, e.debuffArmor) : e.physMult)
-                            : type == DamageType::Magic  ? (e.debuffMr > 0 ? magicMultOf(e, e.debuffMr) : e.magicMult)
+        const double k = debuffShare(e);
+        const double base = type == DamageType::Physical ? (e.debuffArmor > 0 ? physMultOf(e, e.debuffArmor * k) : e.physMult)
+                            : type == DamageType::Magic  ? (e.debuffMr > 0 ? magicMultOf(e, e.debuffMr * k) : e.magicMult)
                                                          : e.trueMult;
         return type == DamageType::True && !e.debuffAmpTrue ? base : base * (1.0 + e.debuffAmp);
     }
@@ -2287,6 +2297,7 @@ private:
     void applyDebuff(Enemy& e, const Ability& a) {
         e.debuffUntil = t_ + a.debuffDuration;
         e.debuffMr = a.debuffMr; e.debuffArmor = a.debuffArmor; e.debuffAmp = a.debuffAmp; e.debuffAmpTrue = a.debuffAmpTrue;
+        e.debuffStart = t_; e.debuffUpfront = a.debuffUpfront; e.debuffRamp = a.debuffRamp;
     }
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;

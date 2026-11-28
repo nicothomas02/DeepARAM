@@ -1,5 +1,5 @@
 {
- "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong.",
+ "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R).",
  "TwistedFate": {
   "E": {
    "onhit_every": 4,
@@ -425,7 +425,11 @@
     "duration": 2.5,
     "amount": 0.5
    },
-   "why": "Roar of the Slayer slows champions; knockup only from a knocked-back minion"
+   "why": "Roar of the Slayer slows champions; knockup only from a knocked-back minion; Roar of the Slayer: the first enemy hit is inflicted with 25% armor reduction for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)",
+   "debuff": {
+    "duration": "ArmorShredDuration",
+    "armor_shred": "ArmorShred"
+   }
   },
   "Q": {
    "hits": [
@@ -551,6 +555,14 @@
     "EPassiveTotalDamage": 0
    },
    "why": "Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredPercent",
+    "mr_shred": "ShredPercent"
+   },
+   "why": "Radiant Blast: targets struck are inflicted with 15% reduced armor and magic resistance for 4 seconds (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Taric": {
@@ -686,9 +698,13 @@
    "hit_mults": {
     "TotalDamage": 1.25
    },
-   "why": "Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin",
+   "why": "Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin; Judgment: enemy champions hit 6 times are inflicted with 25% armor reduction for 6 seconds, refreshed on the 7th hit; Garen spins at least 7 times, all on a lone target (League wiki; spell values ShredAmount, ShredDuration, StacksToShred). Counted from the cast, so its last ~3 s are left out",
    "spinning": true,
-   "crits": true
+   "crits": true,
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredAmount"
+   }
   }
  },
  "Graves": {
@@ -838,6 +854,13 @@
     "radius": 400
    },
    "why": "Fury of the Sands burns nearby enemies for 2.5% (+0.5% per 100 AP) max HP per 0.5s tick, but capped at MaxDamageCap 240 per second, which a level-18 Nasus always reaches: 240/s for about 10 of its 15s in a typical duel (the uncapped %HP x10 was over twice that); radius is at least MinAoERadius 400"
+  },
+  "E": {
+   "debuff": {
+    "duration": 6.0,
+    "armor_shred": "ArmorShredPercent"
+   },
+   "why": "Spirit Fire: the fire remains 5 seconds inflicting 30 to 50% armor reduction on enemies within, lingering for 1 second, so 6 seconds on a target that stays in it (League wiki; spell values ArmorShredPercent, Duration 5 + 1)"
   }
  },
  "Nautilus": {
@@ -961,12 +984,26 @@
     "duration": 0.1,
     "amount": 0.75
    }
+  },
+  "R": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ArmorMRShred",
+    "mr_shred": "ArmorMRShred",
+    "upfront": "PercentOfDamageAndShredUpfront",
+    "ramp": "DurationOfDrainForTooltip"
+   },
+   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
   }
  },
  "MonkeyKing": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Crushing Blow: deals its damage and then inflicts 10 to 30% armor reduction for 3 seconds (League wiki; spell values ArmorShredPercent, ShredDuration)",
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ArmorShredPercent"
+   }
   },
   "R": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
@@ -985,6 +1022,13 @@
   "R": {
    "heal": null,
    "why": "no self-heal: those numbers are the Maiden's, not a heal"
+  },
+  "E": {
+   "debuff": {
+    "duration": "MarkDuration",
+    "armor_shred": "ArmorShred"
+   },
+   "why": "Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration)"
   }
  },
  "RekSai": {
@@ -1502,6 +1546,14 @@
     "WallHitDamage"
    ],
    "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one"
+  },
+  "Q": {
+   "debuff": {
+    "duration": "ShredDuration",
+    "armor_shred": "ShredPercent",
+    "mr_shred": "ShredPercent"
+   },
+   "why": "Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
   }
  },
  "Caitlyn": {
@@ -2008,7 +2060,11 @@
   },
   "Q": {
    "cooldown": 5,
-   "why": "Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws"
+   "why": "Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws; Undertow: enemy champions hit are inflicted with 20% armor reduction for 4 seconds (League wiki; spell values ShredAmount, DebuffDuration)",
+   "debuff": {
+    "duration": "DebuffDuration",
+    "armor_shred": "ShredAmount"
+   }
   },
   "W": {
    "attack_reset": true,
@@ -2758,6 +2814,13 @@
     "move": "dash"
    },
    "why": "Cataclysm leaps Jarvan onto the target"
+  },
+  "Q": {
+   "debuff": {
+    "duration": 3.0,
+    "armor_shred": "BaseARShred"
+   },
+   "why": "Dragon Strike: enemies hit are inflicted with 10 to 26% armor reduction for 3 seconds, applied after the damage, so the lance itself doesn't benefit (League wiki; spell value BaseARShred)"
   }
  },
  "Volibear": {

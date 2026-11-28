@@ -4753,7 +4753,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
+     ],
+     "debuff": {
+      "duration": 5.0,
+      "armor_shred": 0.2,
+      "mr_shred": 0.2
+     }
     },
     {
      "slot": "W",
@@ -9405,10 +9412,14 @@
      "mode_overrides": [],
      "notes": [
       "multi-hit x7",
-      "hand override: Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin"
+      "hand override: Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin; Judgment: enemy champions hit 6 times are inflicted with 25% armor reduction for 6 seconds, refreshed on the 7th hit; Garen spins at least 7 times, all on a lone target (League wiki; spell values ShredAmount, ShredDuration, StacksToShred). Counted from the cast, so its last ~3 s are left out"
      ],
      "spinning": true,
-     "crits": true
+     "crits": true,
+     "debuff": {
+      "duration": 6.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",
@@ -12612,7 +12623,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Dragon Strike: enemies hit are inflicted with 10 to 26% armor reduction for 3 seconds, applied after the damage, so the lance itself doesn't benefit (League wiki; spell value BaseARShred)"
+     ],
+     "debuff": {
+      "duration": 3.0,
+      "armor_shred": 0.26
+     }
     },
     {
      "slot": "W",
@@ -15389,7 +15406,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Radiant Blast: targets struck are inflicted with 15% reduced armor and magic resistance for 4 seconds (League wiki; spell values ShredPercent, ShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.15,
+      "mr_shred": 0.15
+     }
     },
     {
      "slot": "W",
@@ -21993,7 +22017,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spirit Fire: the fire remains 5 seconds inflicting 30 to 50% armor reduction on enemies within, lingering for 1 second, so 6 seconds on a target that stays in it (League wiki; spell values ArmorShredPercent, Duration 5 + 1)"
+     ],
+     "debuff": {
+      "duration": 6.0,
+      "armor_shred": 0.5
+     }
     },
     {
      "slot": "R",
@@ -23558,8 +23588,12 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws"
-     ]
+      "hand override: Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws; Undertow: enemy champions hit are inflicted with 20% armor reduction for 4 seconds (League wiki; spell values ShredAmount, DebuffDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.2
+     }
     },
     {
      "slot": "W",
@@ -30148,8 +30182,12 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Roar of the Slayer slows champions; knockup only from a knocked-back minion"
-     ]
+      "hand override: Roar of the Slayer slows champions; knockup only from a knocked-back minion; Roar of the Slayer: the first enemy hit is inflicted with 25% armor reduction for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",
@@ -34012,7 +34050,16 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
+     ],
+     "debuff": {
+      "duration": 8.0,
+      "armor_shred": 0.4,
+      "mr_shred": 0.4,
+      "upfront": 0.5,
+      "ramp": 4.0
+     }
     }
    ],
    "parse_quality": "good",
@@ -37921,9 +37968,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Crushing Blow: deals its damage and then inflicts 10 to 30% armor reduction for 3 seconds (League wiki; spell values ArmorShredPercent, ShredDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "debuff": {
+      "duration": 3.0,
+      "armor_shred": 0.3
+     }
     },
     {
      "slot": "W",
@@ -39406,7 +39457,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",

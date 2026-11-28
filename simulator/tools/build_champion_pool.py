@@ -903,7 +903,7 @@ def apply_fix(a, fix, spell_obj, base):
             for dk, dval in v.items():
                 if isinstance(dval, str):
                     x = abs(ev.dv(dval))
-                    dval = round(x / 100.0 if dk != "duration" and x > 1 else x, 4)
+                    dval = round(x / 100.0 if dk not in ("duration", "ramp") and x > 1 else x, 4)
                 out[dk] = dval
             a["debuff"] = out
         elif k == "pet" and isinstance(v, dict):
