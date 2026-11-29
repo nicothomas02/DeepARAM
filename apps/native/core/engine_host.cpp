@@ -81,4 +81,23 @@ size_t EngineHost::memory_used() const {
   return static_cast<size_t>(u.memory_used_size);
 }
 
+bool engine_ok(const std::string& source, std::string* version, std::string* err) {
+  if (source.size() < 1000) {
+    if (err) *err = "engine: empty or cut off";
+    return false;
+  }
+  EngineHost h;
+  if (!h.load(source, err)) return false;
+  auto v = h.eval_json(
+      "['plan', 'rankAugments', 'rerollAdvice', 'enemyMagic'].every((k) => typeof DeepEngine?.[k] === 'function')"
+      " && typeof DeepEngine.ENGINE_VERSION === 'string' ? DeepEngine.ENGINE_VERSION : null",
+      err);
+  if (!v || *v == "null" || v->size() < 3) {
+    if (err && err->empty()) *err = "engine: calls missing";
+    return false;
+  }
+  if (version) *version = v->substr(1, v->size() - 2);
+  return true;
+}
+
 }  // namespace deeparam

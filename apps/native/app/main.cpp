@@ -10,15 +10,20 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <shlobj.h>
+#include <shlwapi.h>
+#include <winhttp.h>
 #include <wrl.h>
 
+#include <chrono>
 #include <filesystem>
+#include <future>
 #include <optional>
 #include <string>
 
 #include "WebView2.h"
 #include "WebView2EnvironmentOptions.h"
 #include "bridge.h"
+#include "engine_host.h"
 
 using Microsoft::WRL::Callback;
 using Microsoft::WRL::ComPtr;
@@ -68,6 +73,39 @@ bool owner_pc() {
   return false;
 #endif
 }
+
+// The site's live engine (deeparam.com/engine/build-engine.js, what Nico's PC app loads), fetched once at start and
+// checked in a scratch engine host. The companion's engine.js request gets it, so every engine merge and its tuning
+// reach the app without a new build; the copy bundled in ui/ answers when the site's can't be had or fails the check.
+std::string fetch_live_engine() {
+  std::string body;
+  HINTERNET s = WinHttpOpen(L"DeepARAM-app", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+                            WINHTTP_NO_PROXY_BYPASS, 0);
+  if (!s) return body;
+  WinHttpSetTimeouts(s, 2000, 2000, 3000, 8000);
+  if (HINTERNET c = WinHttpConnect(s, L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, 0)) {
+    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", L"/engine/build-engine.js", nullptr, WINHTTP_NO_REFERER,
+                                         WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE)) {
+      DWORD status = 0, len = sizeof(status), avail = 0;
+      if (WinHttpSendRequest(r, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+          WinHttpReceiveResponse(r, nullptr) &&
+          WinHttpQueryHeaders(r, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+                              &status, &len, WINHTTP_NO_HEADER_INDEX))
+        while (status == 200 && WinHttpQueryDataAvailable(r, &avail) && avail) {
+          std::string chunk(avail, '\0');
+          DWORD got = 0;
+          if (!WinHttpReadData(r, chunk.data(), avail, &got) || !got) break;
+          body.append(chunk.data(), got);
+        }
+      WinHttpCloseHandle(r);
+    }
+    WinHttpCloseHandle(c);
+  }
+  WinHttpCloseHandle(s);
+  std::string ver, err;
+  return deeparam::engine_ok(body, &ver, &err) ? body : std::string();
+}
+std::shared_future<std::string> g_live_engine;
 
 // One window with one WebView2.
 struct Pane {
@@ -168,6 +206,30 @@ void companion_ready(Pane& p) {
   if (SUCCEEDED(p.view.As(&v3)))
     v3->SetVirtualHostNameToFolderMapping(kHost, (exe_dir() / L"ui").c_str(),
                                           COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_DENY_CORS);
+  // engine.js from the site's live copy when it passed the check (waits up to 3 s for the start-up fetch)
+  const std::wstring engine_url = std::wstring(L"https://") + kHost + L"/engine.js";
+  p.view->AddWebResourceRequestedFilter(engine_url.c_str(), COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL);
+  p.view->add_WebResourceRequested(
+      Callback<ICoreWebView2WebResourceRequestedEventHandler>(
+          [&p](ICoreWebView2*, ICoreWebView2WebResourceRequestedEventArgs* a) -> HRESULT {
+            if (!g_live_engine.valid() ||
+                g_live_engine.wait_for(std::chrono::seconds(3)) != std::future_status::ready)
+              return S_OK;
+            const std::string& js = g_live_engine.get();
+            ComPtr<ICoreWebView2_2> v2;
+            ComPtr<ICoreWebView2Environment> env;
+            if (js.empty() || FAILED(p.view.As(&v2)) || FAILED(v2->get_Environment(&env))) return S_OK;
+            ComPtr<IStream> body;
+            body.Attach(SHCreateMemStream(reinterpret_cast<const BYTE*>(js.data()), static_cast<UINT>(js.size())));
+            ComPtr<ICoreWebView2WebResourceResponse> resp;
+            if (body && SUCCEEDED(env->CreateWebResourceResponse(body.Get(), 200, L"OK",
+                                                                 L"Content-Type: text/javascript; charset=utf-8",
+                                                                 &resp)))
+              a->put_Response(resp.Get());
+            return S_OK;
+          })
+          .Get(),
+      nullptr);
   p.view->AddScriptToExecuteOnDocumentCreated(widen(deeparam::bridge_init_script(owner_pc())).c_str(), nullptr);
   p.view->add_WebMessageReceived(
       Callback<ICoreWebView2WebMessageReceivedEventHandler>(
@@ -241,6 +303,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
   if (GetLastError() == ERROR_ALREADY_EXISTS) return 0;
   HANDLE job = kill_on_close_job();
   if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return 1;
+  g_live_engine = std::async(std::launch::async, fetch_live_engine).share();
 
   WNDCLASSEXW wc{sizeof(wc)};
   wc.lpfnWndProc = wnd_proc;

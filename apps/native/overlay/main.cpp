@@ -21,6 +21,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <mutex>
 #include <sstream>
 #include <string>
@@ -228,11 +229,14 @@ void worker() {
   deeparam::EngineHost host;
   std::string err;
   const auto dir = exe_dir();
-  bool engine = host.load(read_file(dir / "engine.js"), &err) && host.load(read_file(dir / "live_game.js"), &err);
+  const std::string bundled = read_file(dir / "engine.js");
+  std::string bundled_ver;
+  deeparam::engine_ok(bundled, &bundled_ver, nullptr);
+  bool engine = host.load(bundled, &err) && host.load(read_file(dir / "live_game.js"), &err);
   g_logs.line("app.jsonl", "\"start\":true,\"shadow\":true,\"engine\":" + std::string(engine ? "true" : "false") +
                                (engine ? "" : ",\"err\":" + jstr(err)));
   // The site's data, retried with backoff until it loads (never gives up: Nico 2026-11-29).
-  bool ready = false;
+  bool ready = false, refresh = false;
   int wait_s = 5;
   auto next_try = std::chrono::steady_clock::now();
   Health health;
@@ -243,20 +247,34 @@ void worker() {
   const auto start = std::chrono::steady_clock::now();
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
-    if (engine && !ready && now >= next_try) {
-      ready = true;
+    // Loads before the first game and again after each game (the overlay runs for days; the site's data updates daily
+    // and its engine with every engine merge). All files or none, so a game never mixes two versions.
+    if (engine && (!ready || (refresh && !was_in_game)) && now >= next_try) {
+      std::vector<std::string> got;
       for (const auto& d : kData) {
         std::wstring path(d[1], d[1] + strlen(d[1]));
-        std::string json = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false);
-        if (json.empty() || !host.set_global_json(d[0], json, &err)) {
+        got.push_back(http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false));
+        if (got.back().empty()) {
           g_logs.line("app.jsonl", "\"data\":" + jstr(d[0]) + ",\"ok\":false,\"retry_s\":" + std::to_string(wait_s));
-          ready = false;
           break;
         }
       }
-      if (ready) g_logs.line("app.jsonl", "\"data\":\"all\",\"ok\":true");
-      next_try = now + std::chrono::seconds(wait_s);
-      wait_s = std::min(wait_s * 2, 600);
+      bool all = got.size() == std::size(kData) && !got.back().empty();
+      for (size_t i = 0; all && i < got.size(); ++i) all = host.set_global_json(kData[i][0], got[i], &err);
+      if (all) {
+        g_logs.line("app.jsonl", "\"data\":\"all\",\"ok\":true");
+        // The site's live engine (what Nico's PC app loads), checked in a scratch host first, so every engine merge
+        // and its tuning reach the overlay without a rebuild; the bundled copy (or the last good one) stays otherwise.
+        std::string live = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, L"/engine/build-engine.js", false);
+        std::string ver, e2;
+        const bool ok = deeparam::engine_ok(live, &ver, &e2) && host.load(live, &e2);
+        g_logs.line("app.jsonl", "\"engine_live\":" + std::string(ok ? "true" : "false") + ",\"bundled\":" +
+                                     jstr(bundled_ver) + (ok ? ",\"version\":" + jstr(ver) : ",\"err\":" + jstr(e2)));
+        ready = true, refresh = false, wait_s = 5;
+      } else {
+        next_try = now + std::chrono::seconds(wait_s);
+        wait_s = std::min(wait_s * 2, 600);
+      }
     }
     const auto t0 = std::chrono::steady_clock::now();
     std::string data = ready ? http_get(L"127.0.0.1", 2999, L"/liveclientdata/allgamedata", true) : "";
@@ -276,6 +294,7 @@ void worker() {
       g_logs.line("game.jsonl", "\"game\":\"end\"");
       g_logs.end_game();
       was_in_game = false;
+      refresh = true, next_try = std::chrono::steady_clock::now();
     }
     // Re-plan only when what the plan depends on changed, or while dead (Nico 2026-11-29: work on death timers is
     // fine); otherwise a tick is one fetch and one small call, so a quiet stretch of the game costs next to nothing.
