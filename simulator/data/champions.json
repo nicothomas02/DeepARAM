@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T23:03:44+00:00",
+  "built_at": "2026-11-29T23:41:53+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -38738,7 +38738,7 @@
      "duration": 10.0,
      "geometry": {
       "shape": "circle",
-      "range": 900.0,
+      "range": 5000,
       "radius": 300.0,
       "width": 0.0,
       "angle": 0.0,
@@ -38772,7 +38772,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted"
+      "hand override: Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted; 5000 range (wiki target range; the game data has none, so the parser guessed 900)"
      ]
     }
    ],

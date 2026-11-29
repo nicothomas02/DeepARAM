@@ -38633,7 +38633,7 @@
      "duration": 10.0,
      "geometry": {
       "shape": "circle",
-      "range": 900.0,
+      "range": 5000,
       "radius": 300.0,
       "width": 0.0,
       "angle": 0.0,

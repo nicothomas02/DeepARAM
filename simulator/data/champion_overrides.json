@@ -1184,7 +1184,10 @@
    "alt_calcs": [
     "RampDamageCalc"
    ],
-   "why": "Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted"
+   "why": "Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted; 5000 range (wiki target range; the game data has none, so the parser guessed 900)",
+   "geometry": {
+    "range": 5000
+   }
   },
   "Q": {
    "geometry": {

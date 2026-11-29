@@ -611,3 +611,14 @@ def test_casters_attack_at_their_own_measured_rate(run_json):
     assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
     more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
     assert more["Velkoz"] > more["Ahri"] > more["Swain"]
+
+
+def test_a_ready_ultimate_is_not_starved_by_high_haste(run_json):
+    """With very high ability haste (Eureka, Recursion) Vladimir's basic abilities came back before his ultimate's
+    turn in the cast order, so Hemoplague was never cast (found by tools/build_sweep.py, 2026-11-29). A ready
+    ultimate that has waited 3 seconds now goes next. Xerath's Rite of the Arcane reaches 5000 (wiki)."""
+    s = summary(run_json("mayhem_sim", ["--champ", "Vladimir", "--items", "spirit_visage,warmogs,heartsteel,rabadons,cosmic_drive,riftmaker",
+                                        "--augs", "tank_engine,eureka,warlock_juicebox,recursion", "--trials", "60", "--seed", "7", "--json"]))
+    assert s["share_by_source"].get("R", 0) > 0.01
+    xerath = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Xerath")
+    assert next(a for a in xerath["abilities"] if a["slot"] == "R")["geometry"]["range"] == 5000

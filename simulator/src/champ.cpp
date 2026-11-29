@@ -1182,6 +1182,10 @@ private:
     static constexpr double kStep = 0.05;     // movement and damage-taken step, seconds
     static constexpr double kPosEvery = 0.2;  // replay position snapshots, seconds
     static constexpr double kSummonMs = 600;  // how fast a following summon moves in the replay
+    // A ready ultimate kept waiting this long behind basic abilities that keep coming back (very high ability
+    // haste: Vladimir and Xerath with Eureka never cast it) goes next: players don't hold it through a fight.
+    // Estimated, no data on ultimate timing; a normal rotation reaches its ultimate well inside it.
+    static constexpr double kUltWait = 3.0;
     bool rUp_ = false;
     double throughResists_ = 1, burstRaw_ = 0;  // for damage mitigated: see setupDefences and enemyCasts
     double myHp_ = 0, incomingDps_ = 0, engageAt_ = 0, damageClock_ = 0, auraClock_ = 0, auraDps_ = 0;
@@ -4518,7 +4522,13 @@ Result Fight::run() {
         // until it (or your attack) does.
         wantRange_ = attackReach();
         bool cast = false, waiting = false, holding = false;
-        for (size_t i : order_) {
+        constexpr size_t kNone = static_cast<size_t>(-1);
+        size_t jump = kNone;  // an ultimate past kUltWait goes first
+        for (size_t i : order_)
+            if (ch_.abilities[i].slot == 'R' && readyAt_[i] <= t_ - kUltWait) { jump = i; break; }
+        for (size_t k = 0; k <= order_.size(); ++k) {
+            const size_t i = k == 0 ? jump : order_[k - 1];
+            if (i == kNone || (k > 0 && i == jump)) continue;
             if (readyAt_[i] > t_ || !kitCanCast(i)) continue;
             const Ability& a = ch_.abilities[i];
             if (!affordable(a, t_)) continue;  // out of mana or energy: wait for it to come back
