@@ -191,3 +191,178 @@ interface SimFighter {
 interface Window {
   Models3D?: typeof import("../../simulator/viewer/models3d.js").default;
 }
+
+// ---------------------------------------------------------------- the engine's answers (simulator/src/champ_main.cpp)
+
+/** The worker's answer to one command line (sim-worker.js). */
+interface SimWorkerResult {
+  id: number;
+  ok: boolean;
+  stdout: string;
+  stderr: string;
+  /** The fight trace (/trace.json), when the command wrote one. */
+  trace: string | null;
+}
+
+interface SimMetaChampion {
+  id: string;
+  /** The game's champion number. */
+  key: number;
+  name: string;
+  role: string;
+  ranged: boolean;
+  combo: string;
+  /** The champion's augment pool, by key. */
+  augments: string[];
+}
+
+/** An item or augment. */
+interface SimMetaEffect {
+  key: string;
+  id: number;
+  name: string;
+  slot: string;
+  rarity: string;
+  roles: string[];
+  /** False while the engine has no stats or effects for it yet. */
+  modeled: boolean;
+  group?: string;
+  headliner?: string;
+  /** The English name, kept by sim-panel.js before the page's language replaces `name`. */
+  en?: string;
+}
+
+interface SimMetaHeadliner {
+  key: string;
+  name: string;
+  augment_slots: number;
+  level_cap: number;
+  empowerments: number;
+  stickers: number;
+}
+
+interface SimMetaSetting {
+  key: string;
+  default: number;
+  description: string;
+}
+
+/** A champion from the enemy pool, with its most popular build. */
+interface SimMetaEnemy {
+  id: string;
+  name: string;
+  weight: number;
+  hp: number;
+  armor: number;
+  mr: number;
+  damage_share: number;
+  phys_share: number;
+  cc: number;
+  damage_taken: number;
+  items: string[];
+  augments: string[];
+  damage_power: number;
+}
+
+/** `--list --json`. */
+interface SimMeta {
+  champions: SimMetaChampion[];
+  items: SimMetaEffect[];
+  augments: SimMetaEffect[];
+  headliners: SimMetaHeadliner[];
+  settings: SimMetaSetting[];
+  enemies: SimMetaEnemy[];
+}
+
+interface SimBuild {
+  items: string[];
+  augments: string[];
+}
+
+/** A fight summary (summaryJson). */
+interface SimSummary {
+  mean_dps: number;
+  ci95: number;
+  p5: number;
+  median: number;
+  p95: number;
+  single_target_dps: number;
+  kills_per_minute: number;
+  survival_rate: number;
+  time_alive: number;
+  damage_per_fight: number;
+  damage_taken_per_s: number;
+  dps_short_fight: number;
+  dps_long_fight: number;
+  damage_taken: number;
+  damage_mitigated: number;
+  healing: number;
+  shielding: number;
+  heal_shield_out: number;
+  cc_seconds: number;
+  cc_hard_seconds: number;
+  share_by_source: Record<string, number>;
+  share_by_type: { physical: number; magic: number; true: number };
+}
+
+// ---------------------------------------------------------------- team.js
+
+/** One champion on a side of the teamfight page, with the build it fights with. */
+interface SimTeamSlot {
+  id: string;
+  items: string[];
+  augs: string[];
+  /** The player changed the build (else it is the champion's most popular one). */
+  custom: boolean;
+}
+
+interface SimTeamMember {
+  champion: string;
+  name: string;
+  role: string;
+  share: number;
+  time_alive: number;
+  survival: number;
+  build: SimBuild;
+  summary: SimSummary;
+}
+
+/** `--allies ... --team ... --json`. */
+interface SimTeamResult {
+  mode: "team";
+  trials: number;
+  win_rate: number;
+  fight_length: number;
+  team_dps: number;
+  enemy_dps: number;
+  members: SimTeamMember[];
+  enemies: SimTeamMember[];
+  /** Who goes down when, in a median-length fight. */
+  timeline: { t: number; side: "ally" | "enemy"; champion: string }[];
+}
+
+/** team.html's elements by id. */
+interface SimTeamElements {
+  status: HTMLElement;
+  fightPair: HTMLElement;
+  allies: HTMLElement;
+  foes: HTMLElement;
+  allySize: HTMLSelectElement;
+  foeSize: HTMLSelectElement;
+  patchSel: HTMLSelectElement;
+  runTeam: HTMLButtonElement;
+  popularTeams: HTMLButtonElement;
+  randomAllies: HTMLButtonElement;
+  randomFoes: HTMLButtonElement;
+  result: HTMLElement;
+  winRate: HTMLElement;
+  trials: HTMLElement;
+  fightLen: HTMLElement;
+  teamDps: HTMLElement;
+  enemyDps: HTMLElement;
+  allyTable: HTMLTableElement;
+  foeTable: HTMLTableElement;
+  track: HTMLElement;
+  axisEnd: HTMLElement;
+  pageTitle: HTMLElement;
+}
