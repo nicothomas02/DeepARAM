@@ -15,11 +15,15 @@ const OUT = path.join(HERE, "share");
 const ORIGIN = "http://lab.local";
 
 const src = fs.readFileSync(path.join(HERE, "data.js"), "utf8");
+/** @type {CookData} */
 const data = JSON.parse(src.slice(src.indexOf("{"), src.trimEnd().replace(/;$/, "").lastIndexOf("}") + 1));
 const BOOTS = /Greaves|Treads|Boots|Steelcaps|Lucidity|Swiftness|Shoes/;
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/** @param {string} s */
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/** @param {string} iso */
 const day = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
+/** @param {CookBuild} b */
 function page(b) {
   const eyebrow = b.chef ? `Chef Special · ${day(b.chef)}` : "Cook build";
   const augs = b.augments.map((a) => `<li><img src="/cook/${a.icon}" alt=""><span>${esc(a.name)}</span></li>`).join("");
@@ -55,16 +59,17 @@ function page(b) {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  let html = "";
   await tab.route(ORIGIN + "/**", (route) => {
     const p = decodeURIComponent(new URL(route.request().url()).pathname);
     const file = p.startsWith("/assets/") ? path.join(ASSETS, p.slice(8)) : p.startsWith("/cook/") ? path.join(HERE, p.slice(6)) : null;
     if (file && fs.existsSync(file)) return route.fulfill({ path: file });
-    if (p === "/") return route.fulfill({ contentType: "text/html", body: tab.html });
+    if (p === "/") return route.fulfill({ contentType: "text/html", body: html });
     return route.fulfill({ status: 404, body: "" });
   });
   const keep = new Set();
   for (const b of data.builds) {
-    tab.html = page(b);
+    html = page(b);
     await tab.goto(ORIGIN + "/");
     await tab.evaluate(() => document.fonts.ready);
     const name = b.id + ".png";
