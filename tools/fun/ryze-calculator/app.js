@@ -5,13 +5,20 @@ LabI18n.ready(function () {
   // Official item and augment names in the visitor's language; their long tooltips stay English where untranslated.
   for (const it of data.items) it.name = LabI18n.name("items", it.id, it.name);
   for (const a of data.augments) a.name = LabI18n.name("augments", a.id, a.name);
-  const $ = (id) => document.getElementById(id);
+  /** The page's own elements are always there. @param {string} id */
+  const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+  /** @param {number} n */
   const fmt = (n, d = 0) => (isFinite(n) ? LabI18n.num(n, { maximumFractionDigits: d }) : "∞");
+  /** @param {number} n */
   const pct = (n, d = 0) => (isFinite(n) ? `${fmt(n * 100, d)}%` : "∞");
 
   const MAX_ITEMS = 6, MAX_AUGS = 4;
   const WOOGLET_ITEM = 228002, WOOGLET_QUEST = "ARAM_Quest_WoogletsWitchcap";
   // Highest level-18 AP found by trying every combination of the loop items and augments (see README).
+  // The page always keeps opts and extra (compute() also takes builds without them).
+  /** @typedef {Required<RyzeBuild>} RyzePageBuild */
+  /** @typedef {RyzeData["items"][number]} RyzeItem */
+  /** @type {RyzePageBuild} */
   const PRESET = {
     level: 18,
     items: [3040, 3089, 6657, 2503, 4633, 3121],
@@ -20,6 +27,7 @@ LabI18n.ready(function () {
   };
 
   // Stack / toggle controls, shown only when their item or augment is picked.
+  /** @type {RyzeOption[]} */
   const OPTIONS = [
     { key: "rodStacks", label: "Rod of Ages stacks", item: 6657, type: "number", def: 10, max: 10 },
     { key: "glory", label: "Mejai's Glory", item: 3041, type: "number", def: 25, max: 25 },
@@ -34,6 +42,7 @@ LabI18n.ready(function () {
     { key: "shielded", label: "Mighty Shield: shielded", aug: "MightyShield", type: "check", def: true },
     { key: "juggernaut", label: "Titan's Resolve: max stacks", aug: "ARAM_ImTheJuggernaut", type: "check", def: true },
   ];
+  /** @type {{ key: "ap" | "mana" | "hp", label: string }[]} */
   const EXTRAS = [
     { key: "ap", label: "Extra AP (stat anvils, etc.)" },
     { key: "mana", label: "Extra Mana" },
@@ -41,29 +50,43 @@ LabI18n.ready(function () {
   ];
 
 
+  /** @param {number} id */
   const itemById = (id) => data.items.find((i) => i.id === id);
+  /** @param {string} k */
   const augByKey = (k) => data.augments.find((a) => a.key === k);
+  /** @type {RyzePageBuild} */
   let build = load() || { level: 18, items: [3040], augments: [], opts: {}, extra: {} };
 
+  /** @param {RyzeItem} it */
   function canAddItem(it) {
     if (build.items.length >= MAX_ITEMS) return false;
     if (it.id === WOOGLET_ITEM && !build.augments.includes(WOOGLET_QUEST)) return false;
-    const owned = build.items.map(itemById);
+    const owned = /** @type {RyzeItem[]} */ (build.items.map(itemById));
     if (owned.some((o) => o.id === it.id) && it.price >= 1500) return false; // legendaries are one each
     return !owned.some((o) => o.limitGroups.some((g) => it.limitGroups.includes(g)));
   }
 
+  /**
+   * @template {keyof HTMLElementTagNameMap} K
+   * @param {K} tag @param {LabAttrs} [attrs] @param {...(Node | string)} kids
+   * @returns {HTMLElementTagNameMap[K]}
+   */
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
-      if (k === "on") e.addEventListener("click", v);
-      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+      if (k === "on") e.addEventListener("click", /** @type {EventListener} */ (v));
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : String(v));
     }
     for (const k of kids) e.append(k);
     return e;
   }
 
   function renderPickers() {
+    /**
+     * @template T
+     * @param {T[]} list @param {number} max @param {(x: T) => { name: string, icon: string } | undefined} toThing
+     * @param {(i: number) => void} remove
+     */
     const slots = (list, max, toThing, remove) => {
       const out = [];
       for (let i = 0; i < max; i++) {
@@ -94,6 +117,7 @@ LabI18n.ready(function () {
     }));
   }
 
+  /** @param {RyzeItem} it */
   function statLine(it) {
     const parts = [];
     if (it.ap) parts.push(T("{n} AP", { n: it.ap }));
@@ -102,6 +126,7 @@ LabI18n.ready(function () {
     return parts.join(" · ") || T("Component");
   }
 
+  /** @param {string} key */
   function addAug(key) {
     if (build.augments.length >= MAX_AUGS) return;
     build.augments.push(key);
@@ -113,6 +138,7 @@ LabI18n.ready(function () {
     update();
   }
 
+  /** @param {string} key */
   function removeAug(key) {
     build.augments = build.augments.filter((k) => k !== key);
     if (key === WOOGLET_QUEST) build.items = build.items.filter((id) => id !== WOOGLET_ITEM);
@@ -127,7 +153,8 @@ LabI18n.ready(function () {
         ? el("input", { type: "checkbox", checked: !!val })
         : el("input", { type: "number", min: 0, max: o.max, step: 1, value: val, inputmode: "numeric" });
       input.addEventListener("input", () => {
-        build.opts[o.key] = o.type === "check" ? input.checked : Math.max(0, Math.min(o.max ?? 1e6, +input.value || 0));
+        if (o.type === "check") build.opts[o.key] = input.checked;
+        else build.opts[o.key] = Math.max(0, Math.min(o.max ?? 1e6, +input.value || 0));
         update(false);
       });
       return el("label", {}, T(o.label), input);
@@ -140,6 +167,7 @@ LabI18n.ready(function () {
     $("options").replaceChildren(...rows);
   }
 
+  /** @param {ReturnType<typeof RyzeCalc.compute>} r */
   function renderResult(r) {
     const apEl = $("ap");
     apEl.textContent = fmt(r.finalAP);
@@ -176,7 +204,7 @@ LabI18n.ready(function () {
     const S = data.champion.spells;
     $("spells").replaceChildren(
       el("tr", {}, el("th", {}, T("Ability")), el("th", {}, T("Scaling")), el("th", {}, T("Damage"))),
-      ...[["Q", "Overload"], ["W", "Rune Prison"], ["E", "Spell Flux"]].map(([k, n]) => el("tr", {},
+      .../** @type {["Q" | "W" | "E", string][]} */ ([["Q", "Overload"], ["W", "Rune Prison"], ["E", "Spell Flux"]]).map(([k, n]) => el("tr", {},
         el("td", {}, `${k} · ${T(n)}`),
         el("td", { class: "muted" }, T("{base} + {ap}% AP + {mana}% bonus Mana", { base: S[k].base[4], ap: fmt(S[k].apRatio * 100), mana: fmt(S[k].bonusManaRatio * 100) })),
         el("td", {}, fmt(r.spells[k])))));
@@ -188,16 +216,20 @@ LabI18n.ready(function () {
     $("breakdown").replaceChildren(el("tr", {}, el("th", {}, T("Source")), el("th", {}, "AP")), ...rows);
   }
 
+  /** @param {ReturnType<typeof RyzeCalc.compute>} r */
   function drawChart(r) {
     const svg = $("chart");
     const pts = r.rounds.slice(0, 25);
     const cap = r.infinite ? Math.max(...pts.filter(isFinite)) : r.finalAP;
     if (!cap) { svg.replaceChildren(); return; }
+    /** @param {number} i */
     const x = (i) => (i / (pts.length - 1)) * 300;
+    /** @param {number} v */
     const y = (v) => 78 - (Math.min(v, cap) / cap) * 72;
     const line = pts.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
     const ns = "http://www.w3.org/2000/svg";
-    const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    /** @param {string} tag @param {Record<string, string | number>} a */
+    const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
     svg.replaceChildren(
       mk("line", { class: "cap", x1: 0, x2: 300, y1: y(cap), y2: y(cap) }),
       mk("path", { class: "area", d: `${line}L300,80L0,80Z` }),
@@ -208,8 +240,8 @@ LabI18n.ready(function () {
 
   function update(rerenderControls = true) {
     if (rerenderControls) { renderPickers(); renderOptions(); }
-    $("level-out").textContent = build.level;
-    $("level").value = build.level;
+    $("level-out").textContent = String(build.level);
+    /** @type {HTMLInputElement} */ ($("level")).value = String(build.level);
     renderResult(RyzeCalc.compute(data, build));
     save();
   }
@@ -221,6 +253,7 @@ LabI18n.ready(function () {
     try { history.replaceState(null, "", `#${h}`); } catch { /* embedded pages may not own the URL */ }
   }
 
+  /** @returns {RyzePageBuild | null} */
   function load() {
     try {
       const [lvl, items, augs, rest] = decodeURIComponent(location.hash.slice(1)).split("~");
@@ -237,17 +270,18 @@ LabI18n.ready(function () {
     }
   }
 
-  $("ryze-icon").src = data.champion.icon;
+  /** @type {HTMLImageElement} */ ($("ryze-icon")).src = data.champion.icon;
   // Show the public patch number (16.23 -> 26.23), the same as the rest of the site.
   const [major, minor] = data.patch.split(".").map(Number);
   $("patch").textContent = T("Patch {patch}.", { patch: `${major >= 10 && major < 20 ? major + 10 : major}.${minor}` });
-  $("level").addEventListener("input", (e) => { build.level = +e.target.value; update(false); });
+  $("level").addEventListener("input", (e) => { build.level = +/** @type {HTMLInputElement} */ (e.target).value; update(false); });
   $("preset").addEventListener("click", () => { build = structuredClone(PRESET); update(); });
   $("reset").addEventListener("click", () => { build = { level: 18, items: [], augments: [], opts: {}, extra: {} }; update(); });
   $("share").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(location.href); e.target.textContent = T("Link copied"); }
-    catch { e.target.textContent = T("Copy the address bar"); }
-    setTimeout(() => (e.target.textContent = T("Copy link")), 1500);
+    const button = /** @type {HTMLElement} */ (e.target);
+    try { await navigator.clipboard.writeText(location.href); button.textContent = T("Link copied"); }
+    catch { button.textContent = T("Copy the address bar"); }
+    setTimeout(() => (button.textContent = T("Copy link")), 1500);
   });
   update();
 });
