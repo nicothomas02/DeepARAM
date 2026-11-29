@@ -52,7 +52,9 @@ void Tracker::restore(Ids picked_, uint32_t rounds_) {
 double Tracker::nap(double now, bool in_front) const {
   // an offer on screen, or the shop open with a round owed: read nonstop (Nico 2026-11-28)
   if (now < burst_until_ || (in_front && (!offer.empty() || (owed > 0 && dead_)))) return 0.15;
-  if (window && in_front) return 0.3;
+  // alive in a fight a screen can't open: the read window checks once a second there (Nico 2026-11-29: the overlay
+  // must not interfere with the game, "ok on my death timers")
+  if (window && in_front && (dead_ || now - alive_at_ < 15.0 || game_time_ < 90.0)) return 0.3;
   return 1.0;
 }
 
@@ -91,7 +93,9 @@ bool Tracker::game(double now, double game_time, uint32_t level, bool dead, Head
   was_dead_ = dead;
   dead_ = dead;
   bool recent = std::any_of(reached_.begin(), reached_.end(), [&](auto& r) { return now - r.second < 60.0; });
-  window = game_time < 90.0 || recent || !offer.empty() || (owed > 0 && (dead || now - alive_at_ < 15.0)) ||
+  // the first 90 s only until the start screen is done (a close stays watched 20 s: a reroll's flip can read as one)
+  bool just_closed = closed_ && now - closed_->at < 20.0;
+  window = (game_time < 90.0 && (owed > 0 || rounds == 0 || just_closed)) || recent || !offer.empty() || (owed > 0 && (dead || now - alive_at_ < 15.0)) ||
            // K/DA's extra screen opens at the next death once the 4 Photocards are in (57% mid-game, 24 games)
            (kda_ && dead);
   return window;
@@ -152,6 +156,11 @@ void Tracker::read(double now, const std::optional<Read>& rr, std::optional<std:
     bool even = gaps.size() == 3 && spaced;
     bool whole = (raw.size() == 3 || raw.size() == 4) && cs.size() == raw.size() && spaced;
     bool prev_differs = !prev || *prev != raw;
+    // any read that adds a card not on the offer (a new screen, a reroll) must read the same twice
+    size_t changed = 0;
+    for (int64_t a : raw)
+      if (!has(offer, a)) ++changed;
+    if (changed >= 1 && prev_differs) return;
     // a screen has 3 cards (4 with Maestro); less than a whole evenly spaced row must read the same twice
     if (raw.size() < 2 || raw.size() > 4 || (raw.size() == 4 && !even) || (prev_differs && raw != offer && !whole)) {
       if (offer.empty())
@@ -407,10 +416,23 @@ std::optional<int64_t> Tracker::pick_from_columns(double now) {
     }
     if (here.empty() || !other) continue;
     // max_by: the last of equal maxima
-    const Col* best = here[0];
+    const Col* last = here[0];
     for (const Col* h : here)
-      if (h->at >= best->at) best = h;
-    int64_t aid = best->id;
+      if (h->at >= last->at) last = h;
+    const int64_t latest = last->id;
+    auto count = [&](int64_t a) { return static_cast<size_t>(std::count_if(here.begin(), here.end(), [&](const Col* h) { return h->id == a; })); };
+    int64_t aid = latest;
+    if (!std::all_of(here.begin(), here.end(), [&](const Col* h) { return h->id == latest; })) {
+      // titles that disagree at the click's column (a misread frame): the one read most, at least twice, else unknown
+      int64_t best = here[0]->id;
+      for (const Col* h : here) {  // max_by_key: the last of equal maxima
+        auto kb = std::make_pair(count(best), best == latest), kh = std::make_pair(count(h->id), h->id == latest);
+        if (kh >= kb) best = h->id;
+      }
+      bool tied = std::any_of(here.begin(), here.end(), [&](const Col* h) { return h->id != best && count(h->id) == count(best); });
+      if (count(best) < 2 || tied) continue;
+      aid = best;
+    }
     early_clicks_.clear();
     if (!contains_picked(aid)) picked.push_back(aid);
     auto_pick_ = aid;
