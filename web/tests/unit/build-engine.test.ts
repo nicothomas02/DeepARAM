@@ -13,6 +13,7 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
   firstBuyOrder,
@@ -1188,7 +1189,9 @@ describe("build engine", () => {
         if (path.length > 6) bad.push(`${c.id} [${taken}]: ${path.length} items`);
         // with no augments, the app shows the site card's path (both lead with a first-buy item, lib/engine/first-buys.ts)
         if (!taken.length && c.full?.length && path.join() !== cardBuyOrder([...ids(c.items ?? []), ...ids(c.full)], (i) => k.boots.includes(i)).join()) bad.push(`${c.id}: path differs from the site card: ${path} vs ${cardBuyOrder([...ids(c.items ?? []), ...ids(c.full)], (i) => k.boots.includes(i))}`);
-        path.forEach((a, i) => path.slice(i + 1).forEach((b) => rules.clash(a, b) && bad.push(`${c.id} [${taken}]: ${a} + ${b}`)));
+        // two different Tear items may share a path: the game blocks only buying one while another stacks (plan)
+        const tears = (a: number, b: number) => TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b);
+        path.forEach((a, i) => path.slice(i + 1).forEach((b) => rules.clash(a, b) && !tears(a, b) && bad.push(`${c.id} [${taken}]: ${a} + ${b}`)));
       }
     expect(bad).toEqual([]);
     expect(champs.filter((c) => c.destiny).length).toBeGreaterThan(100);

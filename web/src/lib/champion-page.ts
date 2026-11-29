@@ -102,6 +102,10 @@ const EARLIER_CORE_SUPPORT = 0.5;
  *  starts with real game counts are shrunk by their own noise, and a rare start's lead held up on the next patch as
  *  well as a common one's (101 history 16.20-16.23). Nico, 2026-11-21: allow overlooked starters (Guardian's Blade on Zeri). */
 const START_MIN_GAMES = 2000;
+/** feedSample: win rates that are exact fractions of at most this many games mark a tiny feed sample. */
+const SMALL_SAMPLE = 40;
+/** feedSample: the share of a champion's six-item builds that must be such fractions (by chance: about 1 in 10). */
+const SMALL_SHARE = 0.8;
 
 /** One build style on the card: its own core, start, later and situational items, and its augments (estimated). */
 export type BuildOption = {
@@ -397,7 +401,10 @@ export function championPage(alias: string): ChampionPage | null {
     )?.[alias] ?? {};
 
   const boots = scoreItems(rows(b?.items?.boots));
-  const full = scoreItems(rows(b?.items?.full_builds));
+  const fullSample = feedSample(b?.items?.full_builds);
+  const full = scoreItems(
+    rows(b?.items?.full_builds).map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
+  );
   const single = tiered([
     ...rows(b?.items?.other),
     ...rows(b?.items?.boots),
@@ -851,6 +858,35 @@ export function championPage(alias: string): ChampionPage | null {
     ]),
   );
   return { ...page, itemInfo };
+}
+
+/** Smallest game count n (up to SMALL_SAMPLE) whose k/n rounds to the 4-decimal win rate, else undefined. */
+function smallDenominator(win: number): number | undefined {
+  for (let n = 1; n <= SMALL_SAMPLE; n++) if (Math.abs(Math.round(win * n) / n - win) < 5e-5) return n;
+  return undefined;
+}
+
+/**
+ * The 101 feed's own champion sample behind its six-item builds when it is tiny, else undefined. Those rows carry
+ * only pick and win rates, so their games come from the AramHex champion sample (rated), which can be hundreds of
+ * times larger: on 2026-11-29 every one of Ryze's ten builds had a win rate of exactly k/n with n <= 17 (5/9, 9/17,
+ * 4/13), about 1,500 feed games behind 850k AramHex ones, so a 9-game build out-scored 1.1M-game Archangel's cores.
+ * When most rows (SMALL_SHARE) are exact small fractions, which happens by chance for about 1 row in 10 with a large
+ * sample, the sample is estimated as the median of n / pick rate. Estimated: n is the smallest fraction that fits, so
+ * it can be half or a third of the real count (4/9 = 8/18), which only makes these builds count for less.
+ */
+function feedSample(list: Raw[] | undefined): number | undefined {
+  // Rows with their own counts (the early-window blend, data/estimates/early_builds.json) keep them.
+  if ((list ?? []).some((r) => r.games)) return undefined;
+  const rows = (list ?? []).filter((r) => r.win_rate !== undefined && r.pick_rate > 0);
+  if (rows.length < 5) return undefined;
+  const fit = rows.flatMap((r) => {
+    const n = smallDenominator(r.win_rate!);
+    return n ? [n / r.pick_rate] : [];
+  });
+  if (fit.length < SMALL_SHARE * rows.length) return undefined;
+  fit.sort((x, y) => x - y);
+  return fit[Math.floor(fit.length / 2)];
 }
 
 type EarlyBuilds = {
