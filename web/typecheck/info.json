@@ -1,0 +1,6 @@
+{
+  // The Info page (guide/) and the champion pages (champions/), published under /embed/ by scripts/sync-embeds.mjs.
+  // Each folder is its own page; they share i18n.js (the same file in both).
+  "extends": "./base.json",
+  "include": ["info.d.ts", "../../guide/*.js", "../../champions/*.js"]
+}
