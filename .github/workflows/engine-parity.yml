@@ -30,7 +30,7 @@ jobs:
   parity:
     name: Engine parity (native + WebAssembly)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,13 +59,23 @@ jobs:
         id: parity
         continue-on-error: ${{ env.PARITY_GATING != 'true' }}
         run: apps/native/engine/tools/parity.sh build/engine build/engine-wasm ${{ github.event_name == 'schedule' && '6' || '2' }}
+      # Self-play corpus (web/tests/unit/engine-selfplay.test.ts): 1,000 games nightly, 30 on a push.
+      - name: Self-play corpus, TS vs native vs WebAssembly
+        id: selfplay
+        continue-on-error: ${{ env.PARITY_GATING != 'true' }}
+        run: |
+          sp="$RUNNER_TEMP/selfplay"
+          (cd web && ENGINE_SELFPLAY_GAMES=${{ github.event_name == 'schedule' && '1000' || '30' }} ENGINE_SELFPLAY_SEED=1 ENGINE_SELFPLAY_GOLDEN="$sp/corpus" npx vitest run tests/unit/engine-selfplay.test.ts)
+          node apps/native/engine/tools/selfplay_corpus.mjs "$sp/corpus" "$sp/c"
+          build/engine/engine_cli --data "$sp/c/feeds" --in "$sp/c/calls.jsonl" --expect "$sp/c/outs.jsonl" --time
+          node apps/native/engine/tools/wasm_replay.mjs build/engine-wasm/deeparam_engine.js "$sp/c/feeds" "$sp/c/calls.jsonl" "$sp/c/outs.jsonl"
       - name: Parity summary
         if: always()
         shell: bash
         run: |
           ts=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' web/src/lib/engine/build-engine.ts | head -1)
           cpp=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' apps/native/engine/src/core.cpp | head -1)
-          if [ "${{ steps.parity.outcome }}" = "success" ]; then
+          if [ "${{ steps.parity.outcome }}" = "success" ] && [ "${{ steps.selfplay.outcome }}" != "failure" ]; then
             echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
           else
             msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Report-only until the switch; the port follows the TS engine."
