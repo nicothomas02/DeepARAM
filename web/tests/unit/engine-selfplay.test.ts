@@ -64,6 +64,12 @@ const THIN = Math.min(1, Math.max(0, Number(process.env.ENGINE_SELFPLAY_THIN ?? 
  *  {fn, args, out}. scripts/practice-sim/golden-replay.ts replays it on an engine build and diffs every output; a new
  *  engine replaces this one only once every call matches. */
 const GOLDEN = process.env.ENGINE_SELFPLAY_GOLDEN;
+/** ENGINE_SELFPLAY_SEQUENCES=<file>: the true screen sequence of every game, for testing the app's screen readers
+ *  (Nico 2026-11-29: "For hardest/least predictable, try to find solutions and use practice simulator to test"): each
+ *  augment screen (time, level, tier, headliner extra screen, cards, each reroll and the pick) and, from a separate
+ *  random source so the games play as before, the enemies' augments by time (the truth a Tab-screen read must find).
+ *  research/readers/sequences.py turns it into timed reader cases with faults. */
+const SEQUENCES = process.env.ENGINE_SELFPLAY_SEQUENCES;
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
 
@@ -94,6 +100,8 @@ async function play(d: Data) {
   const soft = new Map<string, number>();
   const steps: { g: number; champ: string; taken: number[]; game: GameState }[] = [];
   const golden: string[] = [];
+  type Screen = { t: number; level: number; tier: string; extra: boolean; cards: number[]; steps: ({ reroll: number; from: number; to: number } | { pick: number; id: number })[] };
+  const sequences: { g: number; seed: number; player: string; champ: string; headliner: string | null; length: number; levels: number[]; screens: Screen[]; enemies: { champ: string; augments: { t: number; id: number }[] }[] }[] = [];
   const rec = (fn: string, args: Record<string, unknown>, out: unknown) => { if (GOLDEN) golden.push(JSON.stringify({ fn, args, out })); };
   const byId = new Map(champs.map((c) => [c.id, c]));
   const roster = champs.map((c) => c.id).filter((a) => fit.champions[a] && E.keyIn(picks.champions, a));
@@ -147,12 +155,15 @@ async function play(d: Data) {
     if (hl === "kda" && hr() < 0.93) { let x = hr(); kdaAfter = KDA_AFTER.findIndex((p) => (x -= p) <= 0); if (kdaAfter < 0) kdaAfter = 4; }
     const superfansExtra = hl === "superfans" && hr() < 0.29;
     let extraTaken = 0, regular = 0;
+    const screensSeq: Screen[] = [], levelsSeq: number[] = [];
+    let cur: Screen | null = null;
     const members = Object.keys(E.STICKERS);
     const hlTally = tally(headliner ?? "none");
     hlTally.games++;
 
     for (let t = 0; t <= length; t += 60) {
       const level = levelAt(t, u);
+      levelsSeq.push(level);
       let newAug = false;
       const enemyState = enemies.map((e, i) => ({ champ: e, items: ids(byId.get(e)?.items).filter(legend).slice(0, [0, 1, 2, 3, 4, 5].filter((n) => (legendaryAt(n, enemyU[i]) ?? Infinity) <= t).length), level }));
       const game = (offer?: number[]): GameState => ({ champ: mine, items: [...items], level, t, gold: Math.floor(r() * 2500), dead: r() < 0.3,
@@ -168,6 +179,7 @@ async function play(d: Data) {
         if (cards.length < nCards) soft.set(`thin pool: fewer than ${nCards} ${tier} cards left`, (soft.get(`thin pool: fewer than ${nCards} ${tier} cards left`) ?? 0) + 1);
         if (!cards.length) return false;
         screens++; hlTally.screens++; if (extra) hlTally.extra++;
+        if (SEQUENCES) { cur = { t, level, tier, extra, cards: cards.map((c) => c.id), steps: [] }; screensSeq.push(cur); }
         const xp = { extraTaken, extraScreen: extra };
         const stickerOf = new Map<number, string>();
         const stick = (id: number) => { if (hl === "heartsteel" && r() < 1 / 3) { stickerOf.set(id, pick(members)); hlTally.stickers++; } };
@@ -260,6 +272,7 @@ async function play(d: Data) {
             if (thin && player === "random") thinTally.augGames.push(counts.aug(mine, choice));
             const ca = offered.find((a) => a.id === choice);
             if (player === "engine" && ca && ca.deep < 32 && cards.some((c) => !c.rerolled)) review("keeps a C-or-lower card with rerolls left", { ...ctx, id: choice });
+            cur?.steps.push({ pick: cards.findIndex((c) => c.id === choice), id: choice });
             seen.push(...cards.map((c) => c.id));
             taken.push(choice);
             if (extra) extraTaken++; else tiers.push(tier);
@@ -270,6 +283,7 @@ async function play(d: Data) {
           const nid = drawCard(cardPool(pool, tierOf, drawTier, new Set([...gone(), ...cards.map((c) => c.id)]), (id) => E.locked(id, taken)), weight, r);
           if (nid === null) { soft.set("reroll with nothing left to draw", (soft.get("reroll with nothing left to draw") ?? 0) + 1); cards[j].rerolled = true; continue; }
           seen.push(cards[j].id);
+          cur?.steps.push({ reroll: j, from: cards[j].id, to: nid });
           cards[j] = { id: nid, rerolled: true };
           stick(nid);
           rerolls++;
@@ -331,8 +345,28 @@ async function play(d: Data) {
       if (boots && items.some(legend) && !items.some((i) => k.boots.includes(E.ownedId(i))) && items.length < 6) { items.push(boots); bought = true; }
       prev = { path: key, quiet: !bought };
     }
+    if (SEQUENCES) {
+      // enemies' augments, from their own source: each takes a card of its own pool at the regular rounds by its level
+      const er = rng(SEED * 52711 + g * 6007);
+      const enemiesSeq = enemies.map((e, i) => {
+        const ek = E.keyIn(picks.champions, e);
+        const epool = ek ? picks.champions[ek].map((x) => x[0]) : [];
+        const got: { t: number; id: number }[] = [], tiersE: string[] = [];
+        for (const lv of AUGMENT_LEVELS) {
+          let tt = 0;
+          while (tt <= length && levelAt(tt, enemyU[i]) < lv) tt += 60;
+          if (tt > length) break;
+          const tier = screenTier(tiersE, E.TIER_ODDS, er);
+          const card = drawCard(cardPool(epool, tierOf, tier, new Set(got.map((x) => x.id)), (id) => E.locked(id, got.map((x) => x.id))), () => 1, er);
+          if (card === null) break;
+          tiersE.push(tier); got.push({ t: tt, id: card });
+        }
+        return { champ: e, augments: got };
+      });
+      sequences.push({ g, seed: SEED, player, champ: mine, headliner: headliner ?? null, length, levels: levelsSeq, screens: screensSeq, enemies: enemiesSeq });
+    }
   }
-  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally, golden, data: d };
+  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally, golden, data: d, sequences };
 }
 
 const HEADLINERS = ["Command Line", "Maestro", "K/DA", "Superfans", "HEARTSTEEL"];
@@ -400,6 +434,7 @@ describe("self-play practice games (logic only)", () => {
         writeFileSync(join(OUT, "cases", `${kind.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${i + 1}.json`), JSON.stringify({ v: 1, at: Date.now(), engine: E.ENGINE_VERSION, kind: c.check, note: `self-play g${c.g} seed ${SEED} (${c.player})`, ...c })));
     }
     if (STEPS) writeFileSync(STEPS, JSON.stringify(steps));
+    if (SEQUENCES) writeFileSync(SEQUENCES, JSON.stringify({ engine: E.ENGINE_VERSION, seed: SEED, games: (await games()).sequences }));
     if (GOLDEN) {
       mkdirSync(GOLDEN, { recursive: true });
       const { golden, data: d } = await games();
