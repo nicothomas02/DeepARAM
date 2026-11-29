@@ -30,3 +30,19 @@ describe("bracket augment scores", () => {
     if (r) for (const m of Object.values(r)) expect(m.size).toBeGreaterThan(0);
   });
 });
+
+describe("bracket weights by sample size (Nico 2026-11-29)", () => {
+  it("a thin bracket row moves less toward the bracket than a well-sampled one", async () => {
+    const { bracketWeights } = await import("@/lib/bracket-augments");
+    const all = { "1": { a: [40000, 20000], b: [40000, 20400], c: [40000, 19600] }, "2": { a: [40000, 20800], b: [40000, 19200], c: [40000, 20000] } } as Record<string, Record<string, [number, number]>>;
+    const band = { "1": { a: [8000, 4300], b: [200, 90], c: [8000, 3800] }, "2": { a: [8000, 4000], b: [8000, 4200], c: [200, 110] } } as Record<string, Record<string, [number, number]>>;
+    const w = bracketWeights(all, band);
+    expect(w.get("1")!.get("b")!).toBeLessThan(w.get("1")!.get("a")!);
+    expect(w.get("2")!.get("c")!).toBeLessThan(w.get("2")!.get("a")!);
+    for (const m of w.values()) for (const x of m.values()) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(1); }
+  });
+  it("a per-key weight map blends each key by its own weight", () => {
+    const A = new Map([["a", 0.5], ["b", 0.6], ["c", 0.4]]), B = new Map([["a", 0.6], ["b", 0.5], ["c", 0.4]]);
+    expect(blendScores(A, B, new Map([["a", 1], ["b", 1], ["c", 1]]))).toEqual(blendScores(A, B, 1));
+  });
+});

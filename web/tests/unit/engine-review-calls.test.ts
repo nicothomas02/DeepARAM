@@ -134,14 +134,31 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     }
   }, 300_000);
 
-  it("where it pays, Runaan's waits for the slot the simulator gives (Ezreal: 2nd, after his first item)", async () => {
+  it("where it pays, the item waits for the slot the simulator gives (Jhin: Blade of the Ruined King from his 4th item)", async () => {
+    const { k } = await get();
+    const botrk = item(k, "Blade of The Ruined King");
+    const row = E.CONVERTER_TIMING["2010"].jhin[String(botrk)];
+    expect(row.slot).toBe(4);
+    const { out } = await path("Jhin", ["Double Tap"]);
+    // bought from that slot on, never before it
+    expect(legs(out, k).indexOf(botrk)).toBeGreaterThanOrEqual(row.slot! - 1);
+  }, 120_000);
+
+  it("no Runaan's on Ezreal or Miss Fortune: the simulator's kit is short of their real damage, so its gain doesn't count (simKitShort, Nico 2026-11-29)", async () => {
     const { k } = await get();
     const runaan = item(k, "Runaan's Hurricane");
-    const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
-    expect(row.slot).toBe(2);
-    const { out } = await path("Ezreal", ["Double Tap"]);
-    expect(legs(out, k).indexOf(runaan)).toBe(row.slot! - 1);
-    expect(out.why[out.path.findIndex((x) => E.ownedId(E.itemId(x.icon)) === runaan)]).toContain("simulator, estimated");
+    for (const c of ["Ezreal", "MissFortune"]) {
+      expect(E.SIM_KIT_SHORT.has(c.toLowerCase()), c).toBe(true);
+      expect(legs((await path(c, ["Double Tap"])).out, k), c).not.toContain(runaan);
+    }
+    // a champion the simulator matches keeps its timed item (Ashe: Runaan's, her players list it)
+    expect(E.SIM_KIT_SHORT.has("ashe")).toBe(false);
+  }, 120_000);
+
+  it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
+    const { k } = await get();
+    E.RULES.simKitShort.on = false;
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
@@ -288,22 +305,30 @@ describe("the path after a sell tip (practice game self-play 2026-11-29)", () =>
 });
 
 describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge)", () => {
-  it("Karthus with ADAPt or Jeweled Gauntlet gets Essence Reaver as his 2nd item (simulator: beats Liandry's only with the augment)", async () => {
-    for (const a of ["ADAPt", "Jeweled Gauntlet"]) {
-      const { out, names } = await path("Karthus", [a], [], 7);
-      expect(names[1]).toBe("Essence Reaver");
-      expect(out.why[1]).toContain(`${a}:`);
-      expect(out.why[1]).toContain("simulator, estimated");
-    }
-    expect((await path("Karthus", [], [], 7)).names).not.toContain("Essence Reaver");
+  it("Annie with Jeweled Gauntlet gets Rite of Ruin as her 2nd item (team fights: beats Liandry's only with the augment)", async () => {
+    const { k } = await get();
+    const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
+    const legs = names.filter((n) => !k.boots.includes(item(k, n)));
+    expect(legs[1]).toBe("Rite of Ruin");
+    const at = names.indexOf("Rite of Ruin");
+    expect(out.why[at]).toContain("Jeweled Gauntlet:");
+    expect(out.why[at]).toContain("simulator, estimated");
+    expect((await path("Annie", [], [], 7)).names).not.toContain("Rite of Ruin");
   }, 120_000);
+
+  it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
+    for (const c of ["Annie", "Lux", "Anivia", "Taliyah", "Veigar", "Karthus", "Lillia"]) {
+      expect((await path(c, ["ADAPt"], [], 7)).names, c).not.toContain("Essence Reaver");
+      expect(E.AUGMENT_OPENS["1205"]?.[c.toLowerCase()]?.item, c).not.toBe(3508);
+    }
+  }, 300_000);
 
   it("an opened item you own is never a sell tip", async () => {
     const { champs, picks, k, fit } = await get();
-    const c = champs.find((x) => x.id === "Karthus")!;
-    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Karthus", items: [item(k, "Blackfire Torch"), item(k, "Essence Reaver")], level: 11, t: 600, gold: 3000, dead: true }, taken: [aug(picks, "ADAPt")] });
+    const c = champs.find((x) => x.id === "Annie")!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Annie", items: [item(k, "Blackfire Torch"), item(k, "Rite of Ruin")], level: 11, t: 600, gold: 3000, dead: true }, taken: [aug(picks, "Jeweled Gauntlet")] });
     expect(out.tips.filter((t) => t.kind === "sell")).toEqual([]);
-    expect(out.path.map((x) => x.name)).toContain("Essence Reaver");
+    expect(out.path.map((x) => x.name)).toContain("Rite of Ruin");
   }, 120_000);
 
   it("every entry is an item the champion's players don't build, at a 2nd-4th item decision", () => {
@@ -316,9 +341,51 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
   it("is a switch", async () => {
     E.RULES.augmentOpens.on = false;
     try {
-      expect((await path("Karthus", ["ADAPt"], [], 7)).names).not.toContain("Essence Reaver");
+      expect((await path("Annie", ["Jeweled Gauntlet"], [], 7)).names).not.toContain("Rite of Ruin");
     } finally {
       E.RULES.augmentOpens.on = true;
     }
   }, 120_000);
+});
+
+describe("a pooled augment -> item pattern counts only where the champion's own kind builds it (pairOwnKind, self-play 2026-11-29)", () => {
+  const offered = (out: unknown) => JSON.stringify(out).includes("Overlord's Bloodmail");
+  it("Sylas and Amumu with Steel Your Heart aren't shown Overlord's Bloodmail (mages build it 4% with the augment)", async () => {
+    for (const champ of ["Sylas", "Amumu"]) expect(offered((await path(champ, ["Steel Your Heart"])).out), champ).toBe(false);
+  }, 120_000);
+  it("physical-damage champions keep it (49% of their holders build it)", async () => {
+    for (const champ of ["Darius", "Sett"]) expect(offered((await path(champ, ["Steel Your Heart"])).out), champ).toBe(true);
+  }, 120_000);
+  it("the reason line carries the kind's own numbers", () => {
+    const p = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Steel Your Heart" && x.itemName === "Overlord's Bloodmail")!;
+    expect(E.pairFits(p, { ap: 0.99, ad: 0.01 })).toBe(false);
+    expect(E.augmentItemWhy(E.pairOfKind(p, { ap: 0, ad: 1 }))).toMatch(/49% of players build Overlord's Bloodmail \(27% without it\)/);
+  });
+  it("is a switch: off, Sylas is shown it again", async () => {
+    E.RULES.pairOwnKind.on = false;
+    try { expect(offered((await path("Sylas", ["Steel Your Heart"])).out)).toBe(true); } finally { E.RULES.pairOwnKind.on = true; }
+  }, 120_000);
+});
+
+describe("a thin card doesn't win a near-tie on 'fewer players' alone (thinTie, Nico 2026-11-29)", () => {
+  // best: 6.0 points, 0.5 standard error, 10% pick rate; the rare card: 2.0 standard error, 1% pick rate
+  const mk = (rare: number) => ({
+    augments: { "300": ["Best", "gold"], "301": ["Rare", "gold"] },
+    champions: { Ashe: [[300, 0.06, 60, 0, 0.5, 0.1], [301, rare, 50, 0, 2.0, 0.01]] },
+    pairs: {}, styles: {},
+  } as unknown as Picks);
+  it("a 2-point gap is a tie only through the rare card's wide band: no tie-break pick", () => {
+    const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
+    expect(E.nearTies(p, "Ashe", ranked.filter((a) => a.id === 300 || a.id === 301))).toEqual([301]);
+    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toBeNull();
+  });
+  it("a gap inside the band at the best card's precision still goes to the rarer card", () => {
+    const p = mk(0.055), ranked = E.rankAugments(p, "Ashe", []);
+    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" });
+  });
+  it("is a switch", () => {
+    const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
+    E.RULES.thinTie.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; }
+  });
 });
