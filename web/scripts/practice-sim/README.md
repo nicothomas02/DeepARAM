@@ -44,7 +44,7 @@ most 6 with no duplicates, Next not owned, sell tips that make sense, finite num
 in the format above, so `replay-flag.ts` replays it.
 
 - Every pull request plays 24 games (seed 1) with the strict checks on, as part of the unit tests.
-- `.github/workflows/selfplay.yml` plays 10,000 new games a night (seed = run number) in report-only mode with review cases on (`ENGINE_SELFPLAY_REVIEW=1`: close calls, synergy beating a much stronger card, Command Line all-reroll screens, sticker flips and quiet path changes, saved as `review-*` cases for Nico), runs the
+- `.github/workflows/selfplay.yml` plays 10,000 new games a night (seed = run number; 75% of them focus on thin data with `ENGINE_SELFPLAY_THIN=0.75`: least played champions, the augments and items with the fewest games on the champion, headliners, each still a real game) in report-only mode with review cases on (`ENGINE_SELFPLAY_REVIEW=1`: close calls, synergy beating a much stronger card, Command Line all-reroll screens, sticker flips and quiet path changes, saved as `review-*` cases for Nico), runs the
   engine-sanity rules on every moment, writes both tables to the run summary and uploads `cases/`, `summary.md`,
   `steps.json` (engine-sanity rows `{g, champ, taken, game}`, for the test-case miner) and `sanity.json`.
 

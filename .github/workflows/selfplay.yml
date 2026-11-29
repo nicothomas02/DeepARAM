@@ -11,6 +11,10 @@ name: Self-play
 # practice-page flags (replay with web/scripts/practice-sim/replay-flag.ts) plus steps.json in engine-sanity row shape
 # for the test-case miner. A new seed every run, so each night plays new games. Every pull request also plays 24 games
 # with the strict checks on, as part of the normal unit tests.
+#
+# Thin data (Nico 2026-11-29: "focus on things we have least data on while staying realistic"): by default 75% of the
+# nightly games go where the public data is thinnest (least played champions, augments and items with the fewest games on
+# the champion, headliners), each still a real game; the other 25% keep the usual mix. See engine-selfplay.test.ts.
 on:
   schedule:
     - cron: "41 8 * * *"
@@ -22,6 +26,9 @@ on:
       seed:
         description: "Seed (empty = the run number)"
         default: ""
+      thin:
+        description: "Share of games that focus on thin-data situations (0-1)"
+        default: "0.75"
 
 permissions:
   contents: read
@@ -52,6 +59,7 @@ jobs:
           ENGINE_SELFPLAY_SEED: ${{ inputs.seed || github.run_number }}
           ENGINE_SELFPLAY_REPORT_ONLY: "1"
           ENGINE_SELFPLAY_REVIEW: "1"
+          ENGINE_SELFPLAY_THIN: ${{ inputs.thin || '0.75' }}
         run: |
           mkdir -p "$OUT"
           ENGINE_SELFPLAY_OUT="$OUT" ENGINE_SELFPLAY_STEPS="$OUT/steps.json" npx vitest run tests/unit/engine-selfplay.test.ts
