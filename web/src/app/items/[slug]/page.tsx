@@ -398,7 +398,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
                   </Name>
                 </span>
                 <span
-                  className={`rank-v ${c.rank <= Math.ceil(c.of / 3) ? "wr-good" : ""}`}
+                  className={`rank-v ${!c.bestCase && c.rank <= Math.ceil(c.of / 3) ? "wr-good" : ""}`}
                 >
                   <T ns="items" v={{ rank: c.rank, of: c.of }}>
                     {"#{rank} of {of}"}
@@ -426,6 +426,15 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               }
             </T>
           </p>
+          {purpose.champs.some((c) => c.bestCase) && (
+            <p className="table-note">
+              <T ns="items">
+                {
+                  "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound."
+                }
+              </T>
+            </p>
+          )}
         </section>
       )}
       <p className="patch-note">
