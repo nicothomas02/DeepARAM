@@ -49,5 +49,7 @@
  "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.": "운명의 무기를 쓴 실제 게임 기준입니다. 점수가 높으면 무기로서 성적이 좋았다는 뜻이지만, 이를 고르는 게임과 플레이어 때문일 수도 있습니다. 상관관계이지 승리의 원인이라는 증거는 아닙니다.",
  "How the best item does on this champion, 0 to 100 against every champion's best item: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.": "이 챔피언에서 최고 아이템의 성적. 모든 챔피언의 최고 아이템과 비교한 0~100: 무기로서의 승률이 이 증강을 쓴 챔피언의 평소 승률보다 얼마나 높은지이며, 게임이 많을수록 더 신뢰합니다.",
  "The second-best item to make the Weapon for this champion.": "이 챔피언에서 무기로 만들 두 번째로 좋은 아이템.",
- "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "각 챔피언의 운명의 무기에 가장 좋은 아이템. 이 증강을 쓴 실제 게임 기준으로, 자주 무기로 만드는 아이템 중 평소보다 가장 많이 이기는 것."
+ "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "각 챔피언의 운명의 무기에 가장 좋은 아이템. 이 증강을 쓴 실제 게임 기준으로, 자주 무기로 만드는 아이템 중 평소보다 가장 많이 이기는 것.",
+ "Simulated pick": "시뮬레이터 선택",
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "추정: 이 챔피언이 만드는 아이템 중, 시뮬레이터에서 운명의 무기 능력치가 이 챔피언의 역할(피해, 회복과 보호막, 또는 받아낸 피해)에 가장 도움이 되는 아이템. 운명 능력치만 평가하며 아이템 자체는 평가하지 않습니다."
 }
