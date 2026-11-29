@@ -35,6 +35,8 @@
       if (!target || !ov || typeof ov !== "object") return target;
       const into = /** @type {Record<string, unknown>} */ (target);
       for (const [k, v] of Object.entries(ov)) {
+        // A key like __proto__ in a translation file would reach Object.prototype: those are never page data.
+        if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
         if (v && typeof v === "object" && into[k] && typeof into[k] === "object") I.merge(into[k], v);
         else if (typeof v === "string" && (into[k] == null || typeof into[k] === "string")) into[k] = v;
       }
