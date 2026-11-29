@@ -6,6 +6,7 @@
 #pragma once
 
 #include <cmath>
+#include <limits>
 #include <cstdint>
 #include <cstring>
 
@@ -29,7 +30,9 @@ inline double log(double x) {
     int32_t k = 0;
     if (hx < 0x00100000 || (hx >> 31) != 0) {
         if ((ui << 1) == 0) return -1. / (x * x);
-        if ((hx >> 31) != 0) return (x - x) / 0.0;
+        // log of a negative number: NaN. Spelled out, not (x - x) / 0.0: x86 makes that a negative NaN and
+        // WebAssembly a positive one, and MSVC warns about the constant division (C4723).
+        if ((hx >> 31) != 0) return std::numeric_limits<double>::quiet_NaN();
         k -= 54;
         x *= x1p54;
         ui = bits(x);
