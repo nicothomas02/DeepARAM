@@ -272,6 +272,21 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.missingIsolated = a["missing_isolated"].asBool(false);
         ab.placeholder = a["placeholder"].asBool(false);
         ab.summon = a["summon"].asString("");
+        if (const json::Value& sd = a["soldiers"]; sd.isObject()) {
+            ab.soldierModel = sd["model"].asString("");
+            ab.soldierStay = sd["stay"].asNumber(10);
+            ab.soldierCharges = static_cast<int>(sd["charges"].asNumber(2));
+            ab.soldierRange = sd["range"].asNumber(525);
+            ab.soldierReach = sd["reach"].asNumber(375);
+            ab.soldierTether = sd["tether"].asNumber(660);
+        }
+        ab.movesSoldiers = a["moves_soldiers"].asBool(false);
+        if (const json::Value& w = a["soldier_wall"]; w.isObject()) {
+            ab.wallCount = static_cast<int>(w["count"].asNumber(0));
+            ab.wallWidth = w["width"].asNumber(0);
+            ab.wallStay = w["stay"].asNumber(5);
+            ab.wallAhead = w["ahead"].asNumber(400);
+        }
         if (const json::Value& pet = a["pet"]; pet.isObject()) {
             ab.petDuration = pet["duration"].asNumber(0);
             ab.petModel = pet["model"].asString("");
@@ -2910,6 +2925,7 @@ private:
             ev.x = shot.aim.x; ev.y = shot.aim.y; ev.flight = shot.flight;
             record(ev);
             if (!a.summon.empty()) summonAt(a.summon, shot.aim, a.duration > 0 ? a.duration : 1.0, a.slot, false);
+            if (a.movesSoldiers || a.wallCount > 0) soldierCast(a, shot.aim);
         }
         // "On spell cast" passives (Rite of Ruin): once per cast, whether it hits or not (League wiki: once per
         // cast instance). After this cast's damage multiplier, so the stack it adds helps the next one.
@@ -3487,6 +3503,7 @@ private:
                 TraceEvent ev;
                 ev.t = t_; ev.kind = "proc"; ev.slot = a->slot; ev.target = e->uid;
                 record(ev);
+                if (!a->soldierModel.empty()) soldierStab(*a, *e);
             }
             double stacks = 1;
             if (a->ramp > 0) {  // each hit on the same target adds a stack, lost after a pause
@@ -4251,6 +4268,74 @@ private:
             else if (hasPrimary()) {
                 hijackReady_ = readyAt_[i];
                 stealPending_ = P().profile;
+            }
+        }
+    }
+
+    // Azir's Sand Soldiers (trace only, see Ability::soldierModel). Every charge is spent as soon as it is back,
+    // so as many soldiers stand as the game allows: 2 stocked, one more per recharge, each for its 10 seconds.
+    struct Soldier { int uid; Vec pos; double until; };
+    std::vector<Soldier> soldiers_;
+    double soldierCharges_ = -1, soldierChargedAt_ = 0;
+    const Ability* soldierAb_ = nullptr;
+    void tendSoldiers(const Ability& a) {
+        soldierAb_ = &a;
+        if (soldierCharges_ < 0) { soldierCharges_ = a.soldierCharges; soldierChargedAt_ = t_; }
+        const double recharge = std::max(0.5, cooldownOf(a));
+        if (soldierCharges_ < a.soldierCharges) {
+            soldierCharges_ = std::min<double>(a.soldierCharges, soldierCharges_ + (t_ - soldierChargedAt_) / recharge);
+        }
+        soldierChargedAt_ = t_;
+        for (size_t i = soldiers_.size(); i-- > 0;) {
+            const Soldier& s = soldiers_[i];
+            if (s.until <= t_ || len(s.pos - me_) > a.soldierTether) {  // its time is up, or Azir is too far away
+                unsummon(s.uid, std::min(t_, s.until));
+                soldiers_.erase(soldiers_.begin() + static_cast<long>(i));
+            }
+        }
+    }
+    void raiseSoldier(const Ability& a, Vec at) {
+        if (len(at - me_) > a.soldierRange) at = me_ + unit(at - me_) * a.soldierRange;
+        const int uid = summonAt(a.soldierModel, at, a.soldierStay, a.slot, false);
+        if (uid >= 0) soldiers_.push_back({uid, at, t_ + a.soldierStay});
+    }
+    void soldierStab(const Ability& a, const Enemy& e) {
+        tendSoldiers(a);
+        // Arise! is cast whenever a charge is ready: beside the target, a little to either side of the last one.
+        while (soldierCharges_ >= 1) {
+            soldierCharges_ -= 1;
+            const Vec back = unit(me_ - e.pos), side{-back.y, back.x};
+            const double off = (soldiers_.size() % 2 ? -1.0 : 1.0) * 60.0 * static_cast<double>((soldiers_.size() + 1) / 2);
+            raiseSoldier(a, e.pos + back * std::min(0.6 * a.soldierReach, len(me_ - e.pos)) + side * off);
+        }
+        // The stab: from the nearest soldier in reach of the target.
+        const Soldier* best = nullptr;
+        for (const auto& s : soldiers_)
+            if (len(s.pos - e.pos) <= a.soldierReach && (!best || len(s.pos - e.pos) < len(best->pos - e.pos))) best = &s;
+        if (best) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "sattack"; ev.target = e.uid; ev.by = best->uid;
+            record(ev);
+        }
+    }
+    // Conquering Sands: every soldier dashes to where the ability lands; Emperor's Divide: the wall.
+    void soldierCast(const Ability& a, Vec aim) {
+        if (!trace_) return;
+        if (a.movesSoldiers && soldierAb_) {
+            tendSoldiers(*soldierAb_);
+            for (size_t i = 0; i < soldiers_.size(); ++i) {
+                const Vec side{-(aim - me_).y, (aim - me_).x};
+                soldiers_[i].pos = aim + unit(side, {0, 1}) * (60.0 * (static_cast<double>(i) - (soldiers_.size() - 1) / 2.0));
+                for (auto& s : summons_)
+                    if (s.uid == soldiers_[i].uid) s.pos = soldiers_[i].pos;
+            }
+        }
+        if (a.wallCount > 0) {
+            const std::string& model = soldierAb_ ? soldierAb_->soldierModel : std::string("azirsoldier");
+            const Vec fwd = unit(aim - me_), side{-fwd.y, fwd.x}, mid = me_ + fwd * a.wallAhead;
+            for (int i = 0; i < a.wallCount; ++i) {
+                const double k = a.wallCount > 1 ? static_cast<double>(i) / (a.wallCount - 1) - 0.5 : 0.0;
+                summonAt(model, mid + side * (k * a.wallWidth), a.wallStay, a.slot, false);
             }
         }
     }
