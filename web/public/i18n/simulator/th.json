@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: ออคเมนต์ที่ 5 และเลเวลสูงสุด 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "เลเวลของศัตรู (1-18; 21 กับ Superfans) พลังชีวิต ค่าต้านทาน และดาเมจมาจากเลเวลและบิลด์",
  "The recommended build isn't available here.": "บิลด์ที่แนะนำไม่มีให้ที่นี่",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "เลเวลแชมเปี้ยนของคุณ (1-18; 21 กับเฮดไลเนอร์ Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "เลเวลแชมเปี้ยนของคุณ (1-18; 21 กับเฮดไลเนอร์ Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: การต่อสู้สมจริง (อัตราการโจมตีจากเกมจริง สกิลช็อตที่ถูกหลบ สกิลศัตรูที่พลาด) 0: คำนวณแบบง่าย ใช้ทุกจังหวะโจมตีและโดนทุกครั้ง"
 }

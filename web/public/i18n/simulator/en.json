@@ -9,6 +9,7 @@
  "1: each enemy that dies is replaced by a new random champion; 0: the same champion comes back": "1: each enemy that dies is replaced by a new random champion; 0: the same champion comes back",
  "1: each fight runs until your champion dies; 0: fights last the drawn length": "1: each fight runs until your champion dies; 0: fights last the drawn length",
  "1: fight dummies with the HP and resists below instead of real champions": "1: fight dummies with the HP and resists below instead of real champions",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands",
  "1: your champion is On Fire! (faster attacks and movement, less healing, more damage taken)": "1: your champion is On Fire! (faster attacks and movement, less healing, more damage taken)",
  "A new random champion": "A new random champion",
  "A sentence or two for other players": "A sentence or two for other players",

@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: تعزيز خامس وحد مستوى 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "مستوى الأعداء (1-18؛ 21 مع Superfans)؛ تأتي صحتهم ومقاوماتهم وضررهم منه ومن بنائهم",
  "The recommended build isn't available here.": "البناء الموصى به غير متاح هنا.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "مستوى بطلك (1-18؛ 21 مع العرض الرئيسي Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "مستوى بطلك (1-18؛ 21 مع العرض الرئيسي Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: معارك واقعية (معدلات هجوم من مباريات حقيقية، مهارات موجّهة يتم تفاديها، قدرات أعداء تخطئ)؛ 0: حساب بسيط، كل فرصة هجوم مستغلة وكل ضربة تصيب"
 }

@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5-й аугмент и предел уровня 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Уровень врагов (1-18; 21 с Superfans); от него и сборки зависят их здоровье, сопротивления и урон",
  "The recommended build isn't available here.": "Рекомендуемая сборка здесь недоступна.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Уровень вашего чемпиона (1-18; 21 с хедлайнером Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Уровень вашего чемпиона (1-18; 21 с хедлайнером Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: реалистичные бои (частота атак по реальным играм, увороты от умений-снарядов, промахи вражеских умений); 0: простой расчёт, каждое окно атаки использовано и каждый удар попадает"
 }

@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5번째 증강과 레벨 상한 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "적 레벨 (1-18, Superfans는 21). 체력, 저항력, 피해량은 레벨과 빌드로 정해집니다",
  "The recommended build isn't available here.": "추천 빌드를 여기서 사용할 수 없습니다.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "내 챔피언 레벨 (1-18, 헤드라이너 Superfans는 21)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "내 챔피언 레벨 (1-18, 헤드라이너 Superfans는 21)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: 현실적인 전투(실제 게임 기반 공격 빈도, 회피되는 논타겟 스킬, 빗나가는 적 스킬), 0: 단순 계산(모든 공격 기회 사용, 모든 공격 적중)"
 }

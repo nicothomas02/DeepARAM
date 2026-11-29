@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. fejlesztés és 21-es szintkorlát",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Az ellenfelek szintje (1-18; Superfansszal 21); életerejük, ellenállásuk és sebzésük ebből és a buildjükből adódik",
  "The recommended build isn't available here.": "Az ajánlott build itt nem érhető el.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "A bajnokod szintje (1-18; a Superfans főfellépővel 21)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "A bajnokod szintje (1-18; a Superfans főfellépővel 21)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: valósághű harcok (támadási arány valódi meccsekből, kitérés a célzott képességek elől, mellé menő ellenséges képességek); 0: egyszerű számítás, minden támadási lehetőség kihasználva és minden találat betalál"
 }

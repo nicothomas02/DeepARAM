@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: lõi thứ 5 và cấp tối đa 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Cấp của địch (1-18; 21 với Superfans); máu, kháng và sát thương của chúng dựa vào cấp và lối lên đồ",
  "The recommended build isn't available here.": "Lối lên đồ đề xuất không có ở đây.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Cấp tướng của bạn (1-18; 21 với chủ đề Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Cấp tướng của bạn (1-18; 21 với chủ đề Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: giao tranh thực tế (tần suất đánh từ trận thật, kỹ năng định hướng bị né, kỹ năng địch đánh trượt); 0: tính toán đơn giản, tận dụng mọi lượt đánh và mọi đòn đều trúng"
 }

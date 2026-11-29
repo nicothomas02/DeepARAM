@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. güçlendirme ve 21 seviye sınırı",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Rakiplerin seviyesi (1-18; Superfans ile 21); can, direnç ve hasarları buna ve dizilimlerine göre",
  "The recommended build isn't available here.": "Önerilen dizilim burada kullanılamıyor.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Şampiyonunun seviyesi (1-18; Superfans manşetiyle 21)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Şampiyonunun seviyesi (1-18; Superfans manşetiyle 21)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: gerçekçi dövüşler (gerçek oyunlardan saldırı oranı, kaçınılan yetenek atışları, ıskalayan düşman yetenekleri); 0: basit hesap, her saldırı fırsatı kullanılır ve her vuruş isabet eder"
 }

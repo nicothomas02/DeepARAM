@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: augment ke-5 dan batas level 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Level musuh (1-18; 21 dengan Superfans); Health, resist, dan damage mereka berasal darinya ditambah build",
  "The recommended build isn't available here.": "Build yang direkomendasikan tidak tersedia di sini.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Level champion-mu (1-18; 21 dengan headliner Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Level champion-mu (1-18; 21 dengan headliner Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: pertarungan realistis (laju serangan dari game nyata, skillshot yang dihindari, kemampuan musuh yang meleset); 0: perhitungan sederhana, setiap peluang serangan dipakai dan setiap serangan kena"
 }

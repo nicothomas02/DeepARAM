@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans：第5个增强，等级上限21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "敌人等级（1-18；Superfans 为21）；其生命、抗性和伤害由等级和出装决定",
  "The recommended build isn't available here.": "此处无法使用推荐出装。",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等级（1-18；主打乐队 Superfans 为21）"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等级（1-18；主打乐队 Superfans 为21）",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1：真实战斗（攻击频率来自真实对局，技能会被躲开，敌方技能会落空）；0：简单计算，利用每个攻击时机，每次攻击都命中"
 }

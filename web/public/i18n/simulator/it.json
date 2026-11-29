@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: un 5° potenziamento e livello massimo 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Livello dei nemici (1-18; 21 con Superfans); salute, resistenze e danni derivano da esso più la build",
  "The recommended build isn't available here.": "La build consigliata non è disponibile qui.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Livello del tuo campione (1-18; 21 con l'headliner Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Livello del tuo campione (1-18; 21 con l'headliner Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: scontri realistici (frequenza d'attacco da partite reali, skillshot schivati, abilità nemiche che mancano); 0: calcolo semplice, ogni finestra d'attacco usata e ogni colpo va a segno"
 }

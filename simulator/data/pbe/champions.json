@@ -995,7 +995,12 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
+   }
   },
   {
    "id": "Alistar",
@@ -2809,7 +2814,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.4
+     "attack_rate": 0.35
     }
    }
   },
@@ -5199,7 +5204,12 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.82
+    }
+   }
   },
   {
    "id": "Camille",
@@ -7072,7 +7082,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.8
+    }
+   }
   },
   {
    "id": "Ekko",
@@ -16516,6 +16531,11 @@
    "death": {
     "act": 4,
     "needs_r": true
+   },
+   "kit": {
+    "effects": {
+     "attack_rate": 0.63
+    }
    }
   },
   {
@@ -24982,7 +25002,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.46
+    }
+   }
   },
   {
    "id": "Qiyana",
@@ -25422,7 +25447,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.78
+    }
+   }
   },
   {
    "id": "Rakan",
@@ -27927,7 +27957,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.49
+    }
+   }
   },
   {
    "id": "Sejuani",
@@ -30958,7 +30993,12 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.53
+    }
+   }
   },
   {
    "id": "Sona",
@@ -34226,6 +34266,9 @@
     "stats": {
      "crit": 0.3,
      "ad": 40
+    },
+    "effects": {
+     "attack_rate": 0.46
     }
    },
    "death": {
@@ -35476,7 +35519,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.77
+    }
+   }
   },
   {
    "id": "Vayne",
@@ -36866,7 +36914,8 @@
      "possess_heal_bonus_ad": 0.00025,
      "possess_heal_ap": 0.0002,
      "possess_heal_bonus_hp": 4e-05,
-     "possess_heal_as": 0.05
+     "possess_heal_as": 0.05,
+     "attack_rate": 0.58
     }
    }
   },
@@ -38300,7 +38349,8 @@
      "feather_stacks_duration": 8,
      "feather_falloff": 0.05,
      "feather_floor": 0.1,
-     "feather_crit_amp": 0.5
+     "feather_crit_amp": 0.5,
+     "attack_rate": 0.65
     }
    }
   },
@@ -41041,7 +41091,12 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.75
+    }
+   }
   },
   {
    "id": "Ziggs",

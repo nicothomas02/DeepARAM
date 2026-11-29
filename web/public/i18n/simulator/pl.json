@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. ulepszenie i limit poziomu 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Poziom wrogów (1-18; 21 z Superfans); ich zdrowie, odporności i obrażenia wynikają z niego oraz z buildu",
  "The recommended build isn't available here.": "Zalecany build nie jest tu dostępny.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Poziom twojego bohatera (1-18; 21 z gwiazdą wieczoru Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Poziom twojego bohatera (1-18; 21 z gwiazdą wieczoru Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistyczne walki (tempo ataków z prawdziwych gier, unikane umiejętności kierunkowe, chybione umiejętności wrogów); 0: proste obliczenie, każde okno ataku wykorzystane i każde trafienie trafia"
 }

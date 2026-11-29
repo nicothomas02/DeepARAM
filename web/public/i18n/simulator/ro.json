@@ -285,5 +285,6 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: o a 5-a augmentare și nivel maxim 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Nivelul inamicilor (1-18; 21 cu Superfans); viața, rezistențele și daunele lor reies din el plus build",
  "The recommended build isn't available here.": "Build-ul recomandat nu este disponibil aici.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Nivelul campionului tău (1-18; 21 cu headlinerul Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Nivelul campionului tău (1-18; 21 cu headlinerul Superfans)",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: lupte realiste (rata de atac din meciuri reale, abilități direcționale evitate, abilități inamice care ratează); 0: calcul simplu, fiecare ocazie de atac folosită și fiecare lovitură nimerește"
 }
