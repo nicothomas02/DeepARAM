@@ -108,6 +108,9 @@ const SMALL_SAMPLE = 40;
 const SMALL_SHARE = 0.8;
 
 /** One build style on the card: its own core, start, later and situational items, and its augments (estimated). */
+/** A switched build uses the champion's own items with at least this many games (the situational-item floor). */
+export const OWN_ITEM_MIN = 1000;
+
 export type BuildOption = {
   style: string;
   /** Share of the champion's games: its style's share of their legendary buys (a niche build's own share of games). */
@@ -212,6 +215,8 @@ export type ChampionPage = {
   /** Share of ALL the champion's legendary buys that are crit items: styleShare's denominator is only styled buys,
    *  so for tanks it is a handful of picks (K'Sante crit 67%); this one says whether its players build crit at all. */
   critShare: number;
+  /** The champion's own legendaries with OWN_ITEM_MIN+ games: [item id, games], most bought first (engine ownStyleBuild). */
+  bought: [number, number][];
   skills: SkillRow[];
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
@@ -808,6 +813,11 @@ export function championPage(alias: string): ChampionPage | null {
       }
       return t ? Math.round((c / t) * 1000) / 1000 : 0;
     })(),
+    // The champion's own finished legendaries with OWN_ITEM_MIN+ games, most bought first: a build switch (an augment
+    // or an owned item of another type) re-plans from these only, never from other champions' builds (Nico 2026-11-29:
+    // "make sure no champs are pulling from others since every case is unique").
+    bought: single.filter((r) => r.tier === "legendary" && (r.games ?? 0) >= OWN_ITEM_MIN).sort((x, y) => (y.games ?? 0) - (x.games ?? 0))
+      .map((r): [number, number] => [r.items[0], Math.round(r.games ?? 0)]),
     boots: noBoots ? [] : boots,
     core,
     full,

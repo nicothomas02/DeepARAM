@@ -70,6 +70,55 @@ describe("Command Line's hacked reroll is worth the tier above (hackedTierUp)", 
   });
 });
 
+describe("Command Line rerolls only the weakest card (hackedWeakest, Nico 2026-11-29)", () => {
+  const g = Array.from({ length: 12 }, (_, n) => [200 + n, 0.06 - n * 0.005, 50, 0, 0.5, 0.05] as [number, number, number, number, number, number]);
+  const p = Array.from({ length: 8 }, (_, n) => [400 + n, 0.03 - n * 0.005, 50, 0, 0.5, 0.05] as [number, number, number, number, number, number]);
+  const picks = {
+    augments: Object.fromEntries([...g.map(([id]) => [String(id), [`G${id}`, "gold"]]), ...p.map(([id]) => [String(id), [`P${id}`, "prismatic"]])]),
+    champions: { Ashe: [...g, ...p] },
+    pairs: {},
+    styles: {},
+  } as unknown as Picks;
+  const ranked = rankAugments(picks, "Ashe", []);
+  // shown out of order, so "weakest" can't be read off the position: 208 is the weakest, 203 the best
+  const offered = [205, 208, 203].map((id) => ranked.find((a) => a.id === id)!);
+
+  it("the upgraded first reroll goes on the weakest card; the best is kept; the third card waits", () => {
+    const rr = rerollAdvice(picks, ranked, offered, [], { headliner: "Command Line" })!;
+    expect(rr.hacked).toBe(true);
+    expect(rr.cards).toEqual({ 203: "take", 208: "reroll" });
+    // the upgraded draw can't beat 203 here, so the headline call stays Keep 203 (the free reroll is still marked)
+    expect(rr.action === "keep" || rr.card === 208).toBe(true);
+    expect(Object.values(rr.cards!).filter((c) => c === "reroll")).toHaveLength(1);
+  });
+
+  it("after the upgraded reroll the screen gets the normal advice again", () => {
+    const after = [205, 211, 203].map((id) => ranked.find((a) => a.id === id)!);
+    const rr = rerollAdvice(picks, ranked, after, [], { headliner: "Command Line", rerolled: [208, 211] })!;
+    expect(rr.hacked).toBeUndefined();
+    expect(rr.cards?.[211]).toBe("done");
+    expect(rr.cards?.[205]).toBe("reroll");
+  });
+
+  it("a card that conflicts with what you hold is the weakest", () => {
+    const mixed = [205, 208, 203].map((id) => ({ ...ranked.find((a) => a.id === id)! }));
+    const r2 = mixed.map((a) => (a.id === 205 ? { ...a, conflict: "test" } : a));
+    const all = ranked.map((a) => (a.id === 205 ? { ...a, conflict: "test" } : a));
+    expect(rerollAdvice(picks, all, r2, [], { headliner: "Command Line" })!.cards).toEqual({ 203: "take", 205: "reroll" });
+  });
+
+  it("is a switch: off, every card you won't take says reroll as before", () => {
+    RULES.hackedWeakest.on = false;
+    try {
+      const rr = rerollAdvice(picks, ranked, offered, [], { headliner: "Command Line" })!;
+      expect(rr.cards?.[205]).toBe("reroll");
+      expect(rr.cards?.[208]).toBe("reroll");
+    } finally {
+      RULES.hackedWeakest.on = true;
+    }
+  });
+});
+
 describe("HEARTSTEEL stickers with augments that convert or multiply their stats (stickerSynergy)", () => {
   const icon = (id: number) => ({ name: String(id), icon: `/x/${id}.png` });
   const kinds = { champions: { Mage: 1, Marksman: 0, Tank: 0 }, items: { "1": ["ap", "haste"], "2": ["ad", "as"], "3": ["armor"] }, boots: [], recipes: {} } as unknown as Kinds;

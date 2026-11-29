@@ -200,6 +200,14 @@ async function play(d: Data) {
             if (top && bestA && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
             if (!Number.isFinite(rr.gain) || rr.beats < 0 || rr.beats > 1) add("reroll numbers not finite", true, ctx);
             if (!!rr.hacked !== (hl === "commandline" && !rerolled.length)) add("hacked reroll called on the wrong screen", true, ctx);
+            // hackedWeakest (Nico 2026-11-29): on a hacked screen only the weakest card you won't take says Reroll
+            if (rr.hacked && rr.cards && E.RULES.hackedWeakest?.on) {
+              const marked = Object.entries(rr.cards).filter(([, v]) => v === "reroll").map(([id]) => Number(id));
+              const rest = offered.filter((a) => a.id !== rr.best);
+              const low = rest.length ? Math.min(...rest.map((a) => (a.conflict ? -Infinity : a.score))) : null;
+              if (marked.length > 1 || marked.some((id) => { const a = offered.find((x) => x.id === id); return !a || (a.conflict ? -Infinity : a.score) !== low; }))
+                add("Command Line: more than the weakest card says Reroll", true, { ...ctx, marked });
+            }
           }
           const ties = offered.length >= 2 ? E.nearTies(picks, ck, offered) : [];
           if (ties.some((id) => !offerIds.includes(id))) add("near tie not on screen", true, { ...ctx, ties });
