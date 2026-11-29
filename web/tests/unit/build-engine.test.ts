@@ -13,6 +13,7 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
   firstBuyOrder,
@@ -33,6 +34,7 @@ import {
   skillUp,
   slotCue,
   WEAPON_OF_DESTINY,
+  UPGRADES,
   KING_ME,
   startFor,
   fillStart,
@@ -319,26 +321,28 @@ describe("build engine", () => {
     const k2 = { ...kinds, items: { ...kinds.items, ...Object.fromEntries(ap.map((i) => [String(i), ["ap"]])) },
       recipes: { ...kinds.recipes, ...Object.fromEntries(ap.map((i) => [String(i), [`#${i}`, 3000, []]])) } } as Kinds;
     const p2 = { ...picks, builds: { ...picks.builds, Lux: [["ap", 1, [3006], [3003, 3089, 3135], [4645]]] } } as Picks;
-    const p = plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003, 3089] }), taken: [] });
+    // ownStyleBuild: the switched build is the champion's own AP items (its games), never another champion's build
+    const zeri = { ...champ, bought: [[3031, 90000], [3003, 5000], [3089, 5000], [3135, 4000], [4645, 3000]] as [number, number][] };
+    const p = plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003, 3089] }), taken: [] });
     expect(p.switched?.style).toBeTruthy();
     expect(p.rules).toContain("ownedReplan");
     expect(ids(p.path)).toEqual(expect.arrayContaining([3003, 3089, 3135]));
     expect([3135, 4645]).toContain(ids(p.next)[0]);
     // one off-path AP item as your first legendary switches too (Nico 2026-11-28: AP Zeri starting Malignance)
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // an augment players build AP after counts too (augmentTypeSwitch: Witchful Thinking), with no AP item yet
-    const byAug = plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [1097] });
+    const byAug = plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [1097] });
     expect(byAug.switched?.style).toBeTruthy();
     expect(byAug.rules).toContain("augmentTypeSwitch");
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
     // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
-    expect(plan({ champ: { ...champ, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
-    expect(plan({ champ: { ...champ, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: { ...zeri, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...zeri, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // nor to a style they don't build, even when the damage type passes (styleShare: crit Karthus, lethality Twisted Fate)
-    expect(plan({ champ: { ...champ, styleShare: { ap: 0.01, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.3 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
-    expect(plan({ champ: { ...champ, styleShare: { ap: 0.05, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.25 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: { ...zeri, styleShare: { ap: 0.01, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.3 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...zeri, styleShare: { ap: 0.05, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.25 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // after a path item it doesn't (the sell tip handles a stray buy)
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
   });
 
   it("an augment whose holders rush an item puts it in the core and makes it Next (augmentRush)", () => {
@@ -369,6 +373,21 @@ describe("build engine", () => {
     expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
 
+  it("Upgrade Sheen makes the Spellblade item Next where the simulator times it earlier (upgradeTiming)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const run = (c: string, taken: number[]) => plan({ champ: champs.find((x) => x.id === c)!, kinds: k, picks: p0, fit: null, game: { champ: c, items: [3020], level: 9 }, taken });
+    // Syndra, Orianna, Evelynn: Lich Bane. (Caitlyn's timed Essence Reaver is swapped for Trinity Force by its holders'
+    // swap, which augmentItemsEarly then keeps out of the core: holders don't build Trinity earlier.)
+    for (const c of ["Syndra", "Orianna", "Evelynn"]) {
+      const p = run(c, [1996]);
+      expect(UPGRADES[1996], `${c} ${p.rules} ${ids(p.path)}`).toContain(ids(p.next)[0]);
+      expect(p.rules, c).toContain("upgradeTiming");
+      expect(run(c, []).rules, c).not.toContain("upgradeTiming");
+    }
+    // a champion the simulator doesn't list keeps its path
+    expect(run("Darius", [1996]).rules).not.toContain("upgradeTiming");
+  }, 60_000);
   it("a later slot with nothing left to give passes its place to the next slot (laterPicks keeps six items)", () => {
     // slot 5's only options: one already in the path, one in its limit group (Zilean with Back To Basics, 2026-11-28 replay)
     const c: OverlayChamp = { id: "Ashe", items: [item(3006), item(3031), item(3046)], full: [item(3036)],
@@ -428,6 +447,21 @@ describe("build engine", () => {
     // nothing changes without a converter, and owned items never move
     expect(run([]).rules).not.toContain("converterItems");
   }, 30_000);
+
+  it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    expect(k.melee).toEqual(expect.arrayContaining(["Gangplank", "MasterYi", "Briar"]));
+    expect(k.items["3085"]).toContain("ranged");
+    const own = (c: OverlayChamp) => new Set([c, ...(c.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []), ...(b?.later ?? [])]).map((x) => itemId(x.icon)! % 220000));
+    const hits: string[] = [];
+    for (const c of champs.filter((x) => k.melee!.includes(x.id) && !own(x).has(3085)))
+      for (const aug of [2010, 1029]) {
+        const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items: [] }, taken: [aug] });
+        if (p.path.some((x) => itemId(x.icon)! % 220000 === 3085)) hits.push(`${c.id} ${aug}`);
+      }
+    expect(hits).toEqual([]);
+  }, 60_000);
 
   it("ADAPt never pushes Manamune or Muramana into a mage's core (augmentItemsEarly, Nico 2026-11-28)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
@@ -520,6 +554,48 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
+  it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const jinx = champs.find((x) => x.id === "Jinx")!;
+    const path = (taken: number[], stats?: number[]) => plan({ champ: jinx, kinds: k, picks: p0, fit: null, game: { champ: "Jinx", items: [], ...(stats ? { stats } : {}) }, taken });
+    const crit = (ids: number[]) => ids.filter((i) => (k.items[String(i)] ?? []).includes("crit")).length;
+    const base = path([]).path.map((x) => itemId(x.icon));
+    const capped = path([1047], [0.5]);
+    const ids = capped.path.map((x) => itemId(x.icon));
+    // It's Critical's 50% plus four crit items would be 150%, but each of Jinx's crit items beats its best swap there
+    // in the simulator (crit-overcap.json), so she keeps them all
+    expect(capped.rules).toContain("critOvercapWorth");
+    expect(crit(ids)).toBe(crit(base));
+    expect(ids).toContain(3036);
+    // Sivir: Navori past 100% gains mean DPS as Kraken Slayer (+12%) but loses burst or time alive, so it stays
+    // (Nico 2026-11-29: items count for more than damage per second)
+    const sivir = champs.find((x) => x.id === "Sivir")!;
+    const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
+    const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
+    expect(sBase).toContain(6675);
+    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6675);
+    expect(sCap.rules).toContain("critOvercapWorth");
+    // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
+    // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
+    const yunara = champs.find((x) => x.id === "Yunara")!;
+    const yp = (taken: number[], stats?: number[]) => plan({ champ: yunara, kinds: k, picks: p0, fit: null, game: { champ: "Yunara", items: [], ...(stats ? { stats } : {}) }, taken }).path.map((x) => itemId(x.icon));
+    const yBase = yp([]), yCap = yp([1047], [0.5]);
+    expect(yBase).toContain(3085);
+    expect(yCap).not.toContain(3085);
+    expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
+  }, 30_000);
+
+  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const aurora = champs.find((x) => x.id === "Aurora")!;
+    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
+    expect(path([])).not.toContain(3115);
+    expect(path([1029]).slice(0, 4)).toContain(3115);
+    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
+  }, 30_000);
+
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -606,7 +682,11 @@ describe("build engine", () => {
   it("a first-buy item is Next before any legendary, and shows first once bought (firstBuys, boughtFirst: Briar's Hubris)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const briar = champs.find((x) => x.id === "Briar")!;
+    const briar0 = champs.find((x) => x.id === "Briar")!;
+    // her crit build, The Collector first (the card this replay started from; since 2026-11-28 her default can be
+    // another of her builds)
+    const crit = briar0.builds!.find((b) => b.style === "crit")!;
+    const briar = { ...briar0, ...crit, id: "Briar" } as OverlayChamp;
     const at = (items: number[]) => plan({ champ: briar, kinds: k, picks: p0, fit: null, game: { champ: "Briar", items, gold: 3000 }, taken: [] });
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
@@ -892,6 +972,37 @@ describe("build engine", () => {
     expect(seq.join("")).toBe("WQEWWRQQQQRWW");
   });
 
+  // Data Dragon max ranks (wiki: each of Udyr's stances has six ranks, his R included; Jayce's R has one, Nidalee's four).
+  const levelUps = (order: string[], ranks: number[] | undefined, champ: string, to = 18) => {
+    const seq: string[] = [];
+    const pts = [0, 0, 0, 0];
+    for (let lv = 1; lv <= to; lv++) {
+      const k = skillUp(order, pts, lv, [], champ, 5, undefined, ranks);
+      seq.push(k);
+      if (k) pts["QWER".indexOf(k)]++;
+    }
+    return { seq: seq.join(""), pts };
+  };
+
+  it("levels Udyr's R like a basic ability: six ranks, no 6/11/16 gates", () => {
+    const { seq, pts } = levelUps(["R", "W", "E", "Q"], [6, 6, 6, 6], "Udyr");
+    expect(seq).toBe("RWERRWRWRWRWWEEEEQ");
+    expect(pts).toEqual([1, 6, 5, 6]);
+    // Without the ranks (an old overlay), R stays an ultimate and only takes its three points.
+    expect(levelUps(["Q", "W", "E"], undefined, "Udyr").pts[3]).toBe(3);
+  });
+
+  it("opens a one-rank R at level 1 and never asks for more (Jayce), and a four-rank R at 1/6/11/16 (Nidalee)", () => {
+    const jayce = levelUps(["Q", "E", "W"], [6, 6, 6, 1], "Jayce");
+    expect(jayce.seq[0]).toBe("R");
+    expect(jayce.pts[3]).toBe(1);
+    expect(jayce.pts.reduce((a, b) => a + b, 0)).toBe(18);
+    expect(jayce.pts[0]).toBe(6);
+    const nidalee = levelUps(["Q", "E", "W"], [5, 5, 5, 4], "Nidalee");
+    expect(nidalee.seq[0]).toBe("R");
+    expect(nidalee.pts).toEqual([5, 4, 5, 4]);
+  });
+
   it("switches the skill order once an augment that changes it is taken (Gwen E>Q>W with Ethereal Weapon)", async () => {
     const c: OverlayChamp = { ...champ, skills: ["Q", "E", "W"], augmentSkills: [{ augment: 1029, skills: ["E", "Q", "W"] }] };
     const tip = (taken: number[]) =>
@@ -1080,7 +1191,9 @@ describe("build engine", () => {
         if (path.length > 6) bad.push(`${c.id} [${taken}]: ${path.length} items`);
         // with no augments, the app shows the site card's path (both lead with a first-buy item, lib/engine/first-buys.ts)
         if (!taken.length && c.full?.length && path.join() !== cardBuyOrder([...ids(c.items ?? []), ...ids(c.full)], (i) => k.boots.includes(i)).join()) bad.push(`${c.id}: path differs from the site card: ${path} vs ${cardBuyOrder([...ids(c.items ?? []), ...ids(c.full)], (i) => k.boots.includes(i))}`);
-        path.forEach((a, i) => path.slice(i + 1).forEach((b) => rules.clash(a, b) && bad.push(`${c.id} [${taken}]: ${a} + ${b}`)));
+        // two different Tear items may share a path: the game blocks only buying one while another stacks (plan)
+        const tears = (a: number, b: number) => TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b);
+        path.forEach((a, i) => path.slice(i + 1).forEach((b) => rules.clash(a, b) && !tears(a, b) && bad.push(`${c.id} [${taken}]: ${a} + ${b}`)));
       }
     expect(bad).toEqual([]);
     expect(champs.filter((c) => c.destiny).length).toBeGreaterThan(100);
@@ -1133,38 +1246,43 @@ describe("crit cap (critCap)", () => {
     const { plan, CRIT_CONVERTERS } = await import("@/lib/engine/build-engine");
     const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
     const champ0 = {
-      id: "Tristana",
+      id: "KogMaw",
       skills: ["Q", "E", "W"],
       items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }],
       laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70, tie: true }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 68, tie: true }] }],
     };
     const kinds = {
-      champions: { Tristana: 0.1, Yasuo: 0.1 },
+      champions: { KogMaw: 0.1, Tristana: 0.1, Yasuo: 0.1 },
       items: { "3031": ["ad", "crit"], "3036": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
       boots: [3006],
       recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
     } as never;
     const g = (champ: string, crit: number) => ({ champ, items: [3006, 3032], stats: [crit, 1.5, 0], level: 11 });
     const at = (champ: string, crit: number) => plan({ champ: { ...champ0, id: champ }, kinds, picks: null, fit: null, game: g(champ, crit), taken: [] } as never);
-    expect(at("Tristana", 0.6).path.map((x) => x.name)).toContain("Infinity Edge");
-    const capped = at("Tristana", 1);
+    expect(at("KogMaw", 0.6).path.map((x) => x.name)).toContain("Infinity Edge");
+    const capped = at("KogMaw", 1);
     expect(capped.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(capped.rules).toContain("critCap");
+    // critOvercapWorth (Nico 2026-11-28: "allow overcapping if it's worth it"): Tristana keeps Infinity Edge past 100%,
+    // its passive beats the non-crit swap in the simulator table (crit-overcap.json)
+    const tris = at("Tristana", 1);
+    expect(tris.path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(tris.rules).toContain("critOvercapWorth");
     expect(CRIT_CONVERTERS.has("yasuo")).toBe(true);
     expect(at("Yasuo", 1).path.map((x) => x.name)).toContain("Infinity Edge");
     // Nico 2026-11-27: a firm swap, also when the non-crit option is clearly behind (no near tie)
     const far = { ...champ0, laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70 }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 55 }] }] };
-    const atFar = (crit: number) => plan({ champ: far, kinds, picks: null, fit: null, game: g("Tristana", crit), taken: [] } as never).path.map((x) => x.name);
+    const atFar = (crit: number) => plan({ champ: far, kinds, picks: null, fit: null, game: g("KogMaw", crit), taken: [] } as never).path.map((x) => x.name);
     expect(atFar(0.6)).toContain("Infinity Edge");
     expect(atFar(1)).toContain("Lord Dominik's Regards");
     expect(atFar(1)).not.toContain("Infinity Edge");
     // critCapAhead (Nico 2026-11-28): with a crit augment, unbought crit items ahead count (25% each)
-    const ahead = (taken: number[]) => plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "Tristana", items: [3006], stats: [0.75, 1.5, 0], level: 9 }, taken } as never);
+    const ahead = (taken: number[]) => plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.75, 1.5, 0], level: 9 }, taken } as never);
     expect(ahead([]).path.map((x) => x.name)).toContain("Infinity Edge");
     const it = ahead([1047]);
     expect(it.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(it.rules).toContain("critCapAhead");
-    expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "Tristana", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
+    expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
   });
 });
 

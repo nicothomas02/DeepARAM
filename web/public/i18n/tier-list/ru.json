@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "Инициация обездвиживает врагов под бурст.",
  "A frontline peels for the carry.": "Передняя линия защищает керри.",
  "Crowd control groups enemies for area damage.": "Контроль собирает врагов под урон по площади.",
- "Best pairs": "Лучшие пары",
+ "Best partners": "Лучшие напарники",
  "All pairs": "Все пары",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Вышел патч {patch}. Пока не пришли игры его первого дня, эти цифры из патча {before}; изменённые чемпионы отмечены как Усилен или Ослаблен."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Вышел патч {patch}. Пока не пришли игры его первого дня, эти цифры из патча {before}; изменённые чемпионы отмечены как Усилен или Ослаблен.",
+ "Anti-heal": "Антихил",
+ "Who should build anti-heal and Serpent's Fang": "Кому собирать антихил и Змеиный клык",
+ "Reaches the most enemies before they die": "Достаёт больше всего врагов перед их смертью",
+ "Best on your team": "Лучший в твоей команде",
+ "Top 10": "Топ-10",
+ "Bottom 10": "Последние 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Порядок по тому, как часто урон чемпиона достаёт врагов перед их смертью в настоящих играх. Змеиный клык учитывает только чемпионов с физическим уроном, а чемпионы ближнего боя сильнее режут щиты (50% против 35%).",
+ "Add your teammates above to see who should build them.": "Добавь союзников выше, чтобы увидеть, кому их собирать."
 }

@@ -2138,7 +2138,8 @@
      "notes": [
       "cooldown from the champion's ability list",
       "hand override: Molten Shield is a shield; its damage returns once per shield to an enemy that hits the shielded ally, not an area around a cast"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "R",
@@ -3634,7 +3635,8 @@
      ],
      "notes": [
       "cooldown is the ammo recharge time"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -8407,7 +8409,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     }
    ],
    "passives": [
@@ -11312,7 +11315,8 @@
        "hits": [],
        "notes": []
       }
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -12216,7 +12220,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "R",
@@ -12471,7 +12476,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "R",
@@ -12506,7 +12512,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Monsoon knocks enemies back briefly; the 3 s is its channel"
-     ]
+     ],
+     "ally": true
     }
    ],
    "parse_quality": "good",
@@ -13847,7 +13854,8 @@
      "mode_overrides": [
       "Kiwi:ShieldHealthRatio"
      ],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "R",
@@ -14567,7 +14575,8 @@
      ],
      "notes": [
       "hand override: Mantra cast modelled as Soulflare (RQ): a Q-style missile plus field; the root (RW) and shield (RE) belong to other mantra casts"
-     ]
+     ],
+     "ally": true
     }
    ],
    "parse_quality": "good",
@@ -15399,7 +15408,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "E",
@@ -16485,7 +16495,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     }
    ],
    "parse_quality": "partial",
@@ -16720,7 +16731,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": false
     }
    ],
    "parse_quality": "good",
@@ -16960,6 +16972,11 @@
    "notes": [],
    "death": {
     "act": 4
+   },
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
    }
   },
   {
@@ -17368,7 +17385,8 @@
      "mode_overrides": [
       "Kiwi:ShieldValue"
      ],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "E",
@@ -18820,7 +18838,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Help, Pix! either shields an ally or damages an enemy, not both"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "R",
@@ -18853,7 +18872,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     }
    ],
    "passives": [
@@ -19009,7 +19029,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "E",
@@ -20189,7 +20210,8 @@
      "mode_overrides": [],
      "notes": [
       "ARAM cooldown"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -20413,7 +20435,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "E",
@@ -20445,7 +20468,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown is the ammo recharge time"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "R",
@@ -20477,7 +20501,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Breath of Life cleanses allies; no crowd control on enemies"
-     ]
+     ],
+     "ally": true
     }
    ],
    "passives": [
@@ -21220,7 +21245,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Black Shield is a spell shield on an ally; it roots no one"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "R",
@@ -21720,7 +21746,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -23839,7 +23866,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "R",
@@ -25475,7 +25503,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "W",
@@ -26368,7 +26397,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "R",
@@ -28264,7 +28294,15 @@
      "notes": [
       "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit)"
      ],
-     "attack_cdr": 1.0
+     "attack_cdr": 1.0,
+     "ally": true,
+     "ally_heal": {
+      "scaling": {
+       "const": 120.0,
+       "ap": 0.35,
+       "bonus_ad": 0.4
+      }
+     }
     },
     {
      "slot": "W",
@@ -28372,7 +28410,8 @@
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored"
-     ]
+     ],
+     "ally": true
     }
    ],
    "passives": [
@@ -28571,7 +28610,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     },
     {
      "slot": "E",
@@ -31071,7 +31111,8 @@
      ],
      "notes": [
       "ARAM cooldown"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -31300,7 +31341,14 @@
      ],
      "notes": [
       "hand override: no self-heal: W heals allies only"
-     ]
+     ],
+     "ally": true,
+     "ally_heal": {
+      "scaling": {
+       "const": 170.0,
+       "ap": 0.5
+      }
+     }
     },
     {
      "slot": "E",
@@ -31381,7 +31429,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "ally": true
     }
    ],
    "parse_quality": "good",
@@ -32362,7 +32411,8 @@
      "notes": [
       "cooldown unknown; assumed 90s",
       "hand override: Devour's cooldown is not in the spell record (120/100/80)"
-     ]
+     ],
+     "ally": true
     }
    ],
    "passives": [
@@ -32957,7 +33007,8 @@
       "cooldown is the ammo recharge time",
       "hand override: each Bravado-empowered attack stocks a Starlight charge, so in a fight Q is recast on its 3s static cooldown (one charge each), not on the 15s natural recharge; kept as a self-cast heal so its casts charge Bravado"
      ],
-     "cast_for_heal": true
+     "cast_for_heal": true,
+     "ally": true
     },
     {
      "slot": "W",
@@ -33427,7 +33478,8 @@
      "notes": [
       "Kiwi cooldown",
       "stack-based scaling ignored"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -38115,8 +38167,9 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast"
-     ]
+      "hand override: Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast; plants 2 Feathers (wiki)"
+     ],
+     "feathers": 2
     },
     {
      "slot": "W",
@@ -38139,7 +38192,14 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
+     ],
+     "buff": {
+      "duration": 4,
+      "as": 0.55,
+      "attack_mult": 1.25
+     }
     },
     {
      "slot": "E",
@@ -38153,24 +38213,24 @@
      },
      "cost": 20.0,
      "targeting": "Self",
-     "area": "aoe",
+     "area": "single",
      "duration": 1.25,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 2000.0,
+      "shape": "single",
+      "range": 1000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
        "type": "physical",
        "calc": "FeatherDamage",
        "scaling": {
-        "const": 330.0,
-        "bonus_ad": 1.2
+        "const": 110.0,
+        "bonus_ad": 0.4
        },
        "target": "flat",
        "per_second": false,
@@ -38180,8 +38240,9 @@
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
-      "hand override: Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast"
+      "hand override: Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)"
      ],
+     "feather_recall": true,
      "crits": true
     },
     {
@@ -38217,11 +38278,25 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Featherstorm throws 5 Feathers that stay planted (wiki)"
+     ],
+     "feathers": 5
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "feather_duration": 6,
+     "feather_stacks_per_cast": 3,
+     "feather_stacks_max": 5,
+     "feather_stacks_duration": 8,
+     "feather_falloff": 0.05,
+     "feather_floor": 0.1,
+     "feather_crit_amp": 0.5
+    }
+   }
   },
   {
    "id": "Xerath",
@@ -38831,7 +38906,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.6667,
+     "can_crit": true,
+     "applies_onhit": true
     },
     {
      "slot": "W",
@@ -39057,8 +39139,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Mortal Steel's single strike is listed twice and counted twice"
-     ]
+      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.6667,
+     "can_crit": true,
+     "applies_onhit": true
     },
     {
      "slot": "W",
@@ -39128,7 +39215,12 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spirit Cleave: cooldown 14 s cut by bonus attack speed (bin WAttackSpeedCDPercent 0.6, up to WAttackSpeedCDMax 57.1%), not by ability haste"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.5714
     },
     {
      "slot": "E",
@@ -39342,7 +39434,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: no self-heal: those numbers are the Maiden's, not a heal"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "E",
@@ -39814,7 +39907,8 @@
      "notes": [
       "cooldown is the ammo recharge time",
       "hand override: Zoomies: the mana restore is not damage; the shield and attack speed go to the ally she rides"
-     ]
+     ],
+     "ally": true
     },
     {
      "slot": "R",
@@ -39858,7 +39952,14 @@
      "mode_overrides": [],
      "notes": [
       "hand override: no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total"
-     ]
+     ],
+     "ally": true,
+     "ally_heal": {
+      "scaling": {
+       "const": 70.0,
+       "ap": 0.12
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -41310,7 +41411,8 @@
      ],
      "notes": [
       "hand override: no self-heal: R's heal is the revive, modeled as cheating death"
-     ]
+     ],
+     "ally": true
     }
    ],
    "parse_quality": "partial",

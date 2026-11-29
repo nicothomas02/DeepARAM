@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-28T21:09:57+00:00",
+  "built_at": "2026-11-28T23:17:08+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -1452,7 +1452,8 @@
       "width": 65.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "move": "blink"
      },
      "hits": [
       {
@@ -1469,7 +1470,8 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 18"
+      "unsupported stat 18",
+      "hand override: Public Execution: Ambessa blinks behind the farthest enemy champion in the line and seizes them (League wiki), so blink augments (Swift and Safe, Shadow Runner, Dashing) count it. Her innate Drakehound's Step dash after Q/W/E isn't counted: it needs a move or attack command during the lockout"
      ]
     }
    ],
@@ -2108,6 +2110,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -3618,6 +3621,7 @@
        "ap": 0.6
       }
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -4753,7 +4757,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
+     ],
+     "debuff": {
+      "duration": 5.0,
+      "armor_shred": 0.2,
+      "mr_shred": 0.2
+     }
     },
     {
      "slot": "W",
@@ -8416,6 +8427,7 @@
        "bonus_ad": 0.7
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "",
      "area": "single",
@@ -9419,10 +9431,14 @@
      "mode_overrides": [],
      "notes": [
       "multi-hit x7",
-      "hand override: Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin"
+      "hand override: Judgment deals 25% more to the nearest enemy, which in a 1v1 is every spin; Judgment: enemy champions hit 6 times are inflicted with 25% armor reduction for 6 seconds, refreshed on the 7th hit; Garen spins at least 7 times, all on a lone target (League wiki; spell values ShredAmount, ShredDuration, StacksToShred). Counted from the cast, so its last ~3 s are left out"
      ],
      "spinning": true,
-     "crits": true
+     "crits": true,
+     "debuff": {
+      "duration": 6.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",
@@ -11238,6 +11254,7 @@
      "cooldown": 16.0,
      "cast_time": 0.25,
      "shield": null,
+     "ally": true,
      "cost": 110.0,
      "targeting": "Self",
      "area": "aoe",
@@ -11277,6 +11294,7 @@
        "cooldown": 16.0,
        "cast_time": 0.25,
        "shield": null,
+       "ally": true,
        "cost": 110.0,
        "targeting": "Self",
        "area": "aoe",
@@ -11319,6 +11337,7 @@
         },
         "duration": 3.0
        },
+       "ally": true,
        "cost": 110.0,
        "targeting": "Self",
        "area": "aoe",
@@ -12213,6 +12232,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "",
      "area": "single",
@@ -12480,6 +12500,7 @@
       },
       "duration": 4.0
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -12513,6 +12534,7 @@
        "ap": 1.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -12626,7 +12648,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Dragon Strike: enemies hit are inflicted with 10 to 26% armor reduction for 3 seconds, applied after the damage, so the lance itself doesn't benefit (League wiki; spell value BaseARShred)"
+     ],
+     "debuff": {
+      "duration": 3.0,
+      "armor_shred": 0.26
+     }
     },
     {
      "slot": "W",
@@ -13855,6 +13883,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "cost": 65.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -14551,6 +14580,7 @@
       "amount": 0.5
      },
      "shield": null,
+     "ally": true,
      "targeting": "Self",
      "area": "aoe",
      "duration": 1.5,
@@ -15424,6 +15454,7 @@
        "ap": 0.25
       }
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -16510,6 +16541,7 @@
        "const": 375.0
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -16733,6 +16765,7 @@
       },
       "duration": 2.5
      },
+     "ally": false,
      "targeting": "Location",
      "area": "aoe",
      "duration": 0.0,
@@ -16760,7 +16793,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Chaaaaaaaarge!!!'s shield is Kled's own; the text names allies only for the speed trail (not an ally shield for Moonstone, Helia, Ardent)"
+     ]
     }
    ],
    "parse_quality": "good",
@@ -17005,6 +17040,11 @@
    ],
    "parse_quality": "good",
    "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
+   },
    "death": {
     "act": 4
    }
@@ -17397,6 +17437,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "cost": 50.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -18838,6 +18879,7 @@
      "cooldown": 8.0,
      "cast_time": 0.0,
      "shield": null,
+     "ally": true,
      "cost": 80.0,
      "targeting": "",
      "area": "single",
@@ -18885,6 +18927,7 @@
        "ap": 0.55
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "",
      "area": "single",
@@ -19041,6 +19084,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "Location",
      "area": "aoe",
@@ -20208,6 +20252,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "targeting": "Self",
      "area": "aoe",
      "duration": 0.75,
@@ -20445,6 +20490,7 @@
        "ap": 0.15
       }
      },
+     "ally": true,
      "cost": 130.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -20475,6 +20521,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -20507,6 +20554,7 @@
        "ap": 0.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -21250,6 +21298,7 @@
       },
       "duration": 5.0
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "",
      "area": "single",
@@ -21738,6 +21787,7 @@
        "ap": 0.4
       }
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -22021,7 +22071,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spirit Fire: the fire remains 5 seconds inflicting 30 to 50% armor reduction on enemies within, lingering for 1 second, so 6 seconds on a target that stays in it (League wiki; spell values ArmorShredPercent, Duration 5 + 1)"
+     ],
+     "debuff": {
+      "duration": 6.0,
+      "armor_shred": 0.5
+     }
     },
     {
      "slot": "R",
@@ -23586,8 +23642,12 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws"
-     ]
+      "hand override: Undertow: picking the axe up cuts the remaining cooldown to 2.5s minus the time since it landed; in close ARAM fights Olaf usually walks over it, so about 5s between throws; Undertow: enemy champions hit are inflicted with 20% armor reduction for 4 seconds (League wiki; spell values ShredAmount, DebuffDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.2
+     }
     },
     {
      "slot": "W",
@@ -23861,6 +23921,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -25497,6 +25558,7 @@
        "ap": 0.55
       }
      },
+     "ally": true,
      "cost": 45.0,
      "targeting": "Location",
      "area": "aoe",
@@ -26390,6 +26452,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 110.0,
      "targeting": "LocationClamped",
      "area": "aoe",
@@ -28288,6 +28351,7 @@
       "amount": 0.15
      },
      "heal": null,
+     "ally": true,
      "cost": 110.0,
      "targeting": "Target",
      "area": "single",
@@ -28316,8 +28380,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit)"
+      "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit); the heal still counts for allies (ally_only)"
      ],
+     "ally_heal": {
+      "scaling": {
+       "const": 120.0,
+       "ap": 0.35,
+       "bonus_ad": 0.4
+      }
+     },
      "attack_cdr": 1.0
     },
     {
@@ -28395,6 +28466,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -28610,6 +28682,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "Self",
      "area": "aoe",
@@ -30181,8 +30254,12 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Roar of the Slayer slows champions; knockup only from a knocked-back minion"
-     ]
+      "hand override: Roar of the Slayer slows champions; knockup only from a knocked-back minion; Roar of the Slayer: the first enemy hit is inflicted with 25% armor reduction for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",
@@ -31105,6 +31182,7 @@
        "ap": 0.2
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -31335,6 +31413,7 @@
      "cooldown": 2.0,
      "cast_time": 0.25,
      "heal": null,
+     "ally": true,
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -31353,8 +31432,14 @@
       "ARAM:PercentHealthCost"
      ],
      "notes": [
-      "hand override: no self-heal: W heals allies only"
-     ]
+      "hand override: no self-heal: W heals allies only; the heal still counts for allies (ally_only: heal_shield_out, Moonstone, Helia, Ardent)"
+     ],
+     "ally_heal": {
+      "scaling": {
+       "const": 170.0,
+       "ap": 0.5
+      }
+     }
     },
     {
      "slot": "E",
@@ -31420,6 +31505,7 @@
        "ap": 0.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -32371,6 +32457,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -32991,6 +33078,7 @@
        "bonus_hp": 0.01
       }
      },
+     "ally": true,
      "cost": 60.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -33462,6 +33550,7 @@
       },
       "duration": 4.0
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "Area",
      "area": "aoe",
@@ -34045,7 +34134,16 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
+     ],
+     "debuff": {
+      "duration": 8.0,
+      "armor_shred": 0.4,
+      "mr_shred": 0.4,
+      "upfront": 0.5,
+      "ramp": 4.0
+     }
     }
    ],
    "parse_quality": "good",
@@ -37954,9 +38052,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Crushing Blow: deals its damage and then inflicts 10 to 30% armor reduction for 3 seconds (League wiki; spell values ArmorShredPercent, ShredDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "debuff": {
+      "duration": 3.0,
+      "armor_shred": 0.3
+     }
     },
     {
      "slot": "W",
@@ -38177,8 +38279,9 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast"
-     ]
+      "hand override: Double Daggers: two daggers each deal full damage to a champion; reduced value is for later targets; daggers are fast; plants 2 Feathers (wiki)"
+     ],
+     "feathers": 2
     },
     {
      "slot": "W",
@@ -38201,7 +38304,14 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
+     ],
+     "buff": {
+      "duration": 4,
+      "as": 0.55,
+      "attack_mult": 1.25
+     }
     },
     {
      "slot": "E",
@@ -38215,24 +38325,24 @@
      },
      "cost": 20.0,
      "targeting": "Self",
-     "area": "aoe",
+     "area": "single",
      "duration": 1.25,
      "geometry": {
-      "shape": "circle",
-      "range": 0.0,
-      "radius": 2000.0,
+      "shape": "single",
+      "range": 1000,
+      "radius": 0,
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": true
+      "on_self": false
      },
      "hits": [
       {
        "type": "physical",
        "calc": "FeatherDamage",
        "scaling": {
-        "const": 330.0,
-        "bonus_ad": 1.2
+        "const": 110.0,
+        "bonus_ad": 0.4
        },
        "target": "flat",
        "per_second": false,
@@ -38242,8 +38352,9 @@
      "mode_overrides": [],
      "notes": [
       "unsupported stat 9",
-      "hand override: Bladecaller recalls several feathers (2 from Q plus W/attack feathers); about 3 per cast"
+      "hand override: Bladecaller recalls every planted Feather: 50-110 (+40% bonus AD) each, 5% less per earlier feather (10% floor), up to +50% by crit chance; needs a planted Feather (wiki). The Feathers are planted past the attacked target and fly back through it, so only that target is counted (others in line aren't)"
      ],
+     "feather_recall": true,
      "crits": true
     },
     {
@@ -38279,11 +38390,25 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Featherstorm throws 5 Feathers that stay planted (wiki)"
+     ],
+     "feathers": 5
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "feather_duration": 6,
+     "feather_stacks_per_cast": 3,
+     "feather_stacks_max": 5,
+     "feather_stacks_duration": 8,
+     "feather_falloff": 0.05,
+     "feather_floor": 0.1,
+     "feather_crit_amp": 0.5
+    }
+   }
   },
   {
    "id": "Xerath",
@@ -38888,7 +39013,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Steel Tempest: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin Yone's QAttackSpeedCD 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.6667,
+     "can_crit": true,
+     "applies_onhit": true
     },
     {
      "slot": "W",
@@ -39114,8 +39246,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Mortal Steel's single strike is listed twice and counted twice"
-     ]
+      "hand override: Mortal Steel's single strike is listed twice and counted twice; Mortal Steel: cooldown 4 s cut 1% per 1.67% bonus attack speed, to 67% at 111.1% (bin QAttackSpeedCDPercent/Max 0.6 / 0.667), not by ability haste; its AD part can crit and it applies on-hit (League wiki)"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.6667,
+     "can_crit": true,
+     "applies_onhit": true
     },
     {
      "slot": "W",
@@ -39185,7 +39322,12 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Spirit Cleave: cooldown 14 s cut by bonus attack speed (bin WAttackSpeedCDPercent 0.6, up to WAttackSpeedCDMax 57.1%), not by ability haste"
+     ],
+     "no_haste": true,
+     "as_cd_per": 0.6,
+     "as_cd_max": 0.5714
     },
     {
      "slot": "E",
@@ -39382,6 +39524,7 @@
      "cooldown": 12.0,
      "cast_time": 0.25,
      "heal": null,
+     "ally": true,
      "cost": 70.0,
      "targeting": "Area",
      "area": "aoe",
@@ -39439,7 +39582,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration)"
+     ],
+     "debuff": {
+      "duration": 4.0,
+      "armor_shred": 0.25
+     }
     },
     {
      "slot": "R",
@@ -39852,6 +40001,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 120.0,
      "targeting": "Self",
      "area": "aoe",
@@ -39886,6 +40036,7 @@
       "amount": 0.1
      },
      "heal": null,
+     "ally": true,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -39914,8 +40065,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total"
-     ]
+      "hand override: no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total; the heal still counts for allies (ally_only)"
+     ],
+     "ally_heal": {
+      "scaling": {
+       "const": 70.0,
+       "ap": 0.12
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -41349,6 +41506,7 @@
      "cooldown": 60.0,
      "cast_time": 0.518,
      "heal": null,
+     "ally": true,
      "cost": 175.0,
      "targeting": "",
      "area": "single",

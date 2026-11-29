@@ -228,6 +228,10 @@ test("Champions: tags behind a Filter button, Duos as a view, and Show more open
   await expect(page.locator("#tab-duos")).toHaveCount(0);
   await champs.locator(".champ-view button", { hasText: "Duos" }).click();
   await expect(page).toHaveURL(/cview=duos/);
+  // The default view gives each champion a row with its three best teammates; All pairs keeps the boost column.
+  await expect(champs.locator(".data-table th", { hasText: "Best with" }).first()).toBeVisible();
+  await expect(champs.locator(".data-table .mates").first().locator(".mate")).toHaveCount(3);
+  await champs.locator(".duos-bar button", { hasText: "All pairs" }).click();
   await expect(champs.locator(".data-table th", { hasText: "Win rate boost" }).first()).toBeVisible();
 });
 

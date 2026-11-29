@@ -518,3 +518,40 @@ def test_mordekaiser_shield_scales_with_max_health(run_json):
     def run(items):
         return summary(run_json("mayhem_sim", ["--champ", "Mordekaiser", "--items", items, "--trials", "100", "--seed", "4", "--json"]))
     assert run("riftmaker,liandrys,warmogs")["shielding"] > 1.2 * run("riftmaker,liandrys")["shielding"] > 0
+
+
+def _hs_out(run_json, champ, items, augs, *extra):
+    out = run_json("mayhem_sim", ["--champ", champ, "--items", items, "--augs", augs, "--trials", 300, "--seed", 1,
+                                  *extra, "--json"])
+    return summary(out)["heal_shield_out"]
+
+
+@pytest.mark.parametrize("champ", ["Lulu", "Janna"])
+def test_heal_modifiers_multiply_with_heal_and_shield_power(run_json, champ):
+    # League wiki, Heal and shield power: the stat "stacks additively with itself, but multiplicatively with other
+    # heal modifiers". First-Aid Kit's +20% heal and shield power must still be +20% on top of Back To Basics' 35%
+    # increased healing and shielding (additively it would be 1.55 / 1.35 = +14.8%).
+    items = "locket,jaksho"
+    alone = _hs_out(run_json, champ, items, "first_aid_kit") / _hs_out(run_json, champ, items, "")
+    with_btb = (_hs_out(run_json, champ, items, "first_aid_kit,back_to_basics")
+                / _hs_out(run_json, champ, items, "back_to_basics"))
+    assert alone == pytest.approx(1.2, abs=0.02)
+    assert with_btb == pytest.approx(alone, abs=0.02)
+
+
+def test_jaksho_resist_boost_raises_protein_shake(run_json, tmp_path):
+    # Protein Shake reads bonus armor and MR, so Jak'Sho's +30% bonus resists after 5 s raise heal and shield power
+    # too. Same fights with Jak'Sho's boost turned off: Protein Shake must gain clearly less (3% here; about 6% with
+    # the fix, 0.3% without).
+    for f in DATA_DIR.glob("*.json"):
+        shutil.copy(f, tmp_path / f.name)
+    items_json = load_json(DATA_DIR / "items.json")
+    items_json["items"]["jaksho"]["effects"]["resist_boost"] = 0.0
+    (tmp_path / "items.json").write_text(json.dumps(items_json))
+    build, fight = "locket,jaksho,warmogs", ["--set", "fight_mean=30,enemy_damage_scale=0.3"]
+
+    def gain(*gd):
+        return (_hs_out(run_json, "Taric", build, "protein_shake", *fight, *gd)
+                / _hs_out(run_json, "Taric", build, "", *fight, *gd))
+
+    assert gain() > 1.03 * gain("--game-data", tmp_path)

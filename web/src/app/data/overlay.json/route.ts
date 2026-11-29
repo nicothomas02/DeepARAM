@@ -11,11 +11,13 @@ export const dynamic = "force-static";
 
 export function GET() {
   const destiny = new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }]));
-  const champions = quickBuilds().map(({ id, name, skills, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare }) => ({
+  const champions = quickBuilds().map(({ id, name, skills, ranks, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare, critShare, bought }) => ({
     id,
     name,
     icon: `/icons/champions/${id}.webp`,
     skills,
+    // Q, W, E, R max ranks when not 5/5/5/3 (Udyr's R ranks like a basic ability): the level-up reminder's caps.
+    ...(ranks ? { ranks } : {}),
     spells,
     // A rare leading spell pair's reason (Nico 2026-11-25), hover only in the app; null for most champions.
     ...(spellWhy ? { spellWhy } : {}),
@@ -47,6 +49,8 @@ export function GET() {
     ...(styleShare ? { styleShare } : {}),
     // Of all its legendary buys, the share that are crit items: an augment's crit item needs the champion to build crit.
     ...(critShare !== undefined ? { critShare } : {}),
+    // The champion's own legendaries with 1,000+ games, most bought first: a build switch re-plans from these only.
+    ...(bought?.length ? { bought } : {}),
     // The champion's best Weapon of Destiny item (real games): the build engine makes it the first legendary once
     // Weapon of Destiny is taken.
     destiny: destiny.get(id) ?? null,

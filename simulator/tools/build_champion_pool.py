@@ -489,6 +489,10 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
         **({"heal": hl} if (hl := parse_heal(body, ev)) else {}),
+        # a heal or shield the text says can go to allies (Moonstone, Helia and Ardent react to those); self-only
+        # ones (Garen W, Vladimir Q) don't name allies. A hand fix ("ally": false) covers text that names allies for
+        # another part (Kled R's trail).
+        **({"ally": True} if (sh or hl) and ALLY_TEXT.search(re.sub(r"<[^>]+>", " ", body)) else {}),
         **({"cost": c} if (c := spell_cost(spell, rank)) else {}),
         "targeting": targeting,
         "area": area,
@@ -498,6 +502,9 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         "mode_overrides": ev.mode_overrides,
         "notes": sorted(notes),
     }
+
+
+ALLY_TEXT = re.compile(r"\ball(?:y|ies|ied)\b", re.I)
 
 
 # Crowd control named in a tooltip's <status> tags, strongest first, with typical durations
@@ -868,6 +875,11 @@ def eval_hits(specs, spell_obj, slot, base):
 
 def apply_fix(a, fix, spell_obj, base):
     """A hand fix (champion_overrides.json) on one parsed ability."""
+    # ally_only ["heal"/"shield"]: the parsed amount goes to allies only (Soraka W): kept as ally_heal/ally_shield
+    # for what you produce for the team, before a "heal": null in the same fix takes it off yourself.
+    for part in fix.get("ally_only", []):
+        if a.get(part):
+            a["ally_" + part] = a[part]
     for k, v in fix.items():
         if k == "geometry":
             a["geometry"].update(v)
@@ -904,13 +916,13 @@ def apply_fix(a, fix, spell_obj, base):
             for dk, dval in v.items():
                 if isinstance(dval, str):
                     x = abs(ev.dv(dval))
-                    share = dk != "duration" and not dk.endswith("_reduce")
+                    share = dk not in ("duration", "ramp") and not dk.endswith("_reduce")
                     dval = round(x / 100.0 if share and x > 1 else x, 4)
                 out[dk] = dval
             a["debuff"] = out
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
-        elif k not in ("why", "variants"):
+        elif k not in ("why", "variants", "ally_only"):
             a[k] = v
 
 

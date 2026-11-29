@@ -501,7 +501,8 @@ fn main() {
             sharing::share_choice,
             sharing::share_status,
             sharing::my_trends,
-            sharing::seat_choice
+            sharing::seat_choice,
+            sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_one(app)))

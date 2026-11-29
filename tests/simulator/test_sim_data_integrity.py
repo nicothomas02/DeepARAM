@@ -145,7 +145,8 @@ def test_items(patch):
     ids = [v["id"] for v in its.values()]
     assert len(set(ids)) == len(ids)
     for k, v in its.items():
-        assert v["slot"] in ("boots", "legendary", "component", "starter", "reward"), k
+        # "transformed": Muramana, Seraph's, Fimbulwinter, Diadem (item_effects.json "transforms"), never bought directly.
+        assert v["slot"] in ("boots", "legendary", "component", "starter", "reward", "transformed"), k
         assert v["name"] and v["cost"] >= 0, k
         assert all(is_num(x) and x >= 0 for x in v["stats"].values()), (k, v["stats"])
     assert sum(v["slot"] == "boots" for v in its.values()) >= 3
@@ -160,7 +161,7 @@ def test_item_effects_match_items():
     its = items("live")
     by_id = {str(v["id"]): k for k, v in its.items()}
     eff = load_json(DATA_DIR / "item_effects.json")
-    entries = {k: e for g in ("boots", "items", "components", "starters", "rewards") for k, e in eff[g].items()}
+    entries = {k: e for g in ("boots", "items", "components", "starters", "rewards", "transforms") for k, e in eff[g].items()}
     for item_id, e in entries.items():
         assert by_id.get(item_id) == e["key"], (item_id, e["key"])
     assert set(by_id) == set(entries), "items.json and item_effects.json list different items"
@@ -287,11 +288,11 @@ def test_best_builds_reference_real_ids():
 
 def test_dummy_dps_covers_every_best_build():
     """viewer/replay-data/dummy-dps.json ranks the home page's "Most simulated damage": every champion
-    with a best build, highest first, on the half-Health dummy (tools/build_dummy_dps.py)."""
+    with a best build, highest first, timed from full Health to zero (tools/build_dummy_dps.py)."""
     dummy = load_json(VIEWER_DIR / "replay-data/dummy-dps.json")
     best = load_json(VIEWER_DIR / "replay-data/best-builds.json")["champions"]
     rows = dummy["champions"]
-    assert dummy["dummy_hp"] == 0.5
+    assert dummy["dummy"] == "health_curve" and dummy["bands"] >= 5
     assert {r["champion"] for r in rows} == {b["champion"] for b in best}
     assert all(r["dps"] > 0 for r in rows)
     assert [r["dps"] for r in rows] == sorted((r["dps"] for r in rows), reverse=True)

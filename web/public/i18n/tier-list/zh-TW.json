@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "開團控住敵人打出爆發傷害。",
  "A frontline peels for the carry.": "前排保護核心輸出。",
  "Crowd control groups enemies for area damage.": "控制聚攏敵人打出範圍傷害。",
- "Best pairs": "最佳組合",
+ "Best partners": "最佳搭檔",
  "All pairs": "全部組合",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} 版本已上線。在首日對局資料到來之前，這些數字來自 {before} 版本；被調整的英雄標有「加強」或「削弱」。"
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} 版本已上線。在首日對局資料到來之前，這些數字來自 {before} 版本；被調整的英雄標有「加強」或「削弱」。",
+ "Anti-heal": "重傷",
+ "Who should build anti-heal and Serpent's Fang": "誰該出重傷裝與巨蛇鋒牙",
+ "Reaches the most enemies before they die": "在敵人陣亡前命中最多敵人",
+ "Best on your team": "你隊伍中最合適",
+ "Top 10": "前10",
+ "Bottom 10": "後10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "依真實對戰中每位英雄的傷害在敵人陣亡前命中他們的頻率排序。巨蛇鋒牙只計算物理傷害英雄，近戰英雄削減護盾更多（50% 對 35%）。",
+ "Add your teammates above to see who should build them.": "在上方加入你的隊友，即可看到誰該出。"
 }

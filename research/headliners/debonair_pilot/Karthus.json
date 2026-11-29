@@ -1,0 +1,334 @@
+{
+ "start": [
+  "lost_chapter"
+ ],
+ "path": [
+  "blackfire",
+  "liandrys"
+ ],
+ "options": 643,
+ "budgets": {
+  "1400": {
+   "best": [
+    "amp_tome",
+    "guardians_orb"
+   ],
+   "best_gain": 0.147,
+   "best_path_share": 0.3,
+   "best_onpath": [
+    "amp_tome",
+    "fated_ashes"
+   ],
+   "onpath_gain": 0.084,
+   "top5": [
+    [
+     [
+      "amp_tome",
+      "guardians_orb"
+     ],
+     1350,
+     0.147
+    ],
+    [
+     [
+      "large_rod"
+     ],
+     1200,
+     0.094
+    ],
+    [
+     [
+      "guardians_orb",
+      "ruby_crystal"
+     ],
+     1350,
+     0.088
+    ],
+    [
+     [
+      "amp_tome",
+      "fated_ashes"
+     ],
+     1300,
+     0.084
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_orb"
+     ],
+     1250,
+     0.076
+    ]
+   ]
+  },
+  "1600": {
+   "best": [
+    "amp_tome",
+    "large_rod"
+   ],
+   "best_gain": 0.172,
+   "best_path_share": 0.25,
+   "best_onpath": [
+    "amp_tome",
+    "amp_tome",
+    "amp_tome",
+    "amp_tome"
+   ],
+   "onpath_gain": 0.151,
+   "rule": [
+    "amp_tome",
+    "lost_chapter"
+   ],
+   "rule_gain": 0.092,
+   "top5": [
+    [
+     [
+      "amp_tome",
+      "large_rod"
+     ],
+     1600,
+     0.172
+    ],
+    [
+     [
+      "amp_tome",
+      "glowing_mote",
+      "guardians_orb"
+     ],
+     1600,
+     0.155
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "amp_tome",
+      "amp_tome"
+     ],
+     1600,
+     0.151
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_orb"
+     ],
+     1350,
+     0.147
+    ],
+    [
+     [
+      "large_rod",
+      "ruby_crystal"
+     ],
+     1600,
+     0.127
+    ]
+   ]
+  },
+  "1750": {
+   "best": [
+    "amp_tome",
+    "amp_tome",
+    "guardians_orb"
+   ],
+   "best_gain": 0.23,
+   "best_path_share": 0.46,
+   "best_onpath": [
+    "amp_tome",
+    "amp_tome",
+    "fated_ashes"
+   ],
+   "onpath_gain": 0.168,
+   "rule": [
+    "amp_tome",
+    "lost_chapter"
+   ],
+   "rule_gain": 0.092,
+   "top5": [
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "guardians_orb"
+     ],
+     1750,
+     0.23
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_orb",
+      "ruby_crystal"
+     ],
+     1750,
+     0.178
+    ],
+    [
+     [
+      "amp_tome",
+      "large_rod"
+     ],
+     1600,
+     0.172
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "fated_ashes"
+     ],
+     1700,
+     0.168
+    ],
+    [
+     [
+      "amp_tome",
+      "cloth_armor",
+      "guardians_orb"
+     ],
+     1650,
+     0.165
+    ]
+   ]
+  },
+  "1900": {
+   "best": [
+    "fated_ashes",
+    "guardians_orb"
+   ],
+   "best_gain": 0.249,
+   "best_path_share": 0.49,
+   "best_onpath": [
+    "amp_tome",
+    "amp_tome",
+    "fated_ashes"
+   ],
+   "onpath_gain": 0.168,
+   "rule": [
+    "amp_tome",
+    "lost_chapter",
+    "sapphire_crystal"
+   ],
+   "rule_gain": 0.094,
+   "top5": [
+    [
+     [
+      "fated_ashes",
+      "guardians_orb"
+     ],
+     1850,
+     0.249
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "guardians_orb"
+     ],
+     1750,
+     0.23
+    ],
+    [
+     [
+      "amp_tome",
+      "cloth_armor",
+      "large_rod"
+     ],
+     1900,
+     0.189
+    ],
+    [
+     [
+      "amp_tome",
+      "glowing_mote",
+      "large_rod"
+     ],
+     1850,
+     0.18
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_orb",
+      "ruby_crystal"
+     ],
+     1750,
+     0.178
+    ]
+   ]
+  },
+  "2100": {
+   "best": [
+    "fated_ashes",
+    "large_rod"
+   ],
+   "best_gain": 0.27,
+   "best_path_share": 0.43,
+   "best_onpath": [
+    "amp_tome",
+    "amp_tome",
+    "amp_tome",
+    "fated_ashes"
+   ],
+   "onpath_gain": 0.253,
+   "rule": [
+    "fated_ashes",
+    "lost_chapter"
+   ],
+   "rule_gain": 0.187,
+   "top5": [
+    [
+     [
+      "fated_ashes",
+      "large_rod"
+     ],
+     2100,
+     0.27
+    ],
+    [
+     [
+      "fated_ashes",
+      "glowing_mote",
+      "guardians_orb"
+     ],
+     2100,
+     0.254
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "amp_tome",
+      "fated_ashes"
+     ],
+     2100,
+     0.253
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "large_rod"
+     ],
+     2000,
+     0.253
+    ],
+    [
+     [
+      "fated_ashes",
+      "guardians_orb"
+     ],
+     1850,
+     0.249
+    ]
+   ]
+  }
+ },
+ "base_damage_per_life": 1855,
+ "teams": [
+  "Malzahar:items=lost_chapter,Graves:items=long_sword+pickaxe,Udyr:items=amp_tome+fated_ashes,Caitlyn:items=long_sword+guardians_blade,Rumble:items=amp_tome+guardians_orb",
+  "Yasuo:items=cloak_of_agility+amp_tome,Twitch:items=serrated_dirk,Teemo:items=lost_chapter,Galio:items=ruby_crystal+guardians_horn,Caitlyn:items=long_sword+guardians_blade"
+ ]
+}

@@ -8,7 +8,7 @@
 // average by a beta prior worth PRIOR_STRENGTH "median champions' worth" of games.
 
 import augmentNames from "@/data/augment-names.json";
-import { DEEPSCORE_HELP, FIT, grade, lowerBound, nextPatch, trueSpread, type Noise } from "./deepscore";
+import { DEEPSCORE_HELP, FIT, gradeAgainst, lowerBound, nextPatch, trueSpread, type Noise } from "./deepscore";
 import { TIER_CUTS } from "./deepscore-scale";
 
 const AUGS = augmentNames as Record<string, string>;
@@ -52,7 +52,22 @@ export type ChampStats = {
    *  With older patches weighted down, it's (Σ games × weight)² / Σ games × weight², a little under the raw total. */
   sample?: number;
   top_augments: string;
+  /** Set on a build row (TierSplits): the champion page's build style it stands for ("ap", "enchanter"...). */
+  build?: string;
+  /** A build row's share of the champion's builds (estimated from its items). */
+  build_share?: number;
+  /** A build row's champion-wide win rate, for the change column. */
+  champ_win_rate?: number;
 };
+
+/** Champions whose builds get their own rows (data/estimates/tier_splits.json): by champion name, each build's style,
+ *  share of the champion's builds and win-rate lead over the champion's average build (estimated). */
+export type TierSplits = Record<string, { style: string; share: number; lead: number }[]>;
+
+/** Least DeepScore gap between a champion's best and worst build for each to get its own row (Nico 2026-11-28 picked
+ *  "own row per build"; research/tier-list-build-split: at 8, the 16.23 list splits 8 champions, Karma's enchanter
+ *  build 80 vs AP 35, while Ashe's crit and AP builds, 27 and 25, stay one row). */
+export const SPLIT_GAP = 8;
 
 /** Pseudo-games per champion of median popularity; the prior is worth a quarter of that. */
 const MEDIAN_GAMES = 1000;
@@ -91,6 +106,9 @@ export function champStats(
   ownDays = false,
   /** Most games an older patch counts as (PRIOR_GAMES), for "{live}+"; needs `matches`. */
   priorCap?: number,
+  /** Build rows (tier_splits.json): a listed champion whose builds' DeepScores differ by SPLIT_GAP or more shows one
+   *  row per build instead of its own, each on the champions' scale so no other champion's score moves. */
+  splits?: TierSplits,
 ): ChampStats[] {
   const picked = rows.filter((r) => patches.has(r.patch));
   const totalDays = [...new Set(picked.map((r) => `${r.patch}:${r.days}`))].reduce((d, k) => d + Number(k.split(":")[1]), 0);
@@ -159,20 +177,41 @@ export function champStats(
     base.map((b) => b.win_rate),
     base.map(vOf),
   );
-  const scored = base
-    .map((b) => {
-      const share = b.games / allGames;
-      if (!fit) return { ...b, share, score: lowerBound(b.win_rate, (b.games / median) * MEDIAN_GAMES, mean, prior) };
-      const v = vOf(b);
-      const noise: Noise | undefined = v > 0 ? { v, tau2 } : undefined;
-      const { est, sd } = nextPatch(b.win_rate, b.games / median, mean, fit, noise);
-      const half = fit.q80 * sd;
-      return { ...b, share, score: est - sd, next: est, next_lo: est - half, next_hi: est + half };
-    })
-    .sort((a, b) => b.score - a.score);
-  const grades = grade(scored.map((b) => b.score));
-  const edges = tierEdges(scored.map((b) => b.score));
-  return scored.map(({ games, ...rest }, i) => {
+  const scoreOf = (b: (typeof base)[number]) => {
+    const share = b.games / allGames;
+    if (!fit) return { ...b, share, score: lowerBound(b.win_rate, (b.games / median) * MEDIAN_GAMES, mean, prior) };
+    const v = vOf(b);
+    const noise: Noise | undefined = v > 0 ? { v, tau2 } : undefined;
+    const { est, sd } = nextPatch(b.win_rate, b.games / median, mean, fit, noise);
+    const half = fit.q80 * sd;
+    return { ...b, share, score: est - sd, next: est, next_lo: est - half, next_hi: est + half };
+  };
+  const scored = base.map(scoreOf);
+  const ref = scored.map((b) => b.score);
+  // Build rows: the champion's win rate plus the build's lead, on the build's share of its games, scored the same way.
+  const listed: (ReturnType<typeof scoreOf> & { build?: string; build_share?: number; champ_win_rate?: number })[] = scored.flatMap((c, i) => {
+    const list = splits?.[c.name];
+    const champ = base[i];
+    if (!list || list.length < 2) return [c];
+    const builds = list.map((b) => ({
+      ...scoreOf({
+        ...champ,
+        games: champ.games * b.share,
+        pick_rate: champ.pick_rate * b.share,
+        win_rate: champ.win_rate + b.lead,
+        ...("sample" in champ && champ.sample ? { sample: champ.sample * b.share } : {}),
+      }),
+      build: b.style,
+      build_share: b.share,
+      champ_win_rate: champ.win_rate,
+    }));
+    const ds = gradeAgainst(builds.map((b) => b.score), ref).map((g) => g.deepScore);
+    return Math.max(...ds) - Math.min(...ds) >= SPLIT_GAP ? builds : [c];
+  });
+  listed.sort((a, b) => b.score - a.score);
+  const grades = gradeAgainst(listed.map((b) => b.score), ref);
+  const edges = tierEdges(listed.map((b) => b.score), ref);
+  return listed.map(({ games, ...rest }, i) => {
     void games;
     return { ...rest, ...grades[i], tier_edge: edges[i] };
   });
@@ -184,10 +223,10 @@ export function champStats(
 export const TIER_EDGE_PTS = 0.25;
 
 /** For each score: the neighbouring tier whose line is within TIER_EDGE_PTS, or null. Same z-score cuts as grade(). */
-export function tierEdges(values: number[]): (string | null)[] {
-  if (!values.length) return [];
-  const mean = values.reduce((a, b) => a + b, 0) / values.length;
-  const sd = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length) || 1;
+export function tierEdges(values: number[], ref: number[] = values): (string | null)[] {
+  if (!values.length || !ref.length) return [];
+  const mean = ref.reduce((a, b) => a + b, 0) / ref.length;
+  const sd = Math.sqrt(ref.reduce((a, b) => a + (b - mean) ** 2, 0) / ref.length) || 1;
   const lines = TIER_CUTS.slice(0, -1).map(([, min], j) => ({ at: mean + ((min - 50) / 15) * sd, above: TIER_CUTS[j][0], below: TIER_CUTS[j + 1][0] }));
   return values.map((v) => {
     const near = lines.filter((l) => Math.abs(v - l.at) * 100 < TIER_EDGE_PTS).sort((x, y) => Math.abs(v - x.at) - Math.abs(v - y.at))[0];

@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "قدرة دوّارة بحسب الويكي، لذا تُلحق ضررًا أكبر وتعود أسرع.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "يمكنها توجيه ضربات حرجة، وتلك الضربات تشفي أيضًا، لذا تُشفى بنية الضربات الحرجة من هذه القدرة.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "أثناء تفعيل Q تحصل أيضًا على 100 مدى هجوم و40% سرعة هجوم.",
- "She can't cast her R while this augment's barrage is firing.": "لا تستطيع استخدام مهارة R أثناء إطلاق وابل هذا المعزز."
+ "She can't cast her R while this augment's barrage is firing.": "لا تستطيع استخدام مهارة R أثناء إطلاق وابل هذا المعزز.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "أثناء تفعيل Q تحصل أيضًا على 150 مدى هجوم و75% سرعة هجوم.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "عناكبها الصغيرة تُعدّ رفقاء، لذا تضرب أقوى وتصمد أطول.",
+ "Her tentacles are pets, so they hit harder and last longer.": "مجساتها تُعدّ رفقاء، لذا تضرب أقوى وتصمد أطول.",
+ "His saplings are pets, so they hit harder and last longer.": "شتلاته تُعدّ رفقاء، لذا تضرب أقوى وتصمد أطول.",
+ "His W health stacks are permanent, so he gains twice as many.": "تراكمات الصحة من W دائمة، لذا يحصل على ضعفها.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "هالته السلبية تُحدث ضررًا مع الوقت، لذا تُحسب حرقًا وكل نبضة تقلّص فترات تهدئة قدراته الأساسية.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "فخاخ W الخاصة بها تُحدث ضررًا مع الوقت، لذا تُحسب حرقًا وكل نبضة تقلّص فترات تهدئة قدراتها الأساسية.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "شتلاته المرمية في الأعشاب تُحدث ضررًا مع الوقت، لذا تُحسب حرقًا وكل نبضة تقلّص فترات تهدئة قدراته الأساسية.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "في هيئة التنين تترك E الخاصة بها منطقة مشتعلة تُحسب حرقًا، لذا كل نبضة تقلّص فترات تهدئة قدراتها الأساسية."
 }

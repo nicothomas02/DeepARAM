@@ -152,6 +152,26 @@ def gradient(path, n=6):
     return out
 
 
+def multiply(im, mask, div):
+    """A texture times its mask texture (the game multiplies the two as it draws: Xerath's Q is a plain
+    colour shaped by its mask), the mask over every flipbook frame. The mask's own scrolling is left out."""
+    if mask is None:
+        return im
+    cols, rows = (max(1, int(div[0])), max(1, int(div[1]))) if isinstance(div, list) and len(div) >= 2 else (1, 1)
+    w, h = im.size
+    if w < 32 and h < 32:  # a plain colour ramp: the mask gives the shape
+        im = im.resize((max(64, mask.size[0] // 2), max(64, mask.size[1] // 2)), Image.BILINEAR)
+        w, h = im.size
+        cols = rows = 1
+    cell = mask.convert("RGBA").resize((max(1, w // cols), max(1, h // rows)), Image.BILINEAR)
+    sheet = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    for r in range(rows):
+        for c in range(cols):
+            sheet.paste(cell, (c * (w // cols), r * (h // rows)))
+    from PIL import ImageChops
+    return ImageChops.multiply(im.convert("RGBA"), sheet)
+
+
 # ---------- meshes ----------
 
 def read_mesh(data):
@@ -230,7 +250,9 @@ def convert_emitter(e, ctx):
     ptype = prim.get("__type") if isinstance(prim, dict) else None
     tex = e.get("texture")
     # Rays (light shafts and shimmer streaks) can't be drawn faithfully without their stretch rules.
-    if ptype in ("VfxPrimitiveNonRenderable", "VfxPrimitiveAttachedMesh", "VfxPrimitiveBeam", "VfxPrimitiveRay") \
+    # Beams are: flat ribbons (Thresh's chain, Xerath's Q) and meshes stretched between the two ends
+    # (Vel'Koz's R, Aurelion Sol's Q).
+    if ptype in ("VfxPrimitiveNonRenderable", "VfxPrimitiveAttachedMesh", "VfxPrimitiveRay") \
             or "distortionDefinition" in e or SKIP_EMITTER.search(str(e.get("emitterName") or "")):
         return None
     if not tex or SKIP_TEX.search(tex):
@@ -243,13 +265,21 @@ def convert_emitter(e, ctx):
         kind = "g"
     elif ptype in ("VfxPrimitiveArbitraryTrail", "VfxPrimitiveCameraTrail"):
         kind = "t"
+    elif ptype in ("VfxPrimitiveBeam", "VfxPrimitiveCameraSegmentBeam"):
+        kind = "l"
+        name = ((prim.get("mMesh") or {}).get("mSimpleMeshName") or "")
+        if name:
+            mesh = ctx.mesh(name)
+            if mesh is None:
+                return None
     elif ptype == "VfxPrimitiveMesh":
         name = ((prim.get("mMesh") or {}).get("mSimpleMeshName") or "")
         mesh = ctx.mesh(name) if name else None
         if mesh is None:
             return None
         kind = "m"
-    frame = ctx.texture(tex, e.get("texDiv"))
+    mult = (e.get("textureMult") or {}).get("textureMult") if isinstance(e.get("textureMult"), dict) else None
+    frame = ctx.texture(tex, e.get("texDiv"), mult if isinstance(mult, str) and not SKIP_TEX.search(mult) else None)
     if frame is None:
         return None
 
@@ -288,6 +318,24 @@ def convert_emitter(e, ctx):
         sc = [sc[0]] * 3
     if kind == "m":
         out["size"] = [round(c, 3) for c in sc]
+    elif kind == "l":
+        # A beam: a ribbon from the effect's source (the caster) to its target, as wide as its scale,
+        # its texture repeating every `tile` game units along it (0: stretched once over the length).
+        # A mesh beam is the mesh scaled across (x, y) and stretched along its length (z) to fit.
+        beam = prim.get("mBeam") or {}
+        out["size"] = [round(abs(sc[0]), 2), round(abs(sc[1] if mesh is not None else sc[0]), 2)]
+        if mesh is not None and not sc[1]:
+            out["size"][1] = out["size"][0]
+        tile = vec3(beam.get("mBirthTilingSize"))[1]
+        if tile > 1:
+            out["tile"] = round(tile, 1)
+        for key, name in (("src", "mLocalSpaceSourceOffset"), ("dst", "mLocalSpaceTargetOffset")):
+            o = beam.get(name)
+            if isinstance(o, list) and any(abs(float(c)) > 0.5 for c in o[:3]):
+                out[key] = [round(float(c), 1) for c in o[:3]]
+        scroll = const(e.get("birthUvScrollRate"))
+        if isinstance(scroll, list) and len(scroll) >= 2 and abs(float(scroll[1])) > 1e-3:
+            out["scroll"] = round(float(scroll[1]), 3)
     else:
         out["size"] = [round(sc[0] * 2, 2), round((sc[1] if sc[1] else sc[0]) * 2, 2)]
     s_curve = curve(e.get("scale0"), 3)
@@ -369,6 +417,10 @@ def convert_emitter(e, ctx):
     spin = vec3(e.get("birthRotationalVelocity0"))
     if any(spin):
         out["spin"] = [round(c, 1) for c in spin] if kind in ("q", "m", "g") else round(spin[2] or spin[0], 1)
+    if kind == "l":
+        out.pop("rot", None)
+        out.pop("rr", None)
+        out.pop("spin", None)
     if e.get("isDirectionOriented") or kind in ("t", "r"):
         out["dir"] = 1
     if e.get("isGroundLayer") or kind == "g":
@@ -402,6 +454,8 @@ def sample(curve_, t):
 def importance(em):
     """Roughly how much an emitter shows: its size times its brightest alpha times how many it draws."""
     w = em["size"][0] * (em["size"][1] if em["k"] != "m" else 100) if em["k"] != "m" else 100 * 100 * max(em["size"])
+    if em["k"] == "l":
+        w = em["size"][0] * 600  # a beam runs the length of the ability
     alpha = max(p[4] for p in em["col"])
     many = em.get("count", 1) if not em["rate"] else min(MAX_PER_EMITTER, em["rate"] * em["life"])
     return abs(w) * alpha * math.sqrt(max(1, many))
@@ -422,10 +476,12 @@ class Champion:
         self.systems = []
         self.sys_index = {}
 
-    def texture(self, path, div):
-        key = path.lower()
+    def texture(self, path, div, mult=None):
+        key = path.lower() + ("*" + mult.lower() if mult else "")
         if key not in self.tex_index:
             im = load_texture(path)
+            if im is not None and mult:
+                im = multiply(im, load_texture(mult), div)
             if im is None:
                 self.tex_index[key] = None
             else:
@@ -524,7 +580,7 @@ ROLE_WORDS = [
     ("area", re.compile(r"(^|_)(aoe|ground|zone|field|area|circle|pool|nova|wave|landing|land|blast|burst)(_|\d|$)", re.I)),
     ("cast", re.compile(r"(^|_)(cas|cast|activate|start|self|weapon|hand|trail|dash)(_|\d|$)", re.I)),
 ]
-SKIP_NAME = re.compile(r"indicator|range|team_?|_red\b|_blue\b|enemy_?view|ready|_sfx|sound|audio|cooldown|recall|taunt|joke|dance|laugh|death|_idle|_ss_|avatar|hud|icon|textureswap|eyes", re.I)
+SKIP_NAME = re.compile(r"indicator|reticle|_break_|range|team_?|_red\b|_blue\b|enemy_?view|ready|_sfx|sound|audio|cooldown|recall|taunt|joke|dance|laugh|death|_idle|_ss_|avatar|hud|icon|textureswap|eyes", re.I)
 
 
 def classify(key):
@@ -545,18 +601,84 @@ def classify(key):
     return slot, "cast", not rest
 
 
-def build_champion(dump, meshes_dir):
+# Effect names that don't say their ability the usual way (Champion_Q_...), renamed before they're sorted:
+# Orianna's ball is "Z" (her R's shockwave), LeBlanc's mimicked spells are her R ("RQ", "RW", "RE"),
+# Jayce's hammer abilities are named after the spells (Thundering Blow is his E).
+RENAME = {
+    "orianna": [(r"_Z_Detonate(_tar)?", "_R_aoe")],
+    "leblanc": [(r"_R[QWE](_|$)", r"_R\1")],
+    "jayce": [(r"ThunderingBlow", "E"), (r"StaticStorm", "W_"), (r"Stance_Range|Model_Swap", "R")],
+}
+
+
+# Missiles that stop on the first champion they hit although their spell doesn't say so (a script ends
+# them): Thresh's hook (wiki: "stopping at the first enemy hit").
+STOP_ON_HIT = {"thresh": "Q"}
+# Missile effects that start with the cast rather than when it ends: Lux's R charges for its 1 second
+# delay (the red line) and then fires (wiki: "After a 1 second delay").
+EARLY = {"lux": "R"}
+
+
+def ability_names(alias):
+    """Each ability's spell name by slot ({"LuxLightBinding": "Q", ...}), from the simulator's kit data."""
+    path = os.path.join(ROOT, "simulator", "data", "champions.json")
+    if not hasattr(ability_names, "cache"):
+        try:
+            with open(path) as f:
+                ability_names.cache = {c["id"].lower(): {a["name"].lower(): a["slot"] for a in c.get("abilities", [])}
+                                       for c in json.load(f)["champions"]}
+        except Exception:
+            ability_names.cache = {}
+    return ability_names.cache.get(alias, {})
+
+
+def spell_effects(dump, alias):
+    """{effect key: (slot, role)} that the champion's spells name outright: the missile an ability fires
+    (mMissileEffectKey) and what plays on the target it hits (mHitEffectKey). A spell belongs to the
+    ability whose folder it sits in (Spells/LuxLightBindingAbility/LuxLightBindingMis is Lux's Q)."""
+    by_name = ability_names(alias)
+    out = {}
+    stops = set(STOP_ON_HIT.get(alias, ""))
+    for path, spell in (dump.get("spells") or {}).items():
+        parts = path.split("/")
+        folder = parts[-2].lower() if len(parts) >= 2 else ""
+        slot = by_name.get(folder[:-len("ability")]) if folder.endswith("ability") else None
+        if not slot or not isinstance(spell, dict):
+            continue
+        data = spell.get("mSpell") if isinstance(spell.get("mSpell"), dict) else spell
+        for field, role in (("mMissileEffectKey", "missile"), ("mHitEffectKey", "hit")):
+            key = data.get(field)
+            if isinstance(key, str) and not key.startswith("{"):
+                out.setdefault(key, (slot, role))
+        behaviors = ((data.get("mMissileSpec") or {}).get("behaviors") or []) if isinstance(data.get("mMissileSpec"), dict) else []
+        if any(isinstance(b, dict) and b.get("__type") == "DestroyOnHit" for b in behaviors):
+            stops.add(slot)
+    return out, stops
+
+
+def build_champion(dump, meshes_dir, alias=""):
     names = dump.get("resourceMap") or {}
     ch = Champion(dump.get("systems") or {}, names, meshes_dir)
     slots = {}
     found = []
+    named, stops = spell_effects(dump, alias)
     for key, path in sorted(names.items()):
         if not isinstance(path, str) or path.startswith("{"):
             continue
-        cls = classify(key)
+        if key in named:
+            found.append((0, key, path, *named[key]))
+            continue
+        name = key
+        for rx, to in RENAME.get(alias, []):
+            name = re.sub(rx, to, name)
+        cls = classify(name)
         if cls:
-            found.append((not cls[2], key, path, cls[0], cls[1]))
+            found.append((1 if cls[2] else 2, key, path, cls[0], cls[1]))
     for _, key, path, slot, role in sorted(found):
+        # A missile's way back (Ahri's Q, Lux's W, Blitzcrank's hand) would fly out with it: the replay
+        # only shows the way out.
+        if role == "missile" and re.search(r"return", key, re.I):
+            continue
         if slot == "crit":
             slot, role = "attack", "crit" if role in ("hit",) else role
         lst = slots.get(slot, {}).get(role, [])
@@ -568,6 +690,13 @@ def build_champion(dump, meshes_dir):
         slots.setdefault(slot, {}).setdefault(role, []).append(si)
     if not slots:
         return None
+    # A missile that ends on the first champion it hits (Blitzcrank's and Thresh's hooks, Ezreal's Q).
+    for slot in stops:
+        if "missile" in slots.get(slot, {}):
+            slots[slot]["stop"] = 1
+    for slot in EARLY.get(alias, ""):
+        if "missile" in slots.get(slot, {}):
+            slots[slot]["early"] = 1
     return ch, slots
 
 
@@ -660,7 +789,7 @@ def main():
     def one(alias):
         with open(os.path.join(args.dump, alias + ".json")) as f:
             dump = json.load(f)
-        built = build_champion(dump, meshes)
+        built = build_champion(dump, meshes, alias)
         if not built:
             return alias, None
         ch, slots = built

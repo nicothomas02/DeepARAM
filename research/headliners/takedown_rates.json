@@ -1,0 +1,2975 @@
+{
+ "players": 12110,
+ "roles": {
+  "support": {
+   "n": 1322,
+   "takedowns_pm": 2.259,
+   "deaths_pm": 0.432
+  },
+  "tank": {
+   "n": 1595,
+   "takedowns_pm": 1.973,
+   "deaths_pm": 0.613
+  },
+  "mage": {
+   "n": 2552,
+   "takedowns_pm": 1.972,
+   "deaths_pm": 0.534
+  },
+  "marksman": {
+   "n": 2695,
+   "takedowns_pm": 1.925,
+   "deaths_pm": 0.574
+  },
+  "fighter": {
+   "n": 2769,
+   "takedowns_pm": 1.873,
+   "deaths_pm": 0.642
+  },
+  "assassin": {
+   "n": 1177,
+   "takedowns_pm": 1.854,
+   "deaths_pm": 0.615
+  }
+ },
+ "augments": [
+  {
+   "id": 1420,
+   "name": "Sonata",
+   "n": 218,
+   "takedowns_pm_vs_champ": 0.202,
+   "z": 5.22,
+   "deaths_pm_vs_champ": -0.035
+  },
+  {
+   "id": 1310,
+   "name": "Clown College",
+   "n": 207,
+   "takedowns_pm_vs_champ": 0.127,
+   "z": 4.03,
+   "deaths_pm_vs_champ": 0.05
+  },
+  {
+   "id": 1361,
+   "name": "Icathia's Fall",
+   "n": 89,
+   "takedowns_pm_vs_champ": 0.202,
+   "z": 3.6,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 1388,
+   "name": "Infinite Recursion",
+   "n": 378,
+   "takedowns_pm_vs_champ": 0.086,
+   "z": 3.31,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 3086,
+   "name": "BEES!!!",
+   "n": 191,
+   "takedowns_pm_vs_champ": 0.123,
+   "z": 3.24,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 3049,
+   "name": "Armored Impact",
+   "n": 78,
+   "takedowns_pm_vs_champ": 0.197,
+   "z": 2.99,
+   "deaths_pm_vs_champ": 0.031
+  },
+  {
+   "id": 1095,
+   "name": "Windspeaker's Blessing",
+   "n": 107,
+   "takedowns_pm_vs_champ": 0.166,
+   "z": 2.88,
+   "deaths_pm_vs_champ": -0.036
+  },
+  {
+   "id": 3163,
+   "name": "Enchanting Butterflies",
+   "n": 42,
+   "takedowns_pm_vs_champ": 0.276,
+   "z": 2.73,
+   "deaths_pm_vs_champ": -0.018
+  },
+  {
+   "id": 1105,
+   "name": "Homeguard",
+   "n": 232,
+   "takedowns_pm_vs_champ": 0.081,
+   "z": 2.62,
+   "deaths_pm_vs_champ": -0.024
+  },
+  {
+   "id": 3094,
+   "name": "Lich Brain",
+   "n": 63,
+   "takedowns_pm_vs_champ": 0.155,
+   "z": 2.54,
+   "deaths_pm_vs_champ": -0.01
+  },
+  {
+   "id": 1062,
+   "name": "Omni Soul",
+   "n": 107,
+   "takedowns_pm_vs_champ": 0.112,
+   "z": 2.45,
+   "deaths_pm_vs_champ": -0.032
+  },
+  {
+   "id": 2062,
+   "name": "Echo Cast",
+   "n": 63,
+   "takedowns_pm_vs_champ": 0.179,
+   "z": 2.45,
+   "deaths_pm_vs_champ": -0.018
+  },
+  {
+   "id": 1004,
+   "name": "Back To Basics",
+   "n": 266,
+   "takedowns_pm_vs_champ": 0.071,
+   "z": 2.43,
+   "deaths_pm_vs_champ": -0.013
+  },
+  {
+   "id": 3078,
+   "name": "The Boom and the Bass",
+   "n": 179,
+   "takedowns_pm_vs_champ": 0.078,
+   "z": 2.35,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 1319,
+   "name": "Upgrade Immolate",
+   "n": 151,
+   "takedowns_pm_vs_champ": 0.092,
+   "z": 2.25,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 2102,
+   "name": "Pressure Cooker",
+   "n": 149,
+   "takedowns_pm_vs_champ": 0.098,
+   "z": 2.2,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 2072,
+   "name": "Spell Split",
+   "n": 75,
+   "takedowns_pm_vs_champ": 0.117,
+   "z": 2.19,
+   "deaths_pm_vs_champ": -0.022
+  },
+  {
+   "id": 1075,
+   "name": "1075",
+   "n": 87,
+   "takedowns_pm_vs_champ": 0.104,
+   "z": 2.17,
+   "deaths_pm_vs_champ": 0.02
+  },
+  {
+   "id": 1996,
+   "name": "Upgrade Sheen",
+   "n": 253,
+   "takedowns_pm_vs_champ": 0.058,
+   "z": 2.02,
+   "deaths_pm_vs_champ": -0.001
+  },
+  {
+   "id": 3129,
+   "name": "Sap Magic",
+   "n": 62,
+   "takedowns_pm_vs_champ": 0.107,
+   "z": 2.02,
+   "deaths_pm_vs_champ": 0.0
+  },
+  {
+   "id": 2157,
+   "name": "Upgrade Death's Dance",
+   "n": 83,
+   "takedowns_pm_vs_champ": 0.093,
+   "z": 1.97,
+   "deaths_pm_vs_champ": 0.009
+  },
+  {
+   "id": 3118,
+   "name": "Arcane Axiom",
+   "n": 56,
+   "takedowns_pm_vs_champ": 0.141,
+   "z": 1.97,
+   "deaths_pm_vs_champ": -0.006
+  },
+  {
+   "id": 1045,
+   "name": "Infernal Conduit",
+   "n": 414,
+   "takedowns_pm_vs_champ": 0.046,
+   "z": 1.94,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 1331,
+   "name": "Empyrean Promise",
+   "n": 44,
+   "takedowns_pm_vs_champ": 0.124,
+   "z": 1.93,
+   "deaths_pm_vs_champ": -0.004
+  },
+  {
+   "id": 1061,
+   "name": "Ok Boomerang",
+   "n": 144,
+   "takedowns_pm_vs_champ": 0.077,
+   "z": 1.88,
+   "deaths_pm_vs_champ": -0.042
+  },
+  {
+   "id": 1087,
+   "name": "Typhoon",
+   "n": 320,
+   "takedowns_pm_vs_champ": 0.051,
+   "z": 1.86,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1025,
+   "name": "Dive Bomber",
+   "n": 154,
+   "takedowns_pm_vs_champ": 0.072,
+   "z": 1.81,
+   "deaths_pm_vs_champ": 0.04
+  },
+  {
+   "id": 1134,
+   "name": "Draw Your Sword",
+   "n": 183,
+   "takedowns_pm_vs_champ": 0.074,
+   "z": 1.75,
+   "deaths_pm_vs_champ": -0.01
+  },
+  {
+   "id": 2076,
+   "name": "Stay Resolute",
+   "n": 62,
+   "takedowns_pm_vs_champ": 0.111,
+   "z": 1.66,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 2095,
+   "name": "2095",
+   "n": 90,
+   "takedowns_pm_vs_champ": 0.085,
+   "z": 1.62,
+   "deaths_pm_vs_champ": -0.024
+  },
+  {
+   "id": 1384,
+   "name": "Donation",
+   "n": 209,
+   "takedowns_pm_vs_champ": 0.057,
+   "z": 1.61,
+   "deaths_pm_vs_champ": 0.017
+  },
+  {
+   "id": 1053,
+   "name": "Mad Scientist",
+   "n": 215,
+   "takedowns_pm_vs_champ": 0.051,
+   "z": 1.55,
+   "deaths_pm_vs_champ": -0.035
+  },
+  {
+   "id": 2054,
+   "name": "Tripleshot",
+   "n": 40,
+   "takedowns_pm_vs_champ": 0.097,
+   "z": 1.49,
+   "deaths_pm_vs_champ": 0.005
+  },
+  {
+   "id": 1068,
+   "name": "Recursion",
+   "n": 479,
+   "takedowns_pm_vs_champ": 0.035,
+   "z": 1.47,
+   "deaths_pm_vs_champ": 0.001
+  },
+  {
+   "id": 1308,
+   "name": "FireFox",
+   "n": 118,
+   "takedowns_pm_vs_champ": 0.063,
+   "z": 1.4,
+   "deaths_pm_vs_champ": 0.001
+  },
+  {
+   "id": 1373,
+   "name": "Shrink Engine",
+   "n": 362,
+   "takedowns_pm_vs_champ": 0.038,
+   "z": 1.4,
+   "deaths_pm_vs_champ": -0.035
+  },
+  {
+   "id": 1138,
+   "name": "Goredrink",
+   "n": 525,
+   "takedowns_pm_vs_champ": 0.028,
+   "z": 1.38,
+   "deaths_pm_vs_champ": -0.012
+  },
+  {
+   "id": 2009,
+   "name": "Zealot",
+   "n": 157,
+   "takedowns_pm_vs_champ": 0.05,
+   "z": 1.35,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1046,
+   "name": "Infernal Soul",
+   "n": 213,
+   "takedowns_pm_vs_champ": 0.044,
+   "z": 1.34,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1028,
+   "name": "Erosion",
+   "n": 192,
+   "takedowns_pm_vs_champ": 0.045,
+   "z": 1.34,
+   "deaths_pm_vs_champ": -0.023
+  },
+  {
+   "id": 3081,
+   "name": "Weapon of Destiny",
+   "n": 173,
+   "takedowns_pm_vs_champ": 0.046,
+   "z": 1.22,
+   "deaths_pm_vs_champ": 0.018
+  },
+  {
+   "id": 3036,
+   "name": "Double Time",
+   "n": 42,
+   "takedowns_pm_vs_champ": 0.103,
+   "z": 1.21,
+   "deaths_pm_vs_champ": 0.023
+  },
+  {
+   "id": 1356,
+   "name": "1356",
+   "n": 397,
+   "takedowns_pm_vs_champ": 0.029,
+   "z": 1.2,
+   "deaths_pm_vs_champ": -0.001
+  },
+  {
+   "id": 1321,
+   "name": "1321",
+   "n": 49,
+   "takedowns_pm_vs_champ": 0.067,
+   "z": 1.18,
+   "deaths_pm_vs_champ": 0.038
+  },
+  {
+   "id": 1243,
+   "name": "Transmute: Chaos",
+   "n": 186,
+   "takedowns_pm_vs_champ": 0.04,
+   "z": 1.16,
+   "deaths_pm_vs_champ": 0.009
+  },
+  {
+   "id": 2140,
+   "name": "Upgrade Ravenous Hydra",
+   "n": 61,
+   "takedowns_pm_vs_champ": 0.073,
+   "z": 1.15,
+   "deaths_pm_vs_champ": 0.006
+  },
+  {
+   "id": 1346,
+   "name": "1346",
+   "n": 329,
+   "takedowns_pm_vs_champ": 0.03,
+   "z": 1.11,
+   "deaths_pm_vs_champ": -0.027
+  },
+  {
+   "id": 1041,
+   "name": "Goliath",
+   "n": 428,
+   "takedowns_pm_vs_champ": 0.026,
+   "z": 1.09,
+   "deaths_pm_vs_champ": -0.011
+  },
+  {
+   "id": 1181,
+   "name": "Heavy Hitter",
+   "n": 452,
+   "takedowns_pm_vs_champ": 0.025,
+   "z": 1.09,
+   "deaths_pm_vs_champ": -0.005
+  },
+  {
+   "id": 1015,
+   "name": "Circle of Death",
+   "n": 77,
+   "takedowns_pm_vs_champ": 0.064,
+   "z": 1.08,
+   "deaths_pm_vs_champ": 0.015
+  },
+  {
+   "id": 1050,
+   "name": "1050",
+   "n": 97,
+   "takedowns_pm_vs_champ": 0.057,
+   "z": 1.06,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 1204,
+   "name": "Stackosaurus Rex",
+   "n": 42,
+   "takedowns_pm_vs_champ": 0.077,
+   "z": 1.05,
+   "deaths_pm_vs_champ": -0.002
+  },
+  {
+   "id": 1392,
+   "name": "Holy Snowball",
+   "n": 55,
+   "takedowns_pm_vs_champ": 0.063,
+   "z": 1.04,
+   "deaths_pm_vs_champ": 0.039
+  },
+  {
+   "id": 1329,
+   "name": "Biggest Snowball Ever",
+   "n": 190,
+   "takedowns_pm_vs_champ": 0.033,
+   "z": 1.0,
+   "deaths_pm_vs_champ": 0.027
+  },
+  {
+   "id": 3150,
+   "name": "Upgrade Stormsurge",
+   "n": 113,
+   "takedowns_pm_vs_champ": 0.039,
+   "z": 0.96,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1195,
+   "name": "Giant Slayer",
+   "n": 510,
+   "takedowns_pm_vs_champ": 0.02,
+   "z": 0.92,
+   "deaths_pm_vs_champ": -0.003
+  },
+  {
+   "id": 1007,
+   "name": "Blunt Force",
+   "n": 440,
+   "takedowns_pm_vs_champ": 0.021,
+   "z": 0.89,
+   "deaths_pm_vs_champ": -0.004
+  },
+  {
+   "id": 3171,
+   "name": "POWER",
+   "n": 65,
+   "takedowns_pm_vs_champ": 0.052,
+   "z": 0.87,
+   "deaths_pm_vs_champ": -0.003
+  },
+  {
+   "id": 1353,
+   "name": "Tank Engine",
+   "n": 579,
+   "takedowns_pm_vs_champ": 0.017,
+   "z": 0.81,
+   "deaths_pm_vs_champ": -0.04
+  },
+  {
+   "id": 1314,
+   "name": "Mighty Shield",
+   "n": 48,
+   "takedowns_pm_vs_champ": 0.071,
+   "z": 0.81,
+   "deaths_pm_vs_champ": 0.027
+  },
+  {
+   "id": 1005,
+   "name": "Wee Woo Wee Woo",
+   "n": 120,
+   "takedowns_pm_vs_champ": 0.038,
+   "z": 0.81,
+   "deaths_pm_vs_champ": -0.03
+  },
+  {
+   "id": 1027,
+   "name": "Earthwake",
+   "n": 75,
+   "takedowns_pm_vs_champ": 0.043,
+   "z": 0.8,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1076,
+   "name": "Sonic Boom",
+   "n": 151,
+   "takedowns_pm_vs_champ": 0.035,
+   "z": 0.8,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 1023,
+   "name": "1023",
+   "n": 45,
+   "takedowns_pm_vs_champ": 0.044,
+   "z": 0.79,
+   "deaths_pm_vs_champ": -0.047
+  },
+  {
+   "id": 2139,
+   "name": "Porcupine",
+   "n": 87,
+   "takedowns_pm_vs_champ": 0.045,
+   "z": 0.79,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1136,
+   "name": "Slap Around",
+   "n": 299,
+   "takedowns_pm_vs_champ": 0.022,
+   "z": 0.78,
+   "deaths_pm_vs_champ": -0.014
+  },
+  {
+   "id": 1086,
+   "name": "1086",
+   "n": 40,
+   "takedowns_pm_vs_champ": 0.063,
+   "z": 0.77,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 1391,
+   "name": "1391",
+   "n": 73,
+   "takedowns_pm_vs_champ": 0.047,
+   "z": 0.76,
+   "deaths_pm_vs_champ": -0.018
+  },
+  {
+   "id": 1341,
+   "name": "1341",
+   "n": 95,
+   "takedowns_pm_vs_champ": 0.045,
+   "z": 0.75,
+   "deaths_pm_vs_champ": 0.019
+  },
+  {
+   "id": 1032,
+   "name": "1032",
+   "n": 290,
+   "takedowns_pm_vs_champ": 0.021,
+   "z": 0.74,
+   "deaths_pm_vs_champ": 0.009
+  },
+  {
+   "id": 1038,
+   "name": "From Beginning To End",
+   "n": 360,
+   "takedowns_pm_vs_champ": 0.018,
+   "z": 0.74,
+   "deaths_pm_vs_champ": 0.01
+  },
+  {
+   "id": 1334,
+   "name": "1334",
+   "n": 52,
+   "takedowns_pm_vs_champ": 0.042,
+   "z": 0.73,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 1108,
+   "name": "1108",
+   "n": 60,
+   "takedowns_pm_vs_champ": 0.048,
+   "z": 0.73,
+   "deaths_pm_vs_champ": 0.036
+  },
+  {
+   "id": 1390,
+   "name": "Phenomenal Evil",
+   "n": 668,
+   "takedowns_pm_vs_champ": 0.013,
+   "z": 0.71,
+   "deaths_pm_vs_champ": -0.005
+  },
+  {
+   "id": 3131,
+   "name": "Still Here",
+   "n": 135,
+   "takedowns_pm_vs_champ": 0.027,
+   "z": 0.69,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1315,
+   "name": "Swift and Safe",
+   "n": 163,
+   "takedowns_pm_vs_champ": 0.023,
+   "z": 0.65,
+   "deaths_pm_vs_champ": -0.027
+  },
+  {
+   "id": 1225,
+   "name": "Dual Wield",
+   "n": 386,
+   "takedowns_pm_vs_champ": 0.016,
+   "z": 0.64,
+   "deaths_pm_vs_champ": 0.015
+  },
+  {
+   "id": 2008,
+   "name": "2008",
+   "n": 44,
+   "takedowns_pm_vs_champ": 0.039,
+   "z": 0.62,
+   "deaths_pm_vs_champ": 0.049
+  },
+  {
+   "id": 1001,
+   "name": "Titan's Resolve",
+   "n": 136,
+   "takedowns_pm_vs_champ": 0.025,
+   "z": 0.62,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1333,
+   "name": "Escape Plan",
+   "n": 277,
+   "takedowns_pm_vs_champ": 0.016,
+   "z": 0.61,
+   "deaths_pm_vs_champ": -0.012
+  },
+  {
+   "id": 1402,
+   "name": "Stats on Stats on Stats!",
+   "n": 69,
+   "takedowns_pm_vs_champ": 0.037,
+   "z": 0.59,
+   "deaths_pm_vs_champ": -0.016
+  },
+  {
+   "id": 1345,
+   "name": "1345",
+   "n": 249,
+   "takedowns_pm_vs_champ": 0.017,
+   "z": 0.56,
+   "deaths_pm_vs_champ": 0.019
+  },
+  {
+   "id": 1133,
+   "name": "Magic Missile",
+   "n": 772,
+   "takedowns_pm_vs_champ": 0.009,
+   "z": 0.51,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1079,
+   "name": "Symphony of War",
+   "n": 187,
+   "takedowns_pm_vs_champ": 0.017,
+   "z": 0.48,
+   "deaths_pm_vs_champ": 0.033
+  },
+  {
+   "id": 1092,
+   "name": "Vulnerability",
+   "n": 261,
+   "takedowns_pm_vs_champ": 0.014,
+   "z": 0.45,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1337,
+   "name": "King Me",
+   "n": 50,
+   "takedowns_pm_vs_champ": 0.033,
+   "z": 0.43,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1036,
+   "name": "Firebrand",
+   "n": 168,
+   "takedowns_pm_vs_champ": 0.015,
+   "z": 0.41,
+   "deaths_pm_vs_champ": 0.003
+  },
+  {
+   "id": 2098,
+   "name": "En Passant",
+   "n": 99,
+   "takedowns_pm_vs_champ": 0.021,
+   "z": 0.41,
+   "deaths_pm_vs_champ": -0.02
+  },
+  {
+   "id": 2104,
+   "name": "Spirit Bomb",
+   "n": 73,
+   "takedowns_pm_vs_champ": 0.025,
+   "z": 0.4,
+   "deaths_pm_vs_champ": -0.019
+  },
+  {
+   "id": 1060,
+   "name": "Ocean Soul",
+   "n": 186,
+   "takedowns_pm_vs_champ": 0.014,
+   "z": 0.39,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 2123,
+   "name": "Overloaded",
+   "n": 142,
+   "takedowns_pm_vs_champ": 0.016,
+   "z": 0.39,
+   "deaths_pm_vs_champ": 0.023
+  },
+  {
+   "id": 3116,
+   "name": "Take'em Down Down Down",
+   "n": 135,
+   "takedowns_pm_vs_champ": 0.017,
+   "z": 0.39,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 1404,
+   "name": "Stats!",
+   "n": 75,
+   "takedowns_pm_vs_champ": 0.023,
+   "z": 0.38,
+   "deaths_pm_vs_champ": -0.032
+  },
+  {
+   "id": 1413,
+   "name": "Stuck In Here With Me",
+   "n": 62,
+   "takedowns_pm_vs_champ": 0.024,
+   "z": 0.37,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1238,
+   "name": "Transmute: Prismatic",
+   "n": 849,
+   "takedowns_pm_vs_champ": 0.006,
+   "z": 0.34,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1048,
+   "name": "Jeweled Gauntlet",
+   "n": 642,
+   "takedowns_pm_vs_champ": 0.006,
+   "z": 0.32,
+   "deaths_pm_vs_champ": 0.016
+  },
+  {
+   "id": 1206,
+   "name": "escAPADe",
+   "n": 268,
+   "takedowns_pm_vs_champ": 0.007,
+   "z": 0.25,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1098,
+   "name": "With Haste",
+   "n": 259,
+   "takedowns_pm_vs_champ": 0.007,
+   "z": 0.22,
+   "deaths_pm_vs_champ": 0.0
+  },
+  {
+   "id": 1019,
+   "name": "Dashing",
+   "n": 222,
+   "takedowns_pm_vs_champ": 0.008,
+   "z": 0.22,
+   "deaths_pm_vs_champ": 0.019
+  },
+  {
+   "id": 1064,
+   "name": "1064",
+   "n": 124,
+   "takedowns_pm_vs_champ": 0.009,
+   "z": 0.2,
+   "deaths_pm_vs_champ": -0.024
+  },
+  {
+   "id": 1104,
+   "name": "Minionmancer",
+   "n": 49,
+   "takedowns_pm_vs_champ": 0.01,
+   "z": 0.16,
+   "deaths_pm_vs_champ": 0.003
+  },
+  {
+   "id": 2099,
+   "name": "Rite of Ascension",
+   "n": 124,
+   "takedowns_pm_vs_champ": 0.006,
+   "z": 0.16,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 1115,
+   "name": "Scopiest Weapons",
+   "n": 313,
+   "takedowns_pm_vs_champ": 0.004,
+   "z": 0.15,
+   "deaths_pm_vs_champ": 0.015
+  },
+  {
+   "id": 2055,
+   "name": "Multishot",
+   "n": 62,
+   "takedowns_pm_vs_champ": 0.01,
+   "z": 0.15,
+   "deaths_pm_vs_champ": -0.016
+  },
+  {
+   "id": 1073,
+   "name": "Shadow Runner",
+   "n": 320,
+   "takedowns_pm_vs_champ": 0.004,
+   "z": 0.14,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 2032,
+   "name": "Shark Bait",
+   "n": 43,
+   "takedowns_pm_vs_champ": 0.008,
+   "z": 0.13,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 1403,
+   "name": "Stats on Stats!",
+   "n": 151,
+   "takedowns_pm_vs_champ": 0.005,
+   "z": 0.11,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 2091,
+   "name": "Endless Decimation",
+   "n": 162,
+   "takedowns_pm_vs_champ": 0.004,
+   "z": 0.1,
+   "deaths_pm_vs_champ": -0.003
+  },
+  {
+   "id": 3176,
+   "name": "3176",
+   "n": 330,
+   "takedowns_pm_vs_champ": 0.002,
+   "z": 0.08,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 1051,
+   "name": "Light 'Em Up!",
+   "n": 203,
+   "takedowns_pm_vs_champ": 0.002,
+   "z": 0.07,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 2005,
+   "name": "Triggered Inferno",
+   "n": 101,
+   "takedowns_pm_vs_champ": 0.003,
+   "z": 0.06,
+   "deaths_pm_vs_champ": 0.041
+  },
+  {
+   "id": 1006,
+   "name": "Blade Waltz",
+   "n": 135,
+   "takedowns_pm_vs_champ": 0.001,
+   "z": 0.02,
+   "deaths_pm_vs_champ": 0.024
+  },
+  {
+   "id": 3088,
+   "name": "CRIMSON COBALT",
+   "n": 88,
+   "takedowns_pm_vs_champ": 0.001,
+   "z": 0.02,
+   "deaths_pm_vs_champ": 0.046
+  },
+  {
+   "id": 3132,
+   "name": "Heavy Is The Crown",
+   "n": 61,
+   "takedowns_pm_vs_champ": 0.001,
+   "z": 0.01,
+   "deaths_pm_vs_champ": -0.006
+  },
+  {
+   "id": 1080,
+   "name": "Tank It Or Leave It",
+   "n": 240,
+   "takedowns_pm_vs_champ": -0.001,
+   "z": -0.02,
+   "deaths_pm_vs_champ": -0.019
+  },
+  {
+   "id": 1058,
+   "name": "Mystic Punch",
+   "n": 302,
+   "takedowns_pm_vs_champ": -0.002,
+   "z": -0.06,
+   "deaths_pm_vs_champ": -0.0
+  },
+  {
+   "id": 1097,
+   "name": "Witchful Thinking",
+   "n": 534,
+   "takedowns_pm_vs_champ": -0.002,
+   "z": -0.07,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1409,
+   "name": "1409",
+   "n": 55,
+   "takedowns_pm_vs_champ": -0.005,
+   "z": -0.07,
+   "deaths_pm_vs_champ": 0.016
+  },
+  {
+   "id": 2132,
+   "name": "Warlock Juicebox",
+   "n": 539,
+   "takedowns_pm_vs_champ": -0.001,
+   "z": -0.07,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 1151,
+   "name": "Bread and Cheese",
+   "n": 277,
+   "takedowns_pm_vs_champ": -0.002,
+   "z": -0.09,
+   "deaths_pm_vs_champ": -0.0
+  },
+  {
+   "id": 1416,
+   "name": "Hextech Soul",
+   "n": 107,
+   "takedowns_pm_vs_champ": -0.005,
+   "z": -0.09,
+   "deaths_pm_vs_champ": 0.024
+  },
+  {
+   "id": 2127,
+   "name": "Forged By The Master",
+   "n": 125,
+   "takedowns_pm_vs_champ": -0.005,
+   "z": -0.13,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1054,
+   "name": "Master of Duality",
+   "n": 135,
+   "takedowns_pm_vs_champ": -0.006,
+   "z": -0.15,
+   "deaths_pm_vs_champ": 0.03
+  },
+  {
+   "id": 1150,
+   "name": "Bread And Jam",
+   "n": 223,
+   "takedowns_pm_vs_champ": -0.005,
+   "z": -0.16,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 3055,
+   "name": "Ultimate Recursion",
+   "n": 86,
+   "takedowns_pm_vs_champ": -0.008,
+   "z": -0.17,
+   "deaths_pm_vs_champ": 0.02
+  },
+  {
+   "id": 2010,
+   "name": "Double Tap",
+   "n": 323,
+   "takedowns_pm_vs_champ": -0.005,
+   "z": -0.19,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 3051,
+   "name": "Blue Barrier",
+   "n": 61,
+   "takedowns_pm_vs_champ": -0.013,
+   "z": -0.2,
+   "deaths_pm_vs_champ": -0.01
+  },
+  {
+   "id": 3123,
+   "name": "Jeweled Bracelet",
+   "n": 55,
+   "takedowns_pm_vs_champ": -0.014,
+   "z": -0.2,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 2064,
+   "name": "Quickstep",
+   "n": 56,
+   "takedowns_pm_vs_champ": -0.011,
+   "z": -0.22,
+   "deaths_pm_vs_champ": 0.02
+  },
+  {
+   "id": 1327,
+   "name": "1327",
+   "n": 42,
+   "takedowns_pm_vs_champ": -0.016,
+   "z": -0.25,
+   "deaths_pm_vs_champ": 0.016
+  },
+  {
+   "id": 1044,
+   "name": "Ice Cold",
+   "n": 354,
+   "takedowns_pm_vs_champ": -0.007,
+   "z": -0.26,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 2073,
+   "name": "Siphon",
+   "n": 70,
+   "takedowns_pm_vs_champ": -0.014,
+   "z": -0.28,
+   "deaths_pm_vs_champ": 0.018
+  },
+  {
+   "id": 3170,
+   "name": "HEAVY",
+   "n": 207,
+   "takedowns_pm_vs_champ": -0.01,
+   "z": -0.29,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 1129,
+   "name": "Marksmage",
+   "n": 383,
+   "takedowns_pm_vs_champ": -0.007,
+   "z": -0.3,
+   "deaths_pm_vs_champ": 0.01
+  },
+  {
+   "id": 1082,
+   "name": "1082",
+   "n": 73,
+   "takedowns_pm_vs_champ": -0.017,
+   "z": -0.32,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1077,
+   "name": "Soul Siphon",
+   "n": 403,
+   "takedowns_pm_vs_champ": -0.009,
+   "z": -0.36,
+   "deaths_pm_vs_champ": -0.008
+  },
+  {
+   "id": 1220,
+   "name": "1220",
+   "n": 235,
+   "takedowns_pm_vs_champ": -0.011,
+   "z": -0.37,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 1237,
+   "name": "Transmute: Gold",
+   "n": 329,
+   "takedowns_pm_vs_champ": -0.01,
+   "z": -0.39,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1052,
+   "name": "1052",
+   "n": 126,
+   "takedowns_pm_vs_champ": -0.017,
+   "z": -0.43,
+   "deaths_pm_vs_champ": 0.043
+  },
+  {
+   "id": 3060,
+   "name": "One Hit Wonder",
+   "n": 42,
+   "takedowns_pm_vs_champ": -0.028,
+   "z": -0.43,
+   "deaths_pm_vs_champ": 0.035
+  },
+  {
+   "id": 1401,
+   "name": "Growth Spurt",
+   "n": 110,
+   "takedowns_pm_vs_champ": -0.022,
+   "z": -0.44,
+   "deaths_pm_vs_champ": -0.02
+  },
+  {
+   "id": 3172,
+   "name": "THRASH",
+   "n": 60,
+   "takedowns_pm_vs_champ": -0.025,
+   "z": -0.44,
+   "deaths_pm_vs_champ": -0.005
+  },
+  {
+   "id": 3004,
+   "name": "Get Jinxed",
+   "n": 63,
+   "takedowns_pm_vs_champ": -0.027,
+   "z": -0.45,
+   "deaths_pm_vs_champ": 0.028
+  },
+  {
+   "id": 1063,
+   "name": "Outlaw's Grit",
+   "n": 277,
+   "takedowns_pm_vs_champ": -0.014,
+   "z": -0.46,
+   "deaths_pm_vs_champ": -0.028
+  },
+  {
+   "id": 1406,
+   "name": "1406",
+   "n": 75,
+   "takedowns_pm_vs_champ": -0.027,
+   "z": -0.51,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 2089,
+   "name": "2089",
+   "n": 40,
+   "takedowns_pm_vs_champ": -0.045,
+   "z": -0.51,
+   "deaths_pm_vs_champ": 0.003
+  },
+  {
+   "id": 1018,
+   "name": "Courage of the Colossus",
+   "n": 210,
+   "takedowns_pm_vs_champ": -0.016,
+   "z": -0.53,
+   "deaths_pm_vs_champ": -0.023
+  },
+  {
+   "id": 1323,
+   "name": "Cruelty",
+   "n": 212,
+   "takedowns_pm_vs_champ": -0.017,
+   "z": -0.55,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 1311,
+   "name": "Overflow",
+   "n": 321,
+   "takedowns_pm_vs_champ": -0.016,
+   "z": -0.58,
+   "deaths_pm_vs_champ": -0.001
+  },
+  {
+   "id": 1375,
+   "name": "Soul Eater",
+   "n": 300,
+   "takedowns_pm_vs_champ": -0.017,
+   "z": -0.61,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 2004,
+   "name": "Empowered By The Faithful",
+   "n": 72,
+   "takedowns_pm_vs_champ": -0.036,
+   "z": -0.61,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1067,
+   "name": "Rejuvenation",
+   "n": 142,
+   "takedowns_pm_vs_champ": -0.027,
+   "z": -0.62,
+   "deaths_pm_vs_champ": -0.041
+  },
+  {
+   "id": 3018,
+   "name": "Big Shot",
+   "n": 63,
+   "takedowns_pm_vs_champ": -0.034,
+   "z": -0.62,
+   "deaths_pm_vs_champ": 0.043
+  },
+  {
+   "id": 1020,
+   "name": "Dawnbringer's Resolve",
+   "n": 175,
+   "takedowns_pm_vs_champ": -0.021,
+   "z": -0.64,
+   "deaths_pm_vs_champ": -0.037
+  },
+  {
+   "id": 1149,
+   "name": "Impassable",
+   "n": 200,
+   "takedowns_pm_vs_champ": -0.023,
+   "z": -0.66,
+   "deaths_pm_vs_champ": -0.01
+  },
+  {
+   "id": 1397,
+   "name": "1397",
+   "n": 47,
+   "takedowns_pm_vs_champ": -0.044,
+   "z": -0.66,
+   "deaths_pm_vs_champ": -0.008
+  },
+  {
+   "id": 1011,
+   "name": "Can't Touch This",
+   "n": 138,
+   "takedowns_pm_vs_champ": -0.024,
+   "z": -0.69,
+   "deaths_pm_vs_champ": 0.004
+  },
+  {
+   "id": 1336,
+   "name": "Upgrade Infinity Edge",
+   "n": 588,
+   "takedowns_pm_vs_champ": -0.015,
+   "z": -0.7,
+   "deaths_pm_vs_champ": 0.001
+  },
+  {
+   "id": 1071,
+   "name": "Scopier Weapons",
+   "n": 625,
+   "takedowns_pm_vs_champ": -0.014,
+   "z": -0.7,
+   "deaths_pm_vs_champ": 0.002
+  },
+  {
+   "id": 1057,
+   "name": "Mountain Soul",
+   "n": 75,
+   "takedowns_pm_vs_champ": -0.038,
+   "z": -0.7,
+   "deaths_pm_vs_champ": -0.005
+  },
+  {
+   "id": 1009,
+   "name": "1009",
+   "n": 55,
+   "takedowns_pm_vs_champ": -0.041,
+   "z": -0.71,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 1205,
+   "name": "ADAPt",
+   "n": 354,
+   "takedowns_pm_vs_champ": -0.018,
+   "z": -0.73,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 1335,
+   "name": "Goldrend",
+   "n": 76,
+   "takedowns_pm_vs_champ": -0.042,
+   "z": -0.73,
+   "deaths_pm_vs_champ": 0.035
+  },
+  {
+   "id": 1156,
+   "name": "Wooglet's Witchcap",
+   "n": 284,
+   "takedowns_pm_vs_champ": -0.02,
+   "z": -0.73,
+   "deaths_pm_vs_champ": -0.002
+  },
+  {
+   "id": 2018,
+   "name": "Purist - Caster",
+   "n": 212,
+   "takedowns_pm_vs_champ": -0.024,
+   "z": -0.73,
+   "deaths_pm_vs_champ": 0.009
+  },
+  {
+   "id": 1301,
+   "name": "Divine Intervention",
+   "n": 172,
+   "takedowns_pm_vs_champ": -0.028,
+   "z": -0.77,
+   "deaths_pm_vs_champ": -0.001
+  },
+  {
+   "id": 3134,
+   "name": "Lonely Warrior",
+   "n": 44,
+   "takedowns_pm_vs_champ": -0.05,
+   "z": -0.78,
+   "deaths_pm_vs_champ": 0.014
+  },
+  {
+   "id": 1214,
+   "name": "Spin To Win",
+   "n": 118,
+   "takedowns_pm_vs_champ": -0.034,
+   "z": -0.79,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1313,
+   "name": "1313",
+   "n": 63,
+   "takedowns_pm_vs_champ": -0.048,
+   "z": -0.81,
+   "deaths_pm_vs_champ": -0.093
+  },
+  {
+   "id": 1415,
+   "name": "Twin Fire",
+   "n": 316,
+   "takedowns_pm_vs_champ": -0.021,
+   "z": -0.81,
+   "deaths_pm_vs_champ": -0.006
+  },
+  {
+   "id": 1180,
+   "name": "Big Brain",
+   "n": 253,
+   "takedowns_pm_vs_champ": -0.025,
+   "z": -0.82,
+   "deaths_pm_vs_champ": -0.013
+  },
+  {
+   "id": 2006,
+   "name": "2006",
+   "n": 248,
+   "takedowns_pm_vs_champ": -0.025,
+   "z": -0.83,
+   "deaths_pm_vs_champ": -0.011
+  },
+  {
+   "id": 1022,
+   "name": "Deft",
+   "n": 393,
+   "takedowns_pm_vs_champ": -0.02,
+   "z": -0.86,
+   "deaths_pm_vs_champ": 0.015
+  },
+  {
+   "id": 2100,
+   "name": "Pursuit of Haste",
+   "n": 275,
+   "takedowns_pm_vs_champ": -0.025,
+   "z": -0.89,
+   "deaths_pm_vs_champ": 0.005
+  },
+  {
+   "id": 1037,
+   "name": "First-Aid Kit",
+   "n": 209,
+   "takedowns_pm_vs_champ": -0.033,
+   "z": -0.91,
+   "deaths_pm_vs_champ": -0.013
+  },
+  {
+   "id": 1107,
+   "name": "1107",
+   "n": 113,
+   "takedowns_pm_vs_champ": -0.043,
+   "z": -0.94,
+   "deaths_pm_vs_champ": 0.024
+  },
+  {
+   "id": 1344,
+   "name": "Final Form",
+   "n": 288,
+   "takedowns_pm_vs_champ": -0.027,
+   "z": -0.97,
+   "deaths_pm_vs_champ": -0.028
+  },
+  {
+   "id": 1338,
+   "name": "1338",
+   "n": 113,
+   "takedowns_pm_vs_champ": -0.05,
+   "z": -0.98,
+   "deaths_pm_vs_champ": 0.021
+  },
+  {
+   "id": 2137,
+   "name": "2137",
+   "n": 55,
+   "takedowns_pm_vs_champ": -0.076,
+   "z": -0.99,
+   "deaths_pm_vs_champ": -0.023
+  },
+  {
+   "id": 1347,
+   "name": "Poltergeist",
+   "n": 50,
+   "takedowns_pm_vs_champ": -0.069,
+   "z": -1.0,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1013,
+   "name": "Celestial Body",
+   "n": 328,
+   "takedowns_pm_vs_champ": -0.027,
+   "z": -1.05,
+   "deaths_pm_vs_champ": -0.034
+  },
+  {
+   "id": 1056,
+   "name": "Mind to Matter",
+   "n": 270,
+   "takedowns_pm_vs_champ": -0.03,
+   "z": -1.06,
+   "deaths_pm_vs_champ": -0.023
+  },
+  {
+   "id": 1332,
+   "name": "Ominous Pact",
+   "n": 159,
+   "takedowns_pm_vs_champ": -0.04,
+   "z": -1.07,
+   "deaths_pm_vs_champ": 0.02
+  },
+  {
+   "id": 2107,
+   "name": "Hellbent",
+   "n": 49,
+   "takedowns_pm_vs_champ": -0.063,
+   "z": -1.13,
+   "deaths_pm_vs_champ": -0.006
+  },
+  {
+   "id": 1154,
+   "name": "Urf's Champion",
+   "n": 104,
+   "takedowns_pm_vs_champ": -0.051,
+   "z": -1.14,
+   "deaths_pm_vs_champ": 0.054
+  },
+  {
+   "id": 1322,
+   "name": "Get Excited!",
+   "n": 341,
+   "takedowns_pm_vs_champ": -0.029,
+   "z": -1.14,
+   "deaths_pm_vs_champ": -0.008
+  },
+  {
+   "id": 1030,
+   "name": "Eureka",
+   "n": 614,
+   "takedowns_pm_vs_champ": -0.022,
+   "z": -1.15,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 1118,
+   "name": "Critical Healing",
+   "n": 182,
+   "takedowns_pm_vs_champ": -0.044,
+   "z": -1.15,
+   "deaths_pm_vs_champ": -0.022
+  },
+  {
+   "id": 1318,
+   "name": "Upgrade Zhonya's",
+   "n": 257,
+   "takedowns_pm_vs_champ": -0.032,
+   "z": -1.16,
+   "deaths_pm_vs_champ": -0.007
+  },
+  {
+   "id": 1116,
+   "name": "Flashy",
+   "n": 133,
+   "takedowns_pm_vs_champ": -0.043,
+   "z": -1.23,
+   "deaths_pm_vs_champ": -0.011
+  },
+  {
+   "id": 1081,
+   "name": "Tap Dancer",
+   "n": 264,
+   "takedowns_pm_vs_champ": -0.037,
+   "z": -1.27,
+   "deaths_pm_vs_champ": 0.024
+  },
+  {
+   "id": 2026,
+   "name": "Kill Secured",
+   "n": 89,
+   "takedowns_pm_vs_champ": -0.061,
+   "z": -1.28,
+   "deaths_pm_vs_champ": 0.003
+  },
+  {
+   "id": 1305,
+   "name": "Leg Day",
+   "n": 204,
+   "takedowns_pm_vs_champ": -0.043,
+   "z": -1.3,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 1072,
+   "name": "Searing Dawn",
+   "n": 120,
+   "takedowns_pm_vs_champ": -0.061,
+   "z": -1.31,
+   "deaths_pm_vs_champ": 0.0
+  },
+  {
+   "id": 1103,
+   "name": "Bread And Butter",
+   "n": 326,
+   "takedowns_pm_vs_champ": -0.035,
+   "z": -1.33,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 1029,
+   "name": "Ethereal Weapon",
+   "n": 641,
+   "takedowns_pm_vs_champ": -0.025,
+   "z": -1.33,
+   "deaths_pm_vs_champ": -0.006
+  },
+  {
+   "id": 1324,
+   "name": "Protein Shake",
+   "n": 87,
+   "takedowns_pm_vs_champ": -0.077,
+   "z": -1.34,
+   "deaths_pm_vs_champ": -0.001
+  },
+  {
+   "id": 1074,
+   "name": "Shrink Ray",
+   "n": 136,
+   "takedowns_pm_vs_champ": -0.052,
+   "z": -1.35,
+   "deaths_pm_vs_champ": -0.0
+  },
+  {
+   "id": 1328,
+   "name": "Critical Rhythm",
+   "n": 345,
+   "takedowns_pm_vs_champ": -0.036,
+   "z": -1.35,
+   "deaths_pm_vs_champ": 0.012
+  },
+  {
+   "id": 1152,
+   "name": "Steel Your Heart",
+   "n": 443,
+   "takedowns_pm_vs_champ": -0.03,
+   "z": -1.38,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1194,
+   "name": "Fey Magic",
+   "n": 189,
+   "takedowns_pm_vs_champ": -0.047,
+   "z": -1.4,
+   "deaths_pm_vs_champ": 0.017
+  },
+  {
+   "id": 1349,
+   "name": "Ultimate Awakening",
+   "n": 242,
+   "takedowns_pm_vs_champ": -0.043,
+   "z": -1.41,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 2111,
+   "name": "BONK!",
+   "n": 86,
+   "takedowns_pm_vs_champ": -0.064,
+   "z": -1.44,
+   "deaths_pm_vs_champ": 0.006
+  },
+  {
+   "id": 2087,
+   "name": "Archmage",
+   "n": 293,
+   "takedowns_pm_vs_champ": -0.043,
+   "z": -1.48,
+   "deaths_pm_vs_champ": 0.02
+  },
+  {
+   "id": 2128,
+   "name": "2128",
+   "n": 62,
+   "takedowns_pm_vs_champ": -0.063,
+   "z": -1.49,
+   "deaths_pm_vs_champ": -0.035
+  },
+  {
+   "id": 1211,
+   "name": "It's Killing Time",
+   "n": 476,
+   "takedowns_pm_vs_champ": -0.032,
+   "z": -1.55,
+   "deaths_pm_vs_champ": 0.021
+  },
+  {
+   "id": 1026,
+   "name": "Don't Blink",
+   "n": 87,
+   "takedowns_pm_vs_champ": -0.084,
+   "z": -1.59,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 2141,
+   "name": "Ultra Hydra",
+   "n": 81,
+   "takedowns_pm_vs_champ": -0.077,
+   "z": -1.63,
+   "deaths_pm_vs_champ": 0.057
+  },
+  {
+   "id": 1112,
+   "name": "Ultimate Unstoppable",
+   "n": 194,
+   "takedowns_pm_vs_champ": -0.052,
+   "z": -1.67,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 2082,
+   "name": "2082",
+   "n": 74,
+   "takedowns_pm_vs_champ": -0.083,
+   "z": -1.68,
+   "deaths_pm_vs_champ": -0.02
+  },
+  {
+   "id": 1088,
+   "name": "Ultimate Revolution",
+   "n": 234,
+   "takedowns_pm_vs_champ": -0.053,
+   "z": -1.72,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 2103,
+   "name": "From Downtown",
+   "n": 188,
+   "takedowns_pm_vs_champ": -0.053,
+   "z": -1.74,
+   "deaths_pm_vs_champ": -0.024
+  },
+  {
+   "id": 1113,
+   "name": "Skilled Sniper",
+   "n": 372,
+   "takedowns_pm_vs_champ": -0.042,
+   "z": -1.76,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 1170,
+   "name": "Scoped Weapons",
+   "n": 284,
+   "takedowns_pm_vs_champ": -0.049,
+   "z": -1.78,
+   "deaths_pm_vs_champ": 0.011
+  },
+  {
+   "id": 2042,
+   "name": "2042",
+   "n": 69,
+   "takedowns_pm_vs_champ": -0.086,
+   "z": -1.78,
+   "deaths_pm_vs_champ": -0.013
+  },
+  {
+   "id": 1034,
+   "name": "Veil of Warding",
+   "n": 136,
+   "takedowns_pm_vs_champ": -0.071,
+   "z": -1.83,
+   "deaths_pm_vs_champ": -0.008
+  },
+  {
+   "id": 1141,
+   "name": "All For You",
+   "n": 176,
+   "takedowns_pm_vs_champ": -0.078,
+   "z": -1.83,
+   "deaths_pm_vs_champ": -0.017
+  },
+  {
+   "id": 2133,
+   "name": "Mercy's Strike",
+   "n": 84,
+   "takedowns_pm_vs_champ": -0.095,
+   "z": -1.86,
+   "deaths_pm_vs_champ": -0.002
+  },
+  {
+   "id": 2016,
+   "name": "Juiced",
+   "n": 117,
+   "takedowns_pm_vs_champ": -0.083,
+   "z": -1.93,
+   "deaths_pm_vs_champ": 0.008
+  },
+  {
+   "id": 1320,
+   "name": "Upgrade Collector",
+   "n": 288,
+   "takedowns_pm_vs_champ": -0.055,
+   "z": -1.94,
+   "deaths_pm_vs_champ": 0.027
+  },
+  {
+   "id": 1198,
+   "name": "1198",
+   "n": 47,
+   "takedowns_pm_vs_champ": -0.148,
+   "z": -2.02,
+   "deaths_pm_vs_champ": -0.014
+  },
+  {
+   "id": 2078,
+   "name": "Chain Reaction",
+   "n": 52,
+   "takedowns_pm_vs_champ": -0.117,
+   "z": -2.04,
+   "deaths_pm_vs_champ": -0.012
+  },
+  {
+   "id": 2043,
+   "name": "Nature is Healing",
+   "n": 63,
+   "takedowns_pm_vs_champ": -0.107,
+   "z": -2.04,
+   "deaths_pm_vs_champ": -0.036
+  },
+  {
+   "id": 2077,
+   "name": "Ravenous Bind",
+   "n": 166,
+   "takedowns_pm_vs_champ": -0.074,
+   "z": -2.05,
+   "deaths_pm_vs_champ": -0.035
+  },
+  {
+   "id": 1325,
+   "name": "Glass Cannon",
+   "n": 128,
+   "takedowns_pm_vs_champ": -0.082,
+   "z": -2.06,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 1326,
+   "name": "Nightstalking",
+   "n": 281,
+   "takedowns_pm_vs_champ": -0.061,
+   "z": -2.16,
+   "deaths_pm_vs_champ": 0.014
+  },
+  {
+   "id": 2080,
+   "name": "Snowblast",
+   "n": 44,
+   "takedowns_pm_vs_champ": -0.146,
+   "z": -2.41,
+   "deaths_pm_vs_champ": 0.026
+  },
+  {
+   "id": 1047,
+   "name": "It's Critical",
+   "n": 250,
+   "takedowns_pm_vs_champ": -0.079,
+   "z": -2.5,
+   "deaths_pm_vs_champ": 0.018
+  },
+  {
+   "id": 1250,
+   "name": "1250",
+   "n": 70,
+   "takedowns_pm_vs_champ": -0.135,
+   "z": -2.52,
+   "deaths_pm_vs_champ": -0.002
+  },
+  {
+   "id": 2088,
+   "name": "Snowday",
+   "n": 87,
+   "takedowns_pm_vs_champ": -0.109,
+   "z": -2.63,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 1002,
+   "name": "Apex Inventor",
+   "n": 193,
+   "takedowns_pm_vs_champ": -0.089,
+   "z": -2.66,
+   "deaths_pm_vs_champ": 0.025
+  },
+  {
+   "id": 2024,
+   "name": "2024",
+   "n": 57,
+   "takedowns_pm_vs_champ": -0.155,
+   "z": -2.73,
+   "deaths_pm_vs_champ": 0.013
+  },
+  {
+   "id": 12317,
+   "name": "Pandora's Box",
+   "n": 103,
+   "takedowns_pm_vs_champ": -0.143,
+   "z": -3.2,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 1084,
+   "name": "Thread the Needle",
+   "n": 466,
+   "takedowns_pm_vs_champ": -0.074,
+   "z": -3.52,
+   "deaths_pm_vs_champ": 0.01
+  },
+  {
+   "id": 2116,
+   "name": "Pursuit of Power",
+   "n": 246,
+   "takedowns_pm_vs_champ": -0.102,
+   "z": -3.56,
+   "deaths_pm_vs_champ": 0.022
+  },
+  {
+   "id": 2096,
+   "name": "Lil' Extra Help",
+   "n": 124,
+   "takedowns_pm_vs_champ": -0.135,
+   "z": -3.57,
+   "deaths_pm_vs_champ": 0.007
+  },
+  {
+   "id": 2083,
+   "name": "Tooth Fairy",
+   "n": 311,
+   "takedowns_pm_vs_champ": -0.082,
+   "z": -3.61,
+   "deaths_pm_vs_champ": 0.031
+  },
+  {
+   "id": 1358,
+   "name": "Pinball",
+   "n": 146,
+   "takedowns_pm_vs_champ": -0.131,
+   "z": -3.95,
+   "deaths_pm_vs_champ": 0.023
+  }
+ ],
+ "champions": {
+  "Mel": {
+   "n": 102,
+   "takedowns_pm": 1.995,
+   "deaths_pm": 0.465,
+   "role": "mage"
+  },
+  "Graves": {
+   "n": 76,
+   "takedowns_pm": 1.952,
+   "deaths_pm": 0.623,
+   "role": "marksman"
+  },
+  "Gnar": {
+   "n": 51,
+   "takedowns_pm": 1.823,
+   "deaths_pm": 0.624,
+   "role": "fighter"
+  },
+  "Veigar": {
+   "n": 74,
+   "takedowns_pm": 1.826,
+   "deaths_pm": 0.518,
+   "role": "mage"
+  },
+  "Kalista": {
+   "n": 52,
+   "takedowns_pm": 1.886,
+   "deaths_pm": 0.614,
+   "role": "marksman"
+  },
+  "Yunara": {
+   "n": 141,
+   "takedowns_pm": 2.008,
+   "deaths_pm": 0.567,
+   "role": "marksman"
+  },
+  "Taliyah": {
+   "n": 48,
+   "takedowns_pm": 1.988,
+   "deaths_pm": 0.558,
+   "role": "mage"
+  },
+  "Garen": {
+   "n": 68,
+   "takedowns_pm": 1.695,
+   "deaths_pm": 0.647,
+   "role": "fighter"
+  },
+  "Khazix": {
+   "n": 59,
+   "takedowns_pm": 1.834,
+   "deaths_pm": 0.627,
+   "role": "assassin"
+  },
+  "Twitch": {
+   "n": 93,
+   "takedowns_pm": 2.002,
+   "deaths_pm": 0.653,
+   "role": "marksman"
+  },
+  "Yuumi": {
+   "n": 75,
+   "takedowns_pm": 2.398,
+   "deaths_pm": 0.255,
+   "role": "support"
+  },
+  "Kindred": {
+   "n": 53,
+   "takedowns_pm": 1.738,
+   "deaths_pm": 0.595,
+   "role": "marksman"
+  },
+  "Ornn": {
+   "n": 36,
+   "takedowns_pm": 1.78,
+   "deaths_pm": 0.563,
+   "role": "tank"
+  },
+  "Syndra": {
+   "n": 104,
+   "takedowns_pm": 1.859,
+   "deaths_pm": 0.456,
+   "role": "mage"
+  },
+  "Jinx": {
+   "n": 116,
+   "takedowns_pm": 1.972,
+   "deaths_pm": 0.59,
+   "role": "marksman"
+  },
+  "Irelia": {
+   "n": 71,
+   "takedowns_pm": 1.793,
+   "deaths_pm": 0.699,
+   "role": "fighter"
+  },
+  "Zilean": {
+   "n": 55,
+   "takedowns_pm": 1.997,
+   "deaths_pm": 0.435,
+   "role": "support"
+  },
+  "LeeSin": {
+   "n": 78,
+   "takedowns_pm": 2.068,
+   "deaths_pm": 0.644,
+   "role": "fighter"
+  },
+  "Kaisa": {
+   "n": 135,
+   "takedowns_pm": 1.806,
+   "deaths_pm": 0.509,
+   "role": "marksman"
+  },
+  "Caitlyn": {
+   "n": 122,
+   "takedowns_pm": 1.859,
+   "deaths_pm": 0.576,
+   "role": "marksman"
+  },
+  "Corki": {
+   "n": 59,
+   "takedowns_pm": 2.026,
+   "deaths_pm": 0.571,
+   "role": "marksman"
+  },
+  "Mordekaiser": {
+   "n": 59,
+   "takedowns_pm": 1.896,
+   "deaths_pm": 0.659,
+   "role": "fighter"
+  },
+  "Seraphine": {
+   "n": 89,
+   "takedowns_pm": 2.535,
+   "deaths_pm": 0.448,
+   "role": "support"
+  },
+  "Nocturne": {
+   "n": 35,
+   "takedowns_pm": 1.67,
+   "deaths_pm": 0.67,
+   "role": "fighter"
+  },
+  "Zoe": {
+   "n": 70,
+   "takedowns_pm": 1.898,
+   "deaths_pm": 0.504,
+   "role": "mage"
+  },
+  "Swain": {
+   "n": 90,
+   "takedowns_pm": 1.979,
+   "deaths_pm": 0.529,
+   "role": "mage"
+  },
+  "Blitzcrank": {
+   "n": 104,
+   "takedowns_pm": 1.794,
+   "deaths_pm": 0.621,
+   "role": "tank"
+  },
+  "Gwen": {
+   "n": 87,
+   "takedowns_pm": 1.868,
+   "deaths_pm": 0.553,
+   "role": "fighter"
+  },
+  "TwistedFate": {
+   "n": 95,
+   "takedowns_pm": 1.877,
+   "deaths_pm": 0.577,
+   "role": "mage"
+  },
+  "Vi": {
+   "n": 34,
+   "takedowns_pm": 1.771,
+   "deaths_pm": 0.705,
+   "role": "fighter"
+  },
+  "Chogath": {
+   "n": 84,
+   "takedowns_pm": 1.78,
+   "deaths_pm": 0.538,
+   "role": "tank"
+  },
+  "Lulu": {
+   "n": 53,
+   "takedowns_pm": 2.244,
+   "deaths_pm": 0.401,
+   "role": "support"
+  },
+  "Shyvana": {
+   "n": 64,
+   "takedowns_pm": 1.85,
+   "deaths_pm": 0.582,
+   "role": "fighter"
+  },
+  "Lucian": {
+   "n": 111,
+   "takedowns_pm": 1.988,
+   "deaths_pm": 0.614,
+   "role": "marksman"
+  },
+  "Nasus": {
+   "n": 58,
+   "takedowns_pm": 1.92,
+   "deaths_pm": 0.562,
+   "role": "fighter"
+  },
+  "Belveth": {
+   "n": 48,
+   "takedowns_pm": 1.808,
+   "deaths_pm": 0.67,
+   "role": "fighter"
+  },
+  "Lux": {
+   "n": 104,
+   "takedowns_pm": 2.161,
+   "deaths_pm": 0.406,
+   "role": "mage"
+  },
+  "Morgana": {
+   "n": 119,
+   "takedowns_pm": 2.198,
+   "deaths_pm": 0.445,
+   "role": "support"
+  },
+  "Vladimir": {
+   "n": 63,
+   "takedowns_pm": 1.829,
+   "deaths_pm": 0.584,
+   "role": "mage"
+  },
+  "MissFortune": {
+   "n": 124,
+   "takedowns_pm": 1.971,
+   "deaths_pm": 0.527,
+   "role": "marksman"
+  },
+  "Nidalee": {
+   "n": 81,
+   "takedowns_pm": 1.955,
+   "deaths_pm": 0.41,
+   "role": "assassin"
+  },
+  "AurelionSol": {
+   "n": 114,
+   "takedowns_pm": 2.032,
+   "deaths_pm": 0.582,
+   "role": "mage"
+  },
+  "Ziggs": {
+   "n": 69,
+   "takedowns_pm": 1.96,
+   "deaths_pm": 0.478,
+   "role": "mage"
+  },
+  "Singed": {
+   "n": 102,
+   "takedowns_pm": 2.055,
+   "deaths_pm": 0.646,
+   "role": "tank"
+  },
+  "Ahri": {
+   "n": 118,
+   "takedowns_pm": 1.912,
+   "deaths_pm": 0.475,
+   "role": "mage"
+  },
+  "Jhin": {
+   "n": 136,
+   "takedowns_pm": 2.02,
+   "deaths_pm": 0.529,
+   "role": "marksman"
+  },
+  "Nautilus": {
+   "n": 91,
+   "takedowns_pm": 2.0,
+   "deaths_pm": 0.592,
+   "role": "tank"
+  },
+  "Sett": {
+   "n": 103,
+   "takedowns_pm": 1.831,
+   "deaths_pm": 0.604,
+   "role": "fighter"
+  },
+  "Jayce": {
+   "n": 112,
+   "takedowns_pm": 2.073,
+   "deaths_pm": 0.602,
+   "role": "fighter"
+  },
+  "Tryndamere": {
+   "n": 37,
+   "takedowns_pm": 1.803,
+   "deaths_pm": 0.688,
+   "role": "fighter"
+  },
+  "Xayah": {
+   "n": 95,
+   "takedowns_pm": 1.94,
+   "deaths_pm": 0.519,
+   "role": "marksman"
+  },
+  "Yasuo": {
+   "n": 81,
+   "takedowns_pm": 1.74,
+   "deaths_pm": 0.684,
+   "role": "fighter"
+  },
+  "Neeko": {
+   "n": 53,
+   "takedowns_pm": 1.769,
+   "deaths_pm": 0.534,
+   "role": "mage"
+  },
+  "Hecarim": {
+   "n": 65,
+   "takedowns_pm": 2.1,
+   "deaths_pm": 0.726,
+   "role": "fighter"
+  },
+  "Kassadin": {
+   "n": 44,
+   "takedowns_pm": 1.887,
+   "deaths_pm": 0.618,
+   "role": "assassin"
+  },
+  "Gangplank": {
+   "n": 85,
+   "takedowns_pm": 1.91,
+   "deaths_pm": 0.535,
+   "role": "fighter"
+  },
+  "Milio": {
+   "n": 58,
+   "takedowns_pm": 2.376,
+   "deaths_pm": 0.368,
+   "role": "support"
+  },
+  "Rell": {
+   "n": 57,
+   "takedowns_pm": 2.235,
+   "deaths_pm": 0.582,
+   "role": "tank"
+  },
+  "Brand": {
+   "n": 111,
+   "takedowns_pm": 1.957,
+   "deaths_pm": 0.598,
+   "role": "mage"
+  },
+  "Leblanc": {
+   "n": 52,
+   "takedowns_pm": 1.889,
+   "deaths_pm": 0.583,
+   "role": "assassin"
+  },
+  "Nami": {
+   "n": 110,
+   "takedowns_pm": 2.42,
+   "deaths_pm": 0.352,
+   "role": "support"
+  },
+  "Pantheon": {
+   "n": 61,
+   "takedowns_pm": 1.864,
+   "deaths_pm": 0.646,
+   "role": "fighter"
+  },
+  "Qiyana": {
+   "n": 93,
+   "takedowns_pm": 1.851,
+   "deaths_pm": 0.614,
+   "role": "assassin"
+  },
+  "Riven": {
+   "n": 57,
+   "takedowns_pm": 1.846,
+   "deaths_pm": 0.633,
+   "role": "fighter"
+  },
+  "Jax": {
+   "n": 50,
+   "takedowns_pm": 1.79,
+   "deaths_pm": 0.753,
+   "role": "fighter"
+  },
+  "Aphelios": {
+   "n": 53,
+   "takedowns_pm": 1.846,
+   "deaths_pm": 0.607,
+   "role": "marksman"
+  },
+  "Leona": {
+   "n": 68,
+   "takedowns_pm": 1.958,
+   "deaths_pm": 0.638,
+   "role": "tank"
+  },
+  "Zac": {
+   "n": 51,
+   "takedowns_pm": 1.833,
+   "deaths_pm": 0.624,
+   "role": "tank"
+  },
+  "Xerath": {
+   "n": 77,
+   "takedowns_pm": 1.99,
+   "deaths_pm": 0.433,
+   "role": "mage"
+  },
+  "Rumble": {
+   "n": 50,
+   "takedowns_pm": 1.979,
+   "deaths_pm": 0.633,
+   "role": "fighter"
+  },
+  "Kennen": {
+   "n": 33,
+   "takedowns_pm": 1.674,
+   "deaths_pm": 0.656,
+   "role": "mage"
+  },
+  "Vayne": {
+   "n": 106,
+   "takedowns_pm": 1.722,
+   "deaths_pm": 0.614,
+   "role": "marksman"
+  },
+  "Rengar": {
+   "n": 78,
+   "takedowns_pm": 1.697,
+   "deaths_pm": 0.753,
+   "role": "assassin"
+  },
+  "Varus": {
+   "n": 101,
+   "takedowns_pm": 1.905,
+   "deaths_pm": 0.549,
+   "role": "marksman"
+  },
+  "Karthus": {
+   "n": 94,
+   "takedowns_pm": 2.193,
+   "deaths_pm": 0.826,
+   "role": "mage"
+  },
+  "Sivir": {
+   "n": 100,
+   "takedowns_pm": 2.169,
+   "deaths_pm": 0.553,
+   "role": "marksman"
+  },
+  "Yone": {
+   "n": 62,
+   "takedowns_pm": 1.763,
+   "deaths_pm": 0.659,
+   "role": "fighter"
+  },
+  "Talon": {
+   "n": 39,
+   "takedowns_pm": 1.922,
+   "deaths_pm": 0.707,
+   "role": "assassin"
+  },
+  "Orianna": {
+   "n": 85,
+   "takedowns_pm": 2.266,
+   "deaths_pm": 0.436,
+   "role": "mage"
+  },
+  "Nunu": {
+   "n": 49,
+   "takedowns_pm": 2.218,
+   "deaths_pm": 0.658,
+   "role": "tank"
+  },
+  "Senna": {
+   "n": 140,
+   "takedowns_pm": 2.318,
+   "deaths_pm": 0.474,
+   "role": "support"
+  },
+  "Fizz": {
+   "n": 70,
+   "takedowns_pm": 1.845,
+   "deaths_pm": 0.707,
+   "role": "assassin"
+  },
+  "Yorick": {
+   "n": 23,
+   "takedowns_pm": 1.788,
+   "deaths_pm": 0.486,
+   "role": "fighter"
+  },
+  "Pyke": {
+   "n": 91,
+   "takedowns_pm": 1.744,
+   "deaths_pm": 0.517,
+   "role": "support"
+  },
+  "Fiddlesticks": {
+   "n": 48,
+   "takedowns_pm": 1.784,
+   "deaths_pm": 0.652,
+   "role": "mage"
+  },
+  "Malzahar": {
+   "n": 74,
+   "takedowns_pm": 1.831,
+   "deaths_pm": 0.517,
+   "role": "mage"
+  },
+  "RekSai": {
+   "n": 21,
+   "takedowns_pm": 1.875,
+   "deaths_pm": 0.595,
+   "role": "fighter"
+  },
+  "Lillia": {
+   "n": 104,
+   "takedowns_pm": 1.818,
+   "deaths_pm": 0.533,
+   "role": "fighter"
+  },
+  "Galio": {
+   "n": 89,
+   "takedowns_pm": 2.083,
+   "deaths_pm": 0.627,
+   "role": "tank"
+  },
+  "Akali": {
+   "n": 64,
+   "takedowns_pm": 1.748,
+   "deaths_pm": 0.621,
+   "role": "assassin"
+  },
+  "Ezreal": {
+   "n": 125,
+   "takedowns_pm": 1.863,
+   "deaths_pm": 0.516,
+   "role": "marksman"
+  },
+  "Ambessa": {
+   "n": 25,
+   "takedowns_pm": 1.932,
+   "deaths_pm": 0.712,
+   "role": "fighter"
+  },
+  "Soraka": {
+   "n": 88,
+   "takedowns_pm": 2.388,
+   "deaths_pm": 0.35,
+   "role": "support"
+  },
+  "Thresh": {
+   "n": 109,
+   "takedowns_pm": 2.168,
+   "deaths_pm": 0.564,
+   "role": "support"
+  },
+  "Smolder": {
+   "n": 109,
+   "takedowns_pm": 2.024,
+   "deaths_pm": 0.562,
+   "role": "marksman"
+  },
+  "KSante": {
+   "n": 27,
+   "takedowns_pm": 1.909,
+   "deaths_pm": 0.63,
+   "role": "tank"
+  },
+  "Gragas": {
+   "n": 59,
+   "takedowns_pm": 1.808,
+   "deaths_pm": 0.555,
+   "role": "fighter"
+  },
+  "Sylas": {
+   "n": 80,
+   "takedowns_pm": 1.925,
+   "deaths_pm": 0.655,
+   "role": "mage"
+  },
+  "Naafiri": {
+   "n": 35,
+   "takedowns_pm": 1.8,
+   "deaths_pm": 0.649,
+   "role": "assassin"
+  },
+  "Sion": {
+   "n": 80,
+   "takedowns_pm": 1.959,
+   "deaths_pm": 0.704,
+   "role": "tank"
+  },
+  "Maokai": {
+   "n": 71,
+   "takedowns_pm": 2.105,
+   "deaths_pm": 0.59,
+   "role": "tank"
+  },
+  "Aatrox": {
+   "n": 83,
+   "takedowns_pm": 1.766,
+   "deaths_pm": 0.597,
+   "role": "fighter"
+  },
+  "Annie": {
+   "n": 52,
+   "takedowns_pm": 2.095,
+   "deaths_pm": 0.624,
+   "role": "mage"
+  },
+  "Draven": {
+   "n": 69,
+   "takedowns_pm": 1.802,
+   "deaths_pm": 0.6,
+   "role": "marksman"
+  },
+  "Tristana": {
+   "n": 88,
+   "takedowns_pm": 1.754,
+   "deaths_pm": 0.65,
+   "role": "marksman"
+  },
+  "MasterYi": {
+   "n": 47,
+   "takedowns_pm": 1.8,
+   "deaths_pm": 0.735,
+   "role": "fighter"
+  },
+  "Olaf": {
+   "n": 24,
+   "takedowns_pm": 1.856,
+   "deaths_pm": 0.752,
+   "role": "fighter"
+  },
+  "Bard": {
+   "n": 45,
+   "takedowns_pm": 1.952,
+   "deaths_pm": 0.465,
+   "role": "support"
+  },
+  "XinZhao": {
+   "n": 57,
+   "takedowns_pm": 1.846,
+   "deaths_pm": 0.73,
+   "role": "fighter"
+  },
+  "Kayle": {
+   "n": 78,
+   "takedowns_pm": 2.11,
+   "deaths_pm": 0.574,
+   "role": "marksman"
+  },
+  "Ashe": {
+   "n": 144,
+   "takedowns_pm": 1.85,
+   "deaths_pm": 0.548,
+   "role": "marksman"
+  },
+  "Anivia": {
+   "n": 37,
+   "takedowns_pm": 1.849,
+   "deaths_pm": 0.486,
+   "role": "mage"
+  },
+  "Shen": {
+   "n": 83,
+   "takedowns_pm": 2.246,
+   "deaths_pm": 0.575,
+   "role": "tank"
+  },
+  "TahmKench": {
+   "n": 97,
+   "takedowns_pm": 1.887,
+   "deaths_pm": 0.515,
+   "role": "tank"
+  },
+  "Volibear": {
+   "n": 59,
+   "takedowns_pm": 1.825,
+   "deaths_pm": 0.721,
+   "role": "fighter"
+  },
+  "Briar": {
+   "n": 70,
+   "takedowns_pm": 1.922,
+   "deaths_pm": 0.764,
+   "role": "fighter"
+  },
+  "Poppy": {
+   "n": 51,
+   "takedowns_pm": 1.853,
+   "deaths_pm": 0.617,
+   "role": "tank"
+  },
+  "Udyr": {
+   "n": 49,
+   "takedowns_pm": 1.894,
+   "deaths_pm": 0.725,
+   "role": "fighter"
+  },
+  "Renata": {
+   "n": 53,
+   "takedowns_pm": 2.105,
+   "deaths_pm": 0.463,
+   "role": "support"
+  },
+  "Zaahen": {
+   "n": 52,
+   "takedowns_pm": 1.812,
+   "deaths_pm": 0.642,
+   "role": "fighter"
+  },
+  "Malphite": {
+   "n": 125,
+   "takedowns_pm": 1.876,
+   "deaths_pm": 0.637,
+   "role": "tank"
+  },
+  "DrMundo": {
+   "n": 87,
+   "takedowns_pm": 1.805,
+   "deaths_pm": 0.579,
+   "role": "tank"
+  },
+  "Sona": {
+   "n": 83,
+   "takedowns_pm": 2.544,
+   "deaths_pm": 0.427,
+   "role": "support"
+  },
+  "Janna": {
+   "n": 71,
+   "takedowns_pm": 2.306,
+   "deaths_pm": 0.348,
+   "role": "support"
+  },
+  "Viego": {
+   "n": 54,
+   "takedowns_pm": 1.693,
+   "deaths_pm": 0.674,
+   "role": "fighter"
+  },
+  "Aurora": {
+   "n": 120,
+   "takedowns_pm": 1.942,
+   "deaths_pm": 0.502,
+   "role": "mage"
+  },
+  "Evelynn": {
+   "n": 41,
+   "takedowns_pm": 1.771,
+   "deaths_pm": 0.517,
+   "role": "assassin"
+  },
+  "Ekko": {
+   "n": 80,
+   "takedowns_pm": 2.017,
+   "deaths_pm": 0.583,
+   "role": "assassin"
+  },
+  "Kayn": {
+   "n": 52,
+   "takedowns_pm": 1.749,
+   "deaths_pm": 0.697,
+   "role": "fighter"
+  },
+  "MonkeyKing": {
+   "n": 54,
+   "takedowns_pm": 1.911,
+   "deaths_pm": 0.596,
+   "role": "fighter"
+  },
+  "Ivern": {
+   "n": 26,
+   "takedowns_pm": 2.08,
+   "deaths_pm": 0.374,
+   "role": "support"
+  },
+  "Darius": {
+   "n": 68,
+   "takedowns_pm": 1.808,
+   "deaths_pm": 0.621,
+   "role": "fighter"
+  },
+  "Katarina": {
+   "n": 114,
+   "takedowns_pm": 1.899,
+   "deaths_pm": 0.692,
+   "role": "assassin"
+  },
+  "Teemo": {
+   "n": 81,
+   "takedowns_pm": 1.853,
+   "deaths_pm": 0.581,
+   "role": "marksman"
+  },
+  "Akshan": {
+   "n": 74,
+   "takedowns_pm": 1.805,
+   "deaths_pm": 0.618,
+   "role": "marksman"
+  },
+  "Zyra": {
+   "n": 74,
+   "takedowns_pm": 1.864,
+   "deaths_pm": 0.49,
+   "role": "mage"
+  },
+  "Warwick": {
+   "n": 33,
+   "takedowns_pm": 1.788,
+   "deaths_pm": 0.714,
+   "role": "fighter"
+  },
+  "Quinn": {
+   "n": 33,
+   "takedowns_pm": 1.872,
+   "deaths_pm": 0.622,
+   "role": "marksman"
+  },
+  "Shaco": {
+   "n": 133,
+   "takedowns_pm": 1.864,
+   "deaths_pm": 0.56,
+   "role": "assassin"
+  },
+  "Elise": {
+   "n": 53,
+   "takedowns_pm": 1.781,
+   "deaths_pm": 0.541,
+   "role": "assassin"
+  },
+  "Vex": {
+   "n": 40,
+   "takedowns_pm": 2.04,
+   "deaths_pm": 0.574,
+   "role": "mage"
+  },
+  "Heimerdinger": {
+   "n": 61,
+   "takedowns_pm": 1.884,
+   "deaths_pm": 0.512,
+   "role": "mage"
+  },
+  "Azir": {
+   "n": 44,
+   "takedowns_pm": 1.921,
+   "deaths_pm": 0.589,
+   "role": "mage"
+  },
+  "Karma": {
+   "n": 79,
+   "takedowns_pm": 2.066,
+   "deaths_pm": 0.441,
+   "role": "mage"
+  },
+  "Nilah": {
+   "n": 26,
+   "takedowns_pm": 2.022,
+   "deaths_pm": 0.638,
+   "role": "fighter"
+  },
+  "Amumu": {
+   "n": 58,
+   "takedowns_pm": 1.928,
+   "deaths_pm": 0.722,
+   "role": "tank"
+  },
+  "Samira": {
+   "n": 65,
+   "takedowns_pm": 1.922,
+   "deaths_pm": 0.706,
+   "role": "marksman"
+  },
+  "KogMaw": {
+   "n": 62,
+   "takedowns_pm": 2.072,
+   "deaths_pm": 0.584,
+   "role": "marksman"
+  },
+  "Urgot": {
+   "n": 31,
+   "takedowns_pm": 1.715,
+   "deaths_pm": 0.689,
+   "role": "fighter"
+  },
+  "Cassiopeia": {
+   "n": 41,
+   "takedowns_pm": 1.879,
+   "deaths_pm": 0.594,
+   "role": "mage"
+  },
+  "Zed": {
+   "n": 77,
+   "takedowns_pm": 1.816,
+   "deaths_pm": 0.631,
+   "role": "assassin"
+  },
+  "JarvanIV": {
+   "n": 74,
+   "takedowns_pm": 2.402,
+   "deaths_pm": 0.702,
+   "role": "fighter"
+  },
+  "Fiora": {
+   "n": 39,
+   "takedowns_pm": 1.746,
+   "deaths_pm": 0.678,
+   "role": "fighter"
+  },
+  "Ryze": {
+   "n": 73,
+   "takedowns_pm": 1.91,
+   "deaths_pm": 0.559,
+   "role": "mage"
+  },
+  "Viktor": {
+   "n": 54,
+   "takedowns_pm": 2.116,
+   "deaths_pm": 0.5,
+   "role": "mage"
+  },
+  "Renekton": {
+   "n": 45,
+   "takedowns_pm": 1.869,
+   "deaths_pm": 0.628,
+   "role": "fighter"
+  },
+  "Zeri": {
+   "n": 94,
+   "takedowns_pm": 1.98,
+   "deaths_pm": 0.524,
+   "role": "marksman"
+  },
+  "Velkoz": {
+   "n": 66,
+   "takedowns_pm": 1.929,
+   "deaths_pm": 0.473,
+   "role": "mage"
+  },
+  "Sejuani": {
+   "n": 26,
+   "takedowns_pm": 1.895,
+   "deaths_pm": 0.655,
+   "role": "tank"
+  },
+  "Hwei": {
+   "n": 55,
+   "takedowns_pm": 2.433,
+   "deaths_pm": 0.484,
+   "role": "mage"
+  },
+  "Lissandra": {
+   "n": 50,
+   "takedowns_pm": 2.127,
+   "deaths_pm": 0.634,
+   "role": "mage"
+  },
+  "Diana": {
+   "n": 45,
+   "takedowns_pm": 1.924,
+   "deaths_pm": 0.675,
+   "role": "fighter"
+  },
+  "Rakan": {
+   "n": 32,
+   "takedowns_pm": 2.127,
+   "deaths_pm": 0.553,
+   "role": "support"
+  },
+  "Rammus": {
+   "n": 31,
+   "takedowns_pm": 1.874,
+   "deaths_pm": 0.693,
+   "role": "tank"
+  },
+  "Braum": {
+   "n": 39,
+   "takedowns_pm": 2.265,
+   "deaths_pm": 0.581,
+   "role": "tank"
+  },
+  "Trundle": {
+   "n": 68,
+   "takedowns_pm": 2.083,
+   "deaths_pm": 0.547,
+   "role": "fighter"
+  },
+  "Illaoi": {
+   "n": 38,
+   "takedowns_pm": 1.761,
+   "deaths_pm": 0.601,
+   "role": "fighter"
+  },
+  "Alistar": {
+   "n": 64,
+   "takedowns_pm": 2.131,
+   "deaths_pm": 0.612,
+   "role": "tank"
+  },
+  "Taric": {
+   "n": 25,
+   "takedowns_pm": 2.431,
+   "deaths_pm": 0.592,
+   "role": "support"
+  },
+  "Camille": {
+   "n": 34,
+   "takedowns_pm": 1.881,
+   "deaths_pm": 0.664,
+   "role": "fighter"
+  },
+  "Skarner": {
+   "n": 25,
+   "takedowns_pm": 2.007,
+   "deaths_pm": 0.617,
+   "role": "tank"
+  },
+  "Locke": {
+   "n": 64,
+   "takedowns_pm": 1.857,
+   "deaths_pm": 0.661,
+   "role": "assassin"
+  }
+ }
+}

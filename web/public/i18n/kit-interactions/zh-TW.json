@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "據維基這是旋轉技能，所以傷害更高、冷卻更快。",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "能暴擊，而這些暴擊也會回血，所以暴擊出裝能靠這個技能回血。",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Q持續期間她還獲得100攻擊距離和40%攻擊速度。",
- "She can't cast her R while this augment's barrage is firing.": "這個強化符文的連射期間，她無法施放R。"
+ "She can't cast her R while this augment's barrage is firing.": "這個強化符文的連射期間，她無法施放R。",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Q持續期間她還獲得150攻擊距離和75%攻擊速度。",
+ "Her spiderlings are pets, so they hit harder and last longer.": "她的小蜘蛛算作寵物，所以傷害更高、更耐打。",
+ "Her tentacles are pets, so they hit harder and last longer.": "她的觸手算作寵物，所以傷害更高、更耐打。",
+ "His saplings are pets, so they hit harder and last longer.": "他的樹苗算作寵物，所以傷害更高、更耐打。",
+ "His W health stacks are permanent, so he gains twice as many.": "他W的生命值層數是永久的，所以獲得加倍。",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "他的被動光環造成持續傷害，算作燃燒，每跳都會縮短他基本技能的冷卻。",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "她W的陷阱造成持續傷害，算作燃燒，每跳都會縮短她基本技能的冷卻。",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "他丟進草叢的樹苗造成持續傷害，算作燃燒，每跳都會縮短他基本技能的冷卻。",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "龍形態下她的E會留下燃燒區域，算作燃燒，所以每跳都會縮短她基本技能的冷卻。"
 }

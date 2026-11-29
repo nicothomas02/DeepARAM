@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "Inicjacja unieruchamia wrogów pod burst.",
  "A frontline peels for the carry.": "Pierwsza linia chroni carry.",
  "Crowd control groups enemies for area damage.": "Kontrola tłumu grupuje wrogów pod obrażenia obszarowe.",
- "Best pairs": "Najlepsze pary",
+ "Best partners": "Najlepsi partnerzy",
  "All pairs": "Wszystkie pary",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch {patch} już jest. Dopóki nie spłyną gry z jego pierwszego dnia, te liczby pochodzą z patcha {before}; zmienieni bohaterowie są oznaczeni jako Wzmocniony lub Osłabiony."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch {patch} już jest. Dopóki nie spłyną gry z jego pierwszego dnia, te liczby pochodzą z patcha {before}; zmienieni bohaterowie są oznaczeni jako Wzmocniony lub Osłabiony.",
+ "Anti-heal": "Przeciw leczeniu",
+ "Who should build anti-heal and Serpent's Fang": "Kto powinien kupić przedmiot przeciw leczeniu i Wężowy Kieł",
+ "Reaches the most enemies before they die": "Trafia najwięcej wrogów, zanim zginą",
+ "Best on your team": "Najlepszy w twojej drużynie",
+ "Top 10": "Top 10",
+ "Bottom 10": "Ostatnie 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Kolejność według tego, jak często obrażenia bohatera trafiają wrogów, zanim zginą, w prawdziwych grach. Wężowy Kieł liczy tylko bohaterów z obrażeniami fizycznymi, a bohaterowie walczący wręcz mocniej osłabiają tarcze (50% wobec 35%).",
+ "Add your teammates above to see who should build them.": "Dodaj powyżej sojuszników, aby zobaczyć, kto powinien je kupić."
 }

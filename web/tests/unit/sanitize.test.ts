@@ -57,6 +57,16 @@ describe("cleanGame", () => {
     expect(out.game.players[0].xpMin).toEqual([]);
   });
 
+  it("keeps the sharer's augment card reads only with their seat, as clean numbers (Nico 2026-11-28)", async () => {
+    const offers = [[9, 3, [1012, 1205, 1044]], [14, "3", [1012, 1300, 1044]], [20, 3, [1, "x"]], "junk", [99999, 99, [5, 6, 7, 8, 9]], ...Array(80).fill([30, 7, [2, 3, 4]])];
+    const seated = (await cleanGame({ ...game, me: 2, offers }))!;
+    expect(seated.offers!.slice(0, 2)).toEqual([[9, 3, [1012, 1205, 1044]], [14, 3, [1012, 1300, 1044]]]);
+    expect(seated.offers!.every(([t, l, c]) => t <= 7200 && l <= 30 && c.length >= 2 && c.length <= 4)).toBe(true);
+    expect(seated.offers!.length).toBeLessThanOrEqual(60);
+    expect((await cleanGame({ ...game, offers }))!.offers).toBeNull(); // no seat: no cards
+    expect((await cleanGame({ ...game, me: 2 }))!.offers).toBeNull();
+  });
+
   it("gives the same game the same key whoever shares it", async () => {
     expect((await cleanGame(game))!.key).toBe((await cleanGame({ ...game, players: game.players.slice().reverse() }))!.key);
   });

@@ -187,5 +187,7 @@
  "Top picker": "最常選用",
  "The champion who picks this augment most often.": "最常選這個強化符文的英雄。",
  "Used for": "用途",
- "What it's for, in the Mayhem shop's own words.": "這件裝備的用途，取自 Mayhem 商店自己的說法。"
+ "What it's for, in the Mayhem shop's own words.": "這件裝備的用途，取自 Mayhem 商店自己的說法。",
+ "Best with": "最佳搭檔",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "依勝率提升排列的每位英雄的三個最佳隊友：兩者同隊時比各自勝率預測的多贏多少。僅包括在其至少 0.8% 對局中同隊的隊友（與英雄頁面相同）。"
 }

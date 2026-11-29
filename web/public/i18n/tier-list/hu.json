@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "A harckezdés lebénítja az ellenfeleket a burstnek.",
  "A frontline peels for the carry.": "Egy frontvonal védi a carryt.",
  "Crowd control groups enemies for area damage.": "A tömegirányítás összeterel ellenfeleket a területi sebzéshez.",
- "Best pairs": "Legjobb párosok",
+ "Best partners": "Legjobb társak",
  "All pairs": "Összes páros",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Megjelent a(z) {patch} patch. Amíg az első napjának meccsei be nem érkeznek, ezek a számok a(z) {before} patchből vannak; az általa módosított championok Erősítve vagy Gyengítve jelölést kapnak."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Megjelent a(z) {patch} patch. Amíg az első napjának meccsei be nem érkeznek, ezek a számok a(z) {before} patchből vannak; az általa módosított championok Erősítve vagy Gyengítve jelölést kapnak.",
+ "Anti-heal": "Gyógyítás elleni",
+ "Who should build anti-heal and Serpent's Fang": "Ki vegye meg a gyógyítás elleni tárgyat és a Kígyófogat",
+ "Reaches the most enemies before they die": "A legtöbb ellenfelet éri el, mielőtt meghalnak",
+ "Best on your team": "A legjobb a csapatodban",
+ "Top 10": "Top 10",
+ "Bottom 10": "Utolsó 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Aszerint rangsorolva, hogy valódi meccseken milyen gyakran éri el egy hős sebzése az ellenfeleket, mielőtt meghalnak. A Kígyófog csak fizikai sebzésű hősöket számol, és a közelharci hősök jobban csökkentik a pajzsokat (50% a 35%-kal szemben).",
+ "Add your teammates above to see who should build them.": "Add hozzá fent a csapattársaidat, hogy lásd, ki vegye meg őket."
 }

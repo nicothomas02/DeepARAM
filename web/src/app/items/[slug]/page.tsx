@@ -9,6 +9,7 @@ import { Sampled } from "@/components/WinRate";
 import { itemBuilderRanges, itemBySlug, itemPages, type ItemPage } from "@/lib/item-pages";
 import { RangePicker, RangeView } from "@/components/StatRange";
 import { itemSim } from "@/lib/item-sim";
+import { itemPurpose, type Result } from "@/lib/item-purpose";
 import { itemEstimate } from "@/lib/estimates";
 import { itemLift, itemLiftSummary } from "@/lib/analysis";
 import { itemTag } from "@/lib/item-tags";
@@ -29,6 +30,18 @@ import { whatItDoes } from "@/lib/mechanisms";
 const DESC = descriptions as { augments: Record<string, string>; items: Record<string, string> };
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 const signed = (v: number, unit = "") => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(unit ? 1 : 0)}${unit}`;
+const thousands = (v: number) => `${v >= 0 ? "+" : "−"}${Math.round(Math.abs(v)).toLocaleString("en-US")}`;
+// What each simulated result reads as on the "What it's built for" card.
+const RESULT: Record<Result, { label: string; fmt: (v: number) => string }> = {
+  damage: { label: "{v} damage", fmt: thousands },
+  alive: { label: "{v} alive", fmt: (v) => signed(v, " s") },
+  taken: { label: "{v} damage taken", fmt: thousands },
+  mitigated: { label: "{v} damage blocked", fmt: thousands },
+  healing: { label: "{v} healing", fmt: thousands },
+  shielding: { label: "{v} shielding", fmt: thousands },
+  heal_shield_out: { label: "{v} heals and shields", fmt: thousands },
+  cc: { label: "{v} crowd control", fmt: (v) => signed(v, " s") },
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const i = itemBySlug((await params).slug);
@@ -90,6 +103,7 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
   const i = itemBySlug((await params).slug);
   if (!i) notFound();
   const sim = itemSim(i.id);
+  const purpose = itemPurpose(i.id);
   const est = itemEstimate(i.id);
   const lift = itemLift(i.id);
   const adjusted = lift && est ? { ...lift, rankTotal: itemLiftSummary()?.ranked ?? 0 } : null;
@@ -357,6 +371,70 @@ export default async function ItemPage({ params }: { params: Promise<{ slug: str
               }
             </T>
           </p>
+        </section>
+      )}
+      {purpose && (
+        <section className="card item-sim item-purpose" data-accent="sim">
+          <div className="card-head">
+            <h2>
+              <T ns="items">{"What it's built for"}</T>
+            </h2>
+          </div>
+          <div className="rank builders">
+            {purpose.champs.map((c) => (
+              <RowLink key={c.id} href={`/champions/${c.id}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="icon"
+                  src={`/icons/champions/${c.id}.webp`}
+                  alt=""
+                  width={24}
+                  height={24}
+                  loading="lazy"
+                />
+                <span className="rank-name">
+                  <Name kind="champions" id={c.id}>
+                    {c.name}
+                  </Name>
+                </span>
+                <span
+                  className={`rank-v ${!c.bestCase && c.rank <= Math.ceil(c.of / 3) ? "wr-good" : ""}`}
+                >
+                  <T ns="items" v={{ rank: c.rank, of: c.of }}>
+                    {"#{rank} of {of}"}
+                  </T>
+                </span>
+                {c.shown.length > 0 && (
+                  <span className="purpose-r">
+                    {c.shown.map((r, n) => (
+                      <span key={r.key}>
+                        {n > 0 && " · "}
+                        <T ns="items" v={{ v: RESULT[r.key].fmt(r.value) }}>
+                          {RESULT[r.key].label}
+                        </T>
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </RowLink>
+            ))}
+          </div>
+          <p className="table-note">
+            <T ns="items" v={{ patch: patchName(purpose.patch) }}>
+              {
+                "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage."
+              }
+            </T>
+          </p>
+          {purpose.champs.some((c) => c.bestCase) && (
+            <p className="table-note">
+              <T ns="items">
+                {
+                  "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound."
+                }
+              </T>
+            </p>
+          )}
         </section>
       )}
       <p className="patch-note">
