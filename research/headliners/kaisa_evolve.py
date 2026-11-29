@@ -5,7 +5,10 @@ Wiki (Kai'Sa abilities, read 2026-11-28): Q evolves at 100 bonus AD from items +
 items, E at 100% bonus attack speed from items + stat growth. Growth = per-level x (L-1) x (0.7025 + 0.0175 (L-1)).
 Level at each finished Legendary = the archive median (archive_rates.json: 6, 10, 14, 16, 18, 18). Boots count
 for their attack speed. Assumption to confirm in game: stat anvils count like items (the tooltip says "from
-items"; the wiki only says adaptive force from items does not count). Rabadon's 30% counts on item AP.
+items"; the wiki only says adaptive force from items does not count). Checked in the archive
+(kaisa_evolve_check.py, 2026-11-29): Q and E count non-item stats (a Bread and Jam Kai'Sa with 10 anvils and no AD or
+attack speed augments evolved Q and E at items + growth 44 and 31), W counts items only (15 games with 115+ AP
+from other sources and no W evolution). So anvils here add to Q and E, not W. Rabadon's 30% counts on item AP.
 
     python3 research/headliners/kaisa_evolve.py
 """
@@ -37,8 +40,8 @@ def state(items, lvl, shard=None):
         for s in st:
             st[s] += C.ITEMS[k]["stats"].get(s, 0)
         amp += C.ITEMS[k]["effects"].get("ap_amp", 0)
-    if shard:
-        for s in st:
+    if shard:  # anvils count for Q and E only (archive check: kaisa_evolve_check.py); W counts items only
+        for s in ("ad", "as"):
             st[s] += SHARDS[shard].get("stats", {}).get(s, 0)
     return {"Q": st["ad"] + growth(STATS["ad_per_level"], lvl), "W": st["ap"] * (1 + amp),
             "E": (st["as"] + MAYHEM_AS + growth(STATS["attack_speed_per_level"], lvl)) * 100}
