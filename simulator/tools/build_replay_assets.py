@@ -24,6 +24,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -47,13 +48,20 @@ def fetch(url, path):
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(url, headers={"User-Agent": "deeparam-sim"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 404):
-            return None
-        raise
+    for attempt in range(4):  # CDNs time out now and then (GitHub runners, 2026-11-29): retry with backoff
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            if attempt == 3 or e.code < 500:
+                raise
+        except (TimeoutError, urllib.error.URLError, ConnectionError):
+            if attempt == 3:
+                raise
+        time.sleep(2 ** attempt * 5)
     tmp = path.with_suffix(path.suffix + ".part")
     tmp.write_bytes(data)
     tmp.rename(path)
