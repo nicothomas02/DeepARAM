@@ -133,17 +133,28 @@ def dump_global(final, dest):
     wad_path = os.path.join(final, "Global.wad.client")
     if not os.path.exists(wad_path):
         return "no Global.wad.client"
-    from cdtb.hashes import default_hashfile
-    names = default_hashfile(wad_path).load()  # path hash -> name (from `cdtb fetch-hashes`)
-    keep = ("VfxSystemDefinitionData", "ResourceResolver", "SpellObject")
+    try:
+        from cdtb.hashes import default_hashfile
+        names = default_hashfile(wad_path).load()  # path hash -> name (from `cdtb fetch-hashes`)
+    except Exception:
+        names = {}
+    keep = ("VfxSystemDefinitionData", "ResourceResolver", "SpellObject", "BuffData")
     out = {}
+    read = 0
     with open(wad_path, "rb") as fh:
         for f in Wad(wad_path).files:
+            # Bins are found by their header, not their name: the name list can miss Global's bins.
             name = names.get(f.path_hash, "")
-            if not name.endswith(".bin") or not name.startswith(("data/shared", "data/globals", "data/items", "data/spells")):
+            if name and not name.endswith(".bin"):
+                continue
+            if getattr(f, "size", 0) > 64_000_000:
                 continue
             try:
-                found, _ = read_bin(f.read_data(fh))
+                data = f.read_data(fh)
+                if data[:4] not in (b"PROP", b"PTCH"):
+                    continue
+                found, _ = read_bin(data)
+                read += 1
             except Exception:
                 continue
             for key, value in found.items():
@@ -151,7 +162,7 @@ def dump_global(final, dest):
                     out[key] = value
     with open(dest, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    return f"{len(out)} entries"
+    return f"{len(out)} entries from {read} bins ({len(names)} names known)"
 
 
 def mesh_names(obj, out):
