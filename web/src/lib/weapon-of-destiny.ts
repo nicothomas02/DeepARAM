@@ -1,5 +1,6 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
+import statSim from "@/data/destiny-stat-sim.json";
 import { grade } from "./deepscore";
 import { itemPages } from "./item-pages";
 import { items as clientItems } from "./items";
@@ -137,6 +138,9 @@ export type DestinyChampionRow = {
   games: number;
   /** The second-best item, when there is one. */
   next: { id: number; slug: string; name: string; icon: string } | null;
+  /** The simulator's pick: the item whose Destiny stats do most for the champion's role (estimated; Nico chose
+   *  2026-11-29 to show it as its own column, order unchanged). From research/deep-review/weapon-of-destiny. */
+  sim: { id: number; slug: string; name: string; icon: string } | null;
 };
 
 export function destinyByChampion(): DestinyChampionRow[] {
@@ -164,12 +168,18 @@ export function destinyByChampion(): DestinyChampionRow[] {
     return { champion, best: first, next: rest[0] ?? null };
   });
   const grades = grade(picks.map((p) => p.best.lift));
+  const simIds = new Map<string, number>();
+  for (const [key, id] of Object.entries((statSim as { champions: Record<string, number> }).champions)) {
+    const champion = ALIAS.get(key);
+    if (champion) simIds.set(champion, id);
+  }
   return picks.map((p, k) => ({
     champion: p.champion,
     item: item(p.best.id)!,
     score: grades[k].deepScore,
     games: p.best.games,
     next: p.next ? item(p.next.id) : null,
+    sim: simIds.has(p.champion) ? item(simIds.get(p.champion)!) : null,
   }));
 }
 
