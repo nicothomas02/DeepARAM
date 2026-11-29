@@ -1,29 +1,40 @@
 I18N.ready.then(() => {
   const D = I18N.merge(window.GUIDE_DATA, I18N.data.guide);
   const { t } = I18N;
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** The page's own elements are always there. @param {string} id */
+  const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+  /** @param {unknown} s */
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** @param {number} n */
   const fmt = (n) => I18N.num(n, 2);
+  /** @param {string | null | undefined} src */
   const img = (src, cls = "icon") => !src ? `<span class="${cls}"></span>` : `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
   // ▲/▼ for a number going up or down; green when the change helps the player (lower cooldowns and costs help)
+  /** @param {string} name @param {GuideHistoryValue} a @param {GuideHistoryValue} b */
   const delta = (name, a, b) => {
+    /** @param {GuideHistoryValue} v */
     const mean = (v) => (Array.isArray(v) ? v.reduce((x, y) => x + y, 0) / v.length : v);
     const x = mean(a), y = mean(b);
     if (typeof x !== "number" || typeof y !== "number" || x === y) return "";
     const up = y > x, helps = /cooldown|cost|cd\b|delay|timer/i.test(name) ? !up : up;
     return ` <span class="${helps ? "up" : "down"}">${up ? "▲" : "▼"}</span>`;
   };
+  /** @param {string | null | undefined} x */
   const tierChip = (x) => (x ? `<span class="chip tier-${x.toLowerCase()}">${esc(t(x))}</span>` : "");
+  /** @type {Record<string, string>} */
   const TIER_NAMES = { IRON: "Iron", BRONZE: "Bronze", SILVER: "Silver", GOLD: "Gold", PLATINUM: "Plat", DIAMOND: "Diamond", MASTER: "Master", GRANDMASTER: "GM", CHALLENGER: "Chall" };
   // "a, b and c" in the page's language
+  /** @param {string[]} xs */
   const list = (xs) => (xs.length < 2 ? xs.join("") : t("{list} and {last}", { list: xs.slice(0, -1).join(t(", ")), last: xs[xs.length - 1] }));
   // internal value names ("BaseDamage") as words, translated when the page's language has them
+  /** @param {string} n */
   const words = (n) => t(n.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/_/g, " "));
 
   $("patch").textContent = t("Patch {v}", { v: ((m) => (m ? `${+m[1] >= 10 && +m[1] < 20 ? +m[1] + 10 : +m[1]}.${+m[2]}` : D.patch))(/^(\d+)\.(\d+)/.exec(D.patch)) });
 
   // ---- Tabs (?tab= or #hash picks one, so other pages can link straight to it)
-  const tabs = [...document.querySelectorAll("[data-tab]")];
+  const tabs = [.../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("[data-tab]"))];
+  /** @param {string | null | undefined} id */
   function show(id) {
     if (!tabs.some((x) => x.dataset.tab === id)) id = "overview";
     for (const x of tabs) x.setAttribute("aria-selected", String(x.dataset.tab === id));
@@ -36,12 +47,13 @@ I18N.ready.then(() => {
 
   // ---- Overview
   const R = D.rules, B = R.balance, F = R.onFire.values;
-  $("hero").src = D.hero;
+  /** @type {HTMLImageElement} */ ($("hero")).src = D.hero;
   $("overview-intro").textContent = (R.augmentLevels.length
     ? t("ARAM: Mayhem is ARAM on the Howling Abyss with Arena-style augments. You pick an augment from a hand of Silver, Gold or Prismatic cards at levels {levels}, and you can reroll the hand.", { levels: list(R.augmentLevels.map(String)) })
     : t("ARAM: Mayhem is ARAM on the Howling Abyss with Arena-style augments. You pick an augment from a hand of Silver, Gold or Prismatic cards at set levels, and you can reroll the hand.")) +
     " " + t("Some augments are quests: hit a goal during the game and they turn into something bigger, including items you can't buy anywhere else.");
   const total = Object.values(D.augmentCounts).reduce((a, b) => a + b, 0);
+  /** @type {[string, number][]} */
   const facts = [
     ["Augments in the pool", total],
     ["Silver", D.augmentCounts.Silver],
@@ -57,7 +69,9 @@ I18N.ready.then(() => {
     .join("");
 
   // ---- Rules
+  /** @param {number} x */
   const pct = (x) => `${fmt(x * 100)}%`;
+  /** @type {[string, string[]][]} */
   const rules = [
     ["Augments", [
       t("One augment at levels {levels}.", { levels: R.augmentLevels.join(t(", ")) }),
@@ -91,6 +105,7 @@ I18N.ready.then(() => {
         { heal: pct(-F.GrievousAmount), melee: pct(F.DamageTakenAmp_Melee - 1), ranged: pct(F.DamageTakenAmp_Range - 1) })]],
   ];
   const M = R.mechanics || {};
+  /** @param {number} sec */
   const mins = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
   const crit = M.critConversion;
   if (crit) rules[1][1].push(t("Each 1% over 100% gives {ad} Attack Damage or {ap} Ability Power.", { ad: fmt(crit.adPerPercent), ap: fmt(crit.apPerPercent) }));
@@ -147,10 +162,11 @@ I18N.ready.then(() => {
   }
   const TU = R.turrets || [];
   if (TU.length) {
+    /** @type {Record<string, string>} */
     const names = { outer: "Outer turret", inhibitor: "Inhibitor turret", nexus: "Nexus turret" };
     $("turret-rows").innerHTML = TU.map((x) => `<tr><td>${esc(t(names[x.key] || x.key))}</td><td class="num">${fmt(x.hp)}</td><td class="num">${fmt(x.damage)}</td>
       <td class="num">${fmt(x.armor)} / ${fmt(x.mr)}</td><td class="num">${fmt(x.range)}</td><td class="num">${fmt(x.attackSpeed)}</td><td class="num">${fmt(x.gold)}</td><td class="num">${fmt(x.xp)}</td></tr>`).join("");
-    $("turret-note").textContent = TU.filter((x) => x.baseHp).map((x) => t("{turret}: {hp} health in Mayhem instead of {base}.", { turret: t(names[x.key] || x.key), hp: fmt(x.hp), base: fmt(x.baseHp) })).join(" ");
+    $("turret-note").textContent = TU.filter((x) => x.baseHp).map((x) => t("{turret}: {hp} health in Mayhem instead of {base}.", { turret: t(names[x.key] || x.key), hp: fmt(x.hp), base: fmt(/** @type {number} */ (x.baseHp)) })).join(" ");
     $("turret-card").hidden = false;
   }
   const S = R.surrender;
@@ -200,6 +216,7 @@ I18N.ready.then(() => {
       })
       .join("");
     $("odds-note").textContent = t("The chance that one augment you want is among the {cards} cards when a selection of its rarity comes up, if every augment of that rarity is equally likely. \"Using every reroll\" counts each reroll as a fresh card. The last column is the chance it shows up at least once if all {n} selections were that rarity.", { cards: AR.cards, n });
+    /** @type {{ name: string, icon: string, text: string, tier?: string, how?: string }[]} */
     const extra = [...(AR.selectionAugments || []).map((a) => ({ ...a, how: a.tier })),
       ...(AR.goldenReroll?.name ? [{ name: AR.goldenReroll.name, icon: AR.goldenReroll.icon, text: `${AR.goldenReroll.text} ${t("A reward from the Mayhem progression track, not an augment.")}` }] : [])];
     $("selection-list").innerHTML = extra
@@ -207,8 +224,10 @@ I18N.ready.then(() => {
       .join("");
     const T = D.track;
     if (T) {
+      /** @param {string} d */
       const day = (d) => I18N.date(`${d}T12:00:00Z`, { month: "short", day: "numeric", year: "numeric" });
       const augs = T.levels.filter((r) => r.kind === "Augment").length;
+      /** @type {Record<string, string>} */
       const PER = { minute: "{xp} XP per minute", day: "{xp} XP per day", week: "{xp} XP per week", once: "{xp} XP (once)" };
       $("track-card").hidden = false;
       $("track-title").textContent = T.name;
@@ -241,6 +260,7 @@ I18N.ready.then(() => {
   }
 
   // ---- Items
+  /** @param {number} n */
   const exact = (n) => I18N.num(n, 4);
   $("items-intro").textContent = t("{n} items have their own values in Mayhem. Each row is one value that changes.", { n: D.itemChanges.length });
   $("item-changes").innerHTML = D.itemChanges
