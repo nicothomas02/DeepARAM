@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "{pct}% {what} مقارنة بالافتراضي الواقعي",
  "Only Realistic fights can go to The Kitchen.": "يمكن إرسال المعارك الواقعية فقط إلى The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "يلعب المعارك كما يلعبها اللاعبون: تأخر في رد الفعل، وتوقيت وقراءة غير مثاليين، ودون معرفة ما سيحدث لاحقًا. الوضع الافتراضي.",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "حساب مباشر مع إيقاف كل عوامل الواقعية، مثل توقيت مثالي للعناصر (Zhonya على الضربة القاتلة تمامًا). الأفضل لمقارنة الأرقام الخام."
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "حساب مباشر مع إيقاف كل عوامل الواقعية، مثل توقيت مثالي للعناصر (Zhonya على الضربة القاتلة تمامًا). الأفضل لمقارنة الأرقام الخام.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: معارك واقعية (معدلات هجوم من مباريات حقيقية، مهارات موجّهة يتم تفاديها، قدرات أعداء تخطئ)؛ 0: حساب بسيط، كل فرصة هجوم مستغلة وكل ضربة تصيب"
 }

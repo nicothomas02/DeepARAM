@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "{pct} % {what} ggü. realistischem Standard",
  "Only Realistic fights can go to The Kitchen.": "Nur realistische Kämpfe können in The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Spielt Kämpfe wie echte Spieler: Reaktionszeit, unperfektes Timing und Einschätzungen, kein Wissen über das, was kommt. Der Standard.",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Reine Rechnung ohne alle Realismus-Faktoren, etwa perfektes Item-Timing (Zhonyas genau beim tödlichen Treffer). Am besten für den Vergleich reiner Zahlen."
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Reine Rechnung ohne alle Realismus-Faktoren, etwa perfektes Item-Timing (Zhonyas genau beim tödlichen Treffer). Am besten für den Vergleich reiner Zahlen.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistische Kämpfe (Angriffsraten aus echten Spielen, ausgewichene Skillshots, gegnerische Fähigkeiten, die verfehlen); 0: einfache Berechnung, jedes Angriffsfenster genutzt und jeder Treffer sitzt"
 }

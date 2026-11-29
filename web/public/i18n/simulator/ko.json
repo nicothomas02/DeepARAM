@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "현실적 기본값 대비 {what} {pct}%",
  "Only Realistic fights can go to The Kitchen.": "현실적 전투만 The Kitchen에 보낼 수 있습니다.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "실제 플레이어처럼 싸웁니다: 반응 지연, 불완전한 타이밍과 판단, 앞일을 모르는 상태. 기본값입니다.",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "모든 현실성 요소를 끈 단순 계산입니다. 예를 들어 아이템 타이밍이 완벽합니다(존야를 정확히 치명타 순간에 사용). 순수 수치 비교에 가장 좋습니다."
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "모든 현실성 요소를 끈 단순 계산입니다. 예를 들어 아이템 타이밍이 완벽합니다(존야를 정확히 치명타 순간에 사용). 순수 수치 비교에 가장 좋습니다.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: 현실적인 전투(실제 게임 기반 공격 빈도, 회피되는 논타겟 스킬, 빗나가는 적 스킬), 0: 단순 계산(모든 공격 기회 사용, 모든 공격 적중)"
 }
