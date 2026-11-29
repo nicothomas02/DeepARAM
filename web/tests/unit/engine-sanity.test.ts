@@ -116,7 +116,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
         if (!explained) flag(kn.has(i) ? "off-type item (in a public build)" : "off-type item (in no public build)", champ.id, `${i} ${at}`, i);
       }
       // 2. crit items on an ability champion with no crit source (Jeweled Gauntlet, a crit augment, owned crit)
-      if (apShare >= 0.6) for (const i of open) if (tags(i).has("crit") && legend(i) && !s.taken.some((a) => JEWELED.has(a)) && !augStyles.has("crit") && !ownedLeg.some((o) => tags(o).has("crit"))) flag("crit item, no crit source", champ.id, `${i} ${at}`, i);
+      // (an on-hit crit item, Runaan's, on an on-hit champion is an on-hit buy: Nico 2026-11-29, AP Kog'Maw)
+      const onhitChamp = (champ.styleShare?.onhit ?? 0) >= 0.03;
+      if (apShare >= 0.6) for (const i of open) if (tags(i).has("crit") && !(onhitChamp && tags(i).has("onhit")) && legend(i) && !s.taken.some((a) => JEWELED.has(a)) && !augStyles.has("crit") && !ownedLeg.some((o) => tags(o).has("crit"))) flag("crit item, no crit source", champ.id, `${i} ${at}`, i);
       // 3. any unbought item that no public build of the champion uses and that no rule explains (lit, swap, timing)
       const lit = new Set([...out.lit.map((l) => ownedId(itemId(l.item.icon))), ...out.swaps.map((x) => ownedId(itemId(x.item.icon)))]);
       for (const i of open) if (legend(i) && !kn.has(i) && !lit.has(i)) {
@@ -141,7 +143,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       //    slot free (a full inventory needs a sell first, the sell tips' call: 31 of 41 real moments 2026-11-28)
       for (const p of pairs) if (s.game.items.length < 6 && s.taken.includes(p.augment) && !path.includes(p.item) && !owned.has(p.item) && open.length > 0 && kn.has(p.item)) flag(`augment item missing (${p.augmentName} -> ${p.itemName})`, champ.id, at, p.item);
       // 7. an augment after which players build the other damage type, and the path still has none of it
-      for (const to of switchTo) if (kind !== "mixed" && to !== kind && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
+      //    (only to a type the champion's own players build, 3%+ of their legendaries: the switch data is pooled across
+      //    champions, and Nico 2026-11-28 rules out borrowing; Diana builds AD in 1.4%, Caitlyn AP in 0.2%)
+      for (const to of switchTo) if (kind !== "mixed" && to !== kind && (champ.typeShare?.[to as "ap" | "ad"] ?? 1) >= 0.03 && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
     }
     const summary = Object.fromEntries([...flags].sort((a, b) => b[1].n - a[1].n).map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size, top: [...f.champs].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, x]) => `${c} ${x}`), examples: f.ex }]));
     console.log(JSON.stringify({ plans: n, flags: summary }, null, 1));
