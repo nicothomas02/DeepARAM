@@ -1,6 +1,7 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod archive;
 mod augscan;
 mod companion;
 mod headliner;
@@ -611,6 +612,8 @@ fn main() {
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
             updater::watch(handle.clone());
+            // The owner's game backup to the private repo (owner PC only).
+            archive::watch(handle.clone());
             // Started again by an automatic update: say so once.
             let updated = {
                 let running = handle.package_info().version.to_string();

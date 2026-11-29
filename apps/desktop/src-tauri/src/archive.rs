@@ -1,0 +1,299 @@
+// The owner's game backup (owner PC only, its `record-offers` file): new Mayhem games, their timelines and the
+// owner recording's offer log go to the private repo's archive (nicothomas02/DeepARAM-PC, archive/), as the old
+// Python app's nightly push did until 2026-11-27 (deeparam.py nightly_push, tools/archive_sync.py). The test-case
+// miner, Quality history, weekly lists and models read that archive.
+//
+// Same layout as before: archive/games/<gameId>.json.gz (the client's match-history game with "killMap" and
+// "curves" added, as importer/mayhem_import.py saved it) and archive/timelines/<gameId>.json.gz (the full timeline).
+// The owner app's own offer log goes to archive/owner-app/offers.jsonl (its own format, so the old app's
+// archive/offers.jsonl is left alone).
+//
+// Runs while League isn't in a game. Uses the GitHub CLI's sign-in on this PC (`gh auth token`) and git, both hidden,
+// with the token passed per command (nothing stored). A blob-less, sparse clone: only new files are sent.
+
+use std::collections::BTreeSet;
+use std::fs;
+use std::io::Write;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::thread;
+use std::time::Duration;
+
+use serde_json::{json, Value};
+use tauri::{AppHandle, Manager};
+
+const REPO: &str = "https://github.com/nicothomas02/DeepARAM-PC.git";
+const COMMITTER: (&str, &str) = ("nicothomas02", "24816836+nicothomas02@users.noreply.github.com");
+/// How often to look for new games (a game's timeline can take a while to appear in the client).
+const EVERY: Duration = Duration::from_secs(15 * 60);
+/// The newest games looked at each time.
+const RECENT: usize = 40;
+
+pub fn watch(app: AppHandle) {
+    thread::spawn(move || {
+        thread::sleep(Duration::from_secs(120));
+        loop {
+            if crate::owner_pc(app.clone()) {
+                if let Err(e) = sync(&app) {
+                    log(&app, &format!("archive: {e}"));
+                }
+            }
+            thread::sleep(EVERY);
+        }
+    });
+}
+
+fn log(app: &AppHandle, msg: &str) {
+    let Ok(dir) = app.path().app_data_dir() else { return };
+    if let Ok(mut f) = fs::OpenOptions::new().create(true).append(true).open(dir.join("archive-log.txt")) {
+        let _ = writeln!(f, "{} {msg}", now_secs());
+    }
+}
+
+fn now_secs() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+/// Kills as [seconds, x, y, killerId, victimId] (importer/mayhem_import.py compact_kills).
+pub(crate) fn compact_kills(timeline: &Value) -> Value {
+    let mut kills = Vec::new();
+    for frame in timeline["frames"].as_array().into_iter().flatten() {
+        for ev in frame["events"].as_array().into_iter().flatten() {
+            if !ev["type"].as_str().is_some_and(|t| t.eq_ignore_ascii_case("CHAMPION_KILL")) {
+                continue;
+            }
+            let (Some(x), Some(y)) = (ev["position"]["x"].as_i64(), ev["position"]["y"].as_i64()) else { continue };
+            let secs = (ev["timestamp"].as_f64().unwrap_or(0.0) / 1000.0).round() as i64;
+            kills.push(json!([secs, x, y, ev["killerId"].as_i64().unwrap_or(0), ev["victimId"].as_i64().unwrap_or(0)]));
+        }
+    }
+    Value::Array(kills)
+}
+
+/// Each player's [total gold, xp] per frame (compact_curves).
+pub(crate) fn compact_curves(timeline: &Value) -> Value {
+    let mut curves = serde_json::Map::new();
+    for frame in timeline["frames"].as_array().into_iter().flatten() {
+        for (pid, pf) in frame["participantFrames"].as_object().into_iter().flatten() {
+            if !pf.is_object() || pid.is_empty() || !pid.chars().all(|c| c.is_ascii_digit()) {
+                continue;
+            }
+            let entry = curves.entry(pid.clone()).or_insert_with(|| Value::Array(Vec::new()));
+            if let Value::Array(a) = entry {
+                a.push(json!([pf["totalGold"].as_i64().unwrap_or(0), pf["xp"].as_i64().unwrap_or(0)]));
+            }
+        }
+    }
+    Value::Object(curves)
+}
+
+fn gz(v: &Value) -> Vec<u8> {
+    let mut e = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+    let _ = e.write_all(v.to_string().as_bytes());
+    e.finish().unwrap_or_default()
+}
+
+fn hidden(cmd: &mut Command) -> &mut Command {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000);
+    }
+    cmd
+}
+
+/// A program on PATH, else where its installer puts it (an app started with Windows may not have the full PATH).
+fn program(name: &str, installed: &str) -> String {
+    let on_path = hidden(Command::new(name).arg("--version")).output().is_ok_and(|o| o.status.success());
+    if on_path || !Path::new(installed).exists() {
+        name.to_string()
+    } else {
+        installed.to_string()
+    }
+}
+
+fn gh_token() -> Option<String> {
+    let gh = program("gh", r"C:\Program Files\GitHub CLI\gh.exe");
+    let out = hidden(Command::new(gh).args(["auth", "token"])).output().ok()?;
+    let t = String::from_utf8(out.stdout).ok()?.trim().to_string();
+    (out.status.success() && !t.is_empty()).then_some(t)
+}
+
+struct Git {
+    dir: PathBuf,
+    header: String,
+    exe: String,
+}
+
+impl Git {
+    fn run(&self, cwd: &Path, args: &[&str]) -> Result<String, String> {
+        let user = format!("user.name={}", COMMITTER.0);
+        let mail = format!("user.email={}", COMMITTER.1);
+        let out = hidden(Command::new(&self.exe).current_dir(cwd).args(["-c", &self.header, "-c", &user, "-c", &mail]).args(args))
+            .output()
+            .map_err(|e| format!("git {}: {e}", args[0]))?;
+        if !out.status.success() {
+            let err = String::from_utf8_lossy(if out.stderr.is_empty() { &out.stdout } else { &out.stderr }).to_string();
+            return Err(format!("git {}: {}", args[0], err.trim().chars().rev().take(300).collect::<String>().chars().rev().collect::<String>()));
+        }
+        Ok(String::from_utf8_lossy(&out.stdout).to_string())
+    }
+    fn git(&self, args: &[&str]) -> Result<String, String> {
+        self.run(&self.dir, args)
+    }
+    /// A blob-less, sparse clone (only archive/meta.json checked out), brought to origin/main.
+    fn fresh(&self) -> Result<(), String> {
+        if !self.dir.join(".git").exists() {
+            let parent = self.dir.parent().ok_or("no parent")?;
+            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            let d = self.dir.to_string_lossy().to_string();
+            self.run(parent, &["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", REPO, &d])?;
+            self.git(&["sparse-checkout", "set", "--no-cone", "/archive/meta.json"])?;
+        }
+        self.git(&["fetch", "--depth", "1", "--filter=blob:none", "origin", "main"])?;
+        self.git(&["reset", "--hard", "FETCH_HEAD"])?;
+        Ok(())
+    }
+    /// The file names already in a folder of the repo (from the tree; no blobs needed).
+    fn names(&self, folder: &str) -> Result<BTreeSet<String>, String> {
+        let out = self.git(&["ls-tree", "--name-only", &format!("HEAD:{folder}")]).unwrap_or_default();
+        Ok(out.lines().map(str::to_string).collect())
+    }
+}
+
+/// New games and timelines to the archive. Nothing happens in a game, without the League client or the GitHub
+/// sign-in, or when nothing is new.
+fn sync(app: &AppHandle) -> Result<(), String> {
+    let Some(lcu) = crate::sharing::Lcu::find() else { return Ok(()) };
+    let phase = lcu.get("/lol-gameflow/v1/gameflow-phase").ok().and_then(|v| v.as_str().map(str::to_string));
+    if !matches!(phase.as_deref(), None | Some("None" | "Lobby" | "Matchmaking" | "EndOfGame" | "PreEndOfGame")) {
+        return Ok(());
+    }
+    let ids = crate::sharing::recent_mayhem(&lcu, RECENT).unwrap_or_default();
+    let base = app.path().app_data_dir().map_err(|e| e.to_string())?;
+    let offers = base.join("offers").join("offers.jsonl");
+    // what this PC already sent: no git at all when nothing is new
+    let sent_path = base.join("archive-sent.json");
+    let sent: Value = fs::read_to_string(&sent_path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
+    let has = |k: &str, id: u64| sent[k].as_array().is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(id)));
+    let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
+    let todo: Vec<u64> = ids.iter().copied().filter(|&id| !has("games", id) || !has("timelines", id)).collect();
+    if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
+        return Ok(());
+    }
+    let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
+    let header = format!("http.extraHeader=Authorization: Basic {}", crate::sharing::base64(format!("x-access-token:{token}").as_bytes()));
+    let dir = app.path().app_local_data_dir().map_err(|e| e.to_string())?.join("archive-repo");
+    let git = Git { dir, header, exe: program("git", r"C:\Program Files\Git\cmd\git.exe") };
+    let mut tries = 0;
+    loop {
+        git.fresh()?;
+        let games = git.names("archive/games")?;
+        let timelines = git.names("archive/timelines")?;
+        let (mut ng, mut nt) = (0, 0);
+        let mut paths: Vec<String> = Vec::new();
+        let mut now_games: Vec<u64> = Vec::new();
+        let mut now_tls: Vec<u64> = Vec::new();
+        for &id in &ids {
+            let gname = format!("{id}.json.gz");
+            let in_games = games.contains(&gname);
+            let in_tls = timelines.contains(&gname);
+            if in_games && in_tls {
+                now_games.push(id);
+                now_tls.push(id);
+                continue;
+            }
+            let timeline = if in_tls {
+                None
+            } else {
+                lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}")).ok().filter(|t| t["frames"].as_array().is_some_and(|f| !f.is_empty()))
+            };
+            if !in_games {
+                let Ok(mut game) = lcu.get(&format!("/lol-match-history/v1/games/{id}")) else { continue };
+                if game["gameId"].as_u64() != Some(id) {
+                    continue;
+                }
+                if let Some(t) = &timeline {
+                    game["killMap"] = compact_kills(t);
+                    game["curves"] = compact_curves(t);
+                }
+                let p = format!("archive/games/{gname}");
+                write(&git.dir.join(&p), &gz(&game))?;
+                paths.push(p);
+                ng += 1;
+            }
+            now_games.push(id);
+            if in_tls {
+                now_tls.push(id);
+            } else if let Some(t) = &timeline {
+                let p = format!("archive/timelines/{gname}");
+                write(&git.dir.join(&p), &gz(t))?;
+                paths.push(p);
+                nt += 1;
+                now_tls.push(id);
+            }
+        }
+        if offers_len > 0 {
+            let p = "archive/owner-app/offers.jsonl".to_string();
+            let bytes = fs::read(&offers).map_err(|e| e.to_string())?;
+            write(&git.dir.join(&p), &bytes)?;
+            paths.push(p);
+        }
+        let mut add = vec!["add", "--sparse", "--"];
+        add.extend(paths.iter().map(String::as_str));
+        if !paths.is_empty() {
+            git.git(&add)?;
+        }
+        let staged = git.git(&["diff", "--cached", "--name-only"])?;
+        if !staged.trim().is_empty() {
+            git.git(&["commit", "-m", &format!("Archive: {ng} new games, {nt} timelines (owner app)")])?;
+            match git.git(&["push", "origin", "HEAD:main"]) {
+                Ok(_) => log(app, &format!("archive: pushed {ng} games, {nt} timelines")),
+                Err(e) if tries < 2 => {
+                    // someone pushed meanwhile: start again from the new main
+                    tries += 1;
+                    log(app, &format!("archive: push retry ({e})"));
+                    continue;
+                }
+                Err(e) => return Err(e),
+            }
+        }
+        let mut s = sent.clone();
+        s["games"] = json!(now_games);
+        s["timelines"] = json!(now_tls);
+        s["offers_len"] = json!(offers_len);
+        let _ = fs::write(&sent_path, s.to_string());
+        return Ok(());
+    }
+}
+
+fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    if let Some(d) = path.parent() {
+        fs::create_dir_all(d).map_err(|e| e.to_string())?;
+    }
+    fs::write(path, bytes).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kills_and_curves_match_the_old_importer() {
+        let t = json!({"frames": [
+            {"participantFrames": {"1": {"totalGold": 500, "xp": 0}, "2": {"totalGold": 510, "xp": 10}}, "events": []},
+            {"participantFrames": {"1": {"totalGold": 900, "xp": 280}, "x": 3}, "events": [
+                {"type": "CHAMPION_KILL", "timestamp": 61499, "position": {"x": 100, "y": 200}, "killerId": 1, "victimId": 7},
+                {"type": "ITEM_PURCHASED", "timestamp": 62000},
+                {"type": "CHAMPION_KILL", "timestamp": 70000, "killerId": 2, "victimId": 8}
+            ]}
+        ]});
+        assert_eq!(compact_kills(&t), json!([[61, 100, 200, 1, 7]]));
+        assert_eq!(compact_curves(&t), json!({"1": [[500, 0], [900, 280]], "2": [[510, 10]]}));
+        let g = gz(&json!({"a": 1}));
+        let mut d = flate2::read::GzDecoder::new(&g[..]);
+        let mut s = String::new();
+        std::io::Read::read_to_string(&mut d, &mut s).unwrap();
+        assert_eq!(s, r#"{"a":1}"#);
+    }
+}

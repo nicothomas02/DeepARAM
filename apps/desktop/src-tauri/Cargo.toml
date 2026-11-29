@@ -22,6 +22,8 @@ ureq = { version = "3", features = ["json"] }
 augtrack = { path = "../../../crates/augtrack" }
 # The random sharing key (sharing.rs); already in the build through Tauri.
 getrandom = "0.3"
+# The owner's game backup (archive.rs) gzips games and timelines as the old app did (already in the build).
+flate2 = "1"
 
 # Reads augment offers off the screen (screen copy and Windows' built-in text recognition) and lists running
 # programs without starting one. Same version Tauri already uses, so nothing extra to build.
