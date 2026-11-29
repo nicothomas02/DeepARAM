@@ -16,6 +16,20 @@ The code behind [deeparam.com](https://deeparam.com): ARAM Mayhem tier lists, a 
 | `dashboard/`, `importer/` | My Stats: the personal stats page and the League client importer (below) |
 | `apps/` | iPhone/iPad and Mac apps ([iOS](apps/ios/README.md), [iPad](apps/ipados/README.md), [macOS](apps/macos/README.md)) |
 
+## Languages
+
+| Language | What it's used for |
+| --- | --- |
+| TypeScript (React, Next.js) | The website in `web/`, including the build engine (`web/src/lib/engine/`) that the site and the desktop apps share |
+| Python | The data pipeline (`data/`: stats, estimates, PBE changes), the simulator's tools, research scripts and their tests |
+| C++ | The damage simulator's fight core (`simulator/src/`) |
+| JavaScript | Older standalone pages embedded in the site: the Lab tools (`tools/fun/`), the replay viewer (`simulator/viewer/`) and the Info guide (`guide/`) |
+| Rust | The Windows and Linux desktop app shell (Tauri, `apps/desktop/src-tauri/`) and the `crates/augtrack` augment tracker |
+| Swift | The iPhone, iPad and Mac apps (`apps/ios`, `apps/ipados`, `apps/macos`, shared code in `apps/shared`) |
+| HTML and CSS | Page markup and styles across the site and the embedded pages |
+
+The Android apps (Kotlin) were removed on 2026-11-29 after the Android app was cancelled. The last commit with them is 427935d8c.
+
 How the numbers are made (statistics, estimates, Simulator): [docs/methodology.md](docs/methodology.md).
 
 A folder with a `site-tab.json` is embedded into the site by `web/scripts/sync-embeds.mjs`.
