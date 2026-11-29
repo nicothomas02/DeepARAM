@@ -297,5 +297,6 @@
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "リアルさの要素をすべてオフにした単純計算です。たとえばアイテムのタイミングが完璧（ゾーニャはとどめの一撃ちょうどに発動）。素の数値の比較に最適です。",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: リアルな戦闘（実戦データに基づく攻撃頻度、回避されるスキルショット、外れる敵スキル）、0: 単純計算（すべての攻撃機会を使い、すべての攻撃が命中）",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "現実的なゾーニャ: 体力が最大値のこの割合を下回ったのが見えたら押す",
- "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "現実的なゾーニャ: 体力がそこまで減ったのを見てから押すまでの秒数（平均）"
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "現実的なゾーニャ: 体力がそこまで減ったのを見てから押すまでの秒数（平均）",
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: 連続時間、30: League のサーバーティック（行動はティックで始まり、ティックの間に終わる行動は次のティックで完了）"
 }

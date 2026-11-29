@@ -11,6 +11,9 @@ order, spells) for augment-driven skew, and the standing build rules, on the liv
 | `dump-cards.ts` | Dumps every champion's card as the site page and the apps' overlay (quick-build) build it: start, path, boots slot, situational, skills, spells. `cd web && npx vite-node --config vitest.config.ts ../research/rule-audit/dump-cards.ts out.json` |
 | `rule-checks.ts` | Standing-rule checks over the live cards: situational floor, unique groups, crit cut, data taken from other champions. Same command. |
 | `augment_skew.py` | Archive (all ten players, 1,257 games): which augments make holders buy each start item, first item, core item, held item or boots timing more than the same champions' other players (only augments taken before the decision; z >= 3). Then, on AramHex 16.23, the share of each card choice those augments account for (champion's augment pick rate x relative rise, so a champion that rarely buys an item isn't credited with the pooled absolute rise) and the win-rate points those players carry (champion x augment win rate). |
+| `threshold_sweep.py` | Arbitrary-rules review: 14 card thresholds at half and double, each scored with the fair test (all tie). |
+| `converter_paths.ts` | Each champion's planned path with each converter augment held (`OFF=rule1,rule2` turns engine rules off); run before and after a converter-timing.json change and diff. |
+| `role_weights_sims.py`, `role_weights_fit.py` | The simulator's role weights (champion_upgrades.py ROLE_WEIGHTS) refit to real Pentakill Empower results: held-out 16.23 regret 1.21 -> 0.99 pts, but 2-fold across champions +0.00 +- 0.08, so no change. |
 | `apply_augment_free.py` | Counterfactual: takes those players out of a tree's inputs (must-have holds, item, start and six-item build win rates) so its cards can be dumped and scored with `research/build-path/card_fair.py`. |
 
 ## Results
@@ -58,3 +61,23 @@ the item's), so it waits for Nico.
 - Spells: chosen in champ select before any augment, so augments can't push them. Skill orders: the first augment
   comes before the first level-up; the archive's skill level-ups live on the XPS, not measured here. Pentakill picks
   (HEAVY Q etc., which empower one ability) are 2.3% of archive players.
+
+**Building an augment item without the augment** (`blind_followers.py`, Nico 2026-11-29: some public builds copy a
+build that needs an augment they don't have). Archive players of a champion whose item is 30%+ augment-driven, first
+three legendaries holding it vs not, within champion x legendary count:
+
+| Players | Gap (pp) |
+| --- | --- |
+| Without any driver augment | -1.4 +- 1.2 (shipped table data/estimates/augment_free.json: -0.8 +- 1.1) |
+| With a driver augment | +0.1 +- 1.0 (+1.0 +- 0.9) |
+| Control: items under 5% driven, no driver | +0.5 +- 0.9 (+1.8 +- 1.0) |
+
+Copiers do about 2 to 2.6 pp worse than the usual item-buyer gap: suggestive, within noise. Rows are player x item,
+so the errors are, if anything, too small.
+
+**Shipped (Nico chose "Yes, everywhere (estimated)", 2026-11-29).** data/estimates/augment_drivers.py (archive, by hand)
+and augment_free.py (daily, fill.yml) feed the card's DeepScore (champion-page.ts augmentFree, card-score.ts scoreRows):
+single items, starts and six-item builds rank without augment-driven players, shown numbers unchanged. Live: 12 starts,
+19 paths and situational picks on 51 champions change; fair test -0.1 +- 0.3, augment-aware +0.6 +- 0.3. Must-haves
+follow in an engine-queue PR (core-strictness.json is bundled into the engine): 404 -> 324 must-haves on 78 champions, 11 card
+paths, fair test +0.2 +- 0.2. The committed core-strictness.json was already 19 lists behind a fresh regen (daily data).

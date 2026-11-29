@@ -1,0 +1,495 @@
+{
+"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree (recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
+"augments": {
+"1048": {
+"annie": {
+"alts": [],
+"gain": 7.55,
+"item": 123430,
+"slot": 2,
+"vs": 6653
+},
+"cassiopeia": {
+"alts": [],
+"gain": 3.23,
+"item": 3039,
+"slot": 4,
+"vs": 3116
+},
+"yasuo": {
+"alts": [],
+"gain": 2.75,
+"item": 3039,
+"slot": 2,
+"vs": 123430
+},
+"yorick": {
+"alts": [],
+"gain": 4.38,
+"item": 3039,
+"slot": 3,
+"vs": 6662
+}
+},
+"1205": {
+"cassiopeia": {
+"alts": [],
+"gain": 1.18,
+"item": 3161,
+"slot": 3,
+"vs": 6653
+},
+"fizz": {
+"alts": [],
+"gain": 2.32,
+"item": 6692,
+"slot": 4,
+"vs": 6655
+},
+"gangplank": {
+"alts": [],
+"gain": 3.5,
+"item": 3302,
+"slot": 3,
+"vs": 3031
+},
+"gragas": {
+"alts": [],
+"gain": 3.15,
+"item": 3161,
+"slot": 4,
+"vs": 4646
+},
+"kassadin": {
+"alts": [],
+"gain": 11.72,
+"item": 6692,
+"slot": 2,
+"vs": 3003
+},
+"kennen": {
+"alts": [],
+"gain": 2.6,
+"item": 3031,
+"slot": 4,
+"vs": 3157
+},
+"leblanc": {
+"alts": [],
+"gain": 2.38,
+"item": 3161,
+"slot": 4,
+"vs": 4646
+},
+"tryndamere": {
+"alts": [],
+"gain": 7.53,
+"item": 3508,
+"slot": 3,
+"vs": 3031
+},
+"zeri": {
+"alts": [],
+"gain": 16.12,
+"item": 3302,
+"slot": 3,
+"vs": 3031
+}
+},
+"1206": {
+"graves": {
+"alts": [],
+"gain": 4.33,
+"item": 3115,
+"slot": 4,
+"vs": 126697
+},
+"jhin": {
+"alts": [],
+"gain": 3.4,
+"item": 3100,
+"slot": 4,
+"vs": 3094
+},
+"khazix": {
+"alts": [],
+"gain": 5.9,
+"item": 3115,
+"slot": 2,
+"vs": 6699
+},
+"lucian": {
+"alts": [],
+"gain": 1.18,
+"item": 3115,
+"slot": 4,
+"vs": 6696
+},
+"pantheon": {
+"alts": [],
+"gain": 6.7,
+"item": 3102,
+"slot": 2,
+"vs": 3083
+},
+"rengar": {
+"alts": [],
+"gain": 2.67,
+"item": 3115,
+"slot": 2,
+"vs": 6676
+},
+"tristana": {
+"alts": [],
+"gain": 3.9,
+"item": 3115,
+"slot": 4,
+"vs": 6675
+},
+"vi": {
+"alts": [],
+"gain": 3.48,
+"item": 3115,
+"slot": 2,
+"vs": 6676
+},
+"volibear": {
+"alts": [],
+"gain": 2.98,
+"item": 123430,
+"slot": 4,
+"vs": 4645
+},
+"warwick": {
+"alts": [],
+"gain": 5.92,
+"item": 3116,
+"slot": 3,
+"vs": 3065
+}
+},
+"2016": {
+"diana": {
+"alts": [],
+"gain": 2.27,
+"item": 2503,
+"slot": 3,
+"vs": 4633
+},
+"gwen": {
+"alts": [],
+"gain": 2.08,
+"item": 3118,
+"slot": 4,
+"vs": 4633
+},
+"volibear": {
+"alts": [],
+"gain": 1.18,
+"item": 2503,
+"slot": 3,
+"vs": 4633
+},
+"yorick": {
+"alts": [],
+"gain": 2.23,
+"item": 2503,
+"slot": 2,
+"vs": 6610
+}
+},
+"2018": {
+"rumble": {
+"alts": [],
+"gain": 3.2,
+"item": 3046,
+"slot": 4,
+"vs": 3118
+},
+"varus": {
+"alts": [],
+"gain": 3.88,
+"item": 3078,
+"slot": 4,
+"vs": 3153
+},
+"yorick": {
+"alts": [],
+"gain": 3.8,
+"item": 2510,
+"slot": 2,
+"vs": 6610
+}
+},
+"3018": {
+"kindred": {
+"alts": [],
+"gain": 4.33,
+"item": 6673,
+"slot": 4,
+"vs": 3153
+},
+"tristana": {
+"alts": [],
+"gain": 7.42,
+"item": 6673,
+"slot": 4,
+"vs": 6675
+},
+"tryndamere": {
+"alts": [],
+"gain": 8.55,
+"item": 2523,
+"slot": 2,
+"vs": 3046
+},
+"varus": {
+"alts": [],
+"gain": 4.88,
+"item": 6673,
+"slot": 4,
+"vs": 3153
+}
+},
+"3058": {
+"briar": {
+"alts": [],
+"gain": 14.5,
+"item": 3181,
+"slot": 3,
+"vs": 2517
+},
+"diana": {
+"alts": [],
+"gain": 10.55,
+"item": 3031,
+"slot": 3,
+"vs": 4633
+},
+"garen": {
+"alts": [],
+"gain": 3.7,
+"item": 6672,
+"slot": 3,
+"vs": 3031
+},
+"gnar": {
+"alts": [],
+"gain": 3.0,
+"item": 3181,
+"slot": 4,
+"vs": 3078
+},
+"tristana": {
+"alts": [],
+"gain": 3.9,
+"item": 3508,
+"slot": 4,
+"vs": 6675
+},
+"vi": {
+"alts": [],
+"gain": 3.58,
+"item": 3181,
+"slot": 4,
+"vs": 6333
+},
+"viego": {
+"alts": [],
+"gain": 2.25,
+"item": 3181,
+"slot": 3,
+"vs": 6333
+},
+"yasuo": {
+"alts": [],
+"gain": 1.62,
+"item": 3181,
+"slot": 3,
+"vs": 6333
+},
+"yunara": {
+"alts": [],
+"gain": 7.4,
+"item": 3748,
+"slot": 2,
+"vs": 3085
+}
+},
+"3059": {
+"diana": {
+"alts": [],
+"gain": 5.47,
+"item": 2503,
+"slot": 3,
+"vs": 4633
+},
+"gwen": {
+"alts": [],
+"gain": 3.05,
+"item": 3118,
+"slot": 4,
+"vs": 4633
+},
+"kassadin": {
+"alts": [],
+"gain": 1.88,
+"item": 2503,
+"slot": 3,
+"vs": 3089
+},
+"kayle": {
+"alts": [],
+"gain": 6.62,
+"item": 2503,
+"slot": 2,
+"vs": 2510
+},
+"locke": {
+"alts": [],
+"gain": 1.8,
+"item": 2503,
+"slot": 3,
+"vs": 3089
+},
+"volibear": {
+"alts": [],
+"gain": 2.48,
+"item": 2503,
+"slot": 2,
+"vs": 2510
+},
+"xinzhao": {
+"alts": [],
+"gain": 1.8,
+"item": 2503,
+"slot": 2,
+"vs": 2510
+}
+},
+"3063": {
+"graves": {
+"alts": [],
+"gain": 1.75,
+"item": 3078,
+"slot": 2,
+"vs": 3031
+},
+"illaoi": {
+"alts": [],
+"gain": 8.95,
+"item": 3078,
+"slot": 3,
+"vs": 2501
+},
+"nocturne": {
+"alts": [],
+"gain": 1.05,
+"item": 3078,
+"slot": 2,
+"vs": 6696
+},
+"sett": {
+"alts": [],
+"gain": 1.57,
+"item": 3181,
+"slot": 2,
+"vs": 2501
+},
+"sivir": {
+"alts": [],
+"gain": 2.75,
+"item": 3071,
+"slot": 4,
+"vs": 6675
+},
+"skarner": {
+"alts": [],
+"gain": 3.25,
+"item": 124011,
+"slot": 2,
+"vs": 3083
+},
+"talon": {
+"alts": [],
+"gain": 2.05,
+"item": 3078,
+"slot": 2,
+"vs": 6696
+},
+"urgot": {
+"alts": [],
+"gain": 11.1,
+"item": 3073,
+"slot": 3,
+"vs": 2501
+}
+}
+},
+"contradicted": [
+[
+1048,
+3032
+],
+[
+1048,
+3085
+],
+[
+1129,
+3116
+],
+[
+1129,
+4646
+],
+[
+1205,
+3116
+],
+[
+1205,
+4629
+],
+[
+1206,
+3089
+],
+[
+1206,
+4645
+],
+[
+1206,
+6655
+],
+[
+1206,
+6696
+],
+[
+2016,
+3508
+],
+[
+2018,
+3115
+],
+[
+3018,
+2512
+],
+[
+3018,
+3032
+],
+[
+3018,
+3046
+],
+[
+3018,
+3095
+]
+]
+}

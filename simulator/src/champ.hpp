@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "json.hpp"
@@ -19,8 +20,9 @@ using yunara::EnemyProfile;
 using yunara::Scenario;
 
 // Flat numeric properties: stats and effect parameters by name.
-using Bag = std::map<std::string, double>;
-double get(const Bag& b, const std::string& key, double fallback = 0.0);
+// Keys compare without building a std::string (std::less<>), so get(bag, "key") costs no allocation.
+using Bag = std::map<std::string, double, std::less<>>;
+double get(const Bag& b, std::string_view key, double fallback = 0.0);
 
 enum class DamageType { Physical, Magic, True };
 enum class HitTarget { Flat, MaxHp, CurrentHp, MissingHp };
@@ -148,6 +150,17 @@ struct Ability {
     // The model a replay draws for the summon (pet "model", e.g. "daisy"), and for an ability that
     // puts one down where it's aimed for its duration ("summon", e.g. Annie's "tibbers"). Trace only.
     std::string petModel, summon;
+    // Azir's Sand Soldiers, for the replay only (no numbers change): "soldiers" on the on-hit ability (W) stocks
+    // soldierCharges, one back every recharge (the ability's hasted cooldown), each standing soldierStay seconds
+    // within soldierRange of the caster; the stab on an enemy comes from one within soldierReach of it, and one
+    // farther than soldierTether from the caster crumbles. "moves_soldiers" (Q) sends them all to where it lands;
+    // "soldier_wall" (R) raises wallCount of them across wallWidth, wallAhead in front of the caster, for wallStay.
+    std::string soldierModel;
+    double soldierStay = 0, soldierRange = 0, soldierReach = 0, soldierTether = 0;
+    int soldierCharges = 0;
+    bool movesSoldiers = false;
+    int wallCount = 0;
+    double wallWidth = 0, wallStay = 0, wallAhead = 0;
     std::vector<Hit> petHits, petSlam;
     // A drain around you rather than a summon (Swain's Demonic Ascension): with petAround its hits and
     // slams land on every enemy within that radius of you, each hit heals you for petHeal, and every
@@ -351,6 +364,10 @@ struct Library {
     // the live patch; data/pbe for the PBE patch).
     static Library load(const std::string& rulesPath, const Settings& settings = {}, const std::string& gameDir = "");
     const ChampionKit* find(const std::string& nameOrId) const;
+    // find's answers by lowercased id, lowercased name and champion number, built by load (a fight looks up
+    // every enemy's kit, so this is hot). Empty: find scans the list.
+    std::map<std::string, size_t, std::less<>> findIndex;
+    void buildFindIndex();
     // Sets a champion's cast order, e.g. "EQRW" (Q, W, E and R, each at most once). Throws if invalid.
     static void setCombo(ChampionKit& c, const std::string& combo);
     // The fight scenario for one champion: enemy pool without that champion and its
@@ -502,5 +519,8 @@ struct TeamResult {
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
 TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+
+// The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
+int cliMain(int argc, char** argv);
 
 }  // namespace mayhem

@@ -156,6 +156,7 @@ fn one_row(found: Vec<(f64, f64, f64, i64)>) -> Vec<(f64, f64, f64, i64)> {
 
 /// The card a click across at `x` landed on: the nearest card centre, if the click is within half the gap between
 /// cards of it (a click between or beside the cards, or on the reroll button's row below, is none of them).
+#[cfg(test)] // clicks map to cards in the shared tracker now (crates/augtrack)
 pub fn card_at(cards: &[(i64, f64)], x: f64) -> Option<i64> {
     if cards.len() < 2 {
         return None;
@@ -173,6 +174,29 @@ pub fn card_at(cards: &[(i64, f64)], x: f64) -> Option<i64> {
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn card_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32, i32) {
     (left + width / 10, top + height / 10, width * 8 / 10, height * 6 / 10)
+}
+
+/// The top strip of the game's window: the start-of-game announcement (top left, "Bit Rush Riven") and the
+/// headliner's own HUD panel (top right, K/DA's "COLLECT ALL CARDS"; NicoPC 2026-11-28).
+#[cfg_attr(not(windows), allow(dead_code))]
+pub fn hud_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32, i32) {
+    (left, top, width, height * 27 / 100)
+}
+
+/// Text lines in the HUD strip (hud_area), for the headliner (headliner.rs). None while League isn't in front.
+pub fn read_hud() -> Option<Vec<Line>> {
+    #[cfg(windows)]
+    return win::read_hud();
+    #[cfg(not(windows))]
+    None
+}
+
+/// The six HUD augment slots (hud.rs), each as the vector it is compared as. None while League isn't in front.
+pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
+    #[cfg(windows)]
+    return win::hud_slots();
+    #[cfg(not(windows))]
+    None
 }
 
 /// Halves a BGRA picture (each pixel the average of four), for screens wider than the recognizer reads well.
@@ -243,17 +267,55 @@ fn fake_screen() -> Option<Vec<Line>> {
     Some(rows.into_iter().map(|(text, x)| Line { text, x, y: 200.0, w: 180.0, h: 24.0 }).collect())
 }
 
-/// Whether the left mouse button is down, and where the pointer is on screen: read-only input state, the way any
-/// app can ask Windows for it (nothing is hooked or sent to the game). Used while an offer is up, to see which card
-/// the player clicked, so the companion learns the pick without a tap (Nico 2026-11-24: no taps in game).
+/// The left mouse button and where the pointer is on screen: read-only input state, the way any app can ask Windows
+/// for it (nothing is hooked or sent to the game). Used while an offer is up, to see which card the player clicked,
+/// so the companion learns the pick without a tap (Nico 2026-11-24: no taps in game). Gives (down now, pressed since
+/// the last call, x, y): the second catches a click between two samples (augtrack::Button). Only the click watcher
+/// may call it, since asking takes that bit; anything else that only needs the pointer uses `pointer_at`.
 #[cfg(windows)]
-pub fn mouse() -> Option<(bool, i32, i32)> {
+pub fn mouse() -> Option<(bool, bool, i32, i32)> {
     win::mouse()
 }
 
 #[cfg(not(windows))]
-pub fn mouse() -> Option<(bool, i32, i32)> {
+pub fn mouse() -> Option<(bool, bool, i32, i32)> {
     None
+}
+
+/// Where the pointer is on screen, without asking about the button.
+#[cfg(windows)]
+pub fn pointer_at() -> Option<(i32, i32)> {
+    win::pointer_at()
+}
+
+#[cfg(not(windows))]
+pub fn pointer_at() -> Option<(i32, i32)> {
+    None
+}
+
+/// The screen point is on League's window, with nothing over it there. A click there lands in League even while
+/// another window is active: the click that brings League back from the companion is also the pick (Fiora
+/// 2026-11-27 in the owner's old app: rounds 2-4 closed with no click seen while only the active window counted).
+#[cfg(windows)]
+pub fn point_on_league(x: i32, y: i32) -> bool {
+    win::point_on_league(x, y)
+}
+
+#[cfg(not(windows))]
+pub fn point_on_league(_x: i32, _y: i32) -> bool {
+    false
+}
+
+/// Owner test recording only: League's whole game window as a PNG (one per augment offer), so the screens can
+/// be played back later to test augment readers (ours and others) without a live game.
+#[cfg(windows)]
+pub fn save_game_frame(path: &std::path::Path) -> bool {
+    win::save_game_frame(path)
+}
+
+#[cfg(not(windows))]
+pub fn save_game_frame(_path: &std::path::Path) -> bool {
+    false
 }
 
 /// Screen reading works on Windows only (its built-in text recognition), or with a test game's fake screen.
@@ -285,12 +347,15 @@ mod win {
             System::WinRT::{RoInitialize, RO_INIT_MULTITHREADED},
             UI::{
                 Input::KeyboardAndMouse::{GetAsyncKeyState, VK_LBUTTON},
-                WindowsAndMessaging::{FindWindowW, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic},
+                WindowsAndMessaging::{
+                    FindWindowW, GetAncestor, GetClientRect, GetCursorPos, GetForegroundWindow, IsIconic,
+                    WindowFromPoint, GA_ROOT,
+                },
             },
         },
     };
 
-    use super::{card_area, halve, is_blank, Line};
+    use super::{card_area, halve, hud_area, is_blank, Line};
 
     /// The recognizer reads pictures up to about 2,600 pixels across; wider screens are halved first.
     const MAX_WIDTH: usize = 2000;
@@ -316,18 +381,34 @@ mod win {
     }
 
     pub fn league_in_front() -> bool {
-        unsafe {
-            FindWindowW(None, w!("League of Legends (TM) Client")).is_ok_and(|h| GetForegroundWindow() == h)
-        }
+        unsafe { FindWindowW(None, w!("League of Legends (TM) Client")).is_ok_and(|h| GetForegroundWindow() == h) }
     }
 
-    pub fn mouse() -> Option<(bool, i32, i32)> {
+    pub fn mouse() -> Option<(bool, bool, i32, i32)> {
         unsafe {
             let mut at = POINT::default();
             GetCursorPos(&mut at).ok()?;
-            // The high bit: the button is down right now.
-            let down = (GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16 & 0x8000) != 0;
-            Some((down, at.x, at.y))
+            // The high bit: the button is down right now. The low bit: it was pressed since the last call.
+            let st = GetAsyncKeyState(i32::from(VK_LBUTTON.0)) as u16;
+            Some((st & 0x8000 != 0, st & 1 != 0, at.x, at.y))
+        }
+    }
+
+    pub fn pointer_at() -> Option<(i32, i32)> {
+        unsafe {
+            let mut at = POINT::default();
+            GetCursorPos(&mut at).ok()?;
+            Some((at.x, at.y))
+        }
+    }
+
+    pub fn point_on_league(x: i32, y: i32) -> bool {
+        unsafe {
+            let Ok(league) = FindWindowW(None, w!("League of Legends (TM) Client")) else {
+                return false;
+            };
+            let under = WindowFromPoint(POINT { x, y });
+            !under.is_invalid() && (under == league || GetAncestor(under, GA_ROOT) == league)
         }
     }
 
@@ -375,6 +456,18 @@ mod win {
         }
     }
 
+    pub fn save_game_frame(path: &std::path::Path) -> bool {
+        let Some((x, y, w, h)) = game_window() else { return false };
+        let Some(px) = capture(x, y, w, h, w, h) else { return false };
+        let rgb: Vec<u8> = px.chunks_exact(4).flat_map(|p| [p[2], p[1], p[0]]).collect();
+        let Ok(file) = std::fs::File::create(path) else { return false };
+        let mut enc = png::Encoder::new(std::io::BufWriter::new(file), w as u32, h as u32);
+        enc.set_color(png::ColorType::Rgb);
+        enc.set_depth(png::BitDepth::Eight);
+        enc.set_compression(png::Compression::Fast);
+        enc.write_header().and_then(|mut wr| wr.write_image_data(&rgb)).is_ok()
+    }
+
     fn engine() -> Option<OcrEngine> {
         ENGINE.with(|e| {
             if e.borrow().is_none() {
@@ -393,11 +486,33 @@ mod win {
     }
 
     pub fn read_screen() -> Option<Vec<Line>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        read_area(card_area(gx, gy, gw, gh))
+    }
+
+    pub fn read_hud() -> Option<Vec<Line>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        read_area(hud_area(gx, gy, gw, gh))
+    }
+
+    pub fn hud_slots() -> Option<Vec<Vec<f32>>> {
+        let (gx, gy, gw, gh) = game_window()?;
+        if !league_in_front() || gw < 640 {
+            return None;
+        }
+        (0..6)
+            .map(|k| {
+                let (l, t, s) = crate::hud::slot_square(gw, gh, k);
+                // an all-dark copy (exclusive Fullscreen) just reads as empty slots
+                capture(gx + l, gy + t, s, s, s, s).map(|px| crate::hud::thumb(&px, s as usize))
+            })
+            .collect()
+    }
+
+    fn read_area((x, y, w, h): (i32, i32, i32, i32)) -> Option<Vec<Line>> {
         if !league_in_front() {
             return None;
         }
-        let (gx, gy, gw, gh) = game_window()?;
-        let (x, y, w, h) = card_area(gx, gy, gw, gh);
         if w < 64 || h < 64 {
             return None;
         }
@@ -482,7 +597,8 @@ mod tests {
         ];
         assert_eq!(match_offer(&lines, &names()), vec![1011, 1100, 1101]);
         // A list alone never makes an offer of more than one name.
-        let list = vec![line("Deft", 1300.0, 400.0), line("Blunt Force", 1300.0, 440.0), line("Mystic Punch", 1300.0, 480.0)];
+        let list =
+            vec![line("Deft", 1300.0, 400.0), line("Blunt Force", 1300.0, 440.0), line("Mystic Punch", 1300.0, 480.0)];
         assert!(match_offer(&list, &names()).len() <= 1);
     }
 
@@ -491,7 +607,10 @@ mod tests {
         let even = vec![(1, 100.0), (2, 400.0), (3, 700.0), (4, 1000.0)];
         assert_eq!(check_four(even.clone()), even);
         // A stray fourth beside three even cards: the three stay.
-        assert_eq!(check_four(vec![(9, 0.0), (1, 400.0), (2, 700.0), (3, 1000.0)]), vec![(1, 400.0), (2, 700.0), (3, 1000.0)]);
+        assert_eq!(
+            check_four(vec![(9, 0.0), (1, 400.0), (2, 700.0), (3, 1000.0)]),
+            vec![(1, 400.0), (2, 700.0), (3, 1000.0)]
+        );
         // No even set: no offer.
         assert!(check_four(vec![(1, 100.0), (2, 150.0), (3, 700.0), (4, 1000.0)]).is_empty());
         // Three cards are never touched.

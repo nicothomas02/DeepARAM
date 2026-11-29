@@ -58,6 +58,18 @@ const REVIEW = process.env.ENGINE_SELFPLAY_REVIEW === "1";
 /** ENGINE_SELFPLAY_ONLY=1174,2552: play only these games (of the GAMES with this SEED), to replay a saved case. */
 const ONLY = new Set((process.env.ENGINE_SELFPLAY_ONLY ?? "").split(",").filter(Boolean).map(Number));
 const THIN = Math.min(1, Math.max(0, Number(process.env.ENGINE_SELFPLAY_THIN ?? 0) || 0));
+/** ENGINE_SELFPLAY_GOLDEN=<folder>: engine parity corpus for another engine build (the native C++ app, Nico 2026-11-29:
+ *  "Make sure everything impacted by app change is properly adjusting"). Writes data.json (the engine's inputs: overlay
+ *  champions, damage kinds, augment picks, team fit) and calls.jsonl, one line per engine call this run makes:
+ *  {fn, args, out}. scripts/practice-sim/golden-replay.ts replays it on an engine build and diffs every output; a new
+ *  engine replaces this one only once every call matches. */
+const GOLDEN = process.env.ENGINE_SELFPLAY_GOLDEN;
+/** ENGINE_SELFPLAY_SEQUENCES=<file>: the true screen sequence of every game, for testing the app's screen readers
+ *  (Nico 2026-11-29: "For hardest/least predictable, try to find solutions and use practice simulator to test"): each
+ *  augment screen (time, level, tier, headliner extra screen, cards, each reroll and the pick) and, from a separate
+ *  random source so the games play as before, the enemies' augments by time (the truth a Tab-screen read must find).
+ *  research/readers/sequences.py turns it into timed reader cases with faults. */
+const SEQUENCES = process.env.ENGINE_SELFPLAY_SEQUENCES;
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
 
@@ -87,6 +99,10 @@ async function play(d: Data) {
   const cases: Case[] = [];
   const soft = new Map<string, number>();
   const steps: { g: number; champ: string; taken: number[]; game: GameState }[] = [];
+  const golden: string[] = [];
+  type Screen = { t: number; level: number; tier: string; extra: boolean; cards: number[]; steps: ({ reroll: number; from: number; to: number } | { pick: number; id: number })[] };
+  const sequences: { g: number; seed: number; player: string; champ: string; headliner: string | null; length: number; levels: number[]; screens: Screen[]; enemies: { champ: string; augments: { t: number; id: number }[] }[] }[] = [];
+  const rec = (fn: string, args: Record<string, unknown>, out: unknown) => { if (GOLDEN) golden.push(JSON.stringify({ fn, args, out })); };
   const byId = new Map(champs.map((c) => [c.id, c]));
   const roster = champs.map((c) => c.id).filter((a) => fit.champions[a] && E.keyIn(picks.champions, a));
   const tierOf = (id: number) => picks.augments[id]?.[1] ?? "";
@@ -116,11 +132,12 @@ async function play(d: Data) {
     const add = (check: string, strict: boolean, extra: Record<string, unknown>) => cases.push({ check, strict, champ: mine, g, player, seed: SEED, ...extra });
     const review = (kind: string, extra: Record<string, unknown>) => { if (REVIEW) add(`review: ${kind}`, false, extra); };
     const opts = rankPicks(fit, allies, [mine, ...bench]);
+    rec("rankPicks", { allies, options: [mine, ...bench] }, opts);
     for (const p of opts) if (![p.score, p.strength, p.fit].every(Number.isFinite)) add("champ select score not a number", true, { select: { mine, allies, bench, enemies }, option: p });
     if (opts.length !== new Set([mine, ...bench]).size) add("champ select dropped an option", true, { select: { mine, allies, bench, enemies }, options: opts.map((p) => p.id) });
     if (player === "engine" && opts[0] && !thin) mine = opts[0].id;
     if (thin) { thinTally.games++; thinTally.champGames.push(counts.champ(mine)); }
-    for (const team of [[...allies, mine], enemies]) { const e = teamEdge(fit, team); if (!Number.isFinite(e) || Math.abs(e) > 0.6) add("team edge out of range", true, { team, edge: e }); }
+    for (const team of [[...allies, mine], enemies]) { const e = teamEdge(fit, team); rec("teamEdge", { team }, e); if (!Number.isFinite(e) || Math.abs(e) > 0.6) add("team edge out of range", true, { team, edge: e }); }
 
     const champ = byId.get(mine)!, ck = E.keyIn(picks.champions, mine)!;
     const pool = picks.champions[ck].map((x) => x[0]);
@@ -129,7 +146,7 @@ async function play(d: Data) {
     const enemyU = enemies.map(() => r());
     const detours = [...ids(champ.situational), ...ids(champ.rest), ...(champ.laterSlots ?? []).flatMap((s) => ids(s.items))].filter(legend);
     const taken: number[] = [], seen: number[] = [], tiers: string[] = [], items: number[] = [];
-    let prev: { path: string; quiet: boolean } | null = null;
+    let prev: { path: string; quiet: boolean; game: GameState } | null = null;
     // the headliner, from its own source so games without one play as before
     const hr = rng(SEED * 31337 + g * 104729);
     const headliner = hr() < (thin ? 0.8 : 0.5) ? HEADLINERS[Math.floor(hr() * HEADLINERS.length)] : undefined;
@@ -138,12 +155,15 @@ async function play(d: Data) {
     if (hl === "kda" && hr() < 0.93) { let x = hr(); kdaAfter = KDA_AFTER.findIndex((p) => (x -= p) <= 0); if (kdaAfter < 0) kdaAfter = 4; }
     const superfansExtra = hl === "superfans" && hr() < 0.29;
     let extraTaken = 0, regular = 0;
+    const screensSeq: Screen[] = [], levelsSeq: number[] = [];
+    let cur: Screen | null = null;
     const members = Object.keys(E.STICKERS);
     const hlTally = tally(headliner ?? "none");
     hlTally.games++;
 
     for (let t = 0; t <= length; t += 60) {
       const level = levelAt(t, u);
+      levelsSeq.push(level);
       let newAug = false;
       const enemyState = enemies.map((e, i) => ({ champ: e, items: ids(byId.get(e)?.items).filter(legend).slice(0, [0, 1, 2, 3, 4, 5].filter((n) => (legendaryAt(n, enemyU[i]) ?? Infinity) <= t).length), level }));
       const game = (offer?: number[]): GameState => ({ champ: mine, items: [...items], level, t, gold: Math.floor(r() * 2500), dead: r() < 0.3,
@@ -159,6 +179,7 @@ async function play(d: Data) {
         if (cards.length < nCards) soft.set(`thin pool: fewer than ${nCards} ${tier} cards left`, (soft.get(`thin pool: fewer than ${nCards} ${tier} cards left`) ?? 0) + 1);
         if (!cards.length) return false;
         screens++; hlTally.screens++; if (extra) hlTally.extra++;
+        if (SEQUENCES) { cur = { t, level, tier, extra, cards: cards.map((c) => c.id), steps: [] }; screensSeq.push(cur); }
         const xp = { extraTaken, extraScreen: extra };
         const stickerOf = new Map<number, string>();
         const stick = (id: number) => { if (hl === "heartsteel" && r() < 1 / 3) { stickerOf.set(id, pick(members)); hlTally.stickers++; } };
@@ -174,11 +195,13 @@ async function play(d: Data) {
           const left = E.picksLeft(taken.length, headliner, xp);
           if (!Number.isFinite(left) || left < 0) add("picks left negative or not a number", true, { headliner, taken: [...taken], ...xp, left });
           ranked = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, stickers, ...xp });
+          rec("rankAugments", { champ: ck, taken: [...taken], opts: { seen: [...seen], tier, headliner, stickers, ...xp } }, ranked);
           const offerIds = cards.map((c) => c.id);
           const offered = ranked.filter((a) => offerIds.includes(a.id));
           const rerolled = cards.filter((c) => c.rerolled).map((c) => c.id);
           const ropts = { seen: [...seen], rerolled, champ: mine, headliner };
           const rr = offered.length >= 2 ? E.rerollAdvice(picks, ranked, offered, taken, ropts) : null;
+          if (rr) rec("rerollAdvice", { ranked, offered, taken: [...taken], opts: ropts }, rr);
           const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], headliner: headliner ?? null, extra: xp, stickers,
             ...(stickerOf.size ? { members: Object.fromEntries([...stickerOf].filter(([id]) => offerIds.includes(id))) } : {}),
             screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
@@ -197,7 +220,10 @@ async function play(d: Data) {
             const top = ok.length ? ok.reduce((x, y) => (y.score > x.score ? y : x)) : null;
             const bestA = offered.find((a) => a.id === rr.best);
             if (top && bestA && bestA.conflict) add("keeps a conflicting card", true, ctx);
-            if (top && bestA && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
+            // tieBreakTake: Take may be a near-tied card the tie-break picked, never one outside the best card's noise band
+            const tiedTop = !!rr.tie && rr.tie.id === rr.best && rr.tie.with.includes(top?.id ?? -1);
+            if (top && bestA && !tiedTop && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
+            if (rr.tie && (rr.tie.id !== rr.best || rr.cards?.[rr.best] === undefined)) add("tie-break pick is not the Take card", true, ctx);
             if (!Number.isFinite(rr.gain) || rr.beats < 0 || rr.beats > 1) add("reroll numbers not finite", true, ctx);
             if (!!rr.hacked !== (hl === "commandline" && !rerolled.length)) add("hacked reroll called on the wrong screen", true, ctx);
             // hackedWeakest (Nico 2026-11-29): on a hacked screen only the weakest card you won't take says Reroll
@@ -219,7 +245,12 @@ async function play(d: Data) {
             if (hl === "commandline" && ok[0] && ok[0].deep >= 59 && !offerIds.some((id) => rr.cards?.[id] === "take")) review("Command Line: every card says Reroll, the top one A tier or better", { ...ctx, id: ok[0].id });
             const keep = offered.find((a) => a.id === rr.best);
             const higher = ok.filter((a) => a.id !== rr.best && rr.cards?.[a.id] === "reroll" && keep && Math.round(a.deep) - Math.round(keep.deep) >= 2);
-            if (keep && higher.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: higher.map((a) => a.id) });
+            // a tie-break Take (Nico's order: held pair, potential, team, fewer players) over a near-tied higher card is its
+            // own line, so it doesn't hide the rest (run 5: 5,473 of 5,473 were tie-breaks)
+            const tb = rr.tie && rr.tie.id === keep?.id ? new Set(rr.tie.with) : new Set<number>();
+            const byTie = higher.filter((a) => tb.has(a.id)), other = higher.filter((a) => !tb.has(a.id));
+            if (keep && other.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: other.map((a) => a.id) });
+            if (keep && byTie.length) review(`tie-break Take on a lower DeepScore (${rr.tie!.why})`, { ...ctx, id: keep.id, higher: byTie.map((a) => a.id), gap: Math.max(...byTie.map((a) => Math.round(a.deep) - Math.round(keep.deep))) });
             if (Object.keys(stickers).length) {
               const plain = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, ...xp }).filter((a) => offerIds.includes(a.id) && !a.conflict);
               const pb = plain.length ? plain.reduce((x, y) => (y.score > x.score ? y : x)) : null;
@@ -241,6 +272,7 @@ async function play(d: Data) {
             if (thin && player === "random") thinTally.augGames.push(counts.aug(mine, choice));
             const ca = offered.find((a) => a.id === choice);
             if (player === "engine" && ca && ca.deep < 32 && cards.some((c) => !c.rerolled)) review("keeps a C-or-lower card with rerolls left", { ...ctx, id: choice });
+            cur?.steps.push({ pick: cards.findIndex((c) => c.id === choice), id: choice });
             seen.push(...cards.map((c) => c.id));
             taken.push(choice);
             if (extra) extraTaken++; else tiers.push(tier);
@@ -251,6 +283,7 @@ async function play(d: Data) {
           const nid = drawCard(cardPool(pool, tierOf, drawTier, new Set([...gone(), ...cards.map((c) => c.id)]), (id) => E.locked(id, taken)), weight, r);
           if (nid === null) { soft.set("reroll with nothing left to draw", (soft.get("reroll with nothing left to draw") ?? 0) + 1); cards[j].rerolled = true; continue; }
           seen.push(cards[j].id);
+          cur?.steps.push({ reroll: j, from: cards[j].id, to: nid });
           cards[j] = { id: nid, rerolled: true };
           stick(nid);
           rerolls++;
@@ -274,6 +307,7 @@ async function play(d: Data) {
       catch (e) { add("plan() threw", true, { input: { game: input.game, taken: input.taken, lucky: false }, error: String(e) }); break; }
       moments++;
       steps.push({ g, champ: mine, taken: [...taken], game: input.game });
+      rec("plan", { champ: mine, game: input.game, taken: [...taken] }, out);
       const path = out.path.map((x) => E.ownedId(E.itemId(x.icon)));
       const owned = new Set(items.map(E.ownedId));
       const ctx = { input: { game: input.game, taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], out: { path, next: out.next.map((x) => E.itemId(x.icon)), coreLen: out.coreLen, rules: out.rules, tips: out.tips } };
@@ -289,8 +323,15 @@ async function play(d: Data) {
       // soft: the path moved with nothing of yours changing (no buy, no augment)
       const key = path.join();
       if (prev && prev.quiet && !newAug && prev.path !== key) {
-        soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
-        review("path changed with no buy or augment", { ...ctx, before: prev.path.split(",").map(Number) });
+        // what moved it: the same plan with the enemies as they were a minute ago (their items, levels) gives the old
+        // path back when it was the enemies; else the champion's own level, the clock or gold. A path answering the enemies
+        // is the engine working (counter items), so only the rest is a call to review.
+        const samePath = (g2: typeof input.game) => E.plan({ ...input, game: g2 }).path.map((x) => E.ownedId(E.itemId(x.icon))).join() === prev!.path;
+        const cause = samePath({ ...input.game, enemies: prev.game.enemies }) ? "enemies"
+          : samePath({ ...input.game, level: prev.game.level, t: prev.game.t, gold: prev.game.gold, dead: prev.game.dead }) ? "own level, clock or gold" : "other";
+        const label = `path changed with no buy or augment (${cause})`;
+        soft.set(label, (soft.get(label) ?? 0) + 1);
+        if (cause !== "enemies") review(label, { ...ctx, before: prev.path.split(",").map(Number), cause });
       }
 
       // buys at the real legendary times: the engine player buys Next, the random one a detour 40% of the time
@@ -309,10 +350,30 @@ async function play(d: Data) {
       }
       const boots = out.path.map((x) => E.itemId(x.icon)).find((i) => k.boots.includes(E.ownedId(i)));
       if (boots && items.some(legend) && !items.some((i) => k.boots.includes(E.ownedId(i))) && items.length < 6) { items.push(boots); bought = true; }
-      prev = { path: key, quiet: !bought };
+      prev = { path: key, quiet: !bought, game: input.game };
+    }
+    if (SEQUENCES) {
+      // enemies' augments, from their own source: each takes a card of its own pool at the regular rounds by its level
+      const er = rng(SEED * 52711 + g * 6007);
+      const enemiesSeq = enemies.map((e, i) => {
+        const ek = E.keyIn(picks.champions, e);
+        const epool = ek ? picks.champions[ek].map((x) => x[0]) : [];
+        const got: { t: number; id: number }[] = [], tiersE: string[] = [];
+        for (const lv of AUGMENT_LEVELS) {
+          let tt = 0;
+          while (tt <= length && levelAt(tt, enemyU[i]) < lv) tt += 60;
+          if (tt > length) break;
+          const tier = screenTier(tiersE, E.TIER_ODDS, er);
+          const card = drawCard(cardPool(epool, tierOf, tier, new Set(got.map((x) => x.id)), (id) => E.locked(id, got.map((x) => x.id))), () => 1, er);
+          if (card === null) break;
+          tiersE.push(tier); got.push({ t: tt, id: card });
+        }
+        return { champ: e, augments: got };
+      });
+      sequences.push({ g, seed: SEED, player, champ: mine, headliner: headliner ?? null, length, levels: levelsSeq, screens: screensSeq, enemies: enemiesSeq });
     }
   }
-  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally };
+  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally, golden, data: d, sequences };
 }
 
 const HEADLINERS = ["Command Line", "Maestro", "K/DA", "Superfans", "HEARTSTEEL"];
@@ -354,7 +415,7 @@ describe("self-play practice games (logic only)", () => {
     const byCheck = new Map<string, Case[]>();
     for (const c of cases) byCheck.set(c.check, [...(byCheck.get(c.check) ?? []), c]);
     const lines = [
-      `# Self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}${THIN ? `, ${Math.round(THIN * 100)}% thin-data focus` : ""}`,
+      `# Practice game self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}${THIN ? `, ${Math.round(THIN * 100)}% thin-data focus` : ""}`,
       "",
       `${moments} item moments, ${screens} augment screens, ${rerolls} rerolls. ${strict.length} strict failures.`,
       "",
@@ -380,6 +441,13 @@ describe("self-play practice games (logic only)", () => {
         writeFileSync(join(OUT, "cases", `${kind.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${i + 1}.json`), JSON.stringify({ v: 1, at: Date.now(), engine: E.ENGINE_VERSION, kind: c.check, note: `self-play g${c.g} seed ${SEED} (${c.player})`, ...c })));
     }
     if (STEPS) writeFileSync(STEPS, JSON.stringify(steps));
+    if (SEQUENCES) writeFileSync(SEQUENCES, JSON.stringify({ engine: E.ENGINE_VERSION, seed: SEED, games: (await games()).sequences }));
+    if (GOLDEN) {
+      mkdirSync(GOLDEN, { recursive: true });
+      const { golden, data: d } = await games();
+      writeFileSync(join(GOLDEN, "data.json"), JSON.stringify({ engine: E.ENGINE_VERSION, seed: SEED, games: GAMES, champs: d.champs, kinds: d.k, picks: d.picks, fit: d.fit }));
+      writeFileSync(join(GOLDEN, "calls.jsonl"), golden.join("\n") + "\n");
+    }
     console.log(lines.join("\n"));
     if (!REPORT_ONLY) expect(strict.slice(0, 10).map((c) => `${c.check}: ${c.champ} g${c.g}`)).toEqual([]);
   }, TIMEOUT);

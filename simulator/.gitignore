@@ -1,6 +1,6 @@
-yunara_sim
-sanity_test
 dist/
+build-wasm/
+build-*/
 mayhem_sim
 champ_test
 # Riot art stays out of the repo; the sim's own results (index, traces, best builds, wasm) are committed for the website.

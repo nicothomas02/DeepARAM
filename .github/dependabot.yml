@@ -23,7 +23,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
     groups:
       actions:
         patterns: ["*"]

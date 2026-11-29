@@ -119,13 +119,11 @@ def test_stormrazor_uses_game_id_3095():
     assert "3097" not in effects["items"]
 
 
-def test_stormrazor_runs_in_both_sims(run_json):
+def test_stormrazor_runs(run_json):
     out = run_json("mayhem_sim", ["--champ", "Jinx", "--items", "stormrazor", "--set", "fixed_target=1",
                                   "--trials", "200", "--seed", "5", "--json"])
     assert summary(out)["mean_dps"] > 0
     assert summary(out)["share_by_source"]["Items and augments"] > 0, "Stormrazor's storm damage is missing"
-    y = run_json("yunara_sim", ["--builds", "stormrazor_crit", "--trials", "200", "--seed", "5", "--json"])
-    assert y["builds"][0]["id"] == "stormrazor_crit" and y["builds"][0]["dps"] > 0
 
 
 def test_replay_traces_carry_real_item_ids():
@@ -155,14 +153,6 @@ def test_mayhem_sim_rejects_unknown_ids(run_sim, args, message):
     assert proc.returncode != 0 and proc.returncode > 0
     assert message in proc.stderr
     assert "terminate called" not in proc.stderr
-
-
-@pytest.mark.parametrize("args", [["--items", "berserkers,not_an_item"], ["--items", "berserkers", "--augs", "not_an_aug"]],
-                         ids=["item", "augment"])
-def test_yunara_sim_rejects_unknown_ids_cleanly(run_sim, args):
-    proc = run_sim("yunara_sim", [*args, "--trials", "20", "--seed", "1"])
-    assert proc.returncode > 0, proc.returncode
-    assert "not_an_" in proc.stderr and "terminate called" not in proc.stderr
 
 
 # ---------------------------------------------------------------- PBE patch (19636998 #63, 7a8978de #65)

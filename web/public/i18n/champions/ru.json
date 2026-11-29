@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "Выбрать {name} как один из ваших аугментов.",
  "Select as one of your augments.": "Выбрать как один из ваших аугментов.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "Оценка: подтверждённый партнёр ещё в пуле, пока остаются выборы.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ — это игры этого патча плюс прошлые патчи, где результаты выбора не изменились, с наибольшим весом у {patch}. Это относится к сборкам, аугментам, предметам и заклинаниям. Процент побед, процент выбора и тир считаются только по патчу {patch}."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ — это игры этого патча плюс прошлые патчи, где результаты выбора не изменились, с наибольшим весом у {patch}. Это относится к сборкам, аугментам, предметам и заклинаниям. Процент побед, процент выбора и тир считаются только по патчу {patch}.",
+ "Add crit from augments or Stat Anvils": "Добавить крит от аугментов или Прибавки к показателям",
+ "Crit augments": "Аугменты на крит",
+ "Remove one": "Убрать один",
+ "Add one": "Добавить один",
+ "{n}% crit": "{n}% крита",
+ "Replaces {item}: past 100% crit": "Заменяет {item}: больше 100% крита",
+ "Replaces {item}": "Заменяет {item}",
+ "Kept past 100% crit: still worth it": "Остаётся при крите выше 100%: всё ещё того стоит"
 }

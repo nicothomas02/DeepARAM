@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "detmath.hpp"
+
 namespace mcrng {
 
 inline uint64_t splitmix(uint64_t& x) {
@@ -35,12 +37,12 @@ public:
         double u1 = uniform();
         while (u1 <= 1e-300) u1 = uniform();
         double u2 = uniform();
-        return mean + sd * std::sqrt(-2.0 * std::log(u1)) * std::cos(6.283185307179586 * u2);
+        return mean + sd * std::sqrt(-2.0 * detmath::log(u1)) * detmath::cos(6.283185307179586 * u2);
     }
     double exponential(double rate) {
         double u = uniform();
         while (u <= 1e-300) u = uniform();
-        return -std::log(u) / rate;
+        return -detmath::log(u) / rate;
     }
     int binomial(int n, double p) {
         int k = 0;

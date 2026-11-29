@@ -1,0 +1,21 @@
+{
+  // Node scripts: the site's build helpers and the data scripts that run the Lab calculators or Playwright.
+  // The engine bundlers (scripts/build-engine.mjs, scripts/practice-sim/) go through the engine merge queue, so
+  // they are left out here.
+  "extends": "./base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    // share_images.js runs with NODE_PATH at the global Playwright; its types come from the site's copy
+    "paths": { "playwright": ["../node_modules/playwright"] }
+  },
+  "include": [
+    "lab.d.ts",
+    "../scripts/static-data.mjs",
+    "../scripts/sync-embeds.mjs",
+    "../scripts/typecheck-pages.mjs",
+    "../../data/estimates/ashe_archmage.js",
+    "../../data/cook-builds/share_images.js"
+  ]
+}

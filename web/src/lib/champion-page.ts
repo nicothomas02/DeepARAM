@@ -51,6 +51,14 @@ const IDS = championIds as Record<string, number>;
 const AUGS = augmentNames as Record<string, string>;
 const RABADONS = 3089;
 
+/** data/estimates/augment_free.json: champion id -> start | hold -> item -> [augment-driven share, win-rate points]. */
+type AugmentFree = Record<string, Record<"start" | "hold", Record<string, [number, number]>>>;
+let augmentFreeCache: AugmentFree | null | undefined;
+const augmentFreeOf = (id: number) =>
+  (augmentFreeCache === undefined
+    ? (augmentFreeCache = readRepoJson<{ champions: AugmentFree }>("data/estimates/augment_free.json")?.champions ?? null)
+    : augmentFreeCache)?.[String(id)];
+
 /** Every player's gold at 0:00 in the owner's archive (1,245 games, all patches). */
 export const STARTING_GOLD = 1400;
 
@@ -110,6 +118,11 @@ const SMALL_SHARE = 0.8;
 /** One build style on the card: its own core, start, later and situational items, and its augments (estimated). */
 /** A switched build uses the champion's own items with at least this many games (the situational-item floor). */
 export const OWN_ITEM_MIN = 1000;
+/** ...and at least this share of the champion's games (Nico chose 2026-11-29, rules audit row 3): for items with
+ *  1,000+ games, holders win 2.6 pts less than the champion when the item is under 0.5% of its games, 1.4 less at
+ *  0.5-1%, about even at 10%+ (AramHex 16.23, 6,310 champion-item rows; correlated, not causal). Ezreal's Runaan's
+ *  (1,610 games, 0.3%) no longer counts as his own. */
+export const OWN_ITEM_SHARE = 0.005;
 
 export type BuildOption = {
   style: string;
@@ -215,7 +228,7 @@ export type ChampionPage = {
   /** Share of ALL the champion's legendary buys that are crit items: styleShare's denominator is only styled buys,
    *  so for tanks it is a handful of picks (K'Sante crit 67%); this one says whether its players build crit at all. */
   critShare: number;
-  /** The champion's own legendaries with OWN_ITEM_MIN+ games: [item id, games], most bought first (engine ownStyleBuild). */
+  /** The champion's own legendaries with OWN_ITEM_MIN+ games and OWN_ITEM_SHARE+ of its games: [item id, games], most bought first (engine ownStyleBuild). */
   bought: [number, number][];
   skills: SkillRow[];
   starting: ItemRow[];
@@ -349,10 +362,19 @@ export function championPage(alias: string): ChampionPage | null {
   const b: Builds | null = raw && keep ? { ...raw, items: { ...raw.items, ...keep } } : raw;
   const rewards = rewardItems();
   const all = items();
-  const rows = (list: Raw[] | undefined) =>
+  // Augment-driven players per item (data/estimates/augment_free.json, estimated; Nico chose 2026-11-29 "Yes,
+  // everywhere"): a start row by its most driven start item, a single item or six-item build by its most driven item.
+  const driven = augmentFreeOf(id);
+  const pushOf = (items: number[], kind: "start" | "hold" | undefined) => {
+    if (!kind || !driven) return {};
+    const best = items.map((i) => driven[kind]?.[String(i % 10000)]).filter(Boolean).sort((x, y) => y![0] - x![0])[0];
+    return best ? { augmentFree: { share: best[0], points: best[1] } } : {};
+  };
+  const rows = (list: Raw[] | undefined, kind?: "start" | "hold") =>
     (list ?? [])
       .filter((r) => r.items.every((i) => all.has(i) && !rewards.has(i)))
       .map((r) => ({
+        ...pushOf(r.items, kind),
         items: r.items,
         ...rated(r.win_rate, r.pick_rate),
         ...(r.games ? { games: r.games } : {}),
@@ -408,12 +430,12 @@ export function championPage(alias: string): ChampionPage | null {
   const boots = scoreItems(rows(b?.items?.boots));
   const fullSample = feedSample(b?.items?.full_builds);
   const full = scoreItems(
-    rows(b?.items?.full_builds).map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
+    rows(b?.items?.full_builds, "hold").map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
   );
   const single = tiered([
-    ...rows(b?.items?.other),
+    ...rows(b?.items?.other, "hold"),
     ...rows(b?.items?.boots),
-    ...rows(b?.items?.starting),
+    ...rows(b?.items?.starting, "start"),
   ]);
   const timing =
     (SIMULATOR_IN_STATS ? readRepoJson<BootsTiming>("data/estimates/boots_timing.json")?.champions[String(id)] : undefined) ?? {};
@@ -517,7 +539,7 @@ export function championPage(alias: string): ChampionPage | null {
   // Vayne start. A boot start the feed lacks comes from the archived lobbies (data/estimates/boot_starts.py), estimated:
   // its win rate is the champion's plus its lead over the same champion's archive average, with the archive's games,
   // so DeepScore ranks it on the same footing.
-  const feedStarts = rows(b?.items?.starting);
+  const feedStarts = rows(b?.items?.starting, "start");
   const bootStarts = readRepoJson<{ champions: Record<string, { players: number; wins: number; starts: [number[], number, number][] }> }>(
     "data/estimates/boot_starts.json",
   )?.champions[String(id)];
@@ -814,10 +836,10 @@ export function championPage(alias: string): ChampionPage | null {
       }
       return t ? Math.round((c / t) * 1000) / 1000 : 0;
     })(),
-    // The champion's own finished legendaries with OWN_ITEM_MIN+ games, most bought first: a build switch (an augment
+    // The champion's own finished legendaries with OWN_ITEM_MIN+ games and OWN_ITEM_SHARE+ of its games, most bought first: a build switch (an augment
     // or an owned item of another type) re-plans from these only, never from other champions' builds (Nico 2026-11-29:
     // "make sure no champs are pulling from others since every case is unique").
-    bought: single.filter((r) => r.tier === "legendary" && (r.games ?? 0) >= OWN_ITEM_MIN).sort((x, y) => (y.games ?? 0) - (x.games ?? 0))
+    bought: single.filter((r) => r.tier === "legendary" && (r.games ?? 0) >= OWN_ITEM_MIN && r.pickRate >= OWN_ITEM_SHARE).sort((x, y) => (y.games ?? 0) - (x.games ?? 0))
       .map((r): [number, number] => [r.items[0], Math.round(r.games ?? 0)]),
     boots: noBoots ? [] : boots,
     core,

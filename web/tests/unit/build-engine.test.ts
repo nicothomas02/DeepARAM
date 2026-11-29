@@ -13,6 +13,8 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  heldForm,
+  OwnedItems,
   TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
@@ -239,6 +241,28 @@ describe("build engine", () => {
     expect(ownedId(2530)).toBe(2526);
   });
 
+  // moved from DeepARAM-PC tools/replay/regress.py (its Python app is being retired), so the site's CI guards them
+  it("shows a path item in the form you hold (heldForm) and owns both forms (OwnedItems)", () => {
+    const k = { recipes: { 3040: ["Seraph's Embrace", 2900] } } as unknown as Kinds;
+    const h = heldForm({ name: "Archangel's Staff", icon: "https://x/item/3003.png" }, [3040], k);
+    expect([h.name, h.icon]).toEqual(["Seraph's Embrace", "https://x/item/3040.png"]);
+    // other items are untouched
+    const n = heldForm({ name: "Rabadon's Deathcap", icon: "https://x/item/3089.png" }, [3040], k);
+    expect(n.name).toBe("Rabadon's Deathcap");
+    expect(n.icon).toBe("https://x/item/3089.png");
+    // the Mayhem icon prefix (2230xx) stays
+    expect(heldForm({ name: "Archangel's Staff", icon: "https://x/item/223003.png" }, [223040], k).icon).toBe("https://x/item/223040.png");
+    // without recipes the built-in name still applies
+    expect(heldForm({ name: "Tear item", icon: "https://x/item/3004.png" }, [3042], null).name).toBe("Muramana");
+    const o = new OwnedItems([3040, 3020]);
+    expect(o.has(3003)).toBe(true);
+    expect(o.has(3040)).toBe(true);
+    expect(o.has(3089)).toBe(false);
+    expect(o.size).toBe(2);
+    expect(ownedId(3040)).toBe(3003);
+    expect(ownedId(223040)).toBe(3003);
+  });
+
   it("levels like the switched build's own players (styleSkills)", () => {
     const c: OverlayChamp = { ...champ, skills: ["Q", "W", "E"], builds: [{ style: "crit", share: 0.9, skills: ["Q", "W", "E"] }, { style: "onhit", share: 0.1, skills: ["W", "Q", "E"] }] };
     const on = plan({ champ: c, kinds, picks, fit, game: game([], { level: 4, skills: [1, 1, 1, 0] }), taken: [1029] });
@@ -351,24 +375,27 @@ describe("build engine", () => {
     expect(shift.length).toBeGreaterThan(0);
     const [aug, id] = shift[0];
     const k2 = { ...kinds, items: { ...kinds.items, [String(id)]: ["ad"] }, recipes: { ...kinds.recipes, [String(id)]: [`#${id}`, 3000, []] } } as Kinds;
-    const p = plan({ champ, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] });
+    // ownAugmentRush: the champion's own players build it (1,000+ games); without that, no rush
+    const mine = { ...champ, bought: [[id, 5000]] as [number, number][] };
+    expect(plan({ champ, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    const p = plan({ champ: mine, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] });
     expect(ids(p.next)[0]).toBe(id);
     expect(ids(p.path.slice(0, p.coreLen))).toContain(id);
     expect(p.path).toHaveLength(6);
     expect(p.rules).toContain("augmentRush");
     // kitFit: an item with no damage type joins only from the champion's own builds (Rejuvenation put Unending Despair on Jinx)
     const k3 = { ...k2, items: { ...k2.items, [String(id)]: ["armor"] } } as Kinds;
-    expect(plan({ champ, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: mine, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     const listed = { ...champ, rest: [...(champ.rest ?? []), { name: `#${id}`, icon: `${220000 + id}.png` }] };
     expect(plan({ champ: listed, kinds: k3, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     // nor a type its players don't build
-    expect(plan({ champ: { ...champ, typeShare: { ap: 0.99, ad: 0.01 } }, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: { ...mine, typeShare: { ap: 0.99, ad: 0.01 } }, kinds: k2, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     // nor a Tear item on a champion without mana (Tear items on Katarina, Zac, Rumble)
     const k4 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, recipes: { ...k2.recipes, [String(id)]: [`#${id}`, 3000, [3070]] }, manaless: [champ.id] } as Kinds;
-    expect(plan({ champ, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: mine, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     // another mana item only when the champion's own builds list it (Malignance: 40% of Kennen's builds, 34% of Rumble's)
     const k5 = { ...k2, items: { ...k2.items, [String(id)]: ["ad", "mana"] }, manaless: [champ.id] } as Kinds;
-    expect(plan({ champ, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
+    expect(plan({ champ: mine, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k5, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).toContain("augmentRush");
     expect(plan({ champ: listed, kinds: k4, picks, fit, game: game([], { items: [3006] }), taken: [aug] }).rules).not.toContain("augmentRush");
   });
@@ -432,9 +459,14 @@ describe("build engine", () => {
     const run = (taken: number[], items: number[] = []) => plan({ champ: ori, kinds: k, picks: p0, fit: null, game: { champ: "Orianna", items }, taken });
     // the core plus the place right after it (mustCore: a converter item goes there when every core item is a must-have)
     const core = (taken: number[]) => { const p = run(taken); return p.path.slice(0, p.coreLen + 2).map((x) => itemId(x.icon)); };
-    // Ethereal Weapon: Lich Bane, which its holders build earlier (early z 2.9), joins Orianna's core
-    expect(core([1029]).some((i) => CONVERTERS["1029"].items.includes(i))).toBe(true);
-    expect(run([1029]).rules).toContain("converterItems");
+    // Ethereal Weapon: the simulator gives Lich Bane nothing (Spellblade isn't on-hit; converterTiming), so the converter
+    // doesn't add it; Orianna still gets it from what real holders build (With Ethereal Weapon, 26% of mages build Lich
+    // Bane, 7% without: an augment swap, not the converter)
+    const o = run([1029]);
+    // (since pairFdr the early-buy check may stop it before converterTiming does)
+    expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
+    const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
+    if (lb >= 0) expect(o.why[lb]).toMatch(/With Ethereal Weapon, \d+% of players build Lich Bane/);
     // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
     // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
     expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);
@@ -456,6 +488,15 @@ describe("build engine", () => {
     expect(run([2083, 1237, 1205]).tips.some((t) => t.kind === "sell")).toBe(false);
     // without a converter the Lich Bane is off-type for Rengar and gets the tip
     expect(run([2083, 1237]).tips.some((t) => t.kind === "sell" && t.item === 3100)).toBe(true);
+  }, 60_000);
+
+  it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Senna")!;
+    // replay 2026-11-29 (engine 1.4.51): "Sell Moonstone Renewer for Whispering Circlet: it doesn't fit this build"
+    const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Senna", items: [6617, 4011, 3158], gold: 1500, level: 13, t: 720 }, taken: [] });
+    expect(p.tips.some((t) => t.kind === "sell" && t.item === 6617)).toBe(false);
   }, 60_000);
 
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
@@ -1020,12 +1061,12 @@ describe("build engine", () => {
     expect(tip([])).toBe("Q");
     expect(tip([1029])).toBe("E");
     expect(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [1029] }).rules).toContain("augmentSkills");
-    // Gwen's live order is E>Q>W in every game (Nico 2026-11-24, lib/augment-skills.ts CHAMPION_SKILLS), in every
-    // build style, so her Ethereal Weapon entry is gone.
+    // Gwen's Ethereal Weapon entry is gone, and so is her "always E>Q>W" pin (2026-11-29 rule review: the feed now
+    // lists E first at 57.0% vs 57.4% for Q>E>W), so she follows an order her own players' data lists.
     const gwen = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((x) => x.id === "Gwen");
-    expect(gwen?.skills).toEqual(["E", "Q", "W"]);
     expect(gwen?.augmentSkills).toBeUndefined();
-    for (const b of (gwen as unknown as { builds: { skills: string[] }[] }).builds) expect(b.skills).toEqual(["E", "Q", "W"]);
+    const listed = (JSON.parse(readFileSync(new URL("../../../data/cn/builds/887.json", import.meta.url), "utf8")) as { skills: { max_order: string[] }[] }).skills.map((s) => s.max_order.join(""));
+    expect(listed).toContain(gwen?.skills?.join(""));
     // The first overlay build of the run reads every champion's data (about 3 s here, past 5 s on CI runners).
   }, 30_000);
 
@@ -1293,6 +1334,30 @@ describe("crit cap (critCap)", () => {
     expect(it.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(it.rules).toContain("critCapAhead");
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
+  });
+
+  it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
+    const { plan } = await import("@/lib/engine/build-engine");
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "KogMaw",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }],
+      laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70, tie: true }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 68, tie: true }] }],
+    };
+    const kinds = {
+      champions: { KogMaw: 0.1 },
+      items: { "3031": ["ad", "crit"], "3036": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    // 75% crit from three Gold crit shards, nothing bought: Yun Tal (25%) lands at 100%, so Infinity Edge after it gives way
+    const at = (anvilCrit?: number) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [], stats: [0.75], ...(anvilCrit !== undefined ? { anvilCrit } : {}) }, taken: [] } as never);
+    expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
+    const anvil = at(0.75);
+    expect(anvil.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
+    expect(anvil.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(anvil.rules).toContain("critCapAhead");
   });
 });
 

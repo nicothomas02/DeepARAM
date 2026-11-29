@@ -406,5 +406,13 @@
  "Select {name} as one of your augments.": "{name} als eines deiner Augments wählen.",
  "Select as one of your augments.": "Als eines deiner Augments wählen.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "Geschätzt: Ein bestätigter Partner ist noch im Pool, solange Picks übrig sind.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ bedeutet: Spiele dieses Patches plus frühere Patches, in denen sich die Ergebnisse einer Wahl nicht geändert haben, mit dem meisten Gewicht auf {patch}. Das gilt für Builds, Augments, Items und Zauber. Siegrate, Pickrate und Tier nutzen nur Patch {patch}."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ bedeutet: Spiele dieses Patches plus frühere Patches, in denen sich die Ergebnisse einer Wahl nicht geändert haben, mit dem meisten Gewicht auf {patch}. Das gilt für Builds, Augments, Items und Zauber. Siegrate, Pickrate und Tier nutzen nur Patch {patch}.",
+ "Add crit from augments or Stat Anvils": "Krit durch Augments oder Wertebonus hinzufügen",
+ "Crit augments": "Krit-Augments",
+ "Remove one": "Eins entfernen",
+ "Add one": "Eins hinzufügen",
+ "{n}% crit": "{n} % Krit",
+ "Replaces {item}: past 100% crit": "Ersetzt {item}: über 100 % Krit",
+ "Replaces {item}": "Ersetzt {item}",
+ "Kept past 100% crit: still worth it": "Über 100 % Krit behalten: lohnt sich weiterhin"
 }

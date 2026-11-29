@@ -10,6 +10,7 @@
   "use strict";
 
   // Small seeded generator (mulberry32): the same seed gives the same fight.
+  /** @param {number} seed */
   function rng(seed) {
     let a = seed >>> 0;
     return function () {
@@ -21,13 +22,17 @@
     };
   }
 
+  /** @param {AsheData} data @param {string} key */
   const aug = (data, key) => data.augments.find((a) => a.key === key);
 
   // The fixed numbers for one build: base cooldowns at these ranks and the haste on each ability.
   // build: { rRank 1-3, eRank 1-5, wRank 0-5, haste, ultHaste, augments: [key...], attackSpeed, castW, onlyOnCooldown }
+  /** @param {AsheData} data @param {AsheBuild} build */
   function setup(data, build) {
     const S = data.champion.spells;
+    /** @param {string} k */
     const has = (k) => build.augments.includes(k);
+    /** @param {string} k @param {string} name @param {number} def @returns {number} */
     const v = (k, name, def) => ((aug(data, k) || {}).values || {})[name] ?? def;
     const awaken = has("UltimateAwakening");
     const ultHaste = (+build.ultHaste || 0)
@@ -60,15 +65,19 @@
 
   // Seconds an ability's cooldown lasts with this much haste: base x 100 / (100 + haste), less Purist's 10% of the
   // base cooldown. The game caps total haste at 500.
+  /** @param {number} base @param {number} haste */
   const hasted = (base, haste, purist = 0) => Math.max(0, base * (100 / (100 + Math.min(500, haste)) - purist));
 
   // Shortest time between two Hawkshots at this basic haste: the gap (5 s, shortened by haste), which starts when the
   // cast ends, and never less than two cast times (an R and a Hawkshot).
+  /** @param {AsheSetup} p @param {number} haste */
   const period = (p, haste) => Math.max(hasted(p.eGap, haste + p.eHaste, p.purist) + (p.afterCast ? p.cast : 0), 2 * p.cast);
 
   // One fight of `seconds`, casting R whenever it is up, then Hawkshot, then Volley. Cooldowns are kept as the
   // share of the full cooldown still left (1 = just cast), so a change in haste mid-fight (Ultimate Awakening)
   // speeds up what is left, as in game. Refunds are flat seconds: haste doesn't shrink them.
+  /** @typedef {ReturnType<typeof setup>} AsheSetup */
+  /** @param {AsheSetup} p @param {number} seconds @param {number} seed */
   function fight(p, seconds, seed) {
     const rand = rng(seed);
     let t = 0, free = 0;
@@ -79,7 +88,7 @@
     const rCasts = [], eCasts = [];
     let most = 0;                            // Hawkshots the gap alone would allow after the first minute
 
-    const basicHaste = () => p.haste + (t < buffUntil ? p.awaken.haste : 0);
+    const basicHaste = () => p.haste + (t < buffUntil && p.awaken ? p.awaken.haste : 0);
     const len = {
       R: () => hasted(p.R, p.haste + p.ultHaste, p.purist),
       E: () => hasted(p.E, basicHaste() + p.eHaste, p.purist),
@@ -87,9 +96,11 @@
     };
     // Cooldowns start when the cast ends (the game's rule for most abilities), unless the setting says on press:
     // the cooldown's share is then a little over 1 at the moment of casting.
+    /** @param {number} full */
     const after = (full) => (p.afterCast ? p.cast / full : 0);
     const left = { R: () => r * len.R(), E: () => (charges < p.charges ? e * len.E() : 0), W: () => w * len.W() };
     // Take `sec` seconds off an ability's cooldown; `floor` keeps that much of what's left (Mystic Punch).
+    /** @param {"R" | "E" | "W"} key @param {number} sec */
     function cut(key, sec, floor = 0) {
       const now = left[key]();
       if (now <= 0) return;
@@ -114,10 +125,11 @@
       charges++;
       e = charges < p.charges ? 1 : 0;
     }
+    /** @param {"R" | "E" | "W"} cast @param {number} base */
     function archmage(cast, base) {
       if (!p.archmage) return;
       // Ashe's Q has no cooldown, so a refund landing on it does nothing.
-      let pool = ["Q", "W", "E", "R"].filter((k) => k !== cast);
+      let pool = /** @type {("Q" | "W" | "E" | "R")[]} */ (["Q", "W", "E", "R"]).filter((k) => k !== cast);
       if (p.onlyOnCooldown) pool = pool.filter((k) => k !== "Q" && left[k]() > 0);
       if (!pool.length) return;
       const pick = pool[Math.floor(rand() * pool.length)];
@@ -180,10 +192,10 @@
         if (e * le < 1e-6) gainCharge();
       }
       t = next;
-      if (t >= nextHit - 1e-9) {
+      if (t >= nextHit - 1e-9 && p.punch) {
         // A basic attack lands between casts (attacks wait while a spell is being cast).
         if (t >= free - 1e-9) {
-          for (const k of ["R", "E", "W"]) cut(k, p.punch.cut, p.punch.floor);
+          for (const k of /** @type {const} */ (["R", "E", "W"])) cut(k, p.punch.cut, p.punch.floor);
           nextHit = t + p.punch.every;
         } else nextHit = free;
       }
@@ -192,6 +204,7 @@
   }
 
   // Average over `runs` fights. Counts the first minute and the minutes after it (the steady rate).
+  /** @param {AsheData} data @param {AsheBuild} build @param {LabRunOpts} [opts] */
   function compute(data, build, opts = {}) {
     const p = setup(data, build);
     const runs = opts.runs ?? 120, minutes = opts.minutes ?? 6;
@@ -227,6 +240,7 @@
   }
 
   // R per minute across a range of haste, for the chart.
+  /** @param {AsheData} data @param {AsheBuild} build */
   function curve(data, build, { from = 0, to = 500, step = 10, runs = 40 } = {}) {
     const out = [];
     for (let h = from; h <= to; h += step) out.push({ haste: h, perMinute: compute(data, { ...build, haste: h }, { runs }).perMinute });
@@ -234,6 +248,7 @@
   }
 
   // The haste from which the loop is at least `share` full (R back for nearly every Hawkshot) and stays that way up to `to`.
+  /** @param {AsheData} data @param {Omit<AsheBuild, "haste">} build (haste is what it searches) */
   function threshold(data, build, { share = 0.9, to = 500, step = 5, runs = 40 } = {}) {
     let found = null;
     for (let h = to; h >= 0; h -= step) {

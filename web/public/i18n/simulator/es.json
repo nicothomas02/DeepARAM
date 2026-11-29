@@ -297,5 +297,6 @@
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Cálculo directo con todos los factores de realismo desactivados, como el uso perfecto de objetos (Zhonya justo en el golpe mortal). Ideal para comparar cifras en bruto.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: combates realistas (ritmo de ataque de partidas reales, habilidades esquivadas, habilidades enemigas que fallan); 0: cálculo simple, se usa cada ventana de ataque y todo impacta",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya realista: se usa en cuanto ves tu Vida por debajo de esta fracción de su máximo",
- "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realista: segundos desde que ves tu Vida tan baja hasta que lo usas (de media)"
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realista: segundos desde que ves tu Vida tan baja hasta que lo usas (de media)",
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: tiempo continuo; 30: ticks del servidor de League (las acciones empiezan en un tick, y una que termina entre ticks se completa en el siguiente)"
 }

@@ -102,6 +102,11 @@
     itemIcon = (id) => { const f = files[id]; return !f ? null : f[0] === "/" ? f : "/assets/dd/" + m.ddragon_version + "/img/item/" + f; };
     if (trace) renderBuild();
   }).catch(() => {});
+  // Abilities whose missile ends on the first champion it hits (hooks, Ezreal's Q), by champion id:
+  // from the small effects index, so the 2D shapes stop there too without loading any effect.
+  let stopsOnHit = {};
+  const readStops = (dir) => fetch(dir + "index.json" + BUST).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  readStops("/assets/vfx/").then((m) => m || readStops(DATA + "vfx/")).then((m) => { if (m && m.stop) stopsOnHit = m.stop; });
   Promise.all([
     fetch(DATA + "index.json" + BUST).then((r) => r.json()),
     window.I18N.ready,
@@ -183,6 +188,13 @@
     modeValue,
     setMode(m) { mode = MODES[m] ? m : "damage"; if (trace) renderBuild(); },
     resetTrace() { delete custom[champ.id]; load(champ.id); },
+    // Where everyone stands at time t in the loaded fight (renderer/tests/parity_positions.mjs compares
+    // the C++ scene core with this).
+    worldAt(time) {
+      if (!fight || !fight.positional) return null;
+      const w = worldAt(fight, time);
+      return { me: [w.me.x, w.me.y], m: Object.fromEntries([...w.m].map(([u, p]) => [u, [p.x, p.y]])) };
+    },
   };
 
   // Turns the event list into lookups the renderer needs at any time t.
@@ -537,28 +549,85 @@
   }
 
   // ---------- graphics quality ----------
-  // The site setting graphics: auto (default), low or high. Auto starts high and drops to
-  // low for the rest of the visit when frames run slow (a phone, an old laptop). Low draws at 1x
-  // pixel ratio, renders the 3D models at a smaller size without antialiasing, skips a few effects
-  // and caps the replay at 30 frames a second.
+  // The site setting graphics: auto (default), low or high. Auto picks a tier from the device (below) and
+  // drops one tier for the rest of the visit when frames run slow anyway. Tiers:
+  //   high:   up to 2x pixel ratio, antialiased 3D, the 3D map, every effect.
+  //   medium: up to 1.5x pixel ratio, antialiasing only on screens under 2x, otherwise as high.
+  //   low:    1x pixel ratio, 3D models drawn smaller without antialiasing, no 3D map, a few effects
+  //           skipped, about 30 frames a second.
+  // High (the setting) always draws high; Low always draws low.
+  const DEVICE = detectDevice();
+  window.replayDevice = DEVICE;
+  window.replayClassifyDevice = classifyDevice;
   const readQuality = () => { const v = siteSettings().graphics; return v === "low" || v === "high" ? v : "auto"; };
-  let qualitySetting = readQuality(), autoLow = false;
-  const lowQuality = () => qualitySetting === "low" || (qualitySetting === "auto" && autoLow);
-  const pixelRatio = () => (lowQuality() ? 1 : Math.min(2, window.devicePixelRatio || 1));
-  window.replayQuality = () => (lowQuality() ? "low" : "high") + (qualitySetting === "auto" ? " (auto)" : "");
+  let qualitySetting = readQuality(), autoTier = DEVICE.tier;
+  const tier = () => (qualitySetting === "auto" ? autoTier : qualitySetting);
+  const lowQuality = () => tier() === "low";
+  const pixelRatio = () => Math.min(tier() === "high" ? 2 : tier() === "medium" ? 1.5 : 1, window.devicePixelRatio || 1);
+  // Antialiasing is fixed when a WebGL canvas is made, so it is chosen once from the tier at that point.
+  const antialias = () => tier() === "high" || (tier() === "medium" && (window.devicePixelRatio || 1) < 2);
+  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: " + DEVICE.gpu + ")" : "");
   // Auto: frame times of the last couple of seconds of playback.
   let slowSince = 0, slowFrames = 0, slowTime = 0;
   function watchSpeed(now, ms) {
-    if (qualitySetting !== "auto" || autoLow || ms > 250) return;  // a hidden tab or a load stall isn't slowness
+    if (qualitySetting !== "auto" || autoTier === "low" || ms > 250) return;  // a hidden tab or a load stall isn't slowness
     if (!slowSince) slowSince = now;
     slowFrames++; slowTime += ms;
     if (now - slowSince < 2500) return;
-    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoLow = true; qualityChanged(); }
+    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoTier = autoTier === "high" ? "medium" : "low"; qualityChanged(); }
     slowSince = 0; slowFrames = 0; slowTime = 0;
   }
   let loadedAt = 0;
   function qualityChanged() {
     trackKey = "";
+  }
+
+  // What the device can draw, from the GPU's name where the browser shares it (Chrome and Edge give the
+  // real one, Firefox a rounded one, Safari only "Apple GPU"), the CPU core count, memory (Chrome) and
+  // screen. Unknown hardware gets medium; the frame-time check above still catches a slow one.
+  function detectDevice() {
+    const out = { tier: "medium", gpu: "unknown", why: "" };
+    const nav = navigator, ua = nav.userAgent || "";
+    const touch = (nav.maxTouchPoints || 0) > 0;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch);
+    const mac = /Macintosh/.test(ua) && !touch;
+    const cores = nav.hardwareConcurrency || 0, memory = nav.deviceMemory || 0;
+    let gl = null, astc = false, software = false;
+    try {
+      const c = document.createElement("canvas");
+      // A context that refuses software rendering: null here (with WebGL otherwise working) means no GPU.
+      gl = c.getContext("webgl", { failIfMajorPerformanceCaveat: true, powerPreference: "high-performance" });
+      if (!gl) {
+        software = !!document.createElement("canvas").getContext("webgl");
+        gl = null;
+      }
+      if (gl) {
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        out.gpu = String((info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || "unknown");
+        astc = !!gl.getExtension("WEBGL_compressed_texture_astc");
+        const lose = gl.getExtension("WEBGL_lose_context");
+        if (lose) lose.loseContext();
+      }
+    } catch (e) { /* no WebGL: the 2D view draws without it */ }
+    return Object.assign(out, classifyDevice({ gpu: out.gpu, software, astc, mac, ios, touch, cores, memory }));
+  }
+  // The tier for what detectDevice found (kept apart so tests can feed it GPU names).
+  function classifyDevice({ gpu, software, astc, mac, ios, touch, cores, memory }) {
+    const g = String(gpu || "").toLowerCase();
+    const set = (t, why) => ({ tier: t, why });
+    if (software || /swiftshader|llvmpipe|softpipe|basic render|software/.test(g)) return set("low", "software rendering");
+    // Safari rounds the core count down on iPhones, so cores only count elsewhere.
+    if ((memory && memory <= 2) || (!ios && cores && cores <= 2)) return set("low", "little memory or few cores");
+    // Phone and tablet GPUs. Older Adreno (5xx and below), Mali-T/G5x and PowerVR run 3D slowly.
+    if (/adreno[^0-9]*([1-5]\d\d)\b/.test(g) || /mali-(t|g5)/.test(g) || /powervr/.test(g)) return set("low", "older phone GPU");
+    if (/adreno|mali|immortalis|xclipse|apple gpu/.test(g) && (ios || touch)) return set("medium", "phone or tablet");
+    // Desktop GPUs: a discrete card or Apple silicon draws everything at full size.
+    if (/nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|radeon\(tm\) rx|arc\(tm\) a|intel\(r\) arc/.test(g)) return set("high", "dedicated GPU");
+    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("high", "Apple silicon");
+    // Intel HD Graphics 2000-5000 and GMA (2011-2014 laptops); HD 5xx/6xx and later are medium.
+    if (/\bhd graphics( [2-5]\d{3})?\b(?! \d)|\bgma\b/.test(g) && /intel/.test(g)) return set("low", "older integrated GPU");
+    if (/intel|radeon|amd|apple|mali|adreno/.test(g)) return set("medium", "integrated GPU");
+    return set("medium", "GPU not shared by the browser");
   }
   onSettings(() => { const q = readQuality(); if (q !== qualitySetting) { qualitySetting = q; qualityChanged(); } });
 
@@ -1303,7 +1372,9 @@
     // (none for circles and self casts, whose beams join points the replay doesn't place).
     const reach = c.x === "line" && geo.range > 0 ? geo.range * k : 0;
     const end = reach ? { x: from.x + (dir.x / dl) * reach, y: from.y + (dir.y / dl) * reach } : c.x === "line" || c.x === "single" ? target || aim : null;
-    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
+    // An effect with its charge-up built in (Lux's R: roles.early seconds) fires as the cast ends.
+    const lead = roles.early ? time - c.land + roles.early : null;
+    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
     // When the missile reaches the target: a line at its speed, otherwise the flight the trace gives.
     let hitAt = c.land + fl;
     if (roles.missile) {
@@ -1316,15 +1387,15 @@
         // One that stops on the first champion it hits (hooks, Ezreal's Q) ends there.
         if (target && c.f && roles.stop) { to = target; dur = hitAt - c.land; }
       }
-      // A missile effect that starts with the cast (Lux's R charging) rather than as it ends.
-      out.push({ champ: id, slot: s, role: "missile", t: roles.early ? since : time - c.land, from, to, dur, dir, h: 100 });
+      out.push({ champ: id, slot: s, role: "missile", t: lead ?? time - c.land, from, to, dur, kill: dur + (roles.early || 0), dir, h: 100, early: lead !== null });
     }
-    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, h: 0 });
+    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, kill: c.l || undefined, h: 0 });
     if (c.f && target) {
       if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.5, h: 0 });
       if (roles.buff) {
         const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
-        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: held ? held.a - held.t : 1.5, h: 0 });
+        const hold = held ? held.a - held.t : 1.5;
+        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0 });
       }
     }
   }
@@ -1338,9 +1409,16 @@
       if (a.t - a.fly > time) break;
       if (time - a.t > 1.5) continue;
       const to = posOf(a.u), dir = { x: to.x - me.x, y: to.y - me.y };
-      if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, dir, h: 100 });
+      if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, kill: a.fly, dir, h: 100 });
       const hit = a.f && atk.crit ? "crit" : "hit";
       if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
+    }
+    // Crowd control's own look, the game's (a stun's swirl over the head), on whoever it holds: your crowd
+    // control on enemies and the enemies' on you, from when it lands until it ends.
+    if (FX.has("cc", "stun")) {
+      const held = (c, at) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190 }); };
+      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u)); }
+      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me); }
     }
     const pas = FX.has(id, "P") && FX.roles(id, "P");
     if (pas) for (const pr of fight.procs) {
@@ -1360,12 +1438,13 @@
         if (!roles) continue;
         const launch = c.t + 0.25, fly = Math.min(0.8, dist / 1400);
         if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0 });
-        if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, dir, h: 100 });
+        if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, kill: fly, dir, h: 100 });
         if (roles.area && !roles.missile) out.push({ champ: en.champ, slot: c.s, role: "area", t: time - launch, at: me, dir, dur: 1, h: 0 });
         if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.5, h: 0 });
         if (roles.buff && c.cc) {
           const held = fight.cc.find((x) => Math.abs(x.t - c.t - 0.3) < 0.5);
-          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: held ? held.a - held.t : 1.2, h: 0 });
+          const hold = held ? held.a - held.t : 1.2;
+          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0 });
         }
       }
     }
@@ -1384,8 +1463,12 @@
     if (c.x === "line") {
       // With its missile speed (newer traces), the head flies at that speed out to the ability's
       // range; older traces only know the flight to the target.
-      const wl = Math.hypot(c.ax - c.from.x, c.ay - c.from.y) || 1, reach = geo.speed > 0 ? (geo.range || wl) / wl : 1;
-      const span = geo.speed > 0 ? (geo.range || wl) / geo.speed : fl > 0 ? fl * 1.25 : 0.15;
+      const wl = Math.hypot(c.ax - c.from.x, c.ay - c.from.y) || 1;
+      let reach = geo.speed > 0 ? (geo.range || wl) / wl : 1;
+      let span = geo.speed > 0 ? (geo.range || wl) / geo.speed : fl > 0 ? fl * 1.25 : 0.15;
+      // One that stops on the first champion it hits ends at the target (its flight there is fl).
+      const stop = stopsOnHit[String(champ.id).toLowerCase()];
+      if (c.f && fl > 0 && geo.speed > 0 && stop && stop.includes(c.s)) { reach = Math.min(reach, (fl * geo.speed) / wl); span = fl; }
       const p = reach * Math.min(1, since / span), fade = since > span ? 1 - (since - span) / 0.3 : 1;
       if (fade > 0) {
         const w = Math.max(3 * u, (geo.width || 80) * k);
@@ -1525,10 +1608,10 @@
   function attachModels() {
     if (!FULL) return;
     const M = window.Models3D;
-    // Antialiasing is fixed when the 3D canvas is made: off for low, and for auto on touch screens
-    // (phones have dense screens, where it costs the most and shows the least).
+    // Antialiasing is fixed when the 3D canvas is made (see antialias()). The 3D map (4.5 MB) is left out
+    // on low, and on auto for touch screens (phone data and battery).
     const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (!M || M.arena || !M.attach($("arena3d"), qualitySetting === "low" || (qualitySetting === "auto" && coarse), $("arenaMap"))) return;
+    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || (qualitySetting === "auto" && coarse))) return;
     if (champ) setupModels();
   }
   window.addEventListener("models3d-ready", attachModels);
@@ -1614,9 +1697,6 @@
       if (p && p.catch) p.catch(() => {});
       voices.push(a);
     }
-    pickVoice = new Audio(silent);
-    const p = pickVoice.play();
-    if (p && p.catch) p.catch(() => {});
   }
   // A short synthesized tone per ability (lower for the ultimate, falling for a death).
   let audio = null;
@@ -1762,19 +1842,6 @@
     if (mapSounds) announce(fight.death ? "defeat" : "victory");
   }
 
-  // The champion's pick quote, when you choose a champion.
-  let pickVoice = null;
-  function playPickQuote(c) {
-    if (!pickVoice || !soundOn || masterVolume === 0 || !c) return;
-    const path = `plugins/rcp-be-lol-game-data/global/default/v1/champion-choose-vo/${c.key}.ogg`;
-    const urls = [CDRAGON + path, `${DATA}pick/${c.key}.ogg`];
-    let i = 0;
-    pickVoice.pause();
-    pickVoice.onerror = () => { if (++i < urls.length) { pickVoice.src = urls[i]; pickVoice.play().catch(() => {}); } };
-    pickVoice.src = urls[0];
-    pickVoice.volume = masterVolume;
-    pickVoice.play().catch(() => {});
-  }
   function syncSound() {
     if (gestured) requestSounds();
     video.muted = !(soundOn && gestured) || masterVolume === 0;
@@ -1782,7 +1849,6 @@
     for (const a of voices) if (!a.paused) a.volume = Math.min(a.volume, masterVolume);
     if (!soundOn) for (const a of voices) a.pause();
     syncAmbience();
-    if (pickVoice) { pickVoice.volume = Math.min(pickVoice.volume, masterVolume); if (!soundOn) pickVoice.pause(); }
     const b = $("sound");
     b.textContent = soundOn ? T("Sound on") : T("Sound off");
     b.setAttribute("aria-pressed", String(soundOn));
@@ -2009,11 +2075,11 @@
   }
 
   // ---------- controls ----------
-  $("champ").addEventListener("change", (e) => { load(e.target.value); playPickQuote(champ); });
+  $("champ").addEventListener("change", (e) => { load(e.target.value); });
   $("rand").addEventListener("click", () => {
     const opts = $("champ").options;
     const pick = opts[Math.floor(Math.random() * opts.length)].value;
-    $("champ").value = pick; load(pick); playPickQuote(champ);
+    $("champ").value = pick; load(pick);
   });
   $("play").addEventListener("click", () => {
     if (!fight) return;

@@ -194,18 +194,3 @@ def test_team_json_any_sizes(run_json, allies, foes):
     assert out["mode"] == "team" and out["trials"] == 40
     assert len(out["members"]) == 1 + len([a for a in allies.split(",") if a]) and len(out["enemies"]) == len(foes.split(","))
     assert 0 <= out["win_rate"] <= 1 and out["fight_length"] > 0
-
-
-# ---------------------------------------------------------------- yunara_sim --json
-
-def test_yunara_json(run_json):
-    data = load_json(DATA_DIR / "yunara_mayhem.json")
-    out = run_json("yunara_sim", ["--trials", "200", "--seed", "1", "--json"])
-    assert out["trials"] == 200 and out["seed"] == 1 and out["level"] == 18
-    assert sorted(b["id"] for b in out["builds"]) == sorted(data["builds"])
-    dps = [b["dps"] for b in out["builds"]]
-    assert dps == sorted(dps, reverse=True), "builds are ranked best first"
-    for b in out["builds"]:
-        for k in ("dps", "ci95", "p5", "median", "p95", "single_target_dps", "survival_rate", "time_alive"):
-            assert finite_number(b[k]) and b[k] >= 0, (b["id"], k)
-        assert sum(b["share"].values()) == pytest.approx(1.0, abs=0.01)

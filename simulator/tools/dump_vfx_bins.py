@@ -128,30 +128,45 @@ def dump_champion(args):
 
 
 def dump_global(final, dest):
-    """Effects shared by every champion (summoner spells like Flash, crowd control on a target, items):
-    every effect system, effect name map and spell in Global.wad.client's shared, globals and items bins."""
-    wad_path = os.path.join(final, "Global.wad.client")
-    if not os.path.exists(wad_path):
+    """Effects shared by every champion (crowd control on a target, summoner spells, items): every effect
+    system, effect name map, spell and buff in the bins of Global.wad.client and the maps' shared WADs
+    (Common, Howling Abyss). Cosmetics (Loadouts/: emotes, TFT) are left out."""
+    wads = [os.path.join(final, "Global.wad.client")] + sorted(glob.glob(os.path.join(final, "Maps", "Shipping", "Common*.wad.client"))) \
+        + sorted(glob.glob(os.path.join(final, "Maps", "Shipping", "Map12*.wad.client")))
+    wads = [w for w in wads if os.path.exists(w)]
+    if not wads:
         return "no Global.wad.client"
-    from cdtb.hashes import default_hashfile
-    names = default_hashfile(wad_path).load()  # path hash -> name (from `cdtb fetch-hashes`)
-    keep = ("VfxSystemDefinitionData", "ResourceResolver", "SpellObject")
+    keep = ("VfxSystemDefinitionData", "ResourceResolver", "SpellObject", "BuffData")
     out = {}
-    with open(wad_path, "rb") as fh:
-        for f in Wad(wad_path).files:
-            name = names.get(f.path_hash, "")
-            if not name.endswith(".bin") or not name.startswith(("data/shared", "data/globals", "data/items", "data/spells")):
-                continue
-            try:
-                found, _ = read_bin(f.read_data(fh))
-            except Exception:
-                continue
-            for key, value in found.items():
-                if isinstance(value, dict) and value.get("__type") in keep:
-                    out[key] = value
+    read = 0
+    for wad_path in wads:
+        try:
+            from cdtb.hashes import default_hashfile
+            names = default_hashfile(wad_path).load()  # path hash -> name (from `cdtb fetch-hashes`)
+        except Exception:
+            names = {}
+        with open(wad_path, "rb") as fh:
+            for f in Wad(wad_path).files:
+                # Bins are found by their header, not their name: the name list can miss some.
+                name = names.get(f.path_hash, "")
+                if name and not name.endswith(".bin"):
+                    continue
+                if getattr(f, "size", 0) > 64_000_000:
+                    continue
+                try:
+                    data = f.read_data(fh)
+                    if data[:4] not in (b"PROP", b"PTCH"):
+                        continue
+                    found, _ = read_bin(data)
+                    read += 1
+                except Exception:
+                    continue
+                for key, value in found.items():
+                    if isinstance(value, dict) and value.get("__type") in keep and not str(key).startswith("Loadouts/"):
+                        out[key] = value
     with open(dest, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    return f"{len(out)} entries"
+    return f"{len(out)} entries from {read} bins in {len(wads)} WADs"
 
 
 def mesh_names(obj, out):
@@ -236,6 +251,7 @@ def main():
     args = ap.parse_args()
     if not args.root:
         sys.exit("No League client found; pass --root")
+    os.makedirs(args.out, exist_ok=True)
     final = os.path.join(args.root, "Game", "DATA", "FINAL", "Champions")
     wads = {os.path.basename(p)[:-len(".wad.client")].lower(): p
             for p in glob.glob(os.path.join(final, "*.wad.client"))

@@ -20,8 +20,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SIM = os.environ.get("SIM") or os.path.join(ROOT, "simulator", "mayhem_sim")  # SIM: a copy, safe from rebuilds
 # decision -> (level, enemy HP, armor, MR), as aug_breakpoints.py (archive state per legendary decision)
 STATE = {1: (1, 621, 29.6, 36.4), 2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
+# Rules audit 2026-11-29, row 1: "X wins" used to mean a lead of MARGIN 2% at one seed (600 trials). Now each comparison
+# runs SEEDS seeds (each seed = one set of drawn fights, the same for both builds) and X wins when the mean lead beats
+# both its own seed noise (2 standard errors, seed_noise.py: one 600-trial seed swings by 0.7 pts at the median, 1.5 at
+# the 90th percentile, so 17 of the 45 opens kept at seed 7 failed at another seed) and FLOOR, the smallest gap at
+# which the simulator orders a champion's items the way real games do clearly more often than a coin flip
+# (research/deep-review/sim-vs-real/item-margin.json: under 0.5% 48%, 0.5-1% 55% (95% low 49%), 1-2% 59% (low 55%)).
+# UT_SEEDS=7 UT_TRIALS=600 gives the old single-seed run; MARGIN is kept for scripts that still use it.
 MARGIN = 2.0
-TRIALS = 600
+FLOOR = 1.0
+TRIALS = int(os.environ.get("UT_TRIALS", "300"))
+SEEDS = [int(x) for x in os.environ.get("UT_SEEDS", "7,8,9,10").split(",")]
+SEED = SEEDS[0]
 DMG = {"ap", "ad", "crit", "lethality", "ability_ad", "onhit", "ap_onhit", "bruiser"}
 AP, AD = {"ap", "ap_onhit"}, {"ad", "crit", "lethality", "ability_ad", "onhit", "bruiser"}
 lst = json.loads(subprocess.run([SIM, "--list", "--json"], capture_output=True, text=True, cwd=os.path.dirname(SIM)).stdout)
@@ -41,10 +51,32 @@ DD = sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/cham
 names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 
 
+# UT_SCORE=role (Nico 2026-11-29: "pure dps isn't only consideration"): compare items by the champion role's fitted
+# score (web/src/data/item-purpose.json, fitted on real item lifts) over damage per fight, time alive, damage taken,
+# mitigated, healing, shielding, heals and shields on allies and CC, each as a relative change, instead of damage per
+# second alive (which never credits staying alive). Fighters, assassins and marksmen fit to damage alone, so for them
+# this is damage per fight: an item that keeps you alive longer now counts through the damage you get to deal.
+SCORE = os.environ.get("UT_SCORE", "dps")
+WEIGHTS = {r: v["weights"] for r, v in json.load(open(os.path.join(ROOT, "web/src/data/item-purpose.json")))["roles"].items()}
+CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROOT, "simulator/data/champions.json")))["champions"]}
+METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
+          "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+
+
+def summary(champ, items, st, aug=None):
+    lvl, hp, ar, mr = st
+    cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", str(TRIALS), "--seed", str(SEED), "--json",
+           "--set", f"level={lvl},enemy_level={lvl},team_size=5"]
+    if aug: cmd[5:5] = ["--augs", aug]
+    out = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SIM))
+    try: return json.loads(out.stdout)["builds"][0]["summary"]
+    except Exception: return None
+
+
 def dps(champ, items, st, aug=None):
     lvl, hp, ar, mr = st
     # a real 5-enemy fight (drawn team, dying) so area and execute upgrades count; same seeds = same fights
-    cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", str(TRIALS), "--seed", "7", "--json",
+    cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", str(TRIALS), "--seed", str(SEED), "--json",
            "--set", f"level={lvl},enemy_level={lvl},team_size=5"]
     if aug: cmd[5:5] = ["--augs", aug]
     out = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SIM))
@@ -52,7 +84,37 @@ def dps(champ, items, st, aug=None):
     except Exception: return None
 
 
+def rel2(champ, base, x, y, st, aug=None):
+    """(mean lead of base + x over base + y in %, its standard error) over SEEDS; (None, None) if a run failed."""
+    global SEED
+    v = []
+    for s in SEEDS:
+        SEED = s
+        r = rel1(champ, base, x, y, st, aug)
+        if r is None: return None, None
+        v.append(r)
+    SEED = SEEDS[0]
+    se = (sum((a - sum(v) / len(v)) ** 2 for a in v) / (len(v) - 1)) ** 0.5 / len(v) ** 0.5 if len(v) > 1 else 0.0
+    return round(sum(v) / len(v), 2), round(se, 2)
+
+
+def need(se):
+    """The lead a comparison must reach to count as clear: FLOOR, or twice its seed noise if that is larger."""
+    return max(FLOOR, 2 * (se or 0))
+
+
 def rel(champ, base, x, y, st, aug=None):
+    return rel2(champ, base, x, y, st, aug)[0]
+
+
+def rel1(champ, base, x, y, st, aug=None):
+    if SCORE == "role":
+        w = WEIGHTS.get(CROLE.get(champ.lower()) or "", {"damage": 1.0})
+        a, p = summary(champ, base + [y], st, aug), summary(champ, base + [x], st, aug)
+        if not a or not p: return None
+        # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
+        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0)
+                     / max(sum(abs(wt) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0), 1e-9), 1)
     a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
     return round(100 * (p / a - 1), 1) if a and p else None
 
@@ -86,10 +148,11 @@ def job(f):
             if y == x:
                 row["slots"][s] = "planned"
                 continue
-            row["slots"][s] = {"vs": KEY[y], "none": rel(champ, base, x, y, st), "with": rel(champ, base, x, y, st, ak)}
+            (n, ns), (w, ws) = rel2(champ, base, x, y, st), rel2(champ, base, x, y, st, ak)
+            row["slots"][s] = {"vs": KEY[y], "none": n, "none_se": ns, "with": w, "with_se": ws}
         def first(k):
             for s, v in row["slots"].items():
-                if v == "planned" or (v.get(k) is not None and v[k] >= MARGIN): return s
+                if v == "planned" or (v.get(k) is not None and v[k] >= need(v.get(k + "_se"))): return s
             return None
         row["breakpoint"], row["breakpoint_none"] = first("with"), first("none")
         rows.append(row)

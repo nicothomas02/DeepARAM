@@ -1,0 +1,5 @@
+{
+  // The Kitchen and the Infinite calculators (tools/fun/), published under /embed/ by scripts/sync-embeds.mjs.
+  "extends": "./base.json",
+  "include": ["lab.d.ts", "lab-browser.d.ts", "../../tools/fun/**/*.js"]
+}

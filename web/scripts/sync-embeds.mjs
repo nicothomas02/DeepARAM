@@ -11,12 +11,14 @@ const repo = join(web, "..");
 const out = join(web, "public", "embed");
 const SKIP = new Set(["web", "node_modules", ".git", ".github"]);
 
+/** @type {{ name: string; from: string; exclude?: string[] }[]} */
 const embeds = [
   // My Stats starts empty on the site: a local match archive in dashboard/data/ is never shipped
   { name: "dashboard", from: join(repo, "dashboard"), exclude: ["data"] },
   { name: "simulator", from: join(repo, "simulator", "viewer") },
 ];
 
+/** @param {string} dir @param {number} depth */
 function discover(dir, depth) {
   for (const d of readdirSync(dir, { withFileTypes: true })) {
     if (!d.isDirectory() || d.name.startsWith(".") || SKIP.has(d.name)) continue;
@@ -44,6 +46,7 @@ for (const { name, from, exclude = [] } of embeds) {
   }
   const skip = exclude.map((d) => join(from, d));
   // Build scripts and notes stay in the repo; only the pages and their data are published.
+  /** @param {string} src */
   const tooling = (src) => /\.(py|md)$/.test(src) || src.includes("/__pycache__");
   cpSync(from, join(out, name), { recursive: true, filter: (src) => !tooling(src) && !skip.some((d) => src === d || src.startsWith(d + "/")) });
   console.log(`sync-embeds: copied ${name}`);
@@ -65,6 +68,9 @@ for (const { name, from, exclude = [] } of embeds) {
 // so links to the outside copies are pointed at the site's own. Pages that already use /assets/ are left as they are.
 // A rule with a third entry only applies when that file is in public/assets/ (in git, so in the deployed build):
 // until the models or three.js are committed there, pages keep loading them from the outside copy.
+/** A pattern, its replacement, and the file in public/assets/ the rule waits for.
+ * @typedef {[RegExp, string | ((m: string, ...groups: string[]) => string), string?]} LocalRule */
+/** @type {LocalRule[]} */
 const LOCAL = [
   [/https:\/\/raw\.communitydragon\.org\//g, "/assets/cd/"],
   [/https:\/\/ddragon\.leagueoflegends\.com\/cdn\//g, "/assets/dd/"],
@@ -85,12 +91,14 @@ const LOCAL = [
 ];
 // Official versions first: client images with a Data Dragon copy point at that copy (fetch_assets.py writes the map).
 const swapFile = join(web, "src", "data", "dd-swap.json");
+/** @type {Record<string, string>} */
 const SWAP = existsSync(swapFile) ? JSON.parse(readFileSync(swapFile, "utf8")).paths : {};
 LOCAL.push([/\/assets\/cd\/latest\/[^"'`\s()\\<>]+/g, (m) => SWAP[m] ?? m]);
 // Pick quotes (game voice lines) aren't kept, so data that names one gets none.
 LOCAL.push([/"\/assets\/cd\/latest\/[^"]*\/champion-choose-vo\/\d+\.ogg"/g, "null"]);
 const ACTIVE = LOCAL.filter(([, , needs]) => !needs || existsSync(join(web, "public", "assets", needs)));
 const TEXT = /\.(html|js|mjs|css|json)$/;
+/** @param {string} dir @returns {number} */
 function localize(dir) {
   let changed = 0;
   for (const d of readdirSync(dir, { withFileTypes: true })) {
@@ -98,7 +106,7 @@ function localize(dir) {
     if (d.isDirectory()) changed += localize(p);
     else if (TEXT.test(d.name)) {
       const before = readFileSync(p, "utf8");
-      const after = ACTIVE.reduce((s, [re, to]) => s.replace(re, to), before);
+      const after = ACTIVE.reduce((s, [re, to]) => (typeof to === "string" ? s.replace(re, to) : s.replace(re, to)), before);
       if (after !== before) (writeFileSync(p, after), changed++);
     }
   }
@@ -110,10 +118,12 @@ if (existsSync(join(web, "public", "assets", "manifest.json"))) console.log(`syn
 // by game id with a PNG icon (Data Dragon copy where there is one), augments by key and id with their rarity.
 {
   const GD = join(web, "public", "assets", "cd", "latest", "plugins", "rcp-be-lol-game-data", "global", "default");
+  /** @param {string} p @returns {unknown} */
   const read = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : null);
-  const cdItems = read(join(GD, "v1", "items.json")) ?? [];
-  const simItems = read(join(repo, "simulator", "data", "items.json"))?.items ?? {};
-  const simAugs = read(join(repo, "simulator", "data", "augments.json"))?.augments ?? {};
+  const cdItems = /** @type {{ id: number; name?: string; iconPath?: string }[] | null} */ (read(join(GD, "v1", "items.json"))) ?? [];
+  const simItems = /** @type {{ items?: Record<string, { id: number; name: string }> } | null} */ (read(join(repo, "simulator", "data", "items.json")))?.items ?? {};
+  const simAugs = /** @type {{ augments?: Record<string, { id: number; name: string; rarity: string }> } | null} */ (read(join(repo, "simulator", "data", "augments.json")))?.augments ?? {};
+  /** @type {Record<string, { name: string; icon: string }>} */
   const items = {};
   for (const i of cdItems) {
     if (!i.iconPath || !i.name) continue;
@@ -122,12 +132,14 @@ if (existsSync(join(web, "public", "assets", "manifest.json"))) console.log(`syn
     if (existsSync(join(web, "public", icon))) items[i.id] = { name: i.name, icon };
   }
   for (const [key, v] of Object.entries(simItems)) if (items[v.id]) items[key] = { ...items[v.id], name: v.name };
+  /** @type {Record<string, { name: string; rarity: string }>} */
   const augments = {};
   for (const [key, v] of Object.entries(simAugs)) augments[key] = augments[v.id] = { name: v.name, rarity: v.rarity };
+  /** @type {Record<string, string>} */
   const champions = {};
-  const version = read(swapFile)?.version;
+  const version = /** @type {{ version?: string } | null} */ (read(swapFile))?.version;
   const ddChamps = version && existsSync(join(web, "public", "assets", "dd", version, "img", "champion")) ? readdirSync(join(web, "public", "assets", "dd", version, "img", "champion")) : [];
-  for (const alias of Object.keys(read(join(web, "src", "data", "champion-names.json")) ?? {})) {
+  for (const alias of Object.keys(/** @type {Record<string, string> | null} */ (read(join(web, "src", "data", "champion-names.json"))) ?? {})) {
     const file = ddChamps.find((f) => f.toLowerCase() === alias.toLowerCase() + ".png");
     if (file) champions[alias] = `/assets/dd/${version}/img/champion/${file}`;
   }

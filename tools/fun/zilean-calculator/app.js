@@ -3,14 +3,18 @@ LabI18n.ready(function () {
   const data = window.ZILEAN_DATA;
   const T = LabI18n.t;
   for (const a of data.augments) a.name = LabI18n.name("augments", a.id, a.name);
-  const $ = (id) => document.getElementById(id);
+  /** The page's own elements are always there. @param {string} id */
+  const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+  /** @param {number} n */
   const fmt = (n, d = 0) => (isFinite(n) ? LabI18n.num(n, { maximumFractionDigits: d }) : "∞");
+  /** @param {number} n */
   const pct = (n) => `${fmt(n * 100)}%`;
   const S = data.champion.spells;
   const base = ZileanCalc.baseMana(data);
 
   const MAX_AUGS = 4;
   // What each augment does to the loop, in one line.
+  /** @type {Record<string, string>} */
   const WHAT = {
     ARAM_Archmage: "Each cast takes 30% of its base cooldown off another random ability on cooldown. The loop.",
     ARAM_BreadAndButter: "Time Bomb gains 100 Ability Haste.",
@@ -19,10 +23,13 @@ LabI18n.ready(function () {
     ARAM_Purist_Caster: "Cooldowns 10% shorter (its attack speed to haste is already in your panel).",
   };
   // Archmage with Rewind maxed first and Time Bomb at rank 1: the loop closes at about 85 Ability Haste (README).
+  /** @type {ZileanBuild} */
   const PRESET = { qRank: 1, wRank: 5, eRank: 1, haste: 100, castE: false, rOnCooldown: false, maxMana: 0, regen5: -1, augments: ["ARAM_Archmage"] };
+  /** @type {ZileanBuild} */
   const EMPTY = { qRank: 5, wRank: 5, eRank: 1, haste: 100, castE: false, rOnCooldown: false, maxMana: 0, regen5: -1, augments: ["ARAM_Archmage"] };
 
   // Settings. maxMana 0 and regen5 -1 mean "level-18 base".
+  /** @type {LabOption<ZileanBuild>[]} */
   const OPTIONS = [
     { key: "maxMana", label: "Max Mana", type: "number", step: 10, max: 20000, def: () => Math.round(base.max) },
     { key: "regen5", label: "Mana regeneration per 5 seconds", type: "number", step: 1, max: 2000, def: () => Math.round(base.regen5 * 10) / 10 },
@@ -30,20 +37,27 @@ LabI18n.ready(function () {
     { key: "rOnCooldown", label: "Chronoshift (R) is on cooldown", aug: "ARAM_Archmage", type: "check" },
   ];
 
+  /** @param {string} k */
   const augByKey = (k) => data.augments.find((a) => a.key === k);
   let build = load() || structuredClone(EMPTY);
 
+  /**
+   * @template {keyof HTMLElementTagNameMap} K
+   * @param {K} tag @param {LabAttrs} [attrs] @param {...(Node | string)} kids
+   * @returns {HTMLElementTagNameMap[K]}
+   */
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
-      if (k === "on") e.addEventListener("click", v);
-      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+      if (k === "on") e.addEventListener("click", /** @type {EventListener} */ (v));
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : String(v));
     }
     for (const k of kids) e.append(k);
     return e;
   }
 
   function renderRanks() {
+    /** @param {"qRank" | "wRank" | "eRank"} key @param {string} letter @param {LabSpell} spell */
     const row = (key, letter, spell) => el("div", { class: "rank-row" },
       el("img", { src: spell.icon, alt: "" }),
       el("span", { class: "name" }, `${letter} · ${T(spell.name)}`),
@@ -72,6 +86,7 @@ LabI18n.ready(function () {
     }));
   }
 
+  /** @param {string} key */
   function toggleAug(key) {
     if (build.augments.includes(key)) build.augments = build.augments.filter((k) => k !== key);
     else if (build.augments.length < MAX_AUGS) build.augments.push(key);
@@ -81,12 +96,14 @@ LabI18n.ready(function () {
   function renderOptions() {
     const shown = OPTIONS.filter((o) => !o.aug || build.augments.includes(o.aug));
     $("options").replaceChildren(...shown.map((o) => {
-      const val = o.def && (build[o.key] == null || build[o.key] < 0 || (o.key === "maxMana" && !build[o.key])) ? o.def() : build[o.key];
+      const cur = build[o.key];
+      const val = o.type === "number" && o.def && (cur == null || +cur < 0 || (o.key === "maxMana" && !cur)) ? o.def() : cur;
       const input = o.type === "check"
         ? el("input", { type: "checkbox", checked: !!build[o.key] })
         : el("input", { type: "number", min: 0, max: o.max, step: o.step, value: val ?? 0, inputmode: "decimal" });
       input.addEventListener("input", () => {
-        build[o.key] = o.type === "check" ? input.checked : Math.max(0, Math.min(o.max, +input.value || 0));
+        if (o.type === "check") build[o.key] = input.checked;
+        else build[o.key] = Math.max(0, Math.min(o.max, +input.value || 0));
         update(false);
       });
       return el("label", {}, T(o.label), input);
@@ -128,14 +145,18 @@ LabI18n.ready(function () {
     renderGrid(r);
   }
 
+  /** @param {ReturnType<typeof ZileanCalc.curve>} curve @param {number} cap */
   function drawChart(curve, cap) {
     const svg = $("chart");
     const top = Math.max(cap * 1.1, ...curve.map((p) => p.perMinute)) || 1;
+    /** @param {number} h */
     const x = (h) => (h / 500) * 300;
+    /** @param {number} v */
     const y = (v) => 78 - (v / top) * 72;
     const line = curve.map((p, i) => `${i ? "L" : "M"}${x(p.haste).toFixed(1)},${y(p.perMinute).toFixed(1)}`).join("");
     const ns = "http://www.w3.org/2000/svg";
-    const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    /** @param {string} tag @param {Record<string, string | number>} a */
+    const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
     const now = Math.min(500, build.haste);
     svg.replaceChildren(
       mk("line", { class: "cap", x1: 0, x2: 300, y1: y(cap), y2: y(cap) }),
@@ -146,6 +167,7 @@ LabI18n.ready(function () {
     svg.setAttribute("aria-label", T("Time Bombs per minute from 0 to 500 Ability Haste: {a} at 0, {b} at 500", { a: fmt(curve[0].perMinute, 1), b: fmt(curve[curve.length - 1].perMinute, 1) }));
   }
 
+  /** @param {ReturnType<typeof ZileanCalc.compute>} current */
   function renderGrid(current) {
     const head = el("tr", {}, el("th", {}, T("Rewind (W) rank")), ...[1, 2, 3, 4, 5].map((n) => el("th", {}, T("Q rank {n}", { n }))));
     const rows = [1, 2, 3, 4, 5].map((w) => el("tr", {}, el("td", {}, `W ${w}`), ...[1, 2, 3, 4, 5].map((q) => {
@@ -163,8 +185,8 @@ LabI18n.ready(function () {
   let timer = 0;
   function update(rerenderControls = true) {
     if (rerenderControls) { renderRanks(); renderAugments(); renderOptions(); }
-    $("haste").value = Math.min(500, build.haste);
-    if (document.activeElement !== $("haste-num")) $("haste-num").value = build.haste;
+    /** @type {HTMLInputElement} */ ($("haste")).value = String(Math.min(500, build.haste));
+    if (document.activeElement !== $("haste-num")) /** @type {HTMLInputElement} */ ($("haste-num")).value = String(build.haste);
     save();
     clearTimeout(timer);
     timer = setTimeout(renderResult, rerenderControls ? 0 : 60);
@@ -177,10 +199,12 @@ LabI18n.ready(function () {
     try { history.replaceState(null, "", `#${h}`); } catch { /* embedded pages may not own the URL */ }
   }
 
+  /** @returns {ZileanBuild | null} */
   function load() {
     try {
       const p = decodeURIComponent(location.hash.slice(1)).split("~");
       if (p.length < 9) return null;
+      /** @param {string} v @param {number} lo @param {number} hi @param {number} def */
       const num = (v, lo, hi, def) => (isFinite(+v) && v !== "" ? Math.min(hi, Math.max(lo, +v)) : def);
       return {
         qRank: num(p[0], 1, 5, 5), wRank: num(p[1], 1, 5, 5), eRank: num(p[2], 1, 5, 1), haste: num(p[3], 0, 1000, 100),
@@ -192,17 +216,18 @@ LabI18n.ready(function () {
     }
   }
 
-  $("zilean-icon").src = data.champion.icon;
+  /** @type {HTMLImageElement} */ ($("zilean-icon")).src = data.champion.icon;
   const [major, minor] = data.patch.split(".").map(Number);
   $("patch").textContent = T("Patch {patch}.", { patch: `${major >= 10 && major < 20 ? major + 10 : major}.${minor}` });
-  $("haste").addEventListener("input", (e) => { build.haste = +e.target.value; update(false); });
-  $("haste-num").addEventListener("input", (e) => { build.haste = Math.max(0, Math.min(1000, +e.target.value || 0)); update(false); });
+  $("haste").addEventListener("input", (e) => { build.haste = +/** @type {HTMLInputElement} */ (e.target).value; update(false); });
+  $("haste-num").addEventListener("input", (e) => { build.haste = Math.max(0, Math.min(1000, +/** @type {HTMLInputElement} */ (e.target).value || 0)); update(false); });
   $("preset").addEventListener("click", () => { build = structuredClone(PRESET); update(); });
   $("reset").addEventListener("click", () => { build = structuredClone(EMPTY); update(); });
   $("share").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(location.href); e.target.textContent = T("Link copied"); }
-    catch { e.target.textContent = T("Copy the address bar"); }
-    setTimeout(() => (e.target.textContent = T("Copy link")), 1500);
+    const button = /** @type {HTMLElement} */ (e.target);
+    try { await navigator.clipboard.writeText(location.href); button.textContent = T("Link copied"); }
+    catch { button.textContent = T("Copy the address bar"); }
+    setTimeout(() => (button.textContent = T("Copy link")), 1500);
   });
   update();
 });
