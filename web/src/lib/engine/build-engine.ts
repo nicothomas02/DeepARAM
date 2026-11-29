@@ -39,7 +39,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.52";
+export const ENGINE_VERSION = "1.4.53";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -3038,7 +3038,13 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // nor one an augment you took called for (augPulled), when it fits the kit
     // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
     const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !opens(i)
+    // nor a support item of the champion's own enchanter style, as enchanter builds use it across champions (replay
+    // 2026-11-29, engine 1.4.51: Senna, 99% AD buys but an enchanter build of her own, told to sell Moonstone Renewer
+    // in 10 moments, with Echoes of Helia and Ardent Censer beside it)
+    const sk = keyIn(picks?.builds, game.champ);
+    const mineSt = new Set((sk ? picks!.builds![sk] : []).map((x) => x[0]));
+    const styleItems = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest]) => [...c3, ...rest].map(base))));
+    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems.has(base(i)) && !(augPulled(i) && kitFit(i)) && !opens(i)
       && !(critAug && (k.items[String(i)] ?? []).includes("crit"))
       // nor a quest's reward: the quest items are gone, the reward is what they became
       && !taken.some((a) => QUEST_REWARDS[a] === i));
