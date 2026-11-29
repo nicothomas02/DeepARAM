@@ -3,7 +3,8 @@ import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
-import { MIN_FOLLOWING } from "@/lib/card-score";
+import { boughtForm, MIN_FOLLOWING } from "@/lib/card-score";
+import { mustHave } from "@/lib/engine/build-engine";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
 describe("champion page core build", () => {
@@ -93,18 +94,37 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
-  it("orders Yasuo's core the way players buy it (Rite of Ruin first, from his best real build), with a start that builds into it", () => {
+  it("builds Yasuo's core from his best real build that holds every must-have, with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
-    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
-    // Blade of the Ruined King), in buying order: Rite of Ruin, which 71% hold and every top build opens with
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3430, 3153, 3031]);
+    // build first (2026-11-28): the core is the most played core inside his best real six-item build (DeepScore, with a
+    // following) holding every must-have (Rite of Ruin, Blade of the Ruined King: held at game end by 50%+ of players).
+    // Which near-tied build wins moves with the daily numbers (2026-11-29: Yun Tal, Rite of Ruin, Death's Dance, his
+    // most played core; 2026-11-28: Rite of Ruin, BotRK, Infinity Edge), so the test checks the rule, not the items.
+    const must = [...mustHave("Yasuo")].map(boughtForm);
+    expect(must).toEqual(expect.arrayContaining([3430, 3153]));
+    const core = p.core[0].items.map(boughtForm);
+    expect(core).toContain(3430);
+    const holds = (r: { items: number[] }, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === i));
+    expect(p.full.some((r) => holds(r, must) && holds(r, core))).toBe(true);
+    // it is a real buying order players follow, not a made-up one
+    expect(p.core.slice(1).some((r) => r.items.map(boughtForm).join() === core.join())).toBe(true);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });
 
   it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
     // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item
+    // (which near-tied build leads moves with the daily numbers, so check the matching, not the day's core)
     const ryze = championPage("Ryze")!;
-    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657, 3003]));
+    const holds = (r: { items: number[] }, ids: number[]) => ids.every((i) => r.items.some((j) => boughtForm(j) === boughtForm(i)));
+    // cores list the bought form (Archangel's Staff), never the one it turns into
+    expect(ryze.core.some((r) => r.items.some((i) => i % 10000 === 3003))).toBe(true);
+    expect(ryze.core.every((r) => r.items.every((i) => i % 10000 !== 3040))).toBe(true);
+    // ...and match six-item builds that list Seraph's Embrace (the feed listed Seraph's until 2026-11-28, Archangel's since)
+    expect(boughtForm(3040)).toBe(3003);
+    const archangelCore = ryze.core.find((r) => r.items.some((i) => i % 10000 === 3003))!;
+    expect(ryze.full.some((r) => holds(r, archangelCore.items.filter((i) => itemTier(i) !== "boots")))).toBe(true);
+    expect(holds({ items: [3040, 6657, 3089] }, archangelCore.items.filter((i) => [3003, 6657, 3089].includes(i % 10000)))).toBe(true);
+    expect(ryze.full.some((r) => holds(r, ryze.core[0].items))).toBe(true);
     const p = championPage("Kassadin")!;
     expect(p.coreFromEarlier).toBe(true);
     // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
