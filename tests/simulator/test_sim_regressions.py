@@ -434,11 +434,12 @@ def test_shielding_is_reported_and_ranked(run_json, run_sim, tmp_path):
 
 def test_training_dummy_is_like_the_practice_dummy(run_json):
     """The dummy never dies (its Health refills), never hits back or crowd controls you, and every
-    fight lasts the usual fight length (fight_mean), so the result is the champion's pure DPS."""
+    fight lasts the usual fight length (fight_mean), so the result is the champion's DPS at her own attack rate
+    (Jinx 0.6 from her real games since 2026-11-29; it was 1,000+ at every attack window)."""
     s = summary(run_json("mayhem_sim", ["--champ", "Jinx", *JINX_BUILD, "--set", "fixed_target=1,target_hp=500",
                                         "--trials", "50", "--seed", "1", "--json"]))
     assert s["kills_per_minute"] == 0 and s["damage_taken"] == 0 and s["survival_rate"] == 1
-    assert s["time_alive"] == 18.0 and s["mean_dps"] > 1000
+    assert s["time_alive"] == 18.0 and s["mean_dps"] > 800
 
 
 def test_dummy_held_at_half_health_counts_missing_health_damage(run_json):
