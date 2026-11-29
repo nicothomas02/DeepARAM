@@ -56,7 +56,13 @@ h1 { font: 700 clamp(26px, 3.2vw, 32px)/1.1 var(--display); letter-spacing: -.02
 /* Each label stays on the same line as its menu, so a narrow window (half of an unfolded iPhone Duo) wraps
    whole pairs instead of leaving "Patch" at the end of one line and its menu on the next. */
 .picker .pick-pair { display: inline-flex; gap: 8px; align-items: center; min-width: 0; }
-label.lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+label.lbl, span.lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* Realistic / Simple: two joined buttons, the picked one filled. */
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 10px 10px 0; }
+.seg button[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent-line-strong); color: var(--accent-text); position: relative; }
 select, button { font: 500 14px var(--body); color: var(--frost); background: transparent; border: 1px solid var(--line);
   border-radius: 10px; padding: 7px 12px; background: var(--surface); }
 button { cursor: pointer; }
@@ -247,6 +253,13 @@ fieldset.wide { grid-column: 1 / -1; }
       <label class="lbl" for="patchSel" title="The test server's upcoming patch">Patch</label>
       <select id="patchSel" disabled><option value="live">Live</option><option value="pbe">PBE (test server)</option></select>
       </span>
+      <span class="pick-pair" id="fightPair" hidden>
+      <span class="lbl" id="fightLbl">Fight</span>
+      <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
+        <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
+        <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Simple</button>
+      </span>
+      </span>
     </div>
   </header>
 
@@ -357,7 +370,7 @@ fieldset.wide { grid-column: 1 / -1; }
 <script src="i18n.js?v=82"></script>
 <script src="replay.js?v=91"></script>
 <!-- full-edition-scripts -->
-<script src="sim-panel.js?v=82"></script>
+<script src="sim-panel.js?v=83"></script>
 <!-- replay-page-end -->
 </body>
 </html>

@@ -285,5 +285,14 @@
  "Superfans: a 5th augment and level cap 21": "Superfans : un 5e augment et niveau max 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Niveau des ennemis (1-18 ; 21 avec Superfans) ; leurs PV, résistances et dégâts en découlent, plus leur build",
  "The recommended build isn't available here.": "Le build recommandé n'est pas disponible ici.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Niveau de votre champion (1-18 ; 21 avec la tête d'affiche Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Niveau de votre champion (1-18 ; 21 avec la tête d'affiche Superfans)",
+ "Realistic": "Réaliste",
+ "Simple": "Simple",
+ "Simple fight": "Combat simple",
+ "Simple fight: every realism factor is off.": "Combat simple : tous les facteurs de réalisme sont désactivés.",
+ "The default setup averaged {v} in a Realistic fight.": "La configuration par défaut a fait {v} en moyenne dans un combat réaliste.",
+ "{pct}% {what} vs the Realistic default": "{pct} % {what} vs défaut réaliste",
+ "Only Realistic fights can go to The Kitchen.": "Seuls les combats réalistes peuvent aller dans The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Joue les combats comme les joueurs : temps de réaction, timing et lectures imparfaits, sans savoir ce qui va suivre. Par défaut.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul brut avec tous les facteurs de réalisme désactivés, par exemple un timing d'objet parfait (Zhonya pile sur le coup fatal). Idéal pour comparer les chiffres bruts."
 }
