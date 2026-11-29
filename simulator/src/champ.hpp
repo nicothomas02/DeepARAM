@@ -167,6 +167,7 @@ struct Passive {
     bool perTarget = false;
     int charges = 1, maxCharges = 1;  // AfterAbility: empowered attacks per cast, and how many can be stored
     bool aoe = false;       // also hits enemies near the target
+    double lineLength = 0, lineWidth = 0, lineAngle = 0;  // > 0: instead hits enemies in a wave from you through the target (Kayle's Aflame)
     double belowHp = 0;     // only against targets below this share of their max Health
     double abilityCdr = 0;  // seconds off its current cooldown whenever an ability cast hits (Galio)
     double restore = 0;     // mana or energy it gives back when it procs (Ambessa)

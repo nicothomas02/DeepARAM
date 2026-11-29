@@ -207,6 +207,11 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ps.charges = std::max(1, static_cast<int>(p["charges"].asNumber(1)));
         ps.maxCharges = std::max(1, static_cast<int>(p["max_charges"].asNumber(1)));
         ps.aoe = p["aoe"].asBool(false);
+        if (p["line"].isObject()) {
+            ps.lineLength = p["line"]["length"].asNumber(0);
+            ps.lineWidth = p["line"]["width"].asNumber(0);
+            ps.lineAngle = p["line"]["angle"].asNumber(0);
+        }
         ps.belowHp = p["below_hp"].asNumber(0);
         ps.abilityCdr = std::max(0.0, p["ability_cdr"].asNumber(0));
         ps.restore = p["restore"].asNumber(0);
@@ -3563,7 +3568,23 @@ private:
                 record(ev);
             }
             std::vector<Enemy*> targets{e};
-            if (p.aoe)
+            if (p.lineLength > 0) {
+                // A wave launched from you through the target: every enemy within its width (widening by its
+                // angle) along its length.
+                const Vec d = e->pos - me_;
+                const double dl = len(d);
+                if (dl > 0) {
+                    const Vec u = d * (1.0 / dl);
+                    const double spread = std::tan(p.lineAngle / 2 * 3.14159265358979 / 180);
+                    for (Enemy& o : enemies_) {
+                        if (!o.alive || &o == e) continue;
+                        const Vec r = o.pos - me_;
+                        const double along = dot(r, u);
+                        if (along < 0 || along > p.lineLength) continue;
+                        if (std::abs(cross(u, r)) <= p.lineWidth / 2 + along * spread + rules_.hitbox) targets.push_back(&o);
+                    }
+                }
+            } else if (p.aoe)
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T20:14:52+00:00",
+  "built_at": "2026-11-29T20:26:03+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -15598,9 +15598,14 @@
      "per_target": false,
      "charges": 1,
      "max_charges": 1,
-     "aoe": true,
+     "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "line": {
+      "length": 755,
+      "width": 200,
+      "angle": 18
+     },
      "hits": [
       {
        "type": "magic",

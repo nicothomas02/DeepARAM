@@ -15537,7 +15537,7 @@
      "per_target": false,
      "charges": 1,
      "max_charges": 1,
-     "aoe": true,
+     "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "hits": [
@@ -15553,7 +15553,12 @@
        "per_second": false,
        "alt": false
       }
-     ]
+     ],
+     "line": {
+      "length": 755,
+      "width": 200,
+      "angle": 18
+     }
     },
     {
      "trigger": "attack",

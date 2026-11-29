@@ -147,3 +147,9 @@ those come next, one at a time, each from the wiki and checked against the archi
   Gap +12.5 -> +3.3 points (noise about 2.6). Archive error 5.897 -> 5.874, champion error 2.531 -> 2.477; the
   independent 101 check 0.649 -> 0.653 (role-adjusted 0.664 -> 0.666). Frostbite still doubles every cast (assumed
   chilled), which is most of what's left.
+- **Kayle** (79 players): Aflame's fire wave hit every enemy within 350 of her target. Per the wiki it is launched
+  from Kayle through the target, 755 long, 200 wide, spreading 18 degrees; now modeled as that line (`line` on a
+  passive). Gap +13.5 -> +12.6; archive error 5.874 -> 5.868. Most of her gap is game stage: the archive replays
+  every player at level 18 with all their items, while Kayle only gets 525 range at 6, waves at 11 and 625 range plus
+  permanent Exalted at 16, so a whole game's share is far below her level-18 share. That is the next factor
+  (buy timing and level over a game), not more Kayle tuning. Not modeled: the wave rolls crit per target.
