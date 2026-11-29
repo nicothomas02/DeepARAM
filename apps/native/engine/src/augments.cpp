@@ -1,3 +1,4 @@
+#include <stdexcept>
 // build-engine.ts "Augments" through rerollAdvice: augment ranking, combo odds, stickers, near-ties, tie-break, reroll
 // advice. One function per TS function, same order of operations (PORTING.md).
 #include <cmath>
@@ -939,7 +940,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
       if (offered[tied[i]].get("gold").num_or(0) > offered[a].get("gold").num_or(0)) a = tied[i];
     top_o = offered[a];
   } else {
-    // TS: a NaN score makes v.indexOf(best) -1, and `top.o.id` then throws there; here best is left undefined.
+    // TS: a NaN score makes v.indexOf(best) -1; `top.o.id` below then throws (mirrored).
     top_o = bi >= 0 ? offered[static_cast<size_t>(bi)] : Val();
   }
   // tieBreakTake: among cards near-tied with the best (nearTies), Take is the tie-break pick (not under Debonair, whose
@@ -963,6 +964,7 @@ Val reroll_advice(const Val& picks, const Val& ranked, const Val& offered_v, con
       tie.set("with", Val(std::move(w)));
     }
   }
+  if (tie.get("id").nullish() && top_o.is_undef()) throw std::runtime_error("TypeError: Cannot read properties of undefined (reading 'id')");
   const Val best_id = js::coalesce(tie.get("id"), top_o.get("id"));
   // rerollAll: a reroll of a card you won't take is free (you keep the best either way); the best card only when its
   // own reroll is worth the minimum gain
