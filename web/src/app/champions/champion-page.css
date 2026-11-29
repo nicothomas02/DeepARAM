@@ -1978,6 +1978,41 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font: 500 0.875rem var(--mono);
   cursor: pointer;
 }
+/* The default view's pill ("{live}+ Default"): first in the row, with the live dot; its tip says what it pools. */
+.cp-tf-default {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.cp-tf-default-word {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 0.75rem var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+.cp-tf-default:hover::after,
+.cp-tf-default:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 80vw);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
+  font: 400 0.875rem/1.45 var(--font-sans), system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+}
 .cp-tf-live {
   width: 0.5rem;
   height: 0.5rem;
@@ -2018,7 +2053,9 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font-size: 0.875rem;
 }
 /* The header clips its splash; while a timeframe dropdown is open it lets the list hang below it. */
-.cp-hero.champ-hero:has(.cp-tf-pick details[open]) {
+.cp-hero.champ-hero:has(.cp-tf-pick details[open]),
+.cp-hero.champ-hero:has(.cp-tf-default:hover),
+.cp-hero.champ-hero:has(.cp-tf-default:focus-visible) {
   overflow: visible;
   z-index: 30;
 }
