@@ -171,6 +171,18 @@ if (STEPS) {
   }
 }
 
+// The apps' own parity cases (apps/native/tests/parity.mjs): 6 champions, plan early and mid game, rankAugments, enemyMagic.
+const appEnemies = [{ champ: "Ahri", items: [] }, { champ: "Garen", items: [3068] }, { champ: "Lux", items: [] }, { champ: "Jinx", items: [3031] }, { champ: "Leona", items: [] }];
+for (const name of ["Caitlyn", "Ahri", "Garen", "Nami", "Kaisa", "Sion"]) {
+  const c = champs.find((x) => x.id.toLowerCase() === name.toLowerCase());
+  if (!c) continue;
+  for (const [t, items, level] of [[60, [], 3], [600, [3006, 3031], 11]])
+    call("plan", [{ champ: { $champ: c.id }, kinds: K, picks: P, fit: F, game: { t, champ: name, level, dead: false, gold: 1200, items, enemies: appEnemies }, taken: [], why: W, profiles: M }]);
+  const ck = Object.keys(feeds["augment-picks"].champions).find((k) => k.toLowerCase() === name.toLowerCase());
+  if (ck) call("rankAugments", [P, ck, [], { seen: [], items: [] }]);
+}
+call("enemyMagic", [K, appEnemies.slice(0, 3)]);
+
 writeFileSync(join(OUT, "calls.jsonl"), calls.join("\n") + "\n");
 writeFileSync(join(OUT, "outs.jsonl"), outs.join("\n") + "\n");
 writeFileSync(join(OUT, "meta.json"), JSON.stringify({ engine: E.ENGINE_VERSION, calls: calls.length, games: GAMES, seed: SEED, steps: !!STEPS }, null, 1) + "\n");
