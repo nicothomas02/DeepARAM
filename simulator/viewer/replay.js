@@ -188,6 +188,13 @@
     modeValue,
     setMode(m) { mode = MODES[m] ? m : "damage"; if (trace) renderBuild(); },
     resetTrace() { delete custom[champ.id]; load(champ.id); },
+    // Where everyone stands at time t in the loaded fight (renderer/tests/parity_positions.mjs compares
+    // the C++ scene core with this).
+    worldAt(time) {
+      if (!fight || !fight.positional) return null;
+      const w = worldAt(fight, time);
+      return { me: [w.me.x, w.me.y], m: Object.fromEntries([...w.m].map(([u, p]) => [u, [p.x, p.y]])) };
+    },
   };
 
   // Turns the event list into lookups the renderer needs at any time t.
@@ -542,28 +549,85 @@
   }
 
   // ---------- graphics quality ----------
-  // The site setting graphics: auto (default), low or high. Auto starts high and drops to
-  // low for the rest of the visit when frames run slow (a phone, an old laptop). Low draws at 1x
-  // pixel ratio, renders the 3D models at a smaller size without antialiasing, skips a few effects
-  // and caps the replay at 30 frames a second.
+  // The site setting graphics: auto (default), low or high. Auto picks a tier from the device (below) and
+  // drops one tier for the rest of the visit when frames run slow anyway. Tiers:
+  //   high:   up to 2x pixel ratio, antialiased 3D, the 3D map, every effect.
+  //   medium: up to 1.5x pixel ratio, antialiasing only on screens under 2x, otherwise as high.
+  //   low:    1x pixel ratio, 3D models drawn smaller without antialiasing, no 3D map, a few effects
+  //           skipped, about 30 frames a second.
+  // High (the setting) always draws high; Low always draws low.
+  const DEVICE = detectDevice();
+  window.replayDevice = DEVICE;
+  window.replayClassifyDevice = classifyDevice;
   const readQuality = () => { const v = siteSettings().graphics; return v === "low" || v === "high" ? v : "auto"; };
-  let qualitySetting = readQuality(), autoLow = false;
-  const lowQuality = () => qualitySetting === "low" || (qualitySetting === "auto" && autoLow);
-  const pixelRatio = () => (lowQuality() ? 1 : Math.min(2, window.devicePixelRatio || 1));
-  window.replayQuality = () => (lowQuality() ? "low" : "high") + (qualitySetting === "auto" ? " (auto)" : "");
+  let qualitySetting = readQuality(), autoTier = DEVICE.tier;
+  const tier = () => (qualitySetting === "auto" ? autoTier : qualitySetting);
+  const lowQuality = () => tier() === "low";
+  const pixelRatio = () => Math.min(tier() === "high" ? 2 : tier() === "medium" ? 1.5 : 1, window.devicePixelRatio || 1);
+  // Antialiasing is fixed when a WebGL canvas is made, so it is chosen once from the tier at that point.
+  const antialias = () => tier() === "high" || (tier() === "medium" && (window.devicePixelRatio || 1) < 2);
+  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: " + DEVICE.gpu + ")" : "");
   // Auto: frame times of the last couple of seconds of playback.
   let slowSince = 0, slowFrames = 0, slowTime = 0;
   function watchSpeed(now, ms) {
-    if (qualitySetting !== "auto" || autoLow || ms > 250) return;  // a hidden tab or a load stall isn't slowness
+    if (qualitySetting !== "auto" || autoTier === "low" || ms > 250) return;  // a hidden tab or a load stall isn't slowness
     if (!slowSince) slowSince = now;
     slowFrames++; slowTime += ms;
     if (now - slowSince < 2500) return;
-    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoLow = true; qualityChanged(); }
+    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoTier = autoTier === "high" ? "medium" : "low"; qualityChanged(); }
     slowSince = 0; slowFrames = 0; slowTime = 0;
   }
   let loadedAt = 0;
   function qualityChanged() {
     trackKey = "";
+  }
+
+  // What the device can draw, from the GPU's name where the browser shares it (Chrome and Edge give the
+  // real one, Firefox a rounded one, Safari only "Apple GPU"), the CPU core count, memory (Chrome) and
+  // screen. Unknown hardware gets medium; the frame-time check above still catches a slow one.
+  function detectDevice() {
+    const out = { tier: "medium", gpu: "unknown", why: "" };
+    const nav = navigator, ua = nav.userAgent || "";
+    const touch = (nav.maxTouchPoints || 0) > 0;
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch);
+    const mac = /Macintosh/.test(ua) && !touch;
+    const cores = nav.hardwareConcurrency || 0, memory = nav.deviceMemory || 0;
+    let gl = null, astc = false, software = false;
+    try {
+      const c = document.createElement("canvas");
+      // A context that refuses software rendering: null here (with WebGL otherwise working) means no GPU.
+      gl = c.getContext("webgl", { failIfMajorPerformanceCaveat: true, powerPreference: "high-performance" });
+      if (!gl) {
+        software = !!document.createElement("canvas").getContext("webgl");
+        gl = null;
+      }
+      if (gl) {
+        const info = gl.getExtension("WEBGL_debug_renderer_info");
+        out.gpu = String((info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) || gl.getParameter(gl.RENDERER) || "unknown");
+        astc = !!gl.getExtension("WEBGL_compressed_texture_astc");
+        const lose = gl.getExtension("WEBGL_lose_context");
+        if (lose) lose.loseContext();
+      }
+    } catch (e) { /* no WebGL: the 2D view draws without it */ }
+    return Object.assign(out, classifyDevice({ gpu: out.gpu, software, astc, mac, ios, touch, cores, memory }));
+  }
+  // The tier for what detectDevice found (kept apart so tests can feed it GPU names).
+  function classifyDevice({ gpu, software, astc, mac, ios, touch, cores, memory }) {
+    const g = String(gpu || "").toLowerCase();
+    const set = (t, why) => ({ tier: t, why });
+    if (software || /swiftshader|llvmpipe|softpipe|basic render|software/.test(g)) return set("low", "software rendering");
+    // Safari rounds the core count down on iPhones, so cores only count elsewhere.
+    if ((memory && memory <= 2) || (!ios && cores && cores <= 2)) return set("low", "little memory or few cores");
+    // Phone and tablet GPUs. Older Adreno (5xx and below), Mali-T/G5x and PowerVR run 3D slowly.
+    if (/adreno[^0-9]*([1-5]\d\d)\b/.test(g) || /mali-(t|g5)/.test(g) || /powervr/.test(g)) return set("low", "older phone GPU");
+    if (/adreno|mali|immortalis|xclipse|apple gpu/.test(g) && (ios || touch)) return set("medium", "phone or tablet");
+    // Desktop GPUs: a discrete card or Apple silicon draws everything at full size.
+    if (/nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|radeon\(tm\) rx|arc\(tm\) a|intel\(r\) arc/.test(g)) return set("high", "dedicated GPU");
+    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("high", "Apple silicon");
+    // Intel HD Graphics 2000-5000 and GMA (2011-2014 laptops); HD 5xx/6xx and later are medium.
+    if (/\bhd graphics( [2-5]\d{3})?\b(?! \d)|\bgma\b/.test(g) && /intel/.test(g)) return set("low", "older integrated GPU");
+    if (/intel|radeon|amd|apple|mali|adreno/.test(g)) return set("medium", "integrated GPU");
+    return set("medium", "GPU not shared by the browser");
   }
   onSettings(() => { const q = readQuality(); if (q !== qualitySetting) { qualitySetting = q; qualityChanged(); } });
 
@@ -1544,10 +1608,10 @@
   function attachModels() {
     if (!FULL) return;
     const M = window.Models3D;
-    // Antialiasing is fixed when the 3D canvas is made: off for low, and for auto on touch screens
-    // (phones have dense screens, where it costs the most and shows the least).
+    // Antialiasing is fixed when the 3D canvas is made (see antialias()). The 3D map (4.5 MB) is left out
+    // on low, and on auto for touch screens (phone data and battery).
     const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (!M || M.arena || !M.attach($("arena3d"), qualitySetting === "low" || (qualitySetting === "auto" && coarse), $("arenaMap"))) return;
+    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || (qualitySetting === "auto" && coarse))) return;
     if (champ) setupModels();
   }
   window.addEventListener("models3d-ready", attachModels);
