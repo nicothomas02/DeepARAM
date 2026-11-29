@@ -1,9 +1,7 @@
-// Yunara ARAM Mayhem Monte Carlo DPS simulator: data model and core.
-//
-// The core is single-threaded and deterministic for a given seed so the same
-// code can run natively (split across threads by main.cpp) or in a browser as
-// WebAssembly (split across Web Workers). All game numbers come from
-// data/yunara_mayhem.json; this file only holds mechanics.
+// The fight model, scenario and enemy pool that mayhem_sim (champ.hpp) builds on. It began as the
+// single-champion Yunara simulator (retired 2026-11-29; its command line and data are in the project's
+// _Review-to-Delete/simulator-yunara-2026-11-29). The core is single-threaded and deterministic for a given
+// seed, so the same code runs natively split across threads or in a browser as WebAssembly.
 #pragma once
 
 #include <array>

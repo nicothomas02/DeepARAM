@@ -8144,6 +8144,8942 @@ var DeepEngine = (() => {
             se: 0.36
           }
         }
+      },
+      "1048": {
+        aatrox: {
+          "3031": {
+            slot: 2,
+            without: 4,
+            gain: 5.6,
+            se: 0.52
+          }
+        },
+        ahri: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.9,
+            se: 0.19
+          }
+        },
+        akali: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 4.7,
+            se: 0.33
+          }
+        },
+        akshan: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.3,
+            se: 0.36
+          }
+        },
+        alistar: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.86
+          }
+        },
+        ambessa: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 7.2,
+            se: 0.37
+          }
+        },
+        amumu: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.7,
+            se: 0.35
+          }
+        },
+        anivia: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.25
+          }
+        },
+        annie: {
+          "3031": {
+            slot: 3,
+            without: null,
+            gain: 5.4,
+            se: 0.24
+          }
+        },
+        aphelios: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.1,
+            se: 0.51
+          }
+        },
+        ashe: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.1,
+            se: 0.99
+          }
+        },
+        aurelionsol: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.1,
+            se: 0.42
+          }
+        },
+        aurora: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.6,
+            se: 0.33
+          }
+        },
+        azir: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.25
+          }
+        },
+        bard: {
+          "3031": {
+            slot: 5,
+            without: null,
+            gain: 4.6,
+            se: 0.27
+          }
+        },
+        belveth: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.49
+          }
+        },
+        blitzcrank: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.75
+          }
+        },
+        brand: {
+          "3031": {
+            slot: 1,
+            without: null,
+            gain: 4.1,
+            se: 0.34
+          }
+        },
+        braum: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.38
+          }
+        },
+        briar: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 4.7,
+            se: 0.41
+          }
+        },
+        caitlyn: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 1.3,
+            se: 0.79
+          }
+        },
+        camille: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.5,
+            se: 0.35
+          }
+        },
+        cassiopeia: {
+          "3031": {
+            slot: 4,
+            without: null,
+            gain: 5.8,
+            se: 0.18
+          }
+        },
+        chogath: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.1,
+            se: 0.61
+          }
+        },
+        corki: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.8,
+            se: 0.39
+          }
+        },
+        darius: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.63
+          }
+        },
+        diana: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.33
+          }
+        },
+        drmundo: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 6.2,
+            se: 0.49
+          }
+        },
+        draven: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 2.8,
+            se: 0.44
+          }
+        },
+        ekko: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.7,
+            se: 0.43
+          }
+        },
+        elise: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.5,
+            se: 0.22
+          }
+        },
+        evelynn: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 6.1,
+            se: 0.33
+          }
+        },
+        ezreal: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.54
+          }
+        },
+        fiddlesticks: {
+          "3031": {
+            slot: 5,
+            without: 5,
+            gain: 4,
+            se: 0.48
+          }
+        },
+        fiora: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 3.3,
+            se: 0.3
+          }
+        },
+        fizz: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 5.1,
+            se: 0.37
+          }
+        },
+        galio: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.3,
+            se: 0.4
+          }
+        },
+        gangplank: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 1.8,
+            se: 0.66
+          }
+        },
+        garen: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 3.2,
+            se: 0.58
+          }
+        },
+        gragas: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 6.2,
+            se: 0.39
+          }
+        },
+        graves: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.8,
+            se: 0.64
+          }
+        },
+        gwen: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.34
+          }
+        },
+        hecarim: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.31
+          }
+        },
+        heimerdinger: {
+          "3031": {
+            slot: 6,
+            without: null,
+            gain: 3.7,
+            se: 0.32
+          }
+        },
+        hwei: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 3.3,
+            se: 0.37
+          }
+        },
+        illaoi: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 8.3,
+            se: 0.53
+          }
+        },
+        irelia: {
+          "3031": {
+            slot: 2,
+            without: 3,
+            gain: 5.1,
+            se: 0.33
+          }
+        },
+        ivern: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 2.5,
+            se: 0.37
+          }
+        },
+        janna: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.8,
+            se: 0.3
+          }
+        },
+        jarvaniv: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.7,
+            se: 0.26
+          }
+        },
+        jax: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.36
+          }
+        },
+        jayce: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.23
+          }
+        },
+        jhin: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.28
+          }
+        },
+        jinx: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 0.94
+          }
+        },
+        ksante: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 5.5,
+            se: 0.3
+          }
+        },
+        kaisa: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.29
+          }
+        },
+        kalista: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.3,
+            se: 0.54
+          }
+        },
+        karma: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 6,
+            se: 0.4
+          }
+        },
+        karthus: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 3,
+            se: 0.15
+          }
+        },
+        kassadin: {
+          "3031": {
+            slot: 1,
+            without: null,
+            gain: 5.9,
+            se: 0.33
+          }
+        },
+        katarina: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.29
+          }
+        },
+        kayle: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 5.1,
+            se: 0.34
+          }
+        },
+        kayn: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 5.4,
+            se: 0.48
+          }
+        },
+        kennen: {
+          "3031": {
+            slot: 4,
+            without: 4,
+            gain: 5.9,
+            se: 0.45
+          }
+        },
+        khazix: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 3.8,
+            se: 0.33
+          }
+        },
+        kindred: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.9,
+            se: 0.4
+          }
+        },
+        kled: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 8,
+            se: 0.41
+          }
+        },
+        kogmaw: {
+          "3031": {
+            slot: 1,
+            without: 4,
+            gain: 4,
+            se: 0.29
+          }
+        },
+        leblanc: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 5.1,
+            se: 0.41
+          }
+        },
+        leesin: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 4.9,
+            se: 0.37
+          }
+        },
+        leona: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7,
+            se: 0.63
+          }
+        },
+        lillia: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 4.5,
+            se: 0.35
+          }
+        },
+        lissandra: {
+          "3031": {
+            slot: 4,
+            without: 4,
+            gain: 6.5,
+            se: 0.44
+          }
+        },
+        locke: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 6.2,
+            se: 0.25
+          }
+        },
+        lucian: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.46
+          }
+        },
+        lulu: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.44
+          }
+        },
+        lux: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.2,
+            se: 0.3
+          }
+        },
+        malphite: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.81
+          }
+        },
+        malzahar: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 5.5,
+            se: 0.23
+          }
+        },
+        maokai: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.1,
+            se: 0.83
+          }
+        },
+        mel: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 6.3,
+            se: 0.33
+          }
+        },
+        milio: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 1.07
+          }
+        },
+        missfortune: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.43
+          }
+        },
+        monkeyking: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.8,
+            se: 0.46
+          }
+        },
+        mordekaiser: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 0.32
+          }
+        },
+        morgana: {
+          "3031": {
+            slot: 4,
+            without: 6,
+            gain: 5.5,
+            se: 0.45
+          }
+        },
+        naafiri: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.6,
+            se: 0.42
+          }
+        },
+        nami: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.32
+          }
+        },
+        nasus: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.8,
+            se: 0.42
+          }
+        },
+        nautilus: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.5,
+            se: 0.36
+          }
+        },
+        neeko: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 6.1,
+            se: 0.28
+          }
+        },
+        nidalee: {
+          "3031": {
+            slot: 2,
+            without: null,
+            gain: 5.5,
+            se: 0.44
+          }
+        },
+        nilah: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.62
+          }
+        },
+        nocturne: {
+          "3031": {
+            slot: 1,
+            without: 4,
+            gain: 4.2,
+            se: 0.35
+          }
+        },
+        nunu: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 3.3,
+            se: 0.41
+          }
+        },
+        olaf: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.55
+          }
+        },
+        orianna: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5,
+            se: 0.38
+          }
+        },
+        pantheon: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.37
+          }
+        },
+        poppy: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.8,
+            se: 0.78
+          }
+        },
+        pyke: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 5.1,
+            se: 0.29
+          }
+        },
+        qiyana: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.3,
+            se: 0.26
+          }
+        },
+        quinn: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.5,
+            se: 0.48
+          }
+        },
+        rakan: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.95
+          }
+        },
+        rammus: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.4,
+            se: 0.54
+          }
+        },
+        reksai: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.4,
+            se: 0.24
+          }
+        },
+        rell: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.53
+          }
+        },
+        renata: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.31
+          }
+        },
+        renekton: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.3
+          }
+        },
+        rengar: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 2.5,
+            se: 0.3
+          }
+        },
+        riven: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 5.5,
+            se: 0.34
+          }
+        },
+        rumble: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 5.1,
+            se: 0.44
+          }
+        },
+        ryze: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.5,
+            se: 0.39
+          }
+        },
+        samira: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 0.28
+          }
+        },
+        sejuani: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.43
+          }
+        },
+        senna: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 1.3,
+            se: 0.37
+          }
+        },
+        seraphine: {
+          "3031": {
+            slot: 3,
+            without: null,
+            gain: 4.6,
+            se: 0.42
+          }
+        },
+        sett: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.55
+          }
+        },
+        shaco: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 3.1,
+            se: 0.41
+          }
+        },
+        shen: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.31
+          }
+        },
+        shyvana: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.37
+          }
+        },
+        singed: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.5
+          }
+        },
+        sion: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.38
+          }
+        },
+        sivir: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 2.3,
+            se: 0.84
+          }
+        },
+        skarner: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.27
+          }
+        },
+        smolder: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.59
+          }
+        },
+        sona: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.4,
+            se: 0.34
+          }
+        },
+        soraka: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 5.9,
+            se: 0.31
+          }
+        },
+        swain: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.7,
+            se: 0.27
+          }
+        },
+        sylas: {
+          "3031": {
+            slot: 5,
+            without: 5,
+            gain: 4.8,
+            se: 0.52
+          }
+        },
+        syndra: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5,
+            se: 0.29
+          }
+        },
+        tahmkench: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.54
+          }
+        },
+        taliyah: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 4.1,
+            se: 0.27
+          }
+        },
+        talon: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 3.4,
+            se: 0.18
+          }
+        },
+        taric: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.57
+          }
+        },
+        teemo: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.2,
+            se: 0.24
+          }
+        },
+        thresh: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.3,
+            se: 0.72
+          }
+        },
+        tristana: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: -0,
+            se: 0.4
+          }
+        },
+        trundle: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 0.51
+          }
+        },
+        tryndamere: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 3.1,
+            se: 0.81
+          }
+        },
+        twistedfate: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 6.2,
+            se: 0.39
+          }
+        },
+        twitch: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.65
+          }
+        },
+        udyr: {
+          "3031": {
+            slot: 1,
+            without: null,
+            gain: 6.1,
+            se: 0.75
+          }
+        },
+        urgot: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.4
+          }
+        },
+        varus: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.28
+          }
+        },
+        vayne: {
+          "3031": {
+            slot: 5,
+            without: 5,
+            gain: 3.7,
+            se: 0.39
+          }
+        },
+        veigar: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.45
+          }
+        },
+        velkoz: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 4.3,
+            se: 0.39
+          }
+        },
+        vex: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.7,
+            se: 0.29
+          }
+        },
+        vi: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 3.3,
+            se: 0.39
+          }
+        },
+        viego: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        viktor: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.2,
+            se: 0.33
+          }
+        },
+        vladimir: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.6,
+            se: 0.45
+          }
+        },
+        volibear: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.29
+          }
+        },
+        warwick: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 0.57
+          }
+        },
+        xayah: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.7,
+            se: 0.5
+          }
+        },
+        xerath: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 4.5,
+            se: 0.27
+          }
+        },
+        xinzhao: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 3.5,
+            se: 0.27
+          }
+        },
+        yasuo: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 1.5,
+            se: 0.38
+          }
+        },
+        yone: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 0.8,
+            se: 0.3
+          }
+        },
+        yorick: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.34
+          }
+        },
+        yunara: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.73
+          }
+        },
+        yuumi: {
+          "3031": {
+            slot: 1,
+            without: null,
+            gain: 6.7,
+            se: 0.55
+          }
+        },
+        zaahen: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 7.1,
+            se: 0.29
+          }
+        },
+        zac: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 0.37
+          }
+        },
+        zed: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 4.6,
+            se: 0.27
+          }
+        },
+        zeri: {
+          "3031": {
+            slot: 3,
+            without: 3,
+            gain: 2.1,
+            se: 0.72
+          }
+        },
+        ziggs: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 4.8,
+            se: 0.32
+          }
+        },
+        zilean: {
+          "3031": {
+            slot: 6,
+            without: 6,
+            gain: 6,
+            se: 0.45
+          }
+        },
+        zoe: {
+          "3031": {
+            slot: null,
+            without: null,
+            gain: 5.4,
+            se: 0.25
+          }
+        },
+        zyra: {
+          "3031": {
+            slot: 4,
+            without: null,
+            gain: 4.8,
+            se: 0.37
+          }
+        }
+      },
+      "1205": {
+        ahri: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 11.5,
+            se: 0.37
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 6.2,
+            se: 0.3
+          }
+        },
+        akali: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 1,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        alistar: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 9.7,
+            se: 0.63
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 1.11
+          }
+        },
+        amumu: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 9.7,
+            se: 0.49
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 0.7
+          }
+        },
+        anivia: {
+          "3004": {
+            slot: 1,
+            without: null,
+            gain: 15.4,
+            se: 0.24
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8,
+            se: 0.28
+          }
+        },
+        annie: {
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 11.8,
+            se: 0.39
+          },
+          "3146": {
+            slot: 2,
+            without: 3,
+            gain: 6.7,
+            se: 0.25
+          }
+        },
+        ashe: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: -21,
+            se: 0.57
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -10.5,
+            se: 0.79
+          }
+        },
+        aurelionsol: {
+          "3004": {
+            slot: 3,
+            without: null,
+            gain: 18.1,
+            se: 0.46
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 9.8,
+            se: 0.52
+          }
+        },
+        aurora: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 12.3,
+            se: 0.44
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 7.1,
+            se: 0.36
+          }
+        },
+        azir: {
+          "3004": {
+            slot: 5,
+            without: null,
+            gain: 13.7,
+            se: 0.31
+          },
+          "3146": {
+            slot: 1,
+            without: 5,
+            gain: 8.9,
+            se: 0.31
+          }
+        },
+        bard: {
+          "3004": {
+            slot: 5,
+            without: null,
+            gain: 12,
+            se: 0.28
+          },
+          "3146": {
+            slot: 2,
+            without: 5,
+            gain: 6.2,
+            se: 0.3
+          }
+        },
+        blitzcrank: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: -1,
+            se: 0.76
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.5,
+            se: 0.49
+          }
+        },
+        brand: {
+          "3004": {
+            slot: 1,
+            without: 3,
+            gain: 10.2,
+            se: 0.37
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.4,
+            se: 0.37
+          }
+        },
+        braum: {
+          "3004": {
+            slot: null,
+            without: 2,
+            gain: -10.6,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -4.8,
+            se: 0.54
+          }
+        },
+        cassiopeia: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 17.3,
+            se: 0.41
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.8,
+            se: 0.29
+          }
+        },
+        chogath: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 8.5,
+            se: 0.65
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.94
+          }
+        },
+        diana: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 0.37
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.55
+          }
+        },
+        ekko: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 12.8,
+            se: 1.37
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.8,
+            se: 0.39
+          }
+        },
+        elise: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 9.5,
+            se: 0.33
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 5.8,
+            se: 0.26
+          }
+        },
+        evelynn: {
+          "3004": {
+            slot: 1,
+            without: null,
+            gain: 8.5,
+            se: 0.31
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.4,
+            se: 0.22
+          }
+        },
+        ezreal: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.7,
+            se: 1.14
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.54
+          }
+        },
+        fiddlesticks: {
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 7.3,
+            se: 0.44
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.7,
+            se: 0.55
+          }
+        },
+        fizz: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 8.8,
+            se: 0.34
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.2,
+            se: 0.45
+          }
+        },
+        galio: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 21.5,
+            se: 0.41
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 9.7,
+            se: 0.49
+          }
+        },
+        gangplank: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.8,
+            se: 0.2
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 7.6,
+            se: 0.23
+          }
+        },
+        gragas: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 10.2,
+            se: 0.28
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 5.2,
+            se: 0.22
+          }
+        },
+        gwen: {
+          "3004": {
+            slot: 1,
+            without: 6,
+            gain: 7,
+            se: 0.37
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.59
+          }
+        },
+        heimerdinger: {
+          "3004": {
+            slot: 4,
+            without: null,
+            gain: 13.3,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: 4,
+            gain: 8.4,
+            se: 0.38
+          }
+        },
+        hwei: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 8.2,
+            se: 0.36
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 4.5,
+            se: 0.45
+          }
+        },
+        ivern: {
+          "3004": {
+            slot: 1,
+            without: 2,
+            gain: 15.5,
+            se: 0.43
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 10.2,
+            se: 0.45
+          }
+        },
+        janna: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 9.4,
+            se: 0.42
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.2,
+            se: 0.54
+          }
+        },
+        jax: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2,
+            se: 0.25
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.42
+          }
+        },
+        kaisa: {
+          "3004": {
+            slot: null,
+            without: 2,
+            gain: -7.5,
+            se: 0.21
+          },
+          "3146": {
+            slot: 2,
+            without: 1,
+            gain: -3.3,
+            se: 0.45
+          }
+        },
+        kalista: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: -6.7,
+            se: 0.49
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.99
+          }
+        },
+        karma: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 7.2,
+            se: 0.43
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 5,
+            se: 0.43
+          }
+        },
+        karthus: {
+          "3004": {
+            slot: 5,
+            without: null,
+            gain: 9.5,
+            se: 0.14
+          },
+          "3146": {
+            slot: 5,
+            without: null,
+            gain: 5.5,
+            se: 0.14
+          }
+        },
+        kassadin: {
+          "3004": {
+            slot: 1,
+            without: null,
+            gain: 16.7,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.6,
+            se: 0.38
+          }
+        },
+        katarina: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.28
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.35
+          }
+        },
+        kayle: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 4.7,
+            se: 0.3
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.34
+          }
+        },
+        kennen: {
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 6.4,
+            se: 0.69
+          },
+          "3146": {
+            slot: 1,
+            without: 4,
+            gain: 8,
+            se: 0.56
+          }
+        },
+        kogmaw: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 0.8,
+            se: 0.34
+          },
+          "3146": {
+            slot: 1,
+            without: 6,
+            gain: 1.4,
+            se: 0.29
+          }
+        },
+        leblanc: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 11.6,
+            se: 0.34
+          },
+          "3146": {
+            slot: 6,
+            without: 6,
+            gain: 6.7,
+            se: 0.47
+          }
+        },
+        lillia: {
+          "3004": {
+            slot: 3,
+            without: null,
+            gain: 13.6,
+            se: 0.34
+          },
+          "3146": {
+            slot: 1,
+            without: 3,
+            gain: 7.4,
+            se: 0.45
+          }
+        },
+        lissandra: {
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 11.8,
+            se: 0.56
+          },
+          "3146": {
+            slot: 2,
+            without: 4,
+            gain: 6.7,
+            se: 0.53
+          }
+        },
+        locke: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 10.2,
+            se: 0.54
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.5,
+            se: 0.23
+          }
+        },
+        lulu: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.7,
+            se: 0.53
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.59
+          }
+        },
+        lux: {
+          "3004": {
+            slot: 4,
+            without: null,
+            gain: 10.5,
+            se: 0.36
+          },
+          "3146": {
+            slot: 2,
+            without: null,
+            gain: 5.7,
+            se: 0.3
+          }
+        },
+        malphite: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.97
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.4,
+            se: 1.37
+          }
+        },
+        malzahar: {
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 9.8,
+            se: 0.22
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.37
+          }
+        },
+        maokai: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 1.23
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.5,
+            se: 1.18
+          }
+        },
+        mel: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 5,
+            se: 0.44
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.8,
+            se: 0.42
+          }
+        },
+        milio: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.4,
+            se: 1.53
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 1.81
+          }
+        },
+        missfortune: {
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: -0.6,
+            se: 0.35
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.43
+          }
+        },
+        mordekaiser: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.58
+          }
+        },
+        morgana: {
+          "3004": {
+            slot: 4,
+            without: 6,
+            gain: 10.4,
+            se: 0.47
+          },
+          "3146": {
+            slot: 4,
+            without: 4,
+            gain: 5.3,
+            se: 0.37
+          }
+        },
+        nami: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 15.5,
+            se: 0.49
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.36
+          }
+        },
+        nasus: {
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: -2.8,
+            se: 0.37
+          },
+          "3146": {
+            slot: 3,
+            without: 3,
+            gain: -1.3,
+            se: 0.42
+          }
+        },
+        nautilus: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 13.2,
+            se: 0.47
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.5,
+            se: 0.68
+          }
+        },
+        neeko: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 10.5,
+            se: 0.32
+          },
+          "3146": {
+            slot: 2,
+            without: 6,
+            gain: 5.5,
+            se: 0.33
+          }
+        },
+        nidalee: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.52
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 2.2,
+            se: 0.37
+          }
+        },
+        nunu: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 0.7
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.9,
+            se: 0.32
+          }
+        },
+        orianna: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 10.5,
+            se: 0.28
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 5.6,
+            se: 0.31
+          }
+        },
+        rakan: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 11.3,
+            se: 0.63
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 9.4,
+            se: 1.28
+          }
+        },
+        rammus: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 9.6,
+            se: 0.48
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8,
+            se: 0.58
+          }
+        },
+        renata: {
+          "3004": {
+            slot: 1,
+            without: 3,
+            gain: 15.4,
+            se: 0.31
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 10.1,
+            se: 0.74
+          }
+        },
+        rumble: {
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 3.1,
+            se: 0.61
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.62
+          }
+        },
+        sejuani: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 6.4,
+            se: 0.43
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.64
+          }
+        },
+        senna: {
+          "3004": {
+            slot: null,
+            without: 6,
+            gain: -1.9,
+            se: 0.25
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.7,
+            se: 0.3
+          }
+        },
+        seraphine: {
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 10.3,
+            se: 0.3
+          },
+          "3146": {
+            slot: 3,
+            without: 3,
+            gain: 6,
+            se: 0.43
+          }
+        },
+        shaco: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.23
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 12.3,
+            se: 0.46
+          }
+        },
+        shen: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.4,
+            se: 0.48
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.62
+          }
+        },
+        shyvana: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: -2.3,
+            se: 0.38
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -0.7,
+            se: 0.44
+          }
+        },
+        singed: {
+          "3004": {
+            slot: 1,
+            without: null,
+            gain: 7.6,
+            se: 0.55
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.87
+          }
+        },
+        sona: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 8.3,
+            se: 0.39
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.2,
+            se: 0.41
+          }
+        },
+        soraka: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 9.8,
+            se: 0.57
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.8,
+            se: 0.37
+          }
+        },
+        swain: {
+          "3004": {
+            slot: 1,
+            without: 3,
+            gain: 11.6,
+            se: 0.39
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.33
+          }
+        },
+        sylas: {
+          "3004": {
+            slot: 4,
+            without: 5,
+            gain: 5.8,
+            se: 0.54
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 2.7,
+            se: 0.5
+          }
+        },
+        syndra: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 9.7,
+            se: 0.35
+          },
+          "3146": {
+            slot: 2,
+            without: null,
+            gain: 5.4,
+            se: 0.37
+          }
+        },
+        tahmkench: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 13.2,
+            se: 0.56
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 10.5,
+            se: 1.08
+          }
+        },
+        taliyah: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 11.5,
+            se: 0.34
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 7.1,
+            se: 0.33
+          }
+        },
+        taric: {
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: -4.3,
+            se: 0.35
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -0,
+            se: 0.63
+          }
+        },
+        teemo: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 7.1,
+            se: 0.21
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.53
+          }
+        },
+        thresh: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 1.86
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 1.21
+          }
+        },
+        trundle: {
+          "3004": {
+            slot: null,
+            without: 1,
+            gain: -13.4,
+            se: 0.42
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -5.8,
+            se: 0.52
+          }
+        },
+        tryndamere: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.34
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 6.9,
+            se: 0.43
+          }
+        },
+        twistedfate: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: -0.3,
+            se: 0.32
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 0.8,
+            se: 0.52
+          }
+        },
+        twitch: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.24
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 13.2,
+            se: 0.5
+          }
+        },
+        udyr: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 6.3,
+            se: 0.83
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.4,
+            se: 0.52
+          }
+        },
+        varus: {
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 2.2,
+            se: 0.51
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.7,
+            se: 0.31
+          }
+        },
+        veigar: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 12.3,
+            se: 0.61
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7,
+            se: 0.74
+          }
+        },
+        velkoz: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 7.1,
+            se: 0.65
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 4.4,
+            se: 0.43
+          }
+        },
+        vex: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 6.7,
+            se: 0.3
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 4,
+            se: 0.33
+          }
+        },
+        viktor: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 7.5,
+            se: 0.32
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 4.7,
+            se: 0.37
+          }
+        },
+        vladimir: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 5.7,
+            se: 0.41
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 6.5,
+            se: 0.37
+          }
+        },
+        volibear: {
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: -4.7,
+            se: 0.26
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -1.5,
+            se: 0.4
+          }
+        },
+        xerath: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 9.8,
+            se: 0.31
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 5.2,
+            se: 0.27
+          }
+        },
+        xinzhao: {
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: -3.5,
+            se: 0.26
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -0.2,
+            se: 0.39
+          }
+        },
+        yunara: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.22
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.3
+          }
+        },
+        yuumi: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 10.6,
+            se: 0.76
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.65
+          }
+        },
+        zac: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 7.1,
+            se: 0.39
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.9,
+            se: 0.45
+          }
+        },
+        zeri: {
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.63
+          },
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 13.1,
+            se: 0.51
+          }
+        },
+        ziggs: {
+          "3004": {
+            slot: 6,
+            without: null,
+            gain: 9.6,
+            se: 0.3
+          },
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.8,
+            se: 0.22
+          }
+        },
+        zilean: {
+          "3004": {
+            slot: 5,
+            without: 6,
+            gain: 9.1,
+            se: 0.51
+          },
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 5.3,
+            se: 0.73
+          }
+        },
+        zoe: {
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 8.4,
+            se: 0.43
+          },
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 4.8,
+            se: 0.3
+          }
+        },
+        zyra: {
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 10.3,
+            se: 0.42
+          },
+          "3146": {
+            slot: 1,
+            without: 4,
+            gain: 6.3,
+            se: 0.45
+          }
+        }
+      },
+      "1206": {
+        akshan: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 7.8,
+            se: 0.28
+          }
+        },
+        aphelios: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 10.2,
+            se: 0.27
+          }
+        },
+        ashe: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -13.7,
+            se: 0.72
+          }
+        },
+        belveth: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.91
+          }
+        },
+        briar: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.36
+          }
+        },
+        caitlyn: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 8.1,
+            se: 0.26
+          }
+        },
+        corki: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.3,
+            se: 0.36
+          }
+        },
+        ezreal: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.45
+          }
+        },
+        fiora: {
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 10.1,
+            se: 0.33
+          }
+        },
+        gangplank: {
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 5.1,
+            se: 0.27
+          }
+        },
+        gnar: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.4,
+            se: 0.45
+          }
+        },
+        graves: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 0.25
+          }
+        },
+        hecarim: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.2,
+            se: 0.3
+          }
+        },
+        illaoi: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.9,
+            se: 0.47
+          }
+        },
+        irelia: {
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 0.2,
+            se: 0.35
+          }
+        },
+        jarvaniv: {
+          "3146": {
+            slot: 1,
+            without: 3,
+            gain: 6.8,
+            se: 0.3
+          }
+        },
+        jax: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -0.9,
+            se: 0.35
+          }
+        },
+        jayce: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.4,
+            se: 0.21
+          }
+        },
+        jhin: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.8,
+            se: 0.22
+          }
+        },
+        jinx: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.65
+          }
+        },
+        kaisa: {
+          "3146": {
+            slot: 2,
+            without: 1,
+            gain: -2.2,
+            se: 0.4
+          }
+        },
+        kalista: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.65
+          }
+        },
+        katarina: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -3.5,
+            se: 0.34
+          }
+        },
+        khazix: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 9.8,
+            se: 0.25
+          }
+        },
+        kindred: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.3,
+            se: 0.24
+          }
+        },
+        kogmaw: {
+          "3146": {
+            slot: 1,
+            without: 6,
+            gain: 1.2,
+            se: 0.3
+          }
+        },
+        leesin: {
+          "3146": {
+            slot: 1,
+            without: 3,
+            gain: 9.3,
+            se: 0.29
+          }
+        },
+        lucian: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.34
+          }
+        },
+        masteryi: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 9.3,
+            se: 0.31
+          }
+        },
+        missfortune: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 0.5,
+            se: 0.31
+          }
+        },
+        monkeyking: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 0.49
+          }
+        },
+        nasus: {
+          "3146": {
+            slot: 3,
+            without: 3,
+            gain: -1.4,
+            se: 0.35
+          }
+        },
+        nidalee: {
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 2.4,
+            se: 0.4
+          }
+        },
+        nocturne: {
+          "3146": {
+            slot: 4,
+            without: null,
+            gain: 7,
+            se: 0.32
+          }
+        },
+        pantheon: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.2,
+            se: 0.43
+          }
+        },
+        poppy: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.4,
+            se: 0.73
+          }
+        },
+        qiyana: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.5,
+            se: 0.29
+          }
+        },
+        quinn: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 9.2,
+            se: 0.32
+          }
+        },
+        reksai: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 12.2,
+            se: 0.3
+          }
+        },
+        renekton: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 9.3,
+            se: 0.3
+          }
+        },
+        rengar: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.7,
+            se: 0.46
+          }
+        },
+        senna: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.7,
+            se: 0.23
+          }
+        },
+        shaco: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.41
+          }
+        },
+        shen: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 0.52
+          }
+        },
+        shyvana: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 0.7,
+            se: 0.34
+          }
+        },
+        sion: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 7.3,
+            se: 0.27
+          }
+        },
+        sivir: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 10.9,
+            se: 0.59
+          }
+        },
+        skarner: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.31
+          }
+        },
+        smolder: {
+          "3146": {
+            slot: 1,
+            without: 5,
+            gain: 9.7,
+            se: 0.22
+          }
+        },
+        thresh: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -3.3,
+            se: 0.93
+          }
+        },
+        tristana: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.28
+          }
+        },
+        trundle: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: -5.3,
+            se: 0.42
+          }
+        },
+        tryndamere: {
+          "3146": {
+            slot: 2,
+            without: null,
+            gain: 4.7,
+            se: 0.41
+          }
+        },
+        twistedfate: {
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 1.9,
+            se: 0.46
+          }
+        },
+        twitch: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.41
+          }
+        },
+        udyr: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 0.5
+          }
+        },
+        varus: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.28
+          }
+        },
+        vayne: {
+          "3146": {
+            slot: null,
+            without: null,
+            gain: 5.9,
+            se: 0.56
+          }
+        },
+        vi: {
+          "3146": {
+            slot: 1,
+            without: null,
+            gain: 5.9,
+            se: 0.28
+          }
+        },
+        viego: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.4
+          }
+        },
+        volibear: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 1.1,
+            se: 0.34
+          }
+        },
+        warwick: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.56
+          }
+        },
+        xinzhao: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 1.1,
+            se: 0.29
+          }
+        },
+        yasuo: {
+          "3146": {
+            slot: 2,
+            without: 2,
+            gain: 1,
+            se: 0.34
+          }
+        },
+        yorick: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.1,
+            se: 0.54
+          }
+        },
+        yunara: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 4.8,
+            se: 0.27
+          }
+        },
+        zeri: {
+          "3146": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.45
+          }
+        }
+      },
+      "2018": {
+        aatrox: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 6.3,
+            se: 0.52
+          }
+        },
+        ahri: {
+          "3115": {
+            slot: 6,
+            without: 6,
+            gain: 4.4,
+            se: 0.35
+          }
+        },
+        akali: {
+          "3115": {
+            slot: 6,
+            without: 6,
+            gain: -5.5,
+            se: 0.39
+          }
+        },
+        alistar: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 1.11
+          }
+        },
+        ambessa: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 3.9,
+            se: 0.42
+          }
+        },
+        amumu: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -1.6,
+            se: 0.59
+          }
+        },
+        anivia: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.29
+          }
+        },
+        annie: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 1.3,
+            se: 0.46
+          }
+        },
+        ashe: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -4.3,
+            se: 0.66
+          }
+        },
+        azir: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        bard: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: 2.1,
+            se: 0.69
+          }
+        },
+        belveth: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.41
+          }
+        },
+        blitzcrank: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 0.9,
+            se: 0.6
+          }
+        },
+        brand: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.51
+          }
+        },
+        braum: {
+          "3115": {
+            slot: 2,
+            without: 1,
+            gain: -10,
+            se: 0.35
+          }
+        },
+        briar: {
+          "3115": {
+            slot: null,
+            without: 4,
+            gain: -2.6,
+            se: 0.23
+          }
+        },
+        caitlyn: {
+          "3115": {
+            slot: null,
+            without: 6,
+            gain: -0.6,
+            se: 0.29
+          }
+        },
+        camille: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -1.4,
+            se: 0.36
+          }
+        },
+        cassiopeia: {
+          "3115": {
+            slot: 2,
+            without: 4,
+            gain: 6.9,
+            se: 0.27
+          }
+        },
+        chogath: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.75
+          }
+        },
+        corki: {
+          "3115": {
+            slot: null,
+            without: 5,
+            gain: -5.4,
+            se: 0.48
+          }
+        },
+        darius: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 0.3,
+            se: 0.37
+          }
+        },
+        diana: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -13.6,
+            se: 0.45
+          }
+        },
+        ekko: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.4,
+            se: 0.39
+          }
+        },
+        elise: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 1.7,
+            se: 0.43
+          }
+        },
+        evelynn: {
+          "3115": {
+            slot: 6,
+            without: 4,
+            gain: -3.1,
+            se: 0.45
+          }
+        },
+        ezreal: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.3,
+            se: 0.5
+          }
+        },
+        fiddlesticks: {
+          "3115": {
+            slot: 5,
+            without: 5,
+            gain: 0.1,
+            se: 0.63
+          }
+        },
+        fiora: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -6.5,
+            se: 0.36
+          }
+        },
+        fizz: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: -3.6,
+            se: 0.43
+          }
+        },
+        galio: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.5
+          }
+        },
+        gangplank: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -2.1,
+            se: 0.28
+          }
+        },
+        garen: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -0,
+            se: 0.38
+          }
+        },
+        gragas: {
+          "3115": {
+            slot: 4,
+            without: null,
+            gain: 2.9,
+            se: 0.32
+          }
+        },
+        graves: {
+          "3115": {
+            slot: null,
+            without: 5,
+            gain: -7.1,
+            se: 0.37
+          }
+        },
+        gwen: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.5,
+            se: 0.92
+          }
+        },
+        hecarim: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.1,
+            se: 0.38
+          }
+        },
+        heimerdinger: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: 2.1,
+            se: 0.34
+          }
+        },
+        hwei: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 5.2,
+            se: 0.43
+          }
+        },
+        illaoi: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.54
+          }
+        },
+        ivern: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 2.4,
+            se: 0.43
+          }
+        },
+        janna: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3.1,
+            se: 0.45
+          }
+        },
+        jarvaniv: {
+          "3115": {
+            slot: null,
+            without: 3,
+            gain: -2.9,
+            se: 0.22
+          }
+        },
+        jax: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.47
+          }
+        },
+        jayce: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 1.4,
+            se: 0.31
+          }
+        },
+        jhin: {
+          "3115": {
+            slot: 4,
+            without: null,
+            gain: 2,
+            se: 0.26
+          }
+        },
+        jinx: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 1.4,
+            se: 0.49
+          }
+        },
+        ksante: {
+          "3115": {
+            slot: null,
+            without: 3,
+            gain: -3.3,
+            se: 0.37
+          }
+        },
+        kaisa: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: -17.2,
+            se: 0.5
+          }
+        },
+        kalista: {
+          "3115": {
+            slot: 5,
+            without: 4,
+            gain: -4.4,
+            se: 0.7
+          }
+        },
+        karma: {
+          "3115": {
+            slot: 2,
+            without: 4,
+            gain: 3.3,
+            se: 0.8
+          }
+        },
+        karthus: {
+          "3115": {
+            slot: 5,
+            without: null,
+            gain: 1.4,
+            se: 0.14
+          }
+        },
+        kassadin: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.46
+          }
+        },
+        kayn: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.32
+          }
+        },
+        kennen: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: 0.8,
+            se: 0.58
+          }
+        },
+        khazix: {
+          "3115": {
+            slot: null,
+            without: 5,
+            gain: -5.4,
+            se: 0.28
+          }
+        },
+        kled: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.1,
+            se: 0.35
+          }
+        },
+        kogmaw: {
+          "3115": {
+            slot: null,
+            without: 2,
+            gain: -10.1,
+            se: 0.37
+          }
+        },
+        leblanc: {
+          "3115": {
+            slot: 4,
+            without: 6,
+            gain: 5.5,
+            se: 0.45
+          }
+        },
+        leesin: {
+          "3115": {
+            slot: null,
+            without: 3,
+            gain: -3.3,
+            se: 0.29
+          }
+        },
+        leona: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.72
+          }
+        },
+        lillia: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 5.1,
+            se: 0.42
+          }
+        },
+        lissandra: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: 0.5,
+            se: 0.48
+          }
+        },
+        locke: {
+          "3115": {
+            slot: 6,
+            without: 4,
+            gain: -4.6,
+            se: 0.18
+          }
+        },
+        lucian: {
+          "3115": {
+            slot: 6,
+            without: 6,
+            gain: -2,
+            se: 0.29
+          }
+        },
+        lulu: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -4.4,
+            se: 0.47
+          }
+        },
+        lux: {
+          "3115": {
+            slot: 2,
+            without: 4,
+            gain: 6.5,
+            se: 0.49
+          }
+        },
+        malphite: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -1.2,
+            se: 1.08
+          }
+        },
+        malzahar: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: 1.5,
+            se: 0.37
+          }
+        },
+        maokai: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -0.7,
+            se: 1.01
+          }
+        },
+        mel: {
+          "3115": {
+            slot: 2,
+            without: 3,
+            gain: 1.6,
+            se: 0.49
+          }
+        },
+        milio: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -1.7,
+            se: 1.2
+          }
+        },
+        missfortune: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 0.3,
+            se: 0.53
+          }
+        },
+        monkeyking: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -2.8,
+            se: 0.41
+          }
+        },
+        mordekaiser: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -0.2,
+            se: 0.37
+          }
+        },
+        morgana: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: 3,
+            se: 0.52
+          }
+        },
+        naafiri: {
+          "3115": {
+            slot: null,
+            without: 5,
+            gain: -4.6,
+            se: 0.38
+          }
+        },
+        nami: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 4.8,
+            se: 0.31
+          }
+        },
+        nasus: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 1.7,
+            se: 0.45
+          }
+        },
+        nautilus: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.61
+          }
+        },
+        neeko: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: 0.7,
+            se: 0.43
+          }
+        },
+        nidalee: {
+          "3115": {
+            slot: 2,
+            without: 4,
+            gain: 6.1,
+            se: 0.64
+          }
+        },
+        nocturne: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -2.4,
+            se: 0.22
+          }
+        },
+        nunu: {
+          "3115": {
+            slot: 4,
+            without: 6,
+            gain: 2.3,
+            se: 0.27
+          }
+        },
+        olaf: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 2.5,
+            se: 0.41
+          }
+        },
+        orianna: {
+          "3115": {
+            slot: 6,
+            without: 5,
+            gain: 0,
+            se: 0.4
+          }
+        },
+        ornn: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.51
+          }
+        },
+        pantheon: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -1.6,
+            se: 0.6
+          }
+        },
+        poppy: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3,
+            se: 0.74
+          }
+        },
+        pyke: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.26
+          }
+        },
+        qiyana: {
+          "3115": {
+            slot: null,
+            without: 6,
+            gain: -2.1,
+            se: 0.26
+          }
+        },
+        rakan: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 4.1,
+            se: 0.99
+          }
+        },
+        rammus: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -0.6,
+            se: 0.53
+          }
+        },
+        reksai: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -0.7,
+            se: 0.25
+          }
+        },
+        rell: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.7,
+            se: 0.78
+          }
+        },
+        renata: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -9.4,
+            se: 0.64
+          }
+        },
+        renekton: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -0.8,
+            se: 0.28
+          }
+        },
+        rengar: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.35
+          }
+        },
+        riven: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -5.3,
+            se: 0.31
+          }
+        },
+        rumble: {
+          "3115": {
+            slot: 1,
+            without: 3,
+            gain: 5.6,
+            se: 0.66
+          }
+        },
+        ryze: {
+          "3115": {
+            slot: 2,
+            without: 4,
+            gain: 6,
+            se: 0.41
+          }
+        },
+        samira: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.26
+          }
+        },
+        sejuani: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.55
+          }
+        },
+        senna: {
+          "3115": {
+            slot: 6,
+            without: 6,
+            gain: -1.7,
+            se: 0.32
+          }
+        },
+        seraphine: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 7.1,
+            se: 0.47
+          }
+        },
+        sett: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -1.1,
+            se: 0.45
+          }
+        },
+        shaco: {
+          "3115": {
+            slot: null,
+            without: 4,
+            gain: -8.2,
+            se: 0.36
+          }
+        },
+        shen: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.56
+          }
+        },
+        shyvana: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.37
+          }
+        },
+        sion: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.7,
+            se: 0.26
+          }
+        },
+        sivir: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -2,
+            se: 0.37
+          }
+        },
+        skarner: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 0.4
+          }
+        },
+        smolder: {
+          "3115": {
+            slot: 5,
+            without: 5,
+            gain: -1.9,
+            se: 0.28
+          }
+        },
+        sona: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 0.56
+          }
+        },
+        soraka: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 2.5,
+            se: 0.42
+          }
+        },
+        swain: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 2.7,
+            se: 0.44
+          }
+        },
+        sylas: {
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: -1.7,
+            se: 0.55
+          }
+        },
+        syndra: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 4.6,
+            se: 0.53
+          }
+        },
+        tahmkench: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.2,
+            se: 0.7
+          }
+        },
+        taliyah: {
+          "3115": {
+            slot: 3,
+            without: null,
+            gain: 6.1,
+            se: 0.39
+          }
+        },
+        talon: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -3.2,
+            se: 0.21
+          }
+        },
+        taric: {
+          "3115": {
+            slot: 2,
+            without: 1,
+            gain: -7,
+            se: 0.33
+          }
+        },
+        teemo: {
+          "3115": {
+            slot: 4,
+            without: 1,
+            gain: -6.4,
+            se: 0.44
+          }
+        },
+        thresh: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -3.1,
+            se: 0.65
+          }
+        },
+        trundle: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -5.8,
+            se: 0.39
+          }
+        },
+        tryndamere: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 1.4,
+            se: 0.36
+          }
+        },
+        twistedfate: {
+          "3115": {
+            slot: 2,
+            without: 3,
+            gain: -1.3,
+            se: 0.46
+          }
+        },
+        udyr: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: -0.3,
+            se: 0.58
+          }
+        },
+        urgot: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -6.8,
+            se: 0.3
+          }
+        },
+        varus: {
+          "3115": {
+            slot: 3,
+            without: 3,
+            gain: 3.1,
+            se: 0.33
+          }
+        },
+        veigar: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.72
+          }
+        },
+        velkoz: {
+          "3115": {
+            slot: 3,
+            without: null,
+            gain: 3.1,
+            se: 0.54
+          }
+        },
+        vex: {
+          "3115": {
+            slot: 2,
+            without: null,
+            gain: 7.5,
+            se: 0.66
+          }
+        },
+        vi: {
+          "3115": {
+            slot: null,
+            without: 4,
+            gain: -7.5,
+            se: 0.36
+          }
+        },
+        viktor: {
+          "3115": {
+            slot: 5,
+            without: null,
+            gain: 2.1,
+            se: 0.38
+          }
+        },
+        vladimir: {
+          "3115": {
+            slot: 1,
+            without: null,
+            gain: 8.8,
+            se: 0.34
+          }
+        },
+        xerath: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.31
+          }
+        },
+        xinzhao: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: -1.6,
+            se: 0.46
+          }
+        },
+        yorick: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: -2.1,
+            se: 0.39
+          }
+        },
+        yuumi: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 10.6,
+            se: 0.66
+          }
+        },
+        zaahen: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -2.5,
+            se: 0.4
+          }
+        },
+        zac: {
+          "3115": {
+            slot: 1,
+            without: 1,
+            gain: 6.2,
+            se: 0.54
+          }
+        },
+        zed: {
+          "3115": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.35
+          }
+        },
+        ziggs: {
+          "3115": {
+            slot: 4,
+            without: 5,
+            gain: 3.5,
+            se: 0.37
+          }
+        },
+        zilean: {
+          "3115": {
+            slot: 2,
+            without: 2,
+            gain: 4.7,
+            se: 0.68
+          }
+        },
+        zoe: {
+          "3115": {
+            slot: 3,
+            without: null,
+            gain: 3.9,
+            se: 0.34
+          }
+        },
+        zyra: {
+          "3115": {
+            slot: 3,
+            without: 4,
+            gain: 6.4,
+            se: 0.62
+          }
+        }
+      },
+      "3059": {
+        ahri: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.4,
+            se: 0.3
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.36
+          }
+        },
+        akali: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 0,
+            se: 0.36
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: -0.2,
+            se: 0.26
+          }
+        },
+        alistar: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 7.7,
+            se: 1
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.64
+          }
+        },
+        amumu: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 10.8,
+            se: 0.66
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 9.1,
+            se: 0.39
+          }
+        },
+        anivia: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.5,
+            se: 0.81
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        annie: {
+          "3003": {
+            slot: 2,
+            without: 3,
+            gain: -0.3,
+            se: 0.32
+          },
+          "6657": {
+            slot: 3,
+            without: null,
+            gain: 3.2,
+            se: 0.27
+          }
+        },
+        ashe: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.1,
+            se: 0.38
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.44
+          }
+        },
+        aurelionsol: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 3.4,
+            se: 0.48
+          },
+          "6657": {
+            slot: 3,
+            without: 4,
+            gain: 4.6,
+            se: 0.49
+          }
+        },
+        aurora: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.6,
+            se: 0.35
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.48
+          }
+        },
+        azir: {
+          "3003": {
+            slot: 2,
+            without: 5,
+            gain: 5.7,
+            se: 0.3
+          },
+          "6657": {
+            slot: 5,
+            without: null,
+            gain: 4.7,
+            se: 0.22
+          }
+        },
+        bard: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 5.4,
+            se: 0.48
+          },
+          "6657": {
+            slot: 5,
+            without: null,
+            gain: 5.4,
+            se: 0.38
+          }
+        },
+        blitzcrank: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.6
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.51
+          }
+        },
+        brand: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 0.55
+          },
+          "6657": {
+            slot: 3,
+            without: null,
+            gain: 2.1,
+            se: 0.3
+          }
+        },
+        cassiopeia: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 1.59
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        chogath: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.75
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 5.2,
+            se: 0.45
+          }
+        },
+        diana: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 7.7,
+            se: 0.52
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.35
+          }
+        },
+        ekko: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -13,
+            se: 1.19
+          },
+          "6657": {
+            slot: null,
+            without: 1,
+            gain: -11.2,
+            se: 0.8
+          }
+        },
+        elise: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.5,
+            se: 0.43
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.5,
+            se: 0.34
+          }
+        },
+        evelynn: {
+          "3003": {
+            slot: null,
+            without: 1,
+            gain: 2.6,
+            se: 0.33
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.26
+          }
+        },
+        ezreal: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 3.4,
+            se: 0.42
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.32
+          }
+        },
+        fiddlesticks: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 1.9,
+            se: 0.58
+          },
+          "6657": {
+            slot: 5,
+            without: 5,
+            gain: 2.1,
+            se: 0.56
+          }
+        },
+        fizz: {
+          "3003": {
+            slot: 1,
+            without: 6,
+            gain: 4.2,
+            se: 0.45
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: 4,
+            se: 0.45
+          }
+        },
+        galio: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 13.1,
+            se: 0.47
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 10.8,
+            se: 0.39
+          }
+        },
+        gangplank: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.29
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.8,
+            se: 0.26
+          }
+        },
+        gragas: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.9,
+            se: 0.31
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 4.2,
+            se: 0.34
+          }
+        },
+        gwen: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.8,
+            se: 0.49
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: 5,
+            se: 0.37
+          }
+        },
+        heimerdinger: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 4.7,
+            se: 0.43
+          },
+          "6657": {
+            slot: 4,
+            without: null,
+            gain: 5.5,
+            se: 0.33
+          }
+        },
+        hwei: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 0.9,
+            se: 0.39
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.41
+          }
+        },
+        ivern: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 8.9,
+            se: 0.43
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 8,
+            se: 0.34
+          }
+        },
+        janna: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.4,
+            se: 0.41
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 3.5,
+            se: 0.28
+          }
+        },
+        jax: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.52
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 4.7,
+            se: 0.29
+          }
+        },
+        kaisa: {
+          "3003": {
+            slot: 5,
+            without: null,
+            gain: 3.2,
+            se: 0.2
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.23
+          }
+        },
+        karma: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.63
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.38
+          }
+        },
+        karthus: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.16
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.5,
+            se: 0.16
+          }
+        },
+        kassadin: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.5,
+            se: 1.15
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        katarina: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.5,
+            se: 0.3
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.29
+          }
+        },
+        kayle: {
+          "3003": {
+            slot: 2,
+            without: null,
+            gain: 8.4,
+            se: 0.25
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 7.3,
+            se: 0.26
+          }
+        },
+        kennen: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 0.1,
+            se: 0.66
+          },
+          "6657": {
+            slot: 4,
+            without: 4,
+            gain: -0.3,
+            se: 0.43
+          }
+        },
+        kogmaw: {
+          "3003": {
+            slot: 2,
+            without: 1,
+            gain: -5,
+            se: 0.42
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: -1.6,
+            se: 0.3
+          }
+        },
+        leblanc: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 3.6,
+            se: 0.4
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: 3.7,
+            se: 0.4
+          }
+        },
+        lillia: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 4.2,
+            se: 0.42
+          },
+          "6657": {
+            slot: 4,
+            without: null,
+            gain: 4.2,
+            se: 0.37
+          }
+        },
+        lissandra: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 3.4,
+            se: 0.5
+          },
+          "6657": {
+            slot: 4,
+            without: 4,
+            gain: 4,
+            se: 0.48
+          }
+        },
+        locke: {
+          "3003": {
+            slot: 6,
+            without: 1,
+            gain: -4.6,
+            se: 0.48
+          },
+          "6657": {
+            slot: 6,
+            without: 1,
+            gain: -3.1,
+            se: 0.47
+          }
+        },
+        lulu: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.67
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.39
+          }
+        },
+        lux: {
+          "3003": {
+            slot: null,
+            without: 4,
+            gain: 1.6,
+            se: 0.36
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.8,
+            se: 0.35
+          }
+        },
+        malphite: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.3,
+            se: 1.2
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.58
+          }
+        },
+        malzahar: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 3.8,
+            se: 0.32
+          },
+          "6657": {
+            slot: 2,
+            without: null,
+            gain: 3.6,
+            se: 0.39
+          }
+        },
+        maokai: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6,
+            se: 1.08
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 4.9,
+            se: 0.57
+          }
+        },
+        mel: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.51
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.9,
+            se: 0.24
+          }
+        },
+        milio: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 9.5,
+            se: 1.25
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 8,
+            se: 0.9
+          }
+        },
+        missfortune: {
+          "3003": {
+            slot: 3,
+            without: 5,
+            gain: 3.4,
+            se: 0.36
+          },
+          "6657": {
+            slot: 5,
+            without: null,
+            gain: 3.4,
+            se: 0.29
+          }
+        },
+        mordekaiser: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.7,
+            se: 0.38
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 0.2,
+            se: 0.3
+          }
+        },
+        morgana: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 2.5,
+            se: 0.49
+          },
+          "6657": {
+            slot: 4,
+            without: 6,
+            gain: 4.6,
+            se: 0.44
+          }
+        },
+        nami: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.2,
+            se: 0.44
+          },
+          "6657": {
+            slot: 1,
+            without: 2,
+            gain: 4.7,
+            se: 0.25
+          }
+        },
+        nasus: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 0.8,
+            se: 0.43
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.41
+          }
+        },
+        nautilus: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 9.7,
+            se: 0.77
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 8.6,
+            se: 0.41
+          }
+        },
+        neeko: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 3,
+            se: 0.34
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: 3.5,
+            se: 0.32
+          }
+        },
+        nidalee: {
+          "3003": {
+            slot: 4,
+            without: null,
+            gain: 3.5,
+            se: 0.51
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 4.1,
+            se: 0.49
+          }
+        },
+        nunu: {
+          "3003": {
+            slot: null,
+            without: 1,
+            gain: -8.1,
+            se: 0.68
+          },
+          "6657": {
+            slot: null,
+            without: 1,
+            gain: -11.2,
+            se: 0.5
+          }
+        },
+        orianna: {
+          "3003": {
+            slot: 5,
+            without: null,
+            gain: 2.2,
+            se: 0.35
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.29
+          }
+        },
+        rakan: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 10.3,
+            se: 1.06
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 7.9,
+            se: 0.55
+          }
+        },
+        rammus: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 10,
+            se: 0.52
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 0.38
+          }
+        },
+        renata: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.7,
+            se: 0.54
+          },
+          "6657": {
+            slot: 3,
+            without: 3,
+            gain: 5.4,
+            se: 0.44
+          }
+        },
+        rumble: {
+          "3003": {
+            slot: 5,
+            without: 6,
+            gain: 0.2,
+            se: 0.56
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: -0.3,
+            se: 0.42
+          }
+        },
+        ryze: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.5,
+            se: 2.33
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        sejuani: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.55
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.32
+          }
+        },
+        senna: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.31
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.24
+          }
+        },
+        seraphine: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 2.2,
+            se: 0.44
+          },
+          "6657": {
+            slot: 3,
+            without: null,
+            gain: 2.5,
+            se: 0.34
+          }
+        },
+        shaco: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4,
+            se: 0.41
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.4,
+            se: 0.33
+          }
+        },
+        shen: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 1,
+            se: 0.58
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.34
+          }
+        },
+        shyvana: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.4,
+            se: 0.41
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: -0,
+            se: 0.33
+          }
+        },
+        singed: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.47
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        sona: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.49
+          },
+          "6657": {
+            slot: 2,
+            without: 2,
+            gain: 5.1,
+            se: 0.25
+          }
+        },
+        soraka: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -1.7,
+            se: 0.49
+          },
+          "6657": {
+            slot: 2,
+            without: 1,
+            gain: 0.3,
+            se: 0.31
+          }
+        },
+        swain: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.31
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.27
+          }
+        },
+        sylas: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 5.2,
+            se: 0.49
+          },
+          "6657": {
+            slot: 5,
+            without: 5,
+            gain: 5.6,
+            se: 0.51
+          }
+        },
+        syndra: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.4,
+            se: 0.42
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.33
+          }
+        },
+        tahmkench: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 10.7,
+            se: 0.88
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 8.4,
+            se: 0.48
+          }
+        },
+        taliyah: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.3
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.4,
+            se: 0.26
+          }
+        },
+        taric: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 1.4,
+            se: 0.3
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.28
+          }
+        },
+        teemo: {
+          "3003": {
+            slot: 2,
+            without: null,
+            gain: 2.6,
+            se: 0.28
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.5,
+            se: 0.3
+          }
+        },
+        thresh: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -7.7,
+            se: 1.51
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: -6.7,
+            se: 0.96
+          }
+        },
+        trundle: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.39
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.2,
+            se: 0.26
+          }
+        },
+        tryndamere: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.6,
+            se: 0.3
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.27
+          }
+        },
+        twistedfate: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.47
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.29
+          }
+        },
+        twitch: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.8,
+            se: 0.25
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.6,
+            se: 0.26
+          }
+        },
+        udyr: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 4.9,
+            se: 0.72
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 4.1,
+            se: 0.53
+          }
+        },
+        varus: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.31
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.26
+          }
+        },
+        veigar: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 2.94
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        velkoz: {
+          "3003": {
+            slot: 3,
+            without: null,
+            gain: 2,
+            se: 0.73
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.1,
+            se: 0.39
+          }
+        },
+        vex: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.45
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 1.5,
+            se: 0.32
+          }
+        },
+        viktor: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.36
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.8,
+            se: 0.28
+          }
+        },
+        vladimir: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.1,
+            se: 0.29
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: -0.3,
+            se: 0.29
+          }
+        },
+        volibear: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 3.1,
+            se: 0.23
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3,
+            se: 0.2
+          }
+        },
+        xerath: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: -0.8,
+            se: 0.22
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: -0.5,
+            se: 0.36
+          }
+        },
+        xinzhao: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 4.4,
+            se: 0.31
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.6,
+            se: 0.31
+          }
+        },
+        yunara: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.4,
+            se: 0.35
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 3.9,
+            se: 0.23
+          }
+        },
+        yuumi: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.2,
+            se: 0.83
+          },
+          "6657": {
+            slot: 2,
+            without: 2,
+            gain: 3.1,
+            se: 0.43
+          }
+        },
+        zac: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.5,
+            se: 0.43
+          },
+          "6657": {
+            slot: 1,
+            without: 1,
+            gain: 1.1,
+            se: 0.34
+          }
+        },
+        zeri: {
+          "3003": {
+            slot: null,
+            without: 1,
+            gain: -6.4,
+            se: 0.48
+          },
+          "6657": {
+            slot: null,
+            without: 1,
+            gain: -3.6,
+            se: 0.44
+          }
+        },
+        ziggs: {
+          "3003": {
+            slot: 3,
+            without: 6,
+            gain: 2.2,
+            se: 0.31
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.4,
+            se: 0.25
+          }
+        },
+        zilean: {
+          "3003": {
+            slot: 2,
+            without: 4,
+            gain: 4,
+            se: 0.6
+          },
+          "6657": {
+            slot: 6,
+            without: 6,
+            gain: 3.4,
+            se: 0.37
+          }
+        },
+        zoe: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.45
+          },
+          "6657": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.3
+          }
+        },
+        zyra: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 3.7,
+            se: 0.58
+          },
+          "6657": {
+            slot: 4,
+            without: null,
+            gain: 3.5,
+            se: 0.35
+          }
+        }
+      },
+      "3018": {
+        akshan: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.36
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: 0.7,
+            se: 0.33
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -2.1,
+            se: 0.28
+          },
+          "3095": {
+            slot: 4,
+            without: null,
+            gain: 1.2,
+            se: 0.28
+          }
+        },
+        aphelios: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.6,
+            se: 0.37
+          },
+          "3032": {
+            slot: 5,
+            without: 5,
+            gain: 0.6,
+            se: 0.33
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -1.7,
+            se: 0.28
+          },
+          "3095": {
+            slot: null,
+            without: 5,
+            gain: 0.7,
+            se: 0.34
+          }
+        },
+        ashe: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 11.1,
+            se: 1.12
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: 5.2,
+            se: 1.09
+          },
+          "3046": {
+            slot: 1,
+            without: 1,
+            gain: -1.3,
+            se: 0.64
+          },
+          "3095": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.88
+          }
+        },
+        briar: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 1.1,
+            se: 0.44
+          },
+          "3032": {
+            slot: 3,
+            without: 2,
+            gain: -4,
+            se: 0.31
+          },
+          "3046": {
+            slot: null,
+            without: 4,
+            gain: -6.8,
+            se: 0.25
+          },
+          "3095": {
+            slot: 4,
+            without: 3,
+            gain: -2.3,
+            se: 0.23
+          }
+        },
+        caitlyn: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 4.5,
+            se: 0.77
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: 6,
+            without: 6,
+            gain: -2.6,
+            se: 0.22
+          },
+          "3095": {
+            slot: 6,
+            without: 6,
+            gain: -1,
+            se: 0.15
+          }
+        },
+        corki: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.3,
+            se: 0.63
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -8,
+            se: 0.45
+          },
+          "3046": {
+            slot: null,
+            without: 4,
+            gain: -10.7,
+            se: 0.35
+          },
+          "3095": {
+            slot: null,
+            without: 1,
+            gain: -4.6,
+            se: 0.31
+          }
+        },
+        draven: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 2.1,
+            se: 0.53
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -6.4,
+            se: 0.4
+          },
+          "3046": {
+            slot: 5,
+            without: 5,
+            gain: -9.8,
+            se: 0.26
+          },
+          "3095": {
+            slot: 5,
+            without: 2,
+            gain: -3.8,
+            se: 0.3
+          }
+        },
+        ezreal: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.57
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -0.6,
+            se: 0.45
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -3.6,
+            se: 0.33
+          },
+          "3095": {
+            slot: 1,
+            without: 1,
+            gain: -0,
+            se: 0.45
+          }
+        },
+        gangplank: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 0.9,
+            se: 0.62
+          },
+          "3032": {
+            slot: 2,
+            without: 2,
+            gain: -1.1,
+            se: 0.24
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -2.8,
+            se: 0.26
+          },
+          "3095": {
+            slot: null,
+            without: null,
+            gain: -0.6,
+            se: 0.22
+          }
+        },
+        garen: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 6.3,
+            se: 1.08
+          },
+          "3032": {
+            slot: 2,
+            without: 2,
+            gain: 1.8,
+            se: 0.43
+          },
+          "3046": {
+            slot: 2,
+            without: 2,
+            gain: -0.4,
+            se: 0.96
+          },
+          "3095": {
+            slot: 2,
+            without: 2,
+            gain: 0.8,
+            se: 0.31
+          }
+        },
+        graves: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.5,
+            se: 0.64
+          },
+          "3032": {
+            slot: 4,
+            without: 2,
+            gain: -0.6,
+            se: 0.34
+          },
+          "3046": {
+            slot: 5,
+            without: 4,
+            gain: -4.4,
+            se: 0.39
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -2,
+            se: 0.3
+          }
+        },
+        jhin: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.25
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: 2.2,
+            se: 0.2
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: 1.2,
+            se: 0.22
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: 0.9,
+            se: 0.19
+          }
+        },
+        jinx: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.98
+          },
+          "3032": {
+            slot: 5,
+            without: 1,
+            gain: -0.9,
+            se: 0.6
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -1.8,
+            se: 0.49
+          },
+          "3095": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.35
+          }
+        },
+        kindred: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.27
+          },
+          "3032": {
+            slot: 4,
+            without: 1,
+            gain: 2.4,
+            se: 0.38
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -2.2,
+            se: 0.27
+          },
+          "3095": {
+            slot: 4,
+            without: null,
+            gain: 1.2,
+            se: 0.22
+          }
+        },
+        lucian: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.3,
+            se: 0.44
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: -1.5,
+            se: 0.39
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -4,
+            se: 0.39
+          },
+          "3095": {
+            slot: 6,
+            without: 5,
+            gain: -1.1,
+            se: 0.37
+          }
+        },
+        masteryi: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 7.5,
+            se: 0.62
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -1.1,
+            se: 0.38
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: -6.7,
+            se: 0.33
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -0.3,
+            se: 0.32
+          }
+        },
+        missfortune: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4,
+            se: 0.4
+          },
+          "3032": {
+            slot: 1,
+            without: 3,
+            gain: 0.6,
+            se: 0.51
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -2.2,
+            se: 0.45
+          },
+          "3095": {
+            slot: 3,
+            without: 5,
+            gain: 1.8,
+            se: 0.5
+          }
+        },
+        nilah: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.51
+          },
+          "3032": {
+            slot: 4,
+            without: 1,
+            gain: -2.2,
+            se: 0.28
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: -5,
+            se: 0.19
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -0.6,
+            se: 0.22
+          }
+        },
+        nocturne: {
+          "3031": {
+            slot: 4,
+            without: 4,
+            gain: 1.7,
+            se: 0.31
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: -0.6,
+            se: 0.33
+          },
+          "3046": {
+            slot: null,
+            without: 4,
+            gain: -3.2,
+            se: 0.28
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -0.4,
+            se: 0.25
+          }
+        },
+        quinn: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.44
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -1.2,
+            se: 0.35
+          },
+          "3046": {
+            slot: null,
+            without: 6,
+            gain: -5.1,
+            se: 0.23
+          },
+          "3095": {
+            slot: 4,
+            without: 1,
+            gain: -0.3,
+            se: 0.19
+          }
+        },
+        rengar: {
+          "3031": {
+            slot: 2,
+            without: 2,
+            gain: 1.2,
+            se: 0.41
+          },
+          "3032": {
+            slot: 5,
+            without: 2,
+            gain: -3.5,
+            se: 0.37
+          },
+          "3046": {
+            slot: 5,
+            without: 5,
+            gain: -6.9,
+            se: 0.32
+          },
+          "3095": {
+            slot: 5,
+            without: 5,
+            gain: -2.1,
+            se: 0.34
+          }
+        },
+        samira: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.7,
+            se: 0.25
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: -0.6,
+            se: 0.43
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -1.6,
+            se: 0.31
+          },
+          "3095": {
+            slot: 5,
+            without: 5,
+            gain: -0.3,
+            se: 0.29
+          }
+        },
+        senna: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 1.5,
+            se: 0.53
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: 1.3,
+            se: 0.36
+          },
+          "3046": {
+            slot: 6,
+            without: 6,
+            gain: -1.1,
+            se: 0.26
+          },
+          "3095": {
+            slot: 6,
+            without: 6,
+            gain: 0.9,
+            se: 0.29
+          }
+        },
+        shaco: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.34
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -5.9,
+            se: 0.33
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: -9.5,
+            se: 0.26
+          },
+          "3095": {
+            slot: 4,
+            without: 1,
+            gain: -3.7,
+            se: 0.27
+          }
+        },
+        sivir: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 10.9,
+            se: 0.8
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: 4,
+            without: null,
+            gain: -2.7,
+            se: 0.25
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: 1.2,
+            se: 0.22
+          }
+        },
+        smolder: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.41
+          },
+          "3032": {
+            slot: 4,
+            without: 4,
+            gain: -1.7,
+            se: 0.26
+          },
+          "3046": {
+            slot: 5,
+            without: 5,
+            gain: -4.2,
+            se: 0.16
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -1.3,
+            se: 0.22
+          }
+        },
+        tristana: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 0.8,
+            se: 0.53
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: -2.5,
+            se: 0.38
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: -4.5,
+            se: 0.26
+          },
+          "3095": {
+            slot: 4,
+            without: 1,
+            gain: -0.7,
+            se: 0.3
+          }
+        },
+        tryndamere: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 11.4,
+            se: 0.84
+          },
+          "3032": {
+            slot: 1,
+            without: 2,
+            gain: 1.9,
+            se: 0.37
+          },
+          "3046": {
+            slot: 2,
+            without: 2,
+            gain: 1.2,
+            se: 0.6
+          },
+          "3095": {
+            slot: 2,
+            without: 2,
+            gain: 2,
+            se: 0.37
+          }
+        },
+        twitch: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 9.1,
+            se: 0.86
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.55
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -6.3,
+            se: 0.33
+          },
+          "3095": {
+            slot: 1,
+            without: 1,
+            gain: 0.7,
+            se: 0.36
+          }
+        },
+        varus: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.33
+          },
+          "3032": {
+            slot: 3,
+            without: 2,
+            gain: 1,
+            se: 0.29
+          },
+          "3046": {
+            slot: null,
+            without: 3,
+            gain: -2,
+            se: 0.26
+          },
+          "3095": {
+            slot: 3,
+            without: 3,
+            gain: 1.7,
+            se: 0.28
+          }
+        },
+        vayne: {
+          "3031": {
+            slot: 1,
+            without: 5,
+            gain: 15.8,
+            se: 0.42
+          },
+          "3032": {
+            slot: 1,
+            without: 2,
+            gain: 9.4,
+            se: 0.51
+          },
+          "3046": {
+            slot: 4,
+            without: 5,
+            gain: -0.2,
+            se: 0.44
+          },
+          "3095": {
+            slot: 2,
+            without: 5,
+            gain: 9.2,
+            se: 0.34
+          }
+        },
+        vi: {
+          "3031": {
+            slot: 1,
+            without: 2,
+            gain: 2.3,
+            se: 0.3
+          },
+          "3032": {
+            slot: 2,
+            without: 1,
+            gain: -6.3,
+            se: 0.37
+          },
+          "3046": {
+            slot: 4,
+            without: 4,
+            gain: -10,
+            se: 0.32
+          },
+          "3095": {
+            slot: 4,
+            without: 4,
+            gain: -3.6,
+            se: 0.34
+          }
+        },
+        viego: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3032": {
+            slot: 3,
+            without: 1,
+            gain: -3,
+            se: 0.37
+          },
+          "3046": {
+            slot: null,
+            without: 3,
+            gain: -7.2,
+            se: 0.33
+          },
+          "3095": {
+            slot: 3,
+            without: 3,
+            gain: -1.8,
+            se: 0.44
+          }
+        },
+        xayah: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.63
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -1,
+            se: 0.31
+          },
+          "3095": {
+            slot: 2,
+            without: 2,
+            gain: 2.1,
+            se: 0.27
+          }
+        },
+        yunara: {
+          "3031": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.8
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -0.6,
+            se: 0.24
+          },
+          "3095": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.22
+          }
+        },
+        zeri: {
+          "3031": {
+            slot: 1,
+            without: 3,
+            gain: 7.7,
+            se: 0.7
+          },
+          "3032": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "3046": {
+            slot: null,
+            without: null,
+            gain: -2.6,
+            se: 0.31
+          },
+          "3095": {
+            slot: null,
+            without: 6,
+            gain: 0.5,
+            se: 0.27
+          }
+        }
+      },
+      "2016": {
+        ahri: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.3
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.29
+          }
+        },
+        akshan: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.34
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.6,
+            se: 0.31
+          }
+        },
+        alistar: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.56
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.55
+          }
+        },
+        amumu: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.39
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.37
+          }
+        },
+        anivia: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -0.4,
+            se: 0.84
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.23
+          }
+        },
+        annie: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 0.8,
+            se: 0.34
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 1,
+            se: 0.37
+          }
+        },
+        aphelios: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.41
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.35
+          }
+        },
+        ashe: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.44
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2,
+            se: 0.72
+          }
+        },
+        aurora: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.4
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.35
+          }
+        },
+        azir: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 1.1,
+            se: 0.28
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.3
+          }
+        },
+        bard: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 1.7,
+            se: 0.44
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.24
+          }
+        },
+        blitzcrank: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.1,
+            se: 0.54
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.84
+          }
+        },
+        brand: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.5,
+            se: 0.55
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 0.6,
+            se: 0.41
+          }
+        },
+        braum: {
+          "3003": {
+            slot: 2,
+            without: null,
+            gain: 11.5,
+            se: 0.31
+          },
+          "3004": {
+            slot: 1,
+            without: 2,
+            gain: 8.6,
+            se: 0.23
+          }
+        },
+        caitlyn: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.23
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 2.8,
+            se: 0.2
+          }
+        },
+        camille: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.9,
+            se: 0.28
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.4,
+            se: 0.34
+          }
+        },
+        cassiopeia: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -0.6,
+            se: 1.24
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 0.6,
+            se: 0.27
+          }
+        },
+        chogath: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.5
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.56
+          }
+        },
+        corki: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.36
+          },
+          "3004": {
+            slot: 5,
+            without: 6,
+            gain: 2.6,
+            se: 0.35
+          }
+        },
+        darius: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 4.2,
+            se: 0.47
+          },
+          "3004": {
+            slot: 1,
+            without: 2,
+            gain: 2.5,
+            se: 0.55
+          }
+        },
+        diana: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.46
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4,
+            se: 0.28
+          }
+        },
+        draven: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.25
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.29
+          }
+        },
+        ekko: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 1.55
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.5,
+            se: 1.18
+          }
+        },
+        elise: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.42
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.33
+          }
+        },
+        evelynn: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.37
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.5,
+            se: 0.38
+          }
+        },
+        ezreal: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 3.1,
+            se: 0.39
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.8,
+            se: 1.03
+          }
+        },
+        fiddlesticks: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 0.5,
+            se: 0.54
+          },
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 0.5,
+            se: 0.38
+          }
+        },
+        fiora: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.22
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 2.8,
+            se: 0.25
+          }
+        },
+        fizz: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 2,
+            se: 0.4
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 2,
+            se: 0.33
+          }
+        },
+        galio: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.27
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.6,
+            se: 0.37
+          }
+        },
+        gangplank: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.21
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.3,
+            se: 0.21
+          }
+        },
+        gragas: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.33
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.29
+          }
+        },
+        graves: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.25
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.25
+          }
+        },
+        gwen: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 0.35
+          },
+          "3004": {
+            slot: 1,
+            without: 6,
+            gain: 4.3,
+            se: 0.34
+          }
+        },
+        hecarim: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.5,
+            se: 0.28
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.79
+          }
+        },
+        heimerdinger: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 1.1,
+            se: 0.4
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.38
+          }
+        },
+        hwei: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 1.1,
+            se: 0.38
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1,
+            se: 0.37
+          }
+        },
+        illaoi: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.49
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 0.43
+          }
+        },
+        irelia: {
+          "3003": {
+            slot: 3,
+            without: null,
+            gain: 4.4,
+            se: 0.36
+          },
+          "3004": {
+            slot: 3,
+            without: 6,
+            gain: 3.5,
+            se: 0.3
+          }
+        },
+        ivern: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.2,
+            se: 0.39
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 0.5,
+            se: 0.36
+          }
+        },
+        janna: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.36
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.45
+          }
+        },
+        jarvaniv: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4,
+            se: 0.18
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 2.9,
+            se: 0.18
+          }
+        },
+        jax: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.36
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.4,
+            se: 0.26
+          }
+        },
+        jayce: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.4
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 3.1,
+            se: 1.05
+          }
+        },
+        jhin: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.4,
+            se: 0.28
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 1,
+            se: 0.2
+          }
+        },
+        jinx: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 5.5,
+            se: 0.44
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.9,
+            se: 0.4
+          }
+        },
+        ksante: {
+          "3003": {
+            slot: 3,
+            without: null,
+            gain: 7.2,
+            se: 0.31
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 5.2,
+            se: 0.29
+          }
+        },
+        kaisa: {
+          "3003": {
+            slot: 2,
+            without: null,
+            gain: 5.2,
+            se: 0.22
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 2,
+            se: 0.22
+          }
+        },
+        kalista: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 8.5,
+            se: 0.39
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 6.5,
+            se: 0.43
+          }
+        },
+        karma: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.61
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.42
+          }
+        },
+        karthus: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.17
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.16
+          }
+        },
+        kassadin: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -1.4,
+            se: 1.07
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.35
+          }
+        },
+        kayle: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.3
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.7,
+            se: 0.33
+          }
+        },
+        kayn: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.38
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 2.3,
+            se: 0.35
+          }
+        },
+        khazix: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.35
+          },
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 3.9,
+            se: 0.51
+          }
+        },
+        kindred: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.2
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.4,
+            se: 0.26
+          }
+        },
+        kogmaw: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.42
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.6,
+            se: 0.31
+          }
+        },
+        leblanc: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 0.8,
+            se: 0.33
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 0.9,
+            se: 0.29
+          }
+        },
+        leona: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.7,
+            se: 0.6
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.8,
+            se: 0.6
+          }
+        },
+        lillia: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 0.9,
+            se: 0.31
+          },
+          "3004": {
+            slot: 4,
+            without: null,
+            gain: 1.2,
+            se: 0.31
+          }
+        },
+        lissandra: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 1.4,
+            se: 0.49
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 1.7,
+            se: 0.51
+          }
+        },
+        locke: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.6
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.9,
+            se: 0.5
+          }
+        },
+        lucian: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.26
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.24
+          }
+        },
+        lulu: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.1,
+            se: 0.61
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.48
+          }
+        },
+        lux: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 1.5,
+            se: 0.37
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.35
+          }
+        },
+        malphite: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5.5,
+            se: 0.99
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.9,
+            se: 0.82
+          }
+        },
+        malzahar: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 1.1,
+            se: 0.27
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 1.3,
+            se: 0.22
+          }
+        },
+        maokai: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4,
+            se: 0.8
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 1.02
+          }
+        },
+        masteryi: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 5.8,
+            se: 0.3
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 4.3,
+            se: 0.28
+          }
+        },
+        mel: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.54
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.41
+          }
+        },
+        milio: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 5,
+            se: 0.92
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 1.17
+          }
+        },
+        missfortune: {
+          "3003": {
+            slot: 5,
+            without: 5,
+            gain: 2.8,
+            se: 0.37
+          },
+          "3004": {
+            slot: 3,
+            without: 5,
+            gain: 1.6,
+            se: 0.34
+          }
+        },
+        monkeyking: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.7,
+            se: 0.34
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.36
+          }
+        },
+        morgana: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 0.7,
+            se: 0.51
+          },
+          "3004": {
+            slot: 4,
+            without: 6,
+            gain: 1,
+            se: 0.47
+          }
+        },
+        naafiri: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 5.4,
+            se: 0.28
+          },
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 3.7,
+            se: 0.31
+          }
+        },
+        nami: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.6,
+            se: 0.44
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.4,
+            se: 0.52
+          }
+        },
+        nasus: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 1.5,
+            se: 0.43
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 1.2,
+            se: 0.39
+          }
+        },
+        nautilus: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.41
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3,
+            se: 0.33
+          }
+        },
+        neeko: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 1.3,
+            se: 0.32
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 0.9,
+            se: 0.29
+          }
+        },
+        nidalee: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.46
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.5,
+            se: 0.52
+          }
+        },
+        nilah: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 6,
+            se: 0.17
+          },
+          "3004": {
+            slot: 4,
+            without: null,
+            gain: 4.3,
+            se: 0.25
+          }
+        },
+        nocturne: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.4,
+            se: 0.24
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.25
+          }
+        },
+        nunu: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0.3,
+            se: 0.81
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 0.1,
+            se: 0.58
+          }
+        },
+        olaf: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 7,
+            se: 0.57
+          },
+          "3004": {
+            slot: 3,
+            without: null,
+            gain: 5.4,
+            se: 0.61
+          }
+        },
+        orianna: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.33
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1,
+            se: 0.27
+          }
+        },
+        ornn: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.55
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.58
+          }
+        },
+        pantheon: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.45
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.33
+          }
+        },
+        poppy: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.4,
+            se: 0.59
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1.8,
+            se: 0.6
+          }
+        },
+        qiyana: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.7,
+            se: 0.16
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 2.8,
+            se: 0.21
+          }
+        },
+        quinn: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 5.9,
+            se: 0.23
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 4.3,
+            se: 0.2
+          }
+        },
+        rammus: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.8,
+            se: 0.46
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.44
+          }
+        },
+        rell: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.52
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.39
+          }
+        },
+        renata: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.5,
+            se: 0.49
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 2.5,
+            se: 0.31
+          }
+        },
+        ryze: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 2.39
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.39
+          }
+        },
+        samira: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.3
+          },
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 0.9,
+            se: 0.26
+          }
+        },
+        sejuani: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.6,
+            se: 0.4
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.36
+          }
+        },
+        senna: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.27
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 1.8,
+            se: 0.21
+          }
+        },
+        seraphine: {
+          "3003": {
+            slot: 3,
+            without: 3,
+            gain: 0.7,
+            se: 0.41
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 1.2,
+            se: 0.33
+          }
+        },
+        shaco: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.8,
+            se: 0.27
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.6,
+            se: 0.21
+          }
+        },
+        singed: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.3,
+            se: 0.45
+          },
+          "3004": {
+            slot: 2,
+            without: null,
+            gain: 3.8,
+            se: 0.58
+          }
+        },
+        sion: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 5.9,
+            se: 0.23
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.23
+          }
+        },
+        sivir: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 8.1,
+            se: 0.29
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 5.4,
+            se: 0.31
+          }
+        },
+        skarner: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.35
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.47
+          }
+        },
+        smolder: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.27
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 1.2,
+            se: 0.29
+          }
+        },
+        sona: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.7,
+            se: 0.37
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.8,
+            se: 0.38
+          }
+        },
+        soraka: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.9,
+            se: 0.57
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.5
+          }
+        },
+        swain: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 1.2,
+            se: 0.34
+          },
+          "3004": {
+            slot: 2,
+            without: 3,
+            gain: 1.4,
+            se: 0.36
+          }
+        },
+        sylas: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 2,
+            se: 0.59
+          },
+          "3004": {
+            slot: 5,
+            without: 5,
+            gain: 1.4,
+            se: 0.61
+          }
+        },
+        syndra: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.46
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.28
+          }
+        },
+        tahmkench: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.5,
+            se: 0.55
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.43
+          }
+        },
+        taliyah: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.31
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.28
+          }
+        },
+        talon: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.9,
+            se: 0.2
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.1,
+            se: 0.22
+          }
+        },
+        taric: {
+          "3003": {
+            slot: 1,
+            without: 2,
+            gain: 6.9,
+            se: 0.32
+          },
+          "3004": {
+            slot: 1,
+            without: 2,
+            gain: 4.6,
+            se: 0.41
+          }
+        },
+        teemo: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2.4,
+            se: 0.26
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.18
+          }
+        },
+        thresh: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 1.83
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.1,
+            se: 1.64
+          }
+        },
+        tristana: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4,
+            se: 0.25
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.1,
+            se: 0.27
+          }
+        },
+        trundle: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 2.9,
+            se: 0.33
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 0.6,
+            se: 0.55
+          }
+        },
+        twistedfate: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.6,
+            se: 0.53
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.8,
+            se: 0.32
+          }
+        },
+        twitch: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 8.7,
+            se: 0.25
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 6.6,
+            se: 0.21
+          }
+        },
+        udyr: {
+          "3003": {
+            slot: 1,
+            without: null,
+            gain: 3,
+            se: 0.7
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 2.8,
+            se: 0.83
+          }
+        },
+        urgot: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.3
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 2.3,
+            se: 0.27
+          }
+        },
+        varus: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3,
+            se: 0.29
+          },
+          "3004": {
+            slot: 3,
+            without: 3,
+            gain: 3.6,
+            se: 0.58
+          }
+        },
+        vayne: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 5.5,
+            se: 0.47
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 4,
+            se: 0.38
+          }
+        },
+        veigar: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: -0.7,
+            se: 3.32
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 1,
+            se: 0.62
+          }
+        },
+        velkoz: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.69
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.62
+          }
+        },
+        vex: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.42
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.31
+          }
+        },
+        vi: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 3.9,
+            se: 0.28
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 2.9,
+            se: 0.29
+          }
+        },
+        viktor: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.29
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.3
+          }
+        },
+        volibear: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 3.8,
+            se: 0.17
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 2.4,
+            se: 0.25
+          }
+        },
+        warwick: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.46
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 3.1,
+            se: 0.5
+          }
+        },
+        xayah: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.7,
+            se: 0.29
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3.2,
+            se: 0.32
+          }
+        },
+        xerath: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 0.2,
+            se: 0.29
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.35
+          }
+        },
+        xinzhao: {
+          "3003": {
+            slot: 2,
+            without: 2,
+            gain: 5.8,
+            se: 0.28
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 3.9,
+            se: 0.27
+          }
+        },
+        yorick: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.4,
+            se: 0.39
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.7,
+            se: 0.37
+          }
+        },
+        yunara: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 4.6,
+            se: 0.28
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 3,
+            se: 0.19
+          }
+        },
+        yuumi: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.85
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.7
+          }
+        },
+        zaahen: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.34
+          },
+          "3004": {
+            slot: 2,
+            without: 2,
+            gain: 1.4,
+            se: 0.39
+          }
+        },
+        zeri: {
+          "3003": {
+            slot: 1,
+            without: 1,
+            gain: 6.3,
+            se: 0.47
+          },
+          "3004": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.47
+          }
+        },
+        ziggs: {
+          "3003": {
+            slot: 6,
+            without: 6,
+            gain: 0.8,
+            se: 0.31
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.33
+          }
+        },
+        zilean: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 3.1,
+            se: 0.53
+          },
+          "3004": {
+            slot: 6,
+            without: 6,
+            gain: 1.9,
+            se: 0.46
+          }
+        },
+        zoe: {
+          "3003": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.4
+          },
+          "3004": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.39
+          }
+        },
+        zyra: {
+          "3003": {
+            slot: 4,
+            without: 4,
+            gain: 1.1,
+            se: 0.57
+          },
+          "3004": {
+            slot: 4,
+            without: 4,
+            gain: 0.9,
+            se: 0.46
+          }
+        }
       }
     },
     about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item clearly beats the planned one with the augment (mean of 4 seeds above both 1% and twice its seed noise), without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts), se = its seed noise. The engine's converterTiming rule adds a listed item only when gain clears the same bar and buys it from its slot.",
@@ -14357,7 +23293,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.54";
+  var ENGINE_VERSION = "1.4.55";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -14390,7 +23326,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
     critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
-    skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
+    skillSplits: { source: "data", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). One bar for every split (Nico 2026-11-29, rules audit): a split ships only where it beats the champion's best standard order beyond luck (z >= 2) at both level 10 and level 15 in the regular ARAM cross-check (800+ games each); only these two pass. Azir, Soraka, Dr. Mundo, Ashe, Rumble, Kha'Zix, Sona, Vayne and Smolder were dropped (within luck or about even). Shown as estimated." },
     pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
     splitAugments: { source: "assumption", on: false, why: `OFF (Nico chose 2026-11-28 "Turn it off"): for the weaker-evidence splits, an augment that favors one of the two abilities (Bread and Butter/Jam/Cheese, Pentakill HEAVY/POWER/THRASH) tipped it: that ability maxed first, or no split. Archive (other players, 1,268 games): Bread holders who switched their first max to the Bread ability won 36% (69) vs 51% for those who kept their champion's usual order (350), z -2.4; correlation, and too few on the 9 weak-split champions to test them alone. Off, the split and order stay whatever augment you take.` },
     augmentSkills: { source: "assumption", on: true, why: "A few champions max another ability first once they take an augment (Gwen: E>Q>W with Ethereal Weapon). Nico approved 2026-11-24 (he asked for it); no source splits skill orders by augment, so it's estimated." },
@@ -14418,7 +23354,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
-    converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Champions without a simulator row keep the rule as before. Estimated." },
+    converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Every converter augment has rows since the rules audit (2026-11-29, simNoise bar): Jeweled Gauntlet, ADAPt, EscAPADe, Purist - Caster, No Mana No Problem, Big Shot and Juiced too; adding those seven changed no path, because the holders-build-it-earlier check (augmentItemsEarly) decides first (research/rule-audit/converter_paths.ts). Champions without a simulator row keep the rule as before. Estimated." },
     augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise): 58 of 423 (research/breakpoints/recheck_opens.py). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
@@ -14428,7 +23364,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     simNoise: { source: "data", on: true, why: "A simulator item result counts only when it beats both its own seed noise and the gap at which the simulator starts to agree with real games, not a fixed 2%. Each comparison is the mean of 4 seeds (300 trials each); it must clear twice its standard error and 1%. One 600-trial seed swings by 0.7 pts at the median and 1.5 at the 90th percentile (seed_noise.py, 812 comparisons), and 17 of the 45 items-an-augment-opens kept at one seed failed at another. Under a 1% gap the simulator orders a champion's items like real holders no better than a coin flip (48-55%); from 1-2% it agrees 59% of the time (95% low 55%), 6-10% 70% (item_margin.py, 173 champions, pairs with a clear real gap; correlated, not causal). Used by converterTiming (gain) and by the data in converter-timing.json, augment-opens.json and upgrade-timing.json. Rules audit 2026-11-29, row 1." },
     pairFdr: { source: "data", on: true, why: "The augmentRush z bars come from the data, not a hand pick: a Benjamini-Hochberg false-discovery control at 5% over all 4,700 augment -> item pulls (augment-item-shift, real lobbies), first on the build pull, then on the early pull among the pairs that passed. On the 2026-11-28 data the bars are build z 2.5 and early z 2.9 (the hand bars were 3 and 2), so 14 of 24 rushes stay. Out: Double Time -> Tear (Ornn rushing Archangel's), Heavy Hitter -> Heartsteel, Tank Engine -> Warmog's, Armored Impact -> Thornmail, Infernal Conduit -> Liandry's, Mercy's Strike -> Sword of Blossoming Dawn, whose early pull was within chance across this many tests. The item an augment upgrades skips the early test (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'), so Upgrade Collector and Upgrade Immolate keep theirs. Rules audit 2026-11-29, row 2." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
-    ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
+    ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). The simulator backs it on the rules-audit noise bar (2026-11-29): with Ethereal Weapon her Nashor's Tooth beats the planned item from the 4th legendary, +2.4 pts gain over 4 seeds (noise 0.24). The generic converter rule can't place it because Ethereal holders build Nashor's more (z 18.9) but not earlier (z 0.8, augmentItemsEarly), so the pick stays. Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
     questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
