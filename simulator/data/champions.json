@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-28T23:17:08+00:00",
+  "built_at": "2026-11-29T17:46:56+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -26019,30 +26019,21 @@
      },
      "hits": [
       {
-       "type": "physical",
-       "calc": "BaseDamageCalculation",
-       "scaling": {
-        "const": 170.0,
-        "bonus_ad": 0.6
-       },
-       "target": "flat",
+       "alt": false,
        "per_second": false,
-       "alt": false
-      },
-      {
+       "target": "flat",
        "type": "true",
        "calc": "EmpoweredDamageCalculation",
        "scaling": {
         "const": 204.0,
         "bonus_ad": 0.72
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
+       }
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Furious Bite at full Fury deals 120% damage as true damage (League wiki). Fury fills from 25 per attack or ability hit, so in a fight Rek'Sai casts E at full Fury; the 1,244 archived games agree (true share 18% real, 1% when E was physical)."
+     ]
     },
     {
      "slot": "R",

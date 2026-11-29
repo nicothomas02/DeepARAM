@@ -25937,26 +25937,15 @@
      },
      "hits": [
       {
-       "type": "physical",
-       "calc": "BaseDamageCalculation",
-       "scaling": {
-        "const": 170.0,
-        "bonus_ad": 0.6
-       },
-       "target": "flat",
+       "alt": false,
        "per_second": false,
-       "alt": false
-      },
-      {
+       "target": "flat",
        "type": "true",
        "calc": "EmpoweredDamageCalculation",
        "scaling": {
         "const": 204.0,
         "bonus_ad": 0.72
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
+       }
       }
      ],
      "mode_overrides": [],

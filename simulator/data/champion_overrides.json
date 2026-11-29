@@ -1072,6 +1072,22 @@
     "duration": 1.0
    },
    "why": "Unburrow knocks up the target"
+  },
+  "E": {
+   "hits": [
+    {
+     "type": "true",
+     "calc": "EmpoweredDamageCalculation",
+     "scaling": {
+      "const": 204.0,
+      "bonus_ad": 0.72
+     },
+     "target": "flat",
+     "per_second": false,
+     "alt": false
+    }
+   ],
+   "why": "Furious Bite at full Fury deals 120% damage as true damage (League wiki). Fury fills from 25 per attack or ability hit, so in a fight Rek'Sai casts E at full Fury; the 1,244 archived games agree (true share 18% real, 1% when E was physical)."
   }
  },
  "MissFortune": {

@@ -1,0 +1,720 @@
+{
+ "kind": "items",
+ "patch": "16.23",
+ "trials": 600,
+ "pairs": 1702,
+ "note": "gap = mean over champions of (real rank - sim rank) as a share of the list; + = the simulator rates it higher",
+ "gaps": [
+  {
+   "key": "botrk",
+   "champions": 38,
+   "gap": 0.575,
+   "gap_damage": 0.613,
+   "gap_alive": 0.563,
+   "real_lift_points": -0.52,
+   "share_sim_higher": 0.95
+  },
+  {
+   "key": "zhonyas",
+   "champions": 35,
+   "gap": 0.512,
+   "gap_damage": 0.656,
+   "gap_alive": 0.8,
+   "real_lift_points": -1.77,
+   "share_sim_higher": 0.86
+  },
+  {
+   "key": "endless_hunger",
+   "champions": 36,
+   "gap": -0.476,
+   "gap_damage": -0.476,
+   "gap_alive": -0.428,
+   "real_lift_points": 4.07,
+   "share_sim_higher": 0.06
+  },
+  {
+   "key": "runaans",
+   "champions": 14,
+   "gap": -0.403,
+   "gap_damage": -0.411,
+   "gap_alive": -0.401,
+   "real_lift_points": 0.93,
+   "share_sim_higher": 0.07
+  },
+  {
+   "key": "voltaic",
+   "champions": 13,
+   "gap": -0.403,
+   "gap_damage": -0.437,
+   "gap_alive": -0.48,
+   "real_lift_points": 0.98,
+   "share_sim_higher": 0.08
+  },
+  {
+   "key": "bloodthirster",
+   "champions": 23,
+   "gap": -0.321,
+   "gap_damage": -0.321,
+   "gap_alive": -0.061,
+   "real_lift_points": 1.79,
+   "share_sim_higher": 0.22
+  },
+  {
+   "key": "rylais",
+   "champions": 22,
+   "gap": -0.304,
+   "gap_damage": -0.335,
+   "gap_alive": -0.177,
+   "real_lift_points": -1.24,
+   "share_sim_higher": 0.05
+  },
+  {
+   "key": "bloodletters",
+   "champions": 6,
+   "gap": -0.537,
+   "gap_damage": -0.426,
+   "gap_alive": -0.074,
+   "real_lift_points": 0.54,
+   "share_sim_higher": 0.0
+  },
+  {
+   "key": "banshees",
+   "champions": 5,
+   "gap": -0.561,
+   "gap_damage": -0.625,
+   "gap_alive": -0.022,
+   "real_lift_points": 1.95,
+   "share_sim_higher": 0.2
+  },
+  {
+   "key": "collector",
+   "champions": 52,
+   "gap": 0.267,
+   "gap_damage": 0.28,
+   "gap_alive": 0.185,
+   "real_lift_points": -0.77,
+   "share_sim_higher": 0.79
+  },
+  {
+   "key": "hexoptics",
+   "champions": 4,
+   "gap": -0.573,
+   "gap_damage": -0.573,
+   "gap_alive": -0.573,
+   "real_lift_points": 1.54,
+   "share_sim_higher": 0.0
+  },
+  {
+   "key": "spirit_visage",
+   "champions": 43,
+   "gap": -0.243,
+   "gap_damage": -0.382,
+   "gap_alive": -0.134,
+   "real_lift_points": 0.13,
+   "share_sim_higher": 0.12
+  },
+  {
+   "key": "warmogs",
+   "champions": 47,
+   "gap": -0.238,
+   "gap_damage": -0.416,
+   "gap_alive": -0.241,
+   "real_lift_points": 1.39,
+   "share_sim_higher": 0.19
+  },
+  {
+   "key": "yuntal",
+   "champions": 18,
+   "gap": 0.226,
+   "gap_damage": 0.226,
+   "gap_alive": 0.15,
+   "real_lift_points": 0.89,
+   "share_sim_higher": 0.78
+  },
+  {
+   "key": "heartsteel",
+   "champions": 68,
+   "gap": 0.212,
+   "gap_damage": 0.199,
+   "gap_alive": 0.428,
+   "real_lift_points": -0.45,
+   "share_sim_higher": 0.76
+  },
+  {
+   "key": "eclipse",
+   "champions": 12,
+   "gap": 0.269,
+   "gap_damage": 0.269,
+   "gap_alive": 0.287,
+   "real_lift_points": -1.11,
+   "share_sim_higher": 0.58
+  },
+  {
+   "key": "trinity",
+   "champions": 13,
+   "gap": 0.252,
+   "gap_damage": 0.252,
+   "gap_alive": 0.087,
+   "real_lift_points": 0.16,
+   "share_sim_higher": 0.69
+  },
+  {
+   "key": "black_cleaver",
+   "champions": 10,
+   "gap": 0.272,
+   "gap_damage": 0.272,
+   "gap_alive": 0.039,
+   "real_lift_points": 0.13,
+   "share_sim_higher": 0.7
+  },
+  {
+   "key": "axiom_arc",
+   "champions": 24,
+   "gap": -0.186,
+   "gap_damage": -0.214,
+   "gap_alive": -0.293,
+   "real_lift_points": 0.79,
+   "share_sim_higher": 0.21
+  },
+  {
+   "key": "seryldas",
+   "champions": 8,
+   "gap": 0.292,
+   "gap_damage": 0.417,
+   "gap_alive": 0.25,
+   "real_lift_points": 0.08,
+   "share_sim_higher": 0.88
+  },
+  {
+   "key": "blackfire",
+   "champions": 39,
+   "gap": -0.178,
+   "gap_damage": -0.214,
+   "gap_alive": -0.331,
+   "real_lift_points": 0.76,
+   "share_sim_higher": 0.18
+  },
+  {
+   "key": "archangels",
+   "champions": 30,
+   "gap": -0.163,
+   "gap_damage": -0.281,
+   "gap_alive": -0.322,
+   "real_lift_points": -0.29,
+   "share_sim_higher": 0.33
+  },
+  {
+   "key": "void_staff",
+   "champions": 51,
+   "gap": 0.162,
+   "gap_damage": 0.281,
+   "gap_alive": 0.066,
+   "real_lift_points": -0.56,
+   "share_sim_higher": 0.61
+  },
+  {
+   "key": "manamune",
+   "champions": 13,
+   "gap": -0.2,
+   "gap_damage": -0.251,
+   "gap_alive": -0.322,
+   "real_lift_points": 0.78,
+   "share_sim_higher": 0.23
+  },
+  {
+   "key": "nashors",
+   "champions": 10,
+   "gap": 0.217,
+   "gap_damage": 0.239,
+   "gap_alive": 0.014,
+   "real_lift_points": -0.07,
+   "share_sim_higher": 0.8
+  },
+  {
+   "key": "dawncore",
+   "champions": 9,
+   "gap": -0.222,
+   "gap_damage": -0.673,
+   "gap_alive": -0.679,
+   "real_lift_points": 2.89,
+   "share_sim_higher": 0.0
+  },
+  {
+   "key": "malignance",
+   "champions": 48,
+   "gap": 0.147,
+   "gap_damage": 0.125,
+   "gap_alive": -0.052,
+   "real_lift_points": -1.48,
+   "share_sim_higher": 0.62
+  },
+  {
+   "key": "rabadons",
+   "champions": 76,
+   "gap": -0.143,
+   "gap_damage": -0.091,
+   "gap_alive": -0.184,
+   "real_lift_points": 0.55,
+   "share_sim_higher": 0.22
+  },
+  {
+   "key": "statikk",
+   "champions": 10,
+   "gap": -0.197,
+   "gap_damage": -0.253,
+   "gap_alive": -0.275,
+   "real_lift_points": 0.49,
+   "share_sim_higher": 0.2
+  },
+  {
+   "key": "morellonomicon",
+   "champions": 22,
+   "gap": 0.138,
+   "gap_damage": 0.102,
+   "gap_alive": 0.359,
+   "real_lift_points": -5.34,
+   "share_sim_higher": 0.64
+  },
+  {
+   "key": "liandrys",
+   "champions": 50,
+   "gap": -0.137,
+   "gap_damage": -0.092,
+   "gap_alive": -0.064,
+   "real_lift_points": -0.16,
+   "share_sim_higher": 0.32
+  },
+  {
+   "key": "phantom_dancer",
+   "champions": 4,
+   "gap": -0.299,
+   "gap_damage": -0.299,
+   "gap_alive": -0.469,
+   "real_lift_points": 0.45,
+   "share_sim_higher": 0.0
+  },
+  {
+   "key": "ludens",
+   "champions": 44,
+   "gap": 0.133,
+   "gap_damage": 0.179,
+   "gap_alive": 0.041,
+   "real_lift_points": -1.15,
+   "share_sim_higher": 0.61
+  },
+  {
+   "key": "lord_dominiks",
+   "champions": 46,
+   "gap": 0.133,
+   "gap_damage": 0.15,
+   "gap_alive": -0.037,
+   "real_lift_points": 1.8,
+   "share_sim_higher": 0.67
+  },
+  {
+   "key": "fiendhunter_bolts",
+   "champions": 5,
+   "gap": -0.253,
+   "gap_damage": -0.253,
+   "gap_alive": -0.206,
+   "real_lift_points": 0.67,
+   "share_sim_higher": 0.2
+  },
+  {
+   "key": "lich_bane",
+   "champions": 15,
+   "gap": -0.144,
+   "gap_damage": -0.049,
+   "gap_alive": -0.214,
+   "real_lift_points": 0.1,
+   "share_sim_higher": 0.27
+  },
+  {
+   "key": "shojin",
+   "champions": 13,
+   "gap": -0.154,
+   "gap_damage": -0.154,
+   "gap_alive": 0.026,
+   "real_lift_points": 0.56,
+   "share_sim_higher": 0.23
+  },
+  {
+   "key": "rageblade",
+   "champions": 9,
+   "gap": 0.185,
+   "gap_damage": 0.21,
+   "gap_alive": 0.086,
+   "real_lift_points": -0.03,
+   "share_sim_higher": 0.67
+  },
+  {
+   "key": "flowing_water",
+   "champions": 8,
+   "gap": -0.194,
+   "gap_damage": -0.778,
+   "gap_alive": -0.785,
+   "real_lift_points": 3.9,
+   "share_sim_higher": 0.0
+  },
+  {
+   "key": "wits_end",
+   "champions": 10,
+   "gap": 0.167,
+   "gap_damage": 0.167,
+   "gap_alive": 0.106,
+   "real_lift_points": -0.57,
+   "share_sim_higher": 0.6
+  },
+  {
+   "key": "unending_despair",
+   "champions": 35,
+   "gap": -0.114,
+   "gap_damage": 0.025,
+   "gap_alive": -0.041,
+   "real_lift_points": 0.5,
+   "share_sim_higher": 0.26
+  },
+  {
+   "key": "shieldbow",
+   "champions": 7,
+   "gap": 0.19,
+   "gap_damage": 0.19,
+   "gap_alive": 0.363,
+   "real_lift_points": -1.71,
+   "share_sim_higher": 0.86
+  },
+  {
+   "key": "ardent_censer",
+   "champions": 10,
+   "gap": -0.156,
+   "gap_damage": -0.411,
+   "gap_alive": -0.611,
+   "real_lift_points": 2.03,
+   "share_sim_higher": 0.3
+  },
+  {
+   "key": "winters_approach",
+   "champions": 17,
+   "gap": 0.118,
+   "gap_damage": -0.425,
+   "gap_alive": -0.392,
+   "real_lift_points": 0.1,
+   "share_sim_higher": 0.65
+  },
+  {
+   "key": "infinity_edge",
+   "champions": 48,
+   "gap": 0.1,
+   "gap_damage": 0.112,
+   "gap_alive": -0.005,
+   "real_lift_points": 0.89,
+   "share_sim_higher": 0.58
+  },
+  {
+   "key": "serpents_fang",
+   "champions": 10,
+   "gap": 0.14,
+   "gap_damage": 0.04,
+   "gap_alive": 0.151,
+   "real_lift_points": -2.23,
+   "share_sim_higher": 0.4
+  },
+  {
+   "key": "essence_reaver",
+   "champions": 7,
+   "gap": -0.161,
+   "gap_damage": -0.161,
+   "gap_alive": -0.222,
+   "real_lift_points": 0.54,
+   "share_sim_higher": 0.43
+  },
+  {
+   "key": "stridebreaker",
+   "champions": 4,
+   "gap": 0.198,
+   "gap_damage": 0.198,
+   "gap_alive": 0.062,
+   "real_lift_points": -0.05,
+   "share_sim_higher": 1.0
+  },
+  {
+   "key": "sundered_sky",
+   "champions": 23,
+   "gap": 0.087,
+   "gap_damage": 0.087,
+   "gap_alive": 0.232,
+   "real_lift_points": -1.41,
+   "share_sim_higher": 0.57
+  },
+  {
+   "key": "hexplate",
+   "champions": 4,
+   "gap": 0.194,
+   "gap_damage": 0.194,
+   "gap_alive": 0.056,
+   "real_lift_points": 0.62,
+   "share_sim_higher": 0.75
+  },
+  {
+   "key": "moonstone",
+   "champions": 10,
+   "gap": 0.122,
+   "gap_damage": -0.328,
+   "gap_alive": -0.1,
+   "real_lift_points": 1.6,
+   "share_sim_higher": 0.6
+  },
+  {
+   "key": "navori",
+   "champions": 7,
+   "gap": -0.145,
+   "gap_damage": -0.145,
+   "gap_alive": -0.2,
+   "real_lift_points": -0.48,
+   "share_sim_higher": 0.29
+  },
+  {
+   "key": "rapid_firecannon",
+   "champions": 10,
+   "gap": 0.108,
+   "gap_damage": -0.036,
+   "gap_alive": -0.011,
+   "real_lift_points": -2.26,
+   "share_sim_higher": 0.3
+  },
+  {
+   "key": "shadowflame",
+   "champions": 77,
+   "gap": -0.076,
+   "gap_damage": 0.023,
+   "gap_alive": -0.076,
+   "real_lift_points": -0.88,
+   "share_sim_higher": 0.23
+  },
+  {
+   "key": "redemption",
+   "champions": 9,
+   "gap": -0.111,
+   "gap_damage": 0.605,
+   "gap_alive": 0.21,
+   "real_lift_points": -0.83,
+   "share_sim_higher": 0.22
+  },
+  {
+   "key": "thornmail",
+   "champions": 34,
+   "gap": 0.069,
+   "gap_damage": 0.271,
+   "gap_alive": 0.268,
+   "real_lift_points": -2.95,
+   "share_sim_higher": 0.38
+  },
+  {
+   "key": "jaksho",
+   "champions": 32,
+   "gap": -0.066,
+   "gap_damage": 0.101,
+   "gap_alive": 0.472,
+   "real_lift_points": -0.49,
+   "share_sim_higher": 0.38
+  },
+  {
+   "key": "kaenic",
+   "champions": 21,
+   "gap": 0.063,
+   "gap_damage": -0.087,
+   "gap_alive": 0.286,
+   "real_lift_points": -0.41,
+   "share_sim_higher": 0.62
+  },
+  {
+   "key": "hollow_radiance",
+   "champions": 10,
+   "gap": -0.089,
+   "gap_damage": 0.111,
+   "gap_alive": -0.1,
+   "real_lift_points": 1.19,
+   "share_sim_higher": 0.2
+  },
+  {
+   "key": "riftmaker",
+   "champions": 19,
+   "gap": 0.056,
+   "gap_damage": 0.009,
+   "gap_alive": 0.023,
+   "real_lift_points": 0.93,
+   "share_sim_higher": 0.37
+  },
+  {
+   "key": "rod_of_ages",
+   "champions": 12,
+   "gap": -0.069,
+   "gap_damage": -0.2,
+   "gap_alive": -0.177,
+   "real_lift_points": -0.08,
+   "share_sim_higher": 0.42
+  },
+  {
+   "key": "horizon_focus",
+   "champions": 10,
+   "gap": -0.068,
+   "gap_damage": -0.025,
+   "gap_alive": 0.0,
+   "real_lift_points": -2.11,
+   "share_sim_higher": 0.3
+  },
+  {
+   "key": "cosmic_drive",
+   "champions": 4,
+   "gap": 0.097,
+   "gap_damage": -0.146,
+   "gap_alive": 0.049,
+   "real_lift_points": -2.43,
+   "share_sim_higher": 0.5
+  },
+  {
+   "key": "stormsurge",
+   "champions": 39,
+   "gap": 0.043,
+   "gap_damage": 0.164,
+   "gap_alive": 0.073,
+   "real_lift_points": -0.52,
+   "share_sim_higher": 0.49
+  },
+  {
+   "key": "kraken",
+   "champions": 16,
+   "gap": 0.048,
+   "gap_damage": 0.055,
+   "gap_alive": -0.011,
+   "real_lift_points": -0.0,
+   "share_sim_higher": 0.56
+  },
+  {
+   "key": "overlords_bloodmail",
+   "champions": 13,
+   "gap": -0.051,
+   "gap_damage": -0.043,
+   "gap_alive": -0.154,
+   "real_lift_points": 2.45,
+   "share_sim_higher": 0.38
+  },
+  {
+   "key": "titanic",
+   "champions": 11,
+   "gap": -0.051,
+   "gap_damage": 0.03,
+   "gap_alive": -0.141,
+   "real_lift_points": 0.82,
+   "share_sim_higher": 0.27
+  },
+  {
+   "key": "whispering_circlet",
+   "champions": 12,
+   "gap": 0.046,
+   "gap_damage": -0.611,
+   "gap_alive": -0.333,
+   "real_lift_points": 1.4,
+   "share_sim_higher": 0.5
+  },
+  {
+   "key": "terminus",
+   "champions": 6,
+   "gap": 0.056,
+   "gap_damage": 0.056,
+   "gap_alive": -0.111,
+   "real_lift_points": 1.98,
+   "share_sim_higher": 0.5
+  },
+  {
+   "key": "deaths_dance",
+   "champions": 40,
+   "gap": 0.029,
+   "gap_damage": 0.018,
+   "gap_alive": 0.171,
+   "real_lift_points": 2.33,
+   "share_sim_higher": 0.47
+  },
+  {
+   "key": "dusk_and_dawn",
+   "champions": 14,
+   "gap": -0.032,
+   "gap_damage": -0.048,
+   "gap_alive": -0.095,
+   "real_lift_points": 0.92,
+   "share_sim_higher": 0.43
+  },
+  {
+   "key": "rocketbelt",
+   "champions": 5,
+   "gap": -0.044,
+   "gap_damage": -0.089,
+   "gap_alive": 0.3,
+   "real_lift_points": -1.42,
+   "share_sim_higher": 0.4
+  },
+  {
+   "key": "ravenous",
+   "champions": 5,
+   "gap": -0.044,
+   "gap_damage": -0.044,
+   "gap_alive": -0.089,
+   "real_lift_points": 1.37,
+   "share_sim_higher": 0.4
+  },
+  {
+   "key": "randuins",
+   "champions": 23,
+   "gap": 0.019,
+   "gap_damage": 0.087,
+   "gap_alive": 0.106,
+   "real_lift_points": -2.57,
+   "share_sim_higher": 0.35
+  },
+  {
+   "key": "steraks",
+   "champions": 7,
+   "gap": 0.032,
+   "gap_damage": 0.032,
+   "gap_alive": 0.222,
+   "real_lift_points": 0.75,
+   "share_sim_higher": 0.57
+  },
+  {
+   "key": "iceborn",
+   "champions": 4,
+   "gap": 0.028,
+   "gap_damage": 0.194,
+   "gap_alive": 0.167,
+   "real_lift_points": -0.42,
+   "share_sim_higher": 0.25
+  },
+  {
+   "key": "imperial_mandate",
+   "champions": 6,
+   "gap": -0.019,
+   "gap_damage": 0.185,
+   "gap_alive": 0.185,
+   "real_lift_points": -1.74,
+   "share_sim_higher": 0.33
+  },
+  {
+   "key": "hubris",
+   "champions": 38,
+   "gap": 0.01,
+   "gap_damage": 0.019,
+   "gap_alive": -0.13,
+   "real_lift_points": -0.01,
+   "share_sim_higher": 0.34
+  },
+  {
+   "key": "edge_of_night",
+   "champions": 4,
+   "gap": 0.0,
+   "gap_damage": 0.167,
+   "gap_alive": 0.278,
+   "real_lift_points": 0.09,
+   "share_sim_higher": 0.5
+  }
+ ]
+}
