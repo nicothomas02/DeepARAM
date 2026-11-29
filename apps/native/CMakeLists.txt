@@ -25,10 +25,16 @@ FetchContent_MakeAvailable(quickjs)
 # QuickJS builds with -Werror; newer glibc (C23) returns const from strrchr, which QuickJS v0.10.1 assigns to a
 # plain pointer. Keep it a warning there, not an error (upstream code, not ours).
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
-  target_compile_options(qjs PRIVATE -Wno-error=discarded-qualifiers)
+  set(QJS_RELAX -Wno-error=discarded-qualifiers)
 elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
-  target_compile_options(qjs PRIVATE -Wno-error=incompatible-pointer-types-discards-qualifiers)
+  set(QJS_RELAX -Wno-error=incompatible-pointer-types-discards-qualifiers)
 endif()
+# Only the library is needed; QuickJS's own tools (qjs, qjsc, run-test262) hit the same warning, so relax them too.
+foreach(t qjs qjsc qjs_exe run-test262)
+  if(TARGET ${t} AND QJS_RELAX)
+    target_compile_options(${t} PRIVATE ${QJS_RELAX})
+  endif()
+endforeach()
 
 add_library(deeparam_core STATIC core/engine_host.cpp)
 target_include_directories(deeparam_core PUBLIC core)
