@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-28T22:23:45+00:00",
+  "built_at": "2026-11-28T23:17:08+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -2110,6 +2110,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -3620,6 +3621,7 @@
        "ap": 0.6
       }
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -8425,6 +8427,7 @@
        "bonus_ad": 0.7
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "",
      "area": "single",
@@ -11251,6 +11254,7 @@
      "cooldown": 16.0,
      "cast_time": 0.25,
      "shield": null,
+     "ally": true,
      "cost": 110.0,
      "targeting": "Self",
      "area": "aoe",
@@ -11290,6 +11294,7 @@
        "cooldown": 16.0,
        "cast_time": 0.25,
        "shield": null,
+       "ally": true,
        "cost": 110.0,
        "targeting": "Self",
        "area": "aoe",
@@ -11332,6 +11337,7 @@
         },
         "duration": 3.0
        },
+       "ally": true,
        "cost": 110.0,
        "targeting": "Self",
        "area": "aoe",
@@ -12226,6 +12232,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "",
      "area": "single",
@@ -12493,6 +12500,7 @@
       },
       "duration": 4.0
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -12526,6 +12534,7 @@
        "ap": 1.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -13874,6 +13883,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "cost": 65.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -14570,6 +14580,7 @@
       "amount": 0.5
      },
      "shield": null,
+     "ally": true,
      "targeting": "Self",
      "area": "aoe",
      "duration": 1.5,
@@ -15443,6 +15454,7 @@
        "ap": 0.25
       }
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -16529,6 +16541,7 @@
        "const": 375.0
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -16752,6 +16765,7 @@
       },
       "duration": 2.5
      },
+     "ally": false,
      "targeting": "Location",
      "area": "aoe",
      "duration": 0.0,
@@ -16779,7 +16793,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Chaaaaaaaarge!!!'s shield is Kled's own; the text names allies only for the speed trail (not an ally shield for Moonstone, Helia, Ardent)"
+     ]
     }
    ],
    "parse_quality": "good",
@@ -17421,6 +17437,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "cost": 50.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -18862,6 +18879,7 @@
      "cooldown": 8.0,
      "cast_time": 0.0,
      "shield": null,
+     "ally": true,
      "cost": 80.0,
      "targeting": "",
      "area": "single",
@@ -18909,6 +18927,7 @@
        "ap": 0.55
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "",
      "area": "single",
@@ -19065,6 +19084,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "Location",
      "area": "aoe",
@@ -20232,6 +20252,7 @@
       },
       "duration": 2.0
      },
+     "ally": true,
      "targeting": "Self",
      "area": "aoe",
      "duration": 0.75,
@@ -20469,6 +20490,7 @@
        "ap": 0.15
       }
      },
+     "ally": true,
      "cost": 130.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -20499,6 +20521,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -20531,6 +20554,7 @@
        "ap": 0.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -21274,6 +21298,7 @@
       },
       "duration": 5.0
      },
+     "ally": true,
      "cost": 80.0,
      "targeting": "",
      "area": "single",
@@ -21762,6 +21787,7 @@
        "ap": 0.4
       }
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "",
      "area": "single",
@@ -23895,6 +23921,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -25531,6 +25558,7 @@
        "ap": 0.55
       }
      },
+     "ally": true,
      "cost": 45.0,
      "targeting": "Location",
      "area": "aoe",
@@ -26424,6 +26452,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 110.0,
      "targeting": "LocationClamped",
      "area": "aoe",
@@ -28322,6 +28351,7 @@
       "amount": 0.15
      },
      "heal": null,
+     "ally": true,
      "cost": 110.0,
      "targeting": "Target",
      "area": "single",
@@ -28350,8 +28380,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit)"
+      "hand override: Piercing Darkness fires off the attack wind-up; no channel; no self-heal: Q heals allies, not Senna; each attack takes 1 s off its cooldown (CDReductionOnHit); the heal still counts for allies (ally_only)"
      ],
+     "ally_heal": {
+      "scaling": {
+       "const": 120.0,
+       "ap": 0.35,
+       "bonus_ad": 0.4
+      }
+     },
      "attack_cdr": 1.0
     },
     {
@@ -28429,6 +28466,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -28644,6 +28682,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 90.0,
      "targeting": "Self",
      "area": "aoe",
@@ -31143,6 +31182,7 @@
        "ap": 0.2
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -31373,6 +31413,7 @@
      "cooldown": 2.0,
      "cast_time": 0.25,
      "heal": null,
+     "ally": true,
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -31391,8 +31432,14 @@
       "ARAM:PercentHealthCost"
      ],
      "notes": [
-      "hand override: no self-heal: W heals allies only"
-     ]
+      "hand override: no self-heal: W heals allies only; the heal still counts for allies (ally_only: heal_shield_out, Moonstone, Helia, Ardent)"
+     ],
+     "ally_heal": {
+      "scaling": {
+       "const": 170.0,
+       "ap": 0.5
+      }
+     }
     },
     {
      "slot": "E",
@@ -31458,6 +31505,7 @@
        "ap": 0.5
       }
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -32409,6 +32457,7 @@
       },
       "duration": 2.5
      },
+     "ally": true,
      "cost": 100.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -33029,6 +33078,7 @@
        "bonus_hp": 0.01
       }
      },
+     "ally": true,
      "cost": 60.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -33500,6 +33550,7 @@
       },
       "duration": 4.0
      },
+     "ally": true,
      "cost": 70.0,
      "targeting": "Area",
      "area": "aoe",
@@ -39473,6 +39524,7 @@
      "cooldown": 12.0,
      "cast_time": 0.25,
      "heal": null,
+     "ally": true,
      "cost": 70.0,
      "targeting": "Area",
      "area": "aoe",
@@ -39949,6 +40001,7 @@
       },
       "duration": 3.0
      },
+     "ally": true,
      "cost": 120.0,
      "targeting": "Self",
      "area": "aoe",
@@ -39983,6 +40036,7 @@
       "amount": 0.1
      },
      "heal": null,
+     "ally": true,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -40011,8 +40065,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total"
-     ]
+      "hand override: no self-heal: Yuumi heals the ally she rides. Five waves; later waves on the same target deal 25%, so one target takes the client's single-target total; the heal still counts for allies (ally_only)"
+     ],
+     "ally_heal": {
+      "scaling": {
+       "const": 70.0,
+       "ap": 0.12
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -41446,6 +41506,7 @@
      "cooldown": 60.0,
      "cast_time": 0.518,
      "heal": null,
+     "ally": true,
      "cost": 175.0,
      "targeting": "",
      "area": "single",
