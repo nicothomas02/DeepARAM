@@ -359,6 +359,14 @@ impl Tracker {
                     <= 1.25 * gaps.iter().cloned().fold(f64::INFINITY, f64::min);
             let even = gaps.len() == 3 && spaced;
             let whole = (raw.len() == 3 || raw.len() == 4) && cs.len() == raw.len() && spaced;
+            // any read that adds a card not on the offer (a new screen, a reroll) must read the same twice. One misread
+            // title, on a screen's first read or during a reroll's flip, was marked as the pick, or made a new screen
+            // and an extra round (tests/selfplay.rs, "misread" frames: 87.8% of those picks known before, 100% after;
+            // costs one read, 0.15 s, on each new card)
+            let changed = raw.iter().filter(|a| !self.offer.contains(a)).count();
+            if changed >= 1 && Some(&raw) != prev.as_ref() {
+                return;
+            }
             if raw.len() < 2
                 || raw.len() > 4
                 || (raw.len() == 4 && !even)
