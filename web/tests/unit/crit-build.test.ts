@@ -101,8 +101,10 @@ describe("crit path", () => {
     const slots = critPath(d, null, card("Caitlyn"), [1047], 0, 0)!;
     expect(slots.map((s) => s.id % 10000)).toEqual(card("Caitlyn").map((c) => c.id));
     expect(slots.some((s) => s.was)).toBe(false);
-    // Lord Dominik's lands past 100% (50% + The Collector and Infinity Edge ahead) and stays
-    expect(slots.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual([3036]);
+    // Lord Dominik's lands past 100% (50% + the crit items ahead of it) and stays. Which earlier crit items land past
+    // 100% too depends on the live card's order: since #894 the card puts Infinity Edge later, so it stays as well.
+    const kept = slots.filter((s) => s.kept).map((s) => s.id % 10000);
+    expect(kept).toContain(3036);
     // with two Gold shards more, Infinity Edge lands past 100% too and stays as well
     const more = critPath(d, null, card("Caitlyn"), [1047], 0, 2)!;
     expect(more.some((s) => s.was)).toBe(false);
