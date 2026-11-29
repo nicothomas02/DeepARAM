@@ -1697,7 +1697,7 @@ private:
         int stacks = 0;
         for (auto& [a, b] : cc_) {
             if (a >= comboUntil) stacks = 0;
-            b = a + (b - a) * std::pow(1.0 - rules_.comboTenacity, stacks);
+            b = a + (b - a) * detmath::powi(1.0 - rules_.comboTenacity, stacks);
             if (a >= chainEnd) { ++stacks; comboUntil = a + rules_.comboDuration; }
             chainEnd = std::max(chainEnd, b);
         }
@@ -2317,7 +2317,7 @@ private:
     // Damage reaching you: shields take it first, the one ending soonest first.
     double absorb(double dmg, double now) {
         if (shields_.empty()) return dmg;
-        std::sort(shields_.begin(), shields_.end(), [](const ShieldUp& a, const ShieldUp& b) { return a.until < b.until; });
+        std::stable_sort(shields_.begin(), shields_.end(), [](const ShieldUp& a, const ShieldUp& b) { return a.until < b.until; });
         for (auto& sh : shields_) {
             if (now >= sh.until || sh.amount <= 0) continue;
             const double take = std::min(sh.amount, dmg);
@@ -2431,7 +2431,7 @@ private:
     // Combo Breaker: an immobilize that lands outside a chain shortens by the stacks it finds, then adds one.
     double comboBreaker(int& stacks, double& until, bool chained, double duration, bool knockup) const {
         if (t_ >= until) stacks = 0;
-        if (!knockup) duration *= std::pow(1.0 - rules_.comboTenacity, stacks);
+        if (!knockup) duration *= detmath::powi(1.0 - rules_.comboTenacity, stacks);
         if (!chained) { ++stacks; until = t_ + rules_.comboDuration; }
         return duration;
     }
@@ -2537,7 +2537,7 @@ private:
             const double d = len(e.pos - at);
             if (d <= radius + rules_.hitbox) found.push_back({d, &e});
         }
-        std::sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+        std::stable_sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
         std::vector<Enemy*> out;
         for (auto& f : found) out.push_back(f.second);
         return out;
@@ -2716,8 +2716,8 @@ private:
                 const double d = len(rel);
                 if (d > g.range + hb) return false;
                 if (d < hb) return true;
-                const double off = std::acos(std::clamp(dot(rel * (1.0 / d), dir), -1.0, 1.0));
-                return off <= 0.5 * g.angle * M_PI / 180.0 + std::atan(hb / d);
+                const double off = detmath::acos(std::clamp(dot(rel * (1.0 / d), dir), -1.0, 1.0));
+                return off <= 0.5 * g.angle * M_PI / 180.0 + detmath::atan(hb / d);
             }
             case Shape::Single: return false;
         }
@@ -2783,7 +2783,7 @@ private:
             }
         }
         if (g.shape == Shape::Line && g.stops && hit.size() > 1) {
-            std::sort(hit.begin(), hit.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+            std::stable_sort(hit.begin(), hit.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
             hit.resize(1);
         }
         for (auto& [d, e] : hit) {
@@ -2883,7 +2883,7 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
-        if (a.slot == 'R' && riseCast_) spellAmp *= std::pow(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
+        if (a.slot == 'R' && riseCast_) spellAmp *= detmath::powi(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
         // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
         // changes an ability that can already crit (wiki notes). One that crits like an attack (can_crit: Gangplank Q)
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
@@ -4980,8 +4980,8 @@ std::vector<Ranked> smartOptimize(const Library& lib, const ChampionKit& c, cons
     parallelFor(static_cast<int>(arms.size()), threads, [&](int i) {
         ranked[i] = {arms[i].build, summarize(runTrials(lib, c, arms[i].build, sc, 0, os.smartFinalTrials))};
     });
-    std::sort(ranked.begin(), ranked.end(),
-              [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
+    std::stable_sort(ranked.begin(), ranked.end(),
+                     [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
     if (static_cast<int>(ranked.size()) > top) ranked.resize(static_cast<size_t>(top));
     return ranked;
 }
@@ -5054,8 +5054,8 @@ std::vector<Ranked> optimize(const Library& lib, const ChampionKit& c, const Sce
     parallelFor(static_cast<int>(finalists.size()), threads, [&](int i) {
         ranked[i] = {finalists[i], summarize(runTrials(lib, c, finalists[i], sc, 0, os.finalTrials))};
     });
-    std::sort(ranked.begin(), ranked.end(),
-              [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
+    std::stable_sort(ranked.begin(), ranked.end(),
+                     [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
     if (static_cast<int>(ranked.size()) > top) ranked.resize(static_cast<size_t>(top));
     return ranked;
 }

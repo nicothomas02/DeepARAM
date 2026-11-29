@@ -298,7 +298,7 @@ double spearman(std::vector<double> a, std::vector<double> b) {
     auto ranks = [](const std::vector<double>& v) {
         std::vector<size_t> idx(v.size());
         for (size_t i = 0; i < idx.size(); ++i) idx[i] = i;
-        std::sort(idx.begin(), idx.end(), [&](size_t x, size_t y) { return v[x] < v[y]; });
+        std::stable_sort(idx.begin(), idx.end(), [&](size_t x, size_t y) { return v[x] < v[y]; });
         std::vector<double> r(v.size());
         for (size_t i = 0; i < idx.size(); ++i) r[idx[i]] = static_cast<double>(i);
         return r;
@@ -668,8 +668,8 @@ int main(int argc, char** argv) {
             for (auto& th : pool) th.join();
             std::fprintf(stderr, "\n");
             rows.erase(std::remove_if(rows.begin(), rows.end(), [](const Row& r) { return !r.c; }), rows.end());
-            std::sort(rows.begin(), rows.end(),
-                      [](const Row& a, const Row& b) { return a.best.summary.meanDps > b.best.summary.meanDps; });
+            std::stable_sort(rows.begin(), rows.end(),
+                             [](const Row& a, const Row& b) { return a.best.summary.meanDps > b.best.summary.meanDps; });
 
             // How well the simulated damage lines up with real China-server damage shares.
             std::vector<double> sim, real;
