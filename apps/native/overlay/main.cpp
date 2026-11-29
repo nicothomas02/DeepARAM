@@ -27,6 +27,8 @@
 #include <thread>
 #include <vector>
 
+#include <nlohmann/json.hpp>
+
 #include "engine_host.h"
 #include "readers/readers.h"
 #include "imgui.h"
@@ -135,6 +137,17 @@ class Logs {
     if (std::filesystem::exists(p, ec) && std::filesystem::file_size(p, ec) > kCap) return;
     std::ofstream f(p, std::ios::app | std::ios::binary);
     f << "{\"at\":" << jstr(iso_now()) << "," << json << "}\n";
+  }
+  // One line exactly as given (the miner's own format, which has its own "at").
+  void raw(const char* file, const std::string& json) {
+    if (!g_shadow) return;
+    std::lock_guard<std::mutex> lk(mu_);
+    if (game_.empty()) return;
+    std::error_code ec;
+    const auto p = log_root() / game_ / file;
+    if (std::filesystem::exists(p, ec) && std::filesystem::file_size(p, ec) > kCap) return;
+    std::ofstream f(p, std::ios::app | std::ios::binary);
+    f << json << "\n";
   }
   void new_game() {
     std::lock_guard<std::mutex> lk(mu_);
@@ -285,6 +298,7 @@ void worker() {
         was_in_game = true;
         last_next.clear();
         last_key.clear();
+        host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
       g_logs.line("game.jsonl", "\"game\":\"end\"");
@@ -315,7 +329,7 @@ void worker() {
               " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());"
               " if (!champ) return null;"
               " const p = DeepEngine.plan({ champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
-              " taken: [], why: why_best, profiles: mechanism_profiles });"
+              " taken: [], why: why_best, profiles: mechanism_profiles }); globalThis.__plan = p;"
               " return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
@@ -337,6 +351,19 @@ void worker() {
       g_logs.line("ticks.jsonl", std::string(ms) + (out ? "" : ",\"err\":" + jstr(err)) +
                                      (next != last_next ? ",\"next\":" + next : ""));
       last_next = next;
+#ifdef DEEPARAM_OWNER
+      // Owner build: situations the test set hasn't seen, one JSON line each, for the test-case miner (DeepARAM-PC
+      // tools/replay/mine.py overlay_flags). Same tick as the plan, append only.
+      auto fl = host.eval_json("liveFlags(liveGame(live, " + std::to_string(t) +
+                                   ", [], null), globalThis.__plan, damage_types.recipes, live.gameData?.gameTime ?? null)"
+                                   ".map((f) => ({ at: Date.now() / 1000, ...f }))",
+                               &err);
+      if (fl && *fl != "[]") {
+        auto arr = nlohmann::json::parse(*fl, nullptr, false);
+        if (arr.is_array())
+          for (const auto& f : arr) g_logs.raw("flags.jsonl", f.dump());
+      }
+#endif
     }
     if (g_shadow && std::chrono::steady_clock::now() >= next_health) {
       g_logs.line(was_in_game ? "health.jsonl" : "app.jsonl", health.sample() +
