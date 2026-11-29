@@ -49,9 +49,18 @@ export function limitIndex(limits: ItemLimit[] = limitsData as ItemLimit[], take
 
 const DEFAULT = limitIndex();
 
+/**
+ * Tear items in their stacking form (TearItems group): the game blocks buying one only while another is still
+ * stacking, so a finished build can hold two different ones (Nico 2026-11-27, his Ryze games: Archangel's turns into
+ * Seraph's, then Winter's Approach; 4 of Ryze's 10 real six-item builds on 2026-11-29 hold both). The build engine
+ * handles the order (a second one isn't Next while the first stacks); here they don't clash.
+ */
+const TEARS = new Set([3003, 3004, 3119, 2526]);
+
 /** Whether two different items can't be owned together. */
 export function clashes(a: number, b: number, index = DEFAULT): boolean {
   if (base(a) === base(b)) return false;
+  if (TEARS.has(base(a)) && TEARS.has(base(b))) return false;
   const ga = index.get(base(a));
   if (!ga) return false;
   const gb = index.get(base(b)) ?? [];
