@@ -425,3 +425,12 @@ describe("augment rush bars come from a false-discovery control (pairFdr, rules 
     }
   }, 120_000);
 });
+
+describe("own players' items need a share of the champion's games too (OWN_ITEM_SHARE, Nico 2026-11-29)", () => {
+  it("Ezreal's Runaan's (about 0.3% of his games) is not one of his own bought items", async () => {
+    const { champs, k } = await get();
+    const ez = champs.find((x) => x.id === "Ezreal")!;
+    expect((ez.bought ?? []).map(([i]) => E.ownedId(i))).not.toContain(item(k, "Runaan's Hurricane"));
+    expect((ez.bought ?? []).length).toBeGreaterThan(0);
+  });
+});
