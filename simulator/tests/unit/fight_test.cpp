@@ -84,19 +84,22 @@ TEST(Fight, ValidateRejectsUnknownItems) {
     EXPECT_ANY_THROW(mayhem::runTrials(lib(), *c, b, lib().scenario, 0, 1));
 }
 
-// Server ticks (tick_hz): off by default and then exactly the continuous fight; on, your own casts and attacks
-// start and land on a tick.
+// Server ticks (tick_hz): League's 30 a second by default (data/mayhem_rules.json); your own casts and attacks
+// start and land on a tick. 0 is continuous time.
 namespace {
 bool onTick(double t, double hz) { return std::fabs(t * hz - std::round(t * hz)) < 1e-6; }
 }  // namespace
 
-TEST(Fight, TickZeroIsContinuousTime) {
+TEST(Fight, ServerTickIsTheDefault) {
+    EXPECT_EQ(lib().scenario.tickHz, 30);
     const auto* c = lib().find("Jinx");
-    mayhem::Scenario ticked = lib().scenario;
-    ticked.tickHz = 0;
+    mayhem::Scenario continuous = lib().scenario;
+    continuous.tickHz = 0;
     const auto a = mayhem::runTrials(lib(), *c, jinxBuild(), lib().scenario, 0, 30);
-    const auto b = mayhem::runTrials(lib(), *c, jinxBuild(), ticked, 0, 30);
-    for (size_t i = 0; i < a.size(); ++i) EXPECT_EQ(a[i].totalDamage, b[i].totalDamage);
+    const auto b = mayhem::runTrials(lib(), *c, jinxBuild(), continuous, 0, 30);
+    int differ = 0;
+    for (size_t i = 0; i < a.size(); ++i) differ += a[i].totalDamage != b[i].totalDamage;
+    EXPECT_GT(differ, 0) << "tick_hz=0 should give continuous-time fights";
 }
 
 TEST(Fight, ActionsLandOnServerTicks) {
