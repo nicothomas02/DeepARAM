@@ -11,6 +11,7 @@
   "use strict";
 
   // Small seeded generator (mulberry32): the same seed gives the same fight.
+  /** @param {number} seed */
   function rng(seed) {
     let a = seed >>> 0;
     return function () {
@@ -24,29 +25,37 @@
 
   const HASTE_CAP = 500;
   const BOMB_FUSE = 3; // seconds a Time Bomb waits before it goes off on its own
+  /** @param {ZileanData} data @param {string} key */
   const aug = (data, key) => data.augments.find((a) => a.key === key);
 
   // Seconds an ability's cooldown lasts: base x 100 / (100 + haste), less Purist's 10% of the base cooldown.
   // The game caps total haste at 500.
+  /** @param {number} base @param {number} haste */
   const hasted = (base, haste, purist = 0) => Math.max(0, base * (100 / (100 + Math.min(HASTE_CAP, haste)) - purist));
 
   // League's per-level stat growth: base + growth * (n - 1) * (0.7025 + 0.0175 * (n - 1))
+  /** @param {number} base @param {number} growth @param {number} level */
   function statAt(base, growth, level) {
     const n = level - 1;
     return base + growth * n * (0.7025 + 0.0175 * n);
   }
 
   // Level-18 mana and regeneration with no items, the page's starting values.
+  /** @param {ZileanData} data */
   function baseMana(data, level = 18) {
     const c = data.champion;
     return { max: statAt(c.baseMana, c.manaPerLevel, level), regen5: 5 * statAt(c.manaRegen, c.manaRegenPerLevel, level) };
   }
 
   // build: { qRank, wRank, eRank 1-5, haste, augments: [key...], castE, rOnCooldown, maxMana, regen5 }
+  /** @param {ZileanData} data @param {ZileanBuild} build */
   function setup(data, build) {
     const S = data.champion.spells;
+    /** @param {string} k */
     const has = (k) => build.augments.includes(k);
+    /** @param {string} k @param {string} name @param {number} def @returns {number} */
     const v = (k, name, def) => ((aug(data, k) || {}).values || {})[name] ?? def;
+    /** @param {number} r @param {number} def */
     const rank = (r, def) => Math.min(5, Math.max(1, Math.round(+r || def))) - 1;
     const q = rank(build.qRank, 5), w = rank(build.wRank, 5), e = rank(build.eRank, 1);
     const haste = Math.max(0, +build.haste || 0);
@@ -57,8 +66,9 @@
       W: has("ARAM_BreadAndJam") ? v("ARAM_BreadAndJam", "WAbilityHaste", 100) : 0,
       E: has("ARAM_BreadAndCheese") ? v("ARAM_BreadAndCheese", "EAbilityHaste", 100) : 0,
     };
+    /** @type {Record<string, number>} */
     const cd = {};
-    for (const k of ["Q", "W", "E"]) cd[k] = hasted(base[k], haste + bonus[k], purist);
+    for (const k of /** @type {const} */ (["Q", "W", "E"])) cd[k] = hasted(base[k], haste + bonus[k], purist);
     const m = baseMana(data);
     return {
       base, cd,
@@ -68,33 +78,42 @@
       archmage: has("ARAM_Archmage") ? v("ARAM_Archmage", "RefundPercent", 0.3) : 0,
       castE: !!build.castE,
       rOnCooldown: !!build.rOnCooldown,
-      maxMana: build.maxMana > 0 ? +build.maxMana : m.max,
-      regen: (build.regen5 >= 0 && build.regen5 !== "" && build.regen5 != null ? +build.regen5 : m.regen5) / 5,
+      maxMana: build.maxMana && build.maxMana > 0 ? +build.maxMana : m.max,
+      // (A box left empty would read "", which isn't a value.)
+      regen: (build.regen5 != null && build.regen5 >= 0 && /** @type {unknown} */ (build.regen5) !== "" ? +build.regen5 : m.regen5) / 5,
     };
   }
 
   // One fight of `seconds`. Zilean casts Q whenever it is up, then W while Q is on cooldown, then (if set) E.
   // Cooldowns start when a cast ends, as most abilities do. With `mana` false, mana is ignored.
+  /** @param {ReturnType<typeof setup>} p @param {number} seconds @param {number} seed */
   function fight(p, seconds, seed, mana = true) {
     const rand = rng(seed);
     let t = 0, free = 0, pool = p.maxMana, manaOut = Infinity;
     const left = { Q: 0, W: 0, E: 0 };
+    /** @type {number[]} */
     const qCasts = [];
+    /** @type {number[]} */
     const stuns = [];
     let bombUntil = -1;
 
+    /** @param {"Q" | "W" | "E"} k @param {number} sec */
     function cut(k, sec) { left[k] = Math.max(0, left[k] - sec); if (left[k] < 1e-6) left[k] = 0; }
     // Archmage: 30% of the cast ability's base cooldown comes off another random ability that is on cooldown.
     // Chronoshift (R) counts when it's on cooldown, but a refund on it does nothing for Q and W.
+    /** @param {"Q" | "W" | "E"} k */
     function archmage(k) {
       if (!p.archmage) return;
-      const targets = ["Q", "W", "E"].filter((x) => x !== k && left[x] > 0);
+      /** @type {("Q" | "W" | "E" | "R")[]} */
+      const targets = /** @type {const} */ (["Q", "W", "E"]).filter((x) => x !== k && left[x] > 0);
       if (p.rOnCooldown) targets.push("R");
       if (!targets.length) return;
       const pick = targets[Math.floor(rand() * targets.length)];
       if (pick !== "R") cut(pick, p.archmage * p.base[k]);
     }
+    /** @param {"Q" | "W" | "E"} k */
     const afford = (k) => !mana || pool >= p.cost[k] - 1e-9;
+    /** @param {"Q" | "W" | "E"} k */
     function cast(k) {
       if (mana) pool -= p.cost[k];
       free = t + p.cast[k];
@@ -122,16 +141,17 @@
         if (mana && manaOut === Infinity && (left.Q <= 0 || (left.W <= 0 && wantW))) manaOut = t;
       }
       // Jump to the next moment something changes.
+      /** @param {"Q" | "W" | "E"} k */
       const need = (k) => (mana && pool < p.cost[k] ? t + (p.cost[k] - pool) / (p.regen || 1e-9) : Infinity);
       const next = Math.min(
         seconds,
         free > t ? free : Infinity,
-        ...["Q", "W", "E"].map((k) => (left[k] > 0 ? t + left[k] : Infinity)),
+        .../** @type {const} */ (["Q", "W", "E"]).map((k) => (left[k] > 0 ? t + left[k] : Infinity)),
         left.Q <= 0 ? need("Q") : Infinity,
         left.W <= 0 ? need("W") : Infinity,
       );
       const dt = Math.max(1e-6, next - t);
-      for (const k of ["Q", "W", "E"]) cut(k, dt);
+      for (const k of /** @type {const} */ (["Q", "W", "E"])) cut(k, dt);
       if (mana) pool = Math.min(p.maxMana, pool + p.regen * dt);
       t += dt;
     }
@@ -140,6 +160,7 @@
 
   // Averages over `runs` fights (Archmage's pick is random only when more than one ability can be on cooldown).
   // The per-minute rates are the minutes after the first (the steady rate).
+  /** @param {ZileanData} data @param {ZileanBuild} build @param {LabRunOpts} [opts] */
   function compute(data, build, opts = {}) {
     const p = setup(data, build);
     const runs = opts.runs ?? 60, minutes = opts.minutes ?? 4;
@@ -184,6 +205,7 @@
   }
 
   // Q per minute across a range of haste, for the chart.
+  /** @param {ZileanData} data @param {ZileanBuild} build */
   function curve(data, build, { from = 0, to = 500, step = 10, runs = 20 } = {}) {
     const out = [];
     for (let h = from; h <= to; h += step) out.push({ haste: h, perMinute: compute(data, { ...build, haste: h }, { runs, mana: false }).perMinute });
@@ -192,7 +214,9 @@
 
   // The haste from which the loop is at least `share` full and stays that way up to `to`: steps of 5 down from `to`,
   // then single points below the last step that passed.
+  /** @param {ZileanData} data @param {ZileanBuild} build */
   function threshold(data, build, { share = 0.9, to = 500, runs = 20 } = {}) {
+    /** @param {number} h */
     const ok = (h) => compute(data, { ...build, haste: h }, { runs, mana: false }).loop >= share;
     let found = null;
     for (let h = to; h >= 0; h -= 5) {
