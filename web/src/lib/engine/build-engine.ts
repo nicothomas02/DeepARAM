@@ -2858,7 +2858,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // as owned (base) ids: the lists carry Mayhem ids (223094), owned items base ones (replay audit 2026-11-28: 444
     // moments sold an item the path keeps, e.g. Twisted Fate's Rapid Firecannon)
     const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-    const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
+    // ADAPt and EscAPADe make either type work (kitFit reads them the same way): ADAPt turns an AD champion's own AD
+    // into AP, so an AP item scales too (replay 2026-11-29: Rengar with ADAPt told to sell his only legendary, Lich Bane)
+    const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
     // nor one an augment you took called for (augPulled), when it fits the kit
     // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
     const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));

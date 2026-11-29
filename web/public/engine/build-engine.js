@@ -9734,7 +9734,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-      const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
+      const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
       const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
