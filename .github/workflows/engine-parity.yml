@@ -16,6 +16,12 @@ on:
 permissions:
   contents: read
 
+# REPORT-ONLY until the site/app switch (agreed with "Coordinate engine merges and releases"): TS engine PRs keep
+# merging and the C++ port follows, so a parity miss is a warning plus a job summary, never a red check. At the switch
+# set PARITY_GATING to "true" and parity becomes a gate.
+env:
+  PARITY_GATING: "false"
+
 concurrency:
   group: engine-parity-${{ github.ref }}
   cancel-in-progress: true
@@ -50,7 +56,23 @@ jobs:
           cmake --build build/engine-wasm -j 4 --target deeparam_engine_wasm
       # Nightly runs more seeded games than a push.
       - name: TS vs native vs WebAssembly
+        id: parity
+        continue-on-error: ${{ env.PARITY_GATING != 'true' }}
         run: apps/native/engine/tools/parity.sh build/engine build/engine-wasm ${{ github.event_name == 'schedule' && '6' || '2' }}
+      - name: Parity summary
+        if: always()
+        shell: bash
+        run: |
+          ts=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' web/src/lib/engine/build-engine.ts | head -1)
+          cpp=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' apps/native/engine/src/core.cpp | head -1)
+          if [ "${{ steps.parity.outcome }}" = "success" ]; then
+            echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Report-only until the switch; the port follows the TS engine."
+            [ "$ts" != "$cpp" ] && msg="$msg The port lags: TS is $ts, C++ is $cpp."
+            echo "::warning::$msg"
+            echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   windows:
     name: Engine on Windows (MSVC)
@@ -72,9 +94,25 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build/engine -C Release --output-on-failure
       - name: TS vs native (MSVC)
+        id: parity
+        continue-on-error: ${{ env.PARITY_GATING != 'true' }}
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/p"
           (cd web && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/p/feeds")
           node apps/native/engine/tools/golden.mjs --feeds "$RUNNER_TEMP/p/feeds" --out "$RUNNER_TEMP/p/golden" --games 1
           build/engine/Release/engine_cli.exe --data "$RUNNER_TEMP/p/feeds" --in "$RUNNER_TEMP/p/golden/calls.jsonl" --expect "$RUNNER_TEMP/p/golden/outs.jsonl" --time
+      - name: Parity summary
+        if: always()
+        shell: bash
+        run: |
+          ts=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' web/src/lib/engine/build-engine.ts | head -1)
+          cpp=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' apps/native/engine/src/core.cpp | head -1)
+          if [ "${{ steps.parity.outcome }}" = "success" ]; then
+            echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Report-only until the switch; the port follows the TS engine."
+            [ "$ts" != "$cpp" ] && msg="$msg The port lags: TS is $ts, C++ is $cpp."
+            echo "::warning::$msg"
+            echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
+          fi
