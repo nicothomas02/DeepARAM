@@ -50,14 +50,17 @@ def job(f):
             if y == x:
                 row["slots"][s] = "planned"
                 continue
-            row["slots"][s] = {"vs": ut.KEY[y], "none": ut.rel(champ, base, x, y, st), "with": ut.rel(champ, base, x, y, st, AUG)}
+            (n, ns), (w, ws) = ut.rel2(champ, base, x, y, st), ut.rel2(champ, base, x, y, st, AUG)
+            row["slots"][s] = {"vs": ut.KEY[y], "none": n, "none_se": ns, "with": w, "with_se": ws}
         def first(k):
             for s, v in row["slots"].items():
-                if v == "planned" or (v.get(k) is not None and v[k] >= ut.MARGIN): return s
+                if v == "planned" or (v.get(k) is not None and v[k] >= ut.need(v.get(k + "_se"))): return s
             return None
         row["slot"], row["slot_none"] = first("with"), first("none")
-        d = [v["with"] - v["none"] for v in row["slots"].values() if v != "planned" and v["with"] is not None and v["none"] is not None]
-        row["gain"] = round(sum(d) / len(d), 1) if d else None
+        d = [v for v in row["slots"].values() if v != "planned" and v["with"] is not None and v["none"] is not None]
+        row["gain"] = round(sum(v["with"] - v["none"] for v in d) / len(d), 1) if d else None
+        # its seed noise: the slots' with and none errors combined (each slot's runs are independent seeds' means)
+        row["se"] = round(sum(v["with_se"] ** 2 + v["none_se"] ** 2 for v in d) ** 0.5 / len(d), 2) if d else None
         rows.append(row)
     return rows
 
@@ -79,11 +82,12 @@ if __name__ == "__main__":
         dest = sys.argv[sys.argv.index("--json") + 1]
         data = json.load(open(dest)) if os.path.exists(dest) else {"augments": {}}
         data["about"] = ("Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; "
-                         "estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it "
-                         "(null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's "
-                         "converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.")
+                         "estimated). slot = first legendary slot the item clearly beats the planned one with the augment (mean of 4 seeds above "
+                         "both 1% and twice its seed noise), without = without it (null: never); gain = the mean of what the augment adds to its "
+                         "lead over the planned item across slots (pts), se = its seed noise. The engine's converterTiming rule adds a listed "
+                         "item only when gain clears the same bar and buys it from its slot.")
         data["made"] = __import__("datetime").date.today().isoformat()
         data["augments"][str(AID)] = {}
         for r in sorted(rows, key=lambda r: (r["champ"], r["item"])):
-            data["augments"][str(AID)].setdefault(r["champ"].lower(), {})[str(r["item"])] = {"slot": r["slot"], "without": r["slot_none"], "gain": r["gain"]}
+            data["augments"][str(AID)].setdefault(r["champ"].lower(), {})[str(r["item"])] = {"slot": r["slot"], "without": r["slot_none"], "gain": r["gain"], "se": r["se"]}
         json.dump(data, open(dest, "w"), indent=1)

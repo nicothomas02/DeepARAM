@@ -43,6 +43,8 @@ var DeepEngine = (() => {
     DISABLES: () => DISABLES,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
+    FDR_Z_BUILD: () => FDR_Z_BUILD,
+    FDR_Z_EARLY: () => FDR_Z_EARLY,
     FIRST_BUYS: () => FIRST_BUYS,
     FLASH_AUGMENTS: () => FLASH_AUGMENTS,
     GRIT_STACKS: () => GRIT_STACKS,
@@ -65,6 +67,7 @@ var DeepEngine = (() => {
     OFFER_SLOPE: () => OFFER_SLOPE,
     OWNER_AUGMENT_ITEMS: () => OWNER_AUGMENT_ITEMS,
     OwnedItems: () => OwnedItems,
+    PAIR_FDR_Q: () => PAIR_FDR_Q,
     PAIR_MIN_RATE: () => PAIR_MIN_RATE,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
@@ -84,6 +87,7 @@ var DeepEngine = (() => {
     SHIELD_ITEMS: () => SHIELD_ITEMS,
     SHIFT_ORDER_GAIN: () => SHIFT_ORDER_GAIN,
     SHIFT_SWAP_MIN: () => SHIFT_SWAP_MIN,
+    SIM_GAIN_FLOOR: () => SIM_GAIN_FLOOR,
     SIM_KIT_SHORT: () => SIM_KIT_SHORT,
     SLOT_AUGMENTS: () => SLOT_AUGMENTS,
     SPELL_AUGMENTS: () => SPELL_AUGMENTS,
@@ -111,6 +115,7 @@ var DeepEngine = (() => {
     allyFit: () => allyFit,
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
+    bhBar: () => bhBar,
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
@@ -147,8 +152,10 @@ var DeepEngine = (() => {
     regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
+    rushBars: () => rushBars,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
+    simGainBar: () => simGainBar,
     situationLabel: () => situationLabel,
     situational: () => situational,
     skillUp: () => skillUp,
@@ -7554,65 +7561,93 @@ var DeepEngine = (() => {
       "1048": {
         annie: {
           alts: [],
-          gain: 7.4,
+          gain: 7.55,
           item: 123430,
           slot: 2,
           vs: 6653
         },
+        cassiopeia: {
+          alts: [],
+          gain: 3.23,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
         yasuo: {
           alts: [],
-          gain: 2.5,
+          gain: 2.75,
           item: 3039,
           slot: 2,
           vs: 123430
         },
         yorick: {
           alts: [],
-          gain: 4.8,
+          gain: 4.38,
           item: 3039,
           slot: 3,
           vs: 6662
         }
       },
       "1205": {
+        cassiopeia: {
+          alts: [],
+          gain: 1.18,
+          item: 3161,
+          slot: 3,
+          vs: 6653
+        },
+        fizz: {
+          alts: [],
+          gain: 2.32,
+          item: 6692,
+          slot: 4,
+          vs: 6655
+        },
         gangplank: {
           alts: [],
-          gain: 4.3,
+          gain: 3.5,
           item: 3302,
           slot: 3,
           vs: 3031
         },
         gragas: {
           alts: [],
-          gain: 3.4,
+          gain: 3.15,
           item: 3161,
           slot: 4,
           vs: 4646
         },
         kassadin: {
           alts: [],
-          gain: 11.9,
+          gain: 11.72,
           item: 6692,
           slot: 2,
           vs: 3003
         },
+        kennen: {
+          alts: [],
+          gain: 2.6,
+          item: 3031,
+          slot: 4,
+          vs: 3157
+        },
         leblanc: {
           alts: [],
-          gain: 2.4,
+          gain: 2.38,
           item: 3161,
           slot: 4,
           vs: 4646
         },
         tryndamere: {
           alts: [],
-          gain: 8.2,
+          gain: 7.53,
           item: 3508,
           slot: 3,
           vs: 3031
         },
         zeri: {
           alts: [],
-          gain: 18.1,
+          gain: 16.12,
           item: 3302,
           slot: 3,
           vs: 3031
@@ -7621,72 +7656,100 @@ var DeepEngine = (() => {
       "1206": {
         graves: {
           alts: [],
-          gain: 5.8,
+          gain: 4.33,
           item: 3115,
           slot: 4,
           vs: 126697
         },
         jhin: {
           alts: [],
-          gain: 2.5,
+          gain: 3.4,
           item: 3100,
           slot: 4,
           vs: 3094
         },
         khazix: {
           alts: [],
-          gain: 4.9,
+          gain: 5.9,
           item: 3115,
           slot: 2,
           vs: 6699
         },
+        lucian: {
+          alts: [],
+          gain: 1.18,
+          item: 3115,
+          slot: 4,
+          vs: 6696
+        },
         pantheon: {
           alts: [],
-          gain: 7.4,
+          gain: 6.7,
           item: 3102,
           slot: 2,
           vs: 3083
         },
         rengar: {
           alts: [],
-          gain: 3.3,
+          gain: 2.67,
           item: 3115,
           slot: 2,
           vs: 6676
         },
         tristana: {
           alts: [],
-          gain: 4,
+          gain: 3.9,
           item: 3115,
           slot: 4,
           vs: 6675
         },
-        twistedfate: {
-          alts: [],
-          gain: 2.6,
-          item: 4633,
-          slot: 3,
-          vs: 3089
-        },
         vi: {
           alts: [],
-          gain: 3.7,
+          gain: 3.48,
           item: 3115,
           slot: 2,
           vs: 6676
+        },
+        volibear: {
+          alts: [],
+          gain: 2.98,
+          item: 123430,
+          slot: 4,
+          vs: 4645
+        },
+        warwick: {
+          alts: [],
+          gain: 5.92,
+          item: 3116,
+          slot: 3,
+          vs: 3065
         }
       },
       "2016": {
+        diana: {
+          alts: [],
+          gain: 2.27,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         gwen: {
           alts: [],
-          gain: 3.1,
+          gain: 2.08,
           item: 3118,
           slot: 4,
           vs: 4633
         },
+        volibear: {
+          alts: [],
+          gain: 1.18,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         yorick: {
           alts: [],
-          gain: 5.3,
+          gain: 2.23,
           item: 2503,
           slot: 2,
           vs: 6610
@@ -7695,44 +7758,51 @@ var DeepEngine = (() => {
       "2018": {
         rumble: {
           alts: [],
-          gain: 3.1,
+          gain: 3.2,
           item: 3046,
           slot: 4,
           vs: 3118
         },
         varus: {
           alts: [],
-          gain: 3.9,
+          gain: 3.88,
           item: 3078,
           slot: 4,
           vs: 3153
+        },
+        yorick: {
+          alts: [],
+          gain: 3.8,
+          item: 2510,
+          slot: 2,
+          vs: 6610
         }
       },
       "3018": {
         kindred: {
           alts: [],
-          gain: 5.1,
+          gain: 4.33,
           item: 6673,
           slot: 4,
           vs: 3153
         },
         tristana: {
           alts: [],
-          gain: 5.8,
+          gain: 7.42,
           item: 6673,
           slot: 4,
           vs: 6675
         },
         tryndamere: {
           alts: [],
-          gain: 10.2,
+          gain: 8.55,
           item: 2523,
           slot: 2,
           vs: 3046
         },
         varus: {
           alts: [],
-          gain: 5.3,
+          gain: 4.88,
           item: 6673,
           slot: 4,
           vs: 3153
@@ -7741,144 +7811,172 @@ var DeepEngine = (() => {
       "3058": {
         briar: {
           alts: [],
-          gain: 16.1,
+          gain: 14.5,
           item: 3181,
           slot: 3,
           vs: 2517
         },
         diana: {
           alts: [],
-          gain: 11.4,
+          gain: 10.55,
           item: 3031,
           slot: 3,
           vs: 4633
         },
         garen: {
           alts: [],
-          gain: 4.3,
+          gain: 3.7,
           item: 6672,
           slot: 3,
           vs: 3031
         },
         gnar: {
           alts: [],
-          gain: 2.4,
+          gain: 3,
           item: 3181,
           slot: 4,
           vs: 3078
         },
         tristana: {
           alts: [],
-          gain: 4.7,
+          gain: 3.9,
           item: 3508,
           slot: 4,
           vs: 6675
         },
         vi: {
           alts: [],
-          gain: 3.4,
+          gain: 3.58,
           item: 3181,
           slot: 4,
           vs: 6333
         },
         viego: {
           alts: [],
-          gain: 2.7,
+          gain: 2.25,
           item: 3181,
           slot: 3,
           vs: 6333
         },
         yasuo: {
           alts: [],
-          gain: 2.6,
+          gain: 1.62,
           item: 3181,
           slot: 3,
           vs: 6333
         },
         yunara: {
           alts: [],
-          gain: 7.3,
+          gain: 7.4,
           item: 3748,
           slot: 2,
           vs: 3085
         }
       },
       "3059": {
+        diana: {
+          alts: [],
+          gain: 5.47,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         gwen: {
           alts: [],
-          gain: 2,
+          gain: 3.05,
           item: 3118,
           slot: 4,
           vs: 4633
         },
         kassadin: {
           alts: [],
-          gain: 2.8,
+          gain: 1.88,
           item: 2503,
           slot: 3,
           vs: 3089
         },
         kayle: {
           alts: [],
-          gain: 6.9,
+          gain: 6.62,
           item: 2503,
           slot: 2,
           vs: 2510
         },
         locke: {
           alts: [],
-          gain: 2.3,
+          gain: 1.8,
           item: 2503,
           slot: 3,
           vs: 3089
         },
         volibear: {
           alts: [],
-          gain: 2.6,
+          gain: 2.48,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        xinzhao: {
+          alts: [],
+          gain: 1.8,
           item: 2503,
           slot: 2,
           vs: 2510
         }
       },
       "3063": {
-        ashe: {
-          alts: [],
-          gain: 8.7,
-          item: 3083,
-          slot: 2,
-          vs: 3118
-        },
         graves: {
           alts: [],
-          gain: 2.1,
+          gain: 1.75,
           item: 3078,
           slot: 2,
           vs: 3031
         },
         illaoi: {
           alts: [],
-          gain: 9.3,
+          gain: 8.95,
           item: 3078,
           slot: 3,
           vs: 2501
         },
-        masteryi: {
+        nocturne: {
           alts: [],
-          gain: 2.5,
-          item: 6631,
+          gain: 1.05,
+          item: 3078,
           slot: 2,
-          vs: 3153
+          vs: 6696
+        },
+        sett: {
+          alts: [],
+          gain: 1.57,
+          item: 3181,
+          slot: 2,
+          vs: 2501
         },
         sivir: {
           alts: [],
-          gain: 2.3,
+          gain: 2.75,
           item: 3071,
           slot: 4,
           vs: 6675
         },
+        skarner: {
+          alts: [],
+          gain: 3.25,
+          item: 124011,
+          slot: 2,
+          vs: 3083
+        },
+        talon: {
+          alts: [],
+          gain: 2.05,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
         urgot: {
           alts: [],
-          gain: 12.1,
+          gain: 11.1,
           item: 3073,
           slot: 3,
           vs: 2501
@@ -13643,12 +13741,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Champions without a simulator row keep the rule as before. Estimated." },
-    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too: 45 of 423 (research/breakpoints/recheck_opens.py). That dropped Essence Reaver with ADAPt on mages (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'). Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise): 58 of 423 (research/breakpoints/recheck_opens.py). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought, OWN_ITEM_MIN), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
     tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
+    simNoise: { source: "data", on: true, why: "A simulator item result counts only when it beats both its own seed noise and the gap at which the simulator starts to agree with real games, not a fixed 2%. Each comparison is the mean of 4 seeds (300 trials each); it must clear twice its standard error and 1%. One 600-trial seed swings by 0.7 pts at the median and 1.5 at the 90th percentile (seed_noise.py, 812 comparisons), and 17 of the 45 items-an-augment-opens kept at one seed failed at another. Under a 1% gap the simulator orders a champion's items like real holders no better than a coin flip (48-55%); from 1-2% it agrees 59% of the time (95% low 55%), 6-10% 70% (item_margin.py, 173 champions, pairs with a clear real gap; correlated, not causal). Used by converterTiming (gain) and by the data in converter-timing.json, augment-opens.json and upgrade-timing.json. Rules audit 2026-11-29, row 1." },
+    pairFdr: { source: "data", on: true, why: "The augmentRush z bars come from the data, not a hand pick: a Benjamini-Hochberg false-discovery control at 5% over all 4,700 augment -> item pulls (augment-item-shift, real lobbies), first on the build pull, then on the early pull among the pairs that passed. On the 2026-11-28 data the bars are build z 2.5 and early z 2.9 (the hand bars were 3 and 2), so 14 of 24 rushes stay. Out: Double Time -> Tear (Ornn rushing Archangel's), Heavy Hitter -> Heartsteel, Tank Engine -> Warmog's, Armored Impact -> Thornmail, Infernal Conduit -> Liandry's, Mercy's Strike -> Sword of Blossoming Dawn, whose early pull was within chance across this many tests. The item an augment upgrades skips the early test (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'), so Upgrade Collector and Upgrade Immolate keep theirs. Rules audit 2026-11-29, row 2." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
@@ -14395,6 +14495,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var SIM_KIT_SHORT = new Set(Object.keys(sim_kit_short_default.champions));
   var CONVERTER_TIMING = converter_timing_default.augments;
   var CONVERTER_GAIN = 2;
+  var SIM_GAIN_FLOOR = 1;
+  var simGainBar = (se) => RULES.simNoise.on && se != null ? Math.max(SIM_GAIN_FLOOR, 2 * se) : CONVERTER_GAIN;
   var AUGMENT_OPENS = Object.fromEntries(
     Object.entries(augment_opens_default.augments).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: base2(o.item), vs: base2(o.vs), alts: o.alts.map(base2) }]))])
   );
@@ -14411,6 +14513,32 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RUSH_Z_BUILD = 3;
   var RUSH_Z_EARLY = 2;
   var RUSH_LIFT = 0.15;
+  var PAIR_FDR_Q = 0.05;
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  function bhBar(zs, q = PAIR_FDR_Q) {
+    const s = zs.filter(Number.isFinite).sort((a, b) => b - a);
+    let bar = Infinity;
+    s.forEach((z, r) => {
+      if (0.5 * erfc(z / Math.SQRT2) <= q * (r + 1) / s.length) bar = z;
+    });
+    return bar;
+  }
+  var SHIFT_ROWS = Object.values(SHIFT_ALL).flatMap((m) => Object.values(m));
+  var FDR_Z_BUILD = bhBar(SHIFT_ROWS.map((v) => v[4]));
+  var FDR_Z_EARLY = bhBar(SHIFT_ROWS.filter((v) => v[4] >= FDR_Z_BUILD).map((v) => v[5]));
+  function rushBars(a, i) {
+    if (!RULES.pairFdr.on) return { build: RUSH_Z_BUILD, early: RUSH_Z_EARLY };
+    const up = UPGRADES[a]?.includes(i) || UPGRADES[a % 1e3 + 1e3]?.includes(i);
+    return { build: FDR_Z_BUILD, early: up ? -Infinity : FDR_Z_EARLY };
+  }
+  var rushPass = (a, i, v) => {
+    const b = rushBars(a, i);
+    return v[4] >= b.build && v[5] >= b.early;
+  };
   var SHIFT_SWAP_MIN = 0.1;
   var OWNER_AUGMENT_ITEMS = { aurora: { 1029: [3115] } };
   var CONVERTERS = augment_converters_default.pairs;
@@ -15093,14 +15221,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("simKitShort");
         return false;
       }
-      return r.slot !== null && (r.gain === null || r.gain >= CONVERTER_GAIN) ? r.slot : false;
+      return r.slot !== null && (r.gain === null || r.gain >= simGainBar(r.se)) ? r.slot : false;
     };
     const boughtIds = new Set((champ0?.bought ?? []).map(([i]) => ownedId(i)));
     const ownRush = (a, i) => !RULES.ownAugmentRush.on || ownIds.has(ownedId(i)) || boughtIds.has(ownedId(i)) || !!UPGRADES[a]?.includes(i) || !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i;
     if (RULES.augmentRush.on && k) {
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       for (const a of taken) {
-        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)) && ownRush(a, Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => rushPass(a, Number(i), v) && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)) && ownRush(a, Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
         const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : void 0;
         if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) {
           top = [String(timed.item), []];
@@ -15176,7 +15304,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const early = (i) => {
           if (!RULES.augmentItemsEarly.on) return true;
           const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
-          return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+          return !!v && rushPass(a, i, v);
         };
         const pays = (i) => convPays(a, i) !== false;
         const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && pays(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
@@ -15624,7 +15752,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
           const early = (s.item.augments ?? []).some((a) => {
             const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1e3)] ?? {})[String(ownedId(id))];
-            return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+            return !!v && rushPass(Number(a), ownedId(id), v);
           });
           if (!early) {
             at = Math.min(core0.size, path.length);
