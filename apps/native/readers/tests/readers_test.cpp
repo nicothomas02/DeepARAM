@@ -1,6 +1,8 @@
 // The readers end to end on a scripted platform: game after game (re-arms), offers read off a fake screen, a click
 // pick, the post-game list, and a capture that fails and recovers.
 #include <atomic>
+#include <chrono>
+#include <thread>
 #include <mutex>
 
 #include "check.h"
@@ -117,6 +119,46 @@ int main() {
     for (auto& e : events)
       if (e.kind == ReaderEvent::Kind::Game && e.line.find("\"end\"") != std::string::npos) ended = true;
     CHECK(ended);
+  }
+  {
+    // owner build: while dead with no screen up, a chat line naming an augment is read and timestamped
+    Script c;
+    std::mutex mu;
+    std::vector<ReaderEvent> got;
+    Options oc = o;
+    oc.owner = true;
+    Readers rc(oc, [&](const ReaderEvent& e) {
+      std::lock_guard<std::mutex> g(mu);
+      got.push_back(e);
+    }, std::make_unique<FakePlatform>(&c));
+    c.clock = 100;
+    rc.on_live(live(5, 3, true));
+    c.lines = {{"Can't Touch This", 576, 400, 180, 24}, {"Ethereal Weapon", 960, 400, 180, 24},
+               {"Mystic Punch", 1344, 400, 180, 24}};
+    for (int k = 0; k < 3; ++k) {
+      c.clock += 0.3;
+      rc.scan_now();
+    }
+    c.clock += 0.2;
+    rc.on_click(960 + 90, 480);
+    c.lines.clear();
+    for (int k = 0; k < 12; ++k) {
+      c.clock += 0.3;
+      rc.scan_now();
+    }
+    c.clock += 300;  // long after: dead mid-game, nothing owed
+    c.lines = {{"[All] Them (Ahri): Mystic Punch", 200, 800, 300, 20}};
+    rc.start();
+    rc.on_live(live(400, 3, true));
+    bool chat = false;
+    for (int k = 0; k < 40 && !chat; ++k) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(50));
+      std::lock_guard<std::mutex> g(mu);
+      for (auto& e : got)
+        if (e.kind == ReaderEvent::Kind::Chat && e.line.find("\"augments\":[1101]") != std::string::npos) chat = true;
+    }
+    rc.stop();
+    CHECK(chat);
   }
   return done("readers");
 }

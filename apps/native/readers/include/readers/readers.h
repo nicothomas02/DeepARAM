@@ -40,6 +40,8 @@ struct ReaderEvent {
     Capture,    // capture source changed, failed, or recovered
     Health,     // once a minute in game: reads, CPU time, failures, source
     Game,       // game start / end
+    Chat,       // owner build: chat lines that name an augment (while dead; shadow)
+    Unit,       // owner build: the stats box of a champion he clicked (while dead; shadow)
     Flag,       // owner build: a read_conflict for the test-case miner, one line in the overlay's flags.jsonl schema
   };
   Kind kind;

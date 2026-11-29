@@ -45,6 +45,10 @@ constexpr int64_t ANVIL_ITEM = 6032;
 constexpr double HEARTBEAT_READ = 10.0;  // one read every 10 s in game, so an unexpected screen is still caught
 constexpr double CLICK_EVERY = 0.040;
 constexpr int VK_TAB_ = 0x09;
+constexpr double CHAT_EVERY = 5.0;   // owner: chat box read while dead, at most every 5 s
+constexpr int CHAT_MAX = 80;          // and at most this many a game
+constexpr double UNIT_GAP = 4.0;      // owner: a clicked champion's stats box, at most every 4 s
+constexpr int UNIT_MAX = 30;
 constexpr size_t LOG_CAP = 5u << 20;  // 5 MB per log file per game
 
 std::string ids_json(const Ids& v) {
@@ -119,6 +123,10 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   double recap_at = -1;
   double tab_held_since = -1, last_tab = -1e18;
   int tab_shots = 0;
+  // owner: other players' augments from chat lines and the clicked champion's stats box (Nico 2026-11-29)
+  double last_chat = -1e18, unit_due = -1, last_unit = -1e18;
+  int chat_reads = 0, unit_reads = 0;
+  std::string last_chat_text;
   std::string last_reads_line, last_anvil_text;
   Source last_source = Source::None;
   int blank_reads = 0;
@@ -250,6 +258,10 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     tab_held_since = -1;
     last_tab = -1e18;
     tab_shots = 0;
+    last_chat = last_unit = -1e18;
+    unit_due = -1;
+    chat_reads = unit_reads = 0;
+    last_chat_text.clear();
     last_reads_line.clear();
     last_anvil_text.clear();
     blank_reads = 0;
@@ -661,7 +673,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
           }
         }
         if (!live.empty()) tick(live);
-        bool ingame, want, heartbeat, recap_due;
+        bool ingame, want, heartbeat, recap_due, chat_due = false, unit_now = false;
         double nap;
         {
           std::lock_guard<std::mutex> g(m);
@@ -680,10 +692,23 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
             health(now);
           }
           if (ingame && !may) recap_due = false;
+          // owner, dead only (never in play): the chat box every 5 s, a clicked champion's stats box once per click
+          if (ingame && opt.owner && may && dead && !want) {
+            chat_due = now - last_chat >= CHAT_EVERY && chat_reads < CHAT_MAX;
+            if (chat_due) {
+              last_chat = now;
+              ++chat_reads;
+            }
+            unit_now = unit_due >= 0 && now >= unit_due;
+            if (unit_now) unit_due = -1;
+          }
+          if (!dead) unit_due = -1;
         }
-        p->capture_wanted(want || heartbeat || recap_due);
+        p->capture_wanted(want || heartbeat || recap_due || chat_due || unit_now);
         if (want || heartbeat) scan();
         if (recap_due) read_recap();
+        if (chat_due) read_chat();
+        if (unit_now) read_unit();
         if (ingame && opt.owner && dead) scoreboard_check();  // Tab while dead only (Nico: never in play)
         backoff = 0.25;
         if (want) {
@@ -709,6 +734,68 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
         backoff = std::min(5.0, backoff * 2);
       }
     }
+  }
+
+  // Augments a free text line names: a normalised name (6+ bytes) inside the normalised line, or the whole line
+  // close to one name. For chat and the stats box, where names sit among other words.
+  Ids names_in(const std::string& text) const {
+    Ids out;
+    std::string n = norm(text);
+    for (const auto& [id, name] : names)
+      if (name.size() >= 6 && n.find(name) != std::string::npos && std::find(out.begin(), out.end(), id) == out.end())
+        out.push_back(id);
+    return out;
+  }
+  std::string lines_with_names(const std::vector<Line>& lines, Ids* all) const {
+    std::string out = "[";
+    size_t k = 0;
+    for (const auto& l : lines) {
+      Ids ids = names_in(l.text);
+      for (int64_t a : ids)
+        if (std::find(all->begin(), all->end(), a) == all->end()) all->push_back(a);
+      if (k >= 40) continue;
+      out += std::string(k++ ? "," : "") + "[" + json::quote(l.text.substr(0, 160)) + "," + ids_json(ids) + "]";
+    }
+    return out + "]";
+  }
+
+  // Chat box (lower left): a line naming an augment, such as an augment ping. Logged only when the text changed.
+  void read_chat() {
+    GameWindow gw;
+    if (!p->game_window(&gw) || gw.minimized) return;
+    Rect r{0, gw.h * 55 / 100, gw.w * 32 / 100, gw.h * 30 / 100};
+    Picture pic;
+    if (!capture_client(r, 0, 0, &pic)) return;
+    std::vector<Line> lines;
+    if (!p->ocr(pic, &lines)) return;
+    std::string joined;
+    for (auto& l : lines) joined += l.text + "\n";
+    std::lock_guard<std::mutex> g(m);
+    if (joined == last_chat_text) return;
+    last_chat_text = joined;
+    Ids all;
+    std::string ls = lines_with_names(lines, &all);
+    if (all.empty()) return;  // only lines that name an augment are kept
+    double now = clock();
+    emit(ReaderEvent::Kind::Chat, now,
+         "{\"t\":" + num(now) + ",\"gt\":" + num(last_game_time) + ",\"chat\":" + ls + ",\"augments\":" + ids_json(all) + "}");
+  }
+
+  // A champion he left-clicked shows a stats box (upper left). OCR it once, log any augment names with the time.
+  void read_unit() {
+    GameWindow gw;
+    if (!p->game_window(&gw) || gw.minimized) return;
+    Rect r{0, 0, gw.w * 30 / 100, gw.h * 35 / 100};
+    Picture pic;
+    if (!capture_client(r, 0, 0, &pic)) return;
+    std::vector<Line> lines;
+    if (!p->ocr(pic, &lines)) return;
+    std::lock_guard<std::mutex> g(m);
+    Ids all;
+    std::string ls = lines_with_names(lines, &all);
+    double now = clock();
+    emit(ReaderEvent::Kind::Unit, now,
+         "{\"t\":" + num(now) + ",\"gt\":" + num(last_game_time) + ",\"unit\":" + ls + ",\"augments\":" + ids_json(all) + "}");
   }
 
   void scoreboard_check() {
@@ -742,7 +829,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
           // nothing polled while no screen can be up: wait for a tick to change that
           std::unique_lock<std::mutex> g(m);
           auto is_watching = [&] {
-            return !running || (in_game && !quiet && (track.window || !track.offer.empty()) && may_capture(clock()));
+            return !running || (in_game && !quiet && (track.window || !track.offer.empty() || (opt.owner && dead)) &&
+                                may_capture(clock()));
           };
           if (!is_watching()) {
             cv.wait_for(g, std::chrono::milliseconds(1000), is_watching);
@@ -787,8 +875,17 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     double now = clock();
     ++n_clicks;
     write(L"clicks.jsonl", "{\"t\":" + num(now) + ",\"click\":[" + num(x) + "," + num(y) + "]}");
-    track.click(now, x, y);
-    publish(now);
+    // the tracker only gets clicks made while a screen may be up (as before); the rest only feed the stats box read
+    if (track.window || !track.offer.empty()) {
+      track.click(now, x, y);
+      publish(now);
+    }
+    // owner: a click while dead with no screen up may select a champion; read its stats box just after
+    if (opt.owner && dead && track.offer.empty() && now - last_unit >= UNIT_GAP && unit_reads < UNIT_MAX) {
+      last_unit = now;
+      ++unit_reads;
+      unit_due = now + 0.3;
+    }
   }
 
   void watchdog_loop() {
