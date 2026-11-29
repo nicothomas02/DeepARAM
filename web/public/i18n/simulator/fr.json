@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "{pct} % {what} vs défaut réaliste",
  "Only Realistic fights can go to The Kitchen.": "Seuls les combats réalistes peuvent aller dans The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Joue les combats comme les joueurs : temps de réaction, timing et lectures imparfaits, sans savoir ce qui va suivre. Par défaut.",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul brut avec tous les facteurs de réalisme désactivés, par exemple un timing d'objet parfait (Zhonya pile sur le coup fatal). Idéal pour comparer les chiffres bruts."
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul brut avec tous les facteurs de réalisme désactivés, par exemple un timing d'objet parfait (Zhonya pile sur le coup fatal). Idéal pour comparer les chiffres bruts.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1 : combats réalistes (cadence d'attaque issue de vraies parties, skillshots esquivés, compétences ennemies qui ratent) ; 0 : calcul simple, chaque fenêtre d'attaque utilisée et chaque coup touche"
 }

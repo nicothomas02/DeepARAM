@@ -274,6 +274,9 @@ struct Rules {
     // enemies in the fight count).
     double teamAntiHeal = 0;
     double comboOrder = 1;  // 1: cast in each champion's recommended combo order; 0: by damage
+    // 1: realistic fights (attack rates measured from real games, skillshots that get dodged, enemy abilities
+    // that miss); 0: a simple calculation where every attack window is used and every hit lands, both ways.
+    double realistic = 1;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;

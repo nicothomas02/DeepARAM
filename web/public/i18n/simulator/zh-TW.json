@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "{pct}% {what}（相較真實預設）",
  "Only Realistic fights can go to The Kitchen.": "只有真實戰鬥可以提交到 The Kitchen。",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "像真實玩家一樣打團：反應有延遲，時機與判斷不完美，也不知道接下來會發生什麼。預設選項。",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "關閉所有真實性因素的純計算，例如完美的裝備時機（中婭剛好擋在致命一擊上）。最適合比較原始數值。"
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "關閉所有真實性因素的純計算，例如完美的裝備時機（中婭剛好擋在致命一擊上）。最適合比較原始數值。",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1：真實戰鬥（攻擊頻率來自真實對局，技能會被躲開，敵方技能會落空）；0：簡單計算，利用每個攻擊時機，每次攻擊都命中"
 }

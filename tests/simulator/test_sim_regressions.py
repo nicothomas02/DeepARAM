@@ -556,3 +556,18 @@ def test_jaksho_resist_boost_raises_protein_shake(run_json, tmp_path):
                 / _hs_out(run_json, "Taric", build, "", *fight, *gd))
 
     assert gain() > 1.03 * gain("--game-data", tmp_path)
+
+
+# ---------------------------------------------------------------- Realistic vs simple fights (2026-11-29)
+
+def test_simple_mode_uses_every_attack_window_and_every_hit_lands(run_json):
+    """realistic=0 is the plain calculation (the Simulator page's Simple mode): a champion with an attack rate
+    measured from real games (Jinx 0.6) attacks in every window, no skillshot is dodged and every enemy ability
+    lands. So Jinx deals far more than in the default realistic fight (she also kills faster, so she can take
+    less), and realistic=0 ignores a dodge_chance given alongside it."""
+    def run(sets):
+        return summary(run_json("mayhem_sim", ["--champ", "Jinx", *JINX_BUILD, "--set", sets,
+                                               "--trials", "200", "--seed", "4", "--json"]))
+    real, simple = run("realistic=1"), run("realistic=0")
+    assert simple["damage_per_fight"] > 1.2 * real["damage_per_fight"]
+    assert run("realistic=0,dodge_chance=0.9")["damage_per_fight"] == simple["damage_per_fight"]
