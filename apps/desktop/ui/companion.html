@@ -1061,7 +1061,8 @@
     // The owner's chance to win and surrender call: small, under the build, so the build stays the focus.
     let ff = document.getElementById("ff");
     if (!ff) { ff = document.createElement("div"); ff.id = "ff"; document.querySelector(".cols section")?.append(ff); }
-    const l = g.live;
+    // Owner build only: Riot's rules keep an in-game chance to win and surrender call out of the public app.
+    const l = OWNER ? g.live : null;
     const ffHtml = l ? `<div class="live-mini"><span>Chance to win <b data-style="color:${color(l.win)}">${pct(l.win)}</b></span>
         <div class="bar"><span data-style="width:${pct(l.win)};background:${color(l.win)}"></span></div></div>
       ${l.surrender ? `<div class="box yes" title="A new game is worth more than this one now.">Surrender: yes</div>` : ""}` : "";

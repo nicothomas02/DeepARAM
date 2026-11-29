@@ -1,14 +1,22 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(feature = "owner")]
 mod archive;
 mod augscan;
 mod companion;
 mod headliner;
 mod hud;
 mod ingame;
+#[cfg(feature = "owner")]
 mod phone;
 mod procs;
+// Public build: empty stand-ins, so the owner-only code above isn't compiled in.
+#[cfg(not(feature = "owner"))]
+mod owner_off;
+#[cfg(not(feature = "owner"))]
+pub(crate) use owner_off::{archive, phone, replay};
+#[cfg(feature = "owner")]
 mod replay;
 mod review;
 mod sharing;
