@@ -73,6 +73,12 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
+    // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
+    // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
+    // cooldown starts then.
+    bool placed = false;
+    double placedForm = 0, placedForming = 1, placedFormed = 1, placedTether = 1e9, placedDrain = 0;
     double trail = 0;    // > 0: an aura that also lingers this long where you walked (Singed Q's cloud)
     double linger = 0;   // > 0: an aura's damage keeps ticking this long after a target leaves it (poison)
     int onhitEvery = 0; // > 0: a passive that procs on every Nth attack instead of a cast

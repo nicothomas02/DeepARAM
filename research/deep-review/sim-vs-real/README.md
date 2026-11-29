@@ -133,3 +133,17 @@ role-adjusted 0.664, taken 0.845 -> 0.842 (flat). Lux's pinned fight (Zhonya's a
 -> 5,859, since a burst that kills her from above 30% Health now kills her.
 
 Banshee's Veil needs no change: it blocks the next ability on its own, with no player timing.
+
+## Kit gaps, biggest first
+
+Summoner spells and crediting survival were measured first and each moves the archive match by under 0.1 point
+(Mark is 15-100 true damage on an 80 s cooldown; Ignite is under 1% of picks, AramHex 16.23; weighting the share by
+time alive: 5.85 -> 5.78 per player, champion error flat). Single champions' kits are off by up to 13 points, so
+those come next, one at a time, each from the wiki and checked against the archive.
+
+- **Anivia** (37 players): Glacial Storm followed its target at x2.5. Now it stays where it was placed, deals half
+  its rate while forming (1.5 s) and 300% after, drains 55 mana a second, and ends on hard crowd control, past its
+  1,000 tether or once no enemy has been in it for a second (an assumed player choice), with its cooldown after.
+  Gap +12.5 -> +3.3 points (noise about 2.6). Archive error 5.897 -> 5.874, champion error 2.531 -> 2.477; the
+  independent 101 check 0.649 -> 0.653 (role-adjusted 0.664 -> 0.666). Frostbite still doubles every cast (assumed
+  chilled), which is most of what's left.

@@ -585,3 +585,14 @@ def test_realistic_zhonyas_is_pressed_on_what_the_player_sees(run_json):
     never, default, instant = run("stasis_hp=0"), run("realistic=1"), run("stasis_react=0")
     assert never["time_alive"] < default["time_alive"] < instant["time_alive"]
     assert run("realistic=0,stasis_hp=0,stasis_react=1") == run("realistic=0")
+
+
+def test_anivia_storm_stays_where_it_was_placed(run_json):
+    """Glacial Storm is placed on the target's spot and stays there (wiki), dealing half its rate while it forms
+    and 300% after; it ends when no enemy has been in it for a second, on hard crowd control, beyond its tether
+    or without mana. It used to follow the target at x2.5 and was about a third of Anivia's damage, which put her
+    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far."""
+    s = summary(run_json("mayhem_sim", ["--champ", "Anivia", "--set", "team_size=5", "--trials", "200", "--seed", "4", "--json"]))
+    src = s["share_by_source"]
+    assert 0.02 < src["R"] < 0.2
+    assert src["E"] > 3 * src["R"]

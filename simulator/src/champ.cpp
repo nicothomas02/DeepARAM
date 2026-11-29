@@ -247,6 +247,15 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.casts = std::max(1, static_cast<int>(a["casts"].asNumber(1)));
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
+        if (a["placed"].isObject()) {
+            const json::Value& pl = a["placed"];
+            ab.placed = true;
+            ab.placedForm = pl["form"].asNumber(0);
+            ab.placedForming = pl["forming_mult"].asNumber(1);
+            ab.placedFormed = pl["formed_mult"].asNumber(1);
+            ab.placedTether = pl["tether"].asNumber(1e9);
+            ab.placedDrain = pl["drain"].asNumber(0);
+        }
         ab.trail = std::max(0.0, a["trail"].asNumber(0));
         ab.linger = std::max(0.0, a["linger"].asNumber(0));
         ab.ramp = a["ramp"].asNumber(0);
@@ -1174,6 +1183,8 @@ private:
     std::vector<std::pair<const Ability*, const Hit*>> auraHits_;
     std::map<const Ability*, std::deque<std::pair<double, Vec>>> auraTrail_;  // where a trail aura's cloud lies
     std::map<std::pair<const Ability*, size_t>, double> auraLast_;           // when each enemy last stood in it
+    struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
+    std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
     bool dead_ = false;
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
@@ -3588,11 +3599,12 @@ private:
         for (const auto& [a, h] : auraHits_) {
             const Source src = a->slot == 'Q' ? SrcQ : a->slot == 'W' ? SrcW : a->slot == 'E' ? SrcE : SrcR;
             Vec at;
-            const bool centered = auraCenter(*a, at);
+            const bool centered = auraCenter(*a, at, until);
             if (a->trail <= 0 && a->linger <= 0) {
                 if (!centered) continue;
+                const double form = a->placed ? (until - placed_[a].since < a->placedForm ? a->placedForming : a->placedFormed) : 1.0;
                 for (Enemy* e : near(at, auraRadius(*a))) {
-                    deal(e, hitRaw(*h, *e) * abilityAmp_ * dt, h->type, src);
+                    deal(e, hitRaw(*h, *e) * abilityAmp_ * form * dt, h->type, src);
                     if (e->alive) onAbilityDamage(e, false);  // a damage-over-time ability still lights Liandry's
                 }
                 continue;
@@ -3622,11 +3634,40 @@ private:
     }
     // Where an aura burns: around you, or for a placed toggle (Anivia R) on your target
     // while it stands within cast range.
-    bool auraCenter(const Ability& a, Vec& at) {
+    bool auraCenter(const Ability& a, Vec& at, double now = -1) {
         at = me_;
         if (!a.toggle || a.geo.onSelf || a.geo.shape != Shape::Circle) return true;
+        if (a.placed) return placedCenter(a, at, now < 0 ? t_ : now);
         if (!hasPrimary() || distTo(P()) > a.geo.range + a.geo.radius) return false;
         at = P().pos;
+        return true;
+    }
+    // A placed toggle (Anivia R) stands where it was put. The player places it on the target once it is in
+    // range and the cooldown is up, keeps it while an enemy stands in it (a second's grace), and loses it to hard
+    // crowd control, walking out of its tether or running out of mana; the cooldown starts when it ends.
+    bool placedCenter(const Ability& a, Vec& at, double now) {
+        Placed& p = placed_[&a];
+        const double dt = p.clock < 0 ? 0.0 : std::max(0.0, now - p.clock);
+        p.clock = now;
+        if (p.on) {
+            bool end = inCc(now) || len(me_ - p.at) > a.placedTether;
+            if (a.placedDrain > 0 && dt > 0) {
+                if (manaAt(now) < a.placedDrain * dt) end = true;
+                else spend(a.placedDrain * dt, now);
+            }
+            if (!near(p.at, auraRadius(a)).empty()) p.lastIn = now;
+            else if (now - p.lastIn > 1.0) end = true;
+            if (end) { p.on = false; p.readyAt = now + a.cooldown; }
+        }
+        if (!p.on) {
+            if (now < p.readyAt || inCc(now) || !hasPrimary() || distTo(P()) > a.geo.range + a.geo.radius) return false;
+            if (a.cost > 0) {
+                if (manaAt(now) < a.cost) return false;
+                spend(a.cost, now);
+            }
+            p.on = true; p.at = P().pos; p.since = now; p.lastIn = now;
+        }
+        at = p.at;
         return true;
     }
     // The replay shows a toggle switching on (a cast, then its ring stays up) when an enemy comes
@@ -3637,7 +3678,10 @@ private:
         for (const Ability& a : ch_.abilities) {
             if (!a.toggle) continue;
             Vec at;
-            if (auraCenter(a, at) && !near(at, auraRadius(a)).empty()) toggleSeen_[a.slot] = t_;
+            // A placed toggle is read as it stands (looking must not move its clock or spend mana).
+            const auto pl = placed_.find(&a);
+            const bool centered = a.placed ? pl != placed_.end() && pl->second.on && ((at = pl->second.at), true) : auraCenter(a, at);
+            if (centered && !near(at, auraRadius(a)).empty()) toggleSeen_[a.slot] = t_;
             const bool on = toggleSeen_.count(a.slot) && t_ - toggleSeen_[a.slot] < 1.5;
             if (on == static_cast<bool>(toggleOn_.count(a.slot))) continue;
             if (on) toggleOn_.insert(a.slot); else toggleOn_.erase(a.slot);
