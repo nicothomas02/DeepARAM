@@ -86,6 +86,16 @@ int main() {
     CHECK(f2 && *f2 == "0");
   }
 
+  {
+    // the check the overlay and app run before taking the site's live engine over the bundled one
+    std::string ver, e2;
+    CHECK(deeparam::engine_ok(src, &ver, &e2) && ver.size() >= 5 && ver[0] == '1');
+    std::fprintf(stderr, "engine %s\n", ver.c_str());
+    CHECK(!deeparam::engine_ok(src.substr(0, src.size() / 2), &ver, &e2));
+    CHECK(!deeparam::engine_ok("<html>bot check</html>", &ver, &e2));
+    CHECK(!deeparam::engine_ok("var DeepEngine = {};" + std::string(2000, ' '), &ver, &e2));
+  }
+
   CHECK(host.memory_used() > 0);
   std::printf("%s (%zu KB in the engine)\n", fails ? "FAILED" : "ok", host.memory_used() / 1024);
   return fails ? 1 : 0;

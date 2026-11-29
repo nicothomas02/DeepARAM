@@ -660,6 +660,10 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   void reader_loop(uint64_t gen) {
     p->lower_priority();
     p->thread_init();
+    try {
+      p->prepare();
+    } catch (...) {
+    }
     double backoff = 0.25;
     while (running && generation == gen) {
       beat = p->now();

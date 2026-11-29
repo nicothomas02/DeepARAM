@@ -507,6 +507,12 @@ class WinPlatform : public Platform {
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
     SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
   }
+  void prepare() override {
+    std::unique_lock<std::timed_mutex> lock(mu_, std::defer_lock);
+    if (!lock.try_lock_for(std::chrono::seconds(2))) return;
+    wgc_.usable();  // asked once and remembered; League needn't be open
+  }
+
   void thread_init() override {
     try {
       winrt::init_apartment(winrt::apartment_type::multi_threaded);

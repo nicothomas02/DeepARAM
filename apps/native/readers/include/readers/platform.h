@@ -67,6 +67,9 @@ class Platform {
   virtual double cpu_seconds() = 0;
   /// Prepares the calling thread for OCR/capture (COM/WinRT apartment).
   virtual void thread_init() {}
+  /// Called once when the readers start, outside a game: ask up front what the first capture would otherwise ask
+  /// (Windows: whether a borderless Graphics Capture is allowed), so nothing slow runs in the first in-game read.
+  virtual void prepare() {}
   /// Appends one line to a file (UTF-8); creates folders. Never throws.
   virtual void append(const std::wstring& path, const std::string& line) = 0;
 };

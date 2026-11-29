@@ -5,9 +5,9 @@ name: Native app
 on:
   push:
     branches: [main]
-    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   pull_request:
-    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,13 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/feeds"
+      # The engine the native build bundles is the site's, at the same version and tuning: rebuilt from
+      # web/src/lib/engine here, it must equal the checked-in copies byte for byte (fails on any drift).
+      - name: Bundled engine matches the site's engine
+        run: |
+          node web/scripts/build-engine.mjs
+          git diff --exit-code --stat -- apps/desktop/ui/engine.js web/public/engine/build-engine.js
+          grep -o 'ENGINE_VERSION = "[^"]*"' apps/desktop/ui/engine.js
       # The engine host (QuickJS) answers exactly like node on the same data.
       - name: Engine parity with node
         run: node apps/native/tests/parity.mjs build/engine_eval "$RUNNER_TEMP/feeds"
