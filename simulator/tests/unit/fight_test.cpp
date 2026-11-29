@@ -83,3 +83,54 @@ TEST(Fight, ValidateRejectsUnknownItems) {
     b.items.push_back("no_such_item");
     EXPECT_ANY_THROW(mayhem::runTrials(lib(), *c, b, lib().scenario, 0, 1));
 }
+
+// Server ticks (tick_hz): off by default and then exactly the continuous fight; on, your own casts and attacks
+// start and land on a tick.
+namespace {
+bool onTick(double t, double hz) { return std::fabs(t * hz - std::round(t * hz)) < 1e-6; }
+}  // namespace
+
+TEST(Fight, TickZeroIsContinuousTime) {
+    const auto* c = lib().find("Jinx");
+    mayhem::Scenario ticked = lib().scenario;
+    ticked.tickHz = 0;
+    const auto a = mayhem::runTrials(lib(), *c, jinxBuild(), lib().scenario, 0, 30);
+    const auto b = mayhem::runTrials(lib(), *c, jinxBuild(), ticked, 0, 30);
+    for (size_t i = 0; i < a.size(); ++i) EXPECT_EQ(a[i].totalDamage, b[i].totalDamage);
+}
+
+TEST(Fight, ActionsLandOnServerTicks) {
+    for (const char* name : {"Jinx", "Ahri", "Azir", "Garen"}) {
+        const auto* c = lib().find(name);
+        ASSERT_NE(c, nullptr) << name;
+        mayhem::Scenario sc = lib().scenarioFor(*c);
+        sc.tickHz = 30;
+        const mayhem::Build b = mayhem::popularBuild(lib(), *c);
+        for (uint64_t trial = 0; trial < 5; ++trial) {
+            const auto tr = mayhem::traceFight(lib(), *c, b, sc, trial);
+            int checked = 0;
+            for (const auto& e : tr.events) {
+                if (e.by >= 0) continue;  // a summon's attack keeps its own timer
+                if (e.kind == "attack") {
+                    EXPECT_TRUE(onTick(e.t, 30)) << name << " attack lands at " << e.t;
+                    EXPECT_TRUE(onTick(e.t - e.amount, 30)) << name << " attack starts at " << e.t - e.amount;
+                    ++checked;
+                } else if (e.kind == "cast" && e.amount > 0) {
+                    EXPECT_TRUE(onTick(e.t, 30)) << name << " cast starts at " << e.t;
+                    EXPECT_TRUE(onTick(e.t + e.amount, 30)) << name << " cast ends at " << e.t + e.amount;
+                    ++checked;
+                }
+            }
+            EXPECT_GT(checked, 0) << name << " trial " << trial;
+        }
+    }
+}
+
+TEST(Fight, ServerTicksAreDeterministic) {
+    const auto* c = lib().find("Jinx");
+    mayhem::Scenario sc = lib().scenario;
+    sc.tickHz = 30;
+    const auto a = mayhem::runTrials(lib(), *c, jinxBuild(), sc, 0, 30);
+    const auto b = mayhem::runTrials(lib(), *c, jinxBuild(), sc, 0, 30);
+    for (size_t i = 0; i < a.size(); ++i) EXPECT_EQ(a[i].totalDamage, b[i].totalDamage);
+}
