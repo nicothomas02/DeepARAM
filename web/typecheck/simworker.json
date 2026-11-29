@@ -1,0 +1,6 @@
+{
+  // The Simulator's worker (simulator/viewer/sim-worker.js), which runs the WebAssembly engine off the page.
+  "extends": "./base.json",
+  "compilerOptions": { "lib": ["ES2023", "WebWorker"] },
+  "include": ["simworker.d.ts", "../../simulator/viewer/sim-worker.js"]
+}

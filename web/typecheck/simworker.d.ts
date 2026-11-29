@@ -1,0 +1,23 @@
+// The Simulator's WebAssembly engine as the worker sees it (replay-data/mayhem_sim.js, built by emscripten).
+
+interface MayhemSimModule {
+  callMain(args: string[]): number | undefined;
+  FS: {
+    mkdir(path: string): void;
+    writeFile(path: string, data: string): void;
+    readFile(path: string, opts: { encoding: "utf8" }): string;
+    unlink(path: string): void;
+  };
+}
+
+declare function MayhemSim(opts: {
+  locateFile(path: string): string;
+  print(s: string): void;
+  printErr(s: string): void;
+}): Promise<MayhemSimModule>;
+
+/** A request from the page: the engine's command line. */
+interface SimWorkerRequest {
+  id: number;
+  args: string[];
+}
