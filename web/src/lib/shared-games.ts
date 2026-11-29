@@ -20,9 +20,25 @@ export type SharedPlayer = {
 export type SharedTeam = { id: number; win: boolean; towers: number; inhibs: number; firstBlood: boolean; firstTower: boolean };
 export type SharedGame = { patch: string; queue: number; played: string; duration: number; teams: SharedTeam[]; players: SharedPlayer[] };
 
+/** The sharer's augment cards as their app read them, in order: [game seconds, champion level, card ids left to
+ *  right]; a reroll is the next read with one card changed (desktop app, sharers who agreed to it, Nico 2026-11-28). */
+export type OfferRead = [number, number, number[]];
+
+/** Up to 60 reads of 2-4 cards each; anything else is dropped. */
+export function cleanOffers(v: unknown): OfferRead[] | null {
+  if (!Array.isArray(v)) return null;
+  const out = v.slice(0, 60).flatMap((x): OfferRead[] => {
+    if (!Array.isArray(x) || x.length !== 3 || !Array.isArray(x[2])) return [];
+    const cards = ids(x[2], 4);
+    return cards.length >= 2 && cards.length === x[2].length ? [[n(x[0], 7200), n(x[1], 30), cards]] : [];
+  });
+  return out.length ? out : null;
+}
+
 /** The game's key, its cleaned record and which player is the sharer (`me`, an index into players, only from apps
- * whose sharer agreed to it), or null if it doesn't look like a real game. */
-export async function cleanGame(raw: unknown): Promise<{ key: string; game: SharedGame; me: number | null } | null> {
+ * whose sharer agreed to it) with their augment card reads (`offers`, only with `me`), or null if it doesn't look like
+ * a real game. */
+export async function cleanGame(raw: unknown): Promise<{ key: string; game: SharedGame; me: number | null; offers: OfferRead[] | null } | null> {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const id = String(r.id ?? "");
@@ -48,7 +64,8 @@ export async function cleanGame(raw: unknown): Promise<{ key: string; game: Shar
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${platform}:${id}`));
   const key = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const me = Number.isInteger(r.me) && (r.me as number) >= 0 && (r.me as number) < players.length ? (r.me as number) : null;
-  return { key, game: { patch, queue: n(r.queue, 100000), played, duration: n(r.duration, 36000), teams, players }, me };
+  const offers = me === null ? null : cleanOffers(r.offers);
+  return { key, game: { patch, queue: n(r.queue, 100000), played, duration: n(r.duration, 36000), teams, players }, me, offers };
 }
 
 const db = () => {
@@ -63,7 +80,7 @@ async function sharerId(puuid: string) {
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function shareGames(puuid: string, games: { key: string; game: SharedGame; me?: number | null }[]) {
+export async function shareGames(puuid: string, games: { key: string; game: SharedGame; me?: number | null; offers?: OfferRead[] | null }[]) {
   const sharer = await sharerId(puuid);
   const g = db();
   const stmts = games.flatMap(({ key, game }) => [
@@ -76,6 +93,10 @@ export async function shareGames(puuid: string, games: { key: string; game: Shar
   // goes when they stop sharing. Kept apart so a database without the slot column still takes the games.
   const seats = games.filter((x) => x.me != null).map(({ key, me }) => g.prepare("UPDATE sharers SET slot = ? WHERE game_key = ? AND sharer = ?").bind(me, key, sharer));
   if (seats.length) await g.batch(seats).catch(() => undefined);
+  // The sharer's augment card reads, on the same row, so they go when the sharer stops sharing too.
+  const cards = games.filter((x) => x.me != null && x.offers?.length)
+    .map(({ key, offers }) => g.prepare("UPDATE sharers SET offers = ? WHERE game_key = ? AND sharer = ?").bind(JSON.stringify(offers), key, sharer));
+  if (cards.length) await g.batch(cards).catch(() => undefined);
   return sharedCount(puuid, sharer);
 }
 

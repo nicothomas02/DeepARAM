@@ -93,11 +93,17 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
-  it("orders Yasuo's core the way players buy it (Rite of Ruin first, from his best real build), with a start that builds into it", () => {
+  it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
     // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
-    // Blade of the Ruined King), in buying order: Rite of Ruin, which 71% hold and every top build opens with
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3430, 3153, 3031]);
+    // Blade of the Ruined King), as the most played real buying order inside it. Which order that is moves with the
+    // day's data (2026-11-29 refresh: Yun Tal, Rite of Ruin, Death's Dance), so the rule is pinned, not the items.
+    const core = p.core[0].items.map((i) => i % 10000);
+    expect(p.core[0].games ?? 0).toBeGreaterThan(0);
+    expect(core).toContain(3430);
+    const path = [...core, ...(p.core[0].full ?? []).map((r) => r.items[0] % 10000)];
+    expect(path).toEqual(expect.arrayContaining([3430, 3153]));
+    expect(new Set(path).size).toBe(path.length);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });
 

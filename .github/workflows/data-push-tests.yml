@@ -1,0 +1,97 @@
+name: Tests after data pushes
+
+# The data workflows push to main with the built-in token, and GitHub doesn't start other workflows (Tests) for
+# those pushes, so a data change that breaks a unit test went unnoticed (2026-11-29: two daily data pushes turned 3
+# build-order tests red). This runs the web unit tests on main after each of them and opens (or updates) one
+# "Unit tests red after a data push" issue when they fail, closing it once main is green again. It never blocks
+# or reverts a push, so the daily stats keep flowing; switching to a hard gate would mean running the tests in
+# each workflow before its push, as breakpoints.yml does.
+on:
+  workflow_run:
+    workflows:
+      - "Mayhem stats"
+      - "Estimated spells and game counts"
+      - "Patch day"
+      - "Simulator patch data"
+      - "Breakpoints"
+      - "Augment breakpoints"
+      - "Augment build sweep"
+      - "Augment synergy (full pool)"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: data-push-tests
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Which commit
+        id: head
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "Testing main at $sha: $(git log -1 --format='%an: %s')"
+      - name: Skip a commit tested before
+        id: done
+        uses: actions/cache/restore@v4
+        with:
+          path: .data-push-tested
+          key: data-push-tested-${{ steps.head.outputs.sha }}
+          lookup-only: true
+      - uses: actions/setup-node@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Unit tests
+        id: tests
+        if: steps.done.outputs.cache-hit != 'true'
+        working-directory: web
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund
+          npm test 2>&1 | tee ../vitest.log
+      - name: Remember this commit was tested
+        if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
+        run: echo "${{ steps.tests.outcome }}" > .data-push-tested
+      - uses: actions/cache/save@v4
+        if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
+        with:
+          path: .data-push-tested
+          key: data-push-tested-${{ steps.head.outputs.sha }}
+      - name: Open or update the issue
+        if: failure() && steps.tests.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.head.outputs.sha }}
+          TRIGGER: ${{ github.event.workflow_run.name || 'manual run' }}
+        run: |
+          title="Unit tests red after a data push"
+          failed=$(grep -E "^ *(FAIL|×|✗)" vitest.log | head -20 || true)
+          body=$(printf 'Main at %s (after "%s") has failing unit tests. The data still went out; fix the tests or the data.\n\nRun: %s/%s/actions/runs/%s\n\n```\n%s\n```\n' \
+            "$SHA" "$TRIGGER" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$failed")
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+      - name: Close the issue once green
+        if: success() && steps.tests.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.head.outputs.sha }}
+        run: |
+          title="Unit tests red after a data push"
+          for n in $(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Unit tests pass again on main at $SHA."
+          done

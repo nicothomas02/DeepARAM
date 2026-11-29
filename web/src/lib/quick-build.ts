@@ -120,6 +120,8 @@ export type QuickBuild = {
   styleShare?: Record<string, number>;
   /** Share of all the champion's legendary buys that are crit items (lib/champion-page.ts critShare). */
   critShare?: number;
+  /** The champion's own legendaries with 1,000+ games: [item id, games], most bought first (champion-page bought). */
+  bought?: [number, number][];
 };
 
 /** No raw win or pick rates: the quick build feeds the public app's overlay (tests/unit/overlay-data.test.ts). */
@@ -272,6 +274,7 @@ export function quickBuilds(): QuickBuild[] {
         typeShare: p.typeShare,
         styleShare: p.styleShare,
         critShare: p.critShare,
+        bought: p.bought,
         ...(arch ? { archmage: arch } : {}),
         ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
         ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
