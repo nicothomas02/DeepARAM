@@ -768,13 +768,9 @@ describe("build engine", () => {
     const rod = lists.find((it) => ownedId(itemId(it.icon)) === 6657)!;
     const fimb = lists.find((it) => ownedId(itemId(it.icon)) === 3119) ?? { ...rod, name: "Winter's Approach", icon: (rod.icon ?? "").replace(/\d+(?=\.png)/, String(220000 + 3119)) };
     expect(ownedId(itemId(fimb.icon))).toBe(3119);
-    // The day's Ryze path needs a Tear core with room for a second Tear item; when it has none (2026-11-29: the core
-    // moved to Rod of Ages, Shadowflame and Rabadon's with no Tear item), test on a Tear-pair path of its own: Rod of
-    // Ages, Sorcerer's Shoes, Archangel's Staff and Rabadon's as the core, then Fimbulwinter and Frozen Heart.
-    const as = (id: number) => ({ ...rod, icon: (rod.icon ?? "").replace(/\d+(?=\.png)/, String(id === 3008 ? id : 220000 + id)) });
-    const coreIds = (ryze0.items ?? []).map((it) => ownedId(itemId(it.icon)));
-    const inPath = coreIds.includes(3003) && [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
-    const ryze = inPath ? ryze0 : { ...ryze0, items: [rod, as(3008), as(3003), as(3089)], full: [fimb, as(3110)] };
+    const inPath = [...(ryze0.items ?? []), ...(ryze0.full ?? [])].some((it) => ownedId(itemId(it.icon)) === 3119);
+    const full0 = (ryze0.full ?? []).filter((it) => ownedId(itemId(it.icon)) !== 3119);
+    const ryze = inPath ? ryze0 : { ...ryze0, full: [full0[0], fimb, ...full0.slice(1)] };
     const at = (items: number[]) => plan({ champ: ryze, kinds: k, picks: p0, fit: null, game: { champ: "Ryze", items, gold: 3000 }, taken: [] });
     const tear = new Set([3003, 3004, 3119, 2526]);
     // Archangel's Staff still stacking: Fimbulwinter stays in the path but isn't Next
