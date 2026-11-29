@@ -492,4 +492,7 @@ struct TeamResult {
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
 TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
 
+// The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
+int cliMain(int argc, char** argv);
+
 }  // namespace mayhem

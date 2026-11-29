@@ -70,6 +70,53 @@ jobs:
       - name: Pinned results and data checks
         run: python -m pytest tests/simulator -q
 
+  simulator-native:
+    name: Simulator C++ unit tests and WebAssembly parity
+    # The C++ simulator built with CMake: GoogleTest unit tests (simulator/tests/unit), then the parity
+    # check: the same arguments must print the same bytes natively (what the PC app links through
+    # src/mayhem_capi.h) and in a freshly built WebAssembly copy (what the site runs).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build (CMake)
+        run: |
+          cmake -S simulator -B simulator/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build simulator/build -j 4
+      - name: Unit tests
+        run: ctest --test-dir simulator/build --output-on-failure -j 4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 4.0.12
+          actions-cache-folder: emsdk-cache
+      - name: Build the WebAssembly copy (CMake + Emscripten)
+        run: |
+          emcmake cmake -S simulator -B simulator/build-wasm -DCMAKE_BUILD_TYPE=Release
+          cmake --build simulator/build-wasm -j 4 --target mayhem_sim
+      - name: Native and WebAssembly print the same bytes
+        run: python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js
+
+  simulator-windows:
+    name: Simulator on Windows (MSVC)
+    # The PC app's compiler. The pinned detmath and RNG bits (tests/unit) prove Windows computes the same
+    # numbers as Linux and the site.
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (CMake, MSVC)
+        run: |
+          cmake -S simulator -B simulator/build
+          cmake --build simulator/build --config Release -j 4
+      - name: Unit tests
+        run: ctest --test-dir simulator/build -C Release --output-on-failure -j 4
+
   data:
     name: Data and My Stats
     runs-on: ubuntu-latest

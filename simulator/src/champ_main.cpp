@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "champ.hpp"
+#include "simio.hpp"
 
 #ifndef MAYHEM_DEFAULT_RULES
 #define MAYHEM_DEFAULT_RULES "data/mayhem_rules.json"
@@ -22,7 +23,7 @@ using namespace mayhem;
 namespace {
 
 void usage() {
-    std::cout <<
+    simio::out() <<
 R"(ARAM Mayhem all-champion simulator
 
 Usage: mayhem_sim [options]
@@ -217,11 +218,7 @@ bool writeTrace(const Library& lib, const ChampionKit& c, const Build& b, const 
         o << "}";
     }
     o << "\n]}\n";
-    std::FILE* f = std::fopen(path.c_str(), "w");
-    if (!f) { std::cerr << "cannot write " << path << "\n"; return false; }
-    const std::string out = o.str();
-    std::fwrite(out.data(), 1, out.size(), f);
-    std::fclose(f);
+    if (!simio::writeFile(path, o.str())) { simio::err() << "cannot write " << path << "\n"; return false; }
     return true;
 }
 
@@ -247,15 +244,15 @@ std::string summaryJson(const Summary& s) {
 }
 
 void printKit(const ChampionKit& c) {
-    std::printf("%s (%s, %s, parse quality: %s)\n", c.name.c_str(), c.role.c_str(), c.ranged ? "ranged" : "melee",
+    simio::printf("%s (%s, %s, parse quality: %s)\n", c.name.c_str(), c.role.c_str(), c.ranged ? "ranged" : "melee",
                 c.parseQuality.c_str());
-    std::printf("Mayhem: damage dealt x%.2f, taken x%.2f, ability haste %+.0f, attack speed %+.1f%%\n", c.damageDealt,
+    simio::printf("Mayhem: damage dealt x%.2f, taken x%.2f, ability haste %+.0f, attack speed %+.1f%%\n", c.damageDealt,
                 c.damageTaken, c.mayhemAh, c.mayhemAs * 100);
     if (c.hasCn)
-        std::printf("Real Mayhem games: %.1f%% of team damage, %.1f%% of damage taken, %.1f%% win rate\n",
+        simio::printf("Real Mayhem games: %.1f%% of team damage, %.1f%% of damage taken, %.1f%% win rate\n",
                     c.cnDamageShare * 100, c.cnTakenShare * 100, c.cnWinRate * 100);
     for (const auto& a : c.abilities) {
-        std::printf("  %c %-28s cd %5.1fs  %s%s\n", a.slot, a.name.c_str(), a.cooldown,
+        simio::printf("  %c %-28s cd %5.1fs  %s%s\n", a.slot, a.name.c_str(), a.cooldown,
                     a.area == Area::Aoe ? "area" : a.area == Area::Line ? "line" : "single target",
                     a.aura ? ", always on" : "");
         for (const auto& h : a.hits) {
@@ -270,27 +267,27 @@ void printKit(const ChampionKit& c) {
                               : h.target == HitTarget::CurrentHp ? " x target current HP"
                               : h.target == HitTarget::MissingHp ? " x target missing HP"
                                                                  : "";
-            std::printf("      %-8s %s%s%s  (weight %.2f)\n", type, scale.c_str(), tgt, h.perSecond ? " per second" : "",
+            simio::printf("      %-8s %s%s%s  (weight %.2f)\n", type, scale.c_str(), tgt, h.perSecond ? " per second" : "",
                         h.weight);
         }
     }
 }
 
 void printRanked(const Library& lib, const ChampionKit& c, const std::vector<Ranked>& ranked) {
-    std::printf("\n%s: best builds (mean DPS over the whole fight; dying early counts against a build)\n\n",
+    simio::printf("\n%s: best builds (mean DPS over the whole fight; dying early counts against a build)\n\n",
                 c.name.c_str());
-    std::printf("%-4s %7s %6s %7s %8s  %s\n", "#", "DPS", "+-95%", "Kills/m", "Survives", "Build");
+    simio::printf("%-4s %7s %6s %7s %8s  %s\n", "#", "DPS", "+-95%", "Kills/m", "Survives", "Build");
     int i = 0;
     for (const auto& r : ranked) {
-        std::printf("%-4d %7.0f %6.0f %7.2f %7.0f%%  %s\n", ++i, r.summary.meanDps, r.summary.ci95,
+        simio::printf("%-4d %7.0f %6.0f %7.2f %7.0f%%  %s\n", ++i, r.summary.meanDps, r.summary.ci95,
                     r.summary.killsPerMinute, r.summary.survivalRate * 100, buildNames(lib, r.build).c_str());
     }
     if (!ranked.empty()) {
-        std::printf("\nDamage by source for #1:");
+        simio::printf("\nDamage by source for #1:");
         for (int s = 0; s < SrcCount; ++s)
             if (ranked[0].summary.shareBySource[s] > 0.005)
-                std::printf("  %s %.0f%%", kSourceNames[s], ranked[0].summary.shareBySource[s] * 100);
-        std::printf("\n");
+                simio::printf("  %s %.0f%%", kSourceNames[s], ranked[0].summary.shareBySource[s] * 100);
+        simio::printf("\n");
     }
 }
 
@@ -312,7 +309,7 @@ double spearman(std::vector<double> a, std::vector<double> b) {
 
 }  // namespace
 
-int main(int argc, char** argv) {
+int mayhem::cliMain(int argc, char** argv) {
     std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName;
     std::vector<std::string> items, augs;
     bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false;
@@ -333,7 +330,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
         auto next = [&]() -> std::string {
-            if (i + 1 >= argc) { std::cerr << a << " needs a value\n"; std::exit(2); }
+            if (i + 1 >= argc) { simio::err() << a << " needs a value\n"; throw simio::Exit{2}; }
             return argv[++i];
         };
         if (a == "--help" || a == "-h") { usage(); return 0; }
@@ -350,11 +347,11 @@ int main(int argc, char** argv) {
         else if (a == "--augment-slots") {
             const std::string v = next();
             try { augmentSlots = std::stoi(v); } catch (...) { augmentSlots = 0; }
-            if (augmentSlots < 1 || augmentSlots > 6) { std::cerr << "--augment-slots must be 1 to 6, got " << v << "\n"; return 2; }
+            if (augmentSlots < 1 || augmentSlots > 6) { simio::err() << "--augment-slots must be 1 to 6, got " << v << "\n"; return 2; }
         }
         else if (a == "--search") {
             const std::string m = next();
-            if (m != "quick" && m != "smart") { std::cerr << "--search must be quick or smart, got " << m << "\n"; return 2; }
+            if (m != "quick" && m != "smart") { simio::err() << "--search must be quick or smart, got " << m << "\n"; return 2; }
             smartSearch = m == "smart";
         }
         else if (a == "--list") list = true;
@@ -366,15 +363,15 @@ int main(int argc, char** argv) {
         else if (a == "--combo") combo = next();
         else if (a == "--metric") {
             const std::string m = next();
-            if (!parseMetric(m, metric)) { std::cerr << "--metric must be damage, taken, mitigated, healing, shielding or cc, got " << m << "\n"; return 2; }
+            if (!parseMetric(m, metric)) { simio::err() << "--metric must be damage, taken, mitigated, healing, shielding or cc, got " << m << "\n"; return 2; }
         }
         else if (a == "--set") {
             for (const auto& kv : splitList(next())) {
                 const auto eq = kv.find('=');
-                if (eq == std::string::npos) { std::cerr << "--set needs key=value, got " << kv << "\n"; return 2; }
+                if (eq == std::string::npos) { simio::err() << "--set needs key=value, got " << kv << "\n"; return 2; }
                 try {
                     settings[kv.substr(0, eq)] = std::stod(kv.substr(eq + 1));
-                } catch (...) { std::cerr << "--set " << kv << ": not a number\n"; return 2; }
+                } catch (...) { simio::err() << "--set " << kv << ": not a number\n"; return 2; }
             }
         }
         else if (a == "--trials" || a == "--seed" || a == "--threads") {
@@ -384,12 +381,12 @@ int main(int argc, char** argv) {
                 size_t used = 0;
                 n = std::stoll(v, &used);
                 if (used != v.size() || n < 0 || (a != "--seed" && n > 100000000)) throw std::out_of_range(v);
-            } catch (...) { std::cerr << a << " " << v << ": not a number in range\n"; return 2; }
+            } catch (...) { simio::err() << a << " " << v << ": not a number in range\n"; return 2; }
             if (a == "--trials") trials = static_cast<int>(n);
             else if (a == "--seed") seed = n;
             else threads = std::max(1, static_cast<int>(n));
         }
-        else { std::cerr << "unknown option " << a << "\n"; usage(); return 2; }
+        else { simio::err() << "unknown option " << a << "\n"; usage(); return 2; }
     }
 
     Library lib;
@@ -402,7 +399,7 @@ int main(int argc, char** argv) {
             if (c) Library::setCombo(lib.champions[static_cast<size_t>(c - lib.champions.data())], combo);
         }
     } catch (const std::exception& e) {
-        std::cerr << "error: " << e.what() << "\n";
+        simio::err() << "error: " << e.what() << "\n";
         return 1;
     }
     if (trials > 0) lib.optimizer.finalTrials = lib.optimizer.smartFinalTrials = trials;
@@ -411,17 +408,17 @@ int main(int argc, char** argv) {
     lib.extraAugments = extraAugs;
     if (augmentSlots > 0) lib.optimizer.augmentSlots = augmentSlots;
     for (const auto& x : extraAugs)
-        if (!lib.augments.count(x)) { std::cerr << "error: unknown augment '" << x << "'\n"; return 1; }
+        if (!lib.augments.count(x)) { simio::err() << "error: unknown augment '" << x << "'\n"; return 1; }
     lib.optimizer.smart = smartSearch;
     if (seed >= 0) lib.scenario.seed = static_cast<uint64_t>(seed);
 
     if (list && asJson) {
-        std::printf("{\"champions\": [");
+        simio::printf("{\"champions\": [");
         for (size_t i = 0; i < lib.champions.size(); ++i) {
             const auto& c = lib.champions[i];
             std::string pool;
             for (const auto& a : lib.augmentsFor(c, false)) pool += (pool.empty() ? "" : ", ") + jsonStr(a);
-            std::printf("%s{\"id\": %s, \"key\": %d, \"name\": %s, \"role\": %s, \"ranged\": %s, \"combo\": %s, \"augments\": [%s]}",
+            simio::printf("%s{\"id\": %s, \"key\": %d, \"name\": %s, \"role\": %s, \"ranged\": %s, \"combo\": %s, \"augments\": [%s]}",
                         i ? ", " : "", jsonStr(c.id).c_str(), c.championId, jsonStr(c.name).c_str(), jsonStr(c.role).c_str(),
                         c.ranged ? "true" : "false", jsonStr(c.combo).c_str(), pool.c_str());
         }
@@ -432,21 +429,21 @@ int main(int argc, char** argv) {
                 for (size_t i = 0; i < e.roles.size(); ++i) roles += (i ? ", " : "") + jsonStr(e.roles[i]);
                 const std::string extra = (e.group.empty() ? "" : ", \"group\": " + jsonStr(e.group)) +
                                           (e.headliner.empty() ? "" : ", \"headliner\": " + jsonStr(e.headliner));
-                std::printf("%s{\"key\": %s, \"id\": %d, \"name\": %s, \"slot\": %s, \"rarity\": %s, \"roles\": [%s], \"modeled\": %s%s}",
+                simio::printf("%s{\"key\": %s, \"id\": %d, \"name\": %s, \"slot\": %s, \"rarity\": %s, \"roles\": [%s], \"modeled\": %s%s}",
                             first ? "" : ", ", jsonStr(k).c_str(), e.id, jsonStr(e.name).c_str(), jsonStr(e.slot).c_str(),
                             jsonStr(e.rarity).c_str(), roles.c_str(), e.stats.empty() && e.effects.empty() ? "false" : "true",
                             extra.c_str());
                 first = false;
             }
         };
-        std::printf("],\n \"items\": [");
+        simio::printf("],\n \"items\": [");
         effects(lib.items);
-        std::printf("],\n \"augments\": [");
+        simio::printf("],\n \"augments\": [");
         effects(lib.augments);
-        std::printf("],\n \"headliners\": [");
+        simio::printf("],\n \"headliners\": [");
         for (size_t i = 0; i < lib.headliners.size(); ++i) {
             const auto& h = lib.headliners[i];
-            std::printf("%s{\"key\": %s, \"name\": %s, \"augment_slots\": %d, \"level_cap\": %d, \"empowerments\": %d, \"stickers\": %d}",
+            simio::printf("%s{\"key\": %s, \"name\": %s, \"augment_slots\": %d, \"level_cap\": %d, \"empowerments\": %d, \"stickers\": %d}",
                         i ? ", " : "", jsonStr(h.key).c_str(), jsonStr(h.name).c_str(), h.augmentSlots, h.levelCap,
                         h.empowerments, h.stickers);
         }
@@ -465,14 +462,14 @@ int main(int argc, char** argv) {
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"realistic", r.realistic}};
-        std::printf("],\n \"settings\": [");
+        simio::printf("],\n \"settings\": [");
         bool first = true;
         for (const auto& [k, desc] : Library::settingKeys()) {
-            std::printf("%s{\"key\": %s, \"default\": %s, \"description\": %s}", first ? "" : ", ", jsonStr(k).c_str(),
+            simio::printf("%s{\"key\": %s, \"default\": %s, \"description\": %s}", first ? "" : ", ", jsonStr(k).c_str(),
                         num(defaults.at(k)).c_str(), jsonStr(desc).c_str());
             first = false;
         }
-        std::printf("],\n \"enemies\": [");
+        simio::printf("],\n \"enemies\": [");
         Scenario pool = lib.scenario;
         if (lib.enemyPool.isObject()) pool.applyEnemyPool(lib.enemyPool);
         for (auto& e : pool.enemies) lib.equipEnemy(e, pool.enemyLevel);
@@ -484,7 +481,7 @@ int main(int argc, char** argv) {
         for (size_t i = 0; i < pool.enemies.size(); ++i) {
             const auto& e = pool.enemies[i];
             const auto it = lib.mayhemDamageTaken.find(e.championId);
-            std::printf("%s{\"id\": %s, \"name\": %s, \"weight\": %s, \"hp\": %s, \"armor\": %s, \"mr\": %s, "
+            simio::printf("%s{\"id\": %s, \"name\": %s, \"weight\": %s, \"hp\": %s, \"armor\": %s, \"mr\": %s, "
                         "\"damage_share\": %s, \"phys_share\": %s, \"cc\": %s, \"damage_taken\": %s, \"items\": %s, "
                         "\"augments\": %s, \"damage_power\": %s}",
                         i ? ", " : "", jsonStr(e.id).c_str(), jsonStr(e.name).c_str(), num(e.weight).c_str(),
@@ -493,21 +490,21 @@ int main(int argc, char** argv) {
                         num(it != lib.mayhemDamageTaken.end() ? it->second : e.damageTaken).c_str(),
                         names(e.items).c_str(), names(e.augments).c_str(), num(e.power).c_str());
         }
-        std::printf("]}\n");
+        simio::printf("]}\n");
         return 0;
     }
     if (list) {
-        std::printf("Champions (%zu):\n", lib.champions.size());
-        for (const auto& c : lib.champions) std::printf("  %-14s %-9s parse %s\n", c.id.c_str(), c.role.c_str(), c.parseQuality.c_str());
-        std::printf("\nItems:\n");
-        for (const auto& [k, e] : lib.items) std::printf("  %-20s %-30s %s\n", k.c_str(), e.name.c_str(), e.confidence.c_str());
-        std::printf("\nAugments:\n");
-        for (const auto& [k, e] : lib.augments) std::printf("  %-20s %-22s %-9s %s\n", k.c_str(), e.name.c_str(), e.rarity.c_str(), e.confidence.c_str());
+        simio::printf("Champions (%zu):\n", lib.champions.size());
+        for (const auto& c : lib.champions) simio::printf("  %-14s %-9s parse %s\n", c.id.c_str(), c.role.c_str(), c.parseQuality.c_str());
+        simio::printf("\nItems:\n");
+        for (const auto& [k, e] : lib.items) simio::printf("  %-20s %-30s %s\n", k.c_str(), e.name.c_str(), e.confidence.c_str());
+        simio::printf("\nAugments:\n");
+        for (const auto& [k, e] : lib.augments) simio::printf("  %-20s %-22s %-9s %s\n", k.c_str(), e.name.c_str(), e.rarity.c_str(), e.confidence.c_str());
         return 0;
     }
     if (!kitName.empty()) {
         const ChampionKit* c = lib.find(kitName);
-        if (!c) { std::cerr << "unknown champion " << kitName << "\n"; return 2; }
+        if (!c) { simio::err() << "unknown champion " << kitName << "\n"; return 2; }
         printKit(*c);
         return 0;
     }
@@ -515,7 +512,7 @@ int main(int argc, char** argv) {
     try {
         if (!champName.empty()) {
             const ChampionKit* c = lib.find(champName);
-            if (!c) { std::cerr << "unknown champion " << champName << "\n"; return 2; }
+            if (!c) { simio::err() << "unknown champion " << champName << "\n"; return 2; }
             if (teamMode) {
                 // "Lulu" or "Lulu:items=a+b:augs=c+d", each with its most popular build unless given.
                 auto pickOf = [&](const std::string& entry) {
@@ -558,44 +555,44 @@ int main(int argc, char** argv) {
                     !writeTrace(lib, *c, tr.members.front().build, tr.members.front().scenario, tr.members.front().summary, tracePath))
                     return 1;
                 if (asJson) {
-                    std::printf("{\"mode\": \"team\", \"trials\": %d, \"win_rate\": %.4f, \"fight_length\": %.2f, \"team_dps\": %.1f, "
+                    simio::printf("{\"mode\": \"team\", \"trials\": %d, \"win_rate\": %.4f, \"fight_length\": %.2f, \"team_dps\": %.1f, "
                                 "\"enemy_dps\": %.1f", n, tr.winRate, tr.fightLength, tr.teamDps, tr.enemyDps);
                     for (int s = 0; s < 2; ++s) {
                         const auto& list = s ? tr.foes : tr.members;
-                        std::printf(", \"%s\": [", s ? "enemies" : "members");
+                        simio::printf(", \"%s\": [", s ? "enemies" : "members");
                         for (size_t i = 0; i < list.size(); ++i) {
                             const auto& m = list[i];
-                            std::printf("%s{\"champion\": %s, \"name\": %s, \"role\": %s, \"share\": %.4f, \"time_alive\": %.2f, "
+                            simio::printf("%s{\"champion\": %s, \"name\": %s, \"role\": %s, \"share\": %.4f, \"time_alive\": %.2f, "
                                         "\"survival\": %.4f, \"build\": %s, \"summary\": %s}",
                                         i ? ", " : "", jsonStr(m.kit->id).c_str(), jsonStr(m.kit->name).c_str(),
                                         jsonStr(m.kit->role).c_str(), m.share, m.teamTimeAlive, m.teamSurvival,
                                         buildJson(m.build).c_str(), summaryJson(m.summary).c_str());
                         }
-                        std::printf("]");
+                        simio::printf("]");
                     }
-                    std::printf(", \"timeline\": [");
+                    simio::printf(", \"timeline\": [");
                     for (size_t i = 0; i < tr.timeline.size(); ++i) {
                         const auto& e = tr.timeline[i];
                         const auto& who = (e.side ? tr.foes : tr.members)[e.index];
-                        std::printf("%s{\"t\": %.2f, \"side\": \"%s\", \"champion\": %s}", i ? ", " : "", e.t,
+                        simio::printf("%s{\"t\": %.2f, \"side\": \"%s\", \"champion\": %s}", i ? ", " : "", e.t,
                                     e.side ? "enemy" : "ally", jsonStr(who.kit->id).c_str());
                     }
-                    std::printf("]}\n");
+                    simio::printf("]}\n");
                 } else {
-                    std::printf("%zuv%zu: your team wins %.0f%% of fights; a fight lasts %.1f s (median).\n", mine.size(), theirs.size(), tr.winRate * 100,
+                    simio::printf("%zuv%zu: your team wins %.0f%% of fights; a fight lasts %.1f s (median).\n", mine.size(), theirs.size(), tr.winRate * 100,
                                 tr.fightLength);
-                    std::printf("Your team deals %.0f damage per second, the enemy team %.0f.\n", tr.teamDps, tr.enemyDps);
+                    simio::printf("Your team deals %.0f damage per second, the enemy team %.0f.\n", tr.teamDps, tr.enemyDps);
                     for (int s = 0; s < 2; ++s) {
-                        std::printf("\n%s\n", s ? "Enemy team" : "Your team");
+                        simio::printf("\n%s\n", s ? "Enemy team" : "Your team");
                         for (const auto& m : s ? tr.foes : tr.members)
-                            std::printf("  %-14s %6.0f DPS %5.1f%% of the team's damage, standing %4.1f s, survives %3.0f%%  %s\n",
+                            simio::printf("  %-14s %6.0f DPS %5.1f%% of the team's damage, standing %4.1f s, survives %3.0f%%  %s\n",
                                         m.kit->id.c_str(), m.summary.meanDps, m.share * 100, m.teamTimeAlive,
                                         m.teamSurvival * 100, buildNames(lib, m.build).c_str());
                     }
-                    std::printf("\nA typical fight:");
+                    simio::printf("\nA typical fight:");
                     for (const auto& e : tr.timeline)
-                        std::printf(" %.1fs %s%s;", e.t, e.side ? "enemy " : "", (e.side ? tr.foes : tr.members)[e.index].kit->id.c_str());
-                    std::printf("\n");
+                        simio::printf(" %.1fs %s%s;", e.t, e.side ? "enemy " : "", (e.side ? tr.foes : tr.members)[e.index].kit->id.c_str());
+                    simio::printf("\n");
                 }
                 return 0;
             }
@@ -627,11 +624,11 @@ int main(int argc, char** argv) {
             if (!tracePath.empty() && !writeTrace(lib, *c, ranked.front().build, sc, ranked.front().summary, tracePath, metric))
                 return 1;
             if (asJson) {
-                std::printf("{\"champion\": %s, \"builds\": [", jsonStr(c->id).c_str());
+                simio::printf("{\"champion\": %s, \"builds\": [", jsonStr(c->id).c_str());
                 for (size_t i = 0; i < ranked.size(); ++i)
-                    std::printf("%s{\"build\": %s, \"summary\": %s}", i ? ", " : "", buildJson(ranked[i].build).c_str(),
+                    simio::printf("%s{\"build\": %s, \"summary\": %s}", i ? ", " : "", buildJson(ranked[i].build).c_str(),
                                 summaryJson(ranked[i].summary).c_str());
-                std::printf("]}\n");
+                simio::printf("]}\n");
             } else {
                 printKit(*c);
                 printRanked(lib, *c, ranked);
@@ -662,11 +659,11 @@ int main(int argc, char** argv) {
                             writeTrace(lib, c, ranked.front().build, lib.scenarioFor(c), ranked.front().summary,
                                        traceDir + "/" + c.id + ".json");
                         std::lock_guard<std::mutex> lock(logMu);
-                        std::fprintf(stderr, "\r%zu/%zu %-14s", i + 1, lib.champions.size(), c.id.c_str());
+                        simio::eprintf("\r%zu/%zu %-14s", i + 1, lib.champions.size(), c.id.c_str());
                     }
                 });
             for (auto& th : pool) th.join();
-            std::fprintf(stderr, "\n");
+            simio::eprintf("\n");
             rows.erase(std::remove_if(rows.begin(), rows.end(), [](const Row& r) { return !r.c; }), rows.end());
             std::stable_sort(rows.begin(), rows.end(),
                              [](const Row& a, const Row& b) { return a.best.summary.meanDps > b.best.summary.meanDps; });
@@ -681,38 +678,39 @@ int main(int argc, char** argv) {
             const double rho = sim.size() > 2 ? spearman(sim, real) : 0.0;
 
             if (asJson) {
-                std::printf("{\"spearman_vs_cn_damage_share\": %.3f, \"champions\": [\n", rho);
+                simio::printf("{\"spearman_vs_cn_damage_share\": %.3f, \"champions\": [\n", rho);
                 for (size_t i = 0; i < rows.size(); ++i) {
                     const auto& r = rows[i];
-                    std::printf("%s{\"champion\": %s, \"name\": %s, \"role\": %s, \"parse_quality\": %s, "
+                    simio::printf("%s{\"champion\": %s, \"name\": %s, \"role\": %s, \"parse_quality\": %s, "
                                 "\"cn_damage_share\": %s, \"build\": %s, \"summary\": %s}",
                                 i ? ",\n" : "", jsonStr(r.c->id).c_str(), jsonStr(r.c->name).c_str(),
                                 jsonStr(r.c->role).c_str(), jsonStr(r.c->parseQuality).c_str(),
                                 r.c->hasCn ? std::to_string(r.c->cnDamageShare).c_str() : "null",
                                 buildJson(r.best.build).c_str(), summaryJson(r.best.summary).c_str());
                 }
-                std::printf("\n]}\n");
+                simio::printf("\n]}\n");
             } else {
-                std::printf("%-4s %-14s %-9s %-7s %6s %8s %7s  %s\n", "#", "Champion", "Role", "Parse", "DPS",
+                simio::printf("%-4s %-14s %-9s %-7s %6s %8s %7s  %s\n", "#", "Champion", "Role", "Parse", "DPS",
                             "Survives", "Real dmg", "Best build");
                 int i = 0;
                 for (const auto& r : rows) {
                     char cn[16] = "  -";
                     if (r.c->hasCn) std::snprintf(cn, sizeof cn, "%5.1f%%", r.c->cnDamageShare * 100);
-                    std::printf("%-4d %-14s %-9s %-7s %6.0f %7.0f%% %7s  %s\n", ++i, r.c->id.c_str(), r.c->role.c_str(),
+                    simio::printf("%-4d %-14s %-9s %-7s %6.0f %7.0f%% %7s  %s\n", ++i, r.c->id.c_str(), r.c->role.c_str(),
                                 r.c->parseQuality.c_str(), r.best.summary.meanDps, r.best.summary.survivalRate * 100, cn,
                                 buildNames(lib, r.best.build).c_str());
                 }
-                std::printf("\nRank correlation between simulated DPS and real-game damage share "
+                simio::printf("\nRank correlation between simulated DPS and real-game damage share "
                             "(champions with a good parse): %.2f over %zu champions\n",
                             rho, sim.size());
             }
             return 0;
         }
     } catch (const std::exception& e) {
-        std::cerr << "error: " << e.what() << "\n";
+        simio::err() << "error: " << e.what() << "\n";
         return 1;
     }
     usage();
     return 2;
 }
+

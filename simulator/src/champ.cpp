@@ -1,4 +1,5 @@
 #include "champ.hpp"
+#include "simio.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -34,11 +35,9 @@ double get(const Bag& b, const std::string& key, double fallback) {
 namespace {
 
 std::string readFile(const std::string& path) {
-    std::ifstream in(path, std::ios::binary);
-    if (!in) throw std::runtime_error("cannot open " + path);
-    std::ostringstream ss;
-    ss << in.rdbuf();
-    return ss.str();
+    std::string data;
+    if (!simio::readFile(path, data)) throw std::runtime_error("cannot open " + path);
+    return data;
 }
 
 std::string dirOf(const std::string& path) {
@@ -471,9 +470,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     const std::string game = gameDir.empty() ? dir : gameDir;
     // A game-data dir may hold only some files (data/removed: augments only); the rest come from the live data.
     // A dir without even augments.json is a wrong path: no fallback, so it fails loudly.
-    const bool partial = game != dir && std::ifstream(game + "/augments.json").good();
+    const bool partial = game != dir && simio::exists(game + "/augments.json");
     auto gameFile = [&](const std::string& name) {
-        return partial && !std::ifstream(game + "/" + name) ? dir + "/" + name : game + "/" + name;
+        return partial && !simio::exists(game + "/" + name) ? dir + "/" + name : game + "/" + name;
     };
     const json::Value root = json::parse(readFile(rulesPath));
     const json::Value& r = root["rules"];
@@ -565,8 +564,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
         lib.mayhemDamageTaken[lib.champions.back().championId] = lib.champions.back().damageTaken;
     }
     // Recommended combos: the order each champion casts abilities in when several are ready.
-    std::ifstream comboFile(dir + "/combos.json");
-    if (comboFile) {
+    if (simio::exists(dir + "/combos.json")) {
         const json::Value combos = json::parse(readFile(dir + "/combos.json"));
         for (auto& c : lib.champions) {
             const std::string combo = combos[c.id].asString();
@@ -578,8 +576,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     const std::string pool = root["scenario"]["enemy_pool"].asString();
     if (!pool.empty()) lib.enemyPool = json::parse(readFile(dir + "/" + pool));
     // Headliner pieces and stat shards (data/headliners.json): extra "augments" tagged with their headliner.
-    std::ifstream hlFile(dir + "/headliners.json");
-    if (hlFile) {
+    if (simio::exists(dir + "/headliners.json")) {
         const json::Value hl = json::parse(readFile(dir + "/headliners.json"));
         for (auto& [key, e] : loadEffects(hl["augments"], "augment"))
             if (!lib.augments.count(key)) lib.augments[key] = e;
@@ -598,9 +595,8 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     }
     // A game-data dir (the PBE patch) carries its own pools; otherwise use the live ones.
     std::string poolPath = game + "/augment_pools.json";
-    if (!std::ifstream(poolPath)) poolPath = dir + "/augment_pools.json";
-    std::ifstream poolFile(poolPath);
-    if (poolFile) {
+    if (!simio::exists(poolPath)) poolPath = dir + "/augment_pools.json";
+    if (simio::exists(poolPath)) {
         const json::Value pools = json::parse(readFile(poolPath));
         for (const auto& [id, list] : pools["pools"].obj) {
             auto& out = lib.augmentPools[std::stoi(id)];

@@ -77,6 +77,21 @@ make                          # builds yunara_sim and mayhem_sim
 make test                     # both test suites
 ```
 
+## CMake, unit tests, the C interface and parity
+
+The same programs also build with CMake, which adds the `mayhem_core` library and the GoogleTest unit tests:
+
+```sh
+cmake -S simulator -B simulator/build -DCMAKE_BUILD_TYPE=Release && cmake --build simulator/build -j
+ctest --test-dir simulator/build --output-on-failure      # tests/unit plus the older sanity checks
+emcmake cmake -S simulator -B simulator/build-wasm && cmake --build simulator/build-wasm --target mayhem_sim
+python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js
+```
+
+- **C interface** (`src/mayhem_capi.h`): how the PC app and the native 3D viewer link the simulator. `mayhem_run` takes `mayhem_sim`'s arguments and returns exactly what the command line prints. Data files can be handed over in memory (`mayhem_add_file`), and traces a run writes stay in memory (`mayhem_take_file`), so nothing touches the disk.
+- **Parity**: `tools/wasm_parity.py` runs every pinned snapshot case plus listing, kit, trace, PBE and error cases natively and in WebAssembly (Node, one thread like the site) and fails on any byte that differs. CI runs it on every pull request, and builds and unit-tests on Windows (MSVC) too.
+- **Same bits everywhere**: every build turns off fused multiply-add contraction, math goes through `src/detmath.hpp` (log, cos, acos, atan copied from FreeBSD's msun; `powi` for whole powers), and sorts that compare one key are `std::stable_sort`. New code must keep to that; `tests/unit/detmath_test.cpp` pins the bits.
+
 ## How a champion is built
 
 `tools/build_champion_pool.py` writes `data/champions.json` from:
