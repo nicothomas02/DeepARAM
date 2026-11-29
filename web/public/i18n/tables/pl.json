@@ -185,5 +185,9 @@
  "Nerfed": "Osłabiony",
  "Changed in the new patch. Its numbers here are still from the last patch.": "Zmieniony w nowym patchu. Jego liczby tutaj wciąż pochodzą z poprzedniego patcha.",
  "Top picker": "Najczęściej wybiera",
- "The champion who picks this augment most often.": "Bohater, który najczęściej wybiera to wzmocnienie."
+ "The champion who picks this augment most often.": "Bohater, który najczęściej wybiera to wzmocnienie.",
+ "Used for": "Do czego",
+ "What it's for, in the Mayhem shop's own words.": "Do czego służy, słowami samego sklepu w Mayhem.",
+ "Best with": "Najlepiej z",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Trzech najlepszych sojuszników każdego bohatera według wzrostu współczynnika zwycięstw: o ile częściej wygrywają razem, niż wynika z ich własnych współczynników. Tylko sojusznicy obecni w co najmniej 0,8% jego gier (jak na stronach bohaterów)."
 }

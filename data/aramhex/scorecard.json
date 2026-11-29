@@ -90,13 +90,13 @@
    "items": {
     "deepscore": {
      "n": 519,
-     "hit": 0.956,
-     "lead": 0.037
+     "hit": 0.954,
+     "lead": 0.0364
     },
     "popular": {
      "n": 519,
-     "hit": 0.672,
-     "lead": 0.0045
+     "hit": 0.674,
+     "lead": 0.0042
     }
    },
    "champions": {

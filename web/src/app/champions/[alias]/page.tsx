@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
-import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS } from "@/lib/augment-skills";
+import { AUGMENT_SKILLS, CHAMPION_SKILLS } from "@/lib/augment-skills";
+import { championSplit } from "@/lib/quick-build";
+import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
 import { Breadcrumbs } from "@/components/JsonLd";
@@ -18,15 +20,16 @@ import { tierOfScore } from "@/lib/deepscore-scale";
 
 import BuildWhy from "@/components/champion/BuildWhy";
 import BracketRates from "@/components/champion/BracketRates";
+import PooledTag from "@/components/champion/PooledTag";
 import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
 import { notFound } from "next/navigation";
-import { championAliases, championSummary, champList, livePlus, type RadarAxis } from "@/lib/champions";
+import { championAliases, championSummary, champList, type RadarAxis } from "@/lib/champions";
 import { TfCard, TfPerf, TfStrip, TfTier, TimeframePicker } from "@/components/champion/Timeframe";
 import { historyPatches } from "@/lib/champion-history";
 import { matchesByPatch } from "@/lib/sample";
-import { closeCall, fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES } from "@/lib/card-score";
+import { closeCall, fewPlayersSpell, FLASH, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { rareSpellWhy } from "@/lib/rare-spells";
 import { buildLabel } from "@/lib/build-labels";
 import {
@@ -81,9 +84,8 @@ import {
 } from "@/lib/fill";
 import { itemTier, rewardItems } from "@/lib/items";
 import { championAugmentStages, championEstimates } from "@/lib/estimates";
-import { bracketAugmentScores } from "@/lib/bracket-augments";
 import { augmentTiers } from "@/lib/augment-tiers";
-import { augmentScores, byScore, rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, byScore, offeredAlone, rankedAugments } from "@/lib/champion-augments";
 import { SITUATIONS } from "@/lib/situations";
 import StyleTabs from "@/components/champion/StyleTabs";
 import { tiedWith } from "@/lib/build-plan";
@@ -101,6 +103,9 @@ import { publicPair } from "@/lib/synergy-picks";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { augmentBuilds, buildChangers, CHANGES_BUILD } from "@/lib/augment-builds";
 import AugmentBuildPicker from "@/components/champion/AugmentBuildPicker";
+import CritPicker from "@/components/champion/CritPicker";
+import { critPool } from "@/lib/crit-amounts";
+import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
 import Synergies from "@/components/Synergies";
 import { championSynergies, fewGames } from "@/lib/synergies";
@@ -249,7 +254,7 @@ export async function generateMetadata({
     c.winRate !== undefined
       ? ` ${c.tier} tier, ${pct(c.winRate)} win rate on patch ${patchName(c.patch)}.`
       : "";
-  const best = rankedAugments(c.alias).slice(0, 3);
+  const best = rankedAugments(c.alias).filter((a) => offeredAlone(a.id)).slice(0, 3);
   const augs = best.length
     ? ` Best augments: ${best.map((a) => a.name).join(", ")}.`
     : "";
@@ -344,9 +349,6 @@ export default async function ChampionPage({
   );
   if (!c || !p) notFound();
   const all = champList();
-  // The header's default "{live}+" numbers (lib/champions.ts livePlus); "{live} only" shows the live patch's.
-  const plusAll = livePlus().stats;
-  const plus = plusAll.find((x) => x.name === c.alias) ?? null;
   const info = p.itemInfo;
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
@@ -365,28 +367,25 @@ export default async function ChampionPage({
     situ: typeof p.situational,
     rush: number[],
     swaps: typeof p.augmentSwaps,
+    // The card's build-style tab, for the crit picker (null on a card without tabs).
+    tab: number | null = null,
     // The card's whole build, for the "Replaces" note on situational items that share an item limit with one of it.
     owned = [...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])],
-  ) => (
-    <>
-      <div className="cp-best cp-best-wide">
-        <h4>
-          <T ns={NS}>{(core.full ?? []).length ? "Full build" : "Best core build"}</T>
-          {p.coreFromEarlier && (
-            <>
-              {" "}
-              <small className="cp-stale-tag" title="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items.">
-                <T ns={NS}>Estimated</T>
-              </small>
-            </>
-          )}
-        </h4>
+  ) => {
+    // The path as drawn below: the first-buy lead, the core in buying order, then the full build's later picks.
+    const lead = leadOf(core);
+    const path = [
+      ...(lead !== undefined ? [{ id: lead, full: true }] : []),
+      ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
+      ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
+    ];
+    const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
               the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
-          {leadOf(core) !== undefined && (
+          {lead !== undefined && (
             <li className="cp-full-pick" title="Most players buy it as their first legendary">
-              <ItemIcon id={leadOf(core)!} info={info} named />
+              <ItemIcon id={lead} info={info} named />
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
@@ -401,12 +400,36 @@ export default async function ChampionPage({
             );
           })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
-          {(core.full ?? []).filter((r) => r.items[0] !== leadOf(core)).map((r) => (
+          {(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
               <ItemIcon id={r.items[0]} info={info} named />
             </li>
           ))}
         </ol>
+    );
+    return (
+    <>
+      <div className="cp-best cp-best-wide">
+        <h4>
+          <T ns={NS}>{(core.full ?? []).length ? "Full build" : "Best core build"}</T>
+          {p.coreFromEarlier && (
+            <>
+              {" "}
+              <small className="cp-stale-tag" title="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items.">
+                <T ns={NS}>Estimated</T>
+              </small>
+            </>
+          )}
+        </h4>
+        {/* Crit from augments or Stat Anvils re-plans the path with the apps' build engine (CritPicker.tsx): only where
+            the path has a crit item and the champion's pool has crit augments. */}
+        {critAugs.length > 0 && path.some((x) => critItems.has(x.id % 10000)) ? (
+          <CritPicker alias={c.alias} tab={tab} augments={critAugs} card={path.map((x) => ({ id: x.id, name: info[x.id]?.name ?? "" }))} full={path.map((x) => x.full)}>
+            {pathList}
+          </CritPicker>
+        ) : (
+          pathList
+        )}
         <BuildWhy
           why={buildWhy(c.alias, cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots).filter((i) => i !== core.boots))}
           champion={c.name}
@@ -530,18 +553,19 @@ export default async function ChampionPage({
         </div>
       )}
     </>
-  );
+    );
+  };
   // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts).
   const scores = augmentScores(c.alias);
-  // The augment list by skill bracket, live patch only (lib/bracket-augments.ts); null hides the bracket switch.
-  const bracketMaps = bracketAugmentScores(c.alias);
+  // The card's crit picker (buildPlan): the crit augments of the champion's pool, best first, and the crit items.
+  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(byScore(scores)).map((a) => a.id)).map((id) => ({
+    id,
+    name: AUG_NAMES[id] ?? "",
+    rarity: p.augments.find((a) => a.id === id)?.rarity ?? "",
+  }));
+  const critItems = new Set(Object.entries(damageTypes().items).filter(([, tags]) => tags.includes("crit")).map(([id]) => Number(id)));
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
   const everywhere = Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore]));
-  const bracketAugs = bracketMaps
-    ? Object.fromEntries(Object.entries(bracketMaps).map(([b, m]) => [b, Object.fromEntries(m!)]))
-    : null;
-  // The same on the live patch's games alone, for the table's "This patch only" switch.
-  const patchScores = augmentScores(c.alias, true);
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
   const pickStages = championAugmentStages(p.augments);
   const augRows = p.augments
@@ -554,7 +578,6 @@ export default async function ChampionPage({
       pooled: undefined,
       stages: pickStages.get(a.id),
       deepScore: scores.get(a.id),
-      patchScore: patchScores.get(a.id),
       // The win rate boost and the DeepScore hover's win-rate-point lead are for the signed-in owner only (Riot's
       // developer policy, lib/owner-view.ts): AugmentTable fetches them after sign-in.
       lift: undefined,
@@ -563,6 +586,9 @@ export default async function ChampionPage({
       changesBuild: changers.has(a.id),
     }))
     .sort(byScore(scores));
+  // The card's picks: augments the game offers on their own (offeredAlone; Flashbang only comes with Flashy). The table
+  // below still lists every augment.
+  const pickRows = augRows.filter((a) => offeredAlone(a.id));
   const synergyPairs = augmentSynergy(c.alias, augRows.map((a) => a.id));
   // The Augment synergies panel: a short, curated list (Nico 2026-11-24: "don't need as many as 32… realistic, compounding,
   // not repeated"). Confirmed-mechanic pairs that add to each other, both augments taken by at least a quarter as many of
@@ -592,7 +618,7 @@ export default async function ChampionPage({
   // Nico's per-champion order (lib/augment-skills.ts) replaces the best order on the cards; it has no stats of its own.
   const pinnedSkill = CHAMPION_SKILLS[c.alias] ?? null;
   // Nico's split (Katarina: Q to 3, then max E), shown before the order.
-  const skillSplit = CHAMPION_SPLITS[c.alias] ?? null;
+  const skillSplit = championSplit(c.alias);
   const detail = detailDate();
   const rawSpells = fillSpells(c.alias, c.winRate ?? 0.5);
   const spellsEstimated = rawSpells.some((r) => r.estimated);
@@ -600,7 +626,7 @@ export default async function ChampionPage({
   // their most-picked-first order.
   // Real spell pairs (AramHex) lead only with a real following, the same 1/4 rule as builds, so a pair a few percent
   // of players take can't top the card on win rate alone (Ghost + Barrier over Flash on Ahri).
-  const spells = spellsEstimated ? rawSpells : leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES);
+  const spells = spellsEstimated ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
   const bestSpells = spells[0];
   // The champion's own reason for its rare leading pair (lib/rare-spells.ts); other rows keep the generic line.
   const spellWhyOf = (r: (typeof spells)[number]) =>
@@ -678,7 +704,7 @@ export default async function ChampionPage({
             {bestSpells ? (
               <>
                 <Spells r={bestSpells} />
-                {fewPlayersSpell(bestSpells, spells) && <FewPlayers spellPickRate={bestSpells.pickRate} {...spellWhyOf(bestSpells)} />}
+                {fewPlayersSpell(bestSpells, spells, 0.25, true) && <FewPlayers spellPickRate={bestSpells.pickRate} spellFlash={bestSpells.spells.some((s) => s.id === FLASH)} {...spellWhyOf(bestSpells)} />}
                 {!spellsEstimated && closeCall(spells) && <CloseCall />}
                 <small className="cp-stale-tag">
                   <T ns={NS}>Estimated</T>
@@ -703,8 +729,8 @@ export default async function ChampionPage({
   // Augments for a style: the champion's ranking, kept to those whose build tags fit the style (estimated).
   const styleAugs = (ids: number[]) => {
     const keep = new Set(ids);
-    const fit = augRows.filter((a) => keep.has(a.id));
-    return fit.length >= 3 ? fit : augRows;
+    const fit = pickRows.filter((a) => keep.has(a.id));
+    return fit.length >= 3 ? fit : pickRows;
   };
   // AP Ashe with Archmage (lib/archmage-route.ts): the haste that keeps Hawkshot and R refreshing each other, the items
   // that reach it first, then the rest of the build.
@@ -760,7 +786,7 @@ export default async function ChampionPage({
             )}
           </div>
         )}
-        <Keys keys={pinnedSkill ?? skill!.max} />
+        <Keys keys={pinnedSkill ?? skill!.max} labels={rankUpLabels(c.alias)} />
         {!pinnedSkill && skill && (
           <div className="cp-mini">
             <RatedCells r={skill} />
@@ -770,7 +796,7 @@ export default async function ChampionPage({
           <div key={a.augment} className="cp-aug-skill">
             <img className="cp-icon round" src={`/icons/augments/${a.augment}.webp`} alt="" width={22} height={22} />
             <T ns={NS} v={{ augment: AUG_NAMES[a.augment] ?? "" }}>{"With {augment}"}</T>
-            <Keys keys={a.skills} />
+            <Keys keys={a.skills} labels={rankUpLabels(c.alias)} />
           </div>
         ))}
         <small className="cp-stale-tag">
@@ -843,7 +869,7 @@ export default async function ChampionPage({
   // The glance row follows the card's default build (the first tab: best DeepScore).
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
-  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : augRows;
+  const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
   const matches = matchesByPatch();
 
   return (
@@ -872,7 +898,8 @@ export default async function ChampionPage({
             {detail && (
               <>
                 {" · "}
-                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />
+                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />{" "}
+                <PooledTag patch={patchName(c.patch)} />
               </>
             )}
           </span>
@@ -907,13 +934,6 @@ export default async function ChampionPage({
               alias={c.alias}
               patches={c.patches}
               matches={matches}
-              plus={
-                plus ? (
-                  <span className={`cp-tier chip tier-${plus.tier.toLowerCase()}`} title="Tier">
-                    {plus.tier}
-                  </span>
-                ) : undefined
-              }
             >
               <span className={`cp-tier chip tier-${c.tier.toLowerCase()}`} title="Tier">
                 {c.tier}
@@ -926,27 +946,6 @@ export default async function ChampionPage({
             alias={c.alias}
             patches={c.patches}
             matches={matches}
-            plus={
-              plus ? (
-                <div className="cp-strip">
-                  <Cell
-                    value={<WinRate p={plus.win_rate} n={plus.sample} />}
-                    label="Win rate"
-                    tone={plus.win_rate >= 0.52 ? "up" : plus.win_rate <= 0.48 ? "down" : undefined}
-                  />
-                  <Cell value={pct(plus.pick_rate)} label="Pick rate" />
-                  {plus.total > 0 && <Cell value={`~${plus.total.toLocaleString("en-US")}`} label="Games" />}
-                  <div className="cp-cell">
-                    <b>#{plus.rank}</b>
-                    <small>
-                      <T ns={NS} v={{ n: plusAll.length }}>
-                        {"of {n} by DeepScore"}
-                      </T>
-                    </small>
-                  </div>
-                </div>
-              ) : undefined
-            }
           >
                 <div className="cp-strip">
                 <Cell
@@ -1007,7 +1006,7 @@ export default async function ChampionPage({
             )}
             {(pinnedSkill || glanceSkill) && (
               <span className="cp-glance-part">
-                <Keys keys={pinnedSkill ?? glanceSkill!.max} />
+                <Keys keys={pinnedSkill ?? glanceSkill!.max} labels={rankUpLabels(c.alias)} split={skillSplit} />
               </span>
             )}
           </a>
@@ -1022,7 +1021,8 @@ export default async function ChampionPage({
           {p.builds.length > 1 ? (
             <StyleTabs
               whole
-              tabs={p.builds.map((b) => ({
+              param="build"
+              tabs={p.builds.map((b, i) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
                 share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
@@ -1031,7 +1031,7 @@ export default async function ChampionPage({
                   styleAugs(b.augments),
                   b.skills[0] ?? bestSkill,
                   <>
-                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps)}
+                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
                     {b.archmage && archmageTile(b.archmage)}
                   </>,
                   true,
@@ -1039,7 +1039,7 @@ export default async function ChampionPage({
               }))}
             />
           ) : (
-            cardTiles(bestStart, augRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
+            cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
           )}
       </section>
       </TfCard>
@@ -1068,10 +1068,10 @@ export default async function ChampionPage({
               {(() => {
                 const br = championBrackets(c.alias, c.patch);
                 return br ? (
-                  <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} active={!!bracketAugs} patch={patchName(c.patch)} />
+                  <BracketRates rates={br.rates} borrowed={br.patch !== c.patch ? br.patch : null} />
                 ) : null;
               })()}
-              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} patch={patchName(c.patch)} brackets={bracketAugs ?? undefined} everywhere={everywhere} />
+              <AugmentTable rows={augRows} champion={c.alias} synergy={synergyPairs.map(publicPair)} everywhere={everywhere} patch={patchName(c.patch)} />
             </Panel>
           )}
           {/* Augment synergies (Nico, 2026-11-20): pairs worth more than the sum of their parts, from confirmed
@@ -1359,7 +1359,7 @@ export default async function ChampionPage({
               <ShowMore total={p.skills.length} limit={5}>
                 {p.skills.map((s, i) => (
                   <Row key={i} rank={i + 1} cells={<RatedCells r={s} />}>
-                    <Keys keys={s.max} />
+                    <Keys keys={s.max} labels={rankUpLabels(c.alias)} />
                     {i > 0 && tiedWith(p.skills[0], s) && (
                       <small className="cp-tied" title="Within noise of the top pick: either is fine.">
                         <T ns={NS}>Tied</T>

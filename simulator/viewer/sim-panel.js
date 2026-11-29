@@ -46,6 +46,25 @@
   // Live patch by default; PBE runs the same model on the test server's numbers (data/pbe).
   let patch = "live";
   const patchArgs = () => (patch === "pbe" ? ["--game-data", "data/pbe"] : []);
+  // Realistic fights (the default: players react late, misread and mistime, and never know what comes next)
+  // or Simple ones (plain calculation, the engine's rules switch realistic=0). The pick is shared with the
+  // 2D/3D replay and the Teamfight page on this device. The switch only shows once the engine lists the
+  // "realistic" setting, so an older engine never gets a setting it would refuse.
+  const FIGHT_KEY = "deeparam-sim-fight";
+  let fight = "realistic";
+  try { if (localStorage.getItem(FIGHT_KEY) === "simple") fight = "simple"; } catch (e) { /* storage blocked */ }
+  const fightSupported = () => !!meta && meta.settings.some((x) => x.key === "realistic");
+  const simple = () => fight === "simple" && fightSupported();
+  const fightButtons = () => [...document.querySelectorAll("#fightSeg button")];
+  const CONTROLS = ["runBuild", "findBest", "patchSel", "modeSel"];
+  function lock(on) {
+    for (const b of CONTROLS) $(b).disabled = on;
+    for (const b of fightButtons()) b.disabled = on;
+  }
+  function showFight() {
+    $("fightPair").hidden = !fightSupported();
+    for (const b of fightButtons()) b.setAttribute("aria-checked", String(b.dataset.fight === fight));
+  }
   // The PBE patch's best builds (replay-data/pbe/best-builds.json), by champion id in lower case:
   // what the build slots start from on the PBE patch until you simulate something yourself.
   let pbeBest = null, custom = false;
@@ -87,7 +106,7 @@
 
   // Champions, items, augments and settings for the chosen patch.
   function loadMeta() {
-    for (const b of ["runBuild", "findBest", "patchSel", "modeSel"]) $(b).disabled = true;
+    lock(true);
     const best = patch === "pbe" && !pbeBest
       ? fetch("replay-data/pbe/best-builds.json?v=" + (window.REPLAY_VERSION || "0")).then((r) => (r.ok ? r.json() : null))
         .then((d) => {
@@ -106,9 +125,11 @@
       enemyById.clear();
       for (const e of meta.enemies) enemyById.set(e.id.toLowerCase(), e);
       buildFightForm();
-      for (const b of ["runBuild", "findBest", "patchSel", "modeSel"]) $(b).disabled = false;
+      lock(false);
+      showFight();
       if (champ) { setTitle(); fillFromTrace(); }
       runLinked();
+      simpleDefault();
       return true;
     });
   }
@@ -121,6 +142,19 @@
         : T("Live patch: simulations use the current patch's numbers again."));
     });
   });
+
+  for (const b of fightButtons())
+    b.addEventListener("click", () => {
+      if (busy || b.dataset.fight === fight) return;
+      fight = b.dataset.fight;
+      try { localStorage.setItem(FIGHT_KEY, fight); } catch (e) { /* the pick lasts until the page closes */ }
+      showFight();
+      if (meta && champ) run(true);  // the build in the slots, fought the new way
+    });
+  // In Simple, a ready-made replay (always a Realistic fight) is simulated again as a Simple one.
+  function simpleDefault() {
+    if (simple() && champ && !custom && !busy) run(true);
+  }
 
   $("modeSel").addEventListener("change", (e) => {
     mode = e.target.value;
@@ -138,11 +172,13 @@
     setTitle();
     if (meta && (changedChamp || !isCustom)) fillFromTrace();
     runLinked();
+    if (meta) simpleDefault();
   };
   function setTitle() {
-    $("buildTitle").textContent = custom
+    $("buildTitle").textContent = (custom
       ? (trace.patch === "pbe" ? T("Your simulated setup (PBE patch)") : T("Your simulated setup"))
-      : (pbeBuild() ? T("Simulated best build (PBE patch)") : T("Simulated best build"));
+      : (pbeBuild() ? T("Simulated best build (PBE patch)") : T("Simulated best build")))
+      + (custom && trace.simple ? " · " + T("Simple fight") : "");
   }
   // The PBE best build for this champion when the PBE patch is chosen and nothing custom is shown.
   function pbeBuild() {
@@ -285,9 +321,15 @@
     const all = await recBuilds;
     const b = all && all.champions && all.champions[champ.id.toLowerCase()];
     if (!b) { recBuilds = null; status(T("The recommended build isn't available here.")); return; }
-    const byId = (list, ids) => ids.map((id) => list.find((x) => x.id === id && !x.headliner)).filter(Boolean).map((x) => x.key);
+    // Mayhem sells some items under their own ids (Hubris 126697, Rite of Ruin 123430): a base id on the card finds
+    // that copy (any id from 100000 maps to id % 10000), after an exact match.
+    const base = (id) => (id >= 100000 ? id % 10000 : id);
+    const byId = (list, ids, mayhemCopies = false) =>
+      ids.map((id) => list.find((x) => x.id === id && !x.headliner) ||
+        (mayhemCopies ? list.find((x) => base(x.id) === base(id) && !x.headliner) : undefined))
+        .filter(Boolean).map((x) => x.key);
     const boots = new Set(meta.items.filter((i) => i.slot === "boots").map((i) => i.key));
-    let items = byId(meta.items, b.items);
+    let items = byId(meta.items, b.items, true);
     const boot = items.find((k) => boots.has(k));
     items = [...(boot ? [boot] : []), ...items.filter((k) => !boots.has(k)).slice(0, 5)];
     const augs = byId(meta.augments, b.augments).slice(0, augmentSlots());
@@ -537,7 +579,7 @@
     for (const k of BASIC_KEYS) if (byKey.has(k)) box.append(field(byKey.get(k), false));  // short names only; Advanced settings explain each
     const grid = $("advGrid");
     grid.textContent = "";
-    const placed = new Set([...BASIC_KEYS, ...DUMMY_KEYS, "team_size"]);
+    const placed = new Set([...BASIC_KEYS, ...DUMMY_KEYS, "team_size", "realistic"]);  // realistic: the Fight switch up top
     const groups = ADVANCED.map(([name, keys]) => {
       keys.forEach((k) => placed.add(k));
       return [name, keys.filter((k) => byKey.has(k))];
@@ -619,6 +661,7 @@
     if (mode !== "damage") a.push("--metric", mode);
     const set = Object.entries(fieldValues).filter(([k]) => !DUMMY_KEYS.includes(k) || enemyMode() === "dummy");
     if (enemyMode() === "dummy") set.push(["fixed_target", 1]);
+    if (simple()) set.push(["realistic", 0]);
     if (set.length) a.push("--set", set.map(([k, v]) => `${k}=${v}`).join(","));
     if (enemyMode() === "pick")
       a.push("--team", picks.slice(0, teamSize()).map((p) => {
@@ -657,12 +700,13 @@
     let a;
     try { a = args(withBuild); } catch (e) { status(e.message, "err"); return; }
     busy = true;
-    for (const b of ["runBuild", "findBest", "patchSel", "modeSel"]) $(b).disabled = true;
+    lock(true);
+    const isSimple = simple();
     status(withBuild ? T("Simulating 2,000 fights…") : T("Searching item and augment builds. This takes a few seconds…"), "busy");
     const t0 = performance.now();
     const r = await call(a);
     busy = false;
-    for (const b of ["runBuild", "findBest", "patchSel", "modeSel"]) $(b).disabled = false;
+    lock(false);
     if (!r.ok || !r.trace) {
       status((r.stderr || T("The simulation failed.")).replace(/^error:\s*/, ""), "err");
       return;
@@ -670,31 +714,36 @@
     const res = JSON.parse(r.stdout);
     const tr = JSON.parse(r.trace);
     tr.patch = patch;
+    tr.simple = isSimple;
     const best = res.builds[0].summary;
     const def = window.ReplayViewer.defaultTrace().summary.mean_dps;
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     const M = window.ReplayViewer.modes[mode], fmt = window.ReplayViewer.modeValue;
     const defSum = window.ReplayViewer.defaultTrace().summary;
     const defVal = mode === "damage" ? def : defSum[M.key];
-    const where = (patch === "pbe" ? T("Done in {s} s on the PBE patch.", { s: secs }) : T("Done in {s} s.", { s: secs })) + " ";
+    const where = (patch === "pbe" ? T("Done in {s} s on the PBE patch.", { s: secs }) : T("Done in {s} s.", { s: secs })) + " " +
+      (isSimple ? T("Simple fight: every realism factor is off.") + " " : "");
+    // The default setup is always a Realistic fight, so in Simple the comparison says so.
+    const defText = (v) => (isSimple ? T("The default setup averaged {v} in a Realistic fight.", { v }) : T("The default setup averaged {v}.", { v }));
     const after = T("The replay above now shows a typical fight with these settings.");
     const alive = best.time_alive.toFixed(1), dps = Math.round(best.mean_dps).toLocaleString();
     if (mode === "damage")
       status(where + T("Average DPS {dps} (±{ci}), alive for {alive} s on average.", { dps, ci: Math.round(best.ci95), alive }) + " " +
-        T("The default setup averaged {v}.", { v: Math.round(def).toLocaleString() }) + " " + after);
+        defText(Math.round(def).toLocaleString()) + " " + after);
     else
       status(where + T("{mode}: {v} per fight on average, alive for {alive} s (average DPS {dps}).", { mode: M.label, v: fmt(mode, best[M.key]), alive, dps }) + " " +
-        (defVal !== undefined ? T("The default setup averaged {v}.", { v: fmt(mode, defVal) }) + " " : "") + after);
+        (defVal !== undefined ? defText(fmt(mode, defVal)) + " " : "") + after);
     // ▲/▼ against the default setup, coloured.
     const change = defVal !== undefined ? (best[M.key] - defVal) / Math.max(1, defVal) : 0;
     if (Math.abs(change) >= 0.005) {
       const d = document.createElement("span");
       d.className = change > 0 ? "up" : "down";
-      d.textContent = ` ${change > 0 ? "▲" : "▼"} ` + T("{pct}% {what} vs default", { pct: Math.abs(change * 100).toFixed(1), what: mode === "damage" ? "DPS" : M.label });
+      const vs = { pct: Math.abs(change * 100).toFixed(1), what: mode === "damage" ? "DPS" : M.label };
+      d.textContent = ` ${change > 0 ? "▲" : "▼"} ` + (isSimple ? T("{pct}% {what} vs the Realistic default", vs) : T("{pct}% {what} vs default", vs));
       $("simStatus").append(d);
     }
     offerKitchen({ champion: champ.id, items: res.builds[0].build.items, augments: res.builds[0].build.augments,
-      sim: { mode, mean_dps: best.mean_dps, survival_rate: best.survival_rate, time_alive: best.time_alive } }, patch === "live");
+      sim: { mode, mean_dps: best.mean_dps, survival_rate: best.survival_rate, time_alive: best.time_alive } }, patch === "live", isSimple);
     showAlternatives(withBuild ? [] : res.builds);
     window.ReplayViewer.showTrace(tr);
     trace = tr;
@@ -705,13 +754,15 @@
   // It goes into The Kitchen's review queue (POST /api/kitchen/submissions) and shows there once accepted.
   let kitchen = null;
   const entry = (list, key) => (meta && meta[list].find((e) => e.key === key)) || null;
-  function offerKitchen(build, live) {
+  // Only Realistic fights go, so every build there is measured the same way.
+  function offerKitchen(build, live, isSimple) {
     $("submitBox").hidden = !build;
-    kitchen = build && live ? build : null;
+    kitchen = build && live && !isSimple ? build : null;
     $("kitchenBtn").hidden = !kitchen;
     $("kitchenBtn").disabled = false;
     $("kitchenForm").hidden = true;
-    $("kitchenNote").textContent = build && !live ? T("Only live-patch builds can go to The Kitchen.") : "";
+    $("kitchenNote").textContent = build && !live ? T("Only live-patch builds can go to The Kitchen.")
+      : build && isSimple ? T("Only Realistic fights can go to The Kitchen.") : "";
   }
   // The site's bot check, when it's switched on: usually invisible, sometimes a box to tick under the button.
   let checkWidget = null;

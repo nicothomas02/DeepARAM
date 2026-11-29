@@ -1,0 +1,1628 @@
+{
+ "about": "Outlaw's Grit stacks each kit holds: min(5, sum of 15 x casts / cooldown over its dashes and blinks, simulator kit parse); the engine scales Outlaw's Grit pairs by stacks / 5 (Nico 2026-11-29). Made by data/estimates/grit_stacks.py. Champions whose passive dashes are left out (pairs unchanged).",
+ "passive": [
+  "Ambessa",
+  "Kalista",
+  "Rengar",
+  "Samira",
+  "Vex",
+  "Viego"
+ ],
+ "champions": {
+  "aatrox": {
+   "stacks": 3.0,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 5.0,
+     "casts": 1,
+     "stacks": 3.0
+    }
+   ]
+  },
+  "ahri": {
+   "stacks": 0.15,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "akali": {
+   "stacks": 1.75,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 60.0,
+     "casts": 1,
+     "stacks": 0.25
+    }
+   ]
+  },
+  "akshan": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "alistar": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "amumu": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "anivia": {
+   "stacks": 0,
+   "moves": []
+  },
+  "annie": {
+   "stacks": 0,
+   "moves": []
+  },
+  "aphelios": {
+   "stacks": 0,
+   "moves": []
+  },
+  "ashe": {
+   "stacks": 0,
+   "moves": []
+  },
+  "aurelionsol": {
+   "stacks": 0.94,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 16.0,
+     "casts": 1,
+     "stacks": 0.94
+    }
+   ]
+  },
+  "aurora": {
+   "stacks": 0.98,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 18.0,
+     "casts": 1,
+     "stacks": 0.83
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "azir": {
+   "stacks": 0.94,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 16.0,
+     "casts": 1,
+     "stacks": 0.94
+    }
+   ]
+  },
+  "bard": {
+   "stacks": 0,
+   "moves": []
+  },
+  "belveth": {
+   "stacks": 0,
+   "moves": []
+  },
+  "blitzcrank": {
+   "stacks": 0,
+   "moves": []
+  },
+  "brand": {
+   "stacks": 0,
+   "moves": []
+  },
+  "braum": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "briar": {
+   "stacks": 3.36,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    },
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "caitlyn": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "camille": {
+   "stacks": 1.42,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 90.0,
+     "casts": 1,
+     "stacks": 0.17
+    }
+   ]
+  },
+  "cassiopeia": {
+   "stacks": 0,
+   "moves": []
+  },
+  "chogath": {
+   "stacks": 0,
+   "moves": []
+  },
+  "corki": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "darius": {
+   "stacks": 0,
+   "moves": []
+  },
+  "diana": {
+   "stacks": 1.07,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 14.0,
+     "casts": 1,
+     "stacks": 1.07
+    }
+   ]
+  },
+  "drmundo": {
+   "stacks": 0,
+   "moves": []
+  },
+  "draven": {
+   "stacks": 0,
+   "moves": []
+  },
+  "ekko": {
+   "stacks": 2.44,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    },
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 50.0,
+     "casts": 1,
+     "stacks": 0.3
+    }
+   ]
+  },
+  "elise": {
+   "stacks": 0,
+   "moves": []
+  },
+  "evelynn": {
+   "stacks": 0.25,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 60.0,
+     "casts": 1,
+     "stacks": 0.25
+    }
+   ]
+  },
+  "ezreal": {
+   "stacks": 1.07,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "blink",
+     "cd": 14.0,
+     "casts": 1,
+     "stacks": 1.07
+    }
+   ]
+  },
+  "fiddlesticks": {
+   "stacks": 0.19,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "fiora": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "fizz": {
+   "stacks": 4.38,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "galio": {
+   "stacks": 2.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 140.0,
+     "casts": 1,
+     "stacks": 0.11
+    }
+   ]
+  },
+  "gangplank": {
+   "stacks": 0,
+   "moves": []
+  },
+  "garen": {
+   "stacks": 0,
+   "moves": []
+  },
+  "gnar": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "gragas": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "graves": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "gwen": {
+   "stacks": 1.36,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 11.0,
+     "casts": 1,
+     "stacks": 1.36
+    }
+   ]
+  },
+  "hecarim": {
+   "stacks": 0.15,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "heimerdinger": {
+   "stacks": 0,
+   "moves": []
+  },
+  "hwei": {
+   "stacks": 0,
+   "moves": []
+  },
+  "illaoi": {
+   "stacks": 3.75,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 4.0,
+     "casts": 1,
+     "stacks": 3.75
+    }
+   ]
+  },
+  "irelia": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "ivern": {
+   "stacks": 0,
+   "moves": []
+  },
+  "janna": {
+   "stacks": 0,
+   "moves": []
+  },
+  "jarvaniv": {
+   "stacks": 0.17,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 90.0,
+     "casts": 1,
+     "stacks": 0.17
+    }
+   ]
+  },
+  "jax": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "jayce": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "jhin": {
+   "stacks": 0,
+   "moves": []
+  },
+  "jinx": {
+   "stacks": 0,
+   "moves": []
+  },
+  "ksante": {
+   "stacks": 3.57,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "kaisa": {
+   "stacks": 0.21,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 70.0,
+     "casts": 1,
+     "stacks": 0.21
+    }
+   ]
+  },
+  "karma": {
+   "stacks": 0,
+   "moves": []
+  },
+  "karthus": {
+   "stacks": 0,
+   "moves": []
+  },
+  "kassadin": {
+   "stacks": 5,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 2.0,
+     "casts": 1,
+     "stacks": 5
+    }
+   ]
+  },
+  "katarina": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "blink",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "kayle": {
+   "stacks": 0,
+   "moves": []
+  },
+  "kayn": {
+   "stacks": 4.34,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 5.0,
+     "casts": 1,
+     "stacks": 3.0
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 13.0,
+     "casts": 1,
+     "stacks": 1.15
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "kennen": {
+   "stacks": 0,
+   "moves": []
+  },
+  "khazix": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "kindred": {
+   "stacks": 1.67,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    }
+   ]
+  },
+  "kled": {
+   "stacks": 1.81,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 110.0,
+     "casts": 1,
+     "stacks": 0.14
+    }
+   ]
+  },
+  "kogmaw": {
+   "stacks": 0,
+   "moves": []
+  },
+  "leblanc": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "leesin": {
+   "stacks": 4.64,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    }
+   ]
+  },
+  "leona": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "lillia": {
+   "stacks": 5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 4.0,
+     "casts": 1,
+     "stacks": 3.75
+    },
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "lissandra": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "blink",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "locke": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "blink",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "lucian": {
+   "stacks": 1.07,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 14.0,
+     "casts": 1,
+     "stacks": 1.07
+    }
+   ]
+  },
+  "lulu": {
+   "stacks": 0,
+   "moves": []
+  },
+  "lux": {
+   "stacks": 0,
+   "moves": []
+  },
+  "malphite": {
+   "stacks": 0.15,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "malzahar": {
+   "stacks": 0,
+   "moves": []
+  },
+  "maokai": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "masteryi": {
+   "stacks": 0.83,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "blink",
+     "cd": 18.0,
+     "casts": 1,
+     "stacks": 0.83
+    }
+   ]
+  },
+  "mel": {
+   "stacks": 0,
+   "moves": []
+  },
+  "milio": {
+   "stacks": 0,
+   "moves": []
+  },
+  "missfortune": {
+   "stacks": 0,
+   "moves": []
+  },
+  "mordekaiser": {
+   "stacks": 0,
+   "moves": []
+  },
+  "morgana": {
+   "stacks": 0,
+   "moves": []
+  },
+  "naafiri": {
+   "stacks": 2.97,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 18,
+     "casts": 1,
+     "stacks": 0.83
+    }
+   ]
+  },
+  "nami": {
+   "stacks": 0,
+   "moves": []
+  },
+  "nasus": {
+   "stacks": 0,
+   "moves": []
+  },
+  "nautilus": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "neeko": {
+   "stacks": 0,
+   "moves": []
+  },
+  "nidalee": {
+   "stacks": 2.5,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 6,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "nilah": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "nocturne": {
+   "stacks": 0.17,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 90.0,
+     "casts": 1,
+     "stacks": 0.17
+    }
+   ]
+  },
+  "nunuwillump": {
+   "stacks": 0,
+   "moves": []
+  },
+  "olaf": {
+   "stacks": 0,
+   "moves": []
+  },
+  "orianna": {
+   "stacks": 0,
+   "moves": []
+  },
+  "ornn": {
+   "stacks": 1.4,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "pantheon": {
+   "stacks": 1.77,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    },
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 150.0,
+     "casts": 1,
+     "stacks": 0.1
+    }
+   ]
+  },
+  "poppy": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "pyke": {
+   "stacks": 1.36,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 11.0,
+     "casts": 1,
+     "stacks": 1.36
+    }
+   ]
+  },
+  "qiyana": {
+   "stacks": 4.28,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    }
+   ]
+  },
+  "quinn": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "rakan": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "rammus": {
+   "stacks": 0.17,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 90.0,
+     "casts": 1,
+     "stacks": 0.17
+    }
+   ]
+  },
+  "reksai": {
+   "stacks": 0.19,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "rell": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "renataglasc": {
+   "stacks": 0,
+   "moves": []
+  },
+  "renekton": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "riven": {
+   "stacks": 5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 13.0,
+     "casts": 3,
+     "stacks": 3.46
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    }
+   ]
+  },
+  "rumble": {
+   "stacks": 0,
+   "moves": []
+  },
+  "ryze": {
+   "stacks": 0.11,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 140.0,
+     "casts": 1,
+     "stacks": 0.11
+    }
+   ]
+  },
+  "sejuani": {
+   "stacks": 1.25,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 12.0,
+     "casts": 1,
+     "stacks": 1.25
+    }
+   ]
+  },
+  "senna": {
+   "stacks": 0,
+   "moves": []
+  },
+  "seraphine": {
+   "stacks": 0,
+   "moves": []
+  },
+  "sett": {
+   "stacks": 0.19,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "shaco": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "blink",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "shen": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "shyvana": {
+   "stacks": 0,
+   "moves": []
+  },
+  "singed": {
+   "stacks": 0,
+   "moves": []
+  },
+  "sion": {
+   "stacks": 0,
+   "moves": []
+  },
+  "sivir": {
+   "stacks": 0,
+   "moves": []
+  },
+  "skarner": {
+   "stacks": 0,
+   "moves": []
+  },
+  "smolder": {
+   "stacks": 0,
+   "moves": []
+  },
+  "sona": {
+   "stacks": 0,
+   "moves": []
+  },
+  "soraka": {
+   "stacks": 0,
+   "moves": []
+  },
+  "swain": {
+   "stacks": 0,
+   "moves": []
+  },
+  "sylas": {
+   "stacks": 4.17,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    }
+   ]
+  },
+  "syndra": {
+   "stacks": 0,
+   "moves": []
+  },
+  "tahmkench": {
+   "stacks": 0.88,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 17.0,
+     "casts": 1,
+     "stacks": 0.88
+    }
+   ]
+  },
+  "taliyah": {
+   "stacks": 0,
+   "moves": []
+  },
+  "talon": {
+   "stacks": 4.38,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "taric": {
+   "stacks": 0,
+   "moves": []
+  },
+  "teemo": {
+   "stacks": 0,
+   "moves": []
+  },
+  "thresh": {
+   "stacks": 1.67,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    }
+   ]
+  },
+  "tristana": {
+   "stacks": 1.07,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 14.0,
+     "casts": 1,
+     "stacks": 1.07
+    }
+   ]
+  },
+  "trundle": {
+   "stacks": 0,
+   "moves": []
+  },
+  "tryndamere": {
+   "stacks": 1.88,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 8.0,
+     "casts": 1,
+     "stacks": 1.88
+    }
+   ]
+  },
+  "twistedfate": {
+   "stacks": 0,
+   "moves": []
+  },
+  "twitch": {
+   "stacks": 0,
+   "moves": []
+  },
+  "udyr": {
+   "stacks": 0,
+   "moves": []
+  },
+  "urgot": {
+   "stacks": 1.07,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 14.0,
+     "casts": 1,
+     "stacks": 1.07
+    }
+   ]
+  },
+  "varus": {
+   "stacks": 0,
+   "moves": []
+  },
+  "vayne": {
+   "stacks": 5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 2.0,
+     "casts": 1,
+     "stacks": 5
+    }
+   ]
+  },
+  "veigar": {
+   "stacks": 0,
+   "moves": []
+  },
+  "velkoz": {
+   "stacks": 0,
+   "moves": []
+  },
+  "vi": {
+   "stacks": 2.67,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 90.0,
+     "casts": 1,
+     "stacks": 0.17
+    }
+   ]
+  },
+  "viktor": {
+   "stacks": 0,
+   "moves": []
+  },
+  "vladimir": {
+   "stacks": 0,
+   "moves": []
+  },
+  "volibear": {
+   "stacks": 0.14,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 110.0,
+     "casts": 1,
+     "stacks": 0.14
+    }
+   ]
+  },
+  "warwick": {
+   "stacks": 2.71,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 6.0,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 70.0,
+     "casts": 1,
+     "stacks": 0.21
+    }
+   ]
+  },
+  "wukong": {
+   "stacks": 3.08,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "dash",
+     "cd": 16.0,
+     "casts": 1,
+     "stacks": 0.94
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 7.0,
+     "casts": 1,
+     "stacks": 2.14
+    }
+   ]
+  },
+  "xayah": {
+   "stacks": 0,
+   "moves": []
+  },
+  "xerath": {
+   "stacks": 0,
+   "moves": []
+  },
+  "xinzhao": {
+   "stacks": 1.36,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 11.0,
+     "casts": 1,
+     "stacks": 1.36
+    }
+   ]
+  },
+  "yasuo": {
+   "stacks": 3.0,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 6,
+     "casts": 1,
+     "stacks": 2.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 30.0,
+     "casts": 1,
+     "stacks": 0.5
+    }
+   ]
+  },
+  "yone": {
+   "stacks": 5,
+   "moves": [
+    {
+     "slot": "Q",
+     "move": "dash",
+     "cd": 4.0,
+     "casts": 1,
+     "stacks": 3.75
+    },
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    },
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "yorick": {
+   "stacks": 0,
+   "moves": []
+  },
+  "yunara": {
+   "stacks": 1.67,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 9.0,
+     "casts": 1,
+     "stacks": 1.67
+    }
+   ]
+  },
+  "yuumi": {
+   "stacks": 0,
+   "moves": []
+  },
+  "zaahen": {
+   "stacks": 0.19,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "dash",
+     "cd": 80.0,
+     "casts": 1,
+     "stacks": 0.19
+    }
+   ]
+  },
+  "zac": {
+   "stacks": 1.5,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 10.0,
+     "casts": 1,
+     "stacks": 1.5
+    }
+   ]
+  },
+  "zed": {
+   "stacks": 1.09,
+   "moves": [
+    {
+     "slot": "W",
+     "move": "blink",
+     "cd": 16.0,
+     "casts": 1,
+     "stacks": 0.94
+    },
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 100.0,
+     "casts": 1,
+     "stacks": 0.15
+    }
+   ]
+  },
+  "zeri": {
+   "stacks": 0.94,
+   "moves": [
+    {
+     "slot": "E",
+     "move": "dash",
+     "cd": 16.0,
+     "casts": 1,
+     "stacks": 0.94
+    }
+   ]
+  },
+  "ziggs": {
+   "stacks": 0,
+   "moves": []
+  },
+  "zilean": {
+   "stacks": 0,
+   "moves": []
+  },
+  "zoe": {
+   "stacks": 3.0,
+   "moves": [
+    {
+     "slot": "R",
+     "move": "blink",
+     "cd": 5.0,
+     "casts": 1,
+     "stacks": 3.0
+    }
+   ]
+  },
+  "zyra": {
+   "stacks": 0,
+   "moves": []
+  }
+ }
+}

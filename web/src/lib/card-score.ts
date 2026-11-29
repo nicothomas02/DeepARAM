@@ -33,6 +33,9 @@ export type ItemRow = Rated & {
   augment?: number;
   /** Starting items: a boot start from the archived lobbies (data/estimates/boot_starts.json), not from the stats feed. */
   estimated?: boolean;
+  /** The share of the row's players an augment made buy it, and the win-rate points they carry (estimated,
+   *  data/estimates/augment_free.py). DeepScore ranks the row without them; its shown numbers stay the real ones. */
+  augmentFree?: { share: number; points: number };
 };
 
 /** A row's items in the order they're bought: the boots go in at bootsAt (after the core when it isn't known). */
@@ -55,9 +58,16 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   if (!given.length) return given;
   // Rows with earlier patches pooled in score on those (Nico 2026-11-23: small samples); the rows returned are the
   // given ones, with their live-patch numbers.
+  // Rows an augment pushes (augmentFree, Nico chose 2026-11-29 "Yes, everywhere (estimated)") score without the
+  // players the augment made buy them: their games out, and the win rate they carried (an augment's win effect isn't
+  // the item's). Held-out fair test of the card: 0.0 +- 0.4 pts, augment-aware +0.7 +- 0.3 (research/rule-audit).
   const list = given.map((r) => {
     const p = (r as { pooled?: Pooled }).pooled;
-    return p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    const a = (r as { augmentFree?: ItemRow["augmentFree"] }).augmentFree;
+    const row = p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    if (!a || !a.share) return row;
+    const g = (row as { games?: number }).games;
+    return { ...row, winRate: row.winRate - a.points / 100, ...(g ? { games: g * (1 - a.share) } : {}) };
   });
   const picks = list.map((r) => r.pickRate).sort((x, y) => x - y);
   const median = picks[Math.floor(picks.length / 2)] || 1;
@@ -71,7 +81,10 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   // more, e.g. Guardian's Blade). Without games (estimates), pick rate stands in.
   const games = list.map((r) => (r as { games?: number }).games ?? 0);
   if (games.every((g) => g > 0)) {
-    const vs = list.map((r, i) => (r.winRate * (1 - r.winRate)) / games[i]);
+    // Each row's noise at the list's average win rate: a row's own rate gives a 0-of-2 or 1-of-1 row no noise at all,
+    // which read the spread of a few-game list as real and left a 5-of-7 skill order nearly unshrunk over 14 of 21
+    // (champion study 2026-11-28: Bel'Veth's card led with W>E>Q from 7 lobby games).
+    const vs = list.map((r, i) => (mean * (1 - mean)) / games[i]);
     const tau2 = trueSpread(list.map((r) => r.winRate), vs);
     const bounds = list.map((r, i) => {
       // bound (Nico 2026-11-23, analysis/scoring/RESULTS.md): rank on the estimate minus one typical miss, as the Tier
@@ -179,12 +192,15 @@ export const MIN_FOLLOWING = 0.25;
  */
 export const MIN_GAMES = 1000;
 /**
- * Spell pairs lead from fewer games (Nico chose 2026-11-24, "Spells to 100, rest stay"). Same backtest, 16.21-16.23,
- * 321 champion-patches, card's top pair vs 1,000 games: 100 games +0.74 pts next patch on full data, +0.30 on data
- * thinned to 10% (250: +0.68 / +0.03; 500: +0.38 / -0.06; no minimum hurt early, -0.19). Items, boots, cores and
- * starters gained nothing measurable below 1,000, so they keep it.
+ * Real games a spell pair needs to lead (pooled games where earlier patches are pooled in). Nico chose 100 on
+ * 2026-11-24 from a next-patch backtest; that backtest's gain came mostly from new-account pairs (Ghost + Barrier),
+ * which never lead since 2026-11-28 (starterLast). Rerun without them (spell study 2026-11-28,
+ * research/deep-review/spells §6), AramHex 16.21-16.23, card's pick vs the most common pair, total gain per champion
+ * next patch: trained on 16.21+16.22 pooled as the site does, 100 games +0.12 ± 0.11 pts, 2,000 +0.32 ± 0.05; on one
+ * patch, 100 +0.23 / +0.38, 2,000 +0.32 / +0.32 (within noise). Rare leads that are not Cleanse + Flash lost next patch
+ * at 100 (-0.34 ± 0.47) and held at 2,000 (+0.51 ± 0.23).
  */
-export const SPELL_MIN_GAMES = 100;
+export const SPELL_MIN_GAMES = 2000;
 /** Fallback share for single items and boots without real game counts (Nico chose 5% on 2026-11-24). */
 export const ITEM_FOLLOWING = 0.05;
 /** Fallback share for spell pairs without real game counts (Nico chose 2% on 2026-11-24). */
@@ -193,15 +209,24 @@ export const SPELL_FOLLOWING = 0.02;
 /** Flash's summoner spell id. */
 export const FLASH = 4;
 /** A spell pair without Flash that well under a quarter of the most-taken pair's players take (Nico 2026-11-24,
- *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows. */
+ *  Yunara's Ghost + Barrier): it may lead, but the card tags it "Few players" with its pick rate so the risk shows.
+ *  `flashToo`: a Flash pair counts too (the card's leading pair: Cleanse + Flash leads 20+ cards at 0.1-2% of players,
+ *  spell study 2026-11-28); the full table keeps tagging only pairs without Flash. */
 export function fewPlayersSpell<T extends { pickRate: number; spells: { id: number }[]; estimated?: boolean }>(
   r: T,
   rows: T[],
   share = 0.25,
+  flashToo = false,
 ): boolean {
-  if (r.estimated || r.spells.some((s) => s.id === FLASH)) return false;
+  if (r.estimated || (!flashToo && r.spells.some((s) => s.id === FLASH))) return false;
   const top = Math.max(0, ...rows.map((x) => x.pickRate));
   return top > 0 && r.pickRate < share * top;
+}
+
+/** The same spell rows with new-account pairs (fill.ts starterPair: Ghost + Barrier and the like, taken because Flash
+ *  isn't unlocked yet) after the rest, each group keeping its order: they stay in the table but never lead. */
+export function starterLast<T extends { starter?: boolean }>(rows: T[]): T[] {
+  return [...rows.filter((r) => !r.starter), ...rows.filter((r) => r.starter)];
 }
 
 /** The real games behind a row's DeepScore: pooled where earlier patches are pooled in, else the live patch's. */
@@ -339,8 +364,6 @@ export function laterItems<T extends ItemRow>(pool: T[], core: ItemRow, classesO
 
 /** Per item id: how many players first bought it as their 1st to 6th legendary (data/estimates/item_slots.json). */
 export type SlotCounts = Record<string, number[]>;
-/** Champion counts lean on the item's all-champion slot split until they have about this many buys after the core. */
-const SLOT_PRIOR = 10;
 /** An item is listed in a slot once at least this share of its buys after the core land there. */
 const SLOT_SHARE = 0.34;
 /** Items per slot. */
@@ -349,8 +372,9 @@ export const PER_SLOT = 3;
 /**
  * The items after the core split into the 4th, 5th and 6th item slots (Nico, 2026-11-23). Which items and their
  * order (best DeepScore first among followed items) are laterItems' pool; only the slot comes from purchase order.
- * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts,
- * shrunk to the item's split over all champions). Slots left short fill with the closest remaining items.
+ * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts; the
+ * item's split over all champions only when the champion has no buys of it after the core). Slots left short fill with
+ * the closest remaining items.
  * Null when no item has purchase-order data.
  */
 export function slotItems<T extends ItemRow>(
@@ -377,7 +401,12 @@ export function slotItems<T extends ItemRow>(
     if (!aTot) continue;
     const c = slots.map((s) => champ?.[id]?.[s - 1] ?? 0);
     const cTot = c.reduce((t, x) => t + x, 0);
-    shares.set(r.items[0], c.map((x, k) => (x + (SLOT_PRIOR * a[k]) / aTot) / (cTot + SLOT_PRIOR)));
+    // The champion's own buys only (Nico 2026-11-29: "make sure no champs are pulling from others since every case is
+    // unique"). They used to be shrunk toward the all-champion split with 10 buys of weight, which placed items on 98
+    // champions' paths partly by other champions' buys; own counts only: 33 card orders and 14 item sets change, held-out
+    // fair test +0.1 +- 0.2 pts (a tie), odd picks 13 -> 10 (research/rule-audit). The split stands in only when the
+    // champion has no buys of the item after the core.
+    shares.set(r.items[0], cTot ? c.map((x) => x / cTot) : a.map((x) => x / aTot));
   }
   if (!shares.size) return null;
   const out = slots.map((slot, k) => ({
@@ -429,6 +458,11 @@ export function fullPicks<T extends ItemRow>(core: ItemRow, slots: { slot: numbe
  * 173 champions: the per-slot path was a real build for only 66 (and won 2.0 pts less than the best followed real
  * build where it was); this one is a real build (boots aside) for 148, and a followed build holds the core for 165.
  */
+/** Items that turn into another in your inventory -> the item bought (same as the build engine's TRANSFORMED_FROM). */
+const TRANSFORMED: Record<number, number> = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
+/** The item a player buys for an item id (Mayhem copies and transformed forms folded: Seraph's Embrace -> Archangel's). */
+export const boughtForm = (i: number): number => { const b = i >= 100000 ? i % 10000 : i; return TRANSFORMED[b] ?? b; };
+
 export function realFullPicks<T extends ItemRow>(
   core: ItemRow,
   builds: ItemRow[],
@@ -437,15 +471,20 @@ export function realFullPicks<T extends ItemRow>(
   isBoots: (id: number) => boolean,
   size = 6,
   fits: (id: number) => boolean = () => true,
+  /** Must-have items (engine mustHave): a followed build holding all of them comes first (build first, 2026-11-28). */
+  must: number[] = [],
 ): T[] | null {
-  const n = (i: number) => (i >= 100000 ? i % 10000 : i);
+  // An item and the form it turns into are one item (engine TRANSFORMED_FROM): cores list what players buy
+  // (Whispering Circlet, Winter's Approach), six-item builds what they end the game with (Diadem of Songs, Fimbulwinter).
+  const n = boughtForm;
   const holds = (r: ItemRow, ids: number[]) => ids.every((i) => r.items.some((j) => n(j) === n(i)));
   const top = Math.max(0, ...builds.map((r) => r.pickRate));
   // the build's items past the core must fit the core (fits: champion-page critFits), else the next followed build
   const fol = builds.filter((r) => r.items.length >= size && r.pickRate >= MIN_FOLLOWING * top
     && r.items.every((i) => core.items.some((c) => n(c) === n(i)) || isBoots(i) || fits(i)));
   const byScore = (a: ItemRow, b: ItemRow) => (b.deepScore ?? 0) - (a.deepScore ?? 0);
-  const pick = fol.filter((r) => holds(r, core.items)).sort(byScore)[0];
+  const withCore = fol.filter((r) => holds(r, core.items)).sort(byScore);
+  const pick = withCore.find((r) => holds(r, must)) ?? withCore[0];
   if (!pick) return null;
   const room = Math.max(0, size - core.items.length - (core.boots !== undefined ? 1 : 0));
   const slotOf = (i: number) => {

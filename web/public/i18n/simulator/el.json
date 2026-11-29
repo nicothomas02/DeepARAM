@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5η ενίσχυση και όριο επιπέδου 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Επίπεδο αντιπάλων (1-18· 21 με Superfans)· η ζωή, οι αντιστάσεις και η ζημιά τους προκύπτουν από αυτό και τη σύνθεσή τους",
  "The recommended build isn't available here.": "Η προτεινόμενη σύνθεση δεν είναι διαθέσιμη εδώ.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Επίπεδο του πρωταθλητή σου (1-18· 21 με τον headliner Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Επίπεδο του πρωταθλητή σου (1-18· 21 με τον headliner Superfans)",
+ "Realistic": "Ρεαλιστική",
+ "Simple": "Απλή",
+ "Simple fight": "Απλή μάχη",
+ "Simple fight: every realism factor is off.": "Απλή μάχη: όλοι οι παράγοντες ρεαλισμού είναι κλειστοί.",
+ "The default setup averaged {v} in a Realistic fight.": "Η προεπιλεγμένη ρύθμιση είχε μέσο όρο {v} σε ρεαλιστική μάχη.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} έναντι της ρεαλιστικής προεπιλογής",
+ "Only Realistic fights can go to The Kitchen.": "Μόνο ρεαλιστικές μάχες μπορούν να πάνε στο The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Παίζει τις μάχες όπως οι παίκτες: καθυστέρηση αντίδρασης, ατελής συγχρονισμός και εκτιμήσεις, χωρίς γνώση του τι ακολουθεί. Η προεπιλογή.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Απλός υπολογισμός χωρίς κανέναν παράγοντα ρεαλισμού, π.χ. τέλειος συγχρονισμός αντικειμένων (Zhonya ακριβώς στο θανατηφόρο χτύπημα). Ιδανική για σύγκριση καθαρών αριθμών.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: ρεαλιστικές μάχες (ρυθμοί επίθεσης από πραγματικά παιχνίδια, skillshots που αποφεύγονται, εχθρικές ικανότητες που αστοχούν)· 0: απλός υπολογισμός, κάθε ευκαιρία επίθεσης αξιοποιείται και κάθε χτύπημα βρίσκει στόχο"
 }

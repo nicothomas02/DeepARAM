@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "이니시가 적을 묶어 폭딜로 잇는다.",
  "A frontline peels for the carry.": "앞라인이 캐리를 지킨다.",
  "Crowd control groups enemies for area damage.": "군중 제어가 적을 모아 광역 피해로 잇는다.",
- "Best pairs": "최고의 조합",
+ "Best partners": "최고의 파트너",
  "All pairs": "모든 조합",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} 패치가 적용되었습니다. 첫날 게임 데이터가 들어올 때까지 이 수치는 {before} 패치 기준이며, 변경된 챔피언에는 상향 또는 하향 표시가 붙습니다."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} 패치가 적용되었습니다. 첫날 게임 데이터가 들어올 때까지 이 수치는 {before} 패치 기준이며, 변경된 챔피언에는 상향 또는 하향 표시가 붙습니다.",
+ "Anti-heal": "치유 감소",
+ "Who should build anti-heal and Serpent's Fang": "치유 감소와 독사의 송곳니는 누가 사야 할까",
+ "Reaches the most enemies before they die": "죽기 전의 적에게 가장 많이 닿음",
+ "Best on your team": "우리 팀 최고",
+ "Top 10": "상위 10",
+ "Bottom 10": "하위 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "실제 게임에서 각 챔피언의 피해가 죽기 전의 적에게 얼마나 자주 닿는지로 순위를 매겼습니다. 독사의 송곳니는 물리 피해 챔피언만 포함하며, 근접 챔피언이 보호막을 더 많이 줄입니다(35% 대비 50%).",
+ "Add your teammates above to see who should build them.": "위에 팀원을 추가하면 누가 사야 하는지 볼 수 있습니다."
 }

@@ -185,5 +185,9 @@
  "Nerfed": "เนิร์ฟ",
  "Changed in the new patch. Its numbers here are still from the last patch.": "ถูกปรับในแพตช์ใหม่ ตัวเลขที่นี่ยังมาจากแพตช์ก่อน",
  "Top picker": "เลือกบ่อยที่สุดโดย",
- "The champion who picks this augment most often.": "แชมเปี้ยนที่เลือกออคเมนต์นี้บ่อยที่สุด"
+ "The champion who picks this augment most often.": "แชมเปี้ยนที่เลือกออคเมนต์นี้บ่อยที่สุด",
+ "Used for": "ใช้สำหรับ",
+ "What it's for, in the Mayhem shop's own words.": "ใช้ทำอะไร ตามคำอธิบายของร้านค้าใน Mayhem เอง",
+ "Best with": "เข้าคู่ดีที่สุดกับ",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "เพื่อนร่วมทีมที่ดีที่สุดสามคนของแชมเปียนแต่ละตัวตามอัตราชนะที่เพิ่มขึ้น: ทั้งคู่ชนะด้วยกันมากกว่าที่อัตราชนะของแต่ละตัวคาดไว้เท่าไร แสดงเฉพาะเพื่อนร่วมทีมที่อยู่ด้วยกันอย่างน้อย 0.8% ของเกม (เหมือนในหน้าแชมเปียน)"
 }

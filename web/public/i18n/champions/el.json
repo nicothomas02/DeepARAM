@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Έχεις ήδη augments; Πάτα + ή σύρε τα στις θέσεις σου για να δεις ποια από τα υπόλοιπα ταιριάζουν.",
  "Select {name} as one of your augments.": "Επίλεξε το {name} ως ένα από τα augments σου.",
  "Select as one of your augments.": "Επίλεξέ το ως ένα από τα augments σου.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Εκτίμηση: ένας επιβεβαιωμένος συνεργάτης είναι ακόμα διαθέσιμος όσο μένουν επιλογές."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Εκτίμηση: ένας επιβεβαιωμένος συνεργάτης είναι ακόμα διαθέσιμος όσο μένουν επιλογές.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "Το {patch}+ σημαίνει τα παιχνίδια αυτού του patch μαζί με παλαιότερα patch όπου τα αποτελέσματα μιας επιλογής δεν άλλαξαν, με μεγαλύτερο βάρος στο {patch}. Ισχύει για builds, augments, αντικείμενα και ξόρκια. Το ποσοστό νικών, το ποσοστό επιλογής και το tier βασίζονται μόνο στο patch {patch}.",
+ "Add crit from augments or Stat Anvils": "Πρόσθεσε κρίσιμο από ενισχύσεις ή Μπόνους Στατιστικό",
+ "Crit augments": "Ενισχύσεις κρίσιμου",
+ "Remove one": "Αφαίρεση ενός",
+ "Add one": "Προσθήκη ενός",
+ "{n}% crit": "{n}% κρίσιμο",
+ "Replaces {item}: past 100% crit": "Αντικαθιστά το {item}: πάνω από 100% κρίσιμο",
+ "Replaces {item}": "Αντικαθιστά το {item}",
+ "Kept past 100% crit: still worth it": "Μένει πάνω από 100% κρίσιμο: αξίζει ακόμα"
 }

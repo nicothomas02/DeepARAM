@@ -1,0 +1,48 @@
+Items taken as Weapon of Destiny in 500+ AramHex 16.23 games: 24
+
+General
+ 1. Endless Hunger               3.75  (AD, Omnivamp)  584771 games
+ 2. Blade of The Ruined King     3.67  (AD, Attack Speed, Life Steal)  117750 games
+ 3. Hextech Gunblade             3.50  (AD, AP, Omnivamp)  10733 games
+ 4. Stormsurge                   3.33  (AP, Magic Pen, Move Speed)  170798 games
+ 5. Shadowflame                  3.25  (AP, Magic Pen)  41848 games
+ 6. Statikk Shiv                 3.25  (AD, AP, Attack Speed, Move Speed)  14442 games
+ 7. Yun Tal Wildarrows           3.25  (AD, Attack Speed)  31171 games
+ 8. Youmuu's Ghostblade          3.17  (AD, Lethality, Move Speed)  1606 games
+ 9. Rabadon's Deathcap           3.00  (AP)  2292 games
+10. Void Staff                   2.75  (AP, Magic Pen %)  1049 games
+11. Nashor's Tooth               2.67  (AP, Attack Speed, Haste)  1546 games
+12. Rod of Ages                  2.50  (AP, Health, Mana)  46667 games
+13. Liandry's Torment            2.50  (AP, Health)  17362 games
+14. Dawncore                     2.50  (AP, Heal and Shield Power)  27865 games
+15. Dusk and Dawn                2.50  (AP, Attack Speed, Haste, Health)  5774 games
+16. Cryptbloom                   2.17  (AP, Haste, Magic Pen %)  2221 games
+17. Malignance                   2.17  (AP, Haste, Mana)  2536 games
+18. Lord Dominik's Regards       2.17  (AD, Crit, Armor Pen)  2466 games
+19. Blackfire Torch              2.17  (AP, Haste, Mana)  1657 games
+20. Sword of Blossoming Dawn     2.00  (AP, Haste, Health, Heal and Shield Power)  1640 games
+21. Horizon Focus                2.00  (AP, Haste)  24566 games
+22. Imperial Mandate             2.00  (AP, Haste)  3081 games
+23. Heartsteel                   2.00  (Health)  204395 games
+24. Jak'Sho, The Protean         1.67  (Health, Armor, Magic Resist)  12014 games
+
+Mana scalers (Ryze, Kassadin) (2 champions, their items with 2%+ of their WoD games)
+   1. Rod of Ages                  3.33
+   2. Malignance                   3.00
+
+Enchanters (12 champions, their items with 2%+ of their WoD games)
+   1. Dawncore                     4.00
+   2. Sword of Blossoming Dawn     2.75  (general weights: 3)
+   3. Blackfire Torch              2.17  (general weights: 2)
+
+Against tanks
+   1. Void Staff                   3.75  (general weights: 10)
+   2. Endless Hunger               3.75  (general weights: 1)
+   3. Blade of The Ruined King     3.67  (general weights: 2)
+   4. Hextech Gunblade             3.50  (general weights: 3)
+   5. Stormsurge                   3.33  (general weights: 4)
+   6. Shadowflame                  3.25  (general weights: 5)
+   7. Statikk Shiv                 3.25  (general weights: 6)
+   8. Yun Tal Wildarrows           3.25  (general weights: 7)
+   9. Youmuu's Ghostblade          3.17  (general weights: 8)
+  10. Rabadon's Deathcap           3.00  (general weights: 9)

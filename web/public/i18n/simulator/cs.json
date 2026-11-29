@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. augment a maximální úroveň 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Úroveň nepřátel (1-18; 21 se Superfans); jejich zdraví, odolnosti a poškození z ní vycházejí spolu s buildem",
  "The recommended build isn't available here.": "Doporučený build tu není k dispozici.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Úroveň tvého šampiona (1-18; 21 s headlinerem Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Úroveň tvého šampiona (1-18; 21 s headlinerem Superfans)",
+ "Realistic": "Realistický",
+ "Simple": "Jednoduchý",
+ "Simple fight": "Jednoduchý souboj",
+ "Simple fight: every realism factor is off.": "Jednoduchý souboj: všechny faktory realismu jsou vypnuté.",
+ "The default setup averaged {v} in a Realistic fight.": "Výchozí nastavení mělo v realistickém souboji průměr {v}.",
+ "{pct}% {what} vs the Realistic default": "{pct} % {what} oproti realistickému výchozímu",
+ "Only Realistic fights can go to The Kitchen.": "Do The Kitchen jdou jen realistické souboje.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Hraje souboje jako skuteční hráči: zpožděné reakce, nedokonalé načasování a odhady a žádná znalost toho, co přijde. Výchozí.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Prostý výpočet se všemi faktory realismu vypnutými, například dokonalé načasování předmětů (Zhonya přesně na smrtící zásah). Nejlepší pro porovnání surových čísel.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistické souboje (rychlost útoků podle skutečných her, uhýbání dovednostem, nepřátelské schopnosti, které minou); 0: jednoduchý výpočet, využitá každá příležitost k útoku a každý zásah trefí"
 }

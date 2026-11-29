@@ -1,3 +1,4 @@
+import { boughtForm } from "./card-score";
 import { withoutClashes } from "./item-limits";
 // The champion card's build plan, beyond the core and situational items (Nico, 2026-11-20, layout pass):
 // - the components to rush for the first core item,
@@ -148,14 +149,20 @@ export function restOfBuild(core: number[], boots: number | undefined, full: { i
   const holding = (k: number) => full.filter((f) => core.filter((i) => f.items.includes(i)).length >= k);
   const ranked = (rows: { items: number[]; pickRate: number }[], skip: number[]) => {
     const share = new Map<number, number>();
-    for (const f of rows) for (const i of new Set(f.items)) if (!core.includes(i) && !skip.includes(i) && !isBoots(i)) share.set(i, (share.get(i) ?? 0) + f.pickRate);
+    // An item that turns into another (Fimbulwinter from Winter's Approach) is listed as the one bought (2026-11-29:
+    // Ryze's card named Fimbulwinter, which the shop doesn't sell, so the app's path dropped it).
+    const bought = (i: number) => (boughtForm(i) !== i % 10000 ? boughtForm(i) : i);
+    const owned = new Set([...core, ...skip].map(bought));
+    for (const f of rows) for (const i of new Set(f.items.map(bought))) if (!owned.has(i) && !isBoots(i)) share.set(i, (share.get(i) ?? 0) + f.pickRate);
     // Best first, then never two items the game won't let you own together (or one that clashes with the core).
     return withoutClashes([...share].sort((x, y) => y[1] - x[1] || x[0] - y[0]).map(([i]) => i), [...core, ...skip]);
   };
   // Builds holding the whole core first; when they don't name enough later items (few full builds hold all of it),
-  // fill the remaining slots from builds holding most of the core, so the build reaches six without leaving its style.
+  // fill the remaining slots from builds holding most of the core, so the build reaches six without leaving its style;
+  // then from builds holding any of it (2026-11-29: Ryze's few six-item builds named one item after Rod of Ages,
+  // Archangel's and Rabadon's once the rest clashed, so his card showed five items).
   const out: number[] = [];
-  for (const rows of [holding(core.length), holding(Math.min(2, core.length))]) {
+  for (const rows of [holding(core.length), holding(Math.min(2, core.length)), holding(1)]) {
     if (out.length >= need) break;
     out.push(...ranked(rows, out).slice(0, need - out.length));
   }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
+import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { MIN_FOLLOWING } from "@/lib/card-score";
@@ -92,16 +93,35 @@ describe("DeepScore ranking of build lists", () => {
     expect(starts.filter((x, i) => i > 0 && x > starts[i - 1]).length).toBeLessThanOrEqual(5);
   });
 
-  it("orders Yasuo's core the way players buy it (Yun Tal, Rite of Ruin, Death's Dance), with a start that builds into it", () => {
+  it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual([3032, 3430, 6333]);
+    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
+    // Blade of the Ruined King), as the most played real buying order inside it. Which order that is moves with the
+    // day's data (2026-11-29 refresh: Yun Tal, Rite of Ruin, Death's Dance), so the rule is pinned, not the items.
+    const core = p.core[0].items.map((i) => i % 10000);
+    expect(p.core[0].games ?? 0).toBeGreaterThan(0);
+    expect(core).toContain(3430);
+    const path = [...core, ...(p.core[0].full ?? []).map((r) => r.items[0] % 10000)];
+    expect(path).toEqual(expect.arrayContaining([3430, 3153]));
+    expect(new Set(path).size).toBe(path.length);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });
 
-  it("keeps tear builds the six-item builds can't show (Kassadin: Rod of Ages + Archangel's Staff)", () => {
+  it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
+    // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item. Pinned
+    // as the rule, not Ryze's items: since 2026-11-29 builds score without augment-driven players (Overflow drives 54%
+    // of Ryze's Archangel's), and his card may lead with his Rod of Ages + Cosmic Drive build instead.
+    const ryze = championPage("Ryze")!;
+    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
+    // A core lists the Tear item in the form players buy, never the Seraph's Embrace / Muramana it turns into.
+    for (const alias of ["Ryze", "Ezreal", "Veigar", "Kassadin", "Karthus", "Anivia"]) {
+      const c = championPage(alias)?.core[0];
+      expect(c?.items.map((i) => i % 10000).filter((i) => i === 3040 || i === 3042) ?? []).toEqual([]);
+    }
     const p = championPage("Kassadin")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3003]));
+    // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
+    expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
     // Annie's earlier cores are still backed by today's six-item builds, so they stay too (see the Yunara case).
     expect(championPage("Annie")!.coreFromEarlier).toBe(true);
   });
@@ -109,12 +129,48 @@ describe("DeepScore ranking of build lists", () => {
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
     expect(p.coreFromEarlier).toBe(true);
-    expect(p.core[0].items[0] % 10000).toBe(3032);
+    // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
+    // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
+    expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
+    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
   });
 });
 
 // Build styles on the card (Nico 2026-11-21: crit vs AP Ashe, everything follows the build, best DeepScore first).
+describe("every build style's path", () => {
+  it("never plans more than six items (crit Bel'Veth had its 3-item core, boots and 3 later items)", async () => {
+    const { champList } = await import("@/lib/champions");
+    const size = (c: { items: number[]; boots?: number; rest?: number[] }) => c.items.length + (c.boots !== undefined ? 1 : 0) + (c.rest?.length ?? 0);
+    for (const { id } of champList()) for (const b of championPage(id)!.builds) expect(size(b.core), `${id} ${b.style}`).toBeLessThanOrEqual(6);
+  });
+  // Champion study 2026-11-28: the feed lists a champion's top two or three 3-item cores, so a style's share among
+  // them showed AP Ezreal at 93% (41% of his typed buys are AP) and crit Ashe at 8%. Shares come from buys now.
+  it("shares a champion's games between its builds as its players buy them", async () => {
+    const { champList } = await import("@/lib/champions");
+    for (const { id } of champList()) {
+      const regular = championPage(id)!.builds.filter((b) => !b.niche);
+      expect(regular.reduce((t, b) => t + b.share, 0), id).toBeLessThanOrEqual(1.01);
+    }
+    const ez = championPage("Ezreal")!.builds;
+    const ap = ez.find((b) => b.style === "ap");
+    if (ap) expect(ap.share).toBeLessThan(0.7);
+  });
+});
+
 describe("champion card builds by style", () => {
+  it("labels the card's own core with a style it shares items with (Gnar's Heartsteel core is tank, not AP)", () => {
+    const gnar = championPage("Gnar")!;
+    const main = gnar.builds.find((b) => b.main);
+    if (main && main.core.items.some((i) => i % 10000 === 3084)) expect(main.style).toBe("tank");
+    for (const { id } of champList()) {
+      const p = championPage(id);
+      const m = p?.builds.find((b) => b.main);
+      if (!p || !m) continue;
+      // the main build's items are the card's core (the style row only lends its label)
+      expect(m.core.items, id).toEqual(p.core[0].items);
+    }
+  });
+
   it("gives Ashe a crit and an AP build, best DeepScore first, each with its own core", () => {
     const p = championPage("Ashe")!;
     const styles = p.builds.map((b) => b.style);
@@ -140,8 +196,22 @@ describe("champion card builds by style", () => {
     expect(p.builds[0].niche).toBeFalsy();
   });
 
+  // Annie had none until the 2026-11-29 niche refresh found an enchanter build on her (Moonstone, Staff, 2,330 games).
   it("has no build tabs for a one-style champion", () => {
-    expect(championPage("Annie")!.builds).toEqual([]);
+    expect(championPage("Ahri")!.builds).toEqual([]);
+  });
+
+  // Champion review 2026-11-28: tank Pantheon (Heartsteel + Warmog's + Overlord's) is one of AramHex's top cores but
+  // wasn't in the feed's, and a 0.5% crit core counted as 8% of his games.
+  it("builds styles from AramHex's top cores too, sized by legendary buys, with their own cores' games", () => {
+    const pantheon = championPage("Pantheon")!;
+    expect(pantheon.builds.map((b) => b.style)).toContain("tank");
+    const tank = pantheon.builds.find((b) => b.style === "tank")!;
+    expect(tank.core.items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3084, 3083]));
+    // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
+    expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
+    const crit = pantheon.builds.find((b) => b.style === "crit")!;
+    expect(crit.games).toBeLessThan(50000);
   });
 });
 
@@ -189,5 +259,14 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
       const keys = championPage(a)!.starting.map((r) => [...r.items].sort((x, y) => x - y).join("+"));
       expect(new Set(keys).size, a).toBe(keys.length);
     }
+  }, 120000);
+
+  it("shows an augment's item tip only where the champion's players build its damage type", () => {
+    // Dual Wield -> Blade of the Ruined King (AD) is a tip on Lulu (AD in about a quarter of her legendaries), not on
+    // Orianna or Ahri, who build AD in under 1%
+    const tip = (c: string) => championPage(c)!.augmentSwaps.some((s) => s.item === 3153 && s.augments.includes(1225));
+    expect(tip("Orianna")).toBe(false);
+    expect(tip("Ahri")).toBe(false);
+    expect(championPage("Lulu")!.typeShare.ad).toBeGreaterThan(0.03);
   }, 120000);
 });

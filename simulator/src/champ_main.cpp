@@ -47,7 +47,9 @@ Usage: mayhem_sim [options]
   --threads N         worker threads (default: all cores)
   --rules PATH        rules file (default )" MAYHEM_DEFAULT_RULES R"()
   --game-data DIR     champions, items and augments from DIR instead of next to the
-                      rules file (data/pbe: the PBE patch)
+                      rules file (data/pbe: the PBE patch; data/removed: also the
+                      augments taken out of Mayhem, at their last patch). Files DIR
+                      lacks come from the live data
   --json              print results as JSON
   --trace FILE        with --champ: also write one typical fight (the median-DPS
                       one of 200) of the best or given build, for the animated replay
@@ -229,15 +231,18 @@ std::string summaryJson(const Summary& s) {
                   "{\"mean_dps\": %.1f, \"ci95\": %.1f, \"p5\": %.1f, \"median\": %.1f, \"p95\": %.1f, "
                   "\"single_target_dps\": %.1f, \"kills_per_minute\": %.3f, \"survival_rate\": %.4f, "
                   "\"time_alive\": %.2f, \"damage_per_fight\": %.0f, \"damage_taken_per_s\": %.1f, \"dps_short_fight\": %.1f, \"dps_long_fight\": %.1f, "
-                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"share_by_source\": {",
+                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"share_by_source\": {",
                   s.meanDps, s.ci95, s.p5, s.median, s.p95, s.singleTargetDps, s.killsPerMinute, s.survivalRate,
                   s.meanTimeAlive, s.damagePerFight, s.damageTakenPerSec, s.shortDps, s.longDps, s.damageTaken, s.damageMitigated, s.healing,
-                  s.shielding, s.ccSeconds, s.ccHardSeconds);
+                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds);
     std::string out = buf;
     for (int i = 0; i < SrcCount; ++i) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
         out += buf;
     }
+    std::snprintf(buf, sizeof buf, "}, \"share_by_type\": {\"physical\": %.4f, \"magic\": %.4f, \"true\": %.4f",
+                  s.shareByType[0], s.shareByType[1], s.shareByType[2]);
+    out += buf;
     return out + "}}";
 }
 
@@ -458,7 +463,8 @@ int main(int argc, char** argv) {
             {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance},
             {"retarget_delay", sc.retargetDelay}, {"fixed_target", 0}, {"target_hp", dummy[0]},
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
-            {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder}};
+            {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
+            {"realistic", r.realistic}};
         std::printf("],\n \"settings\": [");
         bool first = true;
         for (const auto& [k, desc] : Library::settingKeys()) {

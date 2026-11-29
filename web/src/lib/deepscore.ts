@@ -86,11 +86,17 @@ export type Graded = { deepScore: number; tier: string; edge: number };
 
 /** DeepScore and tier for each value, against the whole list's spread. */
 export function grade(values: number[]): Graded[] {
-  if (!values.length) return [];
-  const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  return gradeAgainst(values, values);
+}
+
+/** DeepScore and tier for each value on another list's scale (its mean and spread), so extra rows (the Tier List's
+ *  build rows, lib/tiers.ts) don't move anyone else's score. */
+export function gradeAgainst(values: number[], ref: number[]): Graded[] {
+  if (!values.length || !ref.length) return [];
+  const mean = ref.reduce((a, b) => a + b, 0) / ref.length;
   const sd =
     Math.sqrt(
-      values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length,
+      ref.reduce((a, b) => a + (b - mean) ** 2, 0) / ref.length,
     ) || 1;
   return values.map((v) => {
     const z = (v - mean) / sd;

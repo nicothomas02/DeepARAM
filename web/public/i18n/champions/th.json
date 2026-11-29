@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "มีออคเมนต์อยู่แล้ว? กด + หรือลากใส่ช่องเพื่อดูว่าตัวที่เหลือตัวไหนเข้ากัน",
  "Select {name} as one of your augments.": "เลือก {name} เป็นหนึ่งในออคเมนต์ของคุณ",
  "Select as one of your augments.": "เลือกเป็นหนึ่งในออคเมนต์ของคุณ",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "ประมาณการ: คู่ที่ยืนยันแล้วยังอยู่ในพูลตราบที่ยังมีการเลือกเหลือ"
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "ประมาณการ: คู่ที่ยืนยันแล้วยังอยู่ในพูลตราบที่ยังมีการเลือกเหลือ",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ หมายถึงเกมของแพตช์นี้รวมกับแพตช์ก่อนหน้าที่ผลของตัวเลือกนั้นไม่เปลี่ยน โดยให้น้ำหนัก {patch} มากที่สุด ใช้กับบิลด์ ออคเมนต์ ไอเทม และสเปล ส่วนอัตราชนะ อัตราการเลือก และเทียร์ใช้แพตช์ {patch} เท่านั้น",
+ "Add crit from augments or Stat Anvils": "เพิ่มคริติคอลจากออคเมนต์หรือ Stat Anvil",
+ "Crit augments": "ออคเมนต์คริติคอล",
+ "Remove one": "ลดหนึ่ง",
+ "Add one": "เพิ่มหนึ่ง",
+ "{n}% crit": "คริติคอล {n}%",
+ "Replaces {item}: past 100% crit": "แทน {item}: คริติคอลเกิน 100%",
+ "Replaces {item}": "แทน {item}",
+ "Kept past 100% crit: still worth it": "เก็บไว้แม้คริติคอลเกิน 100%: ยังคุ้มอยู่"
 }

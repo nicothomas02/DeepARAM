@@ -185,5 +185,9 @@
  "Nerfed": "弱体化",
  "Changed in the new patch. Its numbers here are still from the last patch.": "新しいパッチで変更されました。ここでの数値はまだ前のパッチのものです。",
  "Top picker": "最多ピック",
- "The champion who picks this augment most often.": "このオーグメントを最もよく選ぶチャンピオン。"
+ "The champion who picks this augment most often.": "このオーグメントを最もよく選ぶチャンピオン。",
+ "Used for": "用途",
+ "What it's for, in the Mayhem shop's own words.": "Mayhemのショップ自身による用途の説明。",
+ "Best with": "相性の良い味方",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "勝率ブースト順に並べた各チャンピオンの相性の良い味方トップ3。2体が一緒にいると、それぞれの勝率からの予測よりどれだけ多く勝つかを示します。試合の0.8%以上で味方になる相手のみ（チャンピオンページと同じ）。"
 }

@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "Kapışma başlatma, ani hasar için rakipleri kilitler.",
  "A frontline peels for the carry.": "Bir ön cephe taşıyıcıyı korur.",
  "Crowd control groups enemies for area damage.": "Kitle kontrolü alan hasarı için rakipleri toplar.",
- "Best pairs": "En iyi ikililer",
+ "Best partners": "En iyi partnerler",
  "All pairs": "Tüm ikililer",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} yaması çıktı. İlk gününün oyunları gelene kadar bu sayılar {before} yamasından; değiştirdiği şampiyonlar Güçlendirildi veya Zayıflatıldı olarak işaretli."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "{patch} yaması çıktı. İlk gününün oyunları gelene kadar bu sayılar {before} yamasından; değiştirdiği şampiyonlar Güçlendirildi veya Zayıflatıldı olarak işaretli.",
+ "Anti-heal": "İyileşme azaltma",
+ "Who should build anti-heal and Serpent's Fang": "İyileşme azaltma ve Yılan Dişi'ni kim almalı",
+ "Reaches the most enemies before they die": "Ölmeden önceki rakiplere en çok ulaşan",
+ "Best on your team": "Takımındaki en iyi",
+ "Top 10": "İlk 10",
+ "Bottom 10": "Son 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Gerçek maçlarda her şampiyonun hasarının rakiplere ölmeden önce ne sıklıkla ulaştığına göre sıralandı. Yılan Dişi yalnızca fiziksel hasar veren şampiyonları sayar ve yakın dövüş şampiyonları kalkanları daha çok azaltır (%35'e karşı %50).",
+ "Add your teammates above to see who should build them.": "Kimin alması gerektiğini görmek için yukarıya takım arkadaşlarını ekle."
 }

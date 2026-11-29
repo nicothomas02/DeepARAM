@@ -1,0 +1,85 @@
+name: Practice game self-play
+
+# Plays practice games headless every night to find engine bugs and new test cases (Nico 2026-11-28: "run practice
+# games automatically constantly to find new test cases and bugs"). Same mechanics as the owner's practice page
+# (web/src/lib/practice-game.ts): champion select, four augment screens from the champion's own pool, rerolls, and
+# the item path on the real level and buy clock, played by an "engine" player (follows every call) and a "random" one.
+# Every call is checked (web/tests/unit/engine-selfplay.test.ts), then every item moment goes through the engine
+# sanity rules (web/tests/unit/engine-sanity.test.ts). Logic testing only: no outcomes, no win rates.
+#
+# Reports instead of failing: the run summary lists each check, and the artifact holds the failing states as
+# practice-page flags (replay with web/scripts/practice-sim/replay-flag.ts) plus steps.json in engine-sanity row shape
+# for the test-case miner. A new seed every run, so each night plays new games. Every pull request also plays 24 games
+# with the strict checks on, as part of the normal unit tests.
+#
+# Thin data (Nico 2026-11-29: "focus on things we have least data on while staying realistic"): by default 75% of the
+# nightly games go where the public data is thinnest (least played champions, augments and items with the fewest games on
+# the champion, headliners), each still a real game; the other 25% keep the usual mix. See engine-selfplay.test.ts.
+on:
+  schedule:
+    - cron: "41 8 * * *"
+  workflow_dispatch:
+    inputs:
+      games:
+        description: "Games to play (about 30 a second on a runner)"
+        default: "10000"
+      seed:
+        description: "Seed (empty = the run number)"
+        default: ""
+      thin:
+        description: "Share of games that focus on thin-data situations (0-1)"
+        default: "0.75"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selfplay
+  cancel-in-progress: false
+
+jobs:
+  selfplay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: echo "OUT=$RUNNER_TEMP/selfplay" >> "$GITHUB_ENV"
+      - name: Play games
+        env:
+          ENGINE_SELFPLAY_GAMES: ${{ inputs.games || '10000' }}
+          ENGINE_SELFPLAY_SEED: ${{ inputs.seed || github.run_number }}
+          ENGINE_SELFPLAY_REPORT_ONLY: "1"
+          ENGINE_SELFPLAY_REVIEW: "1"
+          ENGINE_SELFPLAY_THIN: ${{ inputs.thin || '0.75' }}
+        run: |
+          mkdir -p "$OUT"
+          ENGINE_SELFPLAY_OUT="$OUT" ENGINE_SELFPLAY_STEPS="$OUT/steps.json" npx vitest run tests/unit/engine-selfplay.test.ts
+      - name: Engine sanity rules on every moment
+        run: ENGINE_SANITY_STEPS="$OUT/steps.json" ENGINE_SANITY_OUT="$OUT/sanity.json" npx vitest run tests/unit/engine-sanity.test.ts --silent
+      - name: Summary
+        if: always()
+        run: |
+          [ -f "$OUT/summary.md" ] && cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$OUT/sanity.json" ]; then
+            node -e '
+              const s = require(process.argv[1]);
+              const rows = Object.entries(s.flags).sort((a, b) => b[1].moments - a[1].moments);
+              console.log(`\n## Engine sanity rules: ${s.plans} plans\n\n| Flag | Moments | Champions |\n|---|---|---|`);
+              for (const [k, f] of rows) console.log(`| ${k} | ${f.moments} | ${f.champions} |`);
+            ' "$OUT/sanity.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selfplay-${{ github.run_number }}
+          path: ${{ runner.temp }}/selfplay/
+          retention-days: 30

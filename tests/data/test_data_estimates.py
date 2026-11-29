@@ -289,6 +289,35 @@ def test_build_archetypes_split_ashe_into_ap_and_crit():
             assert a["style"] in data["styles"] and a["core"] and a["augments_estimated"]
 
 
+def test_tier_splits_leads_and_file():
+    """Tier List build rows (Nico 2026-11-28, "own row per build"): a style that isn't one of the champion's builds
+    counts toward its build of the same kind, and a build's lead is its items' win rate against all its items'."""
+    ts = load_module("data/estimates/tier_splits.py", "tier_splits", extra_path=["data/estimates"])
+    l = ts.leads({"enchanter": [600, 330], "ap": [300, 135], "lethality": [100, 50]}, ["enchanter", "ap"])
+    assert set(l) == {"enchanter", "ap"}  # lethality has no build of its kind here
+    assert abs(l["enchanter"][0] - 600 / 900) < 1e-9 and abs(l["enchanter"][1] - (0.55 - 465 / 900)) < 1e-9
+    l = ts.leads({"crit": [400, 200], "onhit": [100, 60], "ap": [500, 240]}, ["crit", "ap"])
+    assert abs(l["crit"][0] - 0.5) < 1e-9  # on-hit counts toward the AD build
+    data = load_json("data/estimates/tier_splits.json")
+    assert data["method"]["min_share"] == ts.MIN_SHARE
+    for rows in data["champions"].values():
+        assert len(rows) >= 2 and all(r["share"] >= ts.MIN_SHARE for r in rows)
+        assert rows == sorted(rows, key=lambda r: -r["lead"])
+
+
+def test_build_archetype_games_are_the_cores_own_games():
+    """An archetype's games are its cores' share of all the champion's games, not its share among the few listed cores
+    (crit Sylas read 595,374 games for cores played in about 44,000; champion review 2026-11-28)."""
+    ba = load_module("data/estimates/build_archetypes.py", "build_archetypes", extra_path=["data/estimates"])
+    styles = ba.item_styles()
+    b = {"items": {"core": [{"items": [3089, 3100, 4645], "pick_rate": 0.06, "win_rate": 0.50},
+                            {"items": [3031, 3032, 3036], "pick_rate": 0.015, "win_rate": 0.53}]}, "augments": {}}
+    rows = {a["style"]: a for a in ba.champion(b, {"win_rate": 0.5, "pick_rate": 0.1}, 30_000_000, styles, {})}
+    games = 0.1 * 30_000_000
+    assert rows["crit"]["games"] == round(0.015 * games) and rows["ap"]["games"] == round(0.06 * games)
+    assert rows["crit"]["share"] == 0.2  # the share among the listed cores stays as it was
+
+
 def test_teams():
     """Projected best full teams: five different champions each, labelled projected, carry-over measured in [0, 1]."""
     d = load_json("data/estimates/teams.json")

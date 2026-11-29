@@ -185,5 +185,9 @@
  "Nerfed": "مُضعَف",
  "Changed in the new patch. Its numbers here are still from the last patch.": "تغيّر في التحديث الجديد. أرقامه هنا لا تزال من التحديث السابق.",
  "Top picker": "الأكثر اختيارًا له",
- "The champion who picks this augment most often.": "البطل الذي يختار هذا التعزيز أكثر من غيره."
+ "The champion who picks this augment most often.": "البطل الذي يختار هذا التعزيز أكثر من غيره.",
+ "Used for": "الاستخدام",
+ "What it's for, in the Mayhem shop's own words.": "الغرض منه، بكلمات متجر Mayhem نفسه.",
+ "Best with": "الأفضل مع",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "أفضل ثلاثة حلفاء لكل بطل حسب زيادة نسبة الفوز: كم يفوز الاثنان معًا أكثر مما تتوقعه نسبة فوز كل منهما. فقط الحلفاء الذين يظهرون معه في 0.8% على الأقل من مبارياته (كما في صفحات الأبطال)."
 }

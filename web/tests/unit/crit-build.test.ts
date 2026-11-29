@@ -1,0 +1,135 @@
+// The champion page's crit picker (lib/crit-build.ts, lib/champion-build.ts): bonus crit from augments and Stat Anvils
+// re-plans the card's path with the shared build engine, from a per-champion cut of the apps' feeds.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { GET as overlayGET } from "@/app/data/overlay.json/route";
+import { GET as kindsGET } from "@/app/data/damage-types.json/route";
+import { GET as picksGET } from "@/app/data/augment-picks.json/route";
+import { GET as whyGET } from "@/app/data/why-best.json/route";
+import { GET as mechGET } from "@/app/data/mechanism-profiles.json/route";
+import { CRIT_AUGMENTS, itemId, plan, type Kinds, type OverlayChamp, type Picks, type Profiles, type WhyData } from "@/lib/engine/build-engine";
+import { championBuildData } from "@/lib/champion-build";
+import { critPath, styleChamp } from "@/lib/crit-build";
+import { ANVIL_CRIT, AUGMENT_CRIT, critOf, critPool } from "@/lib/crit-amounts";
+import { buildOrder, championPage, type ItemRow } from "@/lib/champion-page";
+import { cardBuyOrder, firstBuyOrder } from "@/lib/engine/first-buys";
+import { championAliases } from "@/lib/champions";
+
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), whyJSON = once(whyGET), mechJSON = once(mechGET);
+const ids = (path: { icon: string | null }[]) => path.map((x) => itemId(x.icon));
+
+// The card's path as the page draws it (app/champions/[alias]/page.tsx buildPlan): a first-buy lead, the core in
+// buying order, then the full build's later picks.
+const cardPath = (core: ItemRow) => {
+  const all = firstBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])]);
+  const lead = (core.full ?? []).some((r) => r.items[0] === all[0]) ? all[0] : undefined;
+  return [...(lead !== undefined ? [lead] : []), ...cardBuyOrder(buildOrder(core), (i) => i === core.boots), ...(core.full ?? []).map((r) => r.items[0]).filter((i) => i !== lead)].map((i) => i % 10000);
+};
+
+/** The card's items for a champion's tab, as the page passes them to the picker. */
+const card = (alias: string, tab: number | null = null) => {
+  const p = championPage(alias)!;
+  const core = tab === null ? p.core[0] : p.builds[tab].core!;
+  return cardPath(core).map((id) => ({ id, name: "" }));
+};
+
+describe("crit amounts", () => {
+  it("each crit augment's crit is the simulator's, for every augment the engine counts as a crit augment", () => {
+    const sim = JSON.parse(readFileSync(join(process.cwd(), "..", "simulator", "data", "augments.json"), "utf8")) as { augments: Record<string, { id: number; stats?: { crit?: number } }> };
+    const fromSim = Object.fromEntries(Object.values(sim.augments).filter((a) => a.stats?.crit).map((a) => [a.id, a.stats!.crit!]));
+    expect(AUGMENT_CRIT).toEqual(fromSim);
+    expect(Object.keys(AUGMENT_CRIT).map(Number).sort()).toEqual([...CRIT_AUGMENTS].sort());
+  });
+
+  it("adds augments and Silver (8%) and Gold (25%) crit shards", () => {
+    expect(ANVIL_CRIT).toEqual({ silver: 0.08, gold: 0.25 });
+    expect(critOf([1047, 2009], 1, 2)).toBeCloseTo(0.5 + 0.25 + 0.08 + 0.5);
+    expect(critOf([], 0, 0)).toBe(0);
+    expect(critPool([1047, 9999, 1048, 3001])).toEqual([1047, 1048]);
+  });
+});
+
+describe("per-champion engine inputs", () => {
+  it("plan the same as the apps' full feeds", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, why = (await whyJSON()) as WhyData, profiles = (await mechJSON()) as Profiles;
+    for (const alias of ["Caitlyn", "Jinx", "Yunara", "Draven", "Tristana", "Kalista", "Ashe"]) {
+      const d = championBuildData(alias)!;
+      const full = champs.find((c) => c.id === alias)!;
+      expect(d.champ).toEqual(full);
+      for (const [taken, crit, anvil] of [[[], 0, 0], [[1047], 0.5, 0], [[], 0.5, 0.5], [[1048, 2009], 0.66, 0.16]] as [number[], number, number][]) {
+        const game = { champ: alias, items: [], ...(crit ? { stats: [crit], anvilCrit: anvil } : {}) };
+        const a = plan({ champ: full, kinds, picks, fit: null, game, taken, why, profiles });
+        const b = plan({ champ: d.champ, kinds: d.kinds, picks: d.picks, fit: null, game, taken, why: d.why, profiles: d.profiles });
+        expect(b.path, `${alias} ${taken}`).toEqual(a.path);
+        expect(b.rules).toEqual(a.rules);
+      }
+    }
+  }, 120_000);
+
+  it("with no bonus crit, the engine's path is the card's path, for every champion and build tab", () => {
+    let tabs = 0;
+    for (const alias of championAliases()) {
+      const p = championPage(alias), d = championBuildData(alias);
+      if (!p || !d) continue;
+      const cores = p.builds.length > 1 ? p.builds.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
+      for (const [core, tab] of cores) {
+        if (!core) continue;
+        const champ = styleChamp(d.champ, tab);
+        const run = (taken: number[]) => plan({ champ, kinds: d.kinds, picks: d.picks, fit: null, game: { champ: alias, items: [] }, taken, why: d.why, profiles: d.profiles });
+        const r = run([]);
+        // A magic kit's crit tab waits for a crit augment (jgCrit: Sylas's Infinity Edge tab): the picker's diff is
+        // against the card, and with Jeweled Gauntlet the engine plans the card's crit build
+        if (r.rules.includes("jgCrit")) expect(ids(run([1048]).path), `${alias} tab ${tab} with Jeweled Gauntlet`).toEqual(cardPath(core));
+        else expect(ids(r.path), `${alias} tab ${tab}`).toEqual(cardPath(core));
+        tabs++;
+      }
+    }
+    expect(tabs).toBeGreaterThan(150);
+  }, 240_000);
+});
+
+describe("crit path", () => {
+  it("is null with no bonus crit", () => {
+    expect(critPath(championBuildData("Caitlyn")!, null, card("Caitlyn"), [], 0, 0)).toBeNull();
+  });
+
+  it("Caitlyn with It's Critical keeps every crit item: swapping them doesn't pay past 100%", () => {
+    const d = championBuildData("Caitlyn")!;
+    const slots = critPath(d, null, card("Caitlyn"), [1047], 0, 0)!;
+    expect(slots.map((s) => s.id % 10000)).toEqual(card("Caitlyn").map((c) => c.id));
+    expect(slots.some((s) => s.was)).toBe(false);
+    // every crit item that lands past 100% (50% + 25% for each crit item ahead of it) stays, Lord Dominik's among
+    // them; which others land there follows the card's order (Hexoptics C44 ahead of Infinity Edge puts it there too)
+    const isCrit = (id: number) => (d.kinds.items[String(id)] ?? []).includes("crit");
+    let ahead = 0;
+    const over: number[] = [];
+    for (const c of card("Caitlyn")) {
+      if (!isCrit(c.id)) continue;
+      if (0.5 + 0.25 * ahead >= 0.995) over.push(c.id);
+      ahead++;
+    }
+    expect(over).toContain(3036);
+    expect(slots.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(over);
+    // with two Gold shards more, Infinity Edge lands past 100% too and stays as well
+    const more = critPath(d, null, card("Caitlyn"), [1047], 0, 2)!;
+    expect(more.some((s) => s.was)).toBe(false);
+    expect(more.filter((s) => s.kept).map((s) => s.id % 10000)).toEqual(expect.arrayContaining([3031, 3036]));
+  });
+
+  it("Yunara's Runaan's Hurricane gives way past 100% crit, with It's Critical or with Stat Anvil shards", () => {
+    const d = championBuildData("Yunara")!;
+    for (const slots of [critPath(d, null, card("Yunara"), [1047], 0, 0)!, critPath(d, null, card("Yunara"), [], 0, 2)!]) {
+      const swap = slots.find((s) => s.was);
+      expect(swap?.was?.id).toBe(3085);
+      expect(swap?.cap).toBe(true);
+      expect(slots.map((s) => s.id % 10000)).not.toContain(3085);
+      // Lord Dominik's lands past 100% and stays: its swap loses in the simulator
+      expect(slots.find((s) => s.id % 10000 === 3036)?.kept).toBe(true);
+    }
+    // one Silver shard (8%) is far from 100%: nothing changes
+    expect(critPath(d, null, card("Yunara"), [], 1, 0)!.some((s) => s.was)).toBe(false);
+  });
+});

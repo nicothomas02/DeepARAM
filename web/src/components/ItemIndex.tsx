@@ -8,6 +8,7 @@ import { ITEM_TAGS, TAG_GROUPS, itemTag } from "@/lib/item-tags";
 import { ITEM_TIER_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { getParam, setParams } from "@/lib/url-state";
 import { useItemWords, useNames, useT } from "./I18n";
+import { useItemLabel } from "./ItemLabels";
 
 // Items index (the Tier List's Items tab, ?tab=items&itag=crit,as&iq=…; the params are prefixed so they don't
 // clash with the champion table's), laid out like the Champions tab: colour-coded tag filters under a "Filter by
@@ -68,6 +69,7 @@ const TIERS: [Tier, string][] = [
 // Table columns. The list opens on DeepScore, best first, across every type; sort by Type to group them.
 const COLUMNS: Column[] = [
   { key: "name", label: "Item", format: "item", iconKey: "icon", hrefKey: "href" },
+  { key: "label", label: "Used for", format: "text", hint: "What it's for, in the Mayhem shop's own words.", phone: "hide" },
   { key: "type", label: "Type", format: "text", sortKey: "typeOrder", phone: "hide" },
   { key: "deepScore", label: "DeepScore", format: "deepscore", hint: ITEM_TIER_DEEPSCORE_HELP },
   { key: "lift", label: "Win rate boost", format: "pts", hint: "Estimated. How much it raises the win rate of the champions who build it: what its DeepScore starts from." },
@@ -81,6 +83,7 @@ export default function ItemIndex({ items }: { items: Item[] }) {
   const tr = t; // for maps whose item is named t
   const names = useNames();
   const localWords = useItemWords();
+  const itemLabel = useItemLabel();
   const name = (i: Item) => names("items", i.id, i.name);
   const [picked, setPicked] = useState<string[]>([]);
   const [query, setQuery] = useState("");
@@ -129,6 +132,7 @@ export default function ItemIndex({ items }: { items: Item[] }) {
       return {
         id: i.id,
         name: name(i),
+        label: itemLabel(i.id),
         icon: i.icon ?? "",
         href: `/items/${i.slug}`,
         type: tr(TIERS[at]?.[1] ?? ""),

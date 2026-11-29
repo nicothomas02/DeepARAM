@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Zaten güçlendirmelerin var mı? + tuşuna bas ya da onları yuvalarına sürükle, kalanlardan hangilerinin uyduğunu gör.",
  "Select {name} as one of your augments.": "{name} güçlendirmelerinden biri olarak seç.",
  "Select as one of your augments.": "Güçlendirmelerinden biri olarak seç.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Tahmini: seçim hakkı kaldıkça onaylı bir eş hâlâ havuzda."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Tahmini: seçim hakkı kaldıkça onaylı bir eş hâlâ havuzda.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+, bu yamanın maçları ile bir seçimin sonuçlarının değişmediği önceki yamalar demektir; en çok ağırlık {patch} yamasındadır. Buildler, güçlendirmeler, eşyalar ve büyüler için geçerlidir. Kazanma oranı, seçilme oranı ve kademe yalnızca {patch} yamasını kullanır.",
+ "Add crit from augments or Stat Anvils": "Güçlendirmelerden veya Nitelik İlavesi'nden kritik ekle",
+ "Crit augments": "Kritik güçlendirmeleri",
+ "Remove one": "Bir azalt",
+ "Add one": "Bir ekle",
+ "{n}% crit": "%{n} kritik",
+ "Replaces {item}: past 100% crit": "{item} yerine: %100 kritiğin üstünde",
+ "Replaces {item}": "{item} yerine",
+ "Kept past 100% crit: still worth it": "%100 kritiğin üstünde tutuldu: hâlâ değer"
 }

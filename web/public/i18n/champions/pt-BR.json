@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Já tem aumentos? Toque em + ou arraste-os para seus espaços para ver quais dos outros combinam com eles.",
  "Select {name} as one of your augments.": "Escolher {name} como um dos seus aumentos.",
  "Select as one of your augments.": "Escolher como um dos seus aumentos.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Estimado: um parceiro confirmado ainda está no grupo enquanto restam escolhas."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Estimado: um parceiro confirmado ainda está no grupo enquanto restam escolhas.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ significa as partidas deste patch mais patches anteriores em que os resultados de uma escolha não mudaram, com mais peso para {patch}. Vale para builds, aprimoramentos, itens e feitiços. Taxa de vitória, taxa de escolha e tier usam só o patch {patch}.",
+ "Add crit from augments or Stat Anvils": "Adicionar crítico por aprimoramentos ou Atributo adicional",
+ "Crit augments": "Aprimoramentos de crítico",
+ "Remove one": "Remover um",
+ "Add one": "Adicionar um",
+ "{n}% crit": "{n}% de crítico",
+ "Replaces {item}: past 100% crit": "Substitui {item}: acima de 100% de crítico",
+ "Replaces {item}": "Substitui {item}",
+ "Kept past 100% crit: still worth it": "Mantido acima de 100% de crítico: ainda vale a pena"
 }

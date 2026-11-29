@@ -1,11 +1,13 @@
 import "server-only";
 import championIds from "@/data/champion-ids.json";
+import buildWhoData from "@/data/build-who.json";
 import { BRACKETS, bracketData } from "./brackets";
 import { archetypeRows, archetypes, duoRows } from "./duos";
 import { liveTiers, livePatch } from "./highlights";
 import { patchName } from "./patch-name";
+import { item } from "./items";
 import { readRepoCsv } from "./repo-data";
-import { pairKey, type TeamFitData } from "./team-fit-score";
+import { pairBoost, pairKey, SERPENTS_FANG, type TeamFitData } from "./team-fit-score";
 
 // Data for "Best pick for your team" (lib/team-fit-score.ts): public live stats only.
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
@@ -18,7 +20,8 @@ const prevPatch = (p: string | null) => {
 
 export function teamFitData(): TeamFitData {
   const champions: TeamFitData["champions"] = {};
-  for (const c of liveTiers()) champions[c.id] = [r4(c.next), archetypes(c.id)];
+  const tiers = liveTiers();
+  for (const c of tiers) champions[c.id] = [r4(c.next), archetypes(c.id)];
   const pairs: TeamFitData["pairs"] = {};
   for (const r of duoRows()) pairs[pairKey(r.a, r.b)] = r4(r.delta);
   const arch: TeamFitData["archetypes"] = {};
@@ -34,6 +37,7 @@ export function teamFitData(): TeamFitData {
     const d = bp ? all[bp]?.[b] : undefined;
     if (d) brackets[b] = Object.fromEntries(liveTiers(bp, d).map((c) => [c.id, r4(c.next)]));
   }
+  const base: TeamFitData = { patch: null, champions, pairs, archetypes: arch };
   return {
     patch: patchName(live) || null,
     champions,
@@ -43,9 +47,36 @@ export function teamFitData(): TeamFitData {
     ids: championIds as Record<string, number>,
     brackets,
     bracketPatch: bp ? patchName(bp) || bp : null,
+    pairMean: r4(pairMean(base, tiers)),
+    buildWho: buildWho(),
   };
 }
 
+/** Average pair synergy of two different champions drawn by live pick rate: what an average team's ten pairs add up to,
+ *  per pair. Team edge subtracts it so 0 means an average team (the listed pairs lean positive). */
+function pairMean(d: TeamFitData, tiers: { id: string; pickRate: number }[]) {
+  const w = tiers.filter((c) => d.champions[c.id] && c.pickRate > 0);
+  let num = 0;
+  let den = 0;
+  for (let i = 0; i < w.length; i++)
+    for (let j = i + 1; j < w.length; j++) {
+      const ww = w[i].pickRate * w[j].pickRate;
+      num += ww * pairBoost(d, w[i].id, w[j].id).boost;
+      den += ww;
+    }
+  return den ? num / den : 0;
+}
+
+/** Anti-heal and Serpent's Fang appliers (research/antiheal/export_site.py), with the items' names and icons. */
+function buildWho(): NonNullable<TeamFitData["buildWho"]> {
+  const d = buildWhoData as { antiheal: Record<string, number>; item: Record<string, number>; fang: Record<string, number> };
+  const items: NonNullable<TeamFitData["buildWho"]>["items"] = {};
+  for (const id of [...new Set([...Object.values(d.item), SERPENTS_FANG])]) {
+    const it = item(id);
+    if (it) items[id] = { name: it.name, icon: it.icon };
+  }
+  return { antiheal: d.antiheal, item: d.item, fang: d.fang, items };
+}
 /** Changes whenever the data does, so browsers never pair a new page with an old cached copy. */
 export function teamFitVersion() {
   let h = 0;

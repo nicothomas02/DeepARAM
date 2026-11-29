@@ -661,6 +661,15 @@ a.cp-what:hover .cp-name,
   background: var(--raised);
   font: 700 0.95rem var(--mono);
 }
+/* A split's first points (Katarina Q×3): the count sits small beside the key. */
+.cp-key-split {
+  grid-auto-flow: column;
+  gap: 0.1rem;
+}
+.cp-key-split small {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
 .cp-levels {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1617,6 +1626,147 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   cursor: pointer;
 }
 
+/* Crit picker on the card's path (components/champion/CritPicker.tsx): crit augments and Stat Anvil shards. */
+.cp-crit {
+  display: grid;
+  gap: 0.5rem;
+}
+.cp-crit-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cp-crit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding: 0.2rem 0.7rem 0.2rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.cp-crit-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+.cp-crit-toggle:focus-visible,
+.cp-crit-step button:focus-visible,
+.cp-crit-aug:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.cp-crit-total {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.cp-crit-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.cp-crit-augs,
+.cp-crit-anvils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.cp-ab-chip.cp-crit-aug {
+  min-height: 34px;
+  padding: 0.2rem 0.55rem 0.2rem 0.25rem;
+  gap: 0.25rem;
+}
+.cp-ab-chip.cp-crit-aug[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 18%);
+}
+.cp-ab-chip.cp-crit-aug:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* The augment's rarity as a ring, as on the card's best augments. */
+.cp-crit-aug .cp-icon.rarity-prismatic {
+  box-shadow: 0 0 0 2px #c9b8ff;
+}
+.cp-crit-aug .cp-icon.rarity-gold {
+  box-shadow: 0 0 0 2px var(--gold, #e9b949);
+}
+.cp-crit-aug .cp-icon.rarity-silver {
+  box-shadow: 0 0 0 2px var(--silver, #9aa3ad);
+}
+.cp-crit-aug small,
+.cp-crit-step small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.cp-crit-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.15rem 0.25rem 0.15rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.cp-crit-step .cp-icon {
+  width: 24px;
+  height: 24px;
+}
+/* The anvil's tier: a silver or gold ring. */
+.cp-crit-step .cp-crit-silver {
+  box-shadow: 0 0 0 2px var(--silver, #9aa3ad);
+}
+.cp-crit-step .cp-crit-gold {
+  box-shadow: 0 0 0 2px var(--gold, #e9b949);
+}
+.cp-crit-step button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.cp-crit-step button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cp-crit-step output {
+  min-width: 1ch;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* A path item the crit picked over the card's: outlined, with the swap mark on its corner. */
+.cp-game ol.cp-buy-order > li.cp-crit-swap {
+  position: relative;
+}
+.cp-crit-swap .cp-icon {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.cp-crit-mark {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.35rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 /* Skill orders that stopped updating */
 .cp-best .cp-stale {
   display: block;
@@ -2147,7 +2297,8 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 
 /* "Few players" on a high-scoring legendary that the build leaves out; tap or hover for why. */
 button.cp-few-tag,
-button.cp-avoid-tag {
+button.cp-avoid-tag,
+button.cp-pooled-tag {
   position: relative;
   border: 0;
   cursor: help;
@@ -2156,7 +2307,9 @@ button.cp-avoid-tag {
 button.cp-few-tag:hover::after,
 button.cp-few-tag:focus::after,
 button.cp-avoid-tag:hover::after,
-button.cp-avoid-tag:focus::after {
+button.cp-avoid-tag:focus::after,
+button.cp-pooled-tag:hover::after,
+button.cp-pooled-tag:focus::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 6px);
@@ -2193,12 +2346,12 @@ button.cp-avoid-tag:focus::after {
 .cp-why b {
   font-weight: 600;
 }
-/* Skill bracket switch above the Augments list (BracketRates), each with the champion's win rate in it. */
+/* The champion's win rate in each skill bracket, above the Augments list (BracketRates). */
 .cp-brackets {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.5rem;
+  gap: 0.35rem 0.75rem;
   margin: 0;
   padding: 0.75rem 1rem 0;
   font-size: 0.875rem;
@@ -2207,27 +2360,17 @@ button.cp-avoid-tag:focus::after {
   color: var(--muted);
   cursor: help;
 }
-.cp-brackets button {
-  padding: 0.15rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.cp-brackets button small {
+.cp-brackets-rate small {
   color: var(--muted);
 }
-.cp-brackets button:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-.cp-brackets-note {
+
+/* "{patch}+" label: what the builds and augments count (PooledTag). Muted, not gold: it's information, not a pick. */
+button.cp-pooled-tag {
   color: var(--muted);
+  font-weight: 500;
 }
-.cp-brackets button[aria-pressed="true"] {
-  border-color: var(--accent, var(--fg));
-  background: color-mix(in srgb, var(--accent, var(--fg)) 14%, transparent);
+.cp-filters .cp-pooled-tag {
+  align-self: center;
 }
 
 /* AP Ashe with Archmage: one row per set of loop augments (lib/archmage-route.ts). */

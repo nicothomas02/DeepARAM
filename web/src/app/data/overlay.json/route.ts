@@ -6,48 +6,12 @@ import { livePatch } from "@/lib/highlights";
 import { patchName } from "@/lib/patch-name";
 import { quickBuilds } from "@/lib/quick-build";
 import { destinyByChampion } from "@/lib/weapon-of-destiny";
+import { overlayChampion } from "@/lib/overlay-champion";
 
 export const dynamic = "force-static";
 
 export function GET() {
   const destiny = new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }]));
-  const champions = quickBuilds().map(({ id, name, skills, spells, spellWhy, start, items, rest, full, later, laterSlots, situational, rush, swaps, augments, builds, archmage, augmentSkills, augmentStarts, richStarts, typeShare, styleShare }) => ({
-    id,
-    name,
-    icon: `/icons/champions/${id}.webp`,
-    skills,
-    spells,
-    // A rare leading spell pair's reason (Nico 2026-11-25), hover only in the app; null for most champions.
-    ...(spellWhy ? { spellWhy } : {}),
-    start,
-    items,
-    rest,
-    // The card's top six-item path after the core: best 4th, 5th and 6th by DeepScore (site parity).
-    full,
-    // The usual single items after the core, best first, with their DeepScore (site parity).
-    later,
-    laterSlots,
-    situational,
-    rush,
-    swaps,
-    augments,
-    // Build styles (crit and AP Ashe), best DeepScore first; the overlay switches between them.
-    builds,
-    // AP Ashe with Archmage: the haste route the engine follows once Archmage is taken (lib/archmage-route.ts).
-    ...(archmage ? { archmage } : {}),
-    // Skill orders that change once an augment is taken (lib/augment-skills.ts).
-    ...(augmentSkills ? { augmentSkills } : {}),
-    // The start once an augment is taken first (Upgrade Stormsurge: Hextech Alternator), estimated.
-    ...(augmentStarts ? { augmentStarts } : {}),
-    // Starts above the starting gold, best first, with their cost (Debonair headliner, Upgrade augments' gold).
-    ...(richStarts ? { richStarts } : {}),
-    // How the champion's typed legendary buys split between AP and AD: the build switch only goes to a type they build.
-    ...(typeShare ? { typeShare } : {}),
-    // The same per build style (crit, onhit, lethality, ap, fighter): the switch only goes to a style they build.
-    ...(styleShare ? { styleShare } : {}),
-    // The champion's best Weapon of Destiny item (real games): the build engine makes it the first legendary once
-    // Weapon of Destiny is taken.
-    destiny: destiny.get(id) ?? null,
-  }));
+  const champions = quickBuilds().map((q) => overlayChampion(q, destiny.get(q.id) ?? null));
   return Response.json({ patch: patchName(livePatch()) || null, champions });
 }

@@ -28,10 +28,30 @@ stray tag; check the wiki text when a tag decides the build.
   ultimate (Nico).
 - **Ethereal Weapon:** ability on-hits trigger Mystic Punch (Nico), and on-hit augments too (Firebrand, Light 'Em Up,
   Tickle Monster...), which opens a lot of combinations (Nico).
+- **Mystic Punch:** an ability that applies on-hit effects on its own (Master Yi's Q, Fiora's Q, Yasuo's Q, Ezreal's
+  Q) triggers it too, despite the text's "basic attacks" (Nico, 2026-11-28). Kit notes come from data/wiki/kit_facts.py.
 - **Mystic Punch:** its game value `MinCDR = 0.5` is not a half-cooldown cap: Hecarim with Ethereal Weapon + Mystic
   Punch casts Q nonstop (Nico). The Simulator reads it as a 0.5-second floor on what's left of a cooldown.
 - **Skilled Sniper:** Ziggs' Satchel Charge gets the full 80% refund (Nico).
 - **Sound Barrier:** fires only when you shield an ally, not yourself (Mayhem text).
+- **Heal and shield power stacking (wiki, Heal and shield power page):** the stat "stacks additively with itself, but
+  multiplicatively with other heal modifiers". So Protein Shake (25% + 0.35% per bonus armor + 0.35% per bonus MR),
+  First-Aid Kit (+20%), Empyrean Promise (+15%) and items' heal and shield power add together, while Back to Basics
+  (+35% healing and shielding), All For You (+30% on allies), Overflow (10% + 0.5% per 100 max mana), Wee Woo Wee Woo
+  (up to +50%), Critical Healing (+40% on a crit) and Bolstered (up to +60% on one ability's shield) multiply on top.
+  These are worded as "increased healing and shielding" or "increased in effectiveness", not as heal and shield power;
+  that Mayhem codes them as separate multipliers is the wiki's general rule, not tested in game. Example: Protein Shake
+  at 100 bonus resists (+60%) with First-Aid Kit is 1.8x; with Back to Basics it is 1.6 x 1.35 = 2.16x.
+- **Protein Shake payoffs (wiki):** Enchanting Butterflies deals 275-550 (+55% AP) (+5.5% bonus Health) (+16.5 per 1%
+  heal and shield power) per full volley, so +60% heal and shield power is about +990 damage per volley. Empowered By
+  The Faithful's shockwave is 50-300 (+750% heal and shield power) magic damage and executes below 25% x heal and shield
+  power of max Health (60% power: below 15%). Mercy's Strike is 3% (+2% per 10% heal and shield power) of max Health,
+  Sound Barrier's move speed 20-40% (+0.5% per 1%). These read the heal and shield power stat, so the multipliers above
+  (Back to Basics etc.) do not raise them. Resist augments (Fortified, Mystic Guard, Steadfaster Presence, Outlaw's Grit,
+  Adaptive Ward) and Jak'Sho's +30% bonus resists raise Protein Shake itself; Windspeaker's Blessing's 30-60 armor and
+  MR on a self-heal or self-shield would add 10.5-21% while it lasts (how often it is up is unconfirmed). Archive check
+  (12,490 rows): only 85 Protein Shake holders, at most 11 with any one of these, too few to weigh a pair; the engine
+  keeps these pairs at "some" synergy (estimated, augment text + wiki).
 - **Echo Cast:** the clone fires slightly in front of the champion. On Twisted Fate this makes the two card fans
   very hard to dodge. Recoil makes the echo even harder to read, though Recoil alone isn't as strong (Nico,
   experience).
@@ -162,6 +182,10 @@ stray tag; check the wiki text when a tag decides the build.
 - **Overflow on Nunu:** it raises W's cast cost only, not a per-second cost (Nico).
 - **Janna:** Group Hug makes E shield 3 allies at once (Nico).
 - **Infernal Conduit:** its burn can crit through Vulnerability, like Liandry's (Nico).
+- **Infernal Conduit burns (wiki):** persistent damage from any source but items counts as a Burn for its cooldown
+  cut (augment notes). Persistent per the ability notes: Mordekaiser's passive aura (Darkness Rise), Nidalee's W traps
+  (Bushwhack), Maokai's E saplings thrown into a bush, Shyvana's Dragon Form E field.
+- **Minionmancer pets (wiki):** the wiki lists Elise's spiderlings, Illaoi's tentacles and Maokai's saplings as pets.
 - **Fiddlesticks:** both the W drain and the R channel count for Don't Change the Channel, and the drain heal sets
   off Circle of Death (Nico).
 - **Pin Cushion:** very weak damage for a prismatic, worse still on melee champions with few attacks (Nico).

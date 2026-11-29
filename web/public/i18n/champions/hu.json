@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "Már vannak augmentjeid? Nyomd meg a + gombot, vagy húzd őket a helyeikre, hogy lásd, melyik illik hozzájuk a többi közül.",
  "Select {name} as one of your augments.": "{name} kiválasztása az egyik augmentedként.",
  "Select as one of your augments.": "Kiválasztás az egyik augmentedként.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "Becslés: egy megerősített társ még a készletben van, amíg van hátra választás."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "Becslés: egy megerősített társ még a készletben van, amíg van hátra választás.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "A {patch}+ ennek a patchnek a meccseit jelenti, plusz a korábbi patcheket, ahol egy választás eredményei nem változtak, a legnagyobb súllyal a {patch} patchen. Ez a buildekre, augmentekre, tárgyakra és varázslatokra vonatkozik. A győzelmi arány, a választási arány és a tier csak a {patch} patchet használja.",
+ "Add crit from augments or Stat Anvils": "Kritikus esély hozzáadása fejlesztésekből vagy Bónuszértékből",
+ "Crit augments": "Kritikus fejlesztések",
+ "Remove one": "Egy elvétele",
+ "Add one": "Egy hozzáadása",
+ "{n}% crit": "{n}% kritikus esély",
+ "Replaces {item}: past 100% crit": "Lecseréli: {item} – 100% kritikus esély felett",
+ "Replaces {item}": "Lecseréli: {item}",
+ "Kept past 100% crit: still worth it": "100% kritikus esély felett is megtartva: még mindig megéri"
 }

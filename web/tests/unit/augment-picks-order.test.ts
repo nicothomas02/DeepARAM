@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { augmentPicks } from "@/lib/augment-picks";
-import { rankedAugments } from "@/lib/champion-augments";
+import { augmentScores, rankedAugments } from "@/lib/champion-augments";
 
-// The desktop apps' augment panel (/data/augment-picks.json) ranks a champion's augments in the champion page's order
-// when real games back them (AramHex), so the app's "best first" and the site's agree.
+// The desktop apps' augment panel (/data/augment-picks.json) ranks a champion's augments in the champion page's order,
+// so the app's "best first" and the site's agree: by real games when they back the ranking (AramHex), and by the
+// page's grade-then-DeepScore order in a new patch's first days, before those counts arrive.
 describe("augment picks follow the champion page", () => {
   const d = augmentPicks();
   it("puts the page's best augment of each rarity first", () => {
@@ -21,10 +22,14 @@ describe("augment picks follow the champion page", () => {
     }
     expect(lists).toBeGreaterThan(300);
     expect(same / lists).toBeGreaterThan(0.99);
-  });
+    // ranks every champion's page (about 2 s alone, past 5 s on a loaded CI runner)
+  }, 30000);
   it("shows DeepScore, not a win-rate boost, where real games back the ranking", () => {
-    const rows = Object.values(d.champions).flat();
+    const backed = Object.keys(d.champions).filter((alias) => augmentScores(alias).real);
+    // A new patch's first days: no champion has real games yet, and every row is an estimate (patch-day rehearsal).
+    if (!backed.length) return expect(Object.values(d.champions).flat().every((r) => r[3] === 1 || r[2] >= 0)).toBe(true);
+    const rows = backed.flatMap((alias) => d.champions[alias]);
     const real = rows.filter((r) => r[3] === 0 && r[2] >= 0);
     expect(real.length / rows.length).toBeGreaterThan(0.9);
-  });
+  }, 30_000); // reads every champion's rows (restores #821's timeout, lost in a queue merge)
 });

@@ -5,8 +5,8 @@ import RowLink from "@/components/RowLink";
 import { PICK_EVENT } from "@/components/champion/AugmentBuildPicker";
 import { useRef, useState, type DragEvent } from "react";
 import { KEPT, useKept } from "@/lib/kept";
-import { useBracket } from "@/lib/bracket-pref";
-import { Name, useDescription, useNames, useT } from "@/components/I18n";
+import PooledTag from "@/components/champion/PooledTag";
+import { breakable, Name, useDescription, useNames, useT } from "@/components/I18n";
 import DeepScore from "@/components/DeepScore";
 import { signedPts, tone } from "@/components/champion/Ranked";
 import type { AugmentRow } from "@/lib/champion-page";
@@ -52,17 +52,13 @@ export default function AugmentTable({
   rows: publicRows,
   champion,
   synergy: publicSynergy = [],
-  patch,
-  brackets,
   everywhere,
+  patch,
 }: {
   /** Each augment's Tier List DeepScore across all champions, for its Champion fit: this champion's DeepScore minus
    *  that one, so an augment that works on this champion in particular stands out (Nico, 2026-11-24). */
   everywhere?: Record<number, number>;
-  /** DeepScore per augment for each skill bracket, half bracket and half all players, live patch only
-   *  (lib/bracket-augments.ts); absent when the live patch has no bracket tables, and the bracket switch hides. */
-  brackets?: Partial<Record<"casual" | "mid" | "high", Record<number, number>>>;
-  /** The live patch's name ("16.23"), for the "16.23+" / "16.23 only" switch. */
+  /** The live patch's name ("26.23"), for the "{patch}+" label: the list pools earlier patches where nothing changed. */
   patch?: string;
   /** The champion's id ("Kayle"), for the "why" lines. */
   champion?: string;
@@ -73,11 +69,8 @@ export default function AugmentTable({
     desc?: string;
     href?: string;
     deepScore?: number;
-    /** DeepScore on the live patch's games alone; deepScore pools earlier patches where nothing changed. */
-    patchScore?: number;
-    /** Lead over the champion's augment average in win-rate points (pooled / live patch only), for the badge hover. */
+    /** Lead over the champion's augment average in win-rate points (earlier patches pooled in), for the badge hover. */
     deepEdge?: number;
-    patchEdge?: number;
     winRate?: number;
     lift?: number;
     /** Share of the augment's picks at each of the four augment picks. */
@@ -97,7 +90,7 @@ export default function AugmentTable({
   const givenRows = owner
     ? publicRows.map((r) => {
         const o = owner.rows[String(r.id)];
-        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, patchEdge: o[2] ?? undefined } : r;
+        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined } : r;
       })
     : publicRows;
   const synergy = owner ? ownerPairs(publicSynergy, owner.pairs) : publicSynergy;
@@ -124,19 +117,10 @@ export default function AugmentTable({
     "sort",
   );
   const [query, setQuery] = useState("");
-  // Small samples (Nico 2026-11-23): DeepScore pools earlier patches by default; "This patch only" ranks on the live
-  // patch's games alone. The switch shows only when the two differ.
-  const [thisPatch, setThisPatch] = useKept(false, box, "thisPatch");
-  const pooledDiffers = givenRows.some((r) => r.patchScore !== r.deepScore);
-  // Skill bracket (Nico 2026-11-24, "Half-and-half, live patch only"): the visitor's bracket re-ranks the list when the
-  // live patch has bracket tables; All players otherwise.
-  const [bracketPref] = useBracket();
-  const bracket = bracketPref !== "all" ? (brackets?.[bracketPref] ?? null) : null;
-  const allRows = bracket
-    ? givenRows.map((r) => ({ ...r, deepScore: bracket[r.id] ?? r.deepScore, deepEdge: undefined }))
-    : thisPatch && pooledDiffers
-      ? givenRows.map((r) => ({ ...r, deepScore: r.patchScore, deepEdge: r.patchEdge }))
-      : givenRows;
+  // DeepScore pools earlier patches where nothing changed (Nico 2026-11-23: small samples). The "{patch} only" and
+  // skill bracket re-ranks were removed (Nico 2026-11-28, research/options-audit): the live patch alone predicted the
+  // rest of the patch worse, and the bracket blend gained +0.02 pts per offer.
+  const allRows = givenRows;
   const [took, setTook] = useKept<number[]>([], box, "took");
   const byId = new Map(allRows.map((r) => [r.id, r]));
   const taken = took.filter((id) => byId.has(id));
@@ -216,7 +200,7 @@ export default function AugmentTable({
           setPage(0);
         }}
       >
-        {t(label)}
+        {breakable(t(label))}
         <span className="sort-mark" aria-hidden="true">
           {sortKey === key ? (sort.desc ? "↓" : "↑") : ""}
         </span>
@@ -340,6 +324,7 @@ export default function AugmentTable({
             </button>
           ))}
         </div>
+        {patch && <PooledTag patch={patch} />}
         {hasPicks && (
           <div className="cp-seg" role="group" aria-label={t("Augment pick")}>
             {PICKS.map((p) => (
@@ -355,26 +340,6 @@ export default function AugmentTable({
                 {p === "any" ? t("All picks") : t(PICK_LABEL[p])}
               </button>
             ))}
-          </div>
-        )}
-        {/* The skill bracket switch sits above the list (BracketRates). */}
-        {pooledDiffers && !bracket && (
-          <div
-            className="cp-seg"
-            role="group"
-            aria-label={t("Games counted")}
-          >
-            <button
-              type="button"
-              aria-pressed={!thisPatch}
-              data-tip={t("Includes similar recent patches, weighted toward this one")}
-              onClick={() => (setThisPatch(false), setPage(0))}
-            >
-              {patch ? t("{patch}+", { patch }) : t("Recent patches")}
-            </button>
-            <button type="button" aria-pressed={thisPatch} onClick={() => (setThisPatch(true), setPage(0))}>
-              {patch ? t("{patch} only", { patch }) : t("This patch only")}
-            </button>
           </div>
         )}
         {full && est && Array.from(combos.values()).some((c) => c.points > 0) && (

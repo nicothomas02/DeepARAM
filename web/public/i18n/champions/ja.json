@@ -405,5 +405,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "すでにオーグメントがある? +を押すかスロットにドラッグすると、残りのうち相性の良いものが分かります。",
  "Select {name} as one of your augments.": "{name}を自分のオーグメントとして選択。",
  "Select as one of your augments.": "自分のオーグメントとして選択。",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "推定: 選択が残っている間、確認済みの相方がまだプールにあります。"
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "推定: 選択が残っている間、確認済みの相方がまだプールにあります。",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ はこのパッチの試合に加え、その選択の結果が変わらなかった以前のパッチも含み、{patch} を最も重視します。ビルド、オーグメント、アイテム、スペルが対象です。勝率、ピック率、ティアはパッチ {patch} のみを使います。",
+ "Add crit from augments or Stat Anvils": "オーグメントやステータスボーナスでクリティカルを追加",
+ "Crit augments": "クリティカルのオーグメント",
+ "Remove one": "1つ減らす",
+ "Add one": "1つ増やす",
+ "{n}% crit": "クリティカル{n}%",
+ "Replaces {item}: past 100% crit": "{item}と入れ替え: クリティカル100%超",
+ "Replaces {item}": "{item}と入れ替え",
+ "Kept past 100% crit: still worth it": "クリティカル100%超でも維持: まだ価値あり"
 }

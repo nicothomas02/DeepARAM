@@ -22,10 +22,9 @@ import { augmentTiers, STYLES } from "@/lib/augment-tiers";
 import AugmentTiers from "@/components/AugmentTiers";
 import { augmentRows, augmentsWithoutData, type RawAugment } from "@/lib/augment-winrate";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
-import { poolChanged } from "@/lib/pool-change";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import championIds from "@/data/champion-ids.json";
-import type { PatchRow } from "@/lib/tiers";
+import type { PatchRow, TierSplits } from "@/lib/tiers";
 import Intro from "@/components/Intro";
 import { T } from "@/components/I18n";
 import HowRankings from "@/components/HowRankings";
@@ -62,6 +61,13 @@ const names = augmentNames as Record<string, string>;
 // Each team quest pair once (Jinx and Ekko), for a note under the Duos list.
 const teamQuests = (): [string, string, string][] =>
   questPairs("ally").flatMap((q) => (q.champion < q.partner ? [[q.champion, q.partner, q.name] as [string, string, string]] : []));
+
+// Champions whose builds get their own rows (data/estimates/tier_splits.py), by name; only the live patch's.
+const tierSplits = (live: string): TierSplits | undefined => {
+  const d = readRepoJson<{ patch: string; champions: Record<string, TierSplits[string]> }>("data/estimates/tier_splits.json");
+  if (!d || d.patch !== live) return undefined;
+  return Object.fromEntries(Object.entries(d.champions).flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : [])));
+};
 
 export default function TierListPage() {
   const byPatch = readRepoCsv("data/cn/history/by_patch.csv");
@@ -115,11 +121,11 @@ export default function TierListPage() {
               tagInfo={championTagData().info}
               games={fillGames()}
               matches={matchesByPatch()}
-              poolChanged={patches.length > 1 ? poolChanged(patches.at(-2)!.patch, latest.patch) : []}
               scaling={Object.fromEntries([...powerCurveLists().scaling].flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : [])))}
               reliance={Object.fromEntries([...championAugmentReliance()].flatMap(([id, v]) => (ALIAS[id] ? [[ALIAS[id], v]] : [])))}
               brackets={bracketData()}
               patchDay={patchDay}
+              splits={tierSplits(latest.patch)}
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}

@@ -1,0 +1,395 @@
+import { describe, expect, it } from "vitest";
+import { GET as overlayGET } from "@/app/data/overlay.json/route";
+import { GET as kindsGET } from "@/app/data/damage-types.json/route";
+import { GET as picksGET } from "@/app/data/augment-picks.json/route";
+import { GET as fitGET } from "@/app/data/team-fit.json/route";
+import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
+import augmentShift from "@/data/augment-item-shift.json";
+
+// Champion x augment x item interactions (interaction sweep 2026-11-28, thread "Find champion, augment and item
+// interaction bugs"). Every champion takes each of its top pool augments plus every augment that lifts an item limit
+// or sets an item quest, with no items and with its first core item, and must keep these promises whatever the day's
+// data says:
+//  - never two items of a limit group an augment lifts unless that augment is taken (Upgrade Immolate gave Leona
+//    Sunfire with Hollow Radiance; Upgrade Ravenous Hydra gave Garen Ravenous with Stridebreaker)
+//  - a quest augment's items come as a set (Galio's Wooglet's path had Zhonya's and no Rabadon's)
+//  - buying what Next says never makes the next plan drop it, tell you to sell it, or flip the build switch (Cho'Gath
+//    was told to rush Lich Bane for Ethereal Weapon and then to sell it; Ashe's Wooglet's AP switch undid itself)
+
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
+const LIFTERS = Object.values(LIFTED_BY).flatMap((g) => g.by);
+
+type Step = { champ: OverlayChamp; game: GameState; taken: number[]; out: Plan };
+let cache: Promise<{ steps: Step[]; k: Kinds; picks: Picks; fit: Fit }> | null = null;
+function sweep() {
+  return (cache ??= (async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    const steps: Step[] = [];
+    const inPool = new Set(Object.values(picks.champions).flatMap((l) => l.map((x) => x[0])));
+    const outOfPool = [...new Set([...AUGMENT_ITEMS.map((x) => x.augment), ...Object.keys(CONVERTERS).map(Number), ...Object.keys(TYPE_SWITCH).map(Number), ...Object.keys(augmentShift.pairs).map(Number)])]
+      .filter((a) => a >= 1000 && !inPool.has(a));
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
+      const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
+      const special = new Set([...LIFTERS, ...Object.keys(QUEST_ITEMS).map(Number), 1319, 2140, 1029, 1044, 3081]);
+      // plus every augment the engine has data for that no current pool offers (Critical Missile and others from
+      // older patches: Riot brings augments back, Nico 2026-11-28), so their rules stay tested
+      const augs = [...new Set([...pool.slice(0, 10), ...pool.filter((a) => special.has(a)), ...outOfPool])];
+      const core = (c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && legend(i));
+      for (const a of augs) for (const items of [[], core.slice(0, 1)]) {
+        const game: GameState = { champ: c.id, items, level: 6 + items.length * 3, t: 300 + items.length * 300, gold: 0 };
+        steps.push({ champ: c, game, taken: [a], out: plan({ champ: c, kinds: k, picks, fit, game, taken: [a] }) });
+      }
+    }
+    return { steps, k, picks, fit };
+  })());
+}
+
+describe("item limits an augment lifts", () => {
+  it("Immolate and Hydra groups hold unless Icathia's Fall or Ultra Hydra is taken", () => {
+    expect(clashes(3068, 6664)).toBe(true); // Sunfire Aegis + Hollow Radiance
+    expect(clashes(3074, 3748)).toBe(true); // Ravenous + Titanic
+    expect(clashes(3074, 6631)).toBe(true); // Ravenous + Stridebreaker
+    expect(clashes(3068, 6664, limitIndex(undefined, [1361]))).toBe(false);
+    expect(clashes(3074, 6698, limitIndex(undefined, [2141]))).toBe(false);
+    expect(clashes(3074, 6698, limitIndex(undefined, [1361]))).toBe(true);
+    // wiki: Ultra Hydra lifts the limit for Tiamat and the three Hydras only; Icathia's Fall for Sunfire and Hollow only
+    expect(clashes(3074, 6631, limitIndex(undefined, [2141]))).toBe(true); // Stridebreaker stays limited
+    expect(clashes(3077, 3748, limitIndex(undefined, [2141]))).toBe(false); // Tiamat with Titanic
+    expect(clashes(6660, 3068, limitIndex(undefined, [1361]))).toBe(true); // Bami's Cinder stays limited
+  });
+  it("the engine reads the same rule from damage-types.json", async () => {
+    const k = (await kindsJSON()) as Kinds;
+    expect(itemRules(k).clash(3068, 6664)).toBe(true);
+    expect(itemRules(k, [1361]).clash(3068, 6664)).toBe(false);
+    expect(itemRules(k, [2141]).clash(3748, 6698)).toBe(false);
+    expect(itemRules(k, [2141]).clash(3068, 6664)).toBe(true);
+    expect(itemRules(k, [2141]).clash(6631, 3074)).toBe(true);
+    expect(itemRules(k, [2141]).clash(6698, 3074)).toBe(false);
+    expect(itemRules(k, [1361]).clash(6660, 6664)).toBe(true);
+  });
+});
+
+describe("engine interaction sweep (every champion, its pool augments)", () => {
+  it("never puts two items of a lifted group in a path without the augment that lifts it", async () => {
+    const { steps, k } = await sweep();
+    expect(steps.length).toBeGreaterThan(1000);
+    const groups = (k.liftedLimits ?? []).map((g) => ({ items: new Set(g.items), by: g.by, lift: new Set(g.lift ?? g.items) }));
+    expect(groups.length).toBeGreaterThan(0);
+    for (const s of steps) {
+      await new Promise((r) => setImmediate(r));
+      const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
+      for (const g of groups) {
+        const inG = path.filter((i) => g.items.has(i));
+        const lifted = g.by.some((a) => s.taken.includes(a)) ? inG.filter((i) => g.lift.has(i)) : [];
+        // at most one item of the group, or only items the taken augment lifts
+        if (inG.length > 1) expect(lifted.length, `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toBe(inG.length);
+      }
+    }
+  }, 300_000);
+
+  it("a quest augment's items come as a set", async () => {
+    const { steps } = await sweep();
+    let seen = 0;
+    for (const s of steps) for (const a of s.taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const path = s.out.path.map((x) => ownedId(itemId(x.icon)));
+      if (!req.some((i) => path.includes(i))) continue;
+      seen++;
+      expect(req.filter((i) => !path.includes(i)), `${s.champ.id} taken ${s.taken} items ${s.game.items} path ${path}`).toEqual([]);
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+
+  it("buying what Next says keeps it: no drop, no sell tip, no switch flip", async () => {
+    const { steps, k, picks, fit } = await sweep();
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !k.boots.includes(ownedId(id));
+    for (const s of steps) {
+      await new Promise((r) => setImmediate(r));
+      const nx = s.out.next[0] ? itemId(s.out.next[0].icon) : 0;
+      if (!nx || !legend(nx)) continue;
+      const game = { ...s.game, items: [...s.game.items, nx] };
+      const o2 = plan({ champ: s.champ, kinds: k, picks, fit, game, taken: s.taken });
+      const p2 = o2.path.map((x) => ownedId(itemId(x.icon)));
+      const at = `${s.champ.id} taken ${s.taken} items ${s.game.items} bought ${nx}: path ${s.out.path.map((x) => itemId(x.icon))} -> ${p2}`;
+      expect(p2, at).toContain(ownedId(nx));
+      expect(o2.tips.filter((t) => t.kind === "sell" && ownedId(t.item!) === ownedId(nx)), at).toEqual([]);
+      expect(o2.switched?.style ?? null, at).toBe(s.out.switched?.style ?? null);
+    }
+  }, 300_000);
+});
+
+describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {
+  // Real replay 2026-11-28: "Vs magic damage" lit in 6,415 moments, and Mercury's Treads (a proven counter) was never
+  // offered because no champion files it as situational. Every champion whose path has boots now gets it, in place of
+  // the boots, unless it already owns other boots.
+  it("every champion with boots in its path gets Mercury's vs five mages, and never once other boots are owned", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c);
+    const enemies = mages.map((c) => ({ champ: c, items: [], level: 10 }));
+    const boots = new Set(k.boots);
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const own = (c.items ?? []).map((x) => itemId(x.icon));
+      const pathBoots = own.find((i) => boots.has(i));
+      if (!pathBoots || pathBoots === 3111) continue;
+      const game: GameState = { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      const merc = out.path.some((x) => itemId(x.icon) === 3111) || out.swaps.some((s) => itemId(s.item.icon) === 3111);
+      // two other swaps can fill the swap slots first
+      if (out.swaps.length < 2) expect(merc, `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      if (merc) seen++;
+      expect(out.path.filter((x) => boots.has(itemId(x.icon))).length, c.id).toBeLessThanOrEqual(1);
+      // owning the build's boots: no Mercury's on top
+      const o2 = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [pathBoots] }, taken: [] });
+      expect(o2.swaps.some((s) => itemId(s.item.icon) === 3111) || o2.path.some((x) => itemId(x.icon) === 3111), `${c.id} owns ${pathBoots}`).toBe(false);
+    }
+    expect(seen).toBeGreaterThan(100);
+  }, 300_000);
+});
+
+describe("boots swapped for boots keep the boots' turn", () => {
+  // Real replay 2026-11-28 (Engine 1.4.35): a player who bought three legendaries past the build's boots (ownedReplan
+  // moves skipped boots behind) was told Mercury's Treads Next over the legendary they were buying, in ~600 moments.
+  it("Mercury's Treads vs five mages never comes before the legendary Next was", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c);
+    const boots = new Set(k.boots);
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !boots.has(ownedId(id));
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const core = (c.items ?? []).map((x) => itemId(x.icon));
+      if (!core.some((i) => boots.has(i)) || core.includes(3111)) continue;
+      const legs = core.filter(legend).slice(0, 3);
+      if (legs.length < 3) continue;
+      const game: GameState = { champ: c.id, items: legs, level: 14, t: 840, gold: 0, enemies: [] };
+      const calm = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      if (!calm.next[0] || boots.has(itemId(calm.next[0].icon))) continue;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { ...game, enemies: mages.map((m) => ({ champ: m, items: [], level: 14 })) }, taken: [] });
+      if (!out.path.some((x) => itemId(x.icon) === 3111)) continue;
+      seen++;
+      expect(itemId(out.next[0].icon), `${c.id} items ${legs}: Next ${itemId(calm.next[0].icon)} without mages`).not.toBe(3111);
+    }
+    expect(seen).toBeGreaterThan(20);
+  }, 300_000);
+});
+
+describe("Mercury's Treads and augment boots", () => {
+  it("Don't Blink's Boots of Swiftness stays; Mercury's doesn't replace it", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => ({ champ: c, items: [], level: 10 }));
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies: mages }, taken: [1026] });
+      const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
+      if (!ids.includes(3009)) continue;
+      seen++;
+      expect(out.path.map((x) => itemId(x.icon)), c.id).not.toContain(3111);
+      expect(out.swaps.map((s) => itemId(s.item.icon)), c.id).not.toContain(3111);
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe("sell tips (sellMismatch) on real-game shapes", () => {
+  // Real replay 2026-11-28 (all 10 players of 1,250 archived games): "Sell Bandlepipes for Boots of Swiftness" with a
+  // slot free, and AP Galio told to sell Rylai's because his tank and fighter cores read AD. A sell tip never names
+  // an item of a type the champion's players build, never sells for boots, and the path never keeps what it sells.
+  it("never sells a type the champion's players build, never for boots, never an item the path keeps", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
+    let tips = 0;
+    for (const c of champs) for (const off of [3116, 3089, 3031, 6676, 2524]) for (const gold of [0, 3000]) {
+      const game: GameState = { champ: c.id, items: [off], level: 9, t: 540, gold, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      const path = out.path.map((x) => ownedId(itemId(x.icon)));
+      for (const t of out.tips.filter((x) => x.kind === "sell")) {
+        tips++;
+        const at = `${c.id} owns ${off} gold ${gold}: ${t.text} path ${path}`;
+        expect(path, at).not.toContain(ownedId(t.item!));
+        expect(k.boots.includes(out.next[0] ? itemId(out.next[0].icon) : 0), at).toBe(false);
+        const p = pure(ownedId(t.item!));
+        if (p && c.typeShare) expect(c.typeShare[p as "ap" | "ad"], at).toBeLessThan(TYPE_MIN);
+      }
+    }
+    expect(tips).toBeGreaterThan(0);
+  }, 300_000);
+});
+
+describe("armor vs marksmen (armorVsMarksmen)", () => {
+  // Real replay 2026-11-28: "Vs auto attacks" lit in 1,793 moments; in 610 the champion's own build lists had an armor
+  // legendary that was never offered because none was filed as situational (Karthus, Aurora, Tryndamere, Master Yi).
+  it("a champion whose build lists hold an armor legendary gets one vs three marksmen", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const marks = Object.entries(fit.champions ?? {}).filter(([, v]) => v[1].includes("Marksman")).slice(0, 3).map(([c]) => c);
+    expect(marks.length).toBe(3);
+    const enemies = [...marks, "Garen", "Darius"].map((c) => ({ champ: c, items: [], level: 10 }));
+    const armor = (i: number) => (k.items[String(i)] ?? []).includes("armor") && (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i);
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      if (marks.includes(c.id)) continue;
+      const lists = [...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => itemId(x.icon));
+      if (!lists.some(armor)) continue;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies }, taken: [] });
+      const ids = [...out.path.map((x) => itemId(x.icon)), ...out.swaps.map((s) => itemId(s.item.icon))];
+      if (out.swaps.length < 2) expect(ids.some(armor), `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+});
+
+describe("Draw Your Sword makes you melee (meleeOnly)", () => {
+  // Wiki item data: Runaan's Hurricane "Can only be purchased on ranged champions"; Draw Your Sword: "Become melee".
+  // Archive: 0 of 189 holders bought Runaan's after taking it.
+  it("no unbought Runaan's Hurricane once Draw Your Sword is taken; an owned one stays", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const lists = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => ownedId(itemId(x.icon)));
+      if (!lists.includes(3085)) continue;
+      seen++;
+      const game: GameState = { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [1134] });
+      const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item), ...out.next].map((x) => ownedId(itemId(x.icon)));
+      expect(ids, `${c.id} path ${out.path.map((x) => itemId(x.icon))}`).not.toContain(3085);
+      expect(out.path.length, c.id).toBeGreaterThanOrEqual(5);
+      const own = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [3085] }, taken: [1134] });
+      expect(own.path.map((x) => ownedId(itemId(x.icon))), c.id).toContain(3085);
+    }
+    expect(seen).toBeGreaterThan(5);
+  }, 300_000);
+});
+
+describe("a finished quest", () => {
+  // Wiki: on completing the quest the items "convert ... into" Wooglet's Witchcap / Void Immolation / Ultra Hydra (Data
+  // Dragon 16.23: 228002, 223069, 226668); timelines show the quest items destroyed at that moment. The engine must
+  // not ask for them again.
+  it("never asks to rebuy the items a quest converted", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const reward: Record<number, number> = { 1156: 228002, 1361: 223069, 2141: 226668 };
+    let seen = 0;
+    for (const c of champs) for (const [aug, req] of Object.entries(QUEST_ITEMS)) {
+      const game: GameState = { champ: c.id, items: [reward[Number(aug)]], level: 14, t: 900, gold: 3000, enemies: [] };
+      const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [Number(aug)] });
+      const open = [...out.next, ...out.swaps.map((s) => s.item)].map((x) => ownedId(itemId(x.icon)));
+      expect(open.filter((i) => req.includes(i)), `${c.id} ${aug}: path ${out.path.map((x) => itemId(x.icon))}`).toEqual([]);
+      expect(out.path.map((x) => ownedId(itemId(x.icon))), c.id).toContain(ownedId(reward[Number(aug)]));
+      seen++;
+    }
+    expect(seen).toBeGreaterThan(300);
+  }, 300_000);
+});
+
+describe("kitFit pairs need the augment to move the rate", () => {
+  // Real replay 2026-11-28: Yuumi with Critical Missile got Infinity Edge as a swap. Critical Missile -> Infinity Edge
+  // is 81% of holders, but 64% without it: the holders are crit champions. A pair fits any champion only with a 20+ pt
+  // lift (the sanity test's bar); otherwise the item must fit the kit like any other.
+  it("an AP enchanter gets no Infinity Edge from Critical Missile", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      if ((c.typeShare?.ad ?? 1) >= TYPE_MIN) continue;
+      seen++;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 13, t: 600, gold: 0, enemies: [] }, taken: [1356] });
+      const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item)].map((x) => ownedId(itemId(x.icon)));
+      expect(ids, c.id).not.toContain(3031);
+    }
+    expect(seen).toBeGreaterThan(10);
+  }, 300_000);
+});
+
+describe("owning a part keeps the item", () => {
+  // Real replay 2026-11-28: Malphite with Armored Impact lost Thornmail once he held Bramble Vest (they share a limit
+  // group, but you build one into the other).
+  it("holding a component of the next item never drops that item", async () => {
+    const { steps, k, picks, fit } = await sweep();
+    let seen = 0;
+    for (const s of steps.filter((_, i) => i % 3 === 0)) {
+      await new Promise((r) => setImmediate(r));
+      const nx = s.out.next[0] ? ownedId(itemId(s.out.next[0].icon)) : 0;
+      const part = (k.recipes[String(nx)]?.[2] ?? []).map(ownedId).find((p) => (k.recipes[String(p)]?.[1] ?? 0) > 0 && !k.boots.includes(p));
+      if (!nx || !part || k.boots.includes(nx)) continue;
+      seen++;
+      const o2 = plan({ champ: s.champ, kinds: k, picks, fit, game: { ...s.game, items: [...s.game.items, part] }, taken: s.taken });
+      expect(o2.path.map((x) => ownedId(itemId(x.icon))), `${s.champ.id} taken ${s.taken} holds ${part} of ${nx}`).toContain(nx);
+    }
+    expect(seen).toBeGreaterThan(500);
+  }, 300_000);
+});
+
+describe("crit items need the crit style (kitFit)", () => {
+  // Out-of-pool sweep 2026-11-28 (Critical Missile, removed but Riot brings augments back): Ivern and Renata got
+  // Infinity Edge rushed. A crit item an augment adds needs the crit style among the champion's own buys (styleShare
+  // >= TYPE_MIN) or a crit augment, unless the champion's own builds list it.
+  it("no added crit item for a champion whose players never build crit", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const crit = (i: number) => (k.items[String(i)] ?? []).includes("crit");
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      // critShare (all legendary buys) where the overlay has it: tanks' styleShare is a handful of styled picks
+      if ((c.critShare ?? c.styleShare?.crit ?? 1) >= TYPE_MIN) continue;
+      const own = [...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? []), ...(c.later ?? []), ...(c.situational ?? []), ...(c.laterSlots ?? []).flatMap((x) => x.items), ...(c.builds ?? []).flatMap((b) => [...(b.items ?? []), ...(b.rest ?? []), ...(b.full ?? [])])].map((x) => ownedId(itemId(x.icon)));
+      if (own.some(crit)) continue;
+      seen++;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 3, t: 180, gold: 1500, enemies: [] }, taken: [1356] });
+      expect(out.path.map((x) => ownedId(itemId(x.icon))).filter(crit), c.id).toEqual([]);
+    }
+    expect(seen).toBeGreaterThan(10);
+  }, 300_000);
+});
+
+describe("an augment's swap keeps what another augment calls for (swapKeepsPulled)", () => {
+  // Real replay 2026-11-28: Shen with Armored Impact (Thornmail, 64% of holders vs 30% without) and Tank Engine,
+  // holding Bramble Vest, lost Thornmail to an estimated Jak'Sho swap that took the last open slot.
+  it("an augment swap never replaces a confirmed pair item of an augment you took", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const pairs = AUGMENT_ITEMS.filter((x) => x.rate >= 0.5 && x.rate - x.base >= 0.2);
+    let seen = 0;
+    for (const c of champs) {
+      const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
+      const pool = (ck ? picks.champions[ck] : []).map((x) => x[0]);
+      // hand the worker back its event loop between champions: a long synchronous sweep times out vitest's RPC
+      // ("Timeout calling onTaskUpdate") on the slower CI runners
+      await new Promise((r) => setImmediate(r));
+      for (const p of pairs) {
+        if (!pool.includes(p.augment)) continue;
+        for (const other of pool.filter((a) => a !== p.augment)) {
+          for (const items of [(c.items ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0 && !k.boots.includes(ownedId(i))).slice(0, 2)]) {
+            // the pair augment taken second: the first one's rush moves the pair item back to the last open slot
+            const taken = [other, p.augment];
+            const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items, level: 10, t: 600, gold: 0 }, taken });
+            for (const s of out.swaps) if (s.kind === "augment" && s.replaces) {
+              seen++;
+              expect(ownedId(itemId(s.replaces.icon)), `${c.id} taken ${taken} items ${items}: ${itemId(s.item.icon)} replaced the ${p.augment} pair item`).not.toBe(ownedId(p.item));
+            }
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(50);
+  }, 300_000);
+});

@@ -31,6 +31,9 @@ struct Hit {
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
     double weight = 1.0;  // how much of this tooltip number counts per cast
+    // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
+    // Q recast), plus this much per champion level, capped at all of it.
+    double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
 };
@@ -79,8 +82,21 @@ struct Ability {
                         // lost after this many seconds without a hit (Bel'Veth R)
     bool noHaste = false;
     bool refundOnly = false;
+    bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
+    // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).
+    double asCdPer = 0, asCdMax = 0;
+    // Xayah: Feathers this cast plants (Double Daggers 2, Featherstorm 5); feather_recall: Bladecaller hits once per
+    // planted Feather and needs one to cast.
+    int feathers = 0;
+    bool featherRecall = false;
+    // Its heal or shield can land on an ally (the game's text names allies): what Moonstone Renewer, Echoes of Helia
+    // and Ardent Censer react to. Self-only heals and shields (Garen W, Vladimir Q) don't.
+    bool ally = false;
+    // A heal or shield that only goes to an ally (Soraka W, Senna Q, Yuumi R): counted for the team, not on you.
+    Bag allyHeal, allyShield;
+    bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
@@ -96,6 +112,23 @@ struct Ability {
     // Marks the targets hit: for markDuration seconds, markShare of the damage you deal them is
     // dealt again as physical damage by this ability (Zed R).
     double markDuration = 0, markShare = 0;
+    // The mark's damage type (Zed R: physical) and whether it stores damage after resists (Yone E,
+    // which pops as true damage) rather than before.
+    DamageType markType = DamageType::Physical;
+    bool markPost = false;
+    // A debuff on the targets hit, for debuffDuration seconds: their Magic Resist and Armor are cut by
+    // these shares and they take debuffAmp more damage (Karthus W, Vladimir R). debuffOwnHits: the
+    // ability's own hits already count it (Hemoplague's damage is amplified by its own curse).
+    // debuffAmpTrue: the damage amplification covers true damage too (Hemoplague's doesn't, a known bug).
+    // debuffUpfront/debuffRamp: only that share of the shreds lands on cast and the rest comes in one
+    // even step a second over debuffRamp seconds (Trundle R: 20% on cast, +5% a second to 40% at 4 s).
+    // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
+    double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffUpfront = 1, debuffRamp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    bool debuffOwnHits = false, debuffAmpTrue = true;
+    // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
+    // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
+    // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.
+    double gritCap = 0, gritRatio = 0, gritPer100BonusAd = 0, gritHold = 4, gritDecay = 0.3, gritShieldDuration = 3;
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp and healing received.
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
@@ -223,6 +256,11 @@ struct Rules {
     // Enemies only hurt you while in reach, so their damage while in reach is scaled
     // up to keep a fight's total about where real games put it.
     double inRangeBoost = 1.0;
+    // Ranged champions whose abilities deal no physical damage (mages, enchanters) take only this
+    // share of their attack windows: real games give them about half the attack damage the fight
+    // otherwise does (archive_check.py: real physical share vs simulated attack share).
+    double casterAttackRate = 1.0;
+    double rangedAttackRate = 1.0;  // the same for every other ranged champion (marksmen)
     double focusRamp = 0;     // seconds over which the enemies' damage on you builds up to full
     double deathBlastLife = 0;  // damage dealt on death counts in full only after a life this long
     bool focusFromContact = false;  // the ramp starts when an enemy first has you in reach
@@ -236,6 +274,9 @@ struct Rules {
     // enemies in the fight count).
     double teamAntiHeal = 0;
     double comboOrder = 1;  // 1: cast in each champion's recommended combo order; 0: by damage
+    // 1: realistic fights (attack rates measured from real games, skillshots that get dodged, enemy abilities
+    // that miss); 0: a simple calculation where every attack window is used and every hit lands, both ways.
+    double realistic = 1;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;
@@ -309,7 +350,7 @@ struct Library {
     // listed: the build was given by hand, so an empty one means no items at all.
     void equipEnemy(EnemyProfile& p, int level, bool listed = false) const;
     // The pick-weighted average enemy's HP, armor and magic resist at this level: the training dummy's defaults.
-    std::array<double, 3> averageEnemy(int level) const;
+    std::array<double, 4> averageEnemy(int level) const;  // HP, armor, MR, bonus HP
     void validate(const Build& b) const;
 
     json::Value enemyPool;
@@ -324,6 +365,7 @@ struct Result {
     double duration = 0, totalDamage = 0, primaryDamage = 0, timeAlive = 0, damageTaken = 0, shielded = 0;
     double mitigated = 0;  // damage your Armor, Magic Resist, shields and damage reduction kept off your Health
     double healed = 0;     // Health you restored to yourself
+    double healShieldOut = 0;  // heals and shields your abilities and items produce, before overhealing or unused shield (for you or allies)
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
@@ -332,6 +374,7 @@ struct Result {
     int kills = 0;
     bool died = false;
     std::array<double, SrcCount> bySource{};
+    std::array<double, 3> byType{};  // physical, magic, true (DamageType order)
 };
 
 // One moment of a traced fight, for the animated replay. kind is one of:
@@ -383,11 +426,13 @@ struct Summary {
     double damagePerFight = 0;     // damage you deal in one fight (one life in fights that last until you die)
     // Per fight, on average: Health lost, damage mitigated, Health restored, seconds of crowd control dealt.
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
+    double healShieldOut = 0;  // per fight, Result::healShieldOut
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;
     std::array<double, SrcCount> shareBySource{};
+    std::array<double, 3> shareByType{};  // physical, magic, true: checked against real post-game damage splits
 };
 Summary summarize(const std::vector<Result>& results);
 

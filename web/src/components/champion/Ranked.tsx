@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { Name, T } from "@/components/I18n";
+import { Name, T, TH } from "@/components/I18n";
 import type { Rated } from "@/lib/champion-page";
 import WinRate from "@/components/WinRate";
 import { DeepScoreInline } from "@/components/DeepScore";
@@ -57,7 +57,7 @@ export function Head({
       </span>
       {cols.map((c) => (
         <span key={c}>
-          <T ns={NS}>{c}</T>
+          <TH ns={NS}>{c}</TH>
         </span>
       ))}
     </div>
@@ -189,18 +189,38 @@ export function ItemName({
   );
 }
 
-export function Keys({ keys }: { keys: string[] }) {
+/** A skill order. `labels`: champions whose skill points buy stats instead of ranks (Aphelios, lib/rank-ups.ts)
+ * show the stat each key buys. */
+/** A max order as keys (Q › E › W). `split`: points that go into one ability before the order (Katarina: Q to 3), shown
+ *  as a leading Q×3 key so a split reads at a glance wherever the order is shown. */
+export function Keys({
+  keys,
+  labels,
+  split,
+}: {
+  keys: string[];
+  labels?: Record<string, string> | null;
+  split?: { first: string; points: number } | null;
+}) {
   return (
-    <span className="cp-keys">
+    <span className="cp-keys" title={split ? `First ${split.first} to ${split.points} points, then ${keys.join(" › ")}` : undefined}>
+      {split && (
+        <span>
+          <b className="cp-key cp-key-split" data-k={split.first}>
+            {labels?.[split.first] ? <T ns="items">{labels[split.first]}</T> : split.first}
+            <small>×{split.points}</small>
+          </b>
+        </span>
+      )}
       {keys.map((k, i) => (
         <span key={i}>
-          {i > 0 && (
+          {(i > 0 || split) && (
             <span className="cp-sep" aria-hidden="true">
               ›
             </span>
           )}
           <b className="cp-key" data-k={k}>
-            {k}
+            {labels?.[k] ? <T ns="items">{labels[k]}</T> : k}
           </b>
         </span>
       ))}

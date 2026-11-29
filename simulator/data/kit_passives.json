@@ -7,6 +7,12 @@
   },
   "why": "Phenomenal Evil: 300 AP of stacks assumed by level 18"
  },
+ "KogMaw": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate from his own real games, not the caster rate (0.4): Kog'Maw is a ranged kit with no physical ability hits, but Bio-Arcane Barrage makes his attacks his main damage. In the 1,244 archived Mayhem games (66 Kog'Maw players) his team damage share gap is -2.0 points at 0.4, 0.0 at 0.55, +1.9 at 0.7 and +4.6 at 1.0, and his physical share (real 32.3%) is matched near 0.65 (27.5% at 0.4, 30.7% at 0.55, 33.3% at 0.7); 0.6 sits between the two (simulator/tools/archive_check.py, 2026-11-28)"
+ },
  "Senna": {
   "stats": {
    "ad_l1": 0,
@@ -26,9 +32,9 @@
    "armor_l1": 0,
    "armor_l18": 70,
    "ap_l1": 0,
-   "ap_l18": 52
+   "ap_l18": 70
   },
-  "why": "Damnation: 70 souls assumed by level 18 (1 armor and 0.75 AP each)"
+  "why": "Damnation: 70 souls assumed by level 18 (an estimate; ARAM doubles the souls each pickup gives, SoulsToGainOnPickUp 2), each 1 bonus armor and 1 AP (League wiki: \"For each stack, Thresh gains 1 ability power and 1 bonus armor\"; game data StatValuePerSoul 1.0; was 0.75 AP)"
  },
  "Chogath": {
   "stats": {
@@ -75,7 +81,10 @@
    "crit": 0.3,
    "ad": 40
   },
-  "why": "Battle Fury: 0.5% crit per Fury (PassiveCritConversionTooltip), about 60 Fury on average; Bloodlust passive: up to 80 AD by missing Health (MaximumBonusAD rank 5), half on average"
+  "effects": {
+   "attack_rate": 0.46
+  },
+  "why": "Battle Fury: 0.5% crit per Fury (PassiveCritConversionTooltip), about 60 Fury on average; Bloodlust passive: up to 80 AD by missing Health (MaximumBonusAD rank 5), half on average. Attack rate 0.46 from Tryndamere's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (35 players) the team damage share gap is -4.8 at 0.25, -1.2 at 0.4, +2.0 at 0.55, +4.8 at 0.7, +7.2 at 0.85, +9.3 at 1.0 points; physical share is 92% real, 97% simulated at the old rate 1.0 and 96% at 0.46. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
  },
  "Belveth": {
   "stats": {
@@ -104,9 +113,10 @@
    "stack_on": 1,
    "stack_max": 3,
    "stack_duration": 2.5,
-   "stack_as": 0.43
+   "stack_as": 0.43,
+   "attack_rate": 0.6
   },
-  "why": "Switcheroo! minigun: Rev'd up attack speed per attack, up to 3 (130% at max rank)"
+  "why": "Switcheroo! minigun: Rev'd up attack speed per attack, up to 3 (130% at max rank). Attack rate 0.6 from Jinx's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (120 players) the team damage share gap is +8.1, +4.9, +2.1 and -1.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.4 at 0.6. Physical share (real 88%) is 92% at 1.0 and 91% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
  },
  "Jax": {
   "effects": {
@@ -272,9 +282,10 @@
    "possess_heal_bonus_ad": 0.00025,
    "possess_heal_ap": 0.0002,
    "possess_heal_bonus_hp": 4e-05,
-   "possess_heal_as": 0.05
+   "possess_heal_as": 0.05,
+   "attack_rate": 0.58
   },
-  "why": "Sovereign's Domination: a champion he kills is possessed for 10 s (its basic abilities, cooldowns fresh; his own keep running) with a free Heartbreaker after 1.5 s, healing 2% (+2.5% per 100 bonus AD, +2% per 100 AP, +0.4% per 100 bonus Health, +5% per 100% bonus attack speed) of its max Health"
+  "why": "Sovereign's Domination: a champion he kills is possessed for 10 s (its basic abilities, cooldowns fresh; his own keep running) with a free Heartbreaker after 1.5 s, healing 2% (+2.5% per 100 bonus AD, +2% per 100 AP, +0.4% per 100 bonus Health, +5% per 100% bonus attack speed) of its max Health. Attack rate 0.58 from Viego's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (56 players) the team damage share gap is -4.6 at 0.25, -2.2 at 0.4, -0.3 at 0.55, +1.3 at 0.7, +2.7 at 0.85, +4.0 at 1.0 points; physical share is 79% real, 84% simulated at the old rate 1.0 and 82% at 0.58. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
  },
  "Sylas": {
   "effects": {
@@ -295,9 +306,10 @@
   "effects": {
    "weapons": 1,
    "weapon_ammo": 50,
-   "weapon_q_ammo": 10
+   "weapon_q_ammo": 10,
+   "attack_rate": 0.45
   },
-  "why": "The Hitman and the Seer: no ability ranks, his level-ups buy 4 AD, 9% attack speed and 4.5 lethality each, 5 of each by level 18. Weapons: 50 ammo each, an attack uses 1 and a weapon ability 10"
+  "why": "The Hitman and the Seer: no ability ranks, his level-ups buy 4 AD, 9% attack speed and 4.5 lethality each, 5 of each by level 18. Weapons: 50 ammo each, an attack uses 1 and a weapon ability 10. Attack rate 0.45 from Aphelios's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (54 players) the team damage share gap is +10.2, +7.3, +4.7 and +1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.3 at 0.45. Physical share (real 91%) is 98% at both rates (his kit is almost all physical). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
  },
  "Yuumi": {
   "effects": {
@@ -310,5 +322,113 @@
    "magic_pen_pct_kit": 0.15
   },
   "why": "Death's Grasp passive: 15% magic penetration at rank 5"
+ },
+ "Vladimir": {
+  "effects": {
+   "hp_per_ap": 1.6,
+   "ap_per_bonus_hp": 0.0333
+  },
+  "why": "Crimson Pact: 3.33% of bonus Health as ability power and 160% of ability power as bonus Health; the two do not stack with each other (League wiki: \"gains (3.333% bonus health) as ability power and (160% AP) as bonus health. These two bonuses do not stack with each other\"). Was not modeled (champion deep review 2026-11-28)"
+ },
+ "Xayah": {
+  "effects": {
+   "feather_duration": 6,
+   "feather_stacks_per_cast": 3,
+   "feather_stacks_max": 5,
+   "feather_stacks_duration": 8,
+   "feather_falloff": 0.05,
+   "feather_floor": 0.1,
+   "feather_crit_amp": 0.5,
+   "attack_rate": 0.65
+  },
+  "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted. Attack rate 0.65 from Xayah's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (99 players) the team damage share gap is -9.2 at 0.25, -5.2 at 0.4, -1.9 at 0.55, +0.9 at 0.7, +3.4 at 0.85, +5.8 at 1.0 points; physical share is 93% real, 98% simulated at the old rate 1 and 98% at 0.65. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Yunara": {
+  "effects": {
+   "crit_bonus_magic": 0.1,
+   "crit_bonus_magic_per_ap": 0.001,
+   "r_form": 15.0,
+   "r_form_cdr": 0.8,
+   "attack_rate": 0.5
+  },
+  "why": "Vow of the First Lands: crits deal 10% (+0.1% per AP, so +10% per 100 AP) of the crit's damage as bonus magic damage (game data YunaraPassive Calc_Damage_Amp). Transcend One's Self: for 15 s (Buff_Duration) W is Arc of Ruin (the W variant in champion_overrides.json), and W's cooldown is cut 80% (RW_CDR) as R starts and as it ends. Attack rate 0.5 from her own real games, like Kog'Maw: in the 1,244 archived Mayhem games (146 Yunara players), with the two pieces above, her team damage share gap is +10.6 points at the ranged rate 1.0, +3.4 at 0.65 and -0.5 at 0.5, and her physical share (real 60%) is 75% at 1.0, 72% at 0.65 and 70% at 0.5 (simulator/tools/archive_check.py, 2026-11-29)"
+ },
+ "Kalista": {
+  "effects": {
+   "attack_rate": 0.45
+  },
+  "why": "Attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+ },
+ "Ashe": {
+  "effects": {
+   "attack_rate": 0.35
+  },
+  "why": "Attack rate 0.35 from Ashe's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (153 players) the team damage share gap is -2.9 at 0.25, +1.3 at 0.4, +4.7 at 0.55, +7.5 at 0.7, +10.0 at 0.85, +12.1 at 1.0 points; physical share is 76% real, 84% simulated at the old rate 0.4 and 84% at 0.35. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more (was 0.4 from the same games on 2026-11-29)"
+ },
+ "Twitch": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate 0.6 from Twitch's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (96 players) the team damage share gap is +7.3, +4.1, +1.5 and -1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.1 at 0.6. Physical share (real 74%) is 85% at 1.0 and 83% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+ },
+ "Akshan": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate 0.6 from Akshan's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (76 players) the team damage share gap is -6.0 at 0.25, -3.2 at 0.4, -0.7 at 0.55, +1.6 at 0.7, +3.6 at 0.85, +5.4 at 1.0 points; physical share is 79% real, 89% simulated at the old rate 1 and 89% at 0.6. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Caitlyn": {
+  "effects": {
+   "attack_rate": 0.82
+  },
+  "why": "Attack rate 0.82 from Caitlyn's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (131 players) the team damage share gap is -8.2 at 0.25, -5.7 at 0.4, -3.4 at 0.55, -1.4 at 0.7, +0.4 at 0.85, +2.0 at 1.0 points; physical share is 92% real, 96% simulated at the old rate 1 and 96% at 0.82. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Draven": {
+  "effects": {
+   "attack_rate": 0.8
+  },
+  "why": "Attack rate 0.8 from Draven's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (72 players) the team damage share gap is -10.8 at 0.25, -7.3 at 0.4, -4.3 at 0.55, -1.6 at 0.7, +0.8 at 0.85, +2.9 at 1.0 points; physical share is 95% real, 98% simulated at the old rate 1 and 98% at 0.8. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Kindred": {
+  "effects": {
+   "attack_rate": 0.63
+  },
+  "why": "Attack rate 0.63 from Kindred's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (55 players) the team damage share gap is -6.6 at 0.25, -3.8 at 0.4, -1.3 at 0.55, +1.0 at 0.7, +2.9 at 0.85, +4.7 at 1.0 points; physical share is 84% real, 93% simulated at the old rate 1 and 91% at 0.63. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Pyke": {
+  "effects": {
+   "attack_rate": 0.46
+  },
+  "why": "Attack rate 0.46 from Pyke's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (92 players) the team damage share gap is -0.9 at 0.25, -0.3 at 0.4, +0.4 at 0.55, +0.9 at 0.7, +1.5 at 0.85, +1.9 at 1.0 points; physical share is 83% real, 98% simulated at the old rate 1.0 and 98% at 0.46. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Quinn": {
+  "effects": {
+   "attack_rate": 0.78
+  },
+  "why": "Attack rate 0.78 from Quinn's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (35 players) the team damage share gap is -9.2 at 0.25, -6.2 at 0.4, -3.5 at 0.55, -1.2 at 0.7, +0.9 at 0.85, +2.8 at 1.0 points; physical share is 90% real, 96% simulated at the old rate 1 and 96% at 0.78. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Samira": {
+  "effects": {
+   "attack_rate": 0.49
+  },
+  "why": "Attack rate 0.49 from Samira's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (69 players) the team damage share gap is -1.7 at 0.25, -0.6 at 0.4, +0.3 at 0.55, +1.2 at 0.7, +2.1 at 0.85, +2.8 at 1.0 points; physical share is 81% real, 94% simulated at the old rate 1 and 94% at 0.49. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Smolder": {
+  "effects": {
+   "attack_rate": 0.53
+  },
+  "why": "Attack rate 0.53 from Smolder's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (114 players) the team damage share gap is -2.0 at 0.25, -0.9 at 0.4, +0.1 at 0.55, +0.9 at 0.7, +1.7 at 0.85, +2.4 at 1.0 points; physical share is 80% real, 82% simulated at the old rate 1 and 79% at 0.53. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Varus": {
+  "effects": {
+   "attack_rate": 0.77
+  },
+  "why": "Attack rate 0.77 from Varus's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (104 players) the team damage share gap is -6.9 at 0.25, -4.5 at 0.4, -2.5 at 0.55, -0.7 at 0.7, +0.9 at 0.85, +2.2 at 1.0 points; physical share is 68% real, 77% simulated at the old rate 1 and 75% at 0.77. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+ },
+ "Zeri": {
+  "effects": {
+   "attack_rate": 0.75
+  },
+  "why": "Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
  }
 }

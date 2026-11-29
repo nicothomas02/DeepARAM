@@ -317,10 +317,13 @@ def test_trace_does_not_change_the_result(run_json, tmp_path):
 
 # Summons the replay draws: summon (u = its uid from 1000 up, x = model, a = how long it stays, ax/ay = where),
 # unsummon, sattack (u = the enemy it hits, by = its uid), and its uid in the pos triples while it's out.
-@pytest.mark.parametrize("champ, model", [("Ivern", "daisy"), ("Annie", "tibbers"), ("Viego", "viegosoul")])
-def test_trace_shows_summons(run_sim, tmp_path, champ, model):
+# Annie gets a fixed build: her searched best build can take Back To Basics, which seals Tibbers (her ultimate).
+@pytest.mark.parametrize("champ, model, extra", [("Ivern", "daisy", []),
+                                                 ("Annie", "tibbers", ["--items", "sorcerers,blackfire,lich_bane,rabadons,shadowflame,void_staff"]),
+                                                 ("Viego", "viegosoul", [])])
+def test_trace_shows_summons(run_sim, tmp_path, champ, model, extra):
     path = tmp_path / "t.json"
-    run_sim("mayhem_sim", ["--champ", champ, "--trials", "60", "--seed", "1", "--json", "--trace", path], check=True)
+    run_sim("mayhem_sim", ["--champ", champ, "--trials", "60", "--seed", "1", "--json", "--trace", path] + extra, check=True)
     ev = load_json(path)["events"]
     summons = [e for e in ev if e["k"] == "summon"]
     assert summons and all(e["x"] == model and e["u"] >= 1000 for e in summons), summons[:3]
@@ -431,11 +434,12 @@ def test_shielding_is_reported_and_ranked(run_json, run_sim, tmp_path):
 
 def test_training_dummy_is_like_the_practice_dummy(run_json):
     """The dummy never dies (its Health refills), never hits back or crowd controls you, and every
-    fight lasts the usual fight length (fight_mean), so the result is the champion's pure DPS."""
+    fight lasts the usual fight length (fight_mean), so the result is the champion's DPS at her own attack rate
+    (Jinx 0.6 from her real games since 2026-11-29; it was 1,000+ at every attack window)."""
     s = summary(run_json("mayhem_sim", ["--champ", "Jinx", *JINX_BUILD, "--set", "fixed_target=1,target_hp=500",
                                         "--trials", "50", "--seed", "1", "--json"]))
     assert s["kills_per_minute"] == 0 and s["damage_taken"] == 0 and s["survival_rate"] == 1
-    assert s["time_alive"] == 18.0 and s["mean_dps"] > 1000
+    assert s["time_alive"] == 18.0 and s["mean_dps"] > 800
 
 
 def test_dummy_held_at_half_health_counts_missing_health_damage(run_json):
@@ -515,3 +519,55 @@ def test_mordekaiser_shield_scales_with_max_health(run_json):
     def run(items):
         return summary(run_json("mayhem_sim", ["--champ", "Mordekaiser", "--items", items, "--trials", "100", "--seed", "4", "--json"]))
     assert run("riftmaker,liandrys,warmogs")["shielding"] > 1.2 * run("riftmaker,liandrys")["shielding"] > 0
+
+
+def _hs_out(run_json, champ, items, augs, *extra):
+    out = run_json("mayhem_sim", ["--champ", champ, "--items", items, "--augs", augs, "--trials", 300, "--seed", 1,
+                                  *extra, "--json"])
+    return summary(out)["heal_shield_out"]
+
+
+@pytest.mark.parametrize("champ", ["Lulu", "Janna"])
+def test_heal_modifiers_multiply_with_heal_and_shield_power(run_json, champ):
+    # League wiki, Heal and shield power: the stat "stacks additively with itself, but multiplicatively with other
+    # heal modifiers". First-Aid Kit's +20% heal and shield power must still be +20% on top of Back To Basics' 35%
+    # increased healing and shielding (additively it would be 1.55 / 1.35 = +14.8%).
+    items = "locket,jaksho"
+    alone = _hs_out(run_json, champ, items, "first_aid_kit") / _hs_out(run_json, champ, items, "")
+    with_btb = (_hs_out(run_json, champ, items, "first_aid_kit,back_to_basics")
+                / _hs_out(run_json, champ, items, "back_to_basics"))
+    assert alone == pytest.approx(1.2, abs=0.02)
+    assert with_btb == pytest.approx(alone, abs=0.02)
+
+
+def test_jaksho_resist_boost_raises_protein_shake(run_json, tmp_path):
+    # Protein Shake reads bonus armor and MR, so Jak'Sho's +30% bonus resists after 5 s raise heal and shield power
+    # too. Same fights with Jak'Sho's boost turned off: Protein Shake must gain clearly less (3% here; about 6% with
+    # the fix, 0.3% without).
+    for f in DATA_DIR.glob("*.json"):
+        shutil.copy(f, tmp_path / f.name)
+    items_json = load_json(DATA_DIR / "items.json")
+    items_json["items"]["jaksho"]["effects"]["resist_boost"] = 0.0
+    (tmp_path / "items.json").write_text(json.dumps(items_json))
+    build, fight = "locket,jaksho,warmogs", ["--set", "fight_mean=30,enemy_damage_scale=0.3"]
+
+    def gain(*gd):
+        return (_hs_out(run_json, "Taric", build, "protein_shake", *fight, *gd)
+                / _hs_out(run_json, "Taric", build, "", *fight, *gd))
+
+    assert gain() > 1.03 * gain("--game-data", tmp_path)
+
+
+# ---------------------------------------------------------------- Realistic vs simple fights (2026-11-29)
+
+def test_simple_mode_uses_every_attack_window_and_every_hit_lands(run_json):
+    """realistic=0 is the plain calculation (the Simulator page's Simple mode): a champion with an attack rate
+    measured from real games (Jinx 0.6) attacks in every window, no skillshot is dodged and every enemy ability
+    lands. So Jinx deals far more than in the default realistic fight (she also kills faster, so she can take
+    less), and realistic=0 ignores a dodge_chance given alongside it."""
+    def run(sets):
+        return summary(run_json("mayhem_sim", ["--champ", "Jinx", *JINX_BUILD, "--set", sets,
+                                               "--trials", "200", "--seed", "4", "--json"]))
+    real, simple = run("realistic=1"), run("realistic=0")
+    assert simple["damage_per_fight"] > 1.2 * real["damage_per_fight"]
+    assert run("realistic=0,dodge_chance=0.9")["damage_per_fight"] == simple["damage_per_fight"]

@@ -24,25 +24,33 @@ var DeepEngine = (() => {
   __export(build_engine_exports, {
     ALLY_AUGMENTS: () => ALLY_AUGMENTS,
     AUGMENT_ITEMS: () => AUGMENT_ITEMS,
+    AUGMENT_OPENS: () => AUGMENT_OPENS,
     AUGMENT_SCREENS: () => AUGMENT_SCREENS,
     AUGMENT_SHIFT: () => AUGMENT_SHIFT,
     BACK_TO_BASICS: () => BACK_TO_BASICS,
+    BLOCKED_BY_ITEM: () => BLOCKED_BY_ITEM,
     BUILD_CHANGERS: () => BUILD_CHANGERS,
     CC_ITEMS: () => CC_ITEMS,
     COMBO_CAP: () => COMBO_CAP,
     COMBO_ODDS: () => COMBO_ODDS,
     CONVERTERS: () => CONVERTERS,
+    CONVERTER_GAIN: () => CONVERTER_GAIN,
+    CONVERTER_TIMING: () => CONVERTER_TIMING,
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
+    CRIT_OVERCAP: () => CRIT_OVERCAP,
     DISABLES: () => DISABLES,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
     FIRST_BUYS: () => FIRST_BUYS,
     FLASH_AUGMENTS: () => FLASH_AUGMENTS,
+    GRIT_STACKS: () => GRIT_STACKS,
+    HACKED_TIER_UP: () => HACKED_TIER_UP,
     HEADLINER_EXTRA_PICKS: () => HEADLINER_EXTRA_PICKS,
     HEALERS: () => HEALERS,
     KING_ME: () => KING_ME,
+    KIT_PAIR_LIFT: () => KIT_PAIR_LIFT,
     KIT_PAIR_RATE: () => KIT_PAIR_RATE,
     LATE_BUYS: () => LATE_BUYS,
     LEAN_IN: () => LEAN_IN,
@@ -53,10 +61,15 @@ var DeepEngine = (() => {
     MARK_AUGMENTS: () => MARK_AUGMENTS,
     MEASURED_SWITCHES: () => MEASURED_SWITCHES,
     MIN_HOLDERS: () => MIN_HOLDERS,
+    NEXT_TIER: () => NEXT_TIER,
+    OFFER_SLOPE: () => OFFER_SLOPE,
+    OWNER_AUGMENT_ITEMS: () => OWNER_AUGMENT_ITEMS,
     OwnedItems: () => OwnedItems,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    QUEST_ITEMS: () => QUEST_ITEMS,
+    QUEST_REWARDS: () => QUEST_REWARDS,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -76,11 +89,16 @@ var DeepEngine = (() => {
     START_GOLD: () => START_GOLD,
     STAT_GOLD: () => STAT_GOLD,
     STICKERS: () => STICKERS,
+    STICKER_MODS: () => STICKER_MODS,
     STYLE_NAMES: () => STYLE_NAMES,
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    TEAR_ITEMS: () => TEAR_ITEMS,
+    TEAR_OF_THE_GODDESS: () => TEAR_OF_THE_GODDESS,
     TIER_ODDS: () => TIER_ODDS,
+    TO_AD: () => TO_AD,
+    TO_AP: () => TO_AP,
     TRANSFORMED_FROM: () => TRANSFORMED_FROM,
     TRANSMUTE: () => TRANSMUTE,
     TYPE_MIN: () => TYPE_MIN,
@@ -112,7 +130,10 @@ var DeepEngine = (() => {
     luckyOrder: () => luckyOrder,
     mustHave: () => mustHave,
     nearTies: () => nearTies,
+    offerWeightsFor: () => offerWeightsFor,
+    ownBuild: () => ownBuild,
     ownedId: () => ownedId,
+    pairFits: () => pairFits,
     partnerOdds: () => partnerOdds,
     partnerPicks: () => partnerPicks,
     penSecond: () => penSecond,
@@ -120,7 +141,9 @@ var DeepEngine = (() => {
     picksLeft: () => picksLeft,
     plan: () => plan,
     rankAugments: () => rankAugments,
+    regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
+    rerolledBetween: () => rerolledBetween,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
     situationLabel: () => situationLabel,
@@ -148,7 +171,30 @@ var DeepEngine = (() => {
         rate: 0.991,
         base: 0.566,
         payoff: null,
-        holders: 450
+        holders: 450,
+        classes: {
+          ap: {
+            holders: 214,
+            built: 210,
+            base: 0.603,
+            fits: true,
+            top_builder_share: 0.11
+          },
+          mixed: {
+            holders: 111,
+            built: 110,
+            base: 0.715,
+            fits: true,
+            top_builder_share: 0.25
+          },
+          ad: {
+            holders: 129,
+            built: 127,
+            base: 0.463,
+            fits: true,
+            top_builder_share: 0.22
+          }
+        }
       },
       {
         augment: 1029,
@@ -158,7 +204,30 @@ var DeepEngine = (() => {
         rate: 0.244,
         base: 0.081,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 129,
+            base: 0.098,
+            fits: true,
+            top_builder_share: 0.16
+          },
+          mixed: {
+            holders: 90,
+            built: 23,
+            base: 0.113,
+            fits: true,
+            top_builder_share: 0.3
+          },
+          ad: {
+            holders: 141,
+            built: 3,
+            base: 0.019,
+            fits: false,
+            top_builder_share: 0.33
+          }
+        }
       },
       {
         augment: 1118,
@@ -168,7 +237,30 @@ var DeepEngine = (() => {
         rate: 0.207,
         base: 0.019,
         payoff: null,
-        holders: 179
+        holders: 179,
+        classes: {
+          ap: {
+            holders: 99,
+            built: 30,
+            base: 0.03,
+            fits: true,
+            top_builder_share: 0.27
+          },
+          mixed: {
+            holders: 23,
+            built: 4,
+            base: 8e-3,
+            fits: null,
+            top_builder_share: 1
+          },
+          ad: {
+            holders: 58,
+            built: 3,
+            base: 6e-3,
+            fits: true,
+            top_builder_share: 0.33
+          }
+        }
       },
       {
         augment: 1029,
@@ -178,7 +270,30 @@ var DeepEngine = (() => {
         rate: 0.189,
         base: 0.053,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 106,
+            base: 0.067,
+            fits: true,
+            top_builder_share: 0.09
+          },
+          mixed: {
+            holders: 90,
+            built: 10,
+            base: 0.038,
+            fits: true,
+            top_builder_share: 0.4
+          },
+          ad: {
+            holders: 141,
+            built: 4,
+            base: 0.03,
+            fits: false,
+            top_builder_share: 0.5
+          }
+        }
       },
       {
         augment: 1205,
@@ -188,7 +303,30 @@ var DeepEngine = (() => {
         rate: 0.137,
         base: 0.02,
         payoff: null,
-        holders: 351
+        holders: 351,
+        classes: {
+          ap: {
+            holders: 305,
+            built: 44,
+            base: 0.016,
+            fits: true,
+            top_builder_share: 0.18
+          },
+          mixed: {
+            holders: 30,
+            built: 1,
+            base: 0.031,
+            fits: false,
+            top_builder_share: 1
+          },
+          ad: {
+            holders: 17,
+            built: 3,
+            base: 0.07,
+            fits: null,
+            top_builder_share: 0.67
+          }
+        }
       },
       {
         augment: 1311,
@@ -198,7 +336,30 @@ var DeepEngine = (() => {
         rate: 0.401,
         base: 0.156,
         payoff: null,
-        holders: 317
+        holders: 317,
+        classes: {
+          ap: {
+            holders: 267,
+            built: 123,
+            base: 0.19,
+            fits: true,
+            top_builder_share: 0.23
+          },
+          mixed: {
+            holders: 22,
+            built: 4,
+            base: 0.027,
+            fits: true,
+            top_builder_share: 0.25
+          },
+          ad: {
+            holders: 28,
+            built: 0,
+            base: 1e-3,
+            fits: false,
+            top_builder_share: 0
+          }
+        }
       },
       {
         augment: 1044,
@@ -208,7 +369,30 @@ var DeepEngine = (() => {
         rate: 0.567,
         base: 0.262,
         payoff: null,
-        holders: 353
+        holders: 353,
+        classes: {
+          ap: {
+            holders: 306,
+            built: 194,
+            base: 0.309,
+            fits: true,
+            top_builder_share: 0.14
+          },
+          mixed: {
+            holders: 39,
+            built: 5,
+            base: 0.018,
+            fits: true,
+            top_builder_share: 0.4
+          },
+          ad: {
+            holders: 8,
+            built: 1,
+            base: 0,
+            fits: null,
+            top_builder_share: 1
+          }
+        }
       },
       {
         augment: 1134,
@@ -218,7 +402,30 @@ var DeepEngine = (() => {
         rate: 0.195,
         base: 0.024,
         payoff: null,
-        holders: 185
+        holders: 185,
+        classes: {
+          ap: {
+            holders: 8,
+            built: 0,
+            base: 0,
+            fits: null,
+            top_builder_share: 0
+          },
+          mixed: {
+            holders: 26,
+            built: 1,
+            base: 0,
+            fits: null,
+            top_builder_share: 1
+          },
+          ad: {
+            holders: 154,
+            built: 35,
+            base: 0.029,
+            fits: true,
+            top_builder_share: 0.2
+          }
+        }
       },
       {
         augment: 1048,
@@ -228,7 +435,30 @@ var DeepEngine = (() => {
         rate: 0.403,
         base: 0.238,
         payoff: null,
-        holders: 638
+        holders: 638,
+        classes: {
+          ap: {
+            holders: 301,
+            built: 29,
+            base: 0.011,
+            fits: true,
+            top_builder_share: 0.24
+          },
+          mixed: {
+            holders: 96,
+            built: 48,
+            base: 0.339,
+            fits: true,
+            top_builder_share: 0.31
+          },
+          ad: {
+            holders: 243,
+            built: 180,
+            base: 0.477,
+            fits: true,
+            top_builder_share: 0.14
+          }
+        }
       },
       {
         augment: 1353,
@@ -238,7 +468,30 @@ var DeepEngine = (() => {
         rate: 0.449,
         base: 0.225,
         payoff: null,
-        holders: 579
+        holders: 579,
+        classes: {
+          ap: {
+            holders: 300,
+            built: 128,
+            base: 0.251,
+            fits: true,
+            top_builder_share: 0.14
+          },
+          mixed: {
+            holders: 141,
+            built: 73,
+            base: 0.284,
+            fits: true,
+            top_builder_share: 0.33
+          },
+          ad: {
+            holders: 142,
+            built: 59,
+            base: 0.166,
+            fits: true,
+            top_builder_share: 0.32
+          }
+        }
       },
       {
         augment: 2018,
@@ -248,7 +501,30 @@ var DeepEngine = (() => {
         rate: 0.173,
         base: 0.031,
         payoff: null,
-        holders: 208
+        holders: 208,
+        classes: {
+          ap: {
+            holders: 155,
+            built: 31,
+            base: 0.039,
+            fits: true,
+            top_builder_share: 0.06
+          },
+          mixed: {
+            holders: 28,
+            built: 5,
+            base: 0.017,
+            fits: true,
+            top_builder_share: 0.4
+          },
+          ad: {
+            holders: 26,
+            built: 0,
+            base: 1e-3,
+            fits: false,
+            top_builder_share: 0
+          }
+        }
       },
       {
         augment: 1206,
@@ -258,7 +534,30 @@ var DeepEngine = (() => {
         rate: 0.124,
         base: 0.021,
         payoff: null,
-        holders: 266
+        holders: 266,
+        classes: {
+          ap: {
+            holders: 11,
+            built: 0,
+            base: 0.025,
+            fits: false,
+            top_builder_share: 0
+          },
+          mixed: {
+            holders: 56,
+            built: 3,
+            base: 0.014,
+            fits: true,
+            top_builder_share: 0.33
+          },
+          ad: {
+            holders: 199,
+            built: 30,
+            base: 0.022,
+            fits: true,
+            top_builder_share: 0.17
+          }
+        }
       },
       {
         augment: 1029,
@@ -268,7 +567,30 @@ var DeepEngine = (() => {
         rate: 0.209,
         base: 0.095,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 36,
+            base: 0.019,
+            fits: true,
+            top_builder_share: 0.28
+          },
+          mixed: {
+            holders: 90,
+            built: 33,
+            base: 0.161,
+            fits: true,
+            top_builder_share: 0.21
+          },
+          ad: {
+            holders: 141,
+            built: 64,
+            base: 0.268,
+            fits: true,
+            top_builder_share: 0.36
+          }
+        }
       },
       {
         augment: 1029,
@@ -278,7 +600,30 @@ var DeepEngine = (() => {
         rate: 0.208,
         base: 0.105,
         payoff: null,
-        holders: 636
+        holders: 636,
+        classes: {
+          ap: {
+            holders: 408,
+            built: 109,
+            base: 0.142,
+            fits: true,
+            top_builder_share: 0.22
+          },
+          mixed: {
+            holders: 90,
+            built: 20,
+            base: 0.127,
+            fits: true,
+            top_builder_share: 0.25
+          },
+          ad: {
+            holders: 141,
+            built: 3,
+            base: 6e-3,
+            fits: null,
+            top_builder_share: 0.33
+          }
+        }
       },
       {
         augment: 1030,
@@ -288,7 +633,30 @@ var DeepEngine = (() => {
         rate: 0.659,
         base: 0.464,
         payoff: null,
-        holders: 622
+        holders: 622,
+        classes: {
+          ap: {
+            holders: 582,
+            built: 386,
+            base: 0.499,
+            fits: true,
+            top_builder_share: 0.05
+          },
+          mixed: {
+            holders: 42,
+            built: 24,
+            base: 0.141,
+            fits: true,
+            top_builder_share: 0.33
+          },
+          ad: {
+            holders: 1,
+            built: 0,
+            base: 9e-3,
+            fits: null,
+            top_builder_share: 0
+          }
+        }
       },
       {
         augment: 1324,
@@ -298,7 +666,30 @@ var DeepEngine = (() => {
         rate: 0.238,
         base: 0.034,
         payoff: null,
-        holders: 84
+        holders: 84,
+        classes: {
+          ap: {
+            holders: 60,
+            built: 18,
+            base: 0.042,
+            fits: true,
+            top_builder_share: 0.22
+          },
+          mixed: {
+            holders: 18,
+            built: 2,
+            base: 0.036,
+            fits: null,
+            top_builder_share: 1
+          },
+          ad: {
+            holders: 6,
+            built: 0,
+            base: 0,
+            fits: null,
+            top_builder_share: 0
+          }
+        }
       },
       {
         augment: 1311,
@@ -308,7 +699,30 @@ var DeepEngine = (() => {
         rate: 0.12,
         base: 0.032,
         payoff: null,
-        holders: 317
+        holders: 317,
+        classes: {
+          ap: {
+            holders: 267,
+            built: 38,
+            base: 0.04,
+            fits: true,
+            top_builder_share: 0.47
+          },
+          mixed: {
+            holders: 22,
+            built: 0,
+            base: 2e-3,
+            fits: false,
+            top_builder_share: 0
+          },
+          ad: {
+            holders: 28,
+            built: 0,
+            base: 0,
+            fits: false,
+            top_builder_share: 0
+          }
+        }
       },
       {
         augment: 1152,
@@ -320,7 +734,30 @@ var DeepEngine = (() => {
         payoff: {
           dmg: 0.23
         },
-        holders: 450
+        holders: 450,
+        classes: {
+          ap: {
+            holders: 214,
+            built: 9,
+            base: 0.017,
+            fits: true,
+            top_builder_share: 0.33
+          },
+          mixed: {
+            holders: 111,
+            built: 21,
+            base: 0.087,
+            fits: true,
+            top_builder_share: 0.67
+          },
+          ad: {
+            holders: 129,
+            built: 63,
+            base: 0.27,
+            fits: true,
+            top_builder_share: 0.38
+          }
+        }
       },
       {
         augment: 1002,
@@ -332,7 +769,30 @@ var DeepEngine = (() => {
         payoff: {
           heal: 0.417
         },
-        holders: 195
+        holders: 195,
+        classes: {
+          ap: {
+            holders: 100,
+            built: 31,
+            base: 0.147,
+            fits: true,
+            top_builder_share: 0.16
+          },
+          mixed: {
+            holders: 36,
+            built: 15,
+            base: 0.214,
+            fits: true,
+            top_builder_share: 0.33
+          },
+          ad: {
+            holders: 59,
+            built: 19,
+            base: 0.081,
+            fits: true,
+            top_builder_share: 0.26
+          }
+        }
       },
       {
         augment: 1390,
@@ -342,7 +802,30 @@ var DeepEngine = (() => {
         rate: 0.56,
         base: 0.401,
         payoff: null,
-        holders: 673
+        holders: 673,
+        classes: {
+          ap: {
+            holders: 606,
+            built: 351,
+            base: 0.443,
+            fits: true,
+            top_builder_share: 0.05
+          },
+          mixed: {
+            holders: 51,
+            built: 19,
+            base: 0.131,
+            fits: true,
+            top_builder_share: 0.16
+          },
+          ad: {
+            holders: 23,
+            built: 7,
+            base: 0.048,
+            fits: true,
+            top_builder_share: 0.29
+          }
+        }
       },
       {
         augment: 1129,
@@ -352,7 +835,30 @@ var DeepEngine = (() => {
         rate: 0.275,
         base: 0.154,
         payoff: null,
-        holders: 382
+        holders: 382,
+        classes: {
+          ap: {
+            holders: 288,
+            built: 69,
+            base: 0.15,
+            fits: true,
+            top_builder_share: 0.28
+          },
+          mixed: {
+            holders: 79,
+            built: 29,
+            base: 0.232,
+            fits: true,
+            top_builder_share: 0.62
+          },
+          ad: {
+            holders: 19,
+            built: 7,
+            base: 0.015,
+            fits: true,
+            top_builder_share: 0.43
+          }
+        }
       },
       {
         augment: 1356,
@@ -362,7 +868,30 @@ var DeepEngine = (() => {
         rate: 0.812,
         base: 0.636,
         payoff: null,
-        holders: 404
+        holders: 404,
+        classes: {
+          ap: {
+            holders: 17,
+            built: 4,
+            base: 0.045,
+            fits: null,
+            top_builder_share: 0.75
+          },
+          mixed: {
+            holders: 66,
+            built: 46,
+            base: 0.33,
+            fits: true,
+            top_builder_share: 0.52
+          },
+          ad: {
+            holders: 321,
+            built: 278,
+            base: 0.744,
+            fits: true,
+            top_builder_share: 0.09
+          }
+        }
       },
       {
         augment: 1225,
@@ -372,7 +901,30 @@ var DeepEngine = (() => {
         rate: 0.54,
         base: 0.351,
         payoff: null,
-        holders: 389
+        holders: 389,
+        classes: {
+          ap: {
+            holders: 37,
+            built: 12,
+            base: 0.142,
+            fits: null,
+            top_builder_share: 0.92
+          },
+          mixed: {
+            holders: 90,
+            built: 64,
+            base: 0.332,
+            fits: true,
+            top_builder_share: 0.31
+          },
+          ad: {
+            holders: 264,
+            built: 135,
+            base: 0.396,
+            fits: true,
+            top_builder_share: 0.11
+          }
+        }
       },
       {
         augment: 1056,
@@ -382,7 +934,30 @@ var DeepEngine = (() => {
         rate: 0.175,
         base: 0.064,
         payoff: null,
-        holders: 269
+        holders: 269,
+        classes: {
+          ap: {
+            holders: 244,
+            built: 39,
+            base: 0.064,
+            fits: true,
+            top_builder_share: 0.21
+          },
+          mixed: {
+            holders: 17,
+            built: 6,
+            base: 0.108,
+            fits: true,
+            top_builder_share: 0.5
+          },
+          ad: {
+            holders: 9,
+            built: 2,
+            base: 0.052,
+            fits: null,
+            top_builder_share: 0.5
+          }
+        }
       },
       {
         augment: 2010,
@@ -392,7 +967,30 @@ var DeepEngine = (() => {
         rate: 0.517,
         base: 0.33,
         payoff: null,
-        holders: 323
+        holders: 323,
+        classes: {
+          ap: {
+            holders: 20,
+            built: 8,
+            base: 0.217,
+            fits: null,
+            top_builder_share: 1
+          },
+          mixed: {
+            holders: 53,
+            built: 28,
+            base: 0.302,
+            fits: true,
+            top_builder_share: 0.64
+          },
+          ad: {
+            holders: 253,
+            built: 131,
+            base: 0.356,
+            fits: true,
+            top_builder_share: 0.17
+          }
+        }
       },
       {
         augment: 1225,
@@ -402,7 +1000,30 @@ var DeepEngine = (() => {
         rate: 0.278,
         base: 0.148,
         payoff: null,
-        holders: 389
+        holders: 389,
+        classes: {
+          ap: {
+            holders: 37,
+            built: 16,
+            base: 0.131,
+            fits: true,
+            top_builder_share: 0.94
+          },
+          mixed: {
+            holders: 90,
+            built: 19,
+            base: 0.068,
+            fits: true,
+            top_builder_share: 0.63
+          },
+          ad: {
+            holders: 264,
+            built: 73,
+            base: 0.181,
+            fits: true,
+            top_builder_share: 0.18
+          }
+        }
       },
       {
         augment: 3049,
@@ -413,7 +1034,30 @@ var DeepEngine = (() => {
         base: 0.296,
         payoff: null,
         holders: 75,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 40,
+            built: 24,
+            base: 0.331,
+            fits: null,
+            top_builder_share: 0.33
+          },
+          mixed: {
+            holders: 17,
+            built: 10,
+            base: 0.405,
+            fits: false,
+            top_builder_share: 0.4
+          },
+          ad: {
+            holders: 18,
+            built: 14,
+            base: 0.182,
+            fits: true,
+            top_builder_share: 0.36
+          }
+        }
       },
       {
         augment: 3049,
@@ -424,7 +1068,30 @@ var DeepEngine = (() => {
         base: 0.107,
         payoff: null,
         holders: 75,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 40,
+            built: 11,
+            base: 0.121,
+            fits: true,
+            top_builder_share: 0.18
+          },
+          mixed: {
+            holders: 17,
+            built: 9,
+            base: 0.112,
+            fits: true,
+            top_builder_share: 0.44
+          },
+          ad: {
+            holders: 18,
+            built: 6,
+            base: 0.097,
+            fits: true,
+            top_builder_share: 0.5
+          }
+        }
       },
       {
         augment: 2062,
@@ -435,7 +1102,30 @@ var DeepEngine = (() => {
         base: 0.244,
         payoff: null,
         holders: 62,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 47,
+            built: 23,
+            base: 0.323,
+            fits: true,
+            top_builder_share: 0.26
+          },
+          mixed: {
+            holders: 4,
+            built: 2,
+            base: 0.013,
+            fits: null,
+            top_builder_share: 1
+          },
+          ad: {
+            holders: 12,
+            built: 1,
+            base: 0.012,
+            fits: null,
+            top_builder_share: 1
+          }
+        }
       },
       {
         augment: 2010,
@@ -446,7 +1136,30 @@ var DeepEngine = (() => {
         base: 0.11,
         payoff: null,
         holders: 323,
-        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders"
+        check: "Outside synergy lead, tested in the archive 2026-11-24: follow z >= 3.66 (Bonferroni over 202 prespecified leads), look-alike z >= 3.66, bought after the augment >= 70%, +3 pts in each patch half with data, 10%+ of holders",
+        classes: {
+          ap: {
+            holders: 20,
+            built: 12,
+            base: 0.373,
+            fits: null,
+            top_builder_share: 1
+          },
+          mixed: {
+            holders: 53,
+            built: 8,
+            base: 0.074,
+            fits: null,
+            top_builder_share: 0.38
+          },
+          ad: {
+            holders: 253,
+            built: 34,
+            base: 0.101,
+            fits: true,
+            top_builder_share: 0.44
+          }
+        }
       },
       {
         augment: 1026,
@@ -457,13 +1170,37 @@ var DeepEngine = (() => {
         base: 0.034,
         payoff: null,
         holders: 85,
-        check: "Nico's lead, tested in the archive 2026-11-25 (research/why-best/nico_leads.py): follow z 3.49 (Bonferroni gate 3.45), bought after the augment 71%, 10%+ of holders; Nico 2026-11-25: suggest it"
+        check: "Nico's lead, tested in the archive 2026-11-25 (research/why-best/nico_leads.py): follow z 3.49 (Bonferroni gate 3.45), bought after the augment 71%, 10%+ of holders; Nico 2026-11-25: suggest it",
+        classes: {
+          ap: {
+            holders: 36,
+            built: 6,
+            base: 0.035,
+            fits: true,
+            top_builder_share: 0.17
+          },
+          mixed: {
+            holders: 9,
+            built: 2,
+            base: 0.033,
+            fits: null,
+            top_builder_share: 0.5
+          },
+          ad: {
+            holders: 40,
+            built: 6,
+            base: 0.033,
+            fits: true,
+            top_builder_share: 0.17
+          }
+        }
       }
-    ]
+    ],
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; null under 10 holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28."
   };
 
   // src/data/augment-item-shift.json
-  var augment_item_shift_default = { made: "2026-11-24", games: 1245, k: { build: 47.1, early: 46.1 }, about: "Augment pull on items from real 10-player lobbies, EB-shrunk; [build, early, holders, builders, z_build, z_early].", pairs: { "1001": { "6657": [0.023, 0, 137, 8, 2.3, -0.3], "3075": [0.036, -0.016, 137, 36, 1.5, -0.6], "6664": [4e-3, -0.077, 137, 16, 0.2, -2.5], "6665": [0.017, -0.037, 137, 13, 0.9, -1.6], "3083": [0.01, 0.024, 137, 29, 0.5, 0.7], "3084": [0.033, 0.016, 137, 73, 1.4, 1.5], "3089": [-0.028, 0, 137, 9, -1.8, -0], "4646": [-0.026, 0, 137, 1, -2.3, -1.8], "3748": [0.029, -8e-3, 137, 18, 1.7, -0.2], "4645": [-0.033, 0, 137, 4, -2.3, 0.7], "3110": [0.022, 0, 137, 6, 1.8, 0.7], "3119": [-0.021, 0, 137, 5, -1.5, 1.5], "6333": [0.036, -0.029, 137, 22, 2, -1], "2501": [-0.023, -0.025, 137, 10, -1.3, -1], "2502": [0.029, 0.08, 137, 33, 1.3, 2.3], "3143": [6e-3, 0.021, 137, 12, 0.3, 1], "2504": [0.043, -0.054, 137, 18, 2.6, -2], "2503": [-0.024, 0, 137, 1, -2.4, 0.3], "2510": [0.014, 0.042, 137, 11, 1.1, 1.8], "6610": [-0, 0.03, 137, 17, -0, 1.2], "3031": [-0.023, 0, 137, 3, -1.8, -1.1], "3161": [-0.032, 0, 137, 5, -2.3, 0], "3053": [7e-3, 0.03, 137, 10, 0.5, 1.7], "3065": [0.023, -0.025, 137, 30, 1, -0.8], "3068": [-0.027, 0, 137, 4, -1.7, -0.1], "6653": [-0.032, 0, 137, 5, -2.3, -1.4] }, "1002": { "3075": [0.014, -0.034, 195, 36, 0.7, -1.4], "6664": [-0.01, -0.045, 195, 15, -0.7, -1.5], "3083": [-0.027, 0.013, 195, 22, -1.5, 0.4], "3084": [0.08, 0.01, 195, 86, 4.4, 0.7], "3089": [-0.025, 0.037, 195, 30, -1.5, 1.3], "6676": [-0.043, 0, 195, 3, -3.6, 0.5], "4633": [-0.024, 0, 195, 4, -2.2, -0.2], "6692": [0.039, -0.011, 195, 17, 3.8, -0.4], "4645": [-0.064, -0.029, 195, 12, -4, -1.1], "4646": [-0.019, 0.028, 195, 10, -1.4, 1.1], "6699": [-0.024, 0, 195, 0, -2.5, 0], "3118": [-0.028, 5e-3, 195, 14, -2.1, 0.2], "3143": [-2e-3, -0.04, 195, 10, -0.1, -1.7], "3157": [0.032, 0.065, 195, 23, 2.3, 2], "6333": [-0.034, 0, 195, 8, -2.6, -1.4], "3110": [-0.023, 0, 195, 2, -2.1, -0.9], "2502": [0.148, 0.112, 195, 56, 8.4, 3.2], "2503": [-0.026, 0, 195, 7, -2.2, -1.1], "6610": [0.035, -0.03, 195, 24, 2.7, -1.2], "3031": [-0.035, 0, 195, 6, -3, -1], "6617": [-0.012, -0.021, 195, 11, -1.2, -1], "3036": [-0.021, 0, 195, 2, -2.1, -0.4], "6653": [-0.019, -0.04, 195, 15, -1.4, -1.6], "6655": [0.019, 0.028, 195, 17, 1.5, 1.6] }, "1004": { "3078": [-2e-3, -0.028, 265, 14, -0.2, -1.4], "3084": [-0.029, 0.01, 265, 27, -2.4, 0.9], "3089": [0.01, 0.04, 265, 80, 0.6, 1.4], "6692": [-0.024, 0, 265, 4, -2.6, -1.7], "4645": [-0.013, -0.032, 265, 48, -0.8, -0.9], "4646": [0.027, -0.012, 265, 28, 2, -0.4], "3116": [4e-3, 0.028, 265, 16, 0.4, 1], "3119": [3e-3, -0.049, 265, 11, 0.3, -2.1], "3153": [-0.019, 0.031, 265, 14, -1.5, 1.3], "3157": [-0.038, 0.059, 265, 14, -2.6, 2.3], "3161": [6e-3, -0.056, 265, 17, 0.6, -2], "6333": [-1e-3, 0.074, 265, 23, -0.1, 2.5], "6655": [-2e-3, 0.026, 265, 43, -0.1, 1.6], "3003": [-5e-3, -0.034, 265, 23, -0.4, -1.2], "2502": [-0.016, 0.053, 265, 10, -1.5, 1.9], "2510": [0, -0.039, 265, 18, 0, -1.4], "6610": [0, 0.023, 265, 18, 0, 0.8], "3031": [3e-3, 0.053, 265, 43, 0.2, 1.6], "3065": [-0.013, -0.038, 265, 16, -1.1, -1.5], "6653": [-0.031, 2e-3, 265, 31, -2.1, 0] }, "1005": { "2065": [0.026, 0, 120, 2, 2.3, -1.7], "3089": [-0.062, 0, 120, 8, -2.8, 0.9], "3107": [0.027, -0.049, 120, 25, 1.1, -2.1], "3109": [0.034, 0, 120, 4, 2.5, -0], "4645": [-0.048, 0, 120, 3, -2.7, -0.7], "4646": [-0.021, 0, 120, 1, -1.8, 1.1], "4005": [-0.053, 0, 120, 8, -2.5, 0.8], "3116": [-0.021, 0, 120, 6, -1.5, 1.2], "3118": [-0.032, 0, 120, 6, -1.8, -0.7], "3504": [0.185, -0.074, 120, 60, 6.8, -2.5], "3003": [-0.047, 0, 120, 5, -2.4, -0.7], "6655": [-0.06, 0, 120, 5, -3, 1.2], "6616": [0.175, -0.036, 120, 46, 7.5, -1.4], "6617": [0.134, 0.06, 120, 94, 5.2, 2.2], "6620": [-0.048, -0.043, 120, 13, -1.9, -1.5], "6621": [0.138, -0.021, 120, 52, 5, -1.3], "2526": [0.16, 0.045, 120, 94, 5.9, 1.5], "2524": [-0.028, 0, 120, 2, -1.7, 0.4], "6653": [-0.043, 0, 120, 2, -2.7, -0.2] }, "1006": { "3074": [-0.027, 0, 135, 3, -2, -2.1], "3084": [-0.01, -0.024, 135, 17, -0.6, -2.3], "3089": [0.011, -0.039, 135, 20, 0.6, -1.6], "6676": [0.04, 0.013, 135, 42, 1.8, 0.6], "6692": [7e-3, -0.031, 135, 14, 0.4, -1.2], "6699": [0.023, -0.033, 135, 11, 1.6, -1.2], "3814": [-0.02, 0, 135, 1, -1.6, 2.5], "2501": [-0.024, 0, 135, 3, -1.8, 1.2], "2510": [-0.026, 0, 135, 5, -2.1, 0.9], "6610": [4e-3, 0.041, 135, 19, 0.2, 1.5], "2517": [-0.027, 0, 135, 2, -1.9, 0], "3031": [0.015, 0.044, 135, 30, 0.8, 1.3], "3036": [0.011, -0.051, 135, 14, 0.7, -2.1] }, "1007": { "3072": [0.021, -0.027, 432, 63, 1.7, -1.6], "3084": [-0.033, 0.012, 432, 43, -3, 1.1], "3089": [-0.033, 0, 432, 3, -3.8, 1], "6675": [-3e-3, -0.05, 432, 20, -0.4, -1.5], "6676": [-4e-3, 0.034, 432, 120, -0.2, 1.5], "3091": [-4e-3, -0.026, 432, 13, -0.6, -1.1], "3094": [2e-3, 0.039, 432, 23, 0.2, 1.3], "6692": [0.011, -0.027, 432, 45, 1, -0.9], "6696": [-1e-3, -0.034, 432, 45, -0.1, -1.1], "6698": [0.015, 0.051, 432, 16, 1.7, 1.6], "6699": [0.023, -0.048, 432, 29, 2.3, -1.4], "3142": [-6e-3, -0.038, 432, 10, -0.8, -1.6], "3153": [-9e-3, 0.062, 432, 63, -0.7, 2], "3161": [-5e-3, -0.044, 432, 34, -0.5, -1.3], "3748": [4e-3, 0.034, 432, 20, 0.4, 1.1], "6333": [0.033, -0.042, 432, 89, 2.4, -1.3], "3814": [-2e-3, 0.028, 432, 14, -0.3, 1.2], "3004": [-7e-3, 0.039, 432, 40, -0.7, 1.2], "2501": [-1e-3, -0.021, 432, 26, -0.1, -0.7], "2502": [-0.026, 0, 432, 5, -3.4, -0.4], "2503": [-0.02, 0, 432, 1, -3.4, 0.2], "2510": [-0.023, 0, 432, 2, -3.7, -2.3], "6610": [0.022, 0.041, 432, 69, 1.9, 1.4], "2517": [0.026, -0.011, 432, 39, 2.4, -0.3], "3031": [0.06, 0.037, 432, 177, 4.1, 1.4], "3032": [0.018, 0.021, 432, 34, 1.9, 1.1], "3033": [0.018, -0.023, 432, 35, 1.5, -1], "2523": [-0.01, -0.029, 432, 11, -1.3, -1.1], "3036": [0.016, -0.028, 432, 67, 1.2, -1.1], "6653": [-0.031, 0, 432, 1, -4.3, 0.5] }, "1009": { "3075": [0.024, 0, 55, 6, 1.6, -1.2], "3089": [-0.033, -0.01, 55, 14, -1.2, -0.4], "4645": [-0.034, -0.011, 55, 10, -1.3, -0.4], "4646": [-0.022, 0, 55, 3, -1.1, -0.2], "3118": [0.038, -9e-3, 55, 11, 1.8, -0.4], "3119": [0.027, 0, 55, 4, 2.1, -1.1], "3003": [0.026, 0, 55, 8, 1.4, -0.5], "2503": [-0.034, 0, 55, 6, -1.7, -1.4], "6653": [0.021, 0.018, 55, 16, 1, 0.7], "6655": [0.031, -0.022, 55, 12, 1.5, -1.6] }, "1011": { "3089": [0.03, -0.024, 135, 40, 1.3, -0.8], "6676": [0.027, 0, 135, 28, 1.5, 0], "4645": [0.06, -6e-3, 135, 37, 2.7, -0.2], "4646": [2e-3, -0.023, 135, 15, 0.1, -0.8], "6694": [-0.027, 0, 135, 4, -2, -0.1], "3118": [0.028, -0.032, 135, 17, 1.7, -1.2], "3153": [-1e-3, 0.022, 135, 15, -0, 0.8], "3157": [0.021, -0.031, 135, 19, 1.1, -1], "6653": [-1e-3, 0.021, 135, 21, -0, 0.7] }, "1013": { "3075": [0.091, 5e-3, 330, 121, 4.6, 0.2], "6665": [0.013, -0.045, 330, 45, 0.8, -1.8], "3083": [0.1, -0.029, 330, 116, 5.2, -1], "3084": [0.08, 9e-3, 330, 220, 4.4, 1.1], "3089": [-0.067, -3e-3, 330, 12, -5.2, -0.1], "4633": [-0.035, -0.034, 330, 10, -3.2, -1.5], "3100": [-0.021, 0, 330, 1, -3, -0.9], "3110": [2e-3, -0.035, 330, 15, 0.1, -1.4], "4645": [-0.055, 0, 330, 6, -4.7, 0.7], "4646": [-0.045, 0, 330, 1, -4.5, -2.6], "3118": [-0.031, 0, 330, 9, -3, -0], "3119": [0.057, 0.027, 330, 68, 3.6, 0.8], "3135": [-0.027, 0, 330, 2, -3.1, -0.8], "3143": [0.026, 0.029, 330, 36, 1.8, 1.1], "3153": [-0.024, 0, 330, 6, -2.7, -0.6], "3157": [-0.025, 0, 330, 6, -2.6, 0.5], "3748": [5e-3, -0.029, 330, 20, 0.5, -1], "6655": [-0.039, 0, 330, 4, -4, 1.6], "4401": [0.02, -0.035, 330, 17, 1.9, -1.7], "2502": [0.081, -0.061, 330, 112, 4.2, -1.9], "2504": [0.034, -0.043, 330, 53, 2.2, -1.5], "6610": [-0.012, 0.058, 330, 15, -1.3, 2.3], "3031": [-0.024, 0, 330, 2, -3, -1.6], "3065": [-0.014, 0.036, 330, 53, -0.8, 1.2], "3068": [0.012, 0.023, 330, 29, 0.9, 0.7], "6653": [-7e-3, 0.039, 330, 18, -0.8, 1.3] }, "1015": { "3083": [0.073, -0.051, 74, 12, 3.9, -2], "3084": [-0.033, 0, 74, 9, -1.9, 0.6], "3089": [-0.044, 0, 74, 4, -2.1, -0.5], "4645": [-0.029, 0, 74, 2, -1.8, -0.9], "3504": [0.012, -0.037, 74, 15, 0.5, -1.6], "2502": [0.023, 0, 74, 8, 1.4, -0.6], "3157": [-0.03, 0, 74, 1, -1.9, -0.5], "6616": [-0.025, 0, 74, 6, -1.1, 1.1], "6617": [0.06, 4e-3, 74, 32, 3, 0.1], "6620": [0.06, 0.018, 74, 16, 2.8, 0.7], "6621": [0.066, -0.014, 74, 20, 2.7, -1], "2526": [0.044, 0.044, 74, 33, 1.9, 1.5], "3065": [0.062, -3e-3, 74, 20, 2.8, -0.1], "6653": [-0.022, 0, 74, 3, -1.3, -0.5], "6655": [-0.028, 0, 74, 3, -1.6, 0.7] }, "1018": { "3075": [0.028, -0.011, 213, 73, 1.2, -0.5], "6665": [-0.011, -0.034, 213, 30, -0.6, -1.5], "3083": [-0.027, -0.012, 213, 53, -1.1, -0.3], "3084": [0.068, 6e-3, 213, 148, 3.3, 0.7], "4645": [-0.022, -4e-3, 213, 11, -1.7, -0.2], "4646": [-0.024, 0, 213, 4, -2.2, 0.3], "3110": [9e-3, 0.04, 213, 12, 0.7, 2], "3118": [-0.021, 0, 213, 9, -1.8, -0.3], "3119": [0.028, 0.02, 213, 49, 1.3, 0.6], "2502": [4e-3, -0.026, 213, 71, 0.2, -0.7], "3143": [0.027, 0.017, 213, 29, 1.5, 0.6], "2504": [4e-3, -0.043, 213, 35, 0.2, -1.5], "2503": [-0.022, 0, 213, 3, -2.4, -0.8], "3157": [-0.029, 0, 213, 3, -2.5, 1.1], "3031": [-0.022, 0, 213, 1, -2.5, 0.6], "3065": [0.068, 0.01, 213, 52, 3.5, 0.4], "3068": [-0.013, 0.032, 213, 16, -0.8, 1], "6653": [-0.023, 0.012, 213, 11, -1.9, 0.5], "6655": [-0.027, 0, 213, 7, -2.3, 0.9] }, "1019": { "3074": [-0.023, 0, 220, 3, -2.2, -0], "6664": [-0.02, 0, 220, 0, -2.1, 0], "3089": [8e-3, -0.04, 220, 55, 0.4, -1.4], "4633": [3e-3, -0.026, 220, 15, 0.2, -0.9], "6695": [1e-3, -0.053, 220, 16, 0.1, -1.7], "6696": [0.021, 0.069, 220, 43, 1.4, 2.4], "4646": [2e-3, -0.052, 220, 20, 0.2, -1.6], "6698": [0.018, 0.033, 220, 13, 1.5, 1.1], "6699": [0.015, 0.04, 220, 31, 0.9, 1.2], "3157": [0.011, -0.065, 220, 26, 0.7, -2.1], "6333": [6e-3, -0.043, 220, 42, 0.3, -1.3], "6655": [0.034, 0.015, 220, 31, 2.3, 0.7], "2503": [-0.025, 0, 220, 4, -2.3, -1.3] }, "1020": { "3075": [0.034, -0.047, 172, 39, 1.6, -1.9], "3078": [0.016, 0.033, 172, 14, 1.2, 1.4], "3084": [0.048, 0.018, 172, 78, 2.2, 1.3], "3089": [-0.042, 0, 172, 8, -2.7, 0.1], "3091": [0.021, 0, 172, 5, 2.3, -0.2], "6676": [-0.022, 0, 172, 6, -1.7, 0.1], "4645": [-0.032, 0, 172, 5, -2.4, 0.2], "3118": [-0.027, 0, 172, 4, -2.3, 1.3], "3119": [0.027, 0.047, 172, 20, 1.8, 1.5], "3143": [-0.026, 0, 172, 5, -1.7, 0.3], "3153": [3e-3, -0.021, 172, 12, 0.2, -0.8], "3157": [-0.025, 0, 172, 2, -2.1, 2], "3161": [7e-3, 0.029, 172, 12, 0.6, 1], "4401": [0.036, 0, 172, 8, 3.1, 0.4], "2501": [5e-3, -0.021, 172, 16, 0.4, -0.8], "2504": [0.045, -0.028, 172, 19, 3.1, -1], "6610": [0.037, 0.045, 172, 34, 2.1, 1.5], "3053": [0.025, 0.019, 172, 17, 1.8, 0.8], "3065": [0.032, 9e-3, 172, 33, 1.5, 0.3], "3068": [-0.023, 0, 172, 4, -1.7, -0] }, "1022": { "3072": [-0.021, 1e-3, 396, 68, -1.3, 0], "3085": [9e-3, -0.027, 396, 85, 0.6, -0.9], "6672": [3e-3, 0.02, 396, 52, 0.2, 0.6], "3089": [-0.025, 0.033, 396, 24, -2.3, 1.2], "3091": [-9e-3, -0.025, 396, 26, -0.8, -1], "4645": [-0.018, -0.026, 396, 18, -1.9, -1], "3115": [2e-3, -0.057, 396, 33, 0.2, -1.9], "3124": [0.015, 0.029, 396, 52, 1.2, 0.8], "3153": [0.067, -6e-3, 396, 155, 3.7, -0.2], "3302": [0.02, -0.04, 396, 42, 1.7, -2], "3004": [-0.016, 0.027, 396, 13, -1.9, 1], "2510": [-0.01, 0.021, 396, 21, -1.2, 0.7], "2512": [0.011, 0.076, 396, 20, 1.2, 2.3], "3031": [0.045, 0.011, 396, 228, 2.7, 0.4], "3032": [-3e-3, 0.026, 396, 64, -0.2, 1.4], "3036": [0.05, 3e-3, 396, 100, 3, 0.1], "6655": [-0.025, 0, 396, 3, -3.6, 0.6] }, "1023": { "3074": [-0.024, 0, 45, 1, -1.5, 0.2], "3075": [0.024, 0, 45, 6, 1.1, 0.5], "6664": [-0.031, 0, 45, 1, -1.7, -1.4], "6665": [0.023, 0, 45, 4, 1.3, -1], "3084": [0.024, 9e-3, 45, 15, 0.9, 0.8], "3089": [-0.022, 0, 45, 2, -1.2, 1.7], "6676": [-0.029, 0, 45, 2, -1.5, 0.3], "2502": [0.036, 0, 45, 6, 1.8, 0.3], "3143": [-0.02, 0, 45, 1, -1.2, -0.5], "6610": [0.079, 9e-3, 45, 16, 3.3, 0.3], "6631": [0.024, 0, 45, 1, 2.6, 0.8], "3053": [0.022, 0, 45, 5, 1.3, 0.1], "3065": [0.025, 0, 45, 8, 1.1, -0.8] }, "1025": { "3075": [0.052, 3e-3, 149, 34, 2.5, 0.1], "6665": [4e-3, -0.027, 149, 12, 0.3, -1.4], "3083": [-0.028, 0.015, 149, 19, -1.4, 0.5], "3089": [0, -0.035, 149, 22, 0, -1.3], "6676": [0.024, -0.011, 149, 21, 1.5, -0.5], "4633": [-0.021, 0, 149, 2, -1.7, -0.8], "3110": [-0.02, 0, 149, 1, -1.9, -0.3], "4646": [0.034, -2e-3, 149, 16, 2.4, -0.1], "6699": [0.015, 0.06, 149, 10, 1.2, 2.2], "3157": [-0.02, 0, 149, 4, -1.5, -2.1], "2504": [0.029, 3e-3, 149, 17, 1.8, 0.1], "6610": [-0.01, 0.029, 149, 12, -0.7, 1.2], "3031": [-1e-3, -0.046, 149, 14, -0, -1.6], "3065": [4e-3, 0.042, 149, 20, 0.2, 1.6] }, "1026": { "3072": [-0.023, 0, 85, 6, -1.3, -0.6], "3084": [-0.038, 0, 85, 3, -2.5, 0.1], "3085": [0.026, 0.022, 85, 10, 1.9, 0.9], "3089": [0.074, -0.018, 85, 32, 3.2, -0.6], "4646": [0.026, -3e-3, 85, 12, 1.4, -0.1], "6694": [0.02, 0, 85, 5, 1.7, 0.9], "3116": [0.029, 0, 85, 7, 2.4, 2.1], "3118": [-0.021, 0, 85, 3, -1.2, 0.6], "3153": [7e-3, -0.035, 85, 11, 0.4, -1.3], "3165": [0.021, 0, 85, 6, 1.5, -0.5], "3036": [7e-3, -0.029, 85, 11, 0.4, -1.5], "6653": [-1e-3, -0.047, 85, 11, -0, -1.9] }, "1027": { "3089": [-0.028, -0.016, 79, 10, -1.4, -0.8], "6676": [-0.03, 0.029, 79, 12, -1.3, 1.4], "3100": [-0.023, 0, 79, 4, -1.4, 1.5], "6698": [0.021, 0, 79, 7, 1.3, 1.1], "6692": [-0.03, 0, 79, 9, -1.4, 0.8], "6333": [3e-3, 0.056, 79, 18, 0.1, 1.9], "3135": [-0.026, 0, 79, 1, -1.8, -0.1], "3142": [-0.023, 0, 79, 1, -1.7, -0.8], "6655": [-0.024, 0, 79, 3, -1.7, 0.7], "6610": [0.035, -6e-3, 79, 15, 1.8, -0.2], "3157": [-0.026, 0, 79, 3, -1.5, 0.3], "3031": [-0.028, 0, 79, 6, -1.5, 0.3], "3071": [0.027, 0, 79, 4, 2, 1.6] }, "1028": { "3072": [-0.027, 0, 189, 2, -2.5, 1.1], "3075": [0.028, 0.062, 189, 18, 2.1, 3], "3089": [2e-3, -0.024, 189, 55, 0.1, -0.8], "6676": [-0.014, -0.022, 189, 10, -1.1, -1.1], "4633": [-7e-3, -0.046, 189, 12, -0.5, -1.8], "3116": [-0.016, -0.022, 189, 35, -0.9, -0.7], "3118": [-0.012, -0.029, 189, 17, -0.8, -1.2], "3119": [-0.021, 0, 189, 3, -2, 1.2], "3135": [0.031, -0.029, 189, 23, 2, -1.6], "3157": [-0.034, -0.016, 189, 12, -2, -0.6], "6655": [-0.029, -3e-3, 189, 12, -2.1, -0.2], "6610": [0.011, 0.05, 189, 11, 1.1, 2.1], "3031": [-0.031, -0.051, 189, 17, -2.4, -1.6], "3065": [8e-3, 0.023, 189, 18, 0.6, 0.9], "6653": [0.043, 3e-3, 189, 73, 2.3, 0.1] }, "1029": { "6657": [-0.012, 0.02, 639, 39, -1.6, 1.1], "3075": [-0.023, -4e-3, 639, 17, -3, -0.2], "3078": [1e-3, -0.023, 639, 26, 0.2, -1], "6665": [-0.021, 0, 639, 9, -3.1, 0.5], "3083": [-0.014, 0.066, 639, 21, -2, 2.1], "3084": [0.027, 0.018, 639, 97, 3.1, 1], "3087": [0.021, 0.015, 639, 24, 3.3, 0.6], "3091": [3e-3, 0.02, 639, 16, 0.5, 0.9], "6676": [-0.027, -0.034, 639, 38, -3.2, -1.3], "4633": [-0.013, -0.033, 639, 44, -1.5, -1], "3100": [0.123, 0.093, 639, 70, 16.1, 2.9], "4645": [-0.066, -0.044, 639, 121, -5, -1.5], "4646": [-0.051, -0.091, 639, 41, -4.8, -2.7], "6694": [-0.01, 0.024, 639, 11, -1.8, 1.3], "3115": [0.146, 0.024, 639, 71, 19.1, 0.8], "3116": [-0.035, 0.031, 639, 40, -4.4, 0.9], "3124": [0.011, -0.064, 639, 35, 1.5, -1.9], "3135": [-0.026, -0.035, 639, 46, -2.5, -2], "3143": [-0.01, -0.044, 639, 11, -1.7, -1.8], "3153": [0.1, 0.041, 639, 88, 11.3, 1.4], "3157": [-0.044, 0.063, 639, 44, -3.9, 1.9], "3161": [-5e-3, 0.041, 639, 23, -0.9, 1.4], "3748": [0.021, -0.039, 639, 25, 3.5, -1.3], "6333": [-9e-3, -0.049, 639, 31, -1.1, -1.6], "6655": [-0.016, -0.035, 639, 93, -1.5, -2], "3504": [-3e-3, 0.08, 639, 11, -0.6, 3.5], "3003": [-0.014, -0.049, 639, 29, -1.8, -1.5], "3004": [0.024, -0.033, 639, 47, 3.5, -1.1], "2501": [-0, -0.028, 639, 11, -0.1, -1.1], "2503": [-0.024, -1e-3, 639, 58, -2.6, -0], "2510": [0.086, 0.048, 639, 98, 10.6, 1.7], "6610": [-6e-3, -0.027, 639, 26, -0.9, -1], "2517": [2e-3, -0.028, 639, 18, 0.4, -1], "3031": [-0.02, -0.066, 639, 51, -2.4, -1.9], "6653": [-0.02, -0.085, 639, 100, -2, -2.8] }, "1030": { "3075": [-0.024, 0, 625, 4, -4, -0.9], "3084": [-0.031, 0.025, 625, 19, -4.2, 1.4], "3089": [0.15, -3e-3, 625, 430, 9.1, -0.1], "4628": [0, -0.026, 625, 24, 0.1, -0.8], "4629": [-7e-3, -0.021, 625, 16, -1, -0.7], "6676": [-0.022, 0, 625, 1, -4.3, -0.8], "3100": [-3e-3, 0.021, 625, 39, -0.3, 0.7], "4645": [0.099, -0.011, 625, 317, 6, -0.5], "3115": [-0.019, 0.022, 625, 13, -2.5, 0.8], "3116": [-4e-3, 0.023, 625, 82, -0.4, 0.7], "3118": [0.051, 0.043, 625, 142, 4.2, 1.7], "3003": [0.036, 0.036, 625, 110, 3.1, 1.2], "3135": [0.08, -0.02, 625, 159, 5.9, -1.4], "2502": [-0.023, 0, 625, 3, -4, 1], "2503": [0.022, 0.03, 625, 153, 1.7, 1.4], "2510": [-1e-3, 0.029, 625, 19, -0.2, 1], "3153": [-0.022, 0, 625, 1, -4, -0.9], "3157": [0.01, -0.061, 625, 117, 0.7, -2], "3031": [-0.032, 0, 625, 1, -5.3, 1.6], "6617": [-0.026, -0.033, 625, 18, -4.5, -1.4], "3165": [-0.013, -0.023, 625, 46, -1.3, -1.5], "2526": [-0.028, -0.032, 625, 17, -4.7, -1.2], "6621": [-0.021, 0, 625, 5, -3.7, -0.5], "6653": [0.034, 0.013, 625, 209, 2.6, 0.5] }, "1032": { "3074": [-0.022, 0, 296, 1, -2.7, 0.8], "3084": [-0.024, -0.018, 296, 16, -2.1, -1.3], "3089": [0.039, -0.048, 296, 109, 2.2, -1.7], "4628": [4e-3, 0.02, 296, 10, 0.5, 0.9], "3100": [-0.012, -0.061, 296, 11, -1.3, -2.6], "6692": [9e-3, 0.066, 296, 21, 0.9, 2.2], "4645": [0.047, -0.046, 296, 91, 2.7, -1.4], "4646": [0.025, -0.017, 296, 43, 1.7, -0.5], "6694": [-3e-3, 0.08, 296, 17, -0.3, 2.7], "6699": [-0.03, 0, 296, 6, -2.8, 0.8], "3153": [0, 0.021, 296, 22, 0, 0.6], "3157": [5e-3, -0.077, 296, 34, 0.3, -2.3], "6333": [-0.019, -0.091, 296, 25, -1.5, -2.8], "6655": [0.037, 0.02, 296, 68, 2.5, 1.1], "2503": [-0.015, -0.027, 296, 35, -1.2, -1.1], "2510": [-0.023, 0, 296, 7, -2.7, 1.1], "6610": [0.013, -0.025, 296, 29, 1.2, -1], "3031": [0.019, -0.021, 296, 45, 1.5, -0.6], "3065": [-4e-3, 0.034, 296, 13, -0.4, 1.4], "6653": [0.026, 0.047, 296, 62, 1.9, 1.5], "3071": [6e-3, 0.034, 296, 10, 0.8, 1.4] }, "1034": { "3072": [-0.03, 0, 136, 4, -2.3, 1.5], "3084": [-0.032, 4e-3, 136, 17, -2.4, 0.5], "3089": [0.036, -0.025, 136, 40, 1.8, -0.8], "6676": [-0.05, 0.03, 136, 18, -2.7, 1.5], "6696": [2e-3, -0.041, 136, 10, 0.2, -2], "3153": [-3e-3, -0.043, 136, 10, -0.2, -1.9], "2503": [0.025, 0.035, 136, 20, 1.7, 1.7], "3036": [-0.034, 0, 136, 5, -2.1, 2.7], "6653": [7e-3, -0.021, 136, 21, 0.4, -0.7], "6655": [7e-3, 0.026, 136, 21, 0.4, 1.4] }, "1035": { "6657": [0.022, 0, 27, 2, 2, 0.7], "3083": [0.025, 0, 27, 6, 1.2, -1.5], "3084": [0.028, 6e-3, 27, 10, 1.4, 0.6], "6676": [-0.022, 0, 27, 2, -1.3, 0.4], "3109": [0.02, 0, 27, 0, 2.2, 0], "3119": [0.03, 0, 27, 5, 1.7, 0.2], "2526": [-0.021, 0, 27, 4, -1.2, 1] }, "1036": { "3085": [0.05, -0.101, 165, 33, 3, -3.1], "3089": [-0.02, -0.023, 165, 19, -1.2, -0.9], "3091": [0.064, 3e-3, 165, 24, 4, 0.1], "6676": [-0.018, 0.039, 165, 23, -1, 1.6], "4645": [-0.053, 0, 165, 8, -3.3, -1.4], "4646": [-0.027, 0, 165, 2, -2.4, 0.2], "3124": [0.086, 0.042, 165, 35, 5.3, 1.3], "3146": [-0.024, 0, 165, 0, -2.1, 0], "3153": [0.089, 0.027, 165, 74, 3.7, 0.8], "3748": [0.02, 0.024, 165, 10, 1.5, 0.9], "6333": [-0.028, 0, 165, 8, -1.8, -0.5], "3302": [0.035, -9e-3, 165, 21, 2.3, -0.5], "2510": [0.012, 0.043, 165, 10, 1, 1.7], "3036": [-2e-3, 0.023, 165, 20, -0.1, 1], "6655": [-0.027, 0, 165, 4, -2.3, -2.8] }, "1037": { "6657": [-0.025, 0, 210, 1, -2.5, 0.2], "3083": [9e-3, -0.038, 210, 19, 0.6, -1.2], "3089": [-0.052, -0.042, 210, 14, -2.9, -1.5], "3222": [0.014, -0.02, 210, 10, 1.1, -0.9], "3107": [0.093, -0.014, 210, 55, 4.6, -0.6], "4645": [-0.045, 0, 210, 5, -3.1, 1.3], "3118": [-0.041, -0.041, 210, 13, -2.6, -1.7], "3504": [0.139, -0.084, 210, 91, 5.9, -2.9], "3003": [-0.032, 0, 210, 8, -2.1, 0], "2503": [-0.022, 0, 210, 3, -2.2, -0.9], "3157": [-0.02, 0, 210, 4, -1.7, -0.5], "6616": [0.049, -0.055, 210, 46, 2.4, -2.1], "6617": [0.136, 0.032, 210, 152, 6.2, 1.3], "6620": [0.027, 4e-3, 210, 36, 1.3, 0.1], "6621": [0.08, -6e-3, 210, 70, 3.5, -0.4], "2526": [0.103, 0.076, 210, 145, 4.5, 2.8], "2524": [-9e-3, 0.04, 210, 11, -0.6, 1.7], "6655": [-0.044, -6e-3, 210, 13, -2.7, -0.3] }, "1038": { "3084": [-0.031, 0, 370, 8, -3.4, 0.6], "3089": [0.087, -0.035, 370, 173, 4.9, -1.4], "6676": [4e-3, -0.026, 370, 57, 0.3, -1.1], "3094": [-5e-3, -0.031, 370, 12, -0.7, -1.1], "4633": [-0.012, -0.03, 370, 10, -1.5, -1.3], "4628": [0.02, -0.021, 370, 19, 2.4, -0.7], "3100": [5e-3, -0.028, 370, 22, 0.5, -0.9], "6692": [7e-3, -0.029, 370, 13, 1.1, -1.1], "4645": [0.073, -0.054, 370, 137, 4.2, -1.9], "4646": [0.07, 0.028, 370, 69, 5.1, 0.8], "6696": [-3e-3, 0.038, 370, 24, -0.4, 1.4], "6695": [0.012, 0.024, 370, 20, 1.2, 0.8], "3115": [-9e-3, -0.035, 370, 11, -1, -1.3], "3116": [0.011, -0.065, 370, 40, 1.1, -2], "6699": [4e-3, 0.039, 370, 21, 0.4, 1.2], "3118": [0.016, 0.062, 370, 47, 1.3, 2.1], "3135": [0.047, -0.04, 370, 60, 3.3, -2.2], "3142": [8e-3, -0.044, 370, 13, 1, -1.7], "3153": [-0.031, 0, 370, 14, -3.1, 0], "3157": [-4e-3, -0.074, 370, 45, -0.3, -2.3], "3165": [0.021, -0.02, 370, 24, 2, -1.2], "3003": [-0.015, 0.041, 370, 27, -1.3, 1.2], "3004": [-0.015, -0.031, 370, 19, -1.7, -1], "2503": [0.022, 0.034, 370, 69, 1.6, 1.3], "3031": [-0.014, -0.027, 370, 53, -1.2, -0.8], "6653": [0.03, 0.023, 370, 95, 2.1, 0.7], "6655": [0.023, 0.023, 370, 88, 1.6, 1.3] }, "1039": { "3075": [0.021, -7e-3, 35, 10, 0.8, -0.4], "6664": [-0.022, 0, 35, 2, -1.1, 0.5], "3089": [-0.022, 0, 35, 5, -1, 0.2], "4633": [-0.025, 0, 35, 2, -1.4, 1.7], "4645": [0.03, 0, 35, 8, 1.4, -0.3], "3116": [0.026, 0, 35, 6, 1.7, 0.8], "3118": [0.053, 0, 35, 8, 2.9, -1.2], "2502": [0.042, -0.031, 35, 12, 1.5, -1.1], "6610": [0.023, 0, 35, 3, 1.9, -1.7] }, "1041": { "3075": [0.015, -0.034, 429, 111, 0.9, -1.4], "3078": [-3e-3, 0.023, 429, 19, -0.4, 1.1], "6665": [3e-3, 0.029, 429, 47, 0.2, 1.2], "3083": [0.057, -0.012, 429, 120, 3.6, -0.4], "3084": [0.086, 0.024, 429, 262, 5.4, 2.8], "3089": [-0.042, 0.043, 429, 32, -3.6, 1.5], "6676": [-0.017, 0.029, 429, 21, -1.9, 1.3], "4633": [0.029, 0.01, 429, 39, 3, 0.4], "4645": [-0.026, 0.016, 429, 26, -2.4, 0.5], "3110": [4e-3, -0.022, 429, 18, 0.4, -0.8], "4646": [-0.021, 0.011, 429, 13, -2.4, 0.4], "3119": [-2e-3, -0.033, 429, 39, -0.2, -1], "3143": [9e-3, -0.024, 429, 41, 0.7, -0.8], "3157": [-0.022, -0.032, 429, 11, -2.5, -1.3], "4401": [2e-3, -0.024, 429, 10, 0.2, -1.3], "3004": [-5e-3, 0.051, 429, 16, -0.8, 1.7], "2501": [0.033, 0.013, 429, 41, 3.1, 0.4], "2502": [0.011, 0.047, 429, 98, 0.7, 1.4], "2504": [0.011, -0.056, 429, 49, 0.9, -1.9], "2510": [-4e-3, -0.045, 429, 20, -0.4, -1.6], "6610": [-4e-3, -0.036, 429, 27, -0.4, -1.2], "2517": [-3e-3, -0.028, 429, 12, -0.4, -1.1], "3031": [-0.024, -0.053, 429, 21, -2.8, -1.7], "3053": [1e-3, -0.025, 429, 18, 0.2, -1.2], "3065": [0.028, 0.014, 429, 83, 1.9, 0.5], "6653": [-0.019, 0.056, 429, 24, -2, 1.7] }, "1042": { "6657": [0.026, 0, 36, 5, 1.6, 0.6], "6665": [0.049, 0, 36, 8, 2, 0.1], "3084": [0.031, 0.017, 36, 24, 1.2, 1.2], "3089": [-0.026, 0, 36, 1, -1.4, -0.4], "3119": [0.074, 0.061, 36, 14, 2.6, 2.1], "2502": [0.079, 0.027, 36, 18, 2.5, 0.8], "2504": [0.04, 0, 36, 7, 1.6, 0.7], "3157": [-0.023, 0, 36, 1, -1.3, -0.7], "3065": [0.037, -2e-3, 36, 11, 1.4, -0.1] }, "1044": { "3075": [5e-3, -0.034, 353, 18, 0.6, -1.6], "3089": [-0.02, -0.051, 353, 132, -1, -2.1], "4645": [-0.024, -0.02, 353, 86, -1.3, -0.7], "4646": [-0.014, -0.047, 353, 18, -1.2, -1.5], "3116": [0.256, 0.084, 353, 175, 15.4, 3.2], "3118": [3e-3, 0.045, 353, 59, 0.2, 1.5], "3135": [-0.011, -0.026, 353, 36, -0.8, -1.5], "3157": [-0.061, -0.017, 353, 34, -3.7, -0.5], "3165": [0.025, -0.018, 353, 49, 1.6, -1], "8010": [6e-3, -0.03, 353, 25, 0.5, -1.6], "4005": [0.016, 0.026, 353, 16, 2, 1], "3003": [-3e-3, -0.039, 353, 48, -0.2, -1.1], "2503": [0.039, -0.021, 353, 127, 2.3, -1], "6617": [-0.019, 0.031, 353, 16, -2.5, 1.3], "2526": [-0.014, -0.022, 353, 19, -1.8, -0.8], "3065": [-0.01, -0.047, 353, 17, -1.1, -1.8], "6653": [0.064, -0.042, 353, 210, 3.5, -1.7] }, "1045": { "6657": [-9e-3, 0.027, 416, 46, -0.8, 1.6], "3089": [-0.055, -0.054, 416, 175, -2.8, -2.3], "6676": [-0.021, 0, 416, 2, -3.3, 0.5], "4645": [-7e-3, -0.03, 416, 127, -0.4, -1.1], "4646": [-0.022, -0.034, 416, 27, -1.9, -1], "3116": [0.039, -0.098, 416, 148, 2.4, -3.5], "3118": [-0.016, -0.035, 416, 64, -1.1, -1.2], "3135": [-0.02, -0.026, 416, 50, -1.4, -1.4], "3157": [-4e-3, -0.097, 416, 70, -0.2, -3], "3165": [0.017, -0.022, 416, 65, 1.1, -1.4], "6655": [-0.02, 0.023, 416, 59, -1.6, 1.2], "8010": [-9e-3, -0.025, 416, 28, -0.7, -1.4], "3003": [-9e-3, -0.069, 416, 46, -0.6, -2.1], "2503": [0.137, 0.053, 416, 206, 8.4, 2.7], "3031": [-0.025, 0, 416, 3, -3.7, 0.5], "3065": [-6e-3, -0.047, 416, 18, -0.7, -1.9], "6653": [0.17, 0.065, 416, 296, 10.1, 2.9] }, "1046": { "3072": [1e-3, -0.026, 213, 15, 0.1, -1.3], "3089": [0.049, -0.018, 213, 67, 2.5, -0.6], "6676": [3e-3, 0.025, 213, 47, 0.1, 1], "3094": [-0, -0.022, 213, 10, -0, -0.8], "4645": [0.07, -0.016, 213, 57, 3.8, -0.5], "6694": [0.012, 0.029, 213, 18, 1, 1], "4646": [0.03, 0.05, 213, 26, 2.1, 1.6], "3116": [-1e-3, -0.021, 213, 14, -0.1, -0.7], "3118": [8e-3, 0.023, 213, 22, 0.6, 0.9], "3124": [-0.02, 0, 213, 3, -2.2, -0.8], "3153": [-0.029, -0.014, 213, 10, -2.1, -0.6], "3165": [-0.032, 0, 213, 2, -2.7, -0.2], "6333": [-0.029, 0, 213, 7, -2.4, -0.1], "6655": [0.039, -8e-3, 213, 42, 2.5, -0.4], "3508": [-0.029, 0, 213, 6, -2.9, 0.6], "3004": [-1e-3, 0.04, 213, 20, -0.1, 1.4], "6610": [6e-3, -0.025, 213, 12, 0.6, -1.1], "3031": [-0.037, -0.017, 213, 36, -2.3, -0.5], "6617": [-0.02, 0, 213, 4, -2.6, -2.2], "3036": [-4e-3, -0.041, 213, 20, -0.2, -1.9], "2526": [-0.024, 0, 213, 3, -3.1, 1] }, "1047": { "3072": [0.059, 0.046, 250, 59, 3.3, 2.9], "3078": [0.014, -0.044, 250, 17, 1.4, -2.1], "3085": [-0.028, -0.012, 250, 25, -2.1, -0.4], "6672": [0.013, -0.065, 250, 28, 0.9, -1.9], "3089": [-0.042, -0.022, 250, 10, -3.2, -1], "3091": [0.017, 0.054, 250, 15, 1.5, 2.8], "6676": [-0.034, 0.044, 250, 70, -1.7, 1.9], "6675": [-0.015, 0.044, 250, 10, -1.5, 1.6], "3100": [-0.02, 0, 250, 1, -2.6, -1.4], "4645": [-0.018, 0.056, 250, 11, -1.6, 2.4], "6694": [0.029, -0.022, 250, 12, 3.1, -1], "6695": [6e-3, 0.057, 250, 13, 0.5, 2.4], "6696": [0.03, 0.035, 250, 23, 2.7, 1.2], "3124": [0.019, 0.034, 250, 21, 1.6, 1.1], "3153": [0.012, 0.023, 250, 60, 0.6, 0.7], "6333": [-0.019, -0.042, 250, 11, -1.5, -1.7], "2503": [-0.024, 0, 250, 2, -2.7, 0.5], "6610": [-0.029, 0, 250, 2, -3.3, -0.5], "3031": [0.095, 0.063, 250, 150, 4.7, 2.2], "3032": [-0.021, -0.012, 250, 18, -1.5, -0.7], "3036": [-0.042, 0.058, 250, 40, -2.1, 2.5], "3033": [-0.023, 0.018, 250, 17, -1.5, 0.9], "6653": [-0.025, 0, 250, 9, -2.3, -2.3] }, "1048": { "6657": [-2e-3, -0.024, 640, 30, -0.3, -1.4], "3075": [-0.023, 0, 640, 3, -4.1, -0.8], "3078": [-0.012, 0.037, 640, 30, -1.7, 1.6], "3083": [-0.023, 0, 640, 5, -4.1, 0.5], "3084": [-0.047, 8e-3, 640, 15, -6.7, 0.7], "3085": [-0.027, 0.01, 640, 10, -4.2, 0.4], "3089": [0.072, -0.02, 640, 223, 5.6, -0.9], "6676": [0.047, -5e-3, 640, 150, 4, -0.2], "6675": [-5e-3, 0.086, 640, 23, -0.8, 2.5], "3094": [-7e-3, 0.05, 640, 29, -1, 1.5], "4645": [0.029, 0.018, 640, 154, 2.4, 0.7], "4646": [0.031, 5e-3, 640, 78, 3.3, 0.2], "6696": [0.027, -0.083, 640, 48, 3.7, -2.6], "6699": [-0.011, -0.041, 640, 17, -1.7, -1.3], "3118": [0.022, 0.019, 640, 64, 2.5, 0.7], "3124": [-0.022, -0.012, 640, 10, -3.5, -0.4], "3153": [-0.031, -0.024, 640, 42, -3.3, -0.8], "3156": [1e-3, -0.023, 640, 10, 0.1, -1.3], "3157": [-0.01, -0.036, 640, 47, -1.1, -1.1], "3161": [-0.021, -0.04, 640, 29, -2.7, -1.3], "6333": [-0.017, -0.024, 640, 21, -2.4, -0.8], "8010": [0, 0.025, 640, 12, 0.1, 2], "3003": [-0.02, -0.022, 640, 36, -2.3, -0.7], "3004": [1e-3, -0.047, 640, 72, 0.1, -1.5], "2502": [-0.027, 0, 640, 1, -4.8, -1], "2503": [-0.017, 0.047, 640, 62, -1.8, 1.9], "3031": [0.155, -0.031, 640, 220, 14.9, -1.2], "3032": [-0.021, 0, 640, 7, -3.4, 0.8], "3036": [0.024, 0.017, 640, 73, 2.3, 0.7], "3065": [-0.022, 0, 640, 4, -3.6, -1.3], "6653": [-0.015, -0.054, 640, 95, -1.4, -1.8], "6655": [0.061, 0.04, 640, 145, 5.8, 2.4] }, "1050": { "3084": [-0.025, 0, 97, 4, -1.9, 0.2], "3089": [0.064, 0.012, 97, 50, 2.2, 0.4], "4645": [0.049, -0.109, 97, 36, 1.8, -3.6], "4646": [0.053, 0.033, 97, 18, 2.7, 1.1], "3116": [0.038, -0.047, 97, 20, 2.1, -1.6], "3504": [-0.022, 0, 97, 3, -1.6, -0], "3003": [0.015, -0.026, 97, 16, 0.7, -0.9], "2503": [0.019, 0.03, 97, 28, 0.8, 1.3], "3153": [-0.021, 0, 97, 1, -1.8, 0.5], "3157": [-0.023, 0.019, 97, 10, -1, 0.8], "2526": [-0.021, 0, 97, 9, -1.5, -0.6], "6653": [0.031, 3e-3, 97, 37, 1.3, 0.1], "6655": [0.074, -0.018, 97, 33, 3.2, -1] }, "1051": { "3085": [0.044, 0, 204, 56, 2.3, 0], "6672": [0.059, 0.03, 204, 45, 3.1, 0.9], "3089": [-0.023, -8e-3, 204, 20, -1.5, -0.3], "3091": [0.035, 0, 204, 27, 2.3, 0], "6676": [-0.051, 0.051, 204, 31, -2.6, 2.2], "6696": [-0.024, 0, 204, 1, -2.4, 0.8], "3115": [7e-3, 0.021, 204, 17, 0.6, 0.7], "3118": [-0.027, 0, 204, 4, -2.5, -0.5], "3124": [0.072, -0, 204, 46, 4.4, -0], "3153": [0.123, -7e-3, 204, 102, 5.1, -0.2], "3157": [-0.03, 0, 204, 2, -2.7, 0.6], "3004": [-0.035, 0, 204, 3, -3.1, -1.4], "3031": [8e-3, -0.03, 204, 95, 0.4, -0.9], "3032": [0.026, 0.029, 204, 37, 1.4, 1.6], "2523": [0.011, 0.028, 204, 14, 0.8, 0.9], "3036": [-4e-3, -0.041, 204, 34, -0.2, -1.6], "6653": [-6e-3, 0.06, 204, 11, -0.6, 2.3], "6655": [-0.025, 0, 204, 5, -2.4, -0.3] }, "1052": { "3072": [-0.011, -0.031, 131, 19, -0.5, -1.6], "3074": [-0.023, 0, 131, 1, -2, 0.7], "3085": [0.02, -7e-3, 131, 30, 1, -0.2], "6672": [0.091, 6e-3, 131, 32, 4.3, 0.2], "3089": [-0.042, 0, 131, 2, -2.7, -0.8], "3091": [0.043, -5e-3, 131, 21, 2.3, -0.2], "6676": [-9e-3, -0.023, 131, 26, -0.4, -1.1], "3748": [-0.023, 0, 131, 1, -2, -2.4], "4645": [-0.028, 0, 131, 2, -2.1, -0.8], "3115": [4e-3, -0.027, 131, 10, 0.3, -1.1], "3124": [0.045, -0.01, 131, 25, 2.5, -0.3], "3004": [-0.022, 0, 131, 2, -1.8, 0.7], "6333": [-0.023, 0, 131, 7, -1.4, -1.6], "2510": [-0.022, 0, 131, 4, -1.7, 0.3], "2512": [0.029, 0, 131, 3, 2.8, 1.5], "3153": [0.044, -0.017, 131, 58, 1.6, -0.6], "3031": [-0.018, -0.037, 131, 61, -0.8, -1.1], "3032": [0.108, -0.034, 131, 39, 5, -2], "3033": [-5e-3, 0.029, 131, 12, -0.3, 1.6], "2523": [-0.03, 0, 131, 3, -2, -0.8], "3036": [0.024, 2e-3, 131, 27, 1.1, 0.1], "3302": [3e-3, -0.023, 131, 13, 0.2, -1.3] }, "1053": { "6665": [-0.022, 0, 212, 3, -2, -0.7], "3084": [-0.021, 0.012, 212, 38, -1.4, 1], "3089": [0.027, 9e-3, 212, 56, 1.5, 0.3], "4633": [0.025, 0.01, 212, 17, 2.2, 0.4], "4645": [0.047, -0.015, 212, 48, 2.8, -0.4], "4646": [8e-3, -0.048, 212, 20, 0.6, -1.5], "6695": [-0.025, 0, 212, 2, -2.4, 1.5], "3153": [-0.04, 0, 212, 9, -3, 0], "3157": [-0.026, -0.024, 212, 11, -1.7, -0.9], "6655": [-0.021, 0.02, 212, 22, -1.5, 1.2], "3003": [-0.02, 0, 212, 8, -1.7, 1.2], "2502": [-2e-3, -0.047, 212, 14, -0.2, -1.6], "3036": [-3e-3, -0.021, 212, 12, -0.2, -1], "3065": [-6e-3, 0.022, 212, 15, -0.4, 0.9] }, "1054": { "3072": [-0.023, 0, 133, 6, -1.4, -0.5], "3085": [0.039, -0.015, 133, 29, 2.1, -0.5], "3087": [0.06, 6e-3, 133, 25, 3.3, 0.2], "6672": [0.035, 6e-3, 133, 22, 1.8, 0.2], "3089": [-0.015, -0.046, 133, 27, -0.7, -1.6], "3091": [0.031, -0.026, 133, 11, 2.2, -1.2], "6676": [-0.027, 0, 133, 9, -1.6, -0.6], "4633": [-0.021, 0, 133, 3, -1.7, -1.7], "4645": [-0.028, 0.02, 133, 18, -1.3, 0.7], "3115": [0.057, -0.036, 133, 34, 3, -1.1], "3124": [0.075, 0.015, 133, 35, 3.6, 0.5], "2510": [0.075, -0.022, 133, 35, 3.7, -0.7], "3153": [6e-3, 0.031, 133, 34, 0.2, 0.9], "3157": [-0.031, 0, 133, 3, -2, 1.1], "3032": [-0.024, 0, 133, 6, -1.6, 0.6], "3302": [0.02, -8e-3, 133, 19, 1.1, -0.5], "6653": [-0.023, 0, 133, 5, -1.6, -1.3], "6655": [6e-3, -0.027, 133, 16, 0.3, -1.5] }, "1056": { "6657": [0.107, 4e-3, 270, 84, 7.2, 0.3], "3075": [-0.014, 0.061, 270, 13, -1.3, 3.2], "3089": [-8e-3, -0.072, 270, 115, -0.4, -2.9], "4633": [0.026, -0.08, 270, 23, 2.1, -2.7], "3100": [-0.015, 0.033, 270, 12, -1.3, 1.3], "4645": [-0.065, -0.027, 270, 55, -3.2, -0.8], "4646": [-0.041, 0.037, 270, 22, -2.6, 1.1], "3110": [0.035, -9e-3, 270, 20, 3.2, -0.4], "3115": [-0.024, 0, 270, 4, -2.5, 0.1], "3118": [-0.024, -0.034, 270, 34, -1.5, -1.2], "3119": [0.102, 1e-3, 270, 47, 7.7, 0], "3003": [0.155, -0.022, 270, 112, 9.9, -0.8], "3004": [0.011, -0.064, 270, 12, 1, -2.6], "3135": [-0.027, -0.024, 270, 30, -1.6, -1.4], "2502": [0.017, -0.076, 270, 24, 1.5, -2.2], "2503": [7e-3, -0.058, 270, 42, 0.5, -2.2], "3153": [-0.024, 0, 270, 1, -2.9, 1], "3157": [-0.034, -0.011, 270, 27, -2, -0.4], "6617": [3e-3, -0.027, 270, 14, 0.4, -1.2], "3065": [0.018, -0.025, 270, 20, 1.7, -1], "6653": [-0.011, -0.023, 270, 64, -0.7, -0.7] }, "1057": { "6664": [-0.025, 0, 76, 3, -1.4, -1.6], "3083": [0, 0.028, 76, 14, 0, 0.9], "3084": [-0.039, 7e-3, 76, 26, -1.8, 0.7], "4633": [-0.022, 0, 76, 3, -1.5, 0.9], "3748": [-0.023, 0, 76, 1, -1.5, 1.7], "4646": [-0.028, 0, 76, 3, -1.6, -0.9], "3110": [0.025, 0, 76, 5, 1.8, 0.2], "3118": [-0.028, 0, 76, 2, -1.8, 0.6], "3003": [-0.027, 0, 76, 1, -1.8, 0.7], "3135": [-0.032, 0, 76, 2, -1.8, -0.2], "2502": [0.04, -0.049, 76, 18, 1.8, -1.6], "3190": [0.024, 0, 76, 1, 3, -0.3], "3065": [0.041, 0.019, 76, 15, 1.9, 0.7], "6653": [9e-3, 0.022, 76, 11, 0.5, 0.8] }, "1058": { "3072": [-6e-3, 0.025, 312, 24, -0.5, 1.6], "3074": [3e-3, -0.029, 312, 17, 0.3, -1.1], "3078": [0.021, 0.023, 312, 37, 1.7, 0.9], "6665": [-3e-3, -0.036, 312, 10, -0.3, -1.6], "3084": [-0.013, 0.022, 312, 44, -0.9, 1.5], "3085": [0, -0.047, 312, 14, 0.1, -1.8], "6672": [0.012, 0.024, 312, 25, 1, 0.7], "3089": [-0.036, -1e-3, 312, 21, -2.8, -0], "6676": [-0.031, 0.012, 312, 40, -2.1, 0.5], "6675": [-0.024, -0.053, 312, 12, -2.3, -1.8], "6692": [-0.022, 7e-3, 312, 13, -2, 0.3], "4645": [-0.034, -0.017, 312, 12, -2.9, -0.6], "6698": [-0.02, 0, 312, 1, -2.4, 0.5], "3115": [8e-3, 0.024, 312, 17, 0.8, 0.9], "3118": [-0.026, 0, 312, 3, -3, -1.2], "3124": [-0.013, 0.04, 312, 12, -1.4, 1.5], "3146": [-0.02, 0, 312, 3, -2.3, 0.4], "3153": [0.06, -0.018, 312, 84, 3.5, -0.6], "3161": [0.01, -0.026, 312, 25, 0.9, -0.9], "6333": [0.048, 0.02, 312, 68, 2.9, 0.6], "4646": [-0.021, 0, 312, 3, -2.5, -1], "3004": [2e-3, 0.024, 312, 25, 0.2, 0.8], "2501": [-8e-3, -0.031, 312, 12, -0.8, -1.2], "3031": [-0.018, -0.072, 312, 80, -1.2, -2.2], "3036": [3e-3, -0.039, 312, 31, 0.2, -1.7], "3032": [0.016, 0.022, 312, 23, 1.5, 1.3], "3065": [0.011, -0.036, 312, 30, 0.9, -1.4] }, "1060": { "3075": [0.026, 8e-3, 183, 24, 1.8, 0.3], "3084": [0.026, 0.014, 183, 41, 1.6, 1.1], "6676": [-0.012, 0.022, 183, 14, -0.9, 1.1], "4645": [0.017, 0.048, 183, 40, 0.9, 1.5], "4646": [-0.028, -0.038, 183, 10, -1.8, -1.4], "3116": [-8e-3, -0.033, 183, 15, -0.6, -1.1], "3119": [0.029, 3e-3, 183, 17, 2.3, 0.1], "6333": [-8e-3, -0.03, 183, 12, -0.7, -1.2], "6655": [0.021, 0.018, 183, 32, 1.3, 0.9], "6694": [-0.021, 0, 183, 1, -2.3, 1.1], "3003": [3e-3, 0.022, 183, 15, 0.2, 0.8], "2502": [0.014, -0.028, 183, 18, 0.9, -0.9], "2503": [-5e-3, -0.046, 183, 22, -0.4, -2], "3031": [-0.025, -0.017, 183, 17, -2, -0.6] }, "1061": { "3072": [-0.022, 0, 145, 3, -1.8, -0.4], "3089": [0, -0.021, 145, 55, 0, -0.7], "4628": [0.044, -0.028, 145, 11, 3.5, -1], "4629": [0.026, 0, 145, 2, 3, -0.6], "3116": [-5e-3, 0.034, 145, 19, -0.3, 1.1], "3118": [-0.038, -0.01, 145, 12, -2.1, -0.4], "3135": [-0.048, -0.012, 145, 10, -2.4, -0.9], "3153": [-0.02, -9e-3, 145, 10, -1.3, -0.4], "3157": [-0.025, -0.014, 145, 10, -1.4, -0.6], "6653": [8e-3, 0.052, 145, 45, 0.4, 1.6], "2503": [0.019, 0.023, 145, 37, 1, 0.9], "6617": [-0.021, 0, 145, 5, -2, 0.4] }, "1062": { "6665": [0.022, 0, 108, 8, 1.6, 0.9], "3083": [-0.037, 0, 108, 0, -2.7, 0], "3084": [-0.033, 5e-3, 108, 11, -2, 0.5], "3089": [-0.017, 0.027, 108, 21, -0.8, 1], "6676": [-0.02, -0.02, 108, 11, -1.1, -1], "4645": [0.014, -0.06, 108, 19, 0.7, -1.9], "3118": [-0.025, 0, 108, 3, -1.7, 0.7], "3153": [4e-3, 0.055, 108, 14, 0.2, 2.1], "6655": [7e-3, 0.035, 108, 13, 0.4, 2], "3031": [-8e-3, -0.032, 108, 18, -0.4, -1.1], "3065": [0.024, -0.012, 108, 11, 1.6, -0.5] }, "1063": { "6657": [-5e-3, 0.045, 280, 14, -0.6, 2.6], "3074": [-0.028, -7e-3, 280, 15, -2.2, -0.3], "3078": [-1e-3, -0.039, 280, 19, -0.1, -1.6], "6665": [2e-3, -0.026, 280, 11, 0.2, -1.4], "3084": [-1e-3, 0.024, 280, 34, -0, 1.4], "3089": [-0.018, -0.029, 280, 30, -1.4, -1.1], "6673": [-3e-3, 0.031, 280, 10, -0.3, 1.1], "3091": [-2e-3, 0.039, 280, 18, -0.2, 1.4], "6676": [-0.029, -0.013, 280, 29, -2, -0.6], "6692": [-0.014, 0.074, 280, 28, -1, 2.6], "4645": [-0.022, -0.045, 280, 21, -1.8, -1.4], "6694": [-6e-3, -0.026, 280, 17, -0.5, -1], "6696": [-7e-3, 0.052, 280, 28, -0.5, 1.7], "6698": [-0.026, 0, 280, 5, -2.3, 1.4], "3124": [-0.01, -0.021, 280, 12, -1.1, -0.8], "3157": [0, -0.034, 280, 19, 0, -1.2], "3161": [-0, -0.029, 280, 21, -0, -0.9], "3071": [-0.011, -0.033, 280, 10, -0.9, -1.3], "6333": [0.019, -0.062, 280, 84, 1, -1.9], "3004": [0, 0.026, 280, 10, 0, 0.9], "6610": [0.04, 0.034, 280, 55, 2.5, 1.1], "2517": [0.036, 1e-3, 280, 50, 2.3, 0], "3053": [-1e-3, -0.029, 280, 12, -0.1, -1.5] }, "1064": { "3075": [0.08, 9e-3, 126, 45, 3.1, 0.4], "6664": [-0.023, 0, 126, 9, -1.3, -1.1], "3084": [0.048, 1e-3, 126, 73, 2, 0.1], "3089": [-0.034, 0, 126, 8, -2, 0], "3110": [0.026, 0, 126, 7, 2, -1.5], "4645": [-0.041, 0, 126, 3, -2.7, -0.8], "3748": [-0.025, 0, 126, 1, -1.8, -0.5], "4646": [-0.023, 0, 126, 2, -1.8, -1.9], "3119": [0.048, 1e-3, 126, 27, 2.3, 0], "2502": [0.07, -0.026, 126, 41, 2.9, -0.7], "2504": [-5e-3, -0.03, 126, 14, -0.3, -1.1], "6610": [0.022, -0.012, 126, 15, 1.6, -0.6], "2525": [0.022, 0, 126, 0, 2.7, 0], "3065": [0.034, 0.015, 126, 26, 1.5, 0.6], "6653": [2e-3, -0.021, 126, 11, 0.1, -0.7] }, "1066": { "3083": [-0.025, 0, 40, 3, -1.2, 0.8], "6672": [0.023, 0, 40, 4, 1.8, -0.1], "3089": [-0.053, 0, 40, 3, -2.4, 0.4], "4628": [0.021, 0, 40, 3, 1.8, 0.9], "4645": [-0.033, 0, 40, 3, -1.5, -0.6], "6695": [0.02, 0, 40, 2, 1.7, -1.8], "4646": [-0.028, 0, 40, 1, -1.5, -0.3] }, "1067": { "6664": [-0.025, 0, 146, 2, -2, -1.3], "3083": [-0.042, 0, 146, 8, -2.3, 0.6], "3089": [-0.018, -0.037, 146, 30, -0.8, -1.3], "4633": [0.02, -0.022, 146, 16, 1.4, -0.8], "4645": [-0.044, 0.017, 146, 13, -2.4, 0.7], "4646": [-0.021, 0, 146, 5, -1.5, -1.5], "3118": [-1e-3, -0.035, 146, 11, -0.1, -1.6], "3135": [-0.03, 0, 146, 4, -2, -0.7], "3157": [-0.028, 0, 146, 6, -1.7, 0.5], "6333": [-0.02, -0.049, 146, 10, -1.4, -1.9], "6655": [0, 0.028, 146, 12, 0, 1.4], "3504": [-0.025, 0, 146, 3, -2, -0.6], "3003": [0.038, 0.058, 146, 20, 2.9, 2.1], "2502": [0.061, -0.039, 146, 26, 3.7, -1.2], "2503": [-0.012, -0.041, 146, 12, -0.9, -1.8], "2510": [-0.02, 0, 146, 3, -1.8, 1.1], "2517": [-0.027, 0, 146, 3, -2.3, -0.7], "3065": [0.061, -8e-3, 146, 24, 3.4, -0.3] }, "1068": { "6657": [-0.016, -0.02, 477, 26, -1.9, -1.3], "3083": [-0.016, -0.026, 477, 23, -1.8, -0.9], "3089": [0.022, 0.03, 477, 149, 1.5, 1.2], "6676": [-4e-3, -0.028, 477, 38, -0.5, -1.1], "4629": [-2e-3, -0.043, 477, 11, -0.2, -1.8], "6692": [-7e-3, -0.023, 477, 13, -1, -1], "6695": [-6e-3, -0.029, 477, 11, -0.8, -1], "6696": [0.016, -0.031, 477, 29, 2.4, -1.1], "6694": [0.012, 0.033, 477, 25, 1.6, 1.2], "6699": [-5e-3, -0.024, 477, 15, -0.6, -0.8], "3118": [1e-3, 0.038, 477, 63, 0.1, 1.4], "3135": [1e-3, -0.02, 477, 43, 0.1, -1.1], "3153": [-0.021, 0.053, 477, 13, -2.6, 2.1], "3157": [-1e-3, -0.021, 477, 47, -0.1, -0.6], "3165": [0.012, -0.027, 477, 31, 1.2, -1.5], "6333": [-0, 0.023, 477, 34, -0, 0.7], "6655": [2e-3, 0.022, 477, 70, 0.1, 1.1], "4005": [-5e-3, 0.046, 477, 12, -0.7, 1.6], "3003": [-2e-3, -0.039, 477, 36, -0.2, -1.2], "3004": [0.01, -0.063, 477, 40, 1.3, -2], "2503": [3e-3, -0.033, 477, 64, 0.3, -1.3], "6610": [-0.012, 0.028, 477, 21, -1.5, 1.1], "2526": [-9e-3, 0.029, 477, 26, -1.3, 0.9], "3065": [6e-3, 0.041, 477, 41, 0.6, 1.4], "3071": [0, 0.021, 477, 10, 0, 0.8] }, "1070": { "3084": [-0.027, 0, 39, 7, -1.2, 0.3], "3119": [0.021, 0, 39, 5, 1.2, 1.3], "3124": [0.026, 0, 39, 5, 1.6, -1], "6655": [-0.022, 0, 39, 2, -1.3, -3.2], "2510": [0.034, 0, 39, 4, 2.3, 0], "3153": [-0.021, 0, 39, 6, -0.9, 1.5] }, "1071": { "3072": [8e-3, -0.041, 629, 120, 0.6, -2.5], "3073": [-3e-3, 0.045, 629, 12, -0.6, 1.9], "3078": [-0.012, 0.034, 629, 14, -2, 1.6], "3085": [9e-3, -0.078, 629, 114, 0.8, -2.6], "6672": [0.023, 0.055, 629, 84, 2.1, 1.7], "3089": [-0.029, -8e-3, 629, 35, -3.2, -0.3], "3091": [0.023, -0.018, 629, 51, 2.6, -0.7], "6676": [0.025, 0.024, 629, 188, 1.8, 1.3], "3094": [0.022, -0.013, 629, 75, 2.4, -0.4], "3100": [-6e-3, -0.083, 629, 10, -1.1, -3.5], "4645": [-0.032, 0.045, 629, 18, -4, 1.8], "6696": [-0.018, 0.023, 629, 15, -2.4, 0.8], "3115": [4e-3, 0.027, 629, 44, 0.6, 0.8], "6699": [1e-3, 0.04, 629, 14, 0.2, 1.3], "3118": [-0.029, 0, 629, 5, -4.6, 0.9], "3124": [0.02, 0.054, 629, 83, 2.1, 1.6], "3153": [0.042, 0.029, 629, 211, 2.9, 1.2], "3748": [-9e-3, 0.045, 629, 12, -1.4, 1.7], "6333": [2e-3, -0.03, 629, 23, 0.3, -1.1], "6655": [-0.019, -0.02, 629, 13, -3, -1.4], "3302": [3e-3, -0.032, 629, 46, 0.3, -1.6], "3004": [-0.027, 0.048, 629, 18, -3.6, 1.5], "2503": [-0.026, 0, 629, 3, -4.5, 1.4], "6610": [0, 0.02, 629, 19, 0, 0.7], "3031": [0.042, -0.033, 629, 349, 3.1, -1.5], "3033": [0.02, -0.062, 629, 73, 1.8, -2.6], "2523": [0.021, -5e-3, 629, 45, 2.4, -0.2], "3036": [0.018, -0.041, 629, 142, 1.3, -1.9], "3046": [7e-3, -0.068, 629, 23, 0.9, -2.2], "3065": [-5e-3, -0.032, 629, 18, -0.8, -1.1], "6653": [-0.041, 0, 629, 4, -5.9, -1.5], "3071": [-4e-3, 0.055, 629, 13, -0.7, 1.8] }, "1072": { "3075": [-0.021, 0, 120, 6, -1.4, -0.2], "3084": [-0.023, 8e-3, 120, 16, -1.4, 0.7], "3089": [0.025, -0.063, 120, 34, 1, -2.1], "3116": [0.027, 0.064, 120, 22, 1.6, 2], "3118": [0.05, -0.011, 120, 25, 2.5, -0.4], "3153": [-0.031, 0, 120, 3, -2.3, 0.9], "3165": [0.068, -0.018, 120, 17, 3.9, -1.1], "4005": [0.046, 0.066, 120, 14, 3, 2.3], "3003": [-0.034, 0, 120, 4, -2.1, -0.3], "2503": [0.026, 0.044, 120, 25, 1.4, 1.8], "3031": [-0.027, 0, 120, 5, -2.1, -0.1], "6617": [-0.019, -0.076, 120, 13, -1.3, -3.2], "6621": [-0.024, 0, 120, 4, -1.7, -0.6], "2526": [-0.012, -0.024, 120, 15, -0.8, -0.9], "6653": [0.063, -0.024, 120, 40, 3.1, -0.7] }, "1073": { "3084": [-0.039, 0.011, 322, 10, -3.4, 0.8], "6672": [0.02, -0.016, 322, 17, 2.6, -0.6], "3089": [0.022, -0.017, 322, 97, 1.4, -0.6], "6676": [-0.015, 0.032, 322, 57, -0.9, 1.3], "3100": [-0.017, 0.022, 322, 32, -1.4, 0.8], "4646": [0.011, -0.024, 322, 45, 0.8, -0.7], "6695": [0.014, -0.058, 322, 29, 1.1, -1.7], "6698": [-0.024, -0.01, 322, 12, -2.1, -0.3], "6699": [0.056, -0.021, 322, 53, 4.1, -0.6], "3115": [-4e-3, -0.025, 322, 14, -0.4, -1], "3135": [0.013, -0.025, 322, 32, 1, -1.5], "3153": [-2e-3, 0.038, 322, 33, -0.2, 1.2], "3157": [-0.015, -0.059, 322, 26, -1.1, -1.9], "3748": [-0.021, 0, 322, 2, -2.5, -1.3], "6333": [0.01, 0.033, 322, 46, 0.7, 1], "3814": [0.019, 0.085, 322, 23, 1.8, 3], "2510": [-8e-3, 0.022, 322, 23, -0.8, 0.9], "3031": [-6e-3, 0.027, 322, 43, -0.4, 0.8] }, "1074": { "3072": [-0.023, 1e-3, 136, 14, -1.2, 0.1], "3075": [0.024, 0.011, 136, 14, 1.7, 0.5], "6672": [-0.011, -0.045, 136, 11, -0.7, -1.7], "3089": [-0.014, 0.025, 136, 15, -0.8, 1.1], "3091": [0.029, -9e-3, 136, 13, 2.1, -0.4], "6676": [-0.03, 0.023, 136, 19, -1.5, 1], "3094": [0.017, -0.027, 136, 10, 1.3, -1], "3143": [0.04, 0, 136, 8, 3.6, 0.6], "6333": [-0.027, 0, 136, 4, -1.9, 1.6], "3031": [-0.015, -0.029, 136, 45, -0.7, -0.9], "2524": [0.024, 0, 136, 2, 3.5, 0.3], "6653": [-0.029, 0, 136, 8, -2.2, -1.3] }, "1075": { "6657": [-0.029, 0, 88, 2, -2.3, 0.3], "3075": [5e-3, -0.034, 88, 25, 0.2, -1.3], "6665": [0.023, 0.011, 88, 14, 1, 0.5], "3083": [0.043, -0.017, 88, 27, 1.6, -0.5], "3084": [0.111, 0.011, 88, 66, 4.4, 0.9], "3089": [-0.047, 0, 88, 2, -2.7, 1.2], "6676": [-0.029, 0, 88, 1, -2.2, 0.2], "3748": [-0.023, 0, 88, 3, -1.4, 0], "4645": [-0.038, 0, 88, 1, -2.6, -0.7], "3118": [-0.021, 0, 88, 2, -1.6, 0.8], "3119": [0.051, 0.04, 88, 19, 2.3, 1.3], "2502": [0.106, -0.043, 88, 36, 3.9, -1.2], "2504": [-0.038, 0, 88, 6, -1.7, -0.3], "3153": [-0.026, 0, 88, 0, -1.9, 0], "3065": [0.045, -8e-3, 88, 18, 2, -0.3], "6653": [9e-3, 0.022, 88, 10, 0.6, 0.8], "6655": [-0.02, 0, 88, 1, -1.7, 0.4] }, "1076": { "3083": [-0.03, 0, 148, 7, -2, -0.1], "3089": [-0.046, 0.016, 148, 10, -2.4, 0.6], "3107": [0.035, 0.016, 148, 33, 1.4, 0.8], "4005": [0.032, -0.027, 148, 23, 1.6, -0.8], "4645": [-0.03, 0, 148, 4, -2, 1.2], "4646": [-0.022, 0, 148, 1, -2, -1.5], "3115": [-0.021, 0, 148, 1, -2, -0.8], "3118": [-0.055, 0, 148, 6, -3.2, -0.5], "2503": [-0.02, 0, 148, 1, -1.9, 0.7], "6616": [0.014, -0.055, 148, 32, 0.6, -1.9], "6617": [0.135, 0.069, 148, 113, 5.5, 2.7], "2524": [0.056, 0, 148, 8, 3.8, -1.1], "6620": [0.061, -0.091, 148, 35, 2.7, -2.7], "6621": [0.064, -0.038, 148, 52, 2.4, -2.2], "2526": [0.117, 0.035, 148, 109, 4.5, 1.2], "3190": [0.026, -0.027, 148, 11, 1.7, -1.2], "6653": [-0.024, 0, 148, 3, -1.7, -1.3], "6655": [-0.049, 0, 148, 8, -2.6, 0.1] }, "1077": { "3072": [0.031, -7e-3, 404, 122, 1.7, -0.4], "3085": [-4e-3, 0.062, 404, 65, -0.3, 2.1], "6672": [-0.024, -0.094, 404, 38, -1.7, -2.7], "6673": [-0.027, 8e-3, 404, 17, -2.5, 0.3], "3089": [-0.028, 0, 404, 4, -3.4, -1.4], "3091": [-0.011, 0.041, 404, 13, -1.2, 2.1], "6676": [0.037, 0.015, 404, 155, 2.2, 0.8], "6675": [-0.019, -0.034, 404, 30, -1.9, -1], "3094": [-2e-3, -0.041, 404, 38, -0.2, -1.2], "6695": [-0.01, -0.024, 404, 10, -1.1, -1], "6696": [-0.014, -0.023, 404, 10, -1.6, -0.9], "4645": [-0.023, 0, 404, 2, -3.3, -1.5], "3004": [-8e-3, -0.023, 404, 19, -0.9, -0.7], "6333": [-0.011, 0.021, 404, 24, -1, 0.8], "2503": [-0.025, 0, 404, 1, -3.8, -0.8], "3153": [0.025, -0.047, 404, 121, 1.4, -1.6], "3031": [0.121, 0.079, 404, 318, 7, 3.5], "2523": [-7e-3, 0.046, 404, 24, -0.7, 1.4], "3036": [0.059, -0.024, 404, 129, 3.2, -1.1], "3046": [0.01, 0.063, 404, 20, 1, 2], "6653": [-0.026, 0, 404, 4, -3.6, -0.8] }, "1079": { "3072": [-0.03, 2e-3, 188, 20, -1.7, 0.1], "3085": [8e-3, -0.038, 188, 19, 0.6, -1.3], "3089": [-0.015, -0.031, 188, 14, -1, -1.3], "4645": [-0.024, 0, 188, 7, -1.9, -1.6], "3115": [7e-3, 0.023, 188, 18, 0.6, 0.8], "3124": [4e-3, -0.024, 188, 15, 0.3, -0.8], "3004": [0, -0.068, 188, 10, 0, -2.7], "6333": [0.013, -0.037, 188, 32, 0.7, -1.2], "6655": [-0.026, 0, 188, 2, -2.6, 0.5], "2510": [-8e-3, 0.034, 188, 14, -0.7, 1.2], "3153": [0.042, 0.019, 188, 58, 2, 0.6], "3032": [0.025, -9e-3, 188, 25, 1.6, -0.5], "3161": [0.012, 0.055, 188, 12, 1.2, 2], "3033": [-0.022, 0, 188, 8, -1.4, -0.3], "3065": [0.014, -0.044, 188, 18, 1, -1.7] }, "1080": { "3072": [4e-3, -0.021, 237, 54, 0.2, -1.1], "3084": [-0.022, 7e-3, 237, 14, -2, 0.7], "3085": [0.014, 0.046, 237, 44, 1, 1.4], "6672": [-1e-3, -0.046, 237, 23, -0.1, -1.4], "3089": [-0.022, -0.023, 237, 12, -1.9, -0.9], "6673": [-0.01, 0.04, 237, 10, -0.9, 1.7], "6676": [0.034, 0.021, 237, 83, 1.7, 1], "6675": [-0.013, -0.029, 237, 10, -1.4, -1.1], "4645": [-0.022, 0, 237, 5, -2.2, -0.6], "6696": [-0.031, 0, 237, 3, -2.9, -3.2], "6695": [-0.022, 0, 237, 4, -2, 1.3], "3153": [-0.017, -0.038, 237, 50, -0.9, -1.2], "6333": [0.026, 0.029, 237, 21, 2, 1], "3031": [0.098, 0.025, 237, 155, 5, 0.9], "3033": [2e-3, 0.025, 237, 23, 0.1, 1.3], "2523": [0.02, -0.031, 237, 16, 1.6, -1], "3036": [-0.012, -0.031, 237, 50, -0.6, -1.2], "3039": [0.024, 0, 237, 0, 4.7, 0] }, "1081": { "3072": [0.032, -0.023, 269, 59, 1.7, -1.4], "6665": [0.023, 4e-3, 269, 10, 2.6, 0.3], "3085": [0.086, 0.022, 269, 82, 5, 0.7], "6672": [1e-3, -0.022, 269, 37, 0.1, -0.6], "3089": [-0.04, -0.023, 269, 14, -3.1, -0.9], "6675": [0.021, -0.02, 269, 29, 1.8, -0.6], "3094": [-0.019, -0.031, 269, 10, -1.8, -1.2], "4645": [-0.021, -0.04, 269, 12, -1.8, -1.5], "3115": [0.01, 0.027, 269, 16, 1, 1], "3118": [-0.029, 0, 269, 2, -3.1, 0.9], "3124": [0.038, 0.044, 269, 41, 2.9, 1.4], "3153": [0.044, 0.01, 269, 102, 2.1, 0.3], "3302": [0.019, -0.021, 269, 22, 1.5, -1.2], "2510": [-9e-3, 0.028, 269, 10, -1, 1.1], "2512": [0.022, -9e-3, 269, 14, 2.2, -0.3], "3031": [0.027, -0.059, 269, 145, 1.4, -1.9], "3032": [0.023, 1e-3, 269, 56, 1.3, 0], "3036": [0.016, -0.046, 269, 53, 0.9, -1.9], "3033": [-0, -0.021, 269, 26, -0, -1], "6653": [-0.026, 0, 269, 5, -2.8, -0.9], "6655": [-0.031, 0, 269, 4, -3.4, -1.8] }, "1082": { "3083": [-0.026, 0, 73, 1, -2, -1], "6676": [0.065, -4e-3, 73, 31, 2.2, -0.1], "6694": [0.05, -2e-3, 73, 15, 2.3, -0.1], "6695": [-0.02, 0, 73, 4, -1, -1.7], "6696": [-0.024, 0, 73, 6, -1.3, -0.8], "6692": [0.03, 8e-3, 73, 12, 1.5, 0.3], "3004": [0.029, 0.041, 73, 15, 1.5, 1.4], "3142": [0.021, 0, 73, 7, 1.3, -0.4], "6610": [0.027, -1e-3, 73, 12, 1.5, -0.1], "3031": [3e-3, -0.078, 73, 19, 0.1, -2.5], "3814": [0.066, -8e-3, 73, 13, 3.9, -0.3], "6631": [0.022, 0, 73, 5, 2, 1.6] }, "1084": { "3072": [-6e-3, -0.022, 466, 27, -0.7, -1.3], "3078": [4e-3, 0.046, 466, 21, 0.6, 1.9], "3084": [-0.039, -9e-3, 466, 16, -4.1, -0.8], "6672": [3e-3, 0.04, 466, 25, 0.3, 1.3], "4645": [0.037, -0.038, 466, 118, 2.6, -1.2], "4646": [5e-3, -0.022, 466, 47, 0.5, -0.6], "6694": [0.02, 0.022, 466, 35, 2.3, 0.7], "6695": [-6e-3, -0.033, 466, 18, -0.7, -1.1], "6696": [5e-3, 0.059, 466, 34, 0.6, 2], "6698": [5e-3, -0.07, 466, 13, 0.7, -2.4], "3116": [-5e-3, -0.038, 466, 35, -0.6, -1.2], "3115": [-0.016, -0.077, 466, 15, -2.1, -2.9], "3135": [0.036, -0.028, 466, 59, 3.2, -1.6], "3153": [0.012, 0.045, 466, 57, 1.1, 1.4], "3157": [-0.013, -0.033, 466, 44, -1.1, -1], "3161": [-0, 0.028, 466, 20, -0, 0.9], "6333": [-0.01, -0.024, 466, 39, -1, -0.7], "3003": [2e-3, 0.037, 466, 31, 0.2, 1.2], "2503": [-2e-3, 0.03, 466, 48, -0.2, 1.2], "2517": [-0.02, -0.04, 466, 12, -2.4, -1.5], "3031": [-0.011, -0.07, 466, 85, -0.9, -2.2], "3032": [4e-3, -0.025, 466, 22, 0.5, -1.5], "6653": [4e-3, 0.05, 466, 76, 0.3, 1.6], "6655": [9e-3, 0.054, 466, 67, 0.8, 2.6] }, "1085": { "4645": [0.03, 0, 26, 6, 1.5, -0.8], "3118": [0.02, 0, 26, 4, 1.1, -1.3], "2504": [-0.031, 0, 26, 1, -1.5, -0.4], "3065": [0.023, 0, 26, 6, 1, -0.9], "3068": [0.033, 0, 26, 3, 2, -0.1], "6653": [0.027, 0, 26, 5, 1.6, 1.8] }, "1086": { "3089": [-0.023, -0.037, 41, 12, -0.9, -1.5], "4628": [0.021, 0, 41, 4, 1.4, -0.5], "6692": [0.035, 0, 41, 4, 3.3, -1.2], "6694": [0.052, 0, 41, 7, 3, -0.4], "6696": [0.044, 0, 41, 4, 3.8, 1.3], "2503": [0.014, -0.023, 41, 11, 0.6, -1.1], "3157": [-0.025, 0, 41, 2, -1.2, -0.7], "3031": [-0.024, 0, 41, 7, -1.2, -0.9], "3036": [-0.021, 0, 41, 2, -1.1, -0.6], "6655": [0.03, -3e-3, 41, 11, 1.4, -0.2] }, "1087": { "3074": [-0.024, 0, 319, 3, -2.8, -4], "3078": [1e-3, 0.04, 319, 18, 0.1, 1.7], "3085": [0.036, -0.042, 319, 86, 2.2, -1.3], "3087": [9e-3, 0.047, 319, 27, 0.7, 1.7], "6672": [0.067, -0.04, 319, 69, 4.2, -1.2], "3089": [-0.039, -0.022, 319, 17, -3.1, -0.9], "3094": [0.028, -0.032, 319, 28, 2.8, -1], "3091": [0.038, -0.055, 319, 38, 3.1, -2.2], "4645": [-0.026, -0.03, 319, 12, -2.4, -1.3], "6695": [-0.021, 0, 319, 4, -2.3, -0.9], "3115": [0.023, 2e-3, 319, 36, 2.1, 0.1], "3118": [-0.02, 0, 319, 5, -2.3, 1], "3124": [0.069, 0.058, 319, 59, 5.2, 1.8], "3153": [0.125, 0.011, 319, 154, 6, 0.4], "3748": [-0.022, 0, 319, 2, -2.6, -0.5], "6333": [-0, -0.02, 319, 22, -0, -0.7], "3302": [0.034, -0.026, 319, 37, 2.7, -1.3], "3004": [-0.025, 0.039, 319, 13, -2.4, 1.5], "3031": [0.021, -0.023, 319, 155, 1.2, -0.8], "3032": [0.01, 0.024, 319, 52, 0.7, 1.4], "2523": [-0.018, 0.037, 319, 11, -1.6, 1.3], "3036": [-0.02, -0.017, 319, 49, -1.2, -0.7], "6653": [-0.027, 0, 319, 4, -3.3, -1.1], "6655": [-0.021, 0, 319, 8, -2.4, -2.4] }, "1088": { "3072": [-0.025, 0, 236, 6, -2.4, 0.6], "6665": [0.031, 0.028, 236, 18, 2.9, 1.3], "3084": [-0.027, 0.014, 236, 39, -1.8, 1.2], "3089": [0.013, -0.071, 236, 70, 0.7, -2.5], "4633": [-0.022, 0, 236, 3, -2.2, -0.4], "4645": [0.052, 0.075, 236, 66, 2.8, 2.3], "6696": [0.016, 0.037, 236, 19, 1.5, 1.3], "4646": [0.035, 0.015, 236, 34, 2.4, 0.4], "3118": [0.06, 0.063, 236, 52, 3.7, 2.1], "3119": [-9e-3, -0.032, 236, 11, -0.8, -1.2], "3157": [-2e-3, -0.029, 236, 22, -0.1, -0.9], "3003": [-0.022, 0, 236, 8, -1.8, -1], "2502": [-0.028, 2e-3, 236, 13, -2.1, 0.1], "2503": [-0.031, -5e-3, 236, 19, -2.3, -0.2], "2504": [0.01, 0.054, 236, 12, 0.9, 2.3], "6617": [-0.025, 0, 236, 4, -3.1, -0.4], "3065": [-5e-3, 0.033, 236, 16, -0.4, 1.3] }, "1092": { "3072": [-0.029, -0.02, 261, 27, -1.8, -1.3], "3085": [-8e-3, -0.02, 261, 26, -0.7, -0.7], "6672": [0.022, 0.024, 261, 24, 1.8, 0.7], "3089": [-0.015, -0.071, 261, 42, -0.9, -2.6], "6673": [-0.026, 0, 261, 2, -2.7, -0.7], "6676": [-0.024, 1e-3, 261, 63, -1.3, 0], "6696": [3e-3, -0.025, 261, 15, 0.2, -0.9], "4646": [-0.026, 0, 261, 3, -2.6, 1], "3118": [6e-3, 0.022, 261, 21, 0.6, 0.8], "3135": [-0.026, 0, 261, 7, -2.3, -0.7], "3153": [0.043, -0.047, 261, 56, 2.6, -1.4], "3157": [-6e-3, -0.028, 261, 11, -0.5, -1.1], "3748": [0.021, 0, 261, 7, 2.7, -0.2], "6655": [-7e-3, -0.024, 261, 14, -0.6, -1.3], "2503": [0.045, -9e-3, 261, 46, 3.4, -0.4], "3031": [0.028, -0.042, 261, 115, 1.5, -1.3], "3036": [7e-3, 0.054, 261, 45, 0.4, 2.4], "6653": [0.084, 0.011, 261, 73, 5.9, 0.4] }, "1095": { "3083": [-0.021, 0, 107, 5, -1.3, 1.4], "3089": [-0.074, 0, 107, 4, -3.4, -0.3], "3107": [2e-3, -0.038, 107, 17, 0.1, -1.7], "4645": [-0.031, 0, 107, 4, -1.8, 0.6], "3504": [0.061, 0.019, 107, 38, 2.2, 0.6], "3003": [7e-3, -0.03, 107, 10, 0.4, -1.2], "3157": [-0.026, 0, 107, 1, -1.9, -0.8], "3031": [-0.032, 0, 107, 0, -2.9, 0], "6616": [0.043, -0.015, 107, 24, 1.8, -0.6], "6617": [0.157, 0.013, 107, 78, 6.3, 0.5], "6620": [0.041, -0.108, 107, 21, 1.7, -3.5], "6621": [0.103, -0.015, 107, 40, 3.9, -0.9], "2526": [0.1, 1e-3, 107, 69, 3.9, 0], "6655": [-0.028, 0, 107, 9, -1.4, -1.7] }, "1097": { "3075": [-0.016, -0.024, 534, 12, -2.2, -1.1], "3083": [-0.016, -0.034, 534, 11, -2.3, -1.3], "3084": [-0.02, 0.02, 534, 31, -2.3, 1.3], "3089": [0.148, -0.032, 534, 341, 8.4, -1.6], "4628": [-2e-3, -0.037, 534, 20, -0.2, -1.2], "4629": [0.015, 0.03, 534, 20, 2.2, 1.1], "3100": [-0.022, 0.035, 534, 25, -2.3, 1.2], "4645": [0.092, -7e-3, 534, 252, 5.4, -0.3], "4646": [8e-3, 0.035, 534, 95, 0.6, 1.1], "3118": [0.035, -0.021, 534, 115, 2.7, -0.8], "3135": [0.048, -0.038, 534, 107, 3.5, -2.4], "3152": [-4e-3, -0.032, 534, 11, -0.6, -1.4], "3157": [0.023, -0.03, 534, 105, 1.6, -1], "3165": [-9e-3, -0.032, 534, 37, -0.8, -1.7], "6655": [0.03, 0.021, 534, 167, 2.1, 1.3], "8010": [-0.021, 0, 534, 7, -2.9, 1.1], "3003": [4e-3, 0.025, 534, 67, 0.4, 0.8], "3004": [-0.021, 0, 534, 0, -3.4, 0], "2502": [-0.01, 0.023, 534, 15, -1.5, 0.7], "2503": [-0.021, 0.07, 534, 93, -1.7, 2.9], "2510": [1e-3, 0.031, 534, 24, 0.1, 1.1], "3031": [-0.025, 0, 534, 1, -4.2, -0.8], "2526": [-0.025, -2e-3, 534, 19, -3.8, -0.1], "3065": [-0.014, -0.024, 534, 17, -1.9, -1], "6653": [0.015, 0.033, 534, 157, 1.1, 1.2] }, "1098": { "6657": [-0.013, 0.023, 259, 17, -1.1, 1.3], "3075": [-0.021, 0, 259, 1, -2.7, -0.2], "3083": [-0.022, 0, 259, 2, -2.7, -1.5], "3084": [-0.021, -8e-3, 259, 12, -2, -0.7], "3089": [0.025, 0.018, 259, 119, 1.2, 0.7], "4629": [0.046, -0.016, 259, 15, 4.6, -0.6], "4645": [0.014, -0.057, 259, 77, 0.7, -1.7], "6694": [3e-3, 0.033, 259, 11, 0.3, 1.3], "4646": [-0.02, -0.06, 259, 26, -1.3, -1.8], "3115": [-0.011, -0.038, 259, 10, -1, -1.5], "3118": [-0.015, 0.047, 259, 25, -1, 1.7], "3152": [0.021, 0, 259, 9, 2.9, 1], "3153": [-0.027, 0, 259, 4, -2.8, -0.1], "3157": [-0.026, -0.057, 259, 31, -1.5, -1.7], "3165": [-0.015, -0.023, 259, 19, -1, -1.3], "6655": [0.024, 7e-3, 259, 71, 1.4, 0.4], "3003": [0.039, 0.01, 259, 42, 2.8, 0.3], "2503": [9e-3, 0.036, 259, 46, 0.5, 1.4], "6617": [-8e-3, 0.037, 259, 16, -0.9, 1.5] }, "1103": { "3075": [-0.013, -0.025, 326, 19, -1.2, -1.1], "3078": [3e-3, 0.021, 326, 17, 0.3, 1], "6665": [0.011, 0.037, 326, 16, 1.2, 1.9], "3083": [-8e-3, -0.032, 326, 17, -0.8, -1.1], "3089": [0.04, -0.024, 326, 95, 2.5, -0.9], "3094": [-1e-3, 0.033, 326, 10, -0.1, 1.3], "4633": [-8e-3, -0.025, 326, 13, -0.9, -1], "3100": [-0.013, -0.033, 326, 11, -1.4, -1.4], "6692": [-0, 0.065, 326, 14, -0, 2.3], "6694": [8e-3, 0.022, 326, 19, 0.9, 0.8], "6699": [-0.021, 0, 326, 7, -2.4, -2.2], "3116": [-3e-3, 0.031, 326, 25, -0.3, 1], "3118": [0.03, 0.036, 326, 37, 2.6, 1.2], "3143": [-2e-3, -0.022, 326, 11, -0.3, -1], "3153": [-6e-3, -0.031, 326, 26, -0.5, -1], "3157": [1e-3, 0.044, 326, 30, 0.1, 1.4], "6333": [1e-3, 0.021, 326, 29, 0.1, 0.7], "3508": [-2e-3, 0.026, 326, 10, -0.3, 1.3], "3003": [-1e-3, 0.049, 326, 19, -0, 1.6], "3004": [-4e-3, -0.029, 326, 24, -0.4, -1], "2503": [-0.01, -0.035, 326, 34, -0.9, -1.5], "3036": [-2e-3, -0.033, 326, 18, -0.2, -1.6], "2526": [-0.027, 0, 326, 3, -3.8, 0.1], "3065": [6e-3, -0.03, 326, 26, 0.5, -1.1], "6653": [-3e-3, -0.056, 326, 50, -0.2, -1.7], "3071": [6e-3, 0.03, 326, 14, 0.7, 1] }, "1104": { "3084": [-0.025, 0, 48, 3, -1.5, 0.3], "3089": [0.071, -0.026, 48, 24, 2.3, -0.9], "4646": [0.028, 0, 48, 8, 1.4, 0.7], "3116": [0.037, -0.018, 48, 13, 1.4, -0.6], "3118": [0.065, 0.011, 48, 16, 2.6, 0.4], "3135": [0.062, -0.019, 48, 10, 2.8, -1.1], "2503": [0.034, -0.01, 48, 18, 1.3, -0.4], "3165": [0.039, 0, 48, 8, 1.6, -0.7], "3065": [-0.026, 0, 48, 2, -1.6, -0.8], "6653": [0.066, -0.014, 48, 26, 2.5, -0.5], "6655": [0.029, 0, 48, 9, 1.3, 0.9] }, "1105": { "3085": [0.011, 0.083, 228, 16, 1.1, 2.8], "3089": [0.026, 0.038, 228, 84, 1.3, 1.3], "4645": [0.023, -0.014, 228, 60, 1.2, -0.4], "3116": [-0, -0.079, 228, 24, -0, -2.5], "3118": [0.024, 0.015, 228, 25, 1.7, 0.5], "3135": [0.025, -0.022, 228, 30, 1.6, -1.4], "6655": [0.038, 0.016, 228, 59, 2.2, 0.9], "3003": [-0.011, 0.03, 228, 19, -0.7, 1], "3004": [-0.021, 0.041, 228, 13, -2, 1.6], "2503": [-0.013, -0.023, 228, 35, -0.9, -0.9], "3032": [-0.031, 0, 228, 1, -3.3, 0.2], "6617": [6e-3, -0.042, 228, 18, 0.6, -1.7], "6653": [0.021, 0.018, 228, 51, 1.3, 0.6] }, "1107": { "3072": [-0.046, -0.015, 117, 10, -2.1, -1], "3085": [0.01, -0.04, 117, 25, 0.5, -1.2], "6672": [0.131, 0.037, 117, 42, 5.5, 1.1], "3089": [-0.03, 0, 117, 8, -1.7, 0.6], "3091": [0.059, 7e-3, 117, 22, 3.2, 0.3], "6676": [0.012, 0.036, 117, 27, 0.5, 1.6], "4645": [-0.035, 0, 117, 4, -2.2, -0.8], "3115": [0.015, -0.031, 117, 19, 0.9, -1], "3124": [0.097, 0.057, 117, 35, 4.6, 1.6], "3004": [-0.023, 0, 117, 2, -1.8, -0.8], "3143": [0.024, 0, 117, 0, 2.8, 0], "6655": [-0.029, 0, 117, 3, -2.1, -0.8], "2510": [-6e-3, 0.049, 117, 13, -0.3, 1.7], "3153": [0.088, 0.018, 117, 60, 3, 0.6], "3031": [-0.077, -0.11, 117, 39, -3.2, -3.2], "3032": [0.052, -0.021, 117, 24, 2.6, -1.3], "2523": [-0.029, 0, 117, 2, -2, -1.6], "3036": [-0.02, -0.041, 117, 16, -0.9, -1.8], "3302": [0.074, -0.024, 117, 23, 4, -1.1] }, "1108": { "3075": [-0.024, 0, 61, 6, -1, 0.4], "6665": [-0.036, 0, 61, 1, -1.9, -0.4], "3083": [-0.052, 0, 61, 4, -2.3, -0.6], "3084": [-0.053, 6e-3, 61, 16, -2.2, 0.6], "6676": [0.04, -2e-3, 61, 11, 2.1, -0.1], "4628": [0.026, 0, 61, 3, 2.7, 1.1], "6694": [0.026, 0, 61, 5, 1.7, -0.1], "4646": [-0.022, 0, 61, 3, -1.3, 1.4], "3118": [0.023, 0, 61, 6, 1.6, 1.1], "3137": [0.029, 0, 61, 2, 3.4, -0.9], "3142": [0.023, 0, 61, 5, 1.8, 0.4], "3157": [0.024, 0, 61, 5, 1.5, -0.5], "6333": [-0.029, 0, 61, 4, -1.5, -1.2], "2502": [-0.02, 0, 61, 6, -0.9, -2.4], "3031": [-0.034, 0, 61, 3, -2.1, -2.5] }, "1112": { "3072": [0, -0.027, 192, 12, 0, -1.8], "3075": [-0.012, -0.027, 192, 10, -0.9, -1.4], "3084": [-0.028, 0.01, 192, 26, -1.7, 0.9], "6672": [0.038, 0.05, 192, 32, 2.7, 1.7], "3100": [-2e-3, -0.039, 192, 11, -0.1, -1.6], "4645": [0.018, -0.039, 192, 42, 0.9, -1.2], "3110": [0.021, 0, 192, 6, 2.6, -0.5], "3118": [0.019, 0.047, 192, 17, 1.4, 1.6], "3124": [-2e-3, -0.055, 192, 10, -0.2, -2.2], "3146": [4e-3, -0.048, 192, 10, 0.3, -1.9], "3153": [7e-3, 0.021, 192, 36, 0.4, 0.6], "3157": [-5e-3, 0.039, 192, 19, -0.3, 1.2], "3748": [0.013, -0.024, 192, 11, 1.1, -1], "6333": [0.037, -0.037, 192, 32, 2.3, -1.3], "6610": [0, 0.02, 192, 16, 0, 0.8], "2517": [-0.02, 0, 192, 5, -1.7, -0.3], "3031": [0.025, 6e-3, 192, 36, 1.8, 0.2], "3036": [-1e-3, 0.024, 192, 12, -0.1, 1.2], "3065": [-0.033, 0, 192, 6, -2.4, -1] }, "1113": { "3072": [-0.026, 0, 380, 8, -2.8, 0.8], "3085": [-0.04, 0, 380, 2, -4.9, -2.1], "6672": [-0.021, 0, 380, 5, -2.6, 1.3], "3089": [0.071, -0.087, 380, 176, 3.9, -3.5], "3094": [-5e-3, 0.053, 380, 14, -0.7, 1.8], "3100": [-0.038, 0, 380, 4, -4, 0.8], "4645": [0.086, -0.018, 380, 147, 4.8, -0.6], "4646": [0.021, 0.022, 380, 48, 1.6, 0.6], "3116": [0.013, 0.025, 380, 50, 1.1, 0.7], "3115": [-0.021, 0, 380, 5, -2.6, 1.4], "3124": [-0.032, 0, 380, 2, -4.2, -1.2], "3135": [9e-3, -0.033, 380, 55, 0.6, -1.9], "3153": [-0.046, -0.061, 380, 13, -4.3, -2.3], "3157": [-0.026, -0.015, 380, 35, -1.8, -0.5], "3161": [-7e-3, -0.029, 380, 16, -0.8, -1], "6655": [0.066, 0.015, 380, 132, 4.1, 0.9], "3003": [1e-3, -0.021, 380, 47, 0.1, -0.6], "3004": [0.031, 0.029, 380, 54, 2.9, 0.9], "2503": [4e-3, 0.045, 380, 96, 0.3, 2], "3031": [-0.054, -0.09, 380, 36, -4.5, -2.7], "2526": [-0.016, -0.034, 380, 10, -2.2, -1.3], "3036": [-0.022, 0.016, 380, 12, -2.3, 0.7], "6653": [0.036, 0.017, 380, 123, 2.3, 0.6] }, "1115": { "3072": [0.025, -0.027, 319, 74, 1.4, -1.5], "3085": [0.011, -0.03, 319, 64, 0.8, -0.9], "6672": [0.02, 0.047, 319, 41, 1.4, 1.4], "3089": [-0.025, -3e-3, 319, 18, -2.2, -0.1], "3091": [0.023, 6e-3, 319, 22, 2.3, 0.3], "6676": [0.065, -2e-3, 319, 118, 3.5, -0.1], "3094": [0.026, 0.013, 319, 47, 1.9, 0.4], "4645": [-0.012, -0.022, 319, 13, -1.2, -0.9], "6695": [-5e-3, -0.023, 319, 12, -0.5, -0.8], "3115": [7e-3, -0.023, 319, 22, 0.8, -0.8], "6696": [-0.028, 0, 319, 3, -3, 0.5], "3124": [0.035, -0.044, 319, 38, 3, -1.3], "3153": [0.016, -0.035, 319, 87, 0.9, -1.2], "6333": [-0.026, 0, 319, 5, -2.9, -0], "3302": [0, -0.02, 319, 20, 0, -1.2], "2510": [-0.013, 0.035, 319, 11, -1.5, 1.4], "3031": [0.058, -0.021, 319, 201, 3.1, -0.8], "3033": [-2e-3, -0.037, 319, 35, -0.1, -1.6], "2523": [0.045, 0.033, 319, 36, 3.8, 0.9], "3036": [0.046, -0.052, 319, 90, 2.4, -2.1], "6653": [-0.03, 0, 319, 4, -3.3, -0.8] }, "1116": { "3084": [-0.051, -8e-3, 133, 18, -2.6, -0.8], "3089": [4e-3, -0.024, 133, 31, 0.2, -0.8], "6676": [0.026, 0.035, 133, 18, 1.6, 1.6], "4645": [0.045, 0.039, 133, 31, 2.2, 1.2], "4646": [0.031, 4e-3, 133, 18, 1.9, 0.1], "6696": [5e-3, 0.032, 133, 10, 0.4, 1.5], "3119": [-0.022, 0, 133, 4, -1.7, 1.5], "3157": [0.016, -0.047, 133, 14, 1, -1.6], "2502": [-0.021, 0, 133, 7, -1.3, -1.7], "2503": [-0.026, 0, 133, 1, -2.2, -1.7], "2504": [-0.023, 0, 133, 2, -1.8, -1], "3065": [-0.023, 0, 133, 8, -1.4, -0.9] }, "1118": { "3083": [0.016, -0.029, 180, 16, 1.1, -1], "3085": [0.024, 0.032, 180, 18, 2, 1.1], "6672": [-0.021, 0, 180, 3, -1.9, -0.6], "3089": [-0.021, 0.04, 180, 18, -1.3, 1.5], "4645": [-0.026, 0, 180, 8, -1.9, -1.4], "3135": [-0.021, 0, 180, 2, -2, -0.3], "3153": [-0.011, -0.026, 180, 14, -0.8, -0.9], "6333": [-0.031, 0, 180, 4, -2.8, 1.7], "4005": [-0.023, 0, 180, 7, -1.8, -1.5], "3031": [0.055, 0.057, 180, 35, 4, 1.7], "3032": [-0.031, 0, 180, 2, -2.7, 0.5], "6616": [-0.014, -0.049, 180, 16, -0.8, -2], "6617": [0.043, 0.074, 180, 67, 2.7, 2.7], "6620": [0.056, -0.06, 180, 30, 3.5, -1.9], "2526": [5e-3, 0.066, 180, 59, 0.3, 2.2], "3039": [0.036, 0, 180, 0, 6.3, 0], "3065": [0.022, 0, 180, 19, 1.6, 0], "6655": [-0.017, -0.023, 180, 12, -1.2, -1.2] }, "1129": { "3084": [-0.035, 0.013, 386, 18, -3.1, 0.7], "3087": [2e-3, 0.024, 386, 18, 0.2, 0.9], "6672": [-0.029, 0, 386, 8, -3.4, -1], "3089": [0.098, -0.055, 386, 204, 5, -2.4], "6676": [-0.032, 0, 386, 7, -3.8, -0.7], "4633": [0.02, -0.034, 386, 54, 1.7, -1.1], "3100": [0.085, 0.025, 386, 73, 6.8, 0.8], "4645": [0.063, 2e-3, 386, 146, 3.3, 0.1], "4646": [-0.034, -0.057, 386, 37, -2.5, -1.7], "3115": [0.096, 0.04, 386, 86, 8.1, 1.3], "3116": [-0.022, -0.039, 386, 26, -2.3, -1.2], "3118": [0.012, 0.06, 386, 38, 1.1, 2], "3124": [0.013, -0.037, 386, 28, 1.2, -1.1], "3135": [0.035, -0.035, 386, 59, 2.4, -1.9], "3146": [0.034, -0.01, 386, 18, 4, -0.4], "3153": [-0.04, 9e-3, 386, 17, -3.5, 0.3], "3157": [0.032, -0.018, 386, 71, 2, -0.6], "6655": [0.051, -0.029, 386, 103, 3.4, -1.5], "3508": [-0.024, 0, 386, 1, -3.7, -4.5], "3004": [-4e-3, -0.044, 386, 15, -0.4, -1.7], "2502": [-0.021, 0, 386, 5, -2.5, -0.9], "2503": [-8e-3, 0.02, 386, 33, -0.7, 0.8], "2510": [0.054, 0.052, 386, 78, 4.6, 1.7], "3031": [-0.031, -0.035, 386, 15, -3.3, -1.1], "6617": [-0.02, 0, 386, 4, -3.3, -3.9], "2526": [-0.022, 0, 386, 3, -3.6, -0.7], "3065": [-6e-3, -0.037, 386, 23, -0.6, -1.4] }, "1133": { "6657": [7e-3, 0.032, 784, 66, 0.9, 1.8], "3078": [-0.013, -0.031, 784, 13, -2.7, -1.9], "3084": [-0.016, 0.023, 784, 18, -2.9, 1.3], "3087": [-0.011, -0.033, 784, 10, -2.2, -1.5], "6672": [-5e-3, -0.027, 784, 11, -1.2, -1.1], "3089": [0.02, -0.055, 784, 382, 1.3, -3], "3094": [-3e-3, 0.034, 784, 18, -0.6, 1.1], "4628": [-0.011, 0.067, 784, 23, -1.7, 2.3], "3100": [-0.031, 0.027, 784, 15, -4.3, 0.9], "3102": [-5e-3, -0.033, 784, 15, -0.8, -1.5], "4645": [0.09, -8e-3, 784, 332, 6.5, -0.4], "4646": [0.022, 3e-3, 784, 120, 2.1, 0.1], "3116": [0.023, -0.018, 784, 160, 2.3, -0.7], "3118": [0.026, -5e-3, 784, 148, 2.5, -0.2], "3124": [-0.017, -0.055, 784, 11, -3.2, -2], "3135": [0.01, -0.02, 784, 125, 0.8, -1.4], "3137": [-2e-3, -0.03, 784, 11, -0.3, -1.4], "3157": [-1e-3, -0.049, 784, 119, -0.1, -1.7], "3161": [-9e-3, 0.03, 784, 12, -1.8, 1.2], "3165": [0.029, -0.037, 784, 90, 3, -2.2], "6655": [0.049, -1e-3, 784, 238, 4.3, -0], "3504": [-0.02, 0, 784, 3, -4.3, -1], "2503": [3e-3, 0.035, 784, 206, 0.3, 1.8], "3031": [-0.027, 0.044, 784, 44, -3.8, 1.3], "3033": [-6e-3, -0.039, 784, 13, -1.3, -1.8], "6617": [-0.023, -0.037, 784, 14, -4.4, -1.5], "2526": [-0.021, -5e-3, 784, 13, -4, -0.2], "6621": [-0.02, 0, 784, 2, -4.4, -0.3], "3065": [-0.014, -0.034, 784, 12, -2.7, -1.6], "6653": [0.071, 0.044, 784, 338, 5.9, 2.1] }, "1134": { "3072": [0.019, 0.03, 188, 67, 0.8, 1.7], "3078": [0.02, 0.016, 188, 15, 1.9, 1], "3085": [-0.105, 0, 188, 5, -6.7, 1.2], "6672": [-0.029, 0.027, 188, 10, -1.9, 1.1], "6673": [0.042, -0.022, 188, 18, 3.2, -0.9], "3094": [-0.071, 0, 188, 4, -4.7, -1.5], "6696": [0.01, 0.053, 188, 10, 0.8, 2.1], "3124": [-0.043, 0, 188, 1, -3.8, -1.5], "6333": [0.128, -0.011, 188, 10, 13.4, -0.8], "3153": [-0.041, 0.045, 188, 29, -1.9, 1.5], "3156": [0.041, -0.015, 188, 11, 4, -1], "3031": [0.042, 0.049, 188, 138, 1.9, 1.8], "3032": [-0.04, 7e-3, 188, 15, -2.3, 0.4], "3033": [0.021, -0.011, 188, 30, 1.1, -0.5], "2523": [-0.01, 0.039, 188, 11, -0.7, 1.4], "3036": [-0.037, -0.015, 188, 50, -1.5, -0.6], "3302": [-0.033, 0, 188, 2, -2.7, -0.4] }, "1136": { "6657": [8e-3, 0.028, 296, 21, 0.8, 1.5], "3075": [-0.016, -0.025, 296, 46, -1, -1], "6665": [0.031, -0.012, 296, 35, 2.2, -0.5], "3083": [0.028, -0.02, 296, 54, 1.8, -0.6], "3089": [0.028, -0.049, 296, 69, 1.7, -1.6], "6676": [-0.023, 0, 296, 3, -2.7, -0.5], "4633": [0.033, 0.064, 296, 21, 3.2, 2.4], "4645": [6e-3, -0.078, 296, 50, 0.4, -2.4], "3110": [-0.022, 0, 296, 4, -2.3, -1.4], "4646": [-0.018, 0.031, 296, 18, -1.5, 1], "6696": [2e-3, 0.041, 296, 10, 0.2, 1.8], "3118": [-0.026, -0.024, 296, 22, -2, -0.9], "3119": [6e-3, -0.034, 296, 30, 0.5, -1], "3143": [-0.014, 0.079, 296, 15, -1.2, 3.6], "3157": [-0.028, -0.025, 296, 16, -2.2, -0.8], "6333": [-6e-3, -0.077, 296, 17, -0.6, -2.5], "4401": [9e-3, -0.027, 296, 13, 1, -1.4], "2501": [0.016, 0.031, 296, 14, 1.8, 1.2], "2502": [-0.021, -0.017, 296, 41, -1.3, -0.5], "2504": [0.014, -0.023, 296, 29, 1.1, -0.8], "3031": [-0.021, 0, 296, 5, -2.3, -0.6], "3065": [0.017, -0.09, 296, 43, 1.2, -2.9], "3068": [0.013, 0.03, 296, 21, 1.2, 0.9], "6653": [0.034, -0.014, 296, 57, 2.4, -0.4] }, "1138": { "3073": [1e-3, -0.046, 525, 13, 0.2, -2.1], "3078": [7e-3, 0.029, 525, 36, 0.8, 1.1], "6673": [2e-3, -0.082, 525, 21, 0.3, -2.8], "4633": [0.014, 0.022, 525, 44, 1.6, 0.7], "3100": [-0.01, -0.041, 525, 21, -1.3, -1.5], "4645": [4e-3, -0.056, 525, 65, 0.3, -1.7], "6695": [-0.013, -0.086, 525, 18, -1.5, -2.7], "3115": [-0.024, 0.034, 525, 18, -3.1, 1.3], "6699": [-0.029, 0, 525, 8, -3.8, 1.2], "3118": [-7e-3, 0.031, 525, 19, -0.9, 1.1], "3135": [-2e-3, -0.026, 525, 24, -0.2, -1.5], "3143": [-0.021, 0, 525, 3, -3.1, -1.1], "3153": [0.016, -0.021, 525, 90, 1.3, -0.7], "3157": [-0.014, 0.047, 525, 32, -1.4, 1.5], "3161": [4e-3, 0.031, 525, 34, 0.5, 0.9], "6333": [0.01, -0.033, 525, 100, 0.7, -1.1], "2501": [-0.013, -0.027, 525, 11, -1.7, -1.2], "6610": [0.03, 0.018, 525, 87, 2.7, 0.7], "3031": [-0.033, 0.108, 525, 99, -2.9, 3.4], "3036": [0.014, -0.029, 525, 50, 1.4, -1], "6631": [2e-3, 0.061, 525, 18, 0.4, 2.4], "3053": [9e-3, 0.026, 525, 32, 1.1, 1], "3065": [-2e-3, -0.065, 525, 43, -0.2, -2.2] }, "1141": { "3083": [8e-3, 0.07, 179, 13, 0.6, 3], "3087": [-0.022, 0, 179, 1, -2.4, 0.3], "3089": [-0.057, -0.032, 179, 14, -2.9, -1.2], "3100": [-0.022, 0, 179, 1, -2.2, 0.6], "3107": [0.046, 9e-3, 179, 41, 2.1, 0.4], "4646": [-0.022, 0, 179, 3, -1.9, 2.2], "4645": [-0.055, 0, 179, 4, -3.4, 1.8], "3115": [-0.021, 0, 179, 1, -2.5, -0.8], "3118": [-0.035, 0, 179, 9, -2.3, -0.8], "3504": [8e-3, -0.032, 179, 58, 0.3, -1], "3003": [-5e-3, -0.042, 179, 14, -0.3, -1.5], "3153": [-0.023, 0, 179, 1, -2.3, 0.7], "6616": [0.047, -5e-3, 179, 46, 2.1, -0.2], "6617": [0.126, 0.021, 179, 139, 5.4, 0.9], "6620": [0.072, -0.031, 179, 43, 3.2, -0.9], "2524": [1e-3, 0.056, 179, 10, 0.1, 2.7], "6621": [0.124, -0.023, 179, 74, 4.9, -1.5], "2526": [0.119, 0.01, 179, 136, 4.9, 0.4], "3190": [-0.02, 0, 179, 7, -1.4, 0.5], "6653": [-0.033, 0, 179, 6, -2.3, 0.1], "6655": [-0.074, -0.03, 179, 10, -3.8, -1.7] }, "1149": { "3075": [0.038, -0.017, 203, 63, 1.7, -0.7], "6664": [0.026, -0.043, 203, 34, 1.4, -1.2], "6665": [5e-3, -0.022, 203, 27, 0.3, -1], "3083": [0.03, -0.075, 203, 55, 1.4, -2.2], "3084": [0.058, 0.012, 203, 124, 2.8, 1.2], "3089": [-0.032, -0.023, 203, 19, -1.9, -0.9], "4005": [4e-3, 0.042, 203, 10, 0.4, 1.5], "4645": [-0.014, 0.04, 203, 17, -0.9, 1.4], "3118": [-0.016, -0.048, 203, 17, -1.1, -2], "3119": [0.012, -0.033, 203, 40, 0.6, -0.9], "2502": [0.013, 0.037, 203, 56, 0.6, 1.1], "2504": [0.029, -0.035, 203, 32, 1.6, -1.2], "3143": [0, -0.022, 203, 20, 0, -0.8], "3157": [-0.025, 0, 203, 6, -2, 1.2], "6617": [8e-3, -0.058, 203, 15, 0.9, -2.2], "2524": [0.02, 0, 203, 8, 2.4, -2.1], "2526": [9e-3, -0.028, 203, 16, 0.9, -1], "3065": [0.015, -0.021, 203, 32, 0.8, -0.7], "3068": [0.017, 0.036, 203, 19, 1.1, 1.2], "6653": [-0.039, -0.023, 203, 12, -2.9, -0.9] }, "1150": { "3075": [0.027, 0.031, 222, 26, 2, 1.2], "3083": [-0.018, -0.025, 222, 14, -1.4, -1], "3089": [0.011, 0.062, 222, 59, 0.6, 2.2], "6676": [-0.02, -0.029, 222, 12, -1.7, -1.6], "4645": [0.034, -8e-3, 222, 47, 1.9, -0.2], "4646": [-0.01, -0.026, 222, 14, -0.7, -0.9], "3115": [4e-3, 0.026, 222, 10, 0.5, 1.1], "3116": [0, 0.02, 222, 18, 0, 0.7], "3119": [0.015, -0.055, 222, 16, 1.3, -1.9], "3153": [-0.022, 0.031, 222, 13, -1.7, 1.2], "3157": [0.014, -0.053, 222, 25, 0.9, -1.7], "3003": [-8e-3, 0.031, 222, 16, -0.6, 1.2], "2502": [0.028, 0.024, 222, 27, 2.1, 0.7], "2503": [9e-3, -0.027, 222, 27, 0.7, -1.1], "3031": [-0.036, 0.022, 222, 14, -2.9, 0.8], "2526": [-3e-3, -0.023, 222, 12, -0.4, -0.9], "3065": [0.02, -0.045, 222, 27, 1.4, -1.6], "6653": [0.033, -0.082, 222, 45, 2.2, -2.5] }, "1151": { "3083": [-1e-3, -0.022, 272, 14, -0.1, -0.8], "3084": [-0.02, 0.021, 272, 37, -1.5, 1.4], "3089": [0.014, -0.032, 272, 84, 0.8, -1.1], "4633": [-0.012, -0.042, 272, 10, -1.2, -2], "4645": [0.01, 0.119, 272, 58, 0.6, 3.6], "3116": [0.017, -0.047, 272, 35, 1.5, -1.5], "3153": [-0.023, 5e-3, 272, 15, -1.9, 0.2], "3161": [9e-3, -0.047, 272, 11, 1.1, -1.9], "2502": [2e-3, 0.03, 272, 15, 0.2, 1], "2503": [7e-3, 0.032, 272, 41, 0.5, 1.3], "3031": [-0.01, -0.027, 272, 31, -0.9, -0.8], "2526": [5e-3, -0.037, 272, 19, 0.7, -1.3], "3065": [0, -0.027, 272, 20, 0, -0.9] }, "1152": { "6657": [-0.015, -0.026, 454, 10, -2.2, -2.1], "3075": [0.083, -0.011, 454, 162, 4.7, -0.5], "3078": [-0.021, 0, 454, 6, -3.1, -1.6], "6665": [0.011, -0.035, 454, 58, 0.8, -1.4], "3083": [0.033, 0.027, 454, 135, 1.9, 0.9], "3084": [0.36, 0.03, 454, 417, 22.3, 3.6], "3089": [-0.062, -0.052, 454, 13, -5.9, -2.1], "6676": [-0.035, 0, 454, 2, -4.6, -1], "4633": [5e-3, -0.069, 454, 26, 0.5, -2.3], "4645": [-0.057, 0, 454, 3, -5.9, -1.5], "4646": [-0.041, 0, 454, 1, -5, -0.9], "3110": [1e-3, -0.077, 454, 16, 0.1, -2.8], "6696": [-0.022, 0, 454, 2, -3.4, -0.7], "3118": [-0.034, 0, 454, 6, -4.3, -0.9], "3135": [-0.022, 0, 454, 3, -3, 1.4], "3143": [-0.022, -7e-3, 454, 38, -1.7, -0.3], "3153": [-8e-3, 0.041, 454, 11, -1.1, 1.5], "3157": [-0.034, 0, 454, 4, -4, -0.2], "3161": [-0.021, 0, 454, 5, -3.1, -0.6], "6333": [-0.035, -0.042, 454, 10, -4, -1.9], "6655": [-0.029, 0, 454, 3, -3.9, 1.3], "4401": [-0.021, -0.022, 454, 10, -2.1, -1.2], "2501": [0.081, 0.017, 454, 73, 7.7, 0.6], "2502": [0.061, -4e-3, 454, 148, 3.6, -0.1], "2503": [-0.022, 0, 454, 3, -3.4, -1.1], "2504": [0.026, -6e-3, 454, 59, 2, -0.2], "2510": [-0.024, 0.018, 454, 14, -2.8, 0.7], "6610": [1e-3, -0.073, 454, 29, 0.1, -2.5], "2517": [-0.021, 0, 454, 0, -3.3, 0], "3031": [-0.037, 0, 454, 5, -4.6, -2.9], "6631": [-0.01, -0.053, 454, 11, -1.5, -2.5], "3053": [8e-3, 0.022, 454, 24, 1, 1.4], "3068": [-0.025, -0.074, 454, 27, -2, -2.3], "6653": [-0.027, -0.075, 454, 16, -3, -2.6] }, "1154": { "3087": [0.02, 0, 106, 7, 1.6, 1.3], "6672": [-0.029, 0, 106, 2, -2.1, 0.6], "3089": [-0.022, 0.019, 106, 20, -1, 0.7], "6676": [-0.038, 0.021, 106, 10, -2.1, 1.2], "4645": [-0.031, 0.05, 106, 13, -1.6, 1.8], "4646": [-0.031, 0, 106, 4, -1.9, -0.9], "3116": [-0.022, 0, 106, 2, -1.8, -1.2], "3118": [-0.03, 0, 106, 5, -1.9, 0.1], "3153": [-0.05, 0, 106, 6, -2.7, 0.8], "6610": [-0.025, 0, 106, 3, -2, 0.6], "6653": [-0.017, 0.053, 106, 10, -1.1, 2.3] }, "1156": { "6657": [-0.036, -0.051, 290, 17, -3, -3.8], "3083": [-0.023, 0, 290, 2, -2.9, 0.9], "3084": [-0.044, 0, 290, 5, -4.3, -2.5], "3089": [0.378, 0.519, 290, 274, 16.5, 30], "4633": [-0.031, -0.114, 290, 14, -2.6, -4.6], "3100": [0.021, -0.152, 290, 24, 1.8, -5.2], "4645": [-0.027, -0.21, 290, 110, -1.2, -6.8], "4646": [-0.025, -0.184, 290, 42, -1.5, -5.3], "3115": [-0.029, -0.115, 290, 15, -2.7, -4.6], "3116": [-0.046, -0.031, 290, 30, -3.3, -1], "3118": [-0.011, -0.145, 290, 51, -0.7, -5.5], "3124": [-0.021, 0, 290, 1, -2.9, 0.8], "3003": [-0.035, -0.165, 290, 28, -2.3, -5.1], "3135": [0.019, -0.035, 290, 55, 1, -2], "2503": [7e-3, -0.127, 290, 64, 0.5, -5.1], "2510": [-0.024, -0.127, 290, 17, -2.5, -6.1], "3153": [-0.023, 0, 290, 1, -2.9, 0.7], "3157": [0.674, 0.332, 290, 238, 39.1, 15.7], "3165": [-0.039, -0.023, 290, 14, -2.7, -1.3], "3065": [-0.024, 0, 290, 5, -2.6, -0.9], "6653": [-0.061, -0.269, 290, 75, -3.4, -8.7], "6655": [-0.054, -0.121, 290, 59, -3, -6.6] }, "1170": { "3072": [0.027, -0.019, 289, 67, 1.5, -1.1], "3087": [9e-3, 0.039, 289, 19, 0.8, 1.5], "6672": [0.01, 0.075, 289, 31, 0.7, 2.2], "3089": [-0.019, -0.044, 289, 18, -1.6, -1.7], "6675": [0.012, -0.025, 289, 20, 1.2, -0.7], "6676": [-0.023, -0.019, 289, 74, -1.2, -0.9], "3094": [0.023, 0.018, 289, 42, 1.7, 0.6], "4645": [-0.019, -0.039, 289, 12, -1.8, -1.7], "6696": [-0.025, 0, 289, 5, -2.5, 0.2], "3118": [-0.022, 0, 289, 3, -2.5, -0.3], "3124": [0.011, 0.034, 289, 28, 1, 1], "3153": [2e-3, 0.077, 289, 71, 0.1, 2.5], "3156": [-0.021, 0, 289, 1, -2.4, -0.2], "2510": [9e-3, 0.043, 289, 19, 1, 1.5], "2512": [-0.022, 0, 289, 3, -2.3, 1.4], "6610": [6e-3, -0.082, 289, 11, 0.8, -3.4], "3031": [0.049, -0.069, 289, 170, 2.6, -2.5], "3033": [-6e-3, -0.033, 289, 28, -0.4, -1.5], "2523": [0.026, -0.013, 289, 27, 2.1, -0.4], "3046": [-0.029, 0, 289, 5, -2.7, 0.2] }, "1180": { "3084": [-0.039, 0, 254, 3, -3.7, 0.5], "3089": [0.104, 0.052, 254, 176, 4.4, 2.1], "4628": [0.024, -0.06, 254, 14, 2.3, -2.2], "4629": [0.016, 0.033, 254, 12, 1.6, 1.4], "3100": [1e-3, -0.046, 254, 19, 0.1, -1.6], "4646": [0.057, -5e-3, 254, 69, 2.9, -0.2], "4645": [0.044, -0.031, 254, 125, 1.9, -1], "3116": [-2e-3, -0.11, 254, 31, -0.1, -3.4], "3118": [-0.023, -0.011, 254, 40, -1.3, -0.4], "3003": [-0.033, 0.02, 254, 31, -1.9, 0.6], "3135": [0.033, -0.027, 254, 57, 1.6, -1.5], "2502": [-0.02, 0, 254, 1, -2.5, -1.2], "3153": [-0.022, 0, 254, 0, -2.9, 0], "3165": [0.016, -0.021, 254, 23, 1.1, -1.3], "6655": [0.065, 1e-3, 254, 109, 3.1, 0] }, "1181": { "3075": [0.061, -0.064, 448, 148, 3.4, -2.9], "3078": [-8e-3, -0.044, 448, 20, -0.9, -2], "6664": [0.039, -0.048, 448, 64, 2.9, -1.4], "3083": [0.082, 3e-3, 448, 149, 4.9, 0.1], "3084": [0.242, 0.018, 448, 382, 14.5, 2.3], "3089": [-0.071, 0, 448, 4, -6.8, 1], "6676": [-0.035, 0, 448, 3, -4.5, 0.6], "4633": [-0.016, 0.02, 448, 22, -1.7, 0.8], "4645": [-0.058, 0, 448, 3, -6.1, -2], "3110": [-9e-3, -0.038, 448, 13, -1, -1.5], "6696": [-0.021, 0, 448, 2, -3.3, -1.2], "4646": [-0.042, 0, 448, 2, -5.1, 0.4], "3118": [-0.046, 0, 448, 1, -5.9, 0.4], "3135": [-0.022, 0, 448, 2, -3.1, -0.3], "3143": [0.028, -0.045, 448, 53, 2.2, -1.5], "3157": [-0.029, 0, 448, 1, -3.8, -1.1], "3161": [-7e-3, -0.063, 448, 11, -1, -2.4], "3748": [0.063, 9e-3, 448, 56, 5.6, 0.3], "4401": [7e-3, -0.048, 448, 18, 0.8, -2], "2501": [0.058, -0.015, 448, 67, 5.1, -0.5], "2502": [0.056, 0.013, 448, 135, 3.4, 0.4], "2504": [-7e-3, -0.035, 448, 49, -0.5, -1.2], "2510": [-0.022, -1e-3, 448, 15, -2.4, -0], "3031": [-0.026, 0, 448, 8, -3.3, -0.4], "6631": [-0.025, 0, 448, 5, -3.5, 0.3], "3065": [0.03, -0.03, 448, 93, 1.9, -1], "6653": [-0.031, 0, 448, 5, -3.6, -1.5], "6655": [-0.032, 0, 448, 3, -4.1, 0.4] }, "1187": { "3078": [0.022, 0, 20, 1, 2.3, -1.7], "3084": [-0.029, 0, 20, 2, -1.5, 0.3], "3089": [-0.028, 0, 20, 2, -1.3, 1.8], "3100": [0.026, 0, 20, 3, 1.8, 0.3], "4646": [0.023, 0, 20, 3, 1.4, -0.5], "6333": [-0.031, 0, 20, 2, -1.4, 0.2], "3161": [0.041, 0, 20, 4, 2.8, 1.1] }, "1194": { "3089": [-0.02, 0.021, 189, 55, -0.9, 0.8], "6676": [-0.025, 0.024, 189, 16, -1.8, 1.1], "3100": [-0.02, 0, 189, 7, -1.7, 0.8], "6696": [-0, -0.035, 189, 10, -0, -1.5], "3116": [-7e-3, -0.023, 189, 19, -0.5, -0.8], "3118": [0.114, -6e-3, 189, 53, 6.2, -0.2], "3153": [-7e-3, 0.056, 189, 11, -0.6, 2.2], "3157": [0.038, -0.066, 189, 34, 2.1, -2], "6333": [0.018, 0.026, 189, 11, 1.7, 1.1], "3003": [-0.025, -0.038, 189, 13, -1.8, -1.3], "2503": [-0.022, 0.034, 189, 21, -1.4, 1.4] }, "1195": { "3072": [0.025, -0.038, 515, 87, 2, -2.2], "6657": [-0.01, 0.034, 515, 17, -1.5, 1.9], "3078": [-4e-3, 0.028, 515, 17, -0.6, 1.3], "3085": [0.013, -0.025, 515, 70, 1.2, -0.8], "3087": [-0.019, 0.036, 515, 12, -2.3, 1.4], "6676": [0.026, 1e-3, 515, 130, 1.9, 0], "3094": [6e-3, -0.057, 515, 40, 0.7, -1.8], "4633": [-5e-3, -0.023, 515, 13, -0.8, -0.9], "3100": [-3e-3, 0.048, 515, 14, -0.5, 1.7], "4645": [0.025, -0.049, 515, 94, 2.1, -1.6], "4646": [0.016, -0.035, 515, 40, 1.8, -1], "6694": [5e-3, 0.045, 515, 22, 0.7, 1.8], "3124": [-4e-3, 0.034, 515, 26, -0.5, 1], "3157": [-0.011, -0.022, 515, 30, -1.1, -0.7], "3161": [-6e-3, 0.033, 515, 14, -0.9, 1.2], "6333": [-1e-3, 0.032, 515, 23, -0.2, 1.1], "3004": [3e-3, -0.071, 515, 36, 0.4, -2.2], "2510": [-0.013, 0.057, 515, 15, -1.9, 2], "2517": [2e-3, -0.036, 515, 13, 0.3, -1.4], "3031": [0.019, 0.039, 515, 206, 1.4, 1.5], "2523": [-9e-3, 0.021, 515, 19, -1.1, 0.7], "6653": [-0.01, 0.04, 515, 65, -1, 1.2] }, "1198": { "3083": [0.033, 0, 48, 9, 1.6, 0.4], "3089": [-0.05, 0, 48, 3, -2.1, -1.1], "4645": [-0.024, 0, 48, 1, -1.3, 1.2], "3504": [-0.021, 0, 48, 5, -0.8, -1.5], "6333": [-0.023, 0, 48, 1, -1.7, 1], "3157": [-0.023, 0, 48, 1, -1.4, 1.5], "6617": [0.035, -1e-3, 48, 22, 1.6, -0.1], "2524": [0.032, 0, 48, 2, 2.3, -1.1], "6620": [0.075, 0.054, 48, 11, 3.6, 2.2], "2526": [0.038, -0.013, 48, 20, 1.6, -0.5], "3065": [0.029, 0, 48, 8, 1.4, 0.8] }, "1204": { "6662": [0.033, 0, 41, 4, 3, 0.3], "4633": [0.023, 0, 41, 6, 1.3, -1.3], "2502": [0.031, 0, 41, 6, 1.6, 1.9], "3143": [0.025, 0, 41, 3, 1.7, 1.1], "2503": [-0.043, 0, 41, 2, -2.1, 0.7], "3157": [-0.029, 0, 41, 2, -1.3, -0.9], "3031": [-0.031, 0, 41, 1, -2.2, 1.5] }, "1205": { "6657": [-4e-3, 0.025, 352, 36, -0.3, 1.3], "3075": [-0.026, 0, 352, 5, -3, -0.1], "3089": [0.057, 0.014, 352, 194, 2.8, 0.6], "4629": [-0.021, 0, 352, 3, -2.4, 0.3], "4633": [-2e-3, 0.02, 352, 21, -0.2, 0.7], "3100": [0.011, 0.025, 352, 29, 0.9, 0.8], "4646": [-6e-3, 0.043, 352, 60, -0.4, 1.2], "6696": [0.021, 0, 352, 5, 4.1, 1.1], "3115": [6e-3, -0.022, 352, 21, 0.6, -0.8], "3116": [-0.047, -0.026, 352, 18, -4.3, -0.8], "3118": [0.014, 0.032, 352, 56, 1, 1.1], "3146": [0.096, 0.031, 352, 18, 13.5, 1.3], "3152": [-0.02, 0, 352, 3, -2.5, 0.9], "3157": [-0.029, 0.065, 352, 45, -1.7, 2], "3161": [0.02, 0, 352, 2, 4.4, -0.1], "3165": [-0.033, -0.016, 352, 13, -2.7, -1], "8010": [-0.021, 0, 352, 4, -2.6, -0.4], "3003": [5e-3, 0.111, 352, 41, 0.4, 3.7], "3004": [0.119, 0, 352, 6, 21.3, -1.4], "2501": [0.049, 0, 352, 5, 9.4, -0.3], "2502": [-0.024, 0, 352, 6, -2.8, 0.9], "3065": [-0.037, 0, 352, 4, -4, -0.9], "6653": [6e-3, -0.055, 352, 88, 0.4, -1.8], "6655": [-0, 0.022, 352, 94, -0, 1.2] }, "1206": { "3084": [-0.022, 9e-3, 266, 16, -1.9, 0.8], "3085": [0.01, 0.041, 266, 29, 0.8, 1.3], "3087": [4e-3, -0.022, 266, 11, 0.3, -1], "6672": [-0.016, 0.034, 266, 22, -1.1, 1.2], "3089": [-0.031, 0, 266, 2, -2.7, 4.1], "6675": [0.014, 0.05, 266, 13, 1.7, 1.7], "6676": [-2e-3, -0.038, 266, 72, -0.1, -1.5], "6692": [-0.024, 0, 266, 9, -2.2, 0.4], "4645": [-0.042, 0, 266, 1, -4, -1], "6694": [0.014, 0.027, 266, 21, 1.1, 1], "6695": [-0.013, -0.051, 266, 13, -1, -1.7], "6696": [0.025, 0.02, 266, 33, 2, 0.7], "3146": [0.082, 0, 266, 7, 10.3, -0.9], "3153": [-0.027, 0.018, 266, 50, -1.5, 0.6], "3161": [-3e-3, 0.037, 266, 17, -0.2, 1.3], "3508": [0.014, -0.035, 266, 24, 1.3, -2.4], "2510": [0.023, -0.039, 266, 10, 2.9, -1.6], "6610": [-0.026, 0.028, 266, 16, -2.2, 1.1], "3031": [0.028, 0.012, 266, 110, 1.5, 0.4], "3032": [2e-3, 0.021, 266, 19, 0.2, 1.2], "3065": [-0.023, 0, 266, 5, -2.4, -1.1], "6655": [-0.021, 0, 266, 0, -2.9, 0] }, "1208": { "3116": [0.028, 0, 12, 2, 2.1, -1.1], "3118": [0.024, 0, 12, 3, 1.4, -0.7], "6620": [0.037, 0, 12, 2, 2.9, -0.8], "6621": [0.032, 0, 12, 3, 2.2, -0.7] }, "1211": { "3075": [-0.028, 0, 479, 5, -3.7, 0.4], "6657": [-0.028, 5e-3, 479, 24, -3.4, 0.3], "6664": [-0.021, 0, 479, 1, -3.4, 0.8], "3083": [-0.024, 0, 479, 4, -3.4, 0.4], "3084": [-0.06, -4e-3, 479, 14, -5.9, -0.3], "6672": [-0.016, 0.039, 479, 23, -2.1, 1.4], "3089": [0.081, -0.01, 479, 214, 5, -0.4], "3091": [1e-3, -0.038, 479, 14, 0.1, -1.8], "4645": [0.07, 9e-3, 479, 175, 4.4, 0.3], "4646": [0.046, 0.028, 479, 78, 3.7, 0.9], "6694": [6e-3, 0.026, 479, 23, 0.8, 0.9], "6696": [0.016, 0.023, 479, 43, 1.9, 0.8], "3116": [-0.014, -0.068, 479, 45, -1.4, -2.1], "3115": [3e-3, -0.021, 479, 14, 0.3, -0.8], "3118": [0.102, 0.091, 479, 138, 7.7, 3.6], "3124": [-9e-3, -0.025, 479, 15, -1.3, -0.9], "3135": [2e-3, -0.038, 479, 58, 0.1, -2.2], "3146": [-0.012, -0.026, 479, 12, -1.5, -1], "3157": [0.028, -0.053, 479, 84, 2.1, -1.7], "3165": [-4e-3, -0.021, 479, 23, -0.4, -1.3], "6655": [0.025, -0.016, 479, 87, 2.2, -0.8], "3003": [-0.013, -0.087, 479, 34, -1.4, -2.6], "2502": [-0.023, 0, 479, 4, -3.2, -1.7], "2503": [-0.026, -0.029, 479, 47, -2.4, -1.1], "6610": [-0.012, 0.04, 479, 13, -1.8, 1.9], "3031": [-0.017, 0.028, 479, 43, -2, 0.8], "3065": [-0.014, 0.05, 479, 15, -1.8, 2.4], "6653": [0.034, -7e-3, 479, 127, 2.8, -0.2] }, "1214": { "3074": [0.021, 0, 116, 6, 1.5, -0.3], "3078": [-0.025, 0, 116, 2, -1.8, 0.5], "3084": [-0.01, 0.021, 116, 15, -0.5, 1.2], "3089": [0.018, -0.02, 116, 18, 1, -0.7], "6676": [-0.023, -4e-3, 116, 13, -1.4, -0.2], "4633": [-6e-3, 0.033, 116, 10, -0.4, 1.3], "6692": [2e-3, 0.021, 116, 14, 0.1, 0.9], "4645": [0.026, -0.032, 116, 13, 1.7, -1.1], "2501": [-0.023, 0, 116, 3, -1.5, -1.1], "2502": [-0.022, 0, 116, 1, -1.8, -1.3], "3153": [-3e-3, 0.023, 116, 12, -0.1, 0.9], "6610": [9e-3, 0.048, 116, 18, 0.5, 1.7], "2517": [0.026, -0.01, 116, 15, 1.4, -0.4], "3031": [-0.029, -0.056, 116, 17, -1.7, -2.3], "3161": [0.019, -0.058, 116, 16, 1, -2.1], "3046": [-0.025, 0, 116, 6, -1.7, 2], "3065": [-0.03, 0, 116, 9, -1.5, 0.1] }, "1220": { "3072": [-3e-3, -0.025, 238, 47, -0.2, -1.3], "3085": [0.056, -0.033, 238, 56, 3.4, -1], "3087": [0.029, -0.025, 238, 22, 2.1, -0.9], "6672": [0.03, -0.025, 238, 36, 1.8, -0.7], "3089": [-0.035, 3e-3, 238, 10, -2.8, 0.2], "6676": [0.015, 0.031, 238, 78, 0.7, 1.3], "3094": [0.045, -3e-3, 238, 32, 3.3, -0.1], "4645": [-0.025, 0, 238, 8, -2.1, -0.6], "6696": [-0.023, 0, 238, 5, -2.2, 0.4], "3118": [-0.035, 0, 238, 2, -3.7, -3.6], "3153": [0.088, -0.075, 238, 93, 4.2, -2.5], "3302": [0.03, -0.027, 238, 24, 2.2, -1.5], "3508": [-3e-3, 0.028, 238, 11, -0.3, 1.5], "3004": [-0.015, 0.023, 238, 10, -1.3, 0.9], "3031": [0.053, 0.04, 238, 140, 2.6, 1.3], "2523": [0.01, 0.053, 238, 18, 0.8, 1.6], "3036": [6e-3, -0.035, 238, 54, 0.3, -1.4], "6655": [-0.026, 0, 238, 4, -2.7, 0.6] }, "1225": { "3072": [0.012, -0.022, 391, 70, 0.8, -1.1], "3078": [0.02, -0.023, 391, 20, 2.8, -1], "3084": [-0.025, 7e-3, 391, 10, -3.1, 0.7], "3085": [0.052, 0.049, 391, 104, 3.6, 1.6], "3087": [1e-3, 0.03, 391, 32, 0.1, 1], "6672": [0.102, 3e-3, 391, 102, 6.6, 0.1], "3089": [-0.061, -0.016, 391, 11, -5.2, -0.7], "6675": [8e-3, 0.062, 391, 43, 0.8, 1.7], "6676": [-0.034, -0, 391, 74, -2.2, -0], "3094": [-1e-3, 0.022, 391, 15, -0.1, 0.8], "4645": [-0.03, 0.023, 391, 13, -2.9, 1], "3118": [-0.033, 0, 391, 1, -4.3, -2.6], "3124": [0.04, 0.022, 391, 69, 3, 0.7], "3153": [0.157, -0.021, 391, 209, 8, -0.9], "6333": [-0.017, -0.038, 391, 13, -1.8, -1.5], "3302": [0.034, -0.032, 391, 52, 2.7, -1.6], "3004": [-0.028, 0, 391, 7, -3.2, 0.9], "2510": [-6e-3, -0.048, 391, 28, -0.6, -1.5], "2512": [3e-3, 0.032, 391, 14, 0.3, 1.1], "3031": [0.02, 0.029, 391, 203, 1.2, 1.1], "3032": [-0.017, 0.021, 391, 55, -1.1, 1.1], "3033": [-0.012, -0.024, 391, 36, -0.9, -1.1], "2523": [-1e-3, 0.042, 391, 20, -0.1, 1.4], "6653": [-0.028, 0, 391, 3, -3.7, 0], "6655": [-0.026, 0, 391, 5, -3.3, -0.2] }, "12317": { "3072": [-0.03, 0, 101, 2, -2.1, 2.8], "3078": [-0.022, 0, 101, 3, -1.8, 0.6], "4633": [0.021, 0, 101, 6, 1.6, 1.8], "4645": [0.025, -0.015, 101, 19, 1.2, -0.5], "4646": [-0.039, 0, 101, 3, -2.3, 0], "3143": [-0.022, 0, 101, 0, -1.7, 0], "3157": [0.037, -0.019, 101, 13, 2.2, -0.7], "6333": [0.031, -0.012, 101, 13, 1.9, -0.5], "3003": [-0.023, 0, 101, 1, -1.8, 1.6], "2503": [4e-3, -0.046, 101, 10, 0.3, -2.5], "3033": [-0.024, 0, 101, 1, -1.8, -0.4], "6653": [-0.016, -0.036, 101, 11, -1, -1.4] }, "1237": { "3075": [-0.025, -0.018, 327, 19, -2.1, -0.8], "6664": [-7e-3, 0.047, 327, 11, -0.8, 1.8], "6665": [-0.015, -0.026, 327, 10, -1.5, -1.4], "3087": [8e-3, 0.034, 327, 10, 1.1, 1.4], "6676": [-0.035, 0.019, 327, 23, -3, 0.8], "4633": [-7e-3, -0.042, 327, 12, -0.8, -1.6], "4645": [0.025, -0.024, 327, 78, 1.5, -0.7], "4646": [4e-3, 0.094, 327, 29, 0.3, 2.7], "6696": [-2e-3, -0.046, 327, 11, -0.2, -2], "3157": [-9e-3, -0.033, 327, 29, -0.6, -1], "3003": [-0.028, -7e-3, 327, 15, -2.5, -0.3], "3004": [-7e-3, 0.056, 327, 10, -0.8, 2.2], "2501": [-9e-3, 0.033, 327, 17, -1.1, 1.1], "2502": [-0.018, -0.03, 327, 18, -1.7, -0.9], "2504": [-4e-3, 0.033, 327, 10, -0.4, 1.5], "2510": [-9e-3, -0.032, 327, 11, -1.1, -1.4], "6610": [0.012, 0.035, 327, 20, 1.3, 1.3], "2517": [7e-3, 0.063, 327, 10, 1, 2.8], "3031": [0, 0.039, 327, 44, 0, 1.1], "6617": [-4e-3, -0.037, 327, 13, -0.6, -1.8], "2526": [-6e-3, 0.048, 327, 12, -0.9, 1.9], "3053": [0.01, -0.034, 327, 16, 1.3, -1.7], "3065": [-1e-3, 0.04, 327, 26, -0.1, 1.5], "6655": [-9e-3, 0.029, 327, 46, -0.7, 1.5] }, "1238": { "3072": [-0.01, -0.036, 844, 47, -1.5, -2], "6665": [4e-3, 0.031, 844, 35, 0.6, 1.5], "3083": [-2e-3, 0.056, 844, 50, -0.3, 1.6], "3085": [-7e-3, 0.064, 844, 33, -1.3, 2], "3087": [1e-3, -0.03, 844, 20, 0.2, -1.1], "6672": [-0.012, 0.022, 844, 27, -1.9, 0.7], "3089": [4e-3, 0.042, 844, 207, 0.4, 1.9], "6675": [-1e-3, 0.021, 844, 23, -0.3, 0.6], "4628": [-1e-3, -0.056, 844, 13, -0.3, -2.2], "4633": [8e-3, -0.043, 844, 36, 1.3, -1.4], "3100": [-6e-3, -0.034, 844, 32, -1, -1.1], "3102": [-4e-3, -0.024, 844, 10, -0.9, -1.3], "4646": [-4e-3, -0.077, 844, 57, -0.5, -2.3], "6695": [0, 0.107, 844, 28, 0, 3.4], "6698": [-5e-3, -0.038, 844, 10, -1, -1.5], "3118": [-0.012, 0.031, 844, 68, -1.5, 1.1], "3115": [-3e-3, 0.031, 844, 27, -0.6, 1], "3135": [5e-3, -0.031, 844, 63, 0.6, -1.6], "3142": [-7e-3, 0.031, 844, 10, -1.6, 1.4], "3143": [-0.012, -0.054, 844, 15, -2.1, -2.1], "3153": [-7e-3, -0.035, 844, 82, -0.8, -1.1], "3748": [-5e-3, -0.052, 844, 21, -0.9, -1.7], "6333": [3e-3, -0.02, 844, 72, 0.4, -0.6], "4005": [-2e-3, -0.025, 844, 15, -0.5, -0.9], "2501": [-3e-3, -0.021, 844, 23, -0.6, -0.7], "2503": [-0.024, 4e-3, 844, 73, -3.2, 0.2], "2504": [-8e-3, -0.047, 844, 19, -1.4, -1.8], "2510": [-3e-3, -0.046, 844, 30, -0.5, -1.6], "6610": [3e-3, 0.053, 844, 54, 0.5, 1.8], "2517": [-0.015, -0.05, 844, 19, -2.6, -1.6], "3031": [-0, -0.026, 844, 150, -0, -0.9], "6617": [-3e-3, -0.028, 844, 34, -0.7, -1], "3036": [5e-3, -0.057, 844, 61, 0.6, -2.3], "3033": [-8e-3, -0.042, 844, 29, -1.2, -1.9], "2526": [-3e-3, 0.093, 844, 33, -0.6, 2.9], "3046": [-1e-3, -0.041, 844, 16, -0.1, -1.3], "3065": [-8e-3, -0.056, 844, 55, -1.1, -1.9], "3068": [-1e-3, -0.024, 844, 16, -0.3, -0.8], "6653": [1e-3, -0.041, 844, 128, 0.1, -1.5], "3071": [-4e-3, 0.023, 844, 16, -0.7, 0.7] }, "1243": { "3075": [8e-3, 0.032, 185, 17, 0.5, 1.4], "6676": [8e-3, 0.023, 185, 24, 0.6, 1], "4645": [-0.019, -0.042, 185, 27, -1, -1.3], "6695": [0.021, 0, 185, 8, 2, -0.5], "3157": [-7e-3, -0.026, 185, 14, -0.5, -0.9], "6333": [3e-3, -0.042, 185, 18, 0.2, -1.5], "6655": [1e-3, 0.022, 185, 23, 0.1, 1.3], "3003": [0.022, 0.01, 185, 11, 2, 0.4], "2502": [-9e-3, 0.021, 185, 13, -0.7, 0.7], "2510": [6e-3, -0.023, 185, 12, 0.5, -1], "6610": [-1e-3, -0.036, 185, 13, -0.1, -1.5], "3031": [-0.016, 0.026, 185, 28, -1.1, 0.8], "3065": [-6e-3, -0.026, 185, 12, -0.4, -1], "6653": [0.033, -0.024, 185, 31, 2.2, -0.7] }, "1250": { "3073": [0.063, 0, 76, 4, 7, 0], "3078": [0.044, 0, 76, 9, 3, -0.1], "3085": [-0.043, 0, 76, 1, -3, -1.6], "6672": [-0.024, 0, 76, 3, -1.6, 0.1], "3089": [-0.033, 0, 76, 1, -2, 2.9], "6676": [0.035, 0.03, 76, 27, 1.3, 1.3], "3004": [0.025, 0.01, 76, 14, 1.5, 0.4], "6333": [-0.038, 0, 76, 2, -2, 1.5], "3153": [-0.037, 0, 76, 7, -1.7, 1.3], "2517": [-0.03, 0, 76, 2, -1.8, -1.1], "3031": [-0.036, -0.021, 76, 24, -1.4, -0.7], "3032": [0.032, 0, 76, 4, 2.1, 0.5], "3161": [0.026, 0, 76, 9, 1.6, 0.1], "3036": [-0.066, 0, 76, 5, -2.8, -0.7], "3814": [0.027, 0, 76, 6, 1.9, -0.1], "3046": [0.021, 0, 76, 4, 1.6, 0.4], "6631": [0.04, 0, 76, 6, 3.6, 0.4], "3302": [-0.027, 0, 76, 1, -2, -0.3] }, "1301": { "3083": [0, 0.029, 175, 19, 0, 0.9], "3089": [-0.035, -0.019, 175, 19, -2, -0.7], "6676": [3e-3, 0.022, 175, 15, 0.2, 1], "6696": [2e-3, 0.037, 175, 11, 0.3, 1.5], "3116": [-0.021, 0, 175, 8, -1.8, 2.1], "3118": [-7e-3, -0.034, 175, 12, -0.5, -1.5], "3135": [-0.028, 0, 175, 1, -2.4, -0.2], "3137": [0.022, 0, 175, 3, 2.9, 0.7], "4005": [-0.024, 0, 175, 4, -2, -1], "3504": [-0.014, 0.023, 175, 16, -0.9, 0.8], "3003": [-4e-3, -0.036, 175, 10, -0.3, -1.4], "2503": [-0.012, 0.022, 175, 11, -0.9, 1], "6616": [2e-3, -0.031, 175, 10, 0.2, -1.5], "6617": [0.032, 0.032, 175, 43, 2.2, 1.1], "6620": [-0.03, 0, 175, 4, -2.3, -0.2], "2526": [0.023, 0.042, 175, 41, 1.5, 1.3], "3065": [0, -0.04, 175, 17, 0, -1.4], "3068": [-0.024, 0, 175, 1, -2.1, 0.7], "6653": [-0.024, 0.023, 175, 19, -1.6, 0.7] }, "1305": { "3075": [0.011, 0.034, 197, 23, 0.7, 1.5], "6665": [9e-3, -0.022, 197, 10, 0.8, -1.2], "3083": [-0.026, -0.017, 197, 14, -1.8, -0.6], "4645": [3e-3, 0.078, 197, 35, 0.2, 2.3], "4646": [2e-3, -0.086, 197, 18, 0.1, -2.8], "3116": [9e-3, -0.037, 197, 19, 0.7, -1.1], "3157": [-4e-3, -0.039, 197, 16, -0.2, -1.3], "6333": [-3e-3, 0.028, 197, 14, -0.2, 1.1], "6655": [0.018, -0.026, 197, 25, 1.2, -1.4], "3003": [-2e-3, 0.021, 197, 10, -0.2, 0.8], "2501": [-1e-3, -0.046, 197, 10, -0.1, -1.8], "2502": [-0.012, -0.023, 197, 14, -0.8, -0.8], "6610": [-0.024, 0, 197, 8, -2.1, -0.4], "3065": [0.021, 2e-3, 197, 20, 1.4, 0.1], "6653": [-0.022, -3e-3, 197, 23, -1.4, -0.1] }, "1308": { "3083": [-0.034, 0, 117, 1, -2.6, -0.5], "3084": [-0.03, 3e-3, 117, 10, -1.9, 0.4], "3100": [7e-3, 0.028, 117, 12, 0.4, 1.2], "4645": [0.074, -0.067, 117, 49, 2.8, -2], "3153": [-0.039, 0, 117, 1, -2.8, 0.9], "3157": [-0.037, 0, 117, 8, -1.7, -0.2], "3003": [0.026, -8e-3, 117, 16, 1.5, -0.3], "2503": [3e-3, -0.034, 117, 15, 0.1, -1.6], "6653": [0.017, 0.056, 117, 24, 0.9, 1.8], "6655": [6e-3, 0.031, 117, 31, 0.3, 1.7] }, "1310": { "3083": [-0.035, 0, 206, 2, -3.2, -1], "3089": [9e-3, -0.061, 206, 37, 0.5, -2.1], "6676": [0.023, 0.025, 206, 51, 1.2, 1.1], "4633": [-0.025, 0, 206, 2, -2.5, 0.2], "6692": [-8e-3, 0.031, 206, 13, -0.6, 1.2], "4645": [0.024, 3e-3, 206, 33, 1.5, 0.1], "4646": [0.03, -0.016, 206, 21, 2.3, -0.5], "6696": [0.027, 0.049, 206, 30, 1.9, 1.7], "6695": [4e-3, -0.025, 206, 16, 0.3, -0.8], "6698": [0.021, 0.045, 206, 14, 1.7, 1.5], "6699": [3e-3, 0.023, 206, 19, 0.2, 0.7], "3153": [-3e-3, -0.039, 206, 21, -0.2, -1.4], "6333": [0.012, 0.031, 206, 34, 0.7, 1], "3814": [0.01, 0.033, 206, 12, 0.8, 1.5], "3004": [-0.013, -0.026, 206, 10, -1.1, -1.1], "2501": [-0.025, 0, 206, 5, -2.3, 1.1], "2517": [-7e-3, 0.026, 206, 15, -0.5, 0.9], "3031": [0.042, 3e-3, 206, 42, 2.5, 0.1], "3036": [0.034, -0.021, 206, 24, 2.4, -0.8], "3053": [-0.026, 0, 206, 2, -2.5, -0.5], "3065": [-8e-3, 0.026, 206, 11, -0.6, 1.1] }, "1311": { "6657": [0.068, 0.013, 317, 78, 5.3, 0.8], "3075": [-0.021, 0, 317, 6, -2.4, -0.8], "3084": [-0.04, 0.015, 317, 16, -3.5, 1.1], "3089": [0.025, -0.042, 317, 139, 1.2, -1.7], "4629": [-0.025, 0, 317, 5, -2.5, -1.4], "4633": [-0.023, 0.028, 317, 15, -2, 1], "3107": [-1e-3, -0.027, 317, 11, -0.1, -1.4], "4645": [-0.054, -0.029, 317, 65, -3, -0.9], "4646": [-0.032, -0.065, 317, 26, -2.2, -2], "3118": [0.049, -0.046, 317, 66, 3.4, -1.7], "3119": [0.065, -0.106, 317, 30, 6.2, -3.4], "3135": [-0.02, -0.025, 317, 36, -1.3, -1.5], "3157": [-0.031, -0.021, 317, 35, -1.9, -0.7], "3165": [-0.029, 0, 317, 8, -2.4, -0.6], "6655": [0.029, -0.028, 317, 70, 1.8, -1.4], "3504": [-0.018, -0.056, 317, 12, -1.9, -2.2], "3003": [0.241, 0.016, 317, 107, 19.1, 0.6], "3004": [0.059, -4e-3, 317, 32, 6, -0.1], "2502": [-0.021, 0, 317, 7, -2.3, 0.5], "2503": [0.034, -0.03, 317, 48, 2.7, -1.1], "2522": [0.07, -0.01, 317, 19, 8.2, -0.5], "6617": [-0.011, -0.023, 317, 30, -1.2, -0.9], "2526": [0.025, 0.037, 317, 39, 2.7, 1.2], "3065": [-0.016, 0.036, 317, 13, -1.6, 1.7], "6653": [-0.012, -0.038, 317, 60, -0.9, -1.2] }, "1313": { "3075": [0.024, 0, 65, 8, 1.4, 0.7], "3083": [-0.026, 0, 65, 4, -1.5, 0.1], "3089": [-0.012, -0.032, 65, 14, -0.5, -1.3], "4633": [0.028, 0, 65, 3, 2.4, -1.2], "4646": [0.022, 0, 65, 8, 1.2, 1.8], "3119": [0.026, 0, 65, 5, 1.9, 0.5], "2503": [-0.024, 0, 65, 6, -1.3, 0.8], "3153": [-0.024, 0, 65, 4, -1.3, -1.9], "3031": [-2e-3, -0.066, 65, 13, -0.1, -2.3], "3032": [0.036, 0, 65, 8, 2.5, 0.6], "6617": [-0.021, 0, 65, 2, -2, 0.5], "3036": [0.033, 0, 65, 9, 1.9, -0.3], "6653": [0.012, 0.057, 65, 11, 0.6, 2.2] }, "1314": { "3083": [-0.02, 0, 46, 4, -1, -1.4], "3089": [0.036, -0.011, 46, 11, 1.6, -0.5], "6676": [0.035, 0, 46, 6, 2.2, 1.2], "6692": [0.02, 0, 46, 7, 1.1, -1], "4645": [0.042, -8e-3, 46, 10, 2, -0.4], "6696": [0.021, 0, 46, 4, 1.5, -0.9], "3135": [0.029, 0, 46, 5, 1.9, -0.5], "3142": [0.033, 0, 46, 2, 3.3, -0.7], "6610": [-0.044, 0, 46, 1, -2.4, 0.4], "3157": [0.023, 0, 46, 6, 1.2, -0.8], "6617": [-0.047, 0, 46, 3, -2.6, -1], "6616": [-0.02, 0, 46, 1, -1.3, 2.1], "2526": [-0.043, 0, 46, 3, -2.5, -0.5], "6655": [0.037, 0, 46, 8, 2, -0.1] }, "1315": { "3072": [6e-3, -0.02, 161, 12, 0.5, -1.3], "3074": [-0.024, 0, 161, 5, -1.8, -0], "3089": [-0.034, -0.025, 161, 23, -2, -0.9], "6676": [-0.03, 0.015, 161, 20, -1.6, 0.8], "6694": [-2e-3, -0.021, 161, 10, -0.2, -0.8], "6696": [-0.028, 0.045, 161, 10, -2, 1.9], "6699": [-0.023, 0, 161, 7, -1.6, -1.8], "3153": [-5e-3, 0.023, 161, 28, -0.3, 0.8], "6333": [0.029, 0.065, 161, 39, 1.4, 1.9], "3508": [-0.027, 0, 161, 1, -3, 0.2], "2517": [0.025, 0.036, 161, 18, 1.6, 1.2], "3031": [-0.013, -0.033, 161, 26, -0.8, -1], "3036": [0.027, 3e-3, 161, 16, 1.9, 0.1] }, "1316": { "3089": [-0.04, 0, 37, 2, -2.2, 0.6], "6676": [0.07, -0.039, 37, 19, 2.3, -1.8], "6694": [0.026, 8e-3, 37, 10, 1, 0.3], "6696": [0.035, 0, 37, 9, 1.8, -1.1], "4646": [0.03, 0, 37, 5, 2, 0.5], "6698": [0.048, 0, 37, 6, 2.5, 0.2], "3142": [0.072, -6e-3, 37, 10, 3.5, -0.2], "2517": [-0.02, 0, 37, 1, -1.2, -0.5], "3814": [0.03, 0, 37, 6, 1.4, -1.4] }, "1318": { "3084": [-0.038, 0, 259, 7, -3.3, 1.2], "3089": [0.031, -0.044, 259, 157, 1.3, -1.7], "4633": [-0.045, 0.016, 259, 12, -3.4, 0.6], "3100": [-0.014, -0.043, 259, 19, -1.1, -1.5], "3102": [0.015, -0.029, 259, 12, 1.4, -1.5], "4645": [-0.058, -0.077, 259, 99, -2.5, -2.4], "4646": [-0.037, -0.037, 259, 48, -1.9, -1.1], "3116": [-0.019, -0.051, 259, 31, -1.4, -1.6], "3119": [-0.02, 0, 259, 0, -2.5, 0], "3003": [-0.02, 0.014, 259, 22, -1.3, 0.5], "3135": [-0.047, -0.022, 259, 35, -2.3, -1.4], "2503": [5e-3, 0.035, 259, 53, 0.3, 1.3], "8010": [-0.025, 0, 259, 3, -2.5, -0.5], "2510": [-0.026, 0, 259, 6, -2.8, 1.6], "3157": [0.582, 0.179, 259, 215, 29.2, 7.5], "3165": [0.013, -0.024, 259, 21, 0.9, -1.4], "3065": [-0.035, 0, 259, 4, -3.3, -0.9], "6653": [0.015, -0.058, 259, 84, 0.8, -1.9], "6655": [5e-3, 0.042, 259, 81, 0.3, 2.3] }, "1319": { "3075": [0.051, -0.081, 148, 59, 1.8, -3.1], "6664": [0.263, 0.078, 148, 63, 11.8, 2.3], "6665": [0.041, -0.056, 148, 26, 1.9, -2.2], "3083": [0.079, -0.094, 148, 59, 3, -2.9], "3084": [0.109, 6e-3, 148, 125, 4.5, 0.6], "3089": [-0.049, 0, 148, 0, -3.4, 0], "6676": [-0.021, 0, 148, 2, -1.8, -1], "3118": [-0.034, 0, 148, 1, -2.9, 0.4], "3119": [-0.012, -0.064, 148, 22, -0.6, -2.1], "2501": [0.011, -0.046, 148, 16, 0.7, -1.7], "2502": [0.049, -0.084, 148, 58, 1.8, -2.4], "3143": [6e-3, -0.021, 148, 19, 0.3, -0.8], "2504": [2e-3, -0.036, 148, 22, 0.1, -1.3], "3031": [-0.02, 0, 148, 2, -1.8, -1.6], "3065": [-0.018, -0.029, 148, 27, -0.8, -0.9], "3068": [0.315, 0.035, 148, 52, 18.2, 1] }, "1320": { "3072": [0.018, -0.029, 288, 58, 1, -1.6], "3084": [-0.029, 0, 288, 3, -3.2, 0.4], "3085": [-0.039, -0.038, 288, 15, -3.3, -1.3], "6672": [-0.028, -0.017, 288, 11, -2.3, -0.7], "3089": [-0.04, 0, 288, 1, -3.9, -0.5], "6675": [-0.022, 0, 288, 8, -2.4, -3.6], "6676": [0.497, 0.052, 288, 262, 22.8, 2.8], "3094": [-3e-3, -0.052, 288, 23, -0.3, -1.7], "6692": [-3e-3, -0.061, 288, 17, -0.3, -2.2], "6694": [0.043, -0.082, 288, 43, 3.1, -2.6], "6696": [0.033, -0.024, 288, 49, 2.5, -0.8], "4645": [-0.028, 0, 288, 1, -3.3, -0.9], "3508": [0.023, -4e-3, 288, 28, 2.2, -0.2], "3004": [-4e-3, -0.068, 288, 33, -0.4, -2.2], "6333": [-5e-3, -0.05, 288, 26, -0.3, -1.8], "2503": [-0.021, 0, 288, 0, -2.9, 0], "3153": [-0.046, -0.104, 288, 40, -2.7, -3.2], "6610": [-0.029, 0, 288, 6, -3.2, -1.4], "2517": [-0.025, 0, 288, 6, -2.4, -0.4], "3031": [0.048, -0.059, 288, 159, 2.6, -2.1], "3032": [-0.033, 0.019, 288, 17, -2.5, 1.2], "3033": [5e-3, -0.043, 288, 34, 0.3, -1.7], "3036": [6e-3, -0.046, 288, 66, 0.3, -1.8], "3814": [9e-3, -0.035, 288, 10, 0.8, -1.6], "3046": [-3e-3, -0.046, 288, 10, -0.3, -1.7], "3302": [-0.022, 0, 288, 1, -2.7, -0.3], "6653": [-0.03, 0, 288, 1, -3.6, -0.7] }, "1321": { "3075": [0.095, 0.059, 49, 18, 3.7, 2.9], "3078": [-0.021, 0, 49, 3, -1.2, 0.8], "6664": [-0.027, 0, 49, 2, -1.3, -1.2], "6665": [0.042, 0, 49, 8, 1.9, 1], "3084": [0.054, 3e-3, 49, 26, 2.2, 0.2], "3110": [0.043, 0, 49, 4, 3.2, 0.1], "2501": [0.035, 0, 49, 5, 2, 1.3], "3143": [0.027, 0, 49, 3, 1.3, 0.6], "3065": [-0.042, 0, 49, 1, -1.8, -0.3], "3068": [-0.031, 0, 49, 1, -1.6, -1.4] }, "1322": { "3075": [-0.02, 0, 344, 3, -2.5, 0.2], "3084": [-0.03, 0.014, 344, 16, -2.7, 1], "3087": [9e-3, 0.024, 344, 13, 1, 0.9], "6673": [0.014, -0.029, 344, 15, 1.7, -1.1], "3091": [-3e-3, 0.054, 344, 16, -0.3, 2.3], "6676": [0.03, -5e-3, 344, 87, 1.9, -0.2], "6675": [-0.011, -0.044, 344, 12, -1.3, -1.5], "6692": [-7e-3, 0.023, 344, 12, -0.7, 0.9], "3115": [-0.01, 0.02, 344, 13, -1.2, 0.7], "3124": [0.025, 0.048, 344, 26, 2.7, 1.5], "3157": [-0.026, 0, 344, 6, -2.8, 0.6], "6655": [-0.03, 0, 344, 3, -3.7, 0.4], "3004": [6e-3, 0.089, 344, 25, 0.7, 2.8], "2510": [-1e-3, -0.026, 344, 20, -0.1, -1], "2517": [1e-3, -0.046, 344, 24, 0.1, -1.4], "3031": [0.022, 0.01, 344, 134, 1.4, 0.3], "3033": [0.011, -0.024, 344, 26, 0.9, -1.1], "3036": [5e-3, -0.046, 344, 53, 0.4, -1.8], "6653": [-0.022, 0, 344, 6, -3, -1.8], "3071": [-4e-3, -0.041, 344, 11, -0.5, -1.5] }, "1323": { "6657": [-0.027, 0.012, 215, 13, -2.1, 0.9], "3075": [5e-3, 0.03, 215, 40, 0.3, 1.2], "6664": [5e-3, -0.043, 215, 19, 0.4, -1.3], "6665": [-5e-3, -0.041, 215, 20, -0.3, -1.8], "3089": [0.057, -0.027, 215, 72, 2.8, -0.9], "4645": [-7e-3, -0.036, 215, 43, -0.4, -1.1], "4646": [0.018, 0.04, 215, 23, 1.3, 1.2], "3116": [0.036, 3e-3, 215, 37, 2.6, 0.1], "3118": [0.051, 0.039, 215, 38, 3.1, 1.3], "3119": [0.022, -0.048, 215, 38, 1.2, -1.4], "4401": [0.022, -0.035, 215, 10, 2.2, -1.6], "3003": [-0.024, -0.022, 215, 13, -1.7, -0.8], "2502": [4e-3, -0.025, 215, 39, 0.2, -0.7], "3143": [-0.013, -0.032, 215, 12, -0.9, -1.5], "2504": [0, 0.022, 215, 21, 0, 0.8], "2503": [0.038, 0.021, 215, 34, 2.6, 0.7], "3157": [-0.023, 1e-3, 215, 20, -1.4, 0], "3031": [-0.021, 0, 215, 0, -2.5, 0], "6617": [-0.021, 0, 215, 5, -2.4, 1.1], "3165": [0.023, -0.018, 215, 15, 1.7, -1.1], "2526": [-0.021, 0, 215, 7, -2.2, -1.1], "3065": [-0.032, -1e-3, 215, 16, -2.1, -0], "3068": [-0.026, 0, 215, 5, -2.1, 0], "6653": [0.055, 0.012, 215, 59, 3, 0.3], "6655": [-0, -0.03, 215, 35, -0, -1.6] }, "1324": { "3075": [0.029, -0.031, 84, 13, 1.5, -1.5], "6665": [0.072, 0, 84, 7, 4.1, 0.8], "3083": [-0.051, 0, 84, 7, -2.3, -1], "3089": [-0.048, 0, 84, 3, -2.4, 0.3], "3107": [8e-3, -0.029, 84, 11, 0.4, -1.4], "3109": [0.026, 0, 84, 4, 1.9, 0.1], "4005": [-0.033, 0, 84, 3, -1.9, 0.3], "4645": [-0.037, 0, 84, 1, -2.2, -0.8], "3504": [-0.058, 0, 84, 8, -2.4, -0.9], "3003": [-0.031, 0, 84, 1, -1.9, -0.3], "2502": [0.049, 0.02, 84, 13, 2.6, 0.7], "6616": [-0.042, 0, 84, 6, -2, -1], "6617": [0.046, 2e-3, 84, 38, 2.2, 0.1], "6621": [-0.054, 0, 84, 8, -2.3, -0.8], "2524": [0.079, 0, 84, 7, 5.6, -1.9], "2526": [0.067, 0.048, 84, 40, 2.9, 1.6], "3190": [0.123, -0.01, 84, 13, 8.6, -0.4], "3065": [0.054, 0.02, 84, 16, 2.8, 0.8], "6655": [-0.029, 0, 84, 2, -1.8, 0.5] }, "1325": { "3072": [-0.031, 0, 129, 4, -2.2, 1], "3084": [-0.032, 0, 129, 2, -2.6, -5.8], "3089": [0.094, -0.087, 129, 64, 3.8, -3], "4628": [0.025, 0.013, 129, 10, 2, 0.5], "4645": [0.041, 0.027, 129, 44, 1.7, 0.8], "4646": [0.03, 0.051, 129, 22, 1.5, 1.5], "3115": [-0.021, 0, 129, 0, -1.9, 0], "3118": [0.012, -0.039, 129, 19, 0.7, -1.4], "3135": [0.066, -0.019, 129, 26, 3.3, -1.2], "3157": [-0, -0.029, 129, 14, -0, -1], "6655": [0.04, 0.027, 129, 36, 2, 1.4], "3004": [2e-3, 0.035, 129, 10, 0.2, 1.4], "2503": [0.011, 0.022, 129, 25, 0.6, 1], "3031": [-0.017, -0.033, 129, 27, -0.9, -1], "3036": [-0.01, 0.029, 129, 11, -0.6, 1.7] }, "1326": { "3072": [-0.011, 0.025, 283, 10, -1.1, 1.9], "3084": [-0.034, 0, 283, 8, -3, -1.2], "6672": [-6e-3, 0.02, 283, 13, -0.6, 0.7], "3089": [-0.029, -0.044, 283, 41, -2.1, -1.5], "6676": [0.07, 0.045, 283, 106, 3.6, 2], "6692": [0.018, 0.021, 283, 33, 1.4, 0.7], "4645": [0.01, 0.06, 283, 42, 0.8, 1.7], "4646": [-7e-3, -0.023, 283, 17, -0.6, -0.7], "6694": [0.013, -0.056, 283, 40, 0.9, -1.8], "3118": [-0.02, 0, 283, 7, -2.1, 2], "3142": [2e-3, -0.043, 283, 22, 0.2, -1.4], "6333": [0.021, 0.01, 283, 49, 1.3, 0.3], "3814": [0.01, -0.027, 283, 25, 0.7, -0.8], "3004": [-0.017, 0.025, 283, 19, -1.6, 0.8], "2501": [-0.021, 0, 283, 1, -2.6, -0.6], "3031": [0.037, -0.083, 283, 66, 2.4, -2.5], "3036": [0.024, 0.043, 283, 31, 1.8, 1.8], "3065": [-0.023, 0, 283, 4, -2.5, -1], "6653": [-0.032, 0, 283, 6, -3.4, -1.4] }, "1327": { "3083": [-0.046, 0, 42, 6, -1.6, -0.3], "3089": [1e-3, -0.03, 42, 10, 0, -1.5], "4645": [-0.021, 0, 42, 6, -0.9, -0.9], "3119": [0.068, -9e-3, 42, 14, 2.6, -0.3], "3003": [-0.025, 0, 42, 1, -1.5, 0.6], "2502": [0.011, 0.036, 42, 11, 0.4, 1.3], "3157": [0.041, 0, 42, 8, 2.1, -1.2], "2525": [0.025, 0, 42, 0, 2.6, 0], "3039": [0.029, 0, 42, 0, 4.1, 0], "3068": [-0.027, 0, 42, 1, -1.4, -1.5] }, "1328": { "3072": [0.072, -0.026, 350, 110, 3.8, -1.5], "3087": [-0.021, 0.014, 350, 22, -1.7, 0.5], "6672": [0.019, 0.028, 350, 51, 1.3, 0.8], "3089": [-0.026, 0, 350, 8, -2.7, 1.5], "3091": [4e-3, -0.037, 350, 24, 0.4, -1.5], "6676": [1e-3, 0.057, 350, 117, 0, 2.6], "3094": [5e-3, 0.022, 350, 40, 0.4, 0.6], "6696": [-3e-3, -0.041, 350, 14, -0.3, -1.5], "3153": [0.067, 0.042, 350, 136, 3.5, 1.5], "3508": [-0.011, 0.022, 350, 19, -1.2, 1.3], "3004": [-0.018, 0.022, 350, 19, -1.8, 0.7], "2503": [-0.02, 0, 350, 2, -3, 0.9], "2512": [0, 0.057, 350, 12, 0, 2.2], "3031": [0.026, -0.062, 350, 235, 1.4, -2.4], "3032": [0.043, -0.016, 350, 80, 2.6, -0.9], "3033": [-5e-3, -0.033, 350, 43, -0.3, -1.4], "2523": [-5e-3, 0.053, 350, 29, -0.4, 1.5], "3036": [0.016, -0.04, 350, 96, 0.8, -1.7], "6653": [-0.02, 0, 350, 3, -2.7, 0.3] }, "1329": { "6676": [-0.01, -0.045, 185, 16, -0.7, -2.1], "4645": [0.024, -0.084, 185, 40, 1.3, -2.4], "6696": [-6e-3, 0.042, 185, 10, -0.6, 1.9], "3143": [0.012, 0.046, 185, 11, 0.9, 2], "3157": [-0.01, -0.049, 185, 14, -0.7, -1.7], "6333": [0.031, 0.033, 185, 22, 2.3, 1.2], "6655": [7e-3, 0.029, 185, 27, 0.5, 1.6], "2502": [-0.023, 3e-3, 185, 17, -1.4, 0.1], "2503": [-0.025, 0, 185, 4, -2.4, 1.1], "2504": [0.013, 0.025, 185, 13, 1, 1.1], "3031": [-0.035, 0.014, 185, 13, -2.5, 0.5], "3065": [-7e-3, 0.032, 185, 18, -0.5, 1.1] }, "1330": { "3072": [-0.03, 0, 17, 2, -1.2, -0.1], "3087": [0.036, 0, 17, 2, 2.9, 1.2], "6676": [-0.04, 0, 17, 4, -1.5, 0.8], "3094": [0.07, 0, 17, 8, 3.3, 2.8], "6699": [0.042, 0, 17, 0, 4.7, 0], "3031": [4e-3, -0.025, 17, 11, 0.2, -1], "3036": [-0.059, 0, 17, 1, -2.2, 2] }, "1331": { "3089": [-0.053, 0, 43, 1, -2.3, -0.8], "3107": [0.12, -4e-3, 43, 16, 4.5, -0.2], "3118": [-0.024, 0, 43, 1, -1.4, -2], "3504": [0.089, -6e-3, 43, 18, 2.9, -0.2], "3003": [-0.027, 0, 43, 1, -1.4, 1], "6616": [0.055, -0.024, 43, 12, 2, -1.3], "6617": [0.083, -0.033, 43, 32, 3, -1.3], "6621": [0.049, 0.024, 43, 14, 1.6, 2.1], "2526": [0.116, -8e-3, 43, 34, 4, -0.3], "3190": [0.028, 0, 43, 5, 1.7, 0.6] }, "1332": { "3089": [0.032, 0.019, 162, 81, 1.2, 0.7], "4633": [0.032, 0.064, 162, 32, 1.7, 2.1], "4646": [6e-3, -0.056, 162, 20, 0.3, -1.7], "3119": [0.022, 0, 162, 9, 2, -1.5], "3003": [-0.016, 0.024, 162, 17, -1, 0.9], "3135": [-0.039, -0.019, 162, 15, -1.9, -1.2], "2503": [-0.01, -0.025, 162, 29, -0.5, -1], "2510": [8e-3, -0.05, 162, 14, 0.7, -2], "3153": [-0.022, 0, 162, 3, -2, -0.9], "6653": [-0.023, -0.024, 162, 55, -1.1, -0.7], "6655": [0.031, -9e-3, 162, 37, 1.7, -0.5] }, "1333": { "6665": [0.017, -0.039, 266, 18, 1.5, -1.8], "3083": [0.011, -0.026, 266, 29, 0.9, -0.8], "6692": [7e-3, -0.068, 266, 12, 0.8, -2.5], "4645": [0.011, 0.023, 266, 44, 0.7, 0.7], "6696": [-0.026, 0.036, 266, 10, -2.6, 1.6], "3153": [-7e-3, -0.101, 266, 30, -0.5, -3.3], "3157": [-0.019, -0.023, 266, 14, -1.5, -0.8], "3748": [0, -0.023, 266, 10, 0, -0.9], "6333": [0.043, 0.02, 266, 38, 3.2, 0.6], "2502": [-3e-3, 0.025, 266, 22, -0.2, 0.8], "2503": [0.013, -0.04, 266, 24, 1.3, -1.6], "6610": [-0.011, 0.029, 266, 17, -0.9, 1.1], "2517": [0.038, 8e-3, 266, 21, 4, 0.3], "3031": [9e-3, 0.046, 266, 45, 0.7, 1.4], "3065": [7e-3, -0.026, 266, 25, 0.5, -0.9], "6653": [-8e-3, 0.031, 266, 32, -0.7, 1] }, "1334": { "3084": [-0.039, 2e-3, 53, 10, -1.8, 0.3], "6694": [0.027, 0, 53, 4, 2.1, -0.3], "3119": [-0.02, 0, 53, 1, -1.3, 0.3] }, "1335": { "3089": [0.035, -0.013, 76, 25, 1.5, -0.5], "6676": [0.055, 7e-3, 76, 18, 2.9, 0.3], "4645": [0.078, 0.011, 76, 24, 3.3, 0.3], "4646": [0.031, -0.02, 76, 11, 1.7, -0.7], "3135": [0.042, -0.013, 76, 11, 2.3, -0.9], "3153": [-0.029, 0, 76, 3, -1.7, 2.1], "3157": [-0.028, 0, 76, 4, -1.4, -1.2], "3031": [0.027, -0.043, 76, 17, 1.6, -1.4], "3033": [0.025, 0, 76, 5, 1.7, -0.3], "3036": [0.032, 0, 76, 9, 1.9, -1], "2526": [-0.02, 0, 76, 2, -1.9, 0.7], "6655": [0.037, 0.016, 76, 16, 1.9, 0.8] }, "1336": { "3072": [0.108, -0.025, 600, 206, 7.3, -1.7], "3078": [-7e-3, 0.024, 600, 13, -1.1, 1.1], "3084": [-0.028, 0, 600, 2, -4.6, 0.2], "3085": [0.022, -0.047, 600, 112, 2.1, -1.6], "3087": [-0.018, -0.085, 600, 18, -2.2, -3.4], "6672": [-7e-3, -0.118, 600, 49, -0.7, -3.4], "6673": [0.012, -0.038, 600, 31, 1.6, -1.2], "3089": [-0.05, 0, 600, 2, -6.2, -1.1], "6676": [0.044, -0.017, 600, 259, 2.9, -1], "3094": [-0, -0.061, 600, 50, -0, -1.8], "6695": [-0.018, -0.084, 600, 18, -2, -2.8], "6696": [-0.012, -0.1, 600, 28, -1.4, -3.3], "4645": [-0.034, 0, 600, 3, -4.8, -0.6], "6699": [8e-3, -0.107, 600, 26, 1.1, -3.1], "3115": [-0.02, 0, 600, 2, -3.6, -0.4], "3118": [-0.026, 0, 600, 2, -4.2, -0.4], "3004": [-0.022, -0.099, 600, 20, -3.1, -3.3], "6333": [-8e-3, -0.079, 600, 24, -1, -2.9], "3139": [0.01, -0.029, 600, 11, 1.8, -1.5], "2503": [-0.03, 0, 600, 3, -4.9, 0.4], "2512": [5e-3, -0.095, 600, 21, 0.8, -3.1], "3153": [0.022, -0.124, 600, 158, 1.5, -4.6], "3156": [0.021, -0.034, 600, 19, 3.3, -1.6], "3031": [0.306, 0.289, 600, 563, 19.7, 16], "3032": [-0.051, 4e-3, 600, 63, -4.1, 0.2], "3033": [0.022, -0.025, 600, 85, 1.9, -1.2], "3036": [0.066, -0.035, 600, 204, 4.1, -1.8], "3046": [6e-3, -0.065, 600, 25, 0.8, -2], "6653": [-0.046, 0, 600, 3, -6.3, -0.6] }, "1337": { "3085": [0.026, 0, 50, 3, 2.5, -0.5], "6676": [0.024, 0.029, 50, 11, 1.1, 1.5], "3003": [-0.025, 0, 50, 1, -1.6, 0.6], "3004": [-0.027, 0, 50, 1, -2.1, -1.8], "6333": [-0.024, 0, 50, 2, -1.4, -0.7], "3031": [0.014, -0.042, 50, 12, 0.7, -1.6], "3032": [0.021, 0, 50, 3, 1.6, 0.5], "3046": [0.032, 0, 50, 3, 2.8, 0.1], "6653": [-0.028, 0, 50, 6, -1.5, 0.4], "6655": [0.02, 0, 50, 8, 1.1, -0.2] }, "1338": { "3072": [-0.046, 0, 114, 4, -2.7, -0.7], "3089": [-0.028, 0, 114, 1, -2.1, -0.4], "6676": [0.074, 0.031, 114, 49, 2.8, 1.2], "3094": [0.032, 0.052, 114, 11, 2.5, 2], "6694": [0.052, 0.019, 114, 19, 3, 0.6], "6695": [0.039, 0.012, 114, 17, 2, 0.4], "6696": [0.046, 8e-3, 114, 23, 2.5, 0.3], "6698": [0.02, 0.034, 114, 10, 1.3, 1.3], "6699": [-0.056, 0, 114, 3, -3.1, 0.1], "6333": [-0.064, -5e-3, 114, 11, -2.9, -0.2], "3142": [0.028, 0, 114, 6, 2.1, 0.4], "3153": [-0.023, 0, 114, 9, -1.3, 0.3], "6610": [-0.022, 0.012, 114, 12, -1.2, 0.6], "6609": [0.024, 0, 114, 1, 2.7, -0.3], "2517": [-0.031, 0, 114, 3, -1.9, -0], "3031": [-2e-3, -0.026, 114, 35, -0.1, -0.8], "3033": [0.022, 0, 114, 9, 1.4, 0.2], "3036": [0.016, -0.054, 114, 19, 0.7, -2.2], "3053": [-0.024, 0, 114, 1, -1.9, -0.2] }, "1339": { "3107": [0.022, 0, 14, 4, 0.9, -0.7], "4005": [0.037, 0, 14, 3, 2.1, -0.6], "3504": [-0.032, 0, 14, 2, -1.3, -0.8], "2526": [0.041, 0.032, 14, 10, 1.6, 1.3], "3190": [0.02, 0, 14, 2, 1.5, -0.6] }, "1340": { "3089": [-0.045, 0, 32, 1, -1.9, -0.4], "3107": [0.082, 0.014, 32, 11, 3.1, 0.8], "3504": [-0.078, 0, 32, 4, -2.5, 1.9], "6616": [-0.065, 0, 32, 1, -2.4, -0.6], "6617": [0.093, 3e-3, 32, 23, 3.3, 0.1], "6620": [0.058, 0, 32, 8, 2.2, -1.4], "6621": [-0.023, 0, 32, 7, -0.7, -0.5], "2526": [0.045, 0.018, 32, 22, 1.5, 0.6], "2524": [0.026, 0, 32, 3, 1.5, -1.2], "6655": [-0.03, 0, 32, 1, -1.5, 0.4] }, "1341": { "3084": [-0.026, 0, 95, 2, -1.9, 0.3], "3089": [0.11, 0.053, 95, 70, 3.7, 1.8], "3102": [-0.023, 0, 95, 1, -1.7, -0.2], "4645": [-0.022, -0.047, 95, 39, -0.7, -1.4], "3115": [-0.027, 0, 95, 2, -1.9, -1.1], "3116": [0.016, -0.037, 95, 14, 0.9, -1.2], "3118": [0.088, -0.037, 95, 24, 4.3, -1.3], "3003": [-0.021, 1e-3, 95, 13, -0.9, 0], "2503": [7e-3, 0.047, 95, 21, 0.3, 1.8], "3157": [-6e-3, -0.021, 95, 16, -0.3, -0.7], "6653": [0.071, 0.029, 95, 35, 3, 0.9], "6655": [-0.044, 7e-3, 95, 27, -1.7, 0.5] }, "1342": { "3078": [0.02, 0, 41, 3, 1.8, 1.4], "3084": [-0.049, 0, 41, 5, -2.2, 0.4], "3089": [0.058, -7e-3, 41, 15, 2.4, -0.3], "4629": [0.02, 0, 41, 2, 1.7, -0.6], "4633": [-0.032, 0, 41, 1, -1.9, 0.4], "4645": [0.027, -9e-3, 41, 10, 1.2, -0.3], "4646": [0.025, 0, 41, 7, 1.2, 0.7], "3118": [0.03, 0, 41, 6, 1.8, -1.4], "3135": [-0.023, 0, 41, 1, -1.3, -0.1], "6655": [0.024, 0, 41, 8, 1.3, -0.5], "3157": [0.034, 0, 41, 6, 1.6, -0.9], "3031": [-0.027, 0, 41, 3, -1.5, -0] }, "1344": { "3075": [-0.023, -8e-3, 289, 14, -1.8, -0.4], "3083": [-8e-3, 0.061, 289, 14, -0.8, 2.2], "3084": [-0.019, 0.022, 289, 39, -1.3, 1.4], "6672": [9e-3, 0.039, 289, 21, 1, 1.4], "3089": [-0.013, -0.047, 289, 39, -0.9, -1.7], "6673": [7e-3, -0.04, 289, 13, 0.8, -1.5], "6692": [0.01, 0.057, 289, 26, 0.8, 2], "4645": [-0.01, 0.045, 289, 31, -0.7, 1.3], "4646": [5e-3, -0.031, 289, 19, 0.5, -1], "3116": [-0.012, -0.06, 289, 13, -1.5, -2.2], "3115": [-0.02, 0, 289, 6, -2.4, 1.7], "6694": [-0.015, -0.052, 289, 17, -1.3, -1.8], "3153": [-0.01, -0.032, 289, 34, -0.8, -1.1], "3157": [-0.013, -0.036, 289, 14, -1.2, -1.3], "3161": [0.015, 0.021, 289, 21, 1.4, 0.7], "3748": [-4e-3, 0.035, 289, 11, -0.4, 1.5], "6333": [4e-3, -0.074, 289, 56, 0.2, -2.3], "3302": [-1e-3, 0.021, 289, 11, -0.1, 1.4], "2501": [-0.01, -0.055, 289, 11, -1, -2.2], "2502": [-0.02, 0, 289, 6, -2, -0.7], "2503": [-0.021, 0, 289, 3, -2.4, 0.8], "2510": [-0.012, 0.045, 289, 13, -1.3, 1.8], "6610": [0.033, 0, 289, 51, 2.3, 0], "3036": [-0.01, -0.025, 289, 12, -0.9, -1.1], "3053": [3e-3, 0.049, 289, 19, 0.3, 2.1], "3065": [6e-3, -0.064, 289, 34, 0.4, -2.1], "6653": [-0.012, 0.1, 289, 25, -1, 3] }, "1345": { "6657": [-0.011, -0.021, 250, 11, -1.1, -1.5], "3084": [-0.036, 9e-3, 250, 25, -2.7, 0.8], "3089": [0.019, -0.048, 250, 69, 1.1, -1.7], "6676": [7e-3, 0.024, 250, 31, 0.5, 1], "4633": [-1e-3, 0.021, 250, 10, -0.1, 0.8], "6692": [0.01, -0.046, 250, 15, 0.9, -1.9], "4646": [0.021, 0.029, 250, 22, 1.7, 0.9], "6694": [-0, -0.028, 250, 11, -0, -1.1], "6696": [-0, 0.053, 250, 14, -0, 2], "3116": [0.019, -0.058, 250, 26, 1.8, -1.9], "3153": [-0.012, 0.062, 250, 15, -1, 2.2], "3157": [-2e-3, -0.047, 250, 23, -0.2, -1.6], "3504": [-0.031, 0, 250, 3, -3.3, -1.3], "3003": [-0.018, 0.028, 250, 13, -1.5, 1.1], "2502": [-0.02, 0, 250, 8, -1.9, 0.2], "2503": [7e-3, 0.027, 250, 29, 0.5, 1], "6610": [9e-3, 0.035, 250, 21, 0.8, 1.3], "6620": [0.025, -0.043, 250, 12, 3.2, -1.6], "2526": [-9e-3, 0.031, 250, 17, -1, 1.1], "2524": [0.027, 0, 250, 8, 4.1, -1.2], "3053": [0.011, -0.02, 250, 12, 1.2, -0.8], "6653": [0.022, -0.049, 250, 52, 1.5, -1.5] }, "1346": { "6657": [0.016, 0.031, 337, 28, 1.7, 1.6], "3084": [-0.021, -4e-3, 337, 13, -2, -0.3], "3085": [-4e-3, -0.07, 337, 28, -0.4, -2.4], "3087": [-0.029, 0, 337, 5, -3, -0.5], "6672": [-5e-3, 0.021, 337, 24, -0.5, 0.7], "3091": [6e-3, -0.034, 337, 14, 0.7, -1.6], "4633": [4e-3, -0.068, 337, 22, 0.5, -2.4], "6692": [0.018, 0.052, 337, 21, 2.1, 1.9], "4645": [-0.028, 0.059, 337, 38, -2, 1.8], "4646": [-5e-3, -0.028, 337, 14, -0.5, -0.9], "6696": [-7e-3, -0.02, 337, 12, -0.8, -0.8], "3115": [2e-3, -0.038, 337, 19, 0.2, -1.3], "3116": [0, 0.042, 337, 27, 0, 1.4], "6694": [-2e-3, 0.044, 337, 12, -0.2, 1.8], "6699": [-0.022, 0, 337, 4, -2.6, -0.9], "3157": [-0.028, 0.012, 337, 21, -2.2, 0.4], "3161": [6e-3, 0.022, 337, 18, 0.7, 0.7], "6333": [2e-3, -0.069, 337, 37, 0.1, -2.4], "3302": [-5e-3, -0.023, 337, 14, -0.6, -1.3], "3004": [-9e-3, 0.029, 337, 15, -1, 1], "6610": [0.01, -0.043, 337, 28, 1, -1.7], "2517": [-0.033, 0.01, 337, 11, -3.3, 0.4], "3031": [-9e-3, -0.034, 337, 88, -0.7, -1.1], "3032": [-6e-3, 0.023, 337, 22, -0.5, 1.4], "3033": [0.023, -0.03, 337, 26, 2.1, -1.4], "3036": [0.013, 0.035, 337, 44, 1, 1.4], "6653": [-0.018, 0.024, 337, 37, -1.6, 0.8] }, "1347": { "3072": [0.021, 0, 48, 7, 1.1, 1.5], "3083": [0.029, 0, 48, 6, 1.9, 0], "3084": [0.035, -3e-3, 48, 11, 1.9, -0.2], "6676": [-0.038, 0, 48, 6, -1.7, 0.9], "3031": [-0.021, 0.041, 48, 13, -1.1, 1.5], "3036": [0.026, 0, 48, 9, 1.2, -0.2], "6631": [0.022, 0, 48, 4, 2, -2] }, "1348": { "4628": [0.024, 0, 12, 2, 2, 0.6], "4646": [-0.025, 0, 12, 1, -1.1, -0.9], "3118": [0.03, 0, 12, 4, 1.5, -0], "3135": [0.028, 0, 12, 2, 1.6, -0.3] }, "1349": { "3078": [4e-3, -0.021, 242, 10, 0.4, -1.1], "3083": [-0.02, -0.03, 242, 12, -1.6, -1.1], "3084": [-0.032, 0.014, 242, 35, -2.1, 1.1], "3089": [4e-3, -0.057, 242, 66, 0.2, -1.9], "6676": [9e-3, 0.032, 242, 28, 0.7, 1.3], "4646": [0.015, -0.026, 242, 30, 1, -0.8], "6696": [0.013, -0.021, 242, 23, 1.2, -0.8], "3118": [0.039, 0.019, 242, 39, 2.6, 0.7], "6698": [-0.022, 0, 242, 1, -2.5, -1.2], "3157": [1e-3, -0.041, 242, 25, 0.1, -1.2], "3748": [-0.027, 0, 242, 0, -2.8, 0], "6333": [0.03, 0.011, 242, 26, 2.4, 0.4], "3003": [5e-3, 0.034, 242, 12, 0.4, 1.3], "2502": [-0.023, -0.026, 242, 12, -1.9, -0.9], "6610": [1e-3, 0.036, 242, 17, 0.1, 1.3], "2517": [7e-3, 0.032, 242, 10, 0.7, 1.3], "3031": [-0.027, -0, 242, 18, -2.3, -0], "3036": [6e-3, -0.027, 242, 12, 0.5, -1.4], "3065": [-0.027, 0.015, 242, 13, -2, 0.6], "6655": [9e-3, 0.033, 242, 39, 0.6, 1.6] }, "1353": { "3075": [0.043, 1e-3, 583, 179, 2.7, 0], "3074": [-0.021, 0, 583, 2, -3.6, -0.5], "6665": [-9e-3, -0.044, 583, 75, -0.7, -1.8], "3083": [0.19, 0.055, 583, 241, 12.7, 2.3], "3084": [0.114, 0.012, 583, 416, 7.8, 1.6], "3089": [-0.038, 0.014, 583, 28, -3.9, 0.5], "6676": [-0.025, 0, 583, 6, -3.7, -1.1], "4633": [0.026, -0.073, 583, 50, 2.9, -2.4], "4645": [-0.046, -0.014, 583, 11, -5.2, -0.6], "3110": [2e-3, -0.04, 583, 21, 0.3, -1.4], "4646": [-0.033, 0, 583, 4, -4.6, 0.2], "6696": [-0.023, 0, 583, 1, -4, -1.6], "3118": [-0.02, -0.055, 583, 16, -2.7, -2.2], "3135": [-0.022, 0, 583, 4, -3.4, -0.8], "3143": [-3e-3, -0.042, 583, 57, -0.2, -1.5], "3153": [-0.014, 0.034, 583, 14, -2, 1.3], "3157": [-0.02, 7e-3, 583, 11, -2.6, 0.3], "3748": [0.01, -0.043, 583, 36, 1.1, -1.4], "6333": [-0.026, -0.065, 583, 18, -3.3, -2.3], "6655": [-0.031, 0, 583, 7, -4.3, -0.5], "4401": [9e-3, -0.026, 583, 25, 1, -1.2], "2501": [0.027, -0.013, 583, 63, 2.9, -0.4], "2502": [0.045, -0.061, 583, 172, 3, -2.1], "2503": [-0.014, -0.053, 583, 11, -2.3, -2.2], "2504": [-0.018, -0.023, 583, 62, -1.5, -0.8], "2510": [-0.021, -0.055, 583, 14, -3, -2], "6610": [-5e-3, 0.041, 583, 28, -0.7, 1.3], "3031": [-0.031, -0.015, 583, 11, -4.3, -0.5], "3046": [-0.022, 0, 583, 2, -4.4, 1], "6631": [-0.01, -0.076, 583, 15, -1.7, -3.4], "3053": [-0.011, -0.022, 583, 17, -1.5, -1], "3065": [-9e-3, -0.024, 583, 97, -0.7, -0.8], "3068": [6e-3, 0.036, 583, 50, 0.5, 1.1], "6653": [-0.024, 0.057, 583, 31, -2.8, 1.7] }, "1356": { "3072": [0.097, -0.029, 404, 141, 5.5, -1.8], "3078": [-0.022, 0, 404, 4, -3.2, -0.7], "3085": [0.068, 0.064, 404, 104, 4.9, 2.2], "3087": [-5e-3, -0.047, 404, 21, -0.5, -1.6], "6672": [8e-3, -0.023, 404, 55, 0.5, -0.7], "3089": [-0.029, 0, 404, 6, -3.3, 1.9], "6676": [7e-3, 0.053, 404, 143, 0.4, 2.5], "3094": [8e-3, 0.022, 404, 37, 0.7, 0.7], "6696": [-0.033, 0, 404, 7, -3.3, 1.6], "3124": [-4e-3, -0.108, 404, 27, -0.4, -3.3], "3004": [-3e-3, -0.035, 404, 34, -0.3, -1.1], "2512": [-2e-3, -0.035, 404, 14, -0.2, -1.2], "3153": [0.048, -0.11, 404, 135, 2.7, -3.8], "3156": [0.035, -0.03, 404, 19, 4.7, -1.5], "3031": [0.15, 0.051, 404, 329, 8.5, 2.3], "3032": [-0.03, 0.018, 404, 56, -1.9, 1], "3033": [-0.027, -0.012, 404, 45, -1.8, -0.5], "2523": [0.033, 0.099, 404, 40, 3, 2.9], "3046": [-5e-3, 0.035, 404, 14, -0.5, 1.2] }, "1358": { "3083": [-2e-3, -0.027, 140, 18, -0.1, -0.9], "4645": [0.034, 0.013, 140, 31, 1.8, 0.4], "3157": [0.013, -0.049, 140, 14, 0.8, -1.7], "3748": [-0.027, 0, 140, 1, -2, -1], "6655": [0.027, 2e-3, 140, 19, 1.9, 0.1], "2502": [-0.037, 0.029, 140, 13, -1.9, 1], "2503": [-0.022, 0, 140, 5, -1.8, -1.6], "2510": [-0.027, 0, 140, 3, -2.3, 1], "6610": [0.018, 0.035, 140, 14, 1.3, 1.4], "3031": [-0.044, 0, 140, 7, -3, -1.3], "3065": [-3e-3, 0.089, 140, 16, -0.1, 3.5], "3068": [-0.039, 0, 140, 1, -2.8, 0.7], "6653": [-0.022, 0.033, 140, 14, -1.4, 1.2] }, "1361": { "3075": [-4e-3, -0.07, 88, 26, -0.1, -2.8], "6664": [0.534, 0.06, 88, 61, 23.2, 1.7], "6665": [0.02, -0.034, 88, 13, 0.9, -1.6], "3083": [0.014, -0.083, 88, 25, 0.5, -2.7], "3084": [0.076, -0.036, 88, 64, 2.7, -3], "6676": [-0.025, 0, 88, 1, -1.8, 0.7], "3118": [-0.036, 0, 88, 2, -2.2, 0.6], "3119": [-0.045, 0, 88, 8, -2, -3.9], "6333": [-0.036, 0, 88, 2, -2.4, -1], "2502": [-0.035, -0.141, 88, 21, -1.2, -4.2], "3143": [-0.024, 0, 88, 7, -1.1, -1.3], "2504": [-0.05, 0, 88, 5, -2.2, -1.4], "6610": [-0.051, 0, 88, 1, -3.2, -1.5], "3065": [-0.041, 0, 88, 9, -1.8, -1.9], "3068": [0.578, 0.046, 88, 58, 29.5, 1.4], "6653": [-0.032, 0, 88, 3, -2, -1.6] }, "1372": { "3107": [0.029, 0, 23, 7, 1, 0.2], "4005": [0.057, 0, 23, 8, 2.5, 0.3], "3109": [0.04, 0, 23, 1, 2.7, -0.5], "3116": [0.03, 0, 23, 1, 2.8, 0.8], "6616": [-0.052, 0, 23, 1, -2, -0.5], "6617": [0.013, -0.036, 23, 16, 0.5, -1.5], "6621": [-0.035, 0, 23, 4, -1.2, 1.1], "2526": [-0.033, -0.034, 23, 13, -1.2, -1.4], "2524": [0.035, 0, 23, 1, 2, -0.4], "3190": [0.04, 0, 23, 2, 2.1, -0.6] }, "1373": { "3072": [-0.02, -0.013, 353, 13, -2.2, -0.9], "6672": [-0.023, 0, 353, 6, -2.8, 0.6], "3089": [0.071, 7e-3, 353, 133, 4.2, 0.3], "6676": [-0.02, -0.061, 353, 34, -1.6, -2.5], "3094": [-3e-3, 0.026, 353, 10, -0.5, 1.1], "4633": [-6e-3, 0.035, 353, 16, -0.7, 1.3], "3107": [2e-3, -0.029, 353, 11, 0.3, -1.4], "4645": [0.065, -2e-3, 353, 103, 4.1, -0.1], "4646": [0.015, -0.076, 353, 37, 1.2, -2.2], "6695": [3e-3, -0.02, 353, 11, 0.4, -0.7], "6696": [-3e-3, 0.023, 353, 16, -0.4, 1], "6699": [9e-3, 0.058, 353, 14, 1.1, 2], "3116": [-0.012, -0.052, 353, 24, -1.2, -1.6], "3153": [-0.029, 0.051, 353, 21, -2.6, 1.8], "3157": [-1e-3, -0.025, 353, 35, -0.1, -0.8], "6333": [-5e-3, -0.026, 353, 19, -0.5, -0.9], "6655": [0.022, 0.015, 353, 71, 1.6, 0.9], "3003": [5e-3, -0.03, 353, 29, 0.4, -0.9], "3004": [-3e-3, 0.023, 353, 22, -0.3, 0.8], "2503": [0.021, 4e-3, 353, 51, 1.7, 0.2], "6610": [-4e-3, -0.046, 353, 12, -0.6, -2.1], "2517": [6e-3, -0.059, 353, 14, 0.8, -2.3], "3031": [-0.02, -0.069, 353, 44, -1.8, -2], "6616": [0.016, -0.03, 353, 17, 2.2, -1.3], "6617": [-2e-3, 0.032, 353, 29, -0.3, 1.2], "3065": [-7e-3, -0.024, 353, 14, -0.8, -1], "6653": [0.021, 0.017, 353, 74, 1.5, 0.5] }, "1375": { "3075": [7e-3, -0.041, 301, 71, 0.4, -1.7], "6664": [0.032, -0.044, 301, 43, 2.2, -1.3], "6665": [0.044, -0.046, 301, 45, 3, -1.9], "3084": [0.079, 0.012, 301, 163, 4.6, 1.2], "3089": [-0.041, -0.028, 301, 29, -2.9, -1], "4633": [0.035, -3e-3, 301, 29, 3, -0.1], "4645": [-0.029, 0.098, 301, 22, -2.3, 3.1], "4646": [-0.02, 0, 301, 9, -2, 1.2], "3116": [-0.013, 0.061, 301, 22, -1.4, 1.9], "3119": [0.029, 8e-3, 301, 46, 1.9, 0.2], "3143": [-1e-3, -0.055, 301, 25, -0.1, -1.9], "3157": [-0.024, -0.038, 301, 10, -2.1, -1.5], "6333": [-0.014, 0.038, 301, 16, -1.4, 1.3], "3003": [-5e-3, 0.025, 301, 12, -0.6, 1], "2501": [0.029, 5e-3, 301, 19, 2.9, 0.2], "2502": [0.028, 0.022, 301, 75, 1.6, 0.6], "2503": [-0.025, -4e-3, 301, 10, -2.5, -0.2], "6610": [-2e-3, -0.056, 301, 22, -0.2, -2.4], "2517": [5e-3, -0.03, 301, 12, 0.6, -1], "3031": [-0.026, 0, 301, 2, -3.1, -0.3], "3053": [-0.02, 0, 301, 5, -2.3, -0.7], "3068": [-0.011, 0.023, 301, 16, -0.9, 0.8], "6653": [-0.011, 0.023, 301, 37, -0.8, 0.7], "6655": [-0.02, 0.026, 301, 20, -1.8, 1.4] }, "1379": { "3085": [0.106, 0, 31, 3, 6.6, 1.4], "3087": [0.054, 0, 31, 6, 2.7, -0.7], "3089": [-0.03, 0, 31, 1, -1.5, 1.3], "3094": [-0.029, 0, 31, 1, -1.5, 1.2], "3107": [-0.02, 0, 31, 2, -0.9, -0.6], "3153": [-0.021, 0, 31, 2, -1, -0.9], "3031": [-0.053, 0, 31, 1, -2.8, 1.1], "6617": [0.069, -0.034, 31, 20, 2.6, -1.3], "6616": [-0.024, 0, 31, 2, -1, 1], "2526": [0.021, -0.027, 31, 15, 0.8, -1.1], "6655": [-0.029, 0, 31, 1, -1.5, 0.4] }, "1384": { "3089": [0.061, -0.04, 206, 67, 3.3, -1.4], "6676": [0.029, -1e-3, 206, 35, 1.9, -0.1], "3100": [2e-3, 0.027, 206, 10, 0.2, 1.4], "6692": [0.012, -0.035, 206, 10, 1.2, -1.4], "4645": [0.041, -7e-3, 206, 50, 2.2, -0.2], "6694": [0.01, -0.022, 206, 11, 1.1, -0.9], "4646": [0.047, -0.054, 206, 29, 3.3, -1.6], "3118": [3e-3, -0.023, 206, 22, 0.2, -0.9], "3135": [0.044, -0.018, 206, 27, 3.1, -1.2], "3157": [-5e-3, -0.048, 206, 17, -0.3, -1.6], "2502": [3e-3, -0.023, 206, 11, 0.3, -0.9], "2503": [-0.014, 0.028, 206, 13, -1.1, 1.2], "2510": [-5e-3, -0.041, 206, 10, -0.5, -2], "3036": [0.026, 4e-3, 206, 23, 1.8, 0.2], "3065": [8e-3, -0.025, 206, 14, 0.7, -1.1], "6653": [-3e-3, -0.03, 206, 27, -0.2, -1], "6655": [0.014, 0.024, 206, 30, 1, 1.4] }, "1386": { "3075": [-0.049, 0, 25, 1, -2.1, -0.3], "6665": [0.057, 0, 25, 6, 3.2, -1.1], "6333": [0.038, 0, 25, 4, 2.3, -1.1], "2504": [0.028, 0, 25, 4, 1.6, -1.1], "3302": [0.031, 0, 25, 2, 3.2, -0.5], "3065": [0.041, 0, 25, 5, 2.3, -1.6], "3068": [0.038, 0, 25, 4, 2.6, 0.4] }, "1388": { "3072": [-0.021, 0, 385, 1, -3.2, -0.1], "3075": [-0.018, -0.032, 385, 11, -2, -1.5], "3083": [-0.016, 0.029, 385, 15, -1.8, 1], "3089": [8e-3, -0.026, 385, 144, 0.4, -1.1], "6676": [8e-3, 0.032, 385, 37, 0.8, 1.1], "4629": [-0.02, 0, 385, 2, -2.6, -0.3], "4633": [5e-3, 0.024, 385, 22, 0.6, 0.9], "3100": [-3e-3, -0.023, 385, 20, -0.3, -0.8], "6694": [-5e-3, -0.03, 385, 14, -0.6, -1.1], "4646": [-9e-3, 0.079, 385, 31, -0.7, 2.4], "3115": [-8e-3, 0.037, 385, 13, -1, 1.4], "3116": [-6e-3, 0.03, 385, 48, -0.5, 0.9], "3118": [-0.025, -9e-3, 385, 28, -2.1, -0.3], "3135": [0.031, -0.03, 385, 59, 2.3, -1.9], "3153": [-0.026, 0, 385, 6, -3.1, 0.6], "3157": [-0.037, -0.011, 385, 34, -2.6, -0.3], "3165": [0.02, -0.026, 385, 32, 1.8, -1.5], "6333": [-3e-3, -0.032, 385, 15, -0.3, -1.1], "4005": [5e-3, -0.027, 385, 10, 0.8, -1], "3003": [0.031, -0.031, 385, 53, 2.6, -0.9], "2503": [0.028, -0.063, 385, 83, 2, -2.7], "2510": [-5e-3, 0.027, 385, 17, -0.6, 1], "3031": [-2e-3, -0.027, 385, 32, -0.2, -0.8], "2526": [1e-3, 0.032, 385, 22, 0.1, 1.1], "6653": [0.047, -0.012, 385, 118, 3.1, -0.4] }, "1389": { "4645": [-0, -0.022, 36, 11, -0, -0.8], "4005": [0.04, 0, 36, 3, 2.9, -0], "3116": [-0.032, 0, 36, 1, -1.9, 0.8], "3003": [0.041, 0, 36, 8, 2, -0.8], "3157": [0.037, 0, 36, 8, 1.6, -1] }, "1390": { "6665": [-4e-3, -0.03, 680, 11, -0.6, -1.5], "3089": [0.107, -0.026, 680, 389, 6.9, -1.5], "4629": [-6e-3, 0.023, 680, 10, -1, 1], "4645": [0.028, 2e-3, 680, 251, 1.9, 0.1], "4646": [5e-3, -0.032, 680, 96, 0.4, -1], "3119": [-0.011, 0.027, 680, 16, -1.8, 0.9], "3135": [0.028, -0.043, 680, 119, 2.3, -2.7], "3146": [1e-3, 0.046, 680, 11, 0.2, 1.8], "3153": [-0.013, -0.021, 680, 14, -2.1, -0.8], "3157": [-0.025, -0.036, 680, 103, -1.9, -1.2], "3165": [9e-3, -0.037, 680, 58, 1, -2.1], "8010": [3e-3, -0.025, 680, 28, 0.4, -1.4], "4005": [-4e-3, -0.052, 680, 11, -0.7, -1.9], "2503": [0.025, 0.039, 680, 169, 2.1, 1.8], "2510": [8e-3, -0.041, 680, 32, 1.4, -1.5], "3031": [-0.023, -0.064, 680, 12, -4, -2.3], "2526": [-0.011, -0.024, 680, 23, -2, -0.8], "3065": [-9e-3, -0.021, 680, 27, -1.4, -0.8], "6653": [6e-3, 0.026, 680, 233, 0.5, 1.1] }, "1391": { "6665": [0.028, 0, 73, 4, 2.2, 1.2], "3083": [-0.027, 0, 73, 1, -1.9, -0.6], "3084": [-0.02, 0, 73, 8, -1.2, 0.5], "3085": [-0.032, 0, 73, 1, -2.2, 0.6], "3089": [0.014, -0.047, 73, 20, 0.6, -1.8], "6676": [0.053, 0.016, 73, 17, 2.6, 0.7], "4645": [0.043, -0.054, 73, 19, 1.9, -1.9], "3110": [0.029, 0, 73, 5, 3, -0.3], "3135": [0.021, 0, 73, 7, 1.2, -0.6], "3814": [0.027, 0, 73, 5, 2.7, -1.2], "2503": [-0.028, 0, 73, 6, -1.6, 0.9], "6610": [0.029, 0, 73, 7, 2.3, -0.5], "3031": [1e-3, -0.058, 73, 16, 0.1, -1.9], "3032": [0.031, 0, 73, 7, 2.4, -1], "3036": [-0.023, 0, 73, 4, -1.3, -1] }, "1392": { "3075": [-0.023, 0, 56, 4, -1.2, 3.6], "3083": [0.038, 0, 56, 8, 2, 1.7], "3084": [-0.038, 7e-3, 56, 10, -1.7, 0.6], "4645": [0.026, 4e-3, 56, 10, 1.3, 0.1], "6694": [0.04, 0, 56, 7, 2.5, -0.8], "3143": [0.023, 0, 56, 4, 1.5, 1.5], "3153": [-0.041, 0, 56, 1, -2.6, 0.7], "3157": [0.022, 0, 56, 7, 1.2, 0.3], "6653": [-0.024, 0, 56, 4, -1.4, 0.4] }, "1397": { "6672": [0.022, 0, 47, 6, 1.1, 1.3], "3089": [-0.021, 0, 47, 3, -1.1, 0.7], "4645": [-0.032, 0, 47, 1, -1.8, -0.5], "3124": [0.023, 0, 47, 7, 1.3, -1], "3004": [-0.023, 0, 47, 2, -1.5, -0.7], "3153": [0.028, -4e-3, 47, 15, 1, -0.2], "3031": [0.033, -0.063, 47, 25, 1.2, -1.9], "3036": [0.039, -0.025, 47, 13, 1.5, -1.1], "3046": [0.021, 0, 47, 3, 1.4, 0.7], "3302": [-0.022, 0, 47, 1, -1.4, -0.2] }, "1400": { "3084": [-0.034, 0, 36, 1, -2.2, 0.2], "3089": [0.061, -0.035, 36, 14, 2.3, -1.5], "4645": [0.057, -7e-3, 36, 10, 2.3, -0.3], "4646": [0.067, 0, 36, 6, 3.6, -0.3], "3118": [0.03, 0, 36, 7, 1.5, -0.3], "6333": [-0.024, 0, 36, 1, -1.5, -0.8], "3031": [-0.032, 0, 36, 2, -1.9, 0.1], "6653": [0.027, 0, 36, 8, 1.4, 2.2] }, "1401": { "6664": [-0.02, 0, 111, 4, -1.2, -1.4], "3084": [0.039, -7e-3, 111, 49, 1.8, -0.6], "6676": [-0.04, 0, 111, 2, -2.7, 0.5], "4645": [-0.054, 0, 111, 5, -3, -0], "4646": [-0.039, 0, 111, 1, -2.7, 1.2], "3135": [-0.02, 0, 111, 3, -1.4, -0.4], "6333": [0.032, -0.018, 111, 17, 1.9, -0.6], "2502": [-0.018, 0.023, 111, 16, -0.8, 0.8], "2504": [0.021, 0.026, 111, 12, 1.2, 1.1], "6610": [2e-3, 0.027, 111, 11, 0.1, 1.2], "2517": [-0.02, 0, 111, 2, -1.7, 1.3], "3031": [-0.03, 0, 111, 6, -2.1, -0.7], "3036": [-0.02, 0, 111, 1, -1.7, -0.4], "3065": [0.046, 4e-3, 111, 23, 2.2, 0.1], "6653": [5e-3, 0.059, 111, 12, 0.4, 2.3], "6655": [-0.033, 0, 111, 3, -2.3, 0.6] }, "1402": { "3089": [-0.022, -9e-3, 70, 17, -0.9, -0.3], "4645": [-0.023, 0.036, 70, 12, -1, 1.3], "6694": [-0.02, 0, 70, 1, -1.6, -1.1], "3119": [0.02, 0, 70, 5, 1.7, 0.2], "3143": [0.031, 0, 70, 6, 2.4, -0.3], "3157": [-0.036, 0, 70, 2, -1.9, -1.7], "6333": [-0.023, 0, 70, 1, -1.7, 1.4], "6655": [0.025, 0.016, 70, 14, 1.3, 1.1], "2501": [0.024, 0, 70, 5, 2, 0.5] }, "1403": { "3089": [0.021, -0.02, 154, 36, 1.1, -0.7], "6676": [-0.028, -0.016, 154, 15, -1.7, -0.8], "4646": [-0.023, 0, 154, 5, -1.7, -1.1], "6695": [-0.023, 0, 154, 2, -1.9, -0.1], "3116": [0.011, 0.074, 154, 12, 0.9, 2.8], "6696": [-0.021, 0, 154, 6, -1.8, -0.4], "3165": [-0.031, 0, 154, 1, -2.5, -0.2], "3003": [0.016, 0.051, 154, 11, 1.3, 2.2], "2503": [-0.021, -0.027, 154, 12, -1.5, -1.5], "6653": [-0.029, -0.05, 154, 18, -1.8, -1.8] }, "1404": { "3075": [-0.03, 0, 73, 2, -1.8, 1.6], "3083": [-0.023, 0, 73, 2, -1.5, 0.4], "3084": [-0.048, 0, 73, 6, -2.5, -2.8], "3089": [0.023, 0.012, 73, 29, 0.9, 0.4], "4628": [0.033, 0, 73, 5, 2.9, 0.2], "4645": [0.059, -0.045, 73, 27, 2.2, -1.3], "4646": [0.03, 6e-3, 73, 13, 1.4, 0.2], "3110": [0.024, 0, 73, 4, 2.1, 2.7], "3152": [0.021, 0, 73, 3, 2.2, 1.4], "3157": [-0.025, 0, 73, 7, -1.1, -0.3] }, "1405": { "3089": [0.024, -0.013, 40, 12, 0.9, -0.5], "6610": [0.032, 0, 40, 4, 2.5, -1.8], "3156": [0.026, 0, 40, 1, 2.7, -0.2], "3031": [-0.025, 0, 40, 2, -1.4, 0] }, "1406": { "6657": [-0.023, 0, 80, 8, -1.3, -0.3], "3089": [-0.038, -0.069, 80, 27, -1.3, -2.4], "4645": [-0.089, -0.025, 80, 11, -3.1, -1.1], "4646": [-0.049, 0, 80, 1, -2.7, 1.2], "3116": [-8e-3, -0.035, 80, 21, -0.3, -1.1], "3118": [0.094, -0.025, 80, 26, 4.2, -0.9], "3003": [0.048, 5e-3, 80, 16, 2.4, 0.2], "2503": [0.117, -0.018, 80, 35, 4.8, -0.7], "3068": [0.038, 0, 80, 2, 4.6, 1.5], "6653": [0.121, 0.037, 80, 51, 4.6, 1.2], "6655": [-0.057, 0, 80, 5, -2.8, -0.4] }, "1409": { "3084": [-0.023, 0, 56, 2, -1.6, 0.3], "3089": [4e-3, -0.022, 56, 22, 0.1, -0.8], "4628": [0.029, 0, 56, 3, 2.3, -0.7], "4645": [0.015, 0.02, 56, 17, 0.6, 0.7], "4005": [0.032, 0, 56, 6, 2.3, 0.3], "3003": [0.033, -8e-3, 56, 11, 1.6, -0.3], "6655": [0.017, 0.021, 56, 14, 0.7, 1.1] }, "1413": { "3075": [0.028, -0.012, 63, 15, 1.1, -0.5], "6665": [0.023, 0, 63, 6, 1.2, 0.7], "3083": [0.037, 0.014, 63, 15, 1.5, 0.5], "3084": [0.1, 0.011, 63, 36, 3.7, 1], "3089": [-0.022, 0, 63, 6, -1, -1.2], "6676": [-0.025, 0, 63, 4, -1.4, 0.6], "3119": [-0.03, 0, 63, 4, -1.5, 1.5], "2502": [0.05, 0.04, 63, 15, 2.1, 1.3], "4645": [-0.047, 0, 63, 4, -2.2, 0.3], "3153": [-0.023, 0, 63, 2, -1.6, 0.9], "3157": [-0.025, 0, 63, 2, -1.5, -1.2], "3065": [-0.023, 0, 63, 7, -1.1, -1] }, "1415": { "3087": [-5e-3, 0.034, 315, 11, -0.6, 1.3], "3089": [0.024, 1e-3, 315, 110, 1.3, 0], "6676": [0.02, 0.051, 315, 54, 1.4, 1.7], "3094": [-7e-3, 0.028, 315, 17, -0.7, 0.9], "3100": [-6e-3, -0.036, 315, 12, -0.6, -1.3], "4645": [0.01, 0.053, 315, 79, 0.6, 1.9], "4646": [-0.017, 0.049, 315, 21, -1.3, 1.5], "3115": [-0.021, -0.044, 315, 15, -2, -1.6], "3116": [8e-3, 0.047, 315, 35, 0.6, 1.5], "3118": [-6e-3, 0.046, 315, 35, -0.5, 1.5], "3124": [-9e-3, -0.031, 315, 13, -0.9, -1.1], "3153": [0.015, -0.046, 315, 38, 1.1, -1.4], "3157": [-0.018, -0.053, 315, 22, -1.3, -1.7], "3161": [-3e-3, 0.047, 315, 17, -0.3, 1.6], "3003": [-8e-3, -0.049, 315, 24, -0.6, -1.6], "3004": [-0.025, 0.041, 315, 27, -2.2, 1.3], "2503": [0.013, 0.056, 315, 66, 0.9, 2.3], "3031": [0.033, -0.026, 315, 86, 2.3, -0.8], "3036": [-0.023, -0.01, 315, 22, -1.8, -0.6], "6653": [0.055, 0.021, 315, 102, 3.5, 0.7] }, "1416": { "3084": [-0.021, 0, 103, 5, -1.7, 0.4], "3085": [-0.022, 0, 103, 3, -1.8, -1.4], "3089": [0.037, 8e-3, 103, 41, 1.4, 0.3], "6676": [-0.039, 0, 103, 4, -2.2, -0.1], "4645": [0.035, -0.028, 103, 34, 1.4, -0.8], "4646": [0.029, 0.019, 103, 18, 1.4, 0.6], "3118": [0.026, -0.034, 103, 18, 1.4, -1.3], "3153": [-0.028, 0, 103, 7, -1.6, -0.8], "3157": [0.021, 0.033, 103, 15, 1, 1.2], "6655": [4e-3, -0.039, 103, 21, 0.2, -1.9], "3031": [-0.039, -7e-3, 103, 13, -2.2, -0.2], "3036": [-0.026, 0, 103, 3, -1.7, -0.4] }, "1420": { "3083": [-0.02, 5e-3, 219, 10, -1.6, 0.2], "3089": [-0.07, -0.038, 219, 22, -3.7, -1.3], "3107": [0.014, -0.067, 219, 34, 0.7, -2.6], "4645": [-0.021, -2e-3, 219, 21, -1.3, -0.1], "3116": [-0.017, 0.035, 219, 13, -1.5, 1.2], "3118": [-0.016, -0.025, 219, 20, -1, -1], "3153": [-0.023, 0, 219, 4, -2.2, -1.1], "3165": [-0.031, 0, 219, 3, -2.3, -0.4], "3222": [0.011, -0.022, 219, 11, 1.1, -0.9], "4005": [-0.047, -0.011, 219, 12, -3, -0.4], "3504": [0.119, -0.025, 219, 81, 5.6, -0.8], "3003": [-0.044, 2e-3, 219, 14, -2.7, 0.1], "2503": [-2e-3, -0.021, 219, 12, -0.2, -0.9], "6617": [0.083, 0.048, 219, 124, 4.1, 1.9], "6621": [0.065, -0.019, 219, 63, 3.1, -1.1], "2526": [0.11, 2e-3, 219, 130, 5.2, 0.1], "6655": [-0.043, -0.026, 219, 23, -2.4, -1.3] }, "1421": { "3075": [0.035, 0, 30, 9, 1.4, -0.2], "6665": [0.05, 0, 30, 7, 2.5, -1.2], "4645": [0.03, 0, 30, 6, 1.5, -0.5], "6695": [0.03, 0, 30, 4, 2, 1.2], "3137": [0.02, 0, 30, 1, 2.3, -0.3], "2502": [-0.044, 0, 30, 3, -1.7, 0.2], "3143": [-0.023, 0, 30, 1, -1.2, -0.6], "3031": [-0.024, 0, 30, 1, -1.6, 0.4] }, "1996": { "3074": [1e-3, 0.022, 257, 12, 0.1, 0.8], "3078": [0.114, 0, 257, 62, 7, 0], "6662": [0.036, 0, 257, 8, 4.3, 0.6], "6665": [-0.027, 0, 257, 2, -2.6, -0.5], "3087": [5e-3, 0.041, 257, 13, 0.5, 1.8], "6672": [-6e-3, -0.052, 257, 12, -0.6, -2.3], "3089": [-0.023, -0.036, 257, 37, -1.4, -1.2], "6676": [-0.037, -0.039, 257, 27, -2.3, -1.3], "3091": [-0.01, -0.032, 257, 11, -0.9, -1.3], "3100": [0.076, 0.07, 257, 35, 6.5, 2.1], "6692": [-0.021, 0, 257, 2, -2.6, 1.1], "4645": [-0.032, 0.011, 257, 21, -2.1, 0.4], "4646": [-0.024, 0, 257, 8, -2.1, -0.3], "3115": [0.02, -3e-3, 257, 24, 1.8, -0.1], "3118": [-0.025, 0, 257, 3, -2.5, -0.5], "3124": [3e-3, -0.063, 257, 16, 0.3, -2.2], "6333": [-0.033, -0.052, 257, 24, -2.2, -1.7], "3302": [-0.022, 0, 257, 5, -2.2, -0.7], "3508": [0.078, 0.039, 257, 53, 5.6, 2.3], "3004": [-0.023, -0.027, 257, 32, -1.7, -0.9], "2503": [-0.021, 0, 257, 4, -2.2, -2.2], "2510": [0.061, 0.055, 257, 40, 4.5, 1.8], "2517": [-0.01, -0.057, 257, 12, -0.8, -2.1], "3031": [0.029, -0.034, 257, 68, 1.8, -1], "3033": [0.025, -0.02, 257, 21, 2.2, -1], "3065": [-6e-3, -0.027, 257, 13, -0.5, -1.1], "6653": [-0.034, -0.032, 257, 11, -2.6, -1.1] }, "2001": { "3089": [0.049, -0.046, 28, 12, 2, -1.9], "6676": [0.041, 0, 28, 7, 2.1, 0.1], "4646": [0.032, 0, 28, 5, 1.7, 1.4], "2503": [-0.025, 0, 28, 1, -1.4, 0.5], "2524": [0.022, 0, 28, 1, 3, 1.2], "3165": [0.023, 0, 28, 3, 1.6, -0.5] }, "2002": { "3089": [-0.073, 0, 32, 8, -2.4, -0.9], "4628": [0.022, 0, 32, 2, 1.6, 1.9], "4645": [0.054, -0.014, 32, 15, 1.8, -0.5], "4646": [0.074, 0, 32, 8, 3.5, -0], "3118": [0.02, 0, 32, 6, 0.9, -2.2], "2503": [-0.023, 0, 32, 6, -1, -0.2], "3157": [-0.021, 0, 32, 4, -0.8, 0.6], "6617": [-0.022, 0, 32, 1, -1.9, 0.3], "6653": [-0.022, 0.023, 32, 10, -0.9, 0.9], "6655": [0.022, 0, 32, 9, 0.9, 0.6] }, "2004": { "3089": [-0.056, 0, 70, 3, -2.4, -1.1], "3107": [0.022, -0, 70, 13, 0.9, -0], "4005": [-0.043, 0, 70, 4, -1.9, -0.9], "3109": [-0.024, 0, 70, 1, -1.5, -0.5], "3116": [-0.035, 0, 70, 2, -2.3, 1.1], "3118": [-0.024, 0, 70, 5, -1.2, 0.2], "3504": [0.177, 0.025, 70, 39, 5.9, 0.9], "2503": [-0.027, 0, 70, 1, -2, 0.7], "6616": [0.064, -0.017, 70, 20, 2.4, -0.7], "6617": [0.134, 0.024, 70, 54, 4.8, 0.8], "6620": [0.051, 2e-3, 70, 17, 1.9, 0.1], "6621": [0.105, -0.027, 70, 29, 3.5, -1.6], "2526": [0.073, -1e-3, 70, 48, 2.5, -0], "6653": [-0.031, 0, 70, 3, -1.8, -1.5], "6655": [-0.062, 0, 70, 2, -2.8, 0.6] }, "2005": { "3089": [-0.012, 0.034, 99, 12, -0.7, 1.4], "6676": [-0.027, 0.01, 99, 14, -1.3, 0.5], "6692": [-0.025, 0.027, 99, 12, -1.2, 1.3], "6694": [0.021, 0, 99, 8, 1.4, 0.1], "6696": [0.023, 0.037, 99, 11, 1.6, 1.7], "6698": [0.021, 0, 99, 7, 1.4, 0.5], "6699": [0.04, 0.012, 99, 10, 2.5, 0.5], "6333": [0.063, -1e-3, 99, 33, 2.6, -0], "6610": [-5e-3, -0.056, 99, 22, -0.2, -2.2], "2517": [0.01, -0.034, 99, 12, 0.5, -1.2], "3031": [-0.025, -0.034, 99, 12, -1.3, -1.2], "3161": [-0.024, 0, 99, 8, -1.3, -0.1], "3033": [-0.022, 0, 99, 1, -1.7, -0.3], "3053": [0.042, -0.026, 99, 11, 2.6, -1.2], "3065": [0.014, -0.02, 99, 10, 0.7, -0.9], "6653": [-0.034, 0, 99, 3, -2.5, -1.4] }, "2006": { "3075": [0.052, -0.034, 253, 82, 2.4, -1.3], "6664": [0.063, -0.026, 253, 46, 3.8, -0.7], "6665": [-0.027, -0.031, 253, 20, -1.6, -1.3], "3083": [0.088, -1e-3, 253, 81, 4.5, -0], "3084": [0.134, 0.017, 253, 174, 6.6, 1.6], "3089": [-0.045, -7e-3, 253, 13, -3.4, -0.3], "6676": [-0.011, 0.022, 253, 12, -1, 1], "6692": [-0.021, 0, 253, 3, -2.3, -0.4], "4645": [-0.035, -0.015, 253, 10, -2.8, -0.6], "3118": [-0.029, 0, 253, 7, -2.7, 0.5], "3119": [0.012, -0.029, 253, 31, 0.8, -0.9], "3143": [-2e-3, -0.022, 253, 24, -0.1, -0.8], "3153": [-0.024, 0, 253, 7, -2.3, -0.8], "3748": [0.019, -0.021, 253, 18, 1.5, -0.7], "6655": [-0.026, 0, 253, 6, -2.5, 1], "4646": [-0.028, 0, 253, 5, -2.7, 0.2], "2501": [0.038, 0.021, 253, 34, 2.9, 0.7], "2502": [0.042, -0.097, 253, 66, 2.1, -2.7], "6610": [0.027, -4e-3, 253, 27, 2.3, -0.1], "2517": [-0.03, 0, 253, 1, -3.2, 1], "3031": [-7e-3, 0.036, 253, 17, -0.6, 1.2], "3053": [0.021, -0.033, 253, 19, 1.8, -1.4], "3065": [0.036, -0.038, 253, 48, 2, -1.2], "3068": [-1e-3, 0.041, 253, 21, -0, 1.3], "6653": [-0.029, 0, 253, 7, -2.7, -0.3] }, "2008": { "3107": [0.022, 0, 44, 3, 2.1, 4.7], "4646": [-0.021, 0, 44, 1, -1.3, 0.7], "3116": [0.027, 0, 44, 8, 1.5, -2], "3118": [0.035, 0, 44, 9, 1.9, 0.2], "2503": [0.028, 0, 44, 9, 1.5, -1.4], "6655": [-0.031, 0, 44, 1, -1.8, 0.4], "3165": [0.044, 0, 44, 6, 2.5, -0.5], "6653": [0.074, 0.027, 44, 17, 3.4, 1] }, "2009": { "3087": [0.033, 0.022, 154, 17, 2.1, 0.8], "6672": [-0.021, -0.05, 154, 13, -1.2, -2], "3089": [0.085, -0.022, 154, 53, 3.9, -0.8], "6676": [-0.019, 0.032, 154, 23, -1, 1.2], "3091": [-0.027, 0, 154, 3, -2, -1.1], "4645": [0.04, 1e-3, 154, 36, 1.9, 0], "3115": [0.059, 0.015, 154, 34, 3.3, 0.5], "3118": [0.037, -2e-3, 154, 15, 2.9, -0.1], "2510": [0.022, -0.06, 154, 24, 1.4, -2], "3153": [5e-3, -0.023, 154, 38, 0.2, -0.7], "3031": [-0.033, -0.027, 154, 45, -1.5, -0.8], "3032": [-0.023, 0, 154, 9, -1.5, 0.7], "3036": [-0.031, -9e-3, 154, 11, -1.7, -0.5], "6653": [0.033, -4e-3, 154, 23, 2.1, -0.1], "6655": [0.048, 0.025, 154, 28, 2.8, 1.2] }, "2010": { "6665": [-0.022, 0, 326, 2, -2.6, -0.2], "3085": [0.063, 0.071, 326, 80, 4.2, 2.3], "3087": [7e-3, -0.045, 326, 25, 0.6, -1.7], "6672": [0.104, -0.036, 326, 83, 6.3, -1.1], "6673": [-0.025, 0, 326, 2, -2.8, -0.4], "3089": [-0.034, 0, 326, 6, -3.3, -1.1], "6675": [-0.01, 0.067, 326, 28, -0.9, 1.9], "4645": [-0.022, 0, 326, 4, -2.5, -0.7], "6695": [0, -0.057, 326, 11, 0, -2.4], "3124": [0.043, -0.072, 326, 50, 3.3, -2.3], "3004": [-6e-3, 0.028, 326, 21, -0.6, 0.9], "2512": [0.012, 0.034, 326, 20, 1.2, 1], "3153": [0.155, -7e-3, 326, 166, 7.6, -0.3], "3031": [0.089, -0.032, 326, 227, 4.5, -1.2], "3032": [-0.028, 0.016, 326, 43, -1.7, 0.8], "2523": [-0.014, 0.045, 326, 14, -1.2, 1.5], "3036": [-0.044, -0.01, 326, 59, -2.3, -0.4], "3046": [0.018, 0.106, 326, 17, 1.7, 3.9], "6653": [-0.02, 0, 326, 1, -2.7, -0.5] }, "2016": { "3072": [-0.028, 0, 113, 6, -1.6, -0.1], "3084": [-0.025, 0, 113, 5, -1.8, 0.8], "3085": [0.022, -0.036, 113, 11, 1.5, -1.4], "3087": [0.029, 0, 113, 6, 2.4, -0.1], "3089": [-0.029, -0.019, 113, 23, -1.3, -0.7], "6676": [-0.03, -0.027, 113, 14, -1.5, -1.2], "3100": [0.021, 0.069, 113, 11, 1.5, 2.9], "4645": [-0.02, -0.016, 113, 17, -1, -0.6], "4646": [-0.036, 0, 113, 3, -2.3, 0.6], "3115": [0.042, 0.052, 113, 13, 3, 2], "3118": [-3e-3, -0.049, 113, 10, -0.2, -2], "3124": [0.021, 0, 113, 8, 1.6, 1.3], "3135": [-0.035, 0, 113, 3, -2.2, -0.4], "3153": [0.029, -0.025, 113, 23, 1.4, -0.9], "3157": [8e-3, -0.032, 113, 11, 0.5, -1.3], "3508": [0.035, -0.016, 113, 13, 2.8, -1], "3003": [0.051, -0.017, 113, 16, 3.7, -0.6], "3004": [0.085, -6e-3, 113, 16, 6.4, -0.2], "2510": [0.032, 0.014, 113, 11, 2.4, 0.5], "3032": [-0.021, 0, 113, 4, -1.5, -1.2], "6655": [-0.016, -0.03, 113, 11, -0.9, -1.7] }, "2018": { "3084": [-0.045, 0, 209, 6, -3.8, 0.7], "3089": [0.058, -0.029, 209, 102, 2.6, -1], "6676": [-0.022, 6e-3, 209, 11, -1.8, 0.3], "3100": [0.064, 0.078, 209, 21, 5.1, 2.5], "4645": [0.023, -0.023, 209, 72, 1, -0.7], "4646": [-3e-3, 0.039, 209, 31, -0.2, 1.2], "3115": [0.118, 0.02, 209, 16, 12.3, 0.7], "3116": [6e-3, 0.029, 209, 16, 0.5, 1.1], "3135": [0.015, 0.028, 209, 34, 0.8, 1.8], "3157": [-0.037, -0.02, 209, 20, -2, -0.7], "3165": [0.018, -0.021, 209, 17, 1.2, -1.2], "3003": [-0.025, -0.029, 209, 16, -1.6, -1], "2503": [0.034, 0.017, 209, 43, 2, 0.6], "2510": [0.021, 0, 209, 9, 2.3, 0.5], "3031": [-0.031, 0.019, 209, 10, -2.4, 0.7], "2526": [6e-3, -0.038, 209, 15, 0.7, -1.5], "6653": [8e-3, -0.073, 209, 50, 0.4, -2.3] }, "2024": { "3078": [-0.024, 0, 60, 3, -1.3, 0.9], "3085": [-0.026, 0, 60, 1, -1.7, -1.4], "6676": [-0.026, 0.023, 60, 20, -0.9, 0.9], "3094": [0.04, 0.033, 60, 11, 2.1, 1.3], "6695": [-0.021, 0, 60, 2, -1.2, -0.3], "6696": [0.038, 0, 60, 8, 2.1, -0.3], "3508": [0.075, -3e-3, 60, 22, 3.3, -0.2], "3153": [-0.02, 0, 60, 6, -1, 0.4], "3157": [0.023, 0, 60, 2, 2.2, -1], "3031": [0.055, 0.018, 60, 45, 1.8, 0.5], "3032": [-0.02, 0, 60, 3, -1.1, 0.6], "3033": [0.037, 0.016, 60, 11, 1.6, 0.9], "3036": [-0.046, -1e-3, 60, 11, -1.5, -0.1], "6653": [-0.027, 0, 60, 2, -1.6, -1.1] }, "2026": { "3089": [6e-3, -0.025, 88, 22, 0.3, -0.9], "4633": [-0.021, 0, 88, 3, -1.5, 1.3], "4645": [0.033, 0.048, 88, 20, 1.6, 1.5], "6699": [0.024, 0.029, 88, 12, 1.3, 1], "3157": [0.03, -0.032, 88, 11, 1.7, -1.2], "3004": [-0.021, 0, 88, 2, -1.5, -0.3] }, "2031": { "3084": [-0.023, 0, 36, 9, -1, 0.5], "3089": [7e-3, -0.027, 36, 11, 0.3, -1.2], "4633": [0.027, 0, 36, 3, 1.7, 0.8], "4645": [0.042, -0.032, 36, 10, 1.7, -1.3], "3116": [0.027, 0, 36, 4, 1.7, 0.8], "3003": [-0.022, 0, 36, 1, -1.4, 0.3], "6333": [0.024, 0, 36, 4, 1.8, 0.9], "3135": [0.033, 0, 36, 5, 1.7, -0.6], "2503": [0.041, 0, 36, 8, 2.3, -0.8], "2504": [0.028, 0, 36, 5, 1.7, 0.2], "6653": [0.047, 7e-3, 36, 10, 2.1, 0.3] }, "2032": { "3072": [0.023, 0, 42, 2, 2.3, -0.3], "3075": [-0.047, 0, 42, 2, -2.1, 1.9], "6664": [0.028, 0, 42, 5, 1.5, 2.2], "3135": [0.027, 0, 42, 4, 1.6, -0.7], "2502": [-0.04, 0, 42, 2, -1.9, 0.2], "3065": [-0.026, 0, 42, 1, -1.3, -0.4] }, "2034": { "3072": [-0.021, 0, 35, 1, -1.5, -0.2], "3075": [-0.021, 0, 35, 2, -1.1, -0.6], "3084": [-0.055, 0, 35, 3, -3, 0.2], "3089": [0.055, -0.036, 35, 14, 2.4, -1.5], "6673": [0.024, 0, 35, 4, 1.7, 0.6], "4645": [0.067, -0.023, 35, 12, 2.9, -0.8], "3118": [0.021, 0, 35, 5, 1.1, 0.8], "2502": [-0.033, 0, 35, 1, -1.8, -0.7] }, "2042": { "3084": [-0.039, 0, 71, 2, -2.1, 0.3], "3089": [0.022, -0.021, 71, 19, 0.9, -0.8], "3102": [0.029, 0, 71, 3, 2.9, -0.5], "4645": [0.066, -0.017, 71, 19, 3, -0.6], "6695": [0.026, -0.052, 71, 10, 1.3, -1.9], "6696": [0.029, 0.023, 71, 12, 1.6, 0.9], "6698": [0.026, 5e-3, 71, 11, 1.3, 0.2], "6699": [0.074, 0.081, 71, 18, 3.1, 2.5], "6333": [-0.02, 0, 71, 8, -1, 0.2], "6610": [-0.035, 0, 71, 3, -1.9, -1.1], "3814": [0.028, 0, 71, 6, 1.7, 3.6] }, "2043": { "3075": [0.021, 0, 62, 6, 1.1, -1], "6664": [-0.022, 0, 62, 1, -1.5, -0.9], "3084": [0.025, 8e-3, 62, 15, 1.1, 0.7], "6676": [-0.024, 0, 62, 3, -1.4, 0.8], "6699": [0.037, 0, 62, 7, 2.6, 0.5], "3119": [-0.027, 0, 62, 1, -1.7, -1], "6610": [0.021, 0.038, 62, 10, 1, 1.5], "3031": [-0.031, 0, 62, 2, -1.8, 0.9], "2526": [0.023, 0.012, 62, 10, 1.5, 0.5] }, "2046": { "3089": [0.027, 0, 10, 4, 1.6, -0] }, "2054": { "3089": [0.011, -0.035, 42, 17, 0.4, -1.4], "4646": [-0.031, 0, 42, 2, -1.6, -0], "3135": [-0.023, 0, 42, 3, -1, -0.4], "3153": [-0.023, 0, 42, 2, -1.3, -0.8], "3157": [0.032, 0, 42, 7, 1.5, -1], "6653": [-0.022, 3e-3, 42, 10, -1, 0.1], "6655": [-0.022, 0, 42, 4, -1.2, 0.5] }, "2055": { "3072": [-0.027, 0, 67, 2, -1.6, -0.4], "3085": [-0.021, 0, 67, 1, -1.6, -1.4], "3089": [-6e-3, -0.029, 67, 24, -0.3, -1], "6696": [0.022, 0, 67, 6, 1.8, 1.1], "3003": [-0.02, 0, 67, 4, -1.1, 0.2], "3004": [0.022, 0, 67, 6, 1.5, -0], "3135": [-0.039, 0, 67, 5, -1.7, -0.5], "3153": [-0.02, 0, 67, 4, -1.1, 0.6], "3031": [-0.042, 0, 67, 9, -2.3, -1.5], "3033": [-0.021, 0, 67, 1, -1.4, -0.7], "3036": [-0.041, 0, 67, 1, -2.4, -0.9], "6653": [0.049, 0.012, 67, 10, 2.4, 0.4] }, "2062": { "6657": [0.028, 0, 63, 7, 1.8, -2.4], "3075": [-0.021, 0, 63, 6, -1, -0.3], "6665": [-0.023, 0, 63, 2, -1.3, 1.9], "3083": [-0.033, 0, 63, 5, -1.5, -0.3], "3084": [-0.056, 4e-3, 63, 11, -2.5, 0.5], "3089": [0.076, -0.056, 63, 26, 2.8, -1.9], "3094": [-0.021, 0, 63, 2, -1.4, -1.8], "4633": [-0.03, 0, 63, 1, -1.8, -0.6], "4645": [0.077, 0.029, 63, 23, 3, 1], "4646": [0.073, 0.014, 63, 15, 3.3, 0.5], "3118": [0.026, 5e-3, 63, 11, 1.1, 0.2], "3135": [-0.023, 0, 63, 3, -1.2, -0.5], "2502": [-0.038, 0, 63, 3, -1.9, -0.3], "2503": [-0.022, 0, 63, 3, -1.5, 0.5], "3153": [-0.021, 0, 63, 1, -1.5, 0.6], "6655": [0.06, 6e-3, 63, 16, 2.7, 0.4] }, "2063": { "6676": [-0.024, 0, 21, 1, -1.3, 0.3], "3100": [0.025, 0, 21, 4, 1.6, -1] }, "2064": { "3075": [0.028, 0, 56, 9, 1.3, -0.9], "3083": [-0.023, 0, 56, 4, -1.2, 1.6], "3089": [0.025, -0.041, 56, 16, 1, -1.5], "4645": [-0.024, 0, 56, 8, -1, 1.7], "3119": [-0.027, 0, 56, 1, -1.5, -1.4], "3135": [0.026, 0, 56, 6, 1.4, -0.6], "2502": [-0.043, 0, 56, 2, -2.1, 1.3], "2504": [0.038, 0, 56, 7, 2.4, -0], "2517": [0.024, 0, 56, 7, 1.4, 0.7] }, "2065": { "3084": [-0.03, 0, 14, 1, -1.5, 0.1], "3089": [0.031, 0, 14, 3, 1.9, 0.4], "3748": [0.044, 0, 14, 3, 2.6, -0.6], "6698": [0.028, 0, 14, 0, 3.1, 0], "3146": [0.024, 0, 14, 1, 2.1, 0.7], "3153": [-0.033, 0, 14, 1, -1.4, -0.9], "3157": [0.035, 0, 14, 1, 2.5, -0.4] }, "2072": { "3072": [-0.022, 0, 74, 1, -1.6, -0.3], "3084": [-0.024, 0, 74, 4, -1.6, 0.3], "6672": [-0.021, 0, 74, 1, -1.5, 0.9], "3089": [0.042, -0.044, 74, 28, 1.6, -1.4], "6676": [0.022, 0, 74, 8, 1.3, -0.5], "4628": [0.024, 0, 74, 4, 1.8, -0.8], "3100": [0.049, 0.01, 74, 11, 2.9, 0.4], "4646": [0.028, 0.012, 74, 12, 1.3, 0.4], "4005": [0.034, 0, 74, 7, 2.8, 1.6], "3115": [0.04, 0, 74, 6, 2.7, -0.9], "3118": [0.037, 9e-3, 74, 10, 1.8, 0.5], "3153": [-0.044, 0, 74, 5, -2.2, -2.1], "3157": [-0.021, 0, 74, 5, -1.1, -0.2], "3031": [-0.027, 0, 74, 7, -1.6, -0.7], "3161": [-0.024, 0, 74, 1, -1.8, -0.3], "6653": [-0.026, 0, 74, 6, -1.4, -0.8] }, "2073": { "6657": [-0.021, 0, 71, 6, -1.4, 0.6], "3083": [-0.031, 0, 71, 1, -2.1, -1.5], "3084": [-0.048, 0, 71, 6, -2.3, 0.5], "3089": [0.011, -0.026, 71, 21, 0.4, -1], "4645": [0.042, 0.031, 71, 17, 1.9, 1.1], "2503": [-0.021, 0, 71, 2, -1.4, 0.7], "2510": [0.025, 0, 71, 7, 1.7, -0.2], "6653": [9e-3, -0.039, 71, 10, 0.5, -1.5] }, "2076": { "3075": [0.034, 0.021, 58, 13, 1.4, 0.9], "6662": [0.021, 0, 58, 2, 2.5, 0.6], "6664": [0.02, 0, 58, 8, 1, 1.4], "3084": [0.032, 0.012, 58, 25, 1.2, 1], "3089": [-0.044, 0, 58, 9, -2, -1.2], "6676": [-0.029, 0, 58, 1, -2, 0.5], "4629": [0.021, 0, 58, 6, 1.4, 0], "4645": [-0.045, 0, 58, 4, -2.1, -0.5], "4646": [-0.028, 0, 58, 3, -1.4, 0.4], "6695": [0.025, 0, 58, 3, 1.9, 0.7], "6698": [0.028, 0, 58, 1, 2.9, -0.7], "3110": [0.025, 0, 58, 5, 1.8, 0.2], "3118": [-0.045, 0, 58, 2, -2.5, 0.6], "3152": [0.025, 0, 58, 4, 1.9, -0.8], "3157": [-0.032, 0, 58, 3, -1.6, 1.3], "6653": [-0.033, 0, 58, 1, -1.9, 0.9] }, "2077": { "3075": [0.032, 7e-3, 166, 32, 1.6, 0.3], "6665": [0.014, -0.037, 166, 15, 0.9, -1.7], "3083": [-0.012, -0.024, 166, 21, -0.7, -0.8], "3089": [-0.019, 0.033, 166, 26, -1.1, 1.1], "6676": [-0.039, 0, 166, 1, -3.2, 0.2], "4645": [0.013, 0.032, 166, 23, 0.8, 1], "6699": [-0.022, 0, 166, 3, -1.9, -0.5], "3118": [0.025, 0.024, 166, 25, 1.5, 0.9], "3119": [0.029, 0.044, 166, 19, 1.9, 1.4], "6695": [-0.02, 0, 166, 1, -1.9, 0.4], "3153": [-0.026, 0, 166, 6, -2, -2.1], "3157": [-0.025, 0, 166, 9, -1.6, -0.9], "6333": [-4e-3, 0.029, 166, 17, -0.3, 0.9], "2501": [-0.023, 0, 166, 6, -1.8, 0.9], "2502": [0.037, -0.01, 166, 32, 2, -0.3], "3031": [-0.029, 0, 166, 1, -2.5, 1], "3053": [0.013, -0.024, 166, 11, 1, -1.3], "3065": [0.064, -2e-3, 166, 38, 3.3, -0.1], "6653": [0.015, -0.06, 166, 24, 0.9, -1.9] }, "2078": { "3075": [-0.063, 0, 52, 1, -2.9, -0.8], "6664": [0.021, 0, 52, 3, 1.3, 1.7], "3083": [-0.028, 0, 52, 2, -1.5, 1.3], "3084": [-0.02, -0.028, 52, 13, -0.8, -2.8], "6676": [-0.024, 0, 52, 2, -1.3, 0.6], "6696": [0.037, 0, 52, 7, 2.5, 1.8], "6699": [0.024, 0, 52, 4, 1.7, -0.5], "6695": [-0.024, 0, 52, 1, -1.5, -1], "4401": [0.022, 0, 52, 2, 1.4, -0.2], "6333": [-0.022, 0, 52, 5, -1.1, -0.5], "2502": [-0.042, 0, 52, 3, -2, -0.7], "2517": [-0.026, 0, 52, 1, -1.6, -0.5], "3065": [-0.025, 0, 52, 3, -1.2, 2], "3071": [0.025, 0, 52, 4, 1.7, -0.1] }, "2080": { "3075": [-0.037, 0, 45, 5, -1.6, -0.6], "6664": [-0.035, 0, 45, 1, -1.8, -0.7], "6665": [0.04, 0, 45, 6, 2.1, -0.9], "3083": [-0.022, 0, 45, 4, -1, 0.6], "3089": [0.062, -0.035, 45, 15, 3, -1.4], "6676": [-0.032, 0, 45, 1, -1.9, 0.5], "3100": [0.023, 0, 45, 4, 1.6, 1.4], "4645": [0.039, -0.01, 45, 10, 1.9, -0.4], "3143": [-0.025, 0, 45, 1, -1.4, 3.3], "3065": [-0.028, 0, 45, 2, -1.5, -0.8], "6653": [0.021, 0, 45, 5, 1.3, 0.1] }, "2082": { "3084": [0.041, 0.013, 76, 26, 1.7, 1], "3087": [0.026, 0, 76, 5, 2.2, -0.2], "3089": [-0.031, 0, 76, 4, -1.6, -1.2], "3118": [-0.021, 0, 76, 2, -1.6, -1.4], "6333": [-0.024, 3e-3, 76, 14, -1, 0.1], "3153": [-0.022, 0, 76, 5, -1.2, 0.7], "3157": [-0.026, 0, 76, 0, -1.8, 0], "3065": [0.063, -0.025, 76, 21, 2.5, -0.9] }, "2083": { "6657": [-0.024, 0, 315, 7, -2.6, -0.9], "3083": [-0.024, 0, 315, 0, -3, 0], "3084": [-0.046, -6e-3, 315, 11, -3.8, -0.4], "3089": [0.071, -0.032, 315, 137, 4, -1.2], "3100": [-6e-3, 0.023, 315, 21, -0.6, 0.8], "3102": [0.023, 0, 315, 7, 2.8, -0.7], "6692": [-0.01, -0.054, 315, 14, -1, -2.4], "4645": [0.078, 0.039, 315, 116, 4.3, 1.3], "4646": [0.056, 0.057, 315, 67, 3.6, 1.7], "6695": [8e-3, -0.044, 315, 20, 0.8, -1.3], "6696": [0.023, -0.045, 315, 43, 2.1, -1.6], "6698": [0.018, -0.021, 315, 17, 1.9, -0.7], "6699": [0.049, 0.075, 315, 34, 4.5, 2.2], "3118": [0.021, -0.023, 315, 40, 1.6, -0.8], "3135": [9e-3, -0.026, 315, 42, 0.6, -1.6], "3142": [0.011, -0.021, 315, 11, 1.4, -0.8], "3153": [-5e-3, 0.024, 315, 19, -0.5, 0.9], "3157": [1e-3, 0.029, 315, 42, 0.1, 0.8], "6333": [-6e-3, -0.061, 315, 25, -0.5, -2], "6655": [0.036, 0.027, 315, 74, 2.4, 1.6], "3004": [-4e-3, 0.042, 315, 13, -0.4, 1.4], "2510": [-6e-3, -0.05, 315, 11, -0.7, -2.2], "6610": [-8e-3, -0.04, 315, 11, -0.9, -1.5], "3036": [-0.021, -0.022, 315, 11, -1.9, -1.2], "3065": [-0.022, 0, 315, 4, -2.6, -0.9] }, "2087": { "3089": [-2e-3, -0.09, 289, 106, -0.1, -3.3], "4645": [0.039, 3e-3, 289, 85, 2, 0.1], "4646": [-0.021, 0.057, 289, 26, -1.4, 1.7], "6694": [-6e-3, -0.025, 289, 11, -0.7, -1], "3116": [-3e-3, -0.035, 289, 32, -0.3, -1], "3118": [3e-3, 0.073, 289, 38, 0.2, 2.7], "6655": [0.039, -9e-3, 289, 75, 2.4, -0.5], "4005": [0.014, 0.047, 289, 16, 1.5, 1.7], "3504": [-8e-3, 0.075, 289, 12, -0.8, 3.2], "3004": [-2e-3, -0.038, 289, 17, -0.2, -1.4], "3031": [-0.022, 3e-3, 289, 17, -2.2, 0.1], "6617": [-0.032, 0.013, 289, 15, -3.6, 0.5], "2526": [-0.026, -0.066, 289, 18, -2.7, -2.5], "3065": [-2e-3, -0.028, 289, 13, -0.2, -1.2], "6653": [0.015, 0.043, 289, 73, 1, 1.4] }, "2088": { "3075": [-0.02, -0.026, 82, 10, -0.9, -1.3], "6664": [0.031, 0.038, 82, 11, 1.8, 1.4], "3083": [0.05, -5e-3, 82, 15, 2.5, -0.2], "3089": [0.027, -0.026, 82, 24, 1.2, -0.9], "4645": [0.032, 0.01, 82, 20, 1.5, 0.3], "4646": [0.031, 0.028, 82, 14, 1.5, 0.9], "2502": [3e-3, 0.048, 82, 12, 0.2, 1.7], "2504": [0.025, 0, 82, 9, 1.5, -0.6], "3165": [0.022, 0, 82, 6, 1.7, -0.7], "3068": [-0.021, 0, 82, 2, -1.4, -0.5] }, "2089": { "3089": [-0.034, 0, 41, 5, -1.5, -0.1], "3157": [-0.024, 0, 41, 1, -1.3, -0.4], "6616": [0.026, 0, 41, 4, 2, 1.6], "3036": [0.033, 0, 41, 6, 2, 0.2] }, "2091": { "6676": [-0.071, 0, 162, 7, -4.1, -0.2], "3091": [-0.025, 0, 162, 1, -2.2, -0.2], "6692": [9e-3, 0.079, 162, 21, 0.5, 3], "6696": [-0.028, 1e-3, 162, 10, -2, 0.1], "6699": [-0.027, 0, 162, 4, -2, -1.3], "3153": [4e-3, -0.027, 162, 20, 0.2, -0.9], "3157": [-0.021, 0, 162, 3, -1.8, -1.7], "6333": [0.041, -0.061, 162, 53, 1.8, -1.9], "2501": [0.033, 0.031, 162, 19, 2.2, 1.1], "2502": [-0.012, -0.021, 162, 11, -0.8, -0.8], "2510": [-0.027, 0, 162, 5, -2.3, -0.3], "6610": [0.073, 0.055, 162, 51, 3.4, 1.9], "2517": [8e-3, 0.042, 162, 19, 0.5, 1.4], "3053": [0.029, 4e-3, 162, 16, 1.9, 0.2] }, "2095": { "3072": [-0.028, 0, 95, 2, -2, -0.4], "6665": [0.03, 0, 95, 6, 2.2, -0.9], "3089": [-0.019, 0.083, 95, 20, -0.9, 2.8], "6676": [0.036, -2e-3, 95, 18, 2, -0.1], "4645": [-5e-3, -0.073, 95, 18, -0.3, -2.5], "3118": [-0.03, 0, 95, 4, -1.8, 0.7], "6655": [-3e-3, 0.021, 95, 15, -0.2, 1.3], "3031": [4e-3, -0.028, 95, 18, 0.2, -0.9] }, "2096": { "3072": [6e-3, -0.027, 121, 22, 0.2, -1.5], "3073": [0.023, 0, 121, 5, 2.1, -0.6], "3085": [0.02, 0.018, 121, 34, 0.9, 0.6], "6672": [0.024, -0.044, 121, 17, 1.2, -1.5], "3089": [-0.037, 0, 121, 6, -2.2, -1.5], "4646": [-0.024, 0, 121, 1, -2.1, -1.3], "4645": [-0.044, 0, 121, 3, -2.7, 0.9], "3118": [-0.048, 0, 121, 2, -3.1, 0.6], "3124": [0.037, -5e-3, 121, 17, 2.2, -0.2], "3153": [0.055, 8e-3, 121, 47, 2, 0.2], "3031": [0.013, -0.078, 121, 60, 0.5, -2.2], "3032": [0.066, 0.022, 121, 31, 2.9, 1.4], "3036": [-0.012, -0.021, 121, 19, -0.5, -1], "3302": [0.027, 4e-3, 121, 13, 1.7, 0.3], "6653": [-0.023, 0, 121, 1, -1.9, 3] }, "2098": { "3074": [-0.02, 0, 101, 3, -1.4, -0.9], "6665": [-0.022, 0, 101, 2, -1.4, 1.5], "3084": [0.026, 0.013, 101, 23, 1.3, 1], "3089": [0.026, -0.052, 101, 18, 1.5, -2.1], "3100": [-0.025, 0, 101, 3, -1.8, 0.7], "4645": [0.036, 0.036, 101, 17, 2, 1.2], "6696": [-0.027, 0, 101, 6, -1.8, 0.2], "6692": [-0.03, 0, 101, 3, -1.9, -1.6], "6333": [-0.013, -0.032, 101, 14, -0.6, -1.2], "2504": [-0.026, 0, 101, 1, -2, -0.5], "6610": [1e-3, 0.048, 101, 12, 0.1, 1.9], "3036": [-0.031, 0, 101, 3, -1.9, -0.7] }, "2099": { "3074": [-0.023, 0, 126, 6, -1.5, -1.5], "3089": [0.03, 0.043, 126, 22, 1.8, 1.7], "6676": [-0.017, 0.042, 126, 21, -0.8, 1.9], "3100": [0.023, 0, 126, 10, 1.9, 0], "6692": [8e-3, 0.02, 126, 18, 0.4, 0.8], "4645": [1e-3, 0.03, 126, 13, 0.1, 1], "6694": [8e-3, -0.035, 126, 13, 0.5, -1.3], "3748": [-0.03, 0, 126, 2, -2.1, -1.3], "6699": [0.026, 0.036, 126, 16, 1.5, 1.2], "6698": [-0.025, 0, 126, 4, -1.6, 0.7], "3153": [0.011, 0.053, 126, 14, 0.7, 2], "6610": [0.022, 0.01, 126, 25, 1.1, 0.4], "2517": [0.024, -0.017, 126, 13, 1.5, -0.6], "3031": [-0.013, -0.048, 126, 14, -0.7, -1.7], "3071": [-0.034, 0, 126, 0, -2.4, 0] }, "2100": { "3075": [-2e-3, -0.022, 276, 11, -0.2, -1], "3084": [-0.012, -0.026, 276, 27, -1, -2], "3085": [-0.026, 0, 276, 2, -3.2, 0.2], "3089": [-7e-3, -0.03, 276, 86, -0.4, -1], "6676": [-5e-3, 0.026, 276, 22, -0.4, 1], "4633": [-7e-3, 0.062, 276, 14, -0.7, 2.3], "3100": [-0.012, -0.04, 276, 10, -1.1, -1.6], "6692": [2e-3, 0.021, 276, 10, 0.2, 1], "4645": [0.044, 0.087, 276, 78, 2.4, 2.7], "3116": [0.025, 0.037, 276, 34, 2.1, 1.1], "3118": [0.026, 0.026, 276, 39, 1.9, 0.9], "3153": [-0.027, -2e-3, 276, 14, -2.3, -0.1], "3165": [0.034, -0.027, 276, 22, 2.9, -1.4], "6333": [-9e-3, -0.088, 276, 19, -0.8, -2.8], "3504": [-0.021, 0, 276, 1, -2.8, -0.6], "3003": [-5e-3, -0.074, 276, 21, -0.4, -2.5], "3004": [0.021, 9e-3, 276, 24, 2, 0.3], "2502": [-0.02, 0, 276, 6, -2.2, -0.1], "2503": [0.021, -0.014, 276, 44, 1.6, -0.6], "3031": [-0.03, 0.025, 276, 22, -2.4, 0.8], "3036": [-0.024, 0, 276, 4, -2.5, 1.8], "3053": [1e-3, 0.052, 276, 11, 0.1, 2.4], "6653": [0.031, -0.046, 276, 62, 2, -1.4] }, "2102": { "6657": [-0.021, 0, 152, 0, -2.1, 0], "3075": [0.047, -3e-3, 152, 61, 1.7, -0.1], "6664": [0.039, 0.029, 152, 27, 1.8, 0.9], "6665": [0.036, 2e-3, 152, 25, 1.7, 0.1], "3083": [0.075, -0.025, 152, 60, 2.9, -0.8], "3084": [0.147, 9e-3, 152, 132, 6, 0.9], "3089": [-0.047, 0, 152, 3, -3.3, -1], "4633": [-0.029, 0, 152, 3, -2.2, 0.1], "3748": [-0.034, 0, 152, 5, -2.2, -0.6], "3109": [0.02, 0, 152, 2, 2.1, 0.4], "4645": [-0.041, 0, 152, 1, -3.1, -0.3], "3118": [-0.028, 0, 152, 4, -2.2, 1.2], "3119": [-0.037, 0.018, 152, 20, -1.7, 0.6], "6333": [-0.026, 0, 152, 2, -2.3, -0.8], "2501": [-0.012, 0.024, 152, 15, -0.8, 0.9], "2502": [0.083, -0.014, 152, 61, 3.2, -0.4], "3143": [0.031, -0.056, 152, 24, 1.5, -2.1], "2504": [0.025, -0.062, 152, 29, 1.1, -2.1], "3065": [-0.011, -0.043, 152, 25, -0.5, -1.4], "3068": [0.065, 0.062, 152, 24, 3.4, 1.9] }, "2103": { "3072": [-0.027, 0, 190, 2, -2.5, -0.2], "3084": [-0.022, 0, 190, 1, -3, 0.1], "6672": [-0.024, 0, 190, 1, -2.4, -0.9], "3089": [0.086, -0.034, 190, 96, 3.5, -1.2], "4628": [0.037, 0.033, 190, 13, 3, 1.3], "4645": [0.078, 3e-3, 190, 77, 3.2, 0.1], "6695": [-0.026, 0, 190, 0, -2.4, 0], "3116": [0.015, 0.035, 190, 31, 0.9, 1.1], "3118": [0, 0.04, 190, 26, 0, 1.4], "3124": [-0.026, 0, 190, 2, -2.6, -0.2], "3508": [-0.023, 0, 190, 2, -2.7, 0.2], "3003": [-0.012, -0.029, 190, 20, -0.7, -1], "3004": [-7e-3, 0.058, 190, 17, -0.6, 2.1], "3137": [0.02, 0, 190, 3, 2.2, -1], "2503": [0.063, 0.018, 190, 66, 3, 0.7], "3153": [-0.04, 0, 190, 5, -2.9, -0.4], "3031": [-0.059, -0.057, 190, 12, -3.9, -2], "3036": [-0.024, 0, 190, 4, -2.1, -0.8], "3165": [0.021, -2e-3, 190, 23, 1.3, -0.2], "6653": [0.081, 0.035, 190, 82, 3.7, 1.1], "6655": [0.046, 0.042, 190, 61, 2.2, 2.1] }, "2104": { "3083": [-0.024, 0, 71, 2, -1.5, 0.9], "3085": [0.026, 0, 71, 6, 1.8, 1.1], "3089": [-0.023, 0, 71, 5, -1.1, 0.5], "3107": [-0.014, -0.028, 71, 12, -0.5, -1.4], "4005": [-0.047, 0, 71, 5, -2.2, -0.2], "3118": [-0.026, 0, 71, 4, -1.4, 1.2], "3504": [0.113, 0.017, 71, 35, 3.6, 0.6], "3003": [-0.035, 0, 71, 3, -1.7, -1.6], "6616": [0.105, 0.012, 71, 25, 3.8, 0.5], "6617": [0.113, 0.023, 71, 58, 4, 0.8], "6620": [-0.047, 0, 71, 8, -1.7, -1.5], "6621": [0.077, -0.023, 71, 29, 2.5, -1.4], "2526": [0.084, 0.017, 71, 54, 2.8, 0.6], "2524": [-0.033, 0, 71, 0, -1.9, 0], "3190": [-0.021, 0, 71, 1, -1.1, -0.5], "6655": [-0.028, 0, 71, 5, -1.4, 0.9] }, "2107": { "3084": [0.021, 0, 47, 5, 1, 0.5], "3089": [-0.026, 0, 47, 3, -1.5, -0.9], "6676": [-0.062, 0, 47, 4, -2.7, -2.1], "4633": [0.025, 0, 47, 5, 1.8, -0.3], "4645": [-0.022, 0, 47, 2, -1.3, -1.5], "6695": [-0.024, 0, 47, 1, -1.4, -1.1], "6333": [0.034, -8e-3, 47, 17, 1.2, -0.3], "6610": [0.072, 0.034, 47, 18, 2.9, 1.5], "2517": [0.037, -0.042, 47, 10, 1.6, -1.7], "3031": [-0.027, 0, 47, 7, -1.3, 1.1], "3161": [0.039, -6e-3, 47, 10, 1.8, -0.2], "3065": [0.021, 0, 47, 8, 0.9, -0.4], "3071": [0.027, 0, 47, 4, 1.8, -0.4] }, "2111": { "3078": [0.061, 0.019, 85, 23, 2.6, 0.8], "6672": [-0.024, 0, 85, 1, -1.8, 0.7], "3089": [-0.032, 0, 85, 5, -1.6, 0.1], "6676": [0.035, 0, 85, 9, 2.2, 0.1], "3748": [-0.027, 0, 85, 2, -1.5, -0.6], "6699": [0.021, 0, 85, 0, 1.9, 0], "3118": [-0.023, 0, 85, 2, -1.6, 0.6], "3508": [0.037, 0, 85, 6, 3.5, 0.6], "3124": [-0.041, 0, 85, 1, -2.9, 0.7], "6333": [0.027, 0.014, 85, 22, 1.1, 0.4], "2501": [-0.033, 0, 85, 4, -1.7, 1.1], "2502": [-0.022, 0, 85, 2, -1.4, 2.9], "6610": [0.052, 0.021, 85, 31, 2, 0.7], "3031": [0.037, 0.021, 85, 11, 1.9, 0.7], "3065": [0.028, -0.051, 85, 17, 1.2, -1.7], "6653": [-0.046, 0, 85, 2, -2.5, 1.2], "3071": [0.023, 0, 85, 9, 1.3, -0.1] }, "2115": { "3075": [0.028, 0, 31, 8, 1.1, 0.9], "3084": [0.124, -7e-3, 31, 21, 4.9, -0.6], "3089": [-0.034, 0, 31, 1, -1.7, -0.6], "4645": [-0.02, 0, 31, 1, -1.3, -1.2], "6333": [-0.021, 0, 31, 1, -1.3, -0.5], "2501": [0.042, 0, 31, 4, 2.7, -1], "3031": [-0.021, 0, 31, 1, -1.2, 0.9] }, "2116": { "3075": [-4e-3, 0.026, 251, 16, -0.4, 1.2], "3078": [-0.021, 0.029, 251, 10, -2, 1.5], "3083": [-0.013, -0.029, 251, 11, -1.2, -1.1], "3084": [-0.044, 0.012, 251, 27, -3.3, 1], "6676": [0.025, 0.036, 251, 44, 1.7, 1.4], "6692": [-1e-3, -0.025, 251, 11, -0.1, -1], "4645": [0.036, 0.044, 251, 59, 2.2, 1.3], "6695": [-6e-3, -0.042, 251, 10, -0.6, -1.6], "6696": [-1e-3, -0.021, 251, 14, -0.1, -0.8], "3116": [-0.011, -0.065, 251, 15, -1.1, -2.2], "3118": [4e-3, 0.054, 251, 21, 0.3, 2.1], "3119": [-0.024, 0, 251, 5, -2.4, -2], "3135": [0.029, -0.022, 251, 30, 2.1, -1.4], "3157": [0.012, -0.053, 251, 26, 0.8, -1.6], "6333": [0.018, 0.042, 251, 31, 1.4, 1.3], "3003": [-0.022, -0.018, 251, 12, -2, -0.7], "3004": [-0.01, -0.046, 251, 16, -0.9, -1.7], "2501": [-0.023, 0, 251, 4, -2.5, 0.8], "2502": [-0.03, 0, 251, 7, -2.6, -1.3], "6610": [6e-3, 0.029, 251, 23, 0.5, 1], "3031": [-0.01, -0.065, 251, 36, -0.7, -1.9], "6653": [0.014, 0.04, 251, 41, 1.1, 1.2] }, "2118": { "3089": [-0.027, -0.01, 38, 11, -0.9, -0.5], "4628": [0.033, 0, 38, 1, 2.7, -1], "4645": [0.022, -0.039, 38, 13, 0.8, -1.4], "3118": [0.128, 0.03, 38, 17, 5.2, 1.2], "2503": [0.063, 0.025, 38, 13, 2.7, 1.1], "3157": [-0.033, 0, 38, 2, -1.5, 0.4], "6653": [0.025, -7e-3, 38, 13, 1, -0.3] }, "2119": { "3072": [0.024, 0, 22, 3, 1.9, 2], "6333": [0.048, 0, 22, 7, 2.2, -0.6], "3156": [0.023, 0, 22, 1, 2.4, -0.5], "2517": [0.02, 0, 22, 3, 1.2, 0.2], "3031": [-0.023, 0, 22, 2, -1.4, 1.4] }, "2123": { "6657": [0.036, -3e-3, 143, 10, 3.2, -0.2], "3078": [-0.021, 0, 143, 2, -1.9, 0.9], "6665": [-0.022, 0, 143, 1, -2, -0.4], "3084": [-0.022, 0.01, 143, 12, -1.5, 0.8], "3085": [-0.02, 0, 143, 0, -2.1, 0], "6672": [-0.022, 0, 143, 1, -2.1, -0.5], "3089": [0.03, 9e-3, 143, 40, 1.4, 0.3], "6676": [-2e-3, -0.022, 143, 19, -0.1, -1], "4645": [6e-3, 0.042, 143, 25, 0.3, 1.3], "6695": [0.015, 0.034, 143, 10, 1.1, 1.3], "3153": [-0.029, 0, 143, 6, -2, -0.9], "3004": [0.067, 0.061, 143, 18, 5.1, 1.9], "2510": [0.017, -0.034, 143, 11, 1.5, -1.5], "6610": [-0.032, 0, 143, 5, -2.5, 1], "2517": [-0.02, 0, 143, 4, -1.6, -0.5], "3031": [-0.029, -0.035, 143, 15, -1.9, -1.2], "6617": [6e-3, -0.021, 143, 10, 0.6, -1], "3036": [-0.025, 0, 143, 5, -1.8, -1.1], "2526": [6e-3, -0.05, 143, 10, 0.5, -2.2], "6653": [-0.015, -0.025, 143, 21, -0.9, -0.9] }, "2125": { "3075": [-0.025, 0, 31, 1, -1.3, -0.3], "3083": [0.035, 0, 31, 6, 1.9, 0.2], "3084": [0.027, 5e-3, 31, 10, 1.4, 0.6], "6676": [-0.028, 0, 31, 2, -1.3, 0.5], "6695": [0.023, 0, 31, 3, 1.7, -1.1], "6610": [-0.036, 0, 31, 2, -1.7, -0.6], "3053": [0.034, 0, 31, 6, 1.7, -0.7] }, "2127": { "3075": [0.021, 0.033, 119, 15, 1.3, 1.5], "3083": [0.025, -0.01, 119, 15, 1.5, -0.4], "3084": [0.027, 3e-3, 119, 30, 1.5, 0.2], "3089": [0.029, -0.069, 119, 40, 1.2, -2.3], "4645": [0.019, -0.028, 119, 30, 0.9, -0.9], "3116": [-0.027, 0, 119, 6, -1.9, 0.1], "3118": [0.026, -7e-3, 119, 15, 1.6, -0.3], "3003": [-0.022, 0, 119, 4, -1.5, -0.6], "6653": [0.038, -0.028, 119, 26, 2.1, -0.9] }, "2128": { "6664": [0.033, 0, 64, 4, 2.8, 0.8], "3089": [0.039, -0.021, 64, 30, 1.2, -0.8], "6676": [-0.021, 0, 64, 1, -1.5, 0.5], "4645": [0.037, -0.037, 64, 22, 1.2, -1.4], "3118": [0.038, 2e-3, 64, 17, 1.6, 0.1], "3003": [0.025, 0, 64, 9, 1.3, -1.6], "2503": [0.108, 1e-3, 64, 32, 4.1, 0], "3157": [4e-3, -0.052, 64, 10, 0.2, -2.1], "3031": [-0.028, 0, 64, 1, -2.2, -0.8], "6653": [0.13, 2e-3, 64, 52, 4.7, 0], "6655": [-0.038, 0, 64, 1, -2.4, -3.4] }, "2129": { "3075": [-0.036, 0, 28, 2, -1.5, 1.1], "3078": [-0.036, 0, 28, 1, -1.6, 0.4], "3084": [-0.04, 0, 28, 5, -1.4, 0.5], "3089": [0.046, 0, 28, 7, 1.8, -1.4], "4005": [0.093, -0.024, 28, 10, 4, -1.8], "6696": [0.022, 0, 28, 4, 1.3, 0.3], "3118": [0.048, 0, 28, 4, 2, 0], "6333": [-0.024, 0, 28, 1, -1.2, 1.5], "2503": [0.065, 0, 28, 6, 3.6, 0.4], "8010": [0.071, 0, 28, 0, 6.5, 0], "6610": [-0.027, 0, 28, 4, -1, 0.1], "3157": [0.03, 0, 28, 3, 1.9, -1.1], "3165": [0.035, 0, 28, 0, 2.5, 0], "6653": [0.112, 0.011, 28, 15, 4.4, 0.4] }, "2131": { "6657": [0.02, 0, 33, 6, 0.9, 0.5], "3075": [0.041, 0, 33, 4, 2.6, -0.3], "3084": [0.031, 0, 33, 8, 1.8, 0.7], "3089": [0.024, -0.013, 33, 15, 0.8, -0.5], "4633": [-0.027, 0, 33, 1, -1.5, 0.7], "3116": [0.026, -0.021, 33, 11, 1.3, -0.8], "3157": [0.039, 0, 33, 8, 1.7, -0.4], "3068": [0.025, 0, 33, 2, 2.2, 1.2], "6653": [0.027, -0.046, 33, 14, 1, -1.6], "6655": [-0.021, 0, 33, 2, -1.3, 0.1] }, "2132": { "6657": [0.015, 0.022, 533, 86, 1.4, 1.4], "3075": [-8e-3, -0.024, 533, 11, -1.2, -1.3], "3084": [-0.017, 0.026, 533, 30, -1.9, 1.3], "3089": [0.056, 0.064, 533, 301, 3.2, 3.2], "3100": [-3e-3, 0.023, 533, 39, -0.3, 0.7], "3102": [-6e-3, -0.024, 533, 13, -0.8, -1.4], "4645": [0.044, 9e-3, 533, 211, 2.6, 0.3], "4646": [-0.028, -4e-3, 533, 67, -2.2, -0.1], "3118": [-5e-3, -0.042, 533, 68, -0.4, -1.5], "3135": [0.036, -0.034, 533, 96, 2.7, -1.9], "3146": [3e-3, 0.042, 533, 18, 0.4, 1.5], "3152": [4e-3, -0.051, 533, 14, 0.5, -2.2], "3153": [-0.022, -0.043, 533, 12, -3, -1.6], "3157": [0.033, 0.034, 533, 121, 2.2, 1.2], "3165": [0.015, -0.026, 533, 44, 1.4, -1.4], "8010": [0.013, -0.031, 533, 24, 1.7, -1.6], "3003": [5e-3, -0.063, 533, 75, 0.5, -1.9], "2502": [-0.02, 0, 533, 8, -2.9, -1.4], "2510": [-0, -0.023, 533, 37, -0.1, -0.8], "3065": [3e-3, -0.033, 533, 35, 0.4, -1.3], "6655": [-0.043, 0.019, 533, 106, -3.3, 1.2] }, "2133": { "3085": [0.059, 0, 83, 4, 3.8, -2.3], "3087": [0.032, -3e-3, 83, 12, 1.7, -0.2], "6672": [0.036, 0, 83, 6, 2.7, 0.7], "3089": [-0.05, 0, 83, 3, -2.5, 2.1], "3100": [0.035, 0, 83, 6, 2.6, 1.7], "3107": [-0.036, -0.031, 83, 10, -1.4, -1.5], "4005": [0, -0.041, 83, 11, 0, -1.5], "4645": [-0.034, 0, 83, 2, -1.9, -1.1], "3109": [-0.024, 0, 83, 1, -1.6, -0.4], "3118": [-0.029, 0, 83, 6, -1.5, 1.6], "3504": [0.085, 0.043, 83, 35, 2.9, 1.4], "3124": [0.041, 0, 83, 1, 3, -0.8], "3153": [0.027, -2e-3, 83, 10, 1.5, -0.1], "6616": [-7e-3, 0.033, 83, 14, -0.3, 1.5], "6617": [0.028, -0.012, 83, 48, 1, -0.4], "6620": [0.061, 0.03, 83, 22, 2.4, 1], "2526": [-0.06, -0.021, 83, 38, -2.2, -0.7], "6653": [-0.021, 0, 83, 1, -1.5, 2.6] }, "2134": { "6657": [0.021, 0, 22, 6, 1.1, -2.3], "4645": [0.059, 0, 22, 9, 2.4, 1], "4646": [0.03, 0, 22, 5, 1.5, -0.8], "3118": [0.043, 0, 22, 8, 1.7, -0.1], "2503": [-0.032, 0, 22, 1, -1.7, -3.4], "3157": [-0.031, 0, 22, 2, -1.2, -0.9], "3071": [0.024, 0, 22, 1, 2.9, -1.3] }, "2135": { "3085": [0.023, -0.013, 32, 12, 0.8, -0.5], "2512": [0.038, 0, 32, 4, 2.3, -1.5], "3153": [0.082, -5e-3, 32, 17, 2.6, -0.2], "3031": [0.064, -0.088, 32, 23, 2.2, -2.6], "3032": [0.045, 9e-3, 32, 12, 1.6, 0.7], "3036": [0.03, 0, 32, 9, 1.1, 0.2], "3046": [0.029, 0, 32, 4, 1.8, -1.1], "6653": [-0.024, 0, 32, 1, -1.3, -2] }, "2136": { "3089": [0.065, 2e-3, 33, 17, 2.3, 0.1], "4645": [0.028, -5e-3, 33, 11, 1.1, -0.2], "4646": [0.03, 0, 33, 7, 1.4, 1.2], "6333": [0.024, 0, 33, 4, 1.7, -0.1], "6655": [0.029, 0, 33, 8, 1.4, -1.7] }, "2137": { "6664": [0.021, 0, 55, 3, 1.4, 0.2], "6665": [-0.025, 0, 55, 1, -1.4, -0.1], "4633": [-0.036, 0, 55, 3, -1.6, 0.6], "6333": [-0.036, 0, 55, 3, -1.8, 0.3], "3135": [0.026, 0, 55, 6, 1.6, -0.5], "3153": [-0.021, 0, 55, 3, -1.2, -1.2], "6610": [-0.028, 0, 55, 3, -1.5, 1.3], "3053": [0.021, 0, 55, 5, 1.4, -0.6], "6653": [0.013, -0.061, 55, 14, 0.6, -2.1] }, "2138": { "3074": [0.025, 0, 12, 1, 2.1, 0.7], "3748": [0.027, 0, 12, 1, 2.6, 2.5], "6698": [0.028, 0, 12, 1, 2.8, -2.6] }, "2139": { "3075": [0.166, -0.063, 83, 47, 5.6, -2.4], "6662": [0.028, 0, 83, 6, 2.2, -2.6], "6664": [0.045, 0.032, 83, 19, 1.9, 1], "6665": [0.066, 5e-3, 83, 22, 2.7, 0.2], "3083": [0.01, -0.096, 83, 23, 0.4, -3], "3084": [0.094, 0.015, 83, 59, 3.5, 1], "3089": [-0.054, 0, 83, 1, -3.1, -0.5], "4645": [-0.033, 0, 83, 2, -2, 1.6], "4646": [-0.029, 0, 83, 1, -2, -0.8], "3118": [-0.04, 0, 83, 2, -2.5, -2.1], "3119": [-0.032, 0, 83, 8, -1.3, -1.6], "2502": [0.023, 0.047, 83, 27, 0.8, 1.4], "3143": [0.041, 8e-3, 83, 14, 1.8, 0.4], "2504": [0.065, 0.049, 83, 19, 2.7, 1.9], "3157": [-0.022, 0, 83, 1, -1.6, -0.5], "3065": [-0.018, 0.026, 83, 10, -0.7, 1.1] }, "2140": { "3072": [-0.03, 0, 62, 1, -1.9, -0.2], "3074": [0.5, 0.146, 62, 22, 27.9, 4.6], "3084": [-0.038, 0, 62, 4, -1.8, 0.5], "3748": [-0.025, 0, 62, 1, -1.4, 1], "6692": [-0.03, 0, 62, 6, -1.4, -0.2], "6694": [-0.031, 0, 62, 2, -1.7, -1.2], "6696": [-0.03, 0, 62, 5, -1.7, -2.1], "6695": [-0.02, 0, 62, 2, -1.2, -1.4], "3004": [-0.029, 0, 62, 2, -1.9, -3.3], "6333": [0.058, -0.044, 62, 23, 1.9, -1.5], "6610": [-0.028, -0.06, 62, 12, -1.1, -2.6], "2517": [-0.052, 0, 62, 1, -2.4, -0.7], "3161": [-0.031, 0, 62, 3, -1.5, -0.7], "3033": [-0.02, 0, 62, 1, -1.3, -0.4], "3036": [-0.022, 0, 62, 1, -1.3, -0.4] }, "2141": { "3072": [-0.036, 0, 86, 3, -2.1, -0.4], "3074": [0.577, 0.112, 86, 20, 38.5, 3.5], "3078": [-0.031, 0, 86, 6, -1.8, -2.2], "3084": [-0.054, 0, 86, 5, -2.7, 0.6], "3091": [-0.024, 0, 86, 1, -1.7, 2], "6676": [-0.047, -0.14, 86, 13, -2, -7.2], "3748": [0.568, 0.065, 86, 17, 40.4, 2.2], "6692": [-0.041, 0, 86, 3, -2.2, -1], "6694": [-0.031, 0, 86, 2, -2, -1.1], "6695": [-0.026, 0, 86, 0, -1.6, 0], "6696": [-0.042, 0, 86, 2, -2.7, -2.4], "6698": [0.592, 0.105, 86, 11, 54.1, 4], "3508": [-0.023, 0, 86, 1, -1.9, -4.5], "3124": [-0.021, 0, 86, 1, -1.7, -1.7], "6333": [-0.044, -0.057, 86, 13, -1.7, -2.2], "2501": [-0.039, 0, 86, 1, -2.5, -0.7], "3153": [-0.033, 0, 86, 9, -1.5, -2.1], "6610": [-0.093, 0, 86, 3, -4.3, -3.6], "3031": [-0.069, -0.115, 86, 14, -3.2, -4.1], "3161": [-0.051, 0, 86, 3, -2.9, -2.7], "3036": [-0.037, 0, 86, 4, -1.9, -0.7], "3053": [-0.051, 0, 86, 1, -2.8, -0.3], "3065": [-0.04, 0, 86, 3, -2.1, -0.8] }, "2143": { "6695": [0.032, 0, 30, 1, 2.1, 0.8], "6333": [0.033, 8e-3, 30, 14, 1, 0.3], "6610": [0.247, 0.089, 30, 26, 8.1, 3.1], "2517": [-0.024, 0, 30, 2, -1.2, 0.1], "3031": [-0.037, 0, 30, 1, -1.8, -1.1], "3161": [-0.029, 0, 30, 1, -1.5, -1.2], "6631": [0.026, 0, 30, 5, 1.4, -0.4], "3053": [0.043, 0, 30, 9, 1.8, -1.1], "3065": [-0.033, 0, 30, 2, -1.3, -0.7], "3071": [0.021, 0, 30, 3, 1.1, -0.1] }, "2144": { "6617": [0.042, -4e-3, 40, 18, 1.7, -0.1], "6621": [0.052, 0.022, 40, 10, 2.2, 1.6], "3165": [0.024, 0, 40, 4, 1.6, -0.6], "2526": [0.033, -0.029, 40, 17, 1.3, -1], "6655": [-0.033, 0, 40, 1, -1.7, 0.5] }, "2157": { "3074": [0.052, 0, 80, 5, 3, 0.4], "3078": [0.031, -2e-3, 80, 12, 1.5, -0.1], "3084": [-0.063, 0, 80, 6, -2.7, 0.5], "3087": [-0.021, 0, 80, 1, -1.7, -2.5], "6673": [-0.024, 0, 80, 1, -1.8, 0.8], "6676": [-0.029, 0, 80, 7, -1.4, 0.9], "3748": [0.039, 0, 80, 8, 2.1, 2], "6692": [-3e-3, -0.023, 80, 12, -0.1, -1], "6695": [0.033, 0, 80, 6, 2.1, -1.3], "6694": [-0.024, 0, 80, 3, -1.5, 0.1], "6698": [0.026, 0, 80, 2, 1.8, 0.3], "6333": [0.36, 0.085, 80, 65, 11.7, 2.8], "2501": [-0.036, 0, 80, 3, -2, -0.2], "3153": [-0.032, 0, 80, 9, -1.4, -0.9], "6610": [-2e-3, -0.031, 80, 25, -0.1, -1.1], "2517": [1e-3, -0.041, 80, 10, 0.1, -1.6], "3031": [-0.03, 0, 80, 6, -1.6, -2.7], "3161": [0.032, -0.031, 80, 14, 1.5, -1.1], "3065": [0.027, -0.018, 80, 13, 1.2, -0.8] }, "3004": { "3074": [0.025, 0, 62, 3, 2, -3.8], "6664": [-0.021, 0, 62, 0, -1.4, 0], "3084": [-0.031, 4e-3, 62, 11, -1.4, 0.5], "3089": [0.018, -0.024, 62, 14, 0.8, -1.1], "4645": [0.034, 0, 62, 14, 1.6, 0], "6699": [-0.023, 0, 62, 0, -1.5, 0], "3116": [0.022, 0, 62, 6, 1.7, 0.2], "3119": [-0.028, 0, 62, 1, -1.8, -1], "3135": [0.028, 0, 62, 7, 1.7, -0.7], "3143": [0.035, 0, 62, 6, 2.2, -1.1], "2504": [-0.021, 0, 62, 1, -1.4, -0.4], "3036": [0.021, 0, 62, 6, 1.4, -0.7] }, "3016": { "3075": [0.022, 0, 14, 0, 1.9, 0], "3078": [-0.03, 0, 14, 1, -1.6, 0.2], "3083": [0.022, 0, 14, 1, 2.2, -0.5], "3084": [0.027, 0, 14, 3, 1.7, 0.5], "3091": [0.028, 0, 14, 4, 1.4, -1.3], "3143": [0.023, 0, 14, 0, 1.9, 0], "3146": [0.022, 0, 14, 2, 1.8, -1.7], "2510": [0.02, 0, 14, 2, 1.5, 0.8], "3153": [0.044, 0, 14, 8, 1.8, -0.5], "3031": [-0.022, 0, 14, 1, -1.2, -0.9], "3302": [0.025, 0, 14, 3, 1.5, -0.5] }, "3018": { "3089": [-0.024, 0, 60, 1, -1.5, -1], "6676": [-0.011, 0.026, 60, 27, -0.4, 1.2], "3094": [5e-3, -0.057, 60, 10, 0.2, -2.2], "3095": [0.05, 0, 60, 0, 6.5, 0], "6695": [0.031, 0, 60, 7, 1.8, -0.7], "3508": [0.033, -4e-3, 60, 10, 2, -0.2], "3004": [-0.026, 0, 60, 2, -1.6, -1.5], "2512": [0.049, 0, 60, 2, 4.2, 0.4], "3153": [-0.05, 0, 60, 5, -2.1, -1.8], "2517": [0.027, 0, 60, 3, 2.8, -0.8], "3031": [0.121, 0.018, 60, 54, 4.1, 0.5], "3032": [0.085, -0.016, 60, 11, 4.4, -1], "3033": [0.032, 0.032, 60, 11, 1.3, 1.9], "2523": [0.026, 0, 60, 5, 1.5, -0.3], "3036": [0.092, 0.016, 60, 27, 2.9, 0.7], "3046": [0.074, 0, 60, 8, 4.8, -1.8] }, "3025": { "6616": [0.042, 0, 10, 3, 2.1, -1], "6620": [0.023, 0, 10, 2, 1.1, 2.4] }, "3036": { "6657": [0.065, 0, 38, 8, 3.7, 1], "3089": [0.014, -0.05, 38, 21, 0.4, -1.8], "4645": [-0.036, -0.023, 38, 11, -1.2, -0.9], "3116": [-0.023, 0, 38, 5, -1, -1.2], "3118": [0.023, 0, 38, 9, 1, -1.3], "3003": [0.184, 0.075, 38, 22, 7.9, 2.4], "3157": [-0.032, 0, 38, 4, -1.2, -0.5], "6655": [-0.053, 0, 38, 6, -2, 1] }, "3039": { "3083": [0.025, 0, 23, 3, 1.9, 1.4], "3084": [-0.022, 0, 23, 1, -1.6, 0.1], "4646": [0.025, 0, 23, 3, 1.8, 0.7], "6333": [0.021, 0, 23, 3, 1.5, 1.1], "6616": [0.054, 0, 23, 6, 3, -0.1], "6621": [0.031, 0, 23, 5, 1.6, -0.3], "3036": [0.038, 0, 23, 4, 2.6, -0.2] }, "3048": { "6673": [0.02, 0, 19, 2, 1.8, -0.7], "6675": [0.025, 0, 19, 2, 1.8, -0.4], "6676": [-0.023, 0, 19, 3, -0.9, -0.3], "2517": [0.084, 0, 19, 6, 5.3, 2.1], "3157": [0.021, 0, 19, 1, 1.9, -0.4], "3033": [0.036, 0, 19, 3, 2, 1.1] }, "3049": { "3075": [0.198, 0.063, 75, 44, 6.4, 2.2], "6662": [0.088, 0, 75, 6, 6.1, -3.3], "6664": [-0.012, 0.076, 75, 12, -0.5, 2.7], "6665": [0.122, 0, 75, 26, 4.8, 0], "3083": [-0.038, -0.048, 75, 15, -1.3, -1.7], "3084": [-0.055, 0.01, 75, 43, -2.1, 1], "3089": [-0.044, 0, 75, 3, -2.4, 0.1], "4633": [-0.026, 0, 75, 1, -1.8, 0.4], "3748": [-0.025, 0, 75, 0, -1.7, 0], "3110": [0.1, 0.029, 75, 14, 5.9, 1.3], "4645": [-0.038, 0, 75, 0, -2.3, 0], "3119": [-0.035, 0, 75, 8, -1.5, 0.3], "4401": [-0.023, 0, 75, 1, -1.3, -0.3], "2502": [-0.016, 0.059, 75, 23, -0.5, 1.8], "3143": [0.138, 3e-3, 75, 23, 6.1, 0.1], "2504": [-0.055, 0, 75, 6, -2.2, -0.6], "3065": [-0.032, 0, 75, 8, -1.3, -0.8], "3068": [0.052, -6e-3, 75, 10, 2.6, -0.2] }, "3051": { "6657": [0.023, 0, 53, 9, 1.3, -2.4], "3089": [7e-3, -0.033, 53, 20, 0.2, -1.2], "4645": [1e-3, 0.022, 53, 14, 0, 0.7], "6696": [-0.02, 0, 53, 1, -1.5, 0.6], "3003": [0.026, -5e-3, 53, 12, 1.2, -0.2], "6333": [0.021, 0, 53, 4, 1.7, 1], "3135": [-0.034, 0, 53, 3, -1.5, 1.7], "2503": [0.031, -5e-3, 53, 10, 1.6, -0.2], "2517": [0.023, 0, 53, 4, 2, -0.6], "6616": [0.022, 0, 53, 4, 1.5, 0.5], "3036": [0.021, 0, 53, 4, 1.7, 0.6], "6621": [0.026, 0, 53, 5, 1.7, -0.4], "2526": [0.021, 0, 53, 9, 1.5, 1.3], "3165": [-0.023, 0, 53, 1, -1.4, -0.2], "6653": [-0.033, 0, 53, 6, -1.6, 1.7], "6655": [-0.025, 0, 53, 9, -1, 0.9] }, "3052": { "3072": [0.029, 0, 19, 7, 1.1, -0.7], "6672": [0.024, 0, 19, 3, 1.2, -1.9], "3153": [-0.02, 0, 19, 4, -0.8, -0.6], "3036": [0.089, -9e-3, 19, 11, 3.2, -0.4] }, "3053": { "3078": [0.036, 0, 11, 3, 2.5, 0.3], "4633": [0.037, 0, 11, 2, 2.7, 1.2] }, "3055": { "3075": [0.023, 0, 76, 9, 1.3, -1.5], "3089": [0.08, -0.039, 76, 32, 3.2, -1.3], "4645": [3e-3, 0.047, 76, 15, 0.1, 1.5], "4646": [0.028, -2e-3, 76, 10, 1.6, -0.1], "3118": [0.022, 0.048, 76, 14, 1, 2], "3003": [-0.036, 0, 76, 1, -2.2, 0.7], "2503": [4e-3, 0.025, 76, 12, 0.2, 1.1], "3157": [-0.023, 0, 76, 6, -1.1, -1], "6617": [-0.023, 0, 76, 1, -2.1, 0.4], "2526": [-0.023, 0, 76, 1, -2.1, -1.8], "3036": [-0.021, 0, 76, 1, -1.6, -0.2], "3065": [0.023, 0, 76, 9, 1.3, -0.1] }, "3058": { "3085": [0.041, 0, 13, 5, 2.2, -0.1], "6672": [0.035, 0, 13, 4, 1.5, -0.2], "3146": [0.025, 0, 13, 1, 2.1, -0.6], "2510": [0.021, 0, 13, 2, 1.5, -2.1], "3153": [0.03, 0, 13, 6, 1.2, -0.1], "3031": [-0.025, 0, 13, 2, -1.5, -0], "3032": [0.025, 0, 13, 3, 1.5, 0.3], "3302": [0.031, 0, 13, 3, 1.9, -0.6] }, "3059": { "6657": [0.097, 0, 37, 8, 5.9, 0.3], "3089": [0.031, -0.047, 37, 23, 1, -1.6], "4645": [-0.092, 0, 37, 8, -2.8, -0.4], "4646": [0.036, 0, 37, 9, 1.4, 0.5], "3116": [-0.03, 0, 37, 2, -1.6, -1.8], "3003": [0.196, -0.054, 37, 17, 8.8, -1.8], "3135": [-0.022, 0, 37, 5, -0.8, -0.8], "2503": [0.05, 0.02, 37, 11, 2, 0.9], "3157": [-0.038, 0, 37, 2, -1.5, -1.1], "6653": [7e-3, 0.033, 37, 11, 0.3, 1.3], "6655": [0.033, -0, 37, 16, 1.1, -0] }, "3060": { "4628": [0.03, 0, 41, 2, 2.4, 0.2], "4629": [0.074, 0, 41, 6, 6.2, 0.7], "6676": [-0.022, 0, 41, 2, -1.2, 0.4], "4645": [0.025, -0.016, 41, 14, 0.9, -0.6], "4646": [0.036, 0.026, 41, 10, 1.6, 1], "4005": [0.029, 0, 41, 1, 3.6, -0.7], "6696": [-0.022, 0, 41, 2, -1.3, 0.9], "6699": [0.038, 0, 41, 5, 2.3, -0.5], "3003": [0.024, 0, 41, 5, 1.4, -0.5], "3135": [-0.035, 0, 41, 2, -1.6, 3.8], "3137": [0.033, 0, 41, 3, 2.9, 1.3], "3157": [-0.037, 0, 41, 2, -1.7, 2.2], "3065": [-0.021, 0, 41, 1, -1.3, -0.4], "6653": [-0.034, 0, 41, 2, -1.8, -0.8], "6655": [0.028, -0.022, 41, 12, 1.2, -1.6] }, "3063": { "6698": [0.03, 0, 21, 3, 2.1, 2.8], "6333": [0.022, 0, 21, 3, 1.1, -0.7], "3153": [-0.027, 0, 21, 1, -1.2, 0.7], "3031": [-0.066, 0, 21, 5, -2.9, -1] }, "3071": { "4633": [0.029, 0, 21, 2, 2.2, -0.7], "3107": [0.024, 0, 21, 3, 1.6, -1], "4005": [0.035, 0, 21, 4, 2.2, 2], "4645": [-0.025, 0, 21, 1, -1.3, 1.7], "6696": [0.026, 0, 21, 3, 2.1, -1.4], "3118": [0.06, 0, 21, 6, 3.1, 1.5], "6617": [0.023, 0, 21, 5, 1.3, -0.1], "6653": [0.052, 0, 21, 8, 2.6, -1.3] }, "3075": { "3085": [-0.022, 0, 24, 1, -1.3, 0.7], "3089": [0.03, 0, 24, 7, 1.5, -0.5], "2503": [0.036, 0, 24, 4, 2.4, -0.6], "8010": [0.021, 0, 24, 1, 2.2, -0.2], "3031": [-0.029, 0, 24, 4, -1.5, -0.3], "3053": [0.031, 0, 24, 5, 1.6, -0.5], "3065": [0.024, 0, 24, 0, 3.2, 0], "6653": [0.03, 0, 24, 5, 1.8, 0.1] }, "3078": { "3072": [-0.032, 0, 170, 4, -2.5, 1.5], "3074": [0.029, 0, 170, 9, 2.4, -0], "3084": [-0.042, 7e-3, 170, 14, -2.5, 0.7], "6676": [5e-3, -0.03, 170, 30, 0.3, -1.3], "3100": [0.031, -0.076, 170, 21, 2.2, -2.6], "6692": [-0.022, 0, 170, 3, -2, -1.1], "4645": [0.011, 0.069, 170, 31, 0.6, 2.1], "6694": [-0.025, 0, 170, 4, -2.1, -1], "6696": [4e-3, -0.044, 170, 12, 0.4, -1.9], "4646": [0.012, 0.035, 170, 17, 0.8, 1.1], "3115": [5e-3, -0.048, 170, 12, 0.4, -1.8], "3146": [-0.028, 0, 170, 4, -2.2, -0.4], "3153": [8e-3, 0.038, 170, 29, 0.4, 1.2], "6333": [0.028, 0.04, 170, 29, 1.6, 1.3], "2502": [-0.025, 0, 170, 3, -2.1, -0.5], "6610": [-0.048, -1e-3, 170, 10, -3, -0], "2517": [0.03, 0.027, 170, 15, 2.5, 1], "3031": [7e-3, -0.021, 170, 33, 0.4, -0.6], "3036": [0.037, 5e-3, 170, 21, 2.5, 0.2] }, "3079": { "3085": [0.034, 0, 23, 4, 2.3, 1.1], "6676": [0.05, 0, 23, 9, 2.1, -1], "3742": [0.023, 0, 23, 1, 2.6, -0.6], "4645": [0.02, 0, 23, 5, 1.1, -1.1], "6696": [0.034, 0, 23, 4, 2.1, 1.1], "6699": [0.057, 0, 23, 4, 3.3, -2.2], "6333": [-0.033, 0, 23, 1, -1.7, 1], "3142": [0.034, 0, 23, 1, 3.2, -0.5], "3146": [0.02, 0, 23, 0, 1.9, 0], "3165": [0.02, 0, 23, 1, 2, 3.9] }, "3081": { "3072": [7e-3, 0.035, 163, 15, 0.5, 2.4], "3084": [-0.023, 7e-3, 163, 13, -1.5, 0.7], "3089": [-0.015, 0.046, 163, 36, -0.8, 1.6], "6676": [-0.056, 3e-3, 163, 16, -3.2, 0.2], "3094": [-0.024, 0, 163, 2, -2.3, -0.9], "4633": [-0.024, 0, 163, 4, -2, -0.3], "4645": [0.023, 0.157, 163, 33, 1.2, 4.8], "4646": [0.048, -0.046, 163, 23, 3.2, -1.5], "6695": [0.022, 0.07, 163, 11, 1.8, 2.7], "6696": [-1e-3, -0.035, 163, 11, -0.1, -1.7], "3116": [-0.021, 0, 163, 4, -2, -2.2], "3115": [-0.025, 0, 163, 1, -2.5, -2.2], "3118": [-0.032, 0, 163, 6, -2.4, 0.3], "3135": [0.033, 0.149, 163, 19, 2.2, 8.9], "3153": [-0.024, 3e-3, 163, 14, -1.5, 0.1], "3157": [-9e-3, -0.029, 163, 13, -0.6, -1.1], "6333": [0.048, 0.053, 163, 23, 3.2, 1.8], "6655": [-0.028, -0.023, 163, 11, -1.8, -1.7], "3004": [-0.013, -0.06, 163, 11, -1, -2.5], "2503": [4e-3, -0.028, 163, 16, 0.3, -1.3], "6610": [-0.023, 0, 163, 5, -1.9, -1.5], "2517": [0.083, 0.07, 163, 18, 7.3, 2.7], "3036": [0.037, 0.119, 163, 22, 2.3, 5.3], "6653": [-0.018, -0.074, 163, 17, -1.2, -2.6] }, "3085": { "3078": [0.029, 0, 26, 6, 1.5, -0.2], "6672": [0.022, 0, 26, 3, 1.2, 0.6], "3089": [-0.04, 0, 26, 1, -2, 1], "4645": [-0.023, 0, 26, 1, -1.2, 2], "6333": [0.047, 0, 26, 8, 2, 1.5], "3153": [0.022, -3e-3, 26, 10, 0.8, -0.1], "2517": [0.043, 0, 26, 3, 2.7, 0.2], "3033": [0.047, 0, 26, 5, 3, -1], "3065": [0.027, 0, 26, 4, 1.5, -0.7] }, "3086": { "3087": [0.025, 0.029, 187, 10, 2.4, 1.2], "6672": [0.01, 0.042, 187, 10, 0.9, 1.7], "3089": [0.041, -0.039, 187, 73, 1.9, -1.3], "6676": [-0.022, -4e-3, 187, 15, -1.5, -0.2], "4646": [0.067, -8e-3, 187, 33, 4, -0.2], "3157": [9e-3, -0.031, 187, 22, 0.5, -1], "6333": [0.014, 0.059, 187, 15, 1.1, 2.2], "3003": [-2e-3, -0.041, 187, 10, -0.1, -1.6], "2510": [0.02, -9e-3, 187, 17, 1.9, -0.3], "2517": [0.027, 0.011, 187, 11, 2.9, 0.4], "3031": [-0.021, -0.047, 187, 18, -1.6, -1.5], "3065": [2e-3, -0.026, 187, 10, 0.2, -1.1] }, "3088": { "3084": [-0.029, 0.01, 84, 12, -1.5, 0.8], "3089": [0.036, -0.039, 84, 28, 1.5, -1.3], "4645": [7e-3, -0.025, 84, 19, 0.3, -0.8], "4646": [0.038, 0.045, 84, 15, 1.9, 1.5], "3118": [-0.029, 0, 84, 4, -1.6, -0], "6333": [0.033, 0, 84, 9, 2.1, 1], "3153": [0.024, 0, 84, 9, 1.5, 0.4], "3036": [0.025, 0, 84, 7, 1.8, 0.8], "3065": [8e-3, -0.035, 84, 10, 0.4, -1.6], "6655": [0.048, 5e-3, 84, 22, 2.3, 0.3] }, "3094": { "3075": [0.027, -3e-3, 60, 11, 1.2, -0.1], "6664": [-0.021, 0, 60, 3, -1.1, -0.9], "6665": [0.027, 0, 60, 6, 1.5, -0.9], "3083": [0.041, -0.029, 60, 11, 1.9, -1.1], "3084": [0.114, -2e-3, 60, 30, 4.7, -0.2], "3089": [-0.037, -0.011, 60, 15, -1.4, -0.4], "4633": [0.079, -7e-3, 60, 14, 3.8, -0.3], "4645": [-0.067, 0, 60, 6, -2.6, 0.3], "4646": [-0.047, 0, 60, 2, -2.2, 1.3], "3118": [-0.069, 0, 60, 1, -3.3, 0.4], "3135": [-0.023, 0, 60, 3, -1.2, -0.6], "8010": [0.023, 0, 60, 2, 2, -0.5], "2510": [0.035, 0, 60, 8, 2.1, -1.3], "6655": [-0.042, 0, 60, 1, -2.2, -4] }, "3116": { "3074": [0.022, 0, 128, 8, 1.8, -1.4], "3084": [-0.021, 7e-3, 128, 10, -1.3, 0.6], "3085": [0.018, -0.023, 128, 15, 1.3, -0.8], "3087": [0.025, -0.026, 128, 11, 1.9, -1.3], "3089": [0.057, -0.015, 128, 37, 2.6, -0.6], "3091": [-0.02, 0, 128, 5, -1.3, -0.2], "6676": [-0.021, 0, 128, 9, -1.3, -0.6], "4645": [-0.01, 0.06, 128, 18, -0.5, 2.3], "3118": [-0.023, 0, 128, 4, -1.6, -0], "3153": [-1e-3, -0.024, 128, 30, -0, -0.8], "6333": [9e-3, 0.055, 128, 17, 0.5, 2.1], "3004": [-0.022, 0, 128, 2, -1.9, -2], "2503": [0.031, 0.03, 128, 18, 2.3, 1.2], "2510": [5e-3, -0.028, 128, 11, 0.4, -1.2], "2517": [0.026, 7e-3, 128, 12, 2, 0.3], "3031": [-2e-3, -0.05, 128, 24, -0.1, -1.5], "3033": [-0.025, 0, 128, 1, -2, -0.2] }, "3118": { "3075": [-0.023, 0, 51, 2, -1.3, -0.8], "3084": [-0.03, 0, 51, 7, -1.4, 0.3], "3089": [0.029, -0.066, 51, 22, 1, -2.4], "4646": [0.043, 0.014, 51, 12, 1.8, 0.5], "6695": [0.026, 0, 51, 3, 2.3, -0.5], "3118": [0.029, 0.013, 51, 16, 1.1, 0.6], "3135": [0.038, 0, 51, 9, 1.7, 0.1], "3157": [0.025, 0, 51, 9, 1.1, 1.1], "3165": [0.03, 0, 51, 4, 1.8, -0.4], "3065": [-0.022, 0, 51, 1, -1.5, 0.9], "6653": [0.027, 0.038, 51, 13, 1.4, 1.5] }, "3121": { "6665": [0.033, 0, 27, 5, 1.7, 1], "3109": [0.043, 0, 27, 1, 3.6, -0.4], "3110": [0.039, 0, 27, 3, 2.8, 0.7], "4645": [-0.021, 0, 27, 2, -1, -1.1], "3504": [0.04, 0, 27, 5, 2.5, 0.1], "6616": [0.034, 0, 27, 4, 2.4, -1] }, "3123": { "6676": [0.109, -0.024, 53, 32, 3.4, -0.9], "6695": [-0.028, 0, 53, 2, -1.4, -0.3], "6696": [0.123, -0.022, 53, 18, 6, -0.8], "3153": [-0.029, 0, 53, 8, -1.1, -1.6], "3031": [0.023, 0.024, 53, 30, 0.8, 0.7], "3032": [-0.027, 0, 53, 3, -1.3, 0.5], "3036": [0.039, 9e-3, 53, 16, 1.4, 0.4] }, "3129": { "3075": [0.034, -0.04, 58, 12, 1.3, -1.6], "6665": [0.072, -0.049, 58, 12, 3.7, -2], "3083": [-0.024, 0, 58, 6, -1.1, 0.2], "3084": [0.105, 0.019, 58, 31, 3.9, 1.3], "3089": [-0.057, 0, 58, 2, -2.8, -0.9], "6676": [-0.021, 0, 58, 1, -1.5, 0.3], "3748": [0.036, 0, 58, 5, 2, 2.2], "4645": [-0.038, 0, 58, 2, -2, -0.8], "3110": [0.04, 0, 58, 6, 2.7, 3.2], "4646": [-0.028, 0, 58, 1, -1.7, 1.1], "3118": [-0.03, 0, 58, 2, -1.9, 0.5], "3119": [-0.03, 0, 58, 2, -1.7, 1], "6333": [0.056, 0.039, 58, 13, 2.5, 1.5], "6610": [-0.031, 0, 58, 4, -1.5, -1.7], "3157": [-0.027, 0, 58, 1, -1.6, -0.7], "3053": [-0.03, 0, 58, 1, -1.8, -0.3], "6653": [-0.021, 0, 58, 3, -1.3, -1.4] }, "3131": { "6673": [-0.022, 0, 123, 4, -1.5, 0.4], "3089": [-0.036, 0, 123, 3, -2.4, 0.6], "4645": [-0.02, 0, 123, 3, -1.5, 0.6], "3004": [-0.02, 0, 123, 1, -1.9, 0.4], "6333": [0.045, 0.076, 123, 23, 2.3, 2.6], "2503": [-0.02, 0, 123, 1, -1.9, 0.2], "2510": [-0.022, 0, 123, 5, -1.7, -0.3], "2512": [-0.027, 0, 123, 1, -2.1, 0.7], "3153": [0.019, -0.048, 123, 37, 0.8, -1.5], "6610": [-0.021, -5e-3, 123, 10, -1.3, -0.2], "3156": [-0.023, 0, 123, 1, -1.8, -0.2], "3031": [0.044, -0.055, 123, 60, 2, -1.6], "3032": [0.073, -8e-3, 123, 27, 3.7, -0.5], "3036": [0.075, 0.019, 123, 30, 3.6, 0.8], "3046": [0.021, 0, 123, 5, 1.7, 0.8], "6653": [-0.031, 0, 123, 2, -2.5, -2.2] }, "3132": { "3087": [0.031, 0, 60, 4, 2.3, -1.4], "3089": [-3e-3, -0.044, 60, 13, -0.1, -1.7], "6676": [-0.024, 0, 60, 8, -1.2, -0.2], "6696": [0.026, 0, 60, 5, 2.1, 2.1], "3115": [0.03, 0, 60, 5, 2, -1.5], "3003": [0.029, 0, 60, 6, 2.1, -1.4], "3135": [-0.023, 0, 60, 1, -1.4, -0.2], "2510": [0.025, 0, 60, 7, 1.7, -2], "6610": [-0.029, 0, 60, 1, -1.9, -1.5], "3157": [-0.029, 0, 60, 2, -1.6, 0.8], "3031": [8e-3, -0.067, 60, 19, 0.4, -2.2], "3032": [0.032, 0, 60, 7, 2, -1.5], "6653": [-0.02, 0, 60, 4, -1.2, -1.5] }, "3134": { "3075": [0.069, -0.015, 40, 13, 2.7, -0.8], "6665": [0.059, 0, 40, 7, 2.9, -0.3], "3083": [-0.021, 0, 40, 3, -0.9, -0.2], "3089": [-0.025, 0, 40, 2, -1.3, -0.6], "4645": [-0.03, 0, 40, 1, -1.7, -0.6], "6333": [0.037, 0.04, 40, 10, 1.6, 1.6], "2501": [-0.022, 0, 40, 1, -1.3, 0.6], "2502": [-0.026, 0, 40, 5, -1.1, 1.1], "3143": [0.026, 0, 40, 6, 1.3, -0.2], "2504": [0.038, 0, 40, 7, 1.9, -0], "3032": [0.021, 0, 40, 2, 1.9, 0.4] }, "3150": { "6657": [-0.022, 0, 110, 3, -1.5, -0.5], "3089": [0.092, -0.055, 110, 77, 3.1, -1.9], "4633": [-0.037, 0, 110, 2, -2.5, 1], "3100": [-4e-3, -0.053, 110, 11, -0.2, -2.1], "4645": [0.104, -0.011, 110, 67, 3.5, -0.3], "4646": [0.52, 0.092, 110, 98, 19.9, 3], "3115": [-0.033, 0, 110, 2, -2.2, -0.1], "3135": [0.037, 7e-3, 110, 27, 1.4, 0.5], "3157": [0.015, -0.05, 110, 22, 0.6, -1.6], "6653": [-0.041, 0.014, 110, 13, -2, 0.5], "6655": [0.04, 0.017, 110, 47, 1.5, 0.9] }, "3159": { "3087": [0.025, 0, 11, 1, 2.4, 0.3], "3089": [-0.026, 0, 11, 1, -1.5, -0.7], "6676": [0.026, 0, 11, 4, 1.4, 0.7], "4646": [0.028, 0, 11, 3, 1.7, 0.7], "6696": [0.035, 0, 11, 3, 2.9, -1.8], "3118": [0.021, 0, 11, 2, 1.6, -0.9], "3036": [0.021, 0, 11, 3, 1.2, 0.6], "3065": [0.021, 0, 11, 2, 1.6, -0.6], "6655": [0.023, 0, 11, 3, 1.4, -2.1] }, "3163": { "3107": [-0.055, 0, 36, 2, -2.1, 1.3], "3118": [-0.046, 0, 36, 1, -2.1, 0.2], "3504": [0.087, -0.014, 36, 17, 2.8, -0.5], "6616": [0.109, -0.023, 36, 14, 4.3, -1], "6617": [0.065, -2e-3, 36, 25, 2.3, -0.1], "6620": [-0.029, 0, 36, 3, -1.1, 0.9], "6621": [0.059, -6e-3, 36, 14, 1.9, -0.6], "2526": [0.092, -0.049, 36, 27, 3.2, -1.6], "6655": [-0.036, 0, 36, 4, -1.4, 0.6] }, "3170": { "6665": [0.012, -0.032, 172, 10, 1, -1.5], "6672": [-0.026, 0, 172, 3, -2.2, 0.8], "3089": [0.045, 0.016, 172, 47, 2.4, 0.5], "4633": [0.021, -5e-3, 172, 11, 2, -0.2], "3100": [-0.021, 0, 172, 3, -1.9, -0.3], "6692": [0.013, -0.02, 172, 11, 1.2, -0.9], "4645": [0.027, -0.036, 172, 35, 1.5, -1.1], "4646": [-0, 0.031, 172, 13, -0, 1.1], "6696": [-2e-3, -0.035, 172, 10, -0.2, -1.5], "3118": [-0.016, 0.042, 172, 12, -1.1, 1.8], "3153": [-0.023, -0.061, 172, 15, -1.5, -2.3], "3161": [0.024, -0.038, 172, 16, 2, -1.4], "6333": [0.016, 0.055, 172, 19, 1.1, 1.8], "3004": [0.021, -0.013, 172, 14, 1.8, -0.5], "2502": [0.013, -0.023, 172, 11, 1.1, -0.8], "6610": [-0.032, 0, 172, 4, -2.7, -0.1], "2517": [0.03, 0.017, 172, 13, 2.6, 0.6], "3031": [0.024, -0.036, 172, 44, 1.5, -1.1], "3033": [9e-3, 0.04, 172, 10, 0.7, 2], "3036": [0.026, -0.023, 172, 22, 1.7, -0.9] }, "3171": { "3075": [-0.055, 0, 58, 2, -2.5, 1.3], "3083": [0.018, -0.025, 58, 11, 0.8, -1], "6676": [-0.027, 0, 58, 2, -1.7, 0.5], "4633": [-0.031, 0, 58, 1, -1.9, 0.6], "3118": [0.025, 0, 58, 8, 1.4, -0.2], "3124": [0.023, 0, 58, 3, 1.8, 1.2], "3165": [0.022, 0, 58, 3, 1.6, -0.5], "4005": [0.028, 0, 58, 5, 2.3, 1.3], "3031": [-0.028, 0, 58, 4, -1.6, -0.4], "3065": [0.025, -0.013, 58, 10, 1.3, -0.5], "6653": [0.046, 0.012, 58, 14, 2.4, 0.5] }, "3172": { "3083": [0.02, 0, 52, 4, 1.3, 1.5], "3084": [-0.049, 0, 52, 5, -2.6, 0.4], "3089": [0.038, 1e-3, 52, 17, 1.4, 0], "6676": [-0.034, 0, 52, 2, -1.9, 0.7], "4629": [0.02, 0, 52, 3, 2, 0.6], "4645": [0.027, 0.038, 52, 12, 1.1, 1.6], "4646": [0.032, 0, 52, 4, 2.1, -0.2], "3003": [0.022, 0, 52, 5, 1.4, -1.6], "3135": [0.022, 0, 52, 6, 1.3, -1.1], "2503": [0.037, 0.011, 52, 12, 1.9, 0.6], "3157": [0.03, 0, 52, 6, 1.5, 0.6], "6653": [0.042, -7e-3, 52, 14, 1.9, -0.3], "6655": [-0.029, 0, 52, 2, -1.7, 0.3] }, "3176": { "3075": [-0.022, 0.014, 280, 13, -1.8, 0.6], "6665": [0.014, -0.051, 280, 19, 1.3, -2], "3083": [5e-3, -0.028, 280, 22, 0.5, -0.9], "3084": [-0.01, 0.02, 280, 48, -0.7, 1.4], "3089": [0.041, 0.012, 280, 75, 2.5, 0.4], "6676": [-0.022, 8e-3, 280, 31, -1.6, 0.3], "4645": [0.025, -0.018, 280, 55, 1.6, -0.6], "6696": [1e-3, -0.07, 280, 14, 0.1, -2.7], "3116": [3e-3, -0.048, 280, 19, 0.4, -1.6], "3153": [-0.022, -0.045, 280, 25, -1.7, -1.5], "3161": [0.014, -0.043, 280, 17, 1.5, -1.6], "6333": [0.016, 0.068, 280, 25, 1.4, 2.3], "3302": [0.015, -0.021, 280, 13, 1.9, -1.2], "3003": [0.01, -0.055, 280, 16, 1, -1.9], "6610": [-0.023, 0, 280, 7, -2.5, 0.1], "3031": [4e-3, -0.051, 280, 54, 0.3, -1.5], "3033": [5e-3, 0.061, 280, 11, 0.5, 3.3], "6653": [0.029, 0.012, 280, 52, 2.1, 0.4] } } };
+  var augment_item_shift_default = { made: "2026-11-28", games: 1268, k: { build: 45.6, early: 44.4 }, about: "Augment pull on items from real 10-player lobbies, EB-shrunk; [build, early, holders, builders, z_build, z_early].", pairs: { "1001": { "3075": [0.033, -0.019, 140, 37, 1.4, -0.7], "6664": [1e-3, -0.078, 140, 16, 0.1, -2.4], "6665": [0.014, -0.038, 140, 13, 0.7, -1.6], "3084": [0.036, 0.017, 140, 75, 1.6, 1.5], "3089": [-0.03, 0, 140, 9, -1.9, -0], "6676": [-0.02, 0, 140, 2, -1.6, 0.6], "4646": [-0.028, 0, 140, 1, -2.4, -1.7], "3748": [0.029, -5e-3, 140, 18, 1.7, -0.1], "4645": [-0.035, 0, 140, 4, -2.4, 0.7], "3110": [0.021, 0, 140, 6, 1.7, 0.6], "6697": [-0.033, 0, 140, 5, -2.2, 0.6], "3118": [-0.023, 0, 140, 1, -2.2, 0.6], "3119": [-0.024, 0, 140, 5, -1.7, 1.5], "6333": [0.034, -0.032, 140, 22, 1.9, -1.1], "2501": [-0.022, -0.025, 140, 10, -1.2, -1], "2502": [0.036, 0.093, 140, 35, 1.6, 2.6], "2504": [0.041, -0.055, 140, 18, 2.4, -2], "2503": [-0.024, 0, 140, 1, -2.4, 0.3], "2510": [0.014, 0.043, 140, 11, 1.1, 1.8], "6610": [0, 0.035, 140, 17, 0, 1.3], "3031": [-0.023, 0, 140, 3, -1.8, -0.6], "3161": [-0.033, 0, 140, 5, -2.4, -0.6], "3065": [0.024, -0.024, 140, 31, 1, -0.8], "3068": [-0.022, 0, 140, 5, -1.4, -0.8], "6653": [-0.029, 0, 140, 6, -2, -1.6] }, "1002": { "3075": [7e-3, -0.033, 200, 36, 0.4, -1.3], "6664": [-0.01, -0.056, 200, 16, -0.6, -1.8], "3083": [-0.026, 0.028, 200, 23, -1.5, 0.9], "3084": [0.083, 0.01, 200, 89, 4.5, 0.8], "3089": [-0.029, 0.041, 200, 30, -1.7, 1.4], "6676": [-0.042, 0, 200, 3, -3.5, -0.7], "4633": [-0.022, 0, 200, 5, -2, -0.3], "6692": [0.038, 0.017, 200, 17, 3.7, 0.6], "4645": [-0.065, -0.028, 200, 12, -4, -1.1], "6697": [-0.023, 0.01, 200, 11, -1.9, 0.8], "3118": [-0.029, 5e-3, 200, 14, -2.1, 0.2], "6699": [-0.023, 0, 200, 0, -2.5, 0], "3143": [-4e-3, -0.041, 200, 10, -0.3, -1.7], "3157": [0.034, 0.061, 200, 24, 2.4, 1.9], "6333": [-0.034, 0, 200, 8, -2.6, -2], "3110": [-0.024, 0, 200, 2, -2.2, -1], "2502": [0.154, 0.118, 200, 59, 8.7, 3.3], "2503": [-0.025, 0, 200, 8, -2.1, -1.1], "6610": [0.034, -0.023, 200, 24, 2.7, -0.9], "3031": [-0.034, 0, 200, 6, -3, -0.7], "3036": [-0.021, 0, 200, 2, -2.2, -0.3], "3065": [0.021, 3e-3, 200, 29, 1.2, 0.1], "6653": [-0.019, -0.038, 200, 16, -1.4, -1.4], "6655": [0.018, 0.029, 200, 17, 1.4, 1.6] }, "1004": { "3078": [-2e-3, -0.028, 273, 14, -0.2, -1.3], "3084": [-0.03, 0.011, 273, 28, -2.5, 0.9], "3089": [0.011, 0.042, 273, 82, 0.6, 1.5], "6676": [0.019, -0.022, 273, 40, 1.4, -0.7], "6692": [-0.025, 0, 273, 5, -2.7, -1.8], "4645": [-0.011, -0.024, 273, 50, -0.7, -0.7], "4646": [0.03, -9e-3, 273, 30, 2.3, -0.3], "6697": [0.027, 0.044, 273, 40, 2.1, 1.9], "3116": [4e-3, 0.034, 273, 16, 0.4, 1.2], "3119": [2e-3, -0.049, 273, 11, 0.2, -2], "3153": [-0.021, 0.034, 273, 14, -1.7, 1.4], "3157": [-0.038, 0.06, 273, 14, -2.7, 2.3], "3161": [5e-3, -0.051, 273, 18, 0.5, -1.8], "6333": [5e-3, 0.063, 273, 27, 0.4, 2.1], "6655": [-0, 0.028, 273, 45, -0, 1.6], "3003": [-6e-3, -0.032, 273, 23, -0.5, -1.1], "3004": [0.017, -0.052, 273, 23, 1.5, -1.6], "2502": [-0.017, 0.054, 273, 10, -1.7, 1.9], "2510": [-0, -0.041, 273, 18, -0, -1.5], "6610": [-1e-3, 0.029, 273, 19, -0.1, 1], "3031": [5e-3, 0.021, 273, 44, 0.4, 0.6], "3036": [-1e-3, -0.025, 273, 17, -0.1, -1.4], "3065": [-0.013, -0.022, 273, 17, -1.1, -0.9], "6653": [-0.032, 1e-3, 273, 31, -2.2, 0] }, "1005": { "2065": [0.025, 0, 123, 2, 2.3, -1.7], "3089": [-0.067, 0, 123, 8, -3.1, 0.2], "3107": [0.03, -0.052, 123, 26, 1.2, -2.1], "3109": [0.032, 0, 123, 5, 2.4, -0.2], "4645": [-0.05, 0, 123, 3, -2.8, -0.7], "4646": [-0.023, 0, 123, 1, -1.9, 1.1], "4005": [-0.051, 0, 123, 8, -2.5, 0.7], "4011": [0.049, -0.034, 123, 24, 2.3, -1], "3116": [-0.02, 0, 123, 6, -1.5, 1.2], "3118": [-0.033, 0, 123, 6, -1.9, -0.6], "3504": [0.181, -0.045, 123, 61, 6.6, -1.6], "3003": [-0.048, 0, 123, 5, -2.5, -0.7], "6655": [-0.065, 0, 123, 5, -3.2, 1.1], "6616": [0.174, -0.037, 123, 47, 7.4, -1.4], "6617": [0.133, 0.064, 123, 96, 5.2, 2.3], "6620": [-0.043, -0.044, 123, 14, -1.7, -1.6], "6621": [0.129, -0.02, 123, 52, 4.7, -1.2], "2526": [0.159, 0.055, 123, 96, 5.9, 1.8], "2524": [-0.028, 0, 123, 2, -1.7, 0.4], "6653": [-0.043, 0, 123, 2, -2.7, -0.2] }, "1006": { "3074": [-0.028, 0, 137, 3, -2, -1.4], "3084": [-0.011, -0.025, 137, 17, -0.6, -2.3], "3089": [0.01, -0.038, 137, 20, 0.6, -1.6], "6676": [0.047, -0.01, 137, 44, 2.1, -0.4], "6692": [0.011, -0.039, 137, 15, 0.6, -1.3], "4645": [-0.02, -0.017, 137, 12, -1.3, -0.6], "6697": [0.021, -0.018, 137, 37, 1, -1], "6696": [-3e-3, 0.028, 137, 15, -0.2, 0.9], "6699": [0.021, -0.03, 137, 11, 1.5, -1.1], "3153": [9e-3, 0.028, 137, 16, 0.5, 0.9], "3814": [-0.02, 0, 137, 1, -1.6, -0.4], "2501": [-0.024, 0, 137, 3, -1.8, -0.2], "2510": [-0.026, 0, 137, 5, -2.1, 0.9], "6610": [2e-3, 0.047, 137, 19, 0.1, 1.6], "2517": [-0.023, 0, 137, 3, -1.6, 1.4], "3031": [0.017, 0.022, 137, 31, 0.9, 0.7], "3036": [0.015, -0.032, 137, 16, 0.9, -1.5] }, "1007": { "3072": [0.025, -0.026, 441, 66, 2, -1.5], "3074": [-1e-3, 0.027, 441, 14, -0.1, 1], "3084": [-0.033, 0.012, 441, 43, -3, 1], "6673": [5e-3, -0.021, 441, 10, 0.8, -0.9], "3089": [-0.033, 0, 441, 3, -3.9, 1], "6675": [-1e-3, -0.046, 441, 20, -0.1, -1.4], "3091": [-5e-3, -0.026, 441, 13, -0.7, -1.1], "3094": [1e-3, 0.047, 441, 23, 0.2, 1.6], "6692": [0.01, -0.03, 441, 45, 0.9, -0.9], "6696": [-2e-3, -0.028, 441, 47, -0.2, -0.8], "6697": [0.035, 0.014, 441, 121, 2.5, 0.7], "6699": [0.026, -0.038, 441, 32, 2.7, -1.1], "3153": [-0.01, 0.082, 441, 64, -0.8, 2.6], "3156": [3e-3, -0.024, 441, 10, 0.4, -1.3], "3161": [-5e-3, -0.036, 441, 34, -0.5, -1.1], "3748": [4e-3, 0.04, 441, 20, 0.4, 1.3], "6333": [0.034, -0.025, 441, 92, 2.5, -0.9], "3004": [-6e-3, 0.062, 441, 40, -0.7, 1.8], "2502": [-0.025, 0, 441, 5, -3.3, -0.4], "2503": [-0.02, 0, 441, 1, -3.4, 0.2], "2510": [-0.023, 0, 441, 2, -3.6, -2.3], "6610": [0.022, 0.046, 441, 69, 1.9, 1.5], "2517": [0.022, -0.012, 441, 39, 2.1, -0.4], "3031": [0.058, 0.025, 441, 181, 4, 0.9], "3032": [0.021, 0.023, 441, 37, 2.2, 1.2], "3033": [0.015, -0.044, 441, 35, 1.4, -2.1], "2523": [-0.01, -0.029, 441, 11, -1.4, -1], "3036": [0.016, -0.032, 441, 69, 1.1, -1.4], "6653": [-0.031, 0, 441, 1, -4.3, 0.5] }, "1009": { "3075": [0.024, 0, 55, 6, 1.6, -1.2], "3089": [-0.033, -9e-3, 55, 14, -1.2, -0.4], "4645": [-0.035, -0.011, 55, 10, -1.3, -0.4], "4646": [-0.022, 0, 55, 3, -1.1, -0.2], "3118": [0.038, -9e-3, 55, 11, 1.8, -0.4], "3119": [0.028, 0, 55, 4, 2.1, -1.1], "3003": [0.026, 0, 55, 8, 1.4, -0.5], "2503": [-0.035, 0, 55, 6, -1.7, -1.5], "6653": [0.021, 0.019, 55, 16, 1, 0.7], "6655": [0.032, -0.023, 55, 12, 1.5, -1.6] }, "1011": { "3089": [0.034, -0.027, 139, 42, 1.5, -0.9], "6676": [0.027, -0.019, 139, 29, 1.5, -0.7], "4645": [0.064, -0.015, 139, 39, 2.9, -0.4], "6694": [-0.029, 0, 139, 4, -2.2, -0.5], "3118": [0.03, -0.027, 139, 18, 1.8, -1], "3153": [-1e-3, 0.024, 139, 15, -0.1, 0.8], "3157": [0.02, -0.03, 139, 19, 1.1, -1], "6655": [-6e-3, 0.021, 139, 18, -0.4, 1.3], "6610": [0.012, -0.036, 139, 10, 1, -1.7], "3031": [6e-3, 0.03, 139, 26, 0.3, 0.9], "6653": [2e-3, 0.025, 139, 22, 0.1, 0.8] }, "1013": { "3075": [0.091, 3e-3, 337, 124, 4.6, 0.1], "6665": [0.013, -0.045, 337, 46, 0.9, -1.8], "3083": [0.104, -0.018, 337, 120, 5.4, -0.6], "3084": [0.081, 0.01, 337, 225, 4.5, 1.1], "3089": [-0.066, -3e-3, 337, 13, -5.2, -0.1], "4633": [-0.035, -0.034, 337, 10, -3.2, -1.5], "3100": [-0.021, 0, 337, 1, -3, -0.9], "3110": [1e-3, -0.039, 337, 15, 0.1, -1.5], "4645": [-0.054, 0, 337, 7, -4.6, 0.5], "4646": [-0.046, 0, 337, 1, -4.6, -2.6], "6697": [-0.024, 0, 337, 5, -2.9, 0.5], "3118": [-0.031, 2e-3, 337, 10, -3.1, 0.1], "3119": [0.057, 0.022, 337, 70, 3.6, 0.7], "3135": [-0.028, 0, 337, 2, -3.2, -0.8], "3143": [0.026, 0.024, 337, 37, 1.8, 0.8], "3152": [-0.02, 0, 337, 1, -2.7, 0.4], "3153": [-0.023, 0, 337, 6, -2.7, -0.3], "3157": [-0.025, 0, 337, 6, -2.7, 0.5], "3748": [5e-3, -0.029, 337, 20, 0.4, -1], "6655": [-0.039, 0, 337, 4, -4, 1.7], "4401": [0.019, -0.036, 337, 17, 1.8, -1.7], "2502": [0.082, -0.057, 337, 115, 4.3, -1.8], "2504": [0.036, -0.045, 337, 53, 2.3, -1.5], "6610": [-0.011, 0.061, 337, 15, -1.2, 2.3], "3031": [-0.025, 0, 337, 2, -3.1, -1], "2526": [-0.01, -0.03, 337, 12, -1.4, -1.1], "3065": [-9e-3, 0.027, 337, 56, -0.5, 0.9], "6653": [-7e-3, 0.045, 337, 19, -0.7, 1.5] }, "1015": { "3083": [0.066, -0.053, 78, 13, 3.5, -2], "3084": [-0.034, 6e-3, 78, 10, -1.9, 0.6], "3089": [-0.047, 0, 78, 4, -2.2, -0.4], "3107": [0.026, -8e-3, 78, 11, 1.2, -0.4], "4645": [-0.03, 0, 78, 2, -1.9, -0.9], "4011": [0.05, -0.062, 78, 10, 2.8, -2.4], "3504": [0.015, -0.034, 78, 16, 0.6, -1.4], "2502": [0.026, 0, 78, 9, 1.5, -0.2], "3157": [-0.03, 0, 78, 1, -1.9, -0.5], "6616": [-0.021, 0, 78, 7, -0.9, 0.8], "6617": [0.066, 5e-3, 78, 34, 3.3, 0.2], "6620": [0.055, 0.017, 78, 16, 2.6, 0.6], "2526": [0.051, 0.034, 78, 35, 2.3, 1.1], "6621": [0.06, -0.014, 78, 20, 2.5, -1], "3065": [0.071, -0.026, 78, 22, 3.1, -0.9], "6653": [-0.022, 0, 78, 3, -1.3, -0.5], "6655": [-0.028, 0, 78, 3, -1.7, 0.7] }, "1018": { "3075": [0.029, -0.011, 215, 74, 1.2, -0.4], "6665": [-0.01, -0.034, 215, 30, -0.5, -1.5], "3083": [-0.027, -0.014, 215, 53, -1.2, -0.4], "3084": [0.068, 6e-3, 215, 149, 3.3, 0.7], "4645": [-0.02, 6e-3, 215, 12, -1.5, 0.2], "4646": [-0.024, 0, 215, 4, -2.2, 0.3], "3110": [9e-3, 0.038, 215, 12, 0.7, 1.9], "3118": [-0.021, 0, 215, 9, -1.8, -0.3], "3119": [0.026, 0.021, 215, 49, 1.2, 0.6], "2502": [5e-3, -0.02, 215, 72, 0.2, -0.6], "3143": [0.026, 0.018, 215, 29, 1.5, 0.7], "2504": [5e-3, -0.044, 215, 35, 0.3, -1.5], "3157": [-0.025, 0, 215, 4, -2.2, 0.7], "3031": [-0.022, 0, 215, 1, -2.5, 0.6], "3065": [0.07, -2e-3, 215, 53, 3.6, -0.1], "3068": [-0.015, 0.031, 215, 16, -0.9, 1], "6653": [-0.021, 1e-3, 215, 12, -1.7, 0], "6655": [-0.029, 0, 215, 7, -2.4, 0.9] }, "1019": { "3074": [-0.021, 0, 224, 5, -2, -0.9], "3078": [1e-3, 0.029, 224, 10, 0.2, 1.3], "6664": [-0.02, 0, 224, 0, -2.1, 0], "3089": [4e-3, -0.037, 224, 55, 0.2, -1.3], "4633": [4e-3, -0.022, 224, 16, 0.4, -0.8], "6692": [-0.01, -0.027, 224, 16, -0.8, -0.9], "6695": [-1e-3, -0.032, 224, 16, -0, -1.1], "6696": [0.02, 0.084, 224, 43, 1.4, 2.4], "6697": [8e-3, 0.021, 224, 62, 0.5, 1.3], "6698": [0.018, 0.038, 224, 13, 1.5, 1.3], "6699": [0.013, 0.05, 224, 31, 0.8, 1.5], "4646": [-1e-3, -0.05, 224, 20, -0, -1.5], "3157": [9e-3, -0.062, 224, 26, 0.5, -1.9], "6333": [7e-3, -0.088, 224, 44, 0.4, -2.8], "6655": [0.033, 0.015, 224, 31, 2.3, 0.7], "2503": [-0.025, 0, 224, 4, -2.3, -1], "3031": [9e-3, -0.025, 224, 24, 0.6, -0.7] }, "1020": { "3075": [0.039, -0.045, 176, 41, 1.8, -1.9], "3078": [0.019, 0.036, 176, 15, 1.4, 1.5], "3084": [0.05, 0.019, 176, 80, 2.3, 1.4], "3089": [-0.043, 0, 176, 8, -2.7, 0.2], "6676": [-0.023, 0, 176, 6, -1.8, 0.8], "4645": [-0.034, 0, 176, 5, -2.5, 0.2], "3118": [-0.029, 0, 176, 4, -2.4, 1.3], "3119": [0.024, 0.048, 176, 20, 1.6, 1.5], "6697": [-0.041, 0, 176, 7, -2.9, 0.6], "3143": [-0.028, 0, 176, 5, -1.8, 0.3], "3153": [3e-3, -0.029, 176, 13, 0.2, -1], "3157": [-0.022, 0, 176, 3, -1.8, 1.6], "3161": [6e-3, 0.037, 176, 12, 0.5, 1.3], "3748": [0.021, 0.016, 176, 18, 1.4, 0.5], "4401": [0.039, 0, 176, 9, 3.4, 0.2], "2504": [0.043, -0.03, 176, 19, 3, -1], "6610": [0.035, 0.051, 176, 34, 2, 1.7], "3053": [0.027, 0.016, 176, 18, 1.8, 0.7], "3065": [0.033, 0.017, 176, 33, 1.6, 0.6], "3068": [-0.023, 0, 176, 4, -1.7, -0.1] }, "1022": { "3085": [0.014, -0.028, 398, 86, 1, -0.9], "6672": [4e-3, 0.021, 398, 52, 0.3, 0.6], "3089": [-0.026, 0.039, 398, 24, -2.4, 1.4], "3091": [-9e-3, -0.026, 398, 26, -0.8, -1], "6675": [0.015, 0.021, 398, 35, 1.5, 0.6], "4645": [-0.019, -0.025, 398, 18, -2, -0.9], "6697": [-6e-3, -0.028, 398, 20, -0.6, -1.1], "3115": [2e-3, -0.064, 398, 33, 0.2, -2], "3124": [0.018, 0.04, 398, 54, 1.5, 1.2], "3153": [0.065, -3e-3, 398, 155, 3.5, -0.1], "6333": [-0.017, -0.022, 398, 13, -1.9, -1], "3302": [0.019, -0.041, 398, 42, 1.6, -2], "2512": [0.011, 0.073, 398, 20, 1.2, 2.2], "3031": [0.045, 0.026, 398, 228, 2.6, 1], "3032": [-6e-3, 0.026, 398, 64, -0.4, 1.3], "3036": [0.047, 2e-3, 398, 100, 2.9, 0.1], "3046": [9e-3, 0.03, 398, 22, 0.9, 1], "6655": [-0.026, 0, 398, 3, -3.7, 0.6] }, "1023": { "3074": [-0.025, 0, 45, 1, -1.5, 0.3], "3075": [0.024, 0, 45, 7, 1, 0.3], "6664": [-0.031, 0, 45, 1, -1.7, -1.4], "6665": [0.024, 0, 45, 4, 1.4, -1], "3084": [0.024, 9e-3, 45, 15, 0.9, 0.8], "3089": [-0.023, 0, 45, 2, -1.2, 1.8], "6676": [-0.029, 0, 45, 2, -1.5, 0.5], "6697": [-0.023, 0, 45, 4, -1.2, 0.4], "2502": [0.037, 0, 45, 6, 1.8, 0.3], "3143": [-0.021, 0, 45, 1, -1.2, -0.5], "6610": [0.082, 0.014, 45, 16, 3.4, 0.5], "6631": [0.025, 0, 45, 1, 2.7, 0.8], "3053": [0.023, 0, 45, 5, 1.3, 0.1], "3065": [0.026, 0, 45, 8, 1.1, -0.8] }, "1025": { "3075": [0.056, 1e-3, 155, 36, 2.7, 0.1], "6665": [3e-3, -0.026, 155, 12, 0.2, -1.3], "3083": [-0.022, -5e-3, 155, 21, -1.1, -0.2], "3089": [3e-3, -0.037, 155, 24, 0.1, -1.4], "6676": [0.028, -2e-3, 155, 23, 1.7, -0.1], "4633": [-0.021, 0, 155, 2, -1.7, -0.8], "4646": [0.041, -0.017, 155, 18, 2.9, -0.6], "6699": [0.018, 0.025, 155, 11, 1.4, 0.9], "6333": [-0.012, -0.039, 155, 15, -0.8, -1.5], "3110": [-0.02, 0, 155, 1, -1.9, -0.3], "2504": [0.027, 3e-3, 155, 17, 1.7, 0.1], "6610": [-0.01, 0.03, 155, 12, -0.7, 1.2], "3031": [0, -0.06, 155, 15, 0, -2], "3065": [6e-3, 0.05, 155, 21, 0.3, 1.9] }, "1026": { "3084": [-0.038, 0, 87, 3, -2.5, 0.1], "3085": [0.029, 0.029, 87, 11, 2.1, 1.1], "3089": [0.074, -0.019, 87, 33, 3.2, -0.6], "4646": [0.03, 8e-3, 87, 13, 1.6, 0.3], "6694": [0.02, 0, 87, 5, 1.7, -0.6], "3116": [0.029, 0, 87, 7, 2.4, 2.1], "3118": [-0.023, 0, 87, 3, -1.3, 0.6], "3153": [3e-3, -0.034, 87, 11, 0.2, -1.3], "3165": [0.021, 0, 87, 6, 1.5, -0.5], "3031": [1e-3, -0.024, 87, 24, 0.1, -0.7], "3036": [6e-3, -0.024, 87, 11, 0.3, -1.2], "6653": [-2e-3, -0.048, 87, 11, -0.1, -1.9] }, "1027": { "3089": [-0.029, -0.016, 79, 10, -1.4, -0.7], "6676": [-0.03, 0.028, 79, 12, -1.3, 1.1], "3100": [-0.024, 0, 79, 4, -1.4, 1.5], "6698": [0.02, 0, 79, 7, 1.2, 1], "6692": [-0.03, 0, 79, 9, -1.4, 0.3], "6333": [-0, 0.056, 79, 18, -0, 2.2], "3135": [-0.027, 0, 79, 1, -1.8, -0.1], "3142": [-0.023, 0, 79, 1, -1.7, -0.3], "6655": [-0.024, 0, 79, 3, -1.7, 0.7], "2510": [0.02, 0, 79, 3, 2, 0.5], "6610": [0.037, -2e-3, 79, 15, 1.8, -0.1], "3157": [-0.026, 0, 79, 3, -1.5, 0.4], "3031": [-0.027, 0, 79, 6, -1.5, 0.2], "3071": [0.027, 0, 79, 4, 1.9, 1.1] }, "1028": { "3072": [-0.028, 0, 193, 2, -2.6, 1.1], "3075": [0.026, 0.061, 193, 19, 2, 2.9], "3089": [3e-3, -0.023, 193, 56, 0.1, -0.8], "4633": [-7e-3, -0.044, 193, 12, -0.6, -1.7], "3116": [-0.019, -0.02, 193, 35, -1.1, -0.6], "3118": [-9e-3, -0.028, 193, 18, -0.6, -1.1], "3119": [-0.021, 0, 193, 3, -2, 1.2], "3135": [0.03, -0.03, 193, 23, 2, -1.6], "3153": [-1e-3, 0.026, 193, 19, -0.1, 0.9], "3157": [-0.031, -0.019, 193, 13, -1.8, -0.7], "6655": [-0.029, -3e-3, 193, 12, -2.2, -0.2], "6610": [0.01, 0.053, 193, 11, 1.1, 2.1], "3031": [-0.027, -0.06, 193, 19, -2.1, -1.8], "3065": [7e-3, 0.022, 193, 18, 0.5, 0.8], "6653": [0.044, 1e-3, 193, 75, 2.3, 0] }, "1029": { "6657": [-0.011, 0.021, 652, 40, -1.5, 1.1], "3075": [-0.023, 1e-3, 652, 18, -3.1, 0], "3078": [0, -0.025, 652, 26, 0, -1], "6665": [-0.021, 8e-3, 652, 10, -3.1, 0.4], "3083": [-0.014, 0.068, 652, 22, -2, 2.1], "3084": [0.029, 0.019, 652, 100, 3.3, 1], "3087": [0.02, 0.017, 652, 24, 3.2, 0.6], "6675": [2e-3, 0.046, 652, 10, 0.4, 1.7], "6676": [-0.025, -0.042, 652, 39, -3.1, -1.4], "4633": [-0.014, -0.028, 652, 44, -1.6, -0.9], "3100": [0.121, 0.087, 652, 72, 15.9, 2.6], "6692": [-0.01, -0.043, 652, 10, -1.9, -1.5], "4645": [-0.066, -0.042, 652, 125, -5, -1.4], "4646": [-0.051, -0.094, 652, 41, -5, -2.7], "6697": [-0.015, 0.025, 652, 25, -2.2, 1.2], "3115": [0.144, 0.027, 652, 73, 18.9, 0.8], "3116": [-0.036, 0.032, 652, 40, -4.7, 0.9], "3124": [0.012, -0.046, 652, 36, 1.7, -1.3], "3135": [-0.026, -0.034, 652, 48, -2.5, -1.9], "3143": [-0.011, -0.044, 652, 11, -1.7, -1.8], "3153": [0.098, 0.026, 652, 89, 11.2, 0.9], "3157": [-0.046, 0.066, 652, 44, -4.1, 1.9], "3161": [-5e-3, 0.035, 652, 24, -0.8, 1.2], "3748": [0.02, -0.037, 652, 25, 3.4, -1.2], "6333": [-0.01, -0.048, 652, 31, -1.4, -1.7], "6655": [-0.014, -0.032, 652, 95, -1.4, -1.8], "8010": [-0.02, 0, 652, 4, -3.5, -0.5], "4011": [0.021, 0.086, 652, 19, 4.3, 2.6], "3504": [-3e-3, 0.032, 652, 11, -0.6, 1.4], "3003": [-0.012, -0.054, 652, 31, -1.6, -1.6], "3004": [0.024, -0.046, 652, 48, 3.6, -1.4], "2501": [-1e-3, -0.029, 652, 11, -0.1, -1.1], "2503": [-0.026, 1e-3, 652, 58, -2.8, 0], "2510": [0.087, 0.051, 652, 102, 10.7, 1.8], "6610": [-6e-3, -0.02, 652, 26, -0.9, -0.7], "3031": [-0.02, -0.064, 652, 51, -2.4, -1.8], "6617": [-0.012, -0.043, 652, 15, -2.5, -1.6], "2526": [-0.013, -0.069, 652, 15, -2.6, -2.5], "3065": [-0.021, 0.014, 652, 31, -2.5, 0.5], "6653": [-0.02, -0.081, 652, 102, -2, -2.7], "3071": [-2e-3, -0.024, 652, 11, -0.4, -0.9] }, "1030": { "3075": [-0.024, 0, 629, 4, -4, -0.9], "3084": [-0.031, 0.026, 629, 19, -4.2, 1.4], "3089": [0.15, -3e-3, 629, 434, 9.1, -0.2], "4628": [4e-3, -0.031, 629, 25, 0.5, -1], "4629": [-7e-3, -0.037, 629, 16, -1, -1.2], "6676": [-0.022, 0, 629, 1, -4.3, -0.8], "3100": [-3e-3, 0.028, 629, 40, -0.3, 0.9], "4645": [0.098, -5e-3, 629, 318, 6, -0.2], "3115": [-0.018, 0.029, 629, 13, -2.5, 1], "3116": [-4e-3, 0.021, 629, 82, -0.5, 0.6], "3118": [0.052, 0.045, 629, 143, 4.3, 1.8], "3003": [0.037, 0.034, 629, 112, 3.2, 1.1], "3135": [0.08, -0.022, 629, 161, 6, -1.6], "2502": [-0.023, 0, 629, 3, -4, 1], "2503": [0.02, 0.018, 629, 154, 1.6, 0.8], "2510": [-1e-3, 0.029, 629, 19, -0.2, 1], "3153": [-0.022, 0, 629, 1, -3.9, -0.9], "3157": [0.012, -0.064, 629, 119, 0.9, -2.1], "3031": [-0.032, 0, 629, 1, -5.3, 1.6], "6617": [-0.026, -0.031, 629, 18, -4.6, -1.2], "3165": [-0.012, -0.024, 629, 47, -1.2, -1.5], "2526": [-0.029, -0.043, 629, 17, -4.7, -1.5], "6621": [-0.02, 0, 629, 5, -3.7, -0.5], "6653": [0.035, 3e-3, 629, 211, 2.6, 0.1] }, "1032": { "3074": [-0.022, 0, 296, 1, -2.7, 1.1], "3084": [-0.024, -0.018, 296, 16, -2.1, -1.2], "3089": [0.038, -0.044, 296, 109, 2.1, -1.6], "4628": [4e-3, 0.022, 296, 10, 0.5, 0.9], "3100": [-0.013, -0.059, 296, 11, -1.3, -2.3], "6692": [0.01, 0.074, 296, 21, 1, 2.3], "4645": [0.047, -0.046, 296, 91, 2.6, -1.4], "4646": [0.024, -0.017, 296, 43, 1.7, -0.5], "6696": [-8e-3, 0.029, 296, 20, -0.8, 0.9], "6699": [-0.031, 0, 296, 6, -2.9, 0.9], "3157": [5e-3, -0.077, 296, 34, 0.3, -2.3], "6333": [-0.02, -0.059, 296, 25, -1.6, -2], "6655": [0.037, 0.024, 296, 68, 2.5, 1.2], "2503": [-0.016, -0.027, 296, 35, -1.2, -1.1], "2510": [-0.022, 0, 296, 7, -2.6, 1.1], "6610": [0.014, -0.03, 296, 29, 1.3, -1.1], "3031": [0.019, -0.061, 296, 45, 1.6, -1.8], "3065": [-5e-3, 0.039, 296, 13, -0.5, 1.7], "6653": [0.026, 0.049, 296, 62, 1.8, 1.5], "3071": [6e-3, 0.029, 296, 10, 0.8, 1.3] }, "1034": { "3072": [-0.03, 0, 137, 4, -2.3, 1.7], "3084": [-0.033, 4e-3, 137, 17, -2.4, 0.5], "3089": [0.039, -0.024, 137, 41, 1.9, -0.8], "6676": [-0.049, 0.039, 137, 18, -2.7, 1.6], "6696": [2e-3, -0.052, 137, 10, 0.2, -1.9], "3153": [-2e-3, -0.041, 137, 10, -0.2, -1.7], "2503": [0.024, 0.037, 137, 20, 1.6, 1.7], "3036": [-0.034, 0, 137, 5, -2.1, 2.7], "3065": [0.018, 0.021, 137, 10, 1.4, 1], "6653": [7e-3, -0.022, 137, 21, 0.4, -0.7], "6655": [7e-3, 0.027, 137, 21, 0.4, 1.4] }, "1035": { "6657": [0.022, 0, 27, 2, 2, 0.7], "3083": [0.026, 0, 27, 6, 1.2, -1.6], "3084": [0.028, 6e-3, 27, 10, 1.4, 0.6], "6676": [-0.022, 0, 27, 2, -1.2, 0.4], "4645": [0.02, 0, 27, 4, 1.1, -1.5], "3109": [0.021, 0, 27, 0, 2.2, 0], "3119": [0.03, 0, 27, 5, 1.7, 0.2], "3157": [0.02, 0, 27, 3, 1.3, -1.2], "2526": [-0.021, 0, 27, 4, -1.2, 1.1] }, "1036": { "3075": [3e-3, -0.027, 170, 10, 0.3, -1.4], "3085": [0.048, -0.097, 170, 33, 2.9, -2.9], "3089": [-0.019, -0.038, 170, 20, -1.1, -1.4], "3091": [0.066, 5e-3, 170, 25, 4.1, 0.2], "6676": [-0.017, 0.045, 170, 23, -1, 1.8], "4645": [-0.056, 0, 170, 8, -3.4, -1.4], "4646": [-0.024, 0, 170, 3, -2.1, -0.5], "3115": [0.021, -4e-3, 170, 18, 1.6, -0.1], "3124": [0.087, 0.054, 170, 36, 5.4, 1.7], "3146": [-0.024, 0, 170, 0, -2.1, 0], "3153": [0.089, 0.014, 170, 75, 3.8, 0.4], "3748": [0.017, 0.022, 170, 10, 1.3, 0.8], "6333": [-0.032, 0, 170, 8, -2.1, -1.2], "3302": [0.038, 5e-3, 170, 22, 2.4, 0.2], "2510": [0.012, 0.044, 170, 10, 1, 1.7], "3036": [-3e-3, 0.024, 170, 20, -0.2, 1.1], "6655": [-0.028, 0, 170, 4, -2.4, -2.8] }, "1037": { "6657": [-0.024, 0, 210, 1, -2.4, 0.2], "3083": [8e-3, -0.038, 210, 19, 0.6, -1.2], "3089": [-0.052, -0.053, 210, 14, -2.9, -1.9], "3107": [0.091, -0.011, 210, 55, 4.4, -0.5], "4645": [-0.043, 0, 210, 5, -3, 1.3], "4011": [0.029, -2e-3, 210, 32, 1.6, -0], "3118": [-0.041, -0.041, 210, 13, -2.6, -1.7], "3504": [0.134, -0.086, 210, 91, 5.6, -3], "3003": [-0.031, 0, 210, 8, -2, -0], "2503": [-0.022, 0, 210, 3, -2.2, -1], "6616": [0.048, -0.054, 210, 46, 2.3, -2], "6617": [0.135, 0.029, 210, 152, 6.1, 1.2], "6620": [0.03, 1e-3, 210, 36, 1.5, 0], "6621": [0.077, -0.022, 210, 70, 3.3, -1.3], "2526": [0.101, 0.087, 210, 145, 4.4, 3], "2524": [-7e-3, 0.041, 210, 11, -0.5, 1.7], "6655": [-0.044, -8e-3, 210, 13, -2.7, -0.4] }, "1038": { "3084": [-0.032, 0, 377, 8, -3.6, 0.7], "3089": [0.092, -0.033, 377, 179, 5.1, -1.4], "3094": [-5e-3, -0.025, 377, 12, -0.7, -0.9], "4633": [-0.013, -0.03, 377, 10, -1.6, -1.2], "3100": [8e-3, -0.036, 377, 24, 0.7, -1.1], "6692": [7e-3, -0.025, 377, 13, 1, -0.9], "4645": [0.077, -0.052, 377, 142, 4.4, -1.8], "4646": [0.076, 0.04, 377, 74, 5.6, 1.2], "6696": [-3e-3, 0.054, 377, 25, -0.3, 1.7], "6697": [-3e-3, 0.021, 377, 50, -0.3, 1.1], "3115": [-9e-3, -0.033, 377, 11, -1.1, -1.2], "3116": [0.011, -0.067, 377, 40, 1, -2], "6699": [4e-3, 0.056, 377, 22, 0.5, 1.8], "3118": [0.019, 0.06, 377, 50, 1.6, 2], "3135": [0.045, -0.041, 377, 61, 3.2, -2.2], "3153": [-0.031, 1e-3, 377, 14, -3.1, 0.1], "3157": [-2e-3, -0.08, 377, 47, -0.2, -2.4], "3165": [0.022, -0.02, 377, 25, 2.1, -1.2], "3003": [-0.016, 0.042, 377, 27, -1.4, 1.3], "2503": [0.021, 0.033, 377, 70, 1.5, 1.3], "2517": [8e-3, -0.025, 377, 11, 1.2, -1.4], "3031": [-0.014, -0.047, 377, 53, -1.3, -1.3], "3033": [1e-3, -0.022, 377, 15, 0.1, -1.2], "6653": [0.029, 0.03, 377, 96, 2, 1], "6655": [0.021, 0.025, 377, 89, 1.5, 1.4] }, "1039": { "3075": [0.021, -7e-3, 35, 10, 0.7, -0.3], "6664": [-0.024, 0, 35, 2, -1.1, 0.5], "3089": [-0.023, 0, 35, 5, -1, 0.2], "4633": [-0.025, 0, 35, 2, -1.4, 1.6], "4645": [0.031, 0, 35, 8, 1.4, -0.2], "3116": [0.027, 0, 35, 6, 1.7, 0.8], "3118": [0.054, 0, 35, 8, 3, -1.2], "2502": [0.043, -0.031, 35, 12, 1.6, -1.1], "6610": [0.024, 0, 35, 3, 2, -1.4] }, "1041": { "3075": [0.013, -0.031, 433, 113, 0.8, -1.3], "3078": [-3e-3, 0.024, 433, 19, -0.4, 1.1], "6665": [3e-3, 0.027, 433, 49, 0.3, 1.1], "3083": [0.058, -0.01, 433, 122, 3.7, -0.3], "3084": [0.086, 0.024, 433, 265, 5.5, 2.9], "3089": [-0.04, 0.043, 433, 33, -3.5, 1.5], "6676": [-0.017, 0.05, 433, 21, -1.9, 1.7], "4633": [0.028, 0.01, 433, 39, 3, 0.3], "4645": [-0.024, 0.021, 433, 27, -2.3, 0.6], "3110": [3e-3, -0.031, 433, 18, 0.3, -1.1], "6697": [-0.018, 0.021, 433, 20, -2, 1.3], "3119": [-2e-3, -0.034, 433, 39, -0.2, -1], "3143": [8e-3, -0.023, 433, 41, 0.6, -0.8], "3157": [-0.022, -0.032, 433, 11, -2.5, -1.3], "6333": [-0.017, -0.026, 433, 24, -1.7, -0.9], "4401": [1e-3, -0.024, 433, 10, 0.2, -1.2], "3004": [-5e-3, 0.048, 433, 16, -0.7, 1.5], "2501": [0.033, 0.017, 433, 41, 3.2, 0.6], "2502": [0.011, 0.044, 433, 99, 0.7, 1.3], "2504": [0.012, -0.058, 433, 49, 0.9, -1.9], "2510": [-4e-3, -0.046, 433, 20, -0.4, -1.6], "6610": [-4e-3, -0.037, 433, 27, -0.4, -1.2], "3031": [-0.024, -0.023, 433, 21, -2.8, -0.7], "3053": [1e-3, -0.023, 433, 18, 0.1, -1.1], "3065": [0.03, 7e-3, 433, 86, 2, 0.3], "6653": [-0.019, 0.061, 433, 24, -2, 1.8] }, "1042": { "6657": [0.027, 0, 36, 5, 1.6, 0.6], "6665": [0.05, 0, 36, 8, 2, 0.1], "3084": [0.031, 0.017, 36, 24, 1.1, 1.2], "3089": [-0.027, 0, 36, 1, -1.5, -0.4], "3119": [0.076, 0.063, 36, 14, 2.6, 2.1], "2502": [0.079, 0.027, 36, 18, 2.5, 0.8], "2504": [0.042, 0, 36, 7, 1.7, 0.7], "3157": [-0.023, 0, 36, 1, -1.3, -0.8], "3065": [0.037, -2e-3, 36, 11, 1.4, -0.1] }, "1044": { "3075": [5e-3, -0.034, 356, 18, 0.5, -1.6], "3089": [-0.024, -0.05, 356, 132, -1.2, -2.1], "4645": [-0.023, -0.023, 356, 87, -1.2, -0.8], "4646": [-0.014, -0.051, 356, 18, -1.3, -1.6], "3116": [0.258, 0.081, 356, 177, 15.5, 3], "3118": [5e-3, 0.047, 356, 60, 0.4, 1.6], "3157": [-0.062, -0.019, 356, 34, -3.8, -0.6], "3165": [0.023, -0.018, 356, 49, 1.5, -0.9], "8010": [6e-3, -0.03, 356, 26, 0.5, -1.5], "4005": [0.016, 0.026, 356, 16, 2, 0.9], "3003": [-4e-3, -0.028, 356, 48, -0.3, -0.8], "2503": [0.041, -0.018, 356, 129, 2.4, -0.8], "6617": [-0.019, 0.035, 356, 16, -2.5, 1.4], "2526": [-0.014, -0.047, 356, 19, -1.8, -1.5], "3065": [-0.01, -0.048, 356, 17, -1.1, -1.8], "6653": [0.066, -0.05, 356, 213, 3.6, -2] }, "1045": { "6657": [-9e-3, 0.027, 420, 46, -0.8, 1.6], "3089": [-0.06, -0.056, 420, 175, -3.1, -2.4], "6676": [-0.02, 0, 420, 2, -3.2, 0.9], "4645": [-5e-3, -0.03, 420, 129, -0.3, -1.1], "4646": [-0.023, -0.036, 420, 27, -2, -1], "3116": [0.041, -0.095, 420, 151, 2.5, -3.3], "3118": [-0.015, -0.034, 420, 65, -1, -1.1], "3135": [-0.022, -0.026, 420, 50, -1.5, -1.4], "3157": [-6e-3, -0.099, 420, 70, -0.3, -3], "3165": [0.017, -0.022, 420, 66, 1.1, -1.4], "6655": [-0.019, 0.024, 420, 60, -1.5, 1.2], "8010": [-0.011, -0.025, 420, 28, -0.9, -1.4], "3003": [-9e-3, -0.084, 420, 50, -0.7, -2.5], "2503": [0.139, 0.053, 420, 208, 8.5, 2.7], "3031": [-0.025, 0, 420, 3, -3.6, 0.5], "3065": [-6e-3, -0.049, 420, 18, -0.7, -1.9], "6653": [0.17, 0.06, 420, 300, 10.1, 2.7] }, "1046": { "3072": [1e-3, -0.024, 214, 15, 0.1, -1.3], "3089": [0.046, -0.01, 214, 67, 2.4, -0.3], "3094": [0, -0.034, 214, 10, 0, -1.3], "4645": [0.069, -0.017, 214, 57, 3.7, -0.5], "4646": [0.03, 0.051, 214, 26, 2, 1.6], "3118": [8e-3, 0.023, 214, 22, 0.5, 0.9], "3124": [-0.021, 0, 214, 3, -2.2, -0.8], "3153": [-0.029, -0.012, 214, 10, -2.1, -0.5], "3165": [-0.033, 0, 214, 2, -2.7, -0.2], "6333": [-0.03, 0, 214, 7, -2.5, 0.4], "6655": [0.039, -7e-3, 214, 42, 2.5, -0.4], "3508": [-0.028, 0, 214, 6, -2.8, 0.6], "3004": [-0, 0.023, 214, 20, -0, 0.7], "6610": [6e-3, -0.021, 214, 12, 0.6, -0.9], "3031": [-0.037, -0.02, 214, 36, -2.3, -0.6], "6617": [-0.021, 0, 214, 4, -2.6, -2.2], "3036": [-4e-3, -0.04, 214, 20, -0.3, -1.8], "2526": [-0.025, 0, 214, 3, -3.2, 1] }, "1047": { "3072": [0.06, 0.049, 252, 60, 3.3, 3.2], "3078": [0.015, -0.045, 252, 17, 1.5, -2.2], "3085": [-0.028, -0.011, 252, 25, -2.1, -0.4], "6672": [0.012, -0.061, 252, 28, 0.8, -1.8], "6673": [-0.02, 0, 252, 5, -1.9, 0.3], "3089": [-0.043, -0.022, 252, 10, -3.2, -1], "3091": [0.017, 0.056, 252, 15, 1.5, 2.8], "6676": [-0.037, 0.059, 252, 70, -1.9, 2.2], "6675": [-0.017, 0.048, 252, 10, -1.7, 1.7], "3100": [-0.02, 0, 252, 1, -2.6, -1.4], "4645": [-0.019, 0.057, 252, 11, -1.6, 2.4], "6694": [0.03, -0.011, 252, 12, 3.1, -0.8], "6696": [0.03, 0.013, 252, 23, 2.6, 0.4], "6697": [0.035, 6e-3, 252, 38, 2.4, 0.2], "3124": [0.018, 0.04, 252, 21, 1.6, 1.3], "3153": [0.014, 0.024, 252, 61, 0.7, 0.7], "6333": [-0.02, -0.029, 252, 13, -1.6, -1.2], "2503": [-0.025, 0, 252, 2, -2.7, 0.5], "6610": [-0.028, 0, 252, 2, -3.2, -0.5], "3031": [0.096, 0.05, 252, 152, 4.8, 1.7], "3032": [-0.024, -0.013, 252, 18, -1.7, -0.8], "3036": [-0.042, 0.053, 252, 41, -2.1, 2.3], "3033": [-0.024, 7e-3, 252, 17, -1.5, 0.4], "6653": [-0.026, 0, 252, 9, -2.3, -2.3] }, "1048": { "6657": [-3e-3, -0.025, 652, 30, -0.4, -1.4], "3075": [-0.023, 0, 652, 3, -4.2, -0.8], "3078": [-0.011, 0.038, 652, 31, -1.6, 1.6], "3083": [-0.023, 0, 652, 5, -4.1, 0.4], "3084": [-0.047, 8e-3, 652, 15, -6.7, 0.7], "3085": [-0.027, 0.011, 652, 10, -4.3, 0.4], "3089": [0.07, -0.041, 652, 228, 5.5, -1.9], "6676": [0.046, 0.011, 652, 151, 4, 0.4], "6675": [-5e-3, 0.095, 652, 23, -0.9, 2.7], "3094": [-6e-3, 0.068, 652, 30, -0.8, 2.1], "4628": [-2e-3, -0.022, 652, 16, -0.3, -0.8], "4633": [-0, -0.022, 652, 20, -0, -0.8], "4645": [0.029, -3e-3, 652, 158, 2.4, -0.1], "4646": [0.03, 8e-3, 652, 79, 3.1, 0.2], "6697": [-1e-3, 0.023, 652, 84, -0.2, 1.1], "6696": [0.026, -0.095, 652, 48, 3.6, -2.7], "3115": [-0.01, 0.022, 652, 20, -1.5, 0.7], "3118": [0.02, 0.021, 652, 66, 2.3, 0.7], "3124": [-0.022, -7e-3, 652, 10, -3.6, -0.3], "3153": [-0.031, -0.02, 652, 43, -3.3, -0.6], "3156": [2e-3, -0.022, 652, 11, 0.4, -1.2], "3157": [-0.011, -0.027, 652, 48, -1.1, -0.9], "3161": [-0.021, -0.022, 652, 29, -2.8, -0.7], "6333": [-0.017, -0.023, 652, 22, -2.4, -0.8], "8010": [1e-3, 0.025, 652, 13, 0.2, 1.9], "3430": [0.077, 0.013, 652, 12, 16.9, 0.5], "3003": [-0.018, -0.042, 652, 38, -2.1, -1.2], "3004": [2e-3, -0.052, 652, 74, 0.2, -1.6], "2502": [-0.027, 0, 652, 1, -4.8, -1], "2503": [-0.018, 0.05, 652, 64, -1.9, 2], "2517": [-0.018, 0.021, 652, 10, -2.8, 1], "3031": [0.155, -0.08, 652, 223, 15.2, -3.1], "3032": [-0.022, 0, 652, 7, -3.5, 0.8], "3036": [0.024, 0.021, 652, 74, 2.4, 1], "3065": [-0.022, 0, 652, 4, -3.7, -1.3], "6653": [-0.015, -0.057, 652, 100, -1.4, -1.8], "6655": [0.062, 0.037, 652, 148, 5.9, 2.1] }, "1050": { "3084": [-0.025, 0, 97, 4, -1.9, 0.2], "3089": [0.063, 0.015, 97, 50, 2.1, 0.5], "4645": [0.05, -0.11, 97, 36, 1.8, -3.5], "4646": [0.052, 0.033, 97, 18, 2.6, 1.1], "3116": [0.039, -0.049, 97, 20, 2.1, -1.6], "3504": [-0.022, 0, 97, 3, -1.6, 0.1], "3003": [0.015, -0.026, 97, 16, 0.7, -0.9], "2503": [0.018, 0.031, 97, 28, 0.8, 1.3], "3153": [-0.021, 0, 97, 1, -1.8, 0.5], "3157": [-0.025, 0.021, 97, 10, -1.1, 0.8], "2526": [-0.022, 0, 97, 9, -1.5, -1.1], "6653": [0.032, 5e-3, 97, 37, 1.4, 0.1], "6655": [0.075, -0.017, 97, 33, 3.2, -0.9] }, "1051": { "3085": [0.047, -2e-3, 206, 57, 2.4, -0.1], "6672": [0.058, 0.03, 206, 45, 3, 0.9], "3089": [-0.023, -6e-3, 206, 20, -1.5, -0.2], "3091": [0.038, 1e-3, 206, 28, 2.5, 0], "6676": [-0.051, 0.058, 206, 31, -2.6, 2.4], "6696": [-0.024, 0, 206, 1, -2.4, 0.8], "3115": [0.011, 0.021, 206, 18, 0.9, 0.7], "3118": [-0.028, 0, 206, 4, -2.6, -0.5], "3124": [0.073, 0.013, 206, 47, 4.4, 0.4], "3153": [0.126, -0.015, 206, 104, 5.2, -0.5], "3157": [-0.03, 0, 206, 2, -2.7, 0.6], "3004": [-0.035, 0, 206, 3, -3, -1.3], "3031": [6e-3, -0.025, 206, 95, 0.3, -0.7], "3032": [0.023, 0.028, 206, 37, 1.3, 1.6], "2523": [0.011, 0.031, 206, 14, 0.8, 1], "3036": [-6e-3, -0.055, 206, 34, -0.3, -2.1], "6653": [-7e-3, 0.061, 206, 11, -0.7, 2.3], "6655": [-0.025, 0, 206, 5, -2.3, -0.3] }, "1052": { "3072": [-9e-3, -0.032, 131, 19, -0.4, -1.6], "3074": [-0.023, 0, 131, 1, -2.1, 0.7], "3085": [0.021, -2e-3, 131, 30, 1, -0.1], "6672": [0.092, 8e-3, 131, 32, 4.3, 0.2], "3089": [-0.042, 0, 131, 2, -2.7, -0.7], "3091": [0.043, -3e-3, 131, 21, 2.3, -0.1], "3748": [-0.023, 0, 131, 1, -2, -2], "4645": [-0.028, 0, 131, 2, -2.1, -0.8], "3115": [4e-3, -0.022, 131, 10, 0.3, -0.8], "3124": [0.044, -0.021, 131, 25, 2.5, -0.6], "3004": [-0.022, 0, 131, 2, -1.8, 1.2], "6333": [-0.025, 0, 131, 7, -1.5, -1.2], "2510": [-0.022, 0, 131, 4, -1.7, 0.3], "2512": [0.029, 0, 131, 3, 2.8, 1.4], "3153": [0.044, -0.013, 131, 58, 1.5, -0.4], "3031": [-0.017, -0.031, 131, 61, -0.7, -0.9], "3032": [0.107, -0.034, 131, 39, 4.9, -2], "3033": [-5e-3, 0.03, 131, 12, -0.3, 1.6], "2523": [-0.03, 0, 131, 3, -2, -0.8], "3036": [0.023, -0.01, 131, 27, 1, -0.4], "3302": [2e-3, -0.025, 131, 13, 0.1, -1.3] }, "1053": { "6665": [-0.022, 0, 221, 3, -2, -0.6], "3089": [0.027, 7e-3, 221, 58, 1.6, 0.2], "6676": [-0.01, -0.053, 221, 21, -0.7, -2], "4633": [0.024, -6e-3, 221, 17, 2.2, -0.2], "4645": [0.044, -0.021, 221, 49, 2.7, -0.6], "4646": [8e-3, -0.042, 221, 21, 0.6, -1.3], "6697": [0.013, 0.02, 221, 25, 1, 1.2], "6695": [-0.022, 0, 221, 2, -2.1, -1], "3153": [-0.041, 0, 221, 9, -3.1, 0], "3157": [-0.026, -0.023, 221, 11, -1.8, -0.9], "3161": [-4e-3, -0.02, 221, 11, -0.3, -0.9], "6655": [-0.023, 0.021, 221, 23, -1.6, 1.3], "2502": [-3e-3, -0.049, 221, 14, -0.2, -1.6], "6610": [-0.023, 0.021, 221, 12, -2, 0.9], "2517": [0.013, -0.051, 221, 14, 1.2, -1.9] }, "1054": { "3072": [-0.022, 0, 137, 6, -1.4, -0.4], "3085": [0.041, -0.022, 137, 29, 2.3, -0.8], "3087": [0.058, 7e-3, 137, 25, 3.2, 0.2], "6672": [0.033, 5e-3, 137, 22, 1.8, 0.2], "3089": [-0.024, -0.043, 137, 27, -1, -1.4], "3091": [0.033, -0.025, 137, 12, 2.3, -1.1], "6676": [-0.026, 0, 137, 9, -1.5, -0.4], "4633": [-0.023, 0, 137, 3, -1.8, -1.7], "4645": [-0.03, 0.018, 137, 19, -1.4, 0.6], "3115": [0.059, -0.025, 137, 36, 3, -0.8], "3124": [0.082, 0.011, 137, 37, 4, 0.3], "3004": [0.02, -0.015, 137, 13, 1.4, -0.5], "6333": [0.016, -0.03, 137, 10, 1.3, -1.3], "2510": [0.071, -0.019, 137, 36, 3.5, -0.6], "3157": [-0.033, 0, 137, 3, -2.1, 1.1], "3032": [-0.025, 0, 137, 6, -1.7, 0.5], "3302": [0.025, 6e-3, 137, 21, 1.3, 0.3], "6653": [-0.02, 0, 137, 6, -1.4, -0.7], "6655": [4e-3, -0.026, 137, 16, 0.3, -1.5] }, "1056": { "6657": [0.109, 5e-3, 273, 86, 7.3, 0.3], "3075": [-0.014, 0.063, 273, 13, -1.3, 3.3], "3089": [-7e-3, -0.068, 273, 117, -0.3, -2.8], "4633": [0.026, -0.081, 273, 23, 2.1, -2.7], "3100": [-0.014, 0.035, 273, 12, -1.3, 1.3], "4645": [-0.065, -0.025, 273, 55, -3.3, -0.7], "4646": [-0.042, 0.037, 273, 22, -2.7, 1.1], "3110": [0.033, -8e-3, 273, 20, 3, -0.4], "3115": [-0.024, 0, 273, 4, -2.5, 0.2], "3118": [-0.025, -0.04, 273, 35, -1.5, -1.4], "3119": [0.104, -3e-3, 273, 50, 8, -0.1], "3135": [-0.03, -0.023, 273, 30, -1.7, -1.4], "3153": [-0.024, 0, 273, 1, -2.9, 1.1], "3157": [-0.034, -0.012, 273, 27, -2, -0.4], "3003": [0.156, -0.02, 273, 114, 10, -0.7], "3004": [0.012, -0.062, 273, 12, 1.1, -2.2], "2502": [0.017, -0.079, 273, 24, 1.5, -2.3], "2503": [5e-3, -0.059, 273, 42, 0.3, -2.2], "6617": [1e-3, -0.024, 273, 14, 0.1, -1], "2526": [8e-3, -0.02, 273, 16, 1, -0.7], "3065": [0.018, -0.025, 273, 20, 1.6, -1] }, "1057": { "6664": [-0.025, 0, 76, 3, -1.4, -1.6], "3083": [-0, 0.028, 76, 14, -0, 0.9], "3084": [-0.039, 8e-3, 76, 26, -1.8, 0.8], "4633": [-0.022, 0, 76, 3, -1.5, 0.9], "3748": [-0.023, 0, 76, 1, -1.5, 1.7], "4646": [-0.028, 0, 76, 3, -1.6, -0.9], "3110": [0.024, 0, 76, 5, 1.8, 0], "3118": [-0.028, 0, 76, 2, -1.8, 0.6], "3003": [-0.028, 0, 76, 1, -1.8, 0.7], "3135": [-0.032, 0, 76, 2, -1.8, -0.2], "2502": [0.041, -0.053, 76, 18, 1.8, -1.6], "3190": [0.025, 0, 76, 1, 3, -0.3], "3065": [0.041, 0.021, 76, 15, 1.9, 0.8], "6653": [9e-3, 0.024, 76, 11, 0.5, 0.8] }, "1058": { "3072": [-6e-3, 0.026, 316, 24, -0.4, 1.6], "3074": [4e-3, -0.029, 316, 18, 0.3, -1.1], "3075": [-0.011, -0.029, 316, 13, -1, -1.4], "3078": [0.019, 0.025, 316, 37, 1.5, 1], "6665": [-3e-3, -0.037, 316, 10, -0.3, -1.6], "3084": [-0.013, 0.022, 316, 44, -0.9, 1.5], "3085": [1e-3, -0.048, 316, 14, 0.1, -1.8], "3089": [-0.033, -2e-3, 316, 23, -2.6, -0.1], "6676": [-0.029, 0.027, 316, 41, -1.9, 1], "6675": [-0.023, -0.051, 316, 12, -2.3, -1.7], "6692": [-0.022, 0.015, 316, 13, -2, 0.5], "4645": [-0.034, -8e-3, 316, 13, -2.9, -0.3], "6697": [-0.032, 0.019, 316, 21, -2.5, 0.9], "3115": [8e-3, 0.028, 316, 17, 0.8, 1], "6698": [-0.02, 0, 316, 1, -2.4, 0.5], "3118": [-0.026, 0, 316, 3, -3, -1.2], "3124": [-0.013, 0.028, 316, 12, -1.4, 1.1], "3146": [-0.02, 0, 316, 3, -2.3, 0.2], "3153": [0.059, -9e-3, 316, 84, 3.5, -0.3], "3071": [0.013, -0.021, 316, 16, 1.4, -0.7], "6333": [0.044, 0.019, 316, 69, 2.7, 0.6], "4646": [-0.022, 0, 316, 3, -2.6, -1], "3004": [3e-3, 0.046, 316, 25, 0.3, 1.4], "2501": [-8e-3, -0.031, 316, 12, -0.8, -1.2], "2510": [9e-3, 0.022, 316, 24, 0.9, 0.8], "3031": [-0.019, -0.064, 316, 80, -1.2, -1.9], "3036": [2e-3, -0.038, 316, 31, 0.1, -1.6], "3032": [0.016, 0.024, 316, 23, 1.4, 1.3], "3065": [0.01, -0.046, 316, 30, 0.7, -1.7], "6653": [-9e-3, 0.034, 316, 10, -1.1, 1.3] }, "1060": { "3075": [0.025, 0.011, 187, 24, 1.7, 0.4], "3084": [0.025, 0.014, 187, 41, 1.6, 1.1], "6676": [-0.013, 0.034, 187, 14, -1, 1.4], "4645": [0.018, 0.054, 187, 41, 0.9, 1.6], "4646": [-0.029, -0.038, 187, 10, -1.9, -1.4], "3116": [-8e-3, -0.034, 187, 15, -0.6, -1.1], "3119": [0.028, 3e-3, 187, 17, 2.2, 0.1], "6694": [-0.02, 0, 187, 1, -2.3, -0.4], "2502": [0.013, -0.028, 187, 18, 0.9, -0.9], "2503": [-0, -0.043, 187, 24, -0, -1.9], "3031": [-0.024, -8e-3, 187, 18, -1.8, -0.3], "3036": [4e-3, 0.041, 187, 11, 0.4, 2] }, "1061": { "3072": [-0.021, 0, 146, 3, -1.8, -0.4], "4628": [0.044, -0.029, 146, 11, 3.5, -1], "4629": [0.027, 0, 146, 2, 3.1, -0.6], "3116": [-5e-3, 0.035, 146, 19, -0.3, 1.1], "3118": [-0.038, -9e-3, 146, 12, -2.1, -0.4], "3135": [-0.048, -0.011, 146, 10, -2.4, -0.8], "3153": [-0.02, -9e-3, 146, 10, -1.4, -0.4], "3157": [-0.026, -0.015, 146, 10, -1.4, -0.6], "6653": [7e-3, 0.054, 146, 45, 0.3, 1.6], "2503": [0.018, 0.022, 146, 37, 0.9, 0.9] }, "1062": { "6665": [0.022, 0, 108, 8, 1.6, 0.9], "3083": [-0.038, 0, 108, 0, -2.7, 0], "3084": [-0.034, 4e-3, 108, 11, -2, 0.5], "3089": [-0.017, 0.03, 108, 21, -0.8, 1.1], "6676": [-0.019, -0.042, 108, 11, -1, -1.8], "4645": [0.014, -0.06, 108, 19, 0.7, -1.9], "6694": [0.021, 0, 108, 8, 1.5, -0.8], "3118": [-0.025, 0, 108, 3, -1.7, 0.7], "3153": [4e-3, 0.058, 108, 14, 0.2, 2.1], "6655": [7e-3, 0.036, 108, 13, 0.4, 2], "3031": [-8e-3, -0.024, 108, 18, -0.4, -0.8], "3065": [0.024, -6e-3, 108, 11, 1.5, -0.3] }, "1063": { "3072": [-0.012, -0.028, 281, 13, -1.1, -1.6], "6657": [-4e-3, 0.046, 281, 14, -0.5, 2.6], "3074": [-0.031, -0.04, 281, 16, -2.3, -1.5], "3078": [-1e-3, -0.036, 281, 19, -0.1, -1.4], "6665": [5e-3, -0.03, 281, 12, 0.5, -1.4], "3084": [-1e-3, 0.025, 281, 34, -0.1, 1.4], "3089": [-0.019, -0.028, 281, 30, -1.5, -1.1], "6673": [-2e-3, 0.035, 281, 10, -0.3, 1.3], "3091": [-2e-3, 0.042, 281, 18, -0.2, 1.5], "6676": [-0.029, -9e-3, 281, 29, -2, -0.3], "6692": [-0.014, 0.095, 281, 28, -1, 2.9], "4645": [-0.023, -0.048, 281, 21, -1.9, -1.4], "6696": [-7e-3, 0.056, 281, 28, -0.5, 1.6], "6697": [-0.027, -0.033, 281, 56, -1.6, -2.2], "6698": [-0.027, 0, 281, 5, -2.4, -0], "6699": [-1e-3, 0.047, 281, 16, -0.1, 1.5], "6695": [-1e-3, -0.037, 281, 11, -0.1, -1.3], "3157": [0, -0.033, 281, 19, 0, -1.1], "3161": [1e-3, -0.042, 281, 21, 0.1, -1.3], "6333": [0.015, -0.035, 281, 84, 0.8, -1.2], "6610": [0.042, 0.051, 281, 55, 2.6, 1.6], "2517": [0.032, -0.01, 281, 50, 2, -0.3], "3031": [-0.019, 0.04, 281, 44, -1.3, 1.1], "3053": [0, -0.027, 281, 12, 0, -1.5] }, "1064": { "3075": [0.079, 0.012, 126, 45, 3, 0.5], "6664": [-0.024, 0, 126, 9, -1.3, -1.1], "3084": [0.048, 1e-3, 126, 73, 2, 0.1], "3089": [-0.035, 0, 126, 8, -2, 0.1], "3110": [0.026, 0, 126, 7, 2, -1.5], "4645": [-0.041, 0, 126, 3, -2.7, -0.7], "3748": [-0.025, 0, 126, 1, -1.7, -0.5], "4646": [-0.023, 0, 126, 2, -1.8, -1.9], "6697": [-0.024, 0, 126, 1, -2.2, 0.1], "3119": [0.048, 2e-3, 126, 27, 2.3, 0], "2502": [0.07, -0.027, 126, 41, 2.9, -0.8], "2504": [-5e-3, -0.031, 126, 14, -0.3, -1.1], "6610": [0.023, -0.011, 126, 15, 1.6, -0.5], "2525": [0.022, 0, 126, 0, 2.6, 0], "3065": [0.033, 0.012, 126, 26, 1.4, 0.4], "6653": [2e-3, -0.021, 126, 11, 0.1, -0.7] }, "1066": { "3083": [-0.025, 0, 40, 3, -1.2, 0.8], "6672": [0.024, 0, 40, 4, 1.8, -0.1], "3089": [-0.055, 0, 40, 3, -2.4, 0.5], "4628": [0.022, 0, 40, 3, 1.9, 0.9], "4645": [-0.035, 0, 40, 3, -1.6, -0.6], "4646": [-0.029, 0, 40, 1, -1.6, -0.3] }, "1067": { "6664": [-0.025, 0, 146, 2, -2, -1.3], "3083": [-0.043, 0, 146, 8, -2.4, 0.6], "3089": [-0.018, -0.034, 146, 30, -0.8, -1.2], "4633": [0.021, -0.019, 146, 16, 1.4, -0.7], "4645": [-0.045, 0.02, 146, 13, -2.5, 0.7], "4646": [-0.021, 0, 146, 5, -1.5, -1.5], "3118": [-1e-3, -0.038, 146, 11, -0.1, -1.8], "3119": [-7e-3, -0.02, 146, 10, -0.5, -0.8], "3135": [-0.03, 0, 146, 4, -2.1, -0.7], "3157": [-0.028, 0, 146, 6, -1.7, 0.5], "6333": [-0.021, -0.046, 146, 10, -1.5, -1.9], "6655": [1e-3, 0.03, 146, 12, 0.1, 1.4], "3430": [0.03, -0.03, 146, 10, 2.6, -1.1], "3504": [-0.025, 0, 146, 3, -1.9, -0.6], "3003": [0.039, 0.046, 146, 20, 2.9, 1.6], "2502": [0.062, -0.041, 146, 26, 3.8, -1.2], "2503": [-0.013, -0.044, 146, 12, -1, -2], "2517": [-0.028, 0, 146, 3, -2.4, -0.2], "2526": [-4e-3, 0.029, 146, 18, -0.3, 1], "3065": [0.061, -6e-3, 146, 24, 3.4, -0.2] }, "1068": { "6657": [-0.015, -0.02, 490, 27, -1.9, -1.3], "3078": [8e-3, -0.026, 490, 22, 1.2, -1.1], "3083": [-0.018, -0.027, 490, 23, -2, -0.9], "3084": [-0.023, -0.013, 490, 71, -2.2, -1.3], "3089": [0.024, 0.03, 490, 154, 1.7, 1.2], "4629": [-2e-3, -0.04, 490, 11, -0.3, -1.6], "6692": [-7e-3, -0.063, 490, 14, -1, -2.4], "6695": [-7e-3, -0.02, 490, 12, -0.9, -0.7], "3118": [1e-3, 0.035, 490, 65, 0.1, 1.2], "3153": [-0.021, 0.039, 490, 13, -2.6, 1.5], "3157": [-1e-3, -0.022, 490, 48, -0.1, -0.7], "3165": [0.012, -0.027, 490, 32, 1.3, -1.5], "4005": [-5e-3, 0.048, 490, 12, -0.7, 1.6], "3504": [-8e-3, 0.021, 490, 12, -1.2, 0.8], "3003": [-1e-3, -0.022, 490, 38, -0.1, -0.7], "3004": [0.01, -0.073, 490, 41, 1.3, -2.2], "2503": [3e-3, -0.031, 490, 66, 0.2, -1.2], "6610": [-0.01, 0.025, 490, 23, -1.2, 0.9], "3031": [-0.017, 0.024, 490, 35, -1.9, 0.7], "6617": [0, 0.025, 490, 30, 0, 0.8], "2526": [-8e-3, 0.032, 490, 27, -1.2, 1], "3065": [6e-3, 0.041, 490, 42, 0.6, 1.4], "6653": [0.014, -0.023, 490, 101, 1.2, -0.8] }, "1070": { "3084": [-0.027, 0, 39, 7, -1.2, 0.3], "3119": [0.021, 0, 39, 5, 1.2, 1.3], "3124": [0.026, 0, 39, 5, 1.5, -0.9], "6655": [-0.023, 0, 39, 2, -1.3, -2.9], "2510": [0.034, 0, 39, 4, 2.3, 0.4], "3153": [-0.021, 0, 39, 6, -0.9, 1.6] }, "1071": { "3072": [7e-3, -0.039, 640, 120, 0.5, -2.3], "3073": [-3e-3, 0.047, 640, 12, -0.6, 1.9], "3078": [-0.013, 0.035, 640, 14, -2.1, 1.6], "3085": [0.01, -0.082, 640, 116, 0.9, -2.7], "6672": [0.022, 0.057, 640, 84, 2, 1.7], "3089": [-0.03, -0.017, 640, 35, -3.4, -0.6], "3091": [0.023, -0.019, 640, 52, 2.6, -0.7], "6676": [0.025, 0.026, 640, 190, 1.9, 1.3], "3094": [0.022, -0.026, 640, 75, 2.3, -0.8], "3100": [-6e-3, -0.086, 640, 10, -1.2, -3.5], "4645": [-0.032, 0.046, 640, 18, -4.1, 1.8], "6695": [4e-3, -0.036, 640, 20, 0.5, -1.2], "6697": [-2e-3, 0.044, 640, 50, -0.2, 1.6], "3118": [-0.029, 0, 640, 5, -4.7, 0.9], "3124": [0.021, 0.04, 640, 86, 2.2, 1.2], "3153": [0.042, 0.032, 640, 215, 2.9, 1.3], "3748": [-9e-3, 0.046, 640, 12, -1.5, 1.7], "6655": [-0.019, -0.021, 640, 13, -3.1, -1.4], "3302": [3e-3, -0.035, 640, 48, 0.3, -1.7], "3004": [-0.028, 0.05, 640, 18, -3.8, 1.5], "2503": [-0.027, 0, 640, 3, -4.6, 1.4], "6610": [-0, 0.023, 640, 19, -0, 0.8], "3031": [0.044, -0.034, 640, 355, 3.3, -1.5], "3033": [0.021, -0.059, 640, 75, 1.9, -2.7], "2523": [0.02, -6e-3, 640, 45, 2.4, -0.2], "3036": [0.016, -0.043, 640, 144, 1.2, -2], "3046": [7e-3, -0.062, 640, 23, 0.9, -1.9], "3065": [-5e-3, -0.035, 640, 19, -0.8, -1.2], "6653": [-0.042, 0, 640, 4, -6.1, -1.4], "3071": [-4e-3, 0.06, 640, 13, -0.7, 2] }, "1072": { "3075": [-0.021, 0, 121, 6, -1.4, -0.2], "3084": [-0.023, 8e-3, 121, 16, -1.4, 0.7], "3089": [0.025, -0.058, 121, 34, 1, -2], "3116": [0.027, 0.066, 121, 22, 1.6, 2], "3118": [0.055, -0.01, 121, 26, 2.8, -0.4], "3153": [-0.035, 0, 121, 3, -2.4, 1], "3165": [0.067, -0.018, 121, 17, 3.9, -1.1], "4005": [0.052, 0.056, 121, 15, 3.4, 1.9], "4011": [-0.022, 0, 121, 1, -1.8, 1], "3003": [-0.035, 0, 121, 4, -2.1, -0.4], "2503": [0.025, 0.044, 121, 25, 1.4, 1.7], "3031": [-0.03, 0, 121, 5, -2.3, 0.2], "6617": [-0.019, -0.074, 121, 13, -1.3, -2.9], "6621": [-0.024, 0, 121, 4, -1.7, -0.6], "6653": [0.069, -0.027, 121, 41, 3.4, -0.8] }, "1073": { "3084": [-0.039, 0.011, 325, 10, -3.4, 0.8], "6672": [0.02, -0.017, 325, 17, 2.5, -0.6], "6676": [-0.016, 0.038, 325, 57, -1, 1.2], "3100": [-0.019, 0.029, 325, 32, -1.5, 1], "6692": [-0.013, 0.037, 325, 18, -1.3, 1.2], "4646": [9e-3, -0.025, 325, 45, 0.6, -0.7], "6695": [0.011, -0.032, 325, 29, 0.9, -0.9], "6696": [8e-3, -0.058, 325, 48, 0.7, -1.7], "6697": [0.014, 0.045, 325, 92, 1, 2.7], "6698": [-0.024, -0.023, 325, 12, -2.1, -0.8], "6699": [0.053, 0.014, 325, 53, 3.8, 0.4], "3115": [-3e-3, -0.024, 325, 14, -0.3, -0.9], "3118": [1e-3, -0.022, 325, 19, 0.1, -0.8], "3135": [0.01, -0.028, 325, 32, 0.7, -1.6], "3146": [0, -0.027, 325, 15, 0, -1.1], "3153": [-0, 0.049, 325, 34, -0, 1.6], "3157": [-0.016, -0.056, 325, 26, -1.2, -1.7], "3748": [-0.021, 0, 325, 2, -2.5, -1.3], "6333": [0.011, 0.021, 325, 50, 0.8, 0.7], "3814": [0.019, 0.043, 325, 23, 1.8, 2.9], "2510": [-7e-3, 0.021, 325, 23, -0.8, 0.9] }, "1074": { "3072": [-0.023, 2e-3, 140, 14, -1.2, 0.1], "3075": [0.028, 0.011, 140, 15, 2, 0.6], "3083": [0.017, -0.027, 140, 10, 1.4, -1], "3085": [0.022, -0.017, 140, 22, 1.3, -0.5], "6672": [-0.013, -0.045, 140, 11, -0.7, -1.6], "3089": [-0.016, 0.027, 140, 15, -0.9, 1.1], "3091": [0.027, -9e-3, 140, 13, 1.9, -0.4], "6676": [-0.032, 0.024, 140, 19, -1.6, 1.1], "3094": [0.015, -0.028, 140, 10, 1.1, -1.1], "3143": [0.039, 0, 140, 8, 3.6, 0.6], "6333": [-0.027, 0, 140, 4, -2, 0.6], "3031": [-0.016, -0.025, 140, 46, -0.8, -0.7], "2524": [0.023, 0, 140, 2, 3.5, 0.3], "6653": [-0.03, 0, 140, 8, -2.2, -1.2] }, "1075": { "6657": [-0.029, 0, 88, 2, -2.3, 0.3], "3075": [3e-3, -0.033, 88, 25, 0.1, -1.3], "6665": [0.024, 0.014, 88, 14, 1.1, 0.6], "3083": [0.042, -0.02, 88, 28, 1.5, -0.6], "3084": [0.112, 0.011, 88, 66, 4.4, 0.9], "3089": [-0.047, 0, 88, 2, -2.7, 1.2], "6676": [-0.029, 0, 88, 1, -2.2, 0.2], "3748": [-0.023, 0, 88, 3, -1.4, 0], "4645": [-0.039, 0, 88, 1, -2.6, -0.7], "3118": [-0.021, 0, 88, 2, -1.6, 0.7], "3119": [0.052, 0.041, 88, 19, 2.4, 1.3], "2502": [0.107, -0.046, 88, 36, 3.9, -1.3], "2504": [-0.037, 0, 88, 6, -1.6, -0.3], "3153": [-0.026, 0, 88, 0, -1.9, 0], "3065": [0.045, -0.01, 88, 18, 2, -0.4], "6653": [9e-3, 0.024, 88, 10, 0.6, 0.9], "6655": [-0.02, 0, 88, 1, -1.7, 0.4] }, "1076": { "3083": [-0.027, 0, 152, 8, -1.8, -0.3], "3089": [-0.048, 0.024, 152, 10, -2.5, 0.9], "3107": [0.034, 0.017, 152, 34, 1.4, 0.9], "4005": [0.032, -0.022, 152, 24, 1.6, -0.6], "4645": [-0.03, 0, 152, 4, -2, 1.2], "4646": [-0.021, 0, 152, 1, -2, -1.5], "4011": [0.099, -4e-3, 152, 35, 5.1, -0.1], "3115": [-0.02, 0, 152, 1, -2, -0.8], "3118": [-0.058, 0, 152, 6, -3.3, -0.4], "3504": [0.02, -0.025, 152, 50, 0.7, -0.9], "3003": [-0.021, 0, 152, 8, -1.2, 0.4], "2503": [-0.02, 0, 152, 1, -1.9, 0.7], "6616": [0.024, -0.063, 152, 35, 1, -2.1], "6617": [0.132, 0.071, 152, 116, 5.3, 2.7], "2524": [0.055, 0, 152, 8, 3.7, -1.1], "6620": [0.064, -0.087, 152, 36, 2.8, -2.8], "6621": [0.071, -0.038, 152, 55, 2.7, -2.2], "2526": [0.119, 0.034, 152, 113, 4.6, 1.2], "3190": [0.026, -0.028, 152, 11, 1.7, -1.2], "6653": [-0.025, 0, 152, 3, -1.8, -1.2], "6655": [-0.05, 0, 152, 8, -2.7, 0.1] }, "1077": { "3072": [0.032, -1e-3, 412, 123, 1.8, -0.1], "3085": [-5e-3, 0.069, 412, 66, -0.4, 2.3], "6672": [-0.025, -0.092, 412, 38, -1.8, -2.6], "6673": [-0.027, 0.012, 412, 17, -2.5, 0.4], "3089": [-0.029, 0, 412, 4, -3.5, -1.4], "3091": [-0.012, 0.042, 412, 13, -1.3, 2.1], "6676": [0.039, 0.035, 412, 157, 2.3, 1.7], "6675": [-0.021, -0.03, 412, 31, -2.1, -0.8], "3094": [-3e-3, -0.04, 412, 38, -0.2, -1.2], "4645": [-0.024, 0, 412, 2, -3.4, -1.5], "6696": [-0.014, -0.033, 412, 10, -1.6, -1.3], "3124": [-9e-3, -0.023, 412, 17, -1, -0.8], "3153": [0.026, -0.039, 412, 124, 1.5, -1.3], "3004": [-9e-3, -0.021, 412, 19, -1.1, -0.6], "2503": [-0.025, 0, 412, 1, -3.9, -0.8], "3031": [0.119, 0.076, 412, 322, 6.9, 3.3], "2523": [-8e-3, 0.046, 412, 24, -0.8, 1.4], "3036": [0.058, -0.027, 412, 131, 3.2, -1.2], "3046": [0.011, 0.06, 412, 21, 1.1, 1.8], "6653": [-0.026, 0, 412, 4, -3.6, -0.9] }, "1079": { "3072": [-0.031, 6e-3, 190, 20, -1.8, 0.4], "3085": [0.011, -0.047, 190, 20, 0.9, -1.5], "3089": [-0.014, -0.029, 190, 14, -1, -1.2], "6676": [-7e-3, 0.023, 190, 43, -0.4, 1], "4645": [-0.024, 0, 190, 7, -1.9, -1.6], "6697": [-0.021, -9e-3, 190, 14, -1.4, -0.5], "3115": [7e-3, 0.026, 190, 18, 0.6, 0.9], "3124": [7e-3, -0.027, 190, 16, 0.5, -0.9], "3153": [0.042, -0.012, 190, 59, 2, -0.4], "3161": [0.012, 0.06, 190, 12, 1.2, 2.2], "6333": [0.01, -0.048, 190, 32, 0.5, -1.6], "3004": [0, -0.057, 190, 10, 0, -2.2], "3031": [-5e-3, 0.035, 190, 73, -0.3, 1], "3032": [0.028, -7e-3, 190, 26, 1.7, -0.4], "3033": [-0.023, 0, 190, 8, -1.5, -0.9], "3065": [0.015, -0.039, 190, 18, 1, -1.5], "6655": [-0.026, 0, 190, 2, -2.6, 0.5] }, "1080": { "3084": [-0.021, 7e-3, 243, 14, -2, 0.6], "3085": [0.02, 0.05, 243, 48, 1.3, 1.6], "6672": [-3e-3, -0.045, 243, 23, -0.2, -1.4], "3089": [-0.023, -0.022, 243, 12, -1.9, -0.9], "6673": [-0.011, 0.048, 243, 10, -0.9, 2.2], "6676": [0.033, 0.024, 243, 84, 1.7, 1], "6675": [-0.015, -0.028, 243, 10, -1.6, -1], "4645": [-0.022, 0, 243, 5, -2.2, -0.6], "6696": [-0.027, 0, 243, 4, -2.6, -2.2], "6697": [0.014, -0.046, 243, 32, 1, -1.9], "6695": [-0.023, 0, 243, 4, -2, 1.9], "3153": [-0.017, -0.025, 243, 51, -0.9, -0.8], "6333": [0.024, 0.038, 243, 21, 1.9, 1.6], "3031": [0.098, 0.037, 243, 160, 5, 1.3], "2523": [0.018, -0.031, 243, 16, 1.5, -1], "3036": [-0.012, -0.037, 243, 52, -0.6, -1.4], "3039": [0.024, 0, 243, 0, 4.6, 0] }, "1081": { "3072": [0.036, -0.023, 271, 60, 1.9, -1.4], "6665": [0.022, 7e-3, 271, 11, 2.5, 0.5], "3085": [0.089, 0.027, 271, 84, 5.1, 0.8], "6672": [4e-3, -0.025, 271, 38, 0.3, -0.7], "3089": [-0.04, -0.022, 271, 14, -3.1, -0.8], "6675": [0.021, -0.016, 271, 29, 1.9, -0.5], "3094": [-0.019, -0.047, 271, 10, -1.7, -1.8], "4645": [-0.021, -0.041, 271, 12, -1.8, -1.4], "3115": [0.01, 0.032, 271, 16, 1, 1.1], "3118": [-0.03, 0, 271, 2, -3.2, 0.9], "3124": [0.039, 0.024, 271, 42, 2.9, 0.7], "3153": [0.041, 9e-3, 271, 103, 1.9, 0.3], "3302": [0.02, -0.024, 271, 23, 1.5, -1.3], "2510": [-8e-3, 0.029, 271, 10, -0.9, 1.2], "2512": [0.021, -0.012, 271, 14, 2.2, -0.4], "3031": [0.028, -0.063, 271, 146, 1.5, -2], "3032": [0.022, 2e-3, 271, 57, 1.2, 0.1], "3036": [0.013, -0.045, 271, 53, 0.7, -1.9], "6653": [-0.027, 0, 271, 5, -2.8, -0.9], "6655": [-0.031, 0, 271, 4, -3.4, -1.8] }, "1082": { "3083": [-0.026, 0, 73, 1, -2, -1], "6676": [0.067, -0.022, 73, 31, 2.2, -0.7], "6694": [0.051, 1e-3, 73, 15, 2.3, 0.1], "6695": [-0.021, 0, 73, 4, -1, -1.1], "6696": [-0.024, 0, 73, 6, -1.3, -1.1], "6692": [0.032, 0.043, 73, 12, 1.6, 1.5], "6699": [-0.021, 0, 73, 5, -1, -1.9], "3004": [0.03, 0.053, 73, 15, 1.5, 1.7], "3142": [0.021, 0, 73, 7, 1.3, 0.2], "6610": [0.028, 5e-3, 73, 12, 1.6, 0.2], "3031": [4e-3, -0.041, 73, 19, 0.2, -1.3], "3814": [0.067, -0.024, 73, 13, 3.9, -1.3], "6631": [0.022, 0, 73, 5, 2, 1.7] }, "1084": { "3078": [6e-3, 0.058, 470, 22, 0.9, 2.2], "3084": [-0.039, -9e-3, 470, 16, -4.2, -0.8], "6672": [2e-3, 0.028, 470, 25, 0.3, 0.9], "6675": [-4e-3, -0.029, 470, 14, -0.6, -0.9], "6692": [-0.01, -0.021, 470, 24, -1.2, -0.7], "4645": [0.037, -0.041, 470, 119, 2.7, -1.3], "4646": [6e-3, -0.029, 470, 48, 0.5, -0.8], "6697": [5e-3, 0.023, 470, 76, 0.5, 1.3], "6698": [7e-3, -0.078, 470, 14, 1, -2.6], "6696": [5e-3, 0.046, 470, 34, 0.5, 1.3], "3116": [-5e-3, -0.04, 470, 35, -0.6, -1.2], "3115": [-0.016, -0.077, 470, 15, -2, -2.8], "3135": [0.034, -0.026, 470, 59, 3, -1.5], "3153": [0.013, 0.05, 470, 58, 1.2, 1.5], "3157": [-0.013, -0.032, 470, 44, -1.1, -0.9], "3161": [2e-3, 0.036, 470, 21, 0.2, 1.2], "3003": [2e-3, 0.042, 470, 31, 0.2, 1.3], "3004": [9e-3, 0.021, 470, 37, 1.1, 0.6], "2503": [-3e-3, 0.025, 470, 50, -0.3, 1], "6610": [-7e-3, -0.031, 470, 28, -0.9, -1], "2517": [-0.021, -0.03, 470, 12, -2.5, -1.1], "3031": [-0.011, -0.082, 470, 86, -1, -2.4], "3032": [2e-3, -0.025, 470, 22, 0.3, -1.5], "6653": [2e-3, 0.053, 470, 76, 0.2, 1.7], "6655": [8e-3, 0.056, 470, 67, 0.8, 2.6] }, "1085": { "4645": [0.031, 0, 26, 6, 1.5, -0.8], "3118": [0.021, 0, 26, 4, 1.1, -1.3], "3143": [-0.02, 0, 26, 1, -1, -0.5], "2504": [-0.031, 0, 26, 1, -1.4, -0.4], "3065": [0.023, 0, 26, 6, 1, -0.9], "3068": [0.034, 0, 26, 3, 2, -0.2], "6653": [0.028, 0, 26, 5, 1.6, 1.8] }, "1086": { "3089": [-0.024, -0.037, 41, 12, -0.9, -1.4], "4628": [0.021, 0, 41, 4, 1.4, -0.5], "6692": [0.035, 0, 41, 4, 3.4, -0.8], "6694": [0.053, 0, 41, 7, 3, -0.6], "6696": [0.045, 0, 41, 4, 3.8, 0.4], "6697": [0.033, 0, 41, 8, 1.8, 1.4], "2503": [0.014, -0.023, 41, 11, 0.6, -1.1], "3157": [-0.026, 0, 41, 2, -1.2, -0.8], "3031": [-0.025, 0, 41, 7, -1.3, -0.4], "3036": [-0.021, 0, 41, 2, -1.1, -0.5], "6655": [0.031, -2e-3, 41, 11, 1.4, -0.1] }, "1087": { "3074": [-0.024, 0, 320, 3, -2.8, -2.2], "3078": [1e-3, 0.044, 320, 18, 0.2, 1.8], "3085": [0.036, -0.039, 320, 86, 2.2, -1.2], "3087": [8e-3, 0.051, 320, 27, 0.6, 1.7], "6672": [0.067, -0.04, 320, 69, 4.2, -1.2], "3089": [-0.039, -0.02, 320, 17, -3, -0.8], "3094": [0.029, -0.042, 320, 28, 2.8, -1.3], "3091": [0.038, -0.054, 320, 38, 3.1, -2.1], "4645": [-0.027, -0.03, 320, 12, -2.4, -1.2], "6697": [-0.033, 0, 320, 6, -3.1, 0.7], "6695": [-0.02, 0, 320, 4, -2.3, -0.9], "3115": [0.023, 0.01, 320, 36, 2.1, 0.3], "3118": [-0.021, 0, 320, 6, -2.3, 1.5], "3124": [0.067, 0.037, 320, 59, 5, 1.1], "3153": [0.122, 0.013, 320, 154, 5.8, 0.5], "3748": [-0.021, 0, 320, 2, -2.6, -0.5], "6333": [-2e-3, -0.031, 320, 22, -0.2, -1.2], "3302": [0.032, -0.027, 320, 37, 2.6, -1.3], "3004": [-0.024, -0.016, 320, 13, -2.3, -0.6], "2510": [-0, -0.035, 320, 21, -0, -1.1], "3031": [0.022, -0, 320, 156, 1.2, -0], "3032": [9e-3, 0.024, 320, 53, 0.6, 1.3], "2523": [-0.018, 0.04, 320, 11, -1.6, 1.3], "3036": [-0.02, -0.014, 320, 50, -1.2, -0.6], "6653": [-0.027, 0, 320, 4, -3.3, -1.1], "6655": [-0.02, 0, 320, 8, -2.3, -2.4] }, "1088": { "3072": [-0.026, 0, 241, 6, -2.4, 0.7], "6664": [-8e-3, -0.044, 241, 10, -0.7, -1.6], "6665": [0.029, 0.031, 241, 18, 2.7, 1.4], "3084": [-0.028, 0.015, 241, 40, -1.9, 1.2], "3089": [0.018, -0.071, 241, 73, 0.9, -2.4], "4633": [-0.023, 0, 241, 3, -2.3, -0.4], "4645": [0.051, 0.081, 241, 67, 2.7, 2.4], "6696": [0.016, 0.03, 241, 19, 1.5, 1], "4646": [0.038, 0.01, 241, 36, 2.6, 0.3], "3118": [0.063, 0.063, 241, 54, 3.9, 2.1], "3119": [-7e-3, -0.043, 241, 12, -0.7, -1.5], "3157": [-0, -0.034, 241, 23, -0, -1], "3003": [-0.023, 0, 241, 8, -1.9, -1.1], "2502": [-0.031, 3e-3, 241, 13, -2.3, 0.1], "2503": [-0.032, -5e-3, 241, 19, -2.4, -0.2], "2504": [9e-3, 0.055, 241, 12, 0.8, 2.2], "3031": [2e-3, -0.025, 241, 37, 0.2, -0.7], "6617": [-0.027, 0, 241, 4, -3.3, -0.2], "3065": [-6e-3, 0.032, 241, 16, -0.5, 1.2] }, "1092": { "3072": [-0.027, -0.02, 267, 28, -1.7, -1.3], "6672": [0.022, 6e-3, 267, 25, 1.8, 0.2], "3089": [-0.019, -0.07, 267, 42, -1.2, -2.5], "6673": [-0.026, 0, 267, 2, -2.7, -0.6], "6676": [-0.026, 0.012, 267, 63, -1.4, 0.4], "6696": [2e-3, -0.057, 267, 15, 0.2, -1.9], "4646": [-0.023, 0, 267, 3, -2.4, 1.1], "3118": [5e-3, 0.021, 267, 21, 0.5, 0.7], "3135": [-0.023, 0, 267, 8, -2.1, -0.8], "3153": [0.046, -0.034, 267, 59, 2.8, -1], "3157": [-6e-3, -0.028, 267, 11, -0.6, -1], "3748": [0.021, 0, 267, 7, 2.6, -0.2], "6333": [0.01, -0.03, 267, 13, 1, -1.3], "6655": [-8e-3, -0.025, 267, 14, -0.8, -1.3], "3430": [0.046, 0, 267, 8, 6.7, -1.7], "2503": [0.043, -0.011, 267, 46, 3.2, -0.5], "3031": [0.031, -0.065, 267, 119, 1.7, -2.1], "3036": [0.01, 0.041, 267, 47, 0.6, 2], "6653": [0.081, -5e-3, 267, 73, 5.7, -0.2] }, "1095": { "3083": [-0.022, 0, 109, 5, -1.4, 1.4], "3089": [-0.076, 0, 109, 4, -3.5, -0.1], "3107": [-3e-3, -0.038, 109, 17, -0.1, -1.7], "4645": [-0.031, 0, 109, 4, -1.8, 0.7], "4011": [0.013, -0.056, 109, 15, 0.6, -1.9], "3504": [0.066, 0.029, 109, 40, 2.4, 0.9], "3003": [7e-3, -0.032, 109, 10, 0.4, -1.2], "3157": [-0.026, 0, 109, 1, -1.9, -0.8], "3031": [-0.031, 0, 109, 0, -2.8, 0], "6616": [0.053, -0.018, 109, 26, 2.2, -0.7], "6617": [0.16, 0.022, 109, 80, 6.3, 0.8], "6620": [0.04, -0.076, 109, 21, 1.7, -2.5], "6621": [0.11, -0.015, 109, 42, 4.1, -0.9], "2526": [0.101, 0.01, 109, 71, 3.9, 0.3], "6655": [-0.031, 0, 109, 9, -1.5, -3] }, "1097": { "3075": [-0.016, -0.024, 540, 12, -2.3, -1], "3083": [-0.016, -0.036, 540, 11, -2.3, -1.3], "3084": [-0.021, 0.02, 540, 31, -2.4, 1.3], "3089": [0.147, -0.025, 540, 346, 8.4, -1.3], "4628": [-1e-3, -0.037, 540, 20, -0.2, -1.2], "4629": [0.015, 0.039, 540, 20, 2.3, 1.4], "3100": [-0.021, 0.05, 540, 27, -2.3, 1.6], "4645": [0.092, -5e-3, 540, 255, 5.4, -0.2], "4646": [9e-3, 0.028, 540, 97, 0.7, 0.9], "3118": [0.036, -0.019, 540, 117, 2.8, -0.8], "3135": [0.049, -0.04, 540, 109, 3.5, -2.5], "3152": [-4e-3, -0.033, 540, 11, -0.6, -1.5], "3157": [0.026, -0.036, 540, 108, 1.8, -1.2], "3165": [-0.01, -0.032, 540, 37, -0.9, -1.7], "3003": [2e-3, 0.021, 540, 67, 0.2, 0.6], "3004": [-0.021, 0, 540, 0, -3.4, 0], "2502": [-0.01, 0.022, 540, 15, -1.5, 0.7], "2503": [-0.021, 0.073, 540, 95, -1.7, 3], "2510": [1e-3, 0.034, 540, 24, 0.1, 1.2], "3031": [-0.025, 0, 540, 1, -4.2, -0.8], "2526": [-0.025, -0.012, 540, 19, -3.9, -0.4], "3065": [-0.014, -0.025, 540, 17, -2, -1], "6653": [0.012, 0.036, 540, 158, 0.9, 1.3], "6655": [0.029, 0.024, 540, 168, 2, 1.4] }, "1098": { "6657": [-0.012, 0.024, 264, 17, -1.1, 1.3], "3075": [-0.021, 0, 264, 1, -2.7, -0.2], "3083": [-0.022, 0, 264, 2, -2.7, -1.5], "3084": [-0.021, -7e-3, 264, 12, -2.1, -0.5], "3089": [0.022, 0.023, 264, 120, 1, 0.8], "6676": [0.013, -0.034, 264, 25, 1.2, -1], "4629": [0.046, -0.031, 264, 15, 4.7, -1.1], "4645": [9e-3, -0.055, 264, 77, 0.4, -1.7], "4646": [-0.023, -0.06, 264, 26, -1.4, -1.7], "6697": [0.011, -0.025, 264, 26, 1.1, -1.3], "3115": [-0.01, -0.039, 264, 10, -1, -1.5], "3118": [-0.014, 0.049, 264, 26, -1, 1.8], "3152": [0.02, 0.032, 264, 10, 2.8, 1.4], "3153": [-0.027, 0, 264, 4, -2.8, -0.1], "3157": [-0.028, -0.058, 264, 31, -1.6, -1.7], "3165": [-0.016, -0.023, 264, 19, -1.1, -1.3], "3003": [0.038, -3e-3, 264, 42, 2.6, -0.1], "3004": [9e-3, -0.031, 264, 22, 0.8, -1], "2503": [6e-3, 0.038, 264, 47, 0.4, 1.5], "3031": [-7e-3, -0.028, 264, 18, -0.6, -0.9], "6617": [-8e-3, 0.043, 264, 16, -0.9, 1.7], "6655": [0.022, 8e-3, 264, 71, 1.3, 0.4] }, "1103": { "3075": [-0.014, -0.025, 333, 19, -1.3, -1], "3078": [2e-3, 0.024, 333, 17, 0.3, 1.1], "6665": [0.01, 0.04, 333, 16, 1.1, 2.1], "3083": [-8e-3, -0.035, 333, 17, -0.8, -1.1], "3089": [0.04, -0.02, 333, 98, 2.4, -0.7], "3094": [-3e-3, 0.04, 333, 10, -0.4, 1.6], "4633": [-6e-3, -0.028, 333, 14, -0.7, -1.1], "3100": [-0.014, -0.05, 333, 12, -1.5, -2], "6692": [2e-3, 0.032, 333, 15, 0.3, 1.1], "4645": [0.014, -0.026, 333, 68, 0.9, -0.8], "6695": [2e-3, -0.053, 333, 13, 0.2, -1.9], "6694": [9e-3, 0.02, 333, 19, 0.9, 1.6], "6699": [-0.022, 0, 333, 7, -2.4, -1.2], "3116": [-3e-3, 0.041, 333, 26, -0.3, 1.2], "3118": [0.03, 0.037, 333, 37, 2.5, 1.2], "3143": [-2e-3, -0.021, 333, 11, -0.3, -0.9], "3153": [-8e-3, -0.03, 333, 26, -0.7, -0.9], "3157": [3e-3, 0.05, 333, 32, 0.2, 1.6], "3508": [-2e-3, 0.026, 333, 10, -0.3, 1.3], "3003": [1e-3, 0.044, 333, 20, 0.1, 1.4], "3004": [-4e-3, -0.048, 333, 24, -0.4, -1.5], "2503": [-9e-3, -0.03, 333, 37, -0.8, -1.3], "3036": [-1e-3, -0.023, 333, 19, -0.1, -1.1], "2526": [-0.027, 0, 333, 3, -3.8, 0.2], "3065": [4e-3, -0.029, 333, 26, 0.4, -1.1], "6653": [0, -0.054, 333, 54, 0, -1.6], "3071": [5e-3, 0.035, 333, 14, 0.6, 1.2] }, "1104": { "3089": [0.072, -0.025, 49, 24, 2.3, -0.9], "4646": [0.029, 0, 49, 8, 1.5, 0.7], "6697": [-0.035, 0, 49, 1, -2.2, 0.2], "3116": [0.034, -0.021, 49, 13, 1.3, -0.7], "3118": [0.065, 0.011, 49, 16, 2.6, 0.4], "3135": [0.062, -0.021, 49, 10, 2.8, -1.1], "2503": [0.032, -0.011, 49, 18, 1.2, -0.4], "6655": [0.029, 0, 49, 9, 1.3, 0.9], "3165": [0.039, 0, 49, 8, 1.6, -0.7], "2526": [-0.02, 0, 49, 2, -1.5, -0.9], "6653": [0.063, -0.015, 49, 26, 2.3, -0.5], "3071": [0.023, 0, 49, 1, 2.4, -1] }, "1105": { "3085": [0.011, 0.054, 235, 16, 1.1, 1.8], "3089": [0.036, 0.048, 235, 91, 1.7, 1.7], "4645": [0.025, -0.024, 235, 64, 1.3, -0.7], "4646": [-1e-3, 0.031, 235, 24, -0.1, 0.9], "6697": [6e-3, 0.028, 235, 17, 0.6, 1.3], "3116": [-3e-3, -0.081, 235, 24, -0.2, -2.5], "3118": [0.021, 0.015, 235, 25, 1.5, 0.5], "3135": [0.03, -0.022, 235, 33, 1.9, -1.4], "6655": [0.047, 0.01, 235, 65, 2.7, 0.5], "3003": [-0.011, 0.025, 235, 20, -0.8, 0.8], "3004": [-0.021, 0.041, 235, 13, -2, 1.5], "2503": [-0.014, -0.033, 235, 37, -0.9, -1.3], "3031": [-0.014, -0.038, 235, 33, -1, -1.1], "3032": [-0.031, 0, 235, 1, -3.3, 0.2], "6617": [5e-3, -0.035, 235, 18, 0.5, -1.4] }, "1107": { "3072": [-0.045, -0.015, 117, 10, -2.1, -1], "3085": [0.01, -0.036, 117, 25, 0.5, -1.1], "6672": [0.132, 0.039, 117, 42, 5.5, 1.1], "3089": [-0.03, 0, 117, 8, -1.6, 0.7], "3091": [0.06, 8e-3, 117, 22, 3.2, 0.3], "6676": [0.012, 0.037, 117, 27, 0.5, 1.6], "4645": [-0.036, 0, 117, 4, -2.2, -0.8], "3115": [0.016, -0.024, 117, 19, 0.9, -0.7], "3124": [0.096, 0.027, 117, 35, 4.5, 0.8], "3004": [-0.023, 0, 117, 2, -1.8, -0.8], "3143": [0.024, 0, 117, 0, 2.8, 0], "6655": [-0.029, 0, 117, 3, -2, -0.8], "2510": [-6e-3, 0.051, 117, 13, -0.3, 1.7], "3153": [0.087, 0.011, 117, 60, 3, 0.3], "3031": [-0.078, -0.116, 117, 39, -3.2, -3.2], "3032": [0.051, -0.021, 117, 24, 2.5, -1.2], "2523": [-0.028, 0, 117, 2, -1.9, -1.6], "3036": [-0.022, -0.042, 117, 16, -1, -1.8], "3302": [0.073, -0.025, 117, 23, 3.8, -1.1] }, "1108": { "3075": [-0.025, 0, 61, 6, -1, 0.4], "6665": [-0.037, 0, 61, 1, -1.9, -0.4], "3083": [-0.054, 0, 61, 4, -2.4, -0.6], "3084": [-0.054, 6e-3, 61, 16, -2.2, 0.6], "6676": [0.041, -9e-3, 61, 11, 2.1, -0.3], "4628": [0.026, 0, 61, 3, 2.8, 1.1], "6694": [0.027, 0, 61, 5, 1.7, -0.7], "6697": [0.048, 0.02, 61, 13, 2.5, 1.2], "4646": [-0.022, 0, 61, 3, -1.3, 1.4], "3118": [0.024, 0, 61, 6, 1.6, 1.1], "3137": [0.029, 0, 61, 2, 3.4, -0.6], "3142": [0.023, 0, 61, 5, 1.8, -1], "3157": [0.024, 0, 61, 5, 1.5, -0.5], "6333": [-0.03, 0, 61, 4, -1.5, -1], "2502": [-0.02, 0, 61, 6, -0.9, -2.5], "3031": [-0.035, 0, 61, 3, -2.1, -1.8] }, "1112": { "3072": [1e-3, -0.022, 195, 12, 0.1, -1.4], "3075": [-0.014, -0.027, 195, 10, -1, -1.4], "3084": [-0.031, 0.011, 195, 26, -1.8, 0.9], "6672": [0.038, 0.055, 195, 32, 2.7, 1.8], "6676": [0.013, -0.037, 195, 30, 0.9, -1.6], "3100": [-2e-3, -0.035, 195, 12, -0.2, -1.4], "4645": [0.014, -0.041, 195, 42, 0.7, -1.2], "6696": [1e-3, 0.058, 195, 12, 0.1, 2], "3110": [0.02, 0, 195, 6, 2.5, -0.6], "3118": [0.025, 0.049, 195, 19, 1.8, 1.6], "3124": [-2e-3, -0.059, 195, 10, -0.2, -2.3], "3146": [4e-3, -0.059, 195, 11, 0.3, -2.3], "3157": [-4e-3, 0.035, 195, 20, -0.2, 1.1], "3748": [0.013, -0.025, 195, 11, 1.1, -1], "6333": [0.035, -0.02, 195, 32, 2.2, -0.7], "2517": [-0.021, 0, 195, 5, -1.8, -1.4], "3031": [0.024, -7e-3, 195, 36, 1.8, -0.2], "3065": [-0.033, 0, 195, 6, -2.4, -1.1] }, "1113": { "3072": [-0.025, 0, 386, 8, -2.8, 0.8], "3085": [-0.039, 0, 386, 2, -4.9, -2.1], "6672": [-0.021, 0, 386, 5, -2.7, 1.3], "3089": [0.073, -0.077, 386, 181, 4, -3.1], "3094": [-7e-3, 0.059, 386, 14, -0.9, 2], "3100": [-0.04, 0, 386, 4, -4.1, 0.7], "4645": [0.082, -8e-3, 386, 148, 4.5, -0.3], "6694": [0.013, -0.026, 386, 28, 1.4, -1.4], "3116": [0.011, 0.024, 386, 50, 0.9, 0.7], "3115": [-0.021, 0, 386, 5, -2.6, 1.5], "3124": [-0.032, 0, 386, 2, -4.2, -1.1], "3135": [0.01, -0.03, 386, 57, 0.7, -1.8], "3153": [-0.046, -0.054, 386, 13, -4.3, -2.1], "3157": [-0.024, -0.01, 386, 37, -1.7, -0.3], "6655": [0.063, 4e-3, 386, 134, 3.9, 0.2], "3004": [0.031, 0.053, 386, 54, 3, 1.5], "2503": [8e-3, 0.048, 386, 100, 0.5, 2.1], "3031": [-0.054, -0.116, 386, 36, -4.5, -3.3], "2526": [-0.015, -0.03, 386, 10, -2.2, -1.1], "3036": [-0.022, 4e-3, 386, 12, -2.3, 0.2], "6653": [0.042, 0.018, 386, 128, 2.6, 0.6] }, "1115": { "3072": [0.024, -0.024, 325, 74, 1.3, -1.4], "3085": [7e-3, -0.023, 325, 64, 0.5, -0.7], "6672": [0.019, 0.049, 325, 41, 1.3, 1.4], "3089": [-0.026, -0.017, 325, 18, -2.3, -0.6], "3091": [0.028, 7e-3, 325, 22, 2.7, 0.3], "6676": [0.065, -6e-3, 325, 118, 3.5, -0.2], "3094": [0.025, 0.01, 325, 47, 1.9, 0.3], "4645": [-0.012, -0.023, 325, 13, -1.2, -0.9], "6697": [-4e-3, 0.054, 325, 25, -0.3, 2.1], "3115": [7e-3, -0.043, 325, 23, 0.8, -1.4], "6696": [-0.028, 0, 325, 3, -3, 0.7], "3124": [0.037, -0.01, 325, 40, 3.2, -0.3], "3153": [0.023, -0.038, 325, 92, 1.2, -1.2], "6333": [-0.022, 0, 325, 7, -2.5, -0.1], "3302": [6e-3, -0.025, 325, 23, 0.5, -1.4], "2510": [-0.013, 0.021, 325, 12, -1.5, 0.8], "3031": [0.059, -0.034, 325, 204, 3.3, -1.2], "3032": [0.022, 0.018, 325, 56, 1.4, 1], "3033": [-4e-3, -0.023, 325, 35, -0.2, -1.2], "2523": [0.044, 0.032, 325, 36, 3.7, 0.9], "3036": [0.045, -0.05, 325, 91, 2.4, -2.1], "6653": [-0.031, 0, 325, 4, -3.4, -0.8] }, "1116": { "3075": [-0.023, 0, 137, 9, -1.3, -0.5], "3084": [-0.055, -9e-3, 137, 18, -2.8, -0.8], "3089": [5e-3, -0.037, 137, 33, 0.3, -1.3], "6676": [0.026, 0.037, 137, 18, 1.6, 1.3], "4645": [0.048, 0.037, 137, 33, 2.4, 1.1], "4646": [0.037, -0.018, 137, 20, 2.2, -0.6], "6696": [5e-3, 0.021, 137, 10, 0.4, 0.8], "6697": [0.047, -0.017, 137, 25, 3, -1], "3118": [0.014, 0.02, 137, 17, 0.9, 0.8], "3119": [-0.023, 0, 137, 4, -1.7, 1.5], "3143": [-0.021, 0, 137, 3, -1.5, -1.1], "3157": [0.012, -0.046, 137, 14, 0.7, -1.6], "2502": [-0.022, 0, 137, 7, -1.4, -1.7], "2503": [-0.025, 0, 137, 1, -2.2, -1.7], "2504": [-0.024, 0, 137, 2, -1.9, -1], "6610": [-0.022, 0, 137, 7, -1.7, 0.5], "3031": [0.014, -0.045, 137, 18, 0.9, -1.4], "6631": [-0.02, 0, 137, 1, -2.1, 0.5], "3065": [-0.015, -0.024, 137, 10, -0.9, -1] }, "1118": { "3083": [0.014, -0.029, 185, 17, 1, -1], "3085": [0.031, -0, 185, 20, 2.6, -0], "6672": [-0.021, 0, 185, 3, -1.9, -0.6], "3089": [-0.022, 0.027, 185, 18, -1.4, 1], "4645": [-0.026, 0, 185, 8, -1.9, -1.3], "3135": [-0.021, 0, 185, 2, -2, -0.3], "3222": [-0.022, 0, 185, 2, -2.1, -0.7], "6333": [-0.031, 0, 185, 4, -2.8, 0.4], "3430": [0.144, 4e-3, 185, 20, 15.8, 0.1], "4005": [-0.025, 0, 185, 7, -2, -1.6], "4011": [0.015, -0.071, 185, 15, 1, -2.4], "3031": [0.05, 0.08, 185, 35, 3.6, 2.2], "3032": [-0.032, 0, 185, 2, -2.7, 0.5], "6616": [-8e-3, -0.055, 185, 18, -0.5, -2.1], "6617": [0.053, 0.059, 185, 72, 3.3, 2.1], "6620": [0.053, -0.076, 185, 30, 3.2, -2.3], "2526": [7e-3, 0.074, 185, 62, 0.4, 2.3], "3039": [0.036, 0, 185, 0, 6.3, 0], "3065": [0.021, -2e-3, 185, 19, 1.5, -0.1], "6655": [-0.018, -0.026, 185, 12, -1.3, -1.3] }, "1129": { "3084": [-0.035, 0.013, 390, 18, -3.1, 0.7], "3087": [1e-3, 0.025, 390, 18, 0.1, 0.9], "6672": [-0.029, 0, 390, 8, -3.4, -1.1], "3089": [0.098, -0.049, 390, 207, 5, -2.2], "6676": [-0.031, 0, 390, 7, -3.7, -0.3], "4633": [0.021, -0.035, 390, 54, 1.8, -1.1], "3100": [0.082, 0.037, 390, 74, 6.5, 1.2], "4645": [0.064, 9e-3, 390, 149, 3.4, 0.3], "4646": [-0.036, -0.058, 390, 38, -2.6, -1.7], "3115": [0.097, 0.06, 390, 87, 8.2, 1.8], "3116": [-0.02, -0.034, 390, 26, -2.1, -1.1], "3118": [0.012, 0.061, 390, 38, 1, 2], "3124": [0.012, -0.045, 390, 29, 1.2, -1.3], "3135": [0.035, -0.036, 390, 63, 2.4, -1.9], "3146": [0.034, -0.02, 390, 20, 3.9, -0.7], "3153": [-0.042, 8e-3, 390, 17, -3.6, 0.3], "3157": [0.033, -0.017, 390, 72, 2.1, -0.5], "3508": [-0.024, 0, 390, 1, -3.6, -4.5], "3003": [0.015, -0.021, 390, 37, 1.4, -0.7], "3004": [-3e-3, -0.035, 390, 15, -0.4, -1.2], "2502": [-0.02, 0, 390, 5, -2.4, -0.9], "2503": [-9e-3, 0.022, 390, 33, -0.8, 0.9], "2510": [0.056, 0.058, 390, 80, 4.8, 1.9], "3031": [-0.03, -0.023, 390, 15, -3.3, -0.7], "6617": [-0.02, 0, 390, 4, -3.3, -3.7], "2526": [-0.022, 0, 390, 3, -3.6, -2], "3065": [-6e-3, -0.036, 390, 23, -0.6, -1.3], "6655": [0.052, -0.026, 390, 105, 3.5, -1.4] }, "1133": { "6657": [7e-3, 0.032, 787, 66, 0.9, 1.8], "3078": [-0.012, -0.032, 787, 13, -2.6, -1.9], "3084": [-0.016, 0.023, 787, 18, -2.9, 1.3], "3087": [-0.012, -0.034, 787, 10, -2.3, -1.5], "6672": [-5e-3, -0.028, 787, 11, -1.1, -1.1], "3089": [0.018, -0.056, 787, 385, 1.3, -3.1], "3094": [-2e-3, 0.036, 787, 18, -0.5, 1.2], "4628": [-0.012, 0.075, 787, 23, -1.8, 2.4], "3100": [-0.031, 0.027, 787, 15, -4.3, 0.9], "3102": [-4e-3, -0.034, 787, 15, -0.7, -1.5], "4645": [0.09, -0.011, 787, 333, 6.5, -0.5], "4646": [0.02, 2e-3, 787, 120, 1.9, 0.1], "3116": [0.024, -0.024, 787, 161, 2.4, -0.9], "3118": [0.028, -0.01, 787, 149, 2.6, -0.4], "3124": [-0.017, -0.051, 787, 11, -3.3, -1.8], "3137": [-3e-3, -0.03, 787, 11, -0.4, -1.4], "3157": [-1e-3, -0.049, 787, 119, -0.1, -1.7], "3161": [-8e-3, 0.024, 787, 12, -1.8, 1.1], "3165": [0.027, -0.036, 787, 90, 2.8, -2.2], "6655": [0.048, -2e-3, 787, 239, 4.2, -0.2], "3504": [-0.021, 0, 787, 3, -4.4, -1], "2503": [3e-3, 0.034, 787, 208, 0.3, 1.8], "3031": [-0.026, 0.053, 787, 44, -3.8, 1.5], "3033": [-6e-3, -0.03, 787, 13, -1.3, -1.4], "6617": [-0.022, -0.036, 787, 14, -4.4, -1.5], "2526": [-0.02, 1e-3, 787, 13, -4, 0], "6621": [-0.02, 0, 787, 2, -4.4, -0.3], "3065": [-0.014, -0.034, 787, 12, -2.8, -1.5], "6653": [0.072, 0.044, 787, 341, 6, 2.1] }, "1134": { "3072": [0.016, 0.025, 190, 67, 0.6, 1.5], "3078": [0.021, 0.016, 190, 15, 1.9, 1], "3085": [-0.108, 0, 190, 5, -6.9, 1.3], "6672": [-0.031, 0.027, 190, 10, -2, 1.1], "6673": [0.042, -0.011, 190, 18, 3.2, -0.4], "6676": [0.018, -0.026, 190, 86, 0.8, -1.2], "3094": [-0.071, 0, 190, 4, -4.7, -1.5], "6696": [0.01, 0.042, 190, 10, 0.8, 1.6], "6697": [0.052, 0.024, 190, 30, 3.1, 0.8], "3124": [-0.044, 0, 190, 1, -3.9, -1.5], "6333": [0.132, -0.011, 190, 10, 13.9, -0.8], "3153": [-0.035, 0.04, 190, 31, -1.6, 1.3], "3156": [0.04, -0.015, 190, 11, 3.9, -1], "3031": [0.043, 0.021, 190, 140, 2, 0.7], "3032": [-0.041, 7e-3, 190, 16, -2.3, 0.4], "2523": [-0.011, 0.039, 190, 11, -0.8, 1.4], "3036": [-0.034, 1e-3, 190, 51, -1.3, 0], "3302": [-0.03, 0, 190, 3, -2.4, -0.4] }, "1136": { "6657": [6e-3, 0.028, 300, 21, 0.6, 1.5], "3075": [-0.018, -0.024, 300, 46, -1.1, -0.9], "6665": [0.03, -0.012, 300, 35, 2.3, -0.5], "3083": [0.027, -0.02, 300, 54, 1.7, -0.6], "3089": [0.031, -0.053, 300, 73, 1.9, -1.7], "6676": [-0.023, 0, 300, 3, -2.6, -0.2], "4633": [0.032, 0.066, 300, 21, 3.2, 2.3], "4645": [9e-3, -0.074, 300, 52, 0.6, -2.2], "3110": [-0.021, 0, 300, 4, -2.3, -1.4], "4646": [-0.016, 0.039, 300, 19, -1.3, 1.2], "6697": [-4e-3, -0.021, 300, 18, -0.4, -1.6], "3118": [-0.022, -0.015, 300, 24, -1.7, -0.5], "3119": [5e-3, -0.035, 300, 30, 0.4, -1], "3143": [-0.014, 0.081, 300, 15, -1.2, 3.7], "3157": [-0.032, -0.025, 300, 16, -2.4, -0.8], "6333": [-6e-3, -0.064, 300, 17, -0.6, -2.2], "4401": [9e-3, -0.028, 300, 13, 1, -1.4], "2502": [-0.022, -0.018, 300, 41, -1.4, -0.5], "2504": [0.015, -0.025, 300, 29, 1.2, -0.8], "6610": [-0.019, 0.024, 300, 13, -2, 1.1], "3031": [-0.02, 0, 300, 5, -2.3, -0.4], "3065": [0.015, -0.091, 300, 43, 1.1, -2.9], "3068": [0.013, 0.029, 300, 21, 1.2, 0.9], "6653": [0.035, -0.017, 300, 59, 2.5, -0.5] }, "1138": { "3072": [-1e-3, -0.025, 528, 40, -0.1, -1.3], "3073": [2e-3, -0.047, 528, 13, 0.3, -2.1], "3078": [7e-3, 0.028, 528, 36, 0.8, 1.1], "6673": [2e-3, -0.078, 528, 21, 0.3, -2.7], "4633": [0.012, 0.028, 528, 44, 1.4, 0.9], "3100": [-0.011, -0.04, 528, 21, -1.4, -1.4], "4645": [2e-3, -0.057, 528, 65, 0.2, -1.7], "3115": [-0.023, 0.04, 528, 18, -3.1, 1.4], "6699": [-0.03, 0, 528, 8, -3.8, 1.2], "3118": [-8e-3, 0.031, 528, 19, -1.1, 1.1], "6695": [-0.014, -0.053, 528, 18, -1.6, -1.7], "6696": [-0.017, 0.026, 528, 20, -2.3, 0.8], "3135": [-3e-3, -0.025, 528, 24, -0.4, -1.5], "3143": [-0.021, 0, 528, 3, -3.2, -1.1], "3157": [-0.015, 0.05, 528, 32, -1.6, 1.5], "3161": [4e-3, 0.039, 528, 34, 0.5, 1.2], "2501": [-0.012, -0.028, 528, 11, -1.6, -1.2], "6610": [0.031, 0.02, 528, 87, 2.8, 0.7], "2517": [2e-3, -0.051, 528, 35, 0.3, -1.6], "3031": [-0.032, 0.083, 528, 99, -2.9, 2.5], "3033": [-0.015, -0.035, 528, 18, -1.7, -1.6], "3036": [0.013, -0.04, 528, 50, 1.3, -1.5], "6631": [3e-3, 0.071, 528, 18, 0.5, 2.6], "3065": [-3e-3, -0.037, 528, 44, -0.3, -1.3] }, "1141": { "3083": [7e-3, 0.073, 180, 13, 0.5, 3.1], "3087": [-0.023, 0, 180, 1, -2.4, 0.3], "3089": [-0.059, -0.028, 180, 14, -2.9, -1], "3100": [-0.023, 0, 180, 1, -2.2, 0.6], "3107": [0.043, 0.011, 180, 41, 1.9, 0.5], "4646": [-0.022, 0, 180, 3, -1.9, 2.2], "4645": [-0.055, 0, 180, 4, -3.4, 1.8], "4011": [0.033, -0.056, 180, 31, 1.7, -1.7], "3115": [-0.021, 0, 180, 1, -2.4, -0.8], "3118": [-0.037, 0, 180, 9, -2.4, -0.7], "3504": [6e-3, -0.024, 180, 59, 0.2, -0.8], "3003": [-4e-3, -0.044, 180, 14, -0.3, -1.5], "3153": [-0.022, 0, 180, 1, -2.3, 0.7], "6616": [0.045, -2e-3, 180, 46, 2, -0.1], "6617": [0.127, 0.028, 180, 140, 5.4, 1.1], "6620": [0.074, -0.021, 180, 43, 3.3, -0.7], "2524": [2e-3, 0.058, 180, 10, 0.2, 2.7], "6621": [0.119, -0.034, 180, 74, 4.7, -2.1], "2526": [0.119, 0.015, 180, 137, 4.9, 0.5], "3430": [9e-3, -0.037, 180, 12, 0.7, -1.5], "6653": [-0.033, 0, 180, 6, -2.3, 0.1], "6655": [-0.076, -0.033, 180, 10, -3.9, -1.8] }, "1149": { "3075": [0.04, -0.016, 204, 64, 1.7, -0.6], "6664": [0.028, -0.036, 204, 35, 1.5, -1], "6665": [6e-3, -0.022, 204, 27, 0.3, -0.9], "3083": [0.033, -0.078, 204, 56, 1.5, -2.3], "3084": [0.059, 0.012, 204, 125, 2.8, 1.2], "3089": [-0.032, -0.021, 204, 19, -1.9, -0.8], "4645": [-0.013, 0.042, 204, 17, -0.9, 1.5], "3118": [-0.015, -0.05, 204, 17, -1, -2], "3119": [0.01, -0.032, 204, 40, 0.5, -0.9], "3143": [-0, -0.023, 204, 20, -0, -0.8], "3157": [-0.025, 0, 204, 6, -2, 1.1], "4005": [4e-3, 0.041, 204, 10, 0.4, 1.5], "2502": [0.01, 0.035, 204, 56, 0.4, 1], "2504": [0.029, -0.037, 204, 32, 1.6, -1.2], "6617": [9e-3, -0.055, 204, 15, 0.9, -2], "2526": [9e-3, -0.021, 204, 16, 0.9, -0.7], "2524": [0.021, 0, 204, 8, 2.4, -2.1], "3065": [0.013, -0.022, 204, 32, 0.7, -0.7], "3068": [0.021, 0.027, 204, 20, 1.4, 0.8], "6653": [-0.039, -0.023, 204, 12, -2.9, -0.9] }, "1150": { "3075": [0.026, 0.034, 226, 26, 1.9, 1.3], "3083": [-0.019, -0.026, 226, 14, -1.4, -1], "3089": [0.017, 0.066, 226, 62, 0.9, 2.3], "6676": [-0.021, -0.041, 226, 12, -1.8, -1.8], "4645": [0.037, -6e-3, 226, 48, 2.1, -0.2], "4646": [-0.01, -0.028, 226, 14, -0.8, -0.9], "3115": [4e-3, 0.028, 226, 10, 0.4, 1.2], "3116": [-0, 0.021, 226, 18, -0, 0.7], "3119": [0.015, -0.057, 226, 16, 1.2, -1.9], "3153": [-0.022, 0.017, 226, 13, -1.7, 0.6], "3157": [0.013, -0.055, 226, 25, 0.9, -1.8], "3003": [-9e-3, 0.035, 226, 16, -0.7, 1.3], "2502": [0.027, 0.024, 226, 27, 2.1, 0.7], "2503": [0.01, -0.028, 226, 28, 0.8, -1.1], "3031": [-0.037, 0.033, 226, 14, -2.9, 1.2], "2526": [-4e-3, -0.043, 226, 14, -0.5, -1.6], "3065": [0.019, -0.046, 226, 27, 1.4, -1.7], "6653": [0.034, -0.079, 226, 46, 2.3, -2.4] }, "1151": { "3083": [1e-3, -0.02, 278, 17, 0.1, -0.7], "3084": [-0.02, 0.021, 278, 39, -1.5, 1.4], "3089": [0.014, -0.028, 278, 85, 0.8, -1], "4633": [-0.013, -0.044, 278, 10, -1.3, -2], "4645": [0.014, 0.121, 278, 59, 0.8, 3.6], "6696": [-3e-3, -0.028, 278, 12, -0.4, -1.1], "3116": [0.021, -0.04, 278, 36, 1.9, -1.2], "3153": [-0.024, 6e-3, 278, 15, -2, 0.2], "3161": [9e-3, -0.033, 278, 11, 1.1, -1.4], "3004": [1e-3, 0.024, 278, 10, 0.1, 1], "2502": [2e-3, 0.023, 278, 16, 0.2, 0.7], "2503": [0.012, 0.035, 278, 43, 0.9, 1.4], "3031": [-0.012, -0.053, 278, 31, -1, -1.5], "2526": [6e-3, -0.024, 278, 20, 0.7, -0.8], "3065": [-2e-3, -0.021, 278, 21, -0.2, -0.7], "6653": [0.011, -0.021, 278, 59, 0.8, -0.7] }, "1152": { "6657": [-0.015, -0.027, 457, 10, -2.1, -2.1], "3075": [0.077, -7e-3, 457, 163, 4.4, -0.3], "3078": [-0.022, 0, 457, 6, -3.3, -1.5], "6665": [0.011, -0.035, 457, 58, 0.8, -1.4], "3083": [0.033, 0.029, 457, 137, 1.9, 1], "3084": [0.361, 0.03, 457, 420, 22.4, 3.6], "3089": [-0.061, -0.054, 457, 13, -5.8, -2.1], "6676": [-0.035, 0, 457, 2, -4.6, -0.8], "4633": [5e-3, -0.069, 457, 26, 0.5, -2.3], "4646": [-0.04, 0, 457, 1, -5, -1], "3110": [1e-3, -0.081, 457, 16, 0.1, -2.8], "6696": [-0.021, 0, 457, 2, -3.4, -1.1], "6697": [-0.032, 0.01, 457, 10, -3.9, 0.8], "4645": [-0.056, 0, 457, 3, -5.9, -1.5], "3118": [-0.034, 0, 457, 6, -4.3, -0.8], "3135": [-0.022, 0, 457, 3, -3.1, 1.4], "3143": [-0.02, -0.01, 457, 38, -1.5, -0.4], "3153": [-9e-3, 0.045, 457, 11, -1.2, 1.6], "3157": [-0.033, 0, 457, 4, -4, -0.1], "3161": [-0.022, 0, 457, 5, -3.1, -0.3], "6333": [-0.037, -0.033, 457, 10, -4.2, -1.6], "6655": [-0.029, 0, 457, 3, -3.8, 1.3], "4401": [-0.021, -0.025, 457, 12, -2.1, -1.3], "2501": [0.083, 0.02, 457, 73, 7.9, 0.7], "2502": [0.059, -7e-3, 457, 148, 3.5, -0.2], "2503": [-0.021, 0, 457, 3, -3.4, -1], "2504": [0.027, -8e-3, 457, 59, 2.1, -0.3], "2510": [-0.021, 0.02, 457, 15, -2.5, 0.7], "6610": [-0, -0.135, 457, 30, -0, -4.5], "2517": [-0.021, 0, 457, 0, -3.3, 0], "3031": [-0.037, 0, 457, 5, -4.6, -2.3], "6631": [-0.01, -0.054, 457, 11, -1.5, -2.4], "3053": [6e-3, 0.023, 457, 24, 0.7, 1.4], "3068": [-0.024, -0.074, 457, 27, -2, -2.2], "6653": [-0.026, -0.075, 457, 16, -2.9, -2.5] }, "1154": { "3085": [0.012, 0.022, 108, 11, 0.8, 0.9], "6672": [-0.029, 0, 108, 2, -2.1, 0.6], "3089": [-0.023, 0.022, 108, 20, -1.1, 0.8], "6676": [-0.038, 0.016, 108, 10, -2, 0.7], "4645": [-0.032, 0.051, 108, 13, -1.6, 1.8], "4646": [-0.031, 0, 108, 4, -2, -0.9], "3116": [-0.022, 0, 108, 2, -1.8, -1.3], "3118": [-0.032, 0, 108, 5, -2, 0.1], "3153": [-0.046, 0, 108, 7, -2.5, 1.4], "6610": [-0.027, 0, 108, 3, -2.1, 0.6], "3031": [-0.014, -0.026, 108, 21, -0.8, -0.8], "3032": [0.021, 0.012, 108, 10, 1.5, 0.9], "6653": [-0.019, 0.056, 108, 10, -1.2, 2.3] }, "1156": { "6657": [-0.037, -0.053, 293, 17, -3, -3.8], "3083": [-0.023, 0, 293, 2, -2.9, 0.9], "3084": [-0.044, 0, 293, 5, -4.3, -2.5], "3089": [0.379, 0.528, 293, 278, 16.6, 31], "4633": [-0.031, -0.117, 293, 14, -2.6, -4.6], "3100": [0.02, -0.155, 293, 24, 1.7, -5.1], "4645": [-0.028, -0.211, 293, 111, -1.3, -6.8], "4646": [-0.025, -0.186, 293, 43, -1.5, -5.3], "3115": [-0.028, -0.116, 293, 15, -2.7, -4.4], "3116": [-0.046, -0.031, 293, 30, -3.3, -1], "3118": [-0.01, -0.149, 293, 53, -0.6, -5.6], "3124": [-0.022, 0, 293, 1, -2.9, 0.9], "3003": [-0.037, -0.167, 293, 28, -2.4, -5.1], "3135": [0.021, -0.035, 293, 57, 1.2, -2], "2503": [5e-3, -0.128, 293, 64, 0.3, -5.1], "2510": [-0.023, -0.131, 293, 17, -2.5, -6.2], "3153": [-0.023, 0, 293, 1, -2.9, 0.7], "3157": [0.677, 0.336, 293, 241, 39.1, 15.9], "3165": [-0.04, -0.024, 293, 14, -2.8, -1.3], "3065": [-0.024, 0, 293, 5, -2.6, -0.9], "6653": [-0.064, -0.272, 293, 75, -3.6, -8.6], "6655": [-0.053, -0.129, 293, 61, -2.9, -7] }, "1170": { "3072": [0.028, -0.018, 289, 67, 1.5, -1.1], "3085": [-0.014, 0.027, 289, 47, -0.9, 0.8], "3087": [8e-3, 0.04, 289, 19, 0.7, 1.4], "6672": [0.011, 0.079, 289, 31, 0.8, 2.3], "3089": [-0.019, -0.039, 289, 18, -1.6, -1.5], "6675": [0.012, -0.021, 289, 20, 1.3, -0.6], "6676": [-0.021, -1e-3, 289, 74, -1.1, -0.1], "3094": [0.024, 0.019, 289, 42, 1.7, 0.6], "4645": [-0.019, -0.039, 289, 12, -1.8, -1.7], "6697": [-0.023, 0.042, 289, 21, -1.7, 1.7], "3115": [-5e-3, 0.022, 289, 18, -0.5, 0.7], "6696": [-0.025, 0, 289, 5, -2.5, 0.7], "3118": [-0.022, 0, 289, 3, -2.5, -0.4], "3124": [0.01, 0.028, 289, 28, 0.8, 0.8], "3153": [0, 0.08, 289, 71, 0, 2.5], "3156": [-0.022, 0, 289, 1, -2.5, -0.2], "2510": [9e-3, 0.045, 289, 19, 1, 1.5], "2512": [-0.021, 0, 289, 3, -2.3, 1.3], "6610": [6e-3, -0.083, 289, 11, 0.9, -3.3], "3031": [0.049, -0.081, 289, 170, 2.6, -2.8], "3033": [-7e-3, -0.034, 289, 28, -0.5, -1.7], "2523": [0.027, -0.014, 289, 27, 2.2, -0.4], "3046": [-0.029, 0, 289, 5, -2.6, 0.3] }, "1180": { "3084": [-0.038, 0, 258, 3, -3.7, 0.5], "3089": [0.106, 0.05, 258, 180, 4.5, 2], "4628": [0.023, -0.059, 258, 14, 2.3, -2.1], "4629": [0.015, 0.038, 258, 12, 1.6, 1.6], "3100": [2e-3, -0.028, 258, 21, 0.2, -0.9], "4646": [0.056, -2e-3, 258, 70, 2.8, -0.1], "4645": [0.044, -0.029, 258, 127, 1.8, -0.9], "3116": [-2e-3, -0.113, 258, 31, -0.1, -3.4], "3118": [-0.023, -0.011, 258, 40, -1.3, -0.4], "3119": [-0.022, 0, 258, 1, -2.7, -0.4], "3003": [-0.034, 0.021, 258, 32, -2, 0.6], "3135": [0.03, -0.026, 258, 58, 1.5, -1.5], "3153": [-0.022, 0, 258, 0, -2.9, 0], "3165": [0.015, -0.022, 258, 23, 1, -1.3], "6653": [9e-3, 0.022, 258, 70, 0.5, 0.7], "6655": [0.065, 3e-3, 258, 111, 3.2, 0.1] }, "1181": { "3075": [0.064, -0.063, 456, 153, 3.6, -2.9], "3078": [-5e-3, -0.047, 456, 21, -0.6, -2.1], "6664": [0.037, -0.042, 456, 65, 2.8, -1.2], "3083": [0.083, 5e-3, 456, 151, 4.9, 0.2], "3084": [0.24, 0.015, 456, 387, 14.5, 2], "3089": [-0.072, 0, 456, 4, -6.8, 1], "6676": [-0.035, 0, 456, 3, -4.5, 1], "4633": [-0.016, 0.023, 456, 22, -1.7, 0.9], "4645": [-0.058, 0, 456, 3, -6.1, -1.9], "3110": [-8e-3, -0.028, 456, 14, -0.8, -1], "6696": [-0.02, 0, 456, 2, -3.3, -1.8], "4646": [-0.042, 0, 456, 2, -5.1, 0.4], "3118": [-0.046, 0, 456, 1, -5.9, 0.4], "6697": [-0.048, 0, 456, 2, -5.5, 0.3], "3135": [-0.022, 0, 456, 2, -3.1, -0.2], "3143": [0.028, -0.047, 456, 54, 2.2, -1.6], "3157": [-0.029, 0, 456, 1, -3.8, -1.1], "3161": [-8e-3, -0.062, 456, 11, -1.1, -2.3], "3748": [0.063, -0, 456, 56, 5.7, -0], "4401": [6e-3, -0.047, 456, 20, 0.7, -1.9], "2501": [0.06, -0.01, 456, 67, 5.3, -0.3], "2502": [0.054, 0.01, 456, 136, 3.2, 0.3], "2504": [-5e-3, -0.039, 456, 49, -0.4, -1.3], "2510": [-0.022, -1e-3, 456, 15, -2.5, -0], "3031": [-0.026, 0, 456, 8, -3.3, 0.6], "6631": [-0.025, 0, 456, 5, -3.5, 0.3], "3065": [0.033, -0.031, 456, 97, 2.1, -1], "6653": [-0.032, 0, 456, 5, -3.7, -1.5], "6655": [-0.031, 0, 456, 3, -4.1, 0.5] }, "1187": { "3078": [0.023, 0, 20, 1, 2.3, -1.7], "3084": [-0.03, 0, 20, 2, -1.5, 0.3], "3089": [-0.029, 0, 20, 2, -1.4, 1.8], "3100": [0.027, 0, 20, 3, 1.8, 0.3], "4646": [0.023, 0, 20, 3, 1.4, -0.5], "6697": [0.03, 0, 20, 5, 1.4, 0.6], "6333": [-0.032, 0, 20, 2, -1.4, -1.1], "3161": [0.042, 0, 20, 4, 2.8, 1.4] }, "1194": { "6676": [-0.025, 0.018, 191, 16, -1.8, 0.8], "3100": [-0.021, 0, 191, 7, -1.8, 0.8], "4646": [0.011, -0.021, 191, 20, 0.7, -0.7], "6696": [-0, -0.033, 191, 10, -0, -1.2], "3116": [-8e-3, -0.023, 191, 19, -0.6, -0.8], "3118": [0.112, -7e-3, 191, 54, 6.1, -0.2], "3153": [-8e-3, 0.057, 191, 11, -0.6, 2.2], "3157": [0.037, -0.067, 191, 34, 2, -2], "6333": [0.018, 0.039, 191, 11, 1.7, 1.8], "3003": [-0.026, -0.039, 191, 13, -1.8, -1.3], "2503": [-0.021, 0.039, 191, 22, -1.3, 1.5] }, "1195": { "3072": [0.025, -0.035, 523, 87, 2, -2.1], "6657": [-0.01, 0.035, 523, 17, -1.6, 1.9], "3078": [-4e-3, 0.031, 523, 17, -0.6, 1.3], "3087": [-0.019, 0.038, 523, 12, -2.3, 1.5], "3089": [-8e-3, -0.021, 523, 112, -0.6, -0.8], "6676": [0.025, 0.022, 523, 130, 1.9, 0.9], "3094": [6e-3, -0.072, 523, 40, 0.7, -2.2], "3091": [-1e-3, -0.025, 523, 18, -0.1, -1.1], "4633": [-4e-3, -0.038, 523, 14, -0.6, -1.4], "3100": [-4e-3, 0.049, 523, 14, -0.6, 1.7], "4645": [0.027, -0.049, 523, 97, 2.2, -1.6], "4646": [0.02, -0.029, 523, 43, 2.3, -0.8], "6696": [-6e-3, 0.047, 523, 22, -0.8, 1.4], "3115": [-1e-3, -0.022, 523, 28, -0.2, -0.7], "3124": [-6e-3, 0.042, 523, 26, -0.8, 1.2], "3142": [2e-3, -0.022, 523, 12, 0.3, -1], "3157": [-9e-3, -0.03, 523, 32, -0.9, -0.9], "6333": [1e-3, 0.035, 523, 25, 0.1, 1.2], "3004": [2e-3, -0.065, 523, 36, 0.3, -1.9], "2510": [-0.013, 0.062, 523, 15, -1.9, 2.2], "6610": [-9e-3, -0.044, 523, 10, -1.7, -2.2], "3031": [0.018, 0.04, 523, 206, 1.4, 1.5], "2523": [-9e-3, 0.024, 523, 19, -1.1, 0.7], "6653": [-0.01, 0.046, 523, 67, -1, 1.4] }, "1198": { "3083": [0.033, 0, 48, 9, 1.5, 0.4], "3089": [-0.05, 0, 48, 3, -2.1, -1], "4645": [-0.024, 0, 48, 1, -1.3, 1.2], "3504": [-0.022, 0, 48, 5, -0.9, -1.3], "6333": [-0.024, 0, 48, 1, -1.8, -0.6], "3157": [-0.024, 0, 48, 1, -1.4, 1.6], "6617": [0.035, 0, 48, 22, 1.6, 0], "2524": [0.033, 0, 48, 2, 2.4, -1.1], "6620": [0.077, 0.046, 48, 11, 3.6, 1.9], "2526": [0.038, -0.019, 48, 20, 1.6, -0.6], "3430": [0.029, 0, 48, 4, 1.9, -0], "3065": [0.029, 0, 48, 8, 1.4, 0.8] }, "1204": { "6662": [0.033, 0, 42, 4, 2.8, 0.6], "4633": [0.03, 0, 42, 7, 1.6, -0.5], "2502": [0.029, 0, 42, 6, 1.5, 1.9], "3143": [0.024, 0, 42, 3, 1.6, 1.1], "2503": [-0.043, 0, 42, 2, -2, 0.7], "3157": [-0.031, 0, 42, 2, -1.4, -0.9], "3031": [-0.031, 0, 42, 1, -2.2, 1.5], "6653": [2e-3, -0.051, 42, 10, 0.1, -1.8] }, "1205": { "3075": [-0.026, 0, 359, 5, -3.1, -0.1], "3089": [0.054, 5e-3, 359, 198, 2.7, 0.2], "4629": [-0.021, 0, 359, 3, -2.4, 0.3], "4633": [1e-3, 0.023, 359, 21, 0.1, 0.8], "3100": [0.011, 0.037, 359, 31, 0.9, 1.2], "4646": [-9e-3, 0.049, 359, 61, -0.6, 1.4], "6696": [0.02, 0, 359, 5, 3.9, 1.2], "3116": [-0.047, -0.043, 359, 18, -4.3, -1.4], "3118": [0.014, 0.037, 359, 57, 1, 1.2], "3146": [0.1, 0.018, 359, 20, 14.1, 0.7], "3152": [-0.021, 0, 359, 3, -2.6, 0.9], "3157": [-0.028, 0.064, 359, 46, -1.7, 1.9], "3165": [-0.033, -0.016, 359, 13, -2.8, -1], "8010": [-0.021, 0, 359, 4, -2.6, -0.4], "3003": [6e-3, 0.109, 359, 42, 0.5, 3.5], "3004": [0.118, 0, 359, 6, 21.4, -1.4], "2501": [0.048, 0, 359, 5, 9.4, -0.3], "2502": [-0.023, 0, 359, 6, -2.8, 0.9], "3065": [-0.037, 0, 359, 4, -4.1, -0.9], "6653": [7e-3, -0.045, 359, 89, 0.5, -1.5], "6655": [-5e-3, 0.024, 359, 95, -0.3, 1.3] }, "1206": { "3084": [-0.023, 9e-3, 273, 16, -2, 0.7], "3085": [0.01, 0.04, 273, 30, 0.8, 1.2], "3087": [4e-3, -0.039, 273, 12, 0.4, -1.7], "6672": [-0.014, 0.025, 273, 23, -1, 0.9], "3089": [-0.032, 0, 273, 2, -2.7, 4.1], "6675": [0.014, 0.053, 273, 13, 1.6, 1.7], "6676": [-1e-3, -0.026, 273, 74, -0, -0.9], "3091": [-8e-3, -0.029, 273, 10, -0.7, -1.5], "6692": [-0.021, -0.037, 273, 10, -1.9, -1.4], "4645": [-0.042, 0, 273, 1, -4, -1], "6695": [-0.014, -0.044, 273, 13, -1.1, -1.5], "6696": [0.024, 0.034, 273, 33, 2, 1], "6697": [0.029, 0.033, 273, 62, 1.8, 1.7], "6699": [2e-3, -0.063, 273, 16, 0.1, -2], "3146": [0.08, 0, 273, 8, 10.1, -1], "3153": [-0.028, 0.029, 273, 51, -1.5, 0.9], "3161": [-0, 0.043, 273, 18, -0, 1.7], "3302": [2e-3, -0.021, 273, 15, 0.2, -1.2], "3508": [0.013, -0.036, 273, 24, 1.2, -2.5], "3004": [-5e-3, -0.037, 273, 30, -0.4, -1.1], "2510": [0.022, -0.059, 273, 10, 2.9, -2.4], "6610": [-0.025, 0.021, 273, 17, -2.1, 0.8], "3031": [0.031, 7e-3, 273, 114, 1.6, 0.2], "3032": [3e-3, 0.022, 273, 20, 0.2, 1.3], "3065": [-0.023, 0, 273, 5, -2.4, -0.8], "6655": [-0.02, 0, 273, 0, -2.9, 0] }, "1208": { "3116": [0.029, 0, 12, 2, 2.1, -1.1], "3118": [0.025, 0, 12, 3, 1.4, -0.7], "6620": [0.038, 0, 12, 2, 2.9, -0.7], "6621": [0.033, 0, 12, 3, 2.2, -0.7] }, "1211": { "3075": [-0.028, 0, 486, 5, -3.7, 0.5], "6657": [-0.027, 6e-3, 486, 25, -3.3, 0.4], "6664": [-0.021, 0, 486, 1, -3.4, 0.9], "3083": [-0.025, 0, 486, 5, -3.5, 0.2], "3084": [-0.06, -4e-3, 486, 14, -5.9, -0.3], "6672": [-0.016, 0.039, 486, 23, -2.2, 1.4], "3089": [0.083, -8e-3, 486, 218, 5.1, -0.4], "3091": [0, -0.038, 486, 14, 0, -1.8], "4645": [0.073, 0.02, 486, 178, 4.6, 0.7], "4646": [0.049, 0.027, 486, 80, 3.9, 0.8], "6695": [-4e-3, -0.042, 486, 10, -0.5, -1.6], "6694": [6e-3, -0.02, 486, 24, 0.8, -1.2], "6696": [0.016, 0.063, 486, 44, 2, 1.8], "6699": [-3e-3, 0.032, 486, 12, -0.4, 1.1], "3116": [-0.013, -0.077, 486, 47, -1.3, -2.3], "3115": [4e-3, -0.03, 486, 15, 0.5, -1], "3118": [0.101, 0.09, 486, 139, 7.7, 3.6], "3124": [-0.01, -0.02, 486, 15, -1.4, -0.7], "3135": [4e-3, -0.039, 486, 60, 0.3, -2.2], "3146": [-0.01, -0.02, 486, 12, -1.3, -0.8], "3157": [0.03, -0.059, 486, 86, 2.3, -1.9], "3165": [-4e-3, -0.022, 486, 23, -0.4, -1.3], "6333": [-8e-3, -0.036, 486, 30, -0.9, -1.4], "6655": [0.024, -0.012, 486, 88, 2.2, -0.6], "8010": [0.016, -0.022, 486, 20, 2.1, -1.3], "3003": [-0.014, -0.09, 486, 34, -1.4, -2.6], "2502": [-0.023, 0, 486, 4, -3.2, -1.7], "2503": [-0.028, -0.033, 486, 47, -2.6, -1.2], "6610": [-0.012, 0.045, 486, 13, -1.8, 1.9], "2517": [-0.012, 0.025, 486, 12, -1.6, 1], "3065": [-0.015, 0.051, 486, 15, -1.9, 2.4], "6653": [0.033, 6e-3, 486, 129, 2.7, 0.2] }, "1214": { "3074": [0.02, 0, 119, 6, 1.5, -0.1], "3078": [-0.025, 0, 119, 2, -1.9, 0.6], "3084": [-6e-3, 0.022, 119, 16, -0.3, 1.2], "3089": [0.015, -0.021, 119, 18, 0.9, -0.7], "6676": [-0.022, -0.011, 119, 13, -1.3, -0.5], "4633": [-1e-3, 0.031, 119, 11, -0.1, 1.2], "4645": [0.025, -0.034, 119, 13, 1.7, -1.1], "2501": [-0.022, 0, 119, 3, -1.5, -0.6], "2502": [-0.022, 0, 119, 1, -1.8, -1.3], "6610": [9e-3, 0.048, 119, 18, 0.5, 1.7], "2517": [0.027, -0.015, 119, 16, 1.4, -0.5], "3157": [7e-3, -0.024, 119, 10, 0.4, -1], "3031": [-0.032, -0.067, 119, 17, -1.8, -2.3], "3161": [0.014, -0.051, 119, 16, 0.8, -1.7], "3036": [6e-3, 0.033, 119, 10, 0.4, 1.8], "6631": [-0.01, -0.023, 119, 10, -0.7, -1], "3046": [-0.028, 0, 119, 6, -2, 1.3], "3065": [-0.029, -0, 119, 10, -1.4, -0] }, "1220": { "3072": [-3e-3, -0.024, 238, 47, -0.1, -1.3], "3085": [0.056, -0.029, 238, 56, 3.4, -0.9], "3087": [0.029, -0.026, 238, 22, 2.1, -0.8], "6672": [0.03, -0.026, 238, 36, 1.8, -0.8], "3089": [-0.035, 5e-3, 238, 10, -2.8, 0.2], "6676": [0.016, 0.049, 238, 78, 0.8, 2], "3094": [0.046, -0.022, 238, 32, 3.4, -0.7], "4645": [-0.025, 0, 238, 8, -2.1, -0.5], "6695": [-0.02, 0, 238, 1, -1.9, 1.3], "6696": [-0.023, 0, 238, 5, -2.2, 1], "3118": [-0.036, 0, 238, 2, -3.7, -3.7], "3124": [0, 0.022, 238, 24, 0, 0.7], "3153": [0.088, -0.07, 238, 93, 4.1, -2.3], "3302": [0.03, -0.028, 238, 24, 2.2, -1.5], "3508": [-3e-3, 0.029, 238, 11, -0.3, 1.5], "3004": [-0.014, 0.02, 238, 10, -1.3, 0.7], "3031": [0.053, 0.059, 238, 140, 2.6, 1.9], "2523": [0.011, 0.055, 238, 18, 0.8, 1.7], "3036": [5e-3, -0.027, 238, 54, 0.3, -1.1], "6655": [-0.025, 0, 238, 4, -2.7, 0.6] }, "1225": { "3072": [0.013, -0.029, 394, 70, 0.9, -1.4], "3078": [0.022, -0.021, 394, 21, 3, -0.8], "3084": [-0.025, 7e-3, 394, 10, -3.2, 0.7], "3085": [0.052, 0.05, 394, 104, 3.5, 1.7], "3087": [0, 0.031, 394, 32, 0, 1.1], "6672": [0.102, 4e-3, 394, 102, 6.6, 0.1], "3089": [-0.061, -0.014, 394, 11, -5.2, -0.6], "6675": [8e-3, 0.069, 394, 43, 0.8, 1.9], "6676": [-0.033, 2e-3, 394, 74, -2.1, 0.1], "3094": [-1e-3, 0.026, 394, 15, -0.1, 0.9], "4645": [-0.03, 0.025, 394, 13, -2.9, 1], "6696": [-0.027, 0, 394, 1, -3.5, 0.8], "6697": [-0.038, 0, 394, 5, -4, -0.7], "3118": [-0.031, 0, 394, 2, -4, -1.6], "3124": [0.04, 0.025, 394, 70, 3, 0.8], "3153": [0.154, -0.017, 394, 210, 7.8, -0.7], "6333": [-0.016, -0.036, 394, 14, -1.8, -1.4], "3302": [0.034, -0.035, 394, 53, 2.6, -1.7], "3004": [-0.027, 0, 394, 7, -3.1, 0.4], "2510": [-5e-3, -0.059, 394, 29, -0.5, -1.9], "2512": [2e-3, 0.03, 394, 14, 0.3, 1], "3031": [0.019, 0.05, 394, 203, 1.1, 1.8], "3032": [-0.02, 0.021, 394, 55, -1.3, 1.1], "3033": [-0.013, -0.023, 394, 36, -0.9, -1], "2523": [-1e-3, 0.044, 394, 20, -0.1, 1.4], "6653": [-0.026, 0, 394, 4, -3.4, -0.3], "6655": [-0.025, 0, 394, 5, -3.3, -0.2] }, "12317": { "3072": [-0.03, 0, 103, 2, -2.1, 2.8], "3078": [-0.022, 0, 103, 3, -1.8, 0.6], "4633": [0.021, 0, 103, 6, 1.7, 1.7], "4645": [0.028, -5e-3, 103, 20, 1.3, -0.2], "6697": [-1e-3, 0.021, 103, 14, -0.1, 1.2], "3143": [-0.022, 0, 103, 0, -1.7, 0], "3153": [1e-3, 0.032, 103, 10, 0.1, 1.3], "3157": [0.035, -0.019, 103, 13, 2, -0.7], "6333": [0.03, -0.024, 103, 13, 1.8, -1], "4646": [-0.042, 0, 103, 3, -2.5, 0], "3003": [-0.024, 0, 103, 1, -1.8, 1.6], "2503": [4e-3, -0.047, 103, 10, 0.3, -2.5], "3033": [-0.025, 0, 103, 1, -1.8, -0.4], "6653": [-0.017, -0.037, 103, 11, -1, -1.4] }, "1237": { "3075": [-0.025, -0.017, 336, 19, -2.2, -0.8], "6664": [-7e-3, 0.047, 336, 11, -0.8, 1.8], "6665": [-0.015, -0.026, 336, 10, -1.5, -1.3], "3087": [7e-3, 0.034, 336, 10, 1, 1.4], "3089": [0.013, -0.025, 336, 101, 0.8, -0.9], "6676": [-0.034, 0.04, 336, 23, -3, 1.5], "4633": [-7e-3, -0.037, 336, 13, -0.7, -1.4], "3100": [-1e-3, -0.023, 336, 15, -0.2, -0.8], "4645": [0.029, -0.019, 336, 83, 1.8, -0.6], "4646": [1e-3, 0.104, 336, 30, 0.1, 3], "6696": [1e-3, -0.022, 336, 12, 0.1, -0.8], "3116": [-0, 0.023, 336, 32, -0, 0.7], "3157": [-9e-3, -0.035, 336, 30, -0.7, -1.1], "3003": [-0.027, -0.016, 336, 16, -2.5, -0.6], "3004": [-6e-3, 0.035, 336, 10, -0.8, 1.3], "2501": [-9e-3, 0.035, 336, 17, -1.1, 1.2], "2502": [-0.018, -0.032, 336, 18, -1.7, -1], "2503": [8e-3, 0.021, 336, 45, 0.7, 0.8], "2504": [-4e-3, 0.034, 336, 10, -0.4, 1.5], "2510": [-9e-3, -0.033, 336, 11, -1, -1.4], "6610": [0.012, 0.038, 336, 20, 1.3, 1.4], "2517": [7e-3, 0.074, 336, 10, 1, 3.3], "6617": [-4e-3, -0.037, 336, 13, -0.7, -1.7], "2526": [-7e-3, 0.054, 336, 12, -1, 2], "3053": [0.01, -0.034, 336, 16, 1.2, -1.7], "3065": [0, 0.042, 336, 27, 0, 1.6], "6655": [-8e-3, 0.031, 336, 49, -0.6, 1.6] }, "1238": { "3072": [-0.01, -0.034, 866, 48, -1.4, -1.9], "6664": [-7e-3, 0.02, 866, 21, -1.3, 0.6], "6665": [5e-3, 0.033, 866, 35, 0.9, 1.5], "3083": [-3e-3, 0.052, 866, 51, -0.4, 1.5], "3085": [-8e-3, 0.076, 866, 34, -1.4, 2.4], "3087": [0, -0.032, 866, 20, 0, -1.2], "6672": [-0.012, 0.025, 866, 27, -2, 0.8], "3089": [6e-3, 0.035, 866, 216, 0.5, 1.6], "3094": [-4e-3, 0.028, 866, 22, -0.8, 0.9], "4628": [-2e-3, -0.054, 866, 13, -0.5, -2], "4633": [7e-3, -0.05, 866, 37, 1.1, -1.6], "3100": [-5e-3, -0.037, 866, 33, -0.8, -1.2], "3102": [-4e-3, -0.025, 866, 10, -0.9, -1.3], "6692": [0, 0.024, 866, 29, 0, 0.7], "4645": [0.012, -0.026, 866, 165, 1.2, -0.9], "6694": [-0.01, -0.023, 866, 25, -1.8, -1.3], "4646": [-2e-3, -0.069, 866, 61, -0.3, -2], "6697": [-0.015, 0.03, 866, 72, -2, 1.4], "6698": [-5e-3, -0.032, 866, 10, -1, -1.2], "6699": [-4e-3, -0.052, 866, 24, -0.8, -1.6], "6695": [1e-3, 0.049, 866, 29, 0.1, 1.6], "3118": [-0.013, 0.025, 866, 69, -1.7, 0.9], "3115": [-4e-3, 0.024, 866, 28, -0.7, 0.7], "3135": [5e-3, -0.028, 866, 66, 0.6, -1.5], "3142": [-7e-3, -0.024, 866, 10, -1.7, -1.3], "3143": [-0.012, -0.059, 866, 16, -2, -2.2], "3146": [-8e-3, -0.022, 866, 11, -1.7, -0.8], "3153": [-5e-3, -0.031, 866, 85, -0.6, -1], "3161": [-1e-3, -0.022, 866, 26, -0.2, -0.7], "3748": [-5e-3, -0.044, 866, 22, -0.8, -1.3], "4005": [-3e-3, -0.026, 866, 15, -0.6, -0.9], "2503": [-0.022, 0.01, 866, 76, -3, 0.4], "2504": [-8e-3, -0.048, 866, 19, -1.4, -1.8], "2510": [-3e-3, -0.044, 866, 31, -0.6, -1.5], "6610": [4e-3, 0.062, 866, 56, 0.6, 2], "3031": [-0, -0.039, 866, 153, -0, -1.3], "6617": [-3e-3, -0.023, 866, 36, -0.7, -0.7], "3036": [5e-3, -0.052, 866, 63, 0.7, -2.1], "3033": [-8e-3, -0.026, 866, 29, -1.3, -1.2], "2526": [-2e-3, 0.066, 866, 35, -0.5, 2], "3046": [-1e-3, -0.037, 866, 16, -0.2, -1.2], "3053": [5e-3, -0.021, 866, 26, 1, -0.8], "3065": [-9e-3, -0.054, 866, 56, -1.3, -1.8], "3068": [-2e-3, -0.022, 866, 16, -0.3, -0.7], "6653": [1e-3, -0.05, 866, 131, 0.1, -1.7], "3071": [-4e-3, 0.047, 866, 17, -0.8, 1.5] }, "1243": { "3075": [7e-3, 0.037, 188, 18, 0.5, 1.6], "3083": [-0.022, -0.018, 188, 10, -1.6, -0.7], "6676": [8e-3, 0.039, 188, 24, 0.5, 1.5], "4645": [-0.02, -0.043, 188, 27, -1.1, -1.3], "3157": [-7e-3, -0.026, 188, 14, -0.5, -0.9], "6333": [1e-3, -0.033, 188, 18, 0.1, -1.2], "3003": [0.021, 0.012, 188, 11, 1.9, 0.4], "2502": [-0.011, 0.02, 188, 13, -0.8, 0.7], "2510": [6e-3, -0.024, 188, 12, 0.5, -1], "6610": [1e-3, -0.058, 188, 14, 0.1, -2.2], "3031": [-0.016, 0.038, 188, 28, -1.1, 1.1], "3065": [-4e-3, -0.026, 188, 13, -0.3, -1], "6653": [0.032, -0.024, 188, 31, 2.2, -0.7] }, "1250": { "3073": [0.064, 0, 76, 4, 7.1, 0], "3078": [0.045, 0, 76, 9, 3, -0.1], "3085": [-0.043, 0, 76, 1, -3, -1.6], "6672": [-0.024, 0, 76, 3, -1.6, 0.2], "3089": [-0.034, 0, 76, 1, -2, 2.9], "6676": [0.036, 0.039, 76, 27, 1.4, 1.3], "6697": [-0.028, -0.026, 76, 15, -1.2, -1.4], "3004": [0.026, 0.029, 76, 14, 1.5, 1], "6333": [-0.038, 0, 76, 2, -2, 1.5], "3153": [-0.037, 0, 76, 7, -1.7, 1.3], "2517": [-0.031, 0, 76, 2, -1.9, -0.9], "3031": [-0.037, 2e-3, 76, 24, -1.4, 0], "3032": [0.032, 0, 76, 4, 2.1, 0.5], "3161": [0.027, 0, 76, 9, 1.6, 0.3], "3036": [-0.067, 0, 76, 5, -2.8, -0.6], "3814": [0.028, 0, 76, 6, 1.9, -0.8], "3046": [0.022, 0, 76, 4, 1.7, 0.6], "6631": [0.041, 0, 76, 6, 3.6, 0.3], "3302": [-0.027, 0, 76, 1, -2, -0.3] }, "1301": { "3083": [1e-3, 0.036, 177, 20, 0.1, 1.2], "3089": [-0.035, -0.013, 177, 19, -1.9, -0.5], "6696": [2e-3, 0.057, 177, 11, 0.2, 2.1], "6697": [9e-3, 0.03, 177, 17, 0.8, 1.5], "3116": [-0.021, 0, 177, 8, -1.8, 2.2], "3118": [-7e-3, -0.035, 177, 12, -0.5, -1.5], "3135": [-0.028, 0, 177, 1, -2.4, -0.2], "3137": [0.022, 0, 177, 3, 2.9, 1.1], "4005": [-0.024, 0, 177, 4, -1.9, -1], "3003": [-3e-3, -0.038, 177, 10, -0.2, -1.5], "2503": [-0.011, 0.022, 177, 11, -0.9, 1], "3031": [-0.012, -0.039, 177, 11, -1, -1.4], "6616": [2e-3, -0.031, 177, 10, 0.1, -1.5], "6617": [0.031, 0.014, 177, 43, 2.1, 0.5], "6620": [-0.029, 0, 177, 4, -2.2, -0.1], "2526": [0.022, 0.03, 177, 41, 1.4, 0.9], "3065": [2e-3, -0.043, 177, 18, 0.1, -1.5], "3068": [-0.025, 0, 177, 1, -2.2, 0.7], "6653": [-0.024, 0.023, 177, 19, -1.5, 0.7] }, "1305": { "3075": [7e-3, 0.021, 204, 23, 0.5, 0.9], "6665": [9e-3, -0.023, 204, 10, 0.7, -1.2], "3083": [-0.027, -0.02, 204, 14, -1.9, -0.7], "6676": [-2e-3, 0.029, 204, 19, -0.1, 1.1], "4645": [0.01, 0.072, 204, 39, 0.6, 2.1], "4646": [-3e-3, -0.089, 204, 18, -0.2, -2.8], "6696": [-5e-3, -0.045, 204, 10, -0.5, -1.8], "6697": [-0.01, 0.034, 204, 15, -0.8, 1.8], "3116": [7e-3, -0.037, 204, 19, 0.6, -1.1], "3157": [-0, -0.048, 204, 18, -0, -1.5], "6333": [-0, 0.027, 204, 15, -0, 1.1], "6655": [0.018, -0.026, 204, 26, 1.2, -1.3], "3003": [-3e-3, 0.024, 204, 10, -0.3, 0.9], "2501": [-1e-3, -0.047, 204, 10, -0.1, -1.8], "2502": [-0.012, -0.025, 204, 14, -0.9, -0.8], "6610": [-0.023, 0, 204, 8, -2, -0.4], "3031": [5e-3, -0.031, 204, 28, 0.4, -0.9], "6617": [-9e-3, 0.021, 204, 10, -0.9, 0.9], "2526": [-9e-3, -0.023, 204, 10, -0.9, -0.9] }, "1308": { "3083": [-0.035, 0, 120, 1, -2.7, -0.4], "3084": [-0.031, 3e-3, 120, 10, -1.9, 0.4], "3100": [6e-3, 0.031, 120, 13, 0.4, 1.2], "4645": [0.078, -0.069, 120, 51, 3, -2], "3153": [-0.039, 0, 120, 1, -2.9, 0.9], "3157": [-0.041, 0, 120, 8, -1.9, -0.2], "3003": [0.027, -6e-3, 120, 17, 1.5, -0.2], "2503": [2e-3, -0.037, 120, 15, 0.1, -1.8], "6653": [0.016, 0.059, 120, 24, 0.8, 1.8], "6655": [4e-3, 0.032, 120, 31, 0.2, 1.7] }, "1310": { "3083": [-0.035, 0, 210, 2, -3.2, -1], "3089": [8e-3, -0.06, 210, 38, 0.5, -2.1], "6676": [0.024, -0.032, 210, 52, 1.3, -1.1], "4633": [-0.025, 0, 210, 2, -2.5, 0.2], "3100": [1e-3, 0.024, 210, 11, 0.1, 0.9], "6692": [-0.01, 0.02, 210, 13, -0.8, 0.7], "4646": [0.027, -0.016, 210, 21, 2.1, -0.5], "6696": [0.03, 1e-3, 210, 31, 2.2, 0], "6697": [0.076, 0.032, 210, 75, 4.2, 1.7], "6698": [0.021, 0.065, 210, 14, 1.6, 2.3], "3153": [-4e-3, -0.037, 210, 21, -0.3, -1.2], "3157": [-0.012, -0.022, 210, 10, -1, -0.9], "6333": [0.014, 0.023, 210, 36, 0.8, 0.7], "3004": [-0.013, -0.048, 210, 10, -1.1, -1.8], "2501": [-0.025, 0, 210, 5, -2.3, 1.1], "6610": [-0.023, -0.01, 210, 12, -1.6, -0.4], "3031": [0.047, -0.048, 210, 44, 2.8, -1.4], "3036": [0.041, 0.013, 210, 25, 2.9, 0.7], "3053": [-0.027, 0, 210, 2, -2.6, -0.4], "3065": [-0.01, 0.03, 210, 11, -0.8, 1.3], "3071": [-0.021, 0, 210, 3, -2, 1.3] }, "1311": { "6657": [0.071, 7e-3, 324, 82, 5.6, 0.4], "3075": [-0.023, 0, 324, 6, -2.5, -0.8], "3084": [-0.039, 0.016, 324, 17, -3.4, 1.1], "3089": [0.025, -0.04, 324, 143, 1.2, -1.7], "4629": [-0.025, 0, 324, 5, -2.6, -1.4], "4633": [-0.023, 0.029, 324, 15, -2, 1], "3107": [-2e-3, -0.026, 324, 11, -0.2, -1.3], "4645": [-0.054, -0.034, 324, 66, -3, -1], "4646": [-0.031, -0.057, 324, 27, -2.1, -1.7], "3118": [0.048, -0.065, 324, 69, 3.3, -2.3], "3119": [0.068, -0.116, 324, 32, 6.3, -3.6], "3135": [-0.017, -0.026, 324, 38, -1.1, -1.5], "3137": [-0.021, 0, 324, 0, -2.7, 0], "3157": [-0.032, -0.021, 324, 35, -2, -0.6], "3165": [-0.029, 0, 324, 8, -2.5, -0.6], "6655": [0.028, -0.037, 324, 71, 1.8, -1.8], "3430": [-0.02, 0, 324, 3, -2.2, -1.2], "3504": [-0.019, -0.055, 324, 12, -2, -2.1], "3003": [0.24, 0.023, 324, 111, 19.1, 0.8], "3004": [0.057, 0.034, 324, 32, 5.9, 1], "2502": [-0.022, 0, 324, 7, -2.4, 0.5], "2503": [0.037, -0.041, 324, 50, 3, -1.5], "3031": [-0.015, -0.034, 324, 10, -1.8, -1.2], "2522": [0.071, -0.011, 324, 21, 8.1, -0.6], "6617": [-0.011, -0.036, 324, 30, -1.2, -1.3], "2526": [0.024, 0.053, 324, 39, 2.7, 1.6], "3065": [-0.015, 0.049, 324, 14, -1.5, 2.2], "6653": [-0.012, -0.03, 324, 61, -0.8, -0.9] }, "1313": { "3075": [0.024, 0, 65, 8, 1.3, 0.7], "3083": [-0.027, 0, 65, 4, -1.5, 0.1], "3089": [-0.012, -0.031, 65, 14, -0.5, -1.3], "4633": [0.028, 0, 65, 3, 2.5, -1.2], "4646": [0.022, 0, 65, 8, 1.2, 1.7], "3119": [0.026, 0, 65, 5, 1.9, 0.5], "3153": [-0.024, 0, 65, 4, -1.3, -1.8], "2503": [-0.024, 0, 65, 6, -1.3, 0.8], "3031": [-2e-3, -0.057, 65, 13, -0.1, -1.9], "3032": [0.036, 0, 65, 8, 2.5, 0.6], "6617": [-0.022, 0, 65, 2, -2, 0.5], "3036": [0.033, 0, 65, 9, 1.9, -0.2], "6653": [0.012, 0.059, 65, 11, 0.6, 2.2] }, "1314": { "3083": [-0.021, 0, 48, 4, -1, -1.4], "3089": [0.049, -0.012, 48, 13, 2.1, -0.5], "6676": [0.035, 0, 48, 6, 2.2, -0.8], "3100": [0.021, 0, 48, 2, 2, 0.4], "4645": [0.045, 1e-3, 48, 11, 2.1, 0.1], "6696": [0.021, 0, 48, 4, 1.5, -0.4], "6697": [0.042, -5e-3, 48, 10, 2.2, -0.3], "3135": [0.037, 0, 48, 6, 2.3, -0.5], "3142": [0.033, 0, 48, 2, 3.3, 0], "6610": [-0.043, 0, 48, 1, -2.3, 0.4], "6617": [-0.052, 0, 48, 3, -2.9, -0.9], "6616": [-0.022, 0, 48, 1, -1.4, 2.2], "2526": [-0.048, 0, 48, 3, -2.7, -0.4], "6655": [0.044, 0, 48, 9, 2.3, -0] }, "1315": { "3074": [-0.025, 0, 165, 5, -1.9, -0.9], "3089": [-0.038, -0.029, 165, 24, -2.2, -1], "6676": [-0.027, -0.011, 165, 21, -1.5, -0.5], "6692": [2e-3, 0.021, 165, 16, 0.1, 0.7], "6696": [-0.028, 0.014, 165, 10, -2, 0.5], "6699": [-0.023, 0, 165, 7, -1.6, -1.2], "6333": [0.028, 0.074, 165, 40, 1.3, 2.4], "3508": [-0.027, 0, 165, 1, -3, 0.2], "2517": [0.025, 4e-3, 165, 19, 1.6, 0.2], "3036": [0.026, -0.032, 165, 16, 1.8, -1.6] }, "1316": { "3089": [-0.04, 0, 37, 2, -2.2, 0.7], "6676": [0.072, -0.018, 37, 19, 2.3, -0.6], "6694": [0.027, -0.01, 37, 10, 1, -0.8], "6696": [0.036, 0, 37, 9, 1.8, -2.4], "4646": [0.03, 0, 37, 5, 2, 0.5], "6698": [0.048, 0, 37, 6, 2.5, 0.4], "3142": [0.073, -0.018, 37, 10, 3.5, -0.8], "2517": [-0.022, 0, 37, 1, -1.2, -0.5], "3814": [0.031, 0, 37, 6, 1.4, -0.9] }, "1318": { "3084": [-0.038, 0, 262, 7, -3.3, 1.2], "3089": [0.03, -0.04, 262, 160, 1.3, -1.6], "4633": [-0.045, 0.015, 262, 12, -3.5, 0.6], "3100": [-0.016, -0.042, 262, 19, -1.2, -1.4], "3102": [0.015, -0.029, 262, 12, 1.4, -1.5], "4645": [-0.056, -0.073, 262, 101, -2.4, -2.2], "4646": [-0.037, -0.045, 262, 49, -1.8, -1.3], "3116": [-0.017, -0.062, 262, 32, -1.2, -1.9], "3119": [-0.02, 0, 262, 0, -2.5, 0], "3003": [-0.022, 0.014, 262, 22, -1.4, 0.4], "3135": [-0.046, -0.022, 262, 36, -2.3, -1.4], "2503": [3e-3, 0.035, 262, 54, 0.2, 1.3], "8010": [-0.025, 0, 262, 3, -2.5, -0.5], "2510": [-0.025, 0, 262, 6, -2.8, 1.6], "3152": [-8e-3, -0.024, 262, 10, -0.7, -1.2], "3157": [0.585, 0.179, 262, 218, 29.3, 7.5], "3165": [0.015, -0.025, 262, 22, 1, -1.4], "3430": [-0.026, 0, 262, 0, -2.7, 0], "3065": [-0.035, 0, 262, 4, -3.3, -0.9], "6653": [0.011, -0.064, 262, 84, 0.6, -2], "6655": [5e-3, 0.043, 262, 82, 0.3, 2.3] }, "1319": { "3075": [0.057, -0.082, 152, 62, 2.1, -3.1], "6664": [0.275, 0.069, 152, 65, 12.4, 2], "6665": [0.038, -0.058, 152, 27, 1.8, -2.3], "3083": [0.074, -0.096, 152, 59, 2.8, -2.9], "3084": [0.112, 7e-3, 152, 128, 4.6, 0.7], "3089": [-0.049, 0, 152, 0, -3.4, 0], "6676": [-0.021, 0, 152, 2, -1.8, -0.4], "6697": [-0.036, 0, 152, 1, -2.9, 0.1], "3119": [-0.016, -0.066, 152, 22, -0.7, -2.1], "3118": [-0.035, 0, 152, 1, -2.9, 0.4], "2501": [0.011, -0.047, 152, 16, 0.7, -1.7], "2502": [0.053, -0.084, 152, 60, 1.9, -2.3], "3143": [5e-3, -0.021, 152, 19, 0.2, -0.8], "2504": [1e-3, -0.038, 152, 22, 0, -1.4], "8020": [0.02, 0, 152, 3, 2.1, -0.6], "3031": [-0.02, 0, 152, 2, -1.8, -1.2], "3065": [-0.02, -0.037, 152, 28, -0.9, -1.1], "3068": [0.32, 0.045, 152, 53, 18.5, 1.3], "6653": [-0.039, 0, 152, 1, -2.9, -0.9] }, "1320": { "3072": [0.018, -0.037, 291, 58, 1.1, -2.1], "3084": [-0.029, 0, 291, 3, -3.2, 0.4], "3085": [-0.039, -0.038, 291, 15, -3.3, -1.3], "6672": [-0.025, -9e-3, 291, 12, -2.1, -0.3], "6673": [1e-3, -0.024, 291, 12, 0.1, -1], "3089": [-0.041, 0, 291, 1, -4, -0.5], "6675": [-0.022, 0, 291, 8, -2.4, -3.5], "6676": [0.504, 0.048, 291, 265, 23.1, 2.3], "3094": [-3e-3, -0.06, 291, 23, -0.2, -1.9], "6692": [1e-3, -0.055, 291, 19, 0.1, -1.8], "6694": [0.043, -0.019, 291, 43, 3.1, -1.1], "6696": [0.032, -0.065, 291, 49, 2.4, -1.9], "6697": [0.035, 0.024, 291, 89, 2.1, 1.1], "4645": [-0.03, 0, 291, 1, -3.4, -0.8], "3508": [0.023, -4e-3, 291, 28, 2.3, -0.2], "3004": [-4e-3, -0.051, 291, 33, -0.3, -1.5], "6333": [-3e-3, -0.046, 291, 28, -0.2, -1.8], "2503": [-0.021, 0, 291, 0, -3, 0], "3153": [-0.045, -0.102, 291, 41, -2.6, -3.1], "6610": [-0.031, 0, 291, 6, -3.4, -1.3], "2517": [-0.021, 0, 291, 8, -2, -0.5], "3031": [0.047, -0.056, 291, 159, 2.5, -1.9], "3032": [-0.033, 0.019, 291, 17, -2.5, 1.2], "3033": [5e-3, -0.046, 291, 34, 0.3, -2.1], "3036": [4e-3, -0.068, 291, 66, 0.2, -2.8], "3046": [-3e-3, -0.043, 291, 10, -0.3, -1.6], "6653": [-0.031, 0, 291, 1, -3.6, -0.7] }, "1321": { "3075": [0.096, 0.061, 49, 18, 3.6, 2.9], "3078": [-0.022, 0, 49, 3, -1.3, -0.7], "6664": [-0.027, 0, 49, 2, -1.4, -1.2], "6665": [0.042, 0, 49, 8, 1.9, 1.1], "3084": [0.055, 3e-3, 49, 26, 2.2, 0.2], "3110": [0.044, 0, 49, 4, 3.2, 0.1], "2501": [0.036, 0, 49, 5, 2, 1.3], "3143": [0.027, 0, 49, 3, 1.3, 0.7], "3065": [-0.043, 0, 49, 1, -1.8, -0.3], "3068": [-0.031, 0, 49, 1, -1.6, -1.4] }, "1322": { "3075": [-0.021, 0, 347, 3, -2.6, 0.2], "3084": [-0.03, 0.015, 347, 16, -2.8, 1], "3087": [9e-3, 0.026, 347, 13, 1, 1], "6673": [0.014, -0.027, 347, 15, 1.7, -1], "3089": [-0.017, -0.027, 347, 32, -1.5, -0.9], "3091": [-3e-3, 0.054, 347, 16, -0.3, 2.3], "6676": [0.031, -9e-3, 347, 87, 2, -0.4], "6675": [-0.01, -0.043, 347, 12, -1.3, -1.4], "3094": [-0.011, -0.029, 347, 14, -1.3, -1], "6692": [-7e-3, 0.028, 347, 12, -0.7, 1], "6696": [-0.01, 0.022, 347, 21, -1, 0.7], "3115": [-0.01, 0.024, 347, 13, -1.2, 0.8], "3124": [0.025, 0.054, 347, 26, 2.7, 1.7], "3157": [-0.025, 0, 347, 7, -2.7, 0.3], "6655": [-0.03, 0, 347, 3, -3.7, 0.4], "3004": [7e-3, 0.11, 347, 25, 0.8, 3.4], "2510": [-1e-3, -0.025, 347, 20, -0.2, -0.9], "2517": [-1e-3, -0.024, 347, 24, -0.1, -0.8], "3031": [0.023, -0.013, 347, 134, 1.5, -0.4], "3033": [0.01, -0.021, 347, 26, 0.9, -1], "3036": [4e-3, -0.039, 347, 53, 0.3, -1.5], "3046": [8e-3, 0.022, 347, 17, 0.8, 0.7], "3053": [1e-3, 0.021, 347, 16, 0.1, 0.9], "6653": [-0.023, 0, 347, 6, -3, -1.7], "3071": [-5e-3, -0.031, 347, 11, -0.6, -1.1] }, "1323": { "6657": [-0.028, 0.013, 219, 14, -2.1, 0.9], "3075": [0.01, 0.029, 219, 41, 0.5, 1.2], "6664": [7e-3, -0.05, 219, 20, 0.5, -1.5], "6665": [-6e-3, -0.041, 219, 20, -0.4, -1.8], "3083": [-9e-3, -0.025, 219, 36, -0.5, -0.7], "3089": [0.057, -0.027, 219, 73, 2.8, -0.9], "4645": [-7e-3, -0.036, 219, 43, -0.4, -1], "4646": [0.018, 0.042, 219, 23, 1.3, 1.2], "3116": [0.032, 4e-3, 219, 37, 2.4, 0.1], "3118": [0.05, 0.04, 219, 38, 3.1, 1.3], "3119": [0.026, -0.047, 219, 40, 1.5, -1.4], "4401": [0.022, -0.036, 219, 10, 2.1, -1.6], "3003": [-0.021, -0.022, 219, 13, -1.5, -0.8], "2502": [3e-3, -0.021, 219, 40, 0.2, -0.6], "3143": [-0.013, -0.032, 219, 12, -0.9, -1.5], "2504": [-0, 0.023, 219, 21, -0, 0.8], "2503": [0.037, 0.023, 219, 34, 2.5, 0.8], "3157": [-0.026, -1e-3, 219, 20, -1.6, -0], "3031": [-0.021, 0, 219, 0, -2.5, 0], "6617": [-0.021, 0, 219, 5, -2.3, 1.1], "3165": [0.023, -0.018, 219, 15, 1.7, -1.1], "2526": [-0.021, 0, 219, 7, -2.2, -0.9], "3065": [-0.025, 9e-3, 219, 19, -1.6, 0.4], "3068": [-0.027, 0, 219, 5, -2.2, 0], "6653": [0.051, 5e-3, 219, 59, 2.8, 0.1], "6655": [-1e-3, -0.029, 219, 35, -0, -1.5] }, "1324": { "3075": [0.034, -0.031, 87, 13, 1.7, -1.5], "6665": [0.085, 0, 87, 8, 4.8, 0.5], "3083": [-0.055, 0, 87, 7, -2.4, -1], "3089": [-0.05, 0, 87, 3, -2.5, 0.3], "3107": [6e-3, -0.029, 87, 11, 0.3, -1.4], "3109": [0.033, 0, 87, 5, 2.4, -0], "4005": [-0.033, 0, 87, 3, -1.9, 0.2], "4645": [-0.038, 0, 87, 1, -2.3, -0.8], "3504": [-0.054, 0, 87, 9, -2.2, -0.6], "3003": [-0.031, 0, 87, 1, -2, -0.3], "2502": [0.054, 0.011, 87, 14, 2.8, 0.4], "6616": [-0.043, 0, 87, 6, -2, -1], "6617": [0.056, 0.01, 87, 40, 2.7, 0.3], "2524": [0.078, 0, 87, 7, 5.7, -1.9], "6621": [-0.057, 0, 87, 8, -2.4, -0.8], "2526": [0.076, 0.053, 87, 42, 3.4, 1.6], "6620": [0.013, -0.021, 87, 10, 0.6, -0.9], "3190": [0.122, -0.01, 87, 13, 8.6, -0.4], "3065": [0.058, 0.015, 87, 17, 3, 0.6], "6655": [-0.032, 0, 87, 2, -2, 0.5] }, "1325": { "3072": [-0.031, 0, 129, 4, -2.2, 1.2], "3084": [-0.032, 0, 129, 2, -2.6, -6], "3089": [0.094, -0.093, 129, 64, 3.7, -3.2], "4628": [0.025, 0.015, 129, 10, 2, 0.6], "6676": [-0.011, -0.042, 129, 18, -0.6, -1.6], "4645": [0.042, 0.028, 129, 44, 1.7, 0.8], "4646": [0.03, 0.052, 129, 22, 1.5, 1.5], "6697": [1e-3, 0.046, 129, 11, 0.1, 2], "3118": [0.013, -0.041, 129, 19, 0.7, -1.5], "3115": [-0.021, 0, 129, 0, -1.9, 0], "3135": [0.065, -0.018, 129, 26, 3.2, -1.2], "3157": [0, -0.03, 129, 14, 0, -1], "6655": [0.041, 0.029, 129, 36, 2, 1.4], "3004": [3e-3, 0.05, 129, 10, 0.2, 1.8], "2503": [9e-3, 0.022, 129, 25, 0.5, 1], "3031": [-0.016, -0.022, 129, 27, -0.9, -0.6], "3036": [-0.011, 0.031, 129, 11, -0.6, 1.8] }, "1326": { "3072": [-9e-3, 0.026, 288, 11, -0.9, 2.1], "3084": [-0.033, 0, 288, 8, -2.9, -1.2], "6672": [-4e-3, 0.029, 288, 14, -0.4, 1], "3089": [-0.034, -0.04, 288, 41, -2.4, -1.4], "6676": [0.07, 5e-3, 288, 107, 3.6, 0.2], "4645": [9e-3, 0.068, 288, 43, 0.7, 1.9], "4646": [-6e-3, -0.031, 288, 18, -0.6, -1], "6694": [0.012, -0.032, 288, 40, 0.8, -1.7], "6697": [0.052, 0.034, 288, 117, 3.2, 2], "3118": [-0.022, 0, 288, 7, -2.3, 1.9], "3142": [3e-3, -0.029, 288, 23, 0.3, -1.3], "6333": [0.021, -0.03, 288, 50, 1.3, -1.1], "3814": [9e-3, -0.049, 288, 25, 0.7, -2], "2501": [-0.021, 0, 288, 1, -2.6, -0.6], "6610": [3e-3, -0.026, 288, 27, 0.2, -0.9], "3031": [0.035, -0.072, 288, 67, 2.3, -2.2], "3036": [0.025, 0.011, 288, 31, 1.9, 0.5], "3065": [-0.023, 0, 288, 4, -2.4, -1], "6653": [-0.033, 0, 288, 6, -3.5, -1.3] }, "1327": { "3083": [-0.046, 0, 42, 6, -1.6, -0.3], "3089": [1e-3, -0.03, 42, 10, 0, -1.4], "4645": [-0.02, 0, 42, 6, -0.8, -0.9], "3119": [0.068, -0.01, 42, 14, 2.6, -0.3], "3003": [-0.026, 0, 42, 1, -1.6, 0.6], "2502": [0.01, 0.036, 42, 11, 0.4, 1.3], "3157": [0.042, 0, 42, 8, 2.1, -1.3], "2525": [0.025, 0, 42, 0, 2.5, 0], "3039": [0.029, 0, 42, 0, 3.9, 0], "3068": [-0.027, 0, 42, 1, -1.4, -1.6] }, "1328": { "3072": [0.072, -0.031, 354, 111, 3.9, -1.8], "3087": [-0.022, 0.017, 354, 22, -1.8, 0.6], "6672": [0.02, 0.029, 354, 51, 1.3, 0.8], "3089": [-0.026, 0, 354, 8, -2.8, 1.7], "3091": [4e-3, -0.037, 354, 24, 0.4, -1.5], "6676": [-1e-3, 0.056, 354, 117, -0.1, 2.4], "3094": [8e-3, 0.035, 354, 41, 0.6, 1], "6696": [-4e-3, -0.046, 354, 14, -0.4, -1.6], "3153": [0.067, 0.035, 354, 137, 3.4, 1.3], "3508": [-0.011, 0.022, 354, 19, -1.2, 1.3], "3004": [-0.017, 0.032, 354, 19, -1.7, 1], "2503": [-0.02, 0, 354, 2, -3, 0.9], "2512": [0, 0.056, 354, 12, 0, 2.1], "3031": [0.029, -0.065, 354, 239, 1.6, -2.5], "3032": [0.041, -0.016, 354, 81, 2.5, -0.9], "3033": [-4e-3, -0.041, 354, 44, -0.3, -1.8], "2523": [-3e-3, 0.06, 354, 30, -0.2, 1.7], "3036": [0.015, -0.033, 354, 98, 0.8, -1.4], "6653": [-0.021, 0, 354, 3, -2.7, 0.3] }, "1329": { "3083": [8e-3, -0.03, 192, 26, 0.5, -0.9], "6676": [-9e-3, -0.041, 192, 16, -0.7, -1.5], "4645": [0.022, -0.076, 192, 41, 1.2, -2.1], "4646": [0.014, -0.021, 192, 24, 0.9, -0.6], "3143": [0.013, 0.06, 192, 12, 1, 2.4], "3157": [-0.013, -0.049, 192, 14, -0.9, -1.6], "6333": [0.029, 3e-3, 192, 22, 2.2, 0.1], "6655": [7e-3, 0.031, 192, 28, 0.5, 1.6], "2503": [-0.024, 0, 192, 5, -2.3, 1.2], "2504": [0.01, 0.026, 192, 13, 0.8, 1.1], "3031": [-0.034, 0.021, 192, 13, -2.5, 0.7], "3065": [-2e-3, 0.042, 192, 19, -0.1, 1.4] }, "1330": { "3072": [-0.03, 0, 17, 2, -1.2, -0.1], "3087": [0.037, 0, 17, 2, 2.9, 1.1], "6676": [-0.04, 0, 17, 4, -1.5, 0.8], "3094": [0.072, 0, 17, 8, 3.4, 2.1], "6699": [0.043, 0, 17, 0, 4.8, 0], "3036": [-0.06, 0, 17, 1, -2.2, 2.1] }, "1331": { "3089": [-0.054, 0, 44, 1, -2.4, -0.8], "3107": [0.129, -5e-3, 44, 17, 4.8, -0.2], "4011": [0.043, 0, 44, 9, 1.7, -1], "3118": [-0.025, 0, 44, 1, -1.4, -1.7], "3504": [0.094, -0.022, 44, 19, 3, -0.8], "3003": [-0.027, 0, 44, 1, -1.4, 1], "6616": [0.052, -0.024, 44, 12, 1.9, -1.3], "6617": [0.085, -0.027, 44, 33, 3, -1], "6621": [0.054, 7e-3, 44, 15, 1.7, 0.5], "2526": [0.117, 8e-3, 44, 35, 4, 0.2], "3190": [0.028, 0, 44, 5, 1.7, 0.6] }, "1332": { "3089": [0.032, 0.015, 166, 82, 1.3, 0.5], "4633": [0.034, 0.064, 166, 33, 1.8, 2.1], "4646": [4e-3, -0.058, 166, 20, 0.2, -1.7], "3119": [0.021, 0, 166, 9, 1.9, -1.5], "3003": [-0.017, 0.029, 166, 17, -1.1, 1], "3135": [-0.035, -0.022, 166, 16, -1.8, -1.3], "2503": [-7e-3, -0.041, 166, 30, -0.4, -1.6], "2510": [6e-3, -0.052, 166, 14, 0.5, -2.1], "3153": [-0.023, 0, 166, 3, -2, -0.9], "6655": [0.029, -7e-3, 166, 37, 1.6, -0.4] }, "1333": { "3078": [-0.015, 0.035, 280, 10, -1.6, 1.6], "6665": [0.017, -0.04, 280, 19, 1.6, -1.8], "6692": [0.011, -0.07, 280, 14, 1.3, -2.4], "6696": [-0.028, 0.016, 280, 10, -2.8, 0.6], "3153": [-6e-3, -0.084, 280, 32, -0.5, -2.6], "3157": [-0.02, -0.011, 280, 15, -1.6, -0.4], "3748": [-2e-3, -0.043, 280, 10, -0.2, -1.6], "6333": [0.04, 0.016, 280, 40, 3, 0.5], "3004": [-2e-3, -0.041, 280, 10, -0.2, -1.6], "2502": [-6e-3, 0.024, 280, 22, -0.5, 0.7], "2503": [0.011, -0.04, 280, 24, 1.2, -1.6], "6610": [-8e-3, 0.032, 280, 19, -0.7, 1.2], "2517": [0.039, 0.01, 280, 23, 4, 0.4], "3031": [9e-3, 0.037, 280, 47, 0.7, 1], "3065": [8e-3, -0.029, 280, 27, 0.6, -1], "6653": [-0.01, 0.021, 280, 32, -0.8, 0.7] }, "1334": { "3084": [-0.04, 2e-3, 53, 10, -1.8, 0.3], "6694": [0.027, 0, 53, 4, 2.1, 1.3], "3119": [-0.021, 0, 53, 1, -1.3, 0.3] }, "1335": { "3089": [0.031, -0.01, 77, 25, 1.3, -0.3], "6676": [0.055, 9e-3, 77, 18, 2.9, 0.4], "4645": [0.084, 0.012, 77, 25, 3.5, 0.4], "4646": [0.031, -0.021, 77, 11, 1.7, -0.7], "3116": [-0.024, 0, 77, 3, -1.7, 1.4], "3135": [0.041, -0.013, 77, 11, 2.1, -0.9], "3153": [-0.03, 0, 77, 3, -1.7, 2.2], "3157": [-0.029, 0, 77, 4, -1.5, -1.2], "3031": [0.028, -0.049, 77, 17, 1.6, -1.6], "3033": [0.025, 0, 77, 5, 1.7, -0.9], "3036": [0.032, 0, 77, 9, 1.9, -0.3], "2526": [-0.02, 0, 77, 2, -1.9, 0.8], "6655": [0.037, 0.018, 77, 16, 1.9, 0.9] }, "1336": { "3072": [0.108, -0.025, 605, 207, 7.3, -1.8], "3078": [-7e-3, 0.026, 605, 13, -1.1, 1.1], "3084": [-0.027, 0, 605, 2, -4.6, 0.2], "3085": [0.02, -0.041, 605, 112, 1.8, -1.4], "3087": [-0.018, -0.088, 605, 18, -2.2, -3.4], "6672": [-7e-3, -0.118, 605, 49, -0.7, -3.3], "6673": [0.012, -0.028, 605, 31, 1.6, -0.9], "3089": [-0.051, 0, 605, 2, -6.2, -1], "6676": [0.048, -0.013, 605, 261, 3.1, -0.7], "3094": [-0, -0.045, 605, 50, -0, -1.3], "6695": [-0.017, -0.088, 605, 19, -1.9, -2.9], "6696": [-0.013, -0.053, 605, 28, -1.5, -1.6], "6697": [-0.035, -0.1, 605, 63, -3.1, -4.3], "6699": [9e-3, -0.051, 605, 27, 1.2, -1.5], "4645": [-0.034, 0, 605, 3, -4.9, -0.6], "3118": [-0.027, 0, 605, 2, -4.3, -0.5], "3004": [-0.022, -0.092, 605, 20, -3.1, -2.9], "6333": [-8e-3, -0.047, 605, 25, -1, -2], "3139": [0.01, -0.03, 605, 11, 1.8, -1.5], "2503": [-0.031, 0, 605, 3, -5, 0.4], "2512": [5e-3, -0.102, 605, 21, 0.7, -3.3], "3153": [0.024, -0.12, 605, 161, 1.7, -4.4], "3156": [0.02, -0.027, 605, 19, 3.2, -1.4], "3031": [0.308, 0.316, 605, 568, 19.9, 17.4], "3032": [-0.052, 6e-3, 605, 65, -4.1, 0.3], "3033": [0.022, -0.022, 605, 86, 1.8, -1.1], "3036": [0.068, -0.034, 605, 207, 4.3, -1.8], "3046": [6e-3, -0.063, 605, 25, 0.8, -1.9], "6653": [-0.047, 0, 605, 3, -6.4, -0.6] }, "1337": { "3085": [0.027, 0, 50, 3, 2.5, -0.5], "6676": [0.025, 0.034, 50, 11, 1.2, 1.4], "6697": [0.027, 0, 50, 9, 1.5, -2.3], "6333": [-0.025, 0, 50, 2, -1.4, -0.5], "6655": [0.02, 0, 50, 8, 1.1, -0], "3003": [-0.025, 0, 50, 1, -1.6, 0.6], "3004": [-0.028, 0, 50, 1, -2.1, -1.3], "3031": [0.014, -0.031, 50, 12, 0.7, -1.1], "3032": [0.021, 0, 50, 3, 1.6, 0.5], "3046": [0.033, 0, 50, 3, 2.8, -1], "6653": [-0.029, 0, 50, 6, -1.5, 0.4] }, "1338": { "3072": [-0.046, 0, 114, 4, -2.7, -0.6], "3089": [-0.029, 0, 114, 1, -2.1, -0.4], "6676": [0.076, -0.01, 114, 49, 2.8, -0.3], "3094": [0.032, -0.033, 114, 11, 2.5, -1.3], "6694": [0.053, -4e-3, 114, 19, 3, -0.2], "6695": [0.038, -0.053, 114, 17, 1.9, -1.8], "6696": [0.046, -4e-3, 114, 23, 2.4, -0.1], "6697": [0.421, 0.059, 114, 88, 16.9, 2.8], "6698": [0.02, 0.028, 114, 10, 1.3, 1], "6699": [-0.058, 0, 114, 3, -3.1, -1.9], "3004": [1e-3, -0.052, 114, 11, 0.1, -1.8], "6333": [-0.067, -0.028, 114, 11, -3, -1.1], "3142": [0.028, 0, 114, 6, 2.1, -1.2], "3153": [-0.024, 0, 114, 9, -1.3, -1.2], "6610": [-0.021, -0.032, 114, 12, -1.2, -1.4], "6609": [0.024, 0, 114, 1, 2.7, -0.3], "2517": [-0.033, 0, 114, 3, -1.9, -1], "3031": [-2e-3, -0.165, 114, 35, -0.1, -4.8], "3033": [0.022, 0, 114, 9, 1.4, -0.9], "3036": [0.015, -0.037, 114, 19, 0.7, -1.7], "3053": [-0.024, 0, 114, 1, -1.9, -0.2] }, "1339": { "3107": [0.022, 0, 14, 4, 0.9, -0.7], "4005": [0.038, 0, 14, 3, 2.1, -0.6], "3504": [-0.034, 0, 14, 2, -1.3, -0.6], "2526": [0.042, 0.039, 14, 10, 1.6, 1.5], "3190": [0.021, 0, 14, 2, 1.5, -0.6], "6655": [-0.021, 0, 14, 1, -1, 0.5] }, "1340": { "3089": [-0.046, 0, 32, 1, -1.9, -0.4], "3107": [0.082, 0.016, 32, 11, 3.1, 0.9], "3504": [-0.082, 0, 32, 4, -2.5, 2.3], "6616": [-0.067, 0, 32, 1, -2.5, -0.6], "6617": [0.095, 8e-3, 32, 23, 3.2, 0.3], "6620": [0.06, 0, 32, 8, 2.3, -0.8], "6621": [-0.025, 0, 32, 7, -0.8, -0.5], "2526": [0.045, 0.027, 32, 22, 1.5, 0.9], "2524": [0.027, 0, 32, 3, 1.5, -1.2], "6655": [-0.031, 0, 32, 1, -1.5, 0.3] }, "1341": { "3084": [-0.025, 0, 95, 2, -1.9, 0.3], "3089": [0.11, 0.059, 95, 70, 3.6, 2], "3102": [-0.023, 0, 95, 1, -1.7, -0.2], "4645": [-0.022, -0.045, 95, 39, -0.7, -1.3], "3115": [-0.027, 0, 95, 2, -1.9, -1], "3116": [0.016, -0.038, 95, 14, 0.9, -1.3], "3118": [0.089, -0.039, 95, 24, 4.4, -1.3], "3003": [-0.021, 1e-3, 95, 13, -1, 0], "2503": [7e-3, 0.048, 95, 21, 0.3, 1.8], "3157": [-6e-3, -0.021, 95, 16, -0.2, -0.7], "6653": [0.071, 0.031, 95, 35, 3, 0.9], "6655": [-0.044, 8e-3, 95, 27, -1.7, 0.5] }, "1342": { "3078": [0.021, 0, 41, 3, 1.8, 1.3], "3084": [-0.05, 0, 41, 5, -2.2, 0.4], "3089": [0.059, -7e-3, 41, 15, 2.4, -0.2], "4629": [0.021, 0, 41, 2, 1.7, -0.6], "4633": [-0.033, 0, 41, 1, -1.9, 0.4], "4645": [0.028, -9e-3, 41, 10, 1.2, -0.3], "4646": [0.026, 0, 41, 7, 1.2, 0.7], "3118": [0.03, 0, 41, 6, 1.8, -1.4], "3135": [-0.023, 0, 41, 1, -1.3, -0.1], "6655": [0.025, 0, 41, 8, 1.3, -0.5], "3157": [0.035, 0, 41, 6, 1.6, -0.9], "3031": [-0.028, 0, 41, 3, -1.5, -0.6] }, "1344": { "3075": [-0.024, -7e-3, 292, 14, -1.9, -0.4], "3078": [-0, -0.034, 292, 19, -0, -1.4], "3083": [-9e-3, 0.06, 292, 14, -0.9, 2.1], "3084": [-0.02, 0.024, 292, 39, -1.3, 1.5], "3089": [-0.011, -0.048, 292, 40, -0.8, -1.7], "6673": [0.01, -0.038, 292, 14, 1.1, -1.4], "6692": [0.01, 0.049, 292, 26, 0.8, 1.6], "4645": [-7e-3, 0.057, 292, 32, -0.5, 1.7], "4646": [5e-3, -0.031, 292, 19, 0.5, -1], "6699": [-8e-3, -0.071, 292, 10, -0.8, -2.6], "3116": [-0.012, -0.061, 292, 13, -1.5, -2.2], "3115": [-0.02, 0, 292, 6, -2.4, 1.8], "3153": [-0.011, -0.026, 292, 34, -0.8, -0.8], "3157": [-0.014, -0.037, 292, 14, -1.2, -1.3], "3748": [-4e-3, 0.036, 292, 11, -0.3, 1.5], "6333": [4e-3, -0.072, 292, 57, 0.2, -2.4], "3302": [-1e-3, 0.022, 292, 11, -0.1, 1.4], "3814": [6e-3, -0.025, 292, 11, 0.6, -1.3], "3004": [-5e-3, 0.041, 292, 21, -0.5, 1.2], "2501": [-0.01, -0.056, 292, 11, -1, -2.2], "2510": [-0.012, 0.046, 292, 13, -1.3, 1.8], "6610": [0.034, 6e-3, 292, 51, 2.4, 0.2], "3031": [-0.013, 0.04, 292, 36, -1, 1.2], "3036": [-0.013, -0.04, 292, 13, -1.2, -1.7], "3053": [3e-3, 0.051, 292, 19, 0.3, 2.2], "3065": [4e-3, -0.077, 292, 34, 0.3, -2.5], "6653": [-0.012, 0.104, 292, 25, -1, 3.1] }, "1345": { "6657": [-0.01, -0.022, 250, 11, -1.1, -1.5], "3084": [-0.036, 9e-3, 250, 25, -2.8, 0.8], "3089": [0.019, -0.044, 250, 69, 1, -1.6], "4633": [-0, 0.021, 250, 10, -0, 0.8], "6692": [0.01, -0.05, 250, 15, 1, -1.8], "4646": [0.021, 0.03, 250, 22, 1.7, 0.9], "6696": [-0, 0.051, 250, 14, -0, 1.8], "6697": [0.027, -3e-3, 250, 34, 2.2, -0.2], "3116": [0.019, -0.061, 250, 26, 1.7, -1.9], "3153": [-0.012, 0.07, 250, 15, -1, 2.4], "3157": [-2e-3, -0.048, 250, 23, -0.2, -1.6], "6333": [-0.014, -0.041, 250, 21, -1.1, -1.4], "3504": [-0.031, 0, 250, 3, -3.3, -1.2], "3003": [-0.018, 0.028, 250, 13, -1.5, 1], "2502": [-0.02, 0, 250, 8, -1.9, 0.2], "2503": [6e-3, 0.028, 250, 29, 0.5, 1], "6610": [0.01, 0.043, 250, 21, 0.9, 1.5], "3031": [-0.01, -0.037, 250, 24, -0.8, -1.1], "6620": [0.026, -0.05, 250, 12, 3.3, -2], "2526": [-9e-3, 0.04, 250, 17, -1, 1.4], "2524": [0.028, 0, 250, 8, 4.2, -1.2], "3053": [0.011, -0.02, 250, 12, 1.2, -0.8], "3065": [-7e-3, -0.025, 250, 14, -0.6, -1], "6653": [0.022, -0.048, 250, 52, 1.5, -1.4] }, "1346": { "6657": [0.016, 0.031, 337, 28, 1.8, 1.6], "3084": [-0.021, -4e-3, 337, 13, -2, -0.3], "3085": [-4e-3, -0.067, 337, 28, -0.4, -2.3], "3087": [-0.029, 0, 337, 5, -3, -0.4], "6672": [-5e-3, 0.022, 337, 24, -0.4, 0.7], "3091": [6e-3, -0.035, 337, 14, 0.7, -1.6], "4633": [5e-3, -0.07, 337, 22, 0.5, -2.4], "6692": [0.018, 0.06, 337, 21, 2.1, 1.9], "4645": [-0.028, 0.062, 337, 38, -2, 1.9], "4646": [-5e-3, -0.046, 337, 14, -0.5, -1.5], "3115": [2e-3, -0.033, 337, 19, 0.3, -1.1], "3116": [0, 0.043, 337, 27, 0, 1.4], "3118": [-0.015, 0.021, 337, 16, -1.5, 0.8], "6699": [-0.022, 0, 337, 4, -2.6, -1.7], "3157": [-0.028, 0.012, 337, 21, -2.2, 0.4], "3161": [7e-3, 0.029, 337, 18, 0.8, 1], "6333": [0, -0.039, 337, 37, 0, -1.4], "3302": [-6e-3, -0.023, 337, 14, -0.6, -1.2], "3004": [-8e-3, 0.036, 337, 15, -0.9, 1.2], "6610": [0.01, -0.063, 337, 28, 1.1, -2.2], "2517": [-0.034, 0.034, 337, 11, -3.4, 1.3], "3031": [-8e-3, -0.045, 337, 88, -0.6, -1.3], "3032": [-7e-3, 0.023, 337, 22, -0.6, 1.3], "3033": [0.023, -0.022, 337, 26, 2.2, -1.1], "6653": [-0.018, 0.027, 337, 37, -1.6, 0.8] }, "1347": { "3072": [0.021, 0, 50, 7, 1.1, 1.5], "3083": [0.027, 0, 50, 6, 1.8, 0], "3084": [0.032, -4e-3, 50, 11, 1.7, -0.3], "6676": [-0.037, 0, 50, 6, -1.7, 0.9], "3031": [-0.021, 0.055, 50, 13, -1.1, 1.9], "3036": [0.025, 0, 50, 9, 1.2, -0.2], "6631": [0.022, 0, 50, 4, 2, -1.9], "3065": [-0.023, 0, 50, 3, -1.2, 0.3] }, "1348": { "4628": [0.025, 0, 12, 2, 2, 0.6], "4646": [-0.025, 0, 12, 1, -1.1, -0.9], "3118": [0.031, 0, 12, 4, 1.5, -0], "3135": [0.029, 0, 12, 2, 1.6, -0.3] }, "1349": { "3078": [3e-3, -0.023, 245, 10, 0.3, -1.2], "3083": [-0.02, -0.031, 245, 12, -1.6, -1.1], "3084": [-0.031, 0.014, 245, 37, -2, 1.1], "3089": [3e-3, -0.053, 245, 66, 0.2, -1.8], "6692": [-1e-3, 0.036, 245, 14, -0.1, 1.3], "4646": [0.014, -0.028, 245, 30, 1, -0.8], "6697": [-0.01, 0.032, 245, 28, -0.8, 1.7], "6696": [0.013, -0.062, 245, 23, 1.2, -1.9], "3118": [0.039, 0.017, 245, 39, 2.6, 0.6], "6698": [-0.022, 0, 245, 1, -2.5, -0.8], "3157": [1e-3, -0.041, 245, 25, 0.1, -1.2], "3748": [-0.027, 0, 245, 0, -2.8, 0], "6333": [0.026, -6e-3, 245, 26, 2.1, -0.2], "3003": [5e-3, 0.036, 245, 12, 0.4, 1.3], "2502": [-0.02, -0.024, 245, 14, -1.6, -0.8], "6610": [-1e-3, 0.041, 245, 17, -0.1, 1.4], "3031": [-0.027, 0.015, 245, 18, -2.3, 0.5], "3036": [5e-3, -0.024, 245, 12, 0.5, -1.3], "3065": [-0.027, 0.032, 245, 14, -2, 1.2], "6655": [9e-3, 0.035, 245, 39, 0.6, 1.6] }, "1353": { "3075": [0.04, 5e-3, 592, 183, 2.5, 0.2], "3074": [-0.021, 0, 592, 2, -3.6, -0.2], "6665": [-9e-3, -0.045, 592, 77, -0.7, -1.8], "3083": [0.187, 0.058, 592, 245, 12.6, 2.4], "3084": [0.115, 0.012, 592, 423, 7.9, 1.6], "3089": [-0.04, 0.017, 592, 28, -4.1, 0.6], "6676": [-0.025, 0, 592, 6, -3.7, -0.7], "4633": [0.025, -0.075, 592, 50, 2.8, -2.5], "4645": [-0.045, -0.019, 592, 12, -5.2, -0.8], "3110": [1e-3, -0.07, 592, 24, 0.1, -2.3], "4646": [-0.034, 0, 592, 4, -4.7, 0.2], "6697": [-0.027, 0.02, 592, 10, -3.8, 1.2], "3118": [-0.02, -0.057, 592, 16, -2.8, -2.2], "6696": [-0.022, 0, 592, 1, -4, -0.9], "3135": [-0.023, 0, 592, 4, -3.5, -0.8], "3143": [1e-3, -0.047, 592, 59, 0.1, -1.7], "3153": [-0.014, 0.021, 592, 14, -2, 0.8], "3157": [-0.02, 8e-3, 592, 11, -2.6, 0.3], "3748": [9e-3, -0.043, 592, 36, 1, -1.3], "6333": [-0.026, -0.052, 592, 18, -3.4, -1.9], "6655": [-0.031, 0, 592, 7, -4.3, -0.4], "4401": [8e-3, -0.025, 592, 25, 0.9, -1.2], "2501": [0.027, -0.01, 592, 63, 2.9, -0.3], "2502": [0.044, -0.058, 592, 175, 2.9, -2], "2503": [-0.014, -0.055, 592, 11, -2.2, -2.2], "2504": [-0.019, -0.023, 592, 62, -1.6, -0.8], "2510": [-0.02, -0.052, 592, 15, -2.9, -1.8], "6610": [-6e-3, 0.045, 592, 28, -0.8, 1.4], "3031": [-0.03, -0.023, 592, 11, -4.2, -0.8], "3046": [-0.022, 0, 592, 2, -4.3, 1.1], "6631": [-0.01, -0.095, 592, 15, -1.6, -4.1], "3053": [-0.012, -0.021, 592, 17, -1.6, -1], "3065": [-0.011, -0.026, 592, 99, -0.8, -0.9], "3068": [7e-3, 0.027, 592, 51, 0.6, 0.8], "6653": [-0.023, 0.061, 592, 31, -2.7, 1.8] }, "1356": { "3072": [0.098, -0.026, 404, 141, 5.5, -1.6], "3078": [-0.022, 0, 404, 4, -3.1, -0.7], "3085": [0.069, 0.076, 404, 104, 4.9, 2.6], "3087": [-5e-3, -0.048, 404, 21, -0.5, -1.6], "6672": [8e-3, -0.023, 404, 55, 0.6, -0.7], "3089": [-0.03, 0, 404, 6, -3.4, 1.9], "6676": [0.01, 0.059, 404, 143, 0.5, 2.6], "3094": [8e-3, 0.02, 404, 37, 0.7, 0.6], "6696": [-0.033, 0, 404, 7, -3.3, 1.8], "6697": [-0.018, -0.036, 404, 32, -1.5, -1.3], "3124": [-4e-3, -0.106, 404, 27, -0.4, -3.2], "3004": [-2e-3, -0.045, 404, 34, -0.2, -1.3], "2512": [-2e-3, -0.037, 404, 14, -0.3, -1.3], "3153": [0.047, -0.105, 404, 135, 2.6, -3.7], "3156": [0.034, -0.03, 404, 19, 4.7, -1.5], "3031": [0.151, 0.057, 404, 329, 8.5, 2.5], "3032": [-0.032, 0.017, 404, 56, -2.1, 0.9], "3033": [-0.027, -0.018, 404, 45, -1.8, -0.8], "2523": [0.033, 0.101, 404, 40, 3, 2.9], "3046": [-4e-3, 0.043, 404, 14, -0.4, 1.4], "3302": [8e-3, -0.02, 404, 22, 0.8, -1.2] }, "1358": { "3083": [-6e-3, -0.028, 151, 18, -0.3, -0.9], "6676": [-0.022, 0, 151, 9, -1.6, -1.8], "4645": [0.031, 0.026, 151, 33, 1.7, 0.8], "3119": [-0.021, 0, 151, 7, -1.4, 0.1], "3157": [0.015, -0.039, 151, 16, 0.9, -1.3], "3748": [-0.027, 0, 151, 1, -2.1, -1], "6655": [0.022, 3e-3, 151, 19, 1.5, 0.2], "2502": [-0.029, 0.048, 151, 15, -1.6, 1.6], "2503": [-0.021, 0, 151, 6, -1.8, -1.3], "2510": [-0.029, 0, 151, 4, -2.5, 1.1], "6610": [0.022, 0.013, 151, 16, 1.6, 0.5], "3031": [-0.042, 0, 151, 8, -2.9, -0.9], "3065": [5e-3, 0.101, 151, 18, 0.3, 3.9], "3068": [-0.039, 0, 151, 1, -2.9, 0.7], "6653": [-0.025, 0.021, 151, 15, -1.7, 0.7] }, "1361": { "3075": [8e-3, -0.074, 91, 29, 0.3, -2.8], "6664": [0.545, 0.057, 91, 63, 23.2, 1.6], "6665": [0.017, -0.032, 91, 13, 0.7, -1.5], "3083": [0.014, -0.086, 91, 26, 0.5, -2.7], "3084": [0.083, -0.035, 91, 67, 3, -2.8], "6676": [-0.025, 0, 91, 1, -1.8, 0.8], "6697": [-0.033, 0, 91, 1, -2.2, 0.3], "3118": [-0.034, 0, 91, 2, -2.2, 0.6], "3119": [-0.05, 0, 91, 8, -2.2, -3.9], "6333": [-0.037, 0, 91, 2, -2.4, -0.7], "2502": [-0.035, -0.15, 91, 22, -1.2, -4.4], "3143": [-0.026, 0, 91, 7, -1.2, -1.3], "2504": [-0.052, 0, 91, 5, -2.3, -1.4], "6610": [-0.051, 0, 91, 1, -3.2, -1.5], "3065": [-0.04, -0.051, 91, 10, -1.7, -2], "3068": [0.592, 0.047, 91, 60, 30.1, 1.4], "6653": [-0.034, 0, 91, 3, -2.1, -1.6] }, "1372": { "3107": [0.028, 0, 23, 7, 1, 0.2], "4005": [0.058, 0, 23, 8, 2.5, 0.2], "3109": [0.041, 0, 23, 1, 2.7, -0.5], "3116": [0.03, 0, 23, 1, 2.8, 0.7], "6616": [-0.054, 0, 23, 1, -2, -0.5], "6617": [0.013, -0.033, 23, 16, 0.5, -1.3], "6621": [-0.036, 0, 23, 4, -1.2, 1.1], "2526": [-0.035, -0.025, 23, 13, -1.2, -0.9], "2524": [0.036, 0, 23, 1, 2.1, -0.4], "3190": [0.041, 0, 23, 2, 2.1, -0.6] }, "1373": { "3072": [-0.021, -0.013, 367, 13, -2.3, -0.9], "6657": [-0.014, 0.02, 367, 16, -1.6, 1.2], "6672": [-0.023, 0, 367, 6, -2.8, -0.3], "3089": [0.073, 7e-3, 367, 138, 4.4, 0.3], "6676": [-0.024, -0.066, 367, 34, -2, -2.4], "3094": [-3e-3, 0.031, 367, 10, -0.5, 1.3], "4633": [-7e-3, 0.038, 367, 16, -0.8, 1.4], "3100": [-8e-3, 0.023, 367, 14, -0.9, 0.9], "3107": [2e-3, -0.03, 367, 12, 0.3, -1.5], "4645": [0.068, 9e-3, 367, 106, 4.3, 0.3], "4646": [0.015, -0.079, 367, 37, 1.2, -2.2], "6697": [0.016, 0.026, 367, 41, 1.7, 1.4], "3116": [-0.011, -0.058, 367, 25, -1.1, -1.7], "6695": [1e-3, -0.042, 367, 11, 0.1, -1.6], "3118": [-2e-3, 0.023, 367, 38, -0.2, 0.8], "6696": [-2e-3, 0.052, 367, 18, -0.3, 1.7], "6699": [9e-3, 0.041, 367, 15, 1.3, 1.4], "3153": [-0.027, 0.021, 367, 23, -2.5, 0.7], "3157": [1e-3, -0.033, 367, 37, 0.1, -1], "6655": [0.021, 0.016, 367, 72, 1.5, 0.9], "3003": [3e-3, -0.033, 367, 29, 0.2, -1], "2503": [0.022, 5e-3, 367, 53, 1.8, 0.2], "6610": [-4e-3, -0.063, 367, 12, -0.6, -2.7], "2517": [7e-3, -0.056, 367, 15, 0.9, -2.1], "3031": [-0.02, -0.059, 367, 46, -1.8, -1.7], "6616": [0.017, -0.034, 367, 18, 2.3, -1.3], "6617": [-1e-3, 0.044, 367, 32, -0.1, 1.6], "3065": [-6e-3, -0.024, 367, 15, -0.7, -1], "6653": [0.024, 0.024, 367, 78, 1.8, 0.8] }, "1375": { "3075": [6e-3, -0.04, 304, 72, 0.3, -1.6], "6664": [0.029, -0.043, 304, 43, 2, -1.2], "6665": [0.042, -0.046, 304, 45, 2.9, -1.8], "3084": [0.078, 0.012, 304, 165, 4.6, 1.2], "3089": [-0.043, -0.024, 304, 29, -3.1, -0.9], "4633": [0.035, -6e-3, 304, 29, 3, -0.2], "4645": [-0.029, 0.102, 304, 22, -2.3, 3.1], "4646": [-0.021, 0, 304, 9, -2.1, 1.1], "3116": [-0.013, 0.061, 304, 22, -1.4, 1.8], "3118": [-0.021, -9e-3, 304, 13, -1.9, -0.3], "3119": [0.033, 0.012, 304, 48, 2.2, 0.3], "3143": [-2e-3, -0.056, 304, 25, -0.1, -1.9], "3157": [-0.024, -0.038, 304, 10, -2.2, -1.5], "6333": [-0.015, 0.027, 304, 16, -1.4, 0.9], "3003": [-5e-3, 0.026, 304, 12, -0.6, 1], "2501": [0.029, -7e-3, 304, 19, 3, -0.3], "2502": [0.028, 0.016, 304, 76, 1.6, 0.5], "2503": [-0.024, -3e-3, 304, 10, -2.5, -0.2], "6610": [-2e-3, -0.066, 304, 22, -0.2, -2.6], "2517": [5e-3, -0.042, 304, 12, 0.6, -1.5], "3031": [-0.026, 0, 304, 2, -3.1, -0.9], "3053": [-0.02, 0, 304, 5, -2.4, -0.5], "3068": [-0.012, 0.024, 304, 16, -1, 0.8], "6653": [-0.011, 0.027, 304, 37, -0.8, 0.8], "6655": [-0.02, 0.027, 304, 20, -1.8, 1.4] }, "1379": { "3085": [0.107, 0, 31, 3, 6.5, -1.5], "3087": [0.053, 0, 31, 6, 2.6, -0.6], "3089": [-0.031, 0, 31, 1, -1.5, -0.8], "3094": [-0.028, 0, 31, 1, -1.5, 1.4], "3107": [-0.022, 0, 31, 2, -0.9, -0.6], "4011": [0.314, 0.134, 31, 28, 12, 4], "3153": [-0.021, 0, 31, 2, -1, -1], "3031": [-0.054, 0, 31, 1, -2.7, -0.8], "6617": [0.068, -0.037, 31, 20, 2.5, -1.4], "6616": [-0.024, 0, 31, 2, -1, 1.1], "2526": [0.02, -0.123, 31, 15, 0.8, -4.5], "6655": [-0.029, 0, 31, 1, -1.5, 0.4] }, "1384": { "3089": [0.064, -0.043, 214, 72, 3.5, -1.5], "6676": [0.029, 4e-3, 214, 35, 1.9, 0.1], "3100": [6e-3, 0.042, 214, 13, 0.5, 1.8], "6692": [0.011, -0.027, 214, 10, 1.2, -1.1], "4645": [0.043, -0.027, 214, 54, 2.4, -0.8], "4646": [0.051, -0.044, 214, 32, 3.6, -1.3], "3135": [0.045, -0.019, 214, 29, 3.1, -1.2], "3157": [1e-3, -0.056, 214, 20, 0.1, -1.8], "6333": [5e-3, -0.028, 214, 21, 0.4, -1], "2502": [2e-3, -0.023, 214, 11, 0.2, -0.8], "2503": [-0.016, 0.028, 214, 13, -1.3, 1.2], "2510": [-6e-3, -0.04, 214, 11, -0.6, -1.9], "3036": [0.025, -6e-3, 214, 23, 1.8, -0.2], "3065": [0.014, -0.028, 214, 15, 1.2, -1.1], "6653": [-6e-3, -0.03, 214, 27, -0.4, -0.9], "6655": [0.01, 0.025, 214, 31, 0.7, 1.4] }, "1386": { "3075": [-0.05, 0, 25, 1, -2, -0.3], "6665": [0.059, 0, 25, 6, 3.3, -1.1], "6333": [0.039, 0, 25, 4, 2.3, -1.1], "2504": [0.029, 0, 25, 4, 1.6, -1.2], "3302": [0.032, 0, 25, 2, 3.1, -0.5], "3065": [0.042, 0, 25, 5, 2.4, -1.6], "3068": [0.039, 0, 25, 4, 2.6, 0.4] }, "1388": { "3072": [-0.021, 0, 391, 1, -3.2, -0.1], "3075": [-0.02, -0.031, 391, 11, -2.2, -1.5], "3083": [-0.015, 0.039, 391, 16, -1.7, 1.3], "3089": [5e-3, -0.022, 391, 146, 0.3, -0.9], "6676": [8e-3, 0.04, 391, 37, 0.8, 1.2], "4633": [5e-3, 0.025, 391, 22, 0.5, 0.9], "3100": [-3e-3, -0.021, 391, 21, -0.4, -0.7], "4646": [-0.011, 0.078, 391, 31, -0.9, 2.3], "3115": [-8e-3, 0.022, 391, 13, -1, 0.8], "3116": [-1e-3, 0.032, 391, 50, -0.1, 0.9], "3118": [-0.023, 0, 391, 30, -1.9, 0], "6696": [-7e-3, -0.051, 391, 12, -1, -1.8], "3135": [0.03, -0.029, 391, 60, 2.2, -1.8], "3153": [-0.026, 0, 391, 6, -3.1, 0.8], "3157": [-0.037, -0.014, 391, 35, -2.6, -0.4], "3165": [0.021, -0.026, 391, 33, 1.9, -1.5], "6333": [-4e-3, -0.021, 391, 15, -0.6, -0.8], "4005": [5e-3, -0.028, 391, 10, 0.8, -1], "3003": [0.03, -0.039, 391, 53, 2.5, -1.2], "3004": [8e-3, 0.028, 391, 27, 0.9, 0.8], "2503": [0.032, -0.057, 391, 85, 2.4, -2.4], "2510": [-5e-3, 0.027, 391, 17, -0.6, 1], "3031": [-2e-3, -0.03, 391, 32, -0.2, -0.8], "6617": [-1e-3, 0.024, 391, 22, -0.1, 0.9], "2526": [1e-3, 0.03, 391, 22, 0.1, 1], "3065": [-0.016, -0.037, 391, 19, -1.7, -1.4], "6653": [0.048, -0.02, 391, 120, 3.3, -0.7] }, "1389": { "4645": [0, -0.021, 36, 11, 0, -0.7], "4005": [0.041, 0, 36, 3, 3, 0], "3116": [-0.032, 0, 36, 1, -1.9, 0.7], "3003": [0.042, 0, 36, 8, 2, -0.9], "3157": [0.038, 0, 36, 8, 1.6, -0.9] }, "1390": { "6665": [-4e-3, -0.031, 689, 11, -0.6, -1.5], "3089": [0.108, -0.029, 689, 397, 7, -1.7], "4629": [-6e-3, 0.028, 689, 10, -0.9, 1.2], "4645": [0.029, 4e-3, 689, 255, 1.9, 0.2], "4646": [5e-3, -0.026, 689, 98, 0.4, -0.8], "3119": [-0.012, 0.028, 689, 16, -1.9, 1], "3124": [-5e-3, -0.032, 689, 13, -1.1, -1.2], "3135": [0.031, -0.043, 689, 123, 2.5, -2.7], "3146": [0, 0.053, 689, 13, 0, 1.9], "3153": [-0.013, -0.038, 689, 14, -2.1, -1.4], "3157": [-0.026, -0.037, 689, 104, -2, -1.2], "3165": [0.011, -0.037, 689, 60, 1.1, -2.1], "8010": [4e-3, -0.026, 689, 29, 0.5, -1.4], "3430": [-0.021, 0, 689, 2, -3.3, -0.3], "4005": [-3e-3, -0.054, 689, 11, -0.6, -1.9], "3004": [-0.01, 0.02, 689, 16, -1.6, 0.7], "2503": [0.024, 0.043, 689, 173, 2.1, 2], "2510": [9e-3, -0.04, 689, 32, 1.4, -1.4], "3031": [-0.024, -0.071, 689, 12, -4, -2.5], "3065": [-0.01, -0.023, 689, 27, -1.5, -0.8], "6653": [7e-3, 0.025, 689, 238, 0.6, 1] }, "1391": { "6665": [0.029, 0, 73, 4, 2.2, 1.2], "3083": [-0.027, 0, 73, 1, -1.9, -0.6], "3084": [-0.021, 0, 73, 8, -1.2, 0.6], "3085": [-0.032, 0, 73, 1, -2.2, 0.6], "3089": [0.014, -0.044, 73, 20, 0.5, -1.7], "6676": [0.054, 0.019, 73, 17, 2.6, 0.7], "4645": [0.044, -0.055, 73, 19, 1.9, -1.9], "3110": [0.029, 0, 73, 5, 3, -0.3], "3135": [0.021, 0, 73, 7, 1.2, -0.6], "3814": [0.028, 0, 73, 5, 2.7, -0.7], "2503": [-0.028, 0, 73, 6, -1.6, 0.9], "6610": [0.03, 0, 73, 7, 2.4, -0.3], "3031": [2e-3, -0.045, 73, 16, 0.1, -1.4], "3032": [0.031, 0, 73, 7, 2.4, -1.1], "3036": [-0.024, 0, 73, 4, -1.3, -1] }, "1392": { "3075": [-0.024, 0, 57, 4, -1.2, 3.6], "3083": [0.038, 0, 57, 8, 2, 1.7], "3084": [-0.038, 7e-3, 57, 10, -1.7, 0.6], "4645": [0.024, 5e-3, 57, 10, 1.2, 0.2], "6694": [0.041, 0, 57, 7, 2.5, -0.8], "6697": [0.064, 6e-3, 57, 16, 3.1, 0.3], "6333": [-0.02, 0, 57, 5, -1, 0.1], "3143": [0.023, 0, 57, 4, 1.5, 1.5], "3153": [-0.042, 0, 57, 1, -2.6, 0.7], "6653": [-0.023, 0, 57, 5, -1.3, -0.4] }, "1397": { "6672": [0.023, 0, 47, 6, 1.1, 1.4], "3089": [-0.022, 0, 47, 3, -1.1, 0.8], "4645": [-0.033, 0, 47, 1, -1.9, -0.5], "3124": [0.023, 0, 47, 7, 1.3, -0.8], "3004": [-0.023, 0, 47, 2, -1.5, -0.7], "3153": [0.028, -4e-3, 47, 15, 1, -0.1], "3031": [0.033, -0.06, 47, 25, 1.2, -1.7], "3036": [0.039, -0.03, 47, 13, 1.4, -1.5], "3046": [0.021, 0, 47, 3, 1.5, 0.7], "3302": [-0.023, 0, 47, 1, -1.4, -0.2] }, "1400": { "3084": [-0.035, 0, 36, 1, -2.2, 0.2], "3089": [0.062, -0.035, 36, 14, 2.3, -1.4], "4645": [0.058, -6e-3, 36, 10, 2.4, -0.2], "4646": [0.069, 0, 36, 6, 3.6, -0.2], "6697": [0.02, 0, 36, 5, 1.2, 0.6], "3118": [0.031, 0, 36, 7, 1.5, -0.3], "6333": [-0.024, 0, 36, 1, -1.5, -0.6], "3031": [-0.032, 0, 36, 2, -1.9, 0.1], "6653": [0.028, 0, 36, 8, 1.5, 2.2] }, "1401": { "3075": [0.021, 0.015, 112, 21, 0.9, 0.6], "3084": [0.041, -7e-3, 112, 50, 1.8, -0.6], "6676": [-0.04, 0, 112, 2, -2.7, 1], "4645": [-0.054, 0, 112, 5, -3, 0], "3135": [-0.021, 0, 112, 3, -1.5, -0.4], "6333": [0.032, -0.033, 112, 17, 1.9, -1.2], "4646": [-0.039, 0, 112, 1, -2.7, 1.1], "2502": [-0.022, 0.025, 112, 16, -1, 0.8], "2504": [0.02, 0.026, 112, 12, 1.2, 1.1], "6610": [2e-3, 0.033, 112, 11, 0.2, 1.4], "2517": [-0.02, 0, 112, 2, -1.7, 1.3], "3031": [-0.03, 0, 112, 6, -2.1, -0.4], "3065": [0.045, 3e-3, 112, 23, 2.1, 0.1], "6653": [5e-3, 0.062, 112, 12, 0.3, 2.4], "6655": [-0.033, 0, 112, 3, -2.3, 0.6] }, "1402": { "3089": [-0.022, -6e-3, 70, 17, -0.9, -0.2], "4645": [-0.024, 0.037, 70, 12, -1, 1.3], "6694": [-0.02, 0, 70, 1, -1.6, -0.2], "3119": [0.021, 0, 70, 5, 1.7, 0.2], "3143": [0.031, 0, 70, 6, 2.4, -0.4], "3157": [-0.036, 0, 70, 2, -1.9, -1.7], "6333": [-0.024, 0, 70, 1, -1.7, 2.8], "6655": [0.025, 0.019, 70, 14, 1.3, 1.2], "2501": [0.025, 0, 70, 5, 2, 0.5], "3065": [-0.02, 0, 70, 3, -1.2, 0.6] }, "1403": { "6676": [-0.029, -8e-3, 155, 15, -1.7, -0.3], "4646": [-0.024, 0, 155, 5, -1.7, -1.1], "6695": [-0.024, 0, 155, 2, -2, -1.1], "3116": [0.01, 0.076, 155, 12, 0.9, 2.8], "6696": [-0.021, 0, 155, 6, -1.8, 0.7], "3165": [-0.032, 0, 155, 1, -2.5, -0.2], "3003": [0.017, 0.053, 155, 11, 1.3, 2.2], "2503": [-0.021, -0.029, 155, 12, -1.5, -1.5], "6653": [-0.029, -0.05, 155, 18, -1.8, -1.7] }, "1404": { "3075": [-0.032, 0, 75, 2, -1.9, 1.6], "3083": [-0.024, 0, 75, 2, -1.6, 0.4], "3084": [-0.052, 0, 75, 6, -2.7, -2.9], "3089": [0.023, 0.015, 75, 29, 0.9, 0.5], "4628": [0.033, 0, 75, 5, 2.9, 0.2], "4645": [0.067, -0.043, 75, 27, 2.6, -1.2], "4646": [0.029, 4e-3, 75, 13, 1.3, 0.1], "3110": [0.023, 0, 75, 4, 2, 2.2], "6697": [-0.023, 0, 75, 4, -1.5, 0.9], "3152": [0.021, 0, 75, 3, 2.1, 1.4], "3157": [-0.026, 0, 75, 7, -1.1, -0.2] }, "1405": { "3089": [0.024, -0.01, 40, 12, 0.9, -0.4], "6610": [0.033, 0, 40, 4, 2.5, -1.6], "3156": [0.026, 0, 40, 1, 2.7, -0.2], "3031": [-0.025, 0, 40, 2, -1.4, 0.1] }, "1406": { "6657": [-0.023, 0, 80, 8, -1.3, -0.3], "3089": [-0.038, -0.065, 80, 27, -1.3, -2.2], "4645": [-0.089, -0.026, 80, 11, -3.1, -1.1], "3116": [-8e-3, -0.036, 80, 21, -0.3, -1.1], "3118": [0.095, -0.027, 80, 26, 4.2, -1], "3003": [0.048, 7e-3, 80, 16, 2.3, 0.2], "2503": [0.118, -0.021, 80, 35, 4.8, -0.8], "4646": [-0.049, 0, 80, 1, -2.7, 1.2], "3068": [0.039, 0, 80, 2, 4.6, 1.5], "6653": [0.122, 0.041, 80, 51, 4.6, 1.2], "6655": [-0.058, 0, 80, 5, -2.8, -0.3] }, "1409": { "3084": [-0.023, 0, 56, 2, -1.6, 0.4], "4628": [0.03, 0, 56, 3, 2.3, -0.5], "4005": [0.033, 0, 56, 6, 2.3, 0.3], "3003": [0.033, -9e-3, 56, 11, 1.6, -0.3], "6655": [0.017, 0.023, 56, 14, 0.7, 1.2] }, "1413": { "3075": [0.027, -0.011, 63, 15, 1.1, -0.5], "6665": [0.023, 0, 63, 6, 1.2, 0.7], "3083": [0.037, 0.015, 63, 15, 1.5, 0.5], "3084": [0.101, 0.012, 63, 36, 3.6, 1], "3089": [-0.022, 0, 63, 6, -1, -1.2], "6676": [-0.025, 0, 63, 4, -1.4, 1], "3110": [0.02, 0, 63, 4, 1.4, -1.5], "3119": [-0.031, 0, 63, 4, -1.5, 1.5], "2502": [0.05, 0.04, 63, 15, 2, 1.3], "4645": [-0.047, 0, 63, 4, -2.2, 0.2], "3153": [-0.023, 0, 63, 2, -1.6, 0.9], "3157": [-0.025, 0, 63, 2, -1.4, -1.2], "3065": [-0.024, 0, 63, 7, -1.1, -1] }, "1415": { "3087": [-7e-3, 0.035, 321, 11, -0.7, 1.2], "3089": [0.025, -3e-3, 321, 113, 1.3, -0.1], "6676": [0.022, 0.042, 321, 56, 1.6, 1.3], "3094": [-6e-3, 0.032, 321, 17, -0.6, 1.1], "3100": [-3e-3, -0.041, 321, 14, -0.3, -1.4], "6697": [-0.021, 0, 321, 9, -2.2, 0.1], "4646": [-0.013, 0.041, 321, 22, -1, 1.2], "3115": [-0.022, -0.042, 321, 15, -2.1, -1.4], "3116": [7e-3, 0.048, 321, 35, 0.6, 1.4], "3118": [-6e-3, 0.046, 321, 35, -0.5, 1.5], "3124": [-8e-3, -0.036, 321, 14, -0.8, -1.2], "3153": [0.015, -0.045, 321, 39, 1.1, -1.4], "3157": [-0.014, -0.064, 321, 24, -1, -2], "3161": [-4e-3, 0.035, 321, 17, -0.4, 1.2], "3430": [0.049, 0, 321, 6, 7.3, 1.7], "3003": [-0.01, -0.064, 321, 24, -0.8, -2], "3004": [-0.027, 0.057, 321, 27, -2.4, 1.8], "2503": [0.011, 0.055, 321, 67, 0.7, 2.2], "3031": [0.032, -3e-3, 321, 87, 2.2, -0.1], "3036": [-0.025, -8e-3, 321, 22, -1.9, -0.5], "6653": [0.053, 8e-3, 321, 103, 3.3, 0.3] }, "1416": { "3084": [-0.021, 0, 109, 5, -1.7, 0.4], "3085": [-0.022, 0, 109, 3, -1.8, -1.4], "3089": [0.039, -2e-3, 109, 45, 1.5, -0.1], "6676": [-0.04, 0, 109, 4, -2.4, -1], "4645": [0.029, -0.011, 109, 36, 1.1, -0.3], "4646": [0.031, 7e-3, 109, 20, 1.5, 0.2], "3118": [0.031, -0.029, 109, 20, 1.6, -1.1], "3153": [-0.029, 0, 109, 7, -1.7, -0.6], "3157": [0.022, 0.029, 109, 16, 1.1, 1], "6655": [-1e-3, -0.037, 109, 23, -0, -1.8], "3003": [0.02, -0.014, 109, 13, 1.2, -0.5], "2503": [0.025, 0.026, 109, 18, 1.4, 1.1], "3031": [-0.038, -0.01, 109, 14, -2.1, -0.3], "3036": [-0.029, 0, 109, 3, -1.9, -0.4], "6653": [0.022, -0.014, 109, 23, 1.1, -0.4] }, "1420": { "3083": [-0.021, 6e-3, 224, 10, -1.7, 0.2], "3089": [-0.072, -0.041, 224, 23, -3.8, -1.4], "3107": [8e-3, -0.065, 224, 34, 0.4, -2.5], "4645": [-0.019, -0.023, 224, 22, -1.2, -0.8], "3116": [-0.014, 0.042, 224, 14, -1.3, 1.4], "3118": [-0.018, -0.024, 224, 20, -1.2, -0.9], "3153": [-0.023, 0, 224, 4, -2.3, -1.1], "3165": [-0.034, 0, 224, 3, -2.5, -0.4], "3222": [7e-3, -0.021, 224, 11, 0.7, -0.9], "3430": [-0.026, 0, 224, 4, -2.1, -0.5], "4005": [-0.048, -0.013, 224, 12, -3, -0.5], "4011": [0.031, -0.053, 224, 30, 1.9, -1.5], "3504": [0.117, -0.016, 224, 83, 5.5, -0.5], "3003": [-0.045, -0.016, 224, 14, -2.7, -0.6], "6616": [0.023, 0.011, 224, 40, 1.2, 0.4], "6617": [0.086, 0.046, 224, 127, 4.3, 1.8], "6620": [0.016, -0.02, 224, 30, 0.9, -0.7], "6621": [0.067, -0.019, 224, 65, 3.2, -1.1], "2526": [0.107, 0.018, 224, 132, 5.2, 0.6], "6655": [-0.039, -0.026, 224, 25, -2.2, -1.3] }, "1421": { "3075": [0.036, 0, 30, 9, 1.4, -0.1], "6665": [0.052, 0, 30, 7, 2.5, -1.2], "4645": [0.031, 0, 30, 6, 1.5, -0.5], "6695": [0.03, 0, 30, 4, 2, 0.9], "3137": [0.021, 0, 30, 1, 2.4, -0.3], "2502": [-0.046, 0, 30, 3, -1.8, 0.2], "3143": [-0.024, 0, 30, 1, -1.2, -0.5], "3031": [-0.025, 0, 30, 1, -1.6, 0.5] }, "1996": { "3078": [0.115, -0, 258, 62, 7, -0], "6662": [0.037, 0, 258, 8, 4.4, 0.6], "6665": [-0.028, 0, 258, 2, -2.7, -0.4], "3087": [5e-3, 0.042, 258, 13, 0.4, 1.8], "6672": [-6e-3, -0.054, 258, 12, -0.6, -2.3], "3089": [-0.022, -0.033, 258, 38, -1.3, -1.1], "6676": [-0.037, -0.041, 258, 27, -2.3, -1.3], "3091": [-0.011, -0.032, 258, 11, -1, -1.3], "3094": [0.012, 0.022, 258, 19, 1.1, 0.7], "3100": [0.076, 0.071, 258, 36, 6.5, 2.1], "6692": [-0.021, 0, 258, 2, -2.6, 1.3], "4645": [-0.031, 0.015, 258, 22, -2, 0.5], "4646": [-0.026, 0, 258, 8, -2.2, -0.3], "6697": [-0.027, 0.023, 258, 11, -2.2, 1.1], "3115": [0.021, -0.011, 258, 24, 1.8, -0.4], "3118": [-0.026, 0, 258, 3, -2.6, -0.6], "3124": [2e-3, -0.057, 258, 16, 0.2, -1.9], "3135": [-0.021, 0, 258, 7, -1.9, 1.1], "6333": [-0.034, -0.041, 258, 24, -2.3, -1.3], "3302": [-0.023, 0, 258, 5, -2.3, -0.7], "3508": [0.079, 0.039, 258, 53, 5.7, 2.3], "3004": [-0.023, -0.016, 258, 32, -1.7, -0.5], "2503": [-0.021, 0, 258, 4, -2.2, -2.2], "2510": [0.061, 0.057, 258, 40, 4.5, 1.8], "2517": [-0.011, -0.048, 258, 12, -0.9, -1.7], "3031": [0.028, -0.012, 258, 68, 1.7, -0.4], "3033": [0.025, -0.013, 258, 21, 2.2, -0.7], "3065": [-7e-3, -0.024, 258, 13, -0.6, -1], "6653": [-0.033, -0.033, 258, 11, -2.6, -1.1] }, "2001": { "3072": [0.021, 0, 28, 3, 1.5, -0.5], "3089": [0.05, -0.046, 28, 12, 2, -1.9], "6676": [0.042, 0, 28, 7, 2.1, -0.2], "4646": [0.032, 0, 28, 5, 1.7, 1.4], "2503": [-0.025, 0, 28, 1, -1.4, 0.5], "2524": [0.023, 0, 28, 1, 3, 1.2], "3165": [0.023, 0, 28, 3, 1.6, -0.5] }, "2002": { "3089": [-0.076, 0, 32, 8, -2.4, -0.8], "4628": [0.022, 0, 32, 2, 1.6, 2], "4645": [0.055, -0.035, 32, 15, 1.8, -1.2], "4646": [0.076, 0, 32, 8, 3.5, -0], "3118": [0.021, 0, 32, 6, 0.9, -2.2], "2503": [-0.024, 0, 32, 6, -1, -0.2], "3157": [-0.022, 0, 32, 4, -0.8, 0.5], "6617": [-0.023, 0, 32, 1, -1.9, 0.3], "6653": [-0.023, 0.024, 32, 10, -0.9, 0.9], "6655": [0.023, 0, 32, 9, 0.9, 0.6] }, "2004": { "3085": [0.021, 0, 72, 3, 1.6, -0], "3089": [-0.057, 0, 72, 3, -2.4, -1], "4005": [-0.046, 0, 72, 4, -2, -0.9], "3109": [-0.025, 0, 72, 1, -1.6, -0.5], "4011": [0.08, 0.026, 72, 18, 3.4, 0.8], "3116": [-0.034, 0, 72, 2, -2.3, 1.1], "3118": [-0.025, 0, 72, 5, -1.2, 0.3], "3504": [0.178, -0.019, 72, 40, 5.8, -0.7], "2503": [-0.027, 0, 72, 1, -2, 0.7], "6616": [0.069, -0.018, 72, 21, 2.6, -0.7], "6617": [0.143, 0.012, 72, 56, 5.1, 0.4], "6620": [0.051, 2e-3, 72, 17, 1.9, 0.1], "6621": [0.109, -0.027, 72, 30, 3.6, -1.6], "2526": [0.073, 2e-3, 72, 49, 2.5, 0.1], "6653": [-0.031, 0, 72, 3, -1.8, -1.4], "6655": [-0.063, 0, 72, 2, -2.8, 0.5] }, "2005": { "3089": [-9e-3, 0.032, 103, 14, -0.5, 1.2], "6676": [-0.025, 0.01, 103, 15, -1.2, 0.4], "6692": [-0.024, 0.035, 103, 12, -1.2, 1.4], "6694": [0.02, 0, 103, 8, 1.4, -0.7], "6696": [0.021, 0.039, 103, 11, 1.5, 1.4], "6697": [0.037, 6e-3, 103, 30, 1.7, 0.4], "6699": [0.039, 0.046, 103, 10, 2.5, 1.7], "3161": [-0.024, 0, 103, 8, -1.3, 0.5], "6333": [0.056, -0.024, 103, 33, 2.3, -0.8], "6610": [-4e-3, -0.059, 103, 22, -0.2, -2.1], "2517": [7e-3, -0.038, 103, 12, 0.4, -1.3], "3031": [-0.023, -0.045, 103, 13, -1.2, -1.6], "3033": [-0.022, 0, 103, 1, -1.7, -0.3], "3053": [0.038, -0.021, 103, 11, 2.4, -1], "6653": [-0.035, 0, 103, 3, -2.6, -1.4] }, "2006": { "3075": [0.049, -0.03, 253, 82, 2.3, -1.2], "6664": [0.062, -0.026, 253, 46, 3.7, -0.7], "6665": [-0.027, -0.031, 253, 20, -1.7, -1.3], "3083": [0.086, -2e-3, 253, 81, 4.3, -0], "3084": [0.132, 0.017, 253, 174, 6.5, 1.6], "3089": [-0.045, -6e-3, 253, 13, -3.3, -0.3], "6676": [-0.01, 0.031, 253, 12, -1, 1.3], "6692": [-0.021, 0, 253, 3, -2.3, -0.9], "4645": [-0.034, -0.015, 253, 10, -2.8, -0.5], "6697": [-0.023, 0, 253, 9, -2.1, -0.2], "3118": [-0.028, 0, 253, 7, -2.7, 0.6], "3119": [0.011, -0.029, 253, 31, 0.7, -0.9], "3143": [-3e-3, -0.021, 253, 24, -0.2, -0.8], "3153": [-0.024, 0, 253, 7, -2.3, -0.6], "6655": [-0.026, 0, 253, 6, -2.5, 1.1], "4646": [-0.028, 0, 253, 5, -2.7, 0.2], "2501": [0.039, 0.025, 253, 34, 3, 0.8], "2502": [0.041, -0.1, 253, 66, 2.1, -2.8], "6610": [0.028, 1e-3, 253, 27, 2.4, 0], "2517": [-0.031, 0, 253, 1, -3.3, 1], "3053": [0.02, -0.031, 253, 19, 1.7, -1.3], "3065": [0.035, -0.044, 253, 50, 2, -1.3], "3068": [-0, 0.04, 253, 21, -0, 1.2], "6653": [-0.028, 0, 253, 7, -2.6, -0.3] }, "2008": { "3107": [0.022, 0, 44, 3, 2.1, 4.8], "4646": [-0.022, 0, 44, 1, -1.3, 0.7], "3116": [0.028, 0, 44, 8, 1.5, -2], "3118": [0.035, 0, 44, 9, 1.9, 0.2], "2503": [0.028, 0, 44, 9, 1.5, -1.5], "6655": [-0.031, 0, 44, 1, -1.8, 0.4], "3165": [0.044, 0, 44, 6, 2.5, -0.5], "6653": [0.075, 0.028, 44, 17, 3.4, 1] }, "2009": { "3087": [0.035, 0.027, 159, 18, 2.3, 1], "6672": [-0.02, -0.062, 159, 14, -1.1, -2.3], "3089": [0.087, -0.029, 159, 54, 4, -1], "6676": [-0.016, 0.041, 159, 24, -0.8, 1.5], "3091": [-0.028, 0, 159, 3, -2.1, -1.1], "4645": [0.043, 0, 159, 37, 2.1, 0], "6697": [-0.028, 0, 159, 2, -2.2, -1.1], "3115": [0.056, 8e-3, 159, 34, 3.2, 0.3], "3118": [0.036, -3e-3, 159, 15, 2.9, -0.1], "3124": [-0, 0.025, 159, 20, -0, 0.7], "2510": [0.022, -0.055, 159, 24, 1.3, -1.8], "3031": [-0.027, -0.021, 159, 48, -1.3, -0.6], "3032": [-0.022, 0.01, 159, 10, -1.4, 0.7], "3036": [-0.034, -8e-3, 159, 11, -1.8, -0.4], "3430": [0.021, 0, 159, 3, 2.6, 1], "6653": [0.031, -5e-3, 159, 23, 1.9, -0.2], "6655": [0.045, 0.026, 159, 28, 2.7, 1.2] }, "2010": { "6665": [-0.023, 0, 330, 3, -2.6, -0.4], "3085": [0.064, 0.07, 330, 81, 4.3, 2.3], "3087": [6e-3, -0.045, 330, 25, 0.5, -1.6], "6672": [0.105, -0.029, 330, 84, 6.4, -0.9], "6673": [-0.026, 0, 330, 2, -2.9, -0.4], "3089": [-0.034, 0, 330, 6, -3.4, -1.1], "6675": [-0.01, 0.075, 330, 28, -0.9, 2.1], "4645": [-0.023, 0, 330, 4, -2.6, -0.7], "6695": [-0, -0.056, 330, 11, -0, -2.3], "6697": [-0.019, -0.035, 330, 11, -1.7, -1.7], "3115": [-0.01, -0.022, 330, 10, -1.2, -0.8], "3124": [0.04, -0.069, 330, 50, 3.1, -2.2], "3004": [-4e-3, 0.039, 330, 22, -0.4, 1.2], "2512": [0.014, 0.033, 330, 20, 1.4, 1], "3153": [0.152, 0, 330, 168, 7.5, 0], "3031": [0.094, -0.025, 330, 231, 4.8, -0.9], "3032": [-0.032, 0.015, 330, 43, -2, 0.8], "2523": [-0.011, 0.036, 330, 15, -0.9, 1.1], "3036": [-0.044, -0.022, 330, 60, -2.3, -0.9], "3046": [0.018, 0.092, 330, 17, 1.7, 3.3], "6653": [-0.021, 0, 330, 1, -2.7, -0.5] }, "2016": { "3072": [-0.029, 0, 117, 6, -1.7, 0.3], "3084": [-0.025, 0, 117, 5, -1.8, 0.8], "3085": [0.024, -0.048, 117, 12, 1.6, -1.8], "3087": [0.027, 0, 117, 6, 2.3, -0.2], "6672": [0.022, 0, 117, 7, 1.5, 0.6], "3089": [-0.027, -0.024, 117, 25, -1.2, -0.9], "6676": [-0.031, -0.011, 117, 14, -1.6, -0.4], "3100": [0.028, 0.06, 117, 13, 1.9, 2.4], "4646": [-0.034, 0, 117, 3, -2.1, 0.6], "3115": [0.04, 0.056, 117, 13, 2.9, 2], "3118": [-0, -0.068, 117, 11, -0, -2.7], "3135": [-0.034, 0, 117, 4, -2, -0.5], "3153": [0.025, -0.019, 117, 23, 1.2, -0.7], "3157": [0.011, -0.038, 117, 12, 0.6, -1.4], "3161": [-0.021, 0, 117, 2, -1.8, -1], "3508": [0.034, -0.016, 117, 13, 2.7, -1], "3003": [0.048, -0.016, 117, 16, 3.5, -0.5], "3004": [0.079, 8e-3, 117, 16, 5.9, 0.3], "2510": [0.03, 0.014, 117, 11, 2.2, 0.5], "3032": [-0.023, 0, 117, 4, -1.6, -1.2], "3036": [-3e-3, -0.021, 117, 12, -0.1, -1.2], "6653": [0.012, 0.022, 117, 16, 0.7, 0.7], "6655": [-0.014, -0.029, 117, 12, -0.8, -1.6] }, "2018": { "3084": [-0.043, 0, 215, 7, -3.7, 0.7], "3089": [0.054, -0.025, 215, 103, 2.4, -0.9], "6676": [-0.021, -0.018, 215, 12, -1.7, -0.7], "3100": [0.063, 0.067, 215, 22, 5, 2.1], "4645": [0.026, -0.023, 215, 74, 1.2, -0.7], "4646": [-1e-3, 0.045, 215, 32, -0.1, 1.3], "3115": [0.116, 0.025, 215, 16, 12.3, 0.9], "3116": [4e-3, 0.031, 215, 16, 0.3, 1.1], "3135": [0.016, 0.041, 215, 35, 0.9, 2.7], "3157": [-0.039, -0.02, 215, 20, -2.1, -0.7], "3161": [-4e-3, -0.045, 215, 10, -0.4, -2.3], "3165": [0.019, -0.021, 215, 18, 1.3, -1.2], "3003": [-0.026, -0.031, 215, 16, -1.7, -1.1], "3004": [0.011, -0.032, 215, 21, 1, -1], "2502": [-0.02, 0, 215, 2, -2.2, 1.7], "2503": [0.032, 0.015, 215, 44, 1.8, 0.5], "2510": [0.021, 0, 215, 9, 2.3, 0.5], "3031": [-0.029, 8e-3, 215, 11, -2.2, 0.3], "2526": [6e-3, -0.027, 215, 16, 0.6, -1], "3036": [-0.025, 0, 215, 1, -2.6, -0.4], "6653": [0.01, -0.068, 215, 52, 0.5, -2.1] }, "2024": { "3078": [-0.023, 0, 60, 3, -1.2, 0.9], "3085": [-0.026, 0, 60, 1, -1.8, -1.4], "6676": [-0.025, 0.022, 60, 20, -0.8, 0.8], "3094": [0.041, 0.024, 60, 11, 2.1, 0.9], "6695": [-0.021, 0, 60, 2, -1.2, -0.3], "6696": [0.039, 0, 60, 8, 2.2, -0.7], "3508": [0.078, -3e-3, 60, 22, 3.3, -0.2], "3153": [-0.02, 0, 60, 6, -0.9, 0.4], "3157": [0.024, 0, 60, 2, 2.2, -0.9], "3031": [0.056, 0.02, 60, 45, 1.8, 0.6], "3032": [-0.021, 0, 60, 3, -1.2, 0.6], "3033": [0.038, 0.021, 60, 11, 1.6, 1.4], "3036": [-0.047, 5e-3, 60, 11, -1.5, 0.4], "6653": [-0.028, 0, 60, 2, -1.6, -1.1] }, "2026": { "3089": [8e-3, -0.023, 90, 23, 0.4, -0.8], "4633": [-0.023, 0, 90, 3, -1.6, 1.4], "4645": [0.036, 0.057, 90, 21, 1.7, 1.8], "6697": [-6e-3, -0.024, 90, 23, -0.3, -1.4], "6699": [0.023, 0.059, 90, 12, 1.2, 2.2], "3157": [0.027, -0.033, 90, 11, 1.5, -1.2], "3004": [-0.021, 0, 90, 2, -1.5, -1.2], "3032": [0.021, 0, 90, 4, 2.1, 0.5] }, "2031": { "3084": [-0.023, 0, 36, 9, -1, 0.5], "3089": [7e-3, -0.026, 36, 11, 0.3, -1.1], "4633": [0.028, 0, 36, 3, 1.8, 0.9], "4645": [0.043, -0.032, 36, 10, 1.7, -1.3], "3116": [0.027, 0, 36, 4, 1.8, 0.8], "3003": [-0.022, 0, 36, 1, -1.4, 0.3], "6333": [0.025, 0, 36, 4, 1.8, -0], "3135": [0.033, 0, 36, 5, 1.6, -0.6], "2503": [0.043, 0, 36, 8, 2.3, -0.8], "2504": [0.029, 0, 36, 5, 1.7, 0.2], "6653": [0.048, 7e-3, 36, 10, 2.1, 0.3] }, "2032": { "3072": [0.023, 0, 43, 2, 2.3, -0.3], "3075": [-0.041, 0, 43, 3, -1.8, 1.1], "6664": [0.024, 0, 43, 5, 1.3, 2.2], "3135": [0.027, 0, 43, 4, 1.6, -0.7], "2502": [-0.033, 0, 43, 3, -1.5, -0.3], "3068": [-0.022, 0, 43, 1, -1.3, 0.7] }, "2034": { "3072": [-0.021, 0, 35, 1, -1.5, -0.2], "3075": [-0.023, 0, 35, 2, -1.1, -0.5], "3084": [-0.056, 0, 35, 3, -3, 0.2], "3089": [0.056, -0.035, 35, 14, 2.4, -1.4], "6673": [0.025, 0, 35, 4, 1.7, 0.7], "4645": [0.068, -0.023, 35, 12, 2.9, -0.8], "6697": [-0.027, 0, 35, 1, -1.5, 0.5], "3118": [0.021, 0, 35, 5, 1.1, 0.8], "2502": [-0.034, 0, 35, 1, -1.8, -0.8] }, "2042": { "3084": [-0.039, 0, 71, 2, -2.1, 0.3], "3089": [0.022, -0.019, 71, 19, 0.9, -0.8], "6676": [8e-3, -0.021, 71, 19, 0.3, -0.7], "3102": [0.03, 0, 71, 3, 2.9, -0.5], "4645": [0.067, -0.017, 71, 19, 3, -0.6], "6695": [0.025, -0.043, 71, 10, 1.2, -1.6], "6696": [0.029, 0.063, 71, 12, 1.6, 2.2], "6697": [5e-3, 0.024, 71, 25, 0.2, 1.3], "6698": [0.026, -0.014, 71, 11, 1.3, -0.5], "6699": [0.075, 0.097, 71, 18, 3.1, 3.1], "6333": [-0.021, 0, 71, 8, -1, -0.2], "6610": [-0.035, 0, 71, 3, -1.8, -0.9], "3814": [0.028, 0, 71, 6, 1.7, 1.1] }, "2043": { "6664": [-0.023, 0, 64, 1, -1.5, -0.9], "6676": [-0.025, 0, 64, 3, -1.5, 1.1], "6699": [0.037, 0, 64, 7, 2.6, -0.2], "3119": [-0.024, 0, 64, 2, -1.4, -0.3], "6333": [0.012, -0.028, 64, 11, 0.6, -1.1], "6610": [0.022, 0.04, 64, 10, 1.1, 1.5], "3031": [-0.031, 0, 64, 2, -1.8, 1.1], "2526": [0.021, 5e-3, 64, 10, 1.4, 0.2] }, "2046": { "3089": [0.028, 0, 10, 4, 1.6, 0] }, "2054": { "3089": [0.011, -0.035, 42, 17, 0.4, -1.4], "4646": [-0.031, 0, 42, 2, -1.6, -0], "3135": [-0.024, 0, 42, 3, -1, -0.4], "3153": [-0.024, 0, 42, 2, -1.3, -0.8], "3157": [0.033, 0, 42, 7, 1.6, -1], "6653": [-0.023, 3e-3, 42, 10, -1, 0.1], "6655": [-0.022, 0, 42, 4, -1.2, 0.5] }, "2055": { "3072": [-0.027, 0, 68, 2, -1.7, -0.4], "3085": [-0.021, 0, 68, 1, -1.6, -1.4], "3089": [-9e-3, -0.027, 68, 24, -0.3, -0.9], "4646": [-0.021, 0, 68, 8, -0.9, -0.6], "6696": [0.025, 0, 68, 7, 1.9, -0.9], "3003": [-0.02, 0, 68, 4, -1, 0.2], "3004": [0.022, 0, 68, 6, 1.5, -0.6], "3135": [-0.041, 0, 68, 5, -1.7, -0.4], "3153": [-0.02, 0, 68, 4, -1.1, 0.6], "3031": [-0.042, 0, 68, 9, -2.3, -0.9], "3033": [-0.021, 0, 68, 1, -1.4, -0.7], "3036": [-0.042, 0, 68, 1, -2.4, -0.9], "6653": [0.05, 0.013, 68, 10, 2.4, 0.5] }, "2062": { "6657": [0.036, 0, 66, 8, 2.3, -3.5], "3075": [-0.022, 0, 66, 6, -1, -0.2], "6665": [-0.023, 0, 66, 2, -1.3, 1.9], "3083": [-0.034, 0, 66, 5, -1.6, -0.3], "3084": [-0.056, 4e-3, 66, 11, -2.5, 0.5], "3089": [0.088, -0.059, 66, 29, 3.2, -1.9], "3094": [-0.022, 0, 66, 3, -1.4, -1.1], "4633": [-0.029, 0, 66, 1, -1.8, -0.6], "4645": [0.076, 0.013, 66, 24, 2.9, 0.4], "4646": [0.079, 0.027, 66, 16, 3.5, 0.9], "3118": [0.027, 5e-3, 66, 11, 1.2, 0.2], "2502": [-0.038, 0, 66, 3, -1.9, -0.2], "3153": [-0.022, 0, 66, 1, -1.5, 0.6], "3065": [-0.021, 0, 66, 4, -1.2, -1.2], "6655": [0.064, 0.011, 66, 18, 2.7, 0.6] }, "2063": { "6676": [-0.025, 0, 21, 1, -1.3, 0.4], "3100": [0.026, 0, 21, 4, 1.6, -1] }, "2064": { "3075": [0.048, -0.026, 60, 12, 2.1, -1.1], "6665": [0.023, 0, 60, 5, 1.4, 1.9], "3083": [-0.028, 0, 60, 4, -1.4, 1.6], "3089": [0.023, -0.042, 60, 16, 1, -1.5], "4645": [-0.025, 0, 60, 8, -1.1, 1.7], "3119": [-0.021, 0, 60, 2, -1.2, -0.2], "6333": [0.015, -0.034, 60, 10, 0.7, -1.3], "3135": [0.025, 0, 60, 6, 1.4, -0.6], "2502": [-0.037, 0, 60, 3, -1.8, 0.6], "2504": [0.035, 0, 60, 7, 2.2, -0.1], "2517": [0.027, 0, 60, 8, 1.5, 0.6], "3071": [-0.024, 0, 60, 1, -1.5, -1.2] }, "2065": { "3084": [-0.032, 0, 14, 1, -1.5, 0.1], "3089": [0.033, 0, 14, 3, 2, 0.4], "3748": [0.046, 0, 14, 3, 2.7, -0.4], "6698": [0.029, 0, 14, 0, 3.1, 0], "3146": [0.025, 0, 14, 1, 2.1, 0.7], "3153": [-0.033, 0, 14, 1, -1.4, -0.9], "3157": [0.035, 0, 14, 1, 2.5, -0.4] }, "2072": { "3072": [-0.022, 0, 77, 1, -1.6, -0.3], "3084": [-0.026, 0, 77, 4, -1.7, 0.3], "6672": [-0.022, 0, 77, 1, -1.5, 0.9], "3089": [0.043, -0.045, 77, 29, 1.6, -1.5], "6676": [0.022, 0, 77, 8, 1.4, -0], "4628": [0.024, 0, 77, 4, 1.8, -0.8], "3100": [0.055, 0.01, 77, 11, 3.2, 0.4], "4646": [0.025, 0.012, 77, 12, 1.1, 0.4], "3115": [0.04, 0, 77, 6, 2.7, -0.9], "3118": [0.04, -4e-3, 77, 11, 2, -0.2], "3153": [-0.044, 0, 77, 5, -2.2, -2], "3161": [-0.023, 0, 77, 1, -1.7, -0.3], "4005": [0.03, 0, 77, 7, 2.3, 1.6], "3031": [-0.027, 0, 77, 7, -1.6, 0.1], "6617": [-0.021, 0, 77, 2, -1.8, -0.6], "6653": [-0.024, 0, 77, 7, -1.3, -0.5], "6655": [0.023, 0.015, 77, 21, 1, 0.8] }, "2073": { "6657": [-0.021, 0, 73, 6, -1.4, 0.6], "3083": [-0.028, 0, 73, 2, -1.8, -0.6], "3084": [-0.047, 0, 73, 7, -2.3, 0.5], "3089": [9e-3, -0.024, 73, 21, 0.4, -1], "6676": [-0.021, 0, 73, 5, -1.3, -1.5], "4645": [0.04, 0.032, 73, 17, 1.8, 1.1], "2501": [-0.02, 0, 73, 1, -1.4, -0.3], "2503": [-0.021, 0, 73, 2, -1.4, 0.7], "2510": [0.025, 0, 73, 7, 1.7, -0.2], "6653": [0.01, -0.041, 73, 10, 0.6, -1.5] }, "2076": { "3075": [0.029, 0.019, 63, 15, 1.1, 0.8], "3084": [0.044, 0.014, 63, 28, 1.6, 1], "3089": [-0.048, 0, 63, 9, -2.2, -1.2], "6676": [-0.029, 0, 63, 1, -2, -0.9], "4645": [-0.049, 0, 63, 4, -2.2, -0.5], "4646": [-0.031, 0, 63, 3, -1.6, 0.4], "6695": [0.023, 0, 63, 3, 1.7, 0.4], "6698": [0.025, 0, 63, 1, 2.6, -0.7], "3110": [0.024, 0, 63, 5, 1.7, 0.2], "3118": [-0.052, 0, 63, 2, -2.8, 0.6], "3152": [0.023, 0, 63, 4, 1.7, -0.8], "3157": [-0.032, 0, 63, 3, -1.6, 1.2], "3065": [-0.017, 0.021, 63, 10, -0.7, 0.9], "6653": [-0.034, 0, 63, 1, -1.9, 0.9] }, "2077": { "3075": [0.036, 7e-3, 170, 33, 1.8, 0.3], "6665": [0.013, -0.036, 170, 15, 0.8, -1.6], "3083": [-0.011, -0.028, 170, 22, -0.6, -0.9], "3089": [-0.021, 0.03, 170, 27, -1.1, 1], "6676": [-0.039, 0, 170, 1, -3.2, 0.5], "4645": [0.01, 0.031, 170, 23, 0.6, 0.9], "6699": [-0.022, 0, 170, 3, -1.9, -1.2], "3118": [0.024, 0.025, 170, 25, 1.4, 0.9], "3119": [0.035, 0.034, 170, 21, 2.3, 1], "3153": [-0.026, 0, 170, 6, -2.1, -2], "3157": [-0.027, 0, 170, 9, -1.7, -0.8], "6333": [-5e-3, 0.064, 170, 17, -0.3, 2.1], "6695": [-0.02, 0, 170, 1, -2, -1], "2501": [-0.022, 0, 170, 6, -1.8, 0.9], "2502": [0.037, -0.012, 170, 33, 2, -0.3], "2503": [-4e-3, -0.051, 170, 10, -0.3, -2.3], "3031": [-0.028, 0, 170, 1, -2.5, -0.4], "3065": [0.068, 0.013, 170, 41, 3.4, 0.4], "3068": [-0.02, 0, 170, 6, -1.5, -1.1], "6653": [0.018, -0.068, 170, 25, 1.1, -2.1] }, "2078": { "3075": [-0.065, 0, 53, 1, -2.9, -0.8], "3083": [-0.029, 0, 53, 2, -1.5, 1.3], "3084": [-0.024, -0.028, 53, 13, -1, -2.8], "6676": [-0.025, 0, 53, 2, -1.4, -0.5], "6695": [-0.026, 0, 53, 1, -1.6, -0.7], "3100": [0.026, 0, 53, 3, 1.8, 0.8], "4645": [0.023, 0, 53, 7, 1.2, -1.1], "6696": [0.037, 0, 53, 7, 2.4, 2.5], "6697": [0.024, -7e-3, 53, 12, 1.2, -0.5], "6699": [0.024, 0, 53, 4, 1.7, -1.1], "4401": [0.022, 0, 53, 2, 1.4, -0.2], "6333": [-0.023, 0, 53, 5, -1.1, 0.2], "2502": [-0.044, 0, 53, 3, -2, -0.7], "2517": [-0.028, 0, 53, 1, -1.6, -0.5], "3065": [-0.027, 0, 53, 3, -1.3, 2.1], "3071": [0.024, 0, 53, 4, 1.7, 0.2] }, "2080": { "3075": [-0.039, 0, 45, 5, -1.6, -0.6], "6664": [-0.036, 0, 45, 1, -1.8, -0.7], "6665": [0.04, 0, 45, 6, 2.1, -0.9], "3083": [-0.023, 0, 45, 4, -1, 0.6], "3089": [0.063, -0.035, 45, 15, 3, -1.4], "6676": [-0.032, 0, 45, 1, -1.9, 1.1], "3100": [0.023, 0, 45, 4, 1.6, 1.3], "4645": [0.04, -9e-3, 45, 10, 1.9, -0.3], "3143": [-0.026, 0, 45, 1, -1.4, 3.3], "3065": [-0.029, 0, 45, 2, -1.5, -0.8], "6653": [0.022, 0, 45, 5, 1.4, 0.2] }, "2082": { "3075": [-0.021, 0, 76, 8, -0.9, -1], "3084": [0.041, 0.013, 76, 26, 1.7, 1], "3087": [0.026, 0, 76, 5, 2.2, -0.3], "3089": [-0.031, 0, 76, 4, -1.6, -1.1], "3118": [-0.021, 0, 76, 2, -1.5, -1.4], "6333": [-0.025, -0.039, 76, 14, -1, -1.5], "3153": [-0.022, 0, 76, 5, -1.3, 0.8], "3157": [-0.026, 0, 76, 0, -1.8, 0], "3065": [0.063, -0.02, 76, 21, 2.4, -0.7] }, "2083": { "6657": [-0.023, 0, 325, 7, -2.6, -0.9], "3083": [-0.024, 0, 325, 0, -3.1, 0], "3084": [-0.046, -6e-3, 325, 11, -3.9, -0.4], "3089": [0.072, -0.028, 325, 142, 4.1, -1.1], "6676": [-0.012, -0.028, 325, 47, -0.8, -0.9], "3100": [-8e-3, 0.025, 325, 22, -0.8, 0.8], "3102": [0.022, 0, 325, 7, 2.7, -0.7], "6692": [-0.012, -0.078, 325, 14, -1.2, -2.8], "4645": [0.081, 0.039, 325, 120, 4.5, 1.3], "4646": [0.056, 0.065, 325, 69, 3.6, 1.9], "6696": [0.026, -0.074, 325, 46, 2.4, -2.1], "6697": [0.017, 0.02, 325, 69, 1.4, 1.1], "6698": [0.017, -0.032, 325, 17, 1.8, -1], "6699": [0.053, 0.104, 325, 37, 4.9, 3.1], "6694": [5e-3, -0.02, 325, 22, 0.5, -1.2], "3118": [0.02, -0.06, 325, 45, 1.5, -2.2], "3124": [-0.02, 0, 325, 2, -2.8, 1.1], "3135": [0.01, -0.028, 325, 44, 0.7, -1.7], "3142": [0.012, -0.038, 325, 12, 1.5, -1.9], "3153": [-7e-3, 0.033, 325, 20, -0.7, 1.1], "3157": [3e-3, 0.022, 325, 44, 0.2, 0.6], "6333": [-4e-3, -0.054, 325, 27, -0.4, -1.9], "6655": [0.035, 0.03, 325, 75, 2.4, 1.6], "3004": [-3e-3, 0.045, 325, 14, -0.3, 1.5], "2510": [-6e-3, -0.049, 325, 12, -0.7, -2.1], "6610": [-9e-3, -0.037, 325, 11, -1, -1.3], "3036": [-0.02, -0.022, 325, 12, -1.8, -1.2], "3065": [-0.023, 0, 325, 4, -2.7, -0.8], "6653": [-0.019, 0.02, 325, 35, -1.5, 0.6] }, "2087": { "3089": [1e-3, -0.086, 296, 109, 0, -3.2], "4645": [0.043, 0.01, 296, 87, 2.3, 0.3], "4646": [-0.019, 0.064, 296, 27, -1.3, 1.8], "6697": [7e-3, 0.026, 296, 22, 0.8, 1.4], "3116": [-0, -0.03, 296, 33, -0, -0.9], "3118": [5e-3, 0.078, 296, 40, 0.3, 2.8], "6655": [0.041, -6e-3, 296, 77, 2.5, -0.3], "3430": [-0.022, 0, 296, 1, -2.7, -0.3], "4005": [0.015, 0.052, 296, 17, 1.7, 1.8], "3504": [-9e-3, 0.081, 296, 12, -1, 3.4], "3004": [-2e-3, -0.031, 296, 17, -0.2, -1], "3031": [-0.022, -0.011, 296, 17, -2.2, -0.4], "6617": [-0.034, 0.016, 296, 15, -3.7, 0.6], "2526": [-0.024, -0.068, 296, 19, -2.6, -2.4], "3065": [-6e-3, -0.03, 296, 13, -0.6, -1.2], "6653": [0.016, 0.041, 296, 74, 1, 1.3] }, "2088": { "3075": [-0.016, -0.027, 88, 11, -0.7, -1.3], "6664": [0.035, 0.046, 88, 12, 2, 1.6], "3083": [0.061, -9e-3, 88, 16, 3.2, -0.3], "3089": [0.031, -0.031, 88, 27, 1.3, -1.1], "4645": [0.031, 0.024, 88, 22, 1.4, 0.7], "4646": [0.032, 0.022, 88, 15, 1.6, 0.7], "2502": [0, 0.05, 88, 12, 0, 1.7], "2504": [0.031, 0, 88, 9, 1.9, -0.6], "2510": [-0.026, 0, 88, 1, -2.1, 0.3], "3152": [-0.022, 0, 88, 1, -1.7, 0.4], "3165": [0.033, 0, 88, 8, 2.5, -0.8], "3068": [-0.025, 0, 88, 2, -1.6, -0.5], "6653": [-0.021, 0, 88, 6, -1.2, -0.2] }, "2089": { "3089": [-0.034, 0, 41, 5, -1.5, -0.1], "3157": [-0.024, 0, 41, 1, -1.3, -0.4], "6616": [0.026, 0, 41, 4, 1.9, 1.8], "3036": [0.033, 0, 41, 6, 2, 0.3] }, "2091": { "3078": [-6e-3, -0.02, 164, 17, -0.4, -0.8], "6676": [-0.071, 0, 164, 7, -4.2, 0.3], "3091": [-0.025, 0, 164, 1, -2.2, -0.2], "6692": [7e-3, 0.064, 164, 21, 0.4, 2.1], "6696": [-0.028, -0.024, 164, 10, -2.1, -0.9], "6697": [-0.05, 0.024, 164, 21, -2.6, 1.3], "6699": [-0.027, 0, 164, 4, -2, -0.9], "3153": [4e-3, -0.021, 164, 20, 0.3, -0.7], "3157": [-0.021, 0, 164, 3, -1.8, -1.6], "3071": [0.02, 0.032, 164, 14, 1.3, 1.2], "6333": [0.041, -0.065, 164, 54, 1.8, -2.2], "2501": [0.033, 0.032, 164, 19, 2.2, 1.1], "2502": [-9e-3, -0.032, 164, 12, -0.6, -1.1], "2510": [-0.026, 0, 164, 5, -2.3, -0.4], "6610": [0.076, 0.073, 164, 52, 3.6, 2.4], "2517": [6e-3, 0.035, 164, 19, 0.3, 1.2], "3053": [0.028, 5e-3, 164, 16, 1.8, 0.2] }, "2095": { "3072": [-0.028, 0, 95, 2, -1.9, -0.4], "6665": [0.031, 0, 95, 6, 2.2, -0.9], "3089": [-0.02, 0.088, 95, 20, -0.9, 3], "6676": [0.037, -5e-3, 95, 18, 2, -0.2], "4645": [-5e-3, -0.075, 95, 18, -0.3, -2.5], "3118": [-0.031, 0, 95, 4, -1.8, 0.7], "6655": [-3e-3, 0.02, 95, 15, -0.1, 1.2], "3031": [4e-3, -0.028, 95, 18, 0.2, -0.9] }, "2096": { "3072": [5e-3, -0.028, 128, 23, 0.2, -1.5], "3073": [0.02, 0, 128, 5, 1.8, -0.6], "3085": [0.022, 0.026, 128, 36, 1, 0.8], "6672": [0.035, -0.064, 128, 19, 1.7, -2.1], "3089": [-0.038, 0, 128, 6, -2.3, -1.5], "6676": [-9e-3, 0.022, 128, 19, -0.5, 0.9], "4646": [-0.025, 0, 128, 1, -2.2, -1.3], "4645": [-0.044, 0, 128, 3, -2.8, 0.9], "3118": [-0.05, 0, 128, 2, -3.3, 0.6], "3124": [0.037, -0.014, 128, 18, 2.3, -0.4], "3153": [0.052, 0.021, 128, 50, 2, 0.6], "3031": [6e-3, -0.076, 128, 63, 0.2, -2.1], "3032": [0.072, 0.024, 128, 34, 3.1, 1.4], "3302": [0.023, -1e-3, 128, 13, 1.4, -0], "6653": [-0.023, 0, 128, 1, -1.9, 3] }, "2098": { "3074": [-0.021, 0, 101, 3, -1.4, -1.7], "6665": [-0.022, 0, 101, 2, -1.4, 1.5], "3084": [0.027, 0.013, 101, 23, 1.3, 1], "3089": [0.026, -0.051, 101, 18, 1.4, -2.1], "6676": [3e-3, 0.04, 101, 16, 0.1, 1.4], "3100": [-0.026, 0, 101, 3, -1.9, 0.7], "6692": [-0.03, 0, 101, 3, -1.9, -0.5], "4645": [0.035, 0.034, 101, 17, 2, 1.1], "6696": [-0.027, 0, 101, 6, -1.8, -0.5], "6697": [-0.027, 0.017, 101, 15, -1.5, 1], "2504": [-0.026, 0, 101, 1, -2, -0.5], "6610": [2e-3, 0.053, 101, 12, 0.1, 2], "3031": [-0.017, -0.046, 101, 15, -0.9, -1.4], "3036": [-0.031, 0, 101, 3, -1.9, -0.8] }, "2099": { "3074": [-0.024, 0, 127, 6, -1.6, -1.3], "3089": [0.03, 0.047, 127, 22, 1.7, 1.8], "6676": [-0.02, 0.025, 127, 21, -0.9, 0.8], "3100": [0.023, 3e-3, 127, 10, 1.9, 0.1], "6692": [8e-3, 0.049, 127, 18, 0.4, 1.6], "4645": [1e-3, 0.031, 127, 13, 0, 1], "6694": [6e-3, -0.021, 127, 13, 0.4, -1.2], "6696": [-7e-3, -0.022, 127, 18, -0.4, -0.7], "6699": [0.029, 0.03, 127, 17, 1.6, 1], "6698": [-0.026, 0, 127, 4, -1.7, 0.7], "3153": [0.011, 0.059, 127, 14, 0.7, 2.1], "3071": [-0.035, 0, 127, 0, -2.5, 0], "3748": [-0.03, 0, 127, 2, -2.1, -1.3], "6333": [-0.012, 0.023, 127, 29, -0.5, 0.8], "6610": [0.023, 8e-3, 127, 25, 1.1, 0.3], "2517": [0.022, -5e-3, 127, 13, 1.3, -0.2], "3031": [-0.013, -0.055, 127, 14, -0.7, -2] }, "2100": { "3075": [7e-3, -0.028, 287, 15, 0.6, -1.2], "3084": [-0.013, -0.025, 287, 31, -1.1, -1.8], "3085": [-0.025, 0, 287, 2, -3.2, 0.3], "3089": [-6e-3, -0.026, 287, 88, -0.3, -0.9], "6676": [-4e-3, 0.031, 287, 23, -0.4, 1.1], "4633": [-8e-3, 0.063, 287, 14, -0.9, 2.3], "3100": [-0.012, -0.058, 287, 11, -1.1, -2.2], "6692": [-1e-3, 0.035, 287, 10, -0.1, 1.3], "4645": [0.042, 0.09, 287, 79, 2.4, 2.8], "6697": [7e-3, -0.027, 287, 23, 0.7, -1.5], "3116": [0.023, 0.039, 287, 34, 2.1, 1.2], "3118": [0.023, 0.028, 287, 39, 1.7, 0.9], "3153": [-0.025, 0, 287, 14, -2.1, 0], "3165": [0.032, -0.027, 287, 22, 2.8, -1.4], "6333": [-8e-3, -0.073, 287, 21, -0.7, -2.5], "3504": [-0.021, 0, 287, 1, -2.8, -0.6], "3003": [-5e-3, -0.076, 287, 22, -0.4, -2.5], "2502": [-0.022, 0, 287, 7, -2.3, 0.3], "2510": [0.011, -0.023, 287, 16, 1.2, -0.8], "3031": [-0.029, 0.029, 287, 23, -2.5, 0.9], "3036": [-0.026, 0, 287, 4, -2.6, 0.4], "3053": [2e-3, 0.052, 287, 12, 0.3, 2.3], "3065": [-7e-3, 0.039, 287, 18, -0.6, 1.5], "6653": [0.029, -0.045, 287, 62, 2, -1.4] }, "2102": { "6657": [-0.021, 0, 154, 0, -2.1, 0], "3075": [0.047, -2e-3, 154, 62, 1.7, -0.1], "6664": [0.037, 0.033, 154, 27, 1.7, 1], "6665": [0.045, -2e-3, 154, 28, 2.2, -0.1], "3083": [0.076, -0.02, 154, 61, 2.9, -0.6], "3084": [0.143, 9e-3, 154, 133, 5.8, 0.9], "3089": [-0.047, 0, 154, 3, -3.3, -1], "4633": [-0.031, 0, 154, 3, -2.3, 0], "3748": [-0.034, 0, 154, 5, -2.2, -0.4], "3109": [0.02, 0, 154, 2, 2.1, 0.4], "4645": [-0.041, 0, 154, 1, -3.1, -0.3], "6697": [-0.026, 0, 154, 0, -2.3, 0], "3118": [-0.027, 0, 154, 4, -2.2, 1.2], "3119": [-0.038, 0.019, 154, 20, -1.8, 0.6], "6333": [-0.026, 0, 154, 2, -2.3, -0.8], "2502": [0.078, -0.016, 154, 61, 2.9, -0.4], "3143": [0.03, -0.056, 154, 24, 1.5, -2], "2504": [0.025, -0.065, 154, 29, 1.2, -2.2], "2510": [-0.021, 0, 154, 0, -2.1, 0], "3065": [-6e-3, -0.054, 154, 27, -0.3, -1.7], "3068": [0.065, 0.064, 154, 24, 3.4, 1.9] }, "2103": { "3072": [-0.027, 0, 191, 2, -2.5, -0.2], "3084": [-0.022, 0, 191, 1, -3, 0.1], "6672": [-0.024, 0, 191, 1, -2.4, -0.9], "3089": [0.086, -0.029, 191, 97, 3.5, -1], "4628": [0.036, 0.038, 191, 13, 2.8, 1.4], "6676": [-0.01, -0.04, 191, 16, -0.7, -1.5], "4645": [0.076, 5e-3, 191, 77, 3.2, 0.2], "4646": [-0.021, -8e-3, 191, 14, -1.2, -0.3], "6695": [-0.026, 0, 191, 0, -2.4, 0], "3116": [0.016, 0.035, 191, 31, 1, 1.1], "3118": [1e-3, 0.04, 191, 26, 0, 1.4], "3124": [-0.026, 0, 191, 2, -2.6, -0.1], "3508": [-0.023, 0, 191, 2, -2.6, 0.2], "3003": [-9e-3, -0.038, 191, 21, -0.5, -1.2], "3004": [-7e-3, 0.076, 191, 17, -0.5, 2.3], "3137": [0.02, 0, 191, 3, 2.1, -0.8], "2503": [0.064, 0.019, 191, 67, 3.1, 0.8], "3153": [-0.04, 0, 191, 5, -3, -0.4], "3031": [-0.058, -0.073, 191, 12, -3.9, -2.5], "3036": [-0.024, 0, 191, 4, -2.1, -0.7], "3165": [0.025, -1e-3, 191, 23, 1.5, -0.1], "6653": [0.078, 0.038, 191, 82, 3.6, 1.2], "6655": [0.047, 0.043, 191, 62, 2.2, 2.2] }, "2104": { "3083": [-0.025, 0, 74, 2, -1.6, 0.9], "3085": [0.024, 0, 74, 6, 1.7, 2.8], "3089": [-0.028, 0, 74, 5, -1.3, 0.6], "3107": [-0.014, -0.027, 74, 13, -0.5, -1.4], "4005": [-0.047, 0, 74, 5, -2.2, -0.2], "4011": [0.053, 0.053, 74, 18, 2.1, 1.6], "3118": [-0.03, 0, 74, 4, -1.6, 1.1], "3504": [0.115, -0.01, 74, 37, 3.6, -0.4], "3003": [-0.035, 0, 74, 3, -1.7, -1.6], "6616": [0.099, 0.014, 74, 25, 3.6, 0.6], "6617": [0.12, 3e-3, 74, 61, 4.1, 0.1], "6620": [-0.049, 0, 74, 8, -1.7, -1.6], "6621": [0.075, -9e-3, 74, 30, 2.4, -0.5], "2526": [0.09, 8e-3, 74, 57, 3, 0.2], "2524": [-0.033, 0, 74, 0, -1.9, 0], "3190": [-0.022, 0, 74, 1, -1.2, -0.5], "6655": [-0.033, 0, 74, 5, -1.5, 0.8] }, "2107": { "3089": [-0.025, 0, 50, 3, -1.5, -0.9], "6676": [-0.062, 0, 50, 5, -2.6, -1.2], "4633": [0.025, 0, 50, 5, 1.8, -0.3], "4645": [-0.024, 0, 50, 2, -1.4, -1.5], "6697": [-0.046, 0, 50, 8, -1.9, 0.7], "6695": [-0.026, 0, 50, 1, -1.5, -0.7], "6333": [0.035, 7e-3, 50, 18, 1.2, 0.3], "6610": [0.076, 0.045, 50, 19, 3.1, 1.8], "2517": [0.032, -0.032, 50, 10, 1.4, -1.3], "3031": [-0.027, 0, 50, 8, -1.2, 0.9], "3161": [0.038, -0.02, 50, 10, 1.8, -0.7], "3071": [0.024, 0, 50, 4, 1.5, -0.1] }, "2111": { "3078": [0.06, 0.03, 88, 24, 2.5, 1.2], "3084": [-0.024, 0.019, 88, 19, -0.9, 1.2], "6672": [-0.024, 0, 88, 1, -1.8, 0.7], "3089": [-0.031, 0, 88, 5, -1.6, 0.1], "6676": [0.038, 7e-3, 88, 10, 2.3, 0.3], "3748": [-0.021, 0, 88, 3, -1.1, -1.6], "6697": [-0.027, 0, 88, 1, -1.7, 0.3], "6699": [0.02, 0, 88, 0, 1.8, 0], "3118": [-0.023, 0, 88, 2, -1.6, 0.6], "3119": [-0.021, 0, 88, 3, -1.4, 1.6], "3508": [0.037, 0, 88, 6, 3.5, 0.6], "3124": [-0.04, 0, 88, 1, -2.9, 0.7], "6333": [0.035, 0.034, 88, 24, 1.4, 1.1], "2501": [-0.034, 0, 88, 4, -1.7, 1.1], "2502": [-0.022, 0, 88, 2, -1.4, 2.9], "6610": [0.053, 0.022, 88, 32, 2, 0.8], "3031": [0.039, 0.019, 88, 12, 1.9, 0.7], "3065": [0.022, -0.043, 88, 17, 0.9, -1.5], "6653": [-0.044, 0, 88, 2, -2.5, 1.2], "3071": [0.024, -3e-3, 88, 10, 1.3, -0.1] }, "2115": { "3075": [0.034, 0, 32, 9, 1.3, 0.7], "3084": [0.126, -7e-3, 32, 22, 4.9, -0.6], "3089": [-0.034, 0, 32, 1, -1.7, -0.5], "6697": [-0.038, 0, 32, 4, -2.1, 0.4], "4645": [-0.02, 0, 32, 1, -1.3, -1.2], "6333": [-0.022, 0, 32, 1, -1.3, -0.5], "2501": [0.042, 0, 32, 4, 2.7, -1], "2502": [0.024, 0, 32, 8, 1, 0.7], "3031": [-0.021, 0, 32, 1, -1.2, -0.4] }, "2116": { "3075": [-3e-3, 0.026, 254, 17, -0.3, 1.2], "3078": [-0.02, 0.029, 254, 10, -2, 1.4], "3083": [-0.011, -0.04, 254, 12, -1, -1.4], "3084": [-0.043, 0.013, 254, 28, -3.2, 1], "6676": [0.024, 0.015, 254, 44, 1.6, 0.5], "4645": [0.034, 0.039, 254, 59, 2.1, 1.2], "6695": [-7e-3, -0.035, 254, 10, -0.6, -1.4], "6697": [6e-3, 0.04, 254, 37, 0.5, 2.1], "4646": [0.013, -0.021, 254, 28, 1, -0.6], "3116": [-0.01, -0.053, 254, 16, -0.9, -1.8], "6696": [-2e-3, -0.036, 254, 14, -0.1, -1.2], "3118": [3e-3, 0.05, 254, 21, 0.3, 1.8], "3119": [-0.024, 0, 254, 5, -2.4, -2], "3135": [0.028, -0.022, 254, 30, 2, -1.3], "3157": [0.01, -0.054, 254, 26, 0.7, -1.6], "6333": [0.016, 0.035, 254, 31, 1.2, 1.1], "3003": [-0.023, -0.017, 254, 12, -2.1, -0.7], "3004": [-9e-3, -0.044, 254, 16, -0.8, -1.5], "2501": [-0.023, 0, 254, 4, -2.5, 0.8], "2502": [-0.032, 0, 254, 7, -2.7, -1.3], "6610": [7e-3, 0.039, 254, 23, 0.6, 1.3], "3031": [-9e-3, -0.074, 254, 37, -0.7, -2.1], "6653": [0.015, 0.033, 254, 42, 1.1, 1] }, "2118": { "3089": [-0.029, -0.01, 38, 11, -1, -0.5], "4628": [0.034, 0, 38, 1, 2.7, -1], "4645": [0.022, -0.039, 38, 13, 0.8, -1.4], "3118": [0.131, 0.031, 38, 17, 5.3, 1.2], "2503": [0.063, 0.024, 38, 13, 2.7, 1], "3157": [-0.033, 0, 38, 2, -1.5, 0.4], "6653": [0.026, -5e-3, 38, 13, 1, -0.2] }, "2119": { "3072": [0.025, 0, 23, 3, 1.9, 2.2], "6697": [0.021, 0, 23, 5, 1.1, 0.5], "6333": [0.048, 0, 23, 7, 2.1, 0.3], "3156": [0.022, 0, 23, 1, 2.3, -0.5], "2517": [0.02, 0, 23, 3, 1.2, -0.8], "3031": [-0.024, 0, 23, 2, -1.4, 1.6], "3065": [-0.021, 0, 23, 2, -0.9, -0.6] }, "2123": { "6657": [0.036, 0, 148, 12, 3.1, 0], "3075": [-0.021, 0, 148, 4, -1.7, 0.3], "6665": [-0.024, 0, 148, 1, -2.1, -0.4], "6672": [-0.021, 0, 148, 1, -2.1, -0.5], "3089": [0.029, 0.017, 148, 42, 1.4, 0.6], "6676": [-2e-3, -0.061, 148, 19, -0.1, -2.4], "4633": [0.01, 0.022, 148, 11, 0.8, 0.9], "4645": [9e-3, 0.041, 148, 26, 0.4, 1.3], "6695": [0.015, 0.031, 148, 10, 1.1, 1.2], "6697": [0.036, 0.027, 148, 28, 2.4, 1.4], "3153": [-0.03, 0, 148, 6, -2.1, -0.9], "3157": [2e-3, -0.025, 148, 10, 0.1, -1], "3004": [0.066, -0.038, 148, 19, 5, -1.2], "2510": [0.017, -0.035, 148, 11, 1.5, -1.5], "6610": [-0.032, 0, 148, 5, -2.5, 1], "3031": [-0.024, -0.061, 148, 16, -1.6, -2], "3036": [-0.025, 0, 148, 5, -1.8, -0.8], "2526": [4e-3, -0.046, 148, 10, 0.4, -1.9], "6653": [-0.016, -0.026, 148, 21, -1, -0.9] }, "2125": { "3083": [0.033, 0, 33, 6, 1.8, 0.3], "6676": [-0.028, 0, 33, 2, -1.3, 0.5], "6695": [0.02, 0, 33, 3, 1.4, -1.6], "6610": [-0.023, 0, 33, 4, -1, 0.2], "3053": [0.039, 0, 33, 7, 1.8, -0.7] }, "2127": { "3075": [0.019, 0.034, 125, 15, 1.2, 1.5], "3083": [0.024, -0.012, 125, 15, 1.5, -0.4], "3084": [0.025, 2e-3, 125, 30, 1.5, 0.2], "3089": [0.026, -0.067, 125, 41, 1.1, -2.2], "4645": [0.013, -0.028, 125, 30, 0.6, -0.8], "4646": [0.023, 0.03, 125, 16, 1.3, 0.9], "3118": [0.025, -8e-3, 125, 15, 1.6, -0.3], "3135": [-0.02, 0, 125, 9, -1.1, -0.7], "3003": [-0.023, 0, 125, 4, -1.6, -0.7], "6653": [0.036, -0.024, 125, 27, 2, -0.7] }, "2128": { "6664": [0.033, 0, 64, 4, 2.7, 0.8], "3089": [0.04, -0.018, 64, 30, 1.2, -0.7], "6676": [-0.02, 0, 64, 1, -1.5, 0.5], "4645": [0.038, -0.037, 64, 22, 1.3, -1.3], "3118": [0.038, 1e-3, 64, 17, 1.6, 0], "3003": [0.024, 0, 64, 9, 1.3, -1.6], "2503": [0.109, 0, 64, 32, 4.1, 0], "3157": [3e-3, -0.054, 64, 10, 0.1, -2.1], "3031": [-0.028, 0, 64, 1, -2.2, -0.8], "6653": [0.131, -6e-3, 64, 52, 4.7, -0.2], "6655": [-0.038, 0, 64, 1, -2.4, -3.4] }, "2129": { "3075": [-0.036, 0, 28, 2, -1.5, 1.2], "3078": [-0.036, 0, 28, 1, -1.6, 0.4], "3084": [-0.042, 0, 28, 5, -1.5, 0.5], "3089": [0.047, 0, 28, 7, 1.9, -1.4], "4005": [0.096, -0.025, 28, 10, 4, -1.8], "6696": [0.023, 0, 28, 4, 1.3, 1.6], "3118": [0.049, 0, 28, 4, 2, 0], "6333": [-0.024, 0, 28, 1, -1.2, 2.9], "2503": [0.067, 0, 28, 6, 3.6, 0.4], "8010": [0.072, 0, 28, 0, 6.5, 0], "6610": [-0.026, 0, 28, 4, -1, 0.1], "3157": [0.031, 0, 28, 3, 1.9, -1.1], "3165": [0.036, 0, 28, 0, 2.5, 0], "6653": [0.115, 0.011, 28, 15, 4.4, 0.4] }, "2131": { "3075": [0.04, 0, 34, 4, 2.5, -0.2], "3084": [0.031, 0, 34, 8, 1.8, 0.7], "3087": [0.02, 0, 34, 2, 2.6, -0.8], "3089": [0.028, 1e-3, 34, 16, 0.9, 0], "4633": [-0.026, 0, 34, 1, -1.5, 0.7], "4646": [-0.023, 0, 34, 1, -1.3, -0.3], "3116": [0.026, -0.023, 34, 11, 1.3, -0.9], "3157": [0.051, 0, 34, 9, 2.1, 0.3], "3068": [0.026, 0, 34, 2, 2.2, 1.2], "6653": [0.023, -0.047, 34, 14, 0.9, -1.6] }, "2132": { "6657": [0.015, 0.022, 546, 87, 1.4, 1.4], "3075": [-9e-3, -0.024, 546, 11, -1.3, -1.3], "3084": [-0.018, 0.027, 546, 30, -2, 1.3], "3089": [0.056, 0.063, 546, 308, 3.2, 3.2], "3100": [-1e-3, 0.024, 546, 42, -0.1, 0.7], "3102": [-6e-3, -0.024, 546, 13, -0.8, -1.3], "4645": [0.042, 0.013, 546, 216, 2.6, 0.5], "4646": [-0.029, -6e-3, 546, 69, -2.3, -0.2], "3118": [-8e-3, -0.041, 546, 69, -0.7, -1.5], "3124": [-9e-3, 0.039, 546, 14, -1.4, 1.3], "3135": [0.04, -0.032, 546, 100, 3, -1.8], "3146": [4e-3, 0.052, 546, 19, 0.5, 1.7], "3152": [3e-3, -0.054, 546, 14, 0.5, -2.2], "3153": [-0.021, -0.053, 546, 14, -2.9, -1.9], "3157": [0.03, 0.04, 546, 122, 2, 1.4], "3165": [0.014, -0.026, 546, 44, 1.3, -1.3], "3302": [-7e-3, 0.025, 546, 11, -1.3, 1.9], "8010": [0.012, -0.029, 546, 24, 1.6, -1.5], "3003": [5e-3, -0.052, 546, 77, 0.5, -1.6], "2502": [-0.02, 0, 546, 8, -3, -1.4], "2510": [-1e-3, -0.032, 546, 39, -0.1, -1.1], "3065": [3e-3, -0.038, 546, 36, 0.4, -1.4], "6655": [-0.043, 0.02, 546, 108, -3.3, 1.2] }, "2133": { "3085": [0.058, 0, 84, 4, 3.8, -1.4], "3087": [0.029, 3e-3, 84, 12, 1.5, 0.1], "6672": [0.037, 0, 84, 6, 2.8, 0.7], "3089": [-0.044, 0, 84, 4, -2.1, 1.3], "3100": [0.042, 0, 84, 6, 3.2, 1.6], "3107": [-0.041, -0.031, 84, 10, -1.6, -1.5], "4005": [-3e-3, -0.044, 84, 11, -0.1, -1.6], "4645": [-0.035, 0, 84, 2, -1.9, -1.1], "3109": [-0.026, 0, 84, 1, -1.7, -0.4], "4011": [0.166, 0.072, 84, 28, 6.3, 2.1], "3118": [-0.022, 0, 84, 7, -1.2, 0.8], "3504": [0.078, 7e-3, 84, 35, 2.6, 0.2], "3124": [0.04, 0, 84, 1, 2.9, -0.4], "3153": [0.027, -4e-3, 84, 10, 1.5, -0.1], "6616": [-9e-3, 0.035, 84, 14, -0.3, 1.6], "6617": [0.02, -0.024, 84, 48, 0.7, -0.8], "6620": [0.063, -0.058, 84, 22, 2.5, -2], "2526": [-0.069, -0.066, 84, 38, -2.5, -2.1], "6653": [-0.021, 0, 84, 1, -1.5, 2.6] }, "2134": { "6657": [0.021, 0, 22, 6, 1.1, -2.4], "4645": [0.06, 0, 22, 9, 2.4, 0.9], "4646": [0.03, 0, 22, 5, 1.5, -0.8], "3118": [0.045, 0, 22, 8, 1.8, -0.2], "2503": [-0.033, 0, 22, 1, -1.7, -3.5], "3157": [-0.03, 0, 22, 2, -1.2, -0.9], "3071": [0.024, 0, 22, 1, 2.9, -1.2] }, "2135": { "3085": [0.024, -0.012, 32, 12, 0.8, -0.5], "6675": [0.02, 0, 32, 6, 1, 0.6], "2512": [0.039, 0, 32, 4, 2.3, -1.5], "3153": [0.083, -5e-3, 32, 17, 2.6, -0.2], "3031": [0.064, -0.086, 32, 23, 2.2, -2.4], "3032": [0.044, 9e-3, 32, 12, 1.5, 0.7], "3036": [0.029, 0, 32, 9, 1, 0.1], "3046": [0.03, 0, 32, 4, 1.8, -1.1], "6653": [-0.025, 0, 32, 1, -1.4, -2.1] }, "2136": { "3089": [0.062, 5e-3, 35, 18, 2.1, 0.2], "4645": [0.04, -6e-3, 35, 13, 1.5, -0.2], "4646": [0.036, 0, 35, 7, 1.6, 1.3], "6333": [0.023, 0, 35, 4, 1.7, -0.9], "3157": [0.027, 0, 35, 6, 1.2, -0.1], "6655": [0.029, 0, 35, 8, 1.4, -1.6] }, "2137": { "6664": [0.021, 0, 55, 3, 1.4, 0.2], "6665": [-0.026, 0, 55, 1, -1.5, -0.1], "4633": [-0.036, 0, 55, 3, -1.6, 0.7], "4646": [-0.02, 0, 55, 2, -1.2, 1.6], "6697": [0.022, 0, 55, 7, 1.5, 0.7], "6333": [-0.037, 0, 55, 3, -1.8, 0.4], "3135": [0.026, 0, 55, 6, 1.6, -0.5], "3153": [-0.021, 0, 55, 3, -1.2, -1.2], "6610": [-0.028, 0, 55, 3, -1.5, 1.3], "3053": [0.022, 0, 55, 5, 1.4, -0.6], "6653": [0.014, -0.061, 55, 14, 0.7, -2] }, "2138": { "3074": [0.023, 0, 13, 1, 1.8, 0.7], "3084": [-0.02, 0, 13, 2, -1.2, 0.2], "3748": [0.025, 0, 13, 1, 2.2, 2.5], "6697": [0.022, 0, 13, 4, 1, 0.5], "6698": [0.026, 0, 13, 1, 2.3, -1.3], "6333": [0.026, 0, 13, 6, 1, 0.7] }, "2139": { "3075": [0.184, -0.067, 87, 51, 6.1, -2.6], "6662": [0.034, 0, 87, 7, 2.6, -3], "6664": [0.057, 0.029, 87, 20, 2.4, 0.9], "6665": [0.062, 7e-3, 87, 22, 2.5, 0.3], "3083": [0.023, -0.104, 87, 26, 0.8, -3.1], "3084": [0.104, 0.016, 87, 63, 3.8, 1.1], "3089": [-0.058, 0, 87, 1, -3.3, -0.5], "4645": [-0.037, 0, 87, 2, -2.2, 1.6], "4646": [-0.031, 0, 87, 1, -2.1, -0.8], "3118": [-0.043, 0, 87, 2, -2.7, -2.1], "3119": [-0.034, 0, 87, 8, -1.4, -1.6], "2502": [0.022, 0.058, 87, 28, 0.7, 1.6], "3143": [0.045, 4e-3, 87, 15, 2, 0.2], "2504": [0.062, 0.05, 87, 19, 2.6, 1.9], "6655": [-0.021, 0, 87, 1, -1.6, 0.2], "3157": [-0.023, 0, 87, 1, -1.6, -0.5], "3065": [-4e-3, 0.026, 87, 13, -0.2, 1], "3068": [0.011, 0.024, 87, 10, 0.5, 0.9] }, "2140": { "3072": [-0.032, 0, 64, 1, -1.9, -0.2], "3074": [0.514, 0.148, 64, 23, 28.1, 4.6], "3084": [-0.041, 0, 64, 4, -1.9, 0.5], "3748": [-0.026, 0, 64, 1, -1.5, 1], "6692": [-0.03, 0, 64, 6, -1.3, -1.6], "6694": [-0.031, 0, 64, 2, -1.7, -0.3], "6696": [-0.03, 0, 64, 5, -1.7, -2.2], "6697": [-0.034, -0.022, 64, 13, -1.4, -1.5], "6695": [-0.021, 0, 64, 2, -1.2, -1.1], "3004": [-0.029, 0, 64, 2, -1.9, -2.4], "6333": [0.066, -0.041, 64, 25, 2.2, -1.4], "6610": [-0.03, -0.054, 64, 12, -1.1, -2.2], "2517": [-0.056, 0, 64, 1, -2.6, -0.6], "3161": [-0.031, 0, 64, 3, -1.5, -0.4], "3033": [-0.02, 0, 64, 1, -1.3, -0.4], "3036": [-0.022, 0, 64, 1, -1.3, -0.4] }, "2141": { "3072": [-0.036, 0, 87, 3, -2.1, -0.4], "3074": [0.586, 0.104, 87, 20, 38.9, 3.2], "3078": [-0.031, 0, 87, 6, -1.8, -2.3], "3084": [-0.054, 0, 87, 5, -2.7, 0.6], "3091": [-0.024, 0, 87, 1, -1.7, 2], "6676": [-0.046, -0.131, 87, 13, -1.9, -5.5], "3748": [0.578, 0.053, 87, 17, 40.8, 1.8], "6692": [-0.045, 0, 87, 3, -2.3, -0.8], "6694": [-0.031, 0, 87, 2, -1.9, -0.4], "6695": [-0.028, 0, 87, 0, -1.7, 0], "6696": [-0.044, 0, 87, 2, -2.7, -1.2], "6698": [0.601, 0.126, 87, 11, 54.8, 5], "3508": [-0.023, 0, 87, 1, -1.9, -4.5], "3124": [-0.021, 0, 87, 1, -1.7, -1.7], "6333": [-0.042, -0.05, 87, 14, -1.6, -2], "2501": [-0.039, 0, 87, 1, -2.5, -0.7], "3153": [-0.034, 0, 87, 9, -1.6, -2], "6610": [-0.094, 0, 87, 3, -4.3, -3.1], "3031": [-0.069, -0.096, 87, 14, -3.2, -3.2], "3161": [-0.055, 0, 87, 3, -3, -2.5], "3036": [-0.038, 0, 87, 4, -1.9, -0.6], "3053": [-0.052, 0, 87, 1, -2.8, -0.3], "3065": [-0.042, 0, 87, 3, -2.2, -0.8] }, "2143": { "3078": [0.025, 0, 31, 7, 1.2, 0.7], "6695": [0.032, 0, 31, 1, 2.1, -0.8], "6333": [0.037, -6e-3, 31, 15, 1.2, -0.2], "6610": [0.255, 0.096, 31, 27, 8.2, 3.2], "2517": [-0.027, 0, 31, 2, -1.3, 0.8], "3031": [-0.038, 0, 31, 1, -1.8, -0.7], "3161": [-0.03, 0, 31, 1, -1.5, -1.2], "6631": [0.023, 0, 31, 5, 1.2, -1.8], "3053": [0.048, -0.023, 31, 10, 2, -1.3], "3065": [-0.037, 0, 31, 2, -1.5, -0.6], "3071": [0.02, 0, 31, 3, 1.1, -1.3] }, "2144": { "4011": [-0.023, 0, 40, 2, -1.1, 1.4], "6617": [0.042, -0.016, 40, 18, 1.7, -0.6], "6621": [0.053, 0.023, 40, 10, 2.1, 1.6], "3165": [0.025, 0, 40, 4, 1.6, -0.6], "2526": [0.033, -0.019, 40, 17, 1.3, -0.6], "6655": [-0.033, 0, 40, 1, -1.7, 0.5] }, "2157": { "3074": [0.058, 0, 84, 5, 3.3, 1], "3075": [-0.021, 0, 84, 1, -1.3, -0.3], "3078": [0.03, -3e-3, 84, 12, 1.5, -0.1], "3084": [-0.063, 0, 84, 6, -2.8, 0.6], "3087": [-0.022, 0, 84, 1, -1.8, -2.5], "6673": [-0.027, 0, 84, 1, -2, 0.8], "6676": [-0.028, 0, 84, 8, -1.3, 1.3], "3748": [0.051, 0, 84, 9, 2.7, 1.1], "6692": [0, -0.034, 84, 13, 0, -1.2], "6695": [0.029, 0, 84, 6, 1.7, -1.2], "6698": [0.032, 0, 84, 2, 2.2, 0.6], "6694": [-0.027, 0, 84, 3, -1.6, 3.4], "6333": [0.371, 0.097, 84, 69, 12, 3.5], "2501": [-0.036, 0, 84, 3, -2, -0.2], "3153": [-0.038, 0, 84, 9, -1.7, -0.8], "6610": [-5e-3, -0.025, 84, 25, -0.2, -0.9], "2517": [0.017, -0.048, 84, 12, 0.8, -1.8], "3031": [-0.031, 0, 84, 7, -1.6, -2.7], "3161": [0.027, -0.015, 84, 14, 1.3, -0.5], "3065": [0.023, -0.018, 84, 13, 1, -0.8], "3071": [-0.02, 0, 84, 4, -1.1, -0.3] }, "3004": { "3074": [0.025, 0, 63, 3, 2, -3.8], "6664": [-0.022, 0, 63, 0, -1.4, 0], "3084": [-0.03, 5e-3, 63, 11, -1.4, 0.5], "3089": [0.017, -0.023, 63, 14, 0.7, -1], "4645": [0.034, 0, 63, 14, 1.6, 0], "3116": [0.022, 0, 63, 6, 1.7, 0.2], "3119": [-0.028, 0, 63, 1, -1.8, -1], "3135": [0.028, 0, 63, 7, 1.7, -0.7], "3143": [0.034, 0, 63, 6, 2.2, -1.1], "2504": [-0.021, 0, 63, 1, -1.4, -0.4], "3036": [0.021, 0, 63, 6, 1.4, -0.6], "3814": [0.026, 0, 63, 3, 2.2, -0.6] }, "3016": { "3075": [0.022, 0, 15, 0, 1.7, 0], "3078": [-0.039, 0, 15, 1, -1.9, 0.2], "3083": [0.022, 0, 15, 1, 2.1, -0.5], "3084": [0.026, 0, 15, 3, 1.6, 0.5], "3091": [0.027, 0, 15, 4, 1.3, -1.2], "6697": [0.021, 0, 15, 1, 1.6, 0.5], "3143": [0.022, 0, 15, 0, 1.7, 0], "3146": [0.022, 0, 15, 2, 1.7, -1.7], "2510": [0.02, 0, 15, 2, 1.5, 0.7], "3153": [0.044, 0, 15, 8, 1.8, -0.4], "3031": [-0.023, 0, 15, 1, -1.2, -0.9], "3302": [0.025, 0, 15, 3, 1.5, -0.6] }, "3018": { "3089": [-0.027, 0, 64, 1, -1.7, -1], "6676": [-9e-3, 0.033, 64, 28, -0.3, 1.3], "3094": [0.012, -0.058, 64, 11, 0.5, -2.1], "3095": [0.048, 0, 64, 0, 6.4, 0], "6695": [0.037, 0, 64, 8, 2.2, -0.1], "6697": [5e-3, 0.021, 64, 11, 0.2, 1], "3508": [0.031, -4e-3, 64, 10, 1.9, -0.2], "3004": [-0.027, 0, 64, 2, -1.6, -1.5], "2512": [0.045, 0, 64, 2, 3.7, 0.4], "3153": [-0.035, 0, 64, 8, -1.4, -0.1], "2517": [0.026, 0, 64, 3, 2.7, -0.8], "3031": [0.135, 0.017, 64, 58, 4.4, 0.5], "3032": [0.088, -0.016, 64, 12, 4.5, -0.9], "3033": [0.038, 0.017, 64, 12, 1.6, 1], "2523": [0.023, 0, 64, 5, 1.3, -0.3], "3036": [0.102, 8e-3, 64, 29, 3.3, 0.4], "3046": [0.078, 0, 64, 9, 4.9, -1.9] }, "3025": { "3430": [0.026, 0, 12, 0, 2.1, 0], "6616": [0.036, 0, 12, 3, 1.7, -1], "6621": [0.024, 0, 12, 5, 0.9, 1.8], "2526": [0.03, 0, 12, 9, 1.2, -2.5], "6655": [-0.028, 0, 12, 1, -1.2, 0.5] }, "3036": { "6657": [0.061, 0, 43, 9, 3.4, 1.1], "3089": [0.014, -0.054, 43, 24, 0.4, -1.9], "4645": [-0.053, -0.024, 43, 11, -1.7, -0.9], "3116": [-0.035, 0, 43, 5, -1.4, -1.2], "3118": [0.025, -0.026, 43, 10, 1, -1.1], "3003": [0.205, 0.079, 43, 26, 8.7, 2.5], "3157": [-0.021, 0, 43, 6, -0.7, 0.1], "6655": [-0.056, 0, 43, 6, -2.1, -0.4] }, "3039": { "3083": [0.025, 0, 25, 3, 1.9, 1.4], "3084": [-0.022, 0, 25, 1, -1.6, 0.1], "4633": [0.027, 0, 25, 2, 2.1, -0.7], "4645": [0.022, 0, 25, 5, 1.1, 1.3], "4646": [0.035, 0, 25, 4, 2.3, 0.2], "6333": [0.021, 0, 25, 3, 1.5, 2], "6616": [0.053, 0, 25, 6, 2.9, -0], "6621": [0.03, 0, 25, 5, 1.5, -0.3], "3036": [0.037, 0, 25, 4, 2.6, -0.1] }, "3048": { "3087": [0.023, 0, 20, 3, 1.4, 0.5], "6673": [0.02, 0, 20, 2, 1.8, -0.6], "6675": [0.025, 0, 20, 2, 1.8, -0.4], "6676": [-0.027, 0, 20, 3, -1.1, -0.2], "2517": [0.084, 0, 20, 6, 5.2, 2.3], "3157": [0.021, 0, 20, 1, 1.8, -0.4], "3031": [0.025, 0, 20, 8, 1, -1.3], "3033": [0.035, 0, 20, 3, 1.9, 1.1], "3036": [0.027, 0, 20, 4, 1.3, -0.1] }, "3049": { "3075": [0.21, 0.056, 80, 48, 6.7, 2], "6662": [0.084, 0, 80, 6, 5.7, -3.2], "6664": [-0.016, 0.08, 80, 12, -0.6, 2.7], "6665": [0.122, -1e-3, 80, 27, 4.8, -0], "3083": [-0.044, -0.044, 80, 16, -1.5, -1.5], "3084": [-0.056, -1e-3, 80, 46, -2.1, -0.1], "3089": [-0.044, 0, 80, 3, -2.4, 0.1], "4633": [-0.025, 0, 80, 1, -1.8, 0.4], "3748": [-0.028, 0, 80, 0, -1.8, 0], "3110": [0.11, 0.051, 80, 16, 6.4, 2.1], "4645": [-0.038, 0, 80, 0, -2.3, 0], "3119": [-0.036, 0, 80, 8, -1.5, 0.4], "4401": [-0.025, 0, 80, 1, -1.4, -0.3], "2502": [-9e-3, 0.064, 80, 25, -0.3, 1.9], "3143": [0.147, 0.01, 80, 25, 6.5, 0.3], "2504": [-0.057, 0, 80, 6, -2.3, -0.6], "3053": [-0.021, 0, 80, 1, -1.7, -0.7], "3065": [-0.036, 0, 80, 9, -1.4, -0.9], "3068": [0.045, -5e-3, 80, 10, 2.3, -0.2] }, "3051": { "6657": [0.024, -0.025, 61, 12, 1.3, -2], "3089": [-2e-3, -0.033, 61, 22, -0.1, -1.1], "4645": [2e-3, 0.027, 61, 15, 0.1, 0.9], "3003": [0.021, -1e-3, 61, 14, 1, -0], "3135": [-0.031, 0, 61, 4, -1.4, 1.4], "2503": [0.029, -2e-3, 61, 11, 1.5, -0.1], "2517": [0.021, 0, 61, 4, 1.9, -0.6], "6616": [0.021, 0, 61, 5, 1.4, 0.2], "2526": [0.022, 0.019, 61, 11, 1.5, 0.8], "6621": [0.026, 0, 61, 6, 1.6, -0.5], "6653": [-0.03, 0, 61, 8, -1.4, 2], "6655": [-0.029, 0, 61, 9, -1.2, 0.9] }, "3052": { "3072": [0.029, 0, 20, 7, 1.1, -0.7], "6672": [0.035, 0, 20, 4, 1.6, -1.5], "6676": [0.032, -0.028, 20, 10, 1.1, -1.4], "6697": [0.037, 0, 20, 3, 2.1, 1.1], "3036": [0.089, -6e-3, 20, 11, 3.2, -0.3] }, "3053": { "3078": [0.03, 0, 12, 3, 1.8, 0.3], "3084": [0.032, 0, 12, 5, 1.4, 0.7], "4633": [0.037, 0, 12, 2, 2.6, 1.2] }, "3055": { "3089": [0.087, -0.05, 87, 38, 3.5, -1.7], "4645": [0.014, 0.06, 87, 20, 0.6, 1.8], "4646": [0.036, 0.022, 87, 13, 2, 0.8], "3118": [0.011, 0.05, 87, 14, 0.5, 2], "3157": [-3e-3, -0.043, 87, 10, -0.2, -1.6], "3003": [-0.035, 0, 87, 2, -2, 1.7], "6617": [-0.021, 0, 87, 2, -1.9, 0.8], "2526": [-0.022, 0, 87, 2, -1.9, -0.7] }, "3058": { "3085": [0.047, 0, 14, 6, 2.3, 0.4], "6672": [0.046, 0, 14, 5, 2, 0.2], "3146": [0.025, 0, 14, 1, 2.1, -0.6], "2510": [0.021, 0, 14, 2, 1.6, -1.4], "3153": [0.025, 0, 14, 6, 0.9, -0], "3031": [-0.022, 0, 14, 3, -1.3, -0.5], "3302": [0.028, 0, 14, 3, 1.5, -0.7] }, "3059": { "6657": [0.098, 0, 41, 9, 5.7, 0.4], "3089": [0.056, -0.06, 41, 27, 1.7, -1.9], "4645": [-0.105, 0, 41, 8, -3.2, -0.4], "4646": [0.039, -0, 41, 10, 1.4, -0], "3116": [-0.046, 0, 41, 2, -2.3, -1.9], "3003": [0.219, -0.049, 41, 19, 9.6, -1.5], "2503": [0.052, 0.027, 41, 12, 2, 1.1], "3157": [-0.045, 0, 41, 2, -1.7, -1.1], "6653": [-0.01, 0.034, 41, 11, -0.4, 1.3], "6655": [0.047, -0.012, 41, 18, 1.6, -0.6] }, "3060": { "3089": [0.029, -2e-3, 43, 18, 1, -0.1], "4628": [0.029, 0, 43, 2, 2.3, 0.3], "4629": [0.073, 0, 43, 6, 6.1, 0.7], "6676": [-0.021, 0, 43, 2, -1.2, -1], "4645": [0.02, -0.015, 43, 14, 0.7, -0.5], "4646": [0.033, 0.026, 43, 10, 1.4, 0.9], "4005": [0.027, 0, 43, 1, 3.2, -0.7], "6697": [0.041, 8e-3, 43, 12, 2.2, 0.7], "6699": [0.037, 0, 43, 5, 2.3, 0.4], "6696": [-0.021, 0, 43, 2, -1.3, 0.1], "3003": [0.022, 0, 43, 5, 1.2, -0.4], "3135": [-0.038, 0, 43, 2, -1.7, 3.8], "3137": [0.032, 0, 43, 3, 2.8, 1.3], "3157": [-0.042, 0, 43, 2, -1.8, 2.2], "3065": [-0.021, 0, 43, 1, -1.3, -0.4], "6653": [-0.033, 0, 43, 3, -1.6, -0.3], "6655": [0.035, -0.019, 43, 13, 1.5, -1.2] }, "3063": { "6695": [0.02, 0, 21, 2, 1.1, 0.5], "6697": [0.03, 0, 21, 7, 1.3, 0.9], "6698": [0.031, 0, 21, 3, 2.2, 2], "6333": [0.022, 0, 21, 3, 1.1, -0.7], "3153": [-0.027, 0, 21, 1, -1.2, 0.7], "3031": [-0.067, 0, 21, 5, -2.8, -0.2] }, "3071": { "4633": [0.028, 0, 24, 2, 2.1, -0.7], "3107": [0.035, 0, 24, 4, 2.2, -1.1], "4005": [0.033, 0, 24, 4, 2.1, 2.1], "6696": [0.025, 0, 24, 3, 2, -1.1], "3118": [0.048, 0, 24, 6, 2.2, 1.5], "3504": [0.021, 0, 24, 4, 1.1, 0.4], "3135": [0.023, 0, 24, 1, 1.4, 4.6], "6617": [0.028, 0, 24, 6, 1.5, 0.2], "6653": [0.047, 0, 24, 8, 2.2, -1.3], "6655": [-0.027, 0, 24, 1, -1.4, 0.1] }, "3075": { "3089": [0.044, -0.016, 29, 10, 1.9, -0.7], "6697": [0.025, 0, 29, 2, 2, -0.8], "2503": [0.057, 0, 29, 6, 3.6, -0.2], "3031": [-0.04, 0, 29, 4, -1.9, -0.2], "3053": [0.028, 0, 29, 5, 1.5, -0.5], "3065": [0.022, 0, 29, 0, 2.8, 0], "6653": [0.047, 0, 29, 7, 2.6, 0.8] }, "3078": { "3072": [-0.031, 0, 187, 5, -2.5, 1.5], "3074": [0.03, 3e-3, 187, 10, 2.5, 0.1], "3084": [-0.043, 7e-3, 187, 14, -2.7, 0.7], "6676": [6e-3, -0.039, 187, 32, 0.4, -1.4], "3100": [0.034, -0.073, 187, 23, 2.5, -2.4], "4645": [0.018, 0.05, 187, 36, 1, 1.5], "6696": [4e-3, -0.089, 187, 13, 0.3, -3.1], "6694": [-0.021, 0, 187, 5, -1.9, -0.4], "4646": [9e-3, 0.035, 187, 17, 0.6, 1.1], "3115": [7e-3, -0.052, 187, 15, 0.6, -1.8], "3146": [-0.027, 0, 187, 5, -2.2, -0.2], "3153": [-1e-3, 0.024, 187, 29, -0.1, 0.8], "3161": [3e-3, 0.035, 187, 11, 0.2, 1.4], "6333": [0.039, 0.025, 187, 36, 2.2, 0.8], "3004": [-0.011, -0.041, 187, 10, -1, -1.5], "2502": [-0.025, 0, 187, 3, -2.2, -0.5], "6610": [-0.048, 5e-3, 187, 11, -3, 0.2], "2517": [0.039, 0.01, 187, 20, 3, 0.3], "3036": [0.033, 6e-3, 187, 23, 2.3, 0.3], "3065": [-0.021, 0, 187, 8, -1.5, 0.5] }, "3079": { "3085": [0.035, 0, 24, 4, 2.3, 1.1], "6676": [0.05, 0, 24, 9, 2.1, -0.8], "3742": [0.023, 0, 24, 1, 2.5, -0.5], "4645": [0.027, 0, 24, 6, 1.3, -0.8], "6696": [0.034, 0, 24, 4, 2.1, -1.3], "6699": [0.057, 0, 24, 4, 3.3, -0.8], "6333": [-0.035, 0, 24, 1, -1.7, 1.1], "3142": [0.034, 0, 24, 1, 3.1, -0.5], "3165": [0.02, 0, 24, 1, 1.9, 3.9] }, "3081": { "3072": [-0, 0.037, 182, 15, -0, 2.6], "6657": [-0.022, 0, 182, 3, -2.2, 0.4], "3084": [-0.023, 7e-3, 182, 14, -1.7, 0.7], "3085": [-0.027, 0, 182, 4, -2.6, -1.2], "3089": [-0.015, 0.043, 182, 38, -0.8, 1.5], "6676": [-0.063, -7e-3, 182, 17, -3.5, -0.3], "3094": [-0.028, 0, 182, 2, -2.7, -0.9], "4633": [-0.02, 0, 182, 5, -1.8, 0.7], "4645": [0.022, 0.166, 182, 34, 1.2, 5], "4646": [0.054, -0.039, 182, 25, 3.8, -1.2], "6695": [0.029, 0.107, 182, 13, 2.4, 4.2], "6699": [8e-3, -0.02, 182, 10, 0.7, -0.8], "3118": [-0.026, 0, 182, 8, -2, 1], "3115": [-0.024, 0, 182, 2, -2.4, -2.4], "3135": [0.027, 0.154, 182, 19, 1.9, 9.1], "3153": [-0.021, -1e-3, 182, 19, -1.3, -0], "3157": [-9e-3, -0.031, 182, 14, -0.6, -1.1], "3161": [5e-3, -0.027, 182, 12, 0.5, -1.1], "6333": [0.056, -2e-3, 182, 28, 3.9, -0.1], "6655": [-0.022, -0.021, 182, 13, -1.6, -1.4], "3004": [-0.016, -0.049, 182, 11, -1.3, -1.9], "2503": [1e-3, -0.029, 182, 16, 0, -1.3], "2510": [-0.022, 0, 182, 2, -2.3, -3], "6610": [-0.029, 0, 182, 5, -2.4, -1.5], "2517": [0.095, 0.124, 182, 22, 8.5, 4.9], "3031": [-0.023, 0.042, 182, 35, -1.4, 1.2], "3036": [0.056, 0.151, 182, 27, 3.6, 6.7], "6653": [-0.013, -0.084, 182, 19, -0.9, -2.8] }, "3085": { "3078": [0.029, 0, 26, 6, 1.4, -0.1], "6672": [0.022, 0, 26, 3, 1.2, 0.6], "3089": [-0.041, 0, 26, 1, -1.9, 1], "4645": [-0.024, 0, 26, 1, -1.2, 2], "6333": [0.047, 0, 26, 8, 1.9, 1.7], "3153": [0.024, -3e-3, 26, 10, 0.8, -0.1], "2517": [0.043, 0, 26, 3, 2.6, 0.3], "3033": [0.048, 0, 26, 5, 3, -1], "3065": [0.027, 0, 26, 4, 1.5, -0.7] }, "3086": { "3087": [0.027, 0.03, 198, 10, 2.7, 1.2], "6672": [9e-3, 0.045, 198, 10, 0.9, 1.8], "3089": [0.028, -0.03, 198, 75, 1.3, -1], "3100": [1e-3, 0.024, 198, 10, 0.1, 0.9], "4646": [0.057, -8e-3, 198, 33, 3.5, -0.2], "3135": [0.02, 9e-3, 198, 27, 1.2, 0.6], "3153": [-0.011, -0.024, 198, 18, -0.8, -0.8], "3157": [0.013, -0.025, 198, 25, 0.7, -0.8], "6333": [0.015, 0.023, 198, 16, 1.2, 0.8], "3003": [-5e-3, -0.043, 198, 10, -0.4, -1.6], "3004": [0, 0.021, 198, 11, 0, 0.7], "2503": [4e-3, 0.029, 198, 30, 0.2, 1.1], "2517": [0.029, 0.023, 198, 12, 3.1, 0.9], "3031": [-0.023, -0.041, 198, 18, -1.8, -1.2], "3065": [1e-3, -0.023, 198, 10, 0.1, -1] }, "3088": { "3078": [0.018, 0.036, 90, 10, 1.1, 1.6], "6665": [-0.021, 0, 90, 1, -1.4, 3.1], "3084": [-0.026, 0.011, 90, 14, -1.3, 0.9], "3089": [0.039, -0.037, 90, 30, 1.7, -1.2], "4645": [0.012, -0.034, 90, 21, 0.6, -1], "4646": [0.037, 0.051, 90, 16, 1.8, 1.6], "3118": [-0.033, 0, 90, 4, -1.8, 0], "6333": [0.035, -6e-3, 90, 10, 2.2, -0.3], "3430": [0.021, 0, 90, 2, 2, -0.6], "3036": [0.021, 0, 90, 8, 1.5, 0.6], "3065": [0.011, -0.043, 90, 11, 0.6, -1.8], "6655": [0.044, 6e-3, 90, 22, 2.1, 0.4] }, "3094": { "3075": [0.022, -3e-3, 66, 11, 1, -0.1], "6664": [-0.022, 0, 66, 3, -1.2, -0.9], "6665": [0.02, 0, 66, 6, 1.1, -0.9], "3083": [0.035, -0.032, 66, 11, 1.6, -1.1], "3084": [0.112, -1e-3, 66, 32, 4.6, -0.1], "3089": [-0.044, -0.016, 66, 16, -1.6, -0.6], "4633": [0.08, 0.012, 66, 16, 3.7, 0.4], "4645": [-0.057, 0, 66, 8, -2.2, -0.4], "4646": [-0.043, 0, 66, 3, -2, 1.7], "3118": [-0.07, 0, 66, 1, -3.4, 0.4], "3135": [-0.028, 0, 66, 3, -1.4, -0.5], "2504": [-0.02, 0, 66, 2, -1.2, 1], "8010": [0.021, 0, 66, 2, 1.9, -0.5], "2510": [0.036, 0, 66, 9, 2.1, -1.2], "3152": [-0.022, 0, 66, 1, -1.5, 0.4], "3065": [0.032, -0.019, 66, 14, 1.4, -0.7], "6655": [-0.037, 0, 66, 2, -2, -3.2] }, "3116": { "3072": [-0.021, 0, 139, 5, -1.5, 1.7], "3084": [-0.025, 7e-3, 139, 10, -1.6, 0.6], "3087": [0.029, -0.022, 139, 13, 2.1, -1], "3089": [0.061, -0.017, 139, 41, 2.8, -0.6], "6676": [-0.026, 0, 139, 9, -1.7, -1.2], "4645": [-8e-3, 0.072, 139, 20, -0.4, 2.6], "3118": [-0.022, 0, 139, 6, -1.6, 0.2], "3124": [-3e-3, 0.022, 139, 11, -0.2, 0.8], "3153": [2e-3, -0.02, 139, 33, 0.1, -0.6], "3004": [-0.025, 0, 139, 2, -2.2, -1.5], "2503": [0.025, 0.03, 139, 18, 1.9, 1.2], "2510": [2e-3, -0.027, 139, 12, 0.1, -1.1], "2517": [0.029, 4e-3, 139, 12, 2.3, 0.2], "3031": [2e-3, -0.062, 139, 27, 0.1, -1.8], "3036": [0.016, -0.021, 139, 12, 1.1, -1] }, "3118": { "3075": [-0.024, 0, 57, 2, -1.3, -0.8], "3084": [-0.03, 0, 57, 7, -1.4, 0.3], "3089": [0.04, -0.065, 57, 25, 1.3, -2.3], "4646": [0.045, 0.026, 57, 13, 1.9, 0.9], "3118": [0.025, 0.014, 57, 17, 1, 0.6], "6695": [0.034, 0, 57, 3, 3, -0.1], "3135": [0.041, 2e-3, 57, 10, 1.8, 0.1], "3031": [0.021, 0, 57, 6, 1.5, -0.8], "3165": [0.025, 0, 57, 4, 1.5, -0.4], "6653": [0.028, 0.036, 57, 15, 1.3, 1.3] }, "3121": { "3075": [-0.022, 0, 28, 3, -0.9, -0.9], "6665": [0.031, 0, 28, 5, 1.5, 1], "3089": [-0.021, 0, 28, 4, -0.9, 0], "3109": [0.041, 0, 28, 1, 3.2, -0.4], "3110": [0.039, 0, 28, 3, 2.7, 0.7], "4645": [-0.022, 0, 28, 2, -1, -1], "3504": [0.039, 0, 28, 5, 2.5, 0.3], "6616": [0.034, 0, 28, 4, 2.4, -0.9] }, "3123": { "3085": [-0.029, 0, 59, 1, -2.1, -1.6], "6676": [0.103, -0.011, 59, 34, 3.2, -0.4], "6694": [0.022, 0, 59, 6, 1.1, -0.5], "6696": [0.123, -0.011, 59, 19, 6.1, -0.4], "6697": [0.042, -0.011, 59, 16, 1.9, -0.5], "6695": [-0.03, 0, 59, 2, -1.5, -1], "4645": [0.02, 0, 59, 3, 2.3, 1.2], "3153": [-0.02, -0.058, 59, 10, -0.8, -2.3], "3031": [0.03, -0.016, 59, 35, 1.1, -0.5], "3161": [-0.02, 0, 59, 2, -1.3, 2.4], "2523": [-0.022, 0, 59, 2, -1.3, -0.2], "3036": [0.038, -6e-3, 59, 18, 1.3, -0.3], "3430": [0.032, 0, 59, 4, 2.8, 0.3] }, "3129": { "3075": [0.027, -0.033, 63, 13, 1, -1.3], "3078": [-0.02, 0, 63, 4, -1.2, -1], "6665": [0.079, -0.052, 63, 14, 3.9, -2], "3083": [-0.03, 0, 63, 6, -1.3, 0.2], "3084": [0.108, 0.021, 63, 34, 3.9, 1.4], "3089": [-0.056, 0, 63, 2, -2.8, -0.9], "6676": [-0.022, 0, 63, 1, -1.6, 0.7], "3748": [0.032, 0, 63, 5, 1.8, 2.1], "4645": [-0.038, 0, 63, 2, -2.1, -0.9], "3110": [0.037, 0, 63, 6, 2.5, 3.2], "3118": [-0.03, 0, 63, 2, -2, 0.5], "3119": [-0.024, 0, 63, 3, -1.4, -0], "6333": [0.063, 0.029, 63, 15, 2.8, 1.1], "2504": [-0.022, 0, 63, 3, -1.1, -1.2], "4646": [-0.028, 0, 63, 1, -1.8, 1.1], "6610": [-0.023, 0, 63, 6, -1.1, -1.5], "3157": [-0.027, 0, 63, 1, -1.6, -0.7], "3053": [-0.034, 0, 63, 1, -2, -0.3], "6653": [-0.021, 0, 63, 3, -1.4, -1.4] }, "3131": { "3078": [-0, 0.029, 138, 10, -0, 1.4], "3085": [2e-3, -0.022, 138, 23, 0.1, -0.8], "6672": [-0.01, -0.038, 138, 11, -0.6, -1.3], "6673": [-0.022, 0, 138, 4, -1.6, 0.6], "3089": [-0.039, 0, 138, 3, -2.6, 0.7], "6676": [-2e-3, 0.028, 138, 24, -0.1, 1.2], "4645": [-0.023, 0, 138, 3, -1.8, 0.6], "3153": [0.017, -0.068, 138, 42, 0.7, -2.1], "3156": [-0.024, 0, 138, 1, -2, -0.2], "6333": [0.046, 0.013, 138, 26, 2.4, 0.5], "3302": [8e-3, 0.028, 138, 11, 0.5, 2.3], "3430": [0.027, 0, 138, 8, 3, 0.6], "3004": [-0.02, 0, 138, 1, -2, 0.5], "2510": [-0.02, 0, 138, 6, -1.6, -1], "6610": [-0.022, -4e-3, 138, 10, -1.4, -0.2], "3031": [0.023, -0.06, 138, 63, 1.1, -1.7], "3032": [0.086, -3e-3, 138, 33, 4.4, -0.2], "3036": [0.078, 0.041, 138, 34, 3.8, 1.6], "6653": [-0.032, 0, 138, 2, -2.6, -2.2] }, "3132": { "3087": [0.03, 0, 63, 4, 2.3, -1.5], "3089": [-5e-3, -0.05, 63, 14, -0.2, -1.8], "3091": [-0.026, 0, 63, 1, -1.7, 1.8], "6676": [-0.021, 0, 63, 9, -1, 0.1], "6696": [0.026, 0, 63, 5, 2, 2.4], "3115": [0.029, 0, 63, 5, 1.9, -1.4], "3003": [0.027, 0, 63, 6, 2, -1.4], "3135": [-0.027, 0, 63, 1, -1.5, -0.2], "2510": [0.024, 0, 63, 7, 1.7, -1.7], "6610": [-0.028, 0, 63, 1, -1.8, -1.5], "3157": [-0.036, 0, 63, 2, -1.9, 0.9], "3031": [2e-3, -0.072, 63, 19, 0.1, -2.2], "3032": [0.031, 0, 63, 7, 1.9, -1.6] }, "3134": { "3075": [0.077, -0.018, 45, 15, 2.9, -0.8], "6665": [0.054, 0, 45, 7, 2.7, -0.3], "3083": [-0.025, 0, 45, 3, -1.1, -0.2], "3089": [-0.024, 0, 45, 2, -1.3, -0.5], "3748": [-0.023, 0, 45, 2, -1.1, 2], "4645": [-0.029, 0, 45, 1, -1.7, -0.6], "6333": [0.04, 5e-3, 45, 12, 1.6, 0.2], "2501": [-0.025, 0, 45, 1, -1.4, 0.7], "2502": [-0.021, 0, 45, 6, -0.9, 1.3], "3143": [0.021, 0, 45, 6, 1, -0.2], "2504": [0.034, 0, 45, 7, 1.7, -0], "2510": [-0.021, 0, 45, 1, -1.4, 1.7], "3153": [0.023, 0, 45, 9, 1.2, -2], "6610": [0.023, 0, 45, 7, 1.2, 1.1] }, "3150": { "6657": [-0.022, 0, 119, 3, -1.5, -0.5], "3089": [0.1, -0.044, 119, 85, 3.4, -1.5], "4633": [-0.041, 0, 119, 2, -2.8, 0.9], "3100": [-1e-3, -0.078, 119, 13, -0.1, -2.9], "4645": [0.111, -0.028, 119, 74, 3.7, -0.8], "4646": [0.536, 0.095, 119, 106, 20.6, 3.1], "3115": [-0.032, 0, 119, 3, -2.1, -1.1], "3118": [-0.025, 2e-3, 119, 16, -1.1, 0.1], "3135": [0.041, 6e-3, 119, 30, 1.6, 0.4], "3157": [0.013, -0.042, 119, 24, 0.5, -1.3], "6653": [-0.047, 0.015, 119, 13, -2.2, 0.5], "6655": [0.046, 0.012, 119, 52, 1.7, 0.6] }, "3159": { "3087": [0.026, 0, 11, 1, 2.4, 0.3], "3089": [-0.027, 0, 11, 1, -1.5, -0.7], "6676": [0.027, 0, 11, 4, 1.4, 0.7], "4646": [0.028, 0, 11, 3, 1.7, 0.7], "6696": [0.036, 0, 11, 3, 2.9, -1.2], "3118": [0.022, 0, 11, 2, 1.6, -0.9], "3036": [0.022, 0, 11, 3, 1.2, 0.7], "3065": [0.021, 0, 11, 2, 1.6, -0.6], "6655": [0.023, 0, 11, 3, 1.4, -2.1] }, "3163": { "3222": [0.045, 0, 43, 4, 2.6, 0.4], "3107": [-0.045, 0, 43, 4, -1.6, 0.9], "4011": [0.025, 0, 43, 5, 1.1, -1.3], "3116": [-0.024, 0, 43, 1, -1.7, -1.4], "3118": [-0.052, 0, 43, 1, -2.4, 0.2], "3504": [0.087, -0.014, 43, 20, 2.8, -0.5], "6616": [0.086, -0.022, 43, 14, 3.3, -0.9], "6617": [0.067, 0, 43, 30, 2.3, 0], "6620": [-0.029, 0, 43, 4, -1.1, -0.2], "6621": [0.066, 9e-3, 43, 17, 2.1, 0.8], "2526": [0.093, -0.033, 43, 32, 3.1, -1], "2524": [-0.022, 0, 43, 1, -1.2, 1], "3165": [-0.02, 0, 43, 1, -1.1, -0.2], "6653": [-0.03, 0, 43, 1, -1.6, -0.8], "6655": [-0.023, 0, 43, 6, -0.9, 0.8] }, "3170": { "6665": [0.017, -0.035, 207, 11, 1.6, -1.6], "3083": [-2e-3, -0.031, 207, 12, -0.1, -1.1], "6672": [-0.03, 0, 207, 3, -2.6, 0.8], "3089": [0.047, -2e-3, 207, 57, 2.7, -0.1], "3100": [-0.02, 0, 207, 5, -1.9, -0.6], "6692": [0.019, -0.052, 207, 14, 1.9, -1.9], "4645": [0.021, -0.011, 207, 40, 1.3, -0.3], "3116": [-5e-3, -0.057, 207, 10, -0.5, -2.2], "3118": [-8e-3, 0.059, 207, 14, -0.6, 2.3], "3153": [-0.012, -0.042, 207, 21, -0.8, -1.4], "3161": [0.028, -8e-3, 207, 19, 2.4, -0.3], "6333": [0.019, -0.028, 207, 24, 1.3, -0.9], "2502": [7e-3, -0.029, 207, 12, 0.6, -1], "6610": [-0.034, 0, 207, 5, -3, 0], "2517": [0.033, 0.026, 207, 16, 3, 1], "3031": [0.019, -0.046, 207, 51, 1.2, -1.3], "3033": [0.01, 0.028, 207, 12, 0.8, 1.5], "3036": [0.024, -0.01, 207, 25, 1.6, -0.4], "3065": [5e-3, 0.043, 207, 10, 0.4, 2.1] }, "3171": { "3075": [-0.053, 0, 65, 3, -2.4, 0.8], "3083": [0.018, -0.029, 65, 12, 0.8, -1.1], "6676": [-0.03, 0, 65, 2, -1.9, 0.5], "4633": [-0.033, 0, 65, 1, -2, 0.6], "3118": [0.028, 0, 65, 9, 1.5, -0], "3119": [-0.021, 0, 65, 0, -1.3, 0], "3124": [0.021, 0, 65, 3, 1.7, 1.2], "3165": [0.035, 0, 65, 5, 2.3, -0.7], "4005": [0.029, 0, 65, 6, 2.2, 1.4], "2502": [5e-3, 0.038, 65, 10, 0.2, 1.4], "3031": [-0.031, 0, 65, 4, -1.8, -0.2], "3065": [0.039, -0.014, 65, 11, 2.1, -0.6], "3068": [-0.022, 0, 65, 1, -1.4, -1.7], "6653": [0.039, -2e-3, 65, 15, 2, -0.1] }, "3172": { "6664": [-0.026, 0, 60, 1, -1.7, -1], "3083": [0.022, 0, 60, 5, 1.3, 1.4], "3084": [-0.039, 0, 60, 8, -2.1, 0.5], "3089": [0.028, -1e-3, 60, 18, 1.1, -0.1], "6676": [-0.037, 0, 60, 2, -2.1, 0.8], "4645": [0.023, 0.03, 60, 13, 1, 1.2], "4646": [0.026, 0, 60, 4, 1.7, -0.2], "3135": [0.024, 0, 60, 7, 1.3, -1.1], "3157": [0.03, 0, 60, 7, 1.5, 0.4], "3302": [0.021, 0, 60, 4, 1.6, -0.6], "2503": [0.033, 0.013, 60, 13, 1.7, 0.7], "6653": [0.035, -3e-3, 60, 15, 1.6, -0.1], "6655": [-0.027, 0, 60, 3, -1.5, 0.3] }, "3176": { "6664": [-9e-3, -0.051, 330, 12, -0.9, -1.7], "6665": [0.017, -0.054, 330, 20, 1.7, -2.1], "3083": [9e-3, -0.023, 330, 28, 0.8, -0.7], "3084": [-7e-3, 0.021, 330, 58, -0.5, 1.5], "3089": [0.037, -3e-3, 330, 86, 2.3, -0.1], "6676": [-0.027, 0.011, 330, 34, -2.1, 0.4], "4633": [2e-3, -0.028, 330, 17, 0.2, -1], "6692": [0.01, -0.049, 330, 15, 1.3, -1.8], "6696": [-1e-3, -0.053, 330, 15, -0.1, -1.8], "3116": [4e-3, -0.068, 330, 22, 0.4, -2.2], "6697": [-2e-3, 0.023, 330, 29, -0.2, 1.1], "3124": [6e-3, 0.029, 330, 11, 0.8, 1.1], "3153": [-0.011, -0.024, 330, 32, -0.9, -0.7], "3302": [0.015, -0.023, 330, 15, 2, -1.3], "3003": [9e-3, -0.048, 330, 18, 1, -1.6], "6610": [-0.025, 0, 330, 8, -2.9, 0.2], "2517": [0.023, 0.021, 330, 17, 2.9, 0.8], "3031": [0, -0.048, 330, 62, 0, -1.4], "3033": [7e-3, 0.026, 330, 14, 0.8, 1.4], "6617": [-0.01, -0.035, 330, 12, -1.5, -1.5], "2526": [-7e-3, -0.045, 330, 13, -1, -1.6], "3065": [0.011, 0.03, 330, 28, 1, 1] }, "3263": { "3075": [0.02, 0, 22, 9, 0.7, -1], "3748": [0.026, 0, 22, 3, 1.8, 1.7], "3109": [0.024, 0, 22, 0, 2.8, 0], "6695": [0.025, 0, 22, 1, 3, -0.7], "3143": [0.03, 0, 22, 4, 1.3, 1.3], "3068": [-0.022, 0, 22, 1, -1.1, -1.1] } } };
 
   // src/data/augment-type-switch.json
   var augment_type_switch_default = {
@@ -2749,6 +3486,6440 @@ var DeepEngine = (() => {
     }
   };
 
+  // src/data/upgrade-timing.json
+  var upgrade_timing_default = {
+    about: "Upgrade augments whose simulator timing moves the upgraded item earlier on this champion (research/breakpoints/upgrade_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot it wins with the augment, without = without it (null: never). Only augments Nico approved: Upgrade Sheen (2026-11-28).",
+    made: "2026-11-28",
+    augments: {
+      "1996": {
+        ahri: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        hecarim: {
+          item: 3078,
+          slot: 1,
+          without: 2
+        },
+        quinn: {
+          item: 3508,
+          slot: 3,
+          without: null
+        },
+        syndra: {
+          item: 3100,
+          slot: 1,
+          without: 5
+        },
+        aurelionsol: {
+          item: 2510,
+          slot: 2,
+          without: null
+        },
+        zoe: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kaisa: {
+          item: 2510,
+          slot: 1,
+          without: 2
+        },
+        velkoz: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        akshan: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        taliyah: {
+          item: 3100,
+          slot: 2,
+          without: 4
+        },
+        tristana: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        belveth: {
+          item: 3078,
+          slot: 1,
+          without: null
+        },
+        missfortune: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        jinx: {
+          item: 3508,
+          slot: 4,
+          without: null
+        },
+        viego: {
+          item: 3078,
+          slot: 1,
+          without: 3
+        },
+        senna: {
+          item: 3508,
+          slot: 4,
+          without: 5
+        },
+        lucian: {
+          item: 3508,
+          slot: 3,
+          without: 5
+        },
+        evelynn: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        kassadin: {
+          item: 3100,
+          slot: 2,
+          without: 3
+        },
+        gangplank: {
+          item: 3508,
+          slot: 1,
+          without: 3
+        },
+        taric: {
+          item: 6662,
+          slot: 1,
+          without: 2
+        },
+        veigar: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        caitlyn: {
+          item: 3508,
+          slot: 3,
+          without: 6
+        },
+        elise: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        orianna: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        rumble: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        vayne: {
+          item: 3508,
+          slot: 2,
+          without: 5
+        },
+        leblanc: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        nidalee: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        heimerdinger: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        gragas: {
+          item: 3100,
+          slot: 4,
+          without: 5
+        },
+        vladimir: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        ezreal: {
+          item: 3078,
+          slot: 2,
+          without: null
+        },
+        garen: {
+          item: 3078,
+          slot: 2,
+          without: 3
+        },
+        aurora: {
+          item: 2510,
+          slot: 6,
+          without: null
+        },
+        smolder: {
+          item: 3508,
+          slot: 2,
+          without: 3
+        },
+        malzahar: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        hwei: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kogmaw: {
+          item: 2510,
+          slot: 5,
+          without: 6
+        },
+        lux: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        }
+      }
+    }
+  };
+
+  // src/data/converter-timing.json
+  var converter_timing_default = {
+    augments: {
+      "2010": {
+        akshan: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -5.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.3
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -2.5
+          }
+        },
+        aphelios: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.9
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0
+          }
+        },
+        ashe: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: 5.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.9
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 1.5
+          }
+        },
+        azir: {
+          "3085": {
+            slot: 5,
+            without: 5,
+            gain: 1.7
+          },
+          "3153": {
+            slot: 5,
+            without: null,
+            gain: 2
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0
+          }
+        },
+        belveth: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.9
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2.2
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: null
+          }
+        },
+        briar: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.2
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: 0.1
+          }
+        },
+        caitlyn: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 1.3
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 10.1
+          },
+          "6672": {
+            slot: 4,
+            without: 5,
+            gain: 0.7
+          }
+        },
+        corki: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0.8
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 9.1
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 0.6
+          }
+        },
+        draven: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -2.1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.2
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.1
+          }
+        },
+        ezreal: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 2.6
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.8
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 0.1
+          }
+        },
+        gangplank: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.4
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: 1
+          }
+        },
+        garen: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.4
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.4
+          }
+        },
+        gnar: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: -1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.8
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.7
+          }
+        },
+        graves: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.1
+          }
+        },
+        jhin: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.5
+          },
+          "3153": {
+            slot: 4,
+            without: 4,
+            gain: 4.9
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.8
+          }
+        },
+        jinx: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 9.3
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.1
+          }
+        },
+        kaisa: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 3.3
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.4
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 2
+          }
+        },
+        kalista: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -0.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 1.6
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.9
+          }
+        },
+        kayle: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 1.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2.7
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.3
+          }
+        },
+        kennen: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.8
+          },
+          "3153": {
+            slot: 4,
+            without: 4,
+            gain: 1.9
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.7
+          }
+        },
+        kindred: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -6.1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.3
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.7
+          }
+        },
+        kogmaw: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -0.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: null
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.2
+          }
+        },
+        lucian: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.6
+          },
+          "6672": {
+            slot: 4,
+            without: 5,
+            gain: 0.9
+          }
+        },
+        masteryi: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.6
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -1.1
+          }
+        },
+        missfortune: {
+          "3085": {
+            slot: 3,
+            without: 5,
+            gain: 2.3
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.4
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 1.3
+          }
+        },
+        nilah: {
+          "3085": {
+            slot: null,
+            without: 4,
+            gain: -0.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 14.7
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 1.7
+          }
+        },
+        nocturne: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.3
+          },
+          "3153": {
+            slot: 1,
+            without: 2,
+            gain: 3.9
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.2
+          }
+        },
+        quinn: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -6
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.8
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.6
+          }
+        },
+        rengar: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.2
+          },
+          "6672": {
+            slot: 2,
+            without: 5,
+            gain: 0.6
+          }
+        },
+        samira: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -0
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.1
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.8
+          }
+        },
+        senna: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -2.5
+          },
+          "3153": {
+            slot: 1,
+            without: 2,
+            gain: 6.3
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -1.6
+          }
+        },
+        shaco: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 11.5
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 2.6
+          }
+        },
+        sivir: {
+          "3085": {
+            slot: 3,
+            without: 2,
+            gain: -2.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 12.7
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.6
+          }
+        },
+        smolder: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.2
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.7
+          }
+        },
+        teemo: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.3
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.9
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 1.3
+          }
+        },
+        tristana: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -1.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 10.9
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.9
+          }
+        },
+        tryndamere: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: null
+          },
+          "6672": {
+            slot: 4,
+            without: 2,
+            gain: -1.1
+          }
+        },
+        twistedfate: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.9
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 4.6
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 1.8
+          }
+        },
+        twitch: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.1
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 0.2
+          }
+        },
+        udyr: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.6
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.9
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 1.4
+          }
+        },
+        urgot: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: 0.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2.5
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 0.4
+          }
+        },
+        varus: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 1.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.1
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.7
+          }
+        },
+        vayne: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: null
+          },
+          "6672": {
+            slot: 5,
+            without: 4,
+            gain: -1.4
+          }
+        },
+        vi: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -1.3
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.7
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.2
+          }
+        },
+        viego: {
+          "3085": {
+            slot: null,
+            without: 3,
+            gain: -4
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.9
+          },
+          "6672": {
+            slot: 3,
+            without: 1,
+            gain: -1.6
+          }
+        },
+        xayah: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -1.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 9.8
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -0.7
+          }
+        },
+        yasuo: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 15.8
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 2.9
+          }
+        },
+        yone: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.1
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 12.7
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 2.3
+          }
+        },
+        yunara: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.9
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.1
+          },
+          "6672": {
+            slot: 6,
+            without: 6,
+            gain: 0.1
+          }
+        },
+        zeri: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -0.8
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.3
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: 0.5
+          }
+        }
+      }
+    },
+    about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.",
+    made: "2026-11-29"
+  };
+
+  // src/data/augment-opens.json
+  var augment_opens_default = {
+    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision (simulator, estimated; research/breakpoints/opens_rule.py). Pairs real holders contradict are left out.",
+    augments: {
+      "1030": {
+        alistar: {
+          alts: [],
+          gain: 2.9,
+          item: 2065,
+          slot: 3,
+          vs: 2502
+        },
+        amumu: {
+          alts: [
+            3102,
+            4628
+          ],
+          gain: 2.7,
+          item: 4629,
+          slot: 4,
+          vs: 6696
+        },
+        annie: {
+          alts: [],
+          gain: 4.9,
+          item: 2522,
+          slot: 2,
+          vs: 6653
+        },
+        blitzcrank: {
+          alts: [
+            3504,
+            3116
+          ],
+          gain: 5.9,
+          item: 6621,
+          slot: 2,
+          vs: 3119
+        },
+        braum: {
+          alts: [
+            3102,
+            3157,
+            3116
+          ],
+          gain: 7.5,
+          item: 2522,
+          slot: 2,
+          vs: 3083
+        },
+        chogath: {
+          alts: [],
+          gain: 2.2,
+          item: 6616,
+          slot: 3,
+          vs: 2502
+        },
+        ekko: {
+          alts: [],
+          gain: 7,
+          item: 2522,
+          slot: 2,
+          vs: 4645
+        },
+        evelynn: {
+          alts: [
+            2522
+          ],
+          gain: 20.5,
+          item: 6657,
+          slot: 3,
+          vs: 3089
+        },
+        jax: {
+          alts: [],
+          gain: 8.5,
+          item: 2522,
+          slot: 3,
+          vs: 6333
+        },
+        karma: {
+          alts: [],
+          gain: 2.9,
+          item: 8010,
+          slot: 4,
+          vs: 3118
+        },
+        kassadin: {
+          alts: [],
+          gain: 2.3,
+          item: 4646,
+          slot: 2,
+          vs: 3003
+        },
+        katarina: {
+          alts: [
+            3137,
+            2503,
+            4629
+          ],
+          gain: 5.8,
+          item: 6655,
+          slot: 4,
+          vs: 6333
+        },
+        kayle: {
+          alts: [],
+          gain: 2.7,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        kogmaw: {
+          alts: [
+            4005,
+            124011
+          ],
+          gain: 4.5,
+          item: 8010,
+          slot: 3,
+          vs: 3085
+        },
+        locke: {
+          alts: [],
+          gain: 8.3,
+          item: 2522,
+          slot: 2,
+          vs: 4645
+        },
+        maokai: {
+          alts: [
+            3102,
+            3152
+          ],
+          gain: 4.6,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        milio: {
+          alts: [],
+          gain: 6.3,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        morgana: {
+          alts: [],
+          gain: 2.4,
+          item: 6621,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [],
+          gain: 4.8,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        nautilus: {
+          alts: [],
+          gain: 4.5,
+          item: 6616,
+          slot: 3,
+          vs: 2502
+        },
+        rakan: {
+          alts: [
+            3157,
+            2522,
+            124011
+          ],
+          gain: 13.9,
+          item: 3102,
+          slot: 3,
+          vs: 2502
+        },
+        sejuani: {
+          alts: [],
+          gain: 4,
+          item: 3504,
+          slot: 2,
+          vs: 3083
+        },
+        sona: {
+          alts: [],
+          gain: 2.9,
+          item: 4629,
+          slot: 4,
+          vs: 123430
+        },
+        soraka: {
+          alts: [
+            3157
+          ],
+          gain: 6,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        taliyah: {
+          alts: [
+            4005
+          ],
+          gain: 6.2,
+          item: 4633,
+          slot: 2,
+          vs: 6653
+        },
+        taric: {
+          alts: [],
+          gain: 4.9,
+          item: 4005,
+          slot: 2,
+          vs: 3119
+        },
+        thresh: {
+          alts: [
+            124011,
+            3102,
+            3157
+          ],
+          gain: 9.5,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        udyr: {
+          alts: [
+            2522
+          ],
+          gain: 10.4,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        xerath: {
+          alts: [],
+          gain: 7.7,
+          item: 2522,
+          slot: 4,
+          vs: 4628
+        },
+        xinzhao: {
+          alts: [],
+          gain: 3.9,
+          item: 3100,
+          slot: 2,
+          vs: 2510
+        },
+        zac: {
+          alts: [],
+          gain: 5.4,
+          item: 3116,
+          slot: 2,
+          vs: 2502
+        }
+      },
+      "1048": {
+        aatrox: {
+          alts: [
+            6673
+          ],
+          gain: 2.3,
+          item: 2523,
+          slot: 2,
+          vs: 6333
+        },
+        ambessa: {
+          alts: [],
+          gain: 2.7,
+          item: 3046,
+          slot: 4,
+          vs: 3161
+        },
+        annie: {
+          alts: [
+            3508
+          ],
+          gain: 5.2,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        aurelionsol: {
+          alts: [
+            3039,
+            3046,
+            2523
+          ],
+          gain: 4.3,
+          item: 3095,
+          slot: 4,
+          vs: 6657
+        },
+        bard: {
+          alts: [],
+          gain: 3.8,
+          item: 3508,
+          slot: 2,
+          vs: 3100
+        },
+        brand: {
+          alts: [
+            3033
+          ],
+          gain: 2.6,
+          item: 6673,
+          slot: 3,
+          vs: 3116
+        },
+        braum: {
+          alts: [],
+          gain: 2.6,
+          item: 123430,
+          slot: 3,
+          vs: 2502
+        },
+        cassiopeia: {
+          alts: [
+            6675
+          ],
+          gain: 5.5,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        chogath: {
+          alts: [],
+          gain: 5,
+          item: 6673,
+          slot: 3,
+          vs: 2502
+        },
+        drmundo: {
+          alts: [],
+          gain: 4.1,
+          item: 123430,
+          slot: 4,
+          vs: 2517
+        },
+        elise: {
+          alts: [],
+          gain: 5.4,
+          item: 6675,
+          slot: 4,
+          vs: 3089
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 7.1,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        gragas: {
+          alts: [],
+          gain: 4.2,
+          item: 6675,
+          slot: 3,
+          vs: 3089
+        },
+        hecarim: {
+          alts: [],
+          gain: 2.6,
+          item: 3046,
+          slot: 3,
+          vs: 2517
+        },
+        heimerdinger: {
+          alts: [
+            3033,
+            6673,
+            3046
+          ],
+          gain: 4.2,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        hwei: {
+          alts: [],
+          gain: 5.1,
+          item: 6675,
+          slot: 2,
+          vs: 6653
+        },
+        illaoi: {
+          alts: [],
+          gain: 3.5,
+          item: 123430,
+          slot: 4,
+          vs: 6333
+        },
+        janna: {
+          alts: [],
+          gain: 3.8,
+          item: 3033,
+          slot: 2,
+          vs: 2526
+        },
+        kaisa: {
+          alts: [
+            2512,
+            3094
+          ],
+          gain: 21.6,
+          item: 6673,
+          slot: 2,
+          vs: 4645
+        },
+        karthus: {
+          alts: [],
+          gain: 3.3,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        kennen: {
+          alts: [
+            3036
+          ],
+          gain: 3.2,
+          item: 123430,
+          slot: 4,
+          vs: 3157
+        },
+        ksante: {
+          alts: [],
+          gain: 6.1,
+          item: 123430,
+          slot: 2,
+          vs: 2502
+        },
+        lillia: {
+          alts: [],
+          gain: 4,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        lissandra: {
+          alts: [],
+          gain: 2,
+          item: 6675,
+          slot: 4,
+          vs: 3157
+        },
+        locke: {
+          alts: [],
+          gain: 2.2,
+          item: 3036,
+          slot: 4,
+          vs: 4646
+        },
+        lulu: {
+          alts: [
+            123430
+          ],
+          gain: 4.7,
+          item: 6675,
+          slot: 4,
+          vs: 3153
+        },
+        lux: {
+          alts: [],
+          gain: 3.2,
+          item: 3508,
+          slot: 4,
+          vs: 3118
+        },
+        malzahar: {
+          alts: [
+            2512,
+            3046,
+            3039
+          ],
+          gain: 4.5,
+          item: 3033,
+          slot: 2,
+          vs: 3116
+        },
+        maokai: {
+          alts: [],
+          gain: 3.7,
+          item: 123430,
+          slot: 4,
+          vs: 3004
+        },
+        milio: {
+          alts: [],
+          gain: 3.3,
+          item: 6675,
+          slot: 3,
+          vs: 3504
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 2.3,
+          item: 3095,
+          slot: 2,
+          vs: 4633
+        },
+        morgana: {
+          alts: [
+            2512,
+            3095,
+            3046
+          ],
+          gain: 6.6,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        nasus: {
+          alts: [
+            3094
+          ],
+          gain: 6.9,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        neeko: {
+          alts: [],
+          gain: 2.9,
+          item: 123430,
+          slot: 4,
+          vs: 3118
+        },
+        olaf: {
+          alts: [],
+          gain: 2.2,
+          item: 123430,
+          slot: 2,
+          vs: 6631
+        },
+        poppy: {
+          alts: [
+            3095
+          ],
+          gain: 2.6,
+          item: 6675,
+          slot: 4,
+          vs: 126697
+        },
+        rakan: {
+          alts: [
+            3033,
+            2512,
+            2523
+          ],
+          gain: 5.3,
+          item: 3039,
+          slot: 3,
+          vs: 2502
+        },
+        rell: {
+          alts: [
+            123430
+          ],
+          gain: 6.5,
+          item: 3039,
+          slot: 3,
+          vs: 2502
+        },
+        sejuani: {
+          alts: [],
+          gain: 3.3,
+          item: 3094,
+          slot: 3,
+          vs: 2502
+        },
+        seraphine: {
+          alts: [
+            3094
+          ],
+          gain: 4,
+          item: 3039,
+          slot: 3,
+          vs: 3116
+        },
+        shyvana: {
+          alts: [
+            3036
+          ],
+          gain: 4.6,
+          item: 6675,
+          slot: 2,
+          vs: 2510
+        },
+        sion: {
+          alts: [],
+          gain: 9.5,
+          item: 3039,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [],
+          gain: 2.5,
+          item: 6675,
+          slot: 2,
+          vs: 3083
+        },
+        soraka: {
+          alts: [
+            6675
+          ],
+          gain: 3.8,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        swain: {
+          alts: [],
+          gain: 7.1,
+          item: 3039,
+          slot: 2,
+          vs: 2502
+        },
+        taliyah: {
+          alts: [],
+          gain: 2.4,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        thresh: {
+          alts: [
+            123430,
+            3033,
+            3039
+          ],
+          gain: 3.7,
+          item: 6673,
+          slot: 3,
+          vs: 2502
+        },
+        veigar: {
+          alts: [],
+          gain: 2.9,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        yasuo: {
+          alts: [],
+          gain: 7.2,
+          item: 3039,
+          slot: 2,
+          vs: 123430
+        },
+        yorick: {
+          alts: [
+            123430
+          ],
+          gain: 4,
+          item: 3039,
+          slot: 3,
+          vs: 6662
+        },
+        yuumi: {
+          alts: [
+            3046,
+            2512,
+            3094
+          ],
+          gain: 6.9,
+          item: 3039,
+          slot: 3,
+          vs: 6621
+        },
+        zaahen: {
+          alts: [],
+          gain: 3.6,
+          item: 123430,
+          slot: 3,
+          vs: 2517
+        },
+        zac: {
+          alts: [],
+          gain: 3.8,
+          item: 3094,
+          slot: 2,
+          vs: 2502
+        },
+        zilean: {
+          alts: [
+            3033,
+            6673,
+            3046
+          ],
+          gain: 5.4,
+          item: 123430,
+          slot: 4,
+          vs: 3003
+        },
+        zyra: {
+          alts: [
+            123430
+          ],
+          gain: 4.7,
+          item: 6675,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "1129": {
+        akali: {
+          alts: [],
+          gain: 8.6,
+          item: 3124,
+          slot: 4,
+          vs: 4646
+        },
+        ekko: {
+          alts: [],
+          gain: 5.4,
+          item: 3124,
+          slot: 4,
+          vs: 3135
+        },
+        gragas: {
+          alts: [],
+          gain: 5.9,
+          item: 3124,
+          slot: 4,
+          vs: 4646
+        },
+        shaco: {
+          alts: [],
+          gain: 3.8,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        soraka: {
+          alts: [],
+          gain: 3.4,
+          item: 3087,
+          slot: 2,
+          vs: 2526
+        },
+        taric: {
+          alts: [],
+          gain: 3.7,
+          item: 3124,
+          slot: 4,
+          vs: 3153
+        },
+        udyr: {
+          alts: [],
+          gain: 4.4,
+          item: 3124,
+          slot: 4,
+          vs: 3118
+        },
+        zilean: {
+          alts: [],
+          gain: 4,
+          item: 3046,
+          slot: 4,
+          vs: 3003
+        }
+      },
+      "1205": {
+        anivia: {
+          alts: [],
+          gain: 4,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        annie: {
+          alts: [
+            3161,
+            6692,
+            3074
+          ],
+          gain: 7.9,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        aurelionsol: {
+          alts: [
+            3031,
+            3508,
+            3087
+          ],
+          gain: 4.8,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        azir: {
+          alts: [
+            3078,
+            3072,
+            3095
+          ],
+          gain: 14.4,
+          item: 3032,
+          slot: 2,
+          vs: 6653
+        },
+        brand: {
+          alts: [
+            3142,
+            6673,
+            4004
+          ],
+          gain: 9.5,
+          item: 3072,
+          slot: 3,
+          vs: 3116
+        },
+        cassiopeia: {
+          alts: [
+            6692,
+            3074,
+            3508
+          ],
+          gain: 11.9,
+          item: 3161,
+          slot: 3,
+          vs: 6653
+        },
+        ezreal: {
+          alts: [],
+          gain: 4.1,
+          item: 6692,
+          slot: 4,
+          vs: 6676
+        },
+        fiddlesticks: {
+          alts: [
+            6692,
+            3161,
+            2517
+          ],
+          gain: 9.1,
+          item: 3074,
+          slot: 2,
+          vs: 6653
+        },
+        fizz: {
+          alts: [],
+          gain: 2.4,
+          item: 6692,
+          slot: 4,
+          vs: 6655
+        },
+        gangplank: {
+          alts: [
+            6672,
+            3124
+          ],
+          gain: 17.4,
+          item: 3302,
+          slot: 3,
+          vs: 3031
+        },
+        gragas: {
+          alts: [],
+          gain: 3.2,
+          item: 3161,
+          slot: 4,
+          vs: 4646
+        },
+        heimerdinger: {
+          alts: [
+            6692,
+            3074,
+            6696
+          ],
+          gain: 6.7,
+          item: 3161,
+          slot: 2,
+          vs: 6653
+        },
+        hwei: {
+          alts: [
+            6696,
+            3074,
+            3179
+          ],
+          gain: 8.8,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        ivern: {
+          alts: [
+            6673,
+            6609,
+            3139
+          ],
+          gain: 16.5,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        karthus: {
+          alts: [
+            3161,
+            6692,
+            3074
+          ],
+          gain: 9,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        kassadin: {
+          alts: [
+            3074
+          ],
+          gain: 2.9,
+          item: 6692,
+          slot: 2,
+          vs: 3003
+        },
+        kennen: {
+          alts: [
+            3087,
+            3508,
+            3072
+          ],
+          gain: 7.5,
+          item: 3031,
+          slot: 4,
+          vs: 3157
+        },
+        leblanc: {
+          alts: [],
+          gain: 2.2,
+          item: 3161,
+          slot: 4,
+          vs: 4646
+        },
+        lillia: {
+          alts: [],
+          gain: 4.5,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        lissandra: {
+          alts: [
+            3074,
+            6696,
+            3179
+          ],
+          gain: 7.4,
+          item: 6692,
+          slot: 4,
+          vs: 3157
+        },
+        lulu: {
+          alts: [
+            6609
+          ],
+          gain: 3,
+          item: 3139,
+          slot: 2,
+          vs: 3504
+        },
+        lux: {
+          alts: [
+            3078,
+            6692
+          ],
+          gain: 5.8,
+          item: 3508,
+          slot: 4,
+          vs: 3118
+        },
+        malzahar: {
+          alts: [
+            4004,
+            3814,
+            3139
+          ],
+          gain: 5.9,
+          item: 6695,
+          slot: 2,
+          vs: 3116
+        },
+        mel: {
+          alts: [],
+          gain: 2.1,
+          item: 3161,
+          slot: 2,
+          vs: 4645
+        },
+        milio: {
+          alts: [
+            6609,
+            6695,
+            4004
+          ],
+          gain: 4.8,
+          item: 3161,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [
+            2523,
+            3095,
+            6673
+          ],
+          gain: 8.9,
+          item: 3072,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [
+            126697,
+            3072,
+            6699
+          ],
+          gain: 2.8,
+          item: 6698,
+          slot: 4,
+          vs: 123430
+        },
+        neeko: {
+          alts: [
+            3087,
+            3032,
+            3078
+          ],
+          gain: 3.8,
+          item: 6696,
+          slot: 4,
+          vs: 3118
+        },
+        rakan: {
+          alts: [
+            6333,
+            126697,
+            6699
+          ],
+          gain: 4.9,
+          item: 3156,
+          slot: 3,
+          vs: 2502
+        },
+        renata: {
+          alts: [
+            3179,
+            3153,
+            3156
+          ],
+          gain: 4.2,
+          item: 3074,
+          slot: 2,
+          vs: 3118
+        },
+        senna: {
+          alts: [
+            6698,
+            3142,
+            6692
+          ],
+          gain: 14.1,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        seraphine: {
+          alts: [
+            3139
+          ],
+          gain: 3.6,
+          item: 3814,
+          slot: 3,
+          vs: 3116
+        },
+        shaco: {
+          alts: [],
+          gain: 2.3,
+          item: 6692,
+          slot: 2,
+          vs: 6676
+        },
+        taliyah: {
+          alts: [],
+          gain: 6.6,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        teemo: {
+          alts: [
+            3071
+          ],
+          gain: 3.7,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        tryndamere: {
+          alts: [
+            3095
+          ],
+          gain: 6.6,
+          item: 3508,
+          slot: 3,
+          vs: 3031
+        },
+        varus: {
+          alts: [],
+          gain: 8.1,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        veigar: {
+          alts: [
+            3161,
+            6692
+          ],
+          gain: 6.6,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        velkoz: {
+          alts: [
+            6696,
+            6692,
+            3078
+          ],
+          gain: 7.1,
+          item: 3161,
+          slot: 2,
+          vs: 6653
+        },
+        yuumi: {
+          alts: [
+            3031,
+            2517,
+            6698
+          ],
+          gain: 7.9,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        zac: {
+          alts: [],
+          gain: 2.4,
+          item: 2517,
+          slot: 4,
+          vs: 123430
+        },
+        zeri: {
+          alts: [
+            3124,
+            3508,
+            3078
+          ],
+          gain: 27.3,
+          item: 3302,
+          slot: 3,
+          vs: 3031
+        },
+        ziggs: {
+          alts: [
+            3074,
+            3179,
+            6696
+          ],
+          gain: 9.5,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        zyra: {
+          alts: [
+            3031,
+            3078,
+            6692
+          ],
+          gain: 7.3,
+          item: 6696,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "1206": {
+        akshan: {
+          alts: [],
+          gain: 2.8,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        aphelios: {
+          alts: [],
+          gain: 2.5,
+          item: 4628,
+          slot: 4,
+          vs: 3085
+        },
+        belveth: {
+          alts: [
+            3087
+          ],
+          gain: 3.5,
+          item: 3115,
+          slot: 2,
+          vs: 3153
+        },
+        briar: {
+          alts: [
+            3100,
+            2503,
+            4633
+          ],
+          gain: 3.5,
+          item: 3118,
+          slot: 2,
+          vs: 6676
+        },
+        corki: {
+          alts: [
+            3118
+          ],
+          gain: 9.9,
+          item: 3115,
+          slot: 2,
+          vs: 3031
+        },
+        fiora: {
+          alts: [
+            123430,
+            2510
+          ],
+          gain: 4.3,
+          item: 3100,
+          slot: 2,
+          vs: 6333
+        },
+        graves: {
+          alts: [],
+          gain: 4.9,
+          item: 3115,
+          slot: 4,
+          vs: 126697
+        },
+        hecarim: {
+          alts: [
+            3087
+          ],
+          gain: 8.7,
+          item: 3115,
+          slot: 3,
+          vs: 2517
+        },
+        illaoi: {
+          alts: [
+            2503,
+            3100
+          ],
+          gain: 4.3,
+          item: 4629,
+          slot: 4,
+          vs: 6333
+        },
+        irelia: {
+          alts: [],
+          gain: 7.1,
+          item: 3115,
+          slot: 2,
+          vs: 3078
+        },
+        jarvaniv: {
+          alts: [
+            3115
+          ],
+          gain: 2.7,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [
+            3137
+          ],
+          gain: 6.5,
+          item: 3102,
+          slot: 2,
+          vs: 6610
+        },
+        jayce: {
+          alts: [
+            123430,
+            2503,
+            3100
+          ],
+          gain: 4.9,
+          item: 2510,
+          slot: 2,
+          vs: 3004
+        },
+        jhin: {
+          alts: [
+            4633,
+            2503,
+            3137
+          ],
+          gain: 9.6,
+          item: 3100,
+          slot: 4,
+          vs: 3094
+        },
+        jinx: {
+          alts: [
+            2503,
+            3003,
+            2522
+          ],
+          gain: 17.8,
+          item: 3118,
+          slot: 2,
+          vs: 3085
+        },
+        khazix: {
+          alts: [
+            3087
+          ],
+          gain: 7.9,
+          item: 3115,
+          slot: 2,
+          vs: 6699
+        },
+        kindred: {
+          alts: [],
+          gain: 9.2,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        leesin: {
+          alts: [],
+          gain: 12.7,
+          item: 3115,
+          slot: 2,
+          vs: 6692
+        },
+        lucian: {
+          alts: [],
+          gain: 5.5,
+          item: 3115,
+          slot: 4,
+          vs: 6696
+        },
+        masteryi: {
+          alts: [],
+          gain: 9,
+          item: 3115,
+          slot: 2,
+          vs: 3153
+        },
+        monkeyking: {
+          alts: [],
+          gain: 6,
+          item: 3124,
+          slot: 3,
+          vs: 2501
+        },
+        nidalee: {
+          alts: [
+            4629,
+            3087,
+            3124
+          ],
+          gain: 9.9,
+          item: 4633,
+          slot: 3,
+          vs: 3089
+        },
+        nocturne: {
+          alts: [
+            3115
+          ],
+          gain: 6.5,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [
+            3157,
+            6621,
+            6657
+          ],
+          gain: 32.4,
+          item: 3102,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [
+            3157,
+            3165,
+            4628
+          ],
+          gain: 22.8,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        qiyana: {
+          alts: [
+            3115
+          ],
+          gain: 3.2,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        quinn: {
+          alts: [],
+          gain: 7.2,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        reksai: {
+          alts: [
+            3157,
+            3118,
+            4646
+          ],
+          gain: 38.1,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        renekton: {
+          alts: [
+            3115
+          ],
+          gain: 9.7,
+          item: 3087,
+          slot: 2,
+          vs: 6692
+        },
+        rengar: {
+          alts: [
+            3087
+          ],
+          gain: 8.5,
+          item: 3115,
+          slot: 2,
+          vs: 6676
+        },
+        shaco: {
+          alts: [],
+          gain: 2,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        shen: {
+          alts: [
+            3157,
+            2522,
+            3118
+          ],
+          gain: 21.8,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        sion: {
+          alts: [
+            3102,
+            3157,
+            2522
+          ],
+          gain: 10.9,
+          item: 3135,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [
+            3157,
+            3135,
+            3116
+          ],
+          gain: 16.4,
+          item: 3102,
+          slot: 2,
+          vs: 3083
+        },
+        smolder: {
+          alts: [],
+          gain: 2.5,
+          item: 4628,
+          slot: 4,
+          vs: 3161
+        },
+        tristana: {
+          alts: [],
+          gain: 4.6,
+          item: 3115,
+          slot: 4,
+          vs: 6675
+        },
+        trundle: {
+          alts: [],
+          gain: 4.4,
+          item: 3102,
+          slot: 2,
+          vs: 2503
+        },
+        twistedfate: {
+          alts: [
+            4005,
+            8010
+          ],
+          gain: 4.4,
+          item: 4633,
+          slot: 3,
+          vs: 3089
+        },
+        twitch: {
+          alts: [
+            2522,
+            3118
+          ],
+          gain: 7.6,
+          item: 123430,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [
+            3087
+          ],
+          gain: 11.2,
+          item: 3124,
+          slot: 4,
+          vs: 3118
+        },
+        varus: {
+          alts: [],
+          gain: 8.8,
+          item: 123430,
+          slot: 3,
+          vs: 3004
+        },
+        vi: {
+          alts: [],
+          gain: 8.8,
+          item: 3115,
+          slot: 2,
+          vs: 6676
+        },
+        viego: {
+          alts: [
+            3087
+          ],
+          gain: 4.3,
+          item: 3115,
+          slot: 2,
+          vs: 3036
+        },
+        volibear: {
+          alts: [],
+          gain: 2.3,
+          item: 123430,
+          slot: 4,
+          vs: 4645
+        },
+        warwick: {
+          alts: [
+            6621,
+            3504
+          ],
+          gain: 8.2,
+          item: 3116,
+          slot: 3,
+          vs: 3065
+        },
+        yasuo: {
+          alts: [],
+          gain: 2.4,
+          item: 3100,
+          slot: 3,
+          vs: 6333
+        },
+        yorick: {
+          alts: [
+            2503,
+            2510,
+            123430
+          ],
+          gain: 11.7,
+          item: 3100,
+          slot: 2,
+          vs: 6610
+        },
+        yunara: {
+          alts: [
+            2510,
+            4633,
+            123430
+          ],
+          gain: 7.6,
+          item: 4628,
+          slot: 2,
+          vs: 3085
+        },
+        zeri: {
+          alts: [
+            3100,
+            3102,
+            3157
+          ],
+          gain: 10.3,
+          item: 123430,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "2016": {
+        alistar: {
+          alts: [],
+          gain: 4.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        ashe: {
+          alts: [
+            3119
+          ],
+          gain: 3.5,
+          item: 6657,
+          slot: 3,
+          vs: 4628
+        },
+        braum: {
+          alts: [
+            2522,
+            2526
+          ],
+          gain: 9.3,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        camille: {
+          alts: [],
+          gain: 3.4,
+          item: 3124,
+          slot: 2,
+          vs: 3074
+        },
+        darius: {
+          alts: [
+            3119
+          ],
+          gain: 7.1,
+          item: 3118,
+          slot: 2,
+          vs: 2502
+        },
+        diana: {
+          alts: [],
+          gain: 2.5,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        ekko: {
+          alts: [],
+          gain: 2.9,
+          item: 3032,
+          slot: 3,
+          vs: 3089
+        },
+        elise: {
+          alts: [],
+          gain: 5.5,
+          item: 6675,
+          slot: 4,
+          vs: 3089
+        },
+        evelynn: {
+          alts: [
+            3110
+          ],
+          gain: 5.7,
+          item: 3119,
+          slot: 2,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 3.7,
+          item: 3124,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [
+            2503
+          ],
+          gain: 5.7,
+          item: 3118,
+          slot: 4,
+          vs: 4633
+        },
+        hecarim: {
+          alts: [],
+          gain: 2.3,
+          item: 3046,
+          slot: 3,
+          vs: 2517
+        },
+        irelia: {
+          alts: [
+            6655
+          ],
+          gain: 2.9,
+          item: 2503,
+          slot: 3,
+          vs: 6333
+        },
+        janna: {
+          alts: [],
+          gain: 2.2,
+          item: 3046,
+          slot: 3,
+          vs: 3504
+        },
+        jax: {
+          alts: [],
+          gain: 3.8,
+          item: 2526,
+          slot: 2,
+          vs: 6610
+        },
+        jayce: {
+          alts: [],
+          gain: 2.2,
+          item: 2512,
+          slot: 3,
+          vs: 6694
+        },
+        jinx: {
+          alts: [
+            6655,
+            3118
+          ],
+          gain: 5.3,
+          item: 2503,
+          slot: 2,
+          vs: 3085
+        },
+        kaisa: {
+          alts: [
+            3094
+          ],
+          gain: 16.8,
+          item: 2512,
+          slot: 2,
+          vs: 4645
+        },
+        kassadin: {
+          alts: [
+            6672,
+            3302,
+            2503
+          ],
+          gain: 9.2,
+          item: 3124,
+          slot: 3,
+          vs: 3089
+        },
+        kayle: {
+          alts: [],
+          gain: 3,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        khazix: {
+          alts: [],
+          gain: 2,
+          item: 3124,
+          slot: 3,
+          vs: 6694
+        },
+        ksante: {
+          alts: [
+            3118
+          ],
+          gain: 7.4,
+          item: 6655,
+          slot: 2,
+          vs: 2502
+        },
+        leona: {
+          alts: [],
+          gain: 5.7,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        locke: {
+          alts: [
+            3091
+          ],
+          gain: 10.2,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        malphite: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        maokai: {
+          alts: [],
+          gain: 3,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        mel: {
+          alts: [
+            6675
+          ],
+          gain: 2.8,
+          item: 3124,
+          slot: 3,
+          vs: 3089
+        },
+        milio: {
+          alts: [],
+          gain: 3.6,
+          item: 3046,
+          slot: 4,
+          vs: 123430
+        },
+        monkeyking: {
+          alts: [],
+          gain: 6.2,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        nautilus: {
+          alts: [],
+          gain: 2,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        ornn: {
+          alts: [],
+          gain: 7.3,
+          item: 6655,
+          slot: 3,
+          vs: 2502
+        },
+        pantheon: {
+          alts: [
+            2526
+          ],
+          gain: 8.2,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [],
+          gain: 3.1,
+          item: 3124,
+          slot: 4,
+          vs: 126697
+        },
+        rammus: {
+          alts: [],
+          gain: 4.6,
+          item: 2526,
+          slot: 2,
+          vs: 3075
+        },
+        rell: {
+          alts: [],
+          gain: 6.6,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        shaco: {
+          alts: [],
+          gain: 2.2,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        sion: {
+          alts: [],
+          gain: 2.3,
+          item: 6655,
+          slot: 4,
+          vs: 6676
+        },
+        sona: {
+          alts: [
+            3085
+          ],
+          gain: 2.2,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        soraka: {
+          alts: [],
+          gain: 3.2,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        tahmkench: {
+          alts: [],
+          gain: 4.5,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        taric: {
+          alts: [
+            3118
+          ],
+          gain: 6.1,
+          item: 6655,
+          slot: 3,
+          vs: 2502
+        },
+        udyr: {
+          alts: [],
+          gain: 7.5,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        volibear: {
+          alts: [
+            3118
+          ],
+          gain: 4.7,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        warwick: {
+          alts: [],
+          gain: 3.5,
+          item: 6655,
+          slot: 4,
+          vs: 6333
+        },
+        xinzhao: {
+          alts: [],
+          gain: 5.5,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        yorick: {
+          alts: [
+            6655,
+            3118
+          ],
+          gain: 10.2,
+          item: 2503,
+          slot: 2,
+          vs: 6610
+        }
+      },
+      "2018": {
+        ahri: {
+          alts: [],
+          gain: 5.3,
+          item: 2510,
+          slot: 4,
+          vs: 4646
+        },
+        annie: {
+          alts: [
+            3091,
+            2512
+          ],
+          gain: 7.1,
+          item: 3046,
+          slot: 3,
+          vs: 3116
+        },
+        belveth: {
+          alts: [
+            2510
+          ],
+          gain: 4.1,
+          item: 3095,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [],
+          gain: 4.1,
+          item: 3073,
+          slot: 3,
+          vs: 2517
+        },
+        cassiopeia: {
+          alts: [
+            2512,
+            3032,
+            3091
+          ],
+          gain: 6.1,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        elise: {
+          alts: [],
+          gain: 2.3,
+          item: 3078,
+          slot: 3,
+          vs: 3100
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 2.5,
+          item: 2510,
+          slot: 4,
+          vs: 3089
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 3.4,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        illaoi: {
+          alts: [
+            3032,
+            6672
+          ],
+          gain: 11.1,
+          item: 3078,
+          slot: 3,
+          vs: 2501
+        },
+        janna: {
+          alts: [],
+          gain: 11.2,
+          item: 3046,
+          slot: 3,
+          vs: 3504
+        },
+        karma: {
+          alts: [
+            3078
+          ],
+          gain: 7.1,
+          item: 2510,
+          slot: 2,
+          vs: 4645
+        },
+        kogmaw: {
+          alts: [],
+          gain: 3.8,
+          item: 6631,
+          slot: 3,
+          vs: 3085
+        },
+        leblanc: {
+          alts: [],
+          gain: 2.5,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        lillia: {
+          alts: [],
+          gain: 2.4,
+          item: 3085,
+          slot: 4,
+          vs: 3116
+        },
+        lissandra: {
+          alts: [],
+          gain: 4.2,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        malzahar: {
+          alts: [],
+          gain: 2.9,
+          item: 3046,
+          slot: 2,
+          vs: 3116
+        },
+        milio: {
+          alts: [],
+          gain: 4,
+          item: 6675,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [
+            2512,
+            3085,
+            3095
+          ],
+          gain: 12.6,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [
+            2512,
+            3091
+          ],
+          gain: 6,
+          item: 3046,
+          slot: 4,
+          vs: 123430
+        },
+        nasus: {
+          alts: [
+            3094
+          ],
+          gain: 7.4,
+          item: 3085,
+          slot: 2,
+          vs: 6653
+        },
+        neeko: {
+          alts: [],
+          gain: 2.9,
+          item: 3078,
+          slot: 4,
+          vs: 3118
+        },
+        rakan: {
+          alts: [
+            6631
+          ],
+          gain: 3.6,
+          item: 2512,
+          slot: 4,
+          vs: 123430
+        },
+        rammus: {
+          alts: [],
+          gain: 3.6,
+          item: 3078,
+          slot: 4,
+          vs: 3153
+        },
+        rengar: {
+          alts: [],
+          gain: 3.1,
+          item: 6675,
+          slot: 3,
+          vs: 3031
+        },
+        riven: {
+          alts: [],
+          gain: 2.5,
+          item: 3073,
+          slot: 4,
+          vs: 3161
+        },
+        rumble: {
+          alts: [],
+          gain: 3.5,
+          item: 3046,
+          slot: 4,
+          vs: 3118
+        },
+        ryze: {
+          alts: [],
+          gain: 4.2,
+          item: 3078,
+          slot: 4,
+          vs: 2522
+        },
+        seraphine: {
+          alts: [
+            3078
+          ],
+          gain: 7.6,
+          item: 2510,
+          slot: 2,
+          vs: 6653
+        },
+        shyvana: {
+          alts: [],
+          gain: 3.7,
+          item: 2512,
+          slot: 4,
+          vs: 6653
+        },
+        tryndamere: {
+          alts: [],
+          gain: 10.9,
+          item: 3078,
+          slot: 2,
+          vs: 3046
+        },
+        varus: {
+          alts: [],
+          gain: 4,
+          item: 3078,
+          slot: 4,
+          vs: 3153
+        },
+        vex: {
+          alts: [],
+          gain: 3.5,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        viktor: {
+          alts: [],
+          gain: 8.3,
+          item: 3078,
+          slot: 2,
+          vs: 6653
+        },
+        yorick: {
+          alts: [],
+          gain: 4.8,
+          item: 2510,
+          slot: 2,
+          vs: 6610
+        },
+        yuumi: {
+          alts: [
+            3091,
+            2512,
+            3032
+          ],
+          gain: 19.3,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        zilean: {
+          alts: [
+            3087,
+            2512,
+            3091
+          ],
+          gain: 16.9,
+          item: 2510,
+          slot: 2,
+          vs: 4645
+        },
+        zyra: {
+          alts: [
+            3087,
+            3046,
+            3124
+          ],
+          gain: 11.9,
+          item: 3078,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "3018": {
+        garen: {
+          alts: [],
+          gain: 5.8,
+          item: 123430,
+          slot: 2,
+          vs: 3046
+        },
+        kindred: {
+          alts: [
+            3078
+          ],
+          gain: 7.6,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        },
+        masteryi: {
+          alts: [],
+          gain: 9.2,
+          item: 2523,
+          slot: 2,
+          vs: 3153
+        },
+        quinn: {
+          alts: [
+            6673
+          ],
+          gain: 10.6,
+          item: 2523,
+          slot: 4,
+          vs: 3153
+        },
+        sivir: {
+          alts: [],
+          gain: 4.6,
+          item: 6673,
+          slot: 4,
+          vs: 6675
+        },
+        tristana: {
+          alts: [],
+          gain: 2.9,
+          item: 6673,
+          slot: 4,
+          vs: 6675
+        },
+        tryndamere: {
+          alts: [
+            6673
+          ],
+          gain: 7.4,
+          item: 2523,
+          slot: 2,
+          vs: 3046
+        },
+        twitch: {
+          alts: [],
+          gain: 5.9,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        },
+        varus: {
+          alts: [],
+          gain: 8.7,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        }
+      },
+      "3058": {
+        aurora: {
+          alts: [],
+          gain: 3.2,
+          item: 3302,
+          slot: 4,
+          vs: 4646
+        },
+        azir: {
+          alts: [
+            3032,
+            3031,
+            3078
+          ],
+          gain: 19.8,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        bard: {
+          alts: [
+            3078
+          ],
+          gain: 4.4,
+          item: 3508,
+          slot: 2,
+          vs: 3100
+        },
+        belveth: {
+          alts: [
+            3508
+          ],
+          gain: 4.3,
+          item: 6696,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [
+            3142,
+            2523,
+            6673
+          ],
+          gain: 9.1,
+          item: 3181,
+          slot: 3,
+          vs: 2517
+        },
+        diana: {
+          alts: [
+            3072,
+            6692,
+            3074
+          ],
+          gain: 28.2,
+          item: 3031,
+          slot: 3,
+          vs: 4633
+        },
+        garen: {
+          alts: [],
+          gain: 7.7,
+          item: 6672,
+          slot: 3,
+          vs: 3031
+        },
+        gnar: {
+          alts: [
+            3508,
+            3072,
+            2523
+          ],
+          gain: 6.2,
+          item: 3181,
+          slot: 4,
+          vs: 3078
+        },
+        gwen: {
+          alts: [],
+          gain: 6.9,
+          item: 3153,
+          slot: 2,
+          vs: 3115
+        },
+        irelia: {
+          alts: [
+            4004,
+            3072,
+            3814
+          ],
+          gain: 15.7,
+          item: 3181,
+          slot: 4,
+          vs: 2517
+        },
+        ivern: {
+          alts: [],
+          gain: 3.5,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        kaisa: {
+          alts: [
+            3074,
+            6673,
+            3142
+          ],
+          gain: 25.7,
+          item: 126697,
+          slot: 2,
+          vs: 4645
+        },
+        kayle: {
+          alts: [
+            6333,
+            3181,
+            4004
+          ],
+          gain: 4.8,
+          item: 3156,
+          slot: 2,
+          vs: 2510
+        },
+        kennen: {
+          alts: [],
+          gain: 2.1,
+          item: 3087,
+          slot: 4,
+          vs: 3157
+        },
+        kled: {
+          alts: [],
+          gain: 3.5,
+          item: 3072,
+          slot: 4,
+          vs: 6333
+        },
+        kogmaw: {
+          alts: [
+            2501,
+            3814,
+            3748
+          ],
+          gain: 6.3,
+          item: 3181,
+          slot: 3,
+          vs: 3085
+        },
+        lulu: {
+          alts: [
+            6609
+          ],
+          gain: 12.4,
+          item: 3139,
+          slot: 2,
+          vs: 3504
+        },
+        olaf: {
+          alts: [],
+          gain: 9.7,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        renata: {
+          alts: [
+            3179,
+            3074,
+            3072
+          ],
+          gain: 12.2,
+          item: 3153,
+          slot: 2,
+          vs: 3118
+        },
+        senna: {
+          alts: [
+            3181
+          ],
+          gain: 9.2,
+          item: 2501,
+          slot: 4,
+          vs: 3087
+        },
+        teemo: {
+          alts: [
+            6692,
+            3179,
+            3074
+          ],
+          gain: 20.1,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        tristana: {
+          alts: [
+            6673,
+            3179,
+            6699
+          ],
+          gain: 6.2,
+          item: 3508,
+          slot: 4,
+          vs: 6675
+        },
+        tryndamere: {
+          alts: [
+            2523,
+            6673,
+            3142
+          ],
+          gain: 7.1,
+          item: 3179,
+          slot: 2,
+          vs: 3046
+        },
+        varus: {
+          alts: [
+            2501
+          ],
+          gain: 8.3,
+          item: 3181,
+          slot: 3,
+          vs: 3004
+        },
+        vi: {
+          alts: [],
+          gain: 8,
+          item: 3181,
+          slot: 4,
+          vs: 6333
+        },
+        viego: {
+          alts: [
+            3748,
+            2501
+          ],
+          gain: 8.7,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        yasuo: {
+          alts: [
+            3748
+          ],
+          gain: 7.6,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        yunara: {
+          alts: [],
+          gain: 3.9,
+          item: 3748,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3059": {
+        alistar: {
+          alts: [],
+          gain: 3.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        anivia: {
+          alts: [],
+          gain: 2.5,
+          item: 2522,
+          slot: 3,
+          vs: 6653
+        },
+        annie: {
+          alts: [],
+          gain: 6.9,
+          item: 2526,
+          slot: 3,
+          vs: 3116
+        },
+        cassiopeia: {
+          alts: [],
+          gain: 6,
+          item: 3118,
+          slot: 2,
+          vs: 3003
+        },
+        diana: {
+          alts: [],
+          gain: 3.8,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        galio: {
+          alts: [],
+          gain: 4.1,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        gwen: {
+          alts: [
+            2503
+          ],
+          gain: 4.8,
+          item: 3118,
+          slot: 4,
+          vs: 4633
+        },
+        ivern: {
+          alts: [],
+          gain: 2.8,
+          item: 3119,
+          slot: 3,
+          vs: 6621
+        },
+        kaisa: {
+          alts: [
+            6657,
+            2522
+          ],
+          gain: 5.4,
+          item: 3118,
+          slot: 2,
+          vs: 4645
+        },
+        kassadin: {
+          alts: [],
+          gain: 3.6,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        kayle: {
+          alts: [],
+          gain: 10,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        locke: {
+          alts: [],
+          gain: 8.9,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        lulu: {
+          alts: [],
+          gain: 7.2,
+          item: 3118,
+          slot: 4,
+          vs: 3153
+        },
+        milio: {
+          alts: [],
+          gain: 2.7,
+          item: 6657,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [],
+          gain: 4.6,
+          item: 3110,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [],
+          gain: 2.9,
+          item: 3110,
+          slot: 4,
+          vs: 123430
+        },
+        nautilus: {
+          alts: [],
+          gain: 3,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        rakan: {
+          alts: [],
+          gain: 3.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        rammus: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        renata: {
+          alts: [],
+          gain: 2.1,
+          item: 6657,
+          slot: 4,
+          vs: 3165
+        },
+        ryze: {
+          alts: [],
+          gain: 3.9,
+          item: 3118,
+          slot: 2,
+          vs: 3003
+        },
+        sejuani: {
+          alts: [],
+          gain: 5,
+          item: 3003,
+          slot: 4,
+          vs: 3039
+        },
+        singed: {
+          alts: [],
+          gain: 2.5,
+          item: 3118,
+          slot: 3,
+          vs: 6653
+        },
+        tahmkench: {
+          alts: [],
+          gain: 5.6,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        thresh: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        twitch: {
+          alts: [],
+          gain: 4.1,
+          item: 3118,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [],
+          gain: 3.3,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        volibear: {
+          alts: [],
+          gain: 3,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        xinzhao: {
+          alts: [
+            6655
+          ],
+          gain: 3.8,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        yunara: {
+          alts: [],
+          gain: 2.1,
+          item: 2503,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3063": {
+        aatrox: {
+          alts: [
+            3181,
+            3748
+          ],
+          gain: 9.8,
+          item: 6631,
+          slot: 2,
+          vs: 6333
+        },
+        akshan: {
+          alts: [],
+          gain: 4.2,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        ambessa: {
+          alts: [
+            6631,
+            3181,
+            3748
+          ],
+          gain: 11.5,
+          item: 3073,
+          slot: 2,
+          vs: 6333
+        },
+        aphelios: {
+          alts: [],
+          gain: 3,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        ashe: {
+          alts: [
+            3119,
+            2525,
+            3116
+          ],
+          gain: 20.6,
+          item: 3083,
+          slot: 2,
+          vs: 3118
+        },
+        belveth: {
+          alts: [
+            6609,
+            3181,
+            3814
+          ],
+          gain: 8.4,
+          item: 3071,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [
+            6631,
+            3073
+          ],
+          gain: 10.3,
+          item: 6609,
+          slot: 2,
+          vs: 6676
+        },
+        caitlyn: {
+          alts: [
+            3078,
+            6631,
+            3748
+          ],
+          gain: 10.3,
+          item: 3071,
+          slot: 4,
+          vs: 6676
+        },
+        camille: {
+          alts: [
+            6631,
+            6609,
+            3071
+          ],
+          gain: 7.1,
+          item: 3073,
+          slot: 2,
+          vs: 3074
+        },
+        corki: {
+          alts: [],
+          gain: 6.7,
+          item: 3073,
+          slot: 3,
+          vs: 3036
+        },
+        darius: {
+          alts: [
+            124011
+          ],
+          gain: 2.7,
+          item: 4629,
+          slot: 2,
+          vs: 2502
+        },
+        draven: {
+          alts: [
+            6631
+          ],
+          gain: 9.4,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        drmundo: {
+          alts: [
+            6617,
+            6620
+          ],
+          gain: 5.7,
+          item: 4629,
+          slot: 2,
+          vs: 3083
+        },
+        ezreal: {
+          alts: [
+            3073,
+            3181,
+            6610
+          ],
+          gain: 12.4,
+          item: 6631,
+          slot: 2,
+          vs: 3004
+        },
+        fiora: {
+          alts: [
+            3039
+          ],
+          gain: 12.6,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        gangplank: {
+          alts: [
+            6631
+          ],
+          gain: 6.5,
+          item: 3071,
+          slot: 2,
+          vs: 6676
+        },
+        garen: {
+          alts: [],
+          gain: 2,
+          item: 4629,
+          slot: 2,
+          vs: 3046
+        },
+        gnar: {
+          alts: [
+            3181,
+            3161,
+            3814
+          ],
+          gain: 17,
+          item: 3073,
+          slot: 3,
+          vs: 2501
+        },
+        graves: {
+          alts: [
+            6631,
+            3073,
+            3071
+          ],
+          gain: 6.7,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        hecarim: {
+          alts: [
+            6631,
+            3814,
+            3039
+          ],
+          gain: 14.8,
+          item: 3748,
+          slot: 3,
+          vs: 2517
+        },
+        illaoi: {
+          alts: [
+            6631,
+            3073,
+            6609
+          ],
+          gain: 23.9,
+          item: 3078,
+          slot: 3,
+          vs: 2501
+        },
+        irelia: {
+          alts: [
+            6609,
+            2525,
+            4633
+          ],
+          gain: 13.5,
+          item: 3039,
+          slot: 3,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 4.9,
+          item: 6631,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [
+            3152,
+            3116,
+            3119
+          ],
+          gain: 12.4,
+          item: 6609,
+          slot: 3,
+          vs: 6333
+        },
+        jayce: {
+          alts: [
+            6631,
+            6610,
+            3181
+          ],
+          gain: 13.3,
+          item: 3073,
+          slot: 2,
+          vs: 3004
+        },
+        jhin: {
+          alts: [
+            3161,
+            3748,
+            3078
+          ],
+          gain: 8.2,
+          item: 3071,
+          slot: 2,
+          vs: 3031
+        },
+        jinx: {
+          alts: [
+            3053,
+            3039,
+            3084
+          ],
+          gain: 14.3,
+          item: 3119,
+          slot: 2,
+          vs: 3085
+        },
+        kaisa: {
+          alts: [
+            3814,
+            3748,
+            3181
+          ],
+          gain: 15.6,
+          item: 3071,
+          slot: 2,
+          vs: 4645
+        },
+        kalista: {
+          alts: [
+            3078,
+            3161
+          ],
+          gain: 15.2,
+          item: 3071,
+          slot: 2,
+          vs: 3124
+        },
+        kayn: {
+          alts: [
+            3748
+          ],
+          gain: 12,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        khazix: {
+          alts: [
+            3073,
+            6610,
+            3181
+          ],
+          gain: 13,
+          item: 6631,
+          slot: 2,
+          vs: 6699
+        },
+        kindred: {
+          alts: [],
+          gain: 3.9,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        kled: {
+          alts: [
+            3181
+          ],
+          gain: 6,
+          item: 6609,
+          slot: 2,
+          vs: 3748
+        },
+        kogmaw: {
+          alts: [],
+          gain: 3.5,
+          item: 3119,
+          slot: 2,
+          vs: 3124
+        },
+        ksante: {
+          alts: [
+            3161
+          ],
+          gain: 15.8,
+          item: 3078,
+          slot: 4,
+          vs: 3036
+        },
+        leesin: {
+          alts: [],
+          gain: 9.9,
+          item: 3181,
+          slot: 2,
+          vs: 6692
+        },
+        leona: {
+          alts: [
+            3165,
+            6620,
+            6617
+          ],
+          gain: 8.7,
+          item: 124011,
+          slot: 3,
+          vs: 2502
+        },
+        lucian: {
+          alts: [
+            3071
+          ],
+          gain: 2.5,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        masteryi: {
+          alts: [
+            3078
+          ],
+          gain: 3.6,
+          item: 6631,
+          slot: 2,
+          vs: 3153
+        },
+        missfortune: {
+          alts: [
+            3053,
+            3083,
+            3039
+          ],
+          gain: 14,
+          item: 3084,
+          slot: 3,
+          vs: 4645
+        },
+        monkeyking: {
+          alts: [
+            3181
+          ],
+          gain: 15.4,
+          item: 6631,
+          slot: 3,
+          vs: 2501
+        },
+        naafiri: {
+          alts: [
+            3078,
+            6631
+          ],
+          gain: 12.7,
+          item: 3073,
+          slot: 2,
+          vs: 6696
+        },
+        nilah: {
+          alts: [
+            3039,
+            3161,
+            3181
+          ],
+          gain: 19,
+          item: 3748,
+          slot: 4,
+          vs: 3072
+        },
+        nocturne: {
+          alts: [
+            3181
+          ],
+          gain: 8.6,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [
+            3109,
+            3190
+          ],
+          gain: 2.6,
+          item: 2524,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [
+            4629
+          ],
+          gain: 2.2,
+          item: 3050,
+          slot: 2,
+          vs: 2502
+        },
+        qiyana: {
+          alts: [
+            3073
+          ],
+          gain: 10.2,
+          item: 6631,
+          slot: 2,
+          vs: 6696
+        },
+        quinn: {
+          alts: [],
+          gain: 2,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        reksai: {
+          alts: [
+            3152,
+            3050,
+            4629
+          ],
+          gain: 5.2,
+          item: 4633,
+          slot: 2,
+          vs: 2502
+        },
+        renekton: {
+          alts: [],
+          gain: 9,
+          item: 3181,
+          slot: 2,
+          vs: 6692
+        },
+        rengar: {
+          alts: [
+            6631,
+            6609
+          ],
+          gain: 9.2,
+          item: 3073,
+          slot: 2,
+          vs: 6676
+        },
+        riven: {
+          alts: [
+            3748
+          ],
+          gain: 13.4,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        samira: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 6.8,
+          item: 3071,
+          slot: 2,
+          vs: 3031
+        },
+        senna: {
+          alts: [],
+          gain: 2.2,
+          item: 3073,
+          slot: 2,
+          vs: 3031
+        },
+        sett: {
+          alts: [
+            6609
+          ],
+          gain: 7.4,
+          item: 3181,
+          slot: 2,
+          vs: 2501
+        },
+        shaco: {
+          alts: [],
+          gain: 8.8,
+          item: 6631,
+          slot: 2,
+          vs: 6676
+        },
+        sion: {
+          alts: [
+            8020,
+            2525,
+            3152
+          ],
+          gain: 3.1,
+          item: 124011,
+          slot: 2,
+          vs: 2502
+        },
+        sivir: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 7,
+          item: 3071,
+          slot: 4,
+          vs: 6675
+        },
+        skarner: {
+          alts: [
+            2524,
+            3050,
+            3116
+          ],
+          gain: 5.9,
+          item: 124011,
+          slot: 2,
+          vs: 3083
+        },
+        talon: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 11.2,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
+        thresh: {
+          alts: [
+            3181,
+            6662,
+            3814
+          ],
+          gain: 13.1,
+          item: 6609,
+          slot: 3,
+          vs: 2502
+        },
+        tristana: {
+          alts: [],
+          gain: 2.4,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        trundle: {
+          alts: [
+            3152,
+            8020,
+            3742
+          ],
+          gain: 12.9,
+          item: 2525,
+          slot: 2,
+          vs: 2503
+        },
+        tryndamere: {
+          alts: [],
+          gain: 6.2,
+          item: 3078,
+          slot: 2,
+          vs: 3046
+        },
+        twistedfate: {
+          alts: [],
+          gain: 3.2,
+          item: 3078,
+          slot: 2,
+          vs: 4645
+        },
+        twitch: {
+          alts: [
+            3039
+          ],
+          gain: 9.1,
+          item: 3053,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [
+            6609,
+            3053
+          ],
+          gain: 11.2,
+          item: 6610,
+          slot: 2,
+          vs: 4645
+        },
+        urgot: {
+          alts: [
+            3161,
+            6610,
+            6609
+          ],
+          gain: 14.6,
+          item: 3073,
+          slot: 3,
+          vs: 2501
+        },
+        varus: {
+          alts: [
+            3073
+          ],
+          gain: 9.6,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        vayne: {
+          alts: [
+            3181,
+            6631,
+            6610
+          ],
+          gain: 7.2,
+          item: 3748,
+          slot: 2,
+          vs: 3124
+        },
+        vi: {
+          alts: [
+            3073,
+            3181
+          ],
+          gain: 14.1,
+          item: 6631,
+          slot: 2,
+          vs: 6676
+        },
+        viego: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 10.3,
+          item: 3071,
+          slot: 2,
+          vs: 3036
+        },
+        volibear: {
+          alts: [
+            3053,
+            6610,
+            3039
+          ],
+          gain: 12.9,
+          item: 6609,
+          slot: 4,
+          vs: 4645
+        },
+        xayah: {
+          alts: [],
+          gain: 2.8,
+          item: 3071,
+          slot: 3,
+          vs: 3031
+        },
+        xinzhao: {
+          alts: [],
+          gain: 3.8,
+          item: 3039,
+          slot: 2,
+          vs: 2510
+        },
+        yasuo: {
+          alts: [
+            6609,
+            6610
+          ],
+          gain: 24.8,
+          item: 3039,
+          slot: 2,
+          vs: 123430
+        },
+        yone: {
+          alts: [
+            6610,
+            3053,
+            3083
+          ],
+          gain: 14.7,
+          item: 6609,
+          slot: 2,
+          vs: 123430
+        },
+        yunara: {
+          alts: [
+            6610,
+            3039
+          ],
+          gain: 16.2,
+          item: 3748,
+          slot: 2,
+          vs: 3085
+        },
+        zaahen: {
+          alts: [
+            6609,
+            2510,
+            3039
+          ],
+          gain: 10.8,
+          item: 3181,
+          slot: 3,
+          vs: 2517
+        },
+        zed: {
+          alts: [
+            6631,
+            6610,
+            3181
+          ],
+          gain: 15.8,
+          item: 3073,
+          slot: 3,
+          vs: 6699
+        },
+        zeri: {
+          alts: [
+            3053,
+            3084
+          ],
+          gain: 9.6,
+          item: 3039,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3094": {
+        evelynn: {
+          alts: [],
+          gain: 2.2,
+          item: 3119,
+          slot: 2,
+          vs: 4645
+        },
+        kaisa: {
+          alts: [],
+          gain: 2.1,
+          item: 3071,
+          slot: 2,
+          vs: 4645
+        },
+        kogmaw: {
+          alts: [],
+          gain: 4.2,
+          item: 3119,
+          slot: 2,
+          vs: 3124
+        },
+        milio: {
+          alts: [],
+          gain: 2.3,
+          item: 3161,
+          slot: 3,
+          vs: 3504
+        },
+        nunu: {
+          alts: [],
+          gain: 3.9,
+          item: 8010,
+          slot: 4,
+          vs: 6655
+        }
+      }
+    },
+    contradicted: [
+      [
+        1048,
+        3032
+      ],
+      [
+        1048,
+        3085
+      ],
+      [
+        1129,
+        3116
+      ],
+      [
+        1129,
+        4646
+      ],
+      [
+        1205,
+        3116
+      ],
+      [
+        1205,
+        4629
+      ],
+      [
+        1206,
+        3089
+      ],
+      [
+        1206,
+        4645
+      ],
+      [
+        1206,
+        6655
+      ],
+      [
+        1206,
+        6696
+      ],
+      [
+        2016,
+        3508
+      ],
+      [
+        2018,
+        3115
+      ],
+      [
+        3018,
+        2512
+      ],
+      [
+        3018,
+        3032
+      ],
+      [
+        3018,
+        3046
+      ],
+      [
+        3018,
+        3095
+      ]
+    ]
+  };
+
+  // src/data/grit-stacks.json
+  var grit_stacks_default = {
+    about: "Outlaw's Grit stacks each kit holds: min(5, sum of 15 x casts / cooldown over its dashes and blinks, simulator kit parse); the engine scales Outlaw's Grit pairs by stacks / 5 (Nico 2026-11-29). Made by data/estimates/grit_stacks.py. Champions whose passive dashes are left out (pairs unchanged).",
+    passive: [
+      "Ambessa",
+      "Kalista",
+      "Rengar",
+      "Samira",
+      "Vex",
+      "Viego"
+    ],
+    champions: {
+      aatrox: {
+        stacks: 3,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 5,
+            casts: 1,
+            stacks: 3
+          }
+        ]
+      },
+      ahri: {
+        stacks: 0.15,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      akali: {
+        stacks: 1.75,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 60,
+            casts: 1,
+            stacks: 0.25
+          }
+        ]
+      },
+      akshan: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      alistar: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      amumu: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      anivia: {
+        stacks: 0,
+        moves: []
+      },
+      annie: {
+        stacks: 0,
+        moves: []
+      },
+      aphelios: {
+        stacks: 0,
+        moves: []
+      },
+      ashe: {
+        stacks: 0,
+        moves: []
+      },
+      aurelionsol: {
+        stacks: 0.94,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 16,
+            casts: 1,
+            stacks: 0.94
+          }
+        ]
+      },
+      aurora: {
+        stacks: 0.98,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 18,
+            casts: 1,
+            stacks: 0.83
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      azir: {
+        stacks: 0.94,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 16,
+            casts: 1,
+            stacks: 0.94
+          }
+        ]
+      },
+      bard: {
+        stacks: 0,
+        moves: []
+      },
+      belveth: {
+        stacks: 0,
+        moves: []
+      },
+      blitzcrank: {
+        stacks: 0,
+        moves: []
+      },
+      brand: {
+        stacks: 0,
+        moves: []
+      },
+      braum: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      briar: {
+        stacks: 3.36,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          },
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      caitlyn: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      camille: {
+        stacks: 1.42,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 90,
+            casts: 1,
+            stacks: 0.17
+          }
+        ]
+      },
+      cassiopeia: {
+        stacks: 0,
+        moves: []
+      },
+      chogath: {
+        stacks: 0,
+        moves: []
+      },
+      corki: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      darius: {
+        stacks: 0,
+        moves: []
+      },
+      diana: {
+        stacks: 1.07,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 14,
+            casts: 1,
+            stacks: 1.07
+          }
+        ]
+      },
+      drmundo: {
+        stacks: 0,
+        moves: []
+      },
+      draven: {
+        stacks: 0,
+        moves: []
+      },
+      ekko: {
+        stacks: 2.44,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          },
+          {
+            slot: "R",
+            move: "blink",
+            cd: 50,
+            casts: 1,
+            stacks: 0.3
+          }
+        ]
+      },
+      elise: {
+        stacks: 0,
+        moves: []
+      },
+      evelynn: {
+        stacks: 0.25,
+        moves: [
+          {
+            slot: "R",
+            move: "blink",
+            cd: 60,
+            casts: 1,
+            stacks: 0.25
+          }
+        ]
+      },
+      ezreal: {
+        stacks: 1.07,
+        moves: [
+          {
+            slot: "E",
+            move: "blink",
+            cd: 14,
+            casts: 1,
+            stacks: 1.07
+          }
+        ]
+      },
+      fiddlesticks: {
+        stacks: 0.19,
+        moves: [
+          {
+            slot: "R",
+            move: "blink",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      fiora: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      fizz: {
+        stacks: 4.38,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      galio: {
+        stacks: 2.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 140,
+            casts: 1,
+            stacks: 0.11
+          }
+        ]
+      },
+      gangplank: {
+        stacks: 0,
+        moves: []
+      },
+      garen: {
+        stacks: 0,
+        moves: []
+      },
+      gnar: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      gragas: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      graves: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      gwen: {
+        stacks: 1.36,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 11,
+            casts: 1,
+            stacks: 1.36
+          }
+        ]
+      },
+      hecarim: {
+        stacks: 0.15,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      heimerdinger: {
+        stacks: 0,
+        moves: []
+      },
+      hwei: {
+        stacks: 0,
+        moves: []
+      },
+      illaoi: {
+        stacks: 3.75,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 4,
+            casts: 1,
+            stacks: 3.75
+          }
+        ]
+      },
+      irelia: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      ivern: {
+        stacks: 0,
+        moves: []
+      },
+      janna: {
+        stacks: 0,
+        moves: []
+      },
+      jarvaniv: {
+        stacks: 0.17,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 90,
+            casts: 1,
+            stacks: 0.17
+          }
+        ]
+      },
+      jax: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      jayce: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      jhin: {
+        stacks: 0,
+        moves: []
+      },
+      jinx: {
+        stacks: 0,
+        moves: []
+      },
+      ksante: {
+        stacks: 3.57,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      kaisa: {
+        stacks: 0.21,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 70,
+            casts: 1,
+            stacks: 0.21
+          }
+        ]
+      },
+      karma: {
+        stacks: 0,
+        moves: []
+      },
+      karthus: {
+        stacks: 0,
+        moves: []
+      },
+      kassadin: {
+        stacks: 5,
+        moves: [
+          {
+            slot: "R",
+            move: "blink",
+            cd: 2,
+            casts: 1,
+            stacks: 5
+          }
+        ]
+      },
+      katarina: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "E",
+            move: "blink",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      kayle: {
+        stacks: 0,
+        moves: []
+      },
+      kayn: {
+        stacks: 4.34,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 5,
+            casts: 1,
+            stacks: 3
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 13,
+            casts: 1,
+            stacks: 1.15
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      kennen: {
+        stacks: 0,
+        moves: []
+      },
+      khazix: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      kindred: {
+        stacks: 1.67,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          }
+        ]
+      },
+      kled: {
+        stacks: 1.81,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 110,
+            casts: 1,
+            stacks: 0.14
+          }
+        ]
+      },
+      kogmaw: {
+        stacks: 0,
+        moves: []
+      },
+      leblanc: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      leesin: {
+        stacks: 4.64,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "W",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          }
+        ]
+      },
+      leona: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      lillia: {
+        stacks: 5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 4,
+            casts: 1,
+            stacks: 3.75
+          },
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      lissandra: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "blink",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      locke: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "E",
+            move: "blink",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      lucian: {
+        stacks: 1.07,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 14,
+            casts: 1,
+            stacks: 1.07
+          }
+        ]
+      },
+      lulu: {
+        stacks: 0,
+        moves: []
+      },
+      lux: {
+        stacks: 0,
+        moves: []
+      },
+      malphite: {
+        stacks: 0.15,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      malzahar: {
+        stacks: 0,
+        moves: []
+      },
+      maokai: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      masteryi: {
+        stacks: 0.83,
+        moves: [
+          {
+            slot: "Q",
+            move: "blink",
+            cd: 18,
+            casts: 1,
+            stacks: 0.83
+          }
+        ]
+      },
+      mel: {
+        stacks: 0,
+        moves: []
+      },
+      milio: {
+        stacks: 0,
+        moves: []
+      },
+      missfortune: {
+        stacks: 0,
+        moves: []
+      },
+      mordekaiser: {
+        stacks: 0,
+        moves: []
+      },
+      morgana: {
+        stacks: 0,
+        moves: []
+      },
+      naafiri: {
+        stacks: 2.97,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 18,
+            casts: 1,
+            stacks: 0.83
+          }
+        ]
+      },
+      nami: {
+        stacks: 0,
+        moves: []
+      },
+      nasus: {
+        stacks: 0,
+        moves: []
+      },
+      nautilus: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      neeko: {
+        stacks: 0,
+        moves: []
+      },
+      nidalee: {
+        stacks: 2.5,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      nilah: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      nocturne: {
+        stacks: 0.17,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 90,
+            casts: 1,
+            stacks: 0.17
+          }
+        ]
+      },
+      nunuwillump: {
+        stacks: 0,
+        moves: []
+      },
+      olaf: {
+        stacks: 0,
+        moves: []
+      },
+      orianna: {
+        stacks: 0,
+        moves: []
+      },
+      ornn: {
+        stacks: 1.4,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      pantheon: {
+        stacks: 1.77,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          },
+          {
+            slot: "R",
+            move: "blink",
+            cd: 150,
+            casts: 1,
+            stacks: 0.1
+          }
+        ]
+      },
+      poppy: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      pyke: {
+        stacks: 1.36,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 11,
+            casts: 1,
+            stacks: 1.36
+          }
+        ]
+      },
+      qiyana: {
+        stacks: 4.28,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          }
+        ]
+      },
+      quinn: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      rakan: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      rammus: {
+        stacks: 0.17,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 90,
+            casts: 1,
+            stacks: 0.17
+          }
+        ]
+      },
+      reksai: {
+        stacks: 0.19,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      rell: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      renataglasc: {
+        stacks: 0,
+        moves: []
+      },
+      renekton: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      riven: {
+        stacks: 5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 13,
+            casts: 3,
+            stacks: 3.46
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          }
+        ]
+      },
+      rumble: {
+        stacks: 0,
+        moves: []
+      },
+      ryze: {
+        stacks: 0.11,
+        moves: [
+          {
+            slot: "R",
+            move: "blink",
+            cd: 140,
+            casts: 1,
+            stacks: 0.11
+          }
+        ]
+      },
+      sejuani: {
+        stacks: 1.25,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 12,
+            casts: 1,
+            stacks: 1.25
+          }
+        ]
+      },
+      senna: {
+        stacks: 0,
+        moves: []
+      },
+      seraphine: {
+        stacks: 0,
+        moves: []
+      },
+      sett: {
+        stacks: 0.19,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      shaco: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "Q",
+            move: "blink",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      shen: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      shyvana: {
+        stacks: 0,
+        moves: []
+      },
+      singed: {
+        stacks: 0,
+        moves: []
+      },
+      sion: {
+        stacks: 0,
+        moves: []
+      },
+      sivir: {
+        stacks: 0,
+        moves: []
+      },
+      skarner: {
+        stacks: 0,
+        moves: []
+      },
+      smolder: {
+        stacks: 0,
+        moves: []
+      },
+      sona: {
+        stacks: 0,
+        moves: []
+      },
+      soraka: {
+        stacks: 0,
+        moves: []
+      },
+      swain: {
+        stacks: 0,
+        moves: []
+      },
+      sylas: {
+        stacks: 4.17,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          }
+        ]
+      },
+      syndra: {
+        stacks: 0,
+        moves: []
+      },
+      tahmkench: {
+        stacks: 0.88,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 17,
+            casts: 1,
+            stacks: 0.88
+          }
+        ]
+      },
+      taliyah: {
+        stacks: 0,
+        moves: []
+      },
+      talon: {
+        stacks: 4.38,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      taric: {
+        stacks: 0,
+        moves: []
+      },
+      teemo: {
+        stacks: 0,
+        moves: []
+      },
+      thresh: {
+        stacks: 1.67,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          }
+        ]
+      },
+      tristana: {
+        stacks: 1.07,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 14,
+            casts: 1,
+            stacks: 1.07
+          }
+        ]
+      },
+      trundle: {
+        stacks: 0,
+        moves: []
+      },
+      tryndamere: {
+        stacks: 1.88,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 8,
+            casts: 1,
+            stacks: 1.88
+          }
+        ]
+      },
+      twistedfate: {
+        stacks: 0,
+        moves: []
+      },
+      twitch: {
+        stacks: 0,
+        moves: []
+      },
+      udyr: {
+        stacks: 0,
+        moves: []
+      },
+      urgot: {
+        stacks: 1.07,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 14,
+            casts: 1,
+            stacks: 1.07
+          }
+        ]
+      },
+      varus: {
+        stacks: 0,
+        moves: []
+      },
+      vayne: {
+        stacks: 5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 2,
+            casts: 1,
+            stacks: 5
+          }
+        ]
+      },
+      veigar: {
+        stacks: 0,
+        moves: []
+      },
+      velkoz: {
+        stacks: 0,
+        moves: []
+      },
+      vi: {
+        stacks: 2.67,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 90,
+            casts: 1,
+            stacks: 0.17
+          }
+        ]
+      },
+      viktor: {
+        stacks: 0,
+        moves: []
+      },
+      vladimir: {
+        stacks: 0,
+        moves: []
+      },
+      volibear: {
+        stacks: 0.14,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 110,
+            casts: 1,
+            stacks: 0.14
+          }
+        ]
+      },
+      warwick: {
+        stacks: 2.71,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 70,
+            casts: 1,
+            stacks: 0.21
+          }
+        ]
+      },
+      wukong: {
+        stacks: 3.08,
+        moves: [
+          {
+            slot: "W",
+            move: "dash",
+            cd: 16,
+            casts: 1,
+            stacks: 0.94
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 7,
+            casts: 1,
+            stacks: 2.14
+          }
+        ]
+      },
+      xayah: {
+        stacks: 0,
+        moves: []
+      },
+      xerath: {
+        stacks: 0,
+        moves: []
+      },
+      xinzhao: {
+        stacks: 1.36,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 11,
+            casts: 1,
+            stacks: 1.36
+          }
+        ]
+      },
+      yasuo: {
+        stacks: 3,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 6,
+            casts: 1,
+            stacks: 2.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 30,
+            casts: 1,
+            stacks: 0.5
+          }
+        ]
+      },
+      yone: {
+        stacks: 5,
+        moves: [
+          {
+            slot: "Q",
+            move: "dash",
+            cd: 4,
+            casts: 1,
+            stacks: 3.75
+          },
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          },
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      yorick: {
+        stacks: 0,
+        moves: []
+      },
+      yunara: {
+        stacks: 1.67,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 9,
+            casts: 1,
+            stacks: 1.67
+          }
+        ]
+      },
+      yuumi: {
+        stacks: 0,
+        moves: []
+      },
+      zaahen: {
+        stacks: 0.19,
+        moves: [
+          {
+            slot: "R",
+            move: "dash",
+            cd: 80,
+            casts: 1,
+            stacks: 0.19
+          }
+        ]
+      },
+      zac: {
+        stacks: 1.5,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 10,
+            casts: 1,
+            stacks: 1.5
+          }
+        ]
+      },
+      zed: {
+        stacks: 1.09,
+        moves: [
+          {
+            slot: "W",
+            move: "blink",
+            cd: 16,
+            casts: 1,
+            stacks: 0.94
+          },
+          {
+            slot: "R",
+            move: "blink",
+            cd: 100,
+            casts: 1,
+            stacks: 0.15
+          }
+        ]
+      },
+      zeri: {
+        stacks: 0.94,
+        moves: [
+          {
+            slot: "E",
+            move: "dash",
+            cd: 16,
+            casts: 1,
+            stacks: 0.94
+          }
+        ]
+      },
+      ziggs: {
+        stacks: 0,
+        moves: []
+      },
+      zilean: {
+        stacks: 0,
+        moves: []
+      },
+      zoe: {
+        stacks: 3,
+        moves: [
+          {
+            slot: "R",
+            move: "blink",
+            cd: 5,
+            casts: 1,
+            stacks: 3
+          }
+        ]
+      },
+      zyra: {
+        stacks: 0,
+        moves: []
+      }
+    }
+  };
+
+  // src/data/crit-overcap.json
+  var crit_overcap_default = { about: "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap that keeps burst (short-fight DPS) and time alive within 1%: [swap item, simulator mean DPS gain %, under 2 = keep]. Estimated; research/crit-overcap/overcap_table.py.", champions: { akshan: { "6676": [3302, 0], "3031": [3302, 0], "3036": [3814, -16.3] }, aphelios: { "6676": [3153, 8.8], "3031": [3153, 4.3], "3036": [3153, -7.8], "3085": [3153, 13.4] }, ashe: { "3032": [3153, 0], "3036": [3153, -5.3], "3031": [3153, 0], "3085": [3153, 15.7], "2512": [3153, 12.4] }, belveth: { "3031": [3072, -1.4], "3032": [3072, -1.9], "3036": [3072, -7.7] }, caitlyn: { "6676": [6696, 0], "2523": [6696, 0], "3031": [6696, -4.4], "3036": [6696, -15], "3094": [3142, 7.2] }, corki: { "6676": [6696, -0.9], "3031": [6694, -6], "3036": [6694, -10.1], "3508": [6696, 0] }, gangplank: { "3508": [3142, 0], "6676": [3142, 0], "3031": [3142, -4.8], "3036": [3142, -14.2] }, garen: { "3046": [2517, 0], "3031": [2517, -7.1], "3036": [2517, -8.8] }, jhin: { "6676": [3142, 0], "3031": [3142, -6.3], "3036": [3142, -16.6], "3094": [3142, 13.1] }, jinx: { "6676": [3072, -1.9], "3085": [3072, 0], "3031": [3072, -7.3], "3036": [3072, -15.9] }, kindred: { "6676": [3302, 0], "3031": [3302, 0], "3036": [6672, -6.6], "3085": [6672, 12.1] }, lucian: { "6676": [6695, -1.1], "3031": [6695, -5.8], "3036": [6695, -16.8] }, masteryi: { "6676": [3124, 10.9], "3031": [3124, 8.6], "3036": [3124, -0.9] }, missfortune: { "3031": [3115, -10.6], "3036": [3115, -16.8], "6676": [3115, -3.1], "3094": [2517, 3.1] }, nilah: { "6676": [6695, -0.5], "3031": [6695, -6.8], "3036": [3153, 0], "6673": [3153, 25], "6675": [6695, -1.9] }, olaf: { "2512": [3153, 8.1], "3031": [3153, 3.1], "3046": [3153, 6.4], "3036": [3153, -2], "6675": [3153, 8.3] }, quinn: { "6676": [6672, 9.3], "3031": [6672, 5.8], "3036": [6672, -4.9] }, samira: { "6676": [3814, -1.8], "3031": [3814, -5.7], "3036": [3814, -16.3] }, senna: { "6676": [6694, 15.8], "3031": [6694, 12], "3036": [3814, -17.1], "3094": [3814, 5.1] }, sivir: { "3032": [6672, -2], "3031": [6672, 0], "3036": [6672, -5.9], "6675": [6672, 0] }, smolder: { "3508": [3072, -2.4], "3031": [3072, -7.8], "3036": [3072, -12.7], "3094": [3072, 7.1] }, tristana: { "6676": [6696, -5.5], "3031": [6696, -10.5], "3036": [3814, -15.7], "6675": [3814, -6.2] }, trundle: { "2523": [3302, 5.5], "3508": [3302, 4], "3032": [3302, -3.4], "3031": [3302, -1.5], "3036": [3302, -6.5] }, tryndamere: { "6675": [3074, 0], "3031": [2517, -2.9], "3046": [3074, -5.1], "3036": [2517, -10.4] }, twitch: { "6676": [6696, -1.4], "3085": [6696, -1.5], "3031": [6696, -6.2], "3036": [6696, -15] }, varus: { "6676": [6699, -2], "3031": [6699, -5.3], "3085": [3814, 0], "3036": [6699, -15.6] }, vayne: { "2512": [3072, -6.9], "3031": [3072, -6.6], "6676": [3072, -3.2], "3036": [2517, -12.3] }, viego: { "6676": [6699, -0.7], "3031": [6696, -2.4], "3036": [6699, -12.8] }, xayah: { "6676": [3072, -3.5], "3031": [6699, -10.5], "3036": [3072, -15.2], "6675": [6699, -9.2] }, yunara: { "3032": [6672, -4.2], "3085": [6672, 11.2], "3031": [6672, 2.5], "3036": [6672, -6.6] }, zeri: { "3032": [3153, -0.4], "3085": [3153, 14.5], "3031": [3153, 5.4], "3036": [3153, -2.2] } } };
+
   // src/lib/engine/first-buys.ts
   var FIRST_BUYS = /* @__PURE__ */ new Set([3084, 3032, 6657, 6697]);
   var LATE_BUYS = /* @__PURE__ */ new Set([3033, 3036, 3135, 3137, 3302, 6694, 8010]);
@@ -2814,49 +9985,91 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       ]
     },
     champions: {
+      aatrox: {
+        "3033": [
+          180,
+          50,
+          60,
+          40,
+          30,
+          50
+        ],
+        "3036": [
+          140,
+          30,
+          30,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          50,
+          30,
+          70,
+          50,
+          30,
+          60
+        ],
+        "6694": [
+          50,
+          30,
+          50,
+          40,
+          30,
+          50
+        ]
+      },
       ahri: {
         "3135": [
+          null,
           80,
-          80,
-          40,
+          90,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          120,
-          40,
-          60,
+          90,
+          null,
           20,
+          50,
           20
         ]
       },
       akali: {
         "3135": [
-          50,
+          70,
           70,
           50,
-          60,
+          50,
           50,
           60
         ],
         "3137": [
-          120,
-          120,
+          null,
+          110,
+          100,
           70,
-          60,
           50,
           60
         ]
       },
       akshan: {
+        "3033": [
+          100,
+          220,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          210,
+          30,
+          100,
           null,
-          null,
-          null,
-          null,
+          50,
+          70,
           20
         ]
       },
@@ -2873,9 +10086,43 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          40,
+          50,
           20,
           20
+        ]
+      },
+      ambessa: {
+        "3033": [
+          100,
+          70,
+          30,
+          50,
+          30,
+          20
+        ],
+        "3036": [
+          80,
+          50,
+          20,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          50,
+          30,
+          30,
+          40,
+          30,
+          20
+        ],
+        "6694": [
+          50,
+          30,
+          30,
+          40,
+          30,
+          40
         ]
       },
       amumu: {
@@ -2894,65 +10141,73 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           80,
           70
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          30,
+          110,
+          80
         ]
       },
       anivia: {
         "3135": [
           20,
-          50,
           20,
           20,
-          20,
-          60
+          30,
+          60,
+          20
         ],
         "3137": [
           20,
-          70,
           20,
           20,
           20,
-          60
+          90,
+          20
         ],
         "8010": [
-          null,
-          null,
-          null,
+          20,
+          30,
           20,
           20,
-          null
+          120,
+          20
         ]
       },
       annie: {
         "3135": [
-          70,
-          90,
-          220,
-          50,
+          null,
+          30,
+          20,
+          80,
           60,
-          70
+          60
         ],
         "3137": [
-          170,
-          190,
           null,
           20,
           20,
-          60
+          20,
+          50,
+          20
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
+          40,
           20,
-          null
+          110,
+          100,
+          20
         ]
       },
       aphelios: {
         "3033": [
+          110,
           null,
-          70,
-          20,
+          null,
           null,
           null,
           null
@@ -2964,40 +10219,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          150,
+          160,
           30
         ],
         "3036": [
           null,
           null,
           null,
+          30,
           50,
-          110,
-          30
+          20
         ],
         "3135": [
-          20,
-          null,
           null,
           60,
-          110,
-          160
+          null,
+          60,
+          50,
+          140
         ],
         "3137": [
-          20,
           null,
-          null,
-          50,
           120,
-          null
+          null,
+          40,
+          50,
+          200
         ],
         "3302": [
           null,
           null,
           null,
-          90,
-          null,
-          80
+          20,
+          60,
+          20
         ],
         "6694": [
           null,
@@ -3006,76 +10261,92 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           null,
           80
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          240,
+          null
         ]
       },
       aurelionsol: {
         "3135": [
-          80,
+          90,
+          20,
+          20,
           20,
           70,
-          40,
-          20,
-          30
+          70
         ],
         "3137": [
           null,
+          30,
           20,
-          130,
-          40,
           20,
-          40
+          90,
+          120
         ],
         "8010": [
           null,
+          70,
           20,
-          null,
-          null,
           20,
+          150,
           null
         ]
       },
       aurora: {
         "3135": [
+          170,
           60,
-          70,
-          50,
+          60,
           50,
           60,
           50
         ],
         "3137": [
-          120,
-          120,
-          70,
+          null,
+          60,
           50,
+          20,
           50,
           20
         ]
       },
       azir: {
         "3135": [
-          60,
-          150,
-          70,
+          100,
           20,
+          70,
+          60,
           20,
           30
         ],
         "3137": [
-          160,
           null,
-          130,
+          30,
+          120,
+          80,
+          20,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
           20,
           20,
-          30
+          20
         ]
       },
       bard: {
         "3135": [
+          120,
           80,
-          30,
+          140,
           110,
-          null,
           70,
           50
         ],
@@ -3083,137 +10354,145 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
-          null,
-          30
+          20,
+          40,
+          20
         ]
       },
       belveth: {
         "3033": [
           null,
-          50,
+          null,
+          70,
           null,
           null,
-          20,
           null
         ],
         "3036": [
           null,
-          50,
           null,
-          100,
           20,
+          20,
+          40,
           null
         ],
         "3302": [
+          160,
+          70,
+          100,
           20,
-          190,
-          null,
-          30,
-          20,
-          null
+          60,
+          200
         ]
       },
       blitzcrank: {
         "3135": [
-          110,
-          110,
-          70,
-          60,
-          50,
-          null
+          null,
+          null,
+          null,
+          null,
+          90,
+          80
         ],
         "3137": [
-          250,
-          70,
-          20,
-          40,
-          40,
-          null
+          null,
+          null,
+          null,
+          200,
+          50,
+          30
         ]
       },
       brand: {
         "3135": [
-          null,
           20,
-          70,
+          200,
           20,
+          60,
           50,
           40
         ],
         "3137": [
+          20,
           null,
           20,
-          20,
-          20,
+          40,
           40,
           30
         ],
         "8010": [
+          30,
           null,
           20,
-          null,
-          20,
-          null,
-          null
+          50,
+          40,
+          40
         ]
       },
       briar: {
         "3033": [
-          200,
-          80,
-          190,
+          140,
+          90,
+          100,
           20,
-          70,
-          20
+          90,
+          60
         ],
         "3036": [
           110,
-          70,
-          120,
+          60,
+          60,
           20,
           50,
-          20
+          40
         ],
         "3071": [
+          40,
           20,
+          50,
+          40,
           60,
-          140,
-          20,
-          80,
-          40
+          70
         ]
       },
       caitlyn: {
+        "3033": [
+          null,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          190,
+          130,
+          110,
           null,
-          null,
-          null,
+          80,
           20,
           20
         ],
         "6694": [
           null,
+          240,
           null,
-          130,
-          null,
-          110,
+          140,
+          100,
           50
         ]
       },
       camille: {
         "3033": [
+          240,
+          140,
+          20,
+          20,
           60,
-          null,
-          20,
-          20,
-          20,
           20
         ],
         "3036": [
-          50,
-          190,
+          150,
+          80,
           20,
           20,
           20,
@@ -3222,20 +10501,20 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       cassiopeia: {
         "3135": [
+          null,
+          80,
           20,
           20,
-          60,
-          90,
-          50,
+          70,
           50
         ],
         "8010": [
           null,
+          null,
           20,
-          null,
-          null,
-          null,
-          null
+          20,
+          80,
+          40
         ]
       },
       chogath: {
@@ -3243,27 +10522,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          50,
-          80,
-          50
+          60,
+          70,
+          100
         ],
         "3137": [
           null,
           null,
           null,
           20,
-          60,
-          30
+          50,
+          70
         ]
       },
       corki: {
         "6694": [
-          null,
-          20,
+          170,
+          150,
+          30,
+          180,
           60,
-          160,
-          50,
-          80
+          50
         ]
       },
       darius: {
@@ -3271,53 +10550,69 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          110,
-          50
+          70,
+          120,
+          60
         ],
         "3036": [
           null,
           null,
           null,
           20,
-          80,
-          50
+          40,
+          20
         ],
         "3071": [
           null,
           null,
           null,
           20,
-          90,
+          100,
           60
         ]
       },
       diana: {
         "3135": [
+          null,
+          null,
           50,
           70,
-          50,
-          60,
           60,
           50
         ],
         "3137": [
-          120,
-          120,
-          20,
-          50,
-          60,
-          20
+          null,
+          null,
+          90,
+          90,
+          90,
+          60
         ]
       },
       draven: {
-        "6694": [
-          null,
-          null,
-          140,
+        "3033": [
+          110,
+          70,
+          130,
+          40,
+          20,
+          50
+        ],
+        "3036": [
+          90,
           60,
-          100,
-          70
+          70,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          80,
+          140,
+          40,
+          70,
+          60
         ]
       },
       drmundo: {
@@ -3326,128 +10621,128 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
+          30,
           20
         ],
         "3135": [
           null,
           null,
           null,
-          70,
-          100,
-          100
+          50,
+          null,
+          20
         ]
       },
       ekko: {
         "3135": [
-          80,
+          20,
+          60,
           70,
-          40,
           50,
           60,
           50
         ],
         "3137": [
-          null,
-          150,
           40,
-          20,
+          120,
+          90,
+          50,
           50,
           20
         ]
       },
       elise: {
         "3135": [
-          40,
-          80,
-          60,
-          60,
           null,
-          50
+          70,
+          200,
+          70,
+          50,
+          60
         ],
         "3137": [
-          100,
-          70,
-          90,
-          20,
           null,
+          50,
+          null,
+          40,
+          50,
           60
         ]
       },
       evelynn: {
         "3135": [
-          40,
-          70,
+          90,
+          80,
+          100,
           60,
-          null,
-          50,
-          50
+          70,
+          70
         ]
       },
       ezreal: {
         "3033": [
-          null,
-          null,
-          null,
-          120,
-          70,
-          80
+          40,
+          20,
+          20,
+          60,
+          40,
+          120
         ],
         "3036": [
+          30,
+          20,
+          20,
+          20,
+          20,
+          30
+        ],
+        "3135": [
           null,
           null,
           null,
-          90,
+          110,
           60,
           60
         ],
-        "3135": [
-          80,
-          20,
-          90,
-          110,
-          140,
-          50
-        ],
         "3137": [
           null,
-          20,
-          100,
-          150,
-          100,
-          20
+          null,
+          null,
+          60,
+          40,
+          50
         ],
         "6694": [
-          null,
-          null,
-          null,
-          100,
-          50,
-          70
+          60,
+          30,
+          20,
+          70,
+          60,
+          150
         ]
       },
       fiddlesticks: {
         "3135": [
-          40,
-          20,
-          70,
           30,
+          20,
+          60,
+          60,
           30,
           20
         ],
         "3137": [
-          50,
-          20,
           70,
           20,
+          70,
+          40,
           20,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
-          80,
+          20,
+          90,
+          90,
           20,
           20
         ]
@@ -3456,42 +10751,42 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3033": [
           null,
           20,
-          90,
           20,
+          60,
           20,
-          20
+          40
         ],
         "3036": [
           null,
           20,
-          70,
+          20,
           20,
           20,
           20
         ],
         "3071": [
-          150,
-          50,
           null,
+          50,
+          50,
+          210,
           20,
-          20,
-          20
+          80
         ]
       },
       fizz: {
         "3135": [
+          20,
           70,
-          40,
-          70,
+          80,
           40,
           50,
           50
         ],
         "3137": [
-          220,
-          110,
-          110,
-          30,
+          60,
+          150,
+          150,
+          40,
           60,
           50
         ]
@@ -3501,7 +10796,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
+          60,
           70,
           80
         ],
@@ -3509,61 +10804,85 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          40,
-          60,
+          null,
+          50,
           60
         ]
       },
       gangplank: {
-        "3137": [
-          null,
-          null,
-          null,
-          20,
-          20,
-          null
-        ],
-        "6694": [
-          160,
-          null,
-          220,
-          110,
-          100,
-          70
-        ]
-      },
-      garen: {
         "3033": [
-          190,
-          20,
           null,
-          60,
+          70,
+          null,
+          20,
           20,
           20
         ],
         "3036": [
-          160,
+          null,
+          50,
+          100,
           20,
+          20,
+          20
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          50,
+          100
+        ],
+        "3137": [
+          null,
+          null,
           null,
           50,
           20,
           20
         ],
-        "3071": [
-          80,
+        "6694": [
+          null,
+          100,
+          null,
+          70,
+          60,
+          20
+        ]
+      },
+      garen: {
+        "3033": [
+          null,
           20,
           null,
-          90,
+          80,
           20,
           20
         ],
-        "6694": [
-          80,
-          20,
+        "3036": [
           null,
-          70,
+          20,
+          130,
           30,
+          20,
           20
+        ],
+        "3071": [
+          null,
+          20,
+          160,
+          90,
+          20,
+          100
+        ],
+        "6694": [
+          null,
+          20,
+          130,
+          70,
+          20,
+          90
         ]
       },
       gnar: {
@@ -3571,22 +10890,38 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          230,
-          null,
+          20,
+          60,
           20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          40
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          80,
+          null
         ],
         "3302": [
           null,
           null,
           null,
-          40,
-          null,
+          20,
+          90,
           20
         ]
       },
       gragas: {
         "3135": [
-          60,
+          200,
           70,
           50,
           50,
@@ -3594,118 +10929,134 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60
         ],
         "3137": [
-          180,
-          110,
+          null,
+          60,
+          40,
           20,
-          50,
           60,
           50
         ]
       },
       graves: {
+        "3033": [
+          90,
+          160,
+          null,
+          null,
+          null,
+          null
+        ],
         "6694": [
+          100,
+          120,
           null,
-          null,
-          200,
-          50,
-          110,
-          60
+          90,
+          70,
+          120
         ]
       },
       gwen: {
         "3135": [
+          130,
+          null,
+          90,
+          40,
+          140,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
           70,
           null,
-          80,
-          30,
-          90,
-          20
+          30
         ]
       },
       hecarim: {
         "3033": [
+          20,
+          null,
           40,
           20,
-          30,
-          30,
-          70,
-          60
-        ],
-        "3036": [
-          30,
-          20,
-          30,
-          30,
-          60,
-          50
-        ],
-        "3071": [
-          100,
-          20,
-          20,
-          30,
-          80,
+          50,
           80
         ],
-        "6694": [
-          60,
+        "3036": [
+          20,
+          180,
           20,
           20,
+          20,
+          30
+        ],
+        "3071": [
           30,
-          70,
-          60
+          null,
+          40,
+          20,
+          20,
+          30
+        ],
+        "6694": [
+          20,
+          null,
+          30,
+          20,
+          60,
+          30
         ]
       },
       heimerdinger: {
         "3135": [
-          250,
+          210,
+          40,
+          60,
           20,
           50,
-          60,
-          70,
-          30
+          20
         ],
         "3137": [
           null,
           20,
           20,
-          30,
           20,
+          40,
           20
         ],
         "8010": [
           null,
+          30,
+          70,
           20,
-          null,
-          null,
-          null,
+          50,
           20
         ]
       },
       hwei: {
         "3135": [
-          40,
-          70,
-          80,
-          40,
-          40,
+          null,
+          30,
+          30,
+          60,
+          50,
           40
         ],
         "3137": [
-          110,
-          130,
-          120,
+          null,
           20,
           20,
-          20
+          20,
+          40,
+          40
         ],
         "8010": [
           null,
-          null,
-          null,
           20,
-          null,
-          20
+          20,
+          50,
+          40,
+          40
         ]
       },
       illaoi: {
@@ -3713,8 +11064,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
           20,
+          50,
           20
         ],
         "3071": [
@@ -3722,22 +11073,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
-          20
+          70,
+          60
         ]
       },
       irelia: {
         "3033": [
-          20,
-          170,
+          110,
+          50,
           20,
           20,
           20,
           20
         ],
         "3036": [
-          20,
-          110,
+          90,
+          50,
           20,
           20,
           20,
@@ -3745,26 +11096,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3071": [
           null,
-          250,
+          190,
+          20,
           30,
           20,
-          110,
-          20
+          40
         ],
         "3135": [
           null,
           null,
           null,
-          140,
-          40,
-          20
+          100,
+          80,
+          30
         ],
         "3302": [
           20,
-          100,
+          30,
           20,
           20,
-          110,
+          20,
           20
         ]
       },
@@ -3773,33 +11124,83 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          100,
+          70,
+          60
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          100,
+          70,
+          60
+        ]
+      },
+      jarvaniv: {
+        "3033": [
           50,
-          80,
+          90,
+          20,
+          70,
+          90,
+          20
+        ],
+        "3036": [
+          50,
+          70,
+          20,
+          20,
+          70,
+          20
+        ],
+        "3071": [
+          190,
+          130,
+          50,
+          150,
+          null,
+          80
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          70,
           80
         ],
         "3137": [
           null,
           null,
           null,
-          40,
-          60,
-          70
+          150,
+          30,
+          20
+        ],
+        "6694": [
+          100,
+          90,
+          50,
+          90,
+          120,
+          80
         ]
       },
       jax: {
         "3033": [
-          90,
+          200,
+          null,
           20,
           60,
-          20,
           20,
           20
         ],
         "3036": [
-          70,
+          140,
+          null,
           20,
-          50,
-          20,
+          30,
           20,
           20
         ],
@@ -3807,69 +11208,95 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
+          20,
           null,
           20
         ],
         "3302": [
           20,
-          20,
           null,
           20,
+          110,
           20,
           20
+        ]
+      },
+      jayce: {
+        "3033": [
+          null,
+          40,
+          20,
+          90,
+          20,
+          110
+        ],
+        "3036": [
+          160,
+          30,
+          20,
+          20,
+          20,
+          70
+        ],
+        "3071": [
+          60,
+          30,
+          20,
+          180,
+          100,
+          null
         ]
       },
       jhin: {
         "3033": [
-          110,
-          60,
-          20,
-          20,
-          80,
-          40
-        ],
-        "3036": [
-          100,
-          50,
-          20,
-          20,
-          60,
-          40
+          70,
+          120,
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
-          120,
           70,
+          90,
+          null,
           20,
-          30,
-          80,
-          50
+          120,
+          60
         ]
       },
       jinx: {
         "3033": [
-          null,
+          110,
           20,
           null,
-          null,
-          null,
-          null
+          220,
+          100,
+          30
+        ],
+        "3036": [
+          90,
+          20,
+          150,
+          80,
+          30,
+          20
         ],
         "3302": [
-          220,
+          30,
           20,
-          null,
-          null,
-          null,
-          null
+          150,
+          150,
+          50,
+          20
         ],
         "6694": [
-          null,
+          170,
           20,
           null,
-          150,
-          100,
-          90
+          null,
+          60,
+          30
         ]
       },
       kaisa: {
@@ -3877,111 +11304,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
-          100,
+          140,
+          20,
           null
         ],
         "3036": [
           null,
           null,
           null,
-          null,
-          90,
-          null
+          20,
+          20,
+          30
         ],
         "3135": [
-          170,
-          100,
-          50,
-          120,
-          60,
+          null,
+          20,
+          90,
+          130,
+          40,
           null
         ],
         "3137": [
           null,
-          50,
-          40,
+          20,
+          190,
           160,
-          60,
+          40,
           null
         ],
         "3302": [
           null,
           null,
           null,
-          30,
           20,
-          130
+          20,
+          20
         ]
       },
       kalista: {
         "3033": [
+          100,
           null,
           null,
-          230,
-          20,
+          null,
           20,
           20
         ],
         "3036": [
-          60,
+          70,
           null,
-          120,
-          20,
+          null,
+          70,
           20,
           20
         ]
       },
       karma: {
         "3135": [
-          50,
+          120,
           70,
           50,
-          50,
           60,
+          50,
           60
         ],
         "3137": [
-          130,
+          null,
           80,
-          60,
-          50,
-          50,
-          20
+          70,
+          80,
+          20,
+          50
         ]
       },
       karthus: {
+        "3135": [
+          140,
+          20,
+          70,
+          60,
+          40,
+          50
+        ],
         "3137": [
+          null,
+          20,
+          80,
           90,
+          40,
+          60
+        ],
+        "8010": [
+          null,
+          20,
           120,
-          null,
-          null,
-          null,
-          null
+          170,
+          40,
+          100
         ]
       },
       kassadin: {
         "3135": [
-          70,
-          70,
-          20,
           50,
-          110,
-          30
+          80,
+          80,
+          100,
+          70,
+          70
         ],
         "3137": [
-          160,
-          20,
-          20,
+          100,
           30,
-          110,
-          20
+          60,
+          70,
+          60,
+          70
         ]
       },
       katarina: {
         "3036": [
           null,
-          100,
+          130,
           null,
           20,
           20,
@@ -3991,71 +11434,123 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          200,
-          120,
-          60
+          null,
+          80,
+          80
         ]
       },
       kayle: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20
+        ],
         "3135": [
           null,
-          20,
-          110,
-          70,
-          20,
+          40,
+          130,
+          80,
+          30,
           20
         ],
         "3302": [
           null,
           null,
           null,
-          null,
-          null,
-          40
+          20,
+          30,
+          20
+        ]
+      },
+      kayn: {
+        "3033": [
+          90,
+          30,
+          50,
+          80,
+          60,
+          20
+        ],
+        "3036": [
+          80,
+          30,
+          30,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          150,
+          30,
+          50,
+          90,
+          90,
+          70
+        ],
+        "6694": [
+          80,
+          30,
+          30,
+          70,
+          60,
+          70
         ]
       },
       kennen: {
         "3135": [
-          60,
-          70,
           50,
+          70,
+          70,
           50,
           20,
-          20
+          50
         ],
         "3137": [
+          80,
+          120,
           110,
-          130,
-          70,
           50,
           50,
           50
         ]
       },
-      kindred: {
+      khazix: {
         "3033": [
-          null,
-          70,
-          70,
-          40,
-          100,
-          120
+          80,
+          50,
+          20,
+          90,
+          20,
+          20
         ],
         "3036": [
-          null,
-          60,
-          60,
-          30,
           70,
-          90
-        ],
-        "3302": [
-          210,
-          150,
+          40,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      kindred: {
+        "3033": [
+          110,
           null,
-          190,
+          null,
+          null,
           null,
           null
+        ],
+        "3302": [
+          30,
+          100,
+          200,
+          30,
+          20,
+          170
         ]
       },
       kled: {
@@ -4064,7 +11559,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          70,
+          40,
           20
         ],
         "3071": [
@@ -4072,33 +11567,33 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          80,
-          20
+          130,
+          60
         ]
       },
       kogmaw: {
         "3033": [
           null,
           null,
+          40,
           null,
-          20,
-          null,
-          20
+          60,
+          90
         ],
         "3036": [
-          null,
-          null,
+          180,
           null,
           20,
-          null,
+          100,
+          20,
           20
         ],
         "3135": [
           null,
           null,
           null,
-          80,
-          50,
+          90,
+          60,
           20
         ],
         "3137": [
@@ -4106,85 +11601,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          130,
+          30
+        ],
+        "3302": [
+          20,
+          null,
+          20,
           60,
+          20,
           20
         ]
       },
       leblanc: {
         "3135": [
-          50,
+          null,
           70,
-          40,
+          60,
           50,
           50,
           60
         ],
         "3137": [
-          120,
-          100,
+          null,
+          60,
+          40,
+          20,
+          20,
+          50
+        ]
+      },
+      leesin: {
+        "3033": [
+          80,
+          30,
+          20,
+          50,
+          20,
+          20
+        ],
+        "3036": [
+          70,
           30,
           20,
           20,
+          20,
           20
+        ],
+        "3071": [
+          140,
+          40,
+          30,
+          140,
+          40,
+          80
+        ],
+        "6694": [
+          80,
+          50,
+          30,
+          90,
+          40,
+          60
         ]
       },
       lillia: {
         "3135": [
           null,
-          30,
-          20,
-          20,
-          90,
-          20
-        ],
-        "3137": [
-          null,
           50,
           20,
           20,
-          110,
+          90,
+          40
+        ],
+        "3137": [
+          null,
+          90,
+          20,
+          20,
+          70,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
+          240,
+          60,
           20,
-          null,
-          null
+          150,
+          30
         ]
       },
       lissandra: {
         "3135": [
-          60,
+          null,
           70,
+          60,
           30,
-          40,
           40,
           40
         ],
         "3137": [
-          160,
-          90,
-          30,
+          null,
+          70,
+          70,
+          20,
           40,
-          30,
           30
         ]
       },
       locke: {
         "3135": [
           100,
-          80,
+          70,
           90,
-          50,
+          60,
           50,
           60
         ],
         "3137": [
           null,
-          140,
-          70,
+          120,
+          60,
           20,
           20,
           50
@@ -4192,17 +11729,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lucian: {
         "3033": [
-          210,
-          null,
+          80,
+          160,
           null,
           null,
           null,
           null
         ],
-        "6694": [
-          160,
+        "3135": [
           null,
-          100,
+          null,
+          null,
+          190,
+          null,
+          null
+        ],
+        "6694": [
+          70,
+          130,
+          null,
           90,
           70,
           60
@@ -4210,64 +11755,64 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lux: {
         "3135": [
+          null,
+          70,
           50,
-          70,
-          70,
-          40,
+          50,
           50,
           70
         ],
         "3137": [
-          100,
-          130,
-          70,
+          null,
           20,
+          40,
+          30,
           20,
           60
         ]
       },
       malphite: {
         "3135": [
-          50,
-          80,
-          50,
-          50,
-          60,
+          null,
+          null,
+          null,
+          40,
+          70,
           50
         ],
         "3137": [
-          130,
-          180,
-          60,
+          null,
+          null,
+          null,
           20,
-          50,
-          20
+          60,
+          40
         ]
       },
       malzahar: {
         "3135": [
           null,
-          30,
           20,
-          70,
+          60,
+          60,
           50,
           40
         ],
         "3137": [
           null,
           20,
-          20,
-          70,
+          60,
+          50,
           40,
           20
         ],
         "8010": [
           null,
-          null,
           20,
-          null,
-          null,
-          null
+          120,
+          90,
+          70,
+          30
         ]
       },
       maokai: {
@@ -4275,77 +11820,111 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          130,
+          100,
+          140,
           20
         ],
         "3137": [
           null,
           null,
           null,
-          40,
-          90,
+          60,
+          80,
           20
         ],
         "8010": [
           null,
           null,
           null,
-          null,
-          null,
-          200
+          140,
+          130,
+          20
         ]
       },
       masteryi: {
         "3033": [
+          140,
           null,
-          80,
-          80,
+          220,
           20,
           80,
           20
         ],
         "3036": [
-          null,
-          70,
-          60,
+          110,
+          190,
+          90,
           20,
-          60,
+          20,
           20
         ],
         "3071": [
+          120,
           null,
-          180,
           null,
           20,
           null,
-          30
+          50
         ],
         "3302": [
-          160,
-          80,
-          190,
           20,
-          null,
+          50,
+          50,
+          20,
+          30,
           20
         ],
         "6694": [
+          80,
           null,
-          110,
-          130,
+          200,
           20,
-          150,
+          140,
           20
         ]
       },
       mel: {
-        "3137": [
-          100,
+        "3135": [
           90,
+          70,
+          50,
+          110,
+          100,
+          50
+        ],
+        "3137": [
+          null,
           20,
+          20,
+          40,
+          90,
+          20
+        ],
+        "8010": [
+          null,
+          20,
+          40,
+          60,
+          null,
+          50
+        ]
+      },
+      milio: {
+        "3135": [
           null,
           null,
-          null
+          null,
+          120,
+          60,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          190,
+          80,
+          150
         ]
       },
       missfortune: {
@@ -4353,31 +11932,31 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          120,
+          80,
+          150,
           70
         ],
         "3036": [
           null,
           null,
           null,
-          60,
-          90,
-          60
+          30,
+          40,
+          20
         ],
         "3135": [
           null,
+          220,
+          80,
           null,
-          null,
-          140,
           20,
           20
         ],
         "3137": [
           null,
+          200,
+          90,
           null,
-          null,
-          150,
           20,
           20
         ],
@@ -4385,61 +11964,155 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          60,
+          120,
+          80
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          130
+        ]
+      },
+      monkeyking: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          60
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          20,
+          60,
+          150
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          80,
+          80,
+          null
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          20,
+          70,
+          90
+        ]
+      },
+      mordekaiser: {
+        "3135": [
+          null,
+          60,
+          null,
+          20,
           50,
-          90,
           70
         ],
         "8010": [
           null,
           null,
           null,
-          null,
-          20,
-          null
-        ]
-      },
-      mordekaiser: {
-        "3135": [
-          null,
-          40,
-          20,
           20,
           60,
-          50
-        ],
-        "8010": [
-          null,
-          null,
-          20,
-          null,
-          null,
-          null
+          80
         ]
       },
       morgana: {
         "3135": [
           null,
-          30,
+          50,
+          60,
           20,
           50,
-          70,
           30
         ],
         "3137": [
           null,
-          40,
+          50,
+          70,
           20,
           50,
-          60,
           20
         ],
         "8010": [
           null,
-          130,
+          120,
+          100,
           20,
-          null,
-          null,
+          90,
           30
+        ]
+      },
+      naafiri: {
+        "3033": [
+          80,
+          80,
+          50,
+          70,
+          20,
+          70
+        ],
+        "3036": [
+          70,
+          70,
+          20,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          110,
+          90,
+          60,
+          90,
+          60,
+          70
+        ],
+        "6694": [
+          80,
+          80,
+          50,
+          70,
+          70,
+          80
+        ]
+      },
+      nami: {
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          30,
+          30
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          40
         ]
       },
       nasus: {
@@ -4447,41 +12120,41 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          180,
           null,
-          20
+          null,
+          190
         ],
         "3036": [
           null,
           null,
           null,
           120,
-          150,
+          70,
           20
         ],
         "3135": [
           null,
+          110,
           20,
-          90,
-          60,
-          20,
+          50,
+          30,
           30
         ],
         "3137": [
-          160,
+          null,
+          50,
           20,
-          80,
-          30,
+          20,
           20,
           20
         ],
         "8010": [
           null,
-          110,
           null,
-          230,
           20,
-          null
+          30,
+          20,
+          20
         ]
       },
       nautilus: {
@@ -4489,61 +12162,97 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          120,
+          null,
           70,
           70
         ]
       },
       neeko: {
         "3135": [
-          50,
+          130,
           70,
           50,
-          50,
+          40,
           50,
           50
         ],
         "3137": [
-          120,
-          110,
+          null,
           70,
-          50,
+          40,
+          20,
           20,
           20
         ]
       },
       nidalee: {
         "3135": [
-          50,
           70,
-          40,
+          70,
+          50,
           50,
           70,
           60
         ],
         "3137": [
-          80,
+          110,
           20,
+          40,
           20,
+          50,
+          50
+        ]
+      },
+      nilah: {
+        "3033": [
+          110,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      nocturne: {
+        "3033": [
+          60,
           20,
           60,
-          50
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          50,
+          20,
+          50,
+          60,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          70,
+          90,
+          100,
+          70,
+          70
         ]
       },
       nunu: {
         "3135": [
-          50,
+          60,
+          80,
           70,
-          50,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          170,
-          80,
-          50,
+          110,
+          110,
+          60,
           50,
           50
         ]
@@ -4551,37 +12260,45 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       olaf: {
         "3033": [
           null,
-          20,
           null,
-          40,
           20,
-          20
+          90,
+          null,
+          null
         ],
         "3036": [
           null,
-          20,
           null,
-          30,
           20,
-          20
+          30,
+          null,
+          null
         ],
         "3071": [
           null,
-          20,
           null,
-          110,
           30,
-          20
+          190,
+          null,
+          null
         ]
       },
       orianna: {
+        "3135": [
+          null,
+          70,
+          60,
+          50,
+          50,
+          60
+        ],
         "3137": [
-          150,
-          130,
+          null,
+          80,
+          60,
           20,
-          null,
-          null,
-          null
+          50,
+          50
         ]
       },
       ornn: {
@@ -4589,17 +12306,113 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          80,
-          null
+          150,
+          60,
+          40
         ],
         "3137": [
           null,
           null,
           null,
           20,
+          50,
+          20
+        ]
+      },
+      pantheon: {
+        "3033": [
+          null,
+          null,
+          null,
+          110,
+          50,
+          20
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          60,
           20,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          60,
+          20,
+          30
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          60,
+          40,
+          40
+        ]
+      },
+      pyke: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          80,
+          50,
+          70,
+          80,
+          100
+        ]
+      },
+      qiyana: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          70
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          70,
+          60,
+          70,
+          70,
           80
+        ]
+      },
+      quinn: {
+        "3033": [
+          100,
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       },
       reksai: {
@@ -4608,156 +12421,234 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          60,
+          20,
           20
         ]
       },
       renata: {
         "3137": [
           null,
-          null,
+          20,
           null,
           20,
-          20,
+          170,
           null
         ]
       },
       renekton: {
         "3033": [
-          70,
-          20,
           null,
+          50,
           20,
           50,
-          20
+          30,
+          60
         ],
         "3036": [
-          60,
-          20,
           null,
+          30,
           20,
-          40,
+          20,
+          20,
           20
         ],
         "3071": [
-          40,
-          20,
           null,
+          60,
           20,
-          50,
-          20
+          30,
+          60,
+          70
         ],
         "6694": [
-          30,
-          20,
           null,
+          50,
           20,
-          40,
-          20
+          30,
+          50,
+          60
         ]
       },
       rengar: {
+        "3033": [
+          130,
+          70,
+          110,
+          20,
+          20,
+          70
+        ],
+        "3036": [
+          110,
+          60,
+          70,
+          20,
+          20,
+          20
+        ],
         "3137": [
           null,
           null,
           null,
+          20,
           null,
-          230,
           20
         ],
         "6694": [
-          90,
+          70,
+          40,
+          70,
           20,
-          150,
-          60,
+          70,
+          90
+        ]
+      },
+      riven: {
+        "3033": [
           90,
-          70
+          30,
+          30,
+          30,
+          20,
+          50
+        ],
+        "3036": [
+          80,
+          30,
+          20,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          120,
+          30,
+          30,
+          30,
+          30,
+          60
+        ],
+        "6694": [
+          80,
+          30,
+          30,
+          30,
+          30,
+          60
         ]
       },
       rumble: {
         "3135": [
+          20,
+          60,
           50,
-          70,
-          30,
           40,
           50,
           30
         ],
         "3137": [
-          60,
-          70,
           20,
-          20,
-          40,
-          20
-        ]
-      },
-      senna: {
-        "3033": [
-          null,
-          70,
-          60,
-          30,
-          20,
-          20
-        ],
-        "3036": [
-          240,
-          60,
           50,
-          30,
-          20,
-          20
-        ],
-        "3071": [
-          null,
-          90,
-          90,
-          70,
-          30,
-          20
-        ],
-        "3302": [
-          190,
-          120,
-          250,
-          150,
-          20,
-          20
-        ],
-        "6694": [
-          220,
-          60,
-          70,
           40,
           20,
-          20
-        ]
-      },
-      seraphine: {
-        "3135": [
-          20,
-          70,
           40,
-          null,
-          50,
-          40
-        ],
-        "3137": [
-          20,
-          20,
-          20,
-          60,
-          50,
           20
         ],
         "8010": [
           20,
+          120,
+          100,
+          40,
+          40,
+          20
+        ]
+      },
+      ryze: {
+        "3135": [
+          null,
+          80,
+          80,
+          40,
+          40,
+          70
+        ],
+        "3137": [
+          null,
+          80,
+          60,
+          20,
+          20,
+          60
+        ]
+      },
+      samira: {
+        "3033": [
+          90,
+          220,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      senna: {
+        "3033": [
+          100,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          130,
+          null,
+          null,
+          90,
+          160,
+          20
+        ],
+        "3302": [
+          30,
+          80,
+          20,
+          20,
+          60,
+          20
+        ],
+        "6694": [
+          70,
+          120,
+          null,
+          60,
+          110,
+          30
+        ]
+      },
+      seraphine: {
+        "3135": [
           null,
           50,
+          20,
+          70,
+          50,
+          30
+        ],
+        "3137": [
           null,
+          80,
+          20,
+          80,
+          50,
+          30
+        ],
+        "8010": [
           null,
-          20
+          190,
+          20,
+          120,
+          60,
+          30
         ]
       },
       sett: {
@@ -4765,95 +12656,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          80,
-          20
+          70,
+          50,
+          70
         ],
         "3036": [
           null,
           null,
           null,
-          50,
-          70,
+          40,
+          20,
           20
         ],
         "3071": [
           null,
           null,
           null,
-          40,
-          70,
+          60,
+          50,
           20
         ],
         "6694": [
           null,
           null,
           null,
+          70,
           50,
-          60,
-          40
+          70
         ]
       },
       shaco: {
+        "3033": [
+          80,
+          80,
+          null,
+          20,
+          60,
+          20
+        ],
+        "3036": [
+          70,
+          60,
+          90,
+          20,
+          40,
+          20
+        ],
         "3135": [
           null,
           null,
           null,
-          60,
           null,
-          120
+          50,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          null,
+          110,
+          null
         ],
         "6694": [
+          110,
+          120,
+          null,
+          50,
+          80,
+          60
+        ],
+        "8010": [
           null,
           null,
-          170,
-          60,
+          null,
+          null,
           90,
-          100
+          null
         ]
       },
       shyvana: {
         "3135": [
           null,
-          20,
           null,
-          100,
           null,
-          50
+          50,
+          80,
+          null
         ],
         "3137": [
+          null,
           40,
-          20,
-          50,
+          null,
           20,
           20,
           20
         ],
         "8010": [
           null,
+          null,
+          null,
           20,
-          null,
-          160,
-          null,
-          20
+          40,
+          30
         ]
       },
       singed: {
         "3135": [
           20,
           20,
-          20,
-          40,
+          70,
+          50,
           90,
           30
         ],
         "8010": [
           20,
-          null,
           20,
-          null,
-          null,
-          null
+          100,
+          80,
+          170,
+          40
         ]
       },
       sion: {
@@ -4861,197 +12784,297 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          110,
-          20
+          80,
+          130,
+          80
         ],
         "3036": [
           null,
           null,
           null,
-          60,
-          80,
+          30,
+          40,
           20
         ]
       },
       sivir: {
-        "3033": [
-          null,
-          40,
-          null,
-          null,
-          null,
-          null
-        ],
         "3302": [
-          190,
-          100,
-          20,
+          120,
+          120,
           null,
-          160,
-          null
+          70,
+          20,
+          30
         ],
         "6694": [
           null,
-          140,
           null,
           null,
-          70,
+          230,
+          80,
           110
         ]
       },
       smolder: {
+        "3033": [
+          170,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
         "3071": [
           null,
+          null,
+          null,
           20,
+          30,
+          70
+        ],
+        "6694": [
+          140,
+          190,
           null,
           20,
           20,
           60
-        ],
-        "6694": [
+        ]
+      },
+      sona: {
+        "3135": [
+          null,
+          null,
           null,
           20,
-          200,
+          90,
+          250
+        ],
+        "3137": [
+          null,
+          null,
+          null,
           20,
-          20,
-          50
+          210,
+          null
         ]
       },
       swain: {
         "3135": [
           null,
-          20,
           null,
+          null,
+          50,
           20,
-          20,
-          40
+          20
         ],
         "8010": [
           null,
           null,
           null,
-          null,
+          140,
           20,
-          null
+          20
         ]
       },
       sylas: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          120,
+          20
+        ],
         "3135": [
-          60,
-          40,
+          30,
           70,
+          80,
           80,
           20,
           20
         ],
         "3137": [
-          130,
-          20,
+          80,
+          40,
           20,
           20,
           20,
           20
         ],
         "8010": [
-          null,
-          null,
-          null,
-          null,
+          150,
+          70,
+          30,
+          40,
           20,
           20
         ]
       },
       syndra: {
+        "3135": [
+          null,
+          60,
+          50,
+          50,
+          60,
+          50
+        ],
         "3137": [
-          100,
-          90,
-          20,
           null,
-          null,
-          null
+          60,
+          60,
+          50,
+          50,
+          20
         ]
       },
       tahmkench: {
         "3135": [
           null,
           null,
-          null,
-          40,
+          80,
+          70,
           50,
-          50
+          60
         ],
         "3137": [
           null,
           null,
-          null,
-          60,
+          110,
           100,
-          80
+          60,
+          70
         ]
       },
       taliyah: {
+        "3135": [
+          null,
+          40,
+          70,
+          60,
+          40,
+          20
+        ],
         "3137": [
-          180,
-          130,
-          20,
           null,
-          null,
-          null
+          30,
+          70,
+          60,
+          40,
+          20
         ],
         "8010": [
           null,
-          null,
+          80,
+          120,
+          130,
+          40,
+          20
+        ]
+      },
+      talon: {
+        "3033": [
+          90,
+          70,
+          50,
+          70,
+          80,
+          20
+        ],
+        "3036": [
+          80,
           20,
-          null,
-          null,
-          null
+          20,
+          20,
+          70,
+          20
+        ],
+        "3071": [
+          180,
+          100,
+          50,
+          80,
+          90,
+          20
+        ],
+        "6694": [
+          120,
+          90,
+          50,
+          70,
+          90,
+          20
         ]
       },
       teemo: {
         "3135": [
-          60,
           20,
-          70,
-          30,
-          40,
-          null
+          20,
+          60,
+          60,
+          50,
+          130
         ],
         "3137": [
-          150,
-          20,
-          100,
-          20,
           40,
-          null
+          20,
+          30,
+          50,
+          40,
+          130
         ],
         "3302": [
           null,
           null,
           null,
-          null,
-          null,
-          110
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          100,
+          40,
+          120,
+          130,
+          90,
+          null
         ]
       },
       thresh: {
+        "3036": [
+          null,
+          null,
+          null,
+          50,
+          30,
+          40
+        ],
         "3135": [
           null,
           null,
           null,
-          40,
-          30,
+          110,
+          50,
           70
         ]
       },
       tristana: {
-        "3302": [
-          200,
-          20,
-          170,
+        "3033": [
+          160,
+          null,
+          null,
           null,
           null,
           null
+        ],
+        "3302": [
+          20,
+          80,
+          20,
+          40,
+          220,
+          40
         ]
       },
       trundle: {
@@ -5059,7 +13082,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          100,
+          null,
           null,
           20
         ],
@@ -5067,8 +13090,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          80,
-          240,
+          90,
+          130,
           20
         ],
         "3071": [
@@ -5083,67 +13106,67 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          30,
           20,
-          20,
-          80
+          60
         ],
         "3137": [
           null,
           null,
           null,
-          30,
-          90,
-          110
+          110,
+          100,
+          80
         ],
         "3302": [
+          null,
+          null,
+          null,
+          170,
+          60,
+          20
+        ]
+      },
+      tryndamere: {
+        "3033": [
+          70,
+          120,
+          210,
+          20,
+          30,
+          50
+        ],
+        "3036": [
+          50,
+          70,
+          100,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          170,
+          null,
+          null,
+          70,
+          20,
+          40
+        ],
+        "3137": [
           null,
           null,
           null,
           null,
           null,
           20
-        ]
-      },
-      tryndamere: {
-        "3033": [
-          null,
-          30,
-          150,
-          30,
-          30,
-          50
-        ],
-        "3036": [
-          null,
-          30,
-          110,
-          20,
-          30,
-          50
-        ],
-        "3071": [
-          null,
-          160,
-          null,
-          70,
-          20,
-          50
-        ],
-        "3137": [
-          null,
-          null,
-          null,
-          null,
-          30,
-          null
         ],
         "3302": [
-          null,
-          60,
-          null,
-          140,
           20,
-          100
+          40,
+          110,
+          20,
+          20,
+          20
         ]
       },
       twistedfate: {
@@ -5153,21 +13176,21 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          null
+          70
         ],
         "3135": [
-          60,
+          null,
           70,
-          50,
-          90,
+          60,
+          100,
           50,
           70
         ],
         "3137": [
-          160,
-          130,
-          110,
-          80,
+          null,
+          50,
+          40,
+          70,
           20,
           50
         ],
@@ -5176,34 +13199,34 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          null,
-          null
+          20,
+          20
         ]
       },
       twitch: {
         "3033": [
-          null,
+          120,
           20,
-          80,
+          null,
           60,
           30,
-          100
+          250
         ],
         "3036": [
-          null,
+          100,
           20,
-          60,
-          50,
-          30,
-          80
+          210,
+          20,
+          20,
+          70
         ],
         "3302": [
-          null,
+          40,
           20,
-          null,
-          210,
-          220,
-          null
+          140,
+          40,
+          30,
+          90
         ]
       },
       udyr: {
@@ -5212,40 +13235,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          190,
-          80
+          null,
+          50
         ],
         "3036": [
           null,
           null,
           null,
-          70,
-          130,
-          70
+          20,
+          50,
+          20
         ],
         "3135": [
-          130,
-          90,
-          30,
-          40,
+          20,
+          80,
+          80,
+          190,
           50,
-          70
+          60
         ],
         "3137": [
           null,
-          210,
-          20,
-          20,
+          130,
+          40,
+          80,
           20,
           50
         ],
         "8010": [
           null,
+          190,
+          110,
           null,
           20,
-          null,
-          20,
-          null
+          60
         ]
       },
       urgot: {
@@ -5255,108 +13278,124 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          130
+          100
         ]
       },
       varus: {
         "3033": [
-          20,
-          110,
-          30,
           70,
-          160,
-          20
+          70,
+          20,
+          50,
+          40,
+          90
         ],
         "3036": [
-          20,
-          100,
-          30,
+          60,
           50,
-          110,
-          20
+          20,
+          40,
+          20,
+          40
         ],
         "3135": [
           null,
           null,
           null,
           null,
-          170,
-          70
+          70,
+          90
         ],
         "3137": [
           null,
           null,
           null,
           null,
-          null,
-          120
+          50,
+          110
+        ],
+        "3302": [
+          30,
+          20,
+          20,
+          50,
+          30,
+          90
         ],
         "6694": [
-          20,
-          110,
+          90,
+          90,
+          40,
+          90,
           60,
-          100,
-          null,
-          40
+          130
         ]
       },
       vayne: {
         "3033": [
           170,
-          20,
+          50,
           null,
-          100,
-          40,
-          null
+          160,
+          null,
+          120
         ],
         "3036": [
           110,
           20,
-          null,
+          20,
+          50,
           80,
-          30,
-          130
+          20
         ]
       },
       veigar: {
         "3135": [
-          20,
-          70,
+          80,
           50,
-          20,
-          50,
+          80,
+          60,
+          40,
           50
         ],
         "3137": [
+          null,
           20,
-          130,
           60,
-          20,
-          20,
+          40,
+          30,
           20
         ]
       },
       velkoz: {
+        "3135": [
+          60,
+          40,
+          80,
+          50,
+          40,
+          50
+        ],
         "3137": [
-          null,
-          160,
+          180,
           20,
-          null,
-          null,
-          null
+          50,
+          40,
+          20,
+          30
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
-          150,
-          null
+          30,
+          90,
+          60,
+          40,
+          40
         ]
       },
       vex: {
         "3135": [
-          40,
+          null,
           70,
           50,
           50,
@@ -5364,55 +13403,97 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50
         ],
         "3137": [
-          90,
-          130,
-          80,
-          20,
+          null,
           60,
+          40,
+          20,
+          50,
           20
         ]
       },
-      viktor: {
-        "3137": [
-          120,
-          130,
+      vi: {
+        "3033": [
+          60,
+          70,
+          110,
           20,
-          null,
-          null,
-          null
+          20,
+          40
         ],
-        "8010": [
-          null,
-          null,
+        "3036": [
+          50,
+          50,
+          60,
           20,
+          20,
+          20
+        ],
+        "3071": [
+          120,
+          110,
           null,
-          null,
-          null
+          40,
+          40,
+          40
+        ],
+        "6694": [
+          80,
+          70,
+          140,
+          40,
+          40,
+          40
         ]
       },
-      vladimir: {
+      viktor: {
         "3135": [
-          40,
-          80,
-          60,
-          60,
+          null,
+          30,
+          70,
+          50,
           40,
           50
         ],
         "3137": [
-          20,
-          40,
+          null,
           30,
+          90,
           60,
-          30,
-          20
+          40,
+          50
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
-          null,
+          50,
+          140,
+          150,
+          50,
+          120
+        ]
+      },
+      vladimir: {
+        "3135": [
+          80,
+          100,
+          60,
+          60,
+          50,
+          50
+        ],
+        "3137": [
+          40,
+          40,
+          50,
+          60,
+          40,
+          20
+        ],
+        "8010": [
+          40,
+          30,
+          40,
+          60,
+          40,
           20
         ]
       },
@@ -5420,26 +13501,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           null,
-          100,
+          120,
+          80,
           90,
-          40,
           null
         ],
         "3137": [
           null,
           null,
-          120,
-          120,
-          40,
+          null,
+          110,
+          210,
           null
         ],
         "3302": [
-          null,
-          null,
+          50,
           null,
           null,
           20,
-          null
+          20,
+          100
         ]
       },
       warwick: {
@@ -5448,103 +13529,145 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          180,
+          60,
           40
         ],
         "3302": [
           null,
-          70,
+          60,
+          null,
           20,
-          30,
           20,
           20
         ]
       },
       xayah: {
+        "3033": [
+          null,
+          null,
+          null,
+          60,
+          60,
+          30
+        ],
+        "3036": [
+          240,
+          null,
+          130,
+          30,
+          20,
+          20
+        ],
         "3302": [
-          230,
+          120,
           null,
-          null,
-          null,
-          null,
-          null
+          150,
+          80,
+          40,
+          20
         ]
       },
       xerath: {
         "3135": [
-          60,
+          null,
           70,
-          240,
+          60,
           50,
-          50,
+          40,
           50
         ],
         "3137": [
-          150,
-          130,
           null,
+          70,
+          60,
           50,
           40,
-          60
+          70
         ]
       },
       xinzhao: {
         "3033": [
+          190,
           null,
-          null,
-          100,
           20,
-          80,
+          210,
+          60,
           20
         ],
         "3036": [
+          100,
           null,
-          null,
-          70,
           20,
-          70,
+          90,
+          20,
           20
         ],
         "3071": [
           null,
           null,
-          60,
           20,
-          80,
+          null,
+          90,
           50
         ],
         "3302": [
+          30,
           null,
+          20,
+          90,
+          40,
+          20
+        ]
+      },
+      yasuo: {
+        "3033": [
           null,
+          20,
+          20,
+          160,
+          190,
+          50
+        ],
+        "3036": [
           null,
+          20,
+          20,
+          70,
+          70,
+          20
+        ],
+        "3302": [
+          null,
+          20,
+          20,
+          80,
           50,
-          null,
-          null
+          20
         ]
       },
       yone: {
         "3033": [
           null,
-          null,
-          30,
-          80,
           20,
-          40
+          20,
+          230,
+          190,
+          20
         ],
         "3036": [
           null,
-          230,
           20,
+          20,
+          80,
           60,
-          20,
-          40
+          20
         ],
         "3302": [
           null,
-          null,
           20,
-          null,
           20,
+          70,
+          180,
           20
         ]
       },
@@ -5554,8 +13677,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           40,
-          20,
-          20
+          40,
+          30
         ]
       },
       yunara: {
@@ -5563,43 +13686,69 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          null,
-          null,
-          null
+          70,
+          100,
+          50
         ],
-        "3302": [
-          130,
+        "3036": [
+          null,
           20,
           null,
+          20,
+          20,
+          20
+        ],
+        "3302": [
+          150,
+          20,
+          140,
+          40,
+          70,
+          50
+        ]
+      },
+      yuumi: {
+        "3135": [
           null,
           null,
-          null
+          null,
+          70,
+          30,
+          50
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          50,
+          20,
+          30
         ]
       },
       zaahen: {
         "3033": [
+          110,
           40,
-          20,
-          null,
-          20,
+          30,
+          40,
           60,
           70
         ],
         "3036": [
-          40,
+          90,
+          30,
           20,
-          null,
           20,
-          50,
-          60
+          30,
+          20
         ],
         "3071": [
+          110,
           40,
-          20,
-          null,
-          20,
-          160,
-          120
+          40,
+          40,
+          120,
+          110
         ]
       },
       zac: {
@@ -5607,86 +13756,120 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
+          50,
           70,
-          30
+          40
+        ]
+      },
+      zed: {
+        "3033": [
+          110,
+          120,
+          20,
+          70,
+          70,
+          20
+        ],
+        "3036": [
+          80,
+          90,
+          20,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          70,
+          90,
+          50,
+          70,
+          80,
+          20
+        ],
+        "6694": [
+          70,
+          90,
+          50,
+          70,
+          80,
+          20
         ]
       },
       zeri: {
         "3033": [
           null,
+          20,
           null,
           20,
-          30,
           20,
-          150
+          130
         ],
         "3036": [
           null,
-          null,
+          20,
+          240,
           20,
           20,
-          20,
-          110
+          40
         ]
       },
       ziggs: {
         "3135": [
-          40,
-          70,
+          210,
           30,
-          90,
+          70,
+          50,
           40,
           40
         ],
         "3137": [
-          60,
-          90,
+          null,
+          20,
           20,
           40,
-          20,
+          30,
           30
         ],
         "8010": [
           null,
-          null,
           20,
-          null,
-          20,
-          null
+          70,
+          40,
+          40,
+          40
         ]
       },
       zilean: {
         "3135": [
-          60,
+          160,
           80,
-          40,
-          30,
+          60,
           20,
-          120
+          70,
+          20
         ],
         "3137": [
-          130,
-          140,
-          60,
-          50,
+          null,
+          170,
+          null,
+          80,
           20,
-          50
+          20
         ]
       },
       zoe: {
         "3135": [
-          40,
-          70,
-          40,
+          120,
           50,
+          50,
+          60,
           70,
-          70
+          60
         ],
         "3137": [
-          60,
-          60,
-          30,
+          null,
+          50,
+          40,
           20,
           60,
           60
@@ -5694,17 +13877,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       zyra: {
         "3135": [
+          80,
+          20,
           70,
           20,
-          20,
-          70,
           50,
           40
         ],
         "3137": [
           170,
           20,
-          20,
+          60,
           20,
           40,
           20
@@ -5712,17 +13895,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "8010": [
           null,
           20,
-          null,
-          null,
-          null,
-          null
+          100,
+          20,
+          90,
+          30
         ]
       }
     }
   };
 
   // src/data/item-buy-slot.json
-  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,206 games, 12,060 player rows, 2026-01-18 to 2026-11-20)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 2, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "3003": 3, "3004": 2, "3008": 2, "3031": 2, "3032": 1, "3033": 4, "3036": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 3, "3109": 3, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3124": 3, "3135": 5, "3137": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 3, "3222": 3, "3302": 4, "3430": 3, "3504": 2, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6610": 2, "6616": 3, "6617": 1, "6620": 2, "6621": 4, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 2, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 2, "6697": 1, "6698": 3, "6699": 3, "8010": 4 } };
+  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
 
   // src/data/core-strictness.json
   var core_strictness_default = { about: `How demanding each champion's core is (Nico 2026-11-25: "Irelia only wants BotRK, Aphelios has a more demanding
@@ -5732,7 +13915,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.25";
+  var ENGINE_VERSION = "1.4.49";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -5741,12 +13924,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ADAPT = 1205;
   var RULES = {
     // Backed by data or the game's own rules: on.
-    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games (Immolate and Hydras excepted)." },
+    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
+    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -5754,15 +13940,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     destinyFirst: { source: "data", on: true, why: "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)." },
     upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
     archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
-    critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated')." },
+    critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated'). Stat Anvil crit shards (game.anvilCrit) look ahead the same way (Nico 2026-11-29: adjust the build for crit from augments and/or anvils)." },
     augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too')." },
     meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
+    critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
     pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
-    splitAugments: { source: "assumption", on: true, why: "For the weaker-evidence splits (close to the standard order), an augment that favors one of the two abilities tips it: Bread and Butter/Jam/Cheese (+100 haste) or Pentakill HEAVY/POWER/THRASH (+20 haste, +10%) on the split's 3-point ability maxes that ability first; on the maxed ability, it's maxed from the start (no split). Kit logic, estimated: no data splits skill orders by augment. Nico approved 2026-11-24 (he asked for it)." },
+    splitAugments: { source: "assumption", on: false, why: `OFF (Nico chose 2026-11-28 "Turn it off"): for the weaker-evidence splits, an augment that favors one of the two abilities (Bread and Butter/Jam/Cheese, Pentakill HEAVY/POWER/THRASH) tipped it: that ability maxed first, or no split. Archive (other players, 1,268 games): Bread holders who switched their first max to the Bread ability won 36% (69) vs 51% for those who kept their champion's usual order (350), z -2.4; correlation, and too few on the 9 weak-split champions to test them alone. Off, the split and order stay whatever augment you take.` },
     augmentSkills: { source: "assumption", on: true, why: "A few champions max another ability first once they take an augment (Gwen: E>Q>W with Ethereal Weapon). Nico approved 2026-11-24 (he asked for it); no source splits skill orders by augment, so it's estimated." },
     styleSkills: { source: "data", on: true, why: "When the build switches to another style (an augment, your items or a niche build), the skill max order switches to that build's own, from the same players' games the site's build toggle shows (15 champions differ, e.g. Miss Fortune AP E>W>Q vs crit Q>W>E). An augment's own order and the Archmage route still come first." },
     augmentStart: { source: "data", on: true, why: "The starting items follow the first augment when its first-screen pickers mostly start something else and it at least doubles that start for the champion (Upgrade Stormsurge: Hextech Alternator; Wooglet's Witchcap: Needlessly Large Rod). From the archive's other players against the same champions' players, estimated. Nico asked for it 2026-11-24." },
@@ -5771,6 +13958,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     extraAugments: { source: "data", on: true, why: "Headliners that add augment picks count them as picks left for combo potential: K/DA +0.93 (it gives a 5th augment, never a 6th (Nico); in 21 archive games that look like K/DA, 196 of 210 players had a 5th. Pentakill's empowerments are recorded as augments (3176 at the start; HEAVY, POWER or THRASH at 18), so they don't count), Superfans +0.29 (its 5th augment comes at level 21, which 29% of players reached in the 33 games above level 18). Used once the app knows the headliner; Nico asked 2026-11-24." },
     screenTiers: { source: "game data", on: true, why: "Wiki (ARAM: Mayhem): every player gets the same tier on a screen, and the first two screens are never both Silver. Archive since 16.21: after a Silver first screen the second was Gold 15 times, Prismatic 15, Silver 0. So when the first screen is Silver, a Silver partner has one screen fewer to come." },
     headlinerScreens: { source: "game data", on: true, why: "Used once the app knows the headliner (wiki + Nico 2026-11-24). Maestro: 4 cards a screen, each rerollable once, so 8 chances to see a partner instead of 6. Command Line: screens are only Silver or Gold, so a Prismatic partner only comes from a reroll; the first reroll on a screen draws one tier higher (Silver to Gold, Gold to Prismatic). Debonair: the gold on a card only breaks a tie." },
+    extraRound: { source: "data", on: true, why: "K/DA's extra augment is not a round: its screen opens at the next death once the 4 Photocards are in, so it falls between the regular rounds. Owner archive (24 K/DA games since 16.21, 225 players with a 5th augment; end-of-game augments are in pick order, and a regular round's tier is shared by the lobby): picked before round 2 for 10%, between rounds 2 and 3 for 18%, between 3 and 4 for 29%, after round 4 for 43%. So once the app passes extraTaken (extra picks among those taken) or extraScreen (the screen on offer is the extra one), the picks left count the regular rounds from the regular picks only, and the expected extra pick is used up. Without them nothing changes (research/headliners/kda_insert.py, 2026-11-28)." },
+    ownStyleBuild: { source: "game data", on: true, why: "A build switch (an augment like Wooglet's Witchcap or Scopier Weapons, or an owned item of another type) re-plans from the champion's OWN games only: its own build of that style if players make one, else its own legendaries of that type or style with 1,000+ games, most bought first; with fewer than three, no switch. Before this it filled the build from one pooled over every champion's builds of the style (self-play review 2026-11-29: Xin Zhao with Wooglet's went Zhonya's, Rabadon's, Shadowflame, Liandry's, Malignance; Teemo with Scopier Weapons got Death's Dance; Volibear with Navori went Infinity Edge, Collector, Lord Dominik's). Nico 2026-11-29: 'make sure no champs are pulling from others since every case is unique'; Xin Zhao 'should still go shiv dusk & dawn build', Twitch 'should at least go nashors'." },
+    hackedWeakest: { source: "kit rule", on: true, why: "Command Line upgrades only the first reroll on a screen, so on a hacked screen only the weakest card says Reroll (the upgraded draw then has to beat only the two better cards) and the best says Take; the third card has no call until the upgraded reroll is used, then the screen's normal advice follows. Before this every card said Reroll (self-play review, 669 screens in 10,000 games). Nico 2026-11-29: 'Ok for Command line to reroll as long as it chooses just the weakest option to reroll. Command line only upgrades first reroll, not all'." },
+    hackedTierUp: { source: "data", on: true, why: "Command Line's hacked reroll draws one tier higher, and a card's score is its win rate above the champion's average, which every tier shares (the whole lobby gets the same tier), so the next tier's scores alone can't say how much better that tier is. Transmute does: Transmute: Prismatic (a Gold card that becomes a random Prismatic) scores +1.1 pts above a random Prismatic draw on the same champion (median of 173 champions, IQR 0.8 to 1.3), and Transmute: Gold (a Silver card that becomes a random Gold) +0.5 above a random Gold draw (IQR 0.2 to 0.8). So a hacked draw is worth that much more against the screen's own cards: a random Prismatic is about 1.2 pts better than a random Gold, a random Gold about the same as a random Silver. Correlated (who takes Transmute), estimated; research/headliners/command_line_value.py, 2026-11-28. Nico: 'pretty much always worth it to reroll on weakest augment'." },
+    debonairNearTie: { source: "data", on: true, why: "Debonair pays gold on some cards: the gold breaks a tie between close cards (Nico 2026-11-28: 'Should gold just be used as tiebreaker between close augments?'). Close = inside the best card's 95% noise band (nearTies: 1.96 x the combined standard error of the two real-game scores), not only the same score to 0.1. Needs the champion (rerollAdvice opts.champ) and the card gold from the app." },
+    stickerSynergy: { source: "game data", on: true, why: "A sticker's stats are worth more with an augment that converts or multiplies them (augment text, simulator/data/augments.json, verified rows only): Purist - Caster turns Yone's 40% attack speed into 26 haste; ADAPt turns Ezreal's AD into AP (x1.67, then +15% AP) and escAPADe his AP into AD (x0.6, then +15% AD), so both halves count; Blunt Force, Big Shot, Goliath and Hand of Baron raise bonus AD/AP; Goliath raises Sett's health 35% and Gift of the Drowned turns 5% of it into lethality (30 gold each: Serrated Dirk minus its AD); K'Sante's level adds one level step to by-level augments held (Witchful Thinking, Ominous Pact, Gift of the Drowned; values extrapolate past 18, archive 2026-11-28). Counts augments taken and the card the sticker is on. Prices stay estimates (Nico asked 2026-11-28, thread 'Test every headliner's effect on picks')." },
     heartsteelStickers: { source: "assumption", on: true, why: "HEARTSTEEL stickers add their estimated value to the augment they're on: stats the champion uses, priced at basic-item gold, 0.45 win-rate points per 1,000 gold (Deft/Recursion on builders vs non-builders). Nico approved estimates 2026-11-24." },
     transmuteDraw: { source: "assumption", on: true, why: "Transmute: Gold/Prismatic/Chaos and Pandora's Box draw at random, so their score moves with what is left to draw: the card's own DeepScore on the champion, plus how far the champion's augments still drawable at that tier (minus the ones taken or already shown) sit above or below the full list, times how much a pool's strength moves the card across champions (AramHex 16.21-16.23, 173 champions: Gold 0.34, Prismatic 0.61, Chaos 0.54 on every tier; Pandora's per draw as Prismatic). Pandora's also swaps every augment you hold for a random Prismatic: that draw minus each held augment's score, and held synergy bonuses are lost. The draw is from the champion's own augments: the game files keep per-champion augment pools with a fallback pool per tier, and in Nico's archive 66% of augments held after Pandora's Box sit in that champion's pool (normal picks 72%, a draw from all 314 augments ~21%); a pool's strength also predicts the card (r 0.69). Still estimated: whether the draw skips augments already shown, and that held augments' values add up. Nico approved 2026-11-24 (he asked for it)." },
     tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
@@ -5780,11 +13973,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
+    upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
+    converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights, research/breakpoints/converter_timing.py). Double Tap doubles on-hit only on basic attacks that crit (augment text), so Runaan's bolts never double: Runaan's gains -0.2 pts on average (2+ on 5 of 50 champions) and had been rushed first on 15 marksmen; Kraken Slayer +0.3 (4 of 50); Blade of the Ruined King +6.8 (45 of 47: its % current Health on-hit doubles on crits), first slot on 46 of 50. Champions without a simulator row keep the rule as before. Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Damage only, estimated." },
+    gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
+    ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought, OWN_ITEM_MIN), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
+    tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
+    ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
-    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel), and never a mana item on a champion without mana (even one its builds list). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+    questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
+    augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
+    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
     vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -5796,15 +13998,19 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     pathOrder: { source: "game data", on: true, why: "The shown path follows the same order as Next for the items you haven't bought (augment pulls, rushes, timing), so the core is a starting point that moves with your augments, not a fixed list. Nico 2026-11-24: the core is only a default baseline." },
     // Design choices Nico hasn't picked yet: kept as they were.
     rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
+    rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
+    rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
+    offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
     upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
-    shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 25% ranged and the current shield on the first hit; wiki). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
+    shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
     lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -5827,6 +14033,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var base2 = (id) => id % 1e4;
   var TRANSFORMED_FROM = { 3040: 3003, 3042: 3004, 3121: 3119, 2530: 2526, 3160: 3154 };
   var ownedId = (id) => TRANSFORMED_FROM[base2(id)] ?? base2(id);
+  var TEAR_OF_THE_GODDESS = 3070;
   var TRANSFORMED_NAMES = { 3040: "Seraph's Embrace", 3042: "Muramana", 3121: "Fimbulwinter", 2530: "Diadem of Songs", 3160: "Feral Flare" };
   function heldForm(it, items, k) {
     const id = itemId(it.icon);
@@ -5844,9 +14051,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
   };
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-  function itemRules(k) {
+  function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    (RULES.itemLimits.on ? k?.limits ?? [] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
+    const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+      if (!g.by.some((a) => taken.includes(a))) return [g.items];
+      const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+      return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+    });
+    (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {
       clash: (a, b) => base2(a) !== base2(b) && (groups.get(base2(a)) ?? []).some((g) => (groups.get(base2(b)) ?? []).includes(g)),
@@ -5864,7 +14076,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var FLASH_AUGMENTS = /* @__PURE__ */ new Set(["flashy", "flash2", "flashbang"]);
   var SPELL_AUGMENTS = /* @__PURE__ */ new Set(["bladewaltz", "brassblast", "clowncollege", "empyreanpromise", "getjinxed", "growthspurt", "poltergeist", "spinmerightround", "totentanz"]);
   var REQUIRES = { 1187: [1116], 187: [116] };
-  var locked = (id, taken) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r));
+  var BLOCKED_BY_ITEM = { 1134: [3085], 134: [3085] };
+  var locked = (id, taken, items = []) => !!REQUIRES[id] && !REQUIRES[id].some((r) => taken.includes(r)) || !!BLOCKED_BY_ITEM[id] && items.some((i) => BLOCKED_BY_ITEM[id].includes(i % 1e4));
   function augmentConflict(picks, taken, id) {
     if (!RULES.augmentConflicts.on) return null;
     const nm = (x) => picks.augments[x]?.[0] ?? "";
@@ -5906,9 +14119,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return out;
   }
   var headlinerKey = (h) => (h ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  function picksLeft(taken, headliner) {
+  function regularLeft(taken, x = {}) {
+    if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS - 1 - taken);
+    return Math.max(0, AUGMENT_SCREENS - (taken - (x.extraTaken ?? 0)) - (x.extraScreen ? 0 : 1));
+  }
+  function picksLeft(taken, headliner, x = {}) {
     const extra = RULES.extraAugments.on && headliner ? HEADLINER_EXTRA_PICKS[headlinerKey(headliner)] ?? 0 : 0;
-    return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+    if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+    const used = (x.extraTaken ?? 0) + (x.extraScreen ? 1 : 0);
+    return regularLeft(taken, x) + Math.max(0, extra - used);
   }
   var TIER_ODDS = {
     second: {
@@ -5935,20 +14154,22 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return rarity === "prismatic" || sg <= 0 ? 0 : (t[rarity] ?? 0) / sg;
     };
     const screens = [];
-    const regular = Math.max(0, AUGMENT_SCREENS - 1 - taken);
+    const regular = regularLeft(taken, opts);
+    const firstNext = opts.tier && !(RULES.extraRound.on && opts.extraScreen);
+    const regularTaken = taken - (RULES.extraRound.on ? opts.extraTaken ?? 0 : 0);
     for (let k = 0; k < regular; k++) {
-      const t = k === 0 && opts.tier ? (taken === 0 ? TIER_ODDS.second[opts.tier] : TIER_ODDS.next[opts.tier]) ?? TIER_ODDS.later : TIER_ODDS.later;
+      const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier] : TIER_ODDS.next[opts.tier]) ?? TIER_ODDS.later : TIER_ODDS.later;
       screens.push({ p: odds(t), w: 1 });
     }
-    const extra = picksLeft(taken, opts.headliner) - regular;
+    const extra = picksLeft(taken, opts.headliner, opts) - regular;
     if (extra > 0) screens.push({ p: odds(TIER_ODDS.later), w: extra });
     return 1 - screens.reduce((miss, s) => miss * (1 - s.w * s.p * shown), 1);
   }
   var MAESTRO_CARDS = 4;
   function partnerPicks(taken, rarity, opts = {}) {
-    let n = picksLeft(taken, opts.headliner);
+    let n = picksLeft(taken, opts.headliner, opts);
     const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
-    if (RULES.screenTiers.on && taken === 0 && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
+    if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
     if (hl === "commandline" && rarity === "prismatic") n = 0;
     if (hl === "maestro") n *= MAESTRO_CARDS / 3;
     return n;
@@ -5992,22 +14213,26 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   function rankAugments(picks, champ, taken, opts = {}) {
     const ck = keyIn(picks.champions, champ);
     const own = ck ? picks.champions[ck] : [];
-    const pairs = keyIn(picks.pairs, champ) && picks.pairs[keyIn(picks.pairs, champ)] || [];
+    const pairs0 = keyIn(picks.pairs, champ) && picks.pairs[keyIn(picks.pairs, champ)] || [];
+    const grit = RULES.gritStacks.on ? GRIT_STACKS[champKey(champ)] : void 0;
+    const isGrit = (id) => picks.augments[id]?.[0] === "Outlaw's Grit";
+    const pairs = grit ? pairs0.map(([a, b, p]) => [a, b, isGrit(a) || isGrit(b) ? Math.round(p * (grit.stacks / 5) * 100) / 100 : p]) : pairs0;
     const gone = new Set(RULES.seenAugments.on ? opts.seen ?? [] : []);
+    const weightAt = offerWeightsFor(picks, champ);
     const left = /* @__PURE__ */ new Map();
     for (const [id] of own) {
-      if (taken.includes(id) || gone.has(id) || locked(id, taken)) continue;
+      if (taken.includes(id) || gone.has(id) || locked(id, taken, opts.items)) continue;
       const r = picks.augments[id]?.[1] ?? "";
-      left.set(r, (left.get(r) ?? 0) + 1);
+      left.set(r, (left.get(r) ?? 0) + weightAt(id));
     }
     const oddsAt = /* @__PURE__ */ new Map();
     const odds = (other) => {
-      const r = picks.augments[other]?.[1] ?? "";
-      if (!oddsAt.has(r)) {
+      if (!oddsAt.has(other)) {
+        const r = picks.augments[other]?.[1] ?? "";
         const flat = partnerPicks(taken.length, r, opts);
-        oddsAt.set(r, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat) : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, left.get(r) ?? 0, opts)) : Math.min(COMBO_CAP, COMBO_ODDS * flat));
+        oddsAt.set(other, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat) : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), opts)) : Math.min(COMBO_CAP, COMBO_ODDS * flat));
       }
-      return oddsAt.get(r);
+      return oddsAt.get(other);
     };
     const info = new Map(own.map(([id, , , , se = -1, pick = -1]) => [id, { se, pick }]));
     const ranked = own.filter(([id]) => !taken.includes(id)).map(([id, score, deep = -1, est = 1]) => {
@@ -6021,14 +14246,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
             best = p;
             mate = other;
           }
-        } else if (!gone.has(other) && !locked(other, [...taken, id]) && p > 0 && p * odds(other) > potential) {
+        } else if (!gone.has(other) && !locked(other, [...taken, id], opts.items) && p > 0 && p * odds(other) > potential) {
           potential = p * odds(other);
           combo = other;
         }
       }
       const baseScore = score * 100 + bonus + (RULES.heartsteelStickers.on ? opts.stickers?.[id] ?? 0 : 0);
       const conflict = augmentConflict(picks, taken, id);
-      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...conflict ? { conflict } : {} };
+      return { id, score: baseScore + potential, boost: est ? baseScore : null, potential, combo, mate, deep, ...bonus ? { held: bonus } : {}, ...conflict ? { conflict } : {} };
     });
     if (RULES.transmuteDraw.on) transmuteDraw(picks, own, pairs, taken, gone, ranked);
     if (RULES.pentakillBuild.on && opts.empower) {
@@ -6053,12 +14278,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     Sett: "+30 health per level",
     Yone: "+40% attack speed and +20 ability haste"
   };
-  var STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6 };
+  var STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6, lethality: 30 };
   var POINTS_PER_1000_GOLD = 0.45;
   var AVERAGE_AUGMENT_POINTS = 1;
   var LEVEL_GOLD = 600;
   var STATS_AUGMENT = 1404;
-  function stickerValue(member, champ, kinds, picks, level = 1) {
+  var STICKER_MODS = {
+    1205: { name: "ADAPt", adToAp: 1.66666, ap: 0.15 },
+    1206: { name: "escAPADe", apToAd: 0.6, ad: 0.15 },
+    2018: { name: "Purist - Caster", asToAh: 0.65 },
+    1007: { name: "Blunt Force", ad: 0.2 },
+    3018: { name: "Big Shot", ad: 0.25 },
+    1041: { name: "Goliath", hp: 0.35, ad: 0.15, ap: 0.15 },
+    1389: { name: "Hand of Baron", ad: 0.25, ap: 0.25 },
+    3063: { name: "Gift of the Drowned", hpToLethality: 0.05, perLevel: { stat: "lethality", l1: 10, l18: 25 } },
+    1097: { name: "Witchful Thinking", perLevel: { stat: "ap", l1: 20, l18: 80 } },
+    1332: { name: "Ominous Pact", perLevel: { stat: "ap", l1: 75, l18: 150 } }
+  };
+  function stickerValue(member, champ, kinds, picks, level = 1, held = []) {
     if (!STICKERS[member] || !champ) return null;
     const magic = kinds?.champions?.[champ.id] ?? kinds?.champions?.[keyIn(kinds?.champions, champ.id) ?? ""] ?? 0.5;
     const build = [...champ.items ?? [], ...champ.rest ?? []].slice(0, 6).map((it) => itemId(it.icon));
@@ -6068,17 +14305,36 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = [];
     const add = (stat, gold2, used2) => parts.push({ stat, gold: Math.round(gold2), used: used2 });
     let flat = null;
+    const mods = RULES.stickerSynergy.on ? [...new Set(held)].map((id) => STICKER_MODS[id]).filter(Boolean) : [];
+    const has = (k) => mods.find((m) => m[k] !== void 0);
+    const mult = (k) => 1 + mods.reduce((t, m) => t + (m[k] ?? 0), 0);
+    const withs = (list) => list.length ? ` with ${list.map((m) => m.name).join(" and ")}` : "";
     if (member === "Yone") {
-      add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0);
-      add("ability haste", 20 * STAT_GOLD.haste, builds("haste") ? 1 : 0);
+      const purist = has("asToAh");
+      if (purist) add(`ability haste${withs([purist])}`, 40 * purist.asToAh * STAT_GOLD.haste, 1);
+      else add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0);
+      add("ability haste", 20 * STAT_GOLD.haste, purist || builds("haste") ? 1 : 0);
     }
     if (member === "Ezreal") {
-      add("attack damage", 4 * avgLevel * STAT_GOLD.ad, 1 - magic);
-      add("ability power", 4 * avgLevel * STAT_GOLD.ap, magic);
+      const ad = 4 * avgLevel, ap = 4 * avgLevel, toAp = has("adToAp"), toAd = has("apToAd");
+      const amp = mods.filter((m) => m.ad || m.ap);
+      if (toAp) add(`ability power${withs(amp)}`, (ap + ad * toAp.adToAp) * mult("ap") * STAT_GOLD.ap, 1);
+      else if (toAd) add(`attack damage${withs(amp)}`, (ad + ap * toAd.apToAd) * mult("ad") * STAT_GOLD.ad, 1);
+      else {
+        add(`attack damage${withs(amp.filter((m) => m.ad))}`, ad * mult("ad") * STAT_GOLD.ad, 1 - magic);
+        add(`ability power${withs(amp.filter((m) => m.ap))}`, ap * mult("ap") * STAT_GOLD.ap, magic);
+      }
     }
-    if (member === "Sett") add("health", 30 * avgLevel * STAT_GOLD.hp, tanky ? 1 : 0.5);
+    if (member === "Sett") {
+      const hp = 30 * avgLevel * mult("hp"), gift = has("hpToLethality");
+      add(`health${withs(mods.filter((m) => m.hp))}`, hp * STAT_GOLD.hp, tanky || mult("hp") > 1 ? 1 : 0.5);
+      if (gift) add(`lethality${withs([gift])}`, hp * gift.hpToLethality * STAT_GOLD.lethality, 1);
+    }
     if (member === "Kayn") add("omnivamp", 5 * STAT_GOLD.vamp, 1);
-    if (member === "K'Sante") add("a level", LEVEL_GOLD, 1);
+    if (member === "K'Sante") {
+      add("a level", LEVEL_GOLD, 1);
+      for (const m of mods) if (m.perLevel) add(`a level of ${m.name}`, (m.perLevel.l18 - m.perLevel.l1) / 17 * STAT_GOLD[m.perLevel.stat], 1);
+    }
     if (member === "Aphelios") {
       const ck = keyIn(picks?.champions, champ.id);
       const row = ck ? picks.champions[ck].find(([id]) => id === STATS_AUGMENT) : void 0;
@@ -6118,6 +14374,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const pickRate = new Map((ck ? picks.champions[ck] : []).map(([id, , , , , pr = -1]) => [id, pr]));
     const rows = ids.map((id) => ranked.find((a) => a.id === id)).filter((a) => !!a);
     if (rows.length < 2) return null;
+    if (RULES.tieBreakTake.on) {
+      const held = [...rows].sort((a, b) => (b.held ?? 0) - (a.held ?? 0));
+      if ((held[0].held ?? 0) - (held[1].held ?? 0) >= 0.05) return { id: held[0].id, why: "pairs with an augment you hold" };
+    }
     const pot = [...rows].sort((a, b) => b.potential - a.potential);
     if (pot[0].potential - pot[1].potential >= 0.05) return { id: pot[0].id, why: "more combo potential" };
     const helps = team ? rows.filter((a) => allyFit(a.id, team.allies, team.fit)) : [];
@@ -6126,7 +14386,32 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (rare.length >= 2 && pickRate.get(rare[0].id) < pickRate.get(rare[1].id) * 0.8) return { id: rare[0].id, why: "fewer players take it" };
     return null;
   }
+  function rerolledBetween(prev, next) {
+    const kept = next.filter((id) => prev.includes(id));
+    if (prev.length < 3 || next.length !== prev.length || !kept.length || kept.length === next.length) return [];
+    return [...prev, ...next].filter((id) => !kept.includes(id));
+  }
+  var OFFER_SLOPE = 0.84;
+  function offerWeightsFor(picks, champ) {
+    const ck = RULES.offerWeights.on && champ ? keyIn(picks.champions, champ) : void 0;
+    if (!ck) return () => 1;
+    const rows = picks.champions[ck];
+    const byTier = /* @__PURE__ */ new Map();
+    for (const [id, , , , , pr = -1] of rows) {
+      const t = picks.augments[id]?.[1] ?? "";
+      if (pr >= 0) byTier.set(t, [...byTier.get(t) ?? [], pr]);
+    }
+    const w = /* @__PURE__ */ new Map();
+    for (const [id, , , , , pr = -1] of rows) {
+      const list = byTier.get(picks.augments[id]?.[1] ?? "") ?? [];
+      if (pr < 0 || list.length < 2) continue;
+      const pct = (list.filter((x) => x < pr).length + 0.5 * list.filter((x) => x === pr).length) / list.length;
+      w.set(id, 1 + OFFER_SLOPE * (pct - 0.5));
+    }
+    return (id) => w.get(id) ?? 1;
+  }
   var NEXT_TIER = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
+  var HACKED_TIER_UP = { gold: 0.5, prismatic: 1.1 };
   function rerollAdvice(picks, ranked, offered, taken, opts = {}) {
     if (!offered.length) return null;
     const tierOf = (id) => picks.augments[id]?.[1] ?? "";
@@ -6136,46 +14421,85 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const done = new Set(RULES.rerollOnce.on ? opts.rerolled ?? [] : []);
     const hacked = hl === "commandline" && !offered.some((o) => (opts.rerolled ?? []).includes(o.id));
     const gone = /* @__PURE__ */ new Set([...taken, ...offered.map((o) => o.id), ...RULES.seenAugments.on ? opts.seen ?? [] : []]);
-    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken)).map((a) => a.score);
+    const dead = (id) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
+    const weightAt = offerWeightsFor(picks, opts.champ);
+    const poolAt = (tier, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => ({ x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
+    const hackedAt = (tier) => {
+      const t = NEXT_TIER[tier] ?? "";
+      return poolAt(t, RULES.hackedTierUp.on && t !== tier ? HACKED_TIER_UP[t] ?? 0 : 0);
+    };
     const pool = poolAt(r);
     if (pool.length < 5) return null;
-    const low = Math.min(...pool);
+    const low = Math.min(...pool.map((p) => p.x).filter(Number.isFinite));
     const scoreOf = (o) => o.score ?? ranked.find((a) => a.id === o.id)?.score ?? low;
-    const v = offered.map(scoreOf);
+    const raw = offered.map(scoreOf);
+    const v = offered.every((o) => dead(o.id)) ? raw : raw.map((x, j) => dead(offered[j].id) ? -Infinity : x);
     const best = Math.max(...v);
+    const after = (draw, keep) => draw.reduce((t, d) => t + d.w * (Number.isFinite(d.x) || Number.isFinite(keep) ? Math.max(keep, d.x) : d.raw), 0) / draw.reduce((t, d) => t + d.w, 0);
+    const bestJ0 = v.indexOf(best);
+    const othersOpen = (j) => RULES.rerollOrder.on && !hacked && offered.some((o, k) => k !== j && !done.has(o.id));
     let pick = -1, gain = 0;
     v.forEach((_, j) => {
       if (done.has(offered[j].id)) return;
-      const draw = hacked ? poolAt(NEXT_TIER[tierOf(offered[j].id)] ?? "") : poolAt(tierOf(offered[j].id));
+      if (j === bestJ0 && othersOpen(j)) return;
+      const draw = hacked ? hackedAt(tierOf(offered[j].id)) : poolAt(tierOf(offered[j].id));
       if (draw.length < 5) return;
       const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-      const g = draw.reduce((t, x) => t + Math.max(keep, x), 0) / draw.length - best;
+      const g = after(draw, keep) - best;
       if (g > gain) {
         gain = g;
         pick = j;
       }
     });
-    const beats = pool.filter((x) => x > best).length / pool.length;
+    const beats = pool.filter((p) => p.x > best).length / pool.length;
     const min = RULES.rerollMinGain.on ? REROLL_GAIN : 0;
+    const bestO = offered[v.indexOf(best)];
+    const band = hl === "debonair" && RULES.debonairNearTie.on && opts.champ && bestO ? new Set(nearTies(picks, opts.champ, offered.flatMap((o) => {
+      const a = ranked.find((x) => x.id === o.id);
+      return a && !dead(o.id) ? [a] : [];
+    }))) : /* @__PURE__ */ new Set();
     const same = (x) => Math.round(x * 10) === Math.round(best * 10);
-    const tied = offered.map((o, k) => ({ o, k })).filter((x) => same(v[x.k]));
+    const tied = offered.map((o, k) => ({ o, k })).filter((x) => same(v[x.k]) || band.has(x.o.id) && v[x.k] > -Infinity);
     const top = hl === "debonair" && tied.length > 1 ? tied.reduce((a, b) => (b.o.gold ?? 0) > (a.o.gold ?? 0) ? b : a) : { o: offered[v.indexOf(best)] };
-    const bestId = top.o.id;
+    let tie;
+    if (RULES.tieBreakTake.on && opts.champ && hl !== "debonair" && bestO && !dead(bestO.id)) {
+      const live = offered.flatMap((o) => {
+        const a = ranked.find((x) => x.id === o.id);
+        return a && !dead(o.id) ? [a] : [];
+      });
+      const ties = nearTies(picks, opts.champ, live);
+      const tb = ties.length ? tieBreak(picks, opts.champ, [bestO.id, ...ties], ranked, opts.team) : null;
+      if (tb) tie = { ...tb, with: [bestO.id, ...ties].filter((id) => id !== tb.id) };
+    }
+    const bestId = tie?.id ?? top.o.id;
     let cards;
-    if (RULES.rerollAll.on) {
+    if (RULES.rerollAll.on && hacked && RULES.hackedWeakest.on) {
+      const bestJ = offered.findIndex((o) => o.id === bestId);
+      const weak = offered.map((o, j) => ({ j, x: v[j], raw: raw[j] })).filter((c) => c.j !== bestJ && !done.has(offered[c.j].id)).sort((a2, b2) => a2.x - b2.x || a2.raw - b2.raw)[0];
+      cards = { [bestId]: "take" };
+      if (weak) {
+        cards[offered[weak.j].id] = "reroll";
+        const draw = hackedAt(tierOf(offered[weak.j].id));
+        const keep = Math.max(...v.filter((__, k) => k !== weak.j), -Infinity);
+        const g = draw.length >= 5 ? after(draw, keep) - best : 0;
+        pick = g > 0 ? weak.j : -1;
+        gain = Math.max(0, g);
+      }
+    } else if (RULES.rerollAll.on) {
       cards = {};
       const bestJ = offered.findIndex((o) => o.id === bestId);
       offered.forEach((o, j) => {
         if (j === bestJ) {
-          const draw = hacked ? poolAt(NEXT_TIER[tierOf(o.id)] ?? "") : poolAt(tierOf(o.id));
+          const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
           const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
-          const g = draw.length >= 5 ? draw.reduce((t, x) => t + Math.max(keep, x), 0) / draw.length - best : -Infinity;
+          const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
           cards[o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
         } else cards[o.id] = done.has(o.id) ? "done" : "reroll";
       });
     }
-    const out = { best: bestId, beats, gain, rarity: r, ...cards ? { cards } : {}, ...hacked ? { hacked: true } : {} };
-    return pick >= 0 && gain > 0 && gain >= min ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
+    const out = { best: bestId, beats, gain, rarity: r, ...cards ? { cards } : {}, ...hacked ? { hacked: true } : {}, ...tie ? { tie } : {} };
+    const enough = hacked && RULES.rerollAll.on && RULES.hackedWeakest.on ? gain > 0 : gain >= min;
+    return pick >= 0 && gain > 0 && enough ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
   }
   function enemyMagic(k, enemies) {
     const lower = new Map(Object.entries(k.champions).map(([a, m]) => [a.toLowerCase(), m]));
@@ -6242,13 +14566,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PCT_HEALTH = /* @__PURE__ */ new Set(["aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"]);
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
+  var MERCURY = 3111;
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`) {
     const own = champ?.situational ?? [];
     const prefix = ([...champ?.items ?? [], ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
     const hasAd = [...champ?.items ?? [], ...champ?.rest ?? [], ...champ?.full ?? []].some((it) => it?.icon && (k.items[String(itemId(it.icon))] ?? []).includes("ad"));
     const fitsBuild = (id) => hasAd || taken.includes(ADAPT) || !(k.items[String(id)] ?? []).includes("ad");
-    const extra = RULES.augmentItems.on ? [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsBuild(x.item) && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsBuild(y.item)) === n).map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${22e4 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] })) : [];
+    const fitsPair = (x) => pairFits(x, champ?.typeShare) ?? fitsBuild(x.item);
+    const extra = RULES.augmentItems.on ? [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x) && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsPair(y)) === n).map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${22e4 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] })) : [];
     if (RULES.augmentShift.on && taken.length) {
       const pure = (t2) => t2.includes("ad") && !t2.includes("ap") ? "ad" : t2.includes("ap") && !t2.includes("ad") ? "ap" : "";
       const tags = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...champ?.full ?? []].map((it) => it?.icon ? pure(k.items[String(itemId(it.icon))] ?? []) : ""));
@@ -6274,9 +14600,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           augments: [c.by]
         });
     }
+    const t = triggers(k, fit, enemies);
+    const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+    if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+      extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const plain = (it) => !Array.isArray(it.augments);
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+      const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
+      const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
+      const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
+      if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
+    }
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
-    const t = triggers(k, fit, enemies);
     const has = new Set(taken.map(Number));
     const armor = (id) => (k.items[String(id)] ?? []).includes("armor");
     const out = list.map((it) => {
@@ -6304,6 +14641,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var TYPE_MIN = 0.03;
   var KIT_PAIR_RATE = 0.5;
+  var KIT_PAIR_LIFT = 0.2;
   var STYLE_SHARE = { ap: "ap", enchanter: "ap", crit: "crit", onhit: "onhit", lethality: "lethality", fighter: "fighter" };
   var STYLE_TYPE = { ap: "ap", enchanter: "ap", crit: "ad", onhit: "ad", lethality: "ad", fighter: "ad" };
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
@@ -6316,12 +14654,19 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     134: { kind: "ranged", rule: "meleeOnly" }
   };
   var deadKinds = (taken) => new Map(taken.flatMap((a) => DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule]] : []));
+  var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+  var QUEST_REWARDS = { 2141: 6668, 1361: 3069, 1156: 8002 };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
   var TYPE_SWITCH = augment_type_switch_default.augments;
   var MIN_HOLDERS = 50;
   var AUGMENT_ITEMS = augment_items_default.pairs.filter((p) => p.holders >= MIN_HOLDERS);
+  function pairFits(p, typeShare) {
+    if (!RULES.pairFits.on || !typeShare || typeShare.ap + typeShare.ad <= 0) return null;
+    const kind = typeShare.ap >= 0.8 ? "ap" : typeShare.ap <= 0.2 ? "ad" : "mixed";
+    return p.classes?.[kind]?.fits ?? null;
+  }
   var PAYOFF_WORD = { dmg: "damage", heal: "healing", mitig: "damage mitigated" };
   function augmentItemWhy(p) {
     const pct = (x) => `${Math.round(x * 100)}%`;
@@ -6362,6 +14707,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return null;
   }
   var LEAN_IN = augment_lean_in_default.pairs;
+  var UPGRADE_TIMING = upgrade_timing_default.augments;
+  var CONVERTER_TIMING = converter_timing_default.augments;
+  var CONVERTER_GAIN = 2;
+  var AUGMENT_OPENS = augment_opens_default.augments;
+  var GRIT_STACKS = grit_stacks_default.champions;
   var SHIFT_ALL = augment_item_shift_default.pairs;
   var dropPairs = (drop) => Object.fromEntries(Object.entries(SHIFT_ALL).map(([a, m]) => [a, Object.fromEntries(Object.entries(m).filter(([i]) => !drop(a, Number(i))))]));
   var SHIFT_VS_FRONT = dropPairs((a, i) => RULES.leanIn.on && !!LEAN_IN[a]?.blocked.includes(i));
@@ -6375,6 +14725,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RUSH_Z_EARLY = 2;
   var RUSH_LIFT = 0.15;
   var SHIFT_SWAP_MIN = 0.1;
+  var OWNER_AUGMENT_ITEMS = { aurora: { 1029: [3115] } };
   var CONVERTERS = augment_converters_default.pairs;
   var TO_AP = /* @__PURE__ */ new Set([1205, 205]);
   var TO_AD = /* @__PURE__ */ new Set([1206, 206]);
@@ -6422,7 +14773,35 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const rest = pickFree(ids.filter((id) => !byCore.includes(id)).sort((a, b) => score[b] - score[a]), 5, byCore);
     return byCore.length === 3 ? [byCore, rest] : null;
   }
-  function pickBuild(base0, picks, k, champ, taken, owned, rules, forced = null, baseStyle = null) {
+  function ownBuild(bought, picks, k, rules, want) {
+    if (!bought?.length) return null;
+    const tags = (id) => k.items[String(base2(id))] ?? [];
+    const member = "style" in want ? new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.filter(([st]) => st === want.style).flatMap(([, , , c3, rest]) => [...c3, ...rest].map(base2)))) : null;
+    const fits = (id) => {
+      const t = tags(id);
+      if ("type" in want) return t.includes(want.type);
+      if (!member.has(base2(id))) return false;
+      if (want.style === "tank") return !t.includes("ap") && !t.includes("ad");
+      return want.style === "onhit" || t.includes(want.magic ? "ap" : "ad");
+    };
+    if ("type" in want) {
+      const other = want.type === "ap" ? "ad" : "ap";
+      const leg = bought.filter(([id]) => (k.recipes[base2(id)]?.[1] ?? 0) >= 2e3 && !k.boots.includes(base2(id)));
+      const all = leg.reduce((t, [, g]) => t + g, 0);
+      const pure = leg.filter(([id]) => tags(id).includes(want.type) && !tags(id).includes(other)).reduce((t, [, g]) => t + g, 0);
+      if (!all || pure / all < TYPE_MIN) return null;
+    }
+    const seen = /* @__PURE__ */ new Set();
+    const ids = bought.map(([id]) => base2(id)).filter((id) => {
+      if (seen.has(id) || !k.recipes[id] || k.boots.includes(id) || (k.recipes[id]?.[1] ?? 0) < 2e3 || !fits(id)) return false;
+      seen.add(id);
+      return true;
+    });
+    const out = [];
+    for (const id of ids) if (out.length < 8 && !out.some((o) => rules.clash(o, id))) out.push(id);
+    return out.length >= 3 ? [out.slice(0, 3), out.slice(3)] : null;
+  }
+  function pickBuild(base0, picks, k, champ, taken, owned, rules, forced = null, baseStyle = null, bought) {
     if (!k || !picks) return { list: base0, style: null, core: null };
     if (!forced && (!(RULES.augmentReplan.on || RULES.measuredReplan.on) || !taken.length)) return { list: base0, style: null, core: null };
     const ck = keyIn(picks.builds, champ);
@@ -6455,7 +14834,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       plan2 = found ? [found[2].slice(0, 1), found[3], found[4]] : null;
       if (!plan2 && n >= 3 && (RULES.augmentReplan.on || byItems)) {
         const magic = byItems ? forced.magic : (Object.entries(k.champions).find(([a]) => a.toLowerCase() === champ.toLowerCase())?.[1] ?? 0.5) > 0.5;
-        const cb = classBuild(picks, k, x, magic, rules);
+        const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, x, magic, rules) : ownBuild(bought, picks, k, rules, forced && x === forced.style && forced.type ? { type: forced.type } : { style: x, magic });
         const boots = base0.find((it) => k.boots.includes(itemId(it.icon)));
         if (cb) plan2 = [boots ? [itemId(boots.icon)] : [], cb[0], cb[1]];
       }
@@ -6482,7 +14861,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const why = byItems ? forced.because : because[st] ? picks.augments[because[st]]?.[0] ?? "" : "";
     const sized = list.slice(0, 6);
     const niche = !!found?.[5]?.length && found[5].includes(because[st]);
-    return { list: sized, style: STYLE_NAMES[st] ?? st, core: Math.min(sized.length, (plan2[0].length ? 1 : 0) + 3), because: why, classWide: !found, ...niche ? { niche: true } : {} };
+    return { list: sized, style: STYLE_NAMES[st] ?? st, core: Math.min(sized.length, (plan2[0].length ? 1 : 0) + 3), because: why, classWide: !found && !RULES.ownStyleBuild.on, ...niche ? { niche: true } : {} };
   }
   function laterPicks(champ, owned, rules) {
     const slots = champ?.laterSlots;
@@ -6492,16 +14871,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const fullRest = (champ?.full ?? []).filter((it) => it?.icon && !used.includes(itemId(it.icon)));
     const room = Math.max(0, 6 - (champ?.items ?? []).length);
     const out = [];
-    [...slots].sort((a, b) => a.slot - b.slot).slice(0, room).forEach((s, n) => {
+    for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
+      if (out.length >= room) break;
+      const n = out.length;
       const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));
       const it = free.find((x) => owned.has(itemId(x.icon))) ?? free[0];
-      if (!it) return;
+      if (!it) continue;
       used.push(itemId(it.icon));
       out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
-    });
+    }
     return out.length ? out : null;
   }
   function buyNow(k, nextId, owned, gold) {
@@ -6512,19 +14893,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
     return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
   }
-  function skillUp(order, pts, level, taken, champ, eCap = 5, split) {
+  function skillUp(order, pts, level, taken, champ, eCap = 5, split, ranks) {
     const spent = pts.reduce((a, b) => a + b, 0);
     if (!order?.length || !pts.length || spent >= level) return "";
+    const max = ranks?.length === 4 ? ranks : [5, 5, 5, 3];
+    const rBasic = max[3] >= max[0];
     const noR = !R_PASSIVE.has(champKey(champ)) && taken.some((id) => BACK_TO_BASICS.has(id));
-    const rDue = [6, 11, 16].filter((l) => l <= level).length;
-    if (!noR && pts[3] < rDue) return "R";
-    const idx = { Q: 0, W: 1, E: 2 };
-    const cap = Math.min(5, Math.ceil(level / 2));
+    if (!rBasic) {
+      const opens = (max[3] >= 4 ? [1, 6, 11, 16] : max[3] === 1 ? [1] : [6, 11, 16]).slice(0, max[3]);
+      const rDue = opens.filter((l) => l <= level).length;
+      if (!noR && (pts[3] ?? 0) < rDue) return "R";
+    }
+    const idx = { Q: 0, W: 1, E: 2, R: 3 };
+    const cap = (key) => Math.min(max[idx[key]] ?? 5, Math.ceil(level / 2), key === "E" ? eCap : Infinity);
     const lead = split && RULES.skillSplits.on ? [split.first, ...order] : order;
     const first = level <= 3 && lead.find((key) => pts[idx[key]] === 0);
     if (first) return first;
-    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < Math.min(split.points, cap)) return split.first;
-    return order.find((key) => pts[idx[key]] < Math.min(cap, key === "E" ? eCap : 5)) || "";
+    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < cap(split.first) && pts[idx[split.first]] < split.points) return split.first;
+    return order.find((key) => idx[key] !== void 0 && (pts[idx[key]] ?? 0) < cap(key)) || "";
   }
   var METRIC_WORD = { damage: "damage to champions", healing: "healing", mitigated: "damage mitigated", cc: "crowd control", deaths: "deaths per 10 min" };
   function whyBest(id, champ, name, taken, why, profiles) {
@@ -6600,7 +14986,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PEN_BP = PEN_DATA.champions;
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
-  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1) {
+  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1, last = 6) {
     const bp = PEN_BP[champKey(game.champ)];
     const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
     if (!bp || !st) return null;
@@ -6618,7 +15004,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (clear(s) && q >= cut && wins(s))
           return { id, slot: s, why: `Enemy ${name} about ${Math.round(got)}: it beats your planned item as your ${ORD[s - 1]} item from about ${w[s - 1]} (simulator, estimated).` };
       if (d <= 6 && clear(d) && !wins(d)) {
-        for (let s = d + 1; s <= 6; s++)
+        for (let s = d + 1; s <= Math.min(6, last); s++)
           if (wins(s)) return { id, slot: s, why: `Enemy ${name} only about ${Math.round(got)}: your planned item does more as your ${ORD[d - 1]}; this wins as your ${ORD[s - 1]} (simulator, estimated).` };
       }
     }
@@ -6732,6 +15118,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return { order: onFirst ? [split.first, ...order.filter((x) => x !== split.first)] : order, split: void 0, tipped: true };
   }
   var CRIT_CONVERTERS = /* @__PURE__ */ new Set(["yasuo", "yone"]);
+  var CRIT_OVERCAP = crit_overcap_default.champions;
   var CRIT_AUGMENTS = /* @__PURE__ */ new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
   function withoutGated(champ, gated, rules) {
     const id = (it) => itemId(it.icon);
@@ -6759,8 +15146,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
-    const rules0 = itemRules(k);
-    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && rules0.clash(a, b) };
+    const rules0 = itemRules(k, taken);
+    const partsMemo = /* @__PURE__ */ new Map();
+    const partsOf = (id) => {
+      const b0 = ownedId(id);
+      let got = partsMemo.get(b0);
+      if (got) return got;
+      got = /* @__PURE__ */ new Set();
+      partsMemo.set(b0, got);
+      const walk = (x) => {
+        for (const c of k?.recipes[String(x)]?.[2] ?? []) if (!got.has(ownedId(c))) {
+          got.add(ownedId(c));
+          walk(ownedId(c));
+        }
+      };
+      walk(b0);
+      return got;
+    };
+    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && !partsOf(a).has(ownedId(b)) && !partsOf(b).has(ownedId(a)) && rules0.clash(a, b) };
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
@@ -6799,8 +15202,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
-    const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const opens = (i) => RULES.augmentOpens.on && taken.some((a) => {
+      const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)];
+      return !!o && [o.item, ...o.alts].includes(ownedId(i));
+    });
+    const augPulled = (i) => {
+      const id = ownedId(i);
+      if (opens(id)) return true;
+      if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    };
     let forced = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
@@ -6814,7 +15227,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const pathTyped = typed("ap") !== typed("ad");
       const pure = (i) => tag(i, "ap") && !tag(i, "ad") ? "ap" : tag(i, "ad") && !tag(i, "ap") ? "ad" : "";
       const want = pathMagic ? "ad" : "ap";
-      const offTyped = off.filter((i) => pure(i) === want);
+      const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
       const inPath2 = fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -6824,22 +15237,28 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const ck = keyIn(picks.builds, game.champ);
         const ownStyles = new Set((ck ? picks.builds[ck] : []).map((x) => x[0]));
         let best = null;
-        for (const st of [...new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.map((x) => x[0])))]) {
+        const typeSt = want === "ap" ? "ap" : "fighter";
+        const ownOnly = RULES.ownStyleBuild.on;
+        const allSt = [...new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.map((x) => x[0])))];
+        for (const st of ownOnly ? [...allSt.filter((x) => ownStyles.has(x)), ...ownStyles.has(typeSt) ? [] : [typeSt]] : allSt) {
           if ((STYLE_TYPE[st] ?? "") !== want) continue;
           if (!typeOk && !ownStyles.has(st)) continue;
-          const stShare = champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
+          const typeShares = [...new Set(Object.keys(STYLE_TYPE).filter((x) => STYLE_TYPE[x] === want).map((x) => STYLE_SHARE[x] ?? x))].map((x) => champ0?.styleShare?.[x]);
+          const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? typeShares.some((x) => x !== void 0) ? Math.max(...typeShares.map((x) => x ?? 0)) : void 0 : champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
           if (stShare !== void 0 && stShare < TYPE_MIN && !ownStyles.has(st)) continue;
-          const cb = classBuild(picks, k, st, magic, rules);
+          const mine = ownStyles.has(st) ? (picks.builds[ck] ?? []).find(([y]) => y === st) : void 0;
+          const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, st, magic, rules) : mine ? [mine[3], mine[4]] : ownBuild(champ0?.bought, picks, k, rules, { type: want });
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i)).length;
+          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if (offTyped.filter((i) => ids.has(i)).length >= Math.min(2, offTyped.length) && hit + switches.length > inPath2 && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
         const why2 = [...offTyped.slice(0, 2).map((i) => k.recipes[i][0]), ...switches.slice(0, 1).map((a) => picks.augments[a]?.[0] ?? TYPE_SWITCH[String(a)].name)];
         if (best) {
-          forced = { style: best.st, magic, because: why2.join(" + ") };
+          forced = { style: best.st, magic, because: why2.join(" + "), ...ownOnly && !ownStyles.has(best.st) ? { type: want } : {} };
           if (switches.length) applied("augmentTypeSwitch");
+          if (ownOnly) applied("ownStyleBuild");
         }
       }
     }
@@ -6847,7 +15266,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !(k.boots ?? []).includes(i) && !listed.has(i));
-      extra.forEach((i) => placedOff.add(i));
       for (const i of extra) {
         const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
         if (!row) break;
@@ -6864,8 +15282,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     const critRaw = (game.stats ?? [])[0] ?? 0;
     const critNow = critRaw > 2 ? critRaw / 100 : critRaw;
-    const ahead = RULES.critCapAhead.on && taken.some((a) => CRIT_AUGMENTS.has(a));
-    if (slotRows && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+    const ahead = RULES.critCapAhead.on && (taken.some((a) => CRIT_AUGMENTS.has(a)) || (game.anvilCrit ?? 0) > 0);
+    const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : void 0;
+    if (slotRows && k && RULES.critCap.on && !overcapTable && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
       const synergy = (it) => {
@@ -6879,9 +15298,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const before = coreCrit + slotRows.slice(0, n).filter((x) => isCrit(x.it) && !owned.has(itemId(x.it.icon))).length;
         const live = critNow >= 0.995;
         if (!live && !(ahead && critNow + 0.25 * before >= 0.995)) continue;
-        const list = [...r.alts, ...(champ?.laterSlots ?? []).find((s) => s.slot === r.slot)?.items ?? []];
+        const ls = champ?.laterSlots ?? [];
+        const list = [...r.alts, ...ls.find((s) => s.slot === r.slot)?.items ?? [], ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...champ?.later ?? []];
         const held = pathIds().filter((i) => i !== itemId(r.it.icon));
-        const better = list.filter((x, n2) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n2 && !usedIds.has(itemId(x.icon)) && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n2) => ({ x, n: n2 })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        const ranked = list.filter((x, n2) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n2 && !usedIds.has(itemId(x.icon)) && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n2) => ({ x, n: n2 })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n);
+        const better = ranked[0]?.x;
         if (!better) continue;
         usedIds.delete(itemId(r.it.icon));
         usedIds.add(itemId(better.icon));
@@ -6905,7 +15326,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     const baseList = [...champ?.items ?? [], ...slotRows ? slotRows.map((r) => r.it) : champ?.rest ?? []].filter((it, i, a) => a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
     const baseStyle = (champ?.builds ?? []).find((b) => b.items?.[0] && champ?.items?.[0] && itemId(b.items[0].icon) === itemId(champ.items[0].icon))?.style ?? null;
-    const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle);
+    const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle, champ0?.bought);
     if (picked.style) {
       slotRows = null;
       applied(picked.niche ? "nicheBuilds" : forced && picked.because === forced.because ? "ownedReplan" : RULES.augmentReplan.on ? "augmentReplan" : "measuredReplan");
@@ -6919,8 +15340,33 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       else build.splice(j, 1);
       appliedDead();
     }
+    if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+      const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
+      const open2 = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
+      const over = open2.filter((_, n) => critNow + (critNow >= 0.995 ? 0 : 0.25) * n >= 0.995).length;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      const swaps2 = open2.map((j) => ({ j, v: overcapTable[String(itemId(build[j].icon))] })).filter((x) => x.v && x.v[1] > 0).sort((a, b) => b.v[1] - a.v[1]);
+      let done = 0;
+      for (const { j, v } of swaps2) {
+        if (done >= over) break;
+        const id = v[0];
+        const ids = build.map((it2) => itemId(it2.icon));
+        if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids.filter((_, x) => x !== j)].some((o) => rules.clash(o, id))) continue;
+        const was = build[j], it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        build[j] = it;
+        const row = slotRows?.find((r) => r.it === was || itemId(r.it.icon) === itemId(was.icon));
+        if (row) {
+          row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== id)].slice(0, 2);
+          row.it = it;
+        }
+        done++;
+        applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
+      }
+      if (over > done) applied("critOvercapWorth");
+    }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
+    const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
@@ -6931,14 +15377,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ...(b?.laterSlots ?? []).flatMap((x) => x.items)
     ]).map((it) => ownedId(itemId(it.icon))));
     const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
+    const melee = !!k?.melee?.some((a) => champKey(a) === champKey(game.champ));
+    const needsMana = (i) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
     const kitFit = (i) => {
       if (!RULES.kitFit.on || !k) return true;
       const t = k.items[String(i)] ?? [];
-      if (noMana && t.includes("mana")) return false;
+      if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
-      if (AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i))) return true;
+      if (noMana && t.includes("mana")) return false;
+      if (melee && t.includes("ranged")) return false;
+      const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
+      const onhitFit = t.includes("onhit") && (champ0?.styleShare?.onhit ?? 0) >= TYPE_MIN;
+      if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !onhitFit && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
       const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-      if (!p) return false;
+      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
       if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
       const e = p;
       const share = champ0?.typeShare?.[e];
@@ -6946,10 +15398,23 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const magic = (Object.entries(k.champions).find(([a]) => champKey(a) === champKey(game.champ))?.[1] ?? 0.5) > 0.5;
       return e === (magic ? "ap" : "ad");
     };
+    const convRow = (a, i) => RULES.converterTiming.on ? CONVERTER_TIMING[String(a)]?.[champKey(game.champ)]?.[String(i)] : void 0;
+    const convPays = (a, i) => {
+      const r = convRow(a, i);
+      if (!r) return void 0;
+      return r.slot !== null && (r.gain === null || r.gain >= CONVERTER_GAIN) ? r.slot : false;
+    };
+    const boughtIds = new Set((champ0?.bought ?? []).map(([i]) => ownedId(i)));
+    const ownRush = (a, i) => !RULES.ownAugmentRush.on || ownIds.has(ownedId(i)) || boughtIds.has(ownedId(i)) || !!UPGRADES[a]?.includes(i) || !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i;
     if (RULES.augmentRush.on && k) {
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       for (const a of taken) {
-        const top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)) && ownRush(a, Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : void 0;
+        if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) {
+          top = [String(timed.item), []];
+          applied("upgradeTiming");
+        }
         if (!top) continue;
         const id = Number(top[0]);
         if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
@@ -6972,7 +15437,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const pos = flex !== void 0 ? flex : must.size && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon))) ? coreLen : coreLen - 1;
         if (flex === void 0 && pos === coreLen) applied("mustCore");
         build.splice(Math.min(Math.max(pos, 0), build.length), 0, it);
-        rushed.push({ item: it, by: a });
+        rushed.push({ item: it, by: a, sim: !!timed && Number(top[0]) === timed.item });
         applied("augmentRush");
       }
       if (rushed.length) slotRows = null;
@@ -6997,13 +15462,38 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const words = { Health: "health", Armor: "armor", SpellBlock: "magic resist", AbilityHaste: "ability haste", AttackSpeed: "attack speed", CriticalStrike: "crit", Mana: "mana", ArmorPenetration: "lethality" };
         return { name: l.name, kind: l.kit.join(", "), champs: null, does: `Scales with ${l.kit.map((t) => words[t]).filter(Boolean).join(" and ") || "it"}`, items, on: true };
       };
+      const mine = RULES.ownerAugmentItems.on ? OWNER_AUGMENT_ITEMS[champKey(game.champ)] : void 0;
+      for (const a of taken) for (const id of mine?.[a] ?? []) {
+        const ids = build.map((it2) => itemId(it2.icon));
+        if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids].some((o) => rules.clash(o, id))) continue;
+        const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+        const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        if (j === void 0) build.splice(Math.min(coreLen, build.length), 0, it);
+        else {
+          const [moved] = build.splice(j, 1, it);
+          build.splice(Math.min(coreLen, build.length), 0, moved);
+        }
+        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Fits this augment" });
+        applied("ownerAugmentItems");
+      }
       for (const a of taken) {
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
         const ids = build.map((it2) => itemId(it2.icon));
         if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
-        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
-        if (id === void 0) continue;
+        const early = (i) => {
+          if (!RULES.augmentItemsEarly.on) return true;
+          const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
+          return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+        };
+        const pays = (i) => convPays(a, i) !== false;
+        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && pays(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+        if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && !pays(i))) applied("converterTiming");
+        if (id === void 0) {
+          if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !early(i))) applied("augmentItemsEarly");
+          continue;
+        }
         const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
@@ -7018,12 +15508,40 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         converted.push({ item: it, by: a, does: cv.does });
         applied(CONVERTERS[String(a)] ? "converterItems" : "leanIn");
       }
+      for (const a of taken) {
+        const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
+        if (!o) continue;
+        const ids = build.map((it2) => itemId(it2.icon));
+        if ([o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
+        const id = [o.item, ...o.alts].find((i) => k.recipes[i] && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((x) => rules.clash(x, i)));
+        if (id === void 0) continue;
+        const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+        const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed2.has(x) && !must.has(o.vs));
+        const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        if (j === void 0) {
+          build.splice(Math.min(coreLen, build.length), 0, it);
+          applied("mustCore");
+        } else if (vs >= 0) build[j] = it;
+        else {
+          const [moved] = build.splice(j, 1, it);
+          build.splice(Math.min(coreLen, build.length), 0, moved);
+        }
+        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+        applied("augmentOpens");
+      }
     }
     if (RULES.destinyFirst.on && k && champ?.destiny && taken.includes(WEAPON_OF_DESTINY)) {
       const did = itemId(champ.destiny.icon);
       const fin0 = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i)).length;
       const ids = build.map((it) => itemId(it.icon));
-      if (!fin0 && did !== null && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7033,6 +15551,57 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
+      }
+    }
+    const questAt = /* @__PURE__ */ new Map();
+    const questLive = /* @__PURE__ */ new Set();
+    if (RULES.questItems.on && k) for (const a of taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
+      if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const pureQ = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+      if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => pureQ(i) === "ap" && qAd > qAp || pureQ(i) === "ad" && qAp > qAd)) continue;
+      const missing = req.filter((i) => !has0(i));
+      if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
+      const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+      const free = (j) => {
+        const id = idOf(build[j]);
+        return !owned.has(id) && !bootIds.has(id) && !req.includes(id) && !claimed2.has(build[j]);
+      };
+      const loose = (j) => free(j) && !must.has(idOf(build[j]));
+      const head = build.slice(0, 6).filter((it) => !missing.includes(idOf(it)));
+      if (head.length + missing.length > 6 && head.filter((it) => free(build.indexOf(it))).length < head.length + missing.length - 6) continue;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      for (const i of missing) {
+        const at0 = build.findIndex((it2) => idOf(it2) === i);
+        if (at0 >= 0) build.splice(at0, 1);
+        if (build.slice(0, 6).length >= 6) {
+          const back = [...build.keys()].slice(0, 6).reverse();
+          const drop = back.find((j) => j >= coreLen && loose(j)) ?? back.find(loose) ?? back.find(free);
+          if (drop === void 0) break;
+          build.splice(drop, 1);
+        }
+        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
+        build.splice(Math.min(last + 1, build.length), 0, it);
+        questAt.set(it, `${augName0(a)} quest needs it`);
+        applied("questItems");
+      }
+      req.forEach((i) => questLive.add(i));
+      if (questAt.size) slotRows = null;
+    }
+    if (k) for (let j = build.length - 1; j >= 0; j--) {
+      const id = ownedId(itemId(build[j].icon));
+      if (owned.has(id) || bootIds.has(id)) continue;
+      if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) {
+        build.splice(j, 1);
+        applied("itemLimits");
       }
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
@@ -7075,13 +15644,21 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("destinyFirst");
       }
     }
+    const convSlot = /* @__PURE__ */ new Map(), convWhy = /* @__PURE__ */ new Map();
     for (const c of [...converted].reverse()) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(c.item.icon));
-      if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(c.by)}: ${c.does.replace(/\.$/, "").toLowerCase()}`);
+      const at = c.at ?? convPays(c.by, itemId(c.item.icon));
+      if (idx >= 0 && typeof at === "number" && at > finished + 1) {
+        convSlot.set(next[idx], at);
+        convWhy.set(next[idx], `${augName(c.by)}: ${c.does.replace(/\.$/, "").toLowerCase()}; it pays from the ${ord(at)} item (simulator, estimated).`);
+        continue;
+      }
+      if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(c.by)}: ${c.does.replace(/\.$/, "").toLowerCase()}${typeof at === "number" ? " (simulator, estimated)" : ""}`);
     }
     for (const r of [...rushed].reverse()) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(r.item.icon));
-      if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(r.by)}: players who take it rush this`);
+      if (idx >= 0 && !timing.some((t) => t.item === next[idx]))
+        front(idx, r.sim ? `${augName(r.by)}: worth buying next here (simulator, estimated)` : `${augName(r.by)}: players who take it rush this`);
     }
     const upgraded = /* @__PURE__ */ new Map();
     for (const a of taken) for (const id of UPGRADES[a] ?? []) if (RULES.upgradeLabel.on) upgraded.set(id, augName(a));
@@ -7109,6 +15686,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
       next = [...fixed, ...sorted];
     }
+    for (const [it, at] of convSlot) {
+      const moved = placeAfter(next, it, at - 1 - finished, (x) => !bootIds.has(itemId(x.icon)));
+      if (moved.some((x, i) => x !== next[i])) {
+        next = moved;
+        applied("converterTiming");
+      }
+    }
     const stack = RULES.stackingFirst.on && !finished && !timing.length ? next.findIndex((it) => STACKING.has(itemId(it.icon))) : -1;
     if (stack > 0) {
       next = [next[stack], ...next.filter((_, i) => i !== stack)];
@@ -7135,7 +15719,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return finished + 1 + next.slice(0, Math.max(0, k2)).filter(isLeg).length;
     };
     const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0)) : null;
+    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
     if (penNow) {
       const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id);
       const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
@@ -7175,6 +15759,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const fromPath = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y));
       next = fromPath.slice(0, 2);
     }
+    const displaced = /* @__PURE__ */ new Map();
     if (RULES.ownedOffPath.on && k) {
       const inPathNow = new Set(path.map((it) => ownedId(itemId(it.icon))));
       const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -7186,8 +15771,25 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const j = open1.find((x) => rules.clash(itemId(path[x].icon), i)) ?? (path.length < 6 ? void 0 : open1.at(-1) ?? bootsOpen.at(-1));
         if (j === void 0 && path.length >= 6) break;
         if (j === void 0) path.push(it);
-        else path[j] = it;
+        else {
+          displaced.set(i, path[j]);
+          path[j] = it;
+        }
         applied("ownedOffPath");
+      }
+      const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+      if (myBoots !== void 0 && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+        const it = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${22e4 + myBoots}.png` };
+        const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+        if (j >= 0) path[j] = it;
+        else if (path.length < 6) path.push(it);
+        if (j >= 0 || path.includes(it)) {
+          applied("ownedOffPath");
+          if (!missing.length) {
+            coreItems = path.slice(0, coreItems.length);
+            rest = path.slice(coreItems.length);
+          }
+        }
       }
       if (missing.length) {
         coreItems = path.slice(0, coreItems.length);
@@ -7257,7 +15859,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const isPen = (it) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
     const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
     const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-    const target = (id, taken0) => {
+    const target = (id, taken0, aug = false) => {
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
@@ -7269,11 +15871,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const out = RULES.augmentShift.on ? open.filter((p) => !taken0.has(p)).map((p) => [p, shiftOf(taken, itemId(p.icon)).build]).filter(([, b]) => b <= -0.05).sort((x, y) => x[1] - y[1])[0] : void 0;
       if (out) return out[0];
       if (!RULES.swapLastSlot.on) return null;
-      return [...open].reverse().find((p) => !taken0.has(p)) ?? null;
+      const free = [...open].reverse().filter((p) => !taken0.has(p));
+      if (RULES.swapKeepsPulled.on && aug) {
+        const keep = free.find((p) => !augPulled(itemId(p.icon)));
+        if (keep !== free[0]) applied("swapKeepsPulled");
+        return keep ?? null;
+      }
+      return free[0] ?? null;
     };
     const swaps = [];
     const pointers = [];
-    const claimed = /* @__PURE__ */ new Set();
+    const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
@@ -7285,12 +15893,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
+      if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
         continue;
       }
       if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-        const r = target(id, claimed);
+        const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
@@ -7320,6 +15930,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           at = legs[slot - 1] ?? path.length;
         }
         at = Math.max(at, ...path.map((p, j) => isOwned(p) ? j + 1 : 0));
+        if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
+          const early = (s.item.augments ?? []).some((a) => {
+            const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1e3)] ?? {})[String(ownedId(id))];
+            return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+          });
+          if (!early) {
+            at = Math.min(core0.size, path.length);
+            applied("augmentItemsEarly");
+          }
+        }
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why} Instead of ${s.replaces.name}.`);
         s.at = at;
@@ -7329,8 +15949,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         for (const s of swaps) if (s.replaces) s.at = path.findIndex((p) => itemId(p.icon) === itemId(s.item.icon));
         coreItems = path.slice(0, Math.max(Math.min(path.length, coreItems.length), ...path.map((it, i) => core0.has(it) ? i + 1 : 0)));
         rest = path.slice(coreItems.length);
+        const took = new Map(swaps.filter((x) => x.replaces && bootIds.has(itemId(x.item.icon)) && bootIds.has(itemId(x.replaces.icon))).map((x) => [itemId(x.item.icon), order.get(itemId(x.replaces.icon))]));
         const at = (it) => {
           if (!swapAt.has(it)) return order.get(itemId(it.icon)) ?? Infinity;
+          const own = took.get(itemId(it.icon));
+          if (own !== void 0) return own;
           const after = path.slice(path.indexOf(it) + 1).find((p) => !isOwned(p) && !swapAt.has(p) && !bootIds.has(itemId(p.icon)));
           return after ? (order.get(itemId(after.icon)) ?? Infinity) - 0.5 : Infinity;
         };
@@ -7338,23 +15961,25 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         lit.splice(0, lit.length, ...path.map((it) => ({ item: it, why: swapAt.get(it) ?? (isPen(it) ? penWhy : reason(it)?.why ?? "") })).filter((x) => x.why));
       }
     }
-    const why = path.map((it, i) => {
+    const whyOf = (it, i) => {
       if (swapAt.has(it)) return swapAt.get(it);
       if (isOwned(it)) return "You have it.";
       if (isPen(it)) return penWhy;
       const r = reason(it);
       const tm = timing.find((t) => t.item === it);
-      const b = route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
+      const b = convWhy.has(it) ? convWhy.get(it) : route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
       const up = upgraded.get(itemId(it.icon));
       if (up) applied("upgradeLabel");
-      return [tm ? `Earlier: ${tm.because}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
-    });
+      const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
+      return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
+    };
+    let why = path.map(whyOf);
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
     if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
     const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : void 0, taken);
     if (sp.tipped) applied("splitAugments");
-    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split);
+    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
     if (point) tips.push({ rank: 1, kind: "skill", text: point });
     const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
     if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
@@ -7413,21 +16038,34 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       };
       const cores = [champ0?.items ?? [], ...(champ0?.builds ?? []).map((b) => b.items ?? [])];
       const own0 = cores.flat().map((it) => pure(itemId(it.icon))).filter(Boolean);
-      const type = own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
+      const ts = champ0?.typeShare;
+      const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-      const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+      const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
+      const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
+        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+          tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+          applied("sellMismatch");
+        }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-        if (j >= 0 && placedOff.has(off[0])) {
+        if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
+          const was = displaced.get(off[0]);
+          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+          const back = (was && free(was) ? was : void 0) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else if (j >= coreItems.length) path.splice(j, 1);
+          else {
+            path.splice(j, 1);
+            const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? []];
+            const fill = later.find((x) => free(x) && !isOwned(x) && !bootIds.has(itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && pure(itemId(x.icon)) !== pure(off[0]));
+            if (fill && path.length < 6) path.push(fill);
+          }
+          why = path.map(whyOf);
         }
       }
     }
@@ -7457,7 +16095,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     })();
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
-      coreLen: coreItems.length,
+      // sellMismatch can take an item out of the core
+      coreLen: Math.min(coreItems.length, path.length),
       next,
       why,
       lit,

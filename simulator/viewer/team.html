@@ -79,6 +79,12 @@ button:disabled { opacity: .5; cursor: progress; }
 .gear select { font-size: 12px; padding: 4px 6px; min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .row .patch { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
+/* Realistic / Simple: two joined buttons, the picked one filled. */
+.seg { display: inline-flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 10px 10px 0; }
+.seg button[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent-line-strong); color: var(--accent-text); position: relative; }
 .status { color: var(--muted); font-size: 13px; min-height: 20px; }
 .status.err { color: var(--hp-low); }
 .status.busy::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%;
@@ -124,6 +130,12 @@ td.who { font-family: var(--body); }
     </div>
     <div class="row">
       <label class="patch">Patch <select id="patchSel" aria-label="Patch"><option value="live">Live</option><option value="pbe">PBE</option></select></label>
+      <span class="patch" id="fightPair" hidden><span id="fightLbl">Fight</span>
+        <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
+          <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
+          <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Simple</button>
+        </span>
+      </span>
       <button id="popularTeams" type="button" title="Both teams as the lineups seen most often in real games">Most popular teams</button>
       <button id="runTeam" class="primary" type="button" disabled>Simulate the fight</button>
     </div>
@@ -165,8 +177,8 @@ td.who { font-family: var(--body); }
     </div>
   </section>
 </main>
-<script>window.REPLAY_VERSION = "90";</script>
+<script>window.REPLAY_VERSION = "91";</script>
 <script src="i18n.js?v=82"></script>
-<script src="team.js?v=82"></script>
+<script src="team.js?v=83"></script>
 </body>
 </html>

@@ -376,5 +376,14 @@
  "Already have augments? Press + or drag them into your slots to see which of the rest pair with them.": "이미 증강이 있나요? +를 누르거나 슬롯으로 끌어 놓으면 나머지 중 잘 맞는 증강을 볼 수 있습니다.",
  "Select {name} as one of your augments.": "{name}을(를) 내 증강으로 선택.",
  "Select as one of your augments.": "내 증강으로 선택.",
- "Estimated: a confirmed partner is still in the pool while picks remain.": "추정: 선택이 남아 있는 동안 확인된 짝이 아직 풀에 있습니다."
+ "Estimated: a confirmed partner is still in the pool while picks remain.": "추정: 선택이 남아 있는 동안 확인된 짝이 아직 풀에 있습니다.",
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+는 이번 패치의 게임에 더해, 해당 선택의 결과가 바뀌지 않은 이전 패치도 포함하며 {patch}에 가장 큰 가중치를 둡니다. 빌드, 증강, 아이템, 주문에 적용됩니다. 승률, 픽률, 티어는 {patch} 패치만 사용합니다.",
+ "Add crit from augments or Stat Anvils": "증강이나 추가 능력치로 치명타 추가",
+ "Crit augments": "치명타 증강",
+ "Remove one": "하나 빼기",
+ "Add one": "하나 더하기",
+ "{n}% crit": "치명타 {n}%",
+ "Replaces {item}: past 100% crit": "{item} 대체: 치명타 100% 초과",
+ "Replaces {item}": "{item} 대체",
+ "Kept past 100% crit: still worth it": "치명타 100% 초과에도 유지: 여전히 가치 있음"
 }

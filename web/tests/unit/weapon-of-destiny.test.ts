@@ -47,6 +47,25 @@ describe("Weapon of Destiny ranking", () => {
     }
   });
 
+  it("ranks by win rate above each champion's own Weapon of Destiny average, not raw win rate", () => {
+    // AramHex 16.23 sends no holder wins in its destiny table; with a zero baseline the list ranked raw win rate
+    // (Yun Tal first at 59%, a marksman item on champions that win more anyway). The baseline now comes from the
+    // champion's own augment row, so the order must not simply follow raw win rate.
+    const real = JSON.parse(require("node:fs").readFileSync(require("node:path").join(process.cwd(), "..", "data/aramhex/patches/16.23/destiny.json"), "utf8")) as Record<string, { items: Record<string, [number, number]> }>;
+    const raw = new Map<number, [number, number]>();
+    for (const c of Object.values(real)) for (const [id, [n, k]] of Object.entries(c.items)) {
+      const t = raw.get(Number(id)) ?? [0, 0];
+      raw.set(Number(id), [t[0] + n, t[1] + k]);
+    }
+    const wr = (r: (typeof data.rows)[number]) => { const t = raw.get(r.id >= 100000 ? r.id % 10000 : r.id) ?? [1, 0]; return t[1] / t[0]; };
+    const byRank = [...data.rows].sort((a, b) => b.rank - a.rank).map((r) => r.id);
+    const byRaw = [...data.rows].sort((a, b) => wr(b) - wr(a)).map((r) => r.id);
+    expect(byRank).not.toEqual(byRaw);
+    // Lifts are centred near zero (shrunk toward the average), not near a raw win rate of ~50%.
+    const mean = data.rows.reduce((s, r) => s + r.rank * r.games, 0) / data.rows.reduce((s, r) => s + r.games, 0);
+    expect(Math.abs(mean)).toBeLessThan(0.03);
+  });
+
   it("puts the big Weapons near the top of the played list", () => {
     // Mage and fighter staples are the most made Weapons (AramHex 16.23: Shadowflame, Endless Hunger, Heartsteel).
     const byGames = [...data.rows].sort((a, b) => b.games - a.games).slice(0, 10).map((r) => r.name);
@@ -68,5 +87,14 @@ describe("Weapon of Destiny by champion", () => {
       expect(r.score, r.champion).toBeLessThanOrEqual(100);
       expect(r.games, r.champion).toBeGreaterThan(0);
     }
+  });
+
+  it("adds the simulator's pick as its own column without changing the real best item (Nico chose 2026-11-29)", () => {
+    const withSim = rows.filter((r) => r.sim);
+    expect(withSim.length).toBeGreaterThan(140);
+    for (const r of withSim) expect(pages.get(r.sim!.id)?.tier, r.champion).toBe("legendary");
+    // Jinx: players' best is from real games; the simulator's Destiny-stat pick is Endless Hunger (AD and Omnivamp).
+    const jinx = rows.find((r) => r.champion === "Jinx");
+    expect(jinx?.sim?.name).toBe("Endless Hunger");
   });
 });
