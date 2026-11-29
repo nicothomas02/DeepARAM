@@ -1,6 +1,6 @@
 name: iPhone app to TestFlight
 
-# Builds the iPhone app (with its widgets and the embedded Apple Watch app) and uploads it to TestFlight, with no Mac
+# Builds the iPhone app (with its widgets) and uploads it to TestFlight, with no Mac
 # needed. Started by hand only (Actions > "iPhone app to TestFlight" > Run workflow). It never submits to the App Store:
 # a person does that in App Store Connect.
 #

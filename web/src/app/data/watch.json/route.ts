@@ -1,7 +1,7 @@
 // The Apple Watch app's data: live patch, today's Chef Special and the champion page's quick build for
 // every champion (skill order, summoner spells, boots, core and late items, top augments by DeepScore),
 // with names already resolved. Built once per deploy.
-// Shape is decoded by apps/watchos/DeepARAMWatchKit/Sources/DeepARAMWatchKit/WatchData.swift.
+// Shape was decoded by the Apple Watch app (archived 2026-11-29 on branch archive/apple-watch-tv-2026-11-29); the Mac app reads it too.
 import { chefsSpecial, livePatch } from "@/lib/highlights";
 import { patchName } from "@/lib/patch-name";
 import { quickBuilds, RARITIES, type Named } from "@/lib/quick-build";

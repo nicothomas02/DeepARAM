@@ -1,4 +1,4 @@
-// The Apple TV app decodes /data/tv.json (apps/tvos/DeepARAMTVKit/.../TVData.swift); these checks keep the
+// The Apple TV app decodes /data/tv.json (archived on branch archive/apple-watch-tv-2026-11-29, TVData.swift); these checks keep the
 // fields it needs present and in the shape it expects.
 import { describe, expect, it } from "vitest";
 import { tvData } from "@/lib/tv";
