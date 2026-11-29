@@ -40,6 +40,7 @@ struct ReaderEvent {
     Capture,    // capture source changed, failed, or recovered
     Health,     // once a minute in game: reads, CPU time, failures, source
     Game,       // game start / end
+    Flag,       // owner build: a read_conflict for the test-case miner, one line in the overlay's flags.jsonl schema
   };
   Kind kind;
   double t = 0;      // seconds since the game started (the readers' clock)

@@ -13,6 +13,7 @@
 #include <deque>
 #include <map>
 #include <mutex>
+#include <set>
 #include <sstream>
 #include <thread>
 
@@ -123,6 +124,10 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   int blank_reads = 0;
   bool blank_noted = false;
   double last_game_time = 0;
+  // owner build: read_conflict flags for the test-case miner (DeepARAM-PC tools/replay/mine.py overlay_flags)
+  std::string champ;
+  Ids items;
+  std::set<std::string> flagged;
   // Nico 2026-11-29: never interfere with the game. Capture only while a screen may be up AND it can't cost him a
   // fight (dead, on the platform at the start, a screen read up now, or just respawned with a round owed), and drop
   // to logging only for the rest of the game when the readers cost too much.
@@ -151,6 +156,26 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     if (cb) {
       try {
         cb(ReaderEvent{k, t, reroll, line});
+      } catch (...) {
+      }
+    }
+  }
+
+  // One read_conflict flag in the overlay's flags.jsonl schema ({at, gameId, t, kind, what, champ, augments, items,
+  // expected, seen, note}); each (what, expected, seen) once per game. The host writes it to flags.jsonl.
+  void flag(const char* what, const Ids& expected, const Ids& seen, const std::string& note) {
+    if (!opt.owner || !in_game) return;
+    std::string key = std::string(what) + "|" + ids_json(expected) + "|" + ids_json(seen);
+    if (!flagged.insert(key).second || flagged.size() > 50) return;
+    double at = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
+    std::string line = "{\"at\":" + num(at) + ",\"gameId\":null,\"t\":" + num(last_game_time) +
+                       ",\"kind\":\"read_conflict\",\"what\":" + json::quote(what) +
+                       ",\"champ\":" + json::quote(champ) + ",\"augments\":" + ids_json(track.picked) +
+                       ",\"items\":" + ids_json(items) + ",\"expected\":" + ids_json(expected) +
+                       ",\"seen\":" + ids_json(seen) + ",\"note\":" + json::quote(note) + "}";
+    if (cb) {
+      try {
+        cb(ReaderEvent{ReaderEvent::Kind::Flag, clock(), false, line});
       } catch (...) {
       }
     }
@@ -187,6 +212,8 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
           break;
         case Event::Kind::Unmark:
           emit(ReaderEvent::Kind::Unmark, t, pre + "\"unmark\":" + std::to_string(e.pick.value_or(0)) + "}");
+          // the click looked like a pick but the screen came back: a reroll's card flip, or a misread close
+          flag("pick_unmarked", e.pick ? Ids{*e.pick} : Ids{}, track.offer, "mark taken back: the screen reopened");
           break;
         case Event::Kind::Late:
           emit(ReaderEvent::Kind::Late, t, pre + "\"late\":" + std::to_string(e.pick.value_or(0)) + "}");
@@ -196,6 +223,9 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
                pre + "\"hud\":" + std::to_string(e.pick.value_or(0)) +
                    ",\"replaced\":" + (e.hud_replaced ? std::to_string(*e.hud_replaced) : "null") +
                    ",\"picked\":" + ids_json(track.picked) + "}");
+          // the HUD icon names a different augment than the one marked live
+          if (e.hud_replaced)
+            flag("hud_vs_pick", Ids{*e.hud_replaced}, e.pick ? Ids{*e.pick} : Ids{}, "HUD icon replaced the marked pick");
           break;
       }
     }
@@ -230,6 +260,9 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     next_health = 60;
     cpu_at_health = p->cpu_seconds();
     written.clear();
+    flagged.clear();
+    items.clear();
+    champ.clear();
     settings = p->league_settings();
     GameWindow gw;
     bool have = p->game_window(&gw);
@@ -325,6 +358,11 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       emit(ReaderEvent::Kind::Anvil, now, "{\"t\":" + num(now) + ",\"anvil\":" + std::to_string(anv) + "}");
     }
     anvils = std::max(anvils, anv);
+    if (row) {
+      champ = (*row)["championName"].as_str();
+      items.clear();
+      for (const auto& it : (*row)["items"].arr) items.push_back(it["itemID"].as_int());
+    }
     if (shown) {
       auto [filled, pick] = *shown;
       if (hud_seen != pick || pick)

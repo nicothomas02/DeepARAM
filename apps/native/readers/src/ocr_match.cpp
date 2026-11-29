@@ -94,7 +94,7 @@ uint32_t lower(uint32_t c) {
   return c;
 }
 
-size_t distance(std::string_view a, std::string_view b) {
+size_t edit_distance(std::string_view a, std::string_view b) {
   auto ca = decode(a), cb = decode(b);
   std::vector<size_t> row(cb.size() + 1);
   for (size_t j = 0; j <= cb.size(); ++j) row[j] = j;
@@ -120,7 +120,7 @@ bool best_name(const std::string& text, const Names& names, int64_t* out) {
   size_t best_d = 0;
   for (const auto& [id, n] : names) {
     if (absdiff(n.size(), text.size()) > 2) continue;
-    size_t d = distance(text, n);
+    size_t d = edit_distance(text, n);
     if (d > n.size() * 15 / 100) continue;
     if (!found || d < best_d) {  // min_by_key: the first of equal minima
       found = true;
