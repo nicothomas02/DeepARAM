@@ -3392,7 +3392,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Replay only: Conquering Sands sends every soldier to where it lands (League wiki)."
+     ],
+     "moves_soldiers": true
     },
     {
      "slot": "W",
@@ -3429,9 +3432,17 @@
      "mode_overrides": [],
      "notes": [
       "cooldown is the ammo recharge time",
-      "hand override: Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod)"
+      "hand override: Arise! summons a soldier (no damage of its own); Azir's attacks near soldiers become soldier stabs for the W damage instead of his physical attack, applying on-hit at 50% (OnHitMultiplier; kit effects attack_ad_mult 0, attack_onhit_mult 0.5). Two soldiers are usually up (2 charges, 10 s each): the second stab on the same target adds 25% (SubsequentDamageMod) Replay only (no numbers change): Sand Soldiers rise for 10 s, 2 stocked and one back per recharge (the cooldown), within 525 of Azir; a stab comes from one within 375 of the target, and one farther than 660 from Azir crumbles (League wiki, Arise!)."
      ],
-     "onhit_every": 1
+     "onhit_every": 1,
+     "soldiers": {
+      "model": "azirsoldier",
+      "stay": 10,
+      "charges": 2,
+      "range": 525,
+      "reach": 375,
+      "tether": 660
+     }
     },
     {
      "slot": "E",
@@ -3513,7 +3524,15 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Replay only: Emperor's Divide raises a wall of 8 soldiers 950 wide for 5 s at rank 3 (6/7/8 soldiers, 750/850/950 wide; League wiki), drawn where the charge stops (575 forward from 175 behind Azir)."
+     ],
+     "soldier_wall": {
+      "count": 8,
+      "width": 950,
+      "stay": 5,
+      "ahead": 400
+     }
     }
    ],
    "parse_quality": "good",

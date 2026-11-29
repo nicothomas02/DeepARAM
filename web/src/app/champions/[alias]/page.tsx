@@ -20,7 +20,6 @@ import { tierOfScore } from "@/lib/deepscore-scale";
 
 import BuildWhy from "@/components/champion/BuildWhy";
 import BracketRates from "@/components/champion/BracketRates";
-import PooledTag from "@/components/champion/PooledTag";
 import { championBrackets } from "@/lib/brackets";
 import { buildWhy } from "@/lib/why-best";
 import ChampionShowcase from "@/components/ChampionShowcase";
@@ -898,8 +897,7 @@ export default async function ChampionPage({
             {detail && (
               <>
                 {" · "}
-                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />{" "}
-                <PooledTag patch={patchName(c.patch)} />
+                <T>Builds and augments from games up to</T> <LocalDate iso={detail.toISOString()} />
               </>
             )}
           </span>

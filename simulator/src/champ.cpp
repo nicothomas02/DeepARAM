@@ -272,6 +272,21 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.missingIsolated = a["missing_isolated"].asBool(false);
         ab.placeholder = a["placeholder"].asBool(false);
         ab.summon = a["summon"].asString("");
+        if (const json::Value& sd = a["soldiers"]; sd.isObject()) {
+            ab.soldierModel = sd["model"].asString("");
+            ab.soldierStay = sd["stay"].asNumber(10);
+            ab.soldierCharges = static_cast<int>(sd["charges"].asNumber(2));
+            ab.soldierRange = sd["range"].asNumber(525);
+            ab.soldierReach = sd["reach"].asNumber(375);
+            ab.soldierTether = sd["tether"].asNumber(660);
+        }
+        ab.movesSoldiers = a["moves_soldiers"].asBool(false);
+        if (const json::Value& w = a["soldier_wall"]; w.isObject()) {
+            ab.wallCount = static_cast<int>(w["count"].asNumber(0));
+            ab.wallWidth = w["width"].asNumber(0);
+            ab.wallStay = w["stay"].asNumber(5);
+            ab.wallAhead = w["ahead"].asNumber(400);
+        }
         if (const json::Value& pet = a["pet"]; pet.isObject()) {
             ab.petDuration = pet["duration"].asNumber(0);
             ab.petModel = pet["model"].asString("");
@@ -1697,7 +1712,7 @@ private:
         int stacks = 0;
         for (auto& [a, b] : cc_) {
             if (a >= comboUntil) stacks = 0;
-            b = a + (b - a) * std::pow(1.0 - rules_.comboTenacity, stacks);
+            b = a + (b - a) * detmath::powi(1.0 - rules_.comboTenacity, stacks);
             if (a >= chainEnd) { ++stacks; comboUntil = a + rules_.comboDuration; }
             chainEnd = std::max(chainEnd, b);
         }
@@ -2317,7 +2332,7 @@ private:
     // Damage reaching you: shields take it first, the one ending soonest first.
     double absorb(double dmg, double now) {
         if (shields_.empty()) return dmg;
-        std::sort(shields_.begin(), shields_.end(), [](const ShieldUp& a, const ShieldUp& b) { return a.until < b.until; });
+        std::stable_sort(shields_.begin(), shields_.end(), [](const ShieldUp& a, const ShieldUp& b) { return a.until < b.until; });
         for (auto& sh : shields_) {
             if (now >= sh.until || sh.amount <= 0) continue;
             const double take = std::min(sh.amount, dmg);
@@ -2431,7 +2446,7 @@ private:
     // Combo Breaker: an immobilize that lands outside a chain shortens by the stacks it finds, then adds one.
     double comboBreaker(int& stacks, double& until, bool chained, double duration, bool knockup) const {
         if (t_ >= until) stacks = 0;
-        if (!knockup) duration *= std::pow(1.0 - rules_.comboTenacity, stacks);
+        if (!knockup) duration *= detmath::powi(1.0 - rules_.comboTenacity, stacks);
         if (!chained) { ++stacks; until = t_ + rules_.comboDuration; }
         return duration;
     }
@@ -2537,7 +2552,7 @@ private:
             const double d = len(e.pos - at);
             if (d <= radius + rules_.hitbox) found.push_back({d, &e});
         }
-        std::sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+        std::stable_sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
         std::vector<Enemy*> out;
         for (auto& f : found) out.push_back(f.second);
         return out;
@@ -2716,8 +2731,8 @@ private:
                 const double d = len(rel);
                 if (d > g.range + hb) return false;
                 if (d < hb) return true;
-                const double off = std::acos(std::clamp(dot(rel * (1.0 / d), dir), -1.0, 1.0));
-                return off <= 0.5 * g.angle * M_PI / 180.0 + std::atan(hb / d);
+                const double off = detmath::acos(std::clamp(dot(rel * (1.0 / d), dir), -1.0, 1.0));
+                return off <= 0.5 * g.angle * M_PI / 180.0 + detmath::atan(hb / d);
             }
             case Shape::Single: return false;
         }
@@ -2783,7 +2798,7 @@ private:
             }
         }
         if (g.shape == Shape::Line && g.stops && hit.size() > 1) {
-            std::sort(hit.begin(), hit.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+            std::stable_sort(hit.begin(), hit.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
             hit.resize(1);
         }
         for (auto& [d, e] : hit) {
@@ -2883,7 +2898,7 @@ private:
             fearRadius = std::max(fearRadius, get(f, "spell_fear_radius"));
         }
         if (a.spinning) spellAmp += get(fx_, a.slot == 'R' ? "spin_amp_r" : "spin_amp");  // Spin To Win
-        if (a.slot == 'R' && riseCast_) spellAmp *= std::pow(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
+        if (a.slot == 'R' && riseCast_) spellAmp *= detmath::powi(1 + get(fx_, "rise_amp"), riseCount_);  // RISE recast
         // Jeweled Bracelet: the bound ability can crit, for spell_crit more damage. Neither it nor Jeweled Gauntlet
         // changes an ability that can already crit (wiki notes). One that crits like an attack (can_crit: Gangplank Q)
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
@@ -2910,6 +2925,7 @@ private:
             ev.x = shot.aim.x; ev.y = shot.aim.y; ev.flight = shot.flight;
             record(ev);
             if (!a.summon.empty()) summonAt(a.summon, shot.aim, a.duration > 0 ? a.duration : 1.0, a.slot, false);
+            if (a.movesSoldiers || a.wallCount > 0) soldierCast(a, shot.aim);
         }
         // "On spell cast" passives (Rite of Ruin): once per cast, whether it hits or not (League wiki: once per
         // cast instance). After this cast's damage multiplier, so the stack it adds helps the next one.
@@ -3495,6 +3511,7 @@ private:
                 TraceEvent ev;
                 ev.t = t_; ev.kind = "proc"; ev.slot = a->slot; ev.target = e->uid;
                 record(ev);
+                if (!a->soldierModel.empty()) soldierStab(*a, *e);
             }
             double stacks = 1;
             if (a->ramp > 0) {  // each hit on the same target adds a stack, lost after a pause
@@ -4263,6 +4280,74 @@ private:
         }
     }
 
+    // Azir's Sand Soldiers (trace only, see Ability::soldierModel). Every charge is spent as soon as it is back,
+    // so as many soldiers stand as the game allows: 2 stocked, one more per recharge, each for its 10 seconds.
+    struct Soldier { int uid; Vec pos; double until; };
+    std::vector<Soldier> soldiers_;
+    double soldierCharges_ = -1, soldierChargedAt_ = 0;
+    const Ability* soldierAb_ = nullptr;
+    void tendSoldiers(const Ability& a) {
+        soldierAb_ = &a;
+        if (soldierCharges_ < 0) { soldierCharges_ = a.soldierCharges; soldierChargedAt_ = t_; }
+        const double recharge = std::max(0.5, cooldownOf(a));
+        if (soldierCharges_ < a.soldierCharges) {
+            soldierCharges_ = std::min<double>(a.soldierCharges, soldierCharges_ + (t_ - soldierChargedAt_) / recharge);
+        }
+        soldierChargedAt_ = t_;
+        for (size_t i = soldiers_.size(); i-- > 0;) {
+            const Soldier& s = soldiers_[i];
+            if (s.until <= t_ || len(s.pos - me_) > a.soldierTether) {  // its time is up, or Azir is too far away
+                unsummon(s.uid, std::min(t_, s.until));
+                soldiers_.erase(soldiers_.begin() + static_cast<long>(i));
+            }
+        }
+    }
+    void raiseSoldier(const Ability& a, Vec at) {
+        if (len(at - me_) > a.soldierRange) at = me_ + unit(at - me_) * a.soldierRange;
+        const int uid = summonAt(a.soldierModel, at, a.soldierStay, a.slot, false);
+        if (uid >= 0) soldiers_.push_back({uid, at, t_ + a.soldierStay});
+    }
+    void soldierStab(const Ability& a, const Enemy& e) {
+        tendSoldiers(a);
+        // Arise! is cast whenever a charge is ready: beside the target, a little to either side of the last one.
+        while (soldierCharges_ >= 1) {
+            soldierCharges_ -= 1;
+            const Vec back = unit(me_ - e.pos), side{-back.y, back.x};
+            const double off = (soldiers_.size() % 2 ? -1.0 : 1.0) * 60.0 * static_cast<double>((soldiers_.size() + 1) / 2);
+            raiseSoldier(a, e.pos + back * std::min(0.6 * a.soldierReach, len(me_ - e.pos)) + side * off);
+        }
+        // The stab: from the nearest soldier in reach of the target.
+        const Soldier* best = nullptr;
+        for (const auto& s : soldiers_)
+            if (len(s.pos - e.pos) <= a.soldierReach && (!best || len(s.pos - e.pos) < len(best->pos - e.pos))) best = &s;
+        if (best) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "sattack"; ev.target = e.uid; ev.by = best->uid;
+            record(ev);
+        }
+    }
+    // Conquering Sands: every soldier dashes to where the ability lands; Emperor's Divide: the wall.
+    void soldierCast(const Ability& a, Vec aim) {
+        if (!trace_) return;
+        if (a.movesSoldiers && soldierAb_) {
+            tendSoldiers(*soldierAb_);
+            for (size_t i = 0; i < soldiers_.size(); ++i) {
+                const Vec side{-(aim - me_).y, (aim - me_).x};
+                soldiers_[i].pos = aim + unit(side, {0, 1}) * (60.0 * (static_cast<double>(i) - (soldiers_.size() - 1) / 2.0));
+                for (auto& s : summons_)
+                    if (s.uid == soldiers_[i].uid) s.pos = soldiers_[i].pos;
+            }
+        }
+        if (a.wallCount > 0) {
+            const std::string& model = soldierAb_ ? soldierAb_->soldierModel : std::string("azirsoldier");
+            const Vec fwd = unit(aim - me_), side{-fwd.y, fwd.x}, mid = me_ + fwd * a.wallAhead;
+            for (int i = 0; i < a.wallCount; ++i) {
+                const double k = a.wallCount > 1 ? static_cast<double>(i) / (a.wallCount - 1) - 0.5 : 0.0;
+                summonAt(model, mid + side * (k * a.wallWidth), a.wallStay, a.slot, false);
+            }
+        }
+    }
+
     // A summon fighting beside you (Ivern's Daisy): it attacks your target on its own clock.
     const Ability* pet_ = nullptr;
     double petUntil_ = -1, petNext_ = 0, petSlamAt_ = 0;
@@ -4988,8 +5073,8 @@ std::vector<Ranked> smartOptimize(const Library& lib, const ChampionKit& c, cons
     parallelFor(static_cast<int>(arms.size()), threads, [&](int i) {
         ranked[i] = {arms[i].build, summarize(runTrials(lib, c, arms[i].build, sc, 0, os.smartFinalTrials))};
     });
-    std::sort(ranked.begin(), ranked.end(),
-              [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
+    std::stable_sort(ranked.begin(), ranked.end(),
+                     [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
     if (static_cast<int>(ranked.size()) > top) ranked.resize(static_cast<size_t>(top));
     return ranked;
 }
@@ -5062,8 +5147,8 @@ std::vector<Ranked> optimize(const Library& lib, const ChampionKit& c, const Sce
     parallelFor(static_cast<int>(finalists.size()), threads, [&](int i) {
         ranked[i] = {finalists[i], summarize(runTrials(lib, c, finalists[i], sc, 0, os.finalTrials))};
     });
-    std::sort(ranked.begin(), ranked.end(),
-              [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
+    std::stable_sort(ranked.begin(), ranked.end(),
+                     [&](const Ranked& a, const Ranked& b) { return metricOf(a.summary, metric) > metricOf(b.summary, metric); });
     if (static_cast<int>(ranked.size()) > top) ranked.resize(static_cast<size_t>(top));
     return ranked;
 }

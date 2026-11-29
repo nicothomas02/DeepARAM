@@ -1,0 +1,106 @@
+name: Fight simulator check
+
+# Plays a fight for every champion in the fight simulator (simulator/, the 1v1 replays) and checks what the replay
+# would show for things that break the game's rules or look wrong (Nico 2026-11-29: "automatically run simulator in
+# background to identify issues in visuals and mechanics"). Not the practice game self-play (selfplay.yml), which
+# plays champion select, augments and items against the build engine.
+#
+# Mechanics: casts sooner than the cooldown, acting while stunned or knocked up, casts out of range, Health that
+# doesn't follow from the hits, totals that don't add up, impossible numbers, jumps in position. Visuals: champions
+# or abilities without in-game effects, things a kit leaves on the map that the replay never shows (Azir's soldiers,
+# Zyra's plants...), and effects that stay on screen well past when the game ends them. simulator/tools/fight_check.py
+# has the rules. A new seed every run, so each night plays new fights.
+#
+# Reports instead of failing: the run summary has the list, the artifact has the full report and every fight's
+# trace, and the open issue "Fight simulator check: findings" is updated with the latest list (one issue, kept current).
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Seed (empty = the run number)"
+        default: ""
+      search:
+        description: "Build search: quick or smart"
+        default: "quick"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: fight-sim-check
+  cancel-in-progress: false
+
+jobs:
+  fights:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ["0:44", "44:88", "88:132", "132:999"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the simulator
+        run: make -C simulator mayhem_sim
+      - name: One traced fight per champion
+        working-directory: simulator
+        env:
+          MAYHEM_ALL_SLICE: ${{ matrix.slice }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/traces"
+          ./mayhem_sim --all --search "${{ inputs.search || 'quick' }}" --seed "${{ inputs.seed || github.run_number }}" \
+            --trace-dir "$RUNNER_TEMP/traces" --json > "$RUNNER_TEMP/best.json"
+          ls "$RUNNER_TEMP/traces" | wc -l
+      - name: Slice name
+        id: name
+        run: echo "n=$(echo '${{ matrix.slice }}' | tr ':' '-')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ steps.name.outputs.n }}
+          path: ${{ runner.temp }}/traces
+          retention-days: 14
+
+  check:
+    needs: fights
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: traces-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/traces
+      - name: Check the fights
+        run: |
+          python3 simulator/tools/fight_check.py "$RUNNER_TEMP/traces" --json "$RUNNER_TEMP/fight-check.json" --md "$RUNNER_TEMP/fight-check.md"
+          cat "$RUNNER_TEMP/fight-check.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fight-check-report
+          path: |
+            ${{ runner.temp }}/fight-check.json
+            ${{ runner.temp }}/fight-check.md
+          retention-days: 30
+      - name: Keep the findings issue current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Fight simulator check: findings"
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          {
+            echo "Latest run: $run_url (seed ${{ inputs.seed || github.run_number }}). Updated every night; the run's artifact has the full report and every fight's trace."
+            echo
+            head -c 60000 "$RUNNER_TEMP/fight-check.md"
+          } > "$RUNNER_TEMP/body.md"
+          num=$(gh issue list --repo "${{ github.repository }}" --state open --search "\"$title\" in:title" --json number,title \
+                --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --repo "${{ github.repository }}" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

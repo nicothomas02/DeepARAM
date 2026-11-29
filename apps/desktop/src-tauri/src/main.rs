@@ -1,10 +1,23 @@
 // DeepARAM for desktop: the live site in a native window, with a tray menu and patch notifications.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(feature = "owner")]
+mod archive;
 mod augscan;
 mod companion;
+mod headliner;
+mod hud;
 mod ingame;
+#[cfg(feature = "owner")]
+mod phone;
 mod procs;
+// Public build: empty stand-ins, so the owner-only code above isn't compiled in.
+#[cfg(not(feature = "owner"))]
+mod owner_off;
+#[cfg(not(feature = "owner"))]
+pub(crate) use owner_off::{archive, phone, replay};
+#[cfg(feature = "owner")]
+mod replay;
 mod review;
 mod sharing;
 mod updater;
@@ -42,6 +55,16 @@ const PAGE_SCRIPT: &str = r#"
     el.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:8px;background:#11151b;color:#e7ebef;border:1px solid #222a33;font:13px 'Segoe UI',Cantarell,'Noto Sans',system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)";
     return el;
   };
+  // Full screen for the site window: F11 switches, Esc leaves. The page can't call the app (it's the live site), so it
+  // asks with a link the app catches and never opens (ACTION_HOST); the app answers in window.__appFull.
+  addEventListener("keydown", (e) => {
+    if (e.key === "F11" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      e.preventDefault();
+      location.href = "https://app.invalid/fullscreen";
+    } else if (e.key === "Escape" && window.__appFull && !e.defaultPrevented) {
+      location.href = "https://app.invalid/leave-fullscreen";
+    }
+  });
   addEventListener("keydown", (e) => {
     if (!e.ctrlKey || e.altKey || e.metaKey) return;
     const n = Number(e.key);
@@ -125,6 +148,60 @@ struct Saved {
     /// The last update installed by itself, and when (seconds): not tried again for a day if it didn't take.
     update_tried: Option<(String, u64)>,
     scan_hint_shown: bool,
+    /// Flash goes on F in recommended spell pairs (off: on D, the usual key).
+    flash_on_f: bool,
+}
+
+/// Which key Flash goes on in recommended spell pairs: "D" (default) or "F" (the tray's "Flash on F").
+/// The owner's PC (its `record-offers` file): the companion sets his defaults once (Top 5%, Feeling lucky; Nico
+/// 2026-11-28), and his later choices stick.
+/// The owner's data folder: only in the owner build (cargo feature "owner", DeepARAM-PC owner-app.yml) and only
+/// with its `record-offers` file. Every owner-only piece (win chance and surrender call, his augment ranking, the
+/// replay window, the phone companion, test recording, the archive backup, the private update feed) asks this, so
+/// the public build (release.yml, no feature) can't turn them on: Riot's rules for public apps,
+/// research/public-vs-owner-app-features-2026-11-29.md.
+pub(crate) fn owner_dir(base: &std::path::Path) -> bool {
+    cfg!(feature = "owner") && base.join("record-offers").exists()
+}
+
+#[tauri::command]
+fn owner_pc(app: AppHandle) -> bool {
+    app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d))
+}
+
+/// One whole line appended to a recording in a single write, one writer at a time: `writeln!` on a file writes in
+/// pieces, and two threads appending at once left a line cut into another (inputs.jsonl, NicoPC 2026-11-28).
+pub fn append_line(f: &mut std::fs::File, line: &str) -> std::io::Result<()> {
+    use std::io::Write;
+    static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    f.write_all(format!("{line}\n").as_bytes())
+}
+
+/// Owner recording: what the companion showed (its augment picks on a screen, the item path), a line each time it
+/// changes, to offers/shown.jsonl with the wall clock, so the capture review shows it beside each round (Nico
+/// 2026-11-28). Nothing is written without the `record-offers` file.
+#[tauri::command]
+fn shown_log(app: AppHandle, line: serde_json::Value) {
+    let Ok(base) = app.path().app_data_dir() else { return };
+    if !crate::owner_dir(&base) {
+        return;
+    }
+    let dir = base.join("offers");
+    let _ = std::fs::create_dir_all(&dir);
+    let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join("shown.jsonl")) {
+        let _ = append_line(&mut f, &serde_json::json!({"t": ms, "shown": line}).to_string());
+    }
+}
+
+#[tauri::command]
+fn flash_key(app: AppHandle) -> &'static str {
+    if app.state::<Store>().saved.lock().unwrap().flash_on_f {
+        "F"
+    } else {
+        "D"
+    }
 }
 
 #[derive(Deserialize)]
@@ -170,6 +247,62 @@ fn is_internal(url: &Url) -> bool {
     is_site(url)
         || matches!(url.scheme(), "tauri" | "about" | "data" | "blob")
         || url.host_str() == Some("tauri.localhost")
+}
+
+/// Links the site window's page script asks the app with (full screen); caught and never opened. `.invalid` is
+/// reserved, so it can't be a real site.
+const ACTION_HOST: &str = "app.invalid";
+
+/// What a caught ACTION_HOST link asks for: full screen on (true), off (false), or switch (None).
+fn full_screen_ask(url: &Url) -> Option<Option<bool>> {
+    if url.host_str() != Some(ACTION_HOST) {
+        return None;
+    }
+    match url.path() {
+        "/fullscreen" => Some(None),
+        "/leave-fullscreen" => Some(Some(false)),
+        _ => Some(Some(false)),
+    }
+}
+
+fn set_full_screen(app: &AppHandle, ask: Option<bool>) {
+    if let Some(win) = main_window(app) {
+        let on = ask.unwrap_or_else(|| !win.is_fullscreen().unwrap_or(false));
+        let _ = win.set_fullscreen(on);
+        let _ = win.eval(format!("window.__appFull = {on};"));
+    }
+}
+
+/// Opens the site window at one of the site's pages (the companion's "Tier List", "Simulator", champion page).
+#[tauri::command]
+fn open_site(app: AppHandle, path: String) -> bool {
+    let ok = site_path_ok(&path);
+    if ok {
+        go(&app, &path);
+    }
+    ok
+}
+
+/// A path on the site, never a link to another one ("//host", "/\\host").
+fn site_path_ok(path: &str) -> bool {
+    path.starts_with('/') && !path.starts_with("//") && !path.contains('\\') && path.len() < 200
+}
+
+/// The main, replay and share windows share one WebView2 profile, so they start with the same options. On the
+/// owner's PC it asks for the faster graphics card (XPS 15: the GTX 1650 Ti, not the Intel UHD) for the 3D
+/// Simulator; elsewhere it keeps WebView2's own choice, which saves a laptop's battery. The companion has its own.
+pub(crate) fn shared_profile<'a, R: tauri::Runtime, M: Manager<R>>(
+    app: &AppHandle,
+    builder: WebviewWindowBuilder<'a, R, M>,
+) -> WebviewWindowBuilder<'a, R, M> {
+    #[cfg(windows)]
+    if owner_pc(app.clone()) {
+        return builder.additional_browser_args(
+            "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --force_high_performance_gpu",
+        );
+    }
+    let _ = app;
+    builder
 }
 
 fn open_external(app: &AppHandle, url: &Url) {
@@ -308,7 +441,7 @@ fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
     let nav = app.clone();
     let popup = app.clone();
     let loaded = app.clone();
-    WebviewWindowBuilder::new(app, "main", start_page(&app.state::<Store>()))
+    shared_profile(app, WebviewWindowBuilder::new(app, "main", start_page(&app.state::<Store>())))
         .title("DeepARAM")
         .inner_size(1360.0, 860.0)
         .min_inner_size(960.0, 600.0)
@@ -317,6 +450,10 @@ fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
         .background_color(tauri::window::Color(9, 11, 15, 255))
         .initialization_script(PAGE_SCRIPT.replace("DESKTOP_PLATFORM", PLATFORM))
         .on_navigation(move |url| {
+            if let Some(ask) = full_screen_ask(url) {
+                set_full_screen(&nav, ask);
+                return false;
+            }
             if is_internal(url) {
                 return true;
             }
@@ -370,11 +507,12 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     let quit = MenuItem::with_id(app, "quit", "Quit DeepARAM", true, None::<&str>)?;
     let sep = || PredefinedMenuItem::separator(app);
     // Everything for a Mayhem game shows in the companion window, never over the game.
-    let (companion_on, scan_on, second_on, gpu_on) = {
+    let (companion_on, scan_on, second_on, gpu_on, flash_f) = {
         let store = app.state::<Store>();
         let saved = store.saved.lock().unwrap();
-        (!saved.companion_off, !saved.scan_off, !saved.second_screen_off, saved.companion_gpu)
+        (!saved.companion_off, !saved.scan_off, !saved.second_screen_off, saved.companion_gpu, saved.flash_on_f)
     };
+    let flash = CheckMenuItem::with_id(app, "flash", "Flash on F (off: on D)", true, flash_f, None::<&str>)?;
     let comp = CheckMenuItem::with_id(
         app,
         "companion",
@@ -391,8 +529,14 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         scan_on && augscan::available(),
         None::<&str>,
     )?;
-    let second =
-        CheckMenuItem::with_id(app, "second", "Full screen on a second monitor", true, second_on, None::<&str>)?;
+    let second = CheckMenuItem::with_id(
+        app,
+        "second",
+        "Full screen (on a second monitor if there is one)",
+        true,
+        second_on,
+        None::<&str>,
+    )?;
     let gpu = CheckMenuItem::with_id(
         app,
         "gpu",
@@ -401,8 +545,10 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         gpu_on,
         None::<&str>,
     )?;
-    let companion_menu = Submenu::with_items(app, "Mayhem companion", true, &[&comp, &scan, &second, &gpu])?;
+    let companion_menu = Submenu::with_items(app, "Mayhem companion", true, &[&comp, &scan, &second, &gpu, &flash])?;
     let share = sharing::menu_item(app)?;
+    // The owner's replay window: every game on this PC, newest first (Nico 2026-11-28).
+    let replay_item = MenuItem::with_id(app, "replay", "Replay my games", true, None::<&str>)?;
     let menu = Menu::with_items(
         app,
         &[
@@ -424,6 +570,9 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
     if autostart_available() {
         menu.append(&auto)?;
     }
+    if owner_pc(app.clone()) {
+        menu.insert(&replay_item, 1)?;
+    }
     menu.append_items(&[&sep()?, &quit])?;
 
     let notes_item = notes.clone();
@@ -435,6 +584,7 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
         .show_menu_on_left_click(false)
         .on_menu_event(move |app, event| match event.id().as_ref() {
             "open" => show(app),
+            "replay" => replay::open(app),
             "tier" => go(app, "/tier-list"),
             "sim" => go(app, "/simulator"),
             "patches" => go(app, "/patches"),
@@ -454,6 +604,11 @@ fn build_tray(app: &AppHandle) -> tauri::Result<()> {
             "gpu" => {
                 let on = gpu.is_checked().unwrap_or(false);
                 app.state::<Store>().update(|s| s.companion_gpu = on);
+            }
+            "flash" => {
+                let on = flash.is_checked().unwrap_or(false);
+                app.state::<Store>().update(|s| s.flash_on_f = on);
+                companion::flash_key(app, if on { "F" } else { "D" });
             }
             "second" => {
                 let on = second.is_checked().unwrap_or(true);
@@ -502,6 +657,16 @@ fn main() {
             sharing::share_status,
             sharing::my_trends,
             sharing::seat_choice,
+            flash_key,
+            owner_pc,
+            open_site,
+            shown_log,
+            replay::replay_games,
+            replay::replay_game,
+            replay::replay_png,
+            replay::replay_history,
+            replay::replay_history_part,
+            phone::companion_prefs,
             sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
@@ -520,6 +685,8 @@ fn main() {
             app.manage(ingame::Shared::default());
             app.manage(companion::Shared::default());
             app.manage(sharing::Sharing::load(&handle));
+            // The owner's phone companion (off unless its file is in the data folder).
+            phone::start(&handle);
             // First launch: start with Windows (hidden in the tray), so champion select and the game are followed
             // without opening the app first. The tray's switch turns it off.
             if handle.state::<Store>().fresh && autostart_available() {
@@ -533,6 +700,8 @@ fn main() {
             companion::watch(handle.clone());
             sharing::watch(handle.clone());
             updater::watch(handle.clone());
+            // The owner's game backup to the private repo (owner PC only).
+            archive::watch(handle.clone());
             // Started again by an automatic update: say so once.
             let updated = {
                 let running = handle.package_info().version.to_string();
@@ -610,5 +779,29 @@ mod tests {
     #[test]
     fn page_script_has_the_platform_slot() {
         assert!(PAGE_SCRIPT.contains("DESKTOP_PLATFORM"));
+    }
+
+    #[test]
+    fn owner_parts_need_the_owner_build() {
+        let dir = std::env::temp_dir().join(format!("deeparam-owner-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(!owner_dir(&dir));
+        std::fs::write(dir.join("record-offers"), "").unwrap();
+        // The file alone turns nothing on in the public build.
+        assert_eq!(owner_dir(&dir), cfg!(feature = "owner"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn full_screen_links_are_caught_and_site_paths_stay_on_the_site() {
+        assert_eq!(full_screen_ask(&url("https://app.invalid/fullscreen")), Some(None));
+        assert_eq!(full_screen_ask(&url("https://app.invalid/leave-fullscreen")), Some(Some(false)));
+        assert_eq!(full_screen_ask(&url("https://deeparam.com/fullscreen")), None);
+        assert!(PAGE_SCRIPT.contains(ACTION_HOST));
+        assert!(site_path_ok("/champions/Caitlyn"));
+        assert!(site_path_ok("/tier-list"));
+        assert!(!site_path_ok("//evil.example"));
+        assert!(!site_path_ok("/\\evil.example"));
+        assert!(!site_path_ok("https://evil.example"));
     }
 }
