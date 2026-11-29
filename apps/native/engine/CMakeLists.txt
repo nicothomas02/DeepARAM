@@ -87,6 +87,13 @@ add_executable(engine_cli tools/engine_cli.cpp)
 target_include_directories(engine_cli PRIVATE src)
 target_link_libraries(engine_cli PRIVATE deeparam_engine)
 
+# build_path.cpp parity: replays tools/build_path_cases.mjs's TypeScript answers (functions plan() reaches).
+if(ENGINE_TOP AND NOT EMSCRIPTEN)
+  add_executable(build_path_check tests/build_path_check.cpp)
+  target_include_directories(build_path_check PRIVATE src)
+  target_link_libraries(build_path_check PRIVATE deeparam_engine)
+endif()
+
 # The site's browser build: deeparam_engine.js + .wasm exposing the C interface (engine_capi.h).
 if(EMSCRIPTEN)
   add_executable(deeparam_engine_wasm tools/wasm_main.cpp)
