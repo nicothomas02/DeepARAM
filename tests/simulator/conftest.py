@@ -1,6 +1,6 @@
 """Shared fixtures for the Simulator's regression tests (tests/simulator/).
 
-The binaries are built once per test session with `make -C simulator mayhem_sim yunara_sim`
+The binaries are built once per test session with `make -C simulator mayhem_sim`
 (make skips the build when they are already up to date) and every run uses a fixed seed, so
 the results are deterministic (simulator/README.md, "Reproducibility").
 
@@ -28,14 +28,14 @@ RUN_TIMEOUT = 60
 
 @pytest.fixture(scope="session")
 def sim_bins():
-    """Build mayhem_sim and yunara_sim once per session; returns {name: path}."""
+    """Build mayhem_sim once per session; returns {name: path}."""
     proc = subprocess.run(
-        ["make", "-C", str(SIM_DIR), "mayhem_sim", "yunara_sim"],
+        ["make", "-C", str(SIM_DIR), "mayhem_sim"],
         capture_output=True, text=True, timeout=600,
     )
     if proc.returncode != 0:
         pytest.fail("building the simulator failed:\n" + proc.stdout[-4000:] + proc.stderr[-4000:])
-    bins = {name: SIM_DIR / name for name in ("mayhem_sim", "yunara_sim")}
+    bins = {name: SIM_DIR / name for name in ("mayhem_sim",)}
     for name, path in bins.items():
         assert path.is_file() and os.access(path, os.X_OK), f"{name} was not built"
     return bins

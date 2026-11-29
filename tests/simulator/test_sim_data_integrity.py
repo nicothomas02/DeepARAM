@@ -260,13 +260,6 @@ def test_enemy_pool_builds_pbe():
     assert "" not in augs
 
 
-def test_yunara_presets_reference_its_items_and_augments():
-    data = load_json(DATA_DIR / "yunara_mayhem.json")
-    for key, b in data["builds"].items():
-        check_build(key, b, set(data["items"]), set(data["augments"]))
-        assert len(b["items"]) == 6 and len(b["augments"]) <= 4, key
-
-
 def test_best_builds_reference_real_ids():
     """viewer/replay-data/best-builds.json is read by the site (Simulator page, Build Editor, compare, highlights)."""
     best = load_json(VIEWER_DIR / "replay-data/best-builds.json")["champions"]

@@ -8,7 +8,6 @@
 #   mayhem_core   static library: the simulator and its C interface (src/mayhem_capi.h), for the PC app and
 #                 the native 3D viewer to link
 #   mayhem_sim    the command line (also the site's WebAssembly build: emcmake cmake ..., see below)
-#   yunara_sim    the older single-champion simulator
 #   mayhem_unit   GoogleTest unit tests (MAYHEM_TESTS=ON, the default for a top-level build)
 #
 # Every target builds without fused multiply-add contraction and with exact IEEE math, so the native
@@ -68,12 +67,6 @@ endif()
 add_executable(mayhem_sim src/mayhem_main.cpp)
 target_link_libraries(mayhem_sim PRIVATE mayhem_core)
 
-add_executable(yunara_sim src/sim.cpp src/main.cpp)
-target_link_libraries(yunara_sim PRIVATE mayhem_flags)
-if(NOT EMSCRIPTEN)
-  target_link_libraries(yunara_sim PRIVATE Threads::Threads)
-endif()
-
 # The site's browser build (emcmake cmake -S simulator -B simulator/build-wasm): mayhem_sim.js + .wasm with the
 # data files embedded (their maintainer notes left out), the same as `make wasm-mayhem`.
 if(EMSCRIPTEN)
@@ -130,8 +123,4 @@ if(MAYHEM_TESTS AND NOT EMSCRIPTEN)
   add_executable(champ_sanity tests/champ_sanity.cpp)
   target_link_libraries(champ_sanity PRIVATE mayhem_core)
   add_test(NAME champ_sanity COMMAND champ_sanity data/mayhem_rules.json WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
-  add_executable(sanity_test src/sim.cpp tests/sanity.cpp)
-  target_link_libraries(sanity_test PRIVATE mayhem_flags)
-  add_test(NAME yunara_sanity COMMAND sanity_test data/yunara_mayhem.json data/cn_enemy_pool.json
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
