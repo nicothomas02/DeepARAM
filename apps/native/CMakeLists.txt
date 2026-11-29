@@ -64,6 +64,9 @@ add_executable(bridge_test tests/bridge_test.cpp)
 target_link_libraries(bridge_test PRIVATE deeparam_core)
 add_test(NAME bridge COMMAND bridge_test)
 
+# The build engine in C++ (stage E): deeparam_engine, the port of web/src/lib/engine (apps/native/engine/PORTING.md).
+add_subdirectory(engine)
+
 if(WIN32)
   add_subdirectory(overlay)
   add_subdirectory(app)
