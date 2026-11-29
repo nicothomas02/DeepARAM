@@ -15,7 +15,7 @@ add_executable(deeparam-app WIN32 main.cpp ../dpi.manifest)
 target_include_directories(deeparam-app PRIVATE ${webview2_SOURCE_DIR}/build/native/include)
 target_link_libraries(deeparam-app PRIVATE deeparam_core
   ${webview2_SOURCE_DIR}/build/native/${WV2_ARCH}/WebView2LoaderStatic.lib
-  user32 shell32 ole32 uuid advapi32 version)
+  user32 shell32 shlwapi ole32 uuid advapi32 version winhttp)
 target_compile_definitions(deeparam-app PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN
   DEEPARAM_OWNER_BUILD=$<BOOL:${DEEPARAM_OWNER}>)
 # The companion page and its files next to the exe, served to WebView2 from a virtual host (never the network).

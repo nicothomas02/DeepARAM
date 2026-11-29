@@ -36,4 +36,9 @@ class EngineHost {
   JSContext* ctx_ = nullptr;
 };
 
+// Checks an engine.js in a scratch host before it is used: it must run and expose the calls the overlay and the
+// companion make. Gives its ENGINE_VERSION. Used to take the site's live engine (deeparam.com/engine/build-engine.js,
+// what Nico's PC app loads) over the copy bundled with the build, so every engine merge reaches the app at once.
+bool engine_ok(const std::string& source, std::string* version, std::string* err);
+
 }  // namespace deeparam

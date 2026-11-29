@@ -62,6 +62,38 @@ int main() {
           R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","level":6}],)"
           R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
+    // the re-plan key ignores the clock, gold and score
+    auto k1 = host.eval_json("liveKey(live)", &err);
+    CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));
+    auto k2 = host.eval_json("liveKey(live)", &err);
+    CHECK(k1 && k2 && *k1 == *k2 && k1->find("Caitlyn") != std::string::npos);
+    CHECK(host.eval_json("(live.allPlayers[2].items.push({slot:1,itemID:3065}), 0)", &err));
+    auto k3 = host.eval_json("liveKey(live)", &err);
+    CHECK(k3 && *k3 != *k1);
+
+    // flags for the test-case miner: a buy off the plan's path, an item the data doesn't know, each once per game
+    const char* setup =
+        "(globalThis.rec = {3006:['Boots',1100,[1001]],1001:['Boots',300,[]],3031:['IE',3400,[1038]],1038:['BF',1300,[]],"
+        "3065:['Visage',2900,[]],3153:['BotRK',3200,[]]}, globalThis.pl = {path:[{icon:'x/3031.png'},{icon:'x/3153.png'}]},"
+        "flagsReset(), liveFlags(liveGame(live,1,[],null), pl, rec, 1).length)";
+    auto f0 = host.eval_json(setup, &err);
+    CHECK(f0 && *f0 == "0");
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:2,itemID:1038},{slot:3,itemID:3065},{slot:4,itemID:9999}), 0)", &err));
+    auto f1 = host.eval_json("liveFlags(liveGame(live,2,[],null), pl, rec, 2).map((f) => f.kind + ':' + f.what + ':' + f.seen)", &err);
+    CHECK(f1 && *f1 == R"(["prediction_miss:item_not_in_path:3065","new_situation:unseen_item:9999"])");
+    if (f1) std::fprintf(stderr, "%s\n", f1->c_str());
+    auto f2 = host.eval_json("liveFlags(liveGame(live,3,[],null), pl, rec, 3).length", &err);
+    CHECK(f2 && *f2 == "0");
+  }
+
+  {
+    // the check the overlay and app run before taking the site's live engine over the bundled one
+    std::string ver, e2;
+    CHECK(deeparam::engine_ok(src, &ver, &e2) && ver.size() >= 5 && ver[0] == '1');
+    std::fprintf(stderr, "engine %s\n", ver.c_str());
+    CHECK(!deeparam::engine_ok(src.substr(0, src.size() / 2), &ver, &e2));
+    CHECK(!deeparam::engine_ok("<html>bot check</html>", &ver, &e2));
+    CHECK(!deeparam::engine_ok("var DeepEngine = {};" + std::string(2000, ' '), &ver, &e2));
   }
 
   CHECK(host.memory_used() > 0);
