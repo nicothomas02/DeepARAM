@@ -81,15 +81,6 @@ CASES = {
     # pools follow the hourly stats.
     "mayhem_ahri_optimizer": ("mayhem_sim", [
         "--champ", "Ahri", "--game-data", "../tests/simulator/fixtures/ahri-optimizer", "--trials", "100", "--seed", SEED, "--json"]),
-    # yunara_sim: every preset build.
-    "yunara_presets": ("yunara_sim", ["--trials", "1000", "--seed", SEED, "--json"]),
-    # yunara_sim: a custom build against the archetype enemies and a fixed target.
-    "yunara_custom_archetypes": ("yunara_sim", [
-        "--items", "berserkers,yuntal,ie,pd,ldr,runaan", "--augs", "symphony_of_war,critical_rhythm,upgrade_ie,double_tap",
-        "--enemies", "archetypes", "--trials", "1000", "--seed", SEED, "--json"]),
-    "yunara_fixed_target_level11": ("yunara_sim", [
-        "--builds", "meta_crit,stormrazor_crit", "--target", "3000,120,80", "--level", "11",
-        "--enemy-dps", "0,0", "--trials", "1000", "--seed", SEED, "--json"]),
 }
 
 # Lists longer than this (fight timelines) are pinned by length only.
@@ -167,11 +158,8 @@ def test_snapshot_file_has_no_stale_cases(snapshots):
 def test_thread_count_does_not_change_results(run_sim):
     """README: results are identical however trials are split across threads."""
     _, args = CASES["mayhem_jinx_crit"]
-    outs = {t: run_sim("mayhem_sim", [*args, "--threads", t], check=True).stdout for t in ("1", "3", "8")}
-    assert outs["1"] == outs["3"] == outs["8"]
-    _, yargs = CASES["yunara_presets"]
-    youts = {t: run_sim("yunara_sim", [*yargs, "--threads", t], check=True).stdout for t in ("1", "5")}
-    assert youts["1"] == youts["5"]
+    outs = {t: run_sim("mayhem_sim", [*args, "--threads", t], check=True).stdout for t in ("1", "3", "5", "8")}
+    assert outs["1"] == outs["3"] == outs["5"] == outs["8"]
 
 
 def test_same_seed_same_output_different_seed_differs(run_sim):

@@ -5,6 +5,8 @@
 // sqrt, floor, round and lround are exact everywhere and stay std.
 #pragma once
 
+#include <cmath>
+#include <limits>
 #include <cstdint>
 #include <cstring>
 
@@ -14,7 +16,7 @@ inline uint64_t bits(double x) { uint64_t u; std::memcpy(&u, &x, sizeof u); retu
 inline double fromBits(uint64_t u) { double x; std::memcpy(&x, &u, sizeof x); return x; }
 
 // libm::sqrt is the hardware square root (correctly rounded), the same as std::sqrt.
-inline double sqrt_(double x) { return __builtin_sqrt(x); }
+inline double sqrt_(double x) { return std::sqrt(x); }
 
 // FreeBSD e_log.c
 inline double log(double x) {
@@ -28,7 +30,9 @@ inline double log(double x) {
     int32_t k = 0;
     if (hx < 0x00100000 || (hx >> 31) != 0) {
         if ((ui << 1) == 0) return -1. / (x * x);
-        if ((hx >> 31) != 0) return (x - x) / 0.0;
+        // log of a negative number: NaN. Spelled out, not (x - x) / 0.0: x86 makes that a negative NaN and
+        // WebAssembly a positive one, and MSVC warns about the constant division (C4723).
+        if ((hx >> 31) != 0) return std::numeric_limits<double>::quiet_NaN();
         k -= 54;
         x *= x1p54;
         ui = bits(x);

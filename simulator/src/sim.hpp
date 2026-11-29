@@ -1,9 +1,7 @@
-// Yunara ARAM Mayhem Monte Carlo DPS simulator: data model and core.
-//
-// The core is single-threaded and deterministic for a given seed so the same
-// code can run natively (split across threads by main.cpp) or in a browser as
-// WebAssembly (split across Web Workers). All game numbers come from
-// data/yunara_mayhem.json; this file only holds mechanics.
+// The fight model, scenario and enemy pool that mayhem_sim (champ.hpp) builds on. It began as the
+// single-champion Yunara simulator (retired 2026-11-29; its command line and data are in the project's
+// _Review-to-Delete/simulator-yunara-2026-11-29). The core is single-threaded and deterministic for a given
+// seed, so the same code runs natively split across threads or in a browser as WebAssembly.
 #pragma once
 
 #include <array>
@@ -100,6 +98,10 @@ struct Scenario {
     // All-champion sim: fight until the champion dies (fightCap seconds at most) instead of
     // for a drawn fight length, and how many enemies a fight has (0 = the enemy pool's size).
     bool untilDeath = false;
+    // 0: continuous time. Above 0: League's server ticks per second (30): your actions start on a tick and
+    // one that ends between ticks finishes on the next (a 0.25 s cast takes 8 ticks), and movement and
+    // damage taken step one tick at a time.
+    double tickHz = 0;
     bool onFire = false;  // Mayhem's On Fire! buff on your champion
     bool randomRespawn = true;  // a fallen enemy from the pool is replaced by a new random champion
     double fightCap = 90, deathDamageScale = 1;
