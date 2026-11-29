@@ -183,6 +183,7 @@ struct Converted {
   double by;
   Val does;
   Val at;  // undefined unless augmentOpens set it
+  bool late = false;  // converterLater: after the core, not simulator-timed
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1246,6 +1247,21 @@ void PlanRun::converters() {
       applied("ownerAugmentItems");
     }
   }
+  // tankConverter: a tank build takes no converter damage item its own builds don't list (rule text above)
+  Val mainStyle;
+  {
+    Arr bs;
+    append(bs, champ0.get("builds"));
+    js::sort_by(bs, [](const Val& x, const Val& y) { return y.get("share").num() - x.get("share").num(); });
+    if (!bs.empty()) mainStyle = bs[0].get("style");
+  }
+  bool tankBuild = false;
+  if (rule("tankConverter")) {
+    bool anyTyped = false;
+    for (const Val& it : slice(build, 0, coreLen)) if (!pure(iid(it)).empty()) { anyTyped = true; break; }
+    tankBuild = str_eq(mainStyle, "tank") || !anyTyped;
+  }
+  auto tankSkip = [&](double i) { return tankBuild && !pure(i).empty() && !ownIds.has(owned_id(i)); };
   for (double a : taken) {
     // (RULES.converterItems.on ? CONVERTERS[String(a)] : undefined) ?? lean(a)
     const Val c0 = rule("converterItems") ? CONVERTERS().get(a) : Val();
@@ -1273,10 +1289,18 @@ void PlanRun::converters() {
     };
     Ids with = owned.list();
     with.insert(with.end(), idl.begin(), idl.end());
+    {
+      bool any = false;
+      for (const Val& iv : each(cv.get("items"))) {
+        const double i = iv.num();
+        if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && tankSkip(i)) { any = true; break; }
+      }
+      if (any) applied("tankConverter");
+    }
     std::optional<double> id;
     for (const Val& iv : each(cv.get("items"))) {
       const double i = iv.num();
-      if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && early(i) && pays(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) {
+      if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && !tankSkip(i) && early(i) && pays(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) {
         id = i;
         break;
       }
@@ -1296,6 +1320,34 @@ void PlanRun::converters() {
         if (recipe(i).truthy() && fitsType(i) && kit_fit(i) && !early(i)) { any = true; break; }
       }
       if (any) applied("augmentItemsEarly");
+      // converterLater: built far more by holders, just not earlier: right after the core (rule text above)
+      auto pull = [&](double i) {
+        const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
+        const Val v = tbl.get(i);
+        return v.truthy() && v.get(4).num() >= rush_bars(a, i).build;
+      };
+      auto own = [&](double i) { return pure(i) == (magic ? "ap" : "ad"); };
+      std::optional<double> late;
+      if (rule("converterLater") && rule("augmentItemsEarly") && js::strict_eq(CONVERTERS().get(a), cv) && str_eq(cv.get("kind"), "OnHit") && magic) {
+        for (const Val& iv : each(cv.get("items"))) {
+          const double i = iv.num();
+          if (recipe(i).truthy() && own(i) && kit_fit(i) && !tankSkip(i) && !early(i) && pull(i) && conv_row(a, i).is_undef() &&
+              !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) {
+            late = i;
+            break;
+          }
+        }
+      }
+      if (late) {
+        const Val it = named(recipe(*late).get(0), prefix + js::num_str(220000 + *late) + ".png");
+        const size_t pos = static_cast<size_t>(std::min(coreLen, static_cast<double>(build.size())));
+        build.insert(build.begin() + static_cast<std::ptrdiff_t>(pos), it);
+        // it waits for the first legendary slot after the core
+        double slot = 1;
+        for (const Val& x : slice(build, 0, coreLen)) if (!bootIds.has(iid(x))) slot += 1;
+        converted.push_back({it, a, cv.get("does"), Val(slot), true});
+        applied("converterLater");
+      }
       continue;
     }
     const Val it = named(recipe(*id).get(0), prefix + js::num_str(220000 + *id) + ".png");
@@ -1330,10 +1382,26 @@ void PlanRun::converters() {
     }
     Ids with = owned.list();
     with.insert(with.end(), idl.begin(), idl.end());
+    // simKitShort: the item must be one the champion's own builds list, or one another held augment converts
+    auto shortItem = [&](double i) {
+      if (!(rule("simKitShort") && SIM_KIT_SHORT().has(gkey) && !ownIds.has(owned_id(i)))) return false;
+      for (double b : taken) {
+        if (b == a) continue;
+        const Val cb = CONVERTERS().get(b);
+        if (!cb.get("on").truthy()) continue;
+        for (const Val& x : each(cb.get("items"))) if (js::same_value_zero(x, Val(owned_id(i)))) return false;
+      }
+      return true;
+    };
+    {
+      bool any = false;
+      for (const Val& iv : cands) if (shortItem(iv.num())) { any = true; break; }
+      if (any) applied("simKitShort");
+    }
     std::optional<double> id;
     for (const Val& iv : cands) {
       const double i = iv.num();
-      if (recipe(i).truthy() && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
+      if (recipe(i).truthy() && !shortItem(i) && !(sealed && dead_kind(tags(i))) && !clash_any(with, i)) { id = i; break; }
     }
     if (!id) continue;
     const Val it = named(recipe(*id).get(0), prefix + js::num_str(220000 + *id) + ".png");
@@ -1554,7 +1622,8 @@ void PlanRun::next_timing() {
     const std::string does = js::lower(drop_dot(sv(c->does)));
     if (idx >= 0 && at.is_num() && at.n > finished + 1) {
       convSlot.set(next[static_cast<size_t>(idx)], at.n);
-      convWhy.set(next[static_cast<size_t>(idx)], aug_name(c->by) + ": " + does + "; it pays from the " + ord(at.n) + " item (simulator, estimated).");
+      convWhy.set(next[static_cast<size_t>(idx)], c->late ? aug_name(c->by) + ": " + does + "; its players build it more, not earlier, so it comes after the core."
+                                                           : aug_name(c->by) + ": " + does + "; it pays from the " + ord(at.n) + " item (simulator, estimated).");
       continue;
     }
     if (idx >= 0 && !timed_item(next[static_cast<size_t>(idx)]))
