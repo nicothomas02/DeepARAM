@@ -1,0 +1,84 @@
+name: Uptime
+
+# Every 30 minutes, checks the live site answers and shows real content (not just the page shell or
+# the champion list). On a failure it opens one "Site down" issue (GitHub emails Nico), adds a comment
+# while it stays down, and closes the issue once the site is back. Public repo, so these runs are free.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the site
+        id: check
+        run: |
+          # deeparam.com sits behind bot protection that can challenge GitHub's runners, so the page
+          # content is read from the production Worker's own address, which serves the same deploy.
+          WORKER=https://deeparam.nico-ac-thomas.workers.dev
+          check() {  # check <url> <min bytes> <grep -E pattern that must match> [min matches]
+            local url=$1 min=$2 pat=$3 n=${4:-1} code size hits
+            code=$(curl -s -o page.html -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 15 --retry-all-errors "$url") || code=000
+            size=$(wc -c < page.html 2>/dev/null || echo 0)
+            hits=$(grep -o -E "$pat" page.html 2>/dev/null | wc -l)
+            echo "$code ${size}B $hits× $url"
+            if [ "$code" != 200 ]; then echo "$url answered $code" >> problems.txt
+            elif [ "$size" -lt "$min" ]; then echo "$url sent only $size bytes" >> problems.txt
+            elif [ "$hits" -lt "$n" ]; then echo "$url is missing its content (wanted $n× $pat, found $hits)" >> problems.txt
+            fi
+          }
+          run_all() {
+            rm -f problems.txt
+            check "$WORKER/" 50000 'Best augments'
+            check "$WORKER/tier-list" 200000 'href="/champions/[A-Za-z]+"' 30
+            check "$WORKER/champions/Ahri" 200000 'src="/assets/dd/[^"]*/img/item/' 10
+            check "$WORKER/simulator" 50000 '/embed/simulator/'
+            check "$WORKER/data/version.json" 10 '"built"'
+            # The public address: any answer but a bot challenge must be 200.
+            for path in / /champions/Ahri; do
+              code=$(curl -s -o /dev/null -D headers.txt -w '%{http_code}' --max-time 30 --retry 2 --retry-delay 15 --retry-all-errors "https://deeparam.com$path") || code=000
+              echo "$code https://deeparam.com$path"
+              if [ "$code" = 403 ] && grep -qi '^cf-mitigated:' headers.txt; then echo "  (bot check for this runner; not counted)"
+              elif [ "$code" != 200 ]; then echo "https://deeparam.com$path answered $code" >> problems.txt; fi
+            done
+          }
+          run_all
+          if [ -s problems.txt ]; then
+            echo "Something failed; checking again in 2 minutes before reporting it."; sleep 120; run_all
+          fi
+          if [ -s problems.txt ]; then
+            { echo 'problems<<EOF'; cat problems.txt; echo EOF; } >> "$GITHUB_OUTPUT"
+            echo "down=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DOWN: ${{ steps.check.outputs.down }}
+          PROBLEMS: ${{ steps.check.outputs.problems }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --label site-down --json number --jq '.[0].number // empty')
+          if [ "$DOWN" = true ]; then
+            body=$(printf 'The uptime check failed twice, two minutes apart (%s UTC):\n\n```\n%s\n```\n\nRun: %s\n\nIf champion pages fail, hold merges to main until the site is back, or roll back the last deploy.' "$(date -u '+%Y-%m-%d %H:%M')" "$PROBLEMS" "$RUN")
+            if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
+            else
+              gh label create site-down --color B60205 --description "Opened by the uptime check" 2>/dev/null || true
+              gh issue create --title "Site down: uptime check failed" --label site-down --body "$body"
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "The site is answering normally again ($(date -u '+%Y-%m-%d %H:%M') UTC, $RUN)."
+          fi

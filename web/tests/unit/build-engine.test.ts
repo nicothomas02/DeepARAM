@@ -463,7 +463,8 @@ describe("build engine", () => {
     // doesn't add it; Orianna still gets it from what real holders build (With Ethereal Weapon, 26% of mages build Lich
     // Bane, 7% without: an augment swap, not the converter)
     const o = run([1029]);
-    expect(o.rules).toContain("converterTiming");
+    // (since pairFdr the early-buy check may stop it before converterTiming does)
+    expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
     if (lb >= 0) expect(o.why[lb]).toMatch(/With Ethereal Weapon, \d+% of players build Lich Bane/);
     // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core

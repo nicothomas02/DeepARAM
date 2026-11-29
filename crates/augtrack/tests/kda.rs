@@ -9,7 +9,12 @@ const XS: [f64; 3] = [550.5, 959.5, 1368.5];
 fn read(t: &mut Tracker, now: f64, ids: &[i64]) {
     t.read(
         now,
-        Some(Read { ids: ids.to_vec(), xs: XS[..ids.len()].to_vec(), from_window: false, blank: false }),
+        Some(Read {
+            ids: ids.to_vec(),
+            xs: XS[..ids.len()].to_vec(),
+            from_window: false,
+            blank: false,
+        }),
         None,
     );
 }
@@ -54,7 +59,10 @@ fn kda_extra_screen_between_rounds_is_not_a_round() {
         read(&mut t, now, &[1021, 1022, 1023]);
         now += 0.3;
     }
-    assert!(t.extra_screen, "a screen with no round owed under K/DA is the extra one");
+    assert!(
+        t.extra_screen,
+        "a screen with no round owed under K/DA is the extra one"
+    );
     t.click(now, XS[0], 0.40);
     now += 0.3;
     for _ in 0..10 {

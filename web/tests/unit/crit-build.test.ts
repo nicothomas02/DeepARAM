@@ -35,6 +35,10 @@ const card = (alias: string, tab: number | null = null) => {
   return cardPath(core).map((id) => ({ id, name: "" }));
 };
 
+// Hand the worker back its event loop between champions. Tests that never await run back to back as one synchronous
+// block, and past 60 s (this file on CI) vitest's RPC times out ("Timeout calling onTaskUpdate") with every test green.
+const breathe = () => new Promise((r) => setImmediate(r));
+
 describe("crit amounts", () => {
   it("each crit augment's crit is the simulator's, for every augment the engine counts as a crit augment", () => {
     const sim = JSON.parse(readFileSync(join(process.cwd(), "..", "simulator", "data", "augments.json"), "utf8")) as { augments: Record<string, { id: number; stats?: { crit?: number } }> };
@@ -56,6 +60,7 @@ describe("per-champion engine inputs", () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const kinds = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, why = (await whyJSON()) as WhyData, profiles = (await mechJSON()) as Profiles;
     for (const alias of ["Caitlyn", "Jinx", "Yunara", "Draven", "Tristana", "Kalista", "Ashe"]) {
+      await breathe();
       const d = championBuildData(alias)!;
       const full = champs.find((c) => c.id === alias)!;
       expect(d.champ).toEqual(full);
@@ -69,9 +74,10 @@ describe("per-champion engine inputs", () => {
     }
   }, 120_000);
 
-  it("with no bonus crit, the engine's path is the card's path, for every champion and build tab", () => {
+  it("with no bonus crit, the engine's path is the card's path, for every champion and build tab", async () => {
     let tabs = 0;
     for (const alias of championAliases()) {
+      await breathe();
       const p = championPage(alias), d = championBuildData(alias);
       if (!p || !d) continue;
       const cores = p.builds.length > 1 ? p.builds.map((b, i) => [b.core, i] as const) : [[p.core[0], null] as const];
