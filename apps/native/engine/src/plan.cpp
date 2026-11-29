@@ -2,10 +2,12 @@
 // tips and skill order for one moment of a game. One TS closure = one member function or lambda of PlanRun, which
 // holds the state the TS closures share; each TS block is one member function, in the TS order (see PORTING.md).
 #include <cmath>
+#include <cstddef>
 #include <functional>
 #include <limits>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
