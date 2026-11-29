@@ -156,6 +156,34 @@ describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {
   }, 300_000);
 });
 
+describe("boots swapped for boots keep the boots' turn", () => {
+  // Real replay 2026-11-28 (Engine 1.4.35): a player who bought three legendaries past the build's boots (ownedReplan
+  // moves skipped boots behind) was told Mercury's Treads Next over the legendary they were buying, in ~600 moments.
+  it("Mercury's Treads vs five mages never comes before the legendary Next was", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
+    const mages = Object.entries(k.champions).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c);
+    const boots = new Set(k.boots);
+    const legend = (id: number) => (k.recipes[String(ownedId(id))]?.[1] ?? 0) >= 2000 && !boots.has(ownedId(id));
+    let seen = 0;
+    for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
+      const core = (c.items ?? []).map((x) => itemId(x.icon));
+      if (!core.some((i) => boots.has(i)) || core.includes(3111)) continue;
+      const legs = core.filter(legend).slice(0, 3);
+      if (legs.length < 3) continue;
+      const game: GameState = { champ: c.id, items: legs, level: 14, t: 840, gold: 0, enemies: [] };
+      const calm = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
+      if (!calm.next[0] || boots.has(itemId(calm.next[0].icon))) continue;
+      const out = plan({ champ: c, kinds: k, picks, fit, game: { ...game, enemies: mages.map((m) => ({ champ: m, items: [], level: 14 })) }, taken: [] });
+      if (!out.path.some((x) => itemId(x.icon) === 3111)) continue;
+      seen++;
+      expect(itemId(out.next[0].icon), `${c.id} items ${legs}: Next ${itemId(calm.next[0].icon)} without mages`).not.toBe(3111);
+    }
+    expect(seen).toBeGreaterThan(20);
+  }, 300_000);
+});
+
 describe("Mercury's Treads and augment boots", () => {
   it("Don't Blink's Boots of Swiftness stays; Mercury's doesn't replace it", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;

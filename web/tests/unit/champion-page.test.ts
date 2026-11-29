@@ -189,8 +189,9 @@ describe("champion card builds by style", () => {
     expect(p.builds[0].niche).toBeFalsy();
   });
 
+  // Annie had none until the 2026-11-29 niche refresh found an enchanter build on her (Moonstone, Staff, 2,330 games).
   it("has no build tabs for a one-style champion", () => {
-    expect(championPage("Annie")!.builds).toEqual([]);
+    expect(championPage("Ahri")!.builds).toEqual([]);
   });
 
   // Champion review 2026-11-28: tank Pantheon (Heartsteel + Warmog's + Overlord's) is one of AramHex's top cores but

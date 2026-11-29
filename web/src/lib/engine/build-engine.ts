@@ -35,7 +35,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.44";
+export const ENGINE_VERSION = "1.4.45";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -2734,7 +2734,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       coreItems = path.slice(0, Math.max(Math.min(path.length, coreItems.length), ...path.map((it, i) => (core0.has(it) ? i + 1 : 0))));
       rest = path.slice(coreItems.length);
       // Next: the path's first unbought items, a swap in its path place among them
+      // boots swapped for boots take the replaced boots' turn in the buy order (boots have no legendary buy slot, their
+      // timing is the boots rules'): Mercury's Treads for the boots a player
+      // bought past (ownedReplan moves skipped boots behind) waits like they did, instead of becoming Next ahead of the
+      // legendary they were buying (real replay 2026-11-28, Engine 1.4.35: Mercury's was Next over Rabadon's or
+      // Infinity Edge in ~600 moments; players bought Mercury's within 5 min in 2% of them)
+      const took = new Map(swaps.filter((x) => x.replaces && bootIds.has(itemId(x.item.icon)) && bootIds.has(itemId(x.replaces.icon)))
+        .map((x) => [itemId(x.item.icon), order.get(itemId(x.replaces!.icon))]));
       const at = (it: Named) => { if (!swapAt.has(it)) return order.get(itemId(it.icon)) ?? Infinity;
+        const own = took.get(itemId(it.icon));
+        if (own !== undefined) return own;
         const after = path.slice(path.indexOf(it) + 1).find((p) => !isOwned(p) && !swapAt.has(p) && !bootIds.has(itemId(p.icon)));
         return after ? (order.get(itemId(after.icon)) ?? Infinity) - 0.5 : Infinity; };
       next = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y)).slice(0, 2);
