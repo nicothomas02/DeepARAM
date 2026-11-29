@@ -1323,14 +1323,15 @@
         // One that stops on the first champion it hits (hooks, Ezreal's Q) ends there.
         if (target && c.f && roles.stop) { to = target; dur = hitAt - c.land; }
       }
-      out.push({ champ: id, slot: s, role: "missile", t: lead ?? time - c.land, from, to, dur, dir, h: 100, early: lead !== null });
+      out.push({ champ: id, slot: s, role: "missile", t: lead ?? time - c.land, from, to, dur, kill: dur + (roles.early || 0), dir, h: 100, early: lead !== null });
     }
-    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, h: 0 });
+    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, kill: c.l || undefined, h: 0 });
     if (c.f && target) {
       if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.5, h: 0 });
       if (roles.buff) {
         const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
-        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: held ? held.a - held.t : 1.5, h: 0 });
+        const hold = held ? held.a - held.t : 1.5;
+        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0 });
       }
     }
   }
@@ -1344,7 +1345,7 @@
       if (a.t - a.fly > time) break;
       if (time - a.t > 1.5) continue;
       const to = posOf(a.u), dir = { x: to.x - me.x, y: to.y - me.y };
-      if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, dir, h: 100 });
+      if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, kill: a.fly, dir, h: 100 });
       const hit = a.f && atk.crit ? "crit" : "hit";
       if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
     }
@@ -1366,12 +1367,13 @@
         if (!roles) continue;
         const launch = c.t + 0.25, fly = Math.min(0.8, dist / 1400);
         if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0 });
-        if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, dir, h: 100 });
+        if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, kill: fly, dir, h: 100 });
         if (roles.area && !roles.missile) out.push({ champ: en.champ, slot: c.s, role: "area", t: time - launch, at: me, dir, dur: 1, h: 0 });
         if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.5, h: 0 });
         if (roles.buff && c.cc) {
           const held = fight.cc.find((x) => Math.abs(x.t - c.t - 0.3) < 0.5);
-          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: held ? held.a - held.t : 1.2, h: 0 });
+          const hold = held ? held.a - held.t : 1.2;
+          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0 });
         }
       }
     }

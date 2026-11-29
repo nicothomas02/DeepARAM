@@ -62,6 +62,11 @@ SUMMONS = {
                    "respawn": "assets/characters/sennasoul/skins/base/animations/senna_soul_appear.anm",
                    "death": "assets/characters/sennasoul/skins/base/animations/senna_soul_death.anm"},
                   1.3, "assets/characters/viegosoul/hud/viegosoul_circle.tex", "#5fe0c0"),
+    # Azir's Sand Soldiers (Arise!). Base skin bin: no skinScale (1). Its HUD icon is Arise!'s.
+    "azirsoldier": ("assets/characters/azirsoldier/skins/base", "azirsoldier.skn", "azirsoldier.skl", "azirsoldier_base_tx_cm.tex",
+                    {"idle": "azirsoldier_idle1.anm", "attack": "azirsoldier_attack1.anm", "attack2": "azirsoldier_attack2.anm",
+                     "respawn": "azirsoldier_spawn.anm", "death": "azirsoldier_death.anm", "run": "azirsoldier_dash2.anm"},
+                    1.0, "assets/characters/azir/hud/icons2d/azir_w.tex", None),
 }
 
 # Summons with only an icon so far (Ivern's Daisy: her skeleton and animations aren't in the export yet).
@@ -241,16 +246,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("export", help="dump_map_assets.py output")
     ap.add_argument("--out", default=os.path.join(ROOT, "web", "public", "assets", "map3d"))
+    ap.add_argument("--only", nargs="*", help="only these summons (keeps the other models and summons.json entries)")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    for name, (folder, skn, skl, tex, clips) in MODELS.items():
+    for name, (folder, skn, skl, tex, clips) in ({} if args.only else MODELS).items():
         final = os.path.join(args.out, name + ".glb")
         write_glb(skinned_glb(args.export, folder, skn, skl, tex, clips), final)
         print(f"{name}: {os.path.getsize(final) // 1024} KB")
-    with open(os.path.join(args.out, "props.json"), "w") as f:
-        json.dump({"v": 1, "models": {n: n + ".glb" for n in MODELS}, "scale": SCALE, "places": PLACES}, f, indent=1)
-    summons = {}
+    if not args.only:
+        with open(os.path.join(args.out, "props.json"), "w") as f:
+            json.dump({"v": 1, "models": {n: n + ".glb" for n in MODELS}, "scale": SCALE, "places": PLACES}, f, indent=1)
+    known = os.path.join(args.out, "summons.json")
+    summons = json.load(open(known)) if args.only and os.path.exists(known) else {}
     for name, (folder, skn, skl, tex, clips, scale, icon, tint) in SUMMONS.items():
+        if args.only and name not in args.only:
+            continue
         write_glb(skinned_glb(args.export, folder, skn, skl, tex, clips), os.path.join(args.out, name + ".glb"))
         img = fetch_png(icon)
         if img:
@@ -260,6 +270,8 @@ def main():
                          "clips": {c: c for c in clips}, **({"tint": tint} if tint else {})}
         print(f"{name}: {os.path.getsize(os.path.join(args.out, name + '.glb')) // 1024} KB")
     for name, icon in SUMMON_ICONS.items():
+        if args.only and name not in args.only:
+            continue
         img = fetch_png(icon)
         if img:
             img.resize((64, 64), Image.LANCZOS).save(os.path.join(args.out, name + ".png"), optimize=True)

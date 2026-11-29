@@ -22,5 +22,18 @@
    "death": "death"
   },
   "tint": "#5fe0c0"
+ },
+ "azirsoldier": {
+  "file": "azirsoldier.glb",
+  "icon": "azirsoldier.png",
+  "scale": 0.01,
+  "clips": {
+   "idle": "idle",
+   "attack": "attack",
+   "attack2": "attack2",
+   "respawn": "respawn",
+   "death": "death",
+   "run": "run"
+  }
  }
 }

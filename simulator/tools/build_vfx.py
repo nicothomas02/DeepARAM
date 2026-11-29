@@ -311,6 +311,12 @@ def convert_emitter(e, ctx):
         rate = min(rate, MAX_PER_EMITTER / max(0.05, life))
         out["rate"] = round(rate, 3)
     out["life"] = round(life, 3)
+    # When the game ends the effect early (its missile lands, the buff ends): the emitter keeps emitting for
+    # emitterLinger, and each particle stays for at most particleLinger more (the bin's default: 0, gone at once).
+    for key, short in (("particleLinger", "lg"), ("emitterLinger", "el")):
+        v = e.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            out[short] = round(min(float(v), 30.0), 3)
 
     # Size: quads span twice their scale; meshes scale their vertices.
     sc = vec3(e.get("birthScale0"), (1, 1, 1))

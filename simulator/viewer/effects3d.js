@@ -94,7 +94,8 @@ const effects = {
 
   // Draws this frame's effects. list: [{champ, slot, role, t, at | from + to (device px), dur, dir, h}]
   //   t: seconds since this part started; dur: how long it lasts (a missile's flight, a buff's hold);
-  //   dir: the screen direction it's aimed (px); h: height above the floor (game units).
+  //   dir: the screen direction it's aimed (px); h: height above the floor (game units);
+  //   kill: when the game ends it, in seconds after it started (left out: it plays out).
   // toWorld: px -> floor point; g: world units per game unit.
   draw(list, scene, camera, toWorld, W, H, g) {
     this.scene = scene;
@@ -143,8 +144,17 @@ const effects = {
     if (t < 0) return;
     // Which particles are alive at t: a burst, or a stream at its rate for the emitter's lifetime
     // (or for as long as the part lasts, for one that runs until stopped).
-    const active = e.dur < 0 ? Math.max(0.05, q.dur || 1) : e.dur || 0;
+    let active = e.dur < 0 ? Math.max(0.05, q.dur || 1) : e.dur || 0;
     const life = e.life < 0 ? Math.max(0.05, (q.dur || 1) - (e.delay || 0)) : Math.max(0.02, e.life);
+    // When the game ends this part (q.kill seconds after it started: the missile lands, the crowd control
+    // or channel ends), its emitters stop after their emitterLinger (el) and each particle goes at most
+    // particleLinger (lg) later, as the game does; with no lg it goes at once. Where the replay doesn't
+    // know the end, an emitter that runs for 30 s or more is one the game stops itself: it ends with the part.
+    const endless = life >= 30 || (e.delay || 0) + (e.rate > 0 ? active : 0) + life >= 30;
+    const kill = (q.kill !== undefined ? q.kill : endless ? Math.max(0.05, q.dur || 1) : Infinity) - (e.delay || 0);
+    const stopAt = kill + (e.el || 0), goneAt = stopAt + (e.lg || 0);
+    if (t >= goneAt) return;
+    if (e.rate > 0) active = Math.min(active, Math.max(0, stopAt));
     let first = 0, last = (e.count || 1) - 1, step = 0;
     if (e.rate > 0) {
       step = 1 / e.rate;
@@ -161,13 +171,13 @@ const effects = {
     if (e.k === "l") {
       for (let k = first; k <= last; k++) {
         const age = t - (step ? k * step : 0);
-        if (age >= 0 && age < life) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
+        if (age >= 0 && age < life && t < Math.max(t - age, stopAt) + (e.lg || 0)) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
       }
       return;
     }
     for (let k = first; k <= last; k++) {
       const birth = step ? k * step : 0, age = t - birth;
-      if (age < 0 || age >= life) continue;
+      if (age < 0 || age >= life || t >= Math.max(birth, stopAt) + (e.lg || 0)) continue;
       if (L.nv + (mesh ? mesh.p.length / 3 : 4) > MAX_V || L.ni + (mesh ? mesh.i.length : 6) > MAX_I) return;
       const u = age / life;
       // Where it was born: on a missile, its point along the flight then (a burst rides the head).
