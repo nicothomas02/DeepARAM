@@ -19,7 +19,10 @@ type Data = {
     string,
     {
       role: string;
-      items: Record<string, { rank: number; of: number; games: number }>;
+      items: Record<
+        string,
+        { rank: number; of: number; games: number; best_case?: boolean }
+      >;
     }
   >;
 };
@@ -28,13 +31,15 @@ const D = data as unknown as Data;
 describe("what an item is built for", () => {
   it("ranks each champion's items 1..n once", () => {
     for (const c of Object.values(D.champions)) {
-      const ranks = Object.values(c.items)
-        .map((e) => e.rank)
-        .sort((a, b) => a - b);
+      const fitted = Object.values(c.items).filter((e) => !e.best_case);
+      const ranks = fitted.map((e) => e.rank).sort((a, b) => a - b);
       expect(ranks).toEqual(ranks.map((_, i) => i + 1));
-      expect(Object.values(c.items).every((e) => e.of === ranks.length)).toBe(
-        true,
-      );
+      expect(fitted.every((e) => e.of === ranks.length)).toBe(true);
+      // A best-case item (an upper-bound simulation) is placed among the others without moving their ranks.
+      for (const e of Object.values(c.items).filter((e) => e.best_case)) {
+        expect(e.of).toBe(ranks.length + 1);
+        expect(e.rank).toBeLessThanOrEqual(e.of);
+      }
     }
   });
 

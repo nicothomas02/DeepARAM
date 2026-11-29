@@ -23,6 +23,8 @@ type Entry = {
   rank: number;
   of: number;
   games: number;
+  /** The simulated effect is an upper bound (Zhonya's: a perfect Stasis every fight), ranked as a best case. */
+  best_case?: boolean;
   delta: Partial<Record<Result, number>>;
 };
 type Data = {
@@ -40,6 +42,7 @@ export type PurposeRow = {
   name: string;
   rank: number;
   of: number;
+  bestCase: boolean;
   shown: { key: Result; value: number }[];
 };
 
@@ -69,6 +72,7 @@ export function itemPurpose(
             name: champName(alias),
             rank: e.rank,
             of: e.of,
+            bestCase: !!e.best_case,
             shown,
           },
         },
