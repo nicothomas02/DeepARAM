@@ -3,65 +3,65 @@
   "2010": {
    "akshan": {
     "3085": {
-     "slot": 3,
-     "without": 3,
-     "gain": -5.5
+     "slot": 4,
+     "without": 4,
+     "gain": -0.1
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 4.3
+     "gain": 4.5
     },
     "6672": {
      "slot": 5,
      "without": 5,
-     "gain": -2.5
+     "gain": -1.5
     }
    },
    "aphelios": {
     "3085": {
-     "slot": 3,
-     "without": 3,
-     "gain": 0.4
+     "slot": 4,
+     "without": 4,
+     "gain": 1.0
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 8.9
+     "gain": 9.5
     },
     "6672": {
-     "slot": 1,
-     "without": 1,
-     "gain": -0.0
+     "slot": null,
+     "without": null,
+     "gain": -1.2
     }
    },
    "ashe": {
     "3085": {
      "slot": 1,
      "without": 1,
-     "gain": 5.4
+     "gain": 4.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 7.9
+     "gain": 7.5
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": 1.5
+     "gain": 3.2
     }
    },
    "azir": {
     "3085": {
      "slot": 5,
      "without": 5,
-     "gain": 1.7
+     "gain": 1.8
     },
     "3153": {
-     "slot": 5,
+     "slot": null,
      "without": null,
-     "gain": 2.0
+     "gain": 0.9
     },
     "6672": {
      "slot": null,
@@ -73,12 +73,12 @@
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 0.9
+     "gain": 1.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 2.2
+     "gain": 2.5
     },
     "6672": {
      "slot": 1,
@@ -90,29 +90,29 @@
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 0.2
+     "gain": 0.3
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 5.2
+     "gain": 6.2
     },
     "6672": {
      "slot": 3,
      "without": 3,
-     "gain": 0.1
+     "gain": 0.2
     }
    },
    "caitlyn": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 1.3
+     "gain": 1.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 10.1
+     "gain": 11.2
     },
     "6672": {
      "slot": 4,
@@ -124,12 +124,12 @@
     "3085": {
      "slot": 3,
      "without": 3,
-     "gain": 0.8
+     "gain": 1.1
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 9.1
+     "gain": 10.6
     },
     "6672": {
      "slot": 1,
@@ -141,148 +141,148 @@
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -2.1
+     "gain": -2.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 7.2
+     "gain": 8.8
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -0.1
+     "gain": 0.4
     }
    },
    "ezreal": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 2.6
+     "gain": 2.4
     },
     "3153": {
-     "slot": 1,
-     "without": 1,
-     "gain": 3.8
+     "slot": 2,
+     "without": 2,
+     "gain": 4.5
     },
     "6672": {
-     "slot": 1,
-     "without": 1,
-     "gain": 0.1
+     "slot": 2,
+     "without": 2,
+     "gain": -0.1
     }
    },
    "gangplank": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": -0.5
+     "gain": -0.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 7.4
+     "gain": 8.8
     },
     "6672": {
      "slot": 5,
      "without": 5,
-     "gain": 1.0
+     "gain": 1.1
     }
    },
    "garen": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 0.0
+     "gain": -0.3
     },
     "3153": {
-     "slot": 1,
-     "without": 1,
-     "gain": 8.4
+     "slot": 2,
+     "without": 2,
+     "gain": 9.8
     },
     "6672": {
      "slot": 2,
      "without": 2,
-     "gain": 0.4
+     "gain": 0.3
     }
    },
    "gnar": {
     "3085": {
-     "slot": 1,
-     "without": 1,
-     "gain": -1.0
+     "slot": null,
+     "without": null,
+     "gain": -1.4
     },
     "3153": {
-     "slot": 1,
-     "without": 1,
-     "gain": 5.8
+     "slot": 2,
+     "without": 2,
+     "gain": 4.8
     },
     "6672": {
-     "slot": 1,
-     "without": 1,
-     "gain": -0.7
+     "slot": 2,
+     "without": 2,
+     "gain": -1.2
     }
    },
    "graves": {
     "3085": {
      "slot": 3,
      "without": 3,
-     "gain": -4.0
+     "gain": -4.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 8.0
+     "gain": 9.2
     },
     "6672": {
      "slot": 4,
      "without": 4,
-     "gain": -0.1
+     "gain": 0.1
     }
    },
    "jhin": {
     "3085": {
      "slot": 4,
      "without": 4,
-     "gain": 0.5
+     "gain": 0.4
     },
     "3153": {
      "slot": 4,
      "without": 4,
-     "gain": 4.9
+     "gain": 5.3
     },
     "6672": {
      "slot": 4,
      "without": 4,
-     "gain": 0.8
+     "gain": 0.7
     }
    },
    "jinx": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 2.0
+     "gain": -0.7
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 9.3
+     "gain": 17.8
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -0.1
+     "gain": -1.5
     }
    },
    "kaisa": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 3.3
+     "gain": 3.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.4
+     "gain": 6.7
     },
     "6672": {
      "slot": 1,
@@ -294,75 +294,75 @@
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -0.2
+     "gain": 4.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 1.6
+     "gain": 1.7
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -0.9
+     "gain": -1.0
     }
    },
    "kayle": {
     "3085": {
      "slot": 2,
-     "without": 2,
-     "gain": 1.7
+     "without": 5,
+     "gain": 6.1
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 2.7
+     "gain": 3.4
     },
     "6672": {
-     "slot": 2,
-     "without": 2,
-     "gain": 0.3
+     "slot": null,
+     "without": null,
+     "gain": 0.2
     }
    },
    "kennen": {
     "3085": {
-     "slot": 4,
-     "without": 4,
-     "gain": 0.8
+     "slot": null,
+     "without": null,
+     "gain": 0.4
     },
     "3153": {
-     "slot": 4,
-     "without": 4,
-     "gain": 1.9
+     "slot": null,
+     "without": null,
+     "gain": 1.0
     },
     "6672": {
-     "slot": 4,
-     "without": 4,
-     "gain": 0.7
+     "slot": null,
+     "without": null,
+     "gain": 0.4
     }
    },
    "kindred": {
     "3085": {
-     "slot": 2,
-     "without": 2,
-     "gain": -6.1
+     "slot": 3,
+     "without": 3,
+     "gain": -5.0
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.3
+     "gain": 6.6
     },
     "6672": {
-     "slot": 1,
+     "slot": null,
      "without": 1,
-     "gain": -0.7
+     "gain": -1.8
     }
    },
    "kogmaw": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -0.2
+     "gain": 2.9
     },
     "3153": {
      "slot": 1,
@@ -372,53 +372,53 @@
     "6672": {
      "slot": 4,
      "without": 4,
-     "gain": -0.2
+     "gain": -1.2
     }
    },
    "lucian": {
     "3085": {
      "slot": 3,
      "without": 3,
-     "gain": 0.5
+     "gain": 1.5
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.6
+     "gain": 8.1
     },
     "6672": {
      "slot": 4,
      "without": 5,
-     "gain": 0.9
+     "gain": 1.1
     }
    },
    "masteryi": {
     "3085": {
      "slot": 4,
-     "without": 4,
-     "gain": 0.4
+     "without": null,
+     "gain": 0.1
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.6
+     "gain": 7.6
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -1.1
+     "gain": -1.6
     }
    },
    "missfortune": {
     "3085": {
      "slot": 3,
      "without": 5,
-     "gain": 2.3
+     "gain": 2.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 4.4
+     "gain": 4.8
     },
     "6672": {
      "slot": 1,
@@ -429,52 +429,52 @@
    "nilah": {
     "3085": {
      "slot": null,
-     "without": 4,
+     "without": null,
      "gain": -0.7
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 14.7
+     "gain": 17.2
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": 1.7
+     "gain": 1.9
     }
    },
    "nocturne": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": -0.3
+     "gain": -0.4
     },
     "3153": {
      "slot": 1,
-     "without": 2,
-     "gain": 3.9
+     "without": 1,
+     "gain": 5.1
     },
     "6672": {
-     "slot": 4,
+     "slot": null,
      "without": 4,
-     "gain": 0.2
+     "gain": 0.4
     }
    },
    "quinn": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -6.0
+     "gain": -1.3
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 7.8
+     "gain": 8.6
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -0.6
+     "gain": -0.8
     }
    },
    "rengar": {
@@ -486,80 +486,80 @@
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 8.2
+     "gain": 10.1
     },
     "6672": {
      "slot": 2,
      "without": 5,
-     "gain": 0.6
+     "gain": 0.9
     }
    },
    "samira": {
     "3085": {
      "slot": 4,
      "without": 4,
-     "gain": -0.0
+     "gain": 0.8
     },
     "3153": {
      "slot": 1,
-     "without": 1,
-     "gain": 6.1
+     "without": 5,
+     "gain": 4.7
     },
     "6672": {
-     "slot": 4,
-     "without": 4,
-     "gain": 0.8
+     "slot": null,
+     "without": null,
+     "gain": 0.4
     }
    },
    "senna": {
     "3085": {
-     "slot": 2,
-     "without": 2,
-     "gain": -2.5
+     "slot": 5,
+     "without": null,
+     "gain": -0.3
     },
     "3153": {
-     "slot": 1,
-     "without": 2,
-     "gain": 6.3
+     "slot": 5,
+     "without": 5,
+     "gain": -2.2
     },
     "6672": {
-     "slot": 4,
-     "without": 4,
-     "gain": -1.6
+     "slot": 3,
+     "without": 3,
+     "gain": 0.5
     }
    },
    "shaco": {
     "3085": {
      "slot": 4,
      "without": 4,
-     "gain": 0.0
+     "gain": -0.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 11.5
+     "gain": 14.0
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": 2.6
+     "gain": 2.4
     }
    },
    "sivir": {
     "3085": {
      "slot": 3,
      "without": 2,
-     "gain": -2.2
+     "gain": -1.9
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 12.7
+     "gain": 15.6
     },
     "6672": {
      "slot": 4,
      "without": 4,
-     "gain": -0.6
+     "gain": -0.4
     }
    },
    "smolder": {
@@ -570,54 +570,54 @@
     },
     "3153": {
      "slot": 1,
-     "without": 1,
-     "gain": 7.2
+     "without": 5,
+     "gain": 6.5
     },
     "6672": {
-     "slot": 4,
-     "without": 4,
-     "gain": 0.7
+     "slot": 5,
+     "without": 5,
+     "gain": 0.8
     }
    },
    "teemo": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 1.3
+     "gain": 1.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 3.9
+     "gain": 4.0
     },
     "6672": {
      "slot": null,
      "without": null,
-     "gain": 1.3
+     "gain": 1.4
     }
    },
    "tristana": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -1.4
+     "gain": -1.3
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 10.9
+     "gain": 13.1
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": -0.9
+     "gain": -1.0
     }
    },
    "tryndamere": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": -0.4
+     "gain": 0.2
     },
     "3153": {
      "slot": 1,
@@ -627,74 +627,74 @@
     "6672": {
      "slot": 4,
      "without": 2,
-     "gain": -1.1
+     "gain": -0.8
     }
    },
    "twistedfate": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 1.9
+     "gain": 0.9
     },
     "3153": {
      "slot": 2,
      "without": 2,
-     "gain": 4.6
+     "gain": 2.2
     },
     "6672": {
      "slot": null,
      "without": null,
-     "gain": 1.8
+     "gain": 0.8
     }
    },
    "twitch": {
     "3085": {
      "slot": 2,
-     "without": 2,
-     "gain": 0.4
+     "without": 1,
+     "gain": -0.6
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 8.1
+     "gain": 13.8
     },
     "6672": {
      "slot": 1,
      "without": 1,
-     "gain": 0.2
+     "gain": -1.2
     }
    },
    "udyr": {
     "3085": {
      "slot": null,
      "without": null,
-     "gain": 0.6
-    },
-    "3153": {
-     "slot": 1,
-     "without": 1,
-     "gain": 3.9
-    },
-    "6672": {
-     "slot": 1,
-     "without": 1,
-     "gain": 1.4
-    }
-   },
-   "urgot": {
-    "3085": {
-     "slot": 1,
-     "without": 1,
      "gain": 0.7
     },
     "3153": {
      "slot": 1,
-     "without": 1,
+     "without": 2,
+     "gain": 4.1
+    },
+    "6672": {
+     "slot": 2,
+     "without": null,
+     "gain": 1.5
+    }
+   },
+   "urgot": {
+    "3085": {
+     "slot": 4,
+     "without": 5,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 5,
      "gain": 2.5
     },
     "6672": {
-     "slot": 1,
-     "without": 1,
+     "slot": 5,
+     "without": 5,
      "gain": 0.4
     }
    },
@@ -702,24 +702,24 @@
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 1.5
+     "gain": 2.1
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 5.1
+     "gain": 5.4
     },
     "6672": {
-     "slot": 1,
-     "without": 1,
-     "gain": -0.7
+     "slot": 3,
+     "without": 3,
+     "gain": -1.4
     }
    },
    "vayne": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 0.1
+     "gain": 14.4
     },
     "3153": {
      "slot": 1,
@@ -728,127 +728,3033 @@
     },
     "6672": {
      "slot": 5,
-     "without": 4,
-     "gain": -1.4
+     "without": 5,
+     "gain": -1.3
     }
    },
    "vi": {
     "3085": {
-     "slot": 4,
-     "without": 4,
-     "gain": -1.3
+     "slot": null,
+     "without": null,
+     "gain": -1.5
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.7
+     "gain": 7.5
     },
     "6672": {
      "slot": 2,
      "without": 2,
-     "gain": 0.2
+     "gain": 0.3
     }
    },
    "viego": {
     "3085": {
      "slot": null,
-     "without": 3,
-     "gain": -4.0
+     "without": null,
+     "gain": -3.6
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 4.9
+     "gain": 6.9
     },
     "6672": {
      "slot": 3,
-     "without": 1,
-     "gain": -1.6
+     "without": 3,
+     "gain": -1.8
     }
    },
    "xayah": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -1.7
+     "gain": -1.0
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 9.8
+     "gain": 10.6
     },
     "6672": {
      "slot": 2,
      "without": 2,
-     "gain": -0.7
+     "gain": -0.4
     }
    },
    "yasuo": {
     "3085": {
      "slot": 2,
-     "without": 2,
-     "gain": 0.5
+     "without": 5,
+     "gain": 0.8
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 15.8
+     "gain": 16.3
     },
     "6672": {
      "slot": 2,
      "without": 2,
-     "gain": 2.9
+     "gain": 2.5
     }
    },
    "yone": {
     "3085": {
-     "slot": 2,
-     "without": 2,
-     "gain": 0.1
+     "slot": 6,
+     "without": 6,
+     "gain": 0.2
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 12.7
+     "gain": 12.9
     },
     "6672": {
      "slot": 2,
-     "without": 2,
-     "gain": 2.3
+     "without": 3,
+     "gain": 1.3
     }
    },
    "yunara": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": 0.9
+     "gain": -0.4
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.1
+     "gain": 15.3
     },
     "6672": {
      "slot": 6,
      "without": 6,
-     "gain": 0.1
+     "gain": -1.6
     }
    },
    "zeri": {
     "3085": {
      "slot": 2,
      "without": 2,
-     "gain": -0.8
+     "gain": -0.7
     },
     "3153": {
      "slot": 1,
      "without": 1,
-     "gain": 6.3
+     "gain": 18.1
     },
     "6672": {
      "slot": 5,
      "without": 5,
+     "gain": 0.3
+    }
+   }
+  },
+  "1029": {
+   "aatrox": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.1
+    }
+   },
+   "ahri": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 5.6
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 7.8
+    }
+   },
+   "akali": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 3.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 8.7
+    }
+   },
+   "alistar": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": 3,
+     "gain": -1.6
+    }
+   },
+   "amumu": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": null,
+     "without": 3,
+     "gain": -1.8
+    }
+   },
+   "anivia": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.8
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 1.4
+    }
+   },
+   "annie": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": 2.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 4.0
+    }
+   },
+   "aurelionsol": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 1.8
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.9
+    }
+   },
+   "aurora": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 2.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.7
+    }
+   },
+   "azir": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.1
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.3
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.2
+    }
+   },
+   "belveth": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.1
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -1.2
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 29.3
+    }
+   },
+   "brand": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.1
+    }
+   },
+   "briar": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.7
+    }
+   },
+   "cassiopeia": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": 2.4
+    },
+    "3153": {
+     "slot": 4,
+     "without": null,
+     "gain": 5.5
+    }
+   },
+   "chogath": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.4
+    }
+   },
+   "corki": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 6,
+     "gain": 1.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.9
+    }
+   },
+   "diana": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 6.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 24.3
+    }
+   },
+   "drmundo": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": 2,
+     "without": 4,
+     "gain": 1.8
+    }
+   },
+   "ekko": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 18.3
+    }
+   },
+   "elise": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 5,
+     "gain": 5.1
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 7.2
+    }
+   },
+   "ezreal": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": null,
+     "gain": 2.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 11.9
+    }
+   },
+   "fiddlesticks": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": null,
+     "gain": 1.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": null,
+     "gain": 3.4
+    }
+   },
+   "fiora": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 9.2
+    }
+   },
+   "galio": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.7
+    }
+   },
+   "garen": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.6
+    },
+    "3153": {
+     "slot": 2,
+     "without": 2,
+     "gain": 4.6
+    }
+   },
+   "gragas": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 6.0
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 12.1
+    }
+   },
+   "gwen": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.9
+    },
+    "3115": {
+     "slot": 1,
+     "without": 2,
+     "gain": 4.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 11.8
+    }
+   },
+   "hecarim": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": null,
+     "gain": 3.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 24.0
+    }
+   },
+   "heimerdinger": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 0.8
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 1.3
+    }
+   },
+   "illaoi": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.1
+    },
+    "3153": {
+     "slot": 2,
+     "without": 2,
+     "gain": 12.8
+    }
+   },
+   "irelia": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -2.8
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -2.9
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": -1.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    }
+   },
+   "ivern": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.8
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -2.8
+    }
+   },
+   "janna": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.1
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.2
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -1.9
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -7.2
+    }
+   },
+   "jarvaniv": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.5
+    }
+   },
+   "jax": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -1.5
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -1.6
+    },
+    "3115": {
+     "slot": 2,
+     "without": 6,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 14.4
+    }
+   },
+   "ksante": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.3
+    }
+   },
+   "kaisa": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.6
+    },
+    "3115": {
+     "slot": 1,
+     "without": 2,
+     "gain": 5.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.0
+    }
+   },
+   "karma": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 3,
+     "gain": 3.1
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 4.8
+    }
+   },
+   "karthus": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.5
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 4.4
+    }
+   },
+   "kassadin": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": null,
+     "gain": 7.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": null,
+     "gain": 21.9
+    }
+   },
+   "katarina": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": -2.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.7
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.9
+    }
+   },
+   "kayle": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": -3.4
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.8
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.9
+    }
+   },
+   "kayn": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 13.0
+    }
+   },
+   "kennen": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": 3.3
+    },
+    "3153": {
+     "slot": 4,
+     "without": null,
+     "gain": 5.1
+    }
+   },
+   "khazix": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 17.0
+    }
+   },
+   "kindred": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -1.1
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.7
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 26.8
+    }
+   },
+   "kled": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.1
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 4,
+     "gain": 7.7
+    }
+   },
+   "kogmaw": {
+    "2510": {
+     "slot": 4,
+     "without": 2,
+     "gain": -3.1
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": -2.9
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
      "gain": 0.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    }
+   },
+   "leesin": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 11.6
+    }
+   },
+   "leona": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.1
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.2
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -2.0
+    }
+   },
+   "lillia": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 4,
+     "gain": 5.7
+    },
+    "3153": {
+     "slot": 3,
+     "without": null,
+     "gain": 13.6
+    }
+   },
+   "lissandra": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": 3.0
+    },
+    "3153": {
+     "slot": 4,
+     "without": null,
+     "gain": 5.1
+    }
+   },
+   "locke": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3115": {
+     "slot": 1,
+     "without": 4,
+     "gain": 9.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 22.8
+    }
+   },
+   "lucian": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": null,
+     "gain": 0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.5
+    }
+   },
+   "lulu": {
+    "2510": {
+     "slot": 4,
+     "without": null,
+     "gain": 0.8
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.6
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.7
+    },
+    "3153": {
+     "slot": 4,
+     "without": 4,
+     "gain": -6.3
+    }
+   },
+   "malphite": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.5
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.6
+    }
+   },
+   "malzahar": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": null,
+     "gain": 1.9
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 4.2
+    }
+   },
+   "maokai": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.9
+    }
+   },
+   "masteryi": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -1.1
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.6
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 18.5
+    }
+   },
+   "mel": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": null,
+     "gain": 4.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": null,
+     "gain": 8.5
+    }
+   },
+   "milio": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.1
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.8
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -3.4
+    }
+   },
+   "missfortune": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": 5.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.1
+    }
+   },
+   "monkeyking": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 17.0
+    }
+   },
+   "mordekaiser": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 3,
+     "gain": 5.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 3,
+     "gain": 20.5
+    }
+   },
+   "morgana": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": -2.1
+    }
+   },
+   "naafiri": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 18.9
+    }
+   },
+   "nami": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -2.5
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -9.8
+    }
+   },
+   "nasus": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": 2.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.7
+    }
+   },
+   "neeko": {
+    "2510": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 6,
+     "gain": 2.7
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 4.2
+    }
+   },
+   "nidalee": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 4,
+     "gain": 6.4
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 8.2
+    }
+   },
+   "nilah": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 14.7
+    }
+   },
+   "nocturne": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 12.6
+    }
+   },
+   "nunu": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.8
+    },
+    "3153": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.4
+    }
+   },
+   "olaf": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -1.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -1.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.9
+    }
+   },
+   "orianna": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 5,
+     "gain": 2.1
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.5
+    }
+   },
+   "pantheon": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 16.3
+    }
+   },
+   "poppy": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.1
+    }
+   },
+   "pyke": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.4
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -11.7
+    }
+   },
+   "qiyana": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": 6,
+     "gain": 2.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 20.1
+    }
+   },
+   "quinn": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.3
+    }
+   },
+   "rakan": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": -4.3
+    }
+   },
+   "rammus": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": -1.5
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.2
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": 6,
+     "without": 2,
+     "gain": -3.5
+    }
+   },
+   "reksai": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.3
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.5
+    },
+    "3115": {
+     "slot": 3,
+     "without": null,
+     "gain": 1.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 12.2
+    }
+   },
+   "rell": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.3
+    }
+   },
+   "renata": {
+    "2510": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": 5,
+     "gain": -2.1
+    },
+    "3153": {
+     "slot": null,
+     "without": 5,
+     "gain": -5.2
+    }
+   },
+   "renekton": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 11.7
+    }
+   },
+   "rengar": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 18.4
+    }
+   },
+   "riven": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.0
+    }
+   },
+   "rumble": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 3.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 8.9
+    }
+   },
+   "ryze": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 4,
+     "gain": 3.9
+    },
+    "3153": {
+     "slot": 2,
+     "without": null,
+     "gain": 11.0
+    }
+   },
+   "sejuani": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.1
+    }
+   },
+   "seraphine": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": -3.6
+    }
+   },
+   "shaco": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 4,
+     "gain": 1.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 15.1
+    }
+   },
+   "shen": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.1
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.1
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.1
+    },
+    "3153": {
+     "slot": 4,
+     "without": 4,
+     "gain": -1.1
+    }
+   },
+   "shyvana": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 4,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 2,
+     "without": 2,
+     "gain": 8.7
+    }
+   },
+   "singed": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": 3,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    }
+   },
+   "sion": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": -0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.0
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    }
+   },
+   "skarner": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.2
+    }
+   },
+   "smolder": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 5,
+     "gain": 11.3
+    }
+   },
+   "sona": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -2.4
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -10.1
+    }
+   },
+   "soraka": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -2.5
+    },
+    "3153": {
+     "slot": null,
+     "without": 4,
+     "gain": -8.6
+    }
+   },
+   "swain": {
+    "2510": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.7
+    },
+    "3153": {
+     "slot": 5,
+     "without": null,
+     "gain": 4.5
+    }
+   },
+   "sylas": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": 1.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 4.8
+    }
+   },
+   "syndra": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": 5,
+     "gain": 2.7
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 4.1
+    }
+   },
+   "tahmkench": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": 6,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": 5,
+     "without": 5,
+     "gain": -0.1
+    }
+   },
+   "taliyah": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": null,
+     "gain": 2.2
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.8
+    }
+   },
+   "taric": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.4
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.3
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": 5,
+     "without": 5,
+     "gain": -4.5
+    }
+   },
+   "teemo": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.6
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.6
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": 4.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.9
+    }
+   },
+   "trundle": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 15.6
+    }
+   },
+   "tryndamere": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": -2.4
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -1.3
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    }
+   },
+   "udyr": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 6.9
+    }
+   },
+   "urgot": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 5,
+     "gain": 6.2
+    }
+   },
+   "veigar": {
+    "2510": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 1,
+     "without": null,
+     "gain": 3.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": null,
+     "gain": 4.2
+    }
+   },
+   "velkoz": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 3,
+     "without": null,
+     "gain": 2.0
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.9
+    }
+   },
+   "vex": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 3.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 4.4
+    }
+   },
+   "vi": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": null,
+     "gain": 1.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 12.8
+    }
+   },
+   "viego": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -2.5
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -2.1
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 19.7
+    }
+   },
+   "viktor": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 2.6
+    }
+   },
+   "vladimir": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": null,
+     "gain": 2.7
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 5.9
+    }
+   },
+   "volibear": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.6
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.3
+    }
+   },
+   "warwick": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": -2.0
+    },
+    "3100": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.8
+    },
+    "3115": {
+     "slot": 3,
+     "without": 3,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.2
+    }
+   },
+   "xayah": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": -0.5
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 0.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.0
+    }
+   },
+   "xerath": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.2
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.3
+    }
+   },
+   "xinzhao": {
+    "2510": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3115": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.7
+    }
+   },
+   "yorick": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": 3,
+     "gain": 3.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 18.3
+    }
+   },
+   "yuumi": {
+    "2510": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 6,
+     "without": 6,
+     "gain": -2.4
+    },
+    "3153": {
+     "slot": null,
+     "without": 6,
+     "gain": -8.0
+    }
+   },
+   "zaahen": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 3,
+     "gain": 17.1
+    }
+   },
+   "zac": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": -1.7
+    }
+   },
+   "zed": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": null,
+     "without": null,
+     "gain": 2.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 20.4
+    }
+   },
+   "ziggs": {
+    "2510": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 5,
+     "without": null,
+     "gain": 2.0
+    },
+    "3153": {
+     "slot": null,
+     "without": null,
+     "gain": 3.6
+    }
+   },
+   "zoe": {
+    "2510": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 2,
+     "without": null,
+     "gain": 7.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": null,
+     "gain": 11.2
+    }
+   },
+   "zyra": {
+    "2510": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.0
+    },
+    "3100": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3115": {
+     "slot": 4,
+     "without": 4,
+     "gain": 1.7
+    },
+    "3153": {
+     "slot": 4,
+     "without": null,
+     "gain": 3.3
     }
    }
   }
