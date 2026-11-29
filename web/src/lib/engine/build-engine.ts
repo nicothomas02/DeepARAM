@@ -35,7 +35,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.42";
+export const ENGINE_VERSION = "1.4.44";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -93,6 +93,8 @@ export const RULES: Record<string, Rule> = {
   screenTiers: { source: "game data", on: true, why: "Wiki (ARAM: Mayhem): every player gets the same tier on a screen, and the first two screens are never both Silver. Archive since 16.21: after a Silver first screen the second was Gold 15 times, Prismatic 15, Silver 0. So when the first screen is Silver, a Silver partner has one screen fewer to come." },
   headlinerScreens: { source: "game data", on: true, why: "Used once the app knows the headliner (wiki + Nico 2026-11-24). Maestro: 4 cards a screen, each rerollable once, so 8 chances to see a partner instead of 6. Command Line: screens are only Silver or Gold, so a Prismatic partner only comes from a reroll; the first reroll on a screen draws one tier higher (Silver to Gold, Gold to Prismatic). Debonair: the gold on a card only breaks a tie." },
   extraRound: { source: "data", on: true, why: "K/DA's extra augment is not a round: its screen opens at the next death once the 4 Photocards are in, so it falls between the regular rounds. Owner archive (24 K/DA games since 16.21, 225 players with a 5th augment; end-of-game augments are in pick order, and a regular round's tier is shared by the lobby): picked before round 2 for 10%, between rounds 2 and 3 for 18%, between 3 and 4 for 29%, after round 4 for 43%. So once the app passes extraTaken (extra picks among those taken) or extraScreen (the screen on offer is the extra one), the picks left count the regular rounds from the regular picks only, and the expected extra pick is used up. Without them nothing changes (research/headliners/kda_insert.py, 2026-11-28)." },
+  ownStyleBuild: { source: "game data", on: true, why: "A build switch (an augment like Wooglet's Witchcap or Scopier Weapons, or an owned item of another type) re-plans from the champion's OWN games only: its own build of that style if players make one, else its own legendaries of that type or style with 1,000+ games, most bought first; with fewer than three, no switch. Before this it filled the build from one pooled over every champion's builds of the style (self-play review 2026-11-29: Xin Zhao with Wooglet's went Zhonya's, Rabadon's, Shadowflame, Liandry's, Malignance; Teemo with Scopier Weapons got Death's Dance; Volibear with Navori went Infinity Edge, Collector, Lord Dominik's). Nico 2026-11-29: 'make sure no champs are pulling from others since every case is unique'; Xin Zhao 'should still go shiv dusk & dawn build', Twitch 'should at least go nashors'." },
+  hackedWeakest: { source: "kit rule", on: true, why: "Command Line upgrades only the first reroll on a screen, so on a hacked screen only the weakest card says Reroll (the upgraded draw then has to beat only the two better cards) and the best says Take; the third card has no call until the upgraded reroll is used, then the screen's normal advice follows. Before this every card said Reroll (self-play review, 669 screens in 10,000 games). Nico 2026-11-29: 'Ok for Command line to reroll as long as it chooses just the weakest option to reroll. Command line only upgrades first reroll, not all'." },
   hackedTierUp: { source: "data", on: true, why: "Command Line's hacked reroll draws one tier higher, and a card's score is its win rate above the champion's average, which every tier shares (the whole lobby gets the same tier), so the next tier's scores alone can't say how much better that tier is. Transmute does: Transmute: Prismatic (a Gold card that becomes a random Prismatic) scores +1.1 pts above a random Prismatic draw on the same champion (median of 173 champions, IQR 0.8 to 1.3), and Transmute: Gold (a Silver card that becomes a random Gold) +0.5 above a random Gold draw (IQR 0.2 to 0.8). So a hacked draw is worth that much more against the screen's own cards: a random Prismatic is about 1.2 pts better than a random Gold, a random Gold about the same as a random Silver. Correlated (who takes Transmute), estimated; research/headliners/command_line_value.py, 2026-11-28. Nico: 'pretty much always worth it to reroll on weakest augment'." },
   debonairNearTie: { source: "data", on: true, why: "Debonair pays gold on some cards: the gold breaks a tie between close cards (Nico 2026-11-28: 'Should gold just be used as tiebreaker between close augments?'). Close = inside the best card's 95% noise band (nearTies: 1.96 x the combined standard error of the two real-game scores), not only the same score to 0.1. Needs the champion (rerollAdvice opts.champ) and the card gold from the app." },
   stickerSynergy: { source: "game data", on: true, why: "A sticker's stats are worth more with an augment that converts or multiplies them (augment text, simulator/data/augments.json, verified rows only): Purist - Caster turns Yone's 40% attack speed into 26 haste; ADAPt turns Ezreal's AD into AP (x1.67, then +15% AP) and escAPADe his AP into AD (x0.6, then +15% AD), so both halves count; Blunt Force, Big Shot, Goliath and Hand of Baron raise bonus AD/AP; Goliath raises Sett's health 35% and Gift of the Drowned turns 5% of it into lethality (30 gold each: Serrated Dirk minus its AD); K'Sante's level adds one level step to by-level augments held (Witchful Thinking, Ominous Pact, Gift of the Drowned; values extrapolate past 18, archive 2026-11-28). Counts augments taken and the card the sticker is on. Prices stay estimates (Nico asked 2026-11-28, thread 'Test every headliner's effect on picks')." },
@@ -127,7 +129,7 @@ export const RULES: Record<string, Rule> = {
   rerollMinGain: { source: "assumption", on: true, why: "Reroll advice needs +0.25 DeepScore points of expected gain. Nico approved 2026-11-23. Since rerollAll (2026-11-27) it applies only to rerolling the best card on offer." },
   rerollOrder: { source: "game data", on: true, why: "The best card's own reroll waits until every other card on the screen has used its reroll: rerolling the others first loses nothing (you keep the best card either way) and shows what you'd keep, so the best card's call is made on the screen you'd really have (math: rerolling others first can copy any order and do no worse). Captures 2026-11-28: in 12 of the 13 moments the app said to reroll the best card, other cards still had their reroll. Augment reroll review 2026-11-28." },
   rerollConflicts: { source: "game data", on: true, why: "A card that can't work with an augment you took (augmentConflicts: Back To Basics and ultimate augments, a third summoner spell) is never the card to keep, and a reroll that draws one is worth nothing more than what you hold. Before, its full score could make it the best card ('Take') while a working card was marked Reroll. Augment reroll review 2026-11-28." },
-  offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
+  offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
@@ -195,6 +197,8 @@ export type OverlayChamp = {
   start?: Named[];
   /** Share of the champion's typed legendary buys that are AP and AD (site lib/champion-page.ts typeShare). */
   typeShare?: { ap: number; ad: number };
+  /** The champion's own legendaries with 1,000+ games: [item id, games], most bought first (site lib/champion-page.ts bought). */
+  bought?: [number, number][];
   /** Share of all the champion's legendary buys that are crit items (site lib/champion-page.ts critShare). */
   critShare?: number;
   /** Share of the champion's styled legendary buys per build style (site lib/champion-page.ts styleShare). */
@@ -597,22 +601,25 @@ export function rankAugments(
   const pairs = (keyIn(picks.pairs, champ) && picks.pairs[keyIn(picks.pairs, champ)!]) || [];
   const gone = new Set(RULES.seenAugments.on ? (opts.seen ?? []) : []);
   // The champion's augments left at each tier: a partner is one of these (tierOdds).
+  // With offerWeights a partner's share of the cards shown is its draw weight over the pool's total weight, so the
+  // pool counts as (total weight / partner's weight) augments.
+  const weightAt = offerWeightsFor(picks, champ);
   const left = new Map<string, number>();
   for (const [id] of own) {
     if (taken.includes(id) || gone.has(id) || locked(id, taken, opts.items)) continue;
     const r = picks.augments[id]?.[1] ?? "";
-    left.set(r, (left.get(r) ?? 0) + 1);
+    left.set(r, (left.get(r) ?? 0) + weightAt(id));
   }
-  const oddsAt = new Map<string, number>();
+  const oddsAt = new Map<number, number>();
   const odds = (other: number) => {
-    const r = picks.augments[other]?.[1] ?? "";
-    if (!oddsAt.has(r)) {
+    if (!oddsAt.has(other)) {
+      const r = picks.augments[other]?.[1] ?? "";
       const flat = partnerPicks(taken.length, r, opts);
-      oddsAt.set(r, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat)
-        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, left.get(r) ?? 0, opts))
+      oddsAt.set(other, opts.lucky ? Math.min(LUCKY_CAP, LUCKY_ODDS * flat)
+        : RULES.tierOdds.on ? Math.min(COMBO_CAP, partnerOdds(taken.length, r, (left.get(r) ?? 0) / weightAt(other), opts))
         : Math.min(COMBO_CAP, COMBO_ODDS * flat));
     }
-    return oddsAt.get(r)!;
+    return oddsAt.get(other)!;
   };
   const info = new Map(own.map(([id, , , , se = -1, pick = -1]) => [id, { se, pick }]));
   const ranked = own
@@ -819,7 +826,7 @@ export type RerollAdvice = {
   gain: number;
   rarity: string;
   /** rerollAll: per card on offer, "reroll", "take" (the best card, worth keeping), or "done" (already rerolled). */
-  cards?: Record<number, "reroll" | "take" | "done">;
+  cards?: Record<number, "reroll" | "take" | "done">; // a card left out has no call yet (hackedWeakest: waits for the upgraded reroll)
   /** Command Line: this screen's rerolls still draw one tier higher. */
   hacked?: boolean;
 };
@@ -937,7 +944,24 @@ export function rerollAdvice(
   // rerollAll: a reroll of a card you won't take is free (you keep the best either way); the best card only when its
   // own reroll is worth the minimum gain
   let cards: Record<number, "reroll" | "take" | "done"> | undefined;
-  if (RULES.rerollAll.on) {
+  if (RULES.rerollAll.on && hacked && RULES.hackedWeakest.on) {
+    // hackedWeakest (Nico 2026-11-29): only the first reroll on a Command Line screen draws a tier higher, so it goes on
+    // the weakest card (the draw then only has to beat the better two: the most it can add) and the best card is kept.
+    // The other card waits: once the hacked reroll is used the screen is a normal one and its own advice follows.
+    const bestJ = offered.findIndex((o) => o.id === bestId);
+    const weak = offered.map((o, j) => ({ j, x: v[j], raw: raw[j] })).filter((c) => c.j !== bestJ && !done.has(offered[c.j].id))
+      .sort((a2, b2) => a2.x - b2.x || a2.raw - b2.raw)[0];
+    // (a reroll of a card you won't take is free, as in rerollAll, so the weakest always says Reroll)
+    cards = { [bestId]: "take" };
+    if (weak) {
+      cards[offered[weak.j].id] = "reroll";
+      const draw = hackedAt(tierOf(offered[weak.j].id));
+      const keep = Math.max(...v.filter((__, k) => k !== weak.j), -Infinity);
+      const g = draw.length >= 5 ? after(draw, keep) - best : 0;
+      pick = g > 0 ? weak.j : -1;
+      gain = Math.max(0, g);
+    }
+  } else if (RULES.rerollAll.on) {
     cards = {};
     const bestJ = offered.findIndex((o) => o.id === bestId);
     offered.forEach((o, j) => {
@@ -952,7 +976,9 @@ export function rerollAdvice(
     });
   }
   const out = { best: bestId, beats, gain, rarity: r, ...(cards ? { cards } : {}), ...(hacked ? { hacked: true } : {}) };
-  return pick >= 0 && gain > 0 && gain >= min ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
+  // a hacked Command Line reroll of the weakest card is free and draws a tier higher, so any gain is worth it
+  const enough = hacked && RULES.rerollAll.on && RULES.hackedWeakest.on ? gain > 0 : gain >= min;
+  return pick >= 0 && gain > 0 && enough ? { action: "reroll", card: offered[pick].id, ...out } : { action: "keep", card: null, ...out };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1324,6 +1350,46 @@ export function classBuild(picks: Picks, k: Kinds, style: string, magic: boolean
   return byCore.length === 3 ? [byCore, rest] : null;
 }
 
+/**
+ * ownStyleBuild: a switched build from the champion's OWN games only (OverlayChamp.bought: its legendaries with 1,000+
+ * games), most bought first: no items from other champions' builds (Nico 2026-11-29: "make sure no champs are pulling
+ * from others since every case is unique"). A damage-type switch (`type`) takes the items of that type (hybrids count:
+ * Xin Zhao's AP is Dusk and Dawn, Statikk Shiv, Riftmaker...); a style switch (on-hit, tank...) takes the items of that
+ * style (an item counts for a style when any build of that style lists it: a fact about the item) and, except on-hit,
+ * of the champion's damage type. Null with fewer than three: no switch.
+ */
+export function ownBuild(bought: [number, number][] | undefined, picks: Picks, k: Kinds, rules: ItemRules, want: { type: "ap" | "ad" } | { style: string; magic: boolean }): [number[], number[]] | null {
+  if (!bought?.length) return null;
+  const tags = (id: number) => k.items[String(base(id))] ?? [];
+  const member = "style" in want ? new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.filter(([st]) => st === want.style).flatMap(([, , , c3, rest]) => [...c3, ...rest].map(base)))) : null;
+  const fits = (id: number) => {
+    const t = tags(id);
+    if ("type" in want) return t.includes(want.type);
+    if (!member!.has(base(id))) return false;
+    if (want.style === "tank") return !t.includes("ap") && !t.includes("ad");
+    return want.style === "onhit" || t.includes(want.magic ? "ap" : "ad");
+  };
+  // a type switch needs the champion's own players to build items of ONLY that type (hybrids fit the old type too) at
+  // least TYPE_MIN of their buys: Teemo's AD buys are Statikk Shiv and Nashor's (AP too), pure AD about 1%, so Scopier
+  // Weapons keeps him AP (Nico 2026-11-29: "otherwise still build ap for on-hit"); Twitch's pure AP is about 8%
+  if ("type" in want) {
+    const other = want.type === "ap" ? "ad" : "ap";
+    const leg = bought.filter(([id]) => (k.recipes[base(id)]?.[1] ?? 0) >= 2000 && !k.boots.includes(base(id)));
+    const all = leg.reduce((t, [, g]) => t + g, 0);
+    const pure = leg.filter(([id]) => tags(id).includes(want.type) && !tags(id).includes(other)).reduce((t, [, g]) => t + g, 0);
+    if (!all || pure / all < TYPE_MIN) return null;
+  }
+  const seen = new Set<number>();
+  const ids = bought.map(([id]) => base(id)).filter((id) => {
+    if (seen.has(id) || !k.recipes[id] || k.boots.includes(id) || (k.recipes[id]?.[1] ?? 0) < 2000 || !fits(id)) return false;
+    seen.add(id);
+    return true;
+  });
+  const out: number[] = [];
+  for (const id of ids) if (out.length < 8 && !out.some((o) => rules.clash(o, id))) out.push(id);
+  return out.length >= 3 ? [out.slice(0, 3), out.slice(3)] : null;
+}
+
 export type BuildPick = { list: Named[]; style: string | null; core: number | null; because?: string; classWide?: boolean; niche?: boolean };
 
 /**
@@ -1332,7 +1398,7 @@ export type BuildPick = { list: Named[]; style: string | null; core: number | nu
  * what you haven't bought is re-planned: items you own stay.
  */
 export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, champ: string, taken: number[], owned: Set<number>, rules: ItemRules,
-  forced: { style: string; because: string; magic: boolean } | null = null, baseStyle: string | null = null): BuildPick {
+  forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad" } | null = null, baseStyle: string | null = null, bought?: [number, number][]): BuildPick {
   if (!k || !picks) return { list: base0, style: null, core: null };
   if (!forced && (!(RULES.augmentReplan.on || RULES.measuredReplan.on) || !taken.length)) return { list: base0, style: null, core: null };
   const ck = keyIn(picks.builds, champ);
@@ -1367,7 +1433,9 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
     plan = found ? [found[2].slice(0, 1), found[3], found[4]] : null;
     if (!plan && n >= 3 && (RULES.augmentReplan.on || byItems)) {
       const magic = byItems ? forced!.magic : (Object.entries(k.champions).find(([a]) => a.toLowerCase() === champ.toLowerCase())?.[1] ?? 0.5) > 0.5;
-      const cb = classBuild(picks, k, x, magic, rules);
+      // ownStyleBuild: the champion's own items of that type or style, never a build pooled over every champion
+      const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, x, magic, rules)
+        : ownBuild(bought, picks, k, rules, forced && x === forced.style && forced.type ? { type: forced.type } : { style: x, magic });
       const boots = base0.find((it) => k.boots.includes(itemId(it.icon)));
       if (cb) plan = [boots ? [itemId(boots.icon)] : [], cb[0], cb[1]];
     }
@@ -1398,7 +1466,7 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
   const why = byItems ? forced!.because : because[st] ? (picks.augments[because[st]]?.[0] ?? "") : "";
   const sized = list.slice(0, 6);
   const niche = !!found?.[5]?.length && found[5]!.includes(because[st]);
-  return { list: sized, style: STYLE_NAMES[st] ?? st, core: Math.min(sized.length, (plan[0].length ? 1 : 0) + 3), because: why, classWide: !found, ...(niche ? { niche: true } : {}) };
+  return { list: sized, style: STYLE_NAMES[st] ?? st, core: Math.min(sized.length, (plan[0].length ? 1 : 0) + 3), because: why, classWide: !found && !RULES.ownStyleBuild.on, ...(niche ? { niche: true } : {}) };
 }
 
 /**
@@ -1898,7 +1966,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       || (RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id)))) return true;
     return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
   };
-  let forced: { style: string; because: string; magic: boolean } | null = null;
+  let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad" } | null = null;
   if (RULES.ownedReplan.on && k && picks) {
     const listed = new Set([...(champ?.items ?? []), ...(champ?.rest ?? []), ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
     const fin = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i));
@@ -1934,16 +2002,26 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const ck = keyIn(picks.builds, game.champ);
       const ownStyles = new Set((ck ? picks.builds![ck] : []).map((x) => x[0]));
       let best: { st: string; hit: number; pref: number } | null = null;
-      for (const st of [...new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.map((x) => x[0])))]) {
+      // ownStyleBuild: the champion's own styles of that type, plus one build of its own items of the type
+      const typeSt = want === "ap" ? "ap" : "fighter";
+      const ownOnly = RULES.ownStyleBuild.on;
+      const allSt = [...new Set(Object.values(picks.builds ?? {}).flatMap((b) => b.map((x) => x[0])))];
+      for (const st of ownOnly ? [...allSt.filter((x) => ownStyles.has(x)), ...(ownStyles.has(typeSt) ? [] : [typeSt])] : allSt) {
         // only styles of the evidence's damage type (replay audit 2026-11-28: Witchful Thinking switched Twitch to "AD")
         if ((STYLE_TYPE[st] ?? "") !== want) continue;
         // a style of the champion's own (Senna's enchanter build) counts even when the type's share is small
         if (!typeOk && !ownStyles.has(st)) continue;
         // and the style itself (crit, lethality...) at least TYPE_MIN of their styled buys (replay 2026-11-28: one
         // Infinity Edge switched Karthus to crit at 0.3% crit buys; Scopier Weapons gave Twisted Fate lethality at 0.2%)
-        const stShare = champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
+        // (the build of the champion's own items of the type: its styles of that type together)
+        const typeShares = [...new Set(Object.keys(STYLE_TYPE).filter((x) => STYLE_TYPE[x] === want).map((x) => STYLE_SHARE[x] ?? x))].map((x) => champ0?.styleShare?.[x]);
+        const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? (typeShares.some((x) => x !== undefined) ? typeShares.reduce((t: number, x) => t + (x ?? 0), 0) : undefined)
+          : champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
         if (stShare !== undefined && stShare < TYPE_MIN && !ownStyles.has(st)) continue;
-        const cb = classBuild(picks, k, st, magic, rules);
+        // ownStyleBuild: a style of the champion's own is its own build; any other is the champion's own items of the type
+        const mine = ownStyles.has(st) ? (picks.builds![ck!] ?? []).find(([y]) => y === st) : undefined;
+        const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, st, magic, rules)
+          : mine ? [mine[3], mine[4]] as [number[], number[]] : ownBuild(champ0?.bought, picks, k, rules, { type: want });
         if (!cb) continue;
         const ids = new Set([...cb[0], ...cb[1]].map(base));
         const hit = fin.filter((i) => ids.has(i) || (pure(i) === want && augPulled(i))).length;
@@ -1952,7 +2030,11 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
           && (!best || hit > best.hit || (hit === best.hit && pref > best.pref))) best = { st, hit, pref };
       }
       const why = [...offTyped.slice(0, 2).map((i) => k.recipes[i][0]), ...switches.slice(0, 1).map((a) => picks.augments[a]?.[0] ?? TYPE_SWITCH[String(a)].name)];
-      if (best) { forced = { style: best.st, magic, because: why.join(" + ") }; if (switches.length) applied("augmentTypeSwitch"); }
+      if (best) {
+        forced = { style: best.st, magic, because: why.join(" + "), ...(ownOnly && !ownStyles.has(best.st) ? { type: want } : {}) };
+        if (switches.length) applied("augmentTypeSwitch");
+        if (ownOnly) applied("ownStyleBuild");
+      }
     }
   }
   // Finished items you own that the path doesn't list take the first later slots you haven't filled.
@@ -2036,7 +2118,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const baseList = [...(champ?.items ?? []), ...(slotRows ? slotRows.map((r) => r.it) : (champ?.rest ?? []))].filter((it, i, a) => a.findIndex((x) => itemId(x.icon) === itemId(it.icon)) === i);
   // the style of the build the path comes from: the champion's build tab whose core leads the same way
   const baseStyle = (champ?.builds ?? []).find((b) => b.items?.[0] && champ?.items?.[0] && itemId(b.items[0].icon) === itemId(champ.items[0].icon))?.style ?? null;
-  const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle);
+  const picked = pickBuild(baseList, picks, k, game.champ, taken, owned, rules, forced, baseStyle, champ0?.bought);
   if (picked.style) { slotRows = null; applied(picked.niche ? "nicheBuilds" : forced && picked.because === forced.because ? "ownedReplan" : RULES.augmentReplan.on ? "augmentReplan" : "measuredReplan"); }
   const build = [...picked.list];
   // a style re-plan's list can bring an ultimate item back (sealedUlt): it takes the next listed item instead

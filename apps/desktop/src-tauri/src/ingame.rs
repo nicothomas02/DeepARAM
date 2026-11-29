@@ -51,6 +51,8 @@ const GONE_AFTER: u32 = 2;
 const GONE_FOR: Duration = Duration::from_millis(1500);
 /// How often the mouse is checked while an offer is up (only then), to see which card the player clicks.
 const CLICK_EVERY: Duration = Duration::from_millis(40);
+/// At most this many card reads are kept per game for sharing (a game has 4-6 screens of up to 4 reads each).
+const MAX_READS: usize = 60;
 /// A click on a card counts as the pick only if the cards closed within this long of it.
 const PICK_WITHIN: Duration = Duration::from_secs(6);
 
@@ -87,6 +89,10 @@ pub struct State {
     /// When the offer was first missed, for GONE_FOR.
     gone_since: Option<Instant>,
     names: Option<Vec<(i64, String)>>,
+    /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
+    /// game started (Unix seconds).
+    reads: Vec<(u64, u64, Vec<i64>)>,
+    started: u64,
     /// After-game review: this game's samples, champion strengths and the game's result.
     samples: Vec<Sample>,
     strengths: Option<HashMap<String, f64>>,
@@ -189,6 +195,8 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
+        s.reads.clear();
+        s.started = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     }
     if scan_on(app) {
         let first = app.state::<Store>().update(|s| !std::mem::replace(&mut s.scan_hint_shown, true));
@@ -205,14 +213,17 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
 
 /// The game ended or the watcher was turned off.
 pub fn stop(app: &AppHandle) {
-    let (was, samples, result) = {
+    let (was, samples, result, reads, started) = {
         let state = app.state::<Shared>();
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.cards.clear();
         s.clicked = None;
-        (std::mem::take(&mut s.in_game), std::mem::take(&mut s.samples), s.result.take())
+        (std::mem::take(&mut s.in_game), std::mem::take(&mut s.samples), s.result.take(), std::mem::take(&mut s.reads), s.started)
     };
+    if was {
+        crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, reads });
+    }
     if was && samples.last().is_some_and(|s| s.t >= REVIEW_MIN_SECONDS) {
         show_review(app, &samples, result);
     }
@@ -374,6 +385,9 @@ fn read_offer(s: &mut State, cards: Vec<(i64, f64)>, game_time: f64) -> (Option<
         s.cards = cards;
         s.clicked = None;
         s.offer = found;
+        if s.reads.len() < MAX_READS {
+            s.reads.push((game_time.max(0.0).round() as u64, s.level, s.offer.clone()));
+        }
         return (Some(s.offer.clone()), None);
     }
     s.pending.clear();
@@ -546,6 +560,7 @@ mod tests {
         let uneven = |ids: &[i64]| ids.iter().zip([100.0, 160.0, 700.0]).map(|(id, x)| (*id, x)).collect::<Vec<_>>();
         assert_eq!(read_offer(&mut s, uneven(&[1, 2, 3]), 10.0), (None, None)); // first read: waits
         assert_eq!(read_offer(&mut s, uneven(&[1, 2, 3]), 11.0), (Some(vec![1, 2, 3]), None));
+        assert_eq!(s.reads, vec![(11, s.level, vec![1, 2, 3])]); // kept for opt-in sharing
         // A full, evenly spaced row counts after one read (PC app 1.26.31); a taken augment named elsewhere doesn't
         // count as a card.
         let even = |ids: &[i64]| ids.iter().enumerate().map(|(i, id)| (*id, 100.0 + 400.0 * i as f64)).collect::<Vec<_>>();

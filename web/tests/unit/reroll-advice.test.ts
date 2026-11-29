@@ -54,14 +54,15 @@ describe("reroll advice", () => {
     }
   });
 
-  it("a hacked Command Line screen keeps the old order (the first reroll decides which card goes up a tier)", () => {
+  it("a hacked Command Line screen: the upgraded first reroll goes on the weakest card (hackedWeakest, Nico 2026-11-29)", () => {
     const p = { ...picks, augments: { ...picks.augments, ...Object.fromEntries(Array.from({ length: 6 }, (_, n) => [String(400 + n), [`P${n}`, "prismatic"]])) },
       champions: { Ashe: [...picks.champions.Ashe, ...Array.from({ length: 6 }, (_, n) => [400 + n, 0.12 - n * 0.005] as [number, number])] } } as unknown as Picks;
     const ranked = rankAugments(p, "Ashe", []);
     const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
     const r = rerollAdvice(p, ranked, offered, [], { headliner: "Command Line" })!;
     expect(r.hacked).toBe(true);
-    expect(r.cards?.[209]).toBe("reroll");
+    // 209 is the best of the three, 211 the weakest: only 211 says Reroll, 209 Take, 210 waits for the upgraded draw
+    expect(r.cards).toEqual({ 209: "take", 211: "reroll" });
   });
 
   it("offer weights follow pick-rate percentile, only with the champion given (offerWeights, Nico chose 2026-11-28)", () => {
@@ -78,6 +79,26 @@ describe("reroll advice", () => {
     const on = rerollAdvice(picks, ranked, offered, [], { champ: "Ashe", rerolled: [210, 211] })!;
     const even = rerollAdvice(picks, ranked, offered, [], { rerolled: [210, 211] })!;
     expect(on.gain).toBeGreaterThan(even.gain);
+  });
+
+  it("a combo partner's odds follow its offer weight (offerWeights in partnerOdds)", () => {
+    // 60 Gold augments, so the chance a partner is shown stays under the combo cap; G0 is the most picked, G59 the least
+    const many = Array.from({ length: 60 }, (_, n) => 600 + n);
+    const p = {
+      augments: Object.fromEntries(many.map((id, n) => [String(id), [`G${n}`, "gold"]])),
+      champions: { Ashe: many.map((id, n) => [id, 0.05, 50, 0, 0.5, 0.06 - n * 0.001]) },
+      pairs: { Ashe: [[610, 600, 5], [611, 659, 5]] },
+      styles: {},
+    } as unknown as Picks;
+    const taken = [620, 621]; // one regular screen left
+    const pot = () => Object.fromEntries(rankAugments(p, "Ashe", taken, { tier: "gold" }).map((a) => [a.id, a.potential]));
+    const on = pot();
+    RULES.offerWeights.on = false;
+    let even: Record<number, number>;
+    try { even = pot(); } finally { RULES.offerWeights.on = true; }
+    expect(even[610]).toBeCloseTo(even[611], 9);
+    expect(on[610]).toBeGreaterThan(even[610]); // popular partner: offered more often
+    expect(on[611]).toBeLessThan(even[611]); // rare partner: offered less often
   });
 
   it("tracks every card rerolled between two reads, also two at once (rerolledBetween)", () => {

@@ -57,7 +57,7 @@ export default function Download() {
           <div className="download-split">
             <div>
               <b>Shared</b>
-              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length, the result, and which of the ten players you were (no name).</span>
+              <span>Champions, items, augments, runes, summoner spells, kills, deaths, damage, gold, game length, the result, which of the ten players you were (no name), and the augment cards the app read on your screen.</span>
             </div>
             <div>
               <b>Never shared</b>
