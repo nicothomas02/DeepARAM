@@ -36,6 +36,18 @@
     el.className = "status" + (kind ? " " + kind : "");
   }
   const patchArgs = () => (patch === "pbe" ? ["--game-data", "data/pbe"] : []);
+  // Realistic fights (the default) or Simple ones (plain calculation, the engine's realistic=0), the same pick
+  // as the 1v1 page on this device. Shown only once the engine lists the "realistic" setting.
+  const FIGHT_KEY = "deeparam-sim-fight";
+  let fight = "realistic";
+  try { if (localStorage.getItem(FIGHT_KEY) === "simple") fight = "simple"; } catch (e) { /* storage blocked */ }
+  const fightSupported = () => !!meta && (meta.settings || []).some((x) => x.key === "realistic");
+  const simple = () => fight === "simple" && fightSupported();
+  const fightButtons = () => [...document.querySelectorAll("#fightSeg button")];
+  function showFight() {
+    $("fightPair").hidden = !fightSupported();
+    for (const b of fightButtons()) b.setAttribute("aria-checked", String(b.dataset.fight === fight));
+  }
 
   // ---------- data ----------
   const champ = (id) => meta.champions.find((c) => c.id.toLowerCase() === String(id).toLowerCase());
@@ -105,6 +117,7 @@
       setBusy(false);
       if (!r.ok) { status(T("The simulator couldn't load its data:") + " " + r.stderr, "err"); return false; }
       meta = JSON.parse(r.stdout);
+      showFight();
       // Official names in the page's language.
       for (const i of meta.items) i.name = NAME("items", i.id, i.name);
       for (const a of meta.augments) a.name = NAME("augments", a.id, a.name);
@@ -230,12 +243,15 @@
   function setBusy(on) {
     busy = on;
     for (const b of ["runTeam", "popularTeams", "randomAllies", "randomFoes", "allySize", "foeSize", "patchSel"]) if ($(b)) $(b).disabled = on;
+    for (const b of fightButtons()) b.disabled = on;
   }
   function run() {
     if (busy || !meta) return;
     const [you, ...allies] = teams.allies;
     const args = ["--champ", you.id, "--allies", allies.map(entry).join(","), "--team", teams.foes.map(entry).join(","),
       "--trials", String(TRIALS), "--json", ...patchArgs()];
+    const isSimple = simple();
+    if (isSimple) args.push("--set", "realistic=0");
     if (you.custom) {
       args.push("--items", you.items.join(","));
       if (you.augs.length) args.push("--augs", you.augs.join(","));
@@ -246,7 +262,8 @@
       setBusy(false);
       if (!r.ok) { status(T("The simulation failed:") + " " + (r.stderr || T("unknown error")).replace(/^error:\s*/, ""), "err"); return; }
       show(JSON.parse(r.stdout));
-      status(patch === "pbe" ? T("Done, on the PBE patch's numbers.") : T("Done. Change anyone and simulate again."));
+      status((patch === "pbe" ? T("Done, on the PBE patch's numbers.") : T("Done. Change anyone and simulate again.")) +
+        (isSimple ? " " + T("Simple fight: every realism factor is off.") : ""));
     });
   }
   const pct = (x) => Math.round(x * 100) + "%";
@@ -340,6 +357,14 @@
       if (ok) status(patch === "pbe" ? T("PBE patch: the fight now uses the test server's numbers.") : T("Live patch again."));
     });
   });
+  for (const b of fightButtons())
+    b.addEventListener("click", () => {
+      if (busy || b.dataset.fight === fight) return;
+      fight = b.dataset.fight;
+      try { localStorage.setItem(FIGHT_KEY, fight); } catch (e) { /* the pick lasts until the page closes */ }
+      showFight();
+      if (meta && !$("result").hidden) run();  // a fight on screen is fought again the new way
+    });
   try {
     worker = new Worker("sim-worker.js?v=" + (window.REPLAY_VERSION || "0"));
     worker.onmessage = (e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };

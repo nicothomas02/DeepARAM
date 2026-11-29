@@ -285,5 +285,14 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: augment ke-5 dan batas level 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Level musuh (1-18; 21 dengan Superfans); Health, resist, dan damage mereka berasal darinya ditambah build",
  "The recommended build isn't available here.": "Build yang direkomendasikan tidak tersedia di sini.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Level champion-mu (1-18; 21 dengan headliner Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Level champion-mu (1-18; 21 dengan headliner Superfans)",
+ "Realistic": "Realistis",
+ "Simple": "Sederhana",
+ "Simple fight": "Pertarungan sederhana",
+ "Simple fight: every realism factor is off.": "Pertarungan sederhana: semua faktor realisme dimatikan.",
+ "The default setup averaged {v} in a Realistic fight.": "Pengaturan default rata-rata {v} dalam pertarungan realistis.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} dibanding default realistis",
+ "Only Realistic fights can go to The Kitchen.": "Hanya pertarungan realistis yang bisa dikirim ke The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Memainkan pertarungan seperti pemain sungguhan: reaksi tertunda, timing dan pembacaan yang tidak sempurna, dan tanpa tahu apa yang akan terjadi. Default.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Perhitungan murni dengan semua faktor realisme dimatikan, misalnya timing item yang sempurna (Zhonya tepat pada serangan mematikan). Paling cocok untuk membandingkan angka mentah."
 }
