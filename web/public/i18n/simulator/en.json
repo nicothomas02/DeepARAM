@@ -5,6 +5,7 @@
  "(not in its pool)": "(not in its pool)",
  "({n} changed)": "({n} changed)",
  "+{n} shield": "+{n} shield",
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)",
  "1: cast abilities in each champion's recommended combo order; 0: strongest first": "1: cast abilities in each champion's recommended combo order; 0: strongest first",
  "1: each enemy that dies is replaced by a new random champion; 0: the same champion comes back": "1: each enemy that dies is replaced by a new random champion; 0: the same champion comes back",
  "1: each fight runs until your champion dies; 0: fights last the drawn length": "1: each fight runs until your champion dies; 0: fights last the drawn length",

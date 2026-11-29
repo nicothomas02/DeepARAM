@@ -1,11 +1,11 @@
 CXX ?= c++
-CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -pedantic
+CXXFLAGS ?= -std=c++17 -O2 -ffp-contract=off -Wall -Wextra -pedantic
 EMCC ?= em++
 
 SRC := src/sim.cpp src/main.cpp
 HDR := src/sim.hpp src/json.hpp src/rng.hpp
-CHAMP_SRC := src/sim.cpp src/champ.cpp src/champ_main.cpp
-CHAMP_HDR := $(HDR) src/champ.hpp
+CHAMP_SRC := src/sim.cpp src/simio.cpp src/champ.cpp src/champ_main.cpp src/mayhem_main.cpp
+CHAMP_HDR := $(HDR) src/champ.hpp src/simio.hpp src/detmath.hpp
 
 .PHONY: all run test wasm wasm-mayhem clean replay analysis
 
@@ -23,8 +23,8 @@ mayhem_sim: $(CHAMP_SRC) $(CHAMP_HDR)
 sanity_test: src/sim.cpp tests/sanity.cpp $(HDR)
 	$(CXX) $(CXXFLAGS) src/sim.cpp tests/sanity.cpp -o $@
 
-champ_test: src/sim.cpp src/champ.cpp tests/champ_sanity.cpp $(CHAMP_HDR)
-	$(CXX) $(CXXFLAGS) -pthread src/sim.cpp src/champ.cpp tests/champ_sanity.cpp -o $@
+champ_test: src/sim.cpp src/simio.cpp src/champ.cpp tests/champ_sanity.cpp $(CHAMP_HDR)
+	$(CXX) $(CXXFLAGS) -pthread src/sim.cpp src/simio.cpp src/champ.cpp tests/champ_sanity.cpp -o $@
 
 test: sanity_test champ_test mayhem_sim
 	./sanity_test data/yunara_mayhem.json data/cn_enemy_pool.json
@@ -46,7 +46,7 @@ EMBED_DATA = mayhem_rules champions items augments augment_pools cn_enemy_pool c
 wasm-mayhem: $(CHAMP_SRC) $(CHAMP_HDR)
 	mkdir -p dist dist/embed
 	python3 tools/strip_notes.py dist/embed $(EMBED_DATA:%=data/%.json)
-	$(EMCC) -std=c++17 -O2 -fexceptions $(CHAMP_SRC) -o dist/mayhem_sim.js \
+	$(EMCC) -std=c++17 -O2 -ffp-contract=off -fexceptions $(CHAMP_SRC) -o dist/mayhem_sim.js \
 		-sMODULARIZE -sEXPORT_NAME=MayhemSim -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node \
 		-sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sEXPORTED_RUNTIME_METHODS=callMain,FS \
 		$(foreach f,$(EMBED_DATA),--embed-file dist/embed/$(f).json@data/$(f).json)

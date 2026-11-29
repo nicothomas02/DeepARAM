@@ -100,6 +100,10 @@ struct Scenario {
     // All-champion sim: fight until the champion dies (fightCap seconds at most) instead of
     // for a drawn fight length, and how many enemies a fight has (0 = the enemy pool's size).
     bool untilDeath = false;
+    // 0: continuous time. Above 0: League's server ticks per second (30): your actions start on a tick and
+    // one that ends between ticks finishes on the next (a 0.25 s cast takes 8 ticks), and movement and
+    // damage taken step one tick at a time.
+    double tickHz = 0;
     bool onFire = false;  // Mayhem's On Fire! buff on your champion
     bool randomRespawn = true;  // a fallen enemy from the pool is replaced by a new random champion
     double fightCap = 90, deathDamageScale = 1;

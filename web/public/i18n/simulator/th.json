@@ -295,5 +295,6 @@
  "Only Realistic fights can go to The Kitchen.": "ส่งไปยัง The Kitchen ได้เฉพาะการต่อสู้แบบสมจริง",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "ต่อสู้แบบที่ผู้เล่นจริงเล่น: ตอบสนองช้า จังหวะและการอ่านเกมไม่สมบูรณ์ และไม่รู้ว่าจะเกิดอะไรต่อ เป็นค่าเริ่มต้น",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "คำนวณตรง ๆ โดยปิดปัจจัยความสมจริงทั้งหมด เช่น ใช้ไอเทมได้จังหวะพอดี (Zhonya ตรงกับดาเมจที่จะฆ่าพอดี) เหมาะสำหรับเทียบตัวเลขดิบ",
- "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: การต่อสู้สมจริง (อัตราการโจมตีจากเกมจริง สกิลช็อตที่ถูกหลบ สกิลศัตรูที่พลาด) 0: คำนวณแบบง่าย ใช้ทุกจังหวะโจมตีและโดนทุกครั้ง"
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: การต่อสู้สมจริง (อัตราการโจมตีจากเกมจริง สกิลช็อตที่ถูกหลบ สกิลศัตรูที่พลาด) 0: คำนวณแบบง่าย ใช้ทุกจังหวะโจมตีและโดนทุกครั้ง",
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: เวลาต่อเนื่อง; 30: เซิร์ฟเวอร์ติกของ League (การกระทำเริ่มบนติก และการกระทำที่จบระหว่างติกจะเสร็จในติกถัดไป)"
 }

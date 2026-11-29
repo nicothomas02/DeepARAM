@@ -579,7 +579,8 @@
     for (const k of BASIC_KEYS) if (byKey.has(k)) box.append(field(byKey.get(k), false));  // short names only; Advanced settings explain each
     const grid = $("advGrid");
     grid.textContent = "";
-    const placed = new Set([...BASIC_KEYS, ...DUMMY_KEYS, "team_size", "realistic"]);  // realistic: the Fight switch up top
+    // realistic: the Fight switch up top. tick_hz: server ticks stay off on the site until the archive check backs them.
+    const placed = new Set([...BASIC_KEYS, ...DUMMY_KEYS, "team_size", "realistic", "tick_hz"]);
     const groups = ADVANCED.map(([name, keys]) => {
       keys.forEach((k) => placed.add(k));
       return [name, keys.filter((k) => byKey.has(k))];
