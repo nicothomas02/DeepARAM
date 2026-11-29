@@ -84,6 +84,7 @@ var DeepEngine = (() => {
     SHIELD_ITEMS: () => SHIELD_ITEMS,
     SHIFT_ORDER_GAIN: () => SHIFT_ORDER_GAIN,
     SHIFT_SWAP_MIN: () => SHIFT_SWAP_MIN,
+    SIM_KIT_SHORT: () => SIM_KIT_SHORT,
     SLOT_AUGMENTS: () => SLOT_AUGMENTS,
     SPELL_AUGMENTS: () => SPELL_AUGMENTS,
     STACKING: () => STACKING,
@@ -4556,6 +4557,88 @@ var DeepEngine = (() => {
     },
     about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.",
     made: "2026-11-29"
+  };
+
+  // src/data/sim-kit-short.json
+  var sim_kit_short_default = {
+    about: "Champions whose simulated share of team damage stays under the real share at every attack rate (fit_rates.py verdict 'too low at every rate'): value = the gap at the full rate, points (simulated minus real). Made by research/deep-review/sim-vs-real/kit_short.py; aggregates only.",
+    champions: {
+      akali: -1.9,
+      aurora: -2.3,
+      belveth: -0.4,
+      braum: -4.2,
+      briar: -4.2,
+      darius: -1.2,
+      diana: -4.1,
+      drmundo: -3.7,
+      ekko: -2,
+      elise: -7.3,
+      evelynn: -4.4,
+      ezreal: -1.8,
+      fiora: -0.5,
+      galio: -1.2,
+      gnar: -0.7,
+      gragas: -0.8,
+      graves: -4.8,
+      gwen: -7,
+      jarvaniv: -0.8,
+      jhin: -5,
+      kaisa: -1.8,
+      karma: -3,
+      kassadin: -1.7,
+      katarina: -0.9,
+      khazix: -1.9,
+      leona: -5,
+      lillia: -1.9,
+      lissandra: -4,
+      locke: -2.9,
+      lux: -2.8,
+      malphite: -0.5,
+      malzahar: -3.5,
+      maokai: -5.9,
+      mel: -9.3,
+      milio: -2.8,
+      missfortune: -0.2,
+      mordekaiser: -3.3,
+      naafiri: -2.1,
+      nidalee: -1.4,
+      nilah: -2.4,
+      ornn: -3.5,
+      pantheon: -2.7,
+      qiyana: -1.1,
+      rammus: -4.8,
+      rell: -5.3,
+      renekton: -0.5,
+      rumble: -6.5,
+      sett: -6,
+      shaco: -0.4,
+      shen: -3.4,
+      singed: -4.2,
+      sion: -2.6,
+      sivir: -2.2,
+      sona: -1.6,
+      sylas: -0.6,
+      syndra: -1.5,
+      tahmkench: -2.5,
+      taliyah: -2.5,
+      talon: -1.4,
+      teemo: -2,
+      thresh: -3.9,
+      trundle: -0.4,
+      twistedfate: -6.5,
+      udyr: -2.9,
+      velkoz: -7.9,
+      vex: -4.1,
+      vi: -2.2,
+      viktor: -1.7,
+      volibear: -1.1,
+      xinzhao: -0.5,
+      yuumi: -1.5,
+      zaahen: -0.9,
+      ziggs: -2.6,
+      zilean: -2.2,
+      zoe: -0.9
+    }
   };
 
   // src/data/augment-opens.json
@@ -13977,6 +14060,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
+    simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights, research/breakpoints/converter_timing.py). Double Tap doubles on-hit only on basic attacks that crit (augment text), so Runaan's bolts never double: Runaan's gains -0.2 pts on average (2+ on 5 of 50 champions) and had been rushed first on 15 marksmen; Kraken Slayer +0.3 (4 of 50); Blade of the Ruined King +6.8 (45 of 47: its % current Health on-hit doubles on crits), first slot on 46 of 50. Champions without a simulator row keep the rule as before. Estimated." },
     augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Damage only, estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
@@ -14720,6 +14804,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var LEAN_IN = augment_lean_in_default.pairs;
   var UPGRADE_TIMING = upgrade_timing_default.augments;
+  var SIM_KIT_SHORT = new Set(Object.keys(sim_kit_short_default.champions));
   var CONVERTER_TIMING = converter_timing_default.augments;
   var CONVERTER_GAIN = 2;
   var AUGMENT_OPENS = augment_opens_default.augments;
@@ -15414,6 +15499,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const convPays = (a, i) => {
       const r = convRow(a, i);
       if (!r) return void 0;
+      if (RULES.simKitShort.on && SIM_KIT_SHORT.has(champKey(game.champ)) && !ownIds.has(ownedId(i))) {
+        applied("simKitShort");
+        return false;
+      }
       return r.slot !== null && (r.gain === null || r.gain >= CONVERTER_GAIN) ? r.slot : false;
     };
     const boughtIds = new Set((champ0?.bought ?? []).map(([i]) => ownedId(i)));

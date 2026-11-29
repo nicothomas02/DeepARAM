@@ -134,14 +134,31 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     }
   }, 300_000);
 
-  it("where it pays, Runaan's waits for the slot the simulator gives (Ezreal: 2nd, after his first item)", async () => {
+  it("where it pays, the item waits for the slot the simulator gives (Jhin: Blade of the Ruined King from his 4th item)", async () => {
+    const { k } = await get();
+    const botrk = item(k, "Blade of The Ruined King");
+    const row = E.CONVERTER_TIMING["2010"].jhin[String(botrk)];
+    expect(row.slot).toBe(4);
+    const { out } = await path("Jhin", ["Double Tap"]);
+    // bought from that slot on, never before it
+    expect(legs(out, k).indexOf(botrk)).toBeGreaterThanOrEqual(row.slot! - 1);
+  }, 120_000);
+
+  it("no Runaan's on Ezreal or Miss Fortune: the simulator's kit is short of their real damage, so its gain doesn't count (simKitShort, Nico 2026-11-29)", async () => {
     const { k } = await get();
     const runaan = item(k, "Runaan's Hurricane");
-    const row = E.CONVERTER_TIMING["2010"].ezreal[String(runaan)];
-    expect(row.slot).toBe(2);
-    const { out } = await path("Ezreal", ["Double Tap"]);
-    expect(legs(out, k).indexOf(runaan)).toBe(row.slot! - 1);
-    expect(out.why[out.path.findIndex((x) => E.ownedId(E.itemId(x.icon)) === runaan)]).toContain("simulator, estimated");
+    for (const c of ["Ezreal", "MissFortune"]) {
+      expect(E.SIM_KIT_SHORT.has(c.toLowerCase()), c).toBe(true);
+      expect(legs((await path(c, ["Double Tap"])).out, k), c).not.toContain(runaan);
+    }
+    // a champion the simulator matches keeps its timed item (Ashe: Runaan's, her players list it)
+    expect(E.SIM_KIT_SHORT.has("ashe")).toBe(false);
+  }, 120_000);
+
+  it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
+    const { k } = await get();
+    E.RULES.simKitShort.on = false;
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
