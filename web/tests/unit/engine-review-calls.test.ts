@@ -322,3 +322,22 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     }
   }, 120_000);
 });
+
+describe("a pooled augment -> item pattern counts only where the champion's own kind builds it (pairOwnKind, self-play 2026-11-29)", () => {
+  const offered = (out: unknown) => JSON.stringify(out).includes("Overlord's Bloodmail");
+  it("Sylas and Amumu with Steel Your Heart aren't shown Overlord's Bloodmail (mages build it 4% with the augment)", async () => {
+    for (const champ of ["Sylas", "Amumu"]) expect(offered((await path(champ, ["Steel Your Heart"])).out), champ).toBe(false);
+  }, 120_000);
+  it("physical-damage champions keep it (49% of their holders build it)", async () => {
+    for (const champ of ["Darius", "Sett"]) expect(offered((await path(champ, ["Steel Your Heart"])).out), champ).toBe(true);
+  }, 120_000);
+  it("the reason line carries the kind's own numbers", () => {
+    const p = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Steel Your Heart" && x.itemName === "Overlord's Bloodmail")!;
+    expect(E.pairFits(p, { ap: 0.99, ad: 0.01 })).toBe(false);
+    expect(E.augmentItemWhy(E.pairOfKind(p, { ap: 0, ad: 1 }))).toMatch(/49% of players build Overlord's Bloodmail \(27% without it\)/);
+  });
+  it("is a switch: off, Sylas is shown it again", async () => {
+    E.RULES.pairOwnKind.on = false;
+    try { expect(offered((await path("Sylas", ["Steel Your Heart"])).out)).toBe(true); } finally { E.RULES.pairOwnKind.on = true; }
+  }, 120_000);
+});

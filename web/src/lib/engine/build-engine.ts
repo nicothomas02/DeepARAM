@@ -69,6 +69,7 @@ export const RULES: Record<string, Rule> = {
   mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
+  pairOwnKind: { source: "data", on: true, why: "A pooled augment -> item pattern needs the champion's own kind (mages, mixed, physical-damage, by typeShare) to build the item at least as often as the least-built approved pair (12%, Overflow -> Actualizer), and its numbers are the kind's own: Steel Your Heart -> Overlord's Bloodmail is 21% pooled, carried by physical-damage holders (63 of 129), 4% on mages (9 of 214), so Amumu, Maokai and Sylas were shown it as a real swap (practice game self-play 2026-11-29; data/augment-items.json classes)." },
   pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
@@ -1123,7 +1124,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
         .sort((x, y) => y.rate - x.rate)
         .filter((x, n, all) => taken.includes(x.augment) && k.recipes[x.item] && !own.some((it) => itemId(it.icon) === x.item) && !skip.has(x.item) && fitsPair(x)
           && all.findIndex((y) => y.augment === x.augment && taken.includes(y.augment) && k.recipes[y.item] && !own.some((it) => itemId(it.icon) === y.item) && !skip.has(y.item) && fitsPair(y)) === n)
-        .map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${220000 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(x), augments: [x.augment] }))
+        .map((x) => ({ name: k.recipes[x.item][0], icon: `${prefix}${220000 + x.item}.png`, when: `With ${x.augmentName}`, why: augmentItemWhy(pairOfKind(x, champ?.typeShare)), augments: [x.augment] }))
     : [];
   // Every other augment you took: items its holders finish clearly more often than the same champion's players
   // without it (EB-shrunk build pull >= SHIFT_SWAP_MIN). The pulls are over all champions, so an item must also match
@@ -1256,7 +1257,21 @@ export const AUGMENT_ITEMS: AugmentItem[] = (augmentItemsData.pairs as AugmentIt
 export function pairFits(p: Pick<AugmentItem, "classes">, typeShare: { ap: number; ad: number } | undefined): boolean | null {
   if (!RULES.pairFits.on || !typeShare || typeShare.ap + typeShare.ad <= 0) return null;
   const kind = typeShare.ap >= 0.8 ? "ap" : typeShare.ap <= 0.2 ? "ad" : "mixed";
-  return p.classes?.[kind]?.fits ?? null;
+  const c = p.classes?.[kind];
+  // pairOwnKind: the share that builds it among holders of this kind must reach the lowest pooled share the list was
+  // approved with (Overflow -> Actualizer, 12%): Steel Your Heart -> Overlord's Bloodmail is 21% pooled, carried by
+  // physical-damage holders (63 of 129), and 4% on mages (9 of 214), so Amumu, Maokai and Sylas were shown it
+  if (RULES.pairOwnKind.on && c?.fits && c.holders >= 10 && c.built / c.holders < PAIR_MIN_RATE) return false;
+  return c?.fits ?? null;
+}
+/** The lowest pooled share of holders building the item among the approved augment -> item pairs (pairOwnKind). */
+export const PAIR_MIN_RATE = Math.min(...(augmentItemsData.pairs as AugmentItem[]).map((p) => p.rate));
+/** The same sentence with the numbers of the champion's own kind (ap / mixed / ad) where the archive has them. */
+export function pairOfKind<T extends Pick<AugmentItem, "classes" | "rate" | "base">>(p: T, typeShare: { ap: number; ad: number } | undefined): T {
+  if (!RULES.pairOwnKind.on || !typeShare || typeShare.ap + typeShare.ad <= 0) return p;
+  const kind = typeShare.ap >= 0.8 ? "ap" : typeShare.ap <= 0.2 ? "ad" : "mixed";
+  const c = p.classes?.[kind];
+  return c && c.holders >= 10 ? { ...p, rate: c.built / c.holders, base: c.base } : p;
 }
 const PAYOFF_WORD: Record<string, string> = { dmg: "damage", heal: "healing", mitig: "damage mitigated" };
 /** "With Draw Your Sword, 19% of players build Death's Dance (2% without it)." Payoff words only where measured. */
@@ -1585,11 +1600,12 @@ const METRIC_WORD: Record<string, string> = { damage: "damage to champions", hea
  * build it; the kit explains it (10 items only, and only on the right side of the trait); what it does (archive,
  * estimated). Never a win rate.
  */
-export function whyBest(id: number, champ: string, name: string, taken: number[], why: WhyData | null | undefined, profiles?: Profiles | null): { text: string; kind: "augment" | "follow" | "kit" | "does"; estimated?: boolean } | null {
+export function whyBest(id: number, champ: string, name: string, taken: number[], why: WhyData | null | undefined, profiles?: Profiles | null, typeShare?: { ap: number; ad: number }): { text: string; kind: "augment" | "follow" | "kit" | "does"; estimated?: boolean } | null {
   if (!RULES.whyBest.on) return null;
   const b = base(id);
-  const aug = [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).find((p) => p.item === b && taken.includes(p.augment));
-  if (aug && RULES.augmentItems.on) return { text: augmentItemWhy(aug), kind: "augment" };
+  // pairOwnKind: a pattern the champion's own kind doesn't build isn't its reason, and the sentence carries the kind's numbers
+  const aug = [...AUGMENT_ITEMS].sort((x, y) => y.rate - x.rate).find((p) => p.item === b && taken.includes(p.augment) && pairFits(p, typeShare) !== false);
+  if (aug && RULES.augmentItems.on) return { text: augmentItemWhy(pairOfKind(aug, typeShare)), kind: "augment" };
   const alias = keyIn(why?.follow, champ);
   if (alias && (why!.follow[alias][String(b)] ?? 0) >= 0.5) return { text: `Built by most ${name} players.`, kind: "follow" };
   const trait = why?.kit[String(b)];
@@ -2115,7 +2131,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     const isCrit = (it: Named) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
     const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
     const synergy = (it: Named) => {
-      const w = RULES.whyBest.on ? whyBest(itemId(it.icon), game.champ, it.name, taken, whyData, profiles)?.kind : undefined;
+      const w = RULES.whyBest.on ? whyBest(itemId(it.icon), game.champ, it.name, taken, whyData, profiles, champ?.typeShare)?.kind : undefined;
       return (w === "augment" ? 4 : w === "kit" ? 2 : 0) + (isCrit(it) ? 0 : 1);
     };
     const usedIds = new Set([...(champ?.items ?? []), ...slotRows.map((r) => r.it)].map((it) => itemId(it.icon)));
@@ -3007,7 +3023,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   tips.sort((x, y) => x.rank - y.rank);
 
   const reasons = path.map((it) => {
-    const r = whyBest(itemId(it.icon), game.champ, champ?.name ?? game.champ, taken, whyData, profiles);
+    const r = whyBest(itemId(it.icon), game.champ, champ?.name ?? game.champ, taken, whyData, profiles, champ?.typeShare);
     if (r) applied("whyBest");
     return r;
   });
