@@ -434,3 +434,62 @@ describe("own players' items need a share of the champion's games too (OWN_ITEM_
     expect((ez.bought ?? []).length).toBeGreaterThan(0);
   });
 });
+
+// Nico 2026-11-29 (archive replay via thread "Auto-build app test cases from past matches"): "Heartsteel would make
+// most sense for tank builds. For AP, lich bane", then "After the core" for Lich Bane on AP champions.
+describe("Ethereal Weapon's Lich Bane: never on tanks, after the core on AP champions (tankConverter, converterLater)", () => {
+  const EW = 1029;
+  async function ids(champ: string, items: number[], taken: number[], level: number) {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items, level, t: 480, gold: 1500 }, taken });
+    return { out, ids: out.path.map((x) => E.itemId(x.icon)) };
+  }
+  it("Nautilus and Braum get no Lich Bane, Braum keeps Heartsteel", { timeout: 60000 }, async () => {
+    const n = await ids("Nautilus", [3020], [1156, EW], 10);
+    expect(n.ids).not.toContain(3100);
+    const b = await ids("Braum", [3084, 3083], [2102, EW], 10);
+    expect(b.ids).not.toContain(3100);
+    expect(b.ids).toContain(3084);
+  });
+  it("Lux keeps Lich Bane, right after the core", async () => {
+    const l = await ids("Lux", [3158, 1058], [2100, 1318, EW], 11);
+    const at = l.ids.indexOf(3100);
+    expect(at).toBeGreaterThanOrEqual(0);
+    expect(at).toBeGreaterThanOrEqual(l.out.coreLen);
+    expect(l.out.rules).toContain("converterLater");
+  });
+  it("both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none", async () => {
+    E.RULES.tankConverter.on = false;
+    E.RULES.converterLater.on = false;
+    try {
+      expect((await ids("Lux", [3158, 1058], [2100, 1318, EW], 11)).ids).not.toContain(3100);
+      E.RULES.converterLater.on = true;
+      const b = await ids("Braum", [3084, 3083], [2102, EW], 10);
+      expect(b.ids).toContain(3100);
+    } finally {
+      E.RULES.tankConverter.on = true;
+      E.RULES.converterLater.on = true;
+    }
+  });
+});
+
+// Nico 2026-11-29 (review flag 9): escAPADe's Lich Bane on Jhin, Nashor's Tooth on Graves and Kha'Zix: "the ap scaling
+// passive can be hard to justify ... don't attack often enough to make nashor viable (unless purist caster)".
+describe("escAPADe opens no on-hit AP item on kit-short marksmen and assassins (simKitShort)", () => {
+  const ESCAPADE = 1206, PURIST = 2018;
+  async function ids(champ: string, taken: number[], items: number[] = [], level = 11) {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    return E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items, level, t: 600 }, taken }).path.map((x) => E.itemId(x.icon));
+  }
+  it("Jhin gets no Lich Bane, Graves and Kha'Zix no Nashor's Tooth", { timeout: 60000 }, async () => {
+    expect(await ids("Jhin", [ESCAPADE])).not.toContain(3100);
+    expect(await ids("Jhin", [ESCAPADE], [3006, 6676, 3031], 13)).not.toContain(3100);
+    expect(await ids("Graves", [ESCAPADE])).not.toContain(3115);
+    expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
+  });
+  it("with Purist - Caster, Nashor's Tooth can come back", async () => {
+    expect(await ids("Khazix", [ESCAPADE, PURIST])).toContain(3115);
+  });
+});
