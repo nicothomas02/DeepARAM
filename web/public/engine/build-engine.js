@@ -24,6 +24,7 @@ var DeepEngine = (() => {
   __export(build_engine_exports, {
     ALLY_AUGMENTS: () => ALLY_AUGMENTS,
     AUGMENT_ITEMS: () => AUGMENT_ITEMS,
+    AUGMENT_OPENS: () => AUGMENT_OPENS,
     AUGMENT_SCREENS: () => AUGMENT_SCREENS,
     AUGMENT_SHIFT: () => AUGMENT_SHIFT,
     BACK_TO_BASICS: () => BACK_TO_BASICS,
@@ -4553,6 +4554,3737 @@ var DeepEngine = (() => {
     },
     about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.",
     made: "2026-11-29"
+  };
+
+  // src/data/augment-opens.json
+  var augment_opens_default = {
+    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision (simulator, estimated; research/breakpoints/opens_rule.py). Pairs real holders contradict are left out.",
+    augments: {
+      "1030": {
+        alistar: {
+          alts: [],
+          gain: 2.9,
+          item: 2065,
+          slot: 3,
+          vs: 2502
+        },
+        amumu: {
+          alts: [
+            3102,
+            4628
+          ],
+          gain: 2.7,
+          item: 4629,
+          slot: 4,
+          vs: 6696
+        },
+        annie: {
+          alts: [],
+          gain: 4.9,
+          item: 2522,
+          slot: 2,
+          vs: 6653
+        },
+        blitzcrank: {
+          alts: [
+            3504,
+            3116
+          ],
+          gain: 5.9,
+          item: 6621,
+          slot: 2,
+          vs: 3119
+        },
+        braum: {
+          alts: [
+            3102,
+            3157,
+            3116
+          ],
+          gain: 7.5,
+          item: 2522,
+          slot: 2,
+          vs: 3083
+        },
+        chogath: {
+          alts: [],
+          gain: 2.2,
+          item: 6616,
+          slot: 3,
+          vs: 2502
+        },
+        ekko: {
+          alts: [],
+          gain: 7,
+          item: 2522,
+          slot: 2,
+          vs: 4645
+        },
+        evelynn: {
+          alts: [
+            2522
+          ],
+          gain: 20.5,
+          item: 6657,
+          slot: 3,
+          vs: 3089
+        },
+        jax: {
+          alts: [],
+          gain: 8.5,
+          item: 2522,
+          slot: 3,
+          vs: 6333
+        },
+        karma: {
+          alts: [],
+          gain: 2.9,
+          item: 8010,
+          slot: 4,
+          vs: 3118
+        },
+        kassadin: {
+          alts: [],
+          gain: 2.3,
+          item: 4646,
+          slot: 2,
+          vs: 3003
+        },
+        katarina: {
+          alts: [
+            3137,
+            2503,
+            4629
+          ],
+          gain: 5.8,
+          item: 6655,
+          slot: 4,
+          vs: 6333
+        },
+        kayle: {
+          alts: [],
+          gain: 2.7,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        kogmaw: {
+          alts: [
+            4005,
+            124011
+          ],
+          gain: 4.5,
+          item: 8010,
+          slot: 3,
+          vs: 3085
+        },
+        locke: {
+          alts: [],
+          gain: 8.3,
+          item: 2522,
+          slot: 2,
+          vs: 4645
+        },
+        maokai: {
+          alts: [
+            3102,
+            3152
+          ],
+          gain: 4.6,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        milio: {
+          alts: [],
+          gain: 6.3,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        morgana: {
+          alts: [],
+          gain: 2.4,
+          item: 6621,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [],
+          gain: 4.8,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        nautilus: {
+          alts: [],
+          gain: 4.5,
+          item: 6616,
+          slot: 3,
+          vs: 2502
+        },
+        rakan: {
+          alts: [
+            3157,
+            2522,
+            124011
+          ],
+          gain: 13.9,
+          item: 3102,
+          slot: 3,
+          vs: 2502
+        },
+        sejuani: {
+          alts: [],
+          gain: 4,
+          item: 3504,
+          slot: 2,
+          vs: 3083
+        },
+        sona: {
+          alts: [],
+          gain: 2.9,
+          item: 4629,
+          slot: 4,
+          vs: 123430
+        },
+        soraka: {
+          alts: [
+            3157
+          ],
+          gain: 6,
+          item: 3102,
+          slot: 4,
+          vs: 123430
+        },
+        taliyah: {
+          alts: [
+            4005
+          ],
+          gain: 6.2,
+          item: 4633,
+          slot: 2,
+          vs: 6653
+        },
+        taric: {
+          alts: [],
+          gain: 4.9,
+          item: 4005,
+          slot: 2,
+          vs: 3119
+        },
+        thresh: {
+          alts: [
+            124011,
+            3102,
+            3157
+          ],
+          gain: 9.5,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        udyr: {
+          alts: [
+            2522
+          ],
+          gain: 10.4,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        xerath: {
+          alts: [],
+          gain: 7.7,
+          item: 2522,
+          slot: 4,
+          vs: 4628
+        },
+        xinzhao: {
+          alts: [],
+          gain: 3.9,
+          item: 3100,
+          slot: 2,
+          vs: 2510
+        },
+        zac: {
+          alts: [],
+          gain: 5.4,
+          item: 3116,
+          slot: 2,
+          vs: 2502
+        }
+      },
+      "1048": {
+        aatrox: {
+          alts: [
+            6673
+          ],
+          gain: 2.3,
+          item: 2523,
+          slot: 2,
+          vs: 6333
+        },
+        ambessa: {
+          alts: [],
+          gain: 2.7,
+          item: 3046,
+          slot: 4,
+          vs: 3161
+        },
+        annie: {
+          alts: [
+            3508
+          ],
+          gain: 5.2,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        aurelionsol: {
+          alts: [
+            3039,
+            3046,
+            2523
+          ],
+          gain: 4.3,
+          item: 3095,
+          slot: 4,
+          vs: 6657
+        },
+        bard: {
+          alts: [],
+          gain: 3.8,
+          item: 3508,
+          slot: 2,
+          vs: 3100
+        },
+        brand: {
+          alts: [
+            3033
+          ],
+          gain: 2.6,
+          item: 6673,
+          slot: 3,
+          vs: 3116
+        },
+        braum: {
+          alts: [],
+          gain: 2.6,
+          item: 123430,
+          slot: 3,
+          vs: 2502
+        },
+        cassiopeia: {
+          alts: [
+            6675
+          ],
+          gain: 5.5,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        chogath: {
+          alts: [],
+          gain: 5,
+          item: 6673,
+          slot: 3,
+          vs: 2502
+        },
+        drmundo: {
+          alts: [],
+          gain: 4.1,
+          item: 123430,
+          slot: 4,
+          vs: 2517
+        },
+        elise: {
+          alts: [],
+          gain: 5.4,
+          item: 6675,
+          slot: 4,
+          vs: 3089
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 7.1,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        gragas: {
+          alts: [],
+          gain: 4.2,
+          item: 6675,
+          slot: 3,
+          vs: 3089
+        },
+        hecarim: {
+          alts: [],
+          gain: 2.6,
+          item: 3046,
+          slot: 3,
+          vs: 2517
+        },
+        heimerdinger: {
+          alts: [
+            3033,
+            6673,
+            3046
+          ],
+          gain: 4.2,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        hwei: {
+          alts: [],
+          gain: 5.1,
+          item: 6675,
+          slot: 2,
+          vs: 6653
+        },
+        illaoi: {
+          alts: [],
+          gain: 3.5,
+          item: 123430,
+          slot: 4,
+          vs: 6333
+        },
+        janna: {
+          alts: [],
+          gain: 3.8,
+          item: 3033,
+          slot: 2,
+          vs: 2526
+        },
+        kaisa: {
+          alts: [
+            2512,
+            3094
+          ],
+          gain: 21.6,
+          item: 6673,
+          slot: 2,
+          vs: 4645
+        },
+        karthus: {
+          alts: [],
+          gain: 3.3,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        kennen: {
+          alts: [
+            3036
+          ],
+          gain: 3.2,
+          item: 123430,
+          slot: 4,
+          vs: 3157
+        },
+        ksante: {
+          alts: [],
+          gain: 6.1,
+          item: 123430,
+          slot: 2,
+          vs: 2502
+        },
+        lillia: {
+          alts: [],
+          gain: 4,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        lissandra: {
+          alts: [],
+          gain: 2,
+          item: 6675,
+          slot: 4,
+          vs: 3157
+        },
+        locke: {
+          alts: [],
+          gain: 2.2,
+          item: 3036,
+          slot: 4,
+          vs: 4646
+        },
+        lulu: {
+          alts: [
+            123430
+          ],
+          gain: 4.7,
+          item: 6675,
+          slot: 4,
+          vs: 3153
+        },
+        lux: {
+          alts: [],
+          gain: 3.2,
+          item: 3508,
+          slot: 4,
+          vs: 3118
+        },
+        malzahar: {
+          alts: [
+            2512,
+            3046,
+            3039
+          ],
+          gain: 4.5,
+          item: 3033,
+          slot: 2,
+          vs: 3116
+        },
+        maokai: {
+          alts: [],
+          gain: 3.7,
+          item: 123430,
+          slot: 4,
+          vs: 3004
+        },
+        milio: {
+          alts: [],
+          gain: 3.3,
+          item: 6675,
+          slot: 3,
+          vs: 3504
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 2.3,
+          item: 3095,
+          slot: 2,
+          vs: 4633
+        },
+        morgana: {
+          alts: [
+            2512,
+            3095,
+            3046
+          ],
+          gain: 6.6,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
+        nasus: {
+          alts: [
+            3094
+          ],
+          gain: 6.9,
+          item: 123430,
+          slot: 2,
+          vs: 6653
+        },
+        neeko: {
+          alts: [],
+          gain: 2.9,
+          item: 123430,
+          slot: 4,
+          vs: 3118
+        },
+        olaf: {
+          alts: [],
+          gain: 2.2,
+          item: 123430,
+          slot: 2,
+          vs: 6631
+        },
+        poppy: {
+          alts: [
+            3095
+          ],
+          gain: 2.6,
+          item: 6675,
+          slot: 4,
+          vs: 126697
+        },
+        rakan: {
+          alts: [
+            3033,
+            2512,
+            2523
+          ],
+          gain: 5.3,
+          item: 3039,
+          slot: 3,
+          vs: 2502
+        },
+        rell: {
+          alts: [
+            123430
+          ],
+          gain: 6.5,
+          item: 3039,
+          slot: 3,
+          vs: 2502
+        },
+        sejuani: {
+          alts: [],
+          gain: 3.3,
+          item: 3094,
+          slot: 3,
+          vs: 2502
+        },
+        seraphine: {
+          alts: [
+            3094
+          ],
+          gain: 4,
+          item: 3039,
+          slot: 3,
+          vs: 3116
+        },
+        shyvana: {
+          alts: [
+            3036
+          ],
+          gain: 4.6,
+          item: 6675,
+          slot: 2,
+          vs: 2510
+        },
+        sion: {
+          alts: [],
+          gain: 9.5,
+          item: 3039,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [],
+          gain: 2.5,
+          item: 6675,
+          slot: 2,
+          vs: 3083
+        },
+        soraka: {
+          alts: [
+            6675
+          ],
+          gain: 3.8,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        swain: {
+          alts: [],
+          gain: 7.1,
+          item: 3039,
+          slot: 2,
+          vs: 2502
+        },
+        taliyah: {
+          alts: [],
+          gain: 2.4,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        thresh: {
+          alts: [
+            123430,
+            3033,
+            3039
+          ],
+          gain: 3.7,
+          item: 6673,
+          slot: 3,
+          vs: 2502
+        },
+        veigar: {
+          alts: [],
+          gain: 2.9,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        yasuo: {
+          alts: [],
+          gain: 7.2,
+          item: 3039,
+          slot: 2,
+          vs: 123430
+        },
+        yorick: {
+          alts: [
+            123430
+          ],
+          gain: 4,
+          item: 3039,
+          slot: 3,
+          vs: 6662
+        },
+        yuumi: {
+          alts: [
+            3046,
+            2512,
+            3094
+          ],
+          gain: 6.9,
+          item: 3039,
+          slot: 3,
+          vs: 6621
+        },
+        zaahen: {
+          alts: [],
+          gain: 3.6,
+          item: 123430,
+          slot: 3,
+          vs: 2517
+        },
+        zac: {
+          alts: [],
+          gain: 3.8,
+          item: 3094,
+          slot: 2,
+          vs: 2502
+        },
+        zilean: {
+          alts: [
+            3033,
+            6673,
+            3046
+          ],
+          gain: 5.4,
+          item: 123430,
+          slot: 4,
+          vs: 3003
+        },
+        zyra: {
+          alts: [
+            123430
+          ],
+          gain: 4.7,
+          item: 6675,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "1129": {
+        akali: {
+          alts: [],
+          gain: 8.6,
+          item: 3124,
+          slot: 4,
+          vs: 4646
+        },
+        ekko: {
+          alts: [],
+          gain: 5.4,
+          item: 3124,
+          slot: 4,
+          vs: 3135
+        },
+        gragas: {
+          alts: [],
+          gain: 5.9,
+          item: 3124,
+          slot: 4,
+          vs: 4646
+        },
+        shaco: {
+          alts: [],
+          gain: 3.8,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        soraka: {
+          alts: [],
+          gain: 3.4,
+          item: 3087,
+          slot: 2,
+          vs: 2526
+        },
+        taric: {
+          alts: [],
+          gain: 3.7,
+          item: 3124,
+          slot: 4,
+          vs: 3153
+        },
+        udyr: {
+          alts: [],
+          gain: 4.4,
+          item: 3124,
+          slot: 4,
+          vs: 3118
+        },
+        zilean: {
+          alts: [],
+          gain: 4,
+          item: 3046,
+          slot: 4,
+          vs: 3003
+        }
+      },
+      "1205": {
+        anivia: {
+          alts: [],
+          gain: 4,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        annie: {
+          alts: [
+            3161,
+            6692,
+            3074
+          ],
+          gain: 7.9,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        aurelionsol: {
+          alts: [
+            3031,
+            3508,
+            3087
+          ],
+          gain: 4.8,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        azir: {
+          alts: [
+            3078,
+            3072,
+            3095
+          ],
+          gain: 14.4,
+          item: 3032,
+          slot: 2,
+          vs: 6653
+        },
+        brand: {
+          alts: [
+            3142,
+            6673,
+            4004
+          ],
+          gain: 9.5,
+          item: 3072,
+          slot: 3,
+          vs: 3116
+        },
+        cassiopeia: {
+          alts: [
+            6692,
+            3074,
+            3508
+          ],
+          gain: 11.9,
+          item: 3161,
+          slot: 3,
+          vs: 6653
+        },
+        ezreal: {
+          alts: [],
+          gain: 4.1,
+          item: 6692,
+          slot: 4,
+          vs: 6676
+        },
+        fiddlesticks: {
+          alts: [
+            6692,
+            3161,
+            2517
+          ],
+          gain: 9.1,
+          item: 3074,
+          slot: 2,
+          vs: 6653
+        },
+        fizz: {
+          alts: [],
+          gain: 2.4,
+          item: 6692,
+          slot: 4,
+          vs: 6655
+        },
+        gangplank: {
+          alts: [
+            6672,
+            3124
+          ],
+          gain: 17.4,
+          item: 3302,
+          slot: 3,
+          vs: 3031
+        },
+        gragas: {
+          alts: [],
+          gain: 3.2,
+          item: 3161,
+          slot: 4,
+          vs: 4646
+        },
+        heimerdinger: {
+          alts: [
+            6692,
+            3074,
+            6696
+          ],
+          gain: 6.7,
+          item: 3161,
+          slot: 2,
+          vs: 6653
+        },
+        hwei: {
+          alts: [
+            6696,
+            3074,
+            3179
+          ],
+          gain: 8.8,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        ivern: {
+          alts: [
+            6673,
+            6609,
+            3139
+          ],
+          gain: 16.5,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        karthus: {
+          alts: [
+            3161,
+            6692,
+            3074
+          ],
+          gain: 9,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        kassadin: {
+          alts: [
+            3074
+          ],
+          gain: 2.9,
+          item: 6692,
+          slot: 2,
+          vs: 3003
+        },
+        kennen: {
+          alts: [
+            3087,
+            3508,
+            3072
+          ],
+          gain: 7.5,
+          item: 3031,
+          slot: 4,
+          vs: 3157
+        },
+        leblanc: {
+          alts: [],
+          gain: 2.2,
+          item: 3161,
+          slot: 4,
+          vs: 4646
+        },
+        lillia: {
+          alts: [],
+          gain: 4.5,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        lissandra: {
+          alts: [
+            3074,
+            6696,
+            3179
+          ],
+          gain: 7.4,
+          item: 6692,
+          slot: 4,
+          vs: 3157
+        },
+        lulu: {
+          alts: [
+            6609
+          ],
+          gain: 3,
+          item: 3139,
+          slot: 2,
+          vs: 3504
+        },
+        lux: {
+          alts: [
+            3078,
+            6692
+          ],
+          gain: 5.8,
+          item: 3508,
+          slot: 4,
+          vs: 3118
+        },
+        malzahar: {
+          alts: [
+            4004,
+            3814,
+            3139
+          ],
+          gain: 5.9,
+          item: 6695,
+          slot: 2,
+          vs: 3116
+        },
+        mel: {
+          alts: [],
+          gain: 2.1,
+          item: 3161,
+          slot: 2,
+          vs: 4645
+        },
+        milio: {
+          alts: [
+            6609,
+            6695,
+            4004
+          ],
+          gain: 4.8,
+          item: 3161,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [
+            2523,
+            3095,
+            6673
+          ],
+          gain: 8.9,
+          item: 3072,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [
+            126697,
+            3072,
+            6699
+          ],
+          gain: 2.8,
+          item: 6698,
+          slot: 4,
+          vs: 123430
+        },
+        neeko: {
+          alts: [
+            3087,
+            3032,
+            3078
+          ],
+          gain: 3.8,
+          item: 6696,
+          slot: 4,
+          vs: 3118
+        },
+        rakan: {
+          alts: [
+            6333,
+            126697,
+            6699
+          ],
+          gain: 4.9,
+          item: 3156,
+          slot: 3,
+          vs: 2502
+        },
+        renata: {
+          alts: [
+            3179,
+            3153,
+            3156
+          ],
+          gain: 4.2,
+          item: 3074,
+          slot: 2,
+          vs: 3118
+        },
+        senna: {
+          alts: [
+            6698,
+            3142,
+            6692
+          ],
+          gain: 14.1,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        seraphine: {
+          alts: [
+            3139
+          ],
+          gain: 3.6,
+          item: 3814,
+          slot: 3,
+          vs: 3116
+        },
+        shaco: {
+          alts: [],
+          gain: 2.3,
+          item: 6692,
+          slot: 2,
+          vs: 6676
+        },
+        taliyah: {
+          alts: [],
+          gain: 6.6,
+          item: 3508,
+          slot: 2,
+          vs: 6653
+        },
+        teemo: {
+          alts: [
+            3071
+          ],
+          gain: 3.7,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        tryndamere: {
+          alts: [
+            3095
+          ],
+          gain: 6.6,
+          item: 3508,
+          slot: 3,
+          vs: 3031
+        },
+        varus: {
+          alts: [],
+          gain: 8.1,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        veigar: {
+          alts: [
+            3161,
+            6692
+          ],
+          gain: 6.6,
+          item: 3508,
+          slot: 2,
+          vs: 3003
+        },
+        velkoz: {
+          alts: [
+            6696,
+            6692,
+            3078
+          ],
+          gain: 7.1,
+          item: 3161,
+          slot: 2,
+          vs: 6653
+        },
+        yuumi: {
+          alts: [
+            3031,
+            2517,
+            6698
+          ],
+          gain: 7.9,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        zac: {
+          alts: [],
+          gain: 2.4,
+          item: 2517,
+          slot: 4,
+          vs: 123430
+        },
+        zeri: {
+          alts: [
+            3124,
+            3508,
+            3078
+          ],
+          gain: 27.3,
+          item: 3302,
+          slot: 3,
+          vs: 3031
+        },
+        ziggs: {
+          alts: [
+            3074,
+            3179,
+            6696
+          ],
+          gain: 9.5,
+          item: 6692,
+          slot: 2,
+          vs: 6653
+        },
+        zyra: {
+          alts: [
+            3031,
+            3078,
+            6692
+          ],
+          gain: 7.3,
+          item: 6696,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "1206": {
+        akshan: {
+          alts: [],
+          gain: 2.8,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        aphelios: {
+          alts: [],
+          gain: 2.5,
+          item: 4628,
+          slot: 4,
+          vs: 3085
+        },
+        belveth: {
+          alts: [
+            3087
+          ],
+          gain: 3.5,
+          item: 3115,
+          slot: 2,
+          vs: 3153
+        },
+        briar: {
+          alts: [
+            3100,
+            2503,
+            4633
+          ],
+          gain: 3.5,
+          item: 3118,
+          slot: 2,
+          vs: 6676
+        },
+        corki: {
+          alts: [
+            3118
+          ],
+          gain: 9.9,
+          item: 3115,
+          slot: 2,
+          vs: 3031
+        },
+        fiora: {
+          alts: [
+            123430,
+            2510
+          ],
+          gain: 4.3,
+          item: 3100,
+          slot: 2,
+          vs: 6333
+        },
+        graves: {
+          alts: [],
+          gain: 4.9,
+          item: 3115,
+          slot: 4,
+          vs: 126697
+        },
+        hecarim: {
+          alts: [
+            3087
+          ],
+          gain: 8.7,
+          item: 3115,
+          slot: 3,
+          vs: 2517
+        },
+        illaoi: {
+          alts: [
+            2503,
+            3100
+          ],
+          gain: 4.3,
+          item: 4629,
+          slot: 4,
+          vs: 6333
+        },
+        irelia: {
+          alts: [],
+          gain: 7.1,
+          item: 3115,
+          slot: 2,
+          vs: 3078
+        },
+        jarvaniv: {
+          alts: [
+            3115
+          ],
+          gain: 2.7,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [
+            3137
+          ],
+          gain: 6.5,
+          item: 3102,
+          slot: 2,
+          vs: 6610
+        },
+        jayce: {
+          alts: [
+            123430,
+            2503,
+            3100
+          ],
+          gain: 4.9,
+          item: 2510,
+          slot: 2,
+          vs: 3004
+        },
+        jhin: {
+          alts: [
+            4633,
+            2503,
+            3137
+          ],
+          gain: 9.6,
+          item: 3100,
+          slot: 4,
+          vs: 3094
+        },
+        jinx: {
+          alts: [
+            2503,
+            3003,
+            2522
+          ],
+          gain: 17.8,
+          item: 3118,
+          slot: 2,
+          vs: 3085
+        },
+        khazix: {
+          alts: [
+            3087
+          ],
+          gain: 7.9,
+          item: 3115,
+          slot: 2,
+          vs: 6699
+        },
+        kindred: {
+          alts: [],
+          gain: 9.2,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        leesin: {
+          alts: [],
+          gain: 12.7,
+          item: 3115,
+          slot: 2,
+          vs: 6692
+        },
+        lucian: {
+          alts: [],
+          gain: 5.5,
+          item: 3115,
+          slot: 4,
+          vs: 6696
+        },
+        masteryi: {
+          alts: [],
+          gain: 9,
+          item: 3115,
+          slot: 2,
+          vs: 3153
+        },
+        monkeyking: {
+          alts: [],
+          gain: 6,
+          item: 3124,
+          slot: 3,
+          vs: 2501
+        },
+        nidalee: {
+          alts: [
+            4629,
+            3087,
+            3124
+          ],
+          gain: 9.9,
+          item: 4633,
+          slot: 3,
+          vs: 3089
+        },
+        nocturne: {
+          alts: [
+            3115
+          ],
+          gain: 6.5,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [
+            3157,
+            6621,
+            6657
+          ],
+          gain: 32.4,
+          item: 3102,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [
+            3157,
+            3165,
+            4628
+          ],
+          gain: 22.8,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        qiyana: {
+          alts: [
+            3115
+          ],
+          gain: 3.2,
+          item: 3087,
+          slot: 2,
+          vs: 6696
+        },
+        quinn: {
+          alts: [],
+          gain: 7.2,
+          item: 3115,
+          slot: 4,
+          vs: 3153
+        },
+        reksai: {
+          alts: [
+            3157,
+            3118,
+            4646
+          ],
+          gain: 38.1,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        renekton: {
+          alts: [
+            3115
+          ],
+          gain: 9.7,
+          item: 3087,
+          slot: 2,
+          vs: 6692
+        },
+        rengar: {
+          alts: [
+            3087
+          ],
+          gain: 8.5,
+          item: 3115,
+          slot: 2,
+          vs: 6676
+        },
+        shaco: {
+          alts: [],
+          gain: 2,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        shen: {
+          alts: [
+            3157,
+            2522,
+            3118
+          ],
+          gain: 21.8,
+          item: 3102,
+          slot: 2,
+          vs: 2502
+        },
+        sion: {
+          alts: [
+            3102,
+            3157,
+            2522
+          ],
+          gain: 10.9,
+          item: 3135,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [
+            3157,
+            3135,
+            3116
+          ],
+          gain: 16.4,
+          item: 3102,
+          slot: 2,
+          vs: 3083
+        },
+        smolder: {
+          alts: [],
+          gain: 2.5,
+          item: 4628,
+          slot: 4,
+          vs: 3161
+        },
+        tristana: {
+          alts: [],
+          gain: 4.6,
+          item: 3115,
+          slot: 4,
+          vs: 6675
+        },
+        trundle: {
+          alts: [],
+          gain: 4.4,
+          item: 3102,
+          slot: 2,
+          vs: 2503
+        },
+        twistedfate: {
+          alts: [
+            4005,
+            8010
+          ],
+          gain: 4.4,
+          item: 4633,
+          slot: 3,
+          vs: 3089
+        },
+        twitch: {
+          alts: [
+            2522,
+            3118
+          ],
+          gain: 7.6,
+          item: 123430,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [
+            3087
+          ],
+          gain: 11.2,
+          item: 3124,
+          slot: 4,
+          vs: 3118
+        },
+        varus: {
+          alts: [],
+          gain: 8.8,
+          item: 123430,
+          slot: 3,
+          vs: 3004
+        },
+        vi: {
+          alts: [],
+          gain: 8.8,
+          item: 3115,
+          slot: 2,
+          vs: 6676
+        },
+        viego: {
+          alts: [
+            3087
+          ],
+          gain: 4.3,
+          item: 3115,
+          slot: 2,
+          vs: 3036
+        },
+        volibear: {
+          alts: [],
+          gain: 2.3,
+          item: 123430,
+          slot: 4,
+          vs: 4645
+        },
+        warwick: {
+          alts: [
+            6621,
+            3504
+          ],
+          gain: 8.2,
+          item: 3116,
+          slot: 3,
+          vs: 3065
+        },
+        yasuo: {
+          alts: [],
+          gain: 2.4,
+          item: 3100,
+          slot: 3,
+          vs: 6333
+        },
+        yorick: {
+          alts: [
+            2503,
+            2510,
+            123430
+          ],
+          gain: 11.7,
+          item: 3100,
+          slot: 2,
+          vs: 6610
+        },
+        yunara: {
+          alts: [
+            2510,
+            4633,
+            123430
+          ],
+          gain: 7.6,
+          item: 4628,
+          slot: 2,
+          vs: 3085
+        },
+        zeri: {
+          alts: [
+            3100,
+            3102,
+            3157
+          ],
+          gain: 10.3,
+          item: 123430,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "2016": {
+        alistar: {
+          alts: [],
+          gain: 4.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        ashe: {
+          alts: [
+            3119
+          ],
+          gain: 3.5,
+          item: 6657,
+          slot: 3,
+          vs: 4628
+        },
+        braum: {
+          alts: [
+            2522,
+            2526
+          ],
+          gain: 9.3,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        camille: {
+          alts: [],
+          gain: 3.4,
+          item: 3124,
+          slot: 2,
+          vs: 3074
+        },
+        darius: {
+          alts: [
+            3119
+          ],
+          gain: 7.1,
+          item: 3118,
+          slot: 2,
+          vs: 2502
+        },
+        diana: {
+          alts: [],
+          gain: 2.5,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        ekko: {
+          alts: [],
+          gain: 2.9,
+          item: 3032,
+          slot: 3,
+          vs: 3089
+        },
+        elise: {
+          alts: [],
+          gain: 5.5,
+          item: 6675,
+          slot: 4,
+          vs: 3089
+        },
+        evelynn: {
+          alts: [
+            3110
+          ],
+          gain: 5.7,
+          item: 3119,
+          slot: 2,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 3.7,
+          item: 3124,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [
+            2503
+          ],
+          gain: 5.7,
+          item: 3118,
+          slot: 4,
+          vs: 4633
+        },
+        hecarim: {
+          alts: [],
+          gain: 2.3,
+          item: 3046,
+          slot: 3,
+          vs: 2517
+        },
+        irelia: {
+          alts: [
+            6655
+          ],
+          gain: 2.9,
+          item: 2503,
+          slot: 3,
+          vs: 6333
+        },
+        janna: {
+          alts: [],
+          gain: 2.2,
+          item: 3046,
+          slot: 3,
+          vs: 3504
+        },
+        jax: {
+          alts: [],
+          gain: 3.8,
+          item: 2526,
+          slot: 2,
+          vs: 6610
+        },
+        jayce: {
+          alts: [],
+          gain: 2.2,
+          item: 2512,
+          slot: 3,
+          vs: 6694
+        },
+        jinx: {
+          alts: [
+            6655,
+            3118
+          ],
+          gain: 5.3,
+          item: 2503,
+          slot: 2,
+          vs: 3085
+        },
+        kaisa: {
+          alts: [
+            3094
+          ],
+          gain: 16.8,
+          item: 2512,
+          slot: 2,
+          vs: 4645
+        },
+        kassadin: {
+          alts: [
+            6672,
+            3302,
+            2503
+          ],
+          gain: 9.2,
+          item: 3124,
+          slot: 3,
+          vs: 3089
+        },
+        kayle: {
+          alts: [],
+          gain: 3,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        khazix: {
+          alts: [],
+          gain: 2,
+          item: 3124,
+          slot: 3,
+          vs: 6694
+        },
+        ksante: {
+          alts: [
+            3118
+          ],
+          gain: 7.4,
+          item: 6655,
+          slot: 2,
+          vs: 2502
+        },
+        leona: {
+          alts: [],
+          gain: 5.7,
+          item: 2522,
+          slot: 3,
+          vs: 2502
+        },
+        locke: {
+          alts: [
+            3091
+          ],
+          gain: 10.2,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        malphite: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        maokai: {
+          alts: [],
+          gain: 3,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        mel: {
+          alts: [
+            6675
+          ],
+          gain: 2.8,
+          item: 3124,
+          slot: 3,
+          vs: 3089
+        },
+        milio: {
+          alts: [],
+          gain: 3.6,
+          item: 3046,
+          slot: 4,
+          vs: 123430
+        },
+        monkeyking: {
+          alts: [],
+          gain: 6.2,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        nautilus: {
+          alts: [],
+          gain: 2,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        ornn: {
+          alts: [],
+          gain: 7.3,
+          item: 6655,
+          slot: 3,
+          vs: 2502
+        },
+        pantheon: {
+          alts: [
+            2526
+          ],
+          gain: 8.2,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [],
+          gain: 3.1,
+          item: 3124,
+          slot: 4,
+          vs: 126697
+        },
+        rammus: {
+          alts: [],
+          gain: 4.6,
+          item: 2526,
+          slot: 2,
+          vs: 3075
+        },
+        rell: {
+          alts: [],
+          gain: 6.6,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        shaco: {
+          alts: [],
+          gain: 2.2,
+          item: 3124,
+          slot: 3,
+          vs: 3031
+        },
+        sion: {
+          alts: [],
+          gain: 2.3,
+          item: 6655,
+          slot: 4,
+          vs: 6676
+        },
+        sona: {
+          alts: [
+            3085
+          ],
+          gain: 2.2,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        soraka: {
+          alts: [],
+          gain: 3.2,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        tahmkench: {
+          alts: [],
+          gain: 4.5,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        taric: {
+          alts: [
+            3118
+          ],
+          gain: 6.1,
+          item: 6655,
+          slot: 3,
+          vs: 2502
+        },
+        udyr: {
+          alts: [],
+          gain: 7.5,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        volibear: {
+          alts: [
+            3118
+          ],
+          gain: 4.7,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        warwick: {
+          alts: [],
+          gain: 3.5,
+          item: 6655,
+          slot: 4,
+          vs: 6333
+        },
+        xinzhao: {
+          alts: [],
+          gain: 5.5,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        yorick: {
+          alts: [
+            6655,
+            3118
+          ],
+          gain: 10.2,
+          item: 2503,
+          slot: 2,
+          vs: 6610
+        }
+      },
+      "2018": {
+        ahri: {
+          alts: [],
+          gain: 5.3,
+          item: 2510,
+          slot: 4,
+          vs: 4646
+        },
+        annie: {
+          alts: [
+            3091,
+            2512
+          ],
+          gain: 7.1,
+          item: 3046,
+          slot: 3,
+          vs: 3116
+        },
+        belveth: {
+          alts: [
+            2510
+          ],
+          gain: 4.1,
+          item: 3095,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [],
+          gain: 4.1,
+          item: 3073,
+          slot: 3,
+          vs: 2517
+        },
+        cassiopeia: {
+          alts: [
+            2512,
+            3032,
+            3091
+          ],
+          gain: 6.1,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        elise: {
+          alts: [],
+          gain: 2.3,
+          item: 3078,
+          slot: 3,
+          vs: 3100
+        },
+        fiddlesticks: {
+          alts: [],
+          gain: 2.5,
+          item: 2510,
+          slot: 4,
+          vs: 3089
+        },
+        heimerdinger: {
+          alts: [],
+          gain: 3.4,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        illaoi: {
+          alts: [
+            3032,
+            6672
+          ],
+          gain: 11.1,
+          item: 3078,
+          slot: 3,
+          vs: 2501
+        },
+        janna: {
+          alts: [],
+          gain: 11.2,
+          item: 3046,
+          slot: 3,
+          vs: 3504
+        },
+        karma: {
+          alts: [
+            3078
+          ],
+          gain: 7.1,
+          item: 2510,
+          slot: 2,
+          vs: 4645
+        },
+        kogmaw: {
+          alts: [],
+          gain: 3.8,
+          item: 6631,
+          slot: 3,
+          vs: 3085
+        },
+        leblanc: {
+          alts: [],
+          gain: 2.5,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        lillia: {
+          alts: [],
+          gain: 2.4,
+          item: 3085,
+          slot: 4,
+          vs: 3116
+        },
+        lissandra: {
+          alts: [],
+          gain: 4.2,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        malzahar: {
+          alts: [],
+          gain: 2.9,
+          item: 3046,
+          slot: 2,
+          vs: 3116
+        },
+        milio: {
+          alts: [],
+          gain: 4,
+          item: 6675,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [
+            2512,
+            3085,
+            3095
+          ],
+          gain: 12.6,
+          item: 3046,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [
+            2512,
+            3091
+          ],
+          gain: 6,
+          item: 3046,
+          slot: 4,
+          vs: 123430
+        },
+        nasus: {
+          alts: [
+            3094
+          ],
+          gain: 7.4,
+          item: 3085,
+          slot: 2,
+          vs: 6653
+        },
+        neeko: {
+          alts: [],
+          gain: 2.9,
+          item: 3078,
+          slot: 4,
+          vs: 3118
+        },
+        rakan: {
+          alts: [
+            6631
+          ],
+          gain: 3.6,
+          item: 2512,
+          slot: 4,
+          vs: 123430
+        },
+        rammus: {
+          alts: [],
+          gain: 3.6,
+          item: 3078,
+          slot: 4,
+          vs: 3153
+        },
+        rengar: {
+          alts: [],
+          gain: 3.1,
+          item: 6675,
+          slot: 3,
+          vs: 3031
+        },
+        riven: {
+          alts: [],
+          gain: 2.5,
+          item: 3073,
+          slot: 4,
+          vs: 3161
+        },
+        rumble: {
+          alts: [],
+          gain: 3.5,
+          item: 3046,
+          slot: 4,
+          vs: 3118
+        },
+        ryze: {
+          alts: [],
+          gain: 4.2,
+          item: 3078,
+          slot: 4,
+          vs: 2522
+        },
+        seraphine: {
+          alts: [
+            3078
+          ],
+          gain: 7.6,
+          item: 2510,
+          slot: 2,
+          vs: 6653
+        },
+        shyvana: {
+          alts: [],
+          gain: 3.7,
+          item: 2512,
+          slot: 4,
+          vs: 6653
+        },
+        tryndamere: {
+          alts: [],
+          gain: 10.9,
+          item: 3078,
+          slot: 2,
+          vs: 3046
+        },
+        varus: {
+          alts: [],
+          gain: 4,
+          item: 3078,
+          slot: 4,
+          vs: 3153
+        },
+        vex: {
+          alts: [],
+          gain: 3.5,
+          item: 2510,
+          slot: 3,
+          vs: 3089
+        },
+        viktor: {
+          alts: [],
+          gain: 8.3,
+          item: 3078,
+          slot: 2,
+          vs: 6653
+        },
+        yorick: {
+          alts: [],
+          gain: 4.8,
+          item: 2510,
+          slot: 2,
+          vs: 6610
+        },
+        yuumi: {
+          alts: [
+            3091,
+            2512,
+            3032
+          ],
+          gain: 19.3,
+          item: 3046,
+          slot: 3,
+          vs: 6621
+        },
+        zilean: {
+          alts: [
+            3087,
+            2512,
+            3091
+          ],
+          gain: 16.9,
+          item: 2510,
+          slot: 2,
+          vs: 4645
+        },
+        zyra: {
+          alts: [
+            3087,
+            3046,
+            3124
+          ],
+          gain: 11.9,
+          item: 3078,
+          slot: 2,
+          vs: 6653
+        }
+      },
+      "3018": {
+        garen: {
+          alts: [],
+          gain: 5.8,
+          item: 123430,
+          slot: 2,
+          vs: 3046
+        },
+        kindred: {
+          alts: [
+            3078
+          ],
+          gain: 7.6,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        },
+        masteryi: {
+          alts: [],
+          gain: 9.2,
+          item: 2523,
+          slot: 2,
+          vs: 3153
+        },
+        quinn: {
+          alts: [
+            6673
+          ],
+          gain: 10.6,
+          item: 2523,
+          slot: 4,
+          vs: 3153
+        },
+        sivir: {
+          alts: [],
+          gain: 4.6,
+          item: 6673,
+          slot: 4,
+          vs: 6675
+        },
+        tristana: {
+          alts: [],
+          gain: 2.9,
+          item: 6673,
+          slot: 4,
+          vs: 6675
+        },
+        tryndamere: {
+          alts: [
+            6673
+          ],
+          gain: 7.4,
+          item: 2523,
+          slot: 2,
+          vs: 3046
+        },
+        twitch: {
+          alts: [],
+          gain: 5.9,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        },
+        varus: {
+          alts: [],
+          gain: 8.7,
+          item: 6673,
+          slot: 4,
+          vs: 3153
+        }
+      },
+      "3058": {
+        aurora: {
+          alts: [],
+          gain: 3.2,
+          item: 3302,
+          slot: 4,
+          vs: 4646
+        },
+        azir: {
+          alts: [
+            3032,
+            3031,
+            3078
+          ],
+          gain: 19.8,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        bard: {
+          alts: [
+            3078
+          ],
+          gain: 4.4,
+          item: 3508,
+          slot: 2,
+          vs: 3100
+        },
+        belveth: {
+          alts: [
+            3508
+          ],
+          gain: 4.3,
+          item: 6696,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [
+            3142,
+            2523,
+            6673
+          ],
+          gain: 9.1,
+          item: 3181,
+          slot: 3,
+          vs: 2517
+        },
+        diana: {
+          alts: [
+            3072,
+            6692,
+            3074
+          ],
+          gain: 28.2,
+          item: 3031,
+          slot: 3,
+          vs: 4633
+        },
+        garen: {
+          alts: [],
+          gain: 7.7,
+          item: 6672,
+          slot: 3,
+          vs: 3031
+        },
+        gnar: {
+          alts: [
+            3508,
+            3072,
+            2523
+          ],
+          gain: 6.2,
+          item: 3181,
+          slot: 4,
+          vs: 3078
+        },
+        gwen: {
+          alts: [],
+          gain: 6.9,
+          item: 3153,
+          slot: 2,
+          vs: 3115
+        },
+        irelia: {
+          alts: [
+            4004,
+            3072,
+            3814
+          ],
+          gain: 15.7,
+          item: 3181,
+          slot: 4,
+          vs: 2517
+        },
+        ivern: {
+          alts: [],
+          gain: 3.5,
+          item: 3072,
+          slot: 3,
+          vs: 6621
+        },
+        kaisa: {
+          alts: [
+            3074,
+            6673,
+            3142
+          ],
+          gain: 25.7,
+          item: 126697,
+          slot: 2,
+          vs: 4645
+        },
+        kayle: {
+          alts: [
+            6333,
+            3181,
+            4004
+          ],
+          gain: 4.8,
+          item: 3156,
+          slot: 2,
+          vs: 2510
+        },
+        kennen: {
+          alts: [],
+          gain: 2.1,
+          item: 3087,
+          slot: 4,
+          vs: 3157
+        },
+        kled: {
+          alts: [],
+          gain: 3.5,
+          item: 3072,
+          slot: 4,
+          vs: 6333
+        },
+        kogmaw: {
+          alts: [
+            2501,
+            3814,
+            3748
+          ],
+          gain: 6.3,
+          item: 3181,
+          slot: 3,
+          vs: 3085
+        },
+        lulu: {
+          alts: [
+            6609
+          ],
+          gain: 12.4,
+          item: 3139,
+          slot: 2,
+          vs: 3504
+        },
+        olaf: {
+          alts: [],
+          gain: 9.7,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        renata: {
+          alts: [
+            3179,
+            3074,
+            3072
+          ],
+          gain: 12.2,
+          item: 3153,
+          slot: 2,
+          vs: 3118
+        },
+        senna: {
+          alts: [
+            3181
+          ],
+          gain: 9.2,
+          item: 2501,
+          slot: 4,
+          vs: 3087
+        },
+        teemo: {
+          alts: [
+            6692,
+            3179,
+            3074
+          ],
+          gain: 20.1,
+          item: 3072,
+          slot: 2,
+          vs: 6653
+        },
+        tristana: {
+          alts: [
+            6673,
+            3179,
+            6699
+          ],
+          gain: 6.2,
+          item: 3508,
+          slot: 4,
+          vs: 6675
+        },
+        tryndamere: {
+          alts: [
+            2523,
+            6673,
+            3142
+          ],
+          gain: 7.1,
+          item: 3179,
+          slot: 2,
+          vs: 3046
+        },
+        varus: {
+          alts: [
+            2501
+          ],
+          gain: 8.3,
+          item: 3181,
+          slot: 3,
+          vs: 3004
+        },
+        vi: {
+          alts: [],
+          gain: 8,
+          item: 3181,
+          slot: 4,
+          vs: 6333
+        },
+        viego: {
+          alts: [
+            3748,
+            2501
+          ],
+          gain: 8.7,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        yasuo: {
+          alts: [
+            3748
+          ],
+          gain: 7.6,
+          item: 3181,
+          slot: 3,
+          vs: 6333
+        },
+        yunara: {
+          alts: [],
+          gain: 3.9,
+          item: 3748,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3059": {
+        alistar: {
+          alts: [],
+          gain: 3.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        anivia: {
+          alts: [],
+          gain: 2.5,
+          item: 2522,
+          slot: 3,
+          vs: 6653
+        },
+        annie: {
+          alts: [],
+          gain: 6.9,
+          item: 2526,
+          slot: 3,
+          vs: 3116
+        },
+        cassiopeia: {
+          alts: [],
+          gain: 6,
+          item: 3118,
+          slot: 2,
+          vs: 3003
+        },
+        diana: {
+          alts: [],
+          gain: 3.8,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
+        galio: {
+          alts: [],
+          gain: 4.1,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        gwen: {
+          alts: [
+            2503
+          ],
+          gain: 4.8,
+          item: 3118,
+          slot: 4,
+          vs: 4633
+        },
+        ivern: {
+          alts: [],
+          gain: 2.8,
+          item: 3119,
+          slot: 3,
+          vs: 6621
+        },
+        kaisa: {
+          alts: [
+            6657,
+            2522
+          ],
+          gain: 5.4,
+          item: 3118,
+          slot: 2,
+          vs: 4645
+        },
+        kassadin: {
+          alts: [],
+          gain: 3.6,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        kayle: {
+          alts: [],
+          gain: 10,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        locke: {
+          alts: [],
+          gain: 8.9,
+          item: 2503,
+          slot: 3,
+          vs: 3089
+        },
+        lulu: {
+          alts: [],
+          gain: 7.2,
+          item: 3118,
+          slot: 4,
+          vs: 3153
+        },
+        milio: {
+          alts: [],
+          gain: 2.7,
+          item: 6657,
+          slot: 3,
+          vs: 3504
+        },
+        morgana: {
+          alts: [],
+          gain: 4.6,
+          item: 3110,
+          slot: 4,
+          vs: 3116
+        },
+        nami: {
+          alts: [],
+          gain: 2.9,
+          item: 3110,
+          slot: 4,
+          vs: 123430
+        },
+        nautilus: {
+          alts: [],
+          gain: 3,
+          item: 2522,
+          slot: 4,
+          vs: 123430
+        },
+        rakan: {
+          alts: [],
+          gain: 3.7,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        rammus: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 3,
+          vs: 3083
+        },
+        renata: {
+          alts: [],
+          gain: 2.1,
+          item: 6657,
+          slot: 4,
+          vs: 3165
+        },
+        ryze: {
+          alts: [],
+          gain: 3.9,
+          item: 3118,
+          slot: 2,
+          vs: 3003
+        },
+        sejuani: {
+          alts: [],
+          gain: 5,
+          item: 3003,
+          slot: 4,
+          vs: 3039
+        },
+        singed: {
+          alts: [],
+          gain: 2.5,
+          item: 3118,
+          slot: 3,
+          vs: 6653
+        },
+        tahmkench: {
+          alts: [],
+          gain: 5.6,
+          item: 6657,
+          slot: 2,
+          vs: 3083
+        },
+        thresh: {
+          alts: [],
+          gain: 2.5,
+          item: 2526,
+          slot: 2,
+          vs: 3083
+        },
+        twitch: {
+          alts: [],
+          gain: 4.1,
+          item: 3118,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [],
+          gain: 3.3,
+          item: 6655,
+          slot: 2,
+          vs: 4645
+        },
+        volibear: {
+          alts: [],
+          gain: 3,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        xinzhao: {
+          alts: [
+            6655
+          ],
+          gain: 3.8,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        yunara: {
+          alts: [],
+          gain: 2.1,
+          item: 2503,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3063": {
+        aatrox: {
+          alts: [
+            3181,
+            3748
+          ],
+          gain: 9.8,
+          item: 6631,
+          slot: 2,
+          vs: 6333
+        },
+        akshan: {
+          alts: [],
+          gain: 4.2,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        ambessa: {
+          alts: [
+            6631,
+            3181,
+            3748
+          ],
+          gain: 11.5,
+          item: 3073,
+          slot: 2,
+          vs: 6333
+        },
+        aphelios: {
+          alts: [],
+          gain: 3,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        ashe: {
+          alts: [
+            3119,
+            2525,
+            3116
+          ],
+          gain: 20.6,
+          item: 3083,
+          slot: 2,
+          vs: 3118
+        },
+        belveth: {
+          alts: [
+            6609,
+            3181,
+            3814
+          ],
+          gain: 8.4,
+          item: 3071,
+          slot: 3,
+          vs: 6333
+        },
+        briar: {
+          alts: [
+            6631,
+            3073
+          ],
+          gain: 10.3,
+          item: 6609,
+          slot: 2,
+          vs: 6676
+        },
+        caitlyn: {
+          alts: [
+            3078,
+            6631,
+            3748
+          ],
+          gain: 10.3,
+          item: 3071,
+          slot: 4,
+          vs: 6676
+        },
+        camille: {
+          alts: [
+            6631,
+            6609,
+            3071
+          ],
+          gain: 7.1,
+          item: 3073,
+          slot: 2,
+          vs: 3074
+        },
+        corki: {
+          alts: [],
+          gain: 6.7,
+          item: 3073,
+          slot: 3,
+          vs: 3036
+        },
+        darius: {
+          alts: [
+            124011
+          ],
+          gain: 2.7,
+          item: 4629,
+          slot: 2,
+          vs: 2502
+        },
+        draven: {
+          alts: [
+            6631
+          ],
+          gain: 9.4,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        drmundo: {
+          alts: [
+            6617,
+            6620
+          ],
+          gain: 5.7,
+          item: 4629,
+          slot: 2,
+          vs: 3083
+        },
+        ezreal: {
+          alts: [
+            3073,
+            3181,
+            6610
+          ],
+          gain: 12.4,
+          item: 6631,
+          slot: 2,
+          vs: 3004
+        },
+        fiora: {
+          alts: [
+            3039
+          ],
+          gain: 12.6,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        gangplank: {
+          alts: [
+            6631
+          ],
+          gain: 6.5,
+          item: 3071,
+          slot: 2,
+          vs: 6676
+        },
+        garen: {
+          alts: [],
+          gain: 2,
+          item: 4629,
+          slot: 2,
+          vs: 3046
+        },
+        gnar: {
+          alts: [
+            3181,
+            3161,
+            3814
+          ],
+          gain: 17,
+          item: 3073,
+          slot: 3,
+          vs: 2501
+        },
+        graves: {
+          alts: [
+            6631,
+            3073,
+            3071
+          ],
+          gain: 6.7,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        hecarim: {
+          alts: [
+            6631,
+            3814,
+            3039
+          ],
+          gain: 14.8,
+          item: 3748,
+          slot: 3,
+          vs: 2517
+        },
+        illaoi: {
+          alts: [
+            6631,
+            3073,
+            6609
+          ],
+          gain: 23.9,
+          item: 3078,
+          slot: 3,
+          vs: 2501
+        },
+        irelia: {
+          alts: [
+            6609,
+            2525,
+            4633
+          ],
+          gain: 13.5,
+          item: 3039,
+          slot: 3,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 4.9,
+          item: 6631,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [
+            3152,
+            3116,
+            3119
+          ],
+          gain: 12.4,
+          item: 6609,
+          slot: 3,
+          vs: 6333
+        },
+        jayce: {
+          alts: [
+            6631,
+            6610,
+            3181
+          ],
+          gain: 13.3,
+          item: 3073,
+          slot: 2,
+          vs: 3004
+        },
+        jhin: {
+          alts: [
+            3161,
+            3748,
+            3078
+          ],
+          gain: 8.2,
+          item: 3071,
+          slot: 2,
+          vs: 3031
+        },
+        jinx: {
+          alts: [
+            3053,
+            3039,
+            3084
+          ],
+          gain: 14.3,
+          item: 3119,
+          slot: 2,
+          vs: 3085
+        },
+        kaisa: {
+          alts: [
+            3814,
+            3748,
+            3181
+          ],
+          gain: 15.6,
+          item: 3071,
+          slot: 2,
+          vs: 4645
+        },
+        kalista: {
+          alts: [
+            3078,
+            3161
+          ],
+          gain: 15.2,
+          item: 3071,
+          slot: 2,
+          vs: 3124
+        },
+        kayn: {
+          alts: [
+            3748
+          ],
+          gain: 12,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        khazix: {
+          alts: [
+            3073,
+            6610,
+            3181
+          ],
+          gain: 13,
+          item: 6631,
+          slot: 2,
+          vs: 6699
+        },
+        kindred: {
+          alts: [],
+          gain: 3.9,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        kled: {
+          alts: [
+            3181
+          ],
+          gain: 6,
+          item: 6609,
+          slot: 2,
+          vs: 3748
+        },
+        kogmaw: {
+          alts: [],
+          gain: 3.5,
+          item: 3119,
+          slot: 2,
+          vs: 3124
+        },
+        ksante: {
+          alts: [
+            3161
+          ],
+          gain: 15.8,
+          item: 3078,
+          slot: 4,
+          vs: 3036
+        },
+        leesin: {
+          alts: [],
+          gain: 9.9,
+          item: 3181,
+          slot: 2,
+          vs: 6692
+        },
+        leona: {
+          alts: [
+            3165,
+            6620,
+            6617
+          ],
+          gain: 8.7,
+          item: 124011,
+          slot: 3,
+          vs: 2502
+        },
+        lucian: {
+          alts: [
+            3071
+          ],
+          gain: 2.5,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        masteryi: {
+          alts: [
+            3078
+          ],
+          gain: 3.6,
+          item: 6631,
+          slot: 2,
+          vs: 3153
+        },
+        missfortune: {
+          alts: [
+            3053,
+            3083,
+            3039
+          ],
+          gain: 14,
+          item: 3084,
+          slot: 3,
+          vs: 4645
+        },
+        monkeyking: {
+          alts: [
+            3181
+          ],
+          gain: 15.4,
+          item: 6631,
+          slot: 3,
+          vs: 2501
+        },
+        naafiri: {
+          alts: [
+            3078,
+            6631
+          ],
+          gain: 12.7,
+          item: 3073,
+          slot: 2,
+          vs: 6696
+        },
+        nilah: {
+          alts: [
+            3039,
+            3161,
+            3181
+          ],
+          gain: 19,
+          item: 3748,
+          slot: 4,
+          vs: 3072
+        },
+        nocturne: {
+          alts: [
+            3181
+          ],
+          gain: 8.6,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [
+            3109,
+            3190
+          ],
+          gain: 2.6,
+          item: 2524,
+          slot: 2,
+          vs: 3083
+        },
+        poppy: {
+          alts: [
+            4629
+          ],
+          gain: 2.2,
+          item: 3050,
+          slot: 2,
+          vs: 2502
+        },
+        qiyana: {
+          alts: [
+            3073
+          ],
+          gain: 10.2,
+          item: 6631,
+          slot: 2,
+          vs: 6696
+        },
+        quinn: {
+          alts: [],
+          gain: 2,
+          item: 3071,
+          slot: 3,
+          vs: 3036
+        },
+        reksai: {
+          alts: [
+            3152,
+            3050,
+            4629
+          ],
+          gain: 5.2,
+          item: 4633,
+          slot: 2,
+          vs: 2502
+        },
+        renekton: {
+          alts: [],
+          gain: 9,
+          item: 3181,
+          slot: 2,
+          vs: 6692
+        },
+        rengar: {
+          alts: [
+            6631,
+            6609
+          ],
+          gain: 9.2,
+          item: 3073,
+          slot: 2,
+          vs: 6676
+        },
+        riven: {
+          alts: [
+            3748
+          ],
+          gain: 13.4,
+          item: 3181,
+          slot: 2,
+          vs: 6333
+        },
+        samira: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 6.8,
+          item: 3071,
+          slot: 2,
+          vs: 3031
+        },
+        senna: {
+          alts: [],
+          gain: 2.2,
+          item: 3073,
+          slot: 2,
+          vs: 3031
+        },
+        sett: {
+          alts: [
+            6609
+          ],
+          gain: 7.4,
+          item: 3181,
+          slot: 2,
+          vs: 2501
+        },
+        shaco: {
+          alts: [],
+          gain: 8.8,
+          item: 6631,
+          slot: 2,
+          vs: 6676
+        },
+        sion: {
+          alts: [
+            8020,
+            2525,
+            3152
+          ],
+          gain: 3.1,
+          item: 124011,
+          slot: 2,
+          vs: 2502
+        },
+        sivir: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 7,
+          item: 3071,
+          slot: 4,
+          vs: 6675
+        },
+        skarner: {
+          alts: [
+            2524,
+            3050,
+            3116
+          ],
+          gain: 5.9,
+          item: 124011,
+          slot: 2,
+          vs: 3083
+        },
+        talon: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 11.2,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
+        thresh: {
+          alts: [
+            3181,
+            6662,
+            3814
+          ],
+          gain: 13.1,
+          item: 6609,
+          slot: 3,
+          vs: 2502
+        },
+        tristana: {
+          alts: [],
+          gain: 2.4,
+          item: 3078,
+          slot: 2,
+          vs: 3031
+        },
+        trundle: {
+          alts: [
+            3152,
+            8020,
+            3742
+          ],
+          gain: 12.9,
+          item: 2525,
+          slot: 2,
+          vs: 2503
+        },
+        tryndamere: {
+          alts: [],
+          gain: 6.2,
+          item: 3078,
+          slot: 2,
+          vs: 3046
+        },
+        twistedfate: {
+          alts: [],
+          gain: 3.2,
+          item: 3078,
+          slot: 2,
+          vs: 4645
+        },
+        twitch: {
+          alts: [
+            3039
+          ],
+          gain: 9.1,
+          item: 3053,
+          slot: 2,
+          vs: 3085
+        },
+        udyr: {
+          alts: [
+            6609,
+            3053
+          ],
+          gain: 11.2,
+          item: 6610,
+          slot: 2,
+          vs: 4645
+        },
+        urgot: {
+          alts: [
+            3161,
+            6610,
+            6609
+          ],
+          gain: 14.6,
+          item: 3073,
+          slot: 3,
+          vs: 2501
+        },
+        varus: {
+          alts: [
+            3073
+          ],
+          gain: 9.6,
+          item: 3078,
+          slot: 2,
+          vs: 6676
+        },
+        vayne: {
+          alts: [
+            3181,
+            6631,
+            6610
+          ],
+          gain: 7.2,
+          item: 3748,
+          slot: 2,
+          vs: 3124
+        },
+        vi: {
+          alts: [
+            3073,
+            3181
+          ],
+          gain: 14.1,
+          item: 6631,
+          slot: 2,
+          vs: 6676
+        },
+        viego: {
+          alts: [
+            3073,
+            6631
+          ],
+          gain: 10.3,
+          item: 3071,
+          slot: 2,
+          vs: 3036
+        },
+        volibear: {
+          alts: [
+            3053,
+            6610,
+            3039
+          ],
+          gain: 12.9,
+          item: 6609,
+          slot: 4,
+          vs: 4645
+        },
+        xayah: {
+          alts: [],
+          gain: 2.8,
+          item: 3071,
+          slot: 3,
+          vs: 3031
+        },
+        xinzhao: {
+          alts: [],
+          gain: 3.8,
+          item: 3039,
+          slot: 2,
+          vs: 2510
+        },
+        yasuo: {
+          alts: [
+            6609,
+            6610
+          ],
+          gain: 24.8,
+          item: 3039,
+          slot: 2,
+          vs: 123430
+        },
+        yone: {
+          alts: [
+            6610,
+            3053,
+            3083
+          ],
+          gain: 14.7,
+          item: 6609,
+          slot: 2,
+          vs: 123430
+        },
+        yunara: {
+          alts: [
+            6610,
+            3039
+          ],
+          gain: 16.2,
+          item: 3748,
+          slot: 2,
+          vs: 3085
+        },
+        zaahen: {
+          alts: [
+            6609,
+            2510,
+            3039
+          ],
+          gain: 10.8,
+          item: 3181,
+          slot: 3,
+          vs: 2517
+        },
+        zed: {
+          alts: [
+            6631,
+            6610,
+            3181
+          ],
+          gain: 15.8,
+          item: 3073,
+          slot: 3,
+          vs: 6699
+        },
+        zeri: {
+          alts: [
+            3053,
+            3084
+          ],
+          gain: 9.6,
+          item: 3039,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "3094": {
+        evelynn: {
+          alts: [],
+          gain: 2.2,
+          item: 3119,
+          slot: 2,
+          vs: 4645
+        },
+        kaisa: {
+          alts: [],
+          gain: 2.1,
+          item: 3071,
+          slot: 2,
+          vs: 4645
+        },
+        kogmaw: {
+          alts: [],
+          gain: 4.2,
+          item: 3119,
+          slot: 2,
+          vs: 3124
+        },
+        milio: {
+          alts: [],
+          gain: 2.3,
+          item: 3161,
+          slot: 3,
+          vs: 3504
+        },
+        nunu: {
+          alts: [],
+          gain: 3.9,
+          item: 8010,
+          slot: 4,
+          vs: 6655
+        }
+      }
+    },
+    contradicted: [
+      [
+        1048,
+        3032
+      ],
+      [
+        1048,
+        3085
+      ],
+      [
+        1129,
+        3116
+      ],
+      [
+        1129,
+        4646
+      ],
+      [
+        1205,
+        3116
+      ],
+      [
+        1205,
+        4629
+      ],
+      [
+        1206,
+        3089
+      ],
+      [
+        1206,
+        4645
+      ],
+      [
+        1206,
+        6655
+      ],
+      [
+        1206,
+        6696
+      ],
+      [
+        2016,
+        3508
+      ],
+      [
+        2018,
+        3115
+      ],
+      [
+        3018,
+        2512
+      ],
+      [
+        3018,
+        3032
+      ],
+      [
+        3018,
+        3046
+      ],
+      [
+        3018,
+        3095
+      ]
+    ]
   };
 
   // src/data/grit-stacks.json
@@ -10243,6 +13975,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights, research/breakpoints/converter_timing.py). Double Tap doubles on-hit only on basic attacks that crit (augment text), so Runaan's bolts never double: Runaan's gains -0.2 pts on average (2+ on 5 of 50 champions) and had been rushed first on 15 marksmen; Kraken Slayer +0.3 (4 of 50); Blade of the Ruined King +6.8 (45 of 47: its % current Health on-hit doubles on crits), first slot on 46 of 50. Champions without a simulator row keep the rule as before. Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Damage only, estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought, OWN_ITEM_MIN), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
@@ -10977,6 +14710,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var UPGRADE_TIMING = upgrade_timing_default.augments;
   var CONVERTER_TIMING = converter_timing_default.augments;
   var CONVERTER_GAIN = 2;
+  var AUGMENT_OPENS = augment_opens_default.augments;
   var GRIT_STACKS = grit_stacks_default.champions;
   var SHIFT_ALL = augment_item_shift_default.pairs;
   var dropPairs = (drop) => Object.fromEntries(Object.entries(SHIFT_ALL).map(([a, m]) => [a, Object.fromEntries(Object.entries(m).filter(([i]) => !drop(a, Number(i))))]));
@@ -11469,8 +15203,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const opens = (i) => RULES.augmentOpens.on && taken.some((a) => {
+      const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)];
+      return !!o && [o.item, ...o.alts].includes(ownedId(i));
+    });
     const augPulled = (i) => {
       const id = ownedId(i);
+      if (opens(id)) return true;
       if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
       if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
       return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
@@ -11769,6 +15508,28 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         converted.push({ item: it, by: a, does: cv.does });
         applied(CONVERTERS[String(a)] ? "converterItems" : "leanIn");
       }
+      for (const a of taken) {
+        const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
+        if (!o) continue;
+        const ids = build.map((it2) => itemId(it2.icon));
+        if ([o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
+        const id = [o.item, ...o.alts].find((i) => k.recipes[i] && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((x) => rules.clash(x, i)));
+        if (id === void 0) continue;
+        const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+        const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed2.has(x) && !must.has(o.vs));
+        const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        if (j === void 0) {
+          build.splice(Math.min(coreLen, build.length), 0, it);
+          applied("mustCore");
+        } else if (vs >= 0) build[j] = it;
+        else {
+          const [moved] = build.splice(j, 1, it);
+          build.splice(Math.min(coreLen, build.length), 0, moved);
+        }
+        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+        applied("augmentOpens");
+      }
     }
     if (RULES.destinyFirst.on && k && champ?.destiny && taken.includes(WEAPON_OF_DESTINY)) {
       const did = itemId(champ.destiny.icon);
@@ -11886,7 +15647,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const convSlot = /* @__PURE__ */ new Map(), convWhy = /* @__PURE__ */ new Map();
     for (const c of [...converted].reverse()) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(c.item.icon));
-      const at = convPays(c.by, itemId(c.item.icon));
+      const at = c.at ?? convPays(c.by, itemId(c.item.icon));
       if (idx >= 0 && typeof at === "number" && at > finished + 1) {
         convSlot.set(next[idx], at);
         convWhy.set(next[idx], `${augName(c.by)}: ${c.does.replace(/\.$/, "").toLowerCase()}; it pays from the ${ord(at)} item (simulator, estimated).`);
@@ -11998,6 +15759,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const fromPath = path.filter((it) => !isOwned(it)).sort((x, y) => at(x) - at(y) || path.indexOf(x) - path.indexOf(y));
       next = fromPath.slice(0, 2);
     }
+    const displaced = /* @__PURE__ */ new Map();
     if (RULES.ownedOffPath.on && k) {
       const inPathNow = new Set(path.map((it) => ownedId(itemId(it.icon))));
       const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -12009,7 +15771,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const j = open1.find((x) => rules.clash(itemId(path[x].icon), i)) ?? (path.length < 6 ? void 0 : open1.at(-1) ?? bootsOpen.at(-1));
         if (j === void 0 && path.length >= 6) break;
         if (j === void 0) path.push(it);
-        else path[j] = it;
+        else {
+          displaced.set(i, path[j]);
+          path[j] = it;
+        }
         applied("ownedOffPath");
       }
       const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
@@ -12193,7 +15958,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         lit.splice(0, lit.length, ...path.map((it) => ({ item: it, why: swapAt.get(it) ?? (isPen(it) ? penWhy : reason(it)?.why ?? "") })).filter((x) => x.why));
       }
     }
-    const why = path.map((it, i) => {
+    const whyOf = (it, i) => {
       if (swapAt.has(it)) return swapAt.get(it);
       if (isOwned(it)) return "You have it.";
       if (isPen(it)) return penWhy;
@@ -12204,7 +15969,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (up) applied("upgradeLabel");
       const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
       return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
-    });
+    };
+    let why = path.map(whyOf);
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
     if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
@@ -12275,7 +16041,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
@@ -12286,9 +16052,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
         if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
+          const was = displaced.get(off[0]);
+          const free = (x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+          const back = (was && free(was) ? was : void 0) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else path.splice(j, 1);
+          else {
+            path.splice(j, 1);
+            const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...champ?.rest ?? [], ...champ?.full ?? []];
+            const fill = later.find((x) => free(x) && !isOwned(x) && !bootIds.has(itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && pure(itemId(x.icon)) !== pure(off[0]));
+            if (fill && path.length < 6) path.push(fill);
+          }
+          why = path.map(whyOf);
         }
       }
     }

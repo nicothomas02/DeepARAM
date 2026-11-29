@@ -222,7 +222,12 @@ async function play(d: Data) {
             if (hl === "commandline" && ok[0] && ok[0].deep >= 59 && !offerIds.some((id) => rr.cards?.[id] === "take")) review("Command Line: every card says Reroll, the top one A tier or better", { ...ctx, id: ok[0].id });
             const keep = offered.find((a) => a.id === rr.best);
             const higher = ok.filter((a) => a.id !== rr.best && rr.cards?.[a.id] === "reroll" && keep && Math.round(a.deep) - Math.round(keep.deep) >= 2);
-            if (keep && higher.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: higher.map((a) => a.id) });
+            // a tie-break Take (Nico's order: held pair, potential, team, fewer players) over a near-tied higher card is its
+            // own line, so it doesn't hide the rest (run 5: 5,473 of 5,473 were tie-breaks)
+            const tb = rr.tie && rr.tie.id === keep?.id ? new Set(rr.tie.with) : new Set<number>();
+            const byTie = higher.filter((a) => tb.has(a.id)), other = higher.filter((a) => !tb.has(a.id));
+            if (keep && other.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: other.map((a) => a.id) });
+            if (keep && byTie.length) review(`tie-break Take on a lower DeepScore (${rr.tie!.why})`, { ...ctx, id: keep.id, higher: byTie.map((a) => a.id), gap: Math.max(...byTie.map((a) => Math.round(a.deep) - Math.round(keep.deep))) });
             if (Object.keys(stickers).length) {
               const plain = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, ...xp }).filter((a) => offerIds.includes(a.id) && !a.conflict);
               const pb = plain.length ? plain.reduce((x, y) => (y.score > x.score ? y : x)) : null;

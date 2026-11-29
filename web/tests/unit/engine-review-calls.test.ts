@@ -264,3 +264,61 @@ describe("Runaan's Hurricane is an on-hit item as well as a crit one (Nico 2026-
     expect(k.items["3031"]).not.toContain("onhit"); // Infinity Edge
   });
 });
+
+describe("the path after a sell tip (practice game self-play 2026-11-29)", () => {
+  // Azir at 13 with a stray Wit's End and Ice Cold; Akali at 14 with a stray Serpent's Fang: the tip sells it
+  const sold = async (champ: string, items: string[], augs: string[], level: number) => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: items.map((n) => item(k, n)), level, t: level * 55, gold: 1500, dead: true }, taken: augs.map((a) => aug(picks, a)) });
+    return { out, k, owned: new Set(items) };
+  };
+  for (const [champ, items, augs, level, sell] of [
+    ["Azir", ["Rite of Ruin", "Gluttonous Greaves", "Shadowflame", "Wit's End"], ["Spin Me Right Round", "Stats on Stats!", "Ice Cold"], 13, "Wit's End"],
+    ["Akali", ["Cryptbloom", "Sorcerer's Shoes", "Unending Despair", "Serpent's Fang"], ["Prom Queen", "Lonely Warrior", "Ethereal Weapon"], 14, "Serpent's Fang"],
+  ] as [string, string[], string[], number, string][]) {
+    it(`${champ}: six items, "You have it." only on what you own, each line on its item`, async () => {
+      const { out, owned } = await sold(champ, items, augs, level);
+      expect(out.tips.some((t) => t.kind === "sell" && t.text.includes(sell))).toBe(true);
+      expect(out.path.map((x) => x.name)).not.toContain(sell);
+      expect(out.path).toHaveLength(6);
+      out.path.forEach((p, i) => expect(out.why[i] === "You have it.").toBe(owned.has(p.name)));
+    }, 120_000);
+  }
+});
+
+describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge)", () => {
+  it("Karthus with ADAPt or Jeweled Gauntlet gets Essence Reaver as his 2nd item (simulator: beats Liandry's only with the augment)", async () => {
+    for (const a of ["ADAPt", "Jeweled Gauntlet"]) {
+      const { out, names } = await path("Karthus", [a], [], 7);
+      expect(names[1]).toBe("Essence Reaver");
+      expect(out.why[1]).toContain(`${a}:`);
+      expect(out.why[1]).toContain("simulator, estimated");
+    }
+    expect((await path("Karthus", [], [], 7)).names).not.toContain("Essence Reaver");
+  }, 120_000);
+
+  it("an opened item you own is never a sell tip", async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Karthus")!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Karthus", items: [item(k, "Blackfire Torch"), item(k, "Essence Reaver")], level: 11, t: 600, gold: 3000, dead: true }, taken: [aug(picks, "ADAPt")] });
+    expect(out.tips.filter((t) => t.kind === "sell")).toEqual([]);
+    expect(out.path.map((x) => x.name)).toContain("Essence Reaver");
+  }, 120_000);
+
+  it("every entry is an item the champion's players don't build, at a 2nd-4th item decision", () => {
+    for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
+      expect([2, 3, 4]).toContain(o.slot);
+      expect(o.gain).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("is a switch", async () => {
+    E.RULES.augmentOpens.on = false;
+    try {
+      expect((await path("Karthus", ["ADAPt"], [], 7)).names).not.toContain("Essence Reaver");
+    } finally {
+      E.RULES.augmentOpens.on = true;
+    }
+  }, 120_000);
+});

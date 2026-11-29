@@ -26,6 +26,7 @@ import augmentConvertersData from "../../data/augment-converters.json";
 import augmentLeanInData from "../../data/augment-lean-in.json";
 import upgradeTimingData from "../../data/upgrade-timing.json";
 import converterTimingData from "../../data/converter-timing.json";
+import augmentOpensData from "../../data/augment-opens.json";
 import gritStacksData from "../../data/grit-stacks.json";
 import critOvercapData from "../../data/crit-overcap.json";
 import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
@@ -111,6 +112,7 @@ export const RULES: Record<string, Rule> = {
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
   upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
   converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights, research/breakpoints/converter_timing.py). Double Tap doubles on-hit only on basic attacks that crit (augment text), so Runaan's bolts never double: Runaan's gains -0.2 pts on average (2+ on 5 of 50 champions) and had been rushed first on 15 marksmen; Kraken Slayer +0.3 (4 of 50); Blade of the Ruined King +6.8 (45 of 47: its % current Health on-hit doubles on crits), first slot on 46 of 50. Champions without a simulator row keep the rule as before. Estimated." },
+  augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Damage only, estimated." },
   gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
   ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought, OWN_ITEM_MIN), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
   tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
@@ -1318,6 +1320,8 @@ const UPGRADE_TIMING = (upgradeTimingData as { augments: Record<string, Record<s
  *  beats the planned one with the augment (null: never), and how much the augment adds to its lead (gain, pts). */
 export const CONVERTER_TIMING = (converterTimingData as { augments: Record<string, Record<string, Record<string, { slot: number | null; without: number | null; gain: number | null }>>> }).augments;
 export const CONVERTER_GAIN = 2;
+/** augmentOpens: per augment and champion (champKey), the item the augment opens (research/breakpoints/opens_rule.py). */
+export const AUGMENT_OPENS = (augmentOpensData as { augments: Record<string, Record<string, { slot: number; item: number; vs: number; gain: number; alts: number[] }>> }).augments;
 /** Outlaw's Grit stacks each kit holds (gritStacks; data/estimates/grit_stacks.py), by champKey. */
 export const GRIT_STACKS = (gritStacksData as { champions: Record<string, { stacks: number }> }).champions;
 const SHIFT_ALL = (augmentShiftData as { pairs: Record<string, Record<string, number[]>> }).pairs;
@@ -1992,8 +1996,11 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // its holders show): once you own it, it counts for the build rather than against it (sweep 2026-11-28: Cho'Gath was
   // told to rush Lich Bane for Ethereal Weapon, then to sell it; Ashe's Wooglet's AP switch undid itself after the
   // Zhonya's it rushed).
+  // an item a held augment opens on this champion (augmentOpens)
+  const opens = (i: number) => RULES.augmentOpens.on && taken.some((a) => { const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)]; return !!o && [o.item, ...o.alts].includes(ownedId(i)); });
   const augPulled = (i: number) => {
     const id = ownedId(i);
+    if (opens(id)) return true;
     if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
     if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || (RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id))
       || (RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id))
@@ -2201,7 +2208,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // -> Zhonya's) puts that item in the core and makes it Next. Smaller pulls only nudge the order (augmentShift).
   const rushed: { item: Named; by: number; sim?: boolean }[] = [];
   const augName0 = (id: number) => picks?.augments[id]?.[0] ?? `#${id}`;
-  const converted: { item: Named; by: number; does: string }[] = [];
+  const converted: { item: Named; by: number; does: string; at?: number }[] = [];
   const must = mustHave(game.champ);
   // Kit fit (kitFit): what an augment adds must suit the champion (rule text above).
   const ownIds = new Set([champ0, ...(champ0?.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []),
@@ -2355,6 +2362,27 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       converted.push({ item: it, by: a, does: cv.does });
       applied(CONVERTERS[String(a)] ? "converterItems" : "leanIn");
     }
+    // augmentOpens: an item a held augment opens takes the planned item's place where the simulator says the augment
+    // turns a clear loss into a clear win (Karthus with ADAPt: Essence Reaver over Liandry's as the 2nd item)
+    for (const a of taken) {
+      const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : undefined;
+      if (!o) continue;
+      const ids = build.map((it) => itemId(it.icon));
+      if ([o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
+      const id = [o.item, ...o.alts].find((i) => k.recipes[i] && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((x) => rules.clash(x, i)));
+      if (id === undefined) continue;
+      const it: Named = { name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png` };
+      const claimed = new Set([...rushed, ...converted].map((r) => r.item));
+      // the item the simulator compared it with, when still to buy; else the last core place, as for a converter item
+      const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed.has(x) && !must.has(o.vs));
+      const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed.has(build[x]) && !must.has(itemId(build[x].icon)));
+      // a core of must-haves only (Karthus): it joins right after the core, as a converter item does (mustCore)
+      if (j === undefined) { build.splice(Math.min(coreLen, build.length), 0, it); applied("mustCore"); }
+      else if (vs >= 0) build[j] = it;
+      else { const [moved] = build.splice(j, 1, it); build.splice(Math.min(coreLen, build.length), 0, moved); }
+      converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+      applied("augmentOpens");
+    }
   }
   // Weapon of Destiny's best item (AramHex real games) that the path doesn't have joins it before any legendary is
   // finished, taking the last core place you haven't bought (the same swap as converter items): 31 of 172 champions'
@@ -2480,7 +2508,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const convSlot = new Map<Named, number>(), convWhy = new Map<Named, string>();
   for (const c of [...converted].reverse()) {
     const idx = next.findIndex((it) => itemId(it.icon) === itemId(c.item.icon));
-    const at = convPays(c.by, itemId(c.item.icon));
+    const at = c.at ?? convPays(c.by, itemId(c.item.icon));
     if (idx >= 0 && typeof at === "number" && at > finished + 1) {
       convSlot.set(next[idx], at);
       convWhy.set(next[idx], `${augName(c.by)}: ${c.does.replace(/\.$/, "").toLowerCase()}; it pays from the ${ord(at)} item (simulator, estimated).`);
@@ -2595,6 +2623,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // unbought item it can't be owned with, else the last unbought one, so the path never asks for more than six items
   // (2026-11-27 replay of 1,670 archived players: 12% of moments listed unbought items past a full inventory, e.g.
   // Draven with Edge of Night bought off the path was told Hubris and Infinity Edge with one slot left).
+  // the path item each owned off-path item took the place of, so a sell tip can give it back
+  const displaced = new Map<number, Named>();
   if (RULES.ownedOffPath.on && k) {
     const inPathNow = new Set(path.map((it) => ownedId(itemId(it.icon))));
     const prefix = (path.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -2607,7 +2637,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const j = open1.find((x) => rules.clash(itemId(path[x].icon), i)) ?? (path.length < 6 ? undefined : open1.at(-1) ?? bootsOpen.at(-1));
       if (j === undefined && path.length >= 6) break;
       if (j === undefined) path.push(it);
-      else path[j] = it;
+      else { displaced.set(i, path[j]); path[j] = it; }
       applied("ownedOffPath");
     }
     // Finished boots you own are the path's boots (replay audit 2026-11-28: in 19,471 of 31,581 real moments with
@@ -2808,8 +2838,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     }
   }
 
-  // Why each path item is there.
-  const why = path.map((it, i) => {
+  // Why each path item is there (again after a sell tip changes the path, so each line stays on its item).
+  const whyOf = (it: Named, i: number) => {
     if (swapAt.has(it)) return swapAt.get(it)!;
     if (isOwned(it)) return "You have it.";
     if (isPen(it)) return penWhy;
@@ -2832,7 +2862,8 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     if (up) applied("upgradeLabel");
     const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
     return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
-  });
+  };
+  let why = path.map(whyOf);
 
   // Tips, most useful first.
   const tips: Tip[] = [];
@@ -2919,7 +2950,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // nor one an augment you took called for (augPulled), when it fits the kit
     // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
     const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i))
+    const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !opens(i)
       && !(critAug && (k.items[String(i)] ?? []).includes("crit"))
       // nor a quest's reward: the quest items are gone, the reward is what they became
       && !taken.some((a) => QUEST_REWARDS[a] === i));
@@ -2942,8 +2973,23 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
       if (j >= 0) {
         const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-        const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
-        if (back) path[j] = back; else path.splice(j, 1);
+        // first the item it took the place of (self-play 2026-11-29: Azir's Rabadon's never came back, so the path
+        // showed five items), else that slot's next option
+        const was = displaced.get(off[0]);
+        const free = (x: Named) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon)));
+        const back = (was && free(was) ? was : undefined) ?? row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
+        if (back) path[j] = back;
+        else {
+          path.splice(j, 1);
+          // nothing held its place: the champion's next listed item of the build's type fills the last slot (self-play
+          // 2026-11-29: Azir's path showed five items after "Sell Wit's End")
+          const later = [...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts]), ...(champ?.rest ?? []), ...(champ?.full ?? [])];
+          const fill = later.find((x) => free(x) && !isOwned(x) && !bootIds.has(itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && pure(itemId(x.icon)) !== pure(off[0]));
+          if (fill && path.length < 6) path.push(fill);
+        }
+        // the lines follow the items (self-play 2026-11-29: Azir's Rylai's read "You have it." and the next item got
+        // Rylai's reason)
+        why = path.map(whyOf);
       }
     }
   }
