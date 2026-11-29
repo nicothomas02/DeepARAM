@@ -3344,6 +3344,9 @@ private:
         if (get(fx_, "second_bolt") > 0 && e->alive) {
             deal(e, get(fx_, "second_bolt") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
             applyOnHit(e, get(fx_, "second_bolt_onhit"));
+            // Double Tap: the bolt crits with its attack, so it applies its on-hit an additional time too (Nico
+            // 2026-11-29: "Dual wield should follow", as Runaan's bolts below)
+            if (crit && get(fx_, "crit_onhit_extra") > 0) applyOnHit(e, get(fx_, "second_bolt_onhit") * get(fx_, "crit_onhit_extra"));
         }
         // Hydras' Cleave (ranged champions get their ranged values: "cleave_ad~ranged"); Titanic Hydra and Ultra
         // Hydra add a share of your max Health.
@@ -3358,6 +3361,11 @@ private:
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
                 if (get(fx_, "bolts_onhit") > 0) applyOnHit(s, get(fx_, "bolts_onhit"));
+                // Double Tap: a bolt crits with its attack, so it applies on-hit an additional time too (Nico
+                // 2026-11-29: "Assume double tap works on runaan since online consensus is that it does (as long as
+                // bolt crits with attack)"; the wiki text doesn't say either way)
+                if (crit && get(fx_, "crit_onhit_extra") > 0 && get(fx_, "bolts_onhit") > 0)
+                    applyOnHit(s, get(fx_, "bolts_onhit") * get(fx_, "crit_onhit_extra"));
             }
         }
         onhitProcs(e, true);
