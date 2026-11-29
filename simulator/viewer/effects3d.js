@@ -9,22 +9,29 @@ import * as THREE from "three";
 
 const BUST = "?v=" + (window.REPLAY_VERSION || "0");
 // The website's copies in /assets/vfx/; a viewer run on its own reads files built next to it (replay-data/vfx/).
-let base = "/assets/vfx/", index = null;
+let base = "/assets/vfx/";
+/** @type {Record<string, string>} */
+let index = {};
+/** @param {string} dir @returns {Promise<{ champions?: Record<string, string> } | null>} */
 const readIndex = (dir) => fetch(dir + "index.json" + BUST).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const ready = readIndex(base).then((m) => m || (base = "replay-data/vfx/", readIndex(base))).then((m) => { index = (m && m.champions) || {}; });
 
 const MAX_V = 24000, MAX_I = 36000;  // vertices and indices per texture and blend, per frame
 const loader = new THREE.TextureLoader();
+/** @typedef {{ mesh: import("three").Mesh<import("three").BufferGeometry, import("three").MeshBasicMaterial>; pos: Float32Array; uv: Float32Array; col: Float32Array; idx: Uint32Array; nv: number; ni: number }} VfxLayer */
+/** @typedef {{ data: SimVfxFile; tex: import("three").Texture; layers: Record<string, VfxLayer> }} VfxChamp */
+/** @type {Map<string, VfxChamp | null>} */
 const champs = new Map();            // champion id (lower case) -> {data, tex, layers} once loaded (null while loading or missing)
 
+/** @param {string | number} id */
 function load(id) {
   const key = String(id).toLowerCase();
-  if (champs.has(key)) return champs.get(key);
+  if (champs.has(key)) return /** @type {VfxChamp | null} */ (champs.get(key));
   champs.set(key, null);
   ready.then(() => {
     const file = index[key];
     if (!file) return;
-    fetch(base + file + BUST).then((r) => (r.ok ? r.json() : null)).then((data) => {
+    fetch(base + file + BUST).then((r) => (r.ok ? r.json() : null)).then((/** @type {SimVfxFile | null} */ data) => {
       if (!data) return;
       const tex = loader.load(base + data.atlas + BUST);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -35,6 +42,7 @@ function load(id) {
 }
 
 // One batch of triangles drawn with one texture and one blend: additive (glows, sparks) or alpha (smoke, dirt).
+/** @param {import("three").Texture} tex @param {boolean} additive @param {import("three").Scene} scene @returns {VfxLayer} */
 function makeLayer(tex, additive, scene) {
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(MAX_V * 3), uv = new Float32Array(MAX_V * 2), col = new Float32Array(MAX_V * 4), idx = new Uint32Array(MAX_I);
@@ -56,12 +64,14 @@ function makeLayer(tex, additive, scene) {
 }
 
 // Same numbers every time for one particle (its spread, size and spin don't flicker when scrubbing).
+/** @param {number} a @param {number} b @param {number} c */
 function rand(a, b, c) {
   let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 2147483647)) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 // A curve [[t, v...], ...] at t (0 to 1), into out.
+/** @param {SimVfxCurve | undefined} curve @param {number} t @param {number[]} out */
 function sample(curve, t, out) {
   if (!curve || !curve.length) return null;
   let i = 0;
@@ -71,6 +81,7 @@ function sample(curve, t, out) {
   for (let j = 1; j < a.length; j++) out[j - 1] = a[j] + (b[j] - a[j]) * k;
   return out;
 }
+/** @param {number} c */
 const lin = (c) => Math.pow(Math.max(0, c), 2.2);  // the game blends in screen colours; three.js in linear
 const DEG = Math.PI / 180;
 
@@ -80,13 +91,18 @@ const V = { o: new THREE.Vector3(), p: new THREE.Vector3(), f: new THREE.Vector3
 const C4 = [0, 0, 0, 0], S1 = [0];
 
 const effects = {
+  /** @type {import("three").Scene | null} */
   scene: null,
+  /** The champion being drawn (for meshBeam). @type {VfxChamp | null} */
+  current: null,
   // Whether a champion has effects for an ability (starts loading it the first time it's asked).
+  /** @param {string | number} id @param {string} slot */
   has(id, slot) {
     const c = load(id);
     return !!(c && c.data.slots[slot]);
   },
   // Which parts an ability has: cast (at the caster), missile, hit (on the target), area (where it lands), buff.
+  /** @param {string | number} id @param {string} slot */
   roles(id, slot) {
     const c = champs.get(String(id).toLowerCase());
     return (c && c.data.slots[slot]) || null;
@@ -97,6 +113,8 @@ const effects = {
   //   dir: the screen direction it's aimed (px); h: height above the floor (game units);
   //   kill: when the game ends it, in seconds after it started (left out: it plays out).
   // toWorld: px -> floor point; g: world units per game unit.
+  /** @param {SimVfxPart[] | null | undefined} list @param {import("three").Scene} scene @param {import("three").Camera} camera
+   * @param {SimToWorld} toWorld @param {number} W @param {number} H @param {number} g */
   draw(list, scene, camera, toWorld, W, H, g) {
     this.scene = scene;
     for (const c of champs.values()) if (c) for (const k in c.layers) { c.layers[k].nv = 0; c.layers[k].ni = 0; }
@@ -108,13 +126,14 @@ const effects = {
       const roles = c && c.data.slots[q.slot];
       if (!roles || !roles[q.role]) continue;
       // Facing on the floor, from the screen direction.
-      const at = q.at || q.from;
+      const at = /** @type {SimPoint} */ (q.at || q.from);
       const from = toWorld(at.x, at.y, W, H, new THREE.Vector3());
       const to = q.to ? toWorld(q.to.x, q.to.y, W, H, new THREE.Vector3()) : null;
       // A beam's ends when they aren't the part's own place: the caster (src) and where it points (end).
+      /** @type {SimVfxPlaced} */
       const qq = q.src || q.end ? Object.assign({}, q, {
         src: q.src ? toWorld(q.src.x, q.src.y, W, H, new THREE.Vector3()) : null,
-        end: q.end ? toWorld(q.end.x, q.end.y, W, H, new THREE.Vector3()) : null }) : q;
+        end: q.end ? toWorld(q.end.x, q.end.y, W, H, new THREE.Vector3()) : null }) : /** @type {SimVfxPlaced} */ (q);
       if (q.dir && (q.dir.x || q.dir.y)) { toWorld(at.x + q.dir.x, at.y + q.dir.y, W, H, V.b); V.f.subVectors(V.b, from); }
       else if (to) V.f.subVectors(to, from);
       else V.f.set(1, 0, 0);
@@ -133,11 +152,13 @@ const effects = {
       const L = c.layers[k], geo = L.mesh.geometry;
       geo.setDrawRange(0, L.ni);
       if (L.ni) for (const a of ["position", "uv", "color"]) geo.attributes[a].needsUpdate = true;
-      if (L.ni) geo.index.needsUpdate = true;
+      if (L.ni) /** @type {import("three").BufferAttribute} */ (geo.index).needsUpdate = true;
       L.mesh.visible = L.ni > 0;
     }
   },
 
+  /** @param {VfxChamp} c @param {SimVfxEmitter} e @param {number} seed @param {SimVfxPlaced} q
+   * @param {import("three").Vector3} from @param {import("three").Vector3 | null} to @param {number} g */
   emit(c, e, seed, q, from, to, g) {
     const data = c.data, t = q.t - (e.delay || 0);
     this.current = c;
@@ -162,11 +183,11 @@ const effects = {
       last = Math.floor(Math.min(t, active - 1e-6) / step);
     }
     const key = e.b ? "a" : "add";
-    const L = c.layers[key] || (c.layers[key] = makeLayer(c.tex, !e.b, this.scene));
+    const L = c.layers[key] || (c.layers[key] = makeLayer(c.tex, !e.b, /** @type {import("three").Scene} */ (this.scene)));
     const [fx, fy, fw, fh] = data.frames[e.f];
     const AW = data.size[0], AH = data.size[1];
     const cols = (e.div && e.div[0]) || 1, rows = (e.div && e.div[1]) || 1, frames = e.n || cols * rows;
-    const mesh = e.k === "m" ? data.meshes[e.mesh] : null;
+    const mesh = e.k === "m" ? data.meshes[/** @type {number} */ (e.mesh)] : null;
     if (e.k === "t") return this.trail(L, e, q, from, to, g, fx / AW, (fx + fw) / AW, 1 - (fy + fh) / AH, 1 - fy / AH);
     if (e.k === "l") {
       for (let k = first; k <= last; k++) {
@@ -186,6 +207,7 @@ const effects = {
         if (!step && q.t > q.dur + 0.05) continue;  // the missile has landed
         V.o.lerpVectors(from, to, p);
       } else V.o.copy(from);
+      /** @param {number} n */
       const R = (n) => rand(seed, k, n);
       // Local offset (game units): emitter offset, a random box or disc, velocity and acceleration.
       const off = e.off, vel = e.vel, acc = e.acc, box = e.box, vb = e.vb;
@@ -213,7 +235,8 @@ const effects = {
       const nv = L.nv;
       if (mesh) {
         // A small mesh, scaled, turned and placed like the game's (x right, y up, z forward).
-        const rot = e.rot || [0, 0, 0], rr = e.rr, spin = e.spin;
+        // A mesh's turns are always [x, y, z].
+        const rot = /** @type {number[]} */ (e.rot || [0, 0, 0]), rr = /** @type {number[] | undefined} */ (e.rr), spin = /** @type {number[] | undefined} */ (e.spin);
         V.e.set((rot[0] + (rr ? rr[0] * R(12) : 0) + (spin ? spin[0] * age : 0)) * DEG,
           (rot[1] + (rr ? rr[1] * R(13) : 0) + (spin ? spin[1] * age : 0)) * DEG,
           (rot[2] + (rr ? rr[2] * R(14) : 0) + (spin ? spin[2] * age : 0)) * DEG, "YXZ");
@@ -232,6 +255,7 @@ const effects = {
         continue;
       }
       const w = e.size[0] * grow * sx * g / 2, h = e.size[1] * grow * sy * g / 2;
+      /** @type {number} */
       let ax, ay, az, bx, by, bz;
       if (e.k === "q" || e.g) {
         // A quad: in the local x-y plane turned by its rotation (most lie flat on the floor).
@@ -271,6 +295,10 @@ const effects = {
   // A beam: a ribbon from the caster to where the effect points (a missile's head, the end of a line,
   // the target hit), turned to face the camera along its length (Thresh's chain, Xerath's Q, Zeri's shots).
   // Its texture runs along it, repeating every `tile` game units and scrolling at `scroll` repeats a second.
+  /** @param {VfxLayer} L @param {SimVfxEmitter} e @param {SimVfxPlaced} q @param {import("three").Vector3} from
+   * @param {import("three").Vector3 | null} to @param {number} g @param {number} age @param {number} u @param {number} frames
+   * @param {number} cols @param {number} rows @param {number} fx @param {number} fy @param {number} fw @param {number} fh
+   * @param {number} AW @param {number} AH @param {number} seed @param {number} k */
   beam(L, e, q, from, to, g, age, u, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k) {
     const src = q.src ? V.a.copy(q.src) : V.a.copy(from);
     let end = null;
@@ -311,6 +339,7 @@ const effects = {
       const f0 = (s0 - a) / tile, f1 = (s1 - a) / tile;   // where in the texture this piece starts and ends
       const v0 = vBot + (vTop - vBot) * f0, v1 = vBot + (vTop - vBot) * f1;
       const k0 = s0 / glen, k1 = s1 / glen, nv = L.nv, P = L.pos, U = L.uv, C = L.col;
+      /** @type {[number, number, number, number][]} */
       const pts = [[k0, 1, u0, v0], [k0, -1, u1, v0], [k1, -1, u1, v1], [k1, 1, u0, v1]];
       for (let i = 0; i < 4; i++) {
         const [kk, side, uu, vv] = pts[i];
@@ -327,8 +356,11 @@ const effects = {
 
   // A mesh beam (Vel'Koz's R, Aurelion Sol's Q): the mesh scaled across its width (x) and height (y),
   // and its length (z) stretched from one end of the beam to the other. V.v holds the beam (src -> end).
+  /** @param {VfxLayer} L @param {SimVfxEmitter} e @param {import("three").Vector3} src @param {number} len @param {number} grow
+   * @param {number} g @param {number} u0 @param {number} u1 @param {number} v0 @param {number} v1
+   * @param {number} cr @param {number} cg @param {number} cb @param {number} ca */
   meshBeam(L, e, src, len, grow, g, u0, u1, v0, v1, cr, cg, cb, ca) {
-    const mesh = this.current.data.meshes[e.mesh];
+    const mesh = /** @type {VfxChamp} */ (this.current).data.meshes[/** @type {number} */ (e.mesh)];
     if (!mesh) return;
     const P = mesh.p, UV = mesh.uv, n = P.length / 3;
     if (L.nv + n > MAX_V || L.ni + mesh.i.length > MAX_I) return;
@@ -356,6 +388,8 @@ const effects = {
   },
 
   // A trail: one ribbon behind a missile, from where it was a lifetime ago to where it is now.
+  /** @param {VfxLayer} L @param {SimVfxEmitter} e @param {SimVfxPlaced} q @param {import("three").Vector3} from
+   * @param {import("three").Vector3 | null} to @param {number} g @param {number} u0 @param {number} u1 @param {number} v0 @param {number} v1 */
   trail(L, e, q, from, to, g, u0, u1, v0, v1) {
     if (!to || q.role !== "missile" || !(q.dur > 0) || L.nv + 4 > MAX_V || L.ni + 6 > MAX_I) return;
     const t = q.t - (e.delay || 0), life = Math.max(0.05, e.life < 0 ? 0.5 : e.life);
@@ -373,6 +407,7 @@ const effects = {
     const ch = sample(e.col, 0, C4) || [1, 1, 1, 1], cHead = [lin(ch[0]), lin(ch[1]), lin(ch[2]), Math.min(1, ch[3] * fade)];
     const ct = sample(e.col, 1, C4) || [1, 1, 1, 1], cTail = [lin(ct[0]), lin(ct[1]), lin(ct[2]), Math.min(1, ct[3] * fade)];
     const nv = L.nv, P = L.pos, U = L.uv, C = L.col;
+    /** @type {[import("three").Vector3, number, number, number, number[]][]} */
     const pts = [[V.a, 1, u0, v0, cHead], [V.a, -1, u0, v1, cHead], [V.b, -1, u1, v1, cTail], [V.b, 1, u1, v0, cTail]];
     pts.forEach(([p, side, u, v, c], i) => {
       P[(nv + i) * 3] = p.x + V.p.x * side; P[(nv + i) * 3 + 1] = p.y + V.p.y * side; P[(nv + i) * 3 + 2] = p.z + V.p.z * side;
