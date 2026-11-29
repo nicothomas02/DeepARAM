@@ -1,0 +1,18 @@
+AramHex 16.23. stat, WoD games (shared), items, WoD lift, general-adjusted gap (points)
+lifesteal             39250   1  +4.4  +4.1
+as                    60405   5  +3.6  +2.9
+lethality               535   1  +3.2  +2.4
+ms_pct                61079   3  +2.1  +2.3
+magic_pen             77857   2  +2.1  +2.3
+ap                   144361  17  +2.0  +1.7
+mana                  16953   3  +1.9  +1.5
+magic_pen_pct          1265   2  +1.7  +1.4
+armor                  4005   1  +0.9  +0.8
+mr                     4005   1  +0.9  +0.8
+ad                   355767   7  +3.8  +0.6
+heal_shield_power     14342   2  +3.2  +0.4
+hp                   234490   6  +1.0  +0.4
+omnivamp             295963   2  +3.8  +0.1
+ah                    18330   8  -0.2  -0.4
+crit                    822   1  +1.0  -1.2
+armor_pen               822   1  +1.0  -1.2

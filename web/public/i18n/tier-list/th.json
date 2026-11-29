@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "การควบคุมรวมศัตรูให้โดนดาเมจวงกว้าง",
  "Best partners": "คู่หูที่ดีที่สุด",
  "All pairs": "ทุกคู่",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "แพตช์ {patch} ออกแล้ว จนกว่าข้อมูลเกมวันแรกจะเข้ามา ตัวเลขเหล่านี้มาจากแพตช์ {before} แชมเปียนที่ถูกปรับจะมีป้าย บัฟ หรือ เนิร์ฟ"
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "แพตช์ {patch} ออกแล้ว จนกว่าข้อมูลเกมวันแรกจะเข้ามา ตัวเลขเหล่านี้มาจากแพตช์ {before} แชมเปียนที่ถูกปรับจะมีป้าย บัฟ หรือ เนิร์ฟ",
+ "Anti-heal": "ลดการฮีล",
+ "Who should build anti-heal and Serpent's Fang": "ใครควรซื้อของลดการฮีลและ Serpent's Fang",
+ "Reaches the most enemies before they die": "เข้าถึงศัตรูได้มากที่สุดก่อนที่พวกเขาจะตาย",
+ "Best on your team": "ดีที่สุดในทีมของคุณ",
+ "Top 10": "10 อันดับแรก",
+ "Bottom 10": "10 อันดับสุดท้าย",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "จัดอันดับจากความถี่ที่ดาเมจของแชมเปี้ยนแต่ละตัวไปถึงศัตรูก่อนที่พวกเขาจะตายในเกมจริง Serpent's Fang นับเฉพาะแชมเปี้ยนสาย AD และแชมเปี้ยนระยะประชิดลดโล่ได้มากกว่า (50% เทียบกับ 35%)",
+ "Add your teammates above to see who should build them.": "เพิ่มเพื่อนร่วมทีมด้านบนเพื่อดูว่าใครควรซื้อ"
 }
