@@ -1,0 +1,29 @@
+{
+ "patch": "16.23",
+ "trials": 200,
+ "pairs": 1730,
+ "champions": 173,
+ "agree": {
+  "1-1.96": {
+   "share": 0.515,
+   "pairs": 716
+  },
+  "1.96-3": {
+   "share": 0.581,
+   "pairs": 725
+  },
+  "3+": {
+   "share": 0.602,
+   "pairs": 5621
+  },
+  "<1": {
+   "share": 0.523,
+   "pairs": 713
+  },
+  "all": {
+   "share": 0.585,
+   "pairs": 7775
+  }
+ },
+ "note": "share of two-augment pairs of one champion the simulator orders like their real win-rate lifts, by the real gap in standard errors"
+}

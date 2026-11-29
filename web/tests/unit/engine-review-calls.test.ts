@@ -358,3 +358,26 @@ describe("a pooled augment -> item pattern counts only where the champion's own 
     try { expect(offered((await path("Sylas", ["Steel Your Heart"])).out)).toBe(true); } finally { E.RULES.pairOwnKind.on = true; }
   }, 120_000);
 });
+
+describe("a thin card doesn't win a near-tie on 'fewer players' alone (thinTie, Nico 2026-11-29)", () => {
+  // best: 6.0 points, 0.5 standard error, 10% pick rate; the rare card: 2.0 standard error, 1% pick rate
+  const mk = (rare: number) => ({
+    augments: { "300": ["Best", "gold"], "301": ["Rare", "gold"] },
+    champions: { Ashe: [[300, 0.06, 60, 0, 0.5, 0.1], [301, rare, 50, 0, 2.0, 0.01]] },
+    pairs: {}, styles: {},
+  } as unknown as Picks);
+  it("a 2-point gap is a tie only through the rare card's wide band: no tie-break pick", () => {
+    const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
+    expect(E.nearTies(p, "Ashe", ranked.filter((a) => a.id === 300 || a.id === 301))).toEqual([301]);
+    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toBeNull();
+  });
+  it("a gap inside the band at the best card's precision still goes to the rarer card", () => {
+    const p = mk(0.055), ranked = E.rankAugments(p, "Ashe", []);
+    expect(E.tieBreak(p, "Ashe", [300, 301], ranked)).toEqual({ id: 301, why: "fewer players take it" });
+  });
+  it("is a switch", () => {
+    const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
+    E.RULES.thinTie.on = false;
+    try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; }
+  });
+});
