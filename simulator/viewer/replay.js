@@ -9,10 +9,12 @@
   // champion icons. Everything else (fights, panel, sounds, controls) is the same in both.
   const FULL = document.documentElement.dataset.edition === "full";
   const BUST = "?v=" + (window.REPLAY_VERSION || "0");
+  /** @type {Record<string, string>} */
   const SLOT_COLORS = { P: "#ffd36b", Q: "#4fc3f7", W: "#7bd88f", E: "#f4b860", R: "#e66ad2" };
   // Floating combat text as the game draws it. Colours: [fill, outline] per kind. Motion, in px of a 1080p screen:
   // sideways speed (alternating right and left), upward speed, pull (sideways, down), start offset and random jitter;
   // it pops in larger and settles over `shrink` s, stays for `hold` s, then fades over `fade` s.
+  /** @type {Record<string, [string, string]>} */
   const FLOAT_COLORS = { physical: ["#ff8c34", "#190d05"], magic: ["#00b0f0", "#001219"], true: ["#ffffff", "#191919"], heal: ["#4cf854", "#232323"] };
   const FLOAT = {
     hit: { vx: [50, 65], vy: [150, 180], pull: [0, 500], at: [0, 0], jitter: 0, shrink: 0.15, pop: 0.5, scale: 1, hold: 0.4, fade: 0.45 },
@@ -20,6 +22,7 @@
     heal: { vx: [0, 0], vy: [110, 110], pull: [0, 0], at: [0, 40], jitter: 0, shrink: 0.15, pop: 0.5, scale: 0.9, hold: 0.3, fade: 0.45 },
   };
   const FLOAT_SIZE = 27;  // px at 1080p
+  /** @type {Record<string, HTMLImageElement>} */
   const CRIT_ICONS = {};
   for (const [kind, file] of [["physical", "criticon"], ["magic", "criticonmagic"], ["true", "criticontrue"]]) {
     const im = new Image();
@@ -28,6 +31,7 @@
   }
   // What the simulator measures (the Mode picker in sim-panel.js): damage per second, or per fight the damage
   // you take, the damage you mitigate, the Health you restore and the seconds of crowd control you deal.
+  /** @type {Record<string, SimMode>} */
   const MODES = {
     damage: { get label() { return T("Damage"); }, key: "mean_dps", fight: "total_damage", now: (s) => s.damage },
     taken: { get label() { return T("Damage taken"); }, key: "damage_taken", fight: "damage_taken", now: (s) => s.taken },
@@ -36,15 +40,20 @@
     shielding: { get label() { return T("Shielding"); }, key: "shielding", fight: "shielding", now: (s) => s.shielded },
     cc: { get label() { return T("Crowd control"); }, key: "cc_seconds", fight: "cc_seconds", now: (s) => s.ccDealt, seconds: true },
   };
+  /** @param {string} m @param {number | undefined} v */
   const modeValue = (m, v) => (MODES[m].seconds ? T("{n} s", { n: (v || 0).toFixed(1) }) : Math.round(v || 0).toLocaleString());
   let mode = "damage";
   const SOURCE_COLORS = ["#c9d6e2", SLOT_COLORS.Q, SLOT_COLORS.W, SLOT_COLORS.E, SLOT_COLORS.R, "#b9a3ff", SLOT_COLORS.P];
+  /** @type {Record<string, number>} */
   const SLOT_COL = { P: 1, Q: 2, W: 3, E: 4, R: 5 };
   // The site's settings menu (gear) saves {motion, sound, graphics, ...} as JSON under "deeparam-settings"
   // and fires a "deeparam-settings" event on its page. This viewer is embedded on the same origin, so it
   // reads the key and listens on the parent page (and for storage events, which cover other tabs).
   const SETTINGS_KEY = "deeparam-settings";
-  const siteSettings = () => { try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) { return {}; } };
+  /** @typedef {{motion?: string, sound?: boolean, graphics?: string, announcer?: string}} SiteSettings */
+  /** @returns {SiteSettings} */
+  const siteSettings = () => { try { return JSON.parse(/** @type {string} */ (localStorage.getItem(SETTINGS_KEY))) || {}; } catch (e) { return {}; } };
+  /** @param {() => void} fn */
   const onSettings = (fn) => {
     window.addEventListener("storage", (e) => { if (e.key === SETTINGS_KEY || e.key === null) fn(); });
     window.addEventListener("deeparam-settings", fn);
@@ -54,12 +63,19 @@
   const readMotion = () => { const m = siteSettings().motion; return m === "reduce" || (m !== "full" && systemReduce); };
   let reduceMotion = readMotion();
   onSettings(() => { reduceMotion = readMotion(); });
-  const $ = (id) => document.getElementById(id);
+  /** @template {keyof SimReplayElements} K @param {K} id @returns {SimReplayElements[K]} */
+  const $ = (id) => /** @type {SimReplayElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
 
-  let index = null, traces = null, byId = new Map();
+  // index and traces are null until index.json is in, and champ, trace and fight until the first fight loads
+  // (load()); what reads them runs after.
+  let index = /** @type {SimIndex} */ (/** @type {unknown} */ (null));
+  let traces = /** @type {Record<string, SimTrace>} */ (/** @type {unknown} */ (null));
+  /** @type {Map<string, SimIndexChampion>} */
+  let byId = new Map();
   // Game art loaded at run time (not in the repo); a page that can't reach it falls back to
   // copies in replay-data/art/ when they're there.
   const CDRAGON = "/assets/cd/latest/";
+  /** @param {string[]} urls @param {(im: HTMLImageElement) => void} done */
   function loadImage(urls, done) {
     if (!urls.length) return;
     const im = new Image();
@@ -68,49 +84,59 @@
     im.src = urls[0];
   }
   // A Poro for Poro Charge.
+  /** @type {HTMLImageElement | null} */
   let poroImg = null;
   loadImage([CDRAGON + "game/assets/spells/icons2d/porocharge_quest2.png", DATA + "art/poro.png"], (im) => { poroImg = im; });
   const PORO_SPEED = 900, PORO_WIDTH = 420; // match poro_speed and poro_width in data/augments.json
   const ATTACK_MISSILE = 2000;  // basic attack missile speed (u/s); the simulator applies the hit at once
   // Which abilities move their caster (dash or blink), from each spell's tags.
+  /** @type {Record<string, SimAnimEntry>} */
   let anims = {};
-  fetch(DATA + "anims.json" + BUST).then((r) => (r.ok ? r.json() : {})).then((a) => {
+  fetch(DATA + "anims.json" + BUST).then((r) => (r.ok ? r.json() : {})).then((/** @type {Record<string, SimAnimEntry>} */ a) => {
     for (const [k, v] of Object.entries(a)) anims[k.toLowerCase()] = v;
   }).catch(() => {});
   // Champions the game data doesn't cover fall back to index.json's "dash" (from the ability descriptions).
+  /** @param {string} id @param {string} slot @returns {string | null} */
   const moveOf = (id, slot) => {
     const a = anims[String(id).toLowerCase()];
-    if (a) return (a[slot] || {}).move || null;
+    if (a) return (/** @type {Record<string, {move?: string | null}>} */ (a)[slot] || {}).move || null;
     const c = byId.get(String(id).toLowerCase());
     return c && c.dash && c.dash.includes(slot) ? "dash" : null;
   };
-  let champ = null, trace = null, fight = null;
+  let champ = /** @type {SimIndexChampion} */ (/** @type {unknown} */ (null));
+  let trace = /** @type {SimTrace} */ (/** @type {unknown} */ (null));
+  let fight = /** @type {SimFight} */ (/** @type {unknown} */ (null));
   let t = 0, playing = true, speed = 1, lastFrame = 0;
+  /** @type {Map<number, {x: number, y: number, hp?: number, wx?: number, wy?: number}>} */
   const shown = new Map(); // enemy uid -> displayed {x, y, hp}
+  /** @type {Record<string, SimTrace>} */
   const custom = {};       // champion id -> trace the user simulated with their own settings
 
   // ---------- loading ----------
   // Item icons for the results build: each item's file (tools/build_item_icons.py) in the site's copy of the
   // official images, whose version the site's asset list names. Until both are in (or without them, outside the
   // site) items show their names.
+  /** @type {(id: number) => string | null} */
   let itemIcon = () => null;
   Promise.all([
     fetch(DATA + "item-icons.json" + BUST).then((r) => r.json()),
     fetch("/assets/manifest.json").then((r) => r.json()),
-  ]).then(([files, m]) => {
+  ]).then((/** @type {[Record<string, string>, {ddragon_version?: string}]} */ [files, m]) => {
     if (!m.ddragon_version) return;
     itemIcon = (id) => { const f = files[id]; return !f ? null : f[0] === "/" ? f : "/assets/dd/" + m.ddragon_version + "/img/item/" + f; };
     if (trace) renderBuild();
   }).catch(() => {});
   // Abilities whose missile ends on the first champion it hits (hooks, Ezreal's Q), by champion id:
   // from the small effects index, so the 2D shapes stop there too without loading any effect.
+  /** @type {Record<string, string[]>} */
   let stopsOnHit = {};
+  /** @param {string} dir @returns {Promise<{stop?: Record<string, string[]>} | null>} */
   const readStops = (dir) => fetch(dir + "index.json" + BUST).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   readStops("/assets/vfx/").then((m) => m || readStops(DATA + "vfx/")).then((m) => { if (m && m.stop) stopsOnHit = m.stop; });
   Promise.all([
     fetch(DATA + "index.json" + BUST).then((r) => r.json()),
     window.I18N.ready,
-  ]).then(([idx]) => {
+  ]).then((/** @type {[SimIndex, void]} */ [idx]) => {
     index = idx; traces = {};
     for (const c of index.champions) { c.name = NAME("champions", c.id, c.name); byId.set(c.id.toLowerCase(), c); }
     const sel = $("champ");
@@ -120,7 +146,8 @@
     const hashParts = decodeURIComponent(location.hash.slice(1)).split("&");
     const fromHash = hashParts[0].toLowerCase();
     const linked = new URLSearchParams(hashParts.slice(1).join("&"));
-    if (linked.get("items")) window.linkedBuild = { champion: fromHash, items: linked.get("items").split(",").filter(Boolean), augs: (linked.get("augs") || "").split(",").filter(Boolean) };
+    const linkedItems = linked.get("items");
+    if (linkedItems) window.linkedBuild = { champion: fromHash, items: linkedItems.split(",").filter(Boolean), augs: (linked.get("augs") || "").split(",").filter(Boolean) };
     // A champion named in the link, else a random one each visit.
     const start = byId.get(fromHash) ||
       list[Math.floor(Math.random() * list.length)];
@@ -134,15 +161,20 @@
   // ---------- one champion's fight ----------
   // Each champion's trace is fetched when it is first shown (replay-data/traces/<id>.json, published by the
   // site's sync-embeds.mjs); local copies without that folder load the whole traces.json once instead.
+  /** @type {Promise<Record<string, SimTrace>> | null} */
   let allTraces = null;
+  /** @param {string} id */
   function getTrace(id) {
     if (traces[id]) return Promise.resolve();
     return fetch(DATA + "traces/" + encodeURIComponent(id) + ".json" + BUST)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((tr) => { traces[id] = tr; })
+      .then((/** @type {SimTrace} */ tr) => { traces[id] = tr; })
       .catch(() => (allTraces = allTraces || fetch(DATA + "traces.json" + BUST).then((r) => r.json())).then((all) => { Object.assign(traces, all); }));
   }
-  let loading = null, started = false;
+  /** @type {string | null} */
+  let loading = null;
+  let started = false;
+  /** @param {string} id */
   function load(id) {
     const c = byId.get(id.toLowerCase());
     if (!c) return;
@@ -161,8 +193,9 @@
       $("state").textContent = T("Try reloading the page.") + " (" + err + ")";
     });
   }
+  /** @param {string} id */
   function loadNow(id) {
-    champ = byId.get(id.toLowerCase());
+    champ = /** @type {SimIndexChampion} */ (byId.get(id.toLowerCase()));
     trace = custom[champ.id] || traces[champ.id];
     fight = prepare(trace);
     t = 0; playing = true; shown.clear(); clipState.slot = null;
@@ -180,6 +213,7 @@
   }
 
   // Hooks for the simulation settings panel (sim-panel.js).
+  /** @type {SimReplayViewer} */
   window.ReplayViewer = {
     champion: () => champ,
     defaultTrace: () => traces[champ.id],
@@ -190,6 +224,7 @@
     resetTrace() { delete custom[champ.id]; load(champ.id); },
     // Where everyone stands at time t in the loaded fight (renderer/tests/parity_positions.mjs compares
     // the C++ scene core with this).
+    /** @param {number} time */
     worldAt(time) {
       if (!fight || !fight.positional) return null;
       const w = worldAt(fight, time);
@@ -198,15 +233,17 @@
   };
 
   // Turns the event list into lookups the renderer needs at any time t.
+  /** @param {SimTrace} tr @returns {SimFight} */
   function prepare(tr) {
     const ev = tr.events;
     // A fight that ends with your death plays on for a few seconds after it (the enemies dance).
     const end = ev.find((e) => e.k === "end");
-    const f = { duration: Math.max(tr.fight.duration, end ? end.t : 0), length: tr.fight.duration, engage: tr.fight.engage_at, maxHp: tr.fight.max_hp, events: ev,
+    const f = /** @type {SimFight} */ ({ duration: Math.max(tr.fight.duration, end ? end.t : 0), length: tr.fight.duration, engage: tr.fight.engage_at, maxHp: tr.fight.max_hp, events: ev,
       casts: [], attacks: [], procs: [], cc: [], kills: [], self: [], spawns: new Map(), focus: [], numbers: [],
       ecc: [], heals: [], shields: [], toggles: [],
-      damage: [], death: null, pos: [], geo: {}, poros: [], summons: [], sattacks: [] };
+      damage: [], death: null, pos: [], geo: {}, poros: [], summons: [], sattacks: [], enemyCasts: new Map(), positional: false });
     for (const a of tr.abilities || []) f.geo[a.slot] = a;
+    /** @type {SimNumber | null} */
     let lastNum = null;
     for (const e of ev) {
       switch (e.k) {
@@ -230,7 +267,9 @@
         case "spawn": f.spawns.set(e.u, e); break;
         case "pos": {
           // Where everyone stands: uid, x, y triples in game units; uid -1 is you.
+          /** @type {Map<number, SimXY>} */
           const m = new Map();
+          /** @type {SimXY | null} */
           let me = null;
           for (let i = 0; i + 2 < e.p.length; i += 3) {
             if (e.p[i] === -1) me = { x: e.p[i + 1], y: e.p[i + 2] };
@@ -242,7 +281,7 @@
         case "focus": f.focus.push(e); break;
         case "poro": f.poros.push(e); break;
         // Summons (Daisy, Tibbers, Viego's souls): where and how long, and each of their attacks.
-        case "summon": f.summons.push({ u: e.u, x: e.x, t: e.t, end: e.a > 0 ? e.t + e.a : Infinity, at: { x: e.ax, y: e.ay } }); break;
+        case "summon": f.summons.push({ u: e.u, x: e.x, t: e.t, end: e.a !== undefined && e.a > 0 ? e.t + e.a : Infinity, at: { x: e.ax, y: e.ay } }); break;
         case "unsummon": for (const q of f.summons) if (q.u === e.u && q.t <= e.t) q.end = Math.min(q.end, e.t); break;
         case "sattack": f.sattacks.push(e); break;
         case "damage": {
@@ -258,7 +297,7 @@
     // 1500 u/s dash takes (but before the next snapshot), so the model travels instead of teleporting.
     // Your blinks (Flash, Ezreal's E) stay instant.
     const me = String(tr.champion || (champ && champ.id) || "");
-    const blinkAt = (t) => f.casts.some((c) => Math.abs(c.t + (c.a || 0) - t) < 0.15 && moveOf(me, c.s) === "blink");
+    const blinkAt = (/** @type {number} */ t) => f.casts.some((c) => Math.abs(c.t + (c.a || 0) - t) < 0.15 && moveOf(me, c.s) === "blink");
     for (let i = 1; i < f.pos.length; i++) {
       const a = f.pos[i - 1], b = f.pos[i], next = f.pos[i + 1];
       const dMe = Math.hypot(b.me.x - a.me.x, b.me.y - a.me.y);
@@ -273,14 +312,16 @@
     }
     // Numbers landing on one target close together stack upward instead of on top of each other,
     // and, as in the game, each one flies off to the other side from the last.
+    /** @type {Map<number, SimNumber>} */
     const recent = new Map();
     for (const n of f.numbers) {
       const prev = recent.get(n.u);
-      n.fan = prev && n.t - prev.t < 0.25 ? (prev.fan + 1) % 4 : 0;
-      n.side = prev ? -prev.side : 1;
+      n.fan = prev && n.t - prev.t < 0.25 ? (/** @type {number} */ (prev.fan) + 1) % 4 : 0;
+      n.side = prev ? -(/** @type {number} */ (prev.side)) : 1;
       recent.set(n.u, n);
     }
     // When each slot is next cast, for the cooldown sweep.
+    /** @type {Record<string, SimEvCast[]>} */
     const bySlot = {};
     for (const c of f.casts) (bySlot[c.s] = bySlot[c.s] || []).push(c);
     for (const list of Object.values(bySlot))
@@ -291,8 +332,8 @@
     if (f.positional) for (const c of f.casts) {
       c.from = worldAt(f, c.land).me;
       // A line's missile at its own speed (newer traces carry it) stays on screen until it reaches its range.
-      const geo = f.geo[c.s] || {};
-      if (c.x === "line" && geo.speed > 0 && c.ax !== undefined)
+      const geo = f.geo[c.s] || /** @type {Partial<SimTraceAbility>} */ ({});
+      if (c.x === "line" && geo.speed !== undefined && geo.speed > 0 && c.ax !== undefined)
         c.life = Math.max(0.6, (geo.range || Math.hypot(c.ax - c.from.x, c.ay - c.from.y)) / geo.speed + 0.3 - (c.fl || 0));
     }
     if (f.positional) for (const w of f.poros) w.from = worldAt(f, w.t).me;
@@ -320,25 +361,32 @@
   // keep casting their basic abilities in that order every few seconds; R only once. Each crowd control on you is an enemy's ability landing, so a living enemy
   // casts one just before it (their R if it comes before the engage). The simulator
   // models enemy damage as a steady rate, so these casts set the animations only.
+  /** @param {SimFight} f */
   function enemyCasts(f) {
-    const life = new Map(), champs = new Map();
+    /** @type {Map<number, {born: number, died: number}>} */
+    const life = new Map();
+    /** @type {Map<number, string>} */
+    const champs = new Map();
     for (const e of f.events) {
       if (e.k === "spawn") { life.set(e.u, { born: e.t, died: f.length }); champs.set(e.u, e.x); }
-      else if (e.k === "kill" && life.has(e.u)) life.get(e.u).died = e.t;
+      else if (e.k === "kill" && life.has(e.u)) /** @type {{born: number, died: number}} */ (life.get(e.u)).died = e.t;
     }
-    const comboOf = (u) => ((byId.get(String(champs.get(u)).toLowerCase()) || {}).combo || "QWER").split("");
+    /** @param {number} u */
+    const comboOf = (u) => ((byId.get(String(champs.get(u)).toLowerCase()) || /** @type {Partial<SimIndexChampion>} */ ({})).combo || "QWER").split("");
+    /** @type {Map<number, SimEnemyCast[]>} */
     const out = new Map();
     for (const [u, L] of life) out.set(u, []);
     for (const c of f.cc) {
       const alive = [...life].filter(([, L]) => L.born <= c.t && c.t < L.died);
       if (!alive.length) continue;
       // The engine names whose ability it is; otherwise any living enemy.
-      const own = c.c && alive.find(([u]) => String(champs.get(u)).toLowerCase() === c.c.toLowerCase());
+      const by = c.c;
+      const own = by && alive.find(([u]) => String(champs.get(u)).toLowerCase() === by.toLowerCase());
       const [u] = own || alive[Math.floor(c.t * 7) % alive.length];
-      out.get(u).push({ t: Math.max(0, c.t - 0.3), s: own && c.s ? c.s : c.t < f.engage ? "R" : comboOf(u).find((x) => x !== "R"), cc: true });
+      /** @type {SimEnemyCast[]} */ (out.get(u)).push({ t: Math.max(0, c.t - 0.3), s: /** @type {string} */ (own && c.s ? c.s : c.t < f.engage ? "R" : comboOf(u).find((x) => x !== "R")), cc: true });
     }
     for (const [u, L] of life) {
-      const list = out.get(u);
+      const list = /** @type {SimEnemyCast[]} */ (out.get(u));
       // Their recommended combo on engaging (R included), then the basic abilities in the same order.
       const combo = comboOf(u);
       const basics = combo.filter((x) => x !== "R");
@@ -356,19 +404,23 @@
       }
       list.sort((a, b) => a.t - b.t);
       // Keep casts apart so each animation can play out; crowd control wins a clash.
+      /** @type {SimEnemyCast[]} */
       const kept = [];
       for (const c of list) {
         const last = kept[kept.length - 1];
         if (!last || c.t - last.t >= 1) kept.push(c);
         else if (c.cc && !last.cc) kept[kept.length - 1] = c;
       }
+      /** @type {Record<string, number>} */
       const count = {};
       for (const c of kept) { c.n = count[c.s] || 0; count[c.s] = c.n + 1; }
       out.set(u, kept);
     }
     return out;
   }
+  /** @param {number} uid @param {number} time */
   function enemyCastAt(uid, time) {
+    /** @type {SimEnemyCast | null} */
     let cast = null;
     for (const c of fight.enemyCasts.get(uid) || []) { if (c.t > time) break; cast = c; }
     return cast && time - cast.t < castWindow("e" + uid, cast) ? cast : null;
@@ -378,7 +430,10 @@
   // where they were summoned) and play their entrance, attacks and death; Viego takes a soul the moment it
   // drops, so a soul rises where the enemy fell and drifts into him. [{s, p: screen px, role, t, alpha}]
   const SUMMON_FADE = 0.6, SOUL_FOR = 0.9, SUMMON_ENTER = 0.8;
+  /** @typedef {{s: SimSummonSpan, p: SimXY, role: string, t: number, alpha: number}} SummonNow */
+  /** @param {number} time @param {SimWorld | null} world @param {(p: SimXY) => SimXY} scr @param {SimXY} me @returns {SummonNow[]} */
   function summonsAt(time, world, scr, me) {
+    /** @type {SummonNow[]} */
     const out = [];
     for (const s of fight.summons) {
       const soul = s.x === "viegosoul", end = soul ? s.t + SOUL_FOR : Math.min(s.end, fight.duration);
@@ -391,6 +446,7 @@
       } else if (time > end) { role = "death"; t = time - end; alpha = Math.max(0, 1 - t / SUMMON_FADE); }
       else if (t < SUMMON_ENTER) role = "respawn";
       else {
+        /** @type {SimEvSattack | null} */
         let hit = null;
         for (const a of fight.sattacks) { if (a.t > time) break; if (a.by === s.u) hit = a; }
         if (hit && time - hit.t < 0.6) { role = "attack"; t = time - hit.t; }
@@ -400,7 +456,9 @@
     return out;
   }
   // The summons' HUD icons, for the 2D replay (next to their models; see tools/build_props3d.py).
+  /** @type {Record<string, HTMLImageElement | null>} */
   const summonIcons = {};
+  /** @param {string} name */
   function summonIcon(name) {
     if (!(name in summonIcons)) { summonIcons[name] = null; loadImage(["/assets/map3d/" + name + ".png"], (im) => { summonIcons[name] = im; }); }
     return summonIcons[name];
@@ -408,6 +466,7 @@
 
   // Where everyone stands at time t (game units), between the recorded snapshots. out, when
   // given, is reused (its Map cleared) so the per-frame lookups don't allocate a Map each.
+  /** @param {SimFight} f @param {number} time @param {SimWorld} [out] @returns {SimWorld} */
   function worldAt(f, time, out) {
     const P = f.pos;
     let lo = 0, hi = P.length - 1;
@@ -415,17 +474,18 @@
     if (time >= P[hi].t) return P[hi];
     while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (P[mid].t <= time) lo = mid; else hi = mid; }
     const a = P[lo], b = P[hi], k = (time - a.t) / Math.max(1e-6, b.t - a.t);
+    /** @param {SimXY} p @param {SimXY | undefined} q */
     const mix = (p, q) => (q ? { x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k } : p);
     const m = out ? out.m : new Map();
     m.clear();
     for (const [u, p] of a.m) m.set(u, mix(p, b.m.get(u)));
     // A unit that appears in the next snapshot stands where it will be (not at your feet).
     for (const [u, p] of b.m) if (!m.has(u)) m.set(u, p);
-    const w = out || {};
+    const w = out || /** @type {SimWorld} */ ({});
     w.t = time; w.me = mix(a.me, b.me); w.m = m;
     return w;
   }
-  const scratch = [0, 1, 2].map(() => ({ m: new Map() }));
+  const scratch = [0, 1, 2].map(() => /** @type {SimWorld} */ ({ m: new Map() }));
   // The lane on screen: the view follows the fight.
   const LANE = 550;
   // The camera looks down at 45 degrees, so a circle on the floor shows this much as tall as it is wide, and a game
@@ -433,11 +493,14 @@
   // real proportions: one game unit is the same length on the floor in every direction).
   const FLOOR_TILT = Math.SQRT1_2;
   // Game units between two screen points on the floor (screen y is squeezed by the tilt).
+  /** @param {number} dx @param {number} dy */
   const floorDist = (dx, dy) => Math.hypot(dx, dy / FLOOR_TILT);
   // Health relics on the 3D map, in game units along and across the lane (as worldAt's positions).
   const RELICS = [{ x: -250, y: -420 }, { x: 2650, y: 380 }, { x: -2900, y: 380 }, { x: 5400, y: -420 }];
+  /** @type {{x: number | null}} */
   const cam = { x: null };
   // rate: playback speed, so the view keeps up with the fight at 2x and doesn't race it at 0.25x.
+  /** @param {number} W @param {number} H @param {SimWorld} world @param {number} focus @param {number} dt @param {number} rate */
   function camera(W, H, world, focus, dt, rate) {
     // About as much of the lane as the game's own camera shows (2000 game units across), and
     // never less than the lane's whole width top to bottom.
@@ -451,13 +514,15 @@
     if (cam.x === null || dt <= 0 || dt > 0.5) cam.x = want;
     else cam.x += (want - cam.x) * (1 - Math.exp(-dt * (rate || 1) * 3));
     cam.x = Math.min(Math.max(cam.x, lo), hi);  // a dash never carries you off screen while the view catches up
-    return { k, cx: cam.x, sx: (p) => W / 2 + (p.x - cam.x) * k, sy: (p) => H * 0.55 + p.y * k * FLOOR_TILT };
+    return { k, cx: /** @type {number} */ (cam.x), sx: (/** @type {{x: number}} */ p) => W / 2 + (p.x - /** @type {number} */ (cam.x)) * k, sy: (/** @type {{y: number}} */ p) => H * 0.55 + p.y * k * FLOOR_TILT };
   }
 
   // ---------- state at time t ----------
   // The running totals are kept between frames: playing forward only reads the events since the
   // last frame; a seek backwards, a restart or another fight starts over from the first event.
+  /** @type {{fight: SimFight, time: number, i: number, enemies: Map<number, SimEnemyState>, focus: number, kills: number, damage: number, bySource: number[], healing: number, ccDealt: number} | null} */
   let acc = null;
+  /** @param {number} time @returns {SimFrameState} */
   function stateAt(time) {
     if (!acc || acc.fight !== fight || time < acc.time) {
       acc = { fight, time: 0, i: 0, enemies: new Map(), focus: -1, kills: 0, damage: 0,
@@ -473,7 +538,7 @@
         const en = acc.enemies.get(e.u);
         if (en) en.hp = e.hp;
         acc.damage += e.a || 0;
-        if (e.src >= 0) acc.bySource[e.src] += e.a || 0;
+        if (e.src !== undefined && e.src >= 0) acc.bySource[e.src] += e.a || 0;
       } else if (e.k === "kill") {
         const en = acc.enemies.get(e.u);
         if (en) { en.hp = 0; en.died = e.t; }
@@ -482,6 +547,7 @@
       else if (e.k === "ecc" && e.tot) acc.ccDealt = e.tot;
     }
     acc.time = time;
+    /** @type {SimFrameState} */
     const s = { enemies: acc.enemies, focus: acc.focus, kills: acc.kills, damage: acc.damage, bySource: acc.bySource, selfHp: fight.maxHp,
       cc: false, dead: false, taken: 0, mitigated: 0, shielded: 0, healing: acc.healing, ccDealt: acc.ccDealt };
     // Own HP falls steadily between samples.
@@ -489,22 +555,23 @@
     let lo = 0, hi = S.length;  // first sample after time
     while (lo < hi) { const mid = (lo + hi) >> 1; if (S[mid].t <= time) lo = mid + 1; else hi = mid; }
     const prev = lo > 0 ? S[lo - 1] : null, next = lo < S.length ? S[lo] : null;
+    // A defy or revive mark has no Health of its own, so until the next sample the numbers read as undefined.
     if (prev) {
-      s.selfHp = prev.hp;
+      s.selfHp = /** @type {number} */ (prev.hp);
       s.shield = prev.sh || 0;
       s.taken = prev.tk || 0;
       s.mitigated = prev.mt || 0;
       s.shielded = prev.ab || 0;
       if (next && next.t > prev.t) {
         const k = (time - prev.t) / (next.t - prev.t);
-        s.selfHp = prev.hp + (next.hp - prev.hp) * k;
+        s.selfHp = /** @type {number} */ (prev.hp) + (/** @type {number} */ (next.hp) - /** @type {number} */ (prev.hp)) * k;
         s.shield = (prev.sh || 0) + ((next.sh || 0) - (prev.sh || 0)) * k;
         if (next.tk !== undefined) s.taken += (next.tk - s.taken) * k;
         if (next.mt !== undefined) s.mitigated += (next.mt - s.mitigated) * k;
         s.shielded += ((next.ab || 0) - s.shielded) * k;
       }
       // Shields end on their own between samples.
-      if (s.shield > 0 && !fight.shields.some((sh) => sh.t <= time && time < sh.t + (sh.l || 0))) s.shield = 0;
+      if (/** @type {number} */ (s.shield) > 0 && !fight.shields.some((sh) => sh.t <= time && time < sh.t + (sh.l || 0))) s.shield = 0;
     }
     s.dead = !!(fight.death && fight.death.t <= time);
     if (s.dead) { s.selfHp = 0; s.shield = 0; }
@@ -514,7 +581,9 @@
     return s;
   }
   // Your crowd control on an enemy at time t: the one that ends last.
+  /** @param {number} uid @param {number} time */
   function enemyCc(uid, time) {
+    /** @type {SimEvEcc | null} */
     let best = null;
     for (const c of fight.ecc) {
       if (c.t > time) break;
@@ -522,6 +591,7 @@
     }
     return best;
   }
+  /** @type {Record<string, [string, string]>} */
   const CC_LOOK = {
     stun: ["STUNNED", "#b388ff"], knockup: ["KNOCKED UP", "#ffb35c"], charm: ["CHARMED", "#ff7fc8"],
     fear: ["FEARED", "#9a7bff"], taunt: ["TAUNTED", "#ff6b6b"], sleep: ["ASLEEP", "#9fb7ff"],
@@ -532,6 +602,7 @@
   window.I18N.ready.then(() => { for (const v of Object.values(CC_LOOK)) v[0] = T(v[0]); });
   // How a champion under crowd control moves: the stunned clip, running when feared,
   // tossed into the air when knocked up. Roots, slows and silences don't change the pose.
+  /** @param {string} kind @param {number} age @param {number} total @returns {SimAnim | null} */
   function ccPose(kind, age, total) {
     if (kind === "fear") return { role: "run", t: age, loop: true };
     if (kind === "root" || kind === "slow" || kind === "silence") return null;
@@ -539,6 +610,7 @@
     return { role: "stunned", t: age, loop: true, lift: 0 };
   }
   // A badge over a head: what holds the champion and a bar for the time left.
+  /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {string} kind @param {number} left @param {number} total @param {number} u */
   function ccBadge(g, x, y, kind, left, total, u) {
     const [label, col] = CC_LOOK[kind] || CC_LOOK.stun;
     g.font = `600 ${11 * u}px "Geist Mono", ui-monospace, monospace`;
@@ -569,6 +641,7 @@
   window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: " + DEVICE.gpu + ")" : "");
   // Auto: frame times of the last couple of seconds of playback.
   let slowSince = 0, slowFrames = 0, slowTime = 0;
+  /** @param {number} now @param {number} ms */
   function watchSpeed(now, ms) {
     if (qualitySetting !== "auto" || autoTier === "low" || ms > 250) return;  // a hidden tab or a load stall isn't slowness
     if (!slowSince) slowSince = now;
@@ -591,7 +664,7 @@
     const touch = (nav.maxTouchPoints || 0) > 0;
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch);
     const mac = /Macintosh/.test(ua) && !touch;
-    const cores = nav.hardwareConcurrency || 0, memory = nav.deviceMemory || 0;
+    const cores = nav.hardwareConcurrency || 0, memory = /** @type {Navigator & {deviceMemory?: number}} */ (nav).deviceMemory || 0;
     let gl = null, astc = false, software = false;
     try {
       const c = document.createElement("canvas");
@@ -612,9 +685,11 @@
     return Object.assign(out, classifyDevice({ gpu: out.gpu, software, astc, mac, ios, touch, cores, memory }));
   }
   // The tier for what detectDevice found (kept apart so tests can feed it GPU names).
+  /** @typedef {{gpu?: string, software?: boolean, astc?: boolean, mac?: boolean, ios?: boolean, touch?: boolean, cores?: number, memory?: number}} DeviceFacts */
+  /** @param {DeviceFacts} facts @returns {{tier: string, why: string}} */
   function classifyDevice({ gpu, software, astc, mac, ios, touch, cores, memory }) {
     const g = String(gpu || "").toLowerCase();
-    const set = (t, why) => ({ tier: t, why });
+    const set = (/** @type {string} */ t, /** @type {string} */ why) => ({ tier: t, why });
     if (software || /swiftshader|llvmpipe|softpipe|basic render|software/.test(g)) return set("low", "software rendering");
     // Safari rounds the core count down on iPhones, so cores only count elsewhere.
     if ((memory && memory <= 2) || (!ios && cores && cores <= 2)) return set("low", "little memory or few cores");
@@ -632,13 +707,16 @@
   onSettings(() => { const q = readQuality(); if (q !== qualitySetting) { qualitySetting = q; qualityChanged(); } });
 
   // ---------- drawing helpers ----------
-  const arena = $("arena"), ctx = arena.getContext("2d");
-  const overlayCanvas = $("arenaOverlay"), overlay = overlayCanvas.getContext("2d");
+  const arena = $("arena"), ctx = /** @type {CanvasRenderingContext2D} */ (arena.getContext("2d"));
+  const overlayCanvas = $("arenaOverlay"), overlay = /** @type {CanvasRenderingContext2D} */ (overlayCanvas.getContext("2d"));
   const modelCanvas = $("arena3d");
+  /** @param {string} champId */
   function iconRow(champId) { const c = byId.get(String(champId).toLowerCase()); return c ? c.row : -1; }
   // Without the icon atlas, icons load one by one from index.icon_base; until one arrives its
   // square stays blank.
+  /** @type {Map<string, HTMLImageElement>} */
   const ddIcons = new Map();
+  /** @param {number} row @param {number} col */
   function ddImage(row, col) {
     const c = index.champions[row], rel = c && c.icons && c.icons[col];
     if (!rel) return null;
@@ -650,18 +728,21 @@
     }
     return im;
   }
+  /** @param {number} row @param {number} col */
   function ddIcon(row, col) {
     const im = ddImage(row, col);
     return im && im.complete && im.naturalWidth ? im : null;
   }
   // An icon on its own canvas, drawn again once its icon finishes loading.
+  /** @param {HTMLCanvasElement} c @param {number} row @param {number} col @param {number} size */
   function paintIcon(c, row, col, size) {
-    const g = c.getContext("2d");
+    const g = /** @type {CanvasRenderingContext2D} */ (c.getContext("2d"));
     drawIcon(g, row, col, 0, 0, size, false);
     const im = row >= 0 ? ddImage(row, col) : null;
     if (im && !(im.complete && im.naturalWidth))
       im.addEventListener("load", () => { g.clearRect(0, 0, size, size); drawIcon(g, row, col, 0, 0, size, false); }, { once: true });
   }
+  /** @param {CanvasRenderingContext2D} g @param {number} row @param {number} col @param {number} x @param {number} y @param {number} size @param {boolean} round */
   function drawIcon(g, row, col, x, y, size, round) {
     g.save();
     if (round) { g.beginPath(); g.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); g.clip(); }
@@ -675,13 +756,14 @@
   }
   // shieldFrac: shields as a share of max Health, drawn in white after the Health (the bar
   // shrinks to fit when Health plus shields is more than max Health).
+  /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} w @param {number} frac @param {string} color @param {number} [shieldFrac] */
   function hpBar(g, x, y, w, frac, color, shieldFrac) {
     g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(x - 1, y - 1, w + 2, 8);
     const sh = Math.max(0, shieldFrac || 0), hp = Math.max(0, Math.min(1, frac)), k = Math.max(1, hp + sh);
     g.fillStyle = color; g.fillRect(x, y, w * hp / k, 6);
     if (sh > 0) { g.fillStyle = "#eef3f8"; g.fillRect(x + w * hp / k, y, w * sh / k, 6); }
   }
-  const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const ease = (/** @type {number} */ x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
   function resize() {
     const r = arena.getBoundingClientRect();
@@ -693,8 +775,10 @@
   }
 
   // Seats: you on the left, the enemy you're hitting in front, the rest of their team behind.
+  /** @param {number} W @param {number} H @param {number} n */
   function seats(W, H, n) {
     const front = { x: W * 0.6, y: H * 0.55 };
+    /** @type {SimXY[]} */
     const back = [];
     for (let i = 0; i < n; i++) {
       const a = (-0.6 + 1.2 * (n === 1 ? 0.5 : i / (n - 1)));
@@ -705,6 +789,7 @@
 
   // How long a cast's animation holds: its clips' length once the model is loaded (a channel
   // or a multi-part ability runs longer), at least 1.1 s, and never past the next cast.
+  /** @param {string} key @param {{t: number, s: string, n?: number, a?: number, l?: number, next?: number}} cast */
   function castWindow(key, cast) {
     const M = window.Models3D && window.Models3D.ok ? window.Models3D : null;
     const len = M ? M.castLength(key, cast.s, cast.n) : 0;
@@ -714,6 +799,7 @@
   }
   // How far a dash or blink has carried its caster toward the target, 0 to 1, at age k seconds
   // into the cast: a dash slides out and back, a blink jumps there and back.
+  /** @param {string | null} move @param {number} k */
   function travel(move, k) {
     if (!move || k < 0 || k > 1.1) return 0;
     if (move === "blink") return k < 0.85 ? 0.72 : 0;
@@ -724,8 +810,10 @@
   // scrubbing shows the same pose as playing.
   // free: past the part of the cast or attack that roots its caster (wind-up and channel), so a
   // champion who walks off plays its run instead of sliding in the rest of the clip.
+  /** @param {number} time @param {SimFrameState} s @returns {SimAnim} */
   function myAnim(time, s) {
-    if (s.dead) return { role: "death", t: time - fight.death.t, loop: false };
+    if (s.dead) return { role: "death", t: time - /** @type {SimEvSelf} */ (fight.death).t, loop: false };
+    /** @type {SimEvCast | null} */
     let cast = null;
     for (const c of fight.casts) { if (c.t > time) break; cast = c; }
     if (cast && time - cast.t < castWindow("me", cast))
@@ -737,6 +825,7 @@
     // An attack's animation starts with its wind-up (and, for a ranged attack, the missile's flight)
     // before the hit lands. Attacks alternate between the model's attack clips, and when they come
     // faster than a clip lasts the clip plays faster to fit, as the game scales attack animations.
+    /** @type {SimEvAttack | null} */
     let atk = null;
     for (const a of fight.attacks) { if (a.start > time) break; atk = a; }
     if (atk) {
@@ -747,7 +836,9 @@
       if (age < fit) return { role, t: age * (len / fit), loop: false, n: atk.n, free: age > (atk.a || 0.3) + atk.fly + 0.1 };
     }
     // A kill: a laugh, taunt or joke (in turn) while the next enemy comes; walking cuts it short.
-    let kill = null, kn = 0;
+    /** @type {SimEvKill | null} */
+    let kill = null;
+    let kn = 0;
     for (const k of fight.kills) { if (k.t > time) break; kill = k; kn++; }
     if (kill && time - kill.t > CHEER_DELAY && time - kill.t < CHEER_DELAY + CHEER_FOR) {
       const cheer = CHEERS[(kn - 1) % CHEERS.length];
@@ -760,6 +851,7 @@
   const ENEMY_ATTACK = 1.25, DEAD_FOR = 2;
   // Celebrating a kill (after the target falls) and a new enemy's arrival pose, in seconds.
   const CHEERS = ["laugh", "taunt", "joke"], CHEER_DELAY = 0.35, CHEER_FOR = 2.2, ARRIVE_FOR = 1.6;
+  /** @param {number} time @param {SimEnemyState} en @param {SimWorld | null} world @returns {SimAnim} */
   function enemyAnim(time, en, world) {
     if (en.died !== null) return { role: "death", t: time - en.died, loop: false };
     // Your champion is down: the enemies who are still standing dance.
@@ -789,8 +881,9 @@
   }
 
   // A champion's in-game hitbox radius (game units): 65 for most, 55 to 80 for some.
-  const hitboxOf = (id) => (byId.get(String(id).toLowerCase()) || {}).radius || 65;
+  const hitboxOf = (/** @type {string} */ id) => (byId.get(String(id).toLowerCase()) || /** @type {Partial<SimIndexChampion>} */ ({})).radius || 65;
   // A soft pool of light in the team's colour under a model, so it stands out from the floor.
+  /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} rx @param {string} rgb */
   function footShadow(g, x, y, rx, rgb) {
     g.save();
     g.translate(x, y); g.scale(1, FLOOR_TILT);
@@ -800,14 +893,16 @@
     g.restore();
   }
 
+  /** @param {number} time @param {number} dt @returns {SimFrameState} */
   function drawArena(time, dt) {
     const dpr = resize();
     // Scale: bigger shapes on narrow screens so portraits stay readable on a phone.
     const W = arena.width, H = arena.height, u = W / dpr < 600 ? W / 760 : W / 1280;
     const s = stateAt(time);
     const world = fight.positional ? worldAt(fight, time, scratch[0]) : null;
-    const view = world ? camera(W, H, world, s.focus, dt, playing ? speed : 1) : null;
-    const scr = (p) => ({ x: view.sx(p), y: view.sy(p) });
+    // view is null exactly when world is (a trace without positions), and only read with it.
+    const view = world ? camera(W, H, world, s.focus, dt, playing ? speed : 1) : /** @type {ReturnType<typeof camera>} */ (/** @type {unknown} */ (null));
+    const scr = (/** @type {SimXY} */ p) => ({ x: view.sx(p), y: view.sy(p) });
     // Ground: with the 3D models, the Howling Abyss itself (drawn under this layer, which stays clear);
     // otherwise a plain, dark lane, kept quiet so champions and ability effects stand out.
     const g = ctx;
@@ -841,15 +936,15 @@
     // The fallen stay ~2 s so a 3D model can play its death and fade (a portrait goes after 0.8 s).
     let alive = [...s.enemies.values()].filter((e) => e.died === null || time - e.died < DEAD_FOR);
     const others = alive.filter((e) => e.uid !== s.focus).sort((a, b) => a.uid - b.uid);
-    const st = world ? { me: scr(world.me), front: scr(world.me), back: [] } : seats(W, H, Math.max(1, others.length));
-    const target = (en) => (en.uid === s.focus ? st.front : st.back[others.indexOf(en)] || st.back[0]);
+    const st = world ? { me: scr(world.me), front: scr(world.me), back: /** @type {SimXY[]} */ ([]) } : seats(W, H, Math.max(1, others.length));
+    const target = (/** @type {SimEnemyState} */ en) => (en.uid === s.focus ? st.front : st.back[others.indexOf(en)] || st.back[0]);
     for (const en of alive) {
       let d = shown.get(en.uid);
       if (world) {
         // Real positions: exactly where the simulation put them (a fallen enemy stays where it fell).
         const w = world.m.get(en.uid);
-        if (w) { const p = scr(w); if (!d) { d = {}; shown.set(en.uid, d); } d.x = p.x; d.y = p.y; d.wx = w.x; d.wy = w.y; }
-        else if (d && d.wx !== undefined) { d.x = view.sx({ x: d.wx }); d.y = view.sy({ y: d.wy }); }
+        if (w) { const p = scr(w); if (!d) { d = /** @type {{x: number, y: number}} */ ({}); shown.set(en.uid, d); } d.x = p.x; d.y = p.y; d.wx = w.x; d.wy = w.y; }
+        else if (d && d.wx !== undefined) { d.x = view.sx({ x: d.wx }); d.y = view.sy({ y: /** @type {number} */ (d.wy) }); }
         continue;  // not drawn until it has a place on the map
       }
       const want = target(en);
@@ -857,7 +952,7 @@
       else { const k = 1 - Math.exp(-dt * 8); d.x += (want.x - d.x) * k; d.y += (want.y - d.y) * k; }
     }
     if (world) alive = alive.filter((en) => shown.has(en.uid));
-    const posOf = (uid) => shown.get(uid) || st.front;
+    const posOf = (/** @type {number} */ uid) => shown.get(uid) || st.front;
     const R = 46 * u;          // your portrait radius
     const r = 34 * u;          // enemy portrait radius
 
@@ -874,7 +969,9 @@
 
     // With the 3D models, abilities (and attacks, passives, toggles, Poros) the champion has effects for are
     // drawn with them (effects3d.js) instead of these shapes; fx collects this frame's for M.frame.
-    const FX = world && M && M.effects, fx = [];
+    const FX = world && M && M.effects;
+    /** @type {SimVfxPart[]} */
+    const fx = [];
     // On the 3D map, the health relics glow at the lane's edges, where the Howling Abyss has them
     // (the fight doesn't pick them up; they're part of the scenery).
     if (onMap && FX && FX.has("map", "Relic"))
@@ -918,12 +1015,13 @@
 
     // Toggles (Singed Q, Karthus E, Amumu W, Anivia R): a slowly turning ring while switched on,
     // around you or, for one placed on a target, around it.
+    /** @type {Map<string, SimEvToggle>} */
     const toggleOn = new Map();
     if (!s.dead) for (const e of fight.toggles) { if (e.t > time) break; if (e.f) toggleOn.set(e.s, e); else toggleOn.delete(e.s); }
     for (const [slot, e] of toggleOn) {
       const at = e.u !== undefined ? posOf(e.u) : st.me;
       const roles = FX && FX.has(champ.id, slot) && FX.roles(champ.id, slot);
-      const part = roles && ["buff", "area", "cast"].find((k) => roles[k]);
+      const part = roles && /** @type {SimVfxRole[]} */ (["buff", "area", "cast"]).find((k) => roles[k]);
       if (part) { fx.push({ champ: champ.id, slot, role: part, t: time - e.t, at, dur: time - e.t + 1, h: 0 }); continue; }
       const rad = world ? Math.max(20 * u, (e.a || 300) * view.k) : (e.u !== undefined ? 50 : 70) * u;
       const col = SLOT_COLORS[slot] || "#fff";
@@ -943,7 +1041,7 @@
       const life = c.life || 0.6;
       if (time < c.t || (age > life && !(c.l && time < c.land + c.l))) continue;
       const col = SLOT_COLORS[c.s] || "#fff";
-      const to = c.u >= 0 ? posOf(c.u) : st.front;
+      const to = c.u !== undefined && c.u >= 0 ? posOf(c.u) : st.front;
       const miss = !c.f;
       if (time < c.land) {
         // Wind-up ring around you.
@@ -1029,43 +1127,55 @@
       meX = st.me.x + (to.x - st.me.x) * Math.max(myTravel, 0.25 * lunge);
       meY = st.me.y + (to.y - st.me.y) * myTravel;
     }
+    /** @type {{k: number, a: SimXY, b: SimXY, once?: boolean}[]} */
     const blinks = [];
     if (myMove === "blink" && myCast) blinks.push({ k: time - myCast.t, a: st.me, b: { x: meX, y: meY } });
     if (world)  // a blink: a flash where you left and where you landed
       for (const c of fight.casts) {
         if (c.t > time) break;
         if (time - c.land > 0.3 || moveOf(champ.id, c.s) !== "blink") continue;
-        blinks.push({ k: time - c.land, a: scr(worldAt(fight, c.t).me), b: scr(c.from), once: true });
+        blinks.push({ k: time - c.land, a: scr(worldAt(fight, c.t).me), b: scr(/** @type {SimXY} */ (c.from)), once: true });
       }
     // An enemy's dash or blink carries it toward you and back (the fight's positions don't move it).
+    /** @param {SimEnemyState} en @param {SimXY} p */
     const dashedTo = (en, p) => {
       const ec = en.died === null ? enemyCastAt(en.uid, time) : null;
-      const em = ec && moveOf(en.champ, ec.s);
+      if (!ec) return null;
+      const em = moveOf(en.champ, ec.s);
       const et = em ? travel(em, time - ec.t) : 0;
       return et > 0 ? { x: p.x + (st.me.x - p.x) * et, y: p.y + (st.me.y - p.y) * et, blink: em === "blink", k: time - ec.t } : null;
     };
     const summonsNow = view ? summonsAt(time, world, scr, { x: meX, y: meY }) : [];
+    /** @type {Record<string, SimPoint>} */
     let heads = {};
     if (M) {
-      const look = (a, b) => ({ x: b.x - a.x, y: b.y - a.y });
+      const look = (/** @type {SimXY} */ a, /** @type {SimXY} */ b) => ({ x: b.x - a.x, y: b.y - a.y });
       // Who is on the move (game units a second), to play their run while they walk.
-      const before = world && worldAt(fight, time - 0.15, scratch[1]), after = world && worldAt(fight, time + 0.15, scratch[2]);
+      // Like view, read only when world is set.
+      const before = world ? worldAt(fight, time - 0.15, scratch[1]) : /** @type {SimWorld} */ (/** @type {unknown} */ (world));
+      const after = world ? worldAt(fight, time + 0.15, scratch[2]) : /** @type {SimWorld} */ (/** @type {unknown} */ (world));
+      /** @param {SimXY | undefined} a @param {SimXY | undefined} b */
       const velocity = (a, b) => (a && b ? { x: (b.x - a.x) / 0.3, y: (b.y - a.y) / 0.3 } : null);
       // Walking plays the run, sped up or slowed to the pace (the clips are made for about 345 u/s).
       // A cast or attack holds its pose through its wind-up, then gives way to the run; a dash
       // (much faster than any walk) keeps the cast's pose.
+      /** @param {SimXY | null | false | undefined} v */
       const pace = (v) => (v ? Math.hypot(v.x, v.y) : 0);
+      /** @param {{role: string, free?: boolean}} anim @param {SimXY | null | false | undefined} v */
       const runs = (anim, v) => { const k = pace(v); return k > 60 && (anim.role === "idle" || (anim.free && k < 1000)); };
       // Well above a walk (a speed burst), the haste run where the model has one.
+      /** @param {SimXY | null | false | undefined} v @returns {SimAnim} */
       const runPose = (v) => pace(v) > 480
         ? { role: "haste", t: time, loop: true, rate: Math.min(2, Math.max(0.5, pace(v) / 480)) }
         : { role: "run", t: time, loop: true, rate: Math.min(2, Math.max(0.5, pace(v) / 345)) };
       // After the engage, idle is the plain loop (no idle variations in the middle of a fight).
+      /** @param {SimAnim} a @returns {SimAnim} */
       const calm = (a) => (a.role === "idle" ? { ...a, rate: 1, base: time >= fight.engage } : a);
       // Models are drawn at their in-game size: px per game unit, as the floor is drawn.
       const unit = view ? view.k : null;
       const mine = myAnim(time, s), myV = world && velocity(before.me, after.me);
       const myRun = !s.dead && runs(mine, myV);
+      /** @type {(SimFighter & {lift?: number})[]} */
       const fighters = [{ key: "me", champ: champ.id, x: meX, y: meY, face: 1, unit,
         dir: myRun ? myV : world && s.focus >= 0 ? look(st.me, posOf(s.focus)) : null,
         ...(myRun ? runPose(myV) : calm(mine)) }];
@@ -1103,7 +1213,9 @@
     og.clearRect(0, 0, W, H);
     // Blinks: a flash where the caster leaves and where they land, and again on the way back.
     for (const b of blinks) {
-      for (const [age, from, to] of b.once ? [[b.k, b.a, b.b]] : [[b.k, b.a, b.b], [b.k - 0.85, b.b, b.a]]) {
+      /** @type {[number, SimXY, SimXY][]} */
+      const flashes = b.once ? [[b.k, b.a, b.b]] : [[b.k, b.a, b.b], [b.k - 0.85, b.b, b.a]];
+      for (const [age, from, to] of flashes) {
         if (age < 0 || age > 0.3) continue;
         og.globalAlpha = 1 - age / 0.3; og.strokeStyle = "#e9f3ff"; og.lineWidth = 2.5 * u;
         for (const p of [from, to]) { og.beginPath(); og.ellipse(p.x, p.y, (18 + age * 90) * u, (7 + age * 35) * u, 0, 0, Math.PI * 2); og.stroke(); }
@@ -1115,6 +1227,7 @@
     // about half the models' height (chest to chest).
     const atkFx = FX && FX.has(champ.id, "attack") ? FX.roles(champ.id, "attack") : null;
     if (trace.ranged && !s.dead && !(atkFx && atkFx.missile)) {
+      /** @param {number} x @param {number} y @param {SimPoint | undefined} head */
       const mid = (x, y, head) => (head ? y + (head.y - y) * 0.45 : y);
       for (const a of fight.attacks) {
         const age = time - a.t;
@@ -1135,7 +1248,7 @@
       const born = ease((time - en.born) / 0.3);
       const fade = en.died !== null ? 1 - (time - en.died) / 0.8 : 1;
       const rr = r * (en.uid === s.focus ? 1.15 : 0.9);
-      const d = shown.get(en.uid);
+      const d = /** @type {{x: number, y: number, hp: number}} */ (shown.get(en.uid));  // every enemy still shown has one
       d.hp = d.hp === undefined || dt <= 0 || dt > 0.5 ? en.hp : d.hp + (en.hp - d.hp) * (1 - Math.exp(-dt * 12));
       const head = heads["e" + en.uid];
       if (!head && en.died !== null && time - en.died >= 0.8) continue;
@@ -1276,7 +1389,7 @@
         FLOAT_COLORS[n.x] || FLOAT_COLORS.true, fl.size, n.crit ? CRIT_ICONS[n.x] : null);
     }
 
-    $("kills").textContent = s.kills;
+    $("kills").textContent = String(s.kills);
     $("dmg").textContent = Math.round(s.damage).toLocaleString();
     // The chosen mode's running total for this fight, next to the damage (older replays don't carry it).
     const showMode = mode !== "damage" && trace.fight[MODES[mode].fight] !== undefined;
@@ -1358,13 +1471,15 @@
   // device px. cast: at you as it starts; missile: out along its path at its speed (a line to its
   // range, else to the target or the spot aimed at); hit: on the target when it lands; area: on the
   // spot aimed at; buff: on the target for as long as your crowd control holds it.
+  /** @typedef {typeof import("./effects3d.js").default} Effects */
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimEvCast} c @param {number} time @param {(p: SimXY) => SimXY} scr @param {(uid: number) => SimXY} posOf @param {number} k */
   function castEffects(out, FX, c, time, scr, posOf, k) {
     const since = time - c.t;
     if (since < 0 || since > 10) return;
     const roles = FX.roles(champ.id, c.s);
     if (!roles) return;
     const geo = fight.geo[c.s] || {}, id = champ.id, s = c.s;
-    const from = scr(c.from), target = c.u >= 0 ? posOf(c.u) : null;
+    const from = scr(/** @type {SimXY} */ (c.from)), target = c.u !== undefined && c.u >= 0 ? posOf(c.u) : null;
     const aim = c.ax !== undefined ? scr({ x: c.ax, y: c.ay }) : target || from;
     const dir = { x: aim.x - from.x, y: aim.y - from.y }, dl = floorDist(dir.x, dir.y) || 1;
     const fl = c.fl || 0;
@@ -1403,6 +1518,7 @@
   // The rest of the fight as the game draws it (3D edition), where the champions have effects: your
   // attacks (missile, hit, crit), your on-hit passive, and each enemy's abilities (cast, a missile to
   // you, the hit, and the crowd control it holds you in).
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {number} time @param {SimFrameState} s @param {(uid: number) => SimXY} posOf @param {SimXY} me @param {number} k @param {SimEnemyState[]} alive */
   function moreEffects(out, FX, time, s, posOf, me, k, alive) {
     const id = champ.id, atk = FX.has(id, "attack") && FX.roles(id, "attack");
     if (atk && !s.dead) for (const a of fight.attacks) {
@@ -1416,6 +1532,7 @@
     // Crowd control's own look, the game's (a stun's swirl over the head), on whoever it holds: your crowd
     // control on enemies and the enemies' on you, from when it lands until it ends.
     if (FX.has("cc", "stun")) {
+      /** @param {SimEvCc | SimEvEcc} c @param {SimXY} at */
       const held = (c, at) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190 }); };
       for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u)); }
       if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me); }
@@ -1452,9 +1569,11 @@
 
   // One of your abilities drawn to scale where it was aimed: a line's path and missile,
   // a circle landing after its missile flies, a cone, or a ring around you.
+  /** @param {CanvasRenderingContext2D} g @param {SimEvCast} c @param {number} time @param {string} col @param {(p: SimXY) => SimXY} scr @param {number} k @param {number} u */
   function drawShape(g, c, time, col, scr, k, u) {
     const geo = fight.geo[c.s] || {};
-    const from = scr(c.from), aim = scr({ x: c.ax, y: c.ay });
+    const cf = /** @type {SimXY} */ (c.from);  // drawn only on positional traces, where every cast has one
+    const from = scr(cf), aim = scr({ x: c.ax, y: c.ay });
     const fl = c.fl || 0, since = time - c.land, hitAge = since - fl;
     const dx = aim.x - from.x, dy = aim.y - from.y, dl = Math.hypot(dx, dy) || 1;
     if (since < 0) return;
@@ -1463,7 +1582,7 @@
     if (c.x === "line") {
       // With its missile speed (newer traces), the head flies at that speed out to the ability's
       // range; older traces only know the flight to the target.
-      const wl = Math.hypot(c.ax - c.from.x, c.ay - c.from.y) || 1;
+      const wl = Math.hypot(c.ax - cf.x, c.ay - cf.y) || 1;
       let reach = geo.speed > 0 ? (geo.range || wl) / wl : 1;
       let span = geo.speed > 0 ? (geo.range || wl) / geo.speed : fl > 0 ? fl * 1.25 : 0.15;
       // One that stops on the first champion it hits ends at the target (its flight there is fl).
@@ -1514,9 +1633,10 @@
   // A damage or heal number in the game's style: heavy type with a thick dark outline.
   // Where a floating number is `age` s after it appears: offset from its start (px, up is positive), size and alpha;
   // null once it has faded. side: 1 flies right, -1 left. u: the arena's px per layout unit.
+  /** @param {typeof FLOAT.hit} spec @param {number} age @param {number} side @param {number} seed @param {number} u */
   function floating(spec, age, side, seed, u) {
     if (age < 0 || age > spec.hold + spec.fade) return null;
-    const rnd = (i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
+    const rnd = (/** @type {number} */ i) => { const v = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); };
     const k = 0.7 * u;  // 1080p px -> arena px
     const vx = (spec.vx[0] + (spec.vx[1] - spec.vx[0]) * rnd(1)) * side, vy = spec.vy[0] + (spec.vy[1] - spec.vy[0]) * rnd(2);
     const ox = spec.at[0] * side + spec.jitter * (rnd(3) * 2 - 1), oy = spec.at[1] + spec.jitter * (rnd(4) * 2 - 1);
@@ -1526,6 +1646,7 @@
     return { dx: dx * k, dy: dy * k, size: FLOAT_SIZE * scale * k, alpha };
   }
   // A game-style number: bold, outlined, with a drop shadow; a crit icon before it when given.
+  /** @param {CanvasRenderingContext2D} g @param {string} text @param {number} x @param {number} y @param {number} alpha @param {[string, string]} colors @param {number} size @param {HTMLImageElement | null} [icon] */
   function gameNumber(g, text, x, y, alpha, [fill, outline], size, icon = null) {
     g.globalAlpha = Math.max(0, Math.min(1, alpha));
     g.font = `800 ${size}px "Geist", system-ui, sans-serif`;
@@ -1540,6 +1661,7 @@
     }
     g.lineJoin = "miter"; g.globalAlpha = 1;
   }
+  /** @param {CanvasRenderingContext2D} g @param {string} text @param {number} x @param {number} y @param {number} alpha @param {string} color @param {number} size */
   function floatText(g, text, x, y, alpha, color, size) {
     g.globalAlpha = Math.max(0, Math.min(1, alpha));
     g.font = `600 ${size}px "Geist Mono", ui-monospace, monospace`;
@@ -1550,10 +1672,12 @@
   }
 
   // ---------- timeline ----------
-  const track = $("track"), tc = $("trackCanvas"), tg = tc.getContext("2d");
+  const track = $("track"), tc = $("trackCanvas"), tg = /** @type {CanvasRenderingContext2D} */ (tc.getContext("2d"));
   // The track is drawn once into a spare canvas (again when the fight, size or quality changes);
   // each frame only copies it and adds the playhead.
-  const trackCache = document.createElement("canvas"), tcg = trackCache.getContext("2d");
+  /** @type {HTMLCanvasElement & {fight?: SimFight}} */
+  const trackCache = document.createElement("canvas");
+  const tcg = /** @type {CanvasRenderingContext2D} */ (trackCache.getContext("2d"));
   let trackKey = "";
   function drawTrack() {
     if (!fight) return;
@@ -1566,14 +1690,14 @@
     trackKey = key; trackCache.fight = fight;
     trackCache.width = w; trackCache.height = h;
     const tg = tcg;
-    const W = w, H = h, X = (s) => (s / fight.duration) * W;
+    const W = w, H = h, X = (/** @type {number} */ s) => (s / fight.duration) * W;
     tg.clearRect(0, 0, W, H);
     tg.fillStyle = "#14171b"; tg.fillRect(0, 0, W, H);
     for (const c of fight.cc) { tg.fillStyle = "rgba(179,136,255,.35)"; tg.fillRect(X(c.t), 0, Math.max(2, X(c.a) - X(c.t)), H); }
     // Your HP line.
     tg.strokeStyle = "#f0605a"; tg.lineWidth = 1.5 * dpr; tg.beginPath();
     tg.moveTo(0, H * 0.1);
-    for (const e of fight.self) tg.lineTo(X(e.t), H * (0.1 + 0.8 * (1 - e.hp / fight.maxHp)));
+    for (const e of fight.self) tg.lineTo(X(e.t), H * (0.1 + 0.8 * (1 - /** @type {number} */ (e.hp) / fight.maxHp)));  // NaN at a defy or revive mark: skipped
     tg.stroke();
     for (const c of fight.casts) {
       tg.fillStyle = SLOT_COLORS[c.s];
@@ -1593,6 +1717,7 @@
     tg.fillStyle = "rgba(10,16,23,.45)"; tg.fillRect(x, 0, W - x, H);
     tg.fillStyle = "#ededed"; tg.fillRect(x - 1, 0, 3, H);
   }
+  /** @param {PointerEvent} ev */
   function seek(ev) {
     const r = track.getBoundingClientRect();
     t = Math.max(0, Math.min(fight.duration, ((ev.clientX - r.left) / r.width) * fight.duration));
@@ -1632,9 +1757,10 @@
     });
   }
   // Ability button or key: the model's animation, or the clip without a model.
+  /** @param {string} slot */
   function showAbility(slot) {
     showCaption(slot);
-    if (modelMode) window.Models3D.previewRole(slot);
+    if (modelMode && window.Models3D) window.Models3D.previewRole(slot);
     playSound(champ, slot, 1);
   }
 
@@ -1649,18 +1775,22 @@
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...siteSettings(), sound: soundOn })); } catch (e) {}
     try { if (window.parent !== window) window.parent.dispatchEvent(new Event("deeparam-settings")); } catch (e) {}
   };
-  let soundOn = readSound(), gestured = false, soundFiles = {};
+  let soundOn = readSound(), gestured = false;
+  /** @type {{file?: string, clips?: Record<string, Record<string, [number, number]>>}} */
+  let soundFiles = {};
   onSettings(() => { const on = readSound(); if (on !== soundOn) { soundOn = on; syncSound(); if (gestured) requestSounds(); } });
   // Master volume from the slider, 0 to 1, remembered between visits.
   let masterVolume = 0.8;
-  try { const v = parseFloat(localStorage.getItem("replayVolume")); if (v >= 0 && v <= 1) masterVolume = v; } catch (e) {}
+  try { const v = parseFloat(/** @type {string} */ (localStorage.getItem("replayVolume"))); if (v >= 0 && v <= 1) masterVolume = v; } catch (e) {}
   let soundBase = DATA + "sounds/";
+  /** @param {string} base */
   const loadSounds = (base) => fetch(base + "sounds.json" + BUST).then((r) => (r.ok ? r.json() : null)).then((m) => {
     if (m && m.clips) { soundFiles = m; soundBase = base; return true; }
     return false;
   }).catch(() => false);
   // The site serves files whole (no byte ranges), so a player can't jump into the middle of one and every
   // clip would start at 0:00, which is Aatrox's first sound. A copy held in memory can be jumped into.
+  /** @type {string | null} */
   let soundUrl = null;
   // On the website (/embed/...) replay-data/sounds/ is never there, so only local copies try it first.
   // The pack is several MB, so it is only fetched once sound can actually play: after the first click or key, with
@@ -1679,11 +1809,12 @@
   }
   // A few audio players reused round robin. Each is started once inside the first click or
   // key press, which lets it play later from the animation loop (Safari needs this per player).
+  /** @type {(HTMLAudioElement & {stopTimer?: ReturnType<typeof setTimeout>})[]} */
   const voices = [];
   let nextVoice = 0;
   function silentWav() {
     const n = 400, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
-    const str = (o, t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
+    const str = (/** @type {number} */ o, /** @type {string} */ t) => { for (let i = 0; i < t.length; i++) b[o + i] = t.charCodeAt(i); };
     str(0, "RIFF"); v.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true);
     v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
     v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, "data"); v.setUint32(40, n, true); b.fill(128, 44);
@@ -1699,28 +1830,33 @@
     }
   }
   // A short synthesized tone per ability (lower for the ultimate, falling for a death).
+  /** @type {AudioContext | null} */
   let audio = null;
   const audioCtx = () => {
     try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* no Web Audio */ }
     if (audio && audio.state === "suspended") audio.resume().catch(() => {});
     return audio;
   };
+  /** @type {Record<string, [number, number]>} */
   const TONES = { Q: [660, 0.12], W: [520, 0.12], E: [440, 0.14], R: [220, 0.35], P: [780, 0.08], D: [300, 0.45] };
+  /** @param {string} slot @param {number} volume */
   function synth(slot, volume) {
     const [freq, len] = TONES[slot] || TONES.Q;
     try {
       if (!audioCtx()) return;
-      const now = audio.currentTime, osc = audio.createOscillator(), gain = audio.createGain();
+      const ac = /** @type {AudioContext} */ (audio);
+      const now = ac.currentTime, osc = ac.createOscillator(), gain = ac.createGain();
       osc.type = slot === "R" ? "sawtooth" : "triangle";
       osc.frequency.setValueAtTime(freq, now);
       osc.frequency.exponentialRampToValueAtTime(slot === "D" ? freq / 3 : freq * 1.5, now + len);
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, 0.18 * volume * masterVolume), now + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + len);
-      osc.connect(gain).connect(audio.destination);
+      osc.connect(gain).connect(ac.destination);
       osc.start(now); osc.stop(now + len + 0.02);
     } catch (e) { /* no Web Audio */ }
   }
+  /** @param {SimIndexChampion | null | undefined} c @param {string} slot @param {number} volume */
   function playSound(c, slot, volume) {
     if (!soundOn || !gestured || !c || masterVolume === 0) return;
     // Until the game's sounds have loaded (or if they can't), a tone of our own.
@@ -1731,7 +1867,7 @@
     clearTimeout(a.stopTimer);
     a.volume = Math.min(1, volume * masterVolume);
     // Every champion's clips sit in one file; jump to this clip's start.
-    const src = soundUrl;
+    const src = /** @type {string} */ (soundUrl);
     const start = () => {
       a.currentTime = packed[0];
       const p = a.play();
@@ -1753,43 +1889,59 @@
   const MAP_SOUNDS = "/assets/sounds/";
   const ANNOUNCERS = ["female1", "male1", "pyke", "rhaast", "maverick", "pundit"];
   const AMBIENCE_VOLUME = 0.3, MULTIKILL_GAP = 10, PENTA_GAP = 30, QUIET_FOR = 15;
-  const readAnnouncer = () => { const a = siteSettings().announcer; return a === "off" || ANNOUNCERS.includes(a) ? a : ANNOUNCERS[0]; };
+  /** @returns {string} */
+  const readAnnouncer = () => { const a = siteSettings().announcer; return a === "off" || ANNOUNCERS.includes(/** @type {string} */ (a)) ? /** @type {string} */ (a) : ANNOUNCERS[0]; };
   let announcer = readAnnouncer();
   onSettings(() => { announcer = readAnnouncer(); });
-  let mapSounds = null, mapBuffer = null, ambBuffer = null, mapRequested = false;
+  /** @typedef {[number, number]} Seg a clip in the file: [start, length] in seconds */
+  /** @type {{file: string, ambience?: {file: string}, clips?: Record<string, Seg>, announcers?: Record<string, Record<string, Seg>>} | null} */
+  let mapSounds = null;
+  /** @type {AudioBuffer | null} */
+  let mapBuffer = null;
+  /** @type {AudioBuffer | null} */
+  let ambBuffer = null;
+  let mapRequested = false;
   function requestMapSounds() {
     if (mapRequested || !soundOn || !audioCtx()) return;
     mapRequested = true;
+    const ac = /** @type {AudioContext} */ (audio);
+    /** @param {string} file @returns {Promise<AudioBuffer>} */
     const decode = (file) => fetch(MAP_SOUNDS + file + BUST).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
-      .then((b) => new Promise((ok, fail) => audio.decodeAudioData(b, ok, fail)));
-    fetch(MAP_SOUNDS + "map.json" + BUST).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((m) => {
+      .then((b) => new Promise((ok, fail) => ac.decodeAudioData(b, ok, fail)));
+    fetch(MAP_SOUNDS + "map.json" + BUST).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((/** @type {NonNullable<typeof mapSounds>} */ m) => {
       mapSounds = m;
       decode(m.file).then((b) => { mapBuffer = b; }).catch(() => {});
       if (m.ambience) decode(m.ambience.file).then((b) => { ambBuffer = b; }).catch(() => {});
     }).catch(() => {});
   }
   const canPlayMap = () => soundOn && gestured && masterVolume > 0 && audio;
+  /** @param {Seg | undefined} seg @param {number} volume @param {number} [at] */
   function playMapSound(seg, volume, at) {
     if (!seg || !mapBuffer || !canPlayMap()) return;
-    const src = audio.createBufferSource(), gain = audio.createGain();
+    const ac = /** @type {AudioContext} */ (audio);
+    const src = ac.createBufferSource(), gain = ac.createGain();
     src.buffer = mapBuffer;
     gain.gain.value = Math.min(1, volume * masterVolume);
-    src.connect(gain).connect(audio.destination);
-    src.start(at || audio.currentTime, seg[0], seg[1]);
+    src.connect(gain).connect(ac.destination);
+    src.start(at || ac.currentTime, seg[0], seg[1]);
   }
   // One announcer line at a time, like the game: a line waits for the one before it, and is dropped
   // when the queue is already long (fast playback).
   let announceFree = 0;
+  /** @param {string} line */
   function announce(line) {
     const lines = mapSounds && mapSounds.announcers && mapSounds.announcers[announcer];
     if (!lines || !lines[line] || !canPlayMap()) return;
-    const at = Math.max(audio.currentTime + 0.25, announceFree);
-    if (at - audio.currentTime > 3) return;
+    const ac = /** @type {AudioContext} */ (audio);
+    const at = Math.max(ac.currentTime + 0.25, announceFree);
+    if (at - ac.currentTime > 3) return;
     playMapSound(lines[line], 0.9, at);
     announceFree = at + lines[line][1] + 0.1;
   }
   // The ambience runs in a loop from the first time it can, louder while the fight plays and silent otherwise.
-  let ambGain = null, ambLevel = -1;
+  /** @type {GainNode | null} */
+  let ambGain = null;
+  let ambLevel = -1;
   function syncAmbience() {
     if (!ambBuffer || !audio) return;
     if (!ambGain) {
@@ -1808,10 +1960,15 @@
   // reach it (kills each within 10 s of the last; a penta may come up to 30 s after the quadra), "an enemy
   // has been slain" when nothing was said for a while (endless waves would otherwise talk over every kill),
   // the ace when every enemy is down, and your death.
+  /** @param {SimFight} f */
   function announcerLines(f) {
-    const kills = f.kills, out = [], said = new Set();
+    const kills = f.kills;
+    /** @type {{t: number, line: string}[]} */
+    const out = [];
+    /** @type {Set<string>} */
+    const said = new Set();
     let last = -Infinity;
-    const chain = (j) => { let n = 1; while (j - n >= 0 && kills[j - n + 1].t - kills[j - n].t <= MULTIKILL_GAP) n++; return n; };
+    const chain = (/** @type {number} */ j) => { let n = 1; while (j - n >= 0 && kills[j - n + 1].t - kills[j - n].t <= MULTIKILL_GAP) n++; return n; };
     kills.forEach((k, i) => {
       let streak = Math.min(5, chain(i));
       if (streak < 5 && i > 0 && chain(i - 1) >= 4 && k.t - kills[i - 1].t <= PENTA_GAP) streak = 5;
@@ -1824,9 +1981,11 @@
     return out;
   }
   // The map's sounds for what happened between `before` and `now`.
+  /** @param {number} before @param {number} now */
   function mapEvents(before, now) {
     if (!mapSounds) return;
-    const C = mapSounds.clips || {}, at = (e) => e.t > before && e.t <= now;
+    /** @type {Record<string, Seg>} */
+    const C = mapSounds.clips || {}, at = (/** @type {{t: number}} */ e) => e.t > before && e.t <= now;
     for (const k of fight.kills) if (at(k)) playMapSound(C.kill, 0.4);
     fight.announcer = fight.announcer || announcerLines(fight);
     for (const a of fight.announcer) if (at(a)) announce(a.line);
@@ -1858,6 +2017,7 @@
 
   // ---------- ability clips ----------
   const video = $("video");
+  /** @type {{slot: string | null, start: number, end: number, startedAt: number}} */
   const clipState = { slot: null, start: 0, end: 0, startedAt: 0 };
   function setupClip() {
     const local = index.local_clips && champ.clip;
@@ -1868,18 +2028,20 @@
     video.pause();
     if (!modelMode) $("clipNote").textContent = T("Each cast plays the official preview of that ability. Click an ability to watch it again.");
   }
+  /** @param {string} slot */
   function showCaption(slot) {
     $("clipChip").textContent = slot;
     $("clipChip").style.background = SLOT_COLORS[slot];
     $("clipName").textContent = (champ.spells && champ.spells[slot]) || slot;
-    for (const b of document.querySelectorAll(".ab")) b.classList.toggle("lit", b.dataset.slot === slot);
+    for (const b of document.querySelectorAll(".ab")) b.classList.toggle("lit", /** @type {HTMLElement} */ (b).dataset.slot === slot);
   }
+  /** @param {string} slot */
   function playClip(slot) {
     showCaption(slot);
     clipState.slot = slot;
     clipState.startedAt = performance.now();
     const fb = $("fallback");
-    const showFallback = (msg) => {
+    const showFallback = (/** @type {string} */ msg) => {
       fb.hidden = false; fb.textContent = "";
       const c = document.createElement("canvas"); c.width = c.height = 96; c.className = "big";
       paintIcon(c, champ.row, SLOT_COL[slot], 96);
@@ -1902,13 +2064,15 @@
   }
   video.addEventListener("timeupdate", () => { if (video.currentTime >= clipState.end) video.pause(); });
   // A new cast takes over the clip once the current one has had a moment, or at once for an ultimate.
+  /** @param {string} slot */
   function maybeClip(slot) {
-    if (modelMode || document.querySelector(".clip").hidden) { showCaption(slot); return; }
+    if (modelMode || /** @type {HTMLElement} */ (document.querySelector(".clip")).hidden) { showCaption(slot); return; }
     const playedFor = (performance.now() - clipState.startedAt) / 1000;
     const busy = clipState.slot && !video.paused && playedFor < 1.2;
     if (!busy || (slot === "R" && clipState.slot !== "R")) playClip(slot);
   }
 
+  /** @type {{slot: string, cd: HTMLCanvasElement & {fight?: SimFight, drawn?: number}, g: CanvasRenderingContext2D}[]} */
   let abButtons = [];  // the ability buttons' cooldown canvases, so a frame doesn't query the page
   function renderAbilities() {
     const box = $("abilities"); box.textContent = ""; abButtons = [];
@@ -1925,7 +2089,7 @@
       if (slot !== "P") {
         const cd = document.createElement("canvas"); cd.width = cd.height = 128; cd.className = "cd";
         b.append(cd);
-        abButtons.push({ slot, cd, g: cd.getContext("2d") });
+        abButtons.push({ slot, cd, g: /** @type {CanvasRenderingContext2D} */ (cd.getContext("2d")) });
         b.addEventListener("click", () => showAbility(slot));
       } else b.disabled = true;
       b.append(k);
@@ -1938,16 +2102,18 @@
     showCooldownTimes();
   }
   // Each ability's cooldown in this fight's build (older replays only have the base cooldown).
+  /** @param {string} slot */
   function cooldownOf(slot) {
     const a = fight && fight.geo[slot];
     return a ? (a.build_cooldown !== undefined ? a.build_cooldown : a.cooldown) : null;
   }
   function showCooldownTimes() {
     for (const el of document.querySelectorAll("#abilities .ab-cd")) {
-      const cd = cooldownOf(el.dataset.slot);
+      const cd = cooldownOf(/** @type {string} */ (/** @type {HTMLElement} */ (el).dataset.slot));
       el.textContent = cd ? T("{n} s", { n: cd < 10 ? cd.toFixed(1) : Math.round(cd) }) : "";
     }
   }
+  /** @param {number} time */
   function drawCooldowns(time) {
     for (const { slot, cd, g } of abButtons) {
       let last = null, never = true;
@@ -2006,6 +2172,7 @@
       d.append(s, bb); box.append(d);
     }
   }
+  /** @param {SimFrameState} s */
   function renderBars(s) {
     const box = $("bars");
     if (box.childElementCount !== trace.sources.length) {
@@ -2024,17 +2191,19 @@
     if (box.drawn === key) return;
     box.drawn = key;
     [...box.children].forEach((row, i) => {
-      row.querySelector("i").style.width = (100 * s.bySource[i] / max).toFixed(1) + "%";
-      row.querySelector("b").textContent = Math.round(s.bySource[i]).toLocaleString();
+      /** @type {HTMLElement} */ (row.querySelector("i")).style.width = (100 * s.bySource[i] / max).toFixed(1) + "%";
+      /** @type {HTMLElement} */ (row.querySelector("b")).textContent = Math.round(s.bySource[i]).toLocaleString();
     });
   }
 
   // When embedded in the site (same origin), let it buzz and chime when you come out of the fight alive.
+  /** @param {string} kind */
   function haptic(kind) {
     try { if (window.parent !== window) window.parent.postMessage({ type: "deeparam-haptic", kind }, location.origin); } catch {}
   }
 
   // ---------- main loop ----------
+  /** @param {number} now */
   function frame(now) {
     // Low quality: about 30 frames a second (skip a screen refresh when the last frame was recent).
     if (lowQuality() && lastFrame && now - lastFrame < 28) { requestAnimationFrame(frame); return; }
@@ -2075,7 +2244,7 @@
   }
 
   // ---------- controls ----------
-  $("champ").addEventListener("change", (e) => { load(e.target.value); });
+  $("champ").addEventListener("change", () => { load($("champ").value); });
   $("rand").addEventListener("click", () => {
     const opts = $("champ").options;
     const pick = opts[Math.floor(Math.random() * opts.length)].value;
@@ -2089,19 +2258,19 @@
     if (!playing) video.pause();
   });
   $("restart").addEventListener("click", () => { t = 0; shown.clear(); playing = true; $("play").textContent = T("Pause"); });
-  $("speed").addEventListener("change", (e) => { speed = parseFloat(e.target.value); });
+  $("speed").addEventListener("change", () => { speed = parseFloat($("speed").value); });
   $("sound").addEventListener("click", () => { soundOn = !soundOn; saveSound(); syncSound(); });
   syncSound();  // the button shows the saved setting from the start
   const volumeInput = $("volume");
-  volumeInput.value = Math.round(masterVolume * 100);
+  volumeInput.value = String(Math.round(masterVolume * 100));
   volumeInput.addEventListener("input", () => {
-    masterVolume = volumeInput.value / 100;
+    masterVolume = Number(volumeInput.value) / 100;
     try { localStorage.setItem("replayVolume", String(masterVolume)); } catch (e) {}
     if (masterVolume > 0 && !soundOn) { soundOn = true; saveSound(); }
     syncSound();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "SELECT") return;
+    if (/** @type {HTMLElement} */ (e.target).tagName === "SELECT") return;
     if (e.code === "Space") { e.preventDefault(); $("play").click(); }
     else if (e.key === "ArrowRight" && fight) { t = Math.min(fight.duration, t + 1); shown.clear(); }
     else if (e.key === "ArrowLeft" && fight) { t = Math.max(0, t - 1); shown.clear(); }
@@ -2111,7 +2280,7 @@
 
   // Full screen: the arena alone fills the screen, where the browser allows it (not on iPhones, which only
   // play videos full screen; there the taller phone arena has to do).
-  const fsBtn = $("fullscreen"), arenaBox = arena.parentElement;
+  const fsBtn = $("fullscreen"), arenaBox = /** @type {HTMLElement} */ (arena.parentElement);
   const fsNow = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   if (fsBtn && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
     fsBtn.hidden = false;
