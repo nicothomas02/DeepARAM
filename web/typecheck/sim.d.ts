@@ -73,9 +73,28 @@ interface SimVfxEmitter {
   /** Lies along its direction of travel. */
   dir?: number;
   tile?: number;
+  /** emitterLinger and particleLinger: how long it keeps emitting, and its particles last, after the part ends. */
+  el?: number;
+  lg?: number;
   scroll?: number;
   src?: SimVfxVec;
   dst?: SimVfxVec;
+}
+
+type SimVfxRole = "cast" | "missile" | "hit" | "area" | "buff" | "crit";
+
+/** An ability's effect parts: cast (at the caster), missile, hit (on the target), area (where it lands), buff, crit. */
+interface SimVfxSlot {
+  cast?: number[];
+  missile?: number[];
+  hit?: number[];
+  area?: number[];
+  buff?: number[];
+  crit?: number[];
+  /** The missile ends on the first champion it hits (hooks, Ezreal's Q). */
+  stop?: number;
+  /** Seconds of charge-up built into the effect (Lux's R). */
+  early?: number;
 }
 
 interface SimVfxMesh {
@@ -92,8 +111,8 @@ interface SimVfxFile {
   size: [number, number];
   /** [x, y, w, h] in the atlas. */
   frames: [number, number, number, number][];
-  /** By ability slot: each part (cast, missile, hit, area, buff...) lists systems by index. */
-  slots: Record<string, Record<string, number[]>>;
+  /** By ability slot: each part lists systems by index. */
+  slots: Record<string, SimVfxSlot>;
   systems: { name: string; emitters: SimVfxEmitter[] }[];
   meshes: SimVfxMesh[];
 }
@@ -115,12 +134,16 @@ interface SimVfxPart {
   from?: SimPoint;
   to?: SimPoint;
   src?: SimPoint;
-  end?: SimPoint;
+  end?: SimPoint | null;
   dur: number;
   dir?: SimPoint;
   /** Height above the floor, game units. */
   h?: number;
   alpha?: number;
+  /** When the game ends it, seconds after it started (left out: it plays out). */
+  kill?: number;
+  /** A missile fired after a charge-up: its beam spans the whole path at once. */
+  early?: boolean;
 }
 
 /** A part with its ends already on the floor (world points). */
@@ -172,7 +195,8 @@ interface SimFighter {
   x: number;
   y: number;
   face: number;
-  dir?: SimPoint | null;
+  /** The screen direction it faces or runs; false or null for none. */
+  dir?: SimPoint | null | false;
   role: string;
   t: number;
   loop?: boolean;
@@ -182,7 +206,7 @@ interface SimFighter {
   visible?: boolean;
   alpha?: number;
   /** Px per game unit. */
-  unit?: number;
+  unit?: number | null;
   scale?: number;
   /** Game units off the floor. */
   up?: number;
@@ -365,4 +389,318 @@ interface SimTeamElements {
   track: HTMLElement;
   axisEnd: HTMLElement;
   pageTitle: HTMLElement;
+}
+
+// ---------------------------------------------------------------- replay.js: replay-data/index.json
+
+interface SimIndexChampion {
+  id: string;
+  name: string;
+  key: string;
+  title: string;
+  role: string;
+  /** Recommended cast order, e.g. "RQWE". */
+  combo: string;
+  /** Hitbox radius, game units. */
+  radius: number;
+  passive: string;
+  /** Ability names by slot. */
+  spells: Record<string, string>;
+  /** Slots that move the caster, e.g. "E". */
+  dash: string;
+  /** Row in the icon list: [champion, P, Q, W, E, R] paths under icon_base. */
+  row: number;
+  icons: string[];
+  /** Each slot's ability sound: [start, length] in seconds. */
+  sound: Record<string, [number, number]>;
+  /** With local clips: each slot's preview, [start, length] in the champion's video. */
+  clip?: Record<string, [number, number]>;
+}
+
+interface SimIndex {
+  game_version: string;
+  icon_base: string;
+  icon_size: number;
+  local_clips: boolean;
+  champions: SimIndexChampion[];
+}
+
+// ---------------------------------------------------------------- replay.js: a fight trace (writeTrace in champ_main.cpp)
+
+/** A point on the floor in game units (x along the lane, y across it), or on screen in device px. */
+interface SimXY {
+  x: number;
+  y: number;
+}
+
+interface SimTraceAbility {
+  slot: string;
+  name: string;
+  cooldown: number;
+  /** With this build's ability haste (older traces don't carry it). */
+  build_cooldown?: number;
+  passive: boolean;
+  range: number;
+  radius: number;
+  width: number;
+  angle: number;
+  speed: number;
+}
+
+interface SimTraceFight {
+  trial: number;
+  seed: number;
+  duration: number;
+  engage_at: number;
+  max_hp: number;
+  died: boolean;
+  time_alive: number;
+  total_damage: number;
+  damage_taken: number;
+  damage_mitigated: number;
+  healing: number;
+  shielding: number;
+  cc_seconds: number;
+  kills: number;
+  /** The enemy champions by id. */
+  team: string[];
+}
+
+// Events, by kind (k). Fields the engine writes only when set (a, u, s, src, l, f...) are optional; the ones
+// prepare() in replay.js adds are marked.
+interface SimEvAttack { k: "attack"; t: number; u: number; a?: number; f?: number;
+  /** prepare(): the missile's flight, when the animation starts, until the next attack and which attack it is. */
+  fly: number; start: number; span: number; n: number }
+interface SimEvCast { k: "cast"; t: number; u?: number; s: string; x: string; f?: number; ax: number; ay: number; fl: number; a?: number; l?: number;
+  /** prepare(): the slot's next cast, when it lands and which cast of the slot it is. */
+  next: number; land: number; n: number;
+  /** prepare(), on positional traces: where you stand as it lands, and how long a line's missile shows. */
+  from?: SimXY; life?: number }
+interface SimEvToggle { k: "toggle"; t: number; s: string; a?: number; f?: number; u?: number }
+interface SimEvProc { k: "proc"; t: number; u: number; s: string }
+interface SimEvCc { k: "cc"; t: number; x: string; a: number; s?: string; c?: string }
+interface SimEvKill { k: "kill"; t: number; u: number; x: string; src?: number; hp: number; max: number; f?: number }
+interface SimEvEcc { k: "ecc"; t: number; u: number; x: string; a: number; tot?: number }
+interface SimEvHeal { k: "heal"; t: number; a?: number; tot?: number }
+interface SimEvShield { k: "shield"; t: number; s: string; a: number; l?: number }
+interface SimEvSelf { k: "self" | "death"; t: number; hp: number; max: number; tk: number; mt: number; ab?: number; sh?: number }
+/** Death defied (Anivia's egg, Sion, Zac...) or a revive: no Health of its own. */
+interface SimEvMark { k: "defy" | "revive"; t: number; hp?: undefined; max?: undefined; tk?: undefined; mt?: undefined; ab?: undefined; sh?: undefined }
+interface SimEvSpawn { k: "spawn"; t: number; u: number; x: string; a?: number; hp: number; max: number }
+/** uid, x, y for everyone standing; uid -1 is the champion. */
+interface SimEvPos { k: "pos"; t: number; p: number[] }
+interface SimEvFocus { k: "focus"; t: number; u: number }
+interface SimEvPoro { k: "poro"; t: number; f?: number; ax: number; ay: number; fl: number;
+  /** prepare(), on positional traces: where the wave sets off. */
+  from?: SimXY }
+interface SimEvSummon { k: "summon"; t: number; u: number; s?: string; x: string; a?: number; ax: number; ay: number }
+interface SimEvUnsummon { k: "unsummon"; t: number; u: number }
+interface SimEvSattack { k: "sattack"; t: number; u: number; by: number }
+interface SimEvDamage { k: "damage"; t: number; u: number; x: string; src?: number; a?: number; hp: number; max: number }
+interface SimEvEnd { k: "end"; t: number }
+
+type SimEvent = SimEvAttack | SimEvCast | SimEvToggle | SimEvProc | SimEvCc | SimEvKill | SimEvEcc | SimEvHeal | SimEvShield |
+  SimEvSelf | SimEvMark | SimEvSpawn | SimEvPos | SimEvFocus | SimEvPoro | SimEvSummon | SimEvUnsummon | SimEvSattack |
+  SimEvDamage | SimEvEnd;
+
+/** A traced fight (replay-data/traces/<id>.json, or the engine's --trace for a fight simulated on the page). */
+interface SimTrace {
+  champion: string;
+  name: string;
+  key: number;
+  role: string;
+  ranged: boolean;
+  range: number;
+  parse_quality: string;
+  build: { items: { key: string; id: number; name: string }[]; augments: { key: string; id: number; name: string; rarity: string }[] };
+  abilities: SimTraceAbility[];
+  summary: SimSummary;
+  fight: SimTraceFight;
+  /** Damage source names, in bySource order. */
+  sources: string[];
+  events: SimEvent[];
+  /** Set by sim-panel.js on a fight it simulated. */
+  patch?: string;
+  simple?: boolean;
+}
+
+// ---------------------------------------------------------------- replay.js: the prepared fight
+
+/** Where everyone stands at a moment: you, and each enemy or summon by uid. */
+interface SimWorld {
+  t: number;
+  me: SimXY;
+  m: Map<number, SimXY>;
+}
+
+/** A damage number on an enemy (ticks landing together merged). */
+interface SimNumber { t: number; u: number; x: string; a: number; src?: number; fan?: number; side?: number; crit?: boolean }
+
+/** An enemy's cast, for its animation (enemy damage is a steady rate in the engine). */
+interface SimEnemyCast { t: number; s: string; cc?: boolean; n?: number;
+  /** Never set (enemy casts have no wind-up of their own); read as the default. */
+  a?: number }
+
+interface SimSummonSpan { u: number; x: string; t: number; end: number; at: SimXY }
+
+/** The trace's events sorted into the lookups the renderer needs (prepare()). */
+interface SimFight {
+  duration: number;
+  length: number;
+  engage: number;
+  maxHp: number;
+  events: SimEvent[];
+  casts: SimEvCast[];
+  attacks: SimEvAttack[];
+  procs: SimEvProc[];
+  cc: SimEvCc[];
+  kills: SimEvKill[];
+  self: (SimEvSelf | SimEvMark)[];
+  spawns: Map<number, SimEvSpawn>;
+  focus: SimEvFocus[];
+  numbers: SimNumber[];
+  ecc: SimEvEcc[];
+  heals: { t: number; a: number }[];
+  shields: SimEvShield[];
+  toggles: SimEvToggle[];
+  damage: SimEvDamage[];
+  death: SimEvSelf | null;
+  pos: SimWorld[];
+  geo: Record<string, SimTraceAbility>;
+  poros: SimEvPoro[];
+  summons: SimSummonSpan[];
+  sattacks: SimEvSattack[];
+  enemyCasts: Map<number, SimEnemyCast[]>;
+  positional: boolean;
+  /** The announcer's lines, worked out the first time sound plays. */
+  announcer?: { t: number; line: string }[];
+}
+
+/** A pose to play: the clip's role, seconds into it, whether it loops, and how it moves. */
+interface SimAnim {
+  role: string;
+  t: number;
+  loop?: boolean;
+  n?: number;
+  /** Past the part that roots the caster, so walking may cut it short. */
+  free?: boolean;
+  /** Knocked up: 0 to 1 of the way up. */
+  lift?: number;
+  /** Runs after you when it walks. */
+  chase?: boolean;
+  rate?: number;
+  base?: boolean;
+}
+
+/** One measure the simulator can optimize for (MODES in replay.js). */
+interface SimMode {
+  readonly label: string;
+  /** Its key in the summary, and in the fight. */
+  key: { [K in keyof SimSummary]: SimSummary[K] extends number ? K : never }[keyof SimSummary];
+  fight: keyof SimTraceFight;
+  now(s: SimFrameState): number;
+  seconds?: boolean;
+}
+
+interface SimEnemyState { uid: number; champ: string; hp: number; max: number; born: number; died: number | null }
+
+/** The fight's state at a moment (stateAt()). */
+interface SimFrameState {
+  enemies: Map<number, SimEnemyState>;
+  focus: number;
+  kills: number;
+  damage: number;
+  bySource: number[];
+  selfHp: number;
+  shield?: number;
+  cc: boolean;
+  ccOn?: SimEvCc | null;
+  dead: boolean;
+  taken: number;
+  mitigated: number;
+  shielded: number;
+  healing: number;
+  ccDealt: number;
+}
+
+/** The hooks replay.js gives sim-panel.js. */
+interface SimReplayViewer {
+  champion(): SimIndexChampion | null;
+  defaultTrace(): SimTrace;
+  showTrace(tr: SimTrace): void;
+  modes: Record<string, SimMode>;
+  modeValue(m: string, v: number | undefined): string;
+  setMode(m: string): void;
+  resetTrace(): void;
+  /** Where everyone stands at time t in the loaded fight ([x, y] by uid), or null without positions. */
+  worldAt(time: number): { me: [number, number]; m: Record<string, [number, number]> } | null;
+}
+
+/** A build shared in the link (#Jinx&items=…&augs=…), simulated once by sim-panel.js. */
+interface SimLinkedBuild {
+  champion: string;
+  items: string[];
+  augs: string[];
+}
+
+interface Window {
+  ReplayViewer?: SimReplayViewer;
+  onReplayLoad?: (c: SimIndexChampion, tr: SimTrace, custom: boolean) => void;
+  onReplayData?: (index: SimIndex) => void;
+  linkedBuild?: SimLinkedBuild | null;
+  /** The replay's graphics quality, for tests and the settings menu. */
+  replayQuality?: () => string;
+  /** What the replay found about the device and the graphics tier it picked, for tests. */
+  replayDevice?: { tier: string; gpu: string; why: string };
+  replayClassifyDevice?: (facts: { gpu?: string; software?: boolean; astc?: boolean; mac?: boolean; ios?: boolean; touch?: boolean; cores?: number; memory?: number }) => { tier: string; why: string };
+  /** Frames drawn so far, for tests. */
+  replayFrames?: number;
+  webkitAudioContext?: typeof AudioContext;
+}
+
+interface Document {
+  webkitFullscreenElement?: Element | null;
+  webkitFullscreenEnabled?: boolean;
+  webkitExitFullscreen?: () => Promise<void>;
+}
+
+interface HTMLElement {
+  webkitRequestFullscreen?: () => Promise<void>;
+}
+
+/** index.html's and full.html's elements by id, for replay.js. */
+interface SimReplayElements {
+  abilities: HTMLElement;
+  arena: HTMLCanvasElement;
+  arena3d: HTMLCanvasElement;
+  arenaMap: HTMLCanvasElement;
+  arenaOverlay: HTMLCanvasElement;
+  bars: HTMLElement & { drawn?: string | null };
+  build: HTMLElement;
+  champ: HTMLSelectElement;
+  clipChip: HTMLElement;
+  clipName: HTMLElement;
+  clipNote: HTMLElement;
+  clipVideo: HTMLElement;
+  dmg: HTMLElement;
+  fallback: HTMLElement;
+  fullscreen: HTMLButtonElement | null;
+  kills: HTMLElement;
+  modeHud: HTMLElement;
+  modeName: HTMLElement;
+  modeVal: HTMLElement;
+  now: HTMLElement;
+  play: HTMLButtonElement;
+  rand: HTMLButtonElement;
+  restart: HTMLButtonElement;
+  sound: HTMLButtonElement;
+  speed: HTMLSelectElement;
+  state: HTMLElement;
+  stats: HTMLElement;
+  title: HTMLElement;
+  total: HTMLElement;
+  track: HTMLElement;
+  trackCanvas: HTMLCanvasElement;
+  video: HTMLVideoElement;
+  volume: HTMLInputElement;
 }

@@ -124,7 +124,8 @@ const effects = {
     for (const q of list || []) {
       const c = champs.get(String(q.champ).toLowerCase());
       const roles = c && c.data.slots[q.slot];
-      if (!roles || !roles[q.role]) continue;
+      const parts = roles && roles[/** @type {SimVfxRole} */ (q.role)];
+      if (!roles || !parts) continue;
       // Facing on the floor, from the screen direction.
       const at = /** @type {SimPoint} */ (q.at || q.from);
       const from = toWorld(at.x, at.y, W, H, new THREE.Vector3());
@@ -143,7 +144,7 @@ const effects = {
       V.r.crossVectors(V.up, V.f).negate();  // the caster's right, seen from above
       // Local game axes (x right, y up, z forward) to the world.
       V.basis.makeBasis(V.r, V.up, V.f);
-      for (const si of roles[q.role]) {
+      for (const si of parts) {
         const sys = c.data.systems[si];
         for (let ei = 0; ei < sys.emitters.length; ei++) this.emit(c, sys.emitters[ei], si * 64 + ei, qq, from, to, g);
       }

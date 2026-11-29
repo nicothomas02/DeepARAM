@@ -18,6 +18,7 @@
     "../../simulator/viewer/clips.js",
     "../../simulator/viewer/effects3d.js",
     "../../simulator/viewer/models3d.js",
-    "../../simulator/viewer/team.js"
+    "../../simulator/viewer/team.js",
+    "../../simulator/viewer/replay.js"
   ]
 }
