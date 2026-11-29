@@ -321,7 +321,7 @@ fn open_question(app: &AppHandle) {
         let _ = win.set_focus();
         return;
     }
-    let _ = WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into()))
+    let _ = crate::shared_profile(app, WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into())))
         .title("See your trends")
         .inner_size(460.0, 860.0)
         .resizable(false)

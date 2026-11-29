@@ -201,6 +201,7 @@
   .aug[data-r="gold"] img { box-shadow: 0 0 0 2px var(--gold); }
   .aug[data-r="silver"] img { box-shadow: 0 0 0 2px var(--silver); }
   .aug img { border-radius: 50%; }
+  .site-row { margin-top: 14px; }
   body.idle { background: var(--bg) url(art/howling-abyss.webp) center / cover no-repeat; min-height: 100vh; }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .brand img { width: 36px; height: 36px; border-radius: 9px; }
@@ -213,7 +214,7 @@
 </style>
 </head>
 <body class="idle">
-<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p></main>
+<main id="view"><div class="brand"><img src="icon.png" alt=""><b>DeepARAM</b></div><p class="note">Opens by itself in Mayhem champion select, follows the game on your second monitor, and shows a review after it.</p><div id="idle-site"></div></main>
 <script src="engine.js"></script>
 <script>
   // The app calls showPick({allies, mine, bench}) in champion select (champion ids), showGame({t, champ, level, dead,
@@ -1051,7 +1052,17 @@
   }
 
   // The app's page rules block inline handlers (onclick=, onerror=), so these listen on the document instead.
+  // Outside a game the app is the site itself (the main window shows deeparam.com, so its pages can't drift from
+  // the site's): these open it at the page asked for. Not in a replay or on the phone, which have no main window.
+  const siteRow = (alias) => !TAURI ? "" : `<div class="chips site-row">
+      ${alias ? `<button class="chip" data-site="/champions/${encodeURIComponent(alias)}">${esc(label(alias))} page</button>` : ""}
+      <button class="chip" data-site="/tier-list">Tier List</button>
+      <button class="chip" data-site="/simulator">Simulator</button>
+      <button class="chip" data-site="/patches">Patches</button></div>`;
+  document.getElementById("idle-site")?.insertAdjacentHTML("beforeend", siteRow(null));
   document.addEventListener("click", (e) => {
+    const site = e.target.closest?.("[data-site]");
+    if (site) TAURI?.invoke("open_site", { path: site.dataset.site }).catch((err) => console.error("open_site", err));
     if (e.target.closest?.(".hero .fs")) fullScreen();
     const own = e.target.closest?.(".chip.own");
     if (own) {
@@ -1243,7 +1254,8 @@
       ${turnRows ? `<h2>Turning points</h2><div class="chips">${turnRows}</div>` : ""}
       ${traced ? `<h2>Surrender</h2>${ff}` : ""}
       <div id="trends"></div>
-      <div id="invite"></div>`);
+      <div id="invite"></div>
+      ${siteRow(lastChamp)}`);
     reviewPoints = points ?? [];
     renderRecap().finally(renderTrends);
     renderMattered();

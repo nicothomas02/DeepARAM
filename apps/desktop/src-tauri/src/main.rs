@@ -47,6 +47,16 @@ const PAGE_SCRIPT: &str = r#"
     el.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:8px;background:#11151b;color:#e7ebef;border:1px solid #222a33;font:13px 'Segoe UI',Cantarell,'Noto Sans',system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)";
     return el;
   };
+  // Full screen for the site window: F11 switches, Esc leaves. The page can't call the app (it's the live site), so it
+  // asks with a link the app catches and never opens (ACTION_HOST); the app answers in window.__appFull.
+  addEventListener("keydown", (e) => {
+    if (e.key === "F11" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      e.preventDefault();
+      location.href = "https://app.invalid/fullscreen";
+    } else if (e.key === "Escape" && window.__appFull && !e.defaultPrevented) {
+      location.href = "https://app.invalid/leave-fullscreen";
+    }
+  });
   addEventListener("keydown", (e) => {
     if (!e.ctrlKey || e.altKey || e.metaKey) return;
     const n = Number(e.key);
@@ -222,6 +232,62 @@ fn is_internal(url: &Url) -> bool {
         || url.host_str() == Some("tauri.localhost")
 }
 
+/// Links the site window's page script asks the app with (full screen); caught and never opened. `.invalid` is
+/// reserved, so it can't be a real site.
+const ACTION_HOST: &str = "app.invalid";
+
+/// What a caught ACTION_HOST link asks for: full screen on (true), off (false), or switch (None).
+fn full_screen_ask(url: &Url) -> Option<Option<bool>> {
+    if url.host_str() != Some(ACTION_HOST) {
+        return None;
+    }
+    match url.path() {
+        "/fullscreen" => Some(None),
+        "/leave-fullscreen" => Some(Some(false)),
+        _ => Some(Some(false)),
+    }
+}
+
+fn set_full_screen(app: &AppHandle, ask: Option<bool>) {
+    if let Some(win) = main_window(app) {
+        let on = ask.unwrap_or_else(|| !win.is_fullscreen().unwrap_or(false));
+        let _ = win.set_fullscreen(on);
+        let _ = win.eval(&format!("window.__appFull = {on};"));
+    }
+}
+
+/// Opens the site window at one of the site's pages (the companion's "Tier List", "Simulator", champion page).
+#[tauri::command]
+fn open_site(app: AppHandle, path: String) -> bool {
+    let ok = site_path_ok(&path);
+    if ok {
+        go(&app, &path);
+    }
+    ok
+}
+
+/// A path on the site, never a link to another one ("//host", "/\\host").
+fn site_path_ok(path: &str) -> bool {
+    path.starts_with('/') && !path.starts_with("//") && !path.contains('\\') && path.len() < 200
+}
+
+/// The main, replay and share windows share one WebView2 profile, so they start with the same options. On the
+/// owner's PC it asks for the faster graphics card (XPS 15: the GTX 1650 Ti, not the Intel UHD) for the 3D
+/// Simulator; elsewhere it keeps WebView2's own choice, which saves a laptop's battery. The companion has its own.
+pub(crate) fn shared_profile<'a, R: tauri::Runtime, M: Manager<R>>(
+    app: &AppHandle,
+    builder: WebviewWindowBuilder<'a, R, M>,
+) -> WebviewWindowBuilder<'a, R, M> {
+    #[cfg(windows)]
+    if owner_pc(app.clone()) {
+        return builder.additional_browser_args(
+            "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --force_high_performance_gpu",
+        );
+    }
+    let _ = app;
+    builder
+}
+
 fn open_external(app: &AppHandle, url: &Url) {
     if matches!(url.scheme(), "http" | "https" | "mailto") {
         let _ = app.opener().open_url(url.as_str(), None::<&str>);
@@ -358,7 +424,7 @@ fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
     let nav = app.clone();
     let popup = app.clone();
     let loaded = app.clone();
-    WebviewWindowBuilder::new(app, "main", start_page(&app.state::<Store>()))
+    shared_profile(app, WebviewWindowBuilder::new(app, "main", start_page(&app.state::<Store>())))
         .title("DeepARAM")
         .inner_size(1360.0, 860.0)
         .min_inner_size(960.0, 600.0)
@@ -367,6 +433,10 @@ fn build_window(app: &AppHandle, hidden: bool) -> tauri::Result<WebviewWindow> {
         .background_color(tauri::window::Color(9, 11, 15, 255))
         .initialization_script(PAGE_SCRIPT.replace("DESKTOP_PLATFORM", PLATFORM))
         .on_navigation(move |url| {
+            if let Some(ask) = full_screen_ask(url) {
+                set_full_screen(&nav, ask);
+                return false;
+            }
             if is_internal(url) {
                 return true;
             }
@@ -572,6 +642,7 @@ fn main() {
             sharing::seat_choice,
             flash_key,
             owner_pc,
+            open_site,
             shown_log,
             replay::replay_games,
             replay::replay_game,
@@ -691,5 +762,18 @@ mod tests {
     #[test]
     fn page_script_has_the_platform_slot() {
         assert!(PAGE_SCRIPT.contains("DESKTOP_PLATFORM"));
+    }
+
+    #[test]
+    fn full_screen_links_are_caught_and_site_paths_stay_on_the_site() {
+        assert_eq!(full_screen_ask(&url("https://app.invalid/fullscreen")), Some(None));
+        assert_eq!(full_screen_ask(&url("https://app.invalid/leave-fullscreen")), Some(Some(false)));
+        assert_eq!(full_screen_ask(&url("https://deeparam.com/fullscreen")), None);
+        assert!(PAGE_SCRIPT.contains(ACTION_HOST));
+        assert!(site_path_ok("/champions/Caitlyn"));
+        assert!(site_path_ok("/tier-list"));
+        assert!(!site_path_ok("//evil.example"));
+        assert!(!site_path_ok("/\\evil.example"));
+        assert!(!site_path_ok("https://evil.example"));
     }
 }

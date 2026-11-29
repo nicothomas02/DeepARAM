@@ -39,7 +39,7 @@ pub fn open(app: &AppHandle) {
         let _ = w.set_focus();
         return;
     }
-    let _ = WebviewWindowBuilder::new(app, "replay", WebviewUrl::App("replay.html".into()))
+    let _ = crate::shared_profile(app, WebviewWindowBuilder::new(app, "replay", WebviewUrl::App("replay.html".into())))
         .title("DeepARAM replay")
         .inner_size(1180.0, 900.0)
         .min_inner_size(420.0, 500.0)
