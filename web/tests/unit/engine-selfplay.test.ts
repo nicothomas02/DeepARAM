@@ -58,6 +58,12 @@ const REVIEW = process.env.ENGINE_SELFPLAY_REVIEW === "1";
 /** ENGINE_SELFPLAY_ONLY=1174,2552: play only these games (of the GAMES with this SEED), to replay a saved case. */
 const ONLY = new Set((process.env.ENGINE_SELFPLAY_ONLY ?? "").split(",").filter(Boolean).map(Number));
 const THIN = Math.min(1, Math.max(0, Number(process.env.ENGINE_SELFPLAY_THIN ?? 0) || 0));
+/** ENGINE_SELFPLAY_GOLDEN=<folder>: engine parity corpus for another engine build (the native C++ app, Nico 2026-11-29:
+ *  "Make sure everything impacted by app change is properly adjusting"). Writes data.json (the engine's inputs: overlay
+ *  champions, damage kinds, augment picks, team fit) and calls.jsonl, one line per engine call this run makes:
+ *  {fn, args, out}. scripts/practice-sim/golden-replay.ts replays it on an engine build and diffs every output; a new
+ *  engine replaces this one only once every call matches. */
+const GOLDEN = process.env.ENGINE_SELFPLAY_GOLDEN;
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
 
@@ -87,6 +93,8 @@ async function play(d: Data) {
   const cases: Case[] = [];
   const soft = new Map<string, number>();
   const steps: { g: number; champ: string; taken: number[]; game: GameState }[] = [];
+  const golden: string[] = [];
+  const rec = (fn: string, args: Record<string, unknown>, out: unknown) => { if (GOLDEN) golden.push(JSON.stringify({ fn, args, out })); };
   const byId = new Map(champs.map((c) => [c.id, c]));
   const roster = champs.map((c) => c.id).filter((a) => fit.champions[a] && E.keyIn(picks.champions, a));
   const tierOf = (id: number) => picks.augments[id]?.[1] ?? "";
@@ -116,11 +124,12 @@ async function play(d: Data) {
     const add = (check: string, strict: boolean, extra: Record<string, unknown>) => cases.push({ check, strict, champ: mine, g, player, seed: SEED, ...extra });
     const review = (kind: string, extra: Record<string, unknown>) => { if (REVIEW) add(`review: ${kind}`, false, extra); };
     const opts = rankPicks(fit, allies, [mine, ...bench]);
+    rec("rankPicks", { allies, options: [mine, ...bench] }, opts);
     for (const p of opts) if (![p.score, p.strength, p.fit].every(Number.isFinite)) add("champ select score not a number", true, { select: { mine, allies, bench, enemies }, option: p });
     if (opts.length !== new Set([mine, ...bench]).size) add("champ select dropped an option", true, { select: { mine, allies, bench, enemies }, options: opts.map((p) => p.id) });
     if (player === "engine" && opts[0] && !thin) mine = opts[0].id;
     if (thin) { thinTally.games++; thinTally.champGames.push(counts.champ(mine)); }
-    for (const team of [[...allies, mine], enemies]) { const e = teamEdge(fit, team); if (!Number.isFinite(e) || Math.abs(e) > 0.6) add("team edge out of range", true, { team, edge: e }); }
+    for (const team of [[...allies, mine], enemies]) { const e = teamEdge(fit, team); rec("teamEdge", { team }, e); if (!Number.isFinite(e) || Math.abs(e) > 0.6) add("team edge out of range", true, { team, edge: e }); }
 
     const champ = byId.get(mine)!, ck = E.keyIn(picks.champions, mine)!;
     const pool = picks.champions[ck].map((x) => x[0]);
@@ -174,11 +183,13 @@ async function play(d: Data) {
           const left = E.picksLeft(taken.length, headliner, xp);
           if (!Number.isFinite(left) || left < 0) add("picks left negative or not a number", true, { headliner, taken: [...taken], ...xp, left });
           ranked = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, stickers, ...xp });
+          rec("rankAugments", { champ: ck, taken: [...taken], opts: { seen: [...seen], tier, headliner, stickers, ...xp } }, ranked);
           const offerIds = cards.map((c) => c.id);
           const offered = ranked.filter((a) => offerIds.includes(a.id));
           const rerolled = cards.filter((c) => c.rerolled).map((c) => c.id);
           const ropts = { seen: [...seen], rerolled, champ: mine, headliner };
           const rr = offered.length >= 2 ? E.rerollAdvice(picks, ranked, offered, taken, ropts) : null;
+          if (rr) rec("rerollAdvice", { ranked, offered, taken: [...taken], opts: ropts }, rr);
           const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], headliner: headliner ?? null, extra: xp, stickers,
             ...(stickerOf.size ? { members: Object.fromEntries([...stickerOf].filter(([id]) => offerIds.includes(id))) } : {}),
             screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
@@ -282,6 +293,7 @@ async function play(d: Data) {
       catch (e) { add("plan() threw", true, { input: { game: input.game, taken: input.taken, lucky: false }, error: String(e) }); break; }
       moments++;
       steps.push({ g, champ: mine, taken: [...taken], game: input.game });
+      rec("plan", { champ: mine, game: input.game, taken: [...taken] }, out);
       const path = out.path.map((x) => E.ownedId(E.itemId(x.icon)));
       const owned = new Set(items.map(E.ownedId));
       const ctx = { input: { game: input.game, taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], out: { path, next: out.next.map((x) => E.itemId(x.icon)), coreLen: out.coreLen, rules: out.rules, tips: out.tips } };
@@ -320,7 +332,7 @@ async function play(d: Data) {
       prev = { path: key, quiet: !bought };
     }
   }
-  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally };
+  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally, golden, data: d };
 }
 
 const HEADLINERS = ["Command Line", "Maestro", "K/DA", "Superfans", "HEARTSTEEL"];
@@ -388,6 +400,12 @@ describe("self-play practice games (logic only)", () => {
         writeFileSync(join(OUT, "cases", `${kind.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-${i + 1}.json`), JSON.stringify({ v: 1, at: Date.now(), engine: E.ENGINE_VERSION, kind: c.check, note: `self-play g${c.g} seed ${SEED} (${c.player})`, ...c })));
     }
     if (STEPS) writeFileSync(STEPS, JSON.stringify(steps));
+    if (GOLDEN) {
+      mkdirSync(GOLDEN, { recursive: true });
+      const { golden, data: d } = await games();
+      writeFileSync(join(GOLDEN, "data.json"), JSON.stringify({ engine: E.ENGINE_VERSION, seed: SEED, games: GAMES, champs: d.champs, kinds: d.k, picks: d.picks, fit: d.fit }));
+      writeFileSync(join(GOLDEN, "calls.jsonl"), golden.join("\n") + "\n");
+    }
     console.log(lines.join("\n"));
     if (!REPORT_ONLY) expect(strict.slice(0, 10).map((c) => `${c.check}: ${c.champ} g${c.g}`)).toEqual([]);
   }, TIMEOUT);
