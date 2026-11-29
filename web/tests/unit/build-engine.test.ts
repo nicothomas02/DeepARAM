@@ -13,6 +13,8 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  heldForm,
+  OwnedItems,
   TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
@@ -237,6 +239,28 @@ describe("build engine", () => {
     expect(ownedId(3042)).toBe(3004);
     expect(ownedId(223121)).toBe(3119);
     expect(ownedId(2530)).toBe(2526);
+  });
+
+  // moved from DeepARAM-PC tools/replay/regress.py (its Python app is being retired), so the site's CI guards them
+  it("shows a path item in the form you hold (heldForm) and owns both forms (OwnedItems)", () => {
+    const k = { recipes: { 3040: ["Seraph's Embrace", 2900] } } as unknown as Kinds;
+    const h = heldForm({ name: "Archangel's Staff", icon: "https://x/item/3003.png" }, [3040], k);
+    expect([h.name, h.icon]).toEqual(["Seraph's Embrace", "https://x/item/3040.png"]);
+    // other items are untouched
+    const n = heldForm({ name: "Rabadon's Deathcap", icon: "https://x/item/3089.png" }, [3040], k);
+    expect(n.name).toBe("Rabadon's Deathcap");
+    expect(n.icon).toBe("https://x/item/3089.png");
+    // the Mayhem icon prefix (2230xx) stays
+    expect(heldForm({ name: "Archangel's Staff", icon: "https://x/item/223003.png" }, [223040], k).icon).toBe("https://x/item/223040.png");
+    // without recipes the built-in name still applies
+    expect(heldForm({ name: "Tear item", icon: "https://x/item/3004.png" }, [3042], null).name).toBe("Muramana");
+    const o = new OwnedItems([3040, 3020]);
+    expect(o.has(3003)).toBe(true);
+    expect(o.has(3040)).toBe(true);
+    expect(o.has(3089)).toBe(false);
+    expect(o.size).toBe(2);
+    expect(ownedId(3040)).toBe(3003);
+    expect(ownedId(223040)).toBe(3003);
   });
 
   it("levels like the switched build's own players (styleSkills)", () => {
