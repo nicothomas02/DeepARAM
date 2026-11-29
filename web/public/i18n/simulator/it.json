@@ -286,5 +286,14 @@
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Livello dei nemici (1-18; 21 con Superfans); salute, resistenze e danni derivano da esso più la build",
  "The recommended build isn't available here.": "La build consigliata non è disponibile qui.",
  "Your champion's level (1-18; 21 with the Superfans headliner)": "Livello del tuo campione (1-18; 21 con l'headliner Superfans)",
+ "Realistic": "Realistico",
+ "Simple": "Semplice",
+ "Simple fight": "Scontro semplice",
+ "Simple fight: every realism factor is off.": "Scontro semplice: tutti i fattori di realismo sono disattivati.",
+ "The default setup averaged {v} in a Realistic fight.": "L'impostazione predefinita ha fatto in media {v} in uno scontro realistico.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} rispetto al predefinito realistico",
+ "Only Realistic fights can go to The Kitchen.": "Solo gli scontri realistici possono andare in The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Gioca gli scontri come i giocatori veri: reazioni in ritardo, tempismo e letture imperfetti, senza sapere cosa succederà. Predefinito.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcolo puro con tutti i fattori di realismo disattivati, come un tempismo perfetto degli oggetti (Zhonya proprio sul colpo letale). Ideale per confrontare i numeri grezzi.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: scontri realistici (frequenza d'attacco da partite reali, skillshot schivati, abilità nemiche che mancano); 0: calcolo semplice, ogni finestra d'attacco usata e ogni colpo va a segno"
 }

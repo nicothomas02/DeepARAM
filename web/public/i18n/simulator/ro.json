@@ -286,5 +286,14 @@
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Nivelul inamicilor (1-18; 21 cu Superfans); viața, rezistențele și daunele lor reies din el plus build",
  "The recommended build isn't available here.": "Build-ul recomandat nu este disponibil aici.",
  "Your champion's level (1-18; 21 with the Superfans headliner)": "Nivelul campionului tău (1-18; 21 cu headlinerul Superfans)",
+ "Realistic": "Realistă",
+ "Simple": "Simplă",
+ "Simple fight": "Luptă simplă",
+ "Simple fight: every realism factor is off.": "Luptă simplă: toți factorii de realism sunt opriți.",
+ "The default setup averaged {v} in a Realistic fight.": "Configurația implicită a avut în medie {v} într-o luptă realistă.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} față de implicitul realist",
+ "Only Realistic fights can go to The Kitchen.": "Doar luptele realiste pot ajunge în The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Joacă luptele cum o fac jucătorii: reacții întârziate, sincronizare și citire imperfecte, fără să știe ce urmează. Implicit.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul simplu cu toți factorii de realism opriți, de exemplu sincronizare perfectă a obiectelor (Zhonya exact la lovitura fatală). Cel mai bun pentru compararea cifrelor brute.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: lupte realiste (rata de atac din meciuri reale, abilități direcționale evitate, abilități inamice care ratează); 0: calcul simplu, fiecare ocazie de atac folosită și fiecare lovitură nimerește"
 }

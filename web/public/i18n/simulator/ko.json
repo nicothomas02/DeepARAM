@@ -286,5 +286,14 @@
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "적 레벨 (1-18, Superfans는 21). 체력, 저항력, 피해량은 레벨과 빌드로 정해집니다",
  "The recommended build isn't available here.": "추천 빌드를 여기서 사용할 수 없습니다.",
  "Your champion's level (1-18; 21 with the Superfans headliner)": "내 챔피언 레벨 (1-18, 헤드라이너 Superfans는 21)",
+ "Realistic": "현실적",
+ "Simple": "단순",
+ "Simple fight": "단순 전투",
+ "Simple fight: every realism factor is off.": "단순 전투: 모든 현실성 요소가 꺼져 있습니다.",
+ "The default setup averaged {v} in a Realistic fight.": "기본 설정은 현실적 전투에서 평균 {v}였습니다.",
+ "{pct}% {what} vs the Realistic default": "현실적 기본값 대비 {what} {pct}%",
+ "Only Realistic fights can go to The Kitchen.": "현실적 전투만 The Kitchen에 보낼 수 있습니다.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "실제 플레이어처럼 싸웁니다: 반응 지연, 불완전한 타이밍과 판단, 앞일을 모르는 상태. 기본값입니다.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "모든 현실성 요소를 끈 단순 계산입니다. 예를 들어 아이템 타이밍이 완벽합니다(존야를 정확히 치명타 순간에 사용). 순수 수치 비교에 가장 좋습니다.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: 현실적인 전투(실제 게임 기반 공격 빈도, 회피되는 논타겟 스킬, 빗나가는 적 스킬), 0: 단순 계산(모든 공격 기회 사용, 모든 공격 적중)"
 }
