@@ -9,7 +9,8 @@ simulator models that it holds in at least MIN_GAMES AramHex games (items held a
 the simulator runs the real build with that item in the last slot and with that slot empty, and records
 how much each result changes: damage per fight, time alive, damage taken, damage mitigated, healing,
 shielding, heals and shields produced (for anyone, before overhealing) and crowd control seconds. Each change is standardised within the champion (z-score over its
-items), so a champion's own scale doesn't matter.
+items), so a champion's own scale doesn't matter. Items whose simulated effect is a documented upper bound
+(BEST_CASE) are left out of the fit and of the other items' ranks, and ranked on the page as a best case.
 
 Target: the item's real win-rate lift on that champion (item win rate minus the champion's), shrunk by
 its games (PRIOR). Correlated, not causal: an item held at game end also says how long and how the game
@@ -46,6 +47,10 @@ MIN_GAMES = 300
 PRIOR = 400  # games of shrinkage toward no lift
 PER_CHAMP = 10
 RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc"]
+# Items whose simulated effect is a documented upper bound (simulator/README.md): kept out of the fit and of
+# the other items' ranks, and ranked on the page as a best case. Zhonya's: a perfect Stasis on the killing
+# hit every fight (Nico 2026-11-29: "Keep, mark as best case").
+BEST_CASE = {"zhonyas"}
 
 
 def sim(champ, items, augs, trials):
@@ -61,11 +66,6 @@ def sim(champ, items, augs, trials):
     return {"damage": s["damage_per_fight"], "alive": s["time_alive"], "taken": s["damage_taken"],
             "mitigated": s["damage_mitigated"], "healing": s["healing"], "shielding": s["shielding"],
             "heal_shield_out": s["heal_shield_out"], "cc": s["cc_seconds"]}
-
-
-def z(v):
-    m, sd = st.mean(v), st.pstdev(v)
-    return [(x - m) / sd if sd > 0 else 0.0 for x in v]
 
 
 def main():
@@ -118,17 +118,26 @@ def main():
     by_champ = defaultdict(list)
     for r in rows:
         by_champ[r[0]].append(r)
-    data = {}  # champion -> (role, X standardised [n x m], lifts)
-    for cid, rs in by_champ.items():
+    data = {}  # champion -> (role, X standardised [n x m], lifts, rows, best-case X, best-case rows)
+    for cid, every in by_champ.items():
+        rs = [r for r in every if r[2] not in BEST_CASE]
+        best = [r for r in every if r[2] in BEST_CASE]
         if len(rs) < 5:
             continue
-        X = np.array([z([r[5][m] for r in rs]) for m in RESULTS]).T
-        data[cid] = (rs[0][1], X, np.array([r[3] for r in rs]), rs)
+        # Standardised on the fitted items only, so a best-case item doesn't move the others' scale.
+        cols = []
+        for m in RESULTS:
+            v = [r[5][m] for r in rs]
+            mu, sd = st.mean(v), st.pstdev(v)
+            cols.append([(r[5][m] - mu) / sd if sd > 0 else 0.0 for r in rs + best])
+        X = np.array(cols).T
+        data[cid] = (rs[0][1], X[:len(rs)], np.array([r[3] for r in rs]), rs, X[len(rs):], best)
 
     def champ_rho(pred, y):
         return spearman(list(pred), list(y))
 
     report = {"patch": patch, "trials": a.trials, "pairs": len(rows), "champions": len(data), "roles": {}}
+    report["best_case"] = sorted(BEST_CASE)
     for role in sorted({v[0] for v in data.values()}):
         cs = [c for c, v in data.items() if v[0] == role]
         out = {"champions": len(cs)}
@@ -165,13 +174,17 @@ def main():
             shown = [m for m in sorted(w, key=lambda m: -out[m + "_alone"]) if w[m] > 0.05 and out[m + "_alone"] > 0][:2]
             site["roles"][role] = {"weights": w, "shown": shown, "held_out": out["combined_held_out"],
                                    "other_patch": out.get("other_patch_weights"), "damage_alone": out["damage_alone"]}
-        for cid, (role, X, _, rs) in data.items():
+        for cid, (role, X, _, rs, Xb, best) in data.items():
             w = np.array([site["roles"][role]["weights"][m] for m in RESULTS])
             score = X @ w
             order = sorted(range(len(rs)), key=lambda i: -score[i])
-            site["champions"][cid] = {"role": role, "items": {
+            entries = {
                 str(ids[rs[i][2]]): {"rank": n + 1, "of": len(rs), "games": rs[i][4], "delta": {m: round(rs[i][5][m], 2) for m in RESULTS}}
-                for n, i in enumerate(order)}}
+                for n, i in enumerate(order)}
+            for b, sb in zip(best, Xb @ w if len(best) else []):  # where it would land among the others
+                entries[str(ids[b[2]])] = {"rank": 1 + int(sum(score > sb)), "of": len(rs) + 1, "games": b[4], "best_case": True,
+                                           "delta": {m: round(b[5][m], 2) for m in RESULTS}}
+            site["champions"][cid] = {"role": role, "items": entries}
         with open(a.site, "w") as f:
             json.dump(site, f, separators=(",", ":"))
             f.write("\n")

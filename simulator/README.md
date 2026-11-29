@@ -121,7 +121,7 @@ Settings: `start_distance`, `enemy_spread` (fight), `dodge_chance` 0.75, `reacti
 | `cleaver_shred` | Black Cleaver: armor reduction that builds up over 5 physical hits on each enemy |
 | `grievous` | the item applies Grievous Wounds: an enemy carrying it cuts your healing by 40% while it can reach you |
 | `tenacity` | shortens crowd control on you (not knock-ups) |
-| `stasis_duration` | Zhonya's Stasis: used on the hit that would kill you, once a fight; that hit is avoided and you are invulnerable and can't act for the duration |
+| `stasis_duration` | Zhonya's Stasis: used on the hit that would kill you, once a fight; that hit is avoided (counted as mitigated only up to the Health it saved) and you are invulnerable and can't act for the duration, while enemies hold their abilities. **Best case** (Nico chose 2026-11-29): it assumes stasis is ready and timed perfectly every fight, so Zhonya's survival is an upper bound. Real games show far less (archive holders die 5.5% more per minute; research/deep-review/zhonya) |
 | `healing_received` | more healing from every source (Spirit Visage) |
 | `ability_amp`, `ap_amp`, `damage_amp` | damage or AP multipliers |
 | `maxhp_proc(_cd)` | max-HP damage proc with a cooldown |

@@ -1062,6 +1062,7 @@ private:
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
+    double stasisUntil_ = -1;  // Zhonya's: untargetable until then
     double msDiffAmp_ = 0, hsp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1841,6 +1842,8 @@ private:
     // Enemies cast whatever is up and in range; returns the damage their hits deal you this step.
     double enemyCasts(double now) {
         if (enemyKits_.empty() || now <= engageAt_) return 0;
+        // In stasis you can't be targeted: enemies hold their abilities until it ends.
+        if (now < stasisUntil_) return 0;
         double total = 0;
         for (auto& e : enemies_) {
             if (!e.alive) continue;
@@ -2096,23 +2099,26 @@ private:
                 incoming *= 1.0 - share;
             }
             incoming += bleed;
-            if (incoming <= 0) res_.mitigated += rawTick;  // invulnerable
+            if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 const double lost = absorb(incoming, now);
-                // Everything the enemies threw at you that didn't come off your Health.
-                res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
                 if (lost >= myHp_ && get(fx_, "stasis_duration") > 0 && !stasisUsed_) {
                     // Zhonya's Stasis: used on the hit that would kill (once a fight; its cooldown outlasts one),
                     // invulnerable and unable to act for its duration, the hit is avoided.
                     stasisUsed_ = true;
                     const double until = now + get(fx_, "stasis_duration");
                     invulnUntil_ = std::max(invulnUntil_, until);
+                    stasisUntil_ = until;
                     cc_.push_back({now, until});
-                    res_.mitigated += rawTick;
+                    // The avoided hit counts as mitigated only up to the Health it would have taken (the rest was
+                    // overkill: it counted up to 13,000 per fight; research/deep-review/zhonya).
+                    res_.mitigated += myHp_;
                     recordSelf(now, "defy");
                     recordPositions(now, false);
                     continue;
                 }
+                // Everything the enemies threw at you that didn't come off your Health.
+                res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
                 if (lost >= myHp_) {
                     const double at = burst > 0 || dps <= 0 ? now : now - dt + myHp_ / (incoming / dt);
                     res_.damageTaken += myHp_;
@@ -3219,7 +3225,8 @@ private:
         bool sky = false;
         if (get(fx_, "sky_cd") > 0 && t_ >= e->skyAt) {
             sky = true;
-            e->skyAt = t_ + get(fx_, "sky_cd");
+            // Upgrade Sundered Sky shortens the per-target cooldown (sky_cd_cut: 10 s -> 5 s).
+            e->skyAt = t_ + std::max(0.5, get(fx_, "sky_cd") - get(fx_, "sky_cd_cut"));
             if (!crit) { crit = true; hitMult = 1.0 + get(fx_, "sky_crit") * (critMult - 1.0); }
         }
         if (barrageLeft_ > 0 && t_ <= barrageUntil_) {

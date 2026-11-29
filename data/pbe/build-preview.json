@@ -1,6 +1,6 @@
 {
  "_about": "PBE build preview (simulator/tools/pbe_preview.py): the PBE patch's numbers run through the simulator and checked against the build engine's data before patch day. Estimated; the PBE can still change. Not read by live tabs or apps.",
- "built": "2026-11-28T23:28:09Z",
+ "built": "2026-11-29T01:01:39Z",
  "versions": {
   "live": "16.23",
   "pbe": "16.24"
@@ -177,6 +177,8 @@
     "champion": "Hwei",
     "kind": "changed",
     "lines": [
+     "abilities[1].variants[0].ally: true -> null",
+     "abilities[1].variants[1].ally: true -> null",
      "abilities[3].cc.amount: 0.62 -> 0.1",
      "abilities[3].cc.duration: 3.0 -> 1.5"
     ]
@@ -777,12 +779,110 @@
   ],
   "augments": [
    {
+    "key": "arcane_axiom",
+    "id": 3118,
+    "name": "Arcane Axiom",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"kill_refund_r_l1\": 0.15, \"kill_refund_r_l18\": 0.3} -> null"
+    ]
+   },
+   {
+    "key": "blue_barrier",
+    "id": 3051,
+    "name": "Blue Barrier",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"mana_shield_l1\": 2, \"mana_shield_l18\": 4.5, \"mana_shield_cap_l1\": 300, \"man... -> null"
+    ]
+   },
+   {
+    "key": "mad_scientist",
+    "id": 1053,
+    "name": "Mad Scientist",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"mad_scientist\": 1, \"mad_ap_amp\": 0.3, \"mad_ad_amp\": 0.3, \"mad_hp_pct\": 0.2,... -> null"
+    ]
+   },
+   {
+    "key": "mercys_strike",
+    "id": 2133,
+    "name": "Mercy's Strike",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"cast_empower_max_hp\": 0.025, \"cast_empower_max_hp_per_hsp\": 0.2} -> null",
+     "spell_bind: any -> null"
+    ]
+   },
+   {
+    "key": "one_hit_wonder",
+    "id": 3060,
+    "name": "One Hit Wonder",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"spell_no_haste\": 1, \"spell_amp_per_ah\": 0.0075} -> null",
+     "spell_bind: any -> null"
+    ]
+   },
+   {
+    "key": "rise",
+    "id": 3159,
+    "name": "RISE",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "effects: {\"rise_recasts\": 2, \"rise_window\": 3, \"rise_amp\": 0.25, \"rise_duration\": 5} -> null"
+    ]
+   },
+   {
+    "key": "steadfaster_presence",
+    "id": 3263,
+    "name": "Steadfaster Presence",
+    "kind": "changed",
+    "modeled": true,
+    "lines": [
+     "effects.bonus_armor_pct: null -> 0.16",
+     "effects.bonus_mr_pct: null -> 0.16",
+     "effects.bonus_resist_pct: 0.16 -> null",
+     "effects.low_resist_pct: 0.32 -> null",
+     "effects.low_resist_threshold: 0.4 -> null"
+    ]
+   },
+   {
     "key": "surge_field",
     "id": 2134,
     "name": "Surge Field",
     "kind": "new",
     "modeled": false,
     "note": "No effect in the simulator: its values couldn't be read"
+   },
+   {
+    "key": "upgrade_stormsurge",
+    "id": 3150,
+    "name": "Upgrade Stormsurge",
+    "kind": "changed",
+    "modeled": true,
+    "lines": [
+     "effects.trig_max_hp: 0.1 -> 0.16",
+     "effects.trig_max_hp_per_ap: 0.0002 -> null"
+    ]
+   },
+   {
+    "key": "upgrade_sword_of_blossoming_dawn",
+    "id": 1379,
+    "name": "Upgrade Sword of Blossoming Dawn",
+    "kind": "changed",
+    "modeled": false,
+    "lines": [
+     "requires_item: blossoming_dawn -> null",
+     "stats: {\"as\": 1} -> null"
+    ]
    }
   ],
   "pools": [
@@ -798,21 +898,21 @@
    "champion": "Aatrox",
    "live": {
     "items": [
-     "gluttonous",
+     "berserkers",
      "axiom_arc",
-     "essence_reaver",
      "hubris",
      "profane_hydra",
-     "seryldas"
+     "seryldas",
+     "umbral_glaive"
     ],
     "augments": [
      "ultimate_awakening",
      "overloaded",
-     "giant_slayer",
-     "circle_of_death"
+     "one_hit_wonder",
+     "shrink_engine"
     ],
-    "dps": 1650.7,
-    "ci95": 14.0
+    "dps": 1710.6,
+    "ci95": 13.4
    },
    "pbe": {
     "items": [
@@ -832,9 +932,9 @@
     "dps": 1665.3,
     "ci95": 13.8
    },
-   "same_build_pbe_dps": 1663.4,
-   "change_alone_pct": 0.77,
-   "best_build_changes": false
+   "same_build_pbe_dps": 1419.1,
+   "change_alone_pct": -17.04,
+   "best_build_changes": true
   },
   {
    "champion": "Akali",
@@ -934,11 +1034,11 @@
     "augments": [
      "overloaded",
      "gift_of_the_drowned",
-     "giant_slayer",
+     "mad_scientist",
      "scopiest_weapons"
     ],
-    "dps": 1190.1,
-    "ci95": 10.4
+    "dps": 1183.9,
+    "ci95": 10.9
    },
    "pbe": {
     "items": [
@@ -958,9 +1058,9 @@
     "dps": 1157.4,
     "ci95": 13.9
    },
-   "same_build_pbe_dps": 1178.1,
-   "change_alone_pct": -1.01,
-   "best_build_changes": false
+   "same_build_pbe_dps": 1033.7,
+   "change_alone_pct": -12.69,
+   "best_build_changes": true
   },
   {
    "champion": "Aurora",
@@ -1733,10 +1833,10 @@
      "skilled_sniper",
      "glass_cannon",
      "back_to_basics",
-     "hand_of_baron"
+     "one_hit_wonder"
     ],
-    "dps": 901.0,
-    "ci95": 20.1
+    "dps": 943.1,
+    "ci95": 21.3
    },
    "pbe": {
     "items": [
@@ -1756,8 +1856,8 @@
     "dps": 996.9,
     "ci95": 19.3
    },
-   "same_build_pbe_dps": 900.9,
-   "change_alone_pct": -0.01,
+   "same_build_pbe_dps": 824.9,
+   "change_alone_pct": -12.53,
    "best_build_changes": true
   },
   {
@@ -2228,9 +2328,9 @@
     "items": [
      "berserkers",
      "botrk",
-     "infinity_edge",
      "kraken",
      "lord_dominiks",
+     "rageblade",
      "yuntal"
     ],
     "augments": [
@@ -2239,8 +2339,8 @@
      "glass_cannon",
      "giant_slayer"
     ],
-    "dps": 1506.4,
-    "ci95": 12.1
+    "dps": 1441.1,
+    "ci95": 12.5
    },
    "pbe": {
     "items": [
@@ -2257,12 +2357,12 @@
      "tap_dancer",
      "dual_wield"
     ],
-    "dps": 1512.5,
-    "ci95": 15.4
+    "dps": 1482.2,
+    "ci95": 15.6
    },
-   "same_build_pbe_dps": 1495.1,
-   "change_alone_pct": -0.75,
-   "best_build_changes": false
+   "same_build_pbe_dps": 1428.9,
+   "change_alone_pct": -0.85,
+   "best_build_changes": true
   },
   {
    "champion": "Kayn",
@@ -3570,21 +3670,21 @@
    "champion": "Sett",
    "live": {
     "items": [
-     "berserkers",
+     "gluttonous",
+     "axiom_arc",
      "black_cleaver",
      "hubris",
-     "profane_hydra",
      "seryldas",
      "umbral_glaive"
     ],
     "augments": [
      "giant_slayer",
-     "triggered_inferno",
-     "scopiest_weapons",
-     "back_to_basics"
+     "rise",
+     "gift_of_the_drowned",
+     "mad_scientist"
     ],
-    "dps": 1076.3,
-    "ci95": 10.5
+    "dps": 1035.7,
+    "ci95": 14.9
    },
    "pbe": {
     "items": [
@@ -3604,9 +3704,9 @@
     "dps": 1074.7,
     "ci95": 10.8
    },
-   "same_build_pbe_dps": 1076.3,
-   "change_alone_pct": 0.0,
-   "best_build_changes": false
+   "same_build_pbe_dps": 754.1,
+   "change_alone_pct": -27.19,
+   "best_build_changes": true
   },
   {
    "champion": "Shyvana",
@@ -3623,10 +3723,10 @@
      "back_to_basics",
      "archmage",
      "purist_caster",
-     "shrink_engine"
+     "one_hit_wonder"
     ],
-    "dps": 1476.4,
-    "ci95": 14.7
+    "dps": 1532.0,
+    "ci95": 12.8
    },
    "pbe": {
     "items": [
@@ -3646,8 +3746,8 @@
     "dps": 1558.6,
     "ci95": 13.8
    },
-   "same_build_pbe_dps": 1477.3,
-   "change_alone_pct": 0.06,
+   "same_build_pbe_dps": 1375.3,
+   "change_alone_pct": -10.23,
    "best_build_changes": true
   },
   {
@@ -6458,25 +6558,25 @@
    "pen": 3135,
    "item": "Void Staff",
    "live_clear": {
-    "4": 100
+    "4": 90
    },
    "pbe_clear": {
-    "4": 100
+    "4": 90
    },
    "live_wins_from": {
     "1": 60,
     "2": 40,
     "3": 20,
-    "4": 100,
-    "5": 70,
+    "4": 90,
+    "5": 60,
     "6": 60
    },
    "pbe_wins_from": {
     "1": 60,
     "2": 40,
     "3": 20,
-    "4": 100,
-    "5": 70,
+    "4": 90,
+    "5": 60,
     "6": 60
    },
    "engine_changes": false
@@ -6486,25 +6586,27 @@
    "pen": 3137,
    "item": "Cryptbloom",
    "live_clear": {
-    "4": 100
+    "4": 110,
+    "5": 80
    },
    "pbe_clear": {
-    "4": 100
+    "4": 110,
+    "5": 80
    },
    "live_wins_from": {
     "1": 160,
     "2": 100,
     "3": 20,
-    "4": 100,
-    "5": 70,
+    "4": 110,
+    "5": 80,
     "6": 60
    },
    "pbe_wins_from": {
     "1": 160,
     "2": 100,
     "3": 20,
-    "4": 100,
-    "5": 70,
+    "4": 110,
+    "5": 80,
     "6": 60
    },
    "engine_changes": false
@@ -6973,7 +7075,7 @@
    "pen": 3135,
    "item": "Void Staff",
    "live_clear": {
-    "3": 130,
+    "3": 120,
     "4": 80
    },
    "pbe_clear": {
@@ -6982,15 +7084,15 @@
    },
    "live_wins_from": {
     "1": null,
-    "2": 40,
-    "3": 130,
+    "2": 20,
+    "3": 120,
     "4": 80,
     "5": 30,
     "6": 20
    },
    "pbe_wins_from": {
     "1": null,
-    "2": 30,
+    "2": 20,
     "3": 110,
     "4": 70,
     "5": 30,
@@ -7005,7 +7107,7 @@
    "live_clear": {},
    "pbe_clear": {},
    "live_wins_from": {
-    "1": null,
+    "1": 20,
     "2": 20,
     "3": 20,
     "4": 20,
@@ -7013,7 +7115,7 @@
     "6": 20
    },
    "pbe_wins_from": {
-    "1": null,
+    "1": 20,
     "2": 20,
     "3": 20,
     "4": 20,
@@ -9630,7 +9732,7 @@
    "item": "Mortal Reminder",
    "live_clear": {},
    "pbe_clear": {
-    "4": 240
+    "4": 250
    },
    "live_wins_from": {
     "1": 20,
@@ -9644,7 +9746,7 @@
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 240,
+    "4": 250,
     "5": null,
     "6": 20
    },
@@ -9655,16 +9757,17 @@
    "pen": 3036,
    "item": "Lord Dominik's Regards",
    "live_clear": {
+    "4": 100,
     "5": 130
    },
    "pbe_clear": {
-    "5": 130
+    "5": 140
    },
    "live_wins_from": {
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 90,
+    "4": 100,
     "5": 130,
     "6": 20
    },
@@ -9673,17 +9776,19 @@
     "2": 20,
     "3": 20,
     "4": 90,
-    "5": 130,
+    "5": 140,
     "6": 20
    },
-   "engine_changes": false
+   "engine_changes": true
   },
   {
    "champion": "Trundle",
    "pen": 3071,
    "item": "Black Cleaver",
    "live_clear": {},
-   "pbe_clear": {},
+   "pbe_clear": {
+    "5": 230
+   },
    "live_wins_from": {
     "1": 20,
     "2": 20,
@@ -9697,10 +9802,10 @@
     "2": 20,
     "3": 20,
     "4": null,
-    "5": null,
+    "5": 230,
     "6": 20
    },
-   "engine_changes": false
+   "engine_changes": true
   },
   {
    "champion": "Trundle",
@@ -9731,27 +9836,27 @@
    "pen": 3137,
    "item": "Cryptbloom",
    "live_clear": {
-    "4": 110,
-    "5": 100
-   },
-   "pbe_clear": {
     "4": 80,
     "5": 90
    },
+   "pbe_clear": {
+    "4": 70,
+    "5": 80
+   },
    "live_wins_from": {
-    "1": 20,
+    "1": null,
     "2": null,
     "3": null,
-    "4": 110,
-    "5": 100,
+    "4": 80,
+    "5": 90,
     "6": 80
    },
    "pbe_wins_from": {
     "1": null,
     "2": null,
     "3": null,
-    "4": 80,
-    "5": 90,
+    "4": 70,
+    "5": 80,
     "6": 70
    },
    "engine_changes": true
@@ -9761,7 +9866,7 @@
    "pen": 3302,
    "item": "Terminus",
    "live_clear": {
-    "4": 170
+    "4": 180
    },
    "pbe_clear": {
     "4": 140
@@ -9770,7 +9875,7 @@
     "1": 20,
     "2": 20,
     "3": 20,
-    "4": 170,
+    "4": 180,
     "5": 60,
     "6": 20
    },
@@ -9791,7 +9896,7 @@
    "live_clear": {},
    "pbe_clear": {},
    "live_wins_from": {
-    "1": 20,
+    "1": null,
     "2": null,
     "3": null,
     "4": null,
@@ -9799,7 +9904,7 @@
     "6": null
    },
    "pbe_wins_from": {
-    "1": 20,
+    "1": null,
     "2": null,
     "3": null,
     "4": null,
@@ -11209,16 +11314,20 @@
  ],
  "summary": {
   "best_builds_change": [
+   "Aatrox",
+   "Ambessa",
    "Brand",
    "Cho'Gath",
    "Dr. Mundo",
    "Gragas",
    "Hwei",
    "Illaoi",
+   "Kayle",
    "Kog'Maw",
    "Lissandra",
    "Nasus",
    "Seraphine",
+   "Sett",
    "Shyvana",
    "Sion",
    "Skarner",
@@ -11262,6 +11371,8 @@
    "Ryze:3137",
    "Sion:3033",
    "Trundle:3033",
+   "Trundle:3036",
+   "Trundle:3071",
    "Trundle:3137",
    "Trundle:3302",
    "Vladimir:3135",

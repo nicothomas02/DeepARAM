@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "Le contrôle de foule regroupe les ennemis pour les dégâts de zone.",
  "Best partners": "Meilleurs partenaires",
  "All pairs": "Toutes les paires",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Le patch {patch} est sorti. Tant que les parties de son premier jour ne sont pas là, ces chiffres viennent du patch {before} ; les champions qu'il modifie sont marqués Buffé ou Nerfé."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Le patch {patch} est sorti. Tant que les parties de son premier jour ne sont pas là, ces chiffres viennent du patch {before} ; les champions qu'il modifie sont marqués Buffé ou Nerfé.",
+ "Anti-heal": "Anti-soin",
+ "Who should build anti-heal and Serpent's Fang": "Qui doit acheter l'anti-soin et le Crochet de serpent",
+ "Reaches the most enemies before they die": "Touche le plus d'ennemis avant leur mort",
+ "Best on your team": "Le meilleur de ton équipe",
+ "Top 10": "Top 10",
+ "Bottom 10": "Les 10 derniers",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Classé selon la fréquence à laquelle les dégâts de chaque champion touchent les ennemis avant leur mort, dans de vraies parties. Le Crochet de serpent ne compte que les champions AD, et les champions de mêlée réduisent davantage les boucliers (50 % contre 35 %).",
+ "Add your teammates above to see who should build them.": "Ajoute tes coéquipiers ci-dessus pour voir qui doit les acheter."
 }

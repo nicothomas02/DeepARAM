@@ -40,3 +40,15 @@ The archive (games + timelines) lives on the XPS in DeepARAM-PC/archive; it is p
 - Ranged poke vs Fang's 35% cut: ranged AD reach 0.666 vs melee 0.635 (needs +43% to break even). Simulator with
   enemies hitting back (`run_sim_live.py`, `analyze_live.py` -> `fang_live_sim.json`): ranged 0.83 vs melee 0.93
   enemies wounded at once over 18 s. Poke does not make up the gap.
+
+## Healing calibration (2026-11-29, `calibrate_healing.py`)
+Enemy team healing per minute against its five champions' average, 2,482 team-games. Teams that bought anti-heal
+faced MORE healing (0 buyers 0.91, 1 buyer 1.01, 3 buyers 1.17 of expected): players buy it against heavy healers,
+so the raw comparison can't measure the item. Among games with one buyer, a top-tier buyer (70+) left 0.978 of
+expected healing against 1.039 for a weak one (under 40): about 6% less, the expected direction, but the slope's
+95% interval crosses zero (-0.145 to +0.039 per 0.10 reach), so it does not change the scores. Shields can't be
+checked: the saved games carry no shield totals.
+
+## Site (`export_site.py` -> web/src/data/build-who.json)
+Tier List > Champions > Best pick: the best-placed teammate for anti-heal (with the item their players buy) and for
+Serpent's Fang (AD only), plus the top 10 and bottom 10 of each. Scores stay hidden.

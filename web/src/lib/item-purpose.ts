@@ -23,6 +23,8 @@ type Entry = {
   rank: number;
   of: number;
   games: number;
+  /** The simulated effect is an upper bound (Zhonya's: a perfect Stasis every fight), ranked as a best case. */
+  best_case?: boolean;
   delta: Partial<Record<Result, number>>;
 };
 type Data = {
@@ -40,6 +42,7 @@ export type PurposeRow = {
   name: string;
   rank: number;
   of: number;
+  bestCase: boolean;
   shown: { key: Result; value: number }[];
 };
 
@@ -52,8 +55,8 @@ export function itemPurpose(
     .flatMap(([champ, c]) => {
       const e = c.items[String(id)];
       if (!e) return [];
-      // A role with no result that tracks real games on its own is left out: supports, until their items' heals
-      // and shields for allies are simulated (Moonstone, Locket, Redemption...), when their rank would mislead.
+      // A role with no result that tracks real games on its own is left out, since its rank would mislead
+      // (supports were, until their items' heals and shields for allies were simulated: #864).
       const keys = DATA.roles[c.role]?.shown ?? [];
       if (!keys.length) return [];
       const alias = ALIAS.get(champ.toLowerCase()) ?? champ;
@@ -69,6 +72,7 @@ export function itemPurpose(
             name: champName(alias),
             rank: e.rank,
             of: e.of,
+            bestCase: !!e.best_case,
             shown,
           },
         },

@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
+Built 2026-11-29T01:01:39Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
 
 ## What the simulator sees change
 
@@ -60,6 +60,8 @@ Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 - Champion Gwen (changed)
   - `abilities[3].cc.amount: 0.6 -> 0.3`
 - Champion Hwei (changed)
+  - `abilities[1].variants[0].ally: true -> null`
+  - `abilities[1].variants[1].ally: true -> null`
   - `abilities[3].cc.amount: 0.62 -> 0.1`
   - `abilities[3].cc.duration: 3.0 -> 1.5`
 - Champion Illaoi (changed)
@@ -275,17 +277,43 @@ Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the P
   - `abilities[2].cc.amount: 0.9 -> 0.3`
 - Champion Zoe (changed)
   - `abilities[2].cc.duration: 2.25 -> 1.5`
+- Augment Arcane Axiom (changed, no simulator effect)
+  - `effects: {"kill_refund_r_l1": 0.15, "kill_refund_r_l18": 0.3} -> null`
+- Augment Blue Barrier (changed, no simulator effect)
+  - `effects: {"mana_shield_l1": 2, "mana_shield_l18": 4.5, "mana_shield_cap_l1": 300, "man... -> null`
+- Augment Mad Scientist (changed, no simulator effect)
+  - `effects: {"mad_scientist": 1, "mad_ap_amp": 0.3, "mad_ad_amp": 0.3, "mad_hp_pct": 0.2,... -> null`
+- Augment Mercy's Strike (changed, no simulator effect)
+  - `effects: {"cast_empower_max_hp": 0.025, "cast_empower_max_hp_per_hsp": 0.2} -> null`
+  - `spell_bind: any -> null`
+- Augment One Hit Wonder (changed, no simulator effect)
+  - `effects: {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075} -> null`
+  - `spell_bind: any -> null`
+- Augment RISE (changed, no simulator effect)
+  - `effects: {"rise_recasts": 2, "rise_window": 3, "rise_amp": 0.25, "rise_duration": 5} -> null`
+- Augment Steadfaster Presence (changed)
+  - `effects.bonus_armor_pct: null -> 0.16`
+  - `effects.bonus_mr_pct: null -> 0.16`
+  - `effects.bonus_resist_pct: 0.16 -> null`
+  - `effects.low_resist_pct: 0.32 -> null`
+  - `effects.low_resist_threshold: 0.4 -> null`
 - Augment Surge Field (new, no simulator effect)
+- Augment Upgrade Stormsurge (changed)
+  - `effects.trig_max_hp: 0.1 -> 0.16`
+  - `effects.trig_max_hp_per_ap: 0.0002 -> null`
+- Augment Upgrade Sword of Blossoming Dawn (changed, no simulator effect)
+  - `requires_item: blossoming_dawn -> null`
+  - `stats: {"as": 1} -> null`
 - Pool: surge_field joins 173 and leaves 0 champions' pools
 
 ## Best builds (simulator, live vs PBE numbers)
 
 | Champion | Change alone (same build) | Best build changes | Live best | PBE best |
 |---|---|---|---|---|
-| Aatrox | +0.77% DPS | no | gluttonous, axiom_arc, essence_reaver, hubris, profane_hydra, seryldas | berserkers, axiom_arc, hubris, profane_hydra, seryldas, umbral_glaive |
+| Aatrox | -17.04% DPS | yes | berserkers, axiom_arc, hubris, profane_hydra, seryldas, umbral_glaive | berserkers, axiom_arc, hubris, profane_hydra, seryldas, umbral_glaive |
 | Akali | +0.05% DPS | no | berserkers, infinity_edge, lord_dominiks, seryldas, stormrazor, yuntal | berserkers, infinity_edge, lord_dominiks, seryldas, stormrazor, yuntal |
 | Akshan | +0.70% DPS | no | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal |
-| Ambessa | -1.01% DPS | no | berserkers, black_cleaver, botrk, hubris, navori, seryldas | berserkers, axiom_arc, black_cleaver, botrk, kraken, seryldas |
+| Ambessa | -12.69% DPS | yes | berserkers, black_cleaver, botrk, hubris, navori, seryldas | berserkers, axiom_arc, black_cleaver, botrk, kraken, seryldas |
 | Aurora | +1.98% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
 | Azir | -0.04% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
 | Brand | -0.30% DPS | yes | sorcerers, blackfire, horizon_focus, liandrys, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
@@ -304,7 +332,7 @@ Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Gragas | -1.88% DPS | yes | sorcerers, blackfire, lich_bane, rabadons, shadowflame, void_staff | sorcerers, lich_bane, ludens, rabadons, shadowflame, void_staff |
 | Graves | -0.06% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
 | Gwen | +0.50% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
-| Hwei | -0.01% DPS | yes | sorcerers, blackfire, lich_bane, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, ludens, void_staff |
+| Hwei | -12.53% DPS | yes | sorcerers, blackfire, lich_bane, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, lich_bane, ludens, void_staff |
 | Illaoi | +0.71% DPS | yes | mercurys, axiom_arc, black_cleaver, essence_reaver, profane_hydra, seryldas | ionian, black_cleaver, collector, hubris, profane_hydra, seryldas |
 | Ivern | +0.13% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
 | Janna | -0.05% DPS | no | sorcerers, blackfire, liandrys, lich_bane, ludens, void_staff | sorcerers, blackfire, liandrys, lich_bane, ludens, void_staff |
@@ -316,7 +344,7 @@ Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Karma | -0.11% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, ludens, nashors, rabadons, void_staff |
 | Karthus | +1.21% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Katarina | -0.36% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
-| Kayle | -0.75% DPS | no | berserkers, botrk, infinity_edge, kraken, lord_dominiks, yuntal | berserkers, botrk, lord_dominiks, rageblade, terminus, yuntal |
+| Kayle | -0.85% DPS | yes | berserkers, botrk, kraken, lord_dominiks, rageblade, yuntal | berserkers, botrk, lord_dominiks, rageblade, terminus, yuntal |
 | Kayn | -0.01% DPS | no | berserkers, botrk, collector, kraken, rageblade, seryldas | berserkers, botrk, collector, kraken, rageblade, seryldas |
 | Kha'Zix | -0.01% DPS | no | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal |
 | Kog'Maw | -3.05% DPS | yes | sorcerers, malignance, nashors, rabadons, shadowflame, void_staff | berserkers, nashors, rageblade, shadowflame, terminus, void_staff |
@@ -348,8 +376,8 @@ Built 2026-11-28T23:28:09Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Ryze | -8.91% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
 | Senna | -0.21% DPS | no | berserkers, hubris, infinity_edge, lord_dominiks, seryldas, yuntal | berserkers, hubris, infinity_edge, lord_dominiks, seryldas, yuntal |
 | Seraphine | -7.05% DPS | yes | sorcerers, blackfire, liandrys, ludens, stormsurge, void_staff | sorcerers, blackfire, liandrys, ludens, shadowflame, void_staff |
-| Sett | +0.00% DPS | no | berserkers, black_cleaver, hubris, profane_hydra, seryldas, umbral_glaive | berserkers, axiom_arc, black_cleaver, hubris, seryldas, umbral_glaive |
-| Shyvana | +0.06% DPS | yes | berserkers, eclipse, endless_hunger, essence_reaver, seryldas, shojin | swiftness, eclipse, endless_hunger, essence_reaver, seryldas, shojin |
+| Sett | -27.19% DPS | yes | gluttonous, axiom_arc, black_cleaver, hubris, seryldas, umbral_glaive | berserkers, axiom_arc, black_cleaver, hubris, seryldas, umbral_glaive |
+| Shyvana | -10.23% DPS | yes | berserkers, eclipse, endless_hunger, essence_reaver, seryldas, shojin | swiftness, eclipse, endless_hunger, essence_reaver, seryldas, shojin |
 | Sion | -2.35% DPS | yes | ionian, black_cleaver, eclipse, hullbreaker, titanic, trinity | ionian, atmas, black_cleaver, eclipse, titanic, trinity |
 | Skarner | -0.05% DPS | yes | ionian, black_cleaver, blackfire, liandrys, shojin, trinity | sorcerers, black_cleaver, blackfire, liandrys, shojin, trinity |
 | Smolder | +0.23% DPS | no | berserkers, botrk, hexoptics, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
@@ -441,8 +469,8 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Hwei | Bloodletter's Curse | none | none | no |
 | Illaoi | Lord Dominik's Regards | none | none | no |
 | Illaoi | Black Cleaver | none | none | no |
-| Janna | Void Staff | 4th past 100 | 4th past 100 | no |
-| Janna | Cryptbloom | 4th past 100 | 4th past 100 | no |
+| Janna | Void Staff | 4th past 90 | 4th past 90 | no |
+| Janna | Cryptbloom | 4th past 110, 5th past 80 | 4th past 110, 5th past 80 | no |
 | Jayce | Mortal Reminder | none | 1st past 180 | yes |
 | Jayce | Lord Dominik's Regards | 1st past 160 | 1st past 120 | yes |
 | Jayce | Black Cleaver | 1st past 60, 4th past 180 | 1st past 80, 4th past 130 | yes |
@@ -459,7 +487,7 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Katarina | Void Staff | 5th past 80 | 5th past 90 | yes |
 | Kayle | Mortal Reminder | none | none | no |
 | Kayle | Lord Dominik's Regards | none | none | no |
-| Kayle | Void Staff | 3rd past 130, 4th past 80 | 3rd past 110, 4th past 70 | yes |
+| Kayle | Void Staff | 3rd past 120, 4th past 80 | 3rd past 110, 4th past 70 | yes |
 | Kayle | Terminus | none | none | no |
 | Kayn | Mortal Reminder | 1st past 90 | 1st past 90 | no |
 | Kayn | Lord Dominik's Regards | 1st past 80 | 1st past 80 | no |
@@ -554,12 +582,12 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Thresh | Void Staff | 4th past 110 | 4th past 110 | no |
 | Tristana | Mortal Reminder | 1st past 160 | 1st past 160 | no |
 | Tristana | Terminus | 2nd past 80, 5th past 220 | 2nd past 80, 5th past 220 | no |
-| Trundle | Mortal Reminder | none | 4th past 240 | yes |
-| Trundle | Lord Dominik's Regards | 5th past 130 | 5th past 130 | no |
-| Trundle | Black Cleaver | none | none | no |
+| Trundle | Mortal Reminder | none | 4th past 250 | yes |
+| Trundle | Lord Dominik's Regards | 4th past 100, 5th past 130 | 5th past 140 | yes |
+| Trundle | Black Cleaver | none | 5th past 230 | yes |
 | Trundle | Void Staff | none | none | no |
-| Trundle | Cryptbloom | 4th past 110, 5th past 100 | 4th past 80, 5th past 90 | yes |
-| Trundle | Terminus | 4th past 170 | 4th past 140 | yes |
+| Trundle | Cryptbloom | 4th past 80, 5th past 90 | 4th past 70, 5th past 80 | yes |
+| Trundle | Terminus | 4th past 180 | 4th past 140 | yes |
 | Trundle | Bloodletter's Curse | none | none | no |
 | Tryndamere | Mortal Reminder | 1st past 70, 2nd past 120, 3rd past 210 | 1st past 70, 2nd past 120, 3rd past 210 | no |
 | Tryndamere | Lord Dominik's Regards | 1st past 50, 2nd past 70, 3rd past 100 | 1st past 50, 2nd past 70, 3rd past 100 | no |

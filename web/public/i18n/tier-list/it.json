@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "Il controllo di massa raggruppa i nemici per i danni ad area.",
  "Best partners": "Migliori compagni",
  "All pairs": "Tutte le coppie",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "La patch {patch} è uscita. Finché non arrivano le partite del suo primo giorno, questi numeri sono della patch {before}; i campioni modificati sono segnati Potenziato o Indebolito."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "La patch {patch} è uscita. Finché non arrivano le partite del suo primo giorno, questi numeri sono della patch {before}; i campioni modificati sono segnati Potenziato o Indebolito.",
+ "Anti-heal": "Anti-cura",
+ "Who should build anti-heal and Serpent's Fang": "Chi dovrebbe comprare l'anti-cura e la Zanna del serpente",
+ "Reaches the most enemies before they die": "Raggiunge più nemici prima che muoiano",
+ "Best on your team": "Il migliore della tua squadra",
+ "Top 10": "Top 10",
+ "Bottom 10": "Ultimi 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordinato in base a quanto spesso i danni di ogni campione raggiungono i nemici prima che muoiano, in partite reali. La Zanna del serpente conta solo i campioni AD, e i campioni corpo a corpo riducono di più gli scudi (50% contro 35%).",
+ "Add your teammates above to see who should build them.": "Aggiungi i tuoi compagni qui sopra per vedere chi dovrebbe comprarli."
 }

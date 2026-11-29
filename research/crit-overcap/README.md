@@ -32,3 +32,10 @@ Live client championStats.critChance minus held items' crit, last snapshot, join
 - With a crit augment (12 games): mean 35% extra (ex Yun Tal); one-off steps are almost always +25%.
 - Yun Tal Wildarrows' passive stacks +25% crit that Data Dragon doesn't list.
 So anvils add crit rarely (about 3% on average); augment crit dominates. Owner games only, small sample, estimated.
+
+## Burst and time alive (2026-11-29)
+
+Nico asked whether items count for more than damage (range, burst, move speed). overcap_table.py now needs a swap to
+gain 2%+ mean DPS and keep the simulator's short-fight DPS (burst) and time alive within 1%; range and move speed still
+aren't valued (no kiting in the simulator). 93 of 121 crit items keep. Caitlyn's Hexoptics C44 -> Axiom Arc fails
+(and the simulator assumes her R lands, where tanks can block it), so her card and in-game path keep Hexoptics.

@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "Crowd control mengumpulkan musuh untuk damage area.",
  "Best partners": "Partner terbaik",
  "All pairs": "Semua pasangan",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch {patch} sudah rilis. Sampai game hari pertamanya masuk, angka ini dari Patch {before}; champion yang diubah ditandai Di-buff atau Di-nerf."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch {patch} sudah rilis. Sampai game hari pertamanya masuk, angka ini dari Patch {before}; champion yang diubah ditandai Di-buff atau Di-nerf.",
+ "Anti-heal": "Anti-heal",
+ "Who should build anti-heal and Serpent's Fang": "Siapa yang harus membeli anti-heal dan Serpent's Fang",
+ "Reaches the most enemies before they die": "Mengenai musuh terbanyak sebelum mereka mati",
+ "Best on your team": "Terbaik di timmu",
+ "Top 10": "10 teratas",
+ "Bottom 10": "10 terbawah",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Diurutkan dari seberapa sering damage setiap champion mengenai musuh sebelum mereka mati di game sungguhan. Serpent's Fang hanya menghitung champion AD, dan champion melee memotong shield lebih besar (50% dibanding 35%).",
+ "Add your teammates above to see who should build them.": "Tambahkan rekan setimmu di atas untuk melihat siapa yang harus membelinya."
 }
