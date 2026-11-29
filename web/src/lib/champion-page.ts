@@ -51,6 +51,14 @@ const IDS = championIds as Record<string, number>;
 const AUGS = augmentNames as Record<string, string>;
 const RABADONS = 3089;
 
+/** data/estimates/augment_free.json: champion id -> start | hold -> item -> [augment-driven share, win-rate points]. */
+type AugmentFree = Record<string, Record<"start" | "hold", Record<string, [number, number]>>>;
+let augmentFreeCache: AugmentFree | null | undefined;
+const augmentFreeOf = (id: number) =>
+  (augmentFreeCache === undefined
+    ? (augmentFreeCache = readRepoJson<{ champions: AugmentFree }>("data/estimates/augment_free.json")?.champions ?? null)
+    : augmentFreeCache)?.[String(id)];
+
 /** Every player's gold at 0:00 in the owner's archive (1,245 games, all patches). */
 export const STARTING_GOLD = 1400;
 
@@ -349,10 +357,19 @@ export function championPage(alias: string): ChampionPage | null {
   const b: Builds | null = raw && keep ? { ...raw, items: { ...raw.items, ...keep } } : raw;
   const rewards = rewardItems();
   const all = items();
-  const rows = (list: Raw[] | undefined) =>
+  // Augment-driven players per item (data/estimates/augment_free.json, estimated; Nico chose 2026-11-29 "Yes,
+  // everywhere"): a start row by its most driven start item, a single item or six-item build by its most driven item.
+  const driven = augmentFreeOf(id);
+  const pushOf = (items: number[], kind: "start" | "hold" | undefined) => {
+    if (!kind || !driven) return {};
+    const best = items.map((i) => driven[kind]?.[String(i % 10000)]).filter(Boolean).sort((x, y) => y![0] - x![0])[0];
+    return best ? { augmentFree: { share: best[0], points: best[1] } } : {};
+  };
+  const rows = (list: Raw[] | undefined, kind?: "start" | "hold") =>
     (list ?? [])
       .filter((r) => r.items.every((i) => all.has(i) && !rewards.has(i)))
       .map((r) => ({
+        ...pushOf(r.items, kind),
         items: r.items,
         ...rated(r.win_rate, r.pick_rate),
         ...(r.games ? { games: r.games } : {}),
@@ -408,12 +425,12 @@ export function championPage(alias: string): ChampionPage | null {
   const boots = scoreItems(rows(b?.items?.boots));
   const fullSample = feedSample(b?.items?.full_builds);
   const full = scoreItems(
-    rows(b?.items?.full_builds).map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
+    rows(b?.items?.full_builds, "hold").map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
   );
   const single = tiered([
-    ...rows(b?.items?.other),
+    ...rows(b?.items?.other, "hold"),
     ...rows(b?.items?.boots),
-    ...rows(b?.items?.starting),
+    ...rows(b?.items?.starting, "start"),
   ]);
   const timing =
     (SIMULATOR_IN_STATS ? readRepoJson<BootsTiming>("data/estimates/boots_timing.json")?.champions[String(id)] : undefined) ?? {};
@@ -517,7 +534,7 @@ export function championPage(alias: string): ChampionPage | null {
   // Vayne start. A boot start the feed lacks comes from the archived lobbies (data/estimates/boot_starts.py), estimated:
   // its win rate is the champion's plus its lead over the same champion's archive average, with the archive's games,
   // so DeepScore ranks it on the same footing.
-  const feedStarts = rows(b?.items?.starting);
+  const feedStarts = rows(b?.items?.starting, "start");
   const bootStarts = readRepoJson<{ champions: Record<string, { players: number; wins: number; starts: [number[], number, number][] }> }>(
     "data/estimates/boot_starts.json",
   )?.champions[String(id)];
