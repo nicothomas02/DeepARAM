@@ -7680,7 +7680,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
   };
 
   // src/data/item-buy-slot.json
-  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,206 games, 12,060 player rows, 2026-01-18 to 2026-11-20)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 2, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "3003": 3, "3004": 2, "3008": 2, "3031": 2, "3032": 1, "3033": 4, "3036": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 3, "3109": 3, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3124": 3, "3135": 5, "3137": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 3, "3222": 3, "3302": 4, "3430": 3, "3504": 2, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6610": 2, "6616": 3, "6617": 1, "6620": 2, "6621": 4, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 2, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 2, "6697": 1, "6698": 3, "6699": 3, "8010": 4 } };
+  var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
 
   // src/data/core-strictness.json
   var core_strictness_default = { about: `How demanding each champion's core is (Nico 2026-11-25: "Irelia only wants BotRK, Aphelios has a more demanding
@@ -7690,7 +7690,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.45";
+  var ENGINE_VERSION = "1.4.47";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -9734,7 +9734,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-      const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
+      const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
       const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;

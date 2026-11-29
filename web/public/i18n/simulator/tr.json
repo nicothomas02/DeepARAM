@@ -285,5 +285,14 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. güçlendirme ve 21 seviye sınırı",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Rakiplerin seviyesi (1-18; Superfans ile 21); can, direnç ve hasarları buna ve dizilimlerine göre",
  "The recommended build isn't available here.": "Önerilen dizilim burada kullanılamıyor.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Şampiyonunun seviyesi (1-18; Superfans manşetiyle 21)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Şampiyonunun seviyesi (1-18; Superfans manşetiyle 21)",
+ "Realistic": "Gerçekçi",
+ "Simple": "Basit",
+ "Simple fight": "Basit savaş",
+ "Simple fight: every realism factor is off.": "Basit savaş: tüm gerçekçilik etkenleri kapalı.",
+ "The default setup averaged {v} in a Realistic fight.": "Varsayılan kurulum gerçekçi savaşta ortalama {v} yaptı.",
+ "{pct}% {what} vs the Realistic default": "Gerçekçi varsayılana göre %{pct} {what}",
+ "Only Realistic fights can go to The Kitchen.": "The Kitchen'a yalnızca gerçekçi savaşlar gönderilebilir.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Savaşları oyuncular gibi oynar: gecikmeli tepki, kusurlu zamanlama ve okuma, sonrasını bilmeden. Varsayılan.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Tüm gerçekçilik etkenleri kapalı düz hesap; örneğin kusursuz eşya zamanlaması (Zhonya tam öldürücü vuruşta). Ham sayıları karşılaştırmak için en iyisi."
 }

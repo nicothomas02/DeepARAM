@@ -354,8 +354,6 @@ export function laterItems<T extends ItemRow>(pool: T[], core: ItemRow, classesO
 
 /** Per item id: how many players first bought it as their 1st to 6th legendary (data/estimates/item_slots.json). */
 export type SlotCounts = Record<string, number[]>;
-/** Champion counts lean on the item's all-champion slot split until they have about this many buys after the core. */
-const SLOT_PRIOR = 10;
 /** An item is listed in a slot once at least this share of its buys after the core land there. */
 const SLOT_SHARE = 0.34;
 /** Items per slot. */
@@ -364,8 +362,9 @@ export const PER_SLOT = 3;
 /**
  * The items after the core split into the 4th, 5th and 6th item slots (Nico, 2026-11-23). Which items and their
  * order (best DeepScore first among followed items) are laterItems' pool; only the slot comes from purchase order.
- * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts,
- * shrunk to the item's split over all champions). Slots left short fill with the closest remaining items.
+ * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts; the
+ * item's split over all champions only when the champion has no buys of it after the core). Slots left short fill with
+ * the closest remaining items.
  * Null when no item has purchase-order data.
  */
 export function slotItems<T extends ItemRow>(
@@ -392,7 +391,12 @@ export function slotItems<T extends ItemRow>(
     if (!aTot) continue;
     const c = slots.map((s) => champ?.[id]?.[s - 1] ?? 0);
     const cTot = c.reduce((t, x) => t + x, 0);
-    shares.set(r.items[0], c.map((x, k) => (x + (SLOT_PRIOR * a[k]) / aTot) / (cTot + SLOT_PRIOR)));
+    // The champion's own buys only (Nico 2026-11-29: "make sure no champs are pulling from others since every case is
+    // unique"). They used to be shrunk toward the all-champion split with 10 buys of weight, which placed items on 98
+    // champions' paths partly by other champions' buys; own counts only: 33 card orders and 14 item sets change, held-out
+    // fair test +0.1 +- 0.2 pts (a tie), odd picks 13 -> 10 (research/rule-audit). The split stands in only when the
+    // champion has no buys of the item after the core.
+    shares.set(r.items[0], cTot ? c.map((x) => x / cTot) : a.map((x) => x / aTot));
   }
   if (!shares.size) return null;
   const out = slots.map((slot, k) => ({

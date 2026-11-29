@@ -35,7 +35,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.45";
+export const ENGINE_VERSION = "1.4.47";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -2862,7 +2862,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // as owned (base) ids: the lists carry Mayhem ids (223094), owned items base ones (replay audit 2026-11-28: 444
     // moments sold an item the path keeps, e.g. Twisted Fate's Rapid Firecannon)
     const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
-    const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
+    // ADAPt and EscAPADe make either type work (kitFit reads them the same way): ADAPt turns an AD champion's own AD
+    // into AP, so an AP item scales too (replay 2026-11-29: Rengar with ADAPt told to sell his only legendary, Lich Bane)
+    const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
     // nor one an augment you took called for (augPulled), when it fits the kit
     // a crit item stays when a crit augment makes it work on this kit (replay: Kai'Sa with Jeweled Gauntlet told to sell IE)
     const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
