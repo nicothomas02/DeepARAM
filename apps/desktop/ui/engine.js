@@ -43,6 +43,8 @@ var DeepEngine = (() => {
     DISABLES: () => DISABLES,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
+    FDR_Z_BUILD: () => FDR_Z_BUILD,
+    FDR_Z_EARLY: () => FDR_Z_EARLY,
     FIRST_BUYS: () => FIRST_BUYS,
     FLASH_AUGMENTS: () => FLASH_AUGMENTS,
     GRIT_STACKS: () => GRIT_STACKS,
@@ -65,6 +67,7 @@ var DeepEngine = (() => {
     OFFER_SLOPE: () => OFFER_SLOPE,
     OWNER_AUGMENT_ITEMS: () => OWNER_AUGMENT_ITEMS,
     OwnedItems: () => OwnedItems,
+    PAIR_FDR_Q: () => PAIR_FDR_Q,
     PAIR_MIN_RATE: () => PAIR_MIN_RATE,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
@@ -84,6 +87,7 @@ var DeepEngine = (() => {
     SHIELD_ITEMS: () => SHIELD_ITEMS,
     SHIFT_ORDER_GAIN: () => SHIFT_ORDER_GAIN,
     SHIFT_SWAP_MIN: () => SHIFT_SWAP_MIN,
+    SIM_GAIN_FLOOR: () => SIM_GAIN_FLOOR,
     SIM_KIT_SHORT: () => SIM_KIT_SHORT,
     SLOT_AUGMENTS: () => SLOT_AUGMENTS,
     SPELL_AUGMENTS: () => SPELL_AUGMENTS,
@@ -111,6 +115,7 @@ var DeepEngine = (() => {
     allyFit: () => allyFit,
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
+    bhBar: () => bhBar,
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
@@ -147,8 +152,10 @@ var DeepEngine = (() => {
     regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
+    rushBars: () => rushBars,
     shiftOf: () => shiftOf,
     shiftTableFor: () => shiftTableFor,
+    simGainBar: () => simGainBar,
     situationLabel: () => situationLabel,
     situational: () => situational,
     skillUp: () => skillUp,
@@ -3705,852 +3712,1002 @@ var DeepEngine = (() => {
       "2010": {
         akshan: {
           "3085": {
-            slot: 4,
+            slot: 5,
             without: 4,
-            gain: -0.1
+            gain: 0.3,
+            se: 0.68
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.5
+            gain: 4.3,
+            se: 0.48
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: -1.5
+            gain: -1.7,
+            se: 0.4
           }
         },
         aphelios: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 1
+            gain: 1.2,
+            se: 0.78
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.5
+            gain: 9.5,
+            se: 0.76
           },
           "6672": {
             slot: null,
             without: null,
-            gain: -1.2
+            gain: -1.3,
+            se: 0.39
           }
         },
         ashe: {
           "3085": {
             slot: 1,
             without: 1,
-            gain: 4.4
+            gain: 3.4,
+            se: 0.91
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.5
+            gain: 7,
+            se: 1.8
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 3.2
+            gain: 3.2,
+            se: 1.05
           }
         },
         azir: {
           "3085": {
             slot: 5,
             without: 5,
-            gain: 1.8
+            gain: 1.6,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 0.9
+            gain: 0.9,
+            se: 0.16
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0
+            gain: -0,
+            se: 0.19
           }
         },
         belveth: {
           "3085": {
             slot: null,
             without: null,
-            gain: 1.4
+            gain: 2.1,
+            se: 0.47
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 2.5
+            gain: 2.9,
+            se: 3.47
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           }
         },
         briar: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.3
+            gain: 0.2,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.2
+            gain: 6.8,
+            se: 0.8
           },
           "6672": {
             slot: 3,
             without: 3,
-            gain: 0.2
+            gain: 0.2,
+            se: 0.33
           }
         },
         caitlyn: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 1.4
+            gain: 1.5,
+            se: 0.64
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.2
+            gain: 11.8,
+            se: 0.73
           },
           "6672": {
             slot: 4,
             without: 5,
-            gain: 0.7
+            gain: 0.9,
+            se: 0.28
           }
         },
         corki: {
           "3085": {
             slot: 3,
             without: 3,
-            gain: 1.1
+            gain: 1.5,
+            se: 0.72
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.6
+            gain: 11,
+            se: 0.66
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 0.6
+            gain: 1.2,
+            se: 0.52
           }
         },
         draven: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -2.4
+            gain: -2.5,
+            se: 0.81
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.8
+            gain: 8.2,
+            se: 0.89
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 0.4
+            gain: -0.1,
+            se: 0.6
           }
         },
         ezreal: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 2.4
+            gain: 2.2,
+            se: 0.6
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 4.5
+            gain: 4.8,
+            se: 0.66
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -0.1
+            gain: -0,
+            se: 0.44
           }
         },
         gangplank: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.6,
+            se: 0.24
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.8
+            gain: 8.4,
+            se: 0.77
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 1.1
+            gain: 0.8,
+            se: 0.43
           }
         },
         garen: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.5,
+            se: 0.45
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 9.8
+            gain: 9,
+            se: 0.98
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: 0.3
+            gain: 0.4,
+            se: 0.46
           }
         },
         gnar: {
           "3085": {
             slot: null,
             without: null,
-            gain: -1.4
+            gain: -1.2,
+            se: 0.41
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 4.8
+            gain: 4.8,
+            se: 0.86
           },
           "6672": {
             slot: 2,
             without: 2,
-            gain: -1.2
+            gain: -0.7,
+            se: 0.39
           }
         },
         graves: {
           "3085": {
             slot: 3,
-            without: 3,
-            gain: -4.4
+            without: 4,
+            gain: -5.4,
+            se: 0.94
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.2
+            gain: 8.9,
+            se: 0.58
           },
           "6672": {
             slot: 4,
             without: 4,
-            gain: 0.1
+            gain: -0.2,
+            se: 0.43
           }
         },
         jhin: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 0.4
+            gain: 0.6,
+            se: 0.5
           },
           "3153": {
             slot: 4,
             without: 4,
-            gain: 5.3
+            gain: 5.3,
+            se: 0.43
           },
           "6672": {
             slot: 4,
             without: 4,
-            gain: 0.7
+            gain: 0.8,
+            se: 0.41
           }
         },
         jinx: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -0.7
+            gain: 0.7,
+            se: 1.16
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.8
+            gain: 18.6,
+            se: 1.29
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.5
+            gain: -0.8,
+            se: 0.48
           }
         },
         kaisa: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 3.2
+            gain: 3.2,
+            se: 0.51
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.7
+            gain: 7.1,
+            se: 0.52
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 2
+            gain: 1.8,
+            se: 0.51
           }
         },
         kalista: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 4.2
+            gain: 4.6,
+            se: 0.76
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 1.7
+            gain: 2.2,
+            se: 0.67
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1
+            gain: -0.8,
+            se: 0.4
           }
         },
         kayle: {
           "3085": {
-            slot: 2,
+            slot: 4,
             without: 5,
-            gain: 6.1
+            gain: 6.2,
+            se: 0.46
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 3.4
+            gain: 3.3,
+            se: 0.46
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.2
+            gain: 0.2,
+            se: 0.33
           }
         },
         kennen: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.4
+            gain: 0.3,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 1
+            gain: 1,
+            se: 0.23
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.4
+            gain: 0.3,
+            se: 0.21
           }
         },
         kindred: {
           "3085": {
             slot: 3,
             without: 3,
-            gain: -5
+            gain: -5.4,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.6
+            gain: 6.9,
+            se: 0.9
           },
           "6672": {
             slot: null,
-            without: 1,
-            gain: -1.8
+            without: null,
+            gain: -1.9,
+            se: 0.35
           }
         },
         kogmaw: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 2.9
+            gain: 3.1,
+            se: 0.82
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "6672": {
             slot: 4,
             without: 4,
-            gain: -1.2
+            gain: -1,
+            se: 0.32
           }
         },
         lucian: {
           "3085": {
             slot: 3,
-            without: 3,
-            gain: 1.5
+            without: 4,
+            gain: 0.8,
+            se: 0.74
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.1
+            gain: 8.1,
+            se: 0.62
           },
           "6672": {
             slot: 4,
-            without: 5,
-            gain: 1.1
+            without: 6,
+            gain: 1.1,
+            se: 0.55
           }
         },
         masteryi: {
           "3085": {
             slot: 4,
             without: null,
-            gain: 0.1
+            gain: -0.1,
+            se: 0.3
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.6
+            gain: 6.8,
+            se: 2.61
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.6
+            gain: -2.3,
+            se: 0.48
           }
         },
         missfortune: {
           "3085": {
-            slot: 3,
-            without: 5,
-            gain: 2.2
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.68
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4.8
+            gain: 4.5,
+            se: 0.84
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 1.3
+            gain: 1.4,
+            se: 0.6
           }
         },
         nilah: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.7
+            gain: -0.9,
+            se: 0.32
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17.2
+            gain: 16.3,
+            se: 1.01
           },
           "6672": {
-            slot: 1,
-            without: 1,
-            gain: 1.9
+            slot: 4,
+            without: 4,
+            gain: 1.3,
+            se: 0.48
           }
         },
         nocturne: {
           "3085": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.3,
+            se: 0.2
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.1
+            gain: 5.5,
+            se: 0.62
           },
           "6672": {
             slot: null,
-            without: 4,
-            gain: 0.4
+            without: null,
+            gain: 0.2,
+            se: 0.28
           }
         },
         quinn: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -1.3
+            gain: -1.1,
+            se: 0.7
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.6
+            gain: 9.8,
+            se: 0.72
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -0.8
+            gain: -0.4,
+            se: 0.31
           }
         },
         rengar: {
           "3085": {
             slot: null,
             without: null,
-            gain: -1
+            gain: -1.6,
+            se: 0.52
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.1
+            gain: 9.1,
+            se: 1.09
           },
           "6672": {
             slot: 2,
             without: 5,
-            gain: 0.9
+            gain: 1.1,
+            se: 0.54
           }
         },
         samira: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 0.8
+            gain: 0.8,
+            se: 0.62
           },
           "3153": {
             slot: 1,
-            without: 5,
-            gain: 4.7
+            without: null,
+            gain: 4.9,
+            se: 0.47
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.4
+            gain: 0.4,
+            se: 0.37
           }
         },
         senna: {
           "3085": {
-            slot: 5,
-            without: null,
-            gain: -0.3
+            slot: 1,
+            without: 1,
+            gain: -0.4,
+            se: 0.46
           },
           "3153": {
             slot: 5,
-            without: 5,
-            gain: -2.2
+            without: 3,
+            gain: -2.1,
+            se: 0.36
           },
           "6672": {
-            slot: 3,
-            without: 3,
-            gain: 0.5
+            slot: 1,
+            without: 1,
+            gain: 0.6,
+            se: 0.22
           }
         },
         shaco: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: -0.2
+            gain: -0.1,
+            se: 0.27
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14
+            gain: 12.6,
+            se: 0.63
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: 2.4
+            gain: 1.7,
+            se: 0.35
           }
         },
         sivir: {
           "3085": {
             slot: 3,
-            without: 2,
-            gain: -1.9
+            without: 3,
+            gain: -2.5,
+            se: 0.66
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.6
+            gain: 15.9,
+            se: 1.19
           },
           "6672": {
             slot: 4,
             without: 4,
-            gain: -0.4
+            gain: -0.6,
+            se: 0.54
           }
         },
         smolder: {
           "3085": {
             slot: 4,
             without: 4,
-            gain: 0.2
+            gain: 0.2,
+            se: 0.35
           },
           "3153": {
             slot: 1,
             without: 5,
-            gain: 6.5
+            gain: 6.1,
+            se: 0.31
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0.8
+            gain: 0.6,
+            se: 0.27
           }
         },
         teemo: {
           "3085": {
             slot: null,
             without: null,
-            gain: 1.2
+            gain: 1.2,
+            se: 0.24
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 4
+            gain: 4,
+            se: 0.31
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 1.4
+            gain: 1.4,
+            se: 0.29
           }
         },
         tristana: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -1.3
+            gain: -1.8,
+            se: 0.62
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.1
+            gain: 13.1,
+            se: 1.06
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1
+            gain: -0.8,
+            se: 0.39
           }
         },
         tryndamere: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.2
+            gain: -0.1,
+            se: 0.36
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "6672": {
             slot: 4,
             without: 2,
-            gain: -0.8
+            gain: -0.8,
+            se: 0.35
           }
         },
         twistedfate: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.9
+            gain: 0.8,
+            se: 0.16
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 2.2
+            gain: 2.2,
+            se: 0.36
           },
           "6672": {
             slot: null,
             without: null,
-            gain: 0.8
+            gain: 0.8,
+            se: 0.18
           }
         },
         twitch: {
           "3085": {
             slot: 2,
-            without: 1,
-            gain: -0.6
+            without: 2,
+            gain: -0.9,
+            se: 2.12
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 13.8
+            gain: 13.1,
+            se: 1.78
           },
           "6672": {
             slot: 1,
             without: 1,
-            gain: -1.2
+            gain: -1.1,
+            se: 0.45
           }
         },
         udyr: {
           "3085": {
             slot: null,
             without: null,
-            gain: 0.7
+            gain: 0.7,
+            se: 0.66
           },
           "3153": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 4.1
+            gain: 3.9,
+            se: 0.95
           },
           "6672": {
-            slot: 2,
+            slot: null,
             without: null,
-            gain: 1.5
+            gain: 1.7,
+            se: 0.89
           }
         },
         urgot: {
           "3085": {
             slot: 4,
             without: 5,
-            gain: 1.3
+            gain: 1.5,
+            se: 0.37
           },
           "3153": {
-            slot: 1,
+            slot: 5,
             without: 5,
-            gain: 2.5
+            gain: 2.7,
+            se: 0.4
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0.4
+            gain: 0.3,
+            se: 0.47
           }
         },
         varus: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 2.1
+            gain: 1.5,
+            se: 0.65
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 5.4
+            gain: 4.8,
+            se: 0.52
           },
           "6672": {
-            slot: 3,
+            slot: 2,
             without: 3,
-            gain: -1.4
+            gain: -1.9,
+            se: 0.37
           }
         },
         vayne: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: 14.4
+            gain: 14.6,
+            se: 1.04
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "6672": {
-            slot: 5,
-            without: 5,
-            gain: -1.3
+            slot: 2,
+            without: 2,
+            gain: -1.3,
+            se: 0.56
           }
         },
         vi: {
           "3085": {
             slot: null,
             without: null,
-            gain: -1.5
+            gain: -0.9,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.5
+            gain: 8.1,
+            se: 0.44
           },
           "6672": {
             slot: 2,
-            without: 2,
-            gain: 0.3
+            without: 4,
+            gain: 0.3,
+            se: 0.47
           }
         },
         viego: {
           "3085": {
             slot: null,
             without: null,
-            gain: -3.6
+            gain: -3.6,
+            se: 0.53
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.9
+            gain: 7.1,
+            se: 0.8
           },
           "6672": {
-            slot: 3,
+            slot: 4,
             without: 3,
-            gain: -1.8
+            gain: -2.3,
+            se: 0.72
           }
         },
         xayah: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -1
+            gain: -1,
+            se: 0.49
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.6
+            gain: 11,
+            se: 0.76
           },
           "6672": {
             slot: 2,
-            without: 2,
-            gain: -0.4
+            without: null,
+            gain: -0.3,
+            se: 0.43
           }
         },
         yasuo: {
           "3085": {
             slot: 2,
             without: 5,
-            gain: 0.8
+            gain: 0.7,
+            se: 0.48
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 16.3
+            gain: 16.7,
+            se: 0.78
           },
           "6672": {
             slot: 2,
-            without: 2,
-            gain: 2.5
+            without: 4,
+            gain: 1.7,
+            se: 0.53
           }
         },
         yone: {
           "3085": {
             slot: 6,
-            without: 6,
-            gain: 0.2
+            without: null,
+            gain: -0.1,
+            se: 0.51
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.9
+            gain: 12.3,
+            se: 0.83
           },
           "6672": {
             slot: 2,
-            without: 3,
-            gain: 1.3
+            without: 4,
+            gain: 1.2,
+            se: 0.58
           }
         },
         yunara: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -0.4
+            gain: -0.6,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.3
+            gain: 14.8,
+            se: 0.86
           },
           "6672": {
             slot: 6,
             without: 6,
-            gain: -1.6
+            gain: -1.8,
+            se: 0.31
           }
         },
         zeri: {
           "3085": {
             slot: 2,
             without: 2,
-            gain: -0.7
+            gain: -0.1,
+            se: 0.71
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.1
+            gain: 18.6,
+            se: 0.82
           },
           "6672": {
             slot: 5,
             without: 5,
-            gain: 0.3
+            gain: 0.4,
+            se: 0.3
           }
         }
       },
@@ -4559,2909 +4716,3437 @@ var DeepEngine = (() => {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.99
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.49
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.2
+            gain: 0.8,
+            se: 0.65
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 5.1
+            without: null,
+            gain: 5.4,
+            se: 1.08
           }
         },
         ahri: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 6,
+            without: 6,
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3115": {
-            slot: 4,
+            slot: 3,
             without: null,
-            gain: 5.6
+            gain: 5.7,
+            se: 0.24
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 7.8
+            gain: 7.8,
+            se: 0.27
           }
         },
         akali: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.22
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 3.5
+            gain: 3.7,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 8.7
+            gain: 8.6,
+            se: 0.45
           }
         },
         alistar: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.3
+            gain: -0.2,
+            se: 0.34
           },
           "3153": {
             slot: null,
-            without: 3,
-            gain: -1.6
+            without: null,
+            gain: -1.6,
+            se: 0.34
           }
         },
         amumu: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.35
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.39
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.4
+            gain: -0.4,
+            se: 0.25
           },
           "3153": {
             slot: null,
             without: 3,
-            gain: -1.8
+            gain: -1.7,
+            se: 0.29
           }
         },
         anivia: {
           "2510": {
-            slot: 2,
-            without: 2,
-            gain: 0
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.31
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.8
+            gain: 0.6,
+            se: 0.33
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 1.4
+            gain: 1.6,
+            se: 0.28
           }
         },
         annie: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.15
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.21
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 2.3
+            gain: 2.3,
+            se: 0.14
           },
           "3153": {
-            slot: null,
+            slot: 3,
             without: null,
-            gain: 4
+            gain: 4,
+            se: 0.16
           }
         },
         aurelionsol: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
-          },
-          "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.39
+          },
+          "3100": {
+            slot: 1,
+            without: 1,
+            gain: 0,
+            se: 0.3
           },
           "3115": {
             slot: 4,
-            without: null,
-            gain: 1.8
+            without: 4,
+            gain: 1.9,
+            se: 0.31
           },
           "3153": {
-            slot: null,
+            slot: 4,
             without: null,
-            gain: 3.9
+            gain: 4.2,
+            se: 0.33
           }
         },
         aurora: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.24
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 2.3
+            gain: 2.4,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.7
+            gain: 3.9,
+            se: 0.14
           }
         },
         azir: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: -0.1
+            gain: -0.3,
+            se: 0.22
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: -0.3
+            gain: -0.3,
+            se: 0.2
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.2
+            gain: 3.4,
+            se: 0.16
           }
         },
         belveth: {
           "2510": {
-            slot: 1,
-            without: 1,
-            gain: -1.1
+            slot: null,
+            without: null,
+            gain: -1.5,
+            se: 0.64
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -1.2
+            gain: -0.8,
+            se: 0.52
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.9
+            gain: 0.5,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 29.3
+            gain: 30.7,
+            se: 6.11
           }
         },
         brand: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 1.3
+            gain: 1.2,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.1
+            gain: 3,
+            se: 0.21
           }
         },
         briar: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.6
+            gain: 1.6,
+            se: 0.31
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.7
+            gain: 11.6,
+            se: 0.78
           }
         },
         cassiopeia: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.16
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.14
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 2.4
+            gain: 2.3,
+            se: 0.14
           },
           "3153": {
             slot: 4,
             without: null,
-            gain: 5.5
+            gain: 5.6,
+            se: 0.14
           }
         },
         chogath: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0.1,
+            se: 0.3
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: -0
+            gain: 0,
+            se: 0.25
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.3
+            gain: -0.2,
+            se: 0.27
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.4
+            gain: -1.2,
+            se: 0.15
           }
         },
         corki: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.66
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.51
           },
           "3115": {
-            slot: 5,
+            slot: 6,
             without: 6,
-            gain: 1.6
+            gain: 1.6,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.9
+            gain: 8,
+            se: 0.6
           }
         },
         diana: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 6.2
+            gain: 6.7,
+            se: 0.27
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 24.3
+            gain: 24.9,
+            se: 0.89
           }
         },
         drmundo: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -0
+            gain: 0,
+            se: 0.41
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: -0
+            gain: 0,
+            se: 0.41
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: -0.2
+            gain: -0.2,
+            se: 0.45
           },
           "3153": {
-            slot: 2,
+            slot: 3,
             without: 4,
-            gain: 1.8
+            gain: 2,
+            se: 0.43
           }
         },
         ekko: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3115": {
             slot: 1,
-            without: 1,
-            gain: 7.1
+            without: 5,
+            gain: 7.3,
+            se: 0.55
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.3
+            gain: 18.9,
+            se: 1.15
           }
         },
         elise: {
           "2510": {
-            slot: 2,
-            without: 2,
-            gain: 0
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.38
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.55
           },
           "3115": {
             slot: 2,
             without: 5,
-            gain: 5.1
+            gain: 5.1,
+            se: 0.39
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 7.2
+            gain: 7,
+            se: 0.46
           }
         },
         ezreal: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.42
           },
           "3115": {
             slot: 2,
             without: null,
-            gain: 2.6
+            gain: 2.5,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 11.9
+            gain: 12.3,
+            se: 0.56
           }
         },
         fiddlesticks: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.3
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.31
           },
           "3115": {
             slot: 5,
             without: null,
-            gain: 1.8
+            gain: 1.6,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 3.4
+            gain: 3.4,
+            se: 0.28
           }
         },
         fiora: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.8
+            gain: 1.9,
+            se: 0.47
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 9.2
+            gain: 9.6,
+            se: 0.6
           }
         },
         galio: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.2,
+            se: 0.26
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.7
+            gain: -1.7,
+            se: 0.24
           }
         },
         garen: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.32
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.42
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.6
+            gain: 0.7,
+            se: 0.34
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 4.6
+            gain: 5,
+            se: 0.82
           }
         },
         gragas: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.4
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 6
+            gain: 6,
+            se: 0.36
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 12.1
+            gain: 12.4,
+            se: 0.69
           }
         },
         gwen: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.9
+            gain: -0.7,
+            se: 0.39
           },
           "3115": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 4.5
+            gain: 4.1,
+            se: 1.63
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 11.8
+            without: 2,
+            gain: 12,
+            se: 0.85
           }
         },
         hecarim: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.41
           },
           "3115": {
             slot: 5,
-            without: null,
-            gain: 3.5
+            without: 5,
+            gain: 3.5,
+            se: 0.4
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 24
+            gain: 24.2,
+            se: 0.83
           }
         },
         heimerdinger: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.25
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 0.8
+            gain: 0.7,
+            se: 0.23
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 1.3
+            gain: 1.5,
+            se: 0.19
           }
         },
         illaoi: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.3
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3115": {
-            slot: null,
+            slot: 2,
             without: null,
-            gain: 2.1
+            gain: 2.2,
+            se: 0.33
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 12.8
+            gain: 13.1,
+            se: 0.58
           }
         },
         irelia: {
           "2510": {
             slot: null,
             without: null,
-            gain: -2.8
+            gain: -3.4,
+            se: 0.55
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -2.9
+            gain: -2.9,
+            se: 0.48
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: -1.5
+            gain: -2,
+            se: 0.48
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           }
         },
         ivern: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.21
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.8
+            gain: -0.8,
+            se: 0.21
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -2.8
+            gain: -2.8,
+            se: 0.16
           }
         },
         janna: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.1
+            gain: 0.1,
+            se: 0.59
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.2
+            gain: 0.1,
+            se: 0.46
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -1.9
+            gain: -2,
+            se: 0.34
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -7.2
+            gain: -7.4,
+            se: 0.39
           }
         },
         jarvaniv: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.3
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.33
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.3
+            gain: 1.5,
+            se: 0.34
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.5
+            gain: 10.9,
+            se: 0.59
           }
         },
         jax: {
           "2510": {
             slot: null,
             without: null,
-            gain: -1.5
+            gain: -1.9,
+            se: 0.29
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -1.6
+            gain: -1.7,
+            se: 0.35
           },
           "3115": {
             slot: 2,
-            without: 6,
-            gain: -0.4
+            without: 5,
+            gain: -0.4,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.4
+            gain: 14.8,
+            se: 1.46
           }
         },
         ksante: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3115": {
             slot: 5,
-            without: 5,
-            gain: -0.3
+            without: 3,
+            gain: -0.3,
+            se: 0.31
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.3
+            gain: -1.3,
+            se: 0.26
           }
         },
         kaisa: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: -0.6
+            gain: -0.7,
+            se: 0.47
           },
           "3115": {
-            slot: 1,
+            slot: 2,
             without: 2,
-            gain: 5.7
+            gain: 5.7,
+            se: 0.63
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8
+            gain: 8.5,
+            se: 0.54
           }
         },
         karma: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.42
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.34
           },
           "3115": {
             slot: 2,
-            without: 3,
-            gain: 3.1
+            without: 4,
+            gain: 3.2,
+            se: 0.37
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 4.8
+            gain: 4.6,
+            se: 0.49
           }
         },
         karthus: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 5,
+            without: 5,
+            gain: 0,
+            se: 0.13
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 5,
+            without: 5,
+            gain: 0,
+            se: 0.13
           },
           "3115": {
-            slot: null,
+            slot: 5,
             without: null,
-            gain: 1.5
+            gain: 1.6,
+            se: 0.1
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 4.4
+            gain: 4.4,
+            se: 0.1
           }
         },
         kassadin: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.53
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.39
           },
           "3115": {
             slot: 1,
             without: null,
-            gain: 7.2
+            gain: 7.5,
+            se: 0.47
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 21.9
+            gain: 22.2,
+            se: 0.7
           }
         },
         katarina: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -2
+            gain: -1.6,
+            se: 0.53
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: -1.7
+            gain: -1.5,
+            se: 0.49
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.9
+            gain: -0.7,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.9
+            gain: 10.1,
+            se: 2
           }
         },
         kayle: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -3.4
+            gain: -3.2,
+            se: 1.1
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.8
+            gain: -0.7,
+            se: 0.36
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.9
+            gain: 6.7,
+            se: 0.44
           }
         },
         kayn: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.49
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.44
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1
+            gain: 2.1,
+            se: 0.5
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 13
+            without: 3,
+            gain: 13.1,
+            se: 0.83
           }
         },
         kennen: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.31
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 3.3
+            gain: 3.2,
+            se: 0.26
           },
           "3153": {
             slot: 4,
             without: null,
-            gain: 5.1
+            gain: 5.2,
+            se: 0.24
           }
         },
         khazix: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.24
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 2.5
+            gain: 2.4,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17
+            gain: 18.8,
+            se: 1.32
           }
         },
         kindred: {
           "2510": {
             slot: null,
             without: null,
-            gain: -1.1
+            gain: -1.1,
+            se: 0.2
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.7
+            gain: -0.9,
+            se: 0.24
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.8
+            gain: 2.7,
+            se: 0.27
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 26.8
+            gain: 27.5,
+            se: 1.05
           }
         },
         kled: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0.1
+            gain: -0.2,
+            se: 0.29
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0
+            gain: -0.3,
+            se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.1
+            gain: 0.9,
+            se: 0.37
           },
           "3153": {
             slot: 1,
             without: 4,
-            gain: 7.7
+            gain: 7.1,
+            se: 0.48
           }
         },
         kogmaw: {
           "2510": {
             slot: 4,
             without: 2,
-            gain: -3.1
+            gain: -2.9,
+            se: 0.38
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: -2.9
+            gain: -2.7,
+            se: 0.35
           },
           "3115": {
-            slot: 4,
-            without: 4,
-            gain: 0.5
+            slot: 2,
+            without: 2,
+            gain: 0.7,
+            se: 0.5
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           }
         },
         leesin: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.4
+            gain: 1.4,
+            se: 0.31
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.6
+            gain: 11.7,
+            se: 0.83
           }
         },
         leona: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0.1
+            gain: 0.1,
+            se: 0.37
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0.2
+            gain: 0.1,
+            se: 0.33
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.4
+            gain: -0.4,
+            se: 0.39
           },
           "3153": {
             slot: null,
-            without: null,
-            gain: -2
+            without: 5,
+            gain: -2.1,
+            se: 0.36
           }
         },
         lillia: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.59
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.47
           },
           "3115": {
             slot: 3,
             without: 4,
-            gain: 5.7
+            gain: 6.2,
+            se: 0.5
           },
           "3153": {
             slot: 3,
             without: null,
-            gain: 13.6
+            gain: 13.8,
+            se: 0.27
           }
         },
         lissandra: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.24
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 3
+            gain: 3,
+            se: 0.23
           },
           "3153": {
             slot: 4,
             without: null,
-            gain: 5.1
+            gain: 5.1,
+            se: 0.28
           }
         },
         locke: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.24
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3115": {
             slot: 1,
             without: 4,
-            gain: 9.7
+            gain: 9.4,
+            se: 0.21
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 22.8
+            gain: 23.2,
+            se: 0.85
           }
         },
         lucian: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.4
           },
           "3115": {
             slot: 6,
-            without: null,
-            gain: 0.9
+            without: 6,
+            gain: 1,
+            se: 0.3
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.5
+            gain: 6.7,
+            se: 0.59
           }
         },
         lulu: {
           "2510": {
             slot: 4,
             without: null,
-            gain: 0.8
+            gain: 1,
+            se: 0.36
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0.6
+            gain: 0.7,
+            se: 0.36
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: -0.7
+            gain: -0.6,
+            se: 0.33
           },
           "3153": {
             slot: 4,
             without: 4,
-            gain: -6.3
+            gain: -6.3,
+            se: 0.84
           }
         },
         malphite: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3115": {
-            slot: 2,
+            slot: null,
             without: 2,
-            gain: -0.5
+            gain: -0.4,
+            se: 0.31
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.6
+            gain: -1.6,
+            se: 0.25
           }
         },
         malzahar: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3100": {
-            slot: 6,
-            without: 6,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.34
           },
           "3115": {
-            slot: 6,
-            without: null,
-            gain: 1.9
+            slot: 2,
+            without: 6,
+            gain: 1.8,
+            se: 0.15
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 4.2
+            gain: 4.3,
+            se: 0.22
           }
         },
         maokai: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.33
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.44
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.4
+            gain: -0.4,
+            se: 0.4
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.9
+            gain: -1.9,
+            se: 0.4
           }
         },
         masteryi: {
           "2510": {
             slot: null,
             without: null,
-            gain: -1.1
+            gain: -1.2,
+            se: 0.39
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.6
+            gain: -0.7,
+            se: 0.33
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.1
+            gain: -0.4,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.5
+            gain: 19.4,
+            se: 2.23
           }
         },
         mel: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.34
           },
           "3100": {
-            slot: 3,
-            without: 3,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.36
           },
           "3115": {
             slot: 2,
             without: null,
-            gain: 4.8
+            gain: 4.9,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 8.5
+            gain: 8.9,
+            se: 0.33
           }
         },
         milio: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0
+            gain: 0,
+            se: 0.48
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0.1
+            gain: 0,
+            se: 0.42
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.8
+            gain: -1,
+            se: 0.31
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -3.4
+            gain: -3.5,
+            se: 0.4
           }
         },
         missfortune: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.68
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 5.4
+            gain: 5.3,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.1
+            gain: 10.2,
+            se: 0.83
           }
         },
         monkeyking: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.27
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.19
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.4
+            gain: 2.4,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 17
+            gain: 17.3,
+            se: 0.76
           }
         },
         mordekaiser: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.58
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.46
           },
           "3115": {
-            slot: 2,
+            slot: 3,
             without: 3,
-            gain: 5.3
+            gain: 5.1,
+            se: 0.72
           },
           "3153": {
             slot: 1,
             without: 3,
-            gain: 20.5
+            gain: 20.8,
+            se: 0.68
           }
         },
         morgana: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.24
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -1.3
+            gain: -1.2,
+            se: 0.2
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: -2.1
+            gain: -2.2,
+            se: 0.16
           }
         },
         naafiri: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.5
+            gain: 2.3,
+            se: 0.47
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.9
+            gain: 19.5,
+            se: 0.85
           }
         },
         nami: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.35
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -2.5
+            gain: -2.5,
+            se: 0.46
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -9.8
+            gain: -10.2,
+            se: 0.29
           }
         },
         nasus: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.5
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.43
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: 2.8
+            gain: 2.4,
+            se: 0.42
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9.7
+            gain: 9.3,
+            se: 0.53
           }
         },
         neeko: {
           "2510": {
-            slot: 6,
-            without: 6,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.21
           },
           "3100": {
-            slot: 6,
-            without: 6,
-            gain: 0
+            slot: 5,
+            without: 5,
+            gain: 0,
+            se: 0.23
           },
           "3115": {
-            slot: 3,
-            without: 6,
-            gain: 2.7
+            slot: 2,
+            without: 5,
+            gain: 2.7,
+            se: 0.2
           },
           "3153": {
-            slot: null,
+            slot: 2,
             without: null,
-            gain: 4.2
+            gain: 4.3,
+            se: 0.17
           }
         },
         nidalee: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.73
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.62
           },
           "3115": {
-            slot: 2,
-            without: 4,
-            gain: 6.4
+            slot: 3,
+            without: 6,
+            gain: 6.5,
+            se: 0.62
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 8.2
+            gain: 7.9,
+            se: 0.65
           }
         },
         nilah: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.27
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1
+            gain: 2,
+            se: 0.25
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 14.7
+            gain: 15.3,
+            se: 0.92
           }
         },
         nocturne: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.3
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.7
+            gain: 1.8,
+            se: 0.24
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.6
+            gain: 13.5,
+            se: 0.63
           }
         },
         nunu: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.64
           },
           "3100": {
-            slot: 1,
-            without: 1,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.37
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: -0.8
+            gain: -0.7,
+            se: 0.48
           },
           "3153": {
             slot: 5,
             without: 5,
-            gain: -0.4
+            gain: -0.5,
+            se: 0.55
           }
         },
         olaf: {
           "2510": {
             slot: null,
             without: null,
-            gain: -1
+            gain: -0.8,
+            se: 0.45
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -1
+            gain: -0.8,
+            se: 0.61
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0.2,
+            se: 0.6
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 7.9
+            gain: 7.6,
+            se: 1.02
           }
         },
         orianna: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.25
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3115": {
-            slot: 2,
+            slot: 5,
             without: 5,
-            gain: 2.1
+            gain: 2.1,
+            se: 0.22
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.5
+            gain: 3.6,
+            se: 0.24
           }
         },
         pantheon: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.27
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.5
+            gain: 2.6,
+            se: 0.26
           },
           "3153": {
             slot: 1,
-            without: 1,
-            gain: 16.3
+            without: 2,
+            gain: 16.4,
+            se: 0.53
           }
         },
         poppy: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.27
           },
           "3115": {
-            slot: null,
-            without: null,
-            gain: -0.4
+            slot: 4,
+            without: 2,
+            gain: -0.3,
+            se: 0.27
           },
           "3153": {
             slot: 6,
             without: 6,
-            gain: 0.1
+            gain: 0.1,
+            se: 0.29
           }
         },
         pyke: {
           "2510": {
-            slot: 4,
-            without: 4,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.42
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.54
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -1.4
+            gain: -1.4,
+            se: 0.37
           },
           "3153": {
             slot: null,
-            without: null,
-            gain: -11.7
+            without: 1,
+            gain: -11.9,
+            se: 0.44
           }
         },
         qiyana: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: 6,
             without: 6,
-            gain: 2
+            gain: 2.2,
+            se: 0.29
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 20.1
+            gain: 20.2,
+            se: 0.6
           }
         },
         quinn: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.4,
+            se: 0.41
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.2,
+            se: 0.35
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.2
+            gain: 1,
+            se: 0.25
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.3
+            gain: 10.7,
+            se: 0.73
           }
         },
         rakan: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.18
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.14
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.9
+            gain: -1,
+            se: 0.2
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: -4.3
+            gain: -4.2,
+            se: 0.22
           }
         },
         rammus: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -1.5
+            gain: -1.4,
+            se: 0.3
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0.2
+            gain: 0.2,
+            se: 0.26
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: -0.3
+            gain: -0.3,
+            se: 0.29
           },
           "3153": {
             slot: 6,
             without: 2,
-            gain: -3.5
+            gain: -3.6,
+            se: 0.28
           }
         },
         reksai: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: -0.3
+            gain: -0.4,
+            se: 0.28
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.5
+            gain: -0.4,
+            se: 0.25
           },
           "3115": {
             slot: 3,
             without: null,
-            gain: 1.8
+            gain: 2.1,
+            se: 0.27
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 12.2
+            gain: 11.6,
+            se: 0.62
           }
         },
         rell: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.25
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3115": {
-            slot: 3,
-            without: 3,
-            gain: -0.2
+            slot: 6,
+            without: 6,
+            gain: -0.2,
+            se: 0.28
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.3
+            gain: -1.2,
+            se: 0.26
           }
         },
         renata: {
           "2510": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.27
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3115": {
             slot: null,
             without: 5,
-            gain: -2.1
+            gain: -2.1,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: 5,
-            gain: -5.2
+            gain: -5.6,
+            se: 0.22
           }
         },
         renekton: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.5
+            gain: 1.6,
+            se: 0.33
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 11.7
+            gain: 11.7,
+            se: 0.58
           }
         },
         rengar: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.51
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.49
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.3
+            gain: 2.1,
+            se: 0.52
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 18.4
+            gain: 18.2,
+            se: 0.89
           }
         },
         riven: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.33
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.36
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.5
+            gain: 1.2,
+            se: 0.4
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 9
+            gain: 8.9,
+            se: 0.6
           }
         },
         rumble: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.6
           },
           "3100": {
-            slot: 2,
-            without: 2,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.59
           },
           "3115": {
             slot: 2,
-            without: 2,
-            gain: 3.6
+            without: 3,
+            gain: 3.2,
+            se: 0.64
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 8.9
+            gain: 9.2,
+            se: 0.82
           }
         },
         ryze: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3115": {
             slot: 3,
             without: 4,
-            gain: 3.9
+            gain: 4,
+            se: 0.24
           },
           "3153": {
             slot: 2,
             without: null,
-            gain: 11
+            gain: 10.7,
+            se: 0.28
           }
         },
         sejuani: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.69
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.34
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.2
+            gain: -0.1,
+            se: 0.31
           },
           "3153": {
-            slot: null,
-            without: null,
-            gain: -1.1
+            slot: 6,
+            without: 6,
+            gain: -1.1,
+            se: 0.3
           }
         },
         seraphine: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.33
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -1.9
+            gain: -2,
+            se: 0.24
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: -3.6
+            gain: -3.8,
+            se: 0.26
           }
         },
         shaco: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.43
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.46
           },
           "3115": {
             slot: 1,
             without: 4,
-            gain: 1.7
+            gain: 1.8,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.1
+            gain: 15.1,
+            se: 0.53
           }
         },
         shen: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -0.1
+            gain: -0.1,
+            se: 0.35
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0.1
+            gain: 0.1,
+            se: 0.33
           },
           "3115": {
             slot: 4,
-            without: 4,
-            gain: -0.1
+            without: 2,
+            gain: -0.1,
+            se: 0.28
           },
           "3153": {
-            slot: 4,
+            slot: 6,
             without: 4,
-            gain: -1.1
+            gain: -1.3,
+            se: 0.43
           }
         },
         shyvana: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 1.29
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3115": {
-            slot: 2,
+            slot: 4,
             without: 4,
-            gain: 2.5
+            gain: 3,
+            se: 0.52
           },
           "3153": {
             slot: 2,
             without: 2,
-            gain: 8.7
+            gain: 9,
+            se: 0.7
           }
         },
         singed: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.44
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.38
           },
           "3115": {
-            slot: null,
+            slot: 3,
             without: 3,
-            gain: -0.2
+            gain: -0.2,
+            se: 0.34
           },
           "3153": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0.1,
+            se: 0.4
           }
         },
         sion: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.14
           },
           "3100": {
-            slot: 6,
-            without: 6,
-            gain: -0
-          },
-          "3115": {
             slot: 5,
             without: 5,
-            gain: -0
+            gain: -0,
+            se: 0.16
+          },
+          "3115": {
+            slot: 4,
+            without: 4,
+            gain: -0,
+            se: 0.16
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.4,
+            se: 0.14
           }
         },
         skarner: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.35
           },
           "3115": {
-            slot: null,
-            without: null,
-            gain: -0.3
+            slot: 3,
+            without: 3,
+            gain: -0.3,
+            se: 0.29
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.2
+            gain: -1.3,
+            se: 0.28
           }
         },
         smolder: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.33
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.32
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 2.5
+            gain: 2.7,
+            se: 0.29
           },
           "3153": {
             slot: 1,
             without: 5,
-            gain: 11.3
+            gain: 11.9,
+            se: 0.28
           }
         },
         sona: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -2.4
+            gain: -2.4,
+            se: 0.28
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -10.1
+            gain: -10,
+            se: 0.32
           }
         },
         soraka: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.18
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -2.5
+            gain: -2.5,
+            se: 0.24
           },
           "3153": {
             slot: null,
             without: 4,
-            gain: -8.6
+            gain: -8.4,
+            se: 0.23
           }
         },
         swain: {
           "2510": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.34
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 0.7
+            gain: 0.7,
+            se: 0.32
           },
           "3153": {
-            slot: 5,
-            without: null,
-            gain: 4.5
+            slot: 4,
+            without: 5,
+            gain: 4.1,
+            se: 0.35
           }
         },
         sylas: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.43
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           },
           "3115": {
             slot: 5,
             without: 5,
-            gain: 1.4
+            gain: 1.3,
+            se: 0.31
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 4.8
+            gain: 4.9,
+            se: 0.47
           }
         },
         syndra: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.39
           },
           "3100": {
             slot: 5,
             without: 5,
-            gain: 0
+            gain: 0,
+            se: 0.31
           },
           "3115": {
-            slot: 5,
+            slot: 2,
             without: 5,
-            gain: 2.7
+            gain: 2.8,
+            se: 0.33
           },
           "3153": {
-            slot: null,
+            slot: 2,
             without: null,
-            gain: 4.1
+            gain: 4.4,
+            se: 0.26
           }
         },
         tahmkench: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.73
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.21
           },
           "3115": {
-            slot: 6,
-            without: 6,
-            gain: -0.3
+            slot: 5,
+            without: 5,
+            gain: -0.3,
+            se: 0.27
           },
           "3153": {
             slot: 5,
             without: 5,
-            gain: -0.1
+            gain: 0.1,
+            se: 0.32
           }
         },
         taliyah: {
           "2510": {
-            slot: 3,
-            without: 3,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.27
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.27
           },
           "3115": {
-            slot: 3,
+            slot: 4,
             without: null,
-            gain: 2.2
+            gain: 2.1,
+            se: 0.28
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.8
+            gain: 3.8,
+            se: 0.21
           }
         },
         taric: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0.4
+            gain: 0.4,
+            se: 0.11
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0.3
+            gain: 0.3,
+            se: 0.17
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: -0.3
+            gain: -0.3,
+            se: 0.14
           },
           "3153": {
             slot: 5,
             without: 5,
-            gain: -4.5
+            gain: -4.6,
+            se: 0.33
           }
         },
         teemo: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: -0.6
+            gain: -0.7,
+            se: 0.49
           },
           "3100": {
-            slot: 3,
-            without: 3,
-            gain: -0.6
+            slot: 1,
+            without: 1,
+            gain: -0.7,
+            se: 0.32
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: 4.1
+            gain: 4.2,
+            se: 0.36
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6.9
+            gain: 7.1,
+            se: 0.37
           }
         },
         trundle: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.69
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.47
           },
           "3115": {
             slot: 1,
             without: 1,
-            gain: 5.7
+            gain: 5.7,
+            se: 0.41
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 15.6
+            gain: 16.2,
+            se: 0.65
           }
         },
         tryndamere: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: -2.4
+            gain: -2.5,
+            se: 0.32
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -1.3
+            gain: -1.9,
+            se: 0.38
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.2
+            gain: 0,
+            se: 0.43
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: null
+            gain: null,
+            se: null
           }
         },
         udyr: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.8
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.82
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.8
+            gain: 3,
+            se: 0.78
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 6.9
+            gain: 7.3,
+            se: 0.81
           }
         },
         urgot: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.3,
+            se: 0.34
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.2,
+            se: 0.25
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 1.1
+            gain: 1.3,
+            se: 0.36
           },
           "3153": {
             slot: 1,
             without: 5,
-            gain: 6.2
+            gain: 6.3,
+            se: 0.45
           }
         },
         veigar: {
           "2510": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.44
           },
           "3100": {
             slot: 1,
             without: 1,
-            gain: 0
+            gain: 0,
+            se: 0.38
           },
           "3115": {
             slot: 1,
-            without: null,
-            gain: 3
+            without: 1,
+            gain: 3,
+            se: 0.32
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 4.2
+            gain: 4.3,
+            se: 0.19
           }
         },
         velkoz: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.45
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.34
           },
           "3115": {
             slot: 3,
             without: null,
-            gain: 2
+            gain: 1.8,
+            se: 0.28
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.9
+            gain: 4,
+            se: 0.34
           }
         },
         vex: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.25
           },
           "3100": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3115": {
-            slot: 4,
-            without: null,
-            gain: 3.3
+            slot: 2,
+            without: 4,
+            gain: 3.3,
+            se: 0.2
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 4.4
+            gain: 4.4,
+            se: 0.15
           }
         },
         vi: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.42
           },
           "3115": {
             slot: 6,
-            without: null,
-            gain: 1.6
+            without: 6,
+            gain: 1.6,
+            se: 0.32
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 12.8
+            gain: 13,
+            se: 0.41
           }
         },
         viego: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: -2.5
+            slot: 1,
+            without: 1,
+            gain: -2.6,
+            se: 0.46
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -2.1
+            gain: -2,
+            se: 0.56
           },
           "3115": {
-            slot: null,
+            slot: 1,
             without: null,
-            gain: 0.5
+            gain: 0.5,
+            se: 0.54
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 19.7
+            gain: 20.1,
+            se: 0.85
           }
         },
         viktor: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.23
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.19
           },
           "3115": {
-            slot: null,
+            slot: 5,
             without: null,
-            gain: 1.3
+            gain: 1.5,
+            se: 0.21
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 2.6
+            gain: 2.6,
+            se: 0.16
           }
         },
         vladimir: {
           "2510": {
-            slot: 3,
-            without: 3,
-            gain: 0
+            slot: 2,
+            without: 2,
+            gain: 0,
+            se: 0.28
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.2
           },
           "3115": {
             slot: 4,
             without: null,
-            gain: 2.7
+            gain: 2.5,
+            se: 0.23
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 5.9
+            gain: 5.9,
+            se: 0.21
           }
         },
         volibear: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 0.57
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.6
+            gain: -0.6,
+            se: 0.26
           },
           "3115": {
             slot: 2,
             without: 2,
-            gain: 2.6
+            gain: 2.7,
+            se: 0.24
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.3
+            gain: 9.1,
+            se: 0.46
           }
         },
         warwick: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: -2
+            gain: -1.8,
+            se: 0.35
           },
           "3100": {
             slot: 3,
             without: 3,
-            gain: -0.8
+            gain: -1.2,
+            se: 0.24
           },
           "3115": {
             slot: 3,
             without: 3,
-            gain: -0.3
+            gain: -0.1,
+            se: 0.28
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 10.2
+            gain: 10.2,
+            se: 1.36
           }
         },
         xayah: {
           "2510": {
             slot: null,
             without: null,
-            gain: -0.5
+            gain: -0.4,
+            se: 0.33
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.4
+            gain: -0.4,
+            se: 0.32
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 0.7
+            gain: 0.8,
+            se: 0.32
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 6
+            gain: 6.6,
+            se: 0.63
           }
         },
         xerath: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.2
+            gain: 2.1,
+            se: 0.22
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.3
+            gain: 3.3,
+            se: 0.19
           }
         },
         xinzhao: {
           "2510": {
             slot: 2,
             without: 2,
-            gain: 0
+            gain: 0,
+            se: 1.12
           },
           "3100": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.3,
+            se: 0.32
           },
           "3115": {
             slot: 2,
-            without: 2,
-            gain: 2.5
+            without: 4,
+            gain: 2.2,
+            se: 0.45
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 8.7
+            gain: 9.5,
+            se: 1.11
           }
         },
         yorick: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.23
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3115": {
             slot: 2,
             without: 3,
-            gain: 3.2
+            gain: 3,
+            se: 0.39
           },
           "3153": {
             slot: 1,
             without: 2,
-            gain: 18.3
+            gain: 17.9,
+            se: 0.83
           }
         },
         yuumi: {
           "2510": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.23
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.2
           },
           "3115": {
             slot: 6,
             without: 6,
-            gain: -2.4
+            gain: -2.3,
+            se: 0.21
           },
           "3153": {
             slot: null,
-            without: 6,
-            gain: -8
+            without: 2,
+            gain: -7.9,
+            se: 0.17
           }
         },
         zaahen: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.29
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.28
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.1
+            gain: 2.1,
+            se: 0.37
           },
           "3153": {
             slot: 1,
             without: 3,
-            gain: 17.1
+            gain: 18.1,
+            se: 0.3
           }
         },
         zac: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 4,
+            without: 4,
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.22
           },
           "3115": {
             slot: null,
             without: null,
-            gain: -0.3
+            gain: -0.4,
+            se: 0.44
           },
           "3153": {
             slot: null,
             without: null,
-            gain: -1.7
+            gain: -1.6,
+            se: 0.32
           }
         },
         zed: {
           "2510": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.55
           },
           "3100": {
             slot: null,
             without: null,
-            gain: 0
+            gain: 0,
+            se: 0.54
           },
           "3115": {
             slot: null,
             without: null,
-            gain: 2.9
+            gain: 2.6,
+            se: 0.49
           },
           "3153": {
             slot: 1,
             without: 1,
-            gain: 20.4
+            gain: 20.1,
+            se: 0.87
           }
         },
         ziggs: {
           "2510": {
-            slot: 6,
-            without: 6,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.24
           },
           "3100": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 5,
+            without: 5,
+            gain: 0,
+            se: 0.16
           },
           "3115": {
-            slot: 5,
+            slot: 4,
             without: null,
-            gain: 2
+            gain: 2,
+            se: 0.2
           },
           "3153": {
             slot: null,
             without: null,
-            gain: 3.6
+            gain: 3.6,
+            se: 0.2
           }
         },
         zoe: {
           "2510": {
-            slot: null,
-            without: null,
-            gain: 0
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.31
           },
           "3100": {
             slot: 6,
             without: 6,
-            gain: 0
+            gain: 0,
+            se: 0.26
           },
           "3115": {
             slot: 2,
             without: null,
-            gain: 7.5
+            gain: 7.5,
+            se: 0.25
           },
           "3153": {
             slot: 1,
             without: null,
-            gain: 11.2
+            gain: 11.7,
+            se: 0.25
           }
         },
         zyra: {
           "2510": {
             slot: 3,
             without: 3,
-            gain: 0
+            gain: 0,
+            se: 0.37
           },
           "3100": {
             slot: 4,
             without: 4,
-            gain: 0
+            gain: 0,
+            se: 0.31
           },
           "3115": {
             slot: 4,
             without: 4,
-            gain: 1.7
+            gain: 1.7,
+            se: 0.33
           },
           "3153": {
             slot: 4,
             without: null,
-            gain: 3.3
+            gain: 3.5,
+            se: 0.36
           }
         }
       }
     },
-    about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.",
+    about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item clearly beats the planned one with the augment (mean of 4 seeds above both 1% and twice its seed noise), without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts), se = its seed noise. The engine's converterTiming rule adds a listed item only when gain clears the same bar and buys it from its slot.",
     made: "2026-11-29"
   };
 
@@ -7554,65 +8239,93 @@ var DeepEngine = (() => {
       "1048": {
         annie: {
           alts: [],
-          gain: 7.4,
+          gain: 7.55,
           item: 123430,
           slot: 2,
           vs: 6653
         },
+        cassiopeia: {
+          alts: [],
+          gain: 3.23,
+          item: 3039,
+          slot: 4,
+          vs: 3116
+        },
         yasuo: {
           alts: [],
-          gain: 2.5,
+          gain: 2.75,
           item: 3039,
           slot: 2,
           vs: 123430
         },
         yorick: {
           alts: [],
-          gain: 4.8,
+          gain: 4.38,
           item: 3039,
           slot: 3,
           vs: 6662
         }
       },
       "1205": {
+        cassiopeia: {
+          alts: [],
+          gain: 1.18,
+          item: 3161,
+          slot: 3,
+          vs: 6653
+        },
+        fizz: {
+          alts: [],
+          gain: 2.32,
+          item: 6692,
+          slot: 4,
+          vs: 6655
+        },
         gangplank: {
           alts: [],
-          gain: 4.3,
+          gain: 3.5,
           item: 3302,
           slot: 3,
           vs: 3031
         },
         gragas: {
           alts: [],
-          gain: 3.4,
+          gain: 3.15,
           item: 3161,
           slot: 4,
           vs: 4646
         },
         kassadin: {
           alts: [],
-          gain: 11.9,
+          gain: 11.72,
           item: 6692,
           slot: 2,
           vs: 3003
         },
+        kennen: {
+          alts: [],
+          gain: 2.6,
+          item: 3031,
+          slot: 4,
+          vs: 3157
+        },
         leblanc: {
           alts: [],
-          gain: 2.4,
+          gain: 2.38,
           item: 3161,
           slot: 4,
           vs: 4646
         },
         tryndamere: {
           alts: [],
-          gain: 8.2,
+          gain: 7.53,
           item: 3508,
           slot: 3,
           vs: 3031
         },
         zeri: {
           alts: [],
-          gain: 18.1,
+          gain: 16.12,
           item: 3302,
           slot: 3,
           vs: 3031
@@ -7621,72 +8334,100 @@ var DeepEngine = (() => {
       "1206": {
         graves: {
           alts: [],
-          gain: 5.8,
+          gain: 4.33,
           item: 3115,
           slot: 4,
           vs: 126697
         },
         jhin: {
           alts: [],
-          gain: 2.5,
+          gain: 3.4,
           item: 3100,
           slot: 4,
           vs: 3094
         },
         khazix: {
           alts: [],
-          gain: 4.9,
+          gain: 5.9,
           item: 3115,
           slot: 2,
           vs: 6699
         },
+        lucian: {
+          alts: [],
+          gain: 1.18,
+          item: 3115,
+          slot: 4,
+          vs: 6696
+        },
         pantheon: {
           alts: [],
-          gain: 7.4,
+          gain: 6.7,
           item: 3102,
           slot: 2,
           vs: 3083
         },
         rengar: {
           alts: [],
-          gain: 3.3,
+          gain: 2.67,
           item: 3115,
           slot: 2,
           vs: 6676
         },
         tristana: {
           alts: [],
-          gain: 4,
+          gain: 3.9,
           item: 3115,
           slot: 4,
           vs: 6675
         },
-        twistedfate: {
-          alts: [],
-          gain: 2.6,
-          item: 4633,
-          slot: 3,
-          vs: 3089
-        },
         vi: {
           alts: [],
-          gain: 3.7,
+          gain: 3.48,
           item: 3115,
           slot: 2,
           vs: 6676
+        },
+        volibear: {
+          alts: [],
+          gain: 2.98,
+          item: 123430,
+          slot: 4,
+          vs: 4645
+        },
+        warwick: {
+          alts: [],
+          gain: 5.92,
+          item: 3116,
+          slot: 3,
+          vs: 3065
         }
       },
       "2016": {
+        diana: {
+          alts: [],
+          gain: 2.27,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         gwen: {
           alts: [],
-          gain: 3.1,
+          gain: 2.08,
           item: 3118,
           slot: 4,
           vs: 4633
         },
+        volibear: {
+          alts: [],
+          gain: 1.18,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         yorick: {
           alts: [],
-          gain: 5.3,
+          gain: 2.23,
           item: 2503,
           slot: 2,
           vs: 6610
@@ -7695,44 +8436,51 @@ var DeepEngine = (() => {
       "2018": {
         rumble: {
           alts: [],
-          gain: 3.1,
+          gain: 3.2,
           item: 3046,
           slot: 4,
           vs: 3118
         },
         varus: {
           alts: [],
-          gain: 3.9,
+          gain: 3.88,
           item: 3078,
           slot: 4,
           vs: 3153
+        },
+        yorick: {
+          alts: [],
+          gain: 3.8,
+          item: 2510,
+          slot: 2,
+          vs: 6610
         }
       },
       "3018": {
         kindred: {
           alts: [],
-          gain: 5.1,
+          gain: 4.33,
           item: 6673,
           slot: 4,
           vs: 3153
         },
         tristana: {
           alts: [],
-          gain: 5.8,
+          gain: 7.42,
           item: 6673,
           slot: 4,
           vs: 6675
         },
         tryndamere: {
           alts: [],
-          gain: 10.2,
+          gain: 8.55,
           item: 2523,
           slot: 2,
           vs: 3046
         },
         varus: {
           alts: [],
-          gain: 5.3,
+          gain: 4.88,
           item: 6673,
           slot: 4,
           vs: 3153
@@ -7741,144 +8489,172 @@ var DeepEngine = (() => {
       "3058": {
         briar: {
           alts: [],
-          gain: 16.1,
+          gain: 14.5,
           item: 3181,
           slot: 3,
           vs: 2517
         },
         diana: {
           alts: [],
-          gain: 11.4,
+          gain: 10.55,
           item: 3031,
           slot: 3,
           vs: 4633
         },
         garen: {
           alts: [],
-          gain: 4.3,
+          gain: 3.7,
           item: 6672,
           slot: 3,
           vs: 3031
         },
         gnar: {
           alts: [],
-          gain: 2.4,
+          gain: 3,
           item: 3181,
           slot: 4,
           vs: 3078
         },
         tristana: {
           alts: [],
-          gain: 4.7,
+          gain: 3.9,
           item: 3508,
           slot: 4,
           vs: 6675
         },
         vi: {
           alts: [],
-          gain: 3.4,
+          gain: 3.58,
           item: 3181,
           slot: 4,
           vs: 6333
         },
         viego: {
           alts: [],
-          gain: 2.7,
+          gain: 2.25,
           item: 3181,
           slot: 3,
           vs: 6333
         },
         yasuo: {
           alts: [],
-          gain: 2.6,
+          gain: 1.62,
           item: 3181,
           slot: 3,
           vs: 6333
         },
         yunara: {
           alts: [],
-          gain: 7.3,
+          gain: 7.4,
           item: 3748,
           slot: 2,
           vs: 3085
         }
       },
       "3059": {
+        diana: {
+          alts: [],
+          gain: 5.47,
+          item: 2503,
+          slot: 3,
+          vs: 4633
+        },
         gwen: {
           alts: [],
-          gain: 2,
+          gain: 3.05,
           item: 3118,
           slot: 4,
           vs: 4633
         },
         kassadin: {
           alts: [],
-          gain: 2.8,
+          gain: 1.88,
           item: 2503,
           slot: 3,
           vs: 3089
         },
         kayle: {
           alts: [],
-          gain: 6.9,
+          gain: 6.62,
           item: 2503,
           slot: 2,
           vs: 2510
         },
         locke: {
           alts: [],
-          gain: 2.3,
+          gain: 1.8,
           item: 2503,
           slot: 3,
           vs: 3089
         },
         volibear: {
           alts: [],
-          gain: 2.6,
+          gain: 2.48,
+          item: 2503,
+          slot: 2,
+          vs: 2510
+        },
+        xinzhao: {
+          alts: [],
+          gain: 1.8,
           item: 2503,
           slot: 2,
           vs: 2510
         }
       },
       "3063": {
-        ashe: {
-          alts: [],
-          gain: 8.7,
-          item: 3083,
-          slot: 2,
-          vs: 3118
-        },
         graves: {
           alts: [],
-          gain: 2.1,
+          gain: 1.75,
           item: 3078,
           slot: 2,
           vs: 3031
         },
         illaoi: {
           alts: [],
-          gain: 9.3,
+          gain: 8.95,
           item: 3078,
           slot: 3,
           vs: 2501
         },
-        masteryi: {
+        nocturne: {
           alts: [],
-          gain: 2.5,
-          item: 6631,
+          gain: 1.05,
+          item: 3078,
           slot: 2,
-          vs: 3153
+          vs: 6696
+        },
+        sett: {
+          alts: [],
+          gain: 1.57,
+          item: 3181,
+          slot: 2,
+          vs: 2501
         },
         sivir: {
           alts: [],
-          gain: 2.3,
+          gain: 2.75,
           item: 3071,
           slot: 4,
           vs: 6675
         },
+        skarner: {
+          alts: [],
+          gain: 3.25,
+          item: 124011,
+          slot: 2,
+          vs: 3083
+        },
+        talon: {
+          alts: [],
+          gain: 2.05,
+          item: 3078,
+          slot: 2,
+          vs: 6696
+        },
         urgot: {
           alts: [],
-          gain: 12.1,
+          gain: 11.1,
           item: 3073,
           slot: 3,
           vs: 2501
@@ -13581,7 +14357,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.51";
+  var ENGINE_VERSION = "1.4.53";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -13643,12 +14419,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Champions without a simulator row keep the rule as before. Estimated." },
-    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too: 45 of 423 (research/breakpoints/recheck_opens.py). That dropped Essence Reaver with ADAPt on mages (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'). Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise): 58 of 423 (research/breakpoints/recheck_opens.py). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
-    ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought, OWN_ITEM_MIN), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
+    ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
     tieBreakTake: { source: "assumption", on: true, why: "When cards are near-tied (nearTies), the tie-break picks the card to take, and Take follows it with a Tie-break label (rerollAdvice tie). Order: a pair with augments you hold (known now), then combo potential, then a team that suits it, then fewer players. Nico approved it 2026-11-29 (decision card: 'Synergy you hold first; Take follows')." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
+    simNoise: { source: "data", on: true, why: "A simulator item result counts only when it beats both its own seed noise and the gap at which the simulator starts to agree with real games, not a fixed 2%. Each comparison is the mean of 4 seeds (300 trials each); it must clear twice its standard error and 1%. One 600-trial seed swings by 0.7 pts at the median and 1.5 at the 90th percentile (seed_noise.py, 812 comparisons), and 17 of the 45 items-an-augment-opens kept at one seed failed at another. Under a 1% gap the simulator orders a champion's items like real holders no better than a coin flip (48-55%); from 1-2% it agrees 59% of the time (95% low 55%), 6-10% 70% (item_margin.py, 173 champions, pairs with a clear real gap; correlated, not causal). Used by converterTiming (gain) and by the data in converter-timing.json, augment-opens.json and upgrade-timing.json. Rules audit 2026-11-29, row 1." },
+    pairFdr: { source: "data", on: true, why: "The augmentRush z bars come from the data, not a hand pick: a Benjamini-Hochberg false-discovery control at 5% over all 4,700 augment -> item pulls (augment-item-shift, real lobbies), first on the build pull, then on the early pull among the pairs that passed. On the 2026-11-28 data the bars are build z 2.5 and early z 2.9 (the hand bars were 3 and 2), so 14 of 24 rushes stay. Out: Double Time -> Tear (Ornn rushing Archangel's), Heavy Hitter -> Heartsteel, Tank Engine -> Warmog's, Armored Impact -> Thornmail, Infernal Conduit -> Liandry's, Mercy's Strike -> Sword of Blossoming Dawn, whose early pull was within chance across this many tests. The item an augment upgrades skips the early test (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'), so Upgrade Collector and Upgrade Immolate keep theirs. Rules audit 2026-11-29, row 2." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
     ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
@@ -14395,6 +15173,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var SIM_KIT_SHORT = new Set(Object.keys(sim_kit_short_default.champions));
   var CONVERTER_TIMING = converter_timing_default.augments;
   var CONVERTER_GAIN = 2;
+  var SIM_GAIN_FLOOR = 1;
+  var simGainBar = (se) => RULES.simNoise.on && se != null ? Math.max(SIM_GAIN_FLOOR, 2 * se) : CONVERTER_GAIN;
   var AUGMENT_OPENS = Object.fromEntries(
     Object.entries(augment_opens_default.augments).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).map(([c, o]) => [c, { ...o, item: base2(o.item), vs: base2(o.vs), alts: o.alts.map(base2) }]))])
   );
@@ -14411,6 +15191,32 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RUSH_Z_BUILD = 3;
   var RUSH_Z_EARLY = 2;
   var RUSH_LIFT = 0.15;
+  var PAIR_FDR_Q = 0.05;
+  function erfc(x) {
+    const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  function bhBar(zs, q = PAIR_FDR_Q) {
+    const s = zs.filter(Number.isFinite).sort((a, b) => b - a);
+    let bar = Infinity;
+    s.forEach((z, r) => {
+      if (0.5 * erfc(z / Math.SQRT2) <= q * (r + 1) / s.length) bar = z;
+    });
+    return bar;
+  }
+  var SHIFT_ROWS = Object.values(SHIFT_ALL).flatMap((m) => Object.values(m));
+  var FDR_Z_BUILD = bhBar(SHIFT_ROWS.map((v) => v[4]));
+  var FDR_Z_EARLY = bhBar(SHIFT_ROWS.filter((v) => v[4] >= FDR_Z_BUILD).map((v) => v[5]));
+  function rushBars(a, i) {
+    if (!RULES.pairFdr.on) return { build: RUSH_Z_BUILD, early: RUSH_Z_EARLY };
+    const up = UPGRADES[a]?.includes(i) || UPGRADES[a % 1e3 + 1e3]?.includes(i);
+    return { build: FDR_Z_BUILD, early: up ? -Infinity : FDR_Z_EARLY };
+  }
+  var rushPass = (a, i, v) => {
+    const b = rushBars(a, i);
+    return v[4] >= b.build && v[5] >= b.early;
+  };
   var SHIFT_SWAP_MIN = 0.1;
   var OWNER_AUGMENT_ITEMS = { aurora: { 1029: [3115] } };
   var CONVERTERS = augment_converters_default.pairs;
@@ -15093,14 +15899,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("simKitShort");
         return false;
       }
-      return r.slot !== null && (r.gain === null || r.gain >= CONVERTER_GAIN) ? r.slot : false;
+      return r.slot !== null && (r.gain === null || r.gain >= simGainBar(r.se)) ? r.slot : false;
     };
     const boughtIds = new Set((champ0?.bought ?? []).map(([i]) => ownedId(i)));
     const ownRush = (a, i) => !RULES.ownAugmentRush.on || ownIds.has(ownedId(i)) || boughtIds.has(ownedId(i)) || !!UPGRADES[a]?.includes(i) || !!QUEST_ITEMS[a]?.includes(i) || QUEST_REWARDS[a] === i;
     if (RULES.augmentRush.on && k) {
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       for (const a of taken) {
-        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)) && ownRush(a, Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => rushPass(a, Number(i), v) && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i)) && ownRush(a, Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
         const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : void 0;
         if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) {
           top = [String(timed.item), []];
@@ -15176,7 +15982,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const early = (i) => {
           if (!RULES.augmentItemsEarly.on) return true;
           const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
-          return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+          return !!v && rushPass(a, i, v);
         };
         const pays = (i) => convPays(a, i) !== false;
         const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && pays(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
@@ -15624,7 +16430,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
           const early = (s.item.augments ?? []).some((a) => {
             const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1e3)] ?? {})[String(ownedId(id))];
-            return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+            return !!v && rushPass(Number(a), ownedId(id), v);
           });
           if (!early) {
             at = Math.min(core0.size, path.length);
