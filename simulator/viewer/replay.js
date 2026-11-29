@@ -1349,6 +1349,13 @@
       const hit = a.f && atk.crit ? "crit" : "hit";
       if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
     }
+    // Crowd control's own look, the game's (a stun's swirl over the head), on whoever it holds: your crowd
+    // control on enemies and the enemies' on you, from when it lands until it ends.
+    if (FX.has("cc", "stun")) {
+      const held = (c, at) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190 }); };
+      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u)); }
+      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me); }
+    }
     const pas = FX.has(id, "P") && FX.roles(id, "P");
     if (pas) for (const pr of fight.procs) {
       if (pr.t > time) break;

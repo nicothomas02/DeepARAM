@@ -758,6 +758,34 @@ MAP_EFFECTS = {
 }
 
 
+# Crowd control on a champion, the game's generic look (the replay's "cc" file, slot = kind of crowd control):
+# the stun swirl over the head and the slow's wake at the feet. The client's shared bins don't hold them; the
+# champions whose bins carry a copy do (base skin).
+CC_EFFECTS = {
+    "stun": [("buff", "urgot", "Characters/Urgot/Skins/Skin0/Particles/LOC_Stun")],
+    "slow": [("buff", "drmundo", "Characters/DrMundo/Skins/Skin0/Particles/Global_Slow")],
+}
+
+
+def build_cc_effects(dump, meshes_dir, out_dir):
+    systems = {}
+    for parts in CC_EFFECTS.values():
+        for _, alias, path in parts:
+            path_json = os.path.join(dump, alias + ".json")
+            if os.path.exists(path_json):
+                found = json.load(open(path_json))["systems"].get(path)
+                if found:
+                    systems[path] = found
+    ch = Champion(systems, {}, meshes_dir)
+    slots = {}
+    for kind, parts in CC_EFFECTS.items():
+        for role, _, path in parts:
+            si = ch.system(path) if path in systems else None
+            if si is not None:
+                slots.setdefault(kind, {}).setdefault(role, []).append(si)
+    return write(ch, slots, out_dir, "cc") if slots else None
+
+
 def build_map_effects(export, out_dir):
     from cdtb.binfile import BinFile
     systems = {}
@@ -826,6 +854,11 @@ def main():
         if res:
             index["champions"]["mayhem"] = "mayhem.json"
             print(f"mayhem: {res // 1024} KB")
+    if not args.only or "cc" in args.only:
+        res = build_cc_effects(args.dump, meshes, args.out)
+        if res:
+            index["champions"]["cc"] = "cc.json"
+            print(f"cc: {res // 1024} KB")
     if args.map_export:
         res = build_map_effects(args.map_export, args.out)
         if res:
