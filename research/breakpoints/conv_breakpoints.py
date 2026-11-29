@@ -10,6 +10,11 @@ builds (web/src/data/augment-item-shift.json, build lift >= 3 pts, 50+ holders),
 tried even when the champion's players never build it.
     python3 research/breakpoints/conv_breakpoints.py [--out research/breakpoints/conv_sweep.jsonl] [--procs 4] [--fresh]
         [--augs conv|mech] [--shard K/N]
+--augs opens (Nico 2026-11-29: "Infinity edge for karthus and twisted fate likely means they have adapt and jeweled
+gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening
+more options like experimental hexplate"): the conversions plus Jeweled Gauntlet, with every legendary that carries the
+stat the augment converts as a candidate too (OPENS: ADAPt -> AD items, Purist - Caster -> attack speed items...), not
+only the ones players already build, so an item the augment opens is found even when nobody builds it yet.
 --augs mech: every other augment the simulator models (all except the flat-stat set of aug_breakpoints.py and the
 conversions), the second batch of the per-augment build model. --shard K/N: champions K, K+N, ... only (GitHub matrix).
 Estimated (simulator); conv_analyse.py checks each result against how real holders build.
@@ -19,15 +24,22 @@ from multiprocessing import Pool
 import aug_breakpoints as ab
 
 CONV = {1205, 1206, 3058, 2018, 3018, 3063, 3059, 3094, 1056, 1129, 1030, 2016}
+# the stat each conversion re-prices (its simulator effect: ad_to_ap reads AD, as_to_ah attack speed...), whose items it opens
+OPENS = {1205: {"ad"}, 1206: {"ap"}, 3058: {"ad"}, 2018: {"as"}, 3018: {"as", "crit"}, 3063: {"hp"}, 3059: {"mana"}, 3094: {"hp"},
+         1056: {"mana"}, 1129: {"as"}, 1030: {"ap"}, 2016: {"as", "mana"}, 1048: {"crit"}}
 SLOTS = (2, 3, 4)
 ab.STATE = {s: ab.STATE[s] for s in SLOTS}
 MODE = sys.argv[sys.argv.index("--augs") + 1] if "--augs" in sys.argv else "conv"
-WANT = (lambda i: i in CONV) if MODE == "conv" else (lambda i: i >= 1000 and i not in CONV and i not in ab.STAT_AUGS)
+WANT = (lambda i: i in CONV) if MODE == "conv" else (lambda i: i in OPENS) if MODE == "opens" else (lambda i: i >= 1000 and i not in CONV and i not in ab.STAT_AUGS)
 AKEY = {a["id"]: a["key"] for a in ab.lst["augments"] if a.get("modeled") and WANT(a["id"])}
 SHIFT = json.load(open(os.path.join(ab.ROOT, "web/src/data/augment-item-shift.json")))["pairs"]
 PULLS = {aid: [int(i) for i, v in SHIFT.get(str(aid), {}).items() if v[0] >= 0.03 and v[2] >= 50 and int(i) in ab.KEY]
          for aid in AKEY}
 LEGEND = {i["id"] for i in ab.lst["items"] if i.get("modeled") and (i.get("cost") or i.get("gold") or 0) >= 2000} or set(ab.KEY)
+_ITEMS = json.load(open(os.path.join(ab.ROOT, "simulator/data/items.json")))["items"]
+STATS = {v["id"]: set(v.get("stats") or {}) for v in _ITEMS.values() if v.get("slot") == "legendary"}
+# --augs opens: every legendary carrying the converted stat joins the candidates
+OPENED = {aid: [i for i, st in STATS.items() if st & OPENS[aid] and i in ab.KEY] for aid in AKEY} if MODE == "opens" else {}
 
 
 def dps_trials(champ, items, st, aug=None):
@@ -66,12 +78,13 @@ def job(f):
         y, base = path[s - 1], boots + path[: s - 1]
         for aid, ak in augs:
             cand = {x for x in own + PULLS[aid] if x in ab.KEY and x not in path and x not in boots and ab.ROLE.get(x, set()) & ab.DMG}
+            cand |= {x for x in OPENED.get(aid, []) if x not in path and x not in boots}
             for x in sorted(cand):
                 a0, p0, a1, p1 = d(base + [y], st), d(base + [x], st), d(base + [y], st, ak), d(base + [x], st, ak)
                 if not all((a0, p0, a1, p1)): continue
                 rows.append({"champ": champ, "id": b["id"], "slot": s, "aug": aid, "item": x, "vs": y,
                              "none": round(100 * (p0 / a0 - 1), 1), "with": round(100 * (p1 / a1 - 1), 1),
-                             "pulled": x in PULLS[aid], "own": x in own})
+                             "pulled": x in PULLS[aid], "own": x in own, **({"opened": True} if x in OPENED.get(aid, []) and x not in own and x not in PULLS[aid] else {})})
     return rows
 
 

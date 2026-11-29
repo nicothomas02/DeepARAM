@@ -16,7 +16,7 @@ export type DamageTypes = {
   /** alias -> the share of the champion's damage that's magic, 0 to 1 (Data Dragon's attack and magic ratings) */
   champions: Record<string, number>;
   /** item id (last four digits, so Mayhem's copies match) -> what it gives: "ad", "ap", "armor", "mr", "crit", "as",
-   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate), "ranged" (ranged attacks only) */
+   *  "haste", "armorpen", "magicpen", "mana", "ult" (works through the ultimate), "ranged" (ranged attacks only), "onhit" (applies or adds on-hit effects) */
   items: Record<string, string[]>;
   /** boots ids (last four digits), to tell whether the player has bought boots yet */
   boots: number[];
@@ -181,6 +181,10 @@ export function damageTypes(): DamageTypes {
     // "ranged": the item's headline effect only works on ranged attacks (shop summary starts "Ranged attacks":
     // Runaan's Hurricane's bolts), so Draw Your Sword, which makes you melee, empties it.
     if (/^Ranged attacks\b/.test(it.plaintext ?? "")) kinds.push("ranged");
+    // "onhit": the item applies or adds on-hit effects (shop text "on-hit": Blade of the Ruined King, Guinsoo's, Wit's End,
+    // and Runaan's Hurricane, whose bolts apply on-hit), so a crit item that is also an on-hit item fits an on-hit
+    // champion (Nico 2026-11-29: "Runaan, despite having crit, is a great on-hit applier so don't limit it to either one")
+    if (/on-hit/i.test(it.description ?? "")) kinds.push("onhit");
     if (kinds.length && !out.items[String(short(id))]) out.items[String(short(id))] = kinds;
   }
   return out;
