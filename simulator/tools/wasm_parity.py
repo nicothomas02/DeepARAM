@@ -76,6 +76,7 @@ def main() -> int:
     ap.add_argument("--native", default=str(SIM / "mayhem_sim"))
     ap.add_argument("--module", default=str(SIM / "viewer" / "replay-data" / "mayhem_sim.js"))
     ap.add_argument("--only", nargs="*", help="case names to run")
+    ap.add_argument("--seed", help="run every case on this seed instead of the pinned one (the nightly check: new fights each night)")
     opts = ap.parse_args()
     # The runs start in simulator/, so paths given from elsewhere (CI runs from the repo root) are made absolute.
     opts.native = str(Path(opts.native).resolve())
@@ -83,6 +84,8 @@ def main() -> int:
 
     failed = []
     todo = cases()
+    if opts.seed:
+        todo = {name: [opts.seed if a == SEED else a for a in args] for name, args in todo.items()}
     if opts.only:
         todo = {k: v for k, v in todo.items() if k in opts.only}
     with tempfile.TemporaryDirectory() as tmpd:
