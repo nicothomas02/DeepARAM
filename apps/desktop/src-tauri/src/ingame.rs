@@ -40,6 +40,8 @@ const FRONT_POLL: Duration = Duration::from_millis(100);
 const AWAY_WAIT: Duration = Duration::from_millis(1000);
 /// How often the mouse is checked while a screen may be up (only then), to see which card the player clicks.
 const CLICK_EVERY: Duration = Duration::from_millis(40);
+/// At most this many card reads are kept per game for sharing (a game has 4-6 screens of up to 4 reads each).
+const MAX_READS: usize = 60;
 
 #[derive(Default)]
 pub struct State {
@@ -68,6 +70,10 @@ pub struct State {
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
     names: Option<Vec<(i64, String)>>,
+    /// This game's card reads, for opt-in sharing (sharing::keep_offers): [game seconds, level, cards], and when the
+    /// game started (Unix seconds).
+    reads: Vec<(u64, u64, Vec<i64>)>,
+    started: u64,
     /// After-game review: this game's samples, champion strengths and the game's result.
     samples: Vec<Sample>,
     strengths: Option<HashMap<String, f64>>,
@@ -243,6 +249,8 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.samples.clear();
         s.next_sample = 0.0;
         s.result = None;
+        s.reads.clear();
+        s.started = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     }
     if scan_on(app) {
         let first = app.state::<Store>().update(|s| !std::mem::replace(&mut s.scan_hint_shown, true));
@@ -259,13 +267,16 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
 
 /// The game ended or the watcher was turned off.
 pub fn stop(app: &AppHandle) {
-    let (was, samples, result) = {
+    let (was, samples, result, reads, started) = {
         let state = app.state::<Shared>();
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.track = augtrack::Tracker::new();
-        (std::mem::take(&mut s.in_game), std::mem::take(&mut s.samples), s.result.take())
+        (std::mem::take(&mut s.in_game), std::mem::take(&mut s.samples), s.result.take(), std::mem::take(&mut s.reads), s.started)
     };
+    if was {
+        crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, reads });
+    }
     if was && samples.last().is_some_and(|s| s.t >= REVIEW_MIN_SECONDS) {
         show_review(app, &samples, result);
     }
@@ -478,6 +489,18 @@ fn scan(app: &AppHandle) {
                 input_log(app, serde_json::json!({"now": now, "anvil_lines": t}));
             }
             partial.get_or_insert_with(Vec::new);
+        }
+        // each screen accepted (new or rerolled), for opt-in sharing (#838): [game seconds, level, cards]
+        let gt = s.track.game_time().max(0.0).round() as u64;
+        let level = s.level;
+        let offers: Vec<Vec<i64>> = s.track.events.iter().filter_map(|e| match e {
+            augtrack::Event::Offer(ids) => Some(ids.clone()),
+            _ => None,
+        }).collect();
+        for ids in offers {
+            if s.reads.len() < MAX_READS {
+                s.reads.push((gt, level, ids));
+            }
         }
         (std::mem::take(&mut s.track.events), now, s.track.extra_changed())
     };

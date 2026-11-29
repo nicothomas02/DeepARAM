@@ -577,7 +577,8 @@ fn main() {
             replay::replay_png,
             replay::replay_history,
             replay::replay_history_part,
-            phone::companion_prefs
+            phone::companion_prefs,
+            sharing::offers_choice
         ])
         // Must come first: a second launch focuses the running app instead of opening another.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_one(app)))

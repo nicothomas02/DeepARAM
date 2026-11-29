@@ -580,6 +580,11 @@ impl Tracker {
         extra
     }
 
+    /// The game clock (seconds) from the last `game` tick.
+    pub fn game_time(&self) -> f64 {
+        self.game_time
+    }
+
     /// K/DA's extra-screen state (`extra_screen`, `extra_taken`) when it changed since the last call, under K/DA only:
     /// what the companion passes to the engine (extraScreen, extraTaken).
     pub fn extra_changed(&mut self) -> Option<(bool, u32)> {
