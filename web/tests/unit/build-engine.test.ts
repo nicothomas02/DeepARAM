@@ -321,26 +321,28 @@ describe("build engine", () => {
     const k2 = { ...kinds, items: { ...kinds.items, ...Object.fromEntries(ap.map((i) => [String(i), ["ap"]])) },
       recipes: { ...kinds.recipes, ...Object.fromEntries(ap.map((i) => [String(i), [`#${i}`, 3000, []]])) } } as Kinds;
     const p2 = { ...picks, builds: { ...picks.builds, Lux: [["ap", 1, [3006], [3003, 3089, 3135], [4645]]] } } as Picks;
-    const p = plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003, 3089] }), taken: [] });
+    // ownStyleBuild: the switched build is the champion's own AP items (its games), never another champion's build
+    const zeri = { ...champ, bought: [[3031, 90000], [3003, 5000], [3089, 5000], [3135, 4000], [4645, 3000]] as [number, number][] };
+    const p = plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003, 3089] }), taken: [] });
     expect(p.switched?.style).toBeTruthy();
     expect(p.rules).toContain("ownedReplan");
     expect(ids(p.path)).toEqual(expect.arrayContaining([3003, 3089, 3135]));
     expect([3135, 4645]).toContain(ids(p.next)[0]);
     // one off-path AP item as your first legendary switches too (Nico 2026-11-28: AP Zeri starting Malignance)
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // an augment players build AP after counts too (augmentTypeSwitch: Witchful Thinking), with no AP item yet
-    const byAug = plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [1097] });
+    const byAug = plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [1097] });
     expect(byAug.switched?.style).toBeTruthy();
     expect(byAug.rules).toContain("augmentTypeSwitch");
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
     // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
-    expect(plan({ champ: { ...champ, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
-    expect(plan({ champ: { ...champ, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: { ...zeri, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...zeri, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // nor to a style they don't build, even when the damage type passes (styleShare: crit Karthus, lethality Twisted Fate)
-    expect(plan({ champ: { ...champ, styleShare: { ap: 0.01, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.3 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
-    expect(plan({ champ: { ...champ, styleShare: { ap: 0.05, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.25 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
+    expect(plan({ champ: { ...zeri, styleShare: { ap: 0.01, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.3 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: { ...zeri, styleShare: { ap: 0.05, crit: 0.5, onhit: 0.1, lethality: 0.1, fighter: 0.25 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
     // after a path item it doesn't (the sell tip handles a stray buy)
-    expect(plan({ champ, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
   });
 
   it("an augment whose holders rush an item puts it in the core and makes it Next (augmentRush)", () => {

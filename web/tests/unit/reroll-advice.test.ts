@@ -54,14 +54,15 @@ describe("reroll advice", () => {
     }
   });
 
-  it("a hacked Command Line screen keeps the old order (the first reroll decides which card goes up a tier)", () => {
+  it("a hacked Command Line screen: the upgraded first reroll goes on the weakest card (hackedWeakest, Nico 2026-11-29)", () => {
     const p = { ...picks, augments: { ...picks.augments, ...Object.fromEntries(Array.from({ length: 6 }, (_, n) => [String(400 + n), [`P${n}`, "prismatic"]])) },
       champions: { Ashe: [...picks.champions.Ashe, ...Array.from({ length: 6 }, (_, n) => [400 + n, 0.12 - n * 0.005] as [number, number])] } } as unknown as Picks;
     const ranked = rankAugments(p, "Ashe", []);
     const offered = [209, 210, 211].map((id) => ranked.find((a) => a.id === id)!);
     const r = rerollAdvice(p, ranked, offered, [], { headliner: "Command Line" })!;
     expect(r.hacked).toBe(true);
-    expect(r.cards?.[209]).toBe("reroll");
+    // 209 is the best of the three, 211 the weakest: only 211 says Reroll, 209 Take, 210 waits for the upgraded draw
+    expect(r.cards).toEqual({ 209: "take", 211: "reroll" });
   });
 
   it("offer weights follow pick-rate percentile, only with the champion given (offerWeights, Nico chose 2026-11-28)", () => {
