@@ -11,9 +11,13 @@
 #include <d3d11.h>
 #include <dwmapi.h>
 #include <winhttp.h>
+#include <psapi.h>
+#include <shlobj.h>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -84,6 +88,108 @@ std::filesystem::path exe_dir() {
   return std::filesystem::path(buf).parent_path();
 }
 
+// ---- Shadow mode (Nico 2026-11-29: a test build next to the Tauri app, no UI, logs only) -----------------------
+
+bool g_shadow = false;
+
+// %LOCALAPPDATA%\DeepARAM\native-shadow\logs (never the Tauri app's folders).
+std::filesystem::path log_root() {
+  PWSTR p = nullptr;
+  std::filesystem::path base;
+  if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &p))) base = p;
+  CoTaskMemFree(p);
+  return base / L"DeepARAM" / L"native-shadow" / L"logs";
+}
+
+std::string iso_now() {
+  SYSTEMTIME st;
+  GetSystemTime(&st);
+  char b[32];
+  snprintf(b, sizeof(b), "%04d-%02d-%02dT%02d:%02d:%02d.%03dZ", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute,
+           st.wSecond, st.wMilliseconds);
+  return b;
+}
+
+// JSON string escaping for log lines (names and error text only).
+std::string jstr(const std::string& s) {
+  std::string o = "\"";
+  for (unsigned char c : s) {
+    if (c == '"' || c == '\\') o += '\\', o += static_cast<char>(c);
+    else if (c < 0x20) { char b[8]; snprintf(b, sizeof(b), "\\u%04x", c); o += b; }
+    else o += static_cast<char>(c);
+  }
+  return o + "\"";
+}
+
+// Append-only JSON-lines logs with caps: each file stops at 5 MB, the newest 30 game folders are kept.
+class Logs {
+ public:
+  void line(const char* file, const std::string& json) {
+    if (!g_shadow) return;
+    std::lock_guard<std::mutex> lk(mu_);
+    std::error_code ec;
+    const auto dir = game_.empty() ? log_root() : log_root() / game_;
+    std::filesystem::create_directories(dir, ec);
+    const auto p = dir / file;
+    if (std::filesystem::exists(p, ec) && std::filesystem::file_size(p, ec) > kCap) return;
+    std::ofstream f(p, std::ios::app | std::ios::binary);
+    f << "{\"at\":" << jstr(iso_now()) << "," << json << "}\n";
+  }
+  void new_game() {
+    std::lock_guard<std::mutex> lk(mu_);
+    game_ = "game-" + std::to_string(std::chrono::duration_cast<std::chrono::seconds>(
+                                         std::chrono::system_clock::now().time_since_epoch()).count());
+    std::error_code ec;
+    std::vector<std::filesystem::path> games;
+    for (const auto& e : std::filesystem::directory_iterator(log_root(), ec))
+      if (e.is_directory() && e.path().filename().string().rfind("game-", 0) == 0) games.push_back(e.path());
+    std::sort(games.begin(), games.end());
+    while (games.size() >= kKeep) std::filesystem::remove_all(games.front(), ec), games.erase(games.begin());
+  }
+  void end_game() {
+    std::lock_guard<std::mutex> lk(mu_);
+    game_.clear();
+  }
+
+ private:
+  static constexpr std::uintmax_t kCap = 5u << 20;
+  static constexpr size_t kKeep = 30;
+  std::mutex mu_;
+  std::string game_;
+};
+Logs g_logs;
+
+// The process's own cost, for the health log: CPU % of the whole PC since the last call, and memory.
+struct Health {
+  ULONGLONG last_cpu = 0, last_wall = 0;
+  std::string sample() {
+    FILETIME c, e, k, u, now;
+    GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u);
+    GetSystemTimeAsFileTime(&now);
+    auto q = [](FILETIME f) { return (static_cast<ULONGLONG>(f.dwHighDateTime) << 32) | f.dwLowDateTime; };
+    const ULONGLONG cpu = q(k) + q(u), wall = q(now);
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    double pct = -1;
+    if (last_wall && wall > last_wall)
+      pct = 100.0 * static_cast<double>(cpu - last_cpu) / static_cast<double>(wall - last_wall) / si.dwNumberOfProcessors;
+    last_cpu = cpu, last_wall = wall;
+    PROCESS_MEMORY_COUNTERS pm{};
+    GetProcessMemoryInfo(GetCurrentProcess(), &pm, sizeof(pm));
+    char b[128];
+    snprintf(b, sizeof(b), "\"cpu_pct\":%.3f,\"mem_mb\":%.1f,\"cores\":%lu", pct, pm.WorkingSetSize / 1048576.0,
+             si.dwNumberOfProcessors);
+    return b;
+  }
+};
+
+LONG WINAPI on_crash(EXCEPTION_POINTERS* ep) {
+  char b[96];
+  snprintf(b, sizeof(b), "\"crash\":\"0x%08lx\"", ep && ep->ExceptionRecord ? ep->ExceptionRecord->ExceptionCode : 0ul);
+  g_logs.line("app.jsonl", b);
+  return EXCEPTION_CONTINUE_SEARCH;
+}
+
 // ---- What the overlay shows --------------------------------------------------------------------------------------
 
 struct View {
@@ -109,19 +215,56 @@ void worker() {
   deeparam::EngineHost host;
   std::string err;
   const auto dir = exe_dir();
-  bool ready = host.load(read_file(dir / "engine.js"), &err) && host.load(read_file(dir / "live_game.js"), &err);
-  for (const auto& d : kData) {
-    if (!ready) break;
-    std::wstring path(d[1], d[1] + strlen(d[1]));
-    std::string json = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false);
-    ready = !json.empty() && host.set_global_json(d[0], json, &err);
-  }
+  bool engine = host.load(read_file(dir / "engine.js"), &err) && host.load(read_file(dir / "live_game.js"), &err);
+  g_logs.line("app.jsonl", "\"start\":true,\"shadow\":true,\"engine\":" + std::string(engine ? "true" : "false") +
+                               (engine ? "" : ",\"err\":" + jstr(err)));
+  // The site's data, retried with backoff until it loads (never gives up: Nico 2026-11-29).
+  bool ready = false;
+  int wait_s = 5;
+  auto next_try = std::chrono::steady_clock::now();
+  Health health;
+  auto next_health = std::chrono::steady_clock::now();
+  bool was_in_game = false;
+  auto last_seen = std::chrono::steady_clock::now();
+  std::string last_next;
   const auto start = std::chrono::steady_clock::now();
   while (!g_quit) {
+    const auto now = std::chrono::steady_clock::now();
+    if (engine && !ready && now >= next_try) {
+      ready = true;
+      for (const auto& d : kData) {
+        std::wstring path(d[1], d[1] + strlen(d[1]));
+        std::string json = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false);
+        if (json.empty() || !host.set_global_json(d[0], json, &err)) {
+          g_logs.line("app.jsonl", "\"data\":" + jstr(d[0]) + ",\"ok\":false,\"retry_s\":" + std::to_string(wait_s));
+          ready = false;
+          break;
+        }
+      }
+      if (ready) g_logs.line("app.jsonl", "\"data\":\"all\",\"ok\":true");
+      next_try = now + std::chrono::seconds(wait_s);
+      wait_s = std::min(wait_s * 2, 600);
+    }
+    const auto t0 = std::chrono::steady_clock::now();
     std::string data = ready ? http_get(L"127.0.0.1", 2999, L"/liveclientdata/allgamedata", true) : "";
+    const double fetch_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
     View v;
+    if (!data.empty()) {
+      last_seen = std::chrono::steady_clock::now();
+      if (!was_in_game) {
+        g_logs.new_game();
+        g_logs.line("game.jsonl", "\"game\":\"start\"");
+        was_in_game = true;
+        last_next.clear();
+      }
+    } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
+      g_logs.line("game.jsonl", "\"game\":\"end\"");
+      g_logs.end_game();
+      was_in_game = false;
+    }
     if (!data.empty() && host.set_global_json("live", data, &err)) {
       const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+      const auto e0 = std::chrono::steady_clock::now();
       // E.plan as the companion calls it (apps/desktop/ui/companion.html renderItems), on the same game state.
       auto out = host.eval_json(
           "(() => { const g = liveGame(live, " + std::to_string(t) +
@@ -132,6 +275,7 @@ void worker() {
               " taken: [], why: why_best, profiles: mechanism_profiles });"
               " return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
           &err);
+      const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
       v.in_game = true;
       if (out && *out != "null") {
         // A JSON array of plain names: split on the quotes.
@@ -143,6 +287,18 @@ void worker() {
           i = s.find('"', j + 1);
         }
       }
+      char ms[96];
+      snprintf(ms, sizeof(ms), "\"fetch_ms\":%.1f,\"eval_ms\":%.1f", fetch_ms, eval_ms);
+      const std::string next = out ? *out : "null";
+      // every tick's timing; the plan only when it changes
+      g_logs.line("ticks.jsonl", std::string(ms) + (out ? "" : ",\"err\":" + jstr(err)) +
+                                     (next != last_next ? ",\"next\":" + next : ""));
+      last_next = next;
+    }
+    if (g_shadow && std::chrono::steady_clock::now() >= next_health) {
+      g_logs.line(was_in_game ? "health.jsonl" : "app.jsonl", health.sample() +
+                                                                ",\"in_game\":" + (was_in_game ? "true" : "false"));
+      next_health = std::chrono::steady_clock::now() + std::chrono::seconds(60);
     }
     {
       std::lock_guard<std::mutex> lk(g_view_mu);
@@ -233,11 +389,23 @@ bool league_rect(RECT* r, bool* front) {
 
 }  // namespace
 
-int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
-  // One overlay at a time.
-  HANDLE one = CreateMutexW(nullptr, TRUE, L"DeepARAM-overlay");
+int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
+  g_shadow = cmd && wcsstr(cmd, L"--shadow") != nullptr;
+  // One overlay at a time (the shadow test build has its own name, so it never blocks the real one).
+  HANDLE one = CreateMutexW(nullptr, TRUE, g_shadow ? L"DeepARAM-overlay-shadow" : L"DeepARAM-overlay");
   if (GetLastError() == ERROR_ALREADY_EXISTS) return 0;
   SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+  SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
+
+  if (g_shadow) {
+    // No window, no DirectX, nothing on screen: the worker runs and logs until Windows signs out or shuts down.
+    SetUnhandledExceptionFilter(on_crash);
+    std::thread work(worker);
+    work.join();
+    ReleaseMutex(one);
+    CloseHandle(one);
+    return 0;
+  }
 
   WNDCLASSEXW wc{sizeof(wc), CS_CLASSDC, wnd_proc, 0, 0, inst, nullptr, nullptr, nullptr, nullptr, L"DeepARAMOverlay",
                  nullptr};

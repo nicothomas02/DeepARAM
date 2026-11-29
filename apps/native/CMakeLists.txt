@@ -36,9 +36,15 @@ foreach(t qjs qjsc qjs_exe run-test262)
   endif()
 endforeach()
 
-add_library(deeparam_core STATIC core/engine_host.cpp)
+# nlohmann/json (header only): the companion bridge's messages.
+FetchContent_Declare(json
+  URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_MakeAvailable(json)
+
+add_library(deeparam_core STATIC core/engine_host.cpp core/bridge.cpp)
 target_include_directories(deeparam_core PUBLIC core)
-target_link_libraries(deeparam_core PUBLIC qjs)
+target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json)
 if(DEEPARAM_OWNER)
   target_compile_definitions(deeparam_core PUBLIC DEEPARAM_OWNER=1)
 endif()
@@ -54,6 +60,9 @@ target_compile_definitions(engine_host_test PRIVATE
   ENGINE_JS="${CMAKE_CURRENT_SOURCE_DIR}/../desktop/ui/engine.js"
   LIVE_GAME_JS="${CMAKE_CURRENT_SOURCE_DIR}/core/live_game.js")
 add_test(NAME engine_host COMMAND engine_host_test)
+add_executable(bridge_test tests/bridge_test.cpp)
+target_link_libraries(bridge_test PRIVATE deeparam_core)
+add_test(NAME bridge COMMAND bridge_test)
 
 if(WIN32)
   add_subdirectory(overlay)
