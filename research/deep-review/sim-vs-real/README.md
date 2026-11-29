@@ -153,3 +153,12 @@ those come next, one at a time, each from the wiki and checked against the archi
   every player at level 18 with all their items, while Kayle only gets 525 range at 6, waves at 11 and 625 range plus
   permanent Exalted at 16, so a whole game's share is far below her level-18 share. That is the next factor
   (buy timing and level over a game), not more Kayle tuning. Not modeled: the wave rolls crit per target.
+
+### Game stage (tested, not kept)
+
+`game_stage.py` replays each archived game at six stages (each player's first 1-6 finished items in the order
+bought, at levels 7/10/12/14/16/18 with the augments Mayhem offers by then: levels 3, 7, 11, 15) and sums each
+player's damage per second over the stages against their team's. The stage levels are estimates (no levels or
+timestamps in the archive). Per player the error goes 5.866 -> 5.729, but per champion it gets worse, 2.479 ->
+2.840, and Kayle only moves +12.9 -> +11.5. So it doesn't explain the kit gaps and stays out of the model;
+`archive_check.replay(upto=, augs_upto=)` keeps the option for later checks.
