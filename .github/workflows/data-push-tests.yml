@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
       - name: Which commit
@@ -45,12 +45,12 @@ jobs:
           echo "Testing main at $sha: $(git log -1 --format='%an: %s')"
       - name: Skip a commit tested before
         id: done
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .data-push-tested
           key: data-push-tested-${{ steps.head.outputs.sha }}
           lookup-only: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.done.outputs.cache-hit != 'true'
         with:
           node-version: 22
@@ -67,7 +67,7 @@ jobs:
       - name: Remember this commit was tested
         if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
         run: echo "${{ steps.tests.outcome }}" > .data-push-tested
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: steps.done.outputs.cache-hit != 'true' && always() && steps.tests.outcome != 'skipped'
         with:
           path: .data-push-tested
