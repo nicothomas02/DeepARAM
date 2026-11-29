@@ -55,6 +55,8 @@ const REPORT_ONLY = process.env.ENGINE_SELFPLAY_REPORT_ONLY === "1";
  *  (they never fail the test). DeepScores here are each card's score on the champion (RankedAugment.deep), before the
  *  synergy and combo points the pick also counts. */
 const REVIEW = process.env.ENGINE_SELFPLAY_REVIEW === "1";
+/** ENGINE_SELFPLAY_ONLY=1174,2552: play only these games (of the GAMES with this SEED), to replay a saved case. */
+const ONLY = new Set((process.env.ENGINE_SELFPLAY_ONLY ?? "").split(",").filter(Boolean).map(Number));
 const THIN = Math.min(1, Math.max(0, Number(process.env.ENGINE_SELFPLAY_THIN ?? 0) || 0));
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
@@ -100,6 +102,7 @@ async function play(d: Data) {
     // give the event loop a turn now and then, so vitest's worker can report progress on long runs (without it, a
     // 1,500-game run on a slow machine ends with "Timeout calling onTaskUpdate")
     if (g % 25 === 0) await new Promise((res) => setImmediate(res));
+    if (ONLY.size && !ONLY.has(g)) continue;
     const r: Rng = rng(SEED * 100003 + g * 7919);
     const player = g % 2 ? "engine" : "random";
     const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
@@ -177,6 +180,7 @@ async function play(d: Data) {
           const ropts = { seen: [...seen], rerolled, champ: mine, headliner };
           const rr = offered.length >= 2 ? E.rerollAdvice(picks, ranked, offered, taken, ropts) : null;
           const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], headliner: headliner ?? null, extra: xp, stickers,
+            ...(stickerOf.size ? { members: Object.fromEntries([...stickerOf].filter(([id]) => offerIds.includes(id))) } : {}),
             screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
             out: { offer: offered.map((a) => ({ id: a.id, score: a.score, deep: a.deep, conflict: a.conflict ?? null })), reroll: rr },
             data: { thin, champGames: counts.champ(mine), augGames: Object.fromEntries(offerIds.map((id) => [id, counts.aug(mine, id)])) } };
@@ -313,12 +317,13 @@ const games = () => (cache ??= load().then(play));
 describe("self-play practice games (logic only)", () => {
   it("plays games end to end", async () => {
     const { moments, screens } = await games();
-    expect(moments).toBeGreaterThan(GAMES * 5);
-    expect(screens).toBeGreaterThan(GAMES * 2);
+    expect(moments).toBeGreaterThan((ONLY.size || GAMES) * 5);
+    expect(screens).toBeGreaterThan((ONLY.size || GAMES) * 2);
   }, TIMEOUT);
 
   it("plays the headliners' augment rules", async () => {
     const { byHl } = await games();
+    if (ONLY.size) return;
     expect(byHl.get("none")?.games).toBeGreaterThan(0);
     expect([...byHl.keys()].filter((h) => h !== "none").length).toBeGreaterThanOrEqual(3);
   }, TIMEOUT);
