@@ -194,11 +194,10 @@ pub fn my_trends(app: AppHandle) -> Value {
 /// The signed-in player's own line from a full match-history game, found by their puuid. None when they aren't in it.
 pub fn own_line(game: &Value, puuid: &str) -> Option<Trend> {
     let id = game["gameId"].as_u64()?;
-    let pid = game["participantIdentities"]
-        .as_array()?
-        .iter()
-        .find(|p| p["player"]["puuid"].as_str() == Some(puuid))?["participantId"]
-        .as_u64()?;
+    let pid =
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?
+            ["participantId"]
+            .as_u64()?;
     let parts = game["participants"].as_array()?;
     let me = parts.iter().find(|p| p["participantId"].as_u64() == Some(pid))?;
     let team = me["teamId"].as_u64()?;
@@ -290,7 +289,8 @@ pub fn keep_offers(app: &AppHandle, game: GameOffers) {
         return;
     }
     let file = offers_file(app);
-    let mut all: Vec<GameOffers> = fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    let mut all: Vec<GameOffers> =
+        fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
     all.push(game);
     let extra = all.len().saturating_sub(KEEP_OFFERS);
     all.drain(..extra);
@@ -322,7 +322,7 @@ fn open_question(app: &AppHandle) {
         let _ = win.set_focus();
         return;
     }
-    let _ = WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into()))
+    let _ = crate::shared_profile(app, WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into())))
         .title("See your trends")
         .inner_size(460.0, 860.0)
         .resizable(false)
@@ -366,7 +366,8 @@ pub fn watch(app: AppHandle) {
                 let s = sharing.state.lock().unwrap();
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
-            let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
+            let me =
+                lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
             let (backfilled, seat_ok, offers_ok) = {
                 let s = sharing.state.lock().unwrap();
                 (s.backfilled, s.seat_ok, s.offers_ok)
@@ -454,7 +455,7 @@ pub fn watch(app: AppHandle) {
 /// The Mayhem game ids among the player's last `count` games, newest first, read a page at a time and stopping at
 /// the end of their history. None when the first page can't be read (client still starting), so a backfill isn't
 /// marked done early.
-fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
+pub(crate) fn recent_mayhem(lcu: &Lcu, count: usize) -> Option<Vec<u64>> {
     let mut ids = Vec::new();
     let mut beg = 0;
     while beg < count {
@@ -560,7 +561,9 @@ fn anonymise(game: &Value, seat: Option<&str>, offers: Option<&GameOffers>) -> O
         keys.map(|k| num(&s[k.as_str()])).filter(|v| *v > 0).collect()
     };
     let mine = seat.and_then(|puuid| {
-        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?["participantId"].as_u64()
+        game["participantIdentities"].as_array()?.iter().find(|p| p["player"]["puuid"].as_str() == Some(puuid))?
+            ["participantId"]
+            .as_u64()
     });
     let mut players: Vec<(bool, Value)> = game["participants"]
         .as_array()?
@@ -642,14 +645,14 @@ fn ymd(secs: u64) -> String {
 }
 
 /// The League client's local API on this computer, read-only.
-struct Lcu {
+pub(crate) struct Lcu {
     base: String,
     auth: String,
     agent: ureq::Agent,
 }
 
 impl Lcu {
-    fn find() -> Option<Self> {
+    pub(crate) fn find() -> Option<Self> {
         let (port, password) = lockfile().or_else(command_line)?;
         // The client serves its local API with Riot's own certificate; the connection never leaves 127.0.0.1.
         let agent = ureq::Agent::config_builder()
@@ -664,7 +667,7 @@ impl Lcu {
         })
     }
 
-    fn get(&self, path: &str) -> Result<Value, ()> {
+    pub(crate) fn get(&self, path: &str) -> Result<Value, ()> {
         self.agent
             .get(format!("{}{path}", self.base))
             .header("Authorization", &self.auth)
@@ -734,7 +737,7 @@ fn command_line() -> Option<(String, String)> {
     })
 }
 
-fn base64(bytes: &[u8]) -> String {
+pub(crate) fn base64(bytes: &[u8]) -> String {
     const ABC: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::new();
     for chunk in bytes.chunks(3) {
@@ -881,7 +884,10 @@ mod tests {
         }
         assert!(anonymise(&game, Some("stranger"), None).unwrap().get("me").is_none());
         // The sharer's augment cards go with the seat, never without it.
-        let reads = GameOffers { start: 1_795_132_860, reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])] };
+        let reads = GameOffers {
+            start: 1_795_132_860,
+            reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])],
+        };
         let with = anonymise(&game, Some("abc-123"), Some(&reads)).unwrap();
         assert_eq!(with["offers"], json!([[9, 3, [1012, 1205, 1044]], [14, 3, [1012, 1300, 1044]]]));
         assert!(anonymise(&game, None, Some(&reads)).unwrap().get("offers").is_none());
