@@ -7,7 +7,14 @@ import { LoadError } from "@/components/EmptyState";
 import RowLink from "@/components/RowLink";
 import { useNames, useT } from "./I18n";
 import { getParam, setParams } from "@/lib/url-state";
-import { rankPicks, type Pick, type TeamFitData } from "@/lib/team-fit-score";
+import {
+  applierEnds,
+  bestApplier,
+  rankPicks,
+  SERPENTS_FANG,
+  type Pick,
+  type TeamFitData,
+} from "@/lib/team-fit-score";
 
 // "Best pick": under the Tier List's Champions tab (ChampionsPanel, ?cview=team). Add the champions already on your
 // team, and optionally the ones you can pick (bench or rerolls); it ranks the picks by strength (lib/team-fit-score.ts,
@@ -189,6 +196,103 @@ export default function TeamFit({ version }: { version: string }) {
           "Ranked by each champion's strength. We tested adding how champions pair with your team, and it didn't predict wins any better, so it's left out.",
         )}
       </p>
+      <BuildWho data={data} team={team} label={label} />
     </div>
+  );
+}
+
+/** Who should build anti-heal and Serpent's Fang: the best-placed teammate for each, then the top and bottom 10. */
+function BuildWho({
+  data,
+  team,
+  label,
+}: {
+  data: TeamFitData;
+  team: string[];
+  label: (id: string) => string;
+}) {
+  const t = useT("tier-list");
+  const names = useNames();
+  const bw = data.buildWho;
+  if (!bw) return null;
+  const itemName = (id: number) =>
+    names("items", id, bw.items[id]?.name ?? "");
+  const itemIcon = (id: number | undefined) => {
+    const it = id !== undefined ? bw.items[id] : undefined;
+    if (!it?.icon || id === undefined) return null;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="bw-item"
+        src={it.icon}
+        alt={itemName(id)}
+        title={itemName(id)}
+        width={28}
+        height={28}
+        loading="lazy"
+      />
+    );
+  };
+  const champ = (id: string, size = 28) => (
+    <RowLink key={id} className="bw-champ" href={`/champions/${id}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/icons/champions/${id}.webp`}
+        alt={label(id)}
+        title={label(id)}
+        width={size}
+        height={size}
+        loading="lazy"
+      />
+    </RowLink>
+  );
+  const kinds = [
+    { kind: "antiheal" as const, title: t("Anti-heal"), item: (id: string) => bw.item[id] },
+    { kind: "fang" as const, title: itemName(SERPENTS_FANG), item: () => SERPENTS_FANG },
+  ];
+  return (
+    <section className="build-who">
+      <h3 className="tf-h">{t("Who should build anti-heal and Serpent's Fang")}</h3>
+      <div className="bw-grid">
+        {kinds.map(({ kind, title, item }) => {
+          const best = bestApplier(data, team, kind);
+          const { top, bottom } = applierEnds(data, kind);
+          return (
+            <div key={kind} className="bw-card">
+              <h4 className="bw-h">
+                {kind === "fang" && itemIcon(SERPENTS_FANG)}
+                {title}
+              </h4>
+              {best && (
+                <p
+                  className="bw-best"
+                  title={t("Reaches the most enemies before they die")}
+                >
+                  <span className="bw-label">{t("Best on your team")}</span>
+                  {champ(best, 32)}
+                  <strong>{label(best)}</strong>
+                  {kind === "antiheal" && itemIcon(item(best))}
+                </p>
+              )}
+              <p className="bw-row">
+                <span className="bw-label">{t("Top 10")}</span>
+                <span className="bw-icons">{top.map((id) => champ(id))}</span>
+              </p>
+              <p className="bw-row">
+                <span className="bw-label">{t("Bottom 10")}</span>
+                <span className="bw-icons">{bottom.map((id) => champ(id))}</span>
+              </p>
+            </div>
+          );
+        })}
+      </div>
+      <p className="patch-note">
+        {team.length
+          ? t(
+              "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).",
+            )
+          : t("Add your teammates above to see who should build them.")}
+      </p>
+    </section>
   );
 }
