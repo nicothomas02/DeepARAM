@@ -11505,7 +11505,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if ((STYLE_TYPE[st] ?? "") !== want) continue;
           if (!typeOk && !ownStyles.has(st)) continue;
           const typeShares = [...new Set(Object.keys(STYLE_TYPE).filter((x) => STYLE_TYPE[x] === want).map((x) => STYLE_SHARE[x] ?? x))].map((x) => champ0?.styleShare?.[x]);
-          const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? typeShares.some((x) => x !== void 0) ? typeShares.reduce((t, x) => t + (x ?? 0), 0) : void 0 : champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
+          const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? typeShares.some((x) => x !== void 0) ? Math.max(...typeShares.map((x) => x ?? 0)) : void 0 : champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
           if (stShare !== void 0 && stShare < TYPE_MIN && !ownStyles.has(st)) continue;
           const mine = ownStyles.has(st) ? (picks.builds[ck] ?? []).find(([y]) => y === st) : void 0;
           const cb = !RULES.ownStyleBuild.on ? classBuild(picks, k, st, magic, rules) : mine ? [mine[3], mine[4]] : ownBuild(champ0?.bought, picks, k, rules, { type: want });

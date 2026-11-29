@@ -75,6 +75,15 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
     expect(bad).toEqual([]);
   }, 600_000);
 
+  it("one stray Infinity Edge doesn't switch Karthus to AD: no AD style of his reaches 3% (test-case miner 2026-11-29)", async () => {
+    const { champs } = await get();
+    const c = champs.find((x) => x.id === "Karthus")!;
+    expect(Math.max(c.styleShare?.lethality ?? 0, c.styleShare?.crit ?? 0, c.styleShare?.fighter ?? 0, c.styleShare?.onhit ?? 0)).toBeLessThan(E.TYPE_MIN);
+    const { out, names } = await path("Karthus", [], ["Infinity Edge"]);
+    expect(out.switched).toBeNull();
+    for (const n of ["Axiom Arc", "Manamune", "Serpent's Fang", "Voltaic Cyclosword"]) expect(names).not.toContain(n);
+  }, 120_000);
+
   it("is a switch", async () => {
     E.RULES.ownStyleBuild.on = false;
     try {

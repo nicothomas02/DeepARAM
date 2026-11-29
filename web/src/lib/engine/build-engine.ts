@@ -2049,7 +2049,9 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
         // Infinity Edge switched Karthus to crit at 0.3% crit buys; Scopier Weapons gave Twisted Fate lethality at 0.2%)
         // (the build of the champion's own items of the type: its styles of that type together)
         const typeShares = [...new Set(Object.keys(STYLE_TYPE).filter((x) => STYLE_TYPE[x] === want).map((x) => STYLE_SHARE[x] ?? x))].map((x) => champ0?.styleShare?.[x]);
-        const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? (typeShares.some((x) => x !== undefined) ? typeShares.reduce((t: number, x) => t + (x ?? 0), 0) : undefined)
+        // (one of the type's styles at TYPE_MIN or more, not their sum: Karthus's AD styles 2.6% + 0.3% + 0.3% let one
+        // stray Infinity Edge switch him to an AD build, test-case miner 2026-11-29)
+        const stShare = ownOnly && st === typeSt && !ownStyles.has(st) ? (typeShares.some((x) => x !== undefined) ? Math.max(...typeShares.map((x) => x ?? 0)) : undefined)
           : champ0?.styleShare?.[STYLE_SHARE[st] ?? ""];
         if (stShare !== undefined && stShare < TYPE_MIN && !ownStyles.has(st)) continue;
         // ownStyleBuild: a style of the champion's own is its own build; any other is the champion's own items of the type
