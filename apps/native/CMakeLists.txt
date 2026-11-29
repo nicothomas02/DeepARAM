@@ -1,0 +1,70 @@
+# DeepARAM native desktop app (Nico 2026-11-29): a C++ overlay (DirectX 11 + Dear ImGui, click-through) and a
+# Win32 app (WebView2 site pages, native DirectX 11 simulator), one shared core. Plan and parity checklist:
+# https://claude.ai/artifact/3jMKD7TAnGiEPSREFdkpPg. The Tauri app (apps/desktop) keeps shipping until this passes.
+#
+# The core builds and tests on Linux too (engine host); the overlay and app are Windows only.
+cmake_minimum_required(VERSION 3.20)
+project(deeparam_native LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# The owner build (his ranking, replay, phone, backup, update feed), as the Tauri app's cargo feature "owner".
+option(DEEPARAM_OWNER "Owner build" OFF)
+
+include(FetchContent)
+# QuickJS-ng runs the site's own build engine (apps/desktop/ui/engine.js, built from web/src/lib/engine), so the
+# overlay's build and augment logic is the site's, with no second copy to drift.
+FetchContent_Declare(quickjs
+  GIT_REPOSITORY https://github.com/quickjs-ng/quickjs.git
+  GIT_TAG v0.10.1
+  GIT_SHALLOW TRUE)
+set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(QJS_BUILD_CLI_STATIC OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(quickjs)
+# QuickJS builds with -Werror; newer glibc (C23) returns const from strrchr, which QuickJS v0.10.1 assigns to a
+# plain pointer. Keep it a warning there, not an error (upstream code, not ours).
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  set(QJS_RELAX -Wno-error=discarded-qualifiers)
+elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+  set(QJS_RELAX -Wno-error=incompatible-pointer-types-discards-qualifiers)
+endif()
+# Only the library is needed; QuickJS's own tools (qjs, qjsc, run-test262) hit the same warning, so relax them too.
+foreach(t qjs qjsc qjs_exe run-test262)
+  if(TARGET ${t} AND QJS_RELAX)
+    target_compile_options(${t} PRIVATE ${QJS_RELAX})
+  endif()
+endforeach()
+
+# nlohmann/json (header only): the companion bridge's messages.
+FetchContent_Declare(json
+  URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+FetchContent_MakeAvailable(json)
+
+add_library(deeparam_core STATIC core/engine_host.cpp core/bridge.cpp)
+target_include_directories(deeparam_core PUBLIC core)
+target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json)
+if(DEEPARAM_OWNER)
+  target_compile_definitions(deeparam_core PUBLIC DEEPARAM_OWNER=1)
+endif()
+
+# engine_eval: evaluates one expression against engine.js and the site's data files, prints JSON (parity tests).
+add_executable(engine_eval tests/engine_eval.cpp)
+target_link_libraries(engine_eval PRIVATE deeparam_core)
+
+enable_testing()
+add_executable(engine_host_test tests/engine_host_test.cpp)
+target_link_libraries(engine_host_test PRIVATE deeparam_core)
+target_compile_definitions(engine_host_test PRIVATE
+  ENGINE_JS="${CMAKE_CURRENT_SOURCE_DIR}/../desktop/ui/engine.js"
+  LIVE_GAME_JS="${CMAKE_CURRENT_SOURCE_DIR}/core/live_game.js")
+add_test(NAME engine_host COMMAND engine_host_test)
+add_executable(bridge_test tests/bridge_test.cpp)
+target_link_libraries(bridge_test PRIVATE deeparam_core)
+add_test(NAME bridge COMMAND bridge_test)
+
+if(WIN32)
+  add_subdirectory(overlay)
+  add_subdirectory(app)
+endif()
