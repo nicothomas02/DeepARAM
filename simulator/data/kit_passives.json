@@ -110,9 +110,10 @@
    "stack_on": 1,
    "stack_max": 3,
    "stack_duration": 2.5,
-   "stack_as": 0.43
+   "stack_as": 0.43,
+   "attack_rate": 0.6
   },
-  "why": "Switcheroo! minigun: Rev'd up attack speed per attack, up to 3 (130% at max rank)"
+  "why": "Switcheroo! minigun: Rev'd up attack speed per attack, up to 3 (130% at max rank). Attack rate 0.6 from Jinx's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (120 players) the team damage share gap is +8.1, +4.9, +2.1 and -1.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.4 at 0.6. Physical share (real 88%) is 92% at 1.0 and 91% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
  },
  "Jax": {
   "effects": {
@@ -301,9 +302,10 @@
   "effects": {
    "weapons": 1,
    "weapon_ammo": 50,
-   "weapon_q_ammo": 10
+   "weapon_q_ammo": 10,
+   "attack_rate": 0.45
   },
-  "why": "The Hitman and the Seer: no ability ranks, his level-ups buy 4 AD, 9% attack speed and 4.5 lethality each, 5 of each by level 18. Weapons: 50 ammo each, an attack uses 1 and a weapon ability 10"
+  "why": "The Hitman and the Seer: no ability ranks, his level-ups buy 4 AD, 9% attack speed and 4.5 lethality each, 5 of each by level 18. Weapons: 50 ammo each, an attack uses 1 and a weapon ability 10. Attack rate 0.45 from Aphelios's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (54 players) the team damage share gap is +10.2, +7.3, +4.7 and +1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.3 at 0.45. Physical share (real 91%) is 98% at both rates (his kit is almost all physical). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
  },
  "Yuumi": {
   "effects": {
@@ -345,5 +347,23 @@
    "attack_rate": 0.5
   },
   "why": "Vow of the First Lands: crits deal 10% (+0.1% per AP, so +10% per 100 AP) of the crit's damage as bonus magic damage (game data YunaraPassive Calc_Damage_Amp). Transcend One's Self: for 15 s (Buff_Duration) W is Arc of Ruin (the W variant in champion_overrides.json), and W's cooldown is cut 80% (RW_CDR) as R starts and as it ends. Attack rate 0.5 from her own real games, like Kog'Maw: in the 1,244 archived Mayhem games (146 Yunara players), with the two pieces above, her team damage share gap is +10.6 points at the ranged rate 1.0, +3.4 at 0.65 and -0.5 at 0.5, and her physical share (real 60%) is 75% at 1.0, 72% at 0.65 and 70% at 0.5 (simulator/tools/archive_check.py, 2026-11-29)"
+ },
+ "Kalista": {
+  "effects": {
+   "attack_rate": 0.45
+  },
+  "why": "Attack rate 0.45 from Kalista's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (52 players) the team damage share gap is +13.4, +9.8, +6.5 and +2.4 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.3 at 0.45. Physical share (real 82%) is 81% at 1.0 and 82% at 0.45 (her kit is almost all physical, so it barely moves). With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+ },
+ "Ashe": {
+  "effects": {
+   "attack_rate": 0.4
+  },
+  "why": "Attack rate 0.4 from Ashe's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (153 players) the team damage share gap is +12.1, +9.4, +6.9 and +4.0 points at rates 1.0, 0.8, 0.65 and 0.5, and +0.6 at 0.4. Physical share (real 76%) is 87% at 1.0 and 84% at 0.4. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
+ },
+ "Twitch": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate 0.6 from Twitch's own real games, like Kog'Maw and Yunara (Nico chose 'Fit all five' 2026-11-29): in the 1,244 archived Mayhem games (96 players) the team damage share gap is +7.3, +4.1, +1.5 and -1.8 points at rates 1.0, 0.8, 0.65 and 0.5, and -0.1 at 0.6. Physical share (real 74%) is 85% at 1.0 and 83% at 0.6. With the five marksman fits together the archive share error falls 6.29 -> 6.03 points (champion error 3.15 -> 2.83, rank 0.695 -> 0.694); simulator/tools/archive_check.py"
  }
 }

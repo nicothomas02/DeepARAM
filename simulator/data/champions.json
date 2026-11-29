@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T17:59:51+00:00",
+  "built_at": "2026-11-29T18:59:47+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -2595,7 +2595,8 @@
     "effects": {
      "weapons": 1,
      "weapon_ammo": 50,
-     "weapon_q_ammo": 10
+     "weapon_q_ammo": 10,
+     "attack_rate": 0.45
     }
    }
   },
@@ -2807,7 +2808,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.4
+    }
+   }
   },
   {
    "id": "AurelionSol",
@@ -13717,7 +13723,8 @@
      "stack_on": 1,
      "stack_max": 3,
      "stack_duration": 2.5,
-     "stack_as": 0.43
+     "stack_as": 0.43,
+     "attack_rate": 0.6
     }
    }
   },
@@ -14398,7 +14405,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.45
+    }
+   }
   },
   {
    "id": "Karma",
@@ -34784,7 +34796,12 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
+   }
   },
   {
    "id": "Udyr",
