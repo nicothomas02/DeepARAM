@@ -296,6 +296,6 @@
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "실제 플레이어처럼 싸웁니다: 반응 지연, 불완전한 타이밍과 판단, 앞일을 모르는 상태. 기본값입니다.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "모든 현실성 요소를 끈 단순 계산입니다. 예를 들어 아이템 타이밍이 완벽합니다(존야를 정확히 치명타 순간에 사용). 순수 수치 비교에 가장 좋습니다.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: 현실적인 전투(실제 게임 기반 공격 빈도, 회피되는 논타겟 스킬, 빗나가는 적 스킬), 0: 단순 계산(모든 공격 기회 사용, 모든 공격 적중)",
- "realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "현실적인 존야: 체력이 최대치의 이 비율 아래로 보이면 누름",
- "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "현실적인 존야: 체력이 그만큼 낮은 것을 보고 누르기까지의 초 (평균)"
+ "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "현실적인 존야: 체력이 최대치의 이 비율 아래로 보이면 누름",
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "현실적인 존야: 체력이 그만큼 낮은 것을 보고 누르기까지의 초 (평균)"
 }

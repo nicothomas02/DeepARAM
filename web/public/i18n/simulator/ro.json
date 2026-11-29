@@ -296,6 +296,6 @@
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Joacă luptele cum o fac jucătorii: reacții întârziate, sincronizare și citire imperfecte, fără să știe ce urmează. Implicit.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul simplu cu toți factorii de realism opriți, de exemplu sincronizare perfectă a obiectelor (Zhonya exact la lovitura fatală). Cel mai bun pentru compararea cifrelor brute.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: lupte realiste (rata de atac din meciuri reale, abilități direcționale evitate, abilități inamice care ratează); 0: calcul simplu, fiecare ocazie de atac folosită și fiecare lovitură nimerește",
- "realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya realist: apăsat imediat ce îți vezi Viața sub această parte din maxim",
- "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realist: secunde de la momentul în care îți vezi Viața atât de scăzută până la apăsare (în medie)"
+ "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya realist: apăsat imediat ce îți vezi Viața sub această parte din maxim",
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realist: secunde de la momentul în care îți vezi Viața atât de scăzută până la apăsare (în medie)"
 }
