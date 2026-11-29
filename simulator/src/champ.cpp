@@ -23,7 +23,7 @@ namespace mayhem {
 
 const char* const kSourceNames[SrcCount] = {"Basic attacks", "Q", "W", "E", "R", "Items and augments", "Passive"};
 
-double get(const Bag& b, const std::string& key, double fallback) {
+double get(const Bag& b, std::string_view key, double fallback) {
     auto it = b.find(key);
     return it == b.end() ? fallback : it->second;
 }
@@ -593,6 +593,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             lib.headliners.push_back(x);
         }
     }
+    lib.buildFindIndex();
     // A game-data dir (the PBE patch) carries its own pools; otherwise use the live ones.
     std::string poolPath = game + "/augment_pools.json";
     if (!simio::exists(poolPath)) poolPath = dir + "/augment_pools.json";
@@ -633,7 +634,23 @@ void Library::setCombo(ChampionKit& c, const std::string& combo) {
     c.combo = out;
 }
 
+void Library::buildFindIndex() {
+    findIndex.clear();
+    // The first champion with a key wins, as in the scan below.
+    for (size_t i = 0; i < champions.size(); ++i) {
+        const ChampionKit& c = champions[i];
+        findIndex.emplace(lower(c.id), i);
+        findIndex.emplace(lower(c.name), i);
+        findIndex.emplace(std::to_string(c.championId), i);
+    }
+}
+
 const ChampionKit* Library::find(const std::string& nameOrId) const {
+    if (!findIndex.empty()) {
+        // A key matches a champion's id or name (lowercased) or its number (exactly, digits have no case).
+        const auto it = findIndex.find(lower(nameOrId));
+        return it == findIndex.end() || it->second >= champions.size() ? nullptr : &champions[it->second];
+    }
     const std::string want = lower(nameOrId);
     for (const auto& c : champions)
         if (lower(c.id) == want || lower(c.name) == want || std::to_string(c.championId) == nameOrId) return &c;
