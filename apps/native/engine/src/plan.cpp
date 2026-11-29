@@ -438,7 +438,7 @@ struct PlanRun {
       return Val(false);
     }
     const Val slot = r.get("slot"), gain = r.get("gain");
-    return !slot.is_null() && (gain.is_null() || gain.num() >= CONVERTER_GAIN) ? slot : Val(false);
+    return !slot.is_null() && (gain.is_null() || gain.num() >= sim_gain_bar(r.get("se"))) ? slot : Val(false);
   }
   bool own_rush(double a, double i) const {
     if (!rule("ownAugmentRush") || ownIds.has(owned_id(i)) || boughtIds.has(owned_id(i))) return true;
@@ -1107,7 +1107,7 @@ void PlanRun::augment_rush() {
       std::vector<Top> cands;
       for (const auto& [i, v] : js::coalesce(AUGMENT_SHIFT().get(a), Val::obj()).entries()) {
         const double ni = Val(i).num_coerce();
-        if (v.get(4).num() >= RUSH_Z_BUILD && v.get(5).num() >= RUSH_Z_EARLY && v.get(0).num() >= RUSH_LIFT && k.get("recipes").get(i).truthy() &&
+        if (rush_pass(a, ni, v) && v.get(0).num() >= RUSH_LIFT && k.get("recipes").get(i).truthy() &&
             kit_fit(ni) && own_rush(a, ni))
           cands.push_back({i, v});
       }
@@ -1264,7 +1264,7 @@ void PlanRun::converters() {
       if (!rule("augmentItemsEarly")) return true;
       const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
       const Val v = tbl.get(i);
-      return v.truthy() && v.get(4).num() >= RUSH_Z_BUILD && v.get(5).num() >= RUSH_Z_EARLY;
+      return v.truthy() && rush_pass(a, i, v);
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
     auto pays = [&](double i) {
@@ -2159,7 +2159,7 @@ void PlanRun::swaps_in_path() {
       for (const Val& a : each(augs)) {
         const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(sv(a)), AUGMENT_SHIFT().get(a.num_coerce() + 1000)), Val::obj());
         const Val v = tbl.get(owned_id(id));
-        if (v.truthy() && v.get(4).num() >= RUSH_Z_BUILD && v.get(5).num() >= RUSH_Z_EARLY) { early = true; break; }
+        if (v.truthy() && rush_pass(a.num_coerce(), owned_id(id), v)) { early = true; break; }
       }
       if (!early) {
         at = std::min(static_cast<double>(core0.size()), static_cast<double>(path.size()));

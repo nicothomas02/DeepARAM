@@ -662,6 +662,67 @@ const Val& AUGMENT_SHIFT() {
 
 void shift_table_for(double frontliners) { g_shift.store(frontliners >= 2 ? &SHIFT_VS_FRONT() : &SHIFT_VS_SQUISHY()); }
 
+double sim_gain_bar(const Val& se) {
+  if (!(rule("simNoise") && !se.nullish())) return CONVERTER_GAIN;
+  const double s2 = 2 * se.num_coerce();
+  return std::isnan(s2) ? s2 : std::max(SIM_GAIN_FLOOR, s2);  // Math.max: NaN wins
+}
+
+namespace {
+/** Complementary error function (Numerical Recipes erfcc), with V8's Math.exp. */
+double erfc_nr(double x) {
+  const double z = std::fabs(x), t = 1 / (1 + 0.5 * z);
+  const double r = t * js::math_exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807
+    + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? r : 2 - r;
+}
+constexpr double JS_SQRT2 = 1.4142135623730951;
+std::vector<Val> shift_rows() {
+  std::vector<Val> rows;
+  for (const auto& [a, m] : SHIFT_ALL().entries()) for (const auto& [i, v] : m.entries()) rows.push_back(v);
+  return rows;
+}
+}  // namespace
+
+double bh_bar(const std::vector<Val>& zs, double q) {
+  std::vector<double> s;
+  for (const Val& z : zs) if (z.is_num() && std::isfinite(z.num())) s.push_back(z.num());  // Number.isFinite
+  js::sort_by(s, [](double a, double b) { return b - a; });
+  double bar = std::numeric_limits<double>::infinity();
+  const double n = static_cast<double>(s.size());
+  for (size_t r = 0; r < s.size(); ++r)
+    if (0.5 * erfc_nr(s[r] / JS_SQRT2) <= (q * (static_cast<double>(r) + 1)) / n) bar = s[r];
+  return bar;
+}
+double FDR_Z_BUILD() {
+  static const double v = [] {
+    std::vector<Val> zs;
+    for (const Val& r : shift_rows()) zs.push_back(r.get(4));
+    return bh_bar(zs);
+  }();
+  return v;
+}
+double FDR_Z_EARLY() {
+  static const double v = [] {
+    std::vector<Val> zs;
+    const double bar = FDR_Z_BUILD();
+    for (const Val& r : shift_rows()) if (r.get(4).num_coerce() >= bar) zs.push_back(r.get(5));
+    return bh_bar(zs);
+  }();
+  return v;
+}
+RushBars rush_bars(double a, double i) {
+  if (!rule("pairFdr")) return {RUSH_Z_BUILD, RUSH_Z_EARLY};
+  const Ids* u1 = UPGRADES().find(a);
+  const Ids* u2 = UPGRADES().find(std::fmod(a, 1000) + 1000);
+  const bool up = (u1 && includes(*u1, i)) || (u2 && includes(*u2, i));
+  return {FDR_Z_BUILD(), up ? -std::numeric_limits<double>::infinity() : FDR_Z_EARLY()};
+}
+bool rush_pass(double a, double i, const Val& v) {
+  const RushBars b = rush_bars(a, i);
+  return v.get(4).num_coerce() >= b.build && v.get(5).num_coerce() >= b.early;
+}
+
 const Val& OWNER_AUGMENT_ITEMS() {
   static const Val v = Val::obj({{"aurora", Val::obj({{"1029", Val::arr({3115})}})}});
   return v;

@@ -159,6 +159,20 @@ inline constexpr double KIT_PAIR_LIFT = 0.2;
 inline constexpr double CONVERTER_GAIN = 2;
 inline constexpr double SHIFT_ORDER_GAIN = 8;
 inline constexpr double RUSH_Z_BUILD = 3, RUSH_Z_EARLY = 2, RUSH_LIFT = 0.15;
+/** simNoise floor: under a 1% gap the simulator orders items like real games no better than a coin flip. */
+inline constexpr double SIM_GAIN_FLOOR = 1;
+/** simGainBar(se): the gain a simulator result must reach to count (simNoise), else CONVERTER_GAIN. */
+double sim_gain_bar(const Val& se);
+/** pairFdr false-discovery rate. */
+inline constexpr double PAIR_FDR_Q = 0.05;
+/** bhBar: Benjamini-Hochberg bar among one-sided z scores (Infinity: none). Takes JS values: non-finite are skipped. */
+double bh_bar(const std::vector<Val>& zs, double q = PAIR_FDR_Q);
+double FDR_Z_BUILD();
+double FDR_Z_EARLY();
+struct RushBars { double build, early; };
+RushBars rush_bars(double a, double i);
+/** rushPass(a, i, v): v[4] >= build bar && v[5] >= early bar. */
+bool rush_pass(double a, double i, const Val& v);
 inline constexpr double SHIFT_SWAP_MIN = 0.1;
 inline constexpr double MIN_HOLDERS = 50;
 inline constexpr double START_GOLD = 1400;

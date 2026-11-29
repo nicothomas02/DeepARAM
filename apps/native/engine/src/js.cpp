@@ -1,6 +1,7 @@
 #include "js.hpp"
 
 #include <cctype>
+#include <cstdint>
 #include <charconv>
 #include <cstdio>
 #include <cstdlib>
@@ -267,6 +268,70 @@ std::string to_fixed(double x, int f) {
   ipart = nz == std::string::npos ? "0" : ipart.substr(nz);
   std::string out = ipart + (f > 0 ? "." + fpart : "");
   return (neg ? "-" : "") + out;
+}
+
+// V8's ieee754::exp (fdlibm e_exp.c, plus exp(1) == Math.E). Every step is a plain IEEE double operation, so with
+// -ffp-contract=off / fp:precise it gives the same bits everywhere.
+double math_exp(double x) {
+  static const double one = 1.0, halF[2] = {0.5, -0.5}, huge = 1.0e+300, twom1000 = 9.33263618503218878990e-302,
+                      o_threshold = 7.09782712893383973096e+02, u_threshold = -7.45133219101941108420e+02,
+                      ln2HI[2] = {6.93147180369123816490e-01, -6.93147180369123816490e-01},
+                      ln2LO[2] = {1.90821492927058770002e-10, -1.90821492927058770002e-10},
+                      invln2 = 1.44269504088896338700e+00, P1 = 1.66666666666666019037e-01,
+                      P2 = -2.77777777770155933842e-03, P3 = 6.61375632143793436117e-05,
+                      P4 = -1.65339022054652515390e-06, P5 = 4.13813679705723846039e-08,
+                      E = 2.718281828459045;
+  uint64_t bits;
+  std::memcpy(&bits, &x, sizeof bits);
+  uint32_t hx = static_cast<uint32_t>(bits >> 32);
+  const uint32_t lx = static_cast<uint32_t>(bits);
+  const int xsb = static_cast<int>((hx >> 31) & 1);
+  hx &= 0x7fffffff;
+  double hi = 0, lo = 0;
+  int k = 0;
+  if (hx >= 0x40862E42) {
+    if (hx >= 0x7ff00000) {
+      if (((hx & 0xfffff) | lx) != 0) return x + x;
+      return xsb == 0 ? x : 0.0;
+    }
+    if (x > o_threshold) return huge * huge;
+    if (x < u_threshold) return twom1000 * twom1000;
+  }
+  if (hx > 0x3fd62e42) {
+    if (hx < 0x3FF0A2B2) {
+      if (x == 1.0) return E;
+      hi = x - ln2HI[xsb];
+      lo = ln2LO[xsb];
+      k = 1 - xsb - xsb;
+    } else {
+      k = static_cast<int>(invln2 * x + halF[xsb]);
+      const double t = k;
+      hi = x - t * ln2HI[0];
+      lo = t * ln2LO[0];
+    }
+    x = hi - lo;
+  } else if (hx < 0x3e300000) {
+    if (huge + x > one) return one + x;
+  } else {
+    k = 0;
+  }
+  const double t = x * x;
+  double twopk;
+  if (k >= -1021) {
+    const uint64_t b = static_cast<uint64_t>(0x3ff00000 + (k << 20)) << 32;
+    std::memcpy(&twopk, &b, sizeof twopk);
+  } else {
+    const uint64_t b = static_cast<uint64_t>(0x3ff00000 + ((k + 1000) << 20)) << 32;
+    std::memcpy(&twopk, &b, sizeof twopk);
+  }
+  const double c = x - t * (P1 + t * (P2 + t * (P3 + t * (P4 + t * P5))));
+  if (k == 0) return one - ((x * c) / (c - 2.0) - x);
+  const double y = one - ((lo - (x * c) / (2.0 - c)) - hi);
+  if (k >= -1021) {
+    if (k == 1024) return y * 2.0 * 8.98846567431157953865e+307;  // 0x1p1023
+    return y * twopk;
+  }
+  return y * twopk * twom1000;
 }
 
 double math_round(double x) {

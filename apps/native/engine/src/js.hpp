@@ -149,6 +149,8 @@ std::string stringify(const Val& v);
 // ---- operators the engine uses ----
 /** Math.round: half up toward +Infinity. */
 double math_round(double x);
+/** Math.exp exactly as V8 computes it (fdlibm e_exp.c, base/ieee754.cc), so native and WASM agree with node bit for bit. */
+double math_exp(double x);
 /** a === b (objects and arrays by reference). */
 bool strict_eq(const Val& x, const Val& y);
 /** SameValueZero (Array.prototype.includes). */
