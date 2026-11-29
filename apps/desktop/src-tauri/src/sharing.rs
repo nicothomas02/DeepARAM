@@ -63,6 +63,12 @@ struct State {
     seat_ok: bool,
     /// A player who already shared was asked once after a game whether to add the seat (yes or no).
     seat_asked: bool,
+    /// The player agreed to the wording that also shares the augment cards DeepARAM read on their screen each round
+    /// (rerolls included), with which of the ten players they were (Nico 2026-11-28: real offer rates per augment and
+    /// champion). Sent only with the seat; players who agreed before that wording are asked once in the review.
+    offers_ok: bool,
+    /// A sharer was asked once after a game whether to add the cards (yes or no).
+    offers_asked: bool,
     /// The one look further back since sharing was last turned on is done.
     backfilled: bool,
     /// The player's own line from each recent Mayhem game, newest last, kept on this computer only: what the
@@ -182,7 +188,7 @@ pub fn my_trends(app: AppHandle) -> Value {
     if !st.enabled {
         return json!({ "sharing": false, "games": [] });
     }
-    json!({ "sharing": true, "games": st.trends, "seat": st.seat_ok, "seatAsked": st.seat_asked })
+    json!({ "sharing": true, "games": st.trends, "seat": st.seat_ok, "seatAsked": st.seat_asked, "offers": st.offers_ok, "offersAsked": st.offers_asked })
 }
 
 /// The signed-in player's own line from a full match-history game, found by their puuid. None when they aren't in it.
@@ -222,10 +228,14 @@ pub fn own_line(game: &Value, puuid: &str) -> Option<Trend> {
 
 /// Called from ui/share.html with the player's answer.
 #[tauri::command]
-pub fn share_choice(app: AppHandle, enabled: bool, seat: Option<bool>) {
+pub fn share_choice(app: AppHandle, enabled: bool, seat: Option<bool>, offers: Option<bool>) {
     // ui/share.html and the review's invitation list "which of the ten players you were" as shared, so yes covers the
-    // seat too; a yes from a place that doesn't say so passes seat: false.
-    app.state::<Sharing>().update(|s| s.seat_ok = enabled && seat.unwrap_or(true));
+    // seat too; a yes from a place that doesn't say so passes seat: false. The augment cards go only from places whose
+    // wording lists them (offers: true).
+    app.state::<Sharing>().update(|s| {
+        s.seat_ok = enabled && seat.unwrap_or(true);
+        s.offers_ok = s.seat_ok && offers.unwrap_or(false);
+    });
     set(&app, enabled);
     if let Some(win) = app.get_webview_window("share") {
         let _ = win.close();
@@ -239,6 +249,59 @@ pub fn seat_choice(app: AppHandle, ok: bool) {
         s.seat_ok = ok && s.enabled;
         s.seat_asked = true;
     });
+}
+
+/// A sharer's answer to the review's one-time question about also sharing the augment cards read on their screen.
+#[tauri::command]
+pub fn offers_choice(app: AppHandle, ok: bool) {
+    app.state::<Sharing>().update(|s| {
+        s.offers_ok = ok && s.enabled && s.seat_ok;
+        s.offers_asked = true;
+    });
+}
+
+/// One game's augment cards as the app read them: when it started (Unix seconds) and each read, in order:
+/// [game seconds, champion level, [card ids left to right]] (a reroll shows as the next read with one card changed).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct GameOffers {
+    pub start: u64,
+    pub reads: Vec<(u64, u64, Vec<i64>)>,
+}
+
+/// How many games' card reads are kept on this computer to go with their shared game.
+const KEEP_OFFERS: usize = 30;
+/// A game's card reads go with the shared game that started within this many seconds of them (the game is created
+/// when loading starts; the app sees it once the game runs).
+const OFFERS_WITHIN: u64 = 900;
+
+fn offers_file(app: &AppHandle) -> PathBuf {
+    app.path().app_data_dir().unwrap_or_else(|_| PathBuf::from(".")).join("offers.json")
+}
+
+/// Keeps a finished game's card reads for sharing, only for a sharer who agreed to share them.
+pub fn keep_offers(app: &AppHandle, game: GameOffers) {
+    let ok = {
+        let st = app.state::<Sharing>();
+        let s = st.state.lock().unwrap();
+        s.enabled && s.seat_ok && s.offers_ok
+    };
+    if !ok || game.reads.is_empty() {
+        return;
+    }
+    let file = offers_file(app);
+    let mut all: Vec<GameOffers> = fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    all.push(game);
+    let extra = all.len().saturating_sub(KEEP_OFFERS);
+    all.drain(..extra);
+    if let Ok(json) = serde_json::to_vec(&all) {
+        let _ = fs::write(&file, json);
+    }
+}
+
+/// The card reads of the game created at `created` (Unix seconds): the closest kept game within OFFERS_WITHIN.
+pub fn offers_for(all: &[GameOffers], created: u64) -> Option<&GameOffers> {
+    all.iter().filter(|g| g.start.abs_diff(created) <= OFFERS_WITHIN).min_by_key(|g| g.start.abs_diff(created))
 }
 
 /// Asks once, a moment after the first launch, whether the player wants to share.
@@ -261,7 +324,7 @@ fn open_question(app: &AppHandle) {
     }
     let _ = WebviewWindowBuilder::new(app, "share", WebviewUrl::App("share.html".into()))
         .title("See your trends")
-        .inner_size(460.0, 800.0)
+        .inner_size(460.0, 860.0)
         .resizable(false)
         .minimizable(false)
         .maximizable(false)
@@ -304,11 +367,16 @@ pub fn watch(app: AppHandle) {
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
             let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
-            let (backfilled, seat_ok) = {
+            let (backfilled, seat_ok, offers_ok) = {
                 let s = sharing.state.lock().unwrap();
-                (s.backfilled, s.seat_ok)
+                (s.backfilled, s.seat_ok, s.offers_ok)
             };
             let seat = if seat_ok { me.as_deref() } else { None };
+            let kept: Vec<GameOffers> = if seat_ok && offers_ok {
+                fs::read(offers_file(&app)).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default()
+            } else {
+                Vec::new()
+            };
             let Some(recent) = recent_mayhem(&lcu, if backfilled { RECENT } else { BACKFILL }) else { continue };
             let mut ids: Vec<u64> = pending.iter().map(|(id, _)| *id).collect();
             // Trends only want the newest games; older ones are read just to be sent.
@@ -332,7 +400,8 @@ pub fn watch(app: AppHandle) {
                         continue;
                     }
                     done.push(id);
-                    if let Some(clean) = anonymise(&game, seat) {
+                    let created = game["gameCreation"].as_u64().unwrap_or(0) / 1000;
+                    if let Some(clean) = anonymise(&game, seat, offers_for(&kept, created)) {
                         games.push(clean);
                     }
                 }
@@ -479,7 +548,7 @@ fn platform_for(region: &str) -> Option<&'static str> {
 /// by position. With `seat` (the sharer's puuid, only when they agreed to it), `me` says which player in that order
 /// is the sharer: an index, never a name or id. None when the game is missing what makes it usable. Mirrors
 /// importer/mayhem_import.py.
-fn anonymise(game: &Value, seat: Option<&str>) -> Option<Value> {
+fn anonymise(game: &Value, seat: Option<&str>, offers: Option<&GameOffers>) -> Option<Value> {
     let id = game["gameId"].as_u64()?;
     let version: Vec<&str> = game["gameVersion"].as_str()?.split('.').collect();
     let created = game["gameCreation"].as_u64().filter(|c| *c > 0)?;
@@ -549,6 +618,10 @@ fn anonymise(game: &Value, seat: Option<&str>) -> Option<Value> {
     });
     if let Some(i) = me {
         out["me"] = json!(i);
+        // the sharer's own augment cards, read off their screen (only with the seat: an offer belongs to a champion)
+        if let Some(o) = offers.filter(|o| !o.reads.is_empty()) {
+            out["offers"] = json!(o.reads);
+        }
     }
     Some(out)
 }
@@ -786,7 +859,7 @@ mod tests {
             ],
             "teams": [{"teamId": 100, "win": "Win", "towerKills": 4}, {"teamId": 200, "win": "Fail"}]
         });
-        let clean = anonymise(&game, None).unwrap();
+        let clean = anonymise(&game, None, None).unwrap();
         let text = clean.to_string();
         for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
             assert!(!text.contains(secret), "{secret} leaked: {text}");
@@ -800,12 +873,28 @@ mod tests {
         assert_eq!(clean["teams"][0]["win"], true);
         assert!(clean.get("me").is_none());
         // Agreed to share the seat: only an index into the fixed order, still no names or ids.
-        let seated = anonymise(&game, Some("abc-123")).unwrap();
+        let seated = anonymise(&game, Some("abc-123"), None).unwrap();
         assert_eq!(seated["me"], 0);
         let text = seated.to_string();
         for secret in ["Someone", "abc-123", "puuid", "summoner", "accountId", "gameName", "participantId"] {
             assert!(!text.contains(secret), "{secret} leaked: {text}");
         }
-        assert!(anonymise(&game, Some("stranger")).unwrap().get("me").is_none());
+        assert!(anonymise(&game, Some("stranger"), None).unwrap().get("me").is_none());
+        // The sharer's augment cards go with the seat, never without it.
+        let reads = GameOffers { start: 1_795_132_860, reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])] };
+        let with = anonymise(&game, Some("abc-123"), Some(&reads)).unwrap();
+        assert_eq!(with["offers"], json!([[9, 3, [1012, 1205, 1044]], [14, 3, [1012, 1300, 1044]]]));
+        assert!(anonymise(&game, None, Some(&reads)).unwrap().get("offers").is_none());
+        assert!(anonymise(&game, Some("stranger"), Some(&reads)).unwrap().get("offers").is_none());
+    }
+
+    #[test]
+    fn card_reads_go_with_the_game_that_started_nearest() {
+        let a = GameOffers { start: 1_000_000, reads: vec![(5, 3, vec![1, 2, 3])] };
+        let b = GameOffers { start: 1_002_000, reads: vec![(5, 3, vec![4, 5, 6])] };
+        let all = vec![a.clone(), b.clone()];
+        assert_eq!(offers_for(&all, 999_880), Some(&a)); // created 2 min before the app saw it
+        assert_eq!(offers_for(&all, 1_001_900), Some(&b));
+        assert_eq!(offers_for(&all, 1_500_000), None);
     }
 }

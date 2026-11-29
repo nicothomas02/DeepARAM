@@ -187,5 +187,7 @@
  "Top picker": "Ales cel mai des de",
  "The champion who picks this augment most often.": "Campionul care alege cel mai des acest augment.",
  "Used for": "La ce folosește",
- "What it's for, in the Mayhem shop's own words.": "La ce folosește, în cuvintele magazinului din Mayhem."
+ "What it's for, in the Mayhem shop's own words.": "La ce folosește, în cuvintele magazinului din Mayhem.",
+ "Best with": "Cel mai bine cu",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Cei mai buni trei coechipieri ai fiecărui campion după creșterea ratei de victorie: cât de mult câștigă împreună peste ce prezic propriile rate. Doar coechipieri prezenți în cel puțin 0,8% din meciurile sale (ca pe paginile campionilor)."
 }

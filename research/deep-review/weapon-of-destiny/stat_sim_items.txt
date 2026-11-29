@@ -1,0 +1,170 @@
+Aatrox        (bruiser): Eclipse +12.0, Death's Dance +11.7, Hubris +11.0, Voltaic Cyclosword +11.0   | players' usual Weapon: Endless Hunger
+Ahri          (damage): Rabadon's Deathcap +21.2, Banshee's Veil +12.8, Zhonya's Hourglass +12.6, Shadowflame +12.5   | players' usual Weapon: Rabadon's Deathcap
+Akali         (damage): Shadowflame +13.8, Rabadon's Deathcap +13.5, Stormsurge +9.9, Hextech Gunblade +9.2   | players' usual Weapon: Hextech Gunblade
+Akshan        (damage): Serpent's Fang +24.1, Hubris +19.4, Voltaic Cyclosword +19.4, Axiom Arc +19.4   | players' usual Weapon: Endless Hunger
+Alistar       (frontline): Jak'Sho, The Protean +12.5, Kaenic Rookern +12.2, Randuin's Omen +11.2, Thornmail +11.2   | players' usual Weapon: Heartsteel
+Ambessa       (damage): Serpent's Fang +18.3, Hubris +16.8, Voltaic Cyclosword +16.8, Profane Hydra +16.8   | players' usual Weapon: Endless Hunger
+Amumu         (frontline): Heartsteel +22.3, Warmog's Armor +22.3, Randuin's Omen +21.6, Thornmail +21.6   | players' usual Weapon: Heartsteel
+Anivia        (damage): Shadowflame +26.1, Rabadon's Deathcap +20.5, Stormsurge +17.9, Void Staff +16.3   | players' usual Weapon: Stormsurge
+Annie         (damage): Rabadon's Deathcap +21.4, Shadowflame +17.8, Void Staff +13.0, Imperial Mandate +12.6   | players' usual Weapon: Shadowflame
+Aphelios      (damage): Serpent's Fang +27.8, The Collector +24.6, Terminus +21.8, Yun Tal Wildarrows +21.8   | players' usual Weapon: Lord Dominik's Regards
+Ashe          (damage): Serpent's Fang +20.0, Immortal Shieldbow +19.7, Hexoptics C44 +19.7, Terminus +17.5   | players' usual Weapon: Horizon Focus
+AurelionSol   (damage): Shadowflame +20.6, Rabadon's Deathcap +16.0, Stormsurge +13.9, Void Staff +12.8   | players' usual Weapon: Liandry's Torment
+Aurora        (damage): Rabadon's Deathcap +22.9, Horizon Focus +15.2, Banshee's Veil +14.3, Zhonya's Hourglass +14.2   | players' usual Weapon: Stormsurge
+Azir          (bruiser): Rabadon's Deathcap +16.3, Banshee's Veil +14.8, Shadowflame +14.3, Zhonya's Hourglass +13.6   | players' usual Weapon: Shadowflame
+Belveth       (damage): Terminus +15.4, Yun Tal Wildarrows +15.4, Serpent's Fang +14.8, Immortal Shieldbow +14.3   | players' usual Weapon: Endless Hunger
+Blitzcrank    (support): Hubris +0.0, Rite of Ruin +0.0, Abyssal Mask +0.0, Bloodletter's Curse +0.0   | players' usual Weapon: Heartsteel
+Brand         (damage): Shadowflame +17.0, Rabadon's Deathcap +12.4, Stormsurge +11.2, Luden's Echo +10.7   | players' usual Weapon: Liandry's Torment
+Braum         (frontline): Jak'Sho, The Protean +12.1, Kaenic Rookern +11.9, Randuin's Omen +11.3, Thornmail +11.3   | players' usual Weapon: Heartsteel
+Briar         (damage): Serpent's Fang +22.0, The Collector +19.0, Hubris +18.5, Voltaic Cyclosword +18.5   | players' usual Weapon: Endless Hunger
+Caitlyn       (damage): Serpent's Fang +23.0, Endless Hunger +19.3, Terminus +18.6, Yun Tal Wildarrows +18.6   | players' usual Weapon: Blade of The Ruined King
+Camille       (damage): Serpent's Fang +10.8, The Collector +10.3, Hubris +9.0, Voltaic Cyclosword +9.0   | players' usual Weapon: Endless Hunger
+Cassiopeia    (damage): Shadowflame +20.4, Rod of Ages +18.5, Luden's Echo +17.6, Malignance +17.6   | players' usual Weapon: Stormsurge
+Chogath       (bruiser): Kaenic Rookern +15.5, Jak'Sho, The Protean +13.4, Heartsteel +12.8, Warmog's Armor +12.8   | players' usual Weapon: Heartsteel
+Corki         (damage): Terminus +23.2, Yun Tal Wildarrows +23.2, Serpent's Fang +20.4, Stormrazor +17.8   | players' usual Weapon: Endless Hunger
+Darius        (bruiser): Heartsteel +13.4, Warmog's Armor +13.4, Sterak's Gage +13.4, Randuin's Omen +13.1   | players' usual Weapon: Endless Hunger
+Diana         (damage): Rabadon's Deathcap +26.2, Nashor's Tooth +23.6, Dusk and Dawn +19.2, Shadowflame +18.9   | players' usual Weapon: Heartsteel
+DrMundo       (bruiser): Heartsteel +12.2, Warmog's Armor +12.2, Sterak's Gage +12.2, Kaenic Rookern +11.4   | players' usual Weapon: Heartsteel
+Draven        (damage): Wit's End +14.8, Yun Tal Wildarrows +14.6, Blade of The Ruined King +12.4, Stormrazor +11.8   | players' usual Weapon: Endless Hunger
+Ekko          (damage): Rabadon's Deathcap +19.4, Shadowflame +15.0, Horizon Focus +14.8, Hextech Gunblade +12.4   | players' usual Weapon: Stormsurge
+Elise         (damage): Rabadon's Deathcap +21.5, Horizon Focus +17.4, Nashor's Tooth +16.4, Banshee's Veil +14.2   | players' usual Weapon: Stormsurge
+Evelynn       (damage): Rabadon's Deathcap +19.0, Shadowflame +14.9, Hextech Gunblade +14.0, Infinity Edge +12.6   | players' usual Weapon: Stormsurge
+Ezreal        (damage): Endless Hunger +18.2, Hextech Gunblade +17.0, Shadowflame +16.5, Rabadon's Deathcap +14.6   | players' usual Weapon: Endless Hunger
+FiddleSticks  (bruiser): Shadowflame +11.5, Banshee's Veil +11.2, Kaenic Rookern +10.8, Rabadon's Deathcap +10.7   | players' usual Weapon: Void Staff
+Fiora         (damage): Serpent's Fang +17.7, The Collector +16.3, Yun Tal Wildarrows +15.3, Lord Dominik's Regards +14.5   | players' usual Weapon: Endless Hunger
+Fizz          (damage): Endless Hunger +18.6, Hextech Gunblade +16.2, Shadowflame +14.4, Rabadon's Deathcap +11.5   | players' usual Weapon: Shadowflame
+Galio         (frontline): Kaenic Rookern +19.2, Jak'Sho, The Protean +17.0, Abyssal Mask +14.5, Hollow Radiance +14.5   | players' usual Weapon: Jak'Sho, The Protean
+Gangplank     (bruiser): Endless Hunger +23.9, Bloodthirster +17.8, Hextech Gunblade +16.0, Mercurial Scimitar +15.8   | players' usual Weapon: Endless Hunger
+Garen         (bruiser): Endless Hunger +26.4, Bloodthirster +22.2, Mercurial Scimitar +18.9, Heartsteel +17.7   | players' usual Weapon: Endless Hunger
+Gnar          (bruiser): Heartsteel +18.0, Warmog's Armor +18.0, Sterak's Gage +18.0, Randuin's Omen +17.3   | players' usual Weapon: Endless Hunger
+Gragas        (frontline): Heartsteel +21.4, Warmog's Armor +21.4, Kaenic Rookern +20.4, Randuin's Omen +20.2   | players' usual Weapon: Stormsurge
+Graves        (bruiser): Wit's End +15.3, Yun Tal Wildarrows +13.6, Experimental Hexplate +12.7, Kaenic Rookern +12.2   | players' usual Weapon: Endless Hunger
+Gwen          (damage): Rabadon's Deathcap +25.2, Shadowflame +19.8, Stormsurge +15.6, Banshee's Veil +15.6   | players' usual Weapon: Hextech Gunblade
+Hecarim       (damage): Serpent's Fang +16.4, The Collector +13.4, Hubris +12.8, Voltaic Cyclosword +12.8   | players' usual Weapon: Endless Hunger
+Heimerdinger  (bruiser): Hextech Gunblade +14.6, Heartsteel +12.9, Warmog's Armor +12.9, Kaenic Rookern +12.9   | players' usual Weapon: Shadowflame
+Hwei          (damage): Shadowflame +14.5, Rabadon's Deathcap +13.0, Horizon Focus +11.8, Imperial Mandate +11.8   | players' usual Weapon: Stormsurge
+Illaoi        (bruiser): Randuin's Omen +12.9, Thornmail +12.9, Endless Hunger +12.3, Jak'Sho, The Protean +12.0   | players' usual Weapon: Endless Hunger
+Irelia        (damage): Serpent's Fang +11.4, The Collector +11.1, Immortal Shieldbow +9.4, Lord Dominik's Regards +9.1   | players' usual Weapon: Endless Hunger
+Janna         (support): Dawncore +19.3, Rabadon's Deathcap +14.6, Staff of Flowing Water +13.8, Redemption +13.8   | players' usual Weapon: Dawncore
+JarvanIV      (damage): Serpent's Fang +18.7, Hubris +15.1, Voltaic Cyclosword +15.1, Profane Hydra +15.1   | players' usual Weapon: Endless Hunger
+Jax           (damage): The Collector +9.8, Serpent's Fang +9.3, Lord Dominik's Regards +8.4, Mortal Reminder +8.4   | players' usual Weapon: Endless Hunger
+Jayce         (frontline): Heartsteel +24.2, Warmog's Armor +24.2, Sterak's Gage +24.2, Kaenic Rookern +23.6   | players' usual Weapon: Endless Hunger
+Jhin          (damage): Serpent's Fang +15.6, The Collector +15.5, Stormrazor +13.0, Endless Hunger +13.0   | players' usual Weapon: Endless Hunger
+Jinx          (damage): Endless Hunger +36.0, Bloodthirster +35.6, Blade of The Ruined King +32.6, Serpent's Fang +31.5   | players' usual Weapon: Blade of The Ruined King
+KSante        (frontline): Kaenic Rookern +16.0, Jak'Sho, The Protean +13.9, Heartsteel +11.7, Warmog's Armor +11.7   | players' usual Weapon: Jak'Sho, The Protean
+Kaisa         (damage): Terminus +16.9, Yun Tal Wildarrows +16.9, Guinsoo's Rageblade +16.0, Endless Hunger +15.4   | players' usual Weapon: Blade of The Ruined King
+Kalista       (damage): The Collector +18.9, Immortal Shieldbow +18.8, Hexoptics C44 +18.8, Serpent's Fang +17.9   | players' usual Weapon: Blade of The Ruined King
+Karma         (support): Sword of Blossoming Dawn +0.0, Rite of Ruin +0.0, Abyssal Mask +0.0, Bloodletter's Curse +0.0   | players' usual Weapon: Dawncore
+Karthus       (damage): Shadowflame +24.1, Rabadon's Deathcap +17.2, Stormsurge +16.3, Void Staff +11.2   | players' usual Weapon: Shadowflame
+Kassadin      (damage): Shadowflame +19.6, Rabadon's Deathcap +14.6, Stormsurge +13.4, Luden's Echo +12.6   | players' usual Weapon: Malignance
+Katarina      (damage): Rabadon's Deathcap +11.0, Shadowflame +10.2, Guinsoo's Rageblade +9.7, Hextech Gunblade +9.4   | players' usual Weapon: Endless Hunger
+Kayle         (bruiser): Rabadon's Deathcap +16.5, Banshee's Veil +13.3, Zhonya's Hourglass +12.7, Liandry's Torment +12.5   | players' usual Weapon: Dusk and Dawn
+Kayn          (damage): Serpent's Fang +27.5, The Collector +26.3, Immortal Shieldbow +21.5, Hubris +20.7   | players' usual Weapon: Endless Hunger
+Kennen        (bruiser): Heartsteel +17.3, Liandry's Torment +14.3, Rylai's Crystal Scepter +14.3, Banshee's Veil +13.6   | players' usual Weapon: Stormsurge
+Khazix        (damage): Serpent's Fang +26.4, The Collector +25.5, Immortal Shieldbow +21.5, Hubris +20.5   | players' usual Weapon: Endless Hunger
+Kindred       (damage): Serpent's Fang +24.5, Terminus +23.0, Yun Tal Wildarrows +23.0, The Collector +19.8   | players' usual Weapon: Blade of The Ruined King
+Kled          (damage): Serpent's Fang +18.8, The Collector +17.2, Heartsteel +16.2, Warmog's Armor +16.2   | players' usual Weapon: Heartsteel
+KogMaw        (damage): Endless Hunger +18.9, Terminus +16.7, Yun Tal Wildarrows +16.7, Immortal Shieldbow +16.0   | players' usual Weapon: Blade of The Ruined King
+Leblanc       (damage): Rabadon's Deathcap +32.0, Horizon Focus +19.3, Luden's Echo +18.1, Malignance +18.1   | players' usual Weapon: Stormsurge
+LeeSin        (damage): Serpent's Fang +19.6, The Collector +19.5, Immortal Shieldbow +18.5, Lord Dominik's Regards +16.7   | players' usual Weapon: Endless Hunger
+Leona         (frontline): Kaenic Rookern +15.2, Jak'Sho, The Protean +13.4, Force of Nature +10.0, Abyssal Mask +9.8   | players' usual Weapon: Jak'Sho, The Protean
+Lillia        (bruiser): Banshee's Veil +14.6, Zhonya's Hourglass +13.8, Rabadon's Deathcap +13.6, Jak'Sho, The Protean +13.5   | players' usual Weapon: Liandry's Torment
+Lissandra     (damage): Shadowflame +15.6, Rabadon's Deathcap +14.3, Stormsurge +11.5, Void Staff +9.7   | players' usual Weapon: Stormsurge
+Locke         (damage): Rabadon's Deathcap +19.1, Shadowflame +18.3, Stormsurge +13.3, Nashor's Tooth +12.7   | players' usual Weapon: Stormsurge
+Lucian        (damage): Serpent's Fang +22.0, Terminus +17.5, Yun Tal Wildarrows +17.5, The Collector +16.9   | players' usual Weapon: Endless Hunger
+Lulu          (support): Dawncore +16.1, Ardent Censer +11.0, Staff of Flowing Water +10.7, Redemption +10.7   | players' usual Weapon: Dawncore
+Lux           (damage): Rod of Ages +35.9, Luden's Echo +34.9, Malignance +34.9, Archangel's Staff +34.9   | players' usual Weapon: Malignance
+Malphite      (frontline): Heartsteel +21.7, Warmog's Armor +21.7, Randuin's Omen +21.1, Thornmail +21.1   | players' usual Weapon: Heartsteel
+Malzahar      (damage): Shadowflame +18.0, Rabadon's Deathcap +14.7, Stormsurge +11.9, Void Staff +10.3   | players' usual Weapon: Liandry's Torment
+Maokai        (frontline): Kaenic Rookern +15.9, Heartsteel +15.2, Warmog's Armor +15.2, Jak'Sho, The Protean +15.2   | players' usual Weapon: Shadowflame
+MasterYi      (damage): Serpent's Fang +21.2, The Collector +19.2, Terminus +19.0, Yun Tal Wildarrows +19.0   | players' usual Weapon: Endless Hunger
+Mel           (damage): Rabadon's Deathcap +20.1, Rod of Ages +13.9, Luden's Echo +13.3, Malignance +13.3   | players' usual Weapon: Stormsurge
+Milio         (support): Dawncore +23.2, Staff of Flowing Water +17.0, Redemption +17.0, Rabadon's Deathcap +16.8   | players' usual Weapon: Dawncore
+MissFortune   (damage): Rabadon's Deathcap +15.6, Shadowflame +13.8, Hextech Gunblade +13.6, Banshee's Veil +13.3   | players' usual Weapon: Stormsurge
+MonkeyKing    (damage): The Collector +19.5, Serpent's Fang +18.8, Immortal Shieldbow +17.5, Stormrazor +17.4   | players' usual Weapon: Endless Hunger
+Mordekaiser   (bruiser): Randuin's Omen +14.6, Thornmail +14.6, Zhonya's Hourglass +13.8, Iceborn Gauntlet +13.3   | players' usual Weapon: Liandry's Torment
+Morgana       (damage): Shadowflame +14.5, Rabadon's Deathcap +11.7, Hextech Gunblade +10.7, Stormsurge +8.9   | players' usual Weapon: Stormsurge
+Naafiri       (damage): Serpent's Fang +33.9, The Collector +29.1, Hubris +27.1, Voltaic Cyclosword +27.1   | players' usual Weapon: Endless Hunger
+Nami          (support): Dawncore +25.1, Rabadon's Deathcap +20.0, Staff of Flowing Water +18.9, Redemption +18.9   | players' usual Weapon: Dawncore
+Nasus         (bruiser): Randuin's Omen +12.4, Thornmail +12.4, Jak'Sho, The Protean +11.9, Heartsteel +11.3   | players' usual Weapon: Endless Hunger
+Nautilus      (frontline): Kaenic Rookern +15.2, Jak'Sho, The Protean +14.2, Heartsteel +13.6, Warmog's Armor +13.6   | players' usual Weapon: Heartsteel
+Neeko         (damage): Rabadon's Deathcap +16.4, Liandry's Torment +11.1, Rylai's Crystal Scepter +11.1, Banshee's Veil +11.0   | players' usual Weapon: Stormsurge
+Nidalee       (bruiser): Hextech Gunblade +15.8, Heartsteel +15.7, Warmog's Armor +15.7, Kaenic Rookern +15.4   | players' usual Weapon: Stormsurge
+Nilah         (damage): Serpent's Fang +20.5, Yun Tal Wildarrows +19.5, The Collector +15.0, Hubris +13.6   | players' usual Weapon: Endless Hunger
+Nocturne      (damage): Serpent's Fang +19.1, Spectral Cutlass +17.7, Youmuu's Ghostblade +17.7, The Collector +14.4   | players' usual Weapon: Endless Hunger
+Nunu          (frontline): Heartsteel +23.7, Warmog's Armor +23.7, Randuin's Omen +22.8, Thornmail +22.8   | players' usual Weapon: Heartsteel
+Olaf          (damage): The Collector +15.8, Serpent's Fang +15.4, Lord Dominik's Regards +13.9, Mortal Reminder +13.9   | players' usual Weapon: Endless Hunger
+Orianna       (damage): Rabadon's Deathcap +21.7, Banshee's Veil +13.6, Rod of Ages +13.3, Luden's Echo +13.3   | players' usual Weapon: Stormsurge
+Ornn          (frontline): Kaenic Rookern +15.7, Jak'Sho, The Protean +13.3, Force of Nature +10.6, Abyssal Mask +10.0   | players' usual Weapon: Jak'Sho, The Protean
+Pantheon      (damage): Serpent's Fang +25.8, Edge of Night +20.3, Hubris +19.9, Voltaic Cyclosword +19.9   | players' usual Weapon: Endless Hunger
+Poppy         (frontline): Jak'Sho, The Protean +14.5, Kaenic Rookern +14.5, Randuin's Omen +14.3, Thornmail +14.3   | players' usual Weapon: Heartsteel
+Pyke          (damage): Serpent's Fang +17.6, The Collector +16.6, Lord Dominik's Regards +15.3, Mortal Reminder +15.3   | players' usual Weapon: Youmuu's Ghostblade
+Qiyana        (damage): Serpent's Fang +24.9, The Collector +22.4, Edge of Night +18.8, Hubris +18.7   | players' usual Weapon: Endless Hunger
+Quinn         (bruiser): Wit's End +18.2, Kaenic Rookern +14.8, Terminus +14.7, Yun Tal Wildarrows +14.7   | players' usual Weapon: Blade of The Ruined King
+Rammus        (frontline): Kaenic Rookern +20.3, Jak'Sho, The Protean +16.9, Heartsteel +14.3, Warmog's Armor +14.3   | players' usual Weapon: Heartsteel
+RekSai        (damage): Heartsteel +14.2, Warmog's Armor +14.2, Sterak's Gage +14.2, Randuin's Omen +12.4   | players' usual Weapon: Heartsteel
+Rell          (frontline): Randuin's Omen +12.5, Thornmail +12.5, Jak'Sho, The Protean +12.3, Heartsteel +12.0   | players' usual Weapon: Heartsteel
+Renata        (support): Dawncore +28.3, Staff of Flowing Water +20.2, Redemption +20.2, Ardent Censer +18.6   | players' usual Weapon: Dawncore
+Renekton      (damage): Serpent's Fang +19.7, The Collector +18.6, Lord Dominik's Regards +17.1, Mortal Reminder +17.1   | players' usual Weapon: Endless Hunger
+Rengar        (damage): Endless Hunger +19.9, Bloodthirster +17.5, Serpent's Fang +15.6, Blade of The Ruined King +14.7   | players' usual Weapon: Endless Hunger
+Riven         (damage): Serpent's Fang +25.3, The Collector +21.6, Immortal Shieldbow +20.4, Endless Hunger +19.6   | players' usual Weapon: Endless Hunger
+Rumble        (damage): Horizon Focus +16.5, Rabadon's Deathcap +13.3, Bloodletter's Curse +12.9, Riftmaker +12.9   | players' usual Weapon: Stormsurge
+Ryze          (damage): Rod of Ages +28.0, Luden's Echo +27.8, Malignance +27.8, Archangel's Staff +27.8   | players' usual Weapon: Rod of Ages
+Samira        (damage): Serpent's Fang +17.7, The Collector +14.3, Edge of Night +13.7, Hubris +13.6   | players' usual Weapon: Endless Hunger
+Sejuani       (frontline): Kaenic Rookern +15.7, Jak'Sho, The Protean +14.1, Zeke's Convergence +10.6, Force of Nature +10.5   | players' usual Weapon: Heartsteel
+Senna         (support): Dawncore +31.1, Staff of Flowing Water +24.9, Redemption +24.9, Rabadon's Deathcap +21.6   | players' usual Weapon: Sword of Blossoming Dawn
+Seraphine     (support): Dawncore +27.9, Whispering Circlet +22.2, Ardent Censer +19.4, Staff of Flowing Water +19.0   | players' usual Weapon: Blackfire Torch
+Sett          (bruiser): Kaenic Rookern +14.6, Jak'Sho, The Protean +14.3, Randuin's Omen +13.3, Thornmail +13.3   | players' usual Weapon: Heartsteel
+Shaco         (support): Hubris +0.0, Rite of Ruin +0.0, Bloodletter's Curse +0.0, Voltaic Cyclosword +0.0   | players' usual Weapon: Endless Hunger
+Shen          (frontline): Kaenic Rookern +14.9, Jak'Sho, The Protean +14.4, Heartsteel +14.3, Warmog's Armor +14.3   | players' usual Weapon: Heartsteel
+Shyvana       (bruiser): Randuin's Omen +15.1, Thornmail +15.1, Heartsteel +14.9, Warmog's Armor +14.9   | players' usual Weapon: Heartsteel
+Singed        (bruiser): Heartsteel +13.0, Warmog's Armor +13.0, Randuin's Omen +12.1, Thornmail +12.1   | players' usual Weapon: Liandry's Torment
+Sion          (frontline): Kaenic Rookern +2.8, Jak'Sho, The Protean +2.5, Abyssal Mask +2.3, Hollow Radiance +2.3   | players' usual Weapon: Heartsteel
+Sivir         (damage): Serpent's Fang +28.8, Terminus +26.6, Yun Tal Wildarrows +26.6, Blade of The Ruined King +22.9   | players' usual Weapon: Endless Hunger
+Skarner       (frontline): Heartsteel +14.2, Warmog's Armor +14.2, Randuin's Omen +14.0, Thornmail +14.0   | players' usual Weapon: Heartsteel
+Smolder       (damage): Serpent's Fang +26.5, Endless Hunger +24.5, Bloodthirster +22.4, The Collector +20.6   | players' usual Weapon: Endless Hunger
+Sona          (support): Banshee's Veil +25.0, Zhonya's Hourglass +24.1, Jak'Sho, The Protean +22.3, Dawncore +21.5   | players' usual Weapon: Dawncore
+Soraka        (support): Jak'Sho, The Protean +21.4, Zhonya's Hourglass +21.0, Banshee's Veil +20.9, Dawncore +19.6   | players' usual Weapon: Dawncore
+Swain         (damage): Shadowflame +17.2, Endless Hunger +11.6, Stormsurge +11.3, Hextech Gunblade +11.1   | players' usual Weapon: Jak'Sho, The Protean
+Sylas         (damage): Rabadon's Deathcap +15.9, Shadowflame +14.1, Nashor's Tooth +10.1, Stormsurge +9.6   | players' usual Weapon: Hextech Gunblade
+Syndra        (damage): Rabadon's Deathcap +18.9, Banshee's Veil +12.5, Horizon Focus +12.4, Imperial Mandate +12.4   | players' usual Weapon: Stormsurge
+TahmKench     (frontline): Endless Hunger +14.4, Kaenic Rookern +14.1, Jak'Sho, The Protean +12.9, Heartsteel +12.4   | players' usual Weapon: Heartsteel
+Taliyah       (damage): Luden's Echo +13.4, Malignance +13.4, Archangel's Staff +13.4, Blackfire Torch +13.4   | players' usual Weapon: Stormsurge
+Talon         (damage): Serpent's Fang +27.4, The Collector +21.9, Edge of Night +20.6, Hubris +19.7   | players' usual Weapon: Endless Hunger
+Teemo         (bruiser): Heartsteel +14.8, Warmog's Armor +14.8, Randuin's Omen +14.2, Jak'Sho, The Protean +13.0   | players' usual Weapon: Statikk Shiv
+Thresh        (damage): Randuin's Omen +12.5, Thornmail +12.5, Jak'Sho, The Protean +12.3, Kaenic Rookern +11.5   | players' usual Weapon: Jak'Sho, The Protean
+Tristana      (damage): Terminus +29.7, Yun Tal Wildarrows +29.7, Stormrazor +26.2, Serpent's Fang +25.1   | players' usual Weapon: Blade of The Ruined King
+Trundle       (bruiser): Heartsteel +15.7, Warmog's Armor +15.7, Sterak's Gage +15.7, Randuin's Omen +14.7   | players' usual Weapon: Endless Hunger
+Tryndamere    (damage): Serpent's Fang +25.3, Terminus +24.1, Yun Tal Wildarrows +24.1, The Collector +20.3   | players' usual Weapon: Blade of The Ruined King
+TwistedFate   (damage): Rabadon's Deathcap +15.3, Hextech Gunblade +12.1, Guinsoo's Rageblade +11.0, Liandry's Torment +10.6   | players' usual Weapon: Stormsurge
+Twitch        (damage): Endless Hunger +28.0, Bloodthirster +27.9, Blade of The Ruined King +27.1, Terminus +24.8   | players' usual Weapon: Blade of The Ruined King
+Udyr          (bruiser): Heartsteel +13.6, Warmog's Armor +13.6, Sterak's Gage +13.6, Randuin's Omen +12.9   | players' usual Weapon: Stormsurge
+Urgot         (bruiser): Randuin's Omen +13.2, Thornmail +13.2, Jak'Sho, The Protean +13.0, Kaenic Rookern +12.5   | players' usual Weapon: Heartsteel
+Varus         (damage): Endless Hunger +25.1, Bloodthirster +23.1, Immortal Shieldbow +20.3, Hexoptics C44 +20.3   | players' usual Weapon: Blade of The Ruined King
+Vayne         (damage): Immortal Shieldbow +19.5, Hexoptics C44 +19.5, Stormrazor +19.2, The Collector +18.9   | players' usual Weapon: Endless Hunger
+Veigar        (damage): Rod of Ages +30.1, Luden's Echo +29.7, Malignance +29.7, Archangel's Staff +29.7   | players' usual Weapon: Cryptbloom
+Velkoz        (damage): Rod of Ages +23.4, Luden's Echo +22.0, Malignance +22.0, Archangel's Staff +22.0   | players' usual Weapon: Horizon Focus
+Vex           (damage): Rabadon's Deathcap +13.6, Rod of Ages +11.4, Luden's Echo +9.7, Malignance +9.7   | players' usual Weapon: Stormsurge
+Vi            (damage): Serpent's Fang +17.0, The Collector +13.7, Youmuu's Ghostblade +13.3, Yun Tal Wildarrows +13.3   | players' usual Weapon: Endless Hunger
+Viktor        (damage): Rabadon's Deathcap +22.5, Shadowflame +18.2, Banshee's Veil +14.0, Horizon Focus +13.8   | players' usual Weapon: Stormsurge
+Vladimir      (damage): Rabadon's Deathcap +20.8, Shadowflame +20.1, Spear of Shojin +18.5, Overlord's Bloodmail +18.5   | players' usual Weapon: Rabadon's Deathcap
+Volibear      (bruiser): Endless Hunger +11.9, Kaenic Rookern +10.8, Jak'Sho, The Protean +10.7, Randuin's Omen +10.3   | players' usual Weapon: Statikk Shiv
+Warwick       (damage): Terminus +15.5, Yun Tal Wildarrows +15.5, Shadowflame +14.4, Guinsoo's Rageblade +13.4   | players' usual Weapon: Blade of The Ruined King
+Xayah         (damage): Serpent's Fang +23.9, The Collector +23.0, Terminus +21.5, Yun Tal Wildarrows +21.5   | players' usual Weapon: Endless Hunger
+Xerath        (damage): Rod of Ages +30.9, Luden's Echo +29.3, Malignance +29.3, Archangel's Staff +29.3   | players' usual Weapon: Stormsurge
+XinZhao       (damage): Endless Hunger +18.8, Serpent's Fang +18.5, Immortal Shieldbow +18.2, Eclipse +16.9   | players' usual Weapon: Statikk Shiv
+Yasuo         (damage): Serpent's Fang +17.8, The Collector +15.8, Terminus +14.5, Yun Tal Wildarrows +14.5   | players' usual Weapon: Yun Tal Wildarrows
+Yone          (damage): Serpent's Fang +14.6, The Collector +12.8, Edge of Night +10.8, Lord Dominik's Regards +10.5   | players' usual Weapon: Yun Tal Wildarrows
+Yorick        (bruiser): Randuin's Omen +14.1, Thornmail +14.1, Heartsteel +13.3, Warmog's Armor +13.3   | players' usual Weapon: Heartsteel
+Yunara        (damage): Terminus +21.1, Yun Tal Wildarrows +21.1, Serpent's Fang +19.4, Stormrazor +15.3   | players' usual Weapon: Blade of The Ruined King
+Yuumi         (support): Dawncore +17.5, Staff of Flowing Water +13.8, Redemption +13.8, Rabadon's Deathcap +12.6   | players' usual Weapon: Dawncore
+Zaahen        (damage): Serpent's Fang +20.8, The Collector +20.0, Immortal Shieldbow +16.8, Hubris +16.2   | players' usual Weapon: Endless Hunger
+Zac           (frontline): Kaenic Rookern +5.2, Jak'Sho, The Protean +4.8, Heartsteel +4.6, Warmog's Armor +4.6   | players' usual Weapon: Heartsteel
+Zed           (damage): Endless Hunger +16.5, Serpent's Fang +16.0, The Collector +14.2, Hubris +13.3   | players' usual Weapon: Endless Hunger
+Zeri          (support): Axiom Arc +0.0, Serpent's Fang +0.0, The Collector +0.0, Navori Flickerblade +0.0   | players' usual Weapon: Blade of The Ruined King
+Ziggs         (damage): Rabadon's Deathcap +21.9, Shadowflame +19.9, Banshee's Veil +14.4, Liandry's Torment +14.3   | players' usual Weapon: Stormsurge
+Zilean        (bruiser): Hextech Gunblade +13.4, Heartsteel +12.9, Warmog's Armor +12.9, Kaenic Rookern +11.4   | players' usual Weapon: Rod of Ages
+Zoe           (damage): Rabadon's Deathcap +19.2, Horizon Focus +13.4, Imperial Mandate +13.4, Liandry's Torment +13.1   | players' usual Weapon: Stormsurge
+Zyra          (damage): Shadowflame +23.3, Rabadon's Deathcap +22.1, Stormsurge +15.2, Banshee's Veil +15.1   | players' usual Weapon: Stormsurge
+
+Champions whose top pick differs from players' most-used Weapon of Destiny item: 147

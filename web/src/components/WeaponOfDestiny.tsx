@@ -132,6 +132,17 @@ export default function WeaponOfDestiny({
     },
     { key: "games", label: t("Games"), format: "int", phone: "hide", hint: gamesHelp },
     {
+      key: "sim",
+      label: t("Simulated pick"),
+      format: "text",
+      hrefKey: "simHref",
+      sortable: false,
+      phone: "hide",
+      hint: t(
+        "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.",
+      ),
+    },
+    {
       key: "next",
       label: t("Next best"),
       format: "text",
@@ -150,6 +161,8 @@ export default function WeaponOfDestiny({
     games: c.games,
     next: c.next ? names("items", c.next.id, c.next.name) : null,
     nextHref: c.next ? `/items/${c.next.slug}` : null,
+    sim: c.sim ? names("items", c.sim.id, c.sim.name) : null,
+    simHref: c.sim ? `/items/${c.sim.slug}` : null,
   }));
 
   return (

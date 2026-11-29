@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "La iniciación inmoviliza enemigos para el daño en ráfaga.",
  "A frontline peels for the carry.": "Una primera línea protege al carry.",
  "Crowd control groups enemies for area damage.": "El control de masas agrupa enemigos para el daño en área.",
- "Best pairs": "Mejores parejas",
+ "Best partners": "Mejores compañeros",
  "All pairs": "Todas las parejas",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Ya salió el parche {patch}. Hasta que lleguen las partidas de su primer día, estos números son del parche {before}; los campeones que cambió están marcados como Mejorado o Debilitado."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Ya salió el parche {patch}. Hasta que lleguen las partidas de su primer día, estos números son del parche {before}; los campeones que cambió están marcados como Mejorado o Debilitado.",
+ "Anti-heal": "Antisanación",
+ "Who should build anti-heal and Serpent's Fang": "Quién debe comprar antisanación y Colmillo de Serpiente",
+ "Reaches the most enemies before they die": "Alcanza a más enemigos antes de que mueran",
+ "Best on your team": "El mejor de tu equipo",
+ "Top 10": "Top 10",
+ "Bottom 10": "Últimos 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordenado según la frecuencia con la que el daño de cada campeón alcanza a los enemigos antes de morir, en partidas reales. Colmillo de Serpiente solo cuenta campeones de daño físico, y los campeones cuerpo a cuerpo reducen más los escudos (50% contra 35%).",
+ "Add your teammates above to see who should build them.": "Agrega a tus compañeros arriba para ver quién debe comprarlos."
 }

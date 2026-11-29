@@ -1,0 +1,163 @@
+{
+ "Nilah": {
+  "first_item": "collector",
+  "cost": 3000,
+  "guardian": "guardians_blade",
+  "parts": [
+   "serrated_dirk",
+   "pickaxe"
+  ],
+  "item_vs_guardian_parts": -0.112
+ },
+ "Kaisa": {
+  "first_item": "ludens",
+  "cost": 2750,
+  "guardian": "guardians_blade",
+  "parts": [
+   "lost_chapter",
+   "hextech_alternator"
+  ],
+  "item_vs_guardian_parts": -0.091
+ },
+ "Aurora": {
+  "first_item": "ludens",
+  "cost": 2750,
+  "guardian": "guardians_orb",
+  "parts": [
+   "lost_chapter",
+   "hextech_alternator"
+  ],
+  "item_vs_guardian_parts": -0.006
+ },
+ "Sylas": {
+  "first_item": "lich_bane",
+  "cost": 2900,
+  "guardian": "guardians_orb",
+  "parts": [
+   "sheen",
+   "aether_wisp"
+  ],
+  "item_vs_guardian_parts": 0.038
+ },
+ "Karthus": {
+  "first_item": "blackfire",
+  "cost": 2800,
+  "guardian": "guardians_orb",
+  "parts": [
+   "lost_chapter",
+   "fated_ashes"
+  ],
+  "item_vs_guardian_parts": -0.022
+ },
+ "Jinx": {
+  "first_item": "collector",
+  "cost": 3000,
+  "guardian": "guardians_blade",
+  "parts": [
+   "serrated_dirk",
+   "pickaxe"
+  ],
+  "item_vs_guardian_parts": -0.063
+ },
+ "Garen": {
+  "first_item": "stridebreaker",
+  "cost": 3300,
+  "guardian": "guardians_blade",
+  "parts": [
+   "tiamat",
+   "phage"
+  ],
+  "item_vs_guardian_parts": -0.19
+ },
+ "Lux": {
+  "first_item": "ludens",
+  "cost": 2750,
+  "guardian": "guardians_orb",
+  "parts": [
+   "lost_chapter",
+   "hextech_alternator"
+  ],
+  "item_vs_guardian_parts": 0.047
+ },
+ "Malphite": {
+  "first_item": "malignance",
+  "cost": 2700,
+  "guardian": "guardians_orb",
+  "parts": [
+   "lost_chapter",
+   "blasting_wand"
+  ],
+  "item_vs_guardian_parts": -0.109
+ },
+ "Yasuo": {
+  "first_item": "rite_of_ruin",
+  "cost": 3000,
+  "guardian": "guardians_orb",
+  "parts": [
+   "aether_wisp",
+   "fiendish_codex",
+   "cloak_of_agility"
+  ],
+  "item_vs_guardian_parts": -0.04
+ },
+ "Ezreal": {
+  "first_item": "malignance",
+  "cost": 2700,
+  "guardian": "guardians_blade",
+  "parts": [
+   "lost_chapter",
+   "blasting_wand"
+  ],
+  "item_vs_guardian_parts": -0.206
+ },
+ "Sona": {
+  "first_item": "moonstone",
+  "cost": 2200,
+  "guardian": "guardians_orb",
+  "parts": [
+   "bandleglass",
+   "kindlegem"
+  ],
+  "item_vs_guardian_parts": -0.153
+ },
+ "Darius": {
+  "first_item": "heartsteel",
+  "cost": 3000,
+  "guardian": "guardians_horn",
+  "parts": [
+   "giants_belt",
+   "giants_belt"
+  ],
+  "item_vs_guardian_parts": 0.242
+ },
+ "Ahri": {
+  "first_item": "ludens",
+  "cost": 2750,
+  "guardian": "guardians_orb",
+  "parts": [
+   "lost_chapter",
+   "hextech_alternator"
+  ],
+  "item_vs_guardian_parts": -0.015
+ },
+ "Zed": {
+  "first_item": "hubris",
+  "cost": 2950,
+  "guardian": "guardians_blade",
+  "parts": [
+   "caulfields",
+   "serrated_dirk"
+  ],
+  "item_vs_guardian_parts": -0.098
+ },
+ "Leona": {
+  "first_item": "heartsteel",
+  "cost": 3000,
+  "guardian": "guardians_horn",
+  "parts": [
+   "giants_belt",
+   "giants_belt"
+  ],
+  "item_vs_guardian_parts": 0.322
+ }
+}

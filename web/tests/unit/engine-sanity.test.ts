@@ -87,7 +87,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       flags.set(kind, f);
     };
     let n = 0;
-    for (const s of raw) {
+    for (const [i, s] of raw.entries()) {
+      // let vitest's worker report progress now and then: a self-play night (180k moments) runs over its 60 s RPC timeout
+      if (i % 2000 === 1999) await new Promise((res) => setImmediate(res));
       const champ = byId.get(s.champ.toLowerCase());
       if (!champ) continue;
       const out = plan({ champ, kinds: k, picks, fit, game: { ...s.game, champ: champ.id }, taken: s.taken });
@@ -142,7 +144,8 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
     const summary = Object.fromEntries([...flags].sort((a, b) => b[1].n - a[1].n).map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size, top: [...f.champs].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, x]) => `${c} ${x}`), examples: f.ex }]));
     console.log(JSON.stringify({ plans: n, flags: summary }, null, 1));
     if (process.env.ENGINE_SANITY_ROWS) writeFileSync(process.env.ENGINE_SANITY_ROWS, rows.join("\n") + "\n");
-    if (process.env.ENGINE_SANITY_OUT) writeFileSync(process.env.ENGINE_SANITY_OUT, JSON.stringify({ plans: n, flags: Object.fromEntries([...flags].map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size }])) }));
+    // the same summary as the log (top champions and examples), so a --silent run's file says where each flag comes from
+    if (process.env.ENGINE_SANITY_OUT) writeFileSync(process.env.ENGINE_SANITY_OUT, JSON.stringify({ plans: n, flags: summary }));
     expect(n).toBeGreaterThan(0);
     if (process.env.ENGINE_SANITY_STRICT) expect([...flags.keys()]).toEqual([]);
   }, 1_800_000);

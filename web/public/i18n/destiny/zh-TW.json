@@ -49,5 +49,7 @@
  "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.": "來自帶命運之武的真實對戰。分數高表示它作為武器表現好，但也可能與選擇它的對戰和玩家有關：是相關，不能證明它帶來了勝利。",
  "How the best item does on this champion, 0 to 100 against every champion's best item: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.": "最佳裝備在這個英雄上的表現，與每個英雄的最佳裝備比較，0 到 100：作為武器的勝率比該英雄帶此強化的平常勝率高出多少；對戰越多越可信。",
  "The second-best item to make the Weapon for this champion.": "這個英雄做成武器的第二好的裝備。",
- "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "每個英雄做命運之武的最佳裝備，來自帶該強化的真實對戰：在它常做成武器的裝備中，比平常勝率高出最多的那件。"
+ "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "每個英雄做命運之武的最佳裝備，來自帶該強化的真實對戰：在它常做成武器的裝備中，比平常勝率高出最多的那件。",
+ "Simulated pick": "模擬器推薦",
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "估算：在該英雄會出的裝備中，命運之武器屬性在模擬器裡對其定位（傷害、治療與護盾，或承受的傷害）幫助最大的那件。只評估命運屬性，不評估裝備本身。"
 }

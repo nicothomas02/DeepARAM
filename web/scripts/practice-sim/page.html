@@ -407,7 +407,8 @@ function augCalls() {
       const c = rr.cards[id];
       if (id === best) return c === "reroll" ? "reroll" : ties.length ? "either" : "take";
       if (ties.includes(id)) return "either";
-      return c === "reroll" ? "reroll" : "done";
+      // a card with no call waits (hackedWeakest: Command Line's upgraded reroll goes on the weakest card first)
+      return c === "reroll" ? "reroll" : c === "done" ? "done" : "";
     }
     if (rr?.action === "reroll" && rr.card === id) return "reroll";
     return id === best ? (ties.length ? "either" : "take") : ties.includes(id) ? "either" : "";

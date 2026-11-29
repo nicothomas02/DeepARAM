@@ -59,7 +59,9 @@ export default function Privacy() {
           you say yes, and you can turn it on or off at any time from the app&apos;s tray icon (Share match data). The app sends the same game data described
           above, with no names, Riot IDs or account identifiers. It also marks which of the ten players in each game you were, without a name, so
           overall stats can follow how players improve on a champion over time; apps where sharing was turned on before November 28, 2026 don&apos;t
-          send this unless you agree again. When you turn it on, it also sends the Mayhem games among your last 100 games in
+          send this unless you agree again. With that mark, it can also send the augment cards it read on your screen in each game, rerolls
+          included, so overall stats can learn how often each augment is offered; players who turned sharing on before this was added are
+          asked once after a game before any are sent. When you turn it on, it also sends the Mayhem games among your last 100 games in
           the League client, then each new one as it finishes. Your shares are tied together only by a random code the app makes on
           your computer, never your Riot account; we keep just a salted hash of it. (Apps from before December 2026 sent
           the League client&apos;s sign-in token instead; when they update, they send it once more so we can move those

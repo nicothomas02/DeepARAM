@@ -12,6 +12,10 @@ export const FEW_PLAYERS_WHY =
 export const FEW_PLAYERS_SPELL_WHY =
   "Scores best, but only {pct} of players take this pair and it has no Flash. A small group of players can skew a win rate, so it is riskier than a Flash pair.";
 
+/** The same for a rare leading pair with Flash (Cleanse + Flash; spell study 2026-11-28). */
+export const FEW_PLAYERS_FLASH_SPELL_WHY =
+  "Scores best, but only {pct} of players take this pair. A small group of players can skew a win rate, so part of its lead may be who picks it.";
+
 /** Champion-specific reasons for a rare leading spell pair (data/estimates/rare_spell_reasons.py, Nico 2026-11-25):
  *  the kit's likely why, shown only where three patches of real games back the pair's edge. ARAM's 70 summoner spell
  *  haste puts Barrier (180 s) at about 106 s and Flash (300 s) at about 176 s. */
@@ -47,6 +51,7 @@ export default function FewPlayers({
   build,
   situation,
   spellPickRate,
+  spellFlash,
   spellWhy,
   champion,
 }: {
@@ -56,6 +61,8 @@ export default function FewPlayers({
   /** The card's situational list holds the item. */
   situation?: Situation;
   spellPickRate?: number;
+  /** The pair has Flash: the generic reason doesn't say "no Flash". */
+  spellFlash?: boolean;
   spellWhy?: SpellWhy | null;
   champion?: { alias: string; name: string };
 }) {
@@ -72,7 +79,7 @@ export default function FewPlayers({
       why = `${t(kit, { name, key })} ${t(SPELL_HOLDS, { pts: spellWhy.edge.toFixed(1), name, n: spellWhy.patches, pct })}`;
     else if (spellWhy?.verdict === "tie") why = t(SPELL_TIE, { pct });
     else if (spellWhy?.verdict === "mixed") why = t(SPELL_MIXED, { pct });
-    else why = t(FEW_PLAYERS_SPELL_WHY, { pct });
+    else why = t(spellFlash ? FEW_PLAYERS_FLASH_SPELL_WHY : FEW_PLAYERS_SPELL_WHY, { pct });
   } else {
     const extra = augment
       ? t("Mostly built with {augment}.", { augment })

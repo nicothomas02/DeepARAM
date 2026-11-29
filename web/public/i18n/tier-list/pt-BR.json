@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "A iniciação prende inimigos para o dano explosivo.",
  "A frontline peels for the carry.": "Uma linha de frente protege o carregador.",
  "Crowd control groups enemies for area damage.": "O controle de grupo junta inimigos para dano em área.",
- "Best pairs": "Melhores duplas",
+ "Best partners": "Melhores parceiros",
  "All pairs": "Todas as duplas",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "O patch {patch} saiu. Até chegarem as partidas do primeiro dia, estes números são do patch {before}; os campeões alterados estão marcados como Fortalecido ou Enfraquecido."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "O patch {patch} saiu. Até chegarem as partidas do primeiro dia, estes números são do patch {before}; os campeões alterados estão marcados como Fortalecido ou Enfraquecido.",
+ "Anti-heal": "Antiscura",
+ "Who should build anti-heal and Serpent's Fang": "Quem deve comprar antiscura e Presa da Serpente",
+ "Reaches the most enemies before they die": "Alcança mais inimigos antes de morrerem",
+ "Best on your team": "O melhor do seu time",
+ "Top 10": "Top 10",
+ "Bottom 10": "Últimos 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordenado pela frequência com que o dano de cada campeão alcança os inimigos antes de morrerem, em partidas reais. Presa da Serpente conta só campeões de dano físico, e campeões corpo a corpo reduzem mais os escudos (50% contra 35%).",
+ "Add your teammates above to see who should build them.": "Adicione seus colegas de time acima para ver quem deve comprá-los."
 }

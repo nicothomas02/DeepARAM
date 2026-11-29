@@ -57,7 +57,7 @@ SPEC = {
                        "stack_af": lvl("Calc_AF", 0.1)},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
     1002: {"effects": {"item_haste": dv("ItemHaste")}},
-    1004: {"effects": {"ability_amp": dv("DamageAmp"), "heal_shield_power": dv("HealingAmp"), "no_ult": 1},
+    1004: {"effects": {"ability_amp": dv("DamageAmp"), "heal_shield_amp": dv("HealingAmp"), "no_ult": 1},
            "stats": {"ah": dv("Haste")}},
     1007: {"effects": {"ad_pct": dv("ADAmp")}},
     1011: {"effects": {"r_invuln": dv("InvulnDuration"), "r_invuln_cd": dv("Cooldown")}},
@@ -293,7 +293,7 @@ SPEC = {
     2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
                        "trig_around_me": dv("Radius"), "trig_": calc("Calc_Damage")}},
-    2144: {"effects": {"heal_shield_power": 0.3}, "note": "about half of the 60% assumed"},
+    2144: {"effects": {"heal_shield_amp": 0.3}, "note": "about half of the 60% assumed"},
     1025: {"effects": {"death_blast_max_hp": dv("PercentMaxHPDamage"), "death_blast_radius": dv("ExplosionRadius")}},
     1034: {"effects": {"spell_shield_cd": dv("Cooldown")}},
     1152: {"requires_item": "heartsteel", "stats": {"hp": 800},
@@ -382,15 +382,118 @@ SPEC = {
            "effects": {"bonus_ad_pct": 0.3, "ap_amp": 0.3, "total_as_mult": 0.3, "ms_pct": -0.15},
            "note": "4 Burden stacks assumed: +30% bonus AD, AP and attack speed, 15% less move speed"},
     3150: {"requires_item": "stormsurge",
-           "effects": {"trig_on": HIT, "trig_cd": 30, "trig_type": MAGIC, "trig_radius": dv("BlastRadius"), "trig_max_hp": 0.16},
-           "note": "Squall's blast on Stormsurge's 30 s cooldown, with 300 AP (10% + 6% max Health) assumed; the Gold "
-                   "has no effect"},
-    # Resist augments: "increase your bonus armor / magic resistance by X%".
+           "effects": {"trig_on": HIT, "trig_cd": 30, "trig_type": MAGIC, "trig_radius": dv("BlastRadius"), "trig_max_hp": 0.1,
+                       "trig_max_hp_per_ap": 0.0002},
+           "note": "Squall's blast (10% + 2% per 100 AP of the target's max Health, wiki) on Stormsurge's 30 s cooldown; the "
+                   "secondary blasts on champions it hits and the Gold are not modeled"},
     3265: {"stats": {"armor": dv("FlatArmor")}, "effects": {"bonus_armor_pct": dv("BonusArmorPercent")}},
     3264: {"stats": {"mr": dv("FlatMR")}, "effects": {"bonus_mr_pct": dv("BonusMRPercent")}},
-    3263: {"effects": {"bonus_armor_pct": dv("PassiveResistPercent"), "bonus_mr_pct": dv("PassiveResistPercent"),
-                       "tenacity": dv("PassiveTenacity")},
-           "note": "the doubled bonuses below 40% Health (32% resists, 40% tenacity) aren't modeled"},
+    3263: {"effects": {"tenacity": dv("PassiveTenacity"), "bonus_resist_pct": dv("PassiveResistPercent"),
+                       "low_resist_threshold": dv("EmpoweredHealthPercent"), "low_resist_pct": dv("EmpoweredResistPercent")},
+           "note": "the doubled tenacity below 40% Health is not modeled (crowd control is drawn before the fight); "
+                   "the doubled resists are"},
+    3051: {"effects": {"mana_shield": lvl("{fbcf6ee7}"), "mana_shield_cap": lvl("ShieldMax"),
+                       "mana_shield_duration": dv("ShieldDuration")}},
+    3118: {"effects": {"kill_refund_r": lvl("UltimateRefund")},
+           "note": "takedowns within 3 s of damaging the champion; the simulator counts your kills, not assists"},
+    3060: {"spell_bind": "any", "effects": {"spell_no_haste": 1, "spell_amp_per_ah": 0.0075},
+           "note": "7.5% more damage per 10 ability haste (wiki; client 75 per 100); the game picks the ability per champion, "
+                   "the simulator its best basic ability by damage per cooldown"},
+    2133: {"spell_bind": "any", "effects": {"cast_empower_max_hp": dv("HealthPercentBase"), "cast_empower_max_hp_per_hsp": dv("HSPercent")},
+           "note": "the attack after the bound cast deals 2.5% (client; the wiki says 3%) + 2% per 10% heal and shield power of "
+                   "the target's max Health; its 300 range and 75% attack speed are not modeled; the game picks the ability "
+                   "per champion, the simulator its best basic ability"},
+    1053: {"effects": {"mad_scientist": 1, "mad_ap_amp": dv("APAmp"), "mad_ad_amp": dv("ADAmp"), "mad_hp_pct": dv("HealthAmp"),
+                       "mad_ah": dv("Haste"), "mad_ms_pct": dv("MovespeedAmp")},
+           "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
+                   "adaptive force) and 20% more max Health (HealthAmp read as % max Health), or 70 ability haste and 40% move "
+                   "speed; size is not modeled"},
+    3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
+           "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
+                   "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
+                   "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
+
+    1379: {"requires_item": "blossoming_dawn", "stats": {"as": dv("AttackSpeed")},
+           "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "
+                   "(0.5), which no text explains"},  # Upgrade Sword of Blossoming Dawn
+
+    # Upgrade Death's Dance: Ignore Pain delays 40% (ranged 15%) of damage taken, up from the item's 30% / 10%, and
+    # Defy heals 125% bonus AD, up from 100% (client MeleeItemCalcValue / RangeItemCalcValue, HealPercent and
+    # BonusHealPercentTT 0.25). Written as the extra over the item's own values (item_effects.json), which it adds to.
+    2157: {"requires_item": "deaths_dance",
+           "effects": {"delay_taken": 0.1, "delay_taken__ranged": 0.05, "trig_on": KILL, "trig_heal_bonus_ad": dv("BonusHealPercentTT")},
+           "note": "the extra over Death's Dance: delay 30% -> 40% (ranged 10% -> 15%), takedown heal 100% -> 125% bonus AD"},
+    # Upgrade Sundered Sky: Lightshield Strike's per-target cooldown 10 s -> 5 s and its missing-Health heal 4% -> 9%
+    # (client PerTargetCooldown, MissingHealthRatio; read as the new totals, the tooltip shows them that way).
+    2143: {"requires_item": "sundered_sky", "effects": {"sky_cd_cut": 5, "sky_heal_missing": 0.05},
+           "note": "per-target cooldown 10 -> 5 s and missing-Health heal 4% -> 9% (client values read as totals; "
+                   "written as the change to the item's own)"},
+
+    # --- removed from Mayhem (data/removed, tools/build_removed_augments.py): values from the last patch each was in
+    1082: {"stats": {"ad": dv("AD"), "ah": dv("AbilityHaste"), "lethality": dv("Lethality")}},  # The Brutalizer
+    1346: {"stats": {"omnivamp": dv("OmniVamp")},  # Vampirism
+           "note": "its downside (no healing from allies, no Health regen) changes nothing in a simulated fight"},
+    1032: {"effects": {"low_target_amp": dv("BonusDamage"), "low_target_below": dv("HealthThreshold"), "kill_reset_basics": 0.001},
+           "note": "10% more damage below 30% Health; a kill resets basic abilities (kills only, assists not seen)"},  # Executioner
+    1052: {"effects": {"total_as_mult": dv("TotalASValue"), "onhit_magic_at_as": dv("OnHitDamage"), "onhit_at_as": dv("Breakpoint1")},
+           "note": "20% total attack speed; 40 on-hit magic damage while at 1.75 attacks per second or more"},  # Lightning Strikes
+    1085: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_type": MAGIC,
+                       "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds")},
+           "note": "the 5 s burn (4% max Health) dealt when it lands; the game's 5 s cooldown is per cast, the simulator's "
+                   "one cooldown for all casts"},  # Tormentor
+    1042: {"effects": {"trig_on": IMMOBILIZE, "trig_cd": dv("SpellIDCD"), "trig_heal_": calc("TotalHeal")},
+           "note": "the game's 5 s cooldown is per cast, the simulator's one cooldown for all casts"},  # Guilty Pleasure
+    1108: {"effects": {"trig_on": TIMER, "trig_cd": dv("BaseCooldown"), "trig_first": dv("BombDelay"), "trig_type": TRUE,
+                       "trig_max_hp": dv("MaxHealthDamage"), "trig_around_me": dv("Radius"), "trig_cc": dv("KnockupDuration")},
+           "note": "the first bomb goes off 5 s into the fight, then every 25 s"},  # Self Destruct
+    1409: {"effects": {"trig_on": HIT, "trig_cd": dv("SpawnFrequency_Seconds"), "trig_type": TRUE, "trig_max_hp": dv("MaxHealthRatio")},
+           "note": "a Poro gathers every 3.5 s and all fire on your next hit: one Poro per 3.5 s while fighting; the "
+                   "knock back at 5 Poros is not modeled"},  # Poro Blaster
+    1086: {"effects": {"trig_on": HIT, "trig_min_range": dv("SnipeDistance"), "trig_cd": dv("Cooldown"), "trig_type": MAGIC,
+                       "trig_": calc("Damage")},
+           "note": "its 1 s delay is not modeled"},  # Trueshot Prodigy
+    1075: {"effects": {"trig_on": TIMER, "trig_cd": 1, "trig_around_me": dv("Range"), "trig_type": MAGIC, "trig_own_hp": 0.02},
+           "note": "a 3 s burn of 2% max Health (client {0a242b94}) x 0.333 per second, applied every second and stacking: "
+                   "2% of your max Health per second once three are up, so from the start here"},  # Slow Cooker
+    1321: {"stats": {"as": dv("AS")}, "effects": {"trig_on": ATTACK, "trig_type": TRUE, "trig_": calc("MeleeItemCalcValue"),
+                                                  "trig_ranged": 0.5},
+           "note": "on-hit true damage 20-40 by level + 35% bonus Armor (melee); ranged 10-20 + 30% bonus Armor, here half "
+                   "the melee value (17.5% bonus Armor)"},  # Gash
+    1107: {"effects": {"trig_on": ATTACK, "trig_every": dv("ProcCadence"), "trig_onhit": 1},
+           "note": "every third attack applies on-hit effects again; the client's ProcMultiplier (1.5) is not in the text and "
+                   "not used"},  # Twice Thrice
+    1023: {"effects": {"trig_on": ATTACK, "trig_cd": dv("GRTriggerTime"), "trig_type": MAGIC,
+                       "trig_own_hp": dv("GRPercentHealthDamage", 0.01), "trig_heal_own_hp": dv("GRPercentHealthHeal"),
+                       "trig_ranged": dv("GRRangedPenaltyMod")},
+           "note": "Grasp of the Undying only: every 4 s in combat the next attack deals 3.5% of your max Health and heals "
+                   "1.2% (40% when ranged); its permanent Health and Fleet Footwork are not modeled"},  # Demon's Dance
+    2031: {"effects": {"death_aoe_radius": 300, "death_aoe_flat_l1": 250, "death_aoe_flat_l18": 750, "death_aoe_ap": 1.0,
+                       "death_aoe_stun": dv("StunDuration")},
+           "note": "on death 250-750 by level + 100% AP magic damage (client AoEDamage; its pen conversions are not modeled) "
+                   "and a 0.5 s stun around you; 300 radius from the impact particle (no spell value); Tibbers' chase is not "
+                   "modeled"},  # DropBear
+    1066: {"effects": {"trig_on": TIMER, "trig_cd": dv("AutoCastCooldown"), "trig_range": dv("BlastLength"), "trig_type": PHYS,
+                       "trig_": calc("BaseDamageTotal"), "trig_max_hp": dv("OuterConeMaxHPDamage"),
+                       "trig_heal_dealt": dv("OuterConeHealingRatio", 0.01)},
+           "note": "every 30 s a 650-range slash at your target: 200-350 by level + 75% bonus AD + 45% AP, + 10% max Health "
+                   "and a heal of 80% of the damage in the outer half, where the target is assumed to stand; the max-Health "
+                   "part's growth with AD, AP and bonus Health and the other enemies in the cone are not modeled"},  # Quantum Computing
+    1397: {"effects": {"trig_on": ATTACK, "trig_every": dv("HitsRequired"), "trig_per_target": 1, "trig_type": ADAPTIVE,
+                       "trig_flat_l1": dv("MinDamage"), "trig_flat_l18": dv("MaxDamage"), "trig_bonus_ad": dv("BonusADRatio"),
+                       "trig_ap": dv("APRatio")},
+           "note": "Press the Attack's burst only (120-360, read as level 1 to 18, + 40% bonus AD + 30% AP on every third "
+                   "attack on a target); its 15% damage amp for 5 s and Hail of Blades' attack speed are not modeled, so it "
+                   "is undervalued"},  # Cerberus
+    1039: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"),
+                       "trig_root": dv("RootDuration")},
+           "note": "every 6.5 s roots enemies within 450 for 1.25 s: they can't move but still attack and cast. The "
+                   "simulator's incoming damage doesn't depend on where enemies stand, so it only counts as crowd control "
+                   "(and holds enemies in your areas); its peel against melee divers is not modeled"},  # Frost Wraith
+    1327: {"effects": {"stack_on": IMMOBILIZE, "stack_max": dv("MaxStacks"), "stack_duration": dv("AugDuration"),
+                       "stack_cd": dv("SpellIDCD"), "stack_armor": lvl("ResistsPerLevel"), "stack_mr": lvl("ResistsPerLevel")},
+           "note": "2-10 Armor and Magic Resist by level per immobilize for 10 s, up to 10 stacks; the client's 5 s lockout "
+                   "is per ability, read here as one lockout for all abilities, so champions with several immobilizes are "
+                   "undervalued"},  # Adamant
     # Slime Time: an autocast burst around you; the slime blob's heal needs walking over it.
     3262: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_around_me": dv("Radius"), "trig_type": MAGIC,
                        "trig_": calc("BaseDamage"), "trig_max_hp_l1": 0.03, "trig_max_hp_l18": 0.08,
@@ -406,13 +509,13 @@ SPEC = {
 
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
-    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2133, 2137],
+    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
-                                           2080, 2088],
-    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1379, 1384, 2089,
-                                       2095, 2128, 2141, 2143, 2157, 12317, 1343],
-    "dying, reviving or takedowns": [3081, 3118, 3121, 1053, 1326, 2026, 2031, 2032],
-    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125],
+                                           2080, 2088, 1334, 1342, 2034, 2063],
+    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
+                                       2095, 2128, 2141, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
+    "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
+    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
 }

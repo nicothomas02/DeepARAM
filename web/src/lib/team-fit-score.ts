@@ -26,6 +26,15 @@ export type TeamFitData = {
    *  lean positive, so the raw sum of a team's ten pairs reads about +2.4 pts for an average team; Team edge subtracts
    *  this per pair so 0 is an average team (archive check 2026-11-28, research/team-edge). */
   pairMean?: number;
+  /** Who should build anti-heal or Serpent's Fang (research/antiheal): alias -> score 0-100 (how often the champion's
+   *  damage reaches enemies before they die in real games, as a percentile), the Grievous Wounds item each champion's
+   *  players buy most, Serpent's Fang scores for AD champions (melee cut 50%, ranged 35%), and those items' names and icons. */
+  buildWho?: {
+    antiheal: Record<string, number>;
+    item: Record<string, number>;
+    fang: Record<string, number>;
+    items: Record<number, { name: string; icon?: string }>;
+  };
 };
 
 export type PairPart = { ally: string; boost: number; exact: boolean };
@@ -36,6 +45,25 @@ export type Pick = {
   fit: number;
   parts: PairPart[];
 };
+
+export const SERPENTS_FANG = 6695;
+
+/** Who on the team should build anti-heal or Serpent's Fang: the listed champion with the highest score (Fang: AD
+ *  champions only), or null when none of them is scored. */
+export function bestApplier(d: TeamFitData, team: string[], kind: "antiheal" | "fang"): string | null {
+  const scores = d.buildWho?.[kind];
+  if (!scores) return null;
+  let best: string | null = null;
+  for (const id of team) if (scores[id] !== undefined && (best === null || scores[id] > scores[best])) best = id;
+  return best;
+}
+
+/** The n best and n worst champions for anti-heal or Serpent's Fang, best first and worst first. */
+export function applierEnds(d: TeamFitData, kind: "antiheal" | "fang", n = 10): { top: string[]; bottom: string[] } {
+  const scores = d.buildWho?.[kind] ?? {};
+  const order = Object.keys(scores).sort((a, b) => scores[b] - scores[a] || a.localeCompare(b));
+  return { top: order.slice(0, n), bottom: order.slice(-n).reverse() };
+}
 
 export const pairKey = (a: string, b: string) => [a, b].sort().join(" ");
 

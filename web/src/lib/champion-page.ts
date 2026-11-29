@@ -13,7 +13,7 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, OWNER_AUGMENT_ITEMS, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -32,6 +32,7 @@ import {
 } from "./items";
 import { repoHas, repoPath, readRepoJson } from "./repo-data";
 import { matesOf, type Mate } from "./duos";
+import { MIN_PAIR_PICK } from "./duo-pick";
 import { officialStyleLabels } from "./build-tags";
 import { skillOrders } from "./skill-orders";
 import { archmageRoutes, ASHE, type ArchmageRoute } from "./archmage-route";
@@ -58,8 +59,8 @@ export const STARTING_GOLD = 1400;
 const MIN_FIRST_ITEM_PLAYERS = 20;
 const MIN_FIRST_ITEM_START = 5;
 
-/** A pair only counts as a teammate once it shows up in at least this share of games. */
-export const MIN_PAIR_PICK = 0.008;
+// A pair only counts as a teammate once it shows up in at least MIN_PAIR_PICK of games (lib/duo-pick.ts, shared with the Duos tab).
+export { MIN_PAIR_PICK };
 
 /** games: real games behind the row when the source has them (AramHex rows, data/aramhex/merge.py). */
 /** augment: on a starting row, the augment whose first-screen picks explain most of its games (augment_share, at least
@@ -101,8 +102,15 @@ const EARLIER_CORE_SUPPORT = 0.5;
  *  starts with real game counts are shrunk by their own noise, and a rare start's lead held up on the next patch as
  *  well as a common one's (101 history 16.20-16.23). Nico, 2026-11-21: allow overlooked starters (Guardian's Blade on Zeri). */
 const START_MIN_GAMES = 2000;
+/** feedSample: win rates that are exact fractions of at most this many games mark a tiny feed sample. */
+const SMALL_SAMPLE = 40;
+/** feedSample: the share of a champion's six-item builds that must be such fractions (by chance: about 1 in 10). */
+const SMALL_SHARE = 0.8;
 
 /** One build style on the card: its own core, start, later and situational items, and its augments (estimated). */
+/** A switched build uses the champion's own items with at least this many games (the situational-item floor). */
+export const OWN_ITEM_MIN = 1000;
+
 export type BuildOption = {
   style: string;
   /** Share of the champion's games: its style's share of their legendary buys (a niche build's own share of games). */
@@ -207,6 +215,8 @@ export type ChampionPage = {
   /** Share of ALL the champion's legendary buys that are crit items: styleShare's denominator is only styled buys,
    *  so for tanks it is a handful of picks (K'Sante crit 67%); this one says whether its players build crit at all. */
   critShare: number;
+  /** The champion's own legendaries with OWN_ITEM_MIN+ games: [item id, games], most bought first (engine ownStyleBuild). */
+  bought: [number, number][];
   skills: SkillRow[];
   starting: ItemRow[];
   /** The starter the top card shows: the best that builds into the best core, else none. */
@@ -396,7 +406,10 @@ export function championPage(alias: string): ChampionPage | null {
     )?.[alias] ?? {};
 
   const boots = scoreItems(rows(b?.items?.boots));
-  const full = scoreItems(rows(b?.items?.full_builds));
+  const fullSample = feedSample(b?.items?.full_builds);
+  const full = scoreItems(
+    rows(b?.items?.full_builds).map((r) => (fullSample ? { ...r, games: fullSample * r.pickRate } : r)),
+  );
   const single = tiered([
     ...rows(b?.items?.other),
     ...rows(b?.items?.boots),
@@ -616,6 +629,7 @@ export function championPage(alias: string): ChampionPage | null {
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
           typeShare,
+          OWNER_AUGMENT_ITEMS[alias.toLowerCase().replace(/[^a-z]/g, "")],
         ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {
@@ -670,14 +684,16 @@ export function championPage(alias: string): ChampionPage | null {
   // against his AP and enchanter styles).
   const bestArch = core[0] && archetypes.length > 1 ? archetypes.reduce((best, a) => (fitOf(a) > fitOf(best) ? a : best)) : null;
   const mainArch = bestArch && fitOf(bestArch) > 0 ? bestArch : null;
-  // Each style's DeepScore is its build's, scored together with the champion's cores: the card's own core with its
-  // games, the other styles with all of their style's games.
+  // Each style's DeepScore comes from all of its style's games, the card's style too, scored together with the
+  // champion's cores (Nico chose "Same scoring for all tabs" 2026-11-28): the card's style used its single best core
+  // (AP Sylas 53.7%, DeepScore 62) against the others' style averages (crit Sylas 52.7%, 51), so the comparison
+  // favoured whichever style held the card. Same scoring: crit Sylas 55 vs AP 32; the default tab changes on 9 of 35
+  // champions with two or more styles; card paths on the held-out archive fair test +0.6 +- 0.4 pts.
   const archScores = (() => {
-    const others = archetypes.filter((a) => a !== mainArch).map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
+    const others = archetypes.map((a) => ({ style: a.style, items: [] as number[], winRate: a.win_rate, pickRate: a.share, lift: a.win_rate - base, games: a.games }));
     const scored = scoreRows([...core.map((c) => ({ ...c, style: "" })), ...others], FIT.items, { bound: true });
-    const mainScore = scored.find((r) => r.style === "" && r.items === core[0]?.items)?.deepScore;
     return archetypes
-      .map((a) => ({ style: a.style, deepScore: a === mainArch ? mainScore : scored.find((r) => r.style === a.style)?.deepScore }))
+      .map((a) => ({ style: a.style, deepScore: scored.find((r) => r.style === a.style)?.deepScore }))
       .sort((x, y) => Number(!!archetypes.find((a) => a.style === x.style)?.niche) - Number(!!archetypes.find((a) => a.style === y.style)?.niche) || (y.deepScore ?? 0) - (x.deepScore ?? 0));
   })();
   // A style's share of the champion's games, from its players' legendary buys (each buy split across the item's
@@ -797,6 +813,11 @@ export function championPage(alias: string): ChampionPage | null {
       }
       return t ? Math.round((c / t) * 1000) / 1000 : 0;
     })(),
+    // The champion's own finished legendaries with OWN_ITEM_MIN+ games, most bought first: a build switch (an augment
+    // or an owned item of another type) re-plans from these only, never from other champions' builds (Nico 2026-11-29:
+    // "make sure no champs are pulling from others since every case is unique").
+    bought: single.filter((r) => r.tier === "legendary" && (r.games ?? 0) >= OWN_ITEM_MIN).sort((x, y) => (y.games ?? 0) - (x.games ?? 0))
+      .map((r): [number, number] => [r.items[0], Math.round(r.games ?? 0)]),
     boots: noBoots ? [] : boots,
     core,
     full,
@@ -847,6 +868,35 @@ export function championPage(alias: string): ChampionPage | null {
     ]),
   );
   return { ...page, itemInfo };
+}
+
+/** Smallest game count n (up to SMALL_SAMPLE) whose k/n rounds to the 4-decimal win rate, else undefined. */
+function smallDenominator(win: number): number | undefined {
+  for (let n = 1; n <= SMALL_SAMPLE; n++) if (Math.abs(Math.round(win * n) / n - win) < 5e-5) return n;
+  return undefined;
+}
+
+/**
+ * The 101 feed's own champion sample behind its six-item builds when it is tiny, else undefined. Those rows carry
+ * only pick and win rates, so their games come from the AramHex champion sample (rated), which can be hundreds of
+ * times larger: on 2026-11-29 every one of Ryze's ten builds had a win rate of exactly k/n with n <= 17 (5/9, 9/17,
+ * 4/13), about 1,500 feed games behind 850k AramHex ones, so a 9-game build out-scored 1.1M-game Archangel's cores.
+ * When most rows (SMALL_SHARE) are exact small fractions, which happens by chance for about 1 row in 10 with a large
+ * sample, the sample is estimated as the median of n / pick rate. Estimated: n is the smallest fraction that fits, so
+ * it can be half or a third of the real count (4/9 = 8/18), which only makes these builds count for less.
+ */
+function feedSample(list: Raw[] | undefined): number | undefined {
+  // Rows with their own counts (the early-window blend, data/estimates/early_builds.json) keep them.
+  if ((list ?? []).some((r) => r.games)) return undefined;
+  const rows = (list ?? []).filter((r) => r.win_rate !== undefined && r.pick_rate > 0);
+  if (rows.length < 5) return undefined;
+  const fit = rows.flatMap((r) => {
+    const n = smallDenominator(r.win_rate!);
+    return n ? [n / r.pick_rate] : [];
+  });
+  if (fit.length < SMALL_SHARE * rows.length) return undefined;
+  fit.sort((x, y) => x - y);
+  return fit[Math.floor(fit.length / 2)];
 }
 
 type EarlyBuilds = {

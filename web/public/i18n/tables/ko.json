@@ -187,5 +187,7 @@
  "Top picker": "가장 많이 고른 챔피언",
  "The champion who picks this augment most often.": "이 증강을 가장 자주 고르는 챔피언.",
  "Used for": "용도",
- "What it's for, in the Mayhem shop's own words.": "Mayhem 상점이 직접 알려 주는 용도입니다."
+ "What it's for, in the Mayhem shop's own words.": "Mayhem 상점이 직접 알려 주는 용도입니다.",
+ "Best with": "최고의 조합",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "승률 상승 기준으로 본 각 챔피언의 최고의 아군 3명: 두 챔피언이 함께할 때 각자의 승률로 예상한 것보다 얼마나 더 이기는지입니다. 경기의 0.8% 이상에서 함께한 아군만 표시합니다(챔피언 페이지와 동일)."
 }

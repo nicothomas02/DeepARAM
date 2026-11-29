@@ -1,0 +1,15 @@
+9 champions, 183 matched pairs (same finished-item count)
+deaths/min           holders +5.5% vs non-holders (base 0.55)
+taken/min            holders -7.4% vs non-holders (base 2456.12)
+mitigated/min        holders -9.2% vs non-holders (base 1853.95)
+dmg to champs/min    holders -1.7% vs non-holders (base 2129.30)
+mitigated/taken      holders +1.2% vs non-holders (base 0.71)
+25 34 deaths +21% taken +2% mitigated +2% dmg to champs -6% mitigated -1%
+876 24 deaths -6% taken -12% mitigated -7% dmg to champs -4% mitigated +6%
+103 20 deaths +14% taken +1% mitigated +10% dmg to champs +9% mitigated +13%
+517 19 deaths -11% taken -14% mitigated -4% dmg to champs +3% mitigated +15%
+84 18 deaths +19% taken +2% mitigated -12% dmg to champs +3% mitigated -12%
+8 18 deaths +12% taken -12% mitigated -18% dmg to champs -12% mitigated -3%
+105 17 deaths +1% taken -23% mitigated -26% dmg to champs +8% mitigated +3%
+50 17 deaths +9% taken -4% mitigated -12% dmg to champs +7% mitigated -6%
+127 16 deaths -8% taken -4% mitigated -8% dmg to champs -20% mitigated -3%

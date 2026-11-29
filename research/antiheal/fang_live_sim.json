@@ -1,0 +1,439 @@
+{
+ "note": "Simulator Wounds uptime with enemies hitting back (AD champions, first 18 s, kit only): enemies wounded at once; Fang value = uptime x 0.7 if ranged",
+ "rows": {
+  "Aatrox": {
+   "uptime": 0.9551990740740741,
+   "alive": 9.267416666666666,
+   "ranged": false,
+   "name": "Aatrox",
+   "pq": "good"
+  },
+  "Akshan": {
+   "uptime": 0.7959351851851851,
+   "alive": 10.634333333333334,
+   "ranged": true,
+   "name": "Akshan",
+   "pq": "partial"
+  },
+  "Aphelios": {
+   "uptime": 0.6931157407407408,
+   "alive": 7.589666666666667,
+   "ranged": true,
+   "name": "Aphelios",
+   "pq": "partial"
+  },
+  "Ashe": {
+   "uptime": 0.8573703703703703,
+   "alive": 7.7875,
+   "ranged": true,
+   "name": "Ashe",
+   "pq": "good"
+  },
+  "Belveth": {
+   "uptime": 1.2294583333333333,
+   "alive": 12.878833333333333,
+   "ranged": false,
+   "name": "Bel'Veth",
+   "pq": "good"
+  },
+  "Briar": {
+   "uptime": 0.6389675925925926,
+   "alive": 8.430416666666666,
+   "ranged": false,
+   "name": "Briar",
+   "pq": "good"
+  },
+  "Caitlyn": {
+   "uptime": 0.5829583333333334,
+   "alive": 8.842583333333334,
+   "ranged": true,
+   "name": "Caitlyn",
+   "pq": "partial"
+  },
+  "Corki": {
+   "uptime": 0.7733148148148148,
+   "alive": 8.900916666666667,
+   "ranged": true,
+   "name": "Corki",
+   "pq": "good"
+  },
+  "Darius": {
+   "uptime": 1.0978842592592593,
+   "alive": 9.6015,
+   "ranged": false,
+   "name": "Darius",
+   "pq": "good"
+  },
+  "DrMundo": {
+   "uptime": 0.7915416666666667,
+   "alive": 9.57325,
+   "ranged": false,
+   "name": "Dr. Mundo",
+   "pq": "good"
+  },
+  "Draven": {
+   "uptime": 0.6410185185185185,
+   "alive": 9.231416666666666,
+   "ranged": true,
+   "name": "Draven",
+   "pq": "good"
+  },
+  "Ezreal": {
+   "uptime": 1.0274768518518518,
+   "alive": 9.232333333333333,
+   "ranged": true,
+   "name": "Ezreal",
+   "pq": "good"
+  },
+  "Fiora": {
+   "uptime": 0.8279814814814814,
+   "alive": 9.567499999999999,
+   "ranged": false,
+   "name": "Fiora",
+   "pq": "good"
+  },
+  "Gangplank": {
+   "uptime": 0.8779490740740741,
+   "alive": 8.546833333333334,
+   "ranged": false,
+   "name": "Gangplank",
+   "pq": "good"
+  },
+  "Garen": {
+   "uptime": 0.6345972222222223,
+   "alive": 10.022333333333334,
+   "ranged": false,
+   "name": "Garen",
+   "pq": "good"
+  },
+  "Gnar": {
+   "uptime": 0.661625,
+   "alive": 8.618916666666667,
+   "ranged": false,
+   "name": "Gnar",
+   "pq": "good"
+  },
+  "Graves": {
+   "uptime": 0.6132083333333334,
+   "alive": 7.164583333333334,
+   "ranged": true,
+   "name": "Graves",
+   "pq": "good"
+  },
+  "Hecarim": {
+   "uptime": 1.490175925925926,
+   "alive": 11.465333333333334,
+   "ranged": false,
+   "name": "Hecarim",
+   "pq": "good"
+  },
+  "Irelia": {
+   "uptime": 1.1473935185185185,
+   "alive": 12.530333333333333,
+   "ranged": false,
+   "name": "Irelia",
+   "pq": "good"
+  },
+  "JarvanIV": {
+   "uptime": 0.7277870370370371,
+   "alive": 7.26625,
+   "ranged": false,
+   "name": "Jarvan IV",
+   "pq": "good"
+  },
+  "Jax": {
+   "uptime": 1.0509907407407406,
+   "alive": 8.96,
+   "ranged": false,
+   "name": "Jax",
+   "pq": "good"
+  },
+  "Jayce": {
+   "uptime": 1.0593148148148148,
+   "alive": 10.217583333333334,
+   "ranged": false,
+   "name": "Jayce",
+   "pq": "good"
+  },
+  "Jhin": {
+   "uptime": 0.6013888888888889,
+   "alive": 9.93425,
+   "ranged": true,
+   "name": "Jhin",
+   "pq": "good"
+  },
+  "Jinx": {
+   "uptime": 1.2704537037037038,
+   "alive": 13.652166666666666,
+   "ranged": true,
+   "name": "Jinx",
+   "pq": "good"
+  },
+  "Kalista": {
+   "uptime": 0.4562083333333333,
+   "alive": 6.34275,
+   "ranged": true,
+   "name": "Kalista",
+   "pq": "good"
+  },
+  "Kayn": {
+   "uptime": 1.0727222222222221,
+   "alive": 9.836083333333333,
+   "ranged": false,
+   "name": "Kayn",
+   "pq": "good"
+  },
+  "Khazix": {
+   "uptime": 0.6213657407407407,
+   "alive": 6.994666666666667,
+   "ranged": false,
+   "name": "Kha'Zix",
+   "pq": "good"
+  },
+  "Kindred": {
+   "uptime": 0.8704351851851851,
+   "alive": 7.890833333333333,
+   "ranged": true,
+   "name": "Kindred",
+   "pq": "partial"
+  },
+  "LeeSin": {
+   "uptime": 0.9273657407407407,
+   "alive": 8.99825,
+   "ranged": false,
+   "name": "Lee Sin",
+   "pq": "good"
+  },
+  "Lucian": {
+   "uptime": 0.8391296296296297,
+   "alive": 10.243166666666667,
+   "ranged": true,
+   "name": "Lucian",
+   "pq": "partial"
+  },
+  "MasterYi": {
+   "uptime": 0.9427361111111111,
+   "alive": 8.16175,
+   "ranged": false,
+   "name": "Master Yi",
+   "pq": "good"
+  },
+  "MissFortune": {
+   "uptime": 0.8120833333333333,
+   "alive": 7.897583333333333,
+   "ranged": true,
+   "name": "Miss Fortune",
+   "pq": "partial"
+  },
+  "Pantheon": {
+   "uptime": 1.0843888888888888,
+   "alive": 9.759416666666667,
+   "ranged": false,
+   "name": "Pantheon",
+   "pq": "good"
+  },
+  "Poppy": {
+   "uptime": 1.0473148148148148,
+   "alive": 10.61575,
+   "ranged": false,
+   "name": "Poppy",
+   "pq": "good"
+  },
+  "Pyke": {
+   "uptime": 0.7578796296296296,
+   "alive": 8.647166666666667,
+   "ranged": false,
+   "name": "Pyke",
+   "pq": "good"
+  },
+  "Qiyana": {
+   "uptime": 0.7331574074074074,
+   "alive": 6.2123333333333335,
+   "ranged": false,
+   "name": "Qiyana",
+   "pq": "good"
+  },
+  "Renekton": {
+   "uptime": 1.0136805555555555,
+   "alive": 8.96625,
+   "ranged": false,
+   "name": "Renekton",
+   "pq": "good"
+  },
+  "Rengar": {
+   "uptime": 0.8445370370370371,
+   "alive": 7.57025,
+   "ranged": false,
+   "name": "Rengar",
+   "pq": "good"
+  },
+  "Riven": {
+   "uptime": 0.8611898148148148,
+   "alive": 11.210166666666666,
+   "ranged": false,
+   "name": "Riven",
+   "pq": "good"
+  },
+  "Samira": {
+   "uptime": 1.0686342592592593,
+   "alive": 9.59875,
+   "ranged": true,
+   "name": "Samira",
+   "pq": "good"
+  },
+  "Senna": {
+   "uptime": 1.0078842592592592,
+   "alive": 8.412583333333334,
+   "ranged": true,
+   "name": "Senna",
+   "pq": "partial"
+  },
+  "Sett": {
+   "uptime": 0.7830185185185186,
+   "alive": 9.725166666666667,
+   "ranged": false,
+   "name": "Sett",
+   "pq": "good"
+  },
+  "Shen": {
+   "uptime": 0.6564398148148148,
+   "alive": 6.948666666666667,
+   "ranged": false,
+   "name": "Shen",
+   "pq": "good"
+  },
+  "Sion": {
+   "uptime": 1.0512546296296297,
+   "alive": 15.099166666666667,
+   "ranged": false,
+   "name": "Sion",
+   "pq": "good"
+  },
+  "Sivir": {
+   "uptime": 0.8190833333333334,
+   "alive": 10.873666666666667,
+   "ranged": true,
+   "name": "Sivir",
+   "pq": "partial"
+  },
+  "Smolder": {
+   "uptime": 1.1158148148148148,
+   "alive": 11.453,
+   "ranged": true,
+   "name": "Smolder",
+   "pq": "partial"
+  },
+  "Talon": {
+   "uptime": 1.0868657407407407,
+   "alive": 11.343416666666666,
+   "ranged": false,
+   "name": "Talon",
+   "pq": "partial"
+  },
+  "Tristana": {
+   "uptime": 0.6774444444444444,
+   "alive": 6.371666666666667,
+   "ranged": true,
+   "name": "Tristana",
+   "pq": "partial"
+  },
+  "Trundle": {
+   "uptime": 0.9274259259259259,
+   "alive": 9.688,
+   "ranged": false,
+   "name": "Trundle",
+   "pq": "good"
+  },
+  "Twitch": {
+   "uptime": 0.519287037037037,
+   "alive": 7.4039166666666665,
+   "ranged": true,
+   "name": "Twitch",
+   "pq": "partial"
+  },
+  "Varus": {
+   "uptime": 0.9336666666666666,
+   "alive": 10.154583333333333,
+   "ranged": true,
+   "name": "Varus",
+   "pq": "good"
+  },
+  "Vayne": {
+   "uptime": 0.9712685185185186,
+   "alive": 12.468583333333333,
+   "ranged": true,
+   "name": "Vayne",
+   "pq": "good"
+  },
+  "Viego": {
+   "uptime": 0.7679675925925926,
+   "alive": 10.578,
+   "ranged": false,
+   "name": "Viego",
+   "pq": "partial"
+  },
+  "MonkeyKing": {
+   "uptime": 0.9913888888888889,
+   "alive": 7.77275,
+   "ranged": false,
+   "name": "Wukong",
+   "pq": "good"
+  },
+  "Xayah": {
+   "uptime": 2.291027777777778,
+   "alive": 9.836166666666667,
+   "ranged": true,
+   "name": "Xayah",
+   "pq": "partial"
+  },
+  "XinZhao": {
+   "uptime": 0.9393564814814814,
+   "alive": 8.718,
+   "ranged": false,
+   "name": "Xin Zhao",
+   "pq": "good"
+  },
+  "Yasuo": {
+   "uptime": 0.7858425925925926,
+   "alive": 9.454583333333334,
+   "ranged": false,
+   "name": "Yasuo",
+   "pq": "good"
+  },
+  "Yone": {
+   "uptime": 0.7643564814814815,
+   "alive": 8.881333333333334,
+   "ranged": false,
+   "name": "Yone",
+   "pq": "good"
+  },
+  "Yunara": {
+   "uptime": 0.7267361111111111,
+   "alive": 9.612583333333333,
+   "ranged": true,
+   "name": "Yunara",
+   "pq": "good"
+  },
+  "Zaahen": {
+   "uptime": 1.409574074074074,
+   "alive": 14.023666666666667,
+   "ranged": false,
+   "name": "Zaahen",
+   "pq": "good"
+  },
+  "Zed": {
+   "uptime": 1.132662037037037,
+   "alive": 7.862666666666667,
+   "ranged": false,
+   "name": "Zed",
+   "pq": "good"
+  },
+  "Zeri": {
+   "uptime": 0.6176805555555556,
+   "alive": 7.59,
+   "ranged": true,
+   "name": "Zeri",
+   "pq": "partial"
+  }
+ }
+}
