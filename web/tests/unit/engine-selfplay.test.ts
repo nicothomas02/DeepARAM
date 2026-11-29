@@ -357,7 +357,7 @@ describe("self-play practice games (logic only)", () => {
     const byCheck = new Map<string, Case[]>();
     for (const c of cases) byCheck.set(c.check, [...(byCheck.get(c.check) ?? []), c]);
     const lines = [
-      `# Self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}${THIN ? `, ${Math.round(THIN * 100)}% thin-data focus` : ""}`,
+      `# Practice game self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}${THIN ? `, ${Math.round(THIN * 100)}% thin-data focus` : ""}`,
       "",
       `${moments} item moments, ${screens} augment screens, ${rerolls} rerolls. ${strict.length} strict failures.`,
       "",
