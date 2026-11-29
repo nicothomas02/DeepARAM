@@ -39,6 +39,11 @@ const OUT = process.env.ENGINE_SELFPLAY_OUT;
 const STEPS = process.env.ENGINE_SELFPLAY_STEPS;
 /** The nightly run reports instead of failing: a strict failure there is read by the thread that runs it. */
 const REPORT_ONLY = process.env.ENGINE_SELFPLAY_REPORT_ONLY === "1";
+/** ENGINE_SELFPLAY_REVIEW=1: also save borderline calls no check fails on (close calls, rerolling an A-tier card, keeping
+ *  a weak card, a sticker that flips the pick, a path that moves with nothing changed) as "review:" cases for Nico
+ *  (they never fail the test). DeepScores here are each card's score on the champion (RankedAugment.deep), before the
+ *  synergy and combo points the pick also counts. */
+const REVIEW = process.env.ENGINE_SELFPLAY_REVIEW === "1";
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
 
@@ -79,6 +84,7 @@ async function play(d: Data) {
     let mine = deal[0];
     const allies = deal.slice(1, 5), enemies = deal.slice(5, 10), bench = deal.slice(10, 14);
     const add = (check: string, strict: boolean, extra: Record<string, unknown>) => cases.push({ check, strict, champ: mine, g, player, seed: SEED, ...extra });
+    const review = (kind: string, extra: Record<string, unknown>) => { if (REVIEW) add(`review: ${kind}`, false, extra); };
     const opts = rankPicks(fit, allies, [mine, ...bench]);
     for (const p of opts) if (![p.score, p.strength, p.fit].every(Number.isFinite)) add("champ select score not a number", true, { select: { mine, allies, bench, enemies }, option: p });
     if (opts.length !== new Set([mine, ...bench]).size) add("champ select dropped an option", true, { select: { mine, allies, bench, enemies }, options: opts.map((p) => p.id) });
@@ -164,6 +170,23 @@ async function play(d: Data) {
           }
           const ties = offered.length >= 2 ? E.nearTies(picks, ck, offered) : [];
           if (ties.some((id) => !offerIds.includes(id))) add("near tie not on screen", true, { ...ctx, ties });
+          // --- borderline calls for review (first read of each screen only)
+          if (REVIEW && step === 0 && rr && offered.length >= 2) {
+            const ok = [...offered].filter((a) => !a.conflict).sort((a, b) => b.deep - a.deep);
+            if (ok.length >= 2 && ok[0].deep - ok[1].deep <= 1 && !ties.length && rr.cards?.[ok[0].id] !== rr.cards?.[ok[1].id])
+              review("close call, different verdicts, no near-tie shown", { ...ctx, ties, pair: [ok[0].id, ok[1].id] });
+            if (hl === "commandline" && ok[0] && ok[0].deep >= 59 && !offerIds.some((id) => rr.cards?.[id] === "take")) review("Command Line: every card says Reroll, the top one A tier or better", { ...ctx, id: ok[0].id });
+            const keep = offered.find((a) => a.id === rr.best);
+            const higher = ok.filter((a) => a.id !== rr.best && rr.cards?.[a.id] === "reroll" && keep && Math.round(a.deep) - Math.round(keep.deep) >= 2);
+            if (keep && higher.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: higher.map((a) => a.id) });
+            if (Object.keys(stickers).length) {
+              const plain = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, ...xp }).filter((a) => offerIds.includes(a.id) && !a.conflict);
+              const pb = plain.length ? plain.reduce((x, y) => (y.score > x.score ? y : x)) : null;
+              const sb = ok.length ? ok.reduce((x, y) => (y.score > x.score ? y : x)) : null;
+              const gap = pb && sb ? (plain.find((a) => a.id === pb.id)?.deep ?? 0) - (plain.find((a) => a.id === sb.id)?.deep ?? 0) : 0;
+              if (pb && sb && pb.id !== sb.id && gap > 5) review("a HEARTSTEEL sticker flips the pick by more than 5 DeepScore", { ...ctx, without: pb.id, with: sb.id, gap });
+            }
+          }
           // --- the player's move: reroll a card, or take one
           const can = cards.map((c, j) => (c.rerolled ? -1 : j)).filter((j) => j >= 0);
           let j = -1;
@@ -173,6 +196,8 @@ async function play(d: Data) {
           } else if (can.length && r() < 0.4) j = pick(can);
           if (j < 0) {
             const choice = player === "engine" ? (rr?.best ?? offered[0]?.id ?? cards[0].id) : pick(cards).id;
+            const ca = offered.find((a) => a.id === choice);
+            if (player === "engine" && ca && ca.deep < 32 && cards.some((c) => !c.rerolled)) review("keeps a C-or-lower card with rerolls left", { ...ctx, id: choice });
             seen.push(...cards.map((c) => c.id));
             taken.push(choice);
             if (extra) extraTaken++; else tiers.push(tier);
@@ -220,7 +245,10 @@ async function play(d: Data) {
       if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0)) add("owned legendary missing from the path", true, { ...ctx, dropped });
       // soft: the path moved with nothing of yours changing (no buy, no augment)
       const key = path.join();
-      if (prev && prev.quiet && !newAug && prev.path !== key) soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
+      if (prev && prev.quiet && !newAug && prev.path !== key) {
+        soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
+        review("path changed with no buy or augment", { ...ctx, before: prev.path.split(",").map(Number) });
+      }
 
       // buys at the real legendary times: the engine player buys Next, the random one a detour 40% of the time
       let bought = false;

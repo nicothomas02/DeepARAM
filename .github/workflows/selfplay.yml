@@ -51,6 +51,7 @@ jobs:
           ENGINE_SELFPLAY_GAMES: ${{ inputs.games || '10000' }}
           ENGINE_SELFPLAY_SEED: ${{ inputs.seed || github.run_number }}
           ENGINE_SELFPLAY_REPORT_ONLY: "1"
+          ENGINE_SELFPLAY_REVIEW: "1"
         run: |
           mkdir -p "$OUT"
           ENGINE_SELFPLAY_OUT="$OUT" ENGINE_SELFPLAY_STEPS="$OUT/steps.json" npx vitest run tests/unit/engine-selfplay.test.ts
