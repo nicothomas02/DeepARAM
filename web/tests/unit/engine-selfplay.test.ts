@@ -197,7 +197,10 @@ async function play(d: Data) {
             const top = ok.length ? ok.reduce((x, y) => (y.score > x.score ? y : x)) : null;
             const bestA = offered.find((a) => a.id === rr.best);
             if (top && bestA && bestA.conflict) add("keeps a conflicting card", true, ctx);
-            if (top && bestA && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
+            // tieBreakTake: Take may be a near-tied card the tie-break picked, never one outside the best card's noise band
+            const tiedTop = !!rr.tie && rr.tie.id === rr.best && rr.tie.with.includes(top?.id ?? -1);
+            if (top && bestA && !tiedTop && Math.round(bestA.score * 10) < Math.round(top.score * 10)) add("best card is not the highest score", true, { ...ctx, top: top.id });
+            if (rr.tie && (rr.tie.id !== rr.best || rr.cards?.[rr.best] === undefined)) add("tie-break pick is not the Take card", true, ctx);
             if (!Number.isFinite(rr.gain) || rr.beats < 0 || rr.beats > 1) add("reroll numbers not finite", true, ctx);
             if (!!rr.hacked !== (hl === "commandline" && !rerolled.length)) add("hacked reroll called on the wrong screen", true, ctx);
             // hackedWeakest (Nico 2026-11-29): on a hacked screen only the weakest card you won't take says Reroll

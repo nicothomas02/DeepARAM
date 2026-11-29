@@ -116,7 +116,7 @@ details[open] > summary h2::after { content: " ▾"; }
 .card .name { font-weight: 700; }
 .card .desc { color: var(--muted); font-size: 13px; }
 .verd { font-weight: 800; font-size: 13px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
-.verd.take { background: var(--good); color: var(--bg); }
+.verd.take, .verd.tie { background: var(--good); color: var(--bg); }
 .verd.either { background: color-mix(in srgb, var(--good) 25%, transparent); color: var(--good); }
 .verd.reroll { background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--gold); }
 .verd.done { color: var(--muted); border: 1px solid var(--line); }
@@ -398,20 +398,21 @@ function augCalls() {
   const ids = sc.cards.map((c) => c.id);
   const offered = [...ranked.filter((a) => ids.includes(a.id)), ...ids.filter((id) => !ranked.some((a) => a.id === id)).map((id) => ({ id, score: null, boost: null, deep: -1, mate: null, combo: null, potential: 0 }))];
   const rerolled = sc.cards.filter((c) => c.rerolled).map((c) => c.id);
-  const rr = offered.length >= 2 ? E.rerollAdvice(D.picks, ranked, offered, G.taken, { seen: [...G.seen], rerolled, champ: G.champ }) : null;
+  const rr = offered.length >= 2 ? E.rerollAdvice(D.picks, ranked, offered, G.taken, { seen: [...G.seen], rerolled, champ: G.champ, team: { allies: G.allies, fit: D.fit } }) : null;
   const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(D.picks, k, offered) : [];
-  const tb = ties.length ? E.tieBreak(D.picks, k, [offered[0].id, ...ties], ranked, { allies: G.allies, fit: D.fit }) : null;
+  // tieBreakTake: the engine's Take is the tie-break pick (rr.tie); the page's own call only when the engine has none
+  const tb = rr?.tie ?? (ties.length ? E.tieBreak(D.picks, k, [offered[0].id, ...ties], ranked, { allies: G.allies, fit: D.fit }) : null);
   const best = rr?.best ?? offered[0]?.id;
   const verdict = (id) => {
     if (rr?.cards) {
       const c = rr.cards[id];
-      if (id === best) return c === "reroll" ? "reroll" : ties.length ? "either" : "take";
-      if (ties.includes(id)) return "either";
+      if (id === best) return c === "reroll" ? "reroll" : rr.tie ? "tie" : ties.length ? "either" : "take";
+      if (ties.includes(id) || rr.tie?.with.includes(id)) return "either";
       // a card with no call waits (hackedWeakest: Command Line's upgraded reroll goes on the weakest card first)
       return c === "reroll" ? "reroll" : c === "done" ? "done" : "";
     }
     if (rr?.action === "reroll" && rr.card === id) return "reroll";
-    return id === best ? (ties.length ? "either" : "take") : ties.includes(id) ? "either" : "";
+    return id === best ? (rr?.tie ? "tie" : ties.length ? "either" : "take") : ties.includes(id) || rr?.tie?.with.includes(id) ? "either" : "";
   };
   return { ranked, ctxDeep, offered, rr, ties, tb, best, verdict };
 }
@@ -532,7 +533,7 @@ function renderGame() {
   const core = p.path.slice(0, p.coreLen), rest = p.path.slice(p.coreLen);
   const magic = E.enemyMagic(D.kinds, gameState().enemies);
   const ds = (a) => c.ctxDeep(a);
-  const VERD = { take: "✓ Take", either: "≈ Take", reroll: "↻ Reroll", done: "Rerolled" };
+  const VERD = { take: "✓ Take", tie: "✓ Take · Tie-break", either: "≈ Take", reroll: "↻ Reroll", done: "Rerolled" };
   const card = (x, j) => {
     const a = c.offered.find((o) => o.id === x.id) ?? { id: x.id, deep: -1 };
     const v = c.verdict(x.id), d0 = ds(a);
