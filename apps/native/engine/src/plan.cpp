@@ -2450,9 +2450,27 @@ void PlanRun::sell_mismatch() {
   }
   const bool converts = any_taken(TO_AP) || any_taken(TO_AD);
   const bool critAug = any_taken(CRIT_AUGMENTS);
+  // nor a support item of the champion's own enchanter style, as enchanter builds use it across champions (1.4.53)
+  NumSet styleItems;
+  {
+    const auto sk = key_in(picks.get("builds"), gchamp);
+    bool mineEnch = false;  // mineSt.has("enchanter")
+    if (sk) for (const Val& x : each(picks.get("builds").get(*sk))) if (js::strict_eq(x.get(0), Val("enchanter"))) mineEnch = true;
+    const Val builds = js::coalesce(picks.get("builds"), Val::obj());
+    for (const auto& [ck, b] : builds.entries()) {
+      for (const Val& e : each(b)) {
+        if (!(js::strict_eq(e.get(0), Val("enchanter")) && mineEnch)) continue;
+        for (const Val& part : {e.get(3), e.get(4)}) {
+          // TS: [...c3, ...rest] throws on a missing list
+          if (!part.is_arr()) throw std::runtime_error("TypeError: " + js::to_string(part) + " is not iterable (cannot read property Symbol(Symbol.iterator))");
+          for (const Val& it : each(part)) styleItems.add(base(it.num()));
+        }
+      }
+    }
+  }
   Ids off;
   for (double i : owned.list()) {
-    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !(aug_pulled(i) && kit_fit(i)) &&
+    if (!(cost(i) >= 2000 && !bootIds.has(i) && !type.empty() && !pure(i).empty() && pure(i) != type && !known.has(i) && !styleItems.has(base(i)) && !(aug_pulled(i) && kit_fit(i)) &&
           !opens(i) && !(critAug && has_str(tags(i), "crit"))))
       continue;
     // nor a quest's reward: the quest items are gone, the reward is what they became
