@@ -1,0 +1,99 @@
+Stat order (mean gain per 10 takedowns of that stat alone, % of the champion's role outcome)
+
+All (168): Lethality +10.8, Omnivamp +9.9, Attack Speed +9.0, AD +9.0, AP +8.5, Magic Pen +7.9, Health +7.2, Crit +7.0, Armor +6.6, Magic Resist +6.5, Armor Pen +6.0, Haste +5.1, Mana +4.6, Life Steal +4.3, Magic Pen % +2.4, Heal/Shield Power +2.1, Move Speed +1.8, Crit Damage +0.6
+
+Artillery (6): Mana +26.2, AP +13.5, Omnivamp +12.2, Magic Pen +9.7, Magic Resist +7.9, Health +7.7, Armor +6.6, Life Steal +4.7, Crit +4.3, AD +4.0, Magic Pen % +3.9, Haste +2.9, Attack Speed +2.2, Move Speed +1.0, Lethality +0.8, Armor Pen +0.5, Heal/Shield Power +0.1, Crit Damage +0.1
+
+Assassin (15): Lethality +16.2, Omnivamp +12.8, AD +12.1, Crit +10.5, Attack Speed +10.0, AP +8.4, Life Steal +7.9, Armor Pen +7.9, Magic Pen +7.4, Haste +6.7, Health +5.4, Magic Resist +5.2, Armor +5.1, Move Speed +3.7, Mana +1.7, Magic Pen % +1.7, Crit Damage +0.8, Heal/Shield Power +0.5
+
+Battlemage (11): Magic Pen +20.4, AP +16.1, Mana +12.4, Omnivamp +6.6, Health +6.2, Magic Pen % +6.0, Magic Resist +5.1, AD +4.9, Haste +4.8, Armor +3.9, Crit +3.7, Attack Speed +1.4, Heal/Shield Power +1.1, Lethality +0.9, Move Speed +0.7, Armor Pen +0.7, Life Steal +0.4, Crit Damage +0.1
+
+Burst (15): Mana +19.0, AP +18.3, Magic Pen +6.3, Crit +5.8, Omnivamp +5.5, Magic Resist +4.6, Haste +4.5, Health +4.2, Magic Pen % +3.9, Armor +3.9, AD +3.8, Attack Speed +3.2, Lethality +1.2, Armor Pen +0.9, Life Steal +0.7, Move Speed +0.4, Heal/Shield Power +0.2, Crit Damage +0.2
+
+Catcher (5): Omnivamp +11.8, Magic Pen +11.8, AP +7.6, Lethality +6.6, Magic Resist +6.4, Armor +6.0, Health +5.5, Attack Speed +5.4, Armor Pen +5.0, AD +4.0, Haste +3.8, Crit +3.6, Magic Pen % +3.4, Life Steal +3.2, Mana +1.4, Heal/Shield Power +0.5, Move Speed +0.3, Crit Damage +0.2
+
+Diver (17): Lethality +19.1, AD +13.8, Attack Speed +13.7, Armor Pen +10.6, Crit +10.5, Haste +7.5, Omnivamp +6.5, Health +5.9, Magic Pen +5.4, AP +4.9, Armor +4.5, Magic Resist +4.1, Life Steal +3.2, Move Speed +2.7, Mana +1.9, Magic Pen % +1.5, Crit Damage +0.6, Heal/Shield Power +0.4
+
+Enchanter (11): Heal/Shield Power +26.8, AP +14.9, Magic Resist +8.0, Armor +7.0, Mana +6.6, Haste +5.1, Health +4.1, Omnivamp +3.5, Crit +2.7, Life Steal +1.3, AD +0.9, Attack Speed +0.7, Move Speed +0.7, Magic Pen +0.1, Magic Pen % +0.1, Lethality +0.0, Crit Damage +0.0, Armor Pen -0.0
+
+Juggernaut (14): Lethality +13.6, Attack Speed +11.1, Omnivamp +10.8, Health +9.9, Haste +9.8, AD +9.8, Magic Pen +8.5, Armor Pen +8.4, Crit +7.9, Armor +7.8, Magic Resist +6.3, Life Steal +5.4, Move Speed +5.1, AP +4.4, Magic Pen % +2.4, Heal/Shield Power +0.8, Crit Damage +0.1, Mana +0.1
+
+Marksman (25): Lethality +20.5, AD +18.1, Attack Speed +17.6, Omnivamp +12.4, Crit +10.6, Armor Pen +10.2, Life Steal +9.5, Magic Resist +6.6, Health +6.6, Armor +5.4, Magic Pen +4.2, AP +3.9, Haste +3.4, Crit Damage +1.8, Magic Pen % +1.1, Move Speed +0.5, Mana +0.4, Heal/Shield Power +0.0
+
+Skirmisher (13): Lethality +20.1, Attack Speed +15.0, AD +14.7, Armor Pen +11.4, Crit +11.3, AP +4.7, Armor +4.2, Omnivamp +4.0, Magic Pen +3.7, Magic Resist +3.4, Health +3.4, Haste +3.3, Move Speed +2.4, Mana +1.9, Life Steal +1.8, Crit Damage +1.5, Magic Pen % +0.5, Heal/Shield Power +0.1
+
+Specialist (15): Omnivamp +19.2, Health +13.0, Magic Resist +13.0, Armor +11.5, AP +8.0, Magic Pen +7.2, Attack Speed +6.3, Life Steal +5.7, Lethality +4.8, AD +4.4, Haste +2.7, Armor Pen +2.6, Crit +2.5, Magic Pen % +1.9, Move Speed +1.0, Crit Damage +0.4, Mana +0.4, Heal/Shield Power +0.1
+
+Vanguard (15): Magic Pen +14.2, Health +10.4, Armor +10.3, Omnivamp +10.3, AP +7.6, Magic Resist +6.7, Lethality +6.3, Haste +6.0, Attack Speed +5.7, Armor Pen +4.5, Magic Pen % +4.3, AD +3.9, Crit +3.7, Life Steal +2.0, Move Speed +1.9, Mana +1.0, Heal/Shield Power +0.3, Crit Damage +0.0
+
+Warden (6): Magic Pen +14.5, Omnivamp +12.5, Health +12.4, Armor +12.3, Lethality +9.3, Attack Speed +8.9, Magic Resist +8.7, Armor Pen +6.5, AP +4.6, AD +4.5, Magic Pen % +4.0, Haste +3.6, Crit +3.3, Life Steal +3.3, Move Speed +1.5, Heal/Shield Power +0.8, Mana +0.3, Crit Damage +0.0
+
+Special cases (a stat in the champion's top 3 that its class doesn't rank in its top 6)
+  Akali (Assassin): Magic Pen +14.1
+  Amumu (Vanguard): Haste +7.8
+  Ashe (Marksman): Magic Pen +13.5
+  Aurora (Burst): Attack Speed +8.8, Haste +7.5
+  Diana (Diver): AP +26.2, Omnivamp +22.4
+  DrMundo (Juggernaut): Magic Pen +12.4
+  Ekko (Assassin): Magic Pen +10.5
+  Elise (Burst): Attack Speed +14.3
+  Ezreal (Marksman): Magic Pen +18.5, AP +14.6
+  Fizz (Assassin): Magic Pen +17.4, Life Steal +13.6
+  Galio (Warden): Magic Resist +19.9, AP +14.7
+  Gangplank (Specialist): Life Steal +23.9, Lethality +15.1
+  Garen (Juggernaut): Life Steal +25.0
+  Graves (Specialist): Attack Speed +17.1, Lethality +13.3
+  Gwen (Skirmisher): Magic Pen +14.4
+  Hwei (Artillery): Haste +10.6
+  Illaoi (Juggernaut): Armor Pen +19.5
+  Jax (Skirmisher): Mana +10.1
+  Jayce (Artillery): Life Steal +25.2
+  Jinx (Marksman): Life Steal +42.2
+  Kaisa (Marksman): AP +14.4
+  Kassadin (Assassin): Magic Pen +24.7
+  Kayle (Specialist): Attack Speed +9.8
+  Kled (Diver): Health +16.2
+  KogMaw (Marksman): Magic Pen +17.9
+  Lissandra (Burst): Magic Pen % +5.2
+  Locke (Assassin): Magic Pen +17.4
+  Lux (Burst): Magic Pen % +4.6
+  Mel (Artillery): AD +8.5
+  MissFortune (Marksman): AP +15.6, Magic Pen +12.0
+  Mordekaiser (Juggernaut): Magic Pen +24.8, AP +19.1
+  Nami (Enchanter): Crit +15.1
+  Nasus (Juggernaut): Magic Pen +13.3
+  Neeko (Burst): Health +5.8
+  Nocturne (Assassin): Move Speed +14.9
+  Nunu (Vanguard): Haste +9.8
+  Pyke (Catcher): Armor Pen +17.9
+  Quinn (Specialist): Attack Speed +19.8, Lethality +18.1
+  RekSai (Diver): Omnivamp +16.6, Health +14.2, Magic Pen +13.7
+  Rell (Vanguard): Attack Speed +16.7
+  Rengar (Assassin): Life Steal +24.4
+  Rumble (Battlemage): Haste +19.7
+  Sejuani (Vanguard): Lethality +15.2
+  Shyvana (Juggernaut): Magic Pen +18.9, Armor +11.2
+  Sion (Vanguard): Lethality +14.1, Armor Pen +8.9
+  Sylas (Skirmisher): Magic Pen +12.4
+  Taliyah (Battlemage): Crit +5.6
+  Trundle (Juggernaut): Crit +13.6
+  TwistedFate (Burst): AD +13.5
+  Twitch (Marksman): Life Steal +31.7
+  Udyr (Juggernaut): Crit +16.4, AP +13.6
+  Urgot (Juggernaut): Armor Pen +18.1
+  Varus (Marksman): Life Steal +22.8
+  Veigar (Burst): Magic Pen % +3.1
+  Vex (Burst): AD +5.8
+  Viktor (Battlemage): Crit +12.9
+  Vladimir (Battlemage): AD +20.9
+  Volibear (Juggernaut): Magic Pen +13.2, AP +10.3
+  Warwick (Diver): Magic Pen +19.8
+  Xerath (Artillery): Crit +17.2
+  XinZhao (Diver): Omnivamp +14.9
+  Yorick (Juggernaut): Armor +13.8
+  Zed (Assassin): Life Steal +14.3
+
+Against five tanks (mean gain, all champions): 
+  Magic Resist +12.0 (normal +6.5), Armor Pen +10.3 (normal +6.0), AP +9.5 (normal +8.5), Attack Speed +9.2 (normal +9.0), AD +9.2 (normal +9.0), Magic Pen +8.7 (normal +7.9), Omnivamp +8.6 (normal +9.9), Health +7.4 (normal +7.2), Mana +6.8 (normal +4.6), Crit +6.7 (normal +7.0), Lethality +6.1 (normal +10.8), Haste +6.1 (normal +5.1), Magic Pen % +4.6 (normal +2.4), Life Steal +3.3 (normal +4.3), Armor +2.4 (normal +6.6), Heal/Shield Power +2.2 (normal +2.1), Move Speed +1.3 (normal +1.8), Crit Damage +0.6 (normal +0.6)
+
+Real check: within-champion rank correlation of the simulator's item score with the real Destiny-only edge: +1.000 over 1 champions (3 items with 100+ games)
