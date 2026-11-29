@@ -28,7 +28,7 @@ The code behind [deeparam.com](https://deeparam.com): ARAM Mayhem tier lists, a 
 | Swift | The iPhone, iPad and Mac apps (`apps/ios`, `apps/ipados`, `apps/macos`, shared code in `apps/shared`) |
 | HTML and CSS | Page markup and styles across the site and the embedded pages |
 
-The Android apps (Kotlin) were removed on 2026-11-29 after the Android app was cancelled. The last commit with them is 427935d8c.
+The Android apps (Kotlin) were removed on 2026-11-29 after the Android app was cancelled; the last commit with them is 427935d8c. The Apple Watch and Apple TV apps are archived on the `archive/apple-watch-tv-2026-11-29` branch.
 
 How the numbers are made (statistics, estimates, Simulator): [docs/methodology.md](docs/methodology.md).
 

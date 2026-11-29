@@ -1,6 +1,6 @@
 // Everything the Apple TV app shows, in one file: live tiers and quick builds per champion, the augment
 // tier list, the Chef's Special and the PBE changes. Served at /data/tv.json, built once per deploy.
-// Shape is decoded by apps/tvos/DeepARAMTVKit/Sources/DeepARAMTVKit/TVData.swift.
+// Shape is decoded by the Apple TV app (archived 2026-11-29 on branch archive/apple-watch-tv-2026-11-29, TVData.swift).
 import augmentNames from "@/data/augment-names.json";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { chefsSpecial, liveTiers, livePatch } from "@/lib/highlights";

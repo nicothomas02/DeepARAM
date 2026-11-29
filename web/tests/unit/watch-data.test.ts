@@ -1,4 +1,4 @@
-// /data/watch.json feeds the Apple Watch app (apps/watchos). These checks keep its shape in step with
+// /data/watch.json feeds the Apple Watch app (archived on branch archive/apple-watch-tv-2026-11-29). These checks keep its shape in step with
 // WatchData.swift and its picks in step with the champion page's quick build.
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/data/watch.json/route";
