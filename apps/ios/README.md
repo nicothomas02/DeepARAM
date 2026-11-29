@@ -18,7 +18,6 @@ matching deeparam.com page, so every site update reaches the app without a new r
   Tapping it opens that patch recap or the PBE tab.
 - The site's own phone tab bar, header links and first-visit tour are hidden inside the app (`AppChrome` in the shared package).
 - Riot's "not endorsed" notice is at the bottom of More.
-- **Apple Watch:** the `DeepARAMWatch` target (sources in `apps/watchos`) is embedded, so the watch app installs with the phone app. See `apps/watchos/README.md`.
 
 - **Widgets** (`DeepARAMWidgets`, an app extension embedded in the app): three widgets for between games, made for
   StandBy's Modular face on a stand (This week large, the other two small) and fine on the Home Screen too.

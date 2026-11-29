@@ -311,6 +311,12 @@ def convert_emitter(e, ctx):
         rate = min(rate, MAX_PER_EMITTER / max(0.05, life))
         out["rate"] = round(rate, 3)
     out["life"] = round(life, 3)
+    # When the game ends the effect early (its missile lands, the buff ends): the emitter keeps emitting for
+    # emitterLinger, and each particle stays for at most particleLinger more (the bin's default: 0, gone at once).
+    for key, short in (("particleLinger", "lg"), ("emitterLinger", "el")):
+        v = e.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            out[short] = round(min(float(v), 30.0), 3)
 
     # Size: quads span twice their scale; meshes scale their vertices.
     sc = vec3(e.get("birthScale0"), (1, 1, 1))
@@ -614,9 +620,10 @@ RENAME = {
 # Missiles that stop on the first champion they hit although their spell doesn't say so (a script ends
 # them): Thresh's hook (wiki: "stopping at the first enemy hit").
 STOP_ON_HIT = {"thresh": "Q"}
-# Missile effects that start with the cast rather than when it ends: Lux's R charges for its 1 second
-# delay (the red line) and then fires (wiki: "After a 1 second delay").
-EARLY = {"lux": "R"}
+# Missile effects with the charge-up built in: seconds from the effect's start to when it fires.
+# Lux's R draws its 1 second delay (the red line) and then the beam (wiki: "After a 1 second delay";
+# the bin's beam emitters start at 1.0 s). The replay lines the firing up with the sim's cast end.
+EARLY = {"lux": {"R": 1.0}}
 
 
 def ability_names(alias):
@@ -694,9 +701,9 @@ def build_champion(dump, meshes_dir, alias=""):
     for slot in stops:
         if "missile" in slots.get(slot, {}):
             slots[slot]["stop"] = 1
-    for slot in EARLY.get(alias, ""):
+    for slot, lead in EARLY.get(alias, {}).items():
         if "missile" in slots.get(slot, {}):
-            slots[slot]["early"] = 1
+            slots[slot]["early"] = lead
     return ch, slots
 
 
@@ -749,6 +756,34 @@ def build_mayhem(meshes_dir, out_dir):
 MAP_EFFECTS = {
     "Relic": [("area", "Maps/Shipping/Map12/Particles/Default/ARAMHealthPickup_AOE")],
 }
+
+
+# Crowd control on a champion, the game's generic look (the replay's "cc" file, slot = kind of crowd control):
+# the stun swirl over the head and the slow's wake at the feet. The client's shared bins don't hold them; the
+# champions whose bins carry a copy do (base skin).
+CC_EFFECTS = {
+    "stun": [("buff", "urgot", "Characters/Urgot/Skins/Skin0/Particles/LOC_Stun")],
+    "slow": [("buff", "drmundo", "Characters/DrMundo/Skins/Skin0/Particles/Global_Slow")],
+}
+
+
+def build_cc_effects(dump, meshes_dir, out_dir):
+    systems = {}
+    for parts in CC_EFFECTS.values():
+        for _, alias, path in parts:
+            path_json = os.path.join(dump, alias + ".json")
+            if os.path.exists(path_json):
+                found = json.load(open(path_json))["systems"].get(path)
+                if found:
+                    systems[path] = found
+    ch = Champion(systems, {}, meshes_dir)
+    slots = {}
+    for kind, parts in CC_EFFECTS.items():
+        for role, _, path in parts:
+            si = ch.system(path) if path in systems else None
+            if si is not None:
+                slots.setdefault(kind, {}).setdefault(role, []).append(si)
+    return write(ch, slots, out_dir, "cc") if slots else None
 
 
 def build_map_effects(export, out_dir):
@@ -805,6 +840,13 @@ def main():
             size, roles = res
             total += size
             index["champions"][alias] = alias + ".json"
+            # Abilities whose missile ends on the first champion hit, for the 2D replay too (it reads
+            # only this small index, not the effect files).
+            stops = sorted(s for s, r in roles.items() if "stop" in r)
+            if stops:
+                index.setdefault("stop", {})[alias] = stops
+            else:
+                index.get("stop", {}).pop(alias, None)
             print(f"{alias}: {size // 1024} KB {roles}")
     # Mayhem's own effects the replay shows (Poro Charge's stampede), from the mode's bin.
     if not args.only or "mayhem" in args.only:
@@ -812,6 +854,11 @@ def main():
         if res:
             index["champions"]["mayhem"] = "mayhem.json"
             print(f"mayhem: {res // 1024} KB")
+    if not args.only or "cc" in args.only:
+        res = build_cc_effects(args.dump, meshes, args.out)
+        if res:
+            index["champions"]["cc"] = "cc.json"
+            print(f"cc: {res // 1024} KB")
     if args.map_export:
         res = build_map_effects(args.map_export, args.out)
         if res:

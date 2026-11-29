@@ -14,6 +14,7 @@ import { cardFor, type HistFile } from "@/lib/timeframe";
 import { SITUATIONS } from "@/lib/situations";
 import { getParam, setParams } from "@/lib/url-state";
 import { patchName } from "@/lib/patch-name";
+import { POOLED_TIP } from "@/components/champion/PooledTag";
 
 // The champion page's timeframe (Nico, 2026-11-20): the live patch by default, with a live dot; any patches; any
 // Mayhem sets; or all time. One kind at a time, several patches or sets at once. The header numbers, the top card
@@ -103,6 +104,7 @@ type Common = { alias: string; patches: string[]; matches?: Record<string, numbe
 export function TimeframePicker({ patches, buildPatches }: { patches: string[]; buildPatches: string[] }) {
   const t = useT();
   const tl = useT("tier-list");
+  const tc = useT("champions");
   const pick = usePick();
   const live = patches[patches.length - 1];
   const sets = bySet(patches).reverse();
@@ -157,11 +159,23 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
   return (
     <div className="stat-range cp-tf-pick">
       <div className="cp-tf-controls" role="group" aria-label={t("Stats over")}>
-        <details className="patch-pick" ref={patchRef} data-on={pick.kind === "patch" || undefined}>
+        {/* The default view first (Nico 2026-11-29): "{live}+", the live patch plus earlier patches where a pick's
+            results didn't change, marked Default; the patch picker after it only lights up for a picked range. */}
+        <button
+          type="button"
+          className="cp-tf-all cp-tf-default"
+          aria-pressed={pick === LIVE}
+          data-tip={tc(POOLED_TIP, { patch: patchName(live) })}
+          aria-description={tc(POOLED_TIP, { patch: patchName(live) })}
+          onClick={() => choose(LIVE, live)}
+        >
+          {pick === LIVE && <span className="cp-tf-live" aria-hidden="true" />}
+          {tc("{patch}+", { patch: patchName(live) })}
+          <span className="cp-tf-default-word">{t("Default")}</span>
+        </button>
+        <details className="patch-pick" ref={patchRef} data-on={(pick.kind === "patch" && pick !== LIVE) || undefined}>
           <summary onClick={() => setRef.current?.removeAttribute("open")}>
-            {pick === LIVE && <span className="cp-tf-live" aria-hidden="true" />}
             {patchLabel}
-            {pick === LIVE && <span className="cp-tf-live-word">{t("Live")}</span>}
           </summary>
           <div className="patch-pick-list">
             {sets.map(({ set, patches: list }) => (

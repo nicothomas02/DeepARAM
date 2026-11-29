@@ -2,16 +2,24 @@
 I18N.ready.then(() => {
   const D = window.CHAMPS_DATA;
   // crowd control labels for the abilities
+  /** @type {Record<string, string>} */
   const CC = { stun: "Stun", root: "Root", slow: "Slow", knockup: "Knock-up", knockback: "Knockback", pull: "Pull",
     silence: "Silence", fear: "Fear", taunt: "Taunt", suppression: "Suppression", polymorph: "Polymorph", blind: "Blind" };
   const { t } = I18N;
   localize(D, I18N.data);
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** The page's own elements are always there. @param {string} id */
+  const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+  /** @param {unknown} s */
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** @param {number} n */
   const num = (n, d = 2) => I18N.num(n, d);
+  /** @param {number} x */
   const pct = (x, d = 1) => `${num(x * 100, d)}%`;
+  /** @param {string | undefined} src */
   const img = (src, cls = "icon", alt = "") => (src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.style.visibility='hidden'">` : "");
+  /** @param {string} n */
   const words = (n) => t(n.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/_/g, " "));
+  /** @type {Record<string, string>} */
   const ROLE = { assassin: "Assassin", fighter: "Fighter", mage: "Mage", marksman: "Marksman", support: "Support", tank: "Tank" };
   const byAlias = Object.fromEntries(D.champions.map((c) => [c.alias.toLowerCase(), c]));
 
@@ -27,16 +35,16 @@ I18N.ready.then(() => {
   let filter = "all";
   $("filters").innerHTML = filters.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${esc(t(l))}</button>`).join("");
   $("filters").addEventListener("click", (e) => {
-    const b = e.target.closest("button");
+    const b = /** @type {Element} */ (e.target).closest("button");
     if (!b) return;
-    filter = b.dataset.f;
+    filter = /** @type {string} */ (b.dataset.f);
     for (const x of $("filters").children) x.setAttribute("aria-pressed", String(x === b));
     renderList();
   });
   $("search").addEventListener("input", renderList);
 
   function renderList() {
-    const q = $("search").value.trim().toLowerCase();
+    const q = /** @type {HTMLInputElement} */ ($("search")).value.trim().toLowerCase();
     const shown = D.champions.filter((c) =>
       (!q || c.name.toLowerCase().includes(q) || c.alias.toLowerCase().includes(q)) &&
       (filter === "all" || (filter === "changed" ? c.mayhem.length : c.roles.includes(filter))));
@@ -50,25 +58,34 @@ I18N.ready.then(() => {
   // ---- One champion
   // Ratios and percentages are stored as fractions (0.6 = 60%). Match whole words: "Duration" contains "ratio".
   const PCT_WORDS = new Set(["ratio", "percent", "pct", "amp", "mod", "multiplier"]);
+  /** @param {string} name @param {number[]} vals */
   const isPct = (name, vals) => words(name).toLowerCase().split(/\s+/).some((w) => PCT_WORDS.has(w)) && vals.every((v) => Math.abs(v) <= 5);
+  /** @param {string} name @param {number[]} vals */
   function values(name, vals) {
+    /** @param {number} v */
     const f = (v) => (isPct(name, vals) ? pct(v, Math.abs(v) < 0.01 ? 3 : 1) : num(v));
     const uniq = [...new Set(vals)];
     return uniq.length === 1 ? f(uniq[0]) : vals.map(f).join(" / ");
   }
   // Win rates: green at 52% or more, red at 48% or less
+  /** @param {number} x */
   const wr = (x, d = 1) => `<span class="${x >= 0.52 ? "wr-high" : x <= 0.48 ? "wr-low" : ""}">${pct(x, d)}</span>`;
+  /** @param {number[]} a */
   const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  /** @param {number} id */
   const itemImg = (id) => {
     const it = D.items[id];
     return it ? `<img src="${esc(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" loading="lazy">` : "";
   };
 
   // Base stats at level 1 and 18. Growth per level follows the game's curve, so 17 levels add 17 times the growth.
+  /** @type {[keyof ChampData["stats"], string?][]} */
   const STATS = [["hp", "Health"], ["hp5", "Health regen (per 5s)"], ["resource"], ["ad", "Attack damage"], ["as", "Attack speed"],
     ["armor", "Armor"], ["mr", "Magic resist"]];
+  /** @param {ChampData["stats"] | undefined} s */
   function statsCard(s) {
     if (!s) return "";
+    /** @type {[string, number, number | string, number, number?][]} */
     const rows = [];
     for (const [k, label] of STATS) {
       if (k === "resource") {
@@ -79,11 +96,12 @@ I18N.ready.then(() => {
         }
         continue;
       }
-      const [base, per] = s[k];
+      const [base, per] = /** @type {number[]} */ (s[k]);
       if (k === "as") rows.push([t(label), base, `${num(per, 2)}%`, base * (1 + (17 * per) / 100), 3]);
       else rows.push([t(label), base, per, base + 17 * per]);
     }
     rows.push([t("Attack range"), s.range, "", s.range], [t("Move speed"), s.ms, "", s.ms]);
+    /** @param {number | string} v @param {number} d */
     const cell = (v, d) => (typeof v === "number" ? num(v, d) : esc(v));
     return `<div class="card"><div class="card-head"><h2>${esc(t("Base stats"))}</h2><span class="muted small">${esc(t("Before items, augments and Mayhem's bonuses"))}</span></div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="${esc(t("Base stats"))}"><table class="stats"><thead><tr><th>${esc(t("Stat"))}</th><th class="num">${esc(t("Level {n}", { n: 1 }))}</th><th class="num">${esc(t("Per level"))}</th><th class="num">${esc(t("Level {n}", { n: 18 }))}</th></tr></thead>
@@ -91,8 +109,10 @@ I18N.ready.then(() => {
   }
 
   // Mayhem's per-champion adjustments live in modifiers.js, loaded once
+  /** @type {Record<string, string>} */
   const MOD_NAMES = { damage_dealt: "Damage dealt", damage_taken: "Damage taken", healing: "Healing done", shielding: "Shielding done",
     tenacity: "Tenacity", ability_haste: "Ability haste", attack_speed: "Total attack speed", energy_regen: "Energy regen" };
+  /** @param {ChampData} c */
   function loadMods(c) {
     const show = () => {
       const el = $("mods");
@@ -100,6 +120,7 @@ I18N.ready.then(() => {
       const m = (window.CHAMPS_MODIFIERS || {})[c.alias] || {};
       const keys = Object.keys(m);
       // taking more damage is bad for the champion; everything else is good when it goes up
+      /** @param {string} k @param {number} v */
       const good = (k, v) => (k === "damage_taken" ? v < 0 : v > 0);
       el.innerHTML = keys.length
         ? `<p class="muted small" style="margin:0.75rem 0 0.5rem">${esc(t("Mode-wide adjustments for {name}:", { name: c.name }))}</p><div class="chips">${keys
@@ -116,6 +137,7 @@ I18N.ready.then(() => {
   }
 
   // Home region and official difficulty, from profile.js
+  /** @param {ChampData} c */
   function loadProfile(c) {
     const show = () => {
       const el = $("profile"), p = (window.CHAMPS_PROFILE || {})[c.alias];
@@ -128,6 +150,7 @@ I18N.ready.then(() => {
     document.head.appendChild(sc);
   }
 
+  /** @param {ChampData} c */
   function renderPage(c) {
     const ab = Object.fromEntries(c.abilities.map((a) => [a.slot, a]));
     const facts = c.tier
@@ -138,6 +161,7 @@ I18N.ready.then(() => {
       ? `<div class="table-wrap" tabindex="0" role="region" aria-label="${esc(t("Mayhem changes"))}"><table class="changes">
           <thead><tr><th>${esc(t("Ability"))}</th><th>${esc(t("Value"))}</th><th class="num">${esc(t("Rift"))}</th><th class="num">${esc(t("Mayhem"))}</th></tr></thead>
           <tbody>${c.mayhem.map((m) => {
+            /** @type {Partial<ChampData["abilities"][number]>} */
             const a = ab[m.slot] || {};
             const up = avg(m.mayhem) > avg(m.rift);
             const helps = /cooldown|cost/i.test(m.name) ? !up : up;
@@ -148,8 +172,11 @@ I18N.ready.then(() => {
           <p class="muted small">${esc(t("Ranks run left to right."))}</p>`
       : `<p class="muted">${esc(t("Mayhem doesn't change any of {name}'s ability numbers.", { name: c.name }))}</p>`;
     const B = c.builds;
+    /** @param {{ win: number, pick: number }} r */
     const rate = (r) => `<span class="rates"><span>${t("{rate} win", { rate: `<b>${wr(r.win)}</b>` })}</span><span>${esc(t("{rate} pick", { rate: pct(r.pick) }))}</span></span>`;
+    /** @param {ChampItemSet} r */
     const itemRow = (r, sep = "") => `<div class="build-row"><div class="items">${r.items.map(itemImg).join(sep)}</div>${rate(r)}</div>`;
+    /** @param {string} title @param {ChampItemSet[] | undefined} rows @param {string} sep */
     const block = (title, rows, sep, hint = "") => (rows && rows.length
       ? `<div class="card"><div class="card-head"><h2>${esc(t(title))}</h2>${hint ? `<span class="muted small">${esc(t(hint))}</span>` : ""}</div>
           <div class="build-list">${rows.map((r) => itemRow(r, sep)).join("")}</div></div>`
@@ -160,11 +187,13 @@ I18N.ready.then(() => {
           <div class="aug-cols">${TIERS.filter(([k]) => (B.augments[k] || []).length).map(([k, l]) => `<div>
             <div class="eyebrow tier-label-${k}" style="margin-bottom:0.5rem">${esc(t(l))}</div>
             ${B.augments[k].map((x) => {
+              /** @type {{ name: string, icon?: string }} */
               const a = D.augments[x.id] || { name: `#${x.id}` };
               return `<div class="aug-row">${a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : ""}<span class="name">${esc(a.name)}</span>
                 ${x.grade ? `<span class="chip grade-${esc(x.grade.toLowerCase())}">${esc(x.grade)}</span>` : ""}<span class="muted mono">${pct(x.pick)}</span></div>`;
             }).join("")}</div>`).join("")}</div></div>`
       : "";
+    /** @param {string} slot */
     const icon = (slot) => (ab[slot] ? img(ab[slot].icon, "skill-icon", slot) : "");
     const skills = B && B.skills.length
       ? `<div class="card"><div class="card-head"><h2>${esc(t("Skill order"))}</h2></div><div class="build-list">${B.skills.map((s) => {
@@ -181,7 +210,9 @@ I18N.ready.then(() => {
         }).join("")}</div></div>`
       : "";
     const arrow = '<span class="arrow">›</span>';
+    /** @param {number} id */
     const augChip = (id) => {
+      /** @type {{ name: string, icon?: string }} */
       const a = D.augments[id] || { name: `#${id}` };
       return `<span class="aug-chip">${a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : ""}${esc(a.name)}</span>`;
     };
@@ -251,6 +282,7 @@ I18N.ready.then(() => {
 });
 
 // Game text in the page's language: names, titles and ability text by champion, item and augment names by id
+/** @param {ChampsData} D @param {InfoGameText} L */
 function localize(D, L) {
   if (!L || !L.champions) return;
   for (const c of D.champions) {
@@ -260,7 +292,7 @@ function localize(D, L) {
     if (x.title) c.title = x.title;
     for (const a of c.abilities) Object.assign(a, (x.abilities || {})[a.slot] || {});
   }
-  for (const [kind, names] of [["items", L.items], ["augments", L.augments]]) {
+  for (const [kind, names] of /** @type {["items" | "augments", Record<string, string> | undefined][]} */ ([["items", L.items], ["augments", L.augments]])) {
     for (const [id, name] of Object.entries(names || {})) if (D[kind][id]) D[kind][id].name = name;
   }
   D.champions.sort((a, b) => a.name.localeCompare(b.name, I18N.lang));

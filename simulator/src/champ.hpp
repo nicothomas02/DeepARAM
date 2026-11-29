@@ -144,6 +144,17 @@ struct Ability {
     // The model a replay draws for the summon (pet "model", e.g. "daisy"), and for an ability that
     // puts one down where it's aimed for its duration ("summon", e.g. Annie's "tibbers"). Trace only.
     std::string petModel, summon;
+    // Azir's Sand Soldiers, for the replay only (no numbers change): "soldiers" on the on-hit ability (W) stocks
+    // soldierCharges, one back every recharge (the ability's hasted cooldown), each standing soldierStay seconds
+    // within soldierRange of the caster; the stab on an enemy comes from one within soldierReach of it, and one
+    // farther than soldierTether from the caster crumbles. "moves_soldiers" (Q) sends them all to where it lands;
+    // "soldier_wall" (R) raises wallCount of them across wallWidth, wallAhead in front of the caster, for wallStay.
+    std::string soldierModel;
+    double soldierStay = 0, soldierRange = 0, soldierReach = 0, soldierTether = 0;
+    int soldierCharges = 0;
+    bool movesSoldiers = false;
+    int wallCount = 0;
+    double wallWidth = 0, wallStay = 0, wallAhead = 0;
     std::vector<Hit> petHits, petSlam;
     // A drain around you rather than a summon (Swain's Demonic Ascension): with petAround its hits and
     // slams land on every enemy within that radius of you, each hit heals you for petHeal, and every

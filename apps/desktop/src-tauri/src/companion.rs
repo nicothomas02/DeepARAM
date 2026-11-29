@@ -42,6 +42,9 @@ const POLL: Duration = Duration::from_secs(3);
 const IDLE: Duration = Duration::from_secs(15);
 const LIVE_EVERY: Duration = Duration::from_secs(5);
 const LIVE: &str = "https://127.0.0.1:2999/liveclientdata/allgamedata";
+const PLAYERS: &str = "https://127.0.0.1:2999/liveclientdata/playerlist";
+/// How often the client is looked at during a game: the scoreboard check in live_game keeps changes within a second.
+const POLL_IN_GAME: Duration = Duration::from_secs(1);
 #[cfg(windows)]
 const LOCKFILES: &[&str] = &[r"C:\Riot Games\League of Legends\lockfile", r"D:\Riot Games\League of Legends\lockfile"];
 #[cfg(not(windows))]
@@ -55,6 +58,10 @@ pub struct State {
     dismissed: bool,
     phase: String,
     last_live: Option<Instant>,
+    /// The player's Riot ID and their scoreboard row (items, level, death, score) when the game's data was last read:
+    /// a cheap look at the scoreboard between full reads shows a change within a second (Nico 2026-11-28).
+    live_me: String,
+    live_sig: String,
     /// Moved to the second monitor for this game.
     placed: bool,
     /// The game's result from the client's end-of-game screen ("Win" or "Lose").
@@ -72,6 +79,35 @@ pub fn eog_result(block: &Value) -> Option<&'static str> {
         .and_then(|t| t.get("isWinningTeam")?.as_bool())
         .or_else(|| Some(block.get("localPlayer")?.get("stats")?.get("WIN")?.as_f64()? > 0.0))?;
     Some(if won { "Win" } else { "Lose" })
+}
+
+/// Your augments in pick order from the client's end-of-game stats (PLAYER_AUGMENT_1-6, the same as the match data,
+/// there the moment the game ends). Fills any pick the live reading missed. Empty when not found.
+pub fn eog_augments(block: &Value) -> Vec<i64> {
+    let local = block.get("localPlayer");
+    let id = local.and_then(|l| l.get("summonerId"));
+    let mut cands: Vec<&Value> = local.into_iter().collect();
+    for t in block.get("teams").and_then(Value::as_array).into_iter().flatten() {
+        for p in t.get("players").and_then(Value::as_array).into_iter().flatten() {
+            if p.get("isLocalPlayer").and_then(Value::as_bool) == Some(true)
+                || (id.is_some() && p.get("summonerId") == id)
+            {
+                cands.push(p);
+            }
+        }
+    }
+    for c in cands {
+        let Some(st) = c.get("stats").and_then(Value::as_object) else { continue };
+        if !st.keys().any(|k| k.to_ascii_uppercase().starts_with("PLAYER_AUGMENT_")) {
+            continue;
+        }
+        return (1..=6)
+            .filter_map(|i| st.get(&format!("PLAYER_AUGMENT_{i}")).or_else(|| st.get(&format!("playerAugment{i}"))))
+            .filter_map(|v| v.as_i64().or_else(|| v.as_f64().map(|f| f as i64)).or_else(|| v.as_str()?.parse().ok()))
+            .filter(|&v| v > 0)
+            .collect();
+    }
+    Vec::new()
 }
 
 pub type Shared = Mutex<State>;
@@ -145,6 +181,7 @@ fn from_process() -> Option<(u16, String)> {
     None
 }
 
+#[derive(Clone)]
 struct Client {
     agent: ureq::Agent,
     base: String,
@@ -182,8 +219,41 @@ fn basic_auth(password: &str) -> String {
     format!("Basic {out}")
 }
 
+/// The owner's post-game "what mattered" card (Nico approved 2026-11-28): the client's match-history game, which the
+/// role-score norms are built from (data/estimates/role_scores.py), handed to the companion with your participant id.
+/// The game can take a little while to appear after the end-of-game screen, so it's asked for a few times.
+fn what_mattered(app: &AppHandle, c: Client, game_id: i64) {
+    let app = app.clone();
+    thread::spawn(move || {
+        let puuid =
+            c.get("/lol-summoner/v1/current-summoner").and_then(|v| v.get("puuid")?.as_str().map(str::to_owned));
+        let Some(puuid) = puuid else { return };
+        for _ in 0..12 {
+            if let Some(game) = c.get(&format!("/lol-match-history/v1/games/{game_id}")) {
+                if let Some(pid) = participant_of(&game, &puuid) {
+                    let js = format!("window.whatMattered && window.whatMattered({game}, {pid})");
+                    crate::phone::push(&js);
+                    if let Some(win) = app.get_webview_window(LABEL) {
+                        let _ = win.eval(js);
+                    }
+                    return;
+                }
+            }
+            thread::sleep(Duration::from_secs(10));
+        }
+    });
+}
+
+/// Your participant id in a match-history game, by your account's puuid.
+fn participant_of(game: &Value, puuid: &str) -> Option<i64> {
+    game.get("participantIdentities")?.as_array()?.iter().find_map(|p| {
+        (p.get("player")?.get("puuid")?.as_str()? == puuid).then(|| p.get("participantId")?.as_i64()).flatten()
+    })
+}
+
 fn send(app: &AppHandle, script: String) {
     app.state::<Shared>().lock().unwrap().script = Some(script.clone());
+    crate::phone::full(&script);
     if let Some(win) = app.get_webview_window(LABEL) {
         let _ = win.eval(&script);
         return;
@@ -193,7 +263,9 @@ fn send(app: &AppHandle, script: String) {
         .title("DeepARAM")
         .inner_size(420.0, 680.0)
         .min_inner_size(320.0, 420.0)
-        .focused(false);
+        .focused(false)
+        // The page's owner switch (window.DEEPARAM_OWNER): his augment ranking instead of the public offer view.
+        .initialization_script(if crate::owner_pc(app.clone()) { "window.DEEPARAM_OWNER = true;" } else { "" });
     // Drawn on the processor unless the player turns the graphics card on: a few lines of text don't need it, and
     // the game keeps the whole card. WebView2 only takes other options in a profile of its own, so this window gets
     // its own folder (its saved choices, like Feeling lucky, live there).
@@ -233,17 +305,49 @@ fn send(app: &AppHandle, script: String) {
     }
 }
 
+/// The player changed which key Flash goes on: spell pairs redraw with Flash there.
+pub fn flash_key(app: &AppHandle, key: &str) {
+    let js = format!("window.setFlashKey && window.setFlashKey({})", json!(key));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
+    }
+}
+
 /// The augments on offer changed (read off the screen by the in-game watcher): shown right away.
 pub fn show_offer(app: &AppHandle, offer: &[i64]) {
+    let js = format!("window.showOffer && window.showOffer({})", json!(offer));
+    crate::phone::push(&js);
     if let Some(win) = app.get_webview_window(LABEL) {
-        let _ = win.eval(format!("window.showOffer && window.showOffer({})", json!(offer)));
+        let _ = win.eval(js);
+    }
+}
+
+/// K/DA's extra screen (engine #849): whether the screen up is the extra one, and how many extra picks are taken, so
+/// the picks left count the regular rounds only.
+pub fn extra_picks(app: &AppHandle, screen: bool, taken: u32) {
+    let js = format!("window.setExtraPicks && window.setExtraPicks({})", json!({"screen": screen, "taken": taken}));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
     }
 }
 
 /// The augment the player picked, learned from the card they clicked: the companion marks it taken by itself.
 pub fn auto_taken(app: &AppHandle, id: i64) {
+    let js = format!("window.autoTaken && window.autoTaken({id})");
+    crate::phone::push(&js);
     if let Some(win) = app.get_webview_window(LABEL) {
-        let _ = win.eval(format!("window.autoTaken && window.autoTaken({id})"));
+        let _ = win.eval(js);
+    }
+}
+
+/// A pick marked from the HUD's augment icons (ingame.rs, hud.rs), in place of `replaced` when that was marked wrongly.
+pub fn hud_taken(app: &AppHandle, id: i64, replaced: Option<i64>) {
+    let js = format!("window.hudTaken && window.hudTaken({id}, {})", replaced.map_or("null".into(), |r| r.to_string()));
+    crate::phone::push(&js);
+    if let Some(win) = app.get_webview_window(LABEL) {
+        let _ = win.eval(js);
     }
 }
 
@@ -280,7 +384,15 @@ fn to_second_screen(app: &AppHandle) {
         .and_then(|p| rects.iter().position(|r| (r.0, r.1) == (p.position().x, p.position().y)))
         .unwrap_or(0);
     let game = augscan::game_window().map(|(x, y, w, h)| (x + w / 2, y + h / 2));
-    let Some(i) = other_monitor(&rects, game, primary) else { return };
+    let Some(i) = other_monitor(&rects, game, primary) else {
+        // One screen (Nico's XPS, 2026-11-28: "automatic fullscreen"): full screen there too, but only before the
+        // game is up (champion select), never popping over a running game.
+        if game.is_none() && !win.is_fullscreen().unwrap_or(false) {
+            let _ = win.set_fullscreen(true);
+            let _ = win.eval("window.setFull && window.setFull(true)");
+        }
+        return;
+    };
     let _ = win.set_fullscreen(false);
     let _ = win.set_position(PhysicalPosition::new(rects[i].0 + 40, rects[i].1 + 40));
     let _ = win.set_fullscreen(true);
@@ -420,14 +532,22 @@ fn champ_select(app: &AppHandle, client: &Client) {
 fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     // All of the game's data is a big answer for the game to put together, so it's asked for every LIVE_EVERY
     // seconds only (before, it was fetched every POLL and most answers were thrown away).
-    {
-        let state = app.state::<Shared>();
-        let mut s = state.lock().unwrap();
-        if s.last_live.is_some_and(|at| at.elapsed() < LIVE_EVERY) {
+    // Between full reads, the scoreboard alone (a small answer): a bought item, a level, a death or a kill reads the
+    // whole game again right away instead of waiting out LIVE_EVERY (Nico 2026-11-28: "reflecting in-game changes
+    // quicker").
+    let (recent, me_was, sig_was) = {
+        let s = app.state::<Shared>();
+        let s = s.lock().unwrap();
+        (s.last_live.is_some_and(|at| at.elapsed() < LIVE_EVERY), s.live_me.clone(), s.live_sig.clone())
+    };
+    if recent {
+        let rows = agent.get(PLAYERS).call().ok().and_then(|mut r| r.body_mut().read_json::<Value>().ok());
+        let now = rows.as_ref().and_then(Value::as_array).and_then(|ps| my_row(&me_was, ps)).map(row_sig);
+        if me_was.is_empty() || now.is_none_or(|n| n == sig_was) {
             return;
         }
-        s.last_live = Some(Instant::now());
     }
+    app.state::<Shared>().lock().unwrap().last_live = Some(Instant::now());
     let Some(data) = agent.get(LIVE).call().ok().and_then(|mut r| r.body_mut().read_json::<Value>().ok()) else {
         return;
     };
@@ -437,6 +557,12 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     let Some(row) = my_row(&me, &players) else {
         return;
     };
+    {
+        let s = app.state::<Shared>();
+        let mut s = s.lock().unwrap();
+        s.live_me = me.clone();
+        s.live_sig = row_sig(row);
+    }
     let team = row.get("team").and_then(Value::as_str).unwrap_or_default().to_owned();
     let champ = row.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
     // In inventory slot order: Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary in slots 1-6.
@@ -489,10 +615,16 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         .iter()
         .map(|k| data.get("activePlayer").and_then(|p| p.get("championStats")?.get(*k)?.as_f64()).unwrap_or(0.0))
         .collect();
+    let kda: Vec<u64> = ["kills", "deaths", "assists"]
+        .iter()
+        .map(|k| row.get("scores").and_then(|s| s.get(*k)).and_then(Value::as_u64).unwrap_or(0))
+        .collect();
     let game = json!({
         "t": t,
         "champ": champ,
         "level": row.get("level").and_then(Value::as_u64).unwrap_or(0),
+        // Kills, deaths and assists, for the phone companion's Live Activity (apps/ios Companion.swift).
+        "kda": kda,
         "dead": row.get("isDead").and_then(Value::as_bool).unwrap_or(false),
         "items": items,
         "enemies": enemies,
@@ -504,6 +636,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "skills": skills,
         // The augments on offer right now, read off the screen (empty when no pick is on).
         "offer": app.state::<ingame::Shared>().lock().unwrap().offer.clone(),
+        // This game's headliner once the app has seen it (headliner.rs), for the augment ranking and the items.
+        "headliner": app.state::<ingame::Shared>().lock().unwrap().headliner.name,
         "live": null,
     });
     send(app, format!("window.showGame({game})"));
@@ -515,6 +649,29 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
     if place && second_screen_on(app) {
         to_second_screen(app);
     }
+}
+
+/// What on a scoreboard row changes the in-game view: items (by slot), level, death, kills/deaths/assists.
+pub fn row_sig(p: &Value) -> String {
+    let mut items: Vec<(i64, i64)> = p
+        .get("items")
+        .and_then(Value::as_array)
+        .map(|a| {
+            a.iter()
+                .filter_map(|i| Some((i.get("slot").and_then(Value::as_i64).unwrap_or(99), i.get("itemID")?.as_i64()?)))
+                .collect()
+        })
+        .unwrap_or_default();
+    items.sort_unstable();
+    let sc = |k: &str| p.get("scores").and_then(|s| s.get(k)).and_then(Value::as_u64).unwrap_or(0);
+    format!(
+        "{items:?}|{}|{}|{}/{}/{}",
+        p.get("level").and_then(Value::as_u64).unwrap_or(0),
+        p.get("isDead").and_then(Value::as_bool).unwrap_or(false),
+        sc("kills"),
+        sc("deaths"),
+        sc("assists")
+    )
 }
 
 /// Watches the League client's game phase and opens or fills the window.
@@ -561,8 +718,20 @@ pub fn watch(app: AppHandle) {
                         s = state.lock().unwrap();
                     }
                     if phase == "ChampSelect" {
+                        crate::phone::file_last_game(&app);
                         s.dismissed = false;
                         s.playable = None;
+                    }
+                    if phase == "InProgress" && mayhem {
+                        // Owner recording: the game's id from its start, so it's filed even when no end-of-game
+                        // screen comes (games 5687966815 and 5687975343 on 2026-11-28 never got one).
+                        drop(s);
+                        let id =
+                            c.get("/lol-gameflow/v1/session").and_then(|x| x.get("gameData")?.get("gameId")?.as_i64());
+                        if let Some(id) = id.filter(|i| *i > 0) {
+                            crate::phone::game_started(&app, id);
+                        }
+                        s = state.lock().unwrap();
                     }
                     if phase == "InProgress" {
                         s.last_live = None;
@@ -571,13 +740,33 @@ pub fn watch(app: AppHandle) {
                     }
                     if phase == "EndOfGame" && mayhem {
                         drop(s);
-                        let result = c.get("/lol-end-of-game/v1/eog-stats-block").as_ref().and_then(eog_result);
+                        let block = c.get("/lol-end-of-game/v1/eog-stats-block");
+                        if let Some(b) = block.as_ref() {
+                            crate::phone::game_ended(&app, b);
+                        }
+                        let result = block.as_ref().and_then(eog_result);
+                        // Picks the live reading missed: the end-of-game list has them all (marking is idempotent).
+                        // Owner only: the client's match-history game for the post-game "what mattered" card.
+                        let owner = crate::owner_pc(app.clone());
+                        if let (true, Some(id)) = (owner, block.as_ref().and_then(|b| b.get("gameId")?.as_i64())) {
+                            what_mattered(&app, c.clone(), id);
+                        }
+                        let picks = block.as_ref().map(eog_augments).unwrap_or_default();
+                        if !picks.is_empty() {
+                            let js = format!("window.eogPicks && window.eogPicks({})", json!(picks));
+                            crate::phone::push(&js);
+                            if let Some(win) = app.get_webview_window(LABEL) {
+                                let _ = win.eval(js);
+                            }
+                        }
                         s = state.lock().unwrap();
                         if let Some(r) = result {
                             s.result = Some(r.to_owned());
                             drop(s);
+                            let js = format!("window.setResult && window.setResult({})", json!(r));
+                            crate::phone::push(&js);
                             if let Some(win) = app.get_webview_window(LABEL) {
-                                let _ = win.eval(format!("window.setResult && window.setResult({})", json!(r)));
+                                let _ = win.eval(js);
                             }
                             s = state.lock().unwrap();
                         }
@@ -590,13 +779,30 @@ pub fn watch(app: AppHandle) {
                 "InProgress" if mayhem && !dismissed => live_game(&app, &game_agent),
                 _ => {}
             }
-            thread::sleep(POLL);
+            thread::sleep(if phase == "InProgress" && mayhem { POLL_IN_GAME } else { POLL });
         }
     });
 }
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn scoreboard_change_is_seen_but_gold_and_time_are_not() {
+        let row = |item: i64, level: u64, dead: bool, kills: u64| {
+            json!({"level": level, "isDead": dead, "scores": {"kills": kills, "deaths": 1, "assists": 2},
+                "items": [{"slot": 1, "itemID": 3020}, {"slot": 0, "itemID": item}], "respawnTimer": 3.2})
+        };
+        let base = row_sig(&row(3031, 9, false, 4));
+        assert_eq!(base, row_sig(&row(3031, 9, false, 4)));
+        assert_ne!(base, row_sig(&row(3072, 9, false, 4)));
+        assert_ne!(base, row_sig(&row(3031, 10, false, 4)));
+        assert_ne!(base, row_sig(&row(3031, 9, true, 4)));
+        assert_ne!(base, row_sig(&row(3031, 9, false, 5)));
+        let mut later = row(3031, 9, false, 4);
+        later["respawnTimer"] = json!(0.0);
+        assert_eq!(base, row_sig(&later));
+    }
+
     use super::*;
 
     #[test]
@@ -634,6 +840,14 @@ mod tests {
         assert_eq!(eog_result(&lost), Some("Lose"));
         assert_eq!(eog_result(&json!({"teams": [], "localPlayer": {"stats": {"WIN": 1}}})), Some("Win"));
         assert_eq!(eog_result(&json!({})), None);
+        let block = json!({"localPlayer": {"summonerId": 7, "stats": {"PLAYER_AUGMENT_1": 2140, "PLAYER_AUGMENT_2": 3129, "PLAYER_AUGMENT_3": 0}}});
+        assert_eq!(eog_augments(&block), vec![2140, 3129]);
+        let in_team = json!({"localPlayer": {"summonerId": 7, "stats": {}}, "teams": [{"players": [{"summonerId": 7, "stats": {"PLAYER_AUGMENT_1": "1048"}}]}]});
+        assert_eq!(eog_augments(&in_team), vec![1048]);
+        assert!(eog_augments(&json!({})).is_empty());
+        let game = json!({"participantIdentities": [{"participantId": 3, "player": {"puuid": "a"}}, {"participantId": 7, "player": {"puuid": "me"}}]});
+        assert_eq!(participant_of(&game, "me"), Some(7));
+        assert_eq!(participant_of(&game, "x"), None);
     }
 
     #[test]

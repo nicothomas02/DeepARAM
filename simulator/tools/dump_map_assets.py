@@ -1,7 +1,8 @@
 """Copy the raw Howling Abyss files the 3D replay still needs out of the installed League client.
 
 Only the client's WAD archives hold them: the map's 3D geometry and object layout, the skeletons and animations of
-the Mayhem summons and the map's props (Poro King, Tibbers, Viego's soul, health relic, bridge Poros), the mode's
+the Mayhem summons and the map's props (Poro King, Tibbers, Viego's soul, Azir's soldiers, Daisy, health relic,
+bridge Poros), the mode's
 sound banks (Mayhem augment sounds, Howling Abyss ambience) and the announcer voices. Files are written unchanged
 under OUT/<path inside the WAD>; build tools in the cloud turn them into the replay's assets.
 
@@ -35,6 +36,14 @@ WANTED = [
         r"^assets/characters/sennasoul/(skins/base/|animations/)",
         r"^data/characters/sennasoul/",
     ]),
+    ("Champions/Azir.wad.client", [  # Azir's sand soldiers (Arise!)
+        r"^assets/characters/azirsoldier/(skins/base/|animations/)",
+        r"^data/characters/azirsoldier/",
+    ]),
+    ("Champions/Ivern.wad.client", [  # Daisy
+        r"^assets/characters/ivernminion/(skins/base/|animations/)",
+        r"^data/characters/ivernminion/",
+    ]),
     ("Common*.wad.client", [r"^assets/sounds/.*announcer[^/]*\.(bnk|wpk)$"]),
     ("Global*.wad.client", [r"^assets/sounds/.*announcer[^/]*\.(bnk|wpk)$"]),
     ("Localized/*en_US*.wad.client", [r"^assets/sounds/.*(announcer|mode_kiwi|npc_map12)[^/]*\.(bnk|wpk)$"]),
@@ -58,13 +67,17 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--root", default=client_root())
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--wads", nargs="*", help="only the WAD patterns containing one of these (e.g. Azir Ivern)")
     args = ap.parse_args()
     if not args.root:
         sys.exit("No League client found; pass --root")
+    os.makedirs(args.out, exist_ok=True)
     final = os.path.join(args.root, "Game", "DATA", "FINAL")
     total = count = 0
     seen, renamed, failed = set(), {}, []
     for pattern, paths in WANTED:
+        if args.wads and not any(w.lower() in pattern.lower() for w in args.wads):
+            continue
         rx = [re.compile(p, re.I) for p in paths]
         for wad_path in sorted(glob.glob(os.path.join(final, pattern))):
             names = default_hashfile(wad_path).load()
