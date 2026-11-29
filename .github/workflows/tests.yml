@@ -100,7 +100,9 @@ jobs:
           emcmake cmake -S simulator -B simulator/build-wasm -DCMAKE_BUILD_TYPE=Release
           cmake --build simulator/build-wasm -j 4 --target mayhem_sim
       - name: Native and WebAssembly print the same bytes
-        run: python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js
+        run: |
+          pip install pytest
+          python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js
 
   simulator-windows:
     name: Simulator on Windows (MSVC)
