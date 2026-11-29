@@ -1,0 +1,328 @@
+// DeepARAM overlay (stage 1 of the native rebuild, https://claude.ai/artifact/3jMKD7TAnGiEPSREFdkpPg).
+//
+// A transparent, click-through, topmost window over League's window, drawn with DirectX 11 and Dear ImGui. It never
+// injects into League, hooks DirectX or reads game memory (Riot/Vanguard): game data comes only from the Live Client
+// Data API on 127.0.0.1:2999, read every 2 s on a low-priority thread. The build logic is the site's own engine
+// (engine.js in the engine host) until the C++ engine passes its parity gate (stage E).
+//
+// Stage 1 shows the next two items of the plan the companion shows. In-game rules kept: suggestions only, no input,
+// nothing clickable (the window takes no mouse or keyboard at all).
+#include <windows.h>
+#include <d3d11.h>
+#include <dwmapi.h>
+#include <winhttp.h>
+
+#include <atomic>
+#include <chrono>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <mutex>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <vector>
+
+#include "engine_host.h"
+#include "imgui.h"
+#include "imgui_impl_dx11.h"
+#include "imgui_impl_win32.h"
+
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
+
+namespace {
+
+// ---- HTTP (WinHTTP) ----------------------------------------------------------------------------------------------
+
+// GET https://host:port/path. The Live Client Data API uses a self-signed certificate on 127.0.0.1 only, so
+// certificate errors are ignored for that host alone.
+std::string http_get(const wchar_t* host, INTERNET_PORT port, const wchar_t* path, bool local) {
+  std::string body;
+  HINTERNET s = WinHttpOpen(L"DeepARAM-overlay", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+                            WINHTTP_NO_PROXY_BYPASS, 0);
+  if (!s) return body;
+  WinHttpSetTimeouts(s, 1000, 1000, 2000, local ? 2000 : 15000);
+  if (HINTERNET c = WinHttpConnect(s, host, port, 0)) {
+    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", path, nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES,
+                                         WINHTTP_FLAG_SECURE)) {
+      if (local) {
+        DWORD flags = SECURITY_FLAG_IGNORE_UNKNOWN_CA | SECURITY_FLAG_IGNORE_CERT_CN_INVALID |
+                      SECURITY_FLAG_IGNORE_CERT_DATE_INVALID | SECURITY_FLAG_IGNORE_CERT_WRONG_USAGE;
+        WinHttpSetOption(r, WINHTTP_OPTION_SECURITY_FLAGS, &flags, sizeof(flags));
+      }
+      if (WinHttpSendRequest(r, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+          WinHttpReceiveResponse(r, nullptr)) {
+        DWORD status = 0, len = sizeof(status);
+        WinHttpQueryHeaders(r, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+                            &status, &len, WINHTTP_NO_HEADER_INDEX);
+        DWORD avail = 0;
+        while (status == 200 && WinHttpQueryDataAvailable(r, &avail) && avail) {
+          std::string chunk(avail, '\0');
+          DWORD got = 0;
+          if (!WinHttpReadData(r, chunk.data(), avail, &got) || !got) break;
+          body.append(chunk.data(), got);
+        }
+      }
+      WinHttpCloseHandle(r);
+    }
+    WinHttpCloseHandle(c);
+  }
+  WinHttpCloseHandle(s);
+  return body;
+}
+
+std::string read_file(const std::filesystem::path& p) {
+  std::ifstream f(p, std::ios::binary);
+  std::stringstream ss;
+  ss << f.rdbuf();
+  return ss.str();
+}
+
+std::filesystem::path exe_dir() {
+  wchar_t buf[MAX_PATH];
+  GetModuleFileNameW(nullptr, buf, MAX_PATH);
+  return std::filesystem::path(buf).parent_path();
+}
+
+// ---- What the overlay shows --------------------------------------------------------------------------------------
+
+struct View {
+  bool in_game = false;
+  std::vector<std::string> next;  // the plan's next items, by name
+};
+std::mutex g_view_mu;
+View g_view;
+std::atomic<bool> g_quit{false};
+std::atomic<bool> g_changed{true};
+
+// The site's data the companion loads (same files, same order), as engine-host globals.
+const char* kData[][2] = {{"overlay", "/data/overlay.json"},
+                          {"damage_types", "/data/damage-types.json"},
+                          {"augment_picks", "/data/augment-picks.json"},
+                          {"team_fit", "/data/team-fit.json"},
+                          {"mechanism_profiles", "/data/mechanism-profiles.json"},
+                          {"why_best", "/data/why-best.json"}};
+
+// The low-priority worker: loads the engine and data once, then follows the game every 2 s.
+void worker() {
+  SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+  deeparam::EngineHost host;
+  std::string err;
+  const auto dir = exe_dir();
+  bool ready = host.load(read_file(dir / "engine.js"), &err) && host.load(read_file(dir / "live_game.js"), &err);
+  for (const auto& d : kData) {
+    if (!ready) break;
+    std::wstring path(d[1], d[1] + strlen(d[1]));
+    std::string json = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false);
+    ready = !json.empty() && host.set_global_json(d[0], json, &err);
+  }
+  const auto start = std::chrono::steady_clock::now();
+  while (!g_quit) {
+    std::string data = ready ? http_get(L"127.0.0.1", 2999, L"/liveclientdata/allgamedata", true) : "";
+    View v;
+    if (!data.empty() && host.set_global_json("live", data, &err)) {
+      const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
+      // E.plan as the companion calls it (apps/desktop/ui/companion.html renderItems), on the same game state.
+      auto out = host.eval_json(
+          "(() => { const g = liveGame(live, " + std::to_string(t) +
+              ", [], null); if (!g) return null;"
+              " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());"
+              " if (!champ) return null;"
+              " const p = DeepEngine.plan({ champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
+              " taken: [], why: why_best, profiles: mechanism_profiles });"
+              " return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
+          &err);
+      v.in_game = true;
+      if (out && *out != "null") {
+        // A JSON array of plain names: split on the quotes.
+        std::string s = *out;
+        for (size_t i = s.find('"'); i != std::string::npos;) {
+          size_t j = s.find('"', i + 1);
+          if (j == std::string::npos) break;
+          v.next.push_back(s.substr(i + 1, j - i - 1));
+          i = s.find('"', j + 1);
+        }
+      }
+    }
+    {
+      std::lock_guard<std::mutex> lk(g_view_mu);
+      if (v.in_game != g_view.in_game || v.next != g_view.next) {
+        g_view = v;
+        g_changed = true;
+      }
+    }
+    for (int i = 0; i < 20 && !g_quit; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+}
+
+// ---- Window and DirectX 11 ---------------------------------------------------------------------------------------
+
+ID3D11Device* g_dev = nullptr;
+ID3D11DeviceContext* g_ctx = nullptr;
+IDXGISwapChain* g_swap = nullptr;
+ID3D11RenderTargetView* g_rtv = nullptr;
+
+void make_rtv() {
+  ID3D11Texture2D* back = nullptr;
+  if (SUCCEEDED(g_swap->GetBuffer(0, IID_PPV_ARGS(&back)))) {
+    g_dev->CreateRenderTargetView(back, nullptr, &g_rtv);
+    back->Release();
+  }
+}
+
+void drop_rtv() {
+  if (g_rtv) g_rtv->Release(), g_rtv = nullptr;
+}
+
+bool make_device(HWND hwnd) {
+  DXGI_SWAP_CHAIN_DESC sd{};
+  sd.BufferCount = 2;
+  sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+  sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+  sd.OutputWindow = hwnd;
+  sd.SampleDesc.Count = 1;
+  sd.Windowed = TRUE;
+  sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+  const D3D_FEATURE_LEVEL levels[] = {D3D_FEATURE_LEVEL_11_0, D3D_FEATURE_LEVEL_10_0};
+  D3D_FEATURE_LEVEL got;
+  if (FAILED(D3D11CreateDeviceAndSwapChain(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, 0, levels, 2,
+                                           D3D11_SDK_VERSION, &sd, &g_swap, &g_dev, &got, &g_ctx)))
+    return false;
+  make_rtv();
+  return true;
+}
+
+void drop_device() {
+  drop_rtv();
+  if (g_swap) g_swap->Release(), g_swap = nullptr;
+  if (g_ctx) g_ctx->Release(), g_ctx = nullptr;
+  if (g_dev) g_dev->Release(), g_dev = nullptr;
+}
+
+LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
+  if (ImGui_ImplWin32_WndProcHandler(h, m, w, l)) return 1;
+  switch (m) {
+    case WM_SIZE:
+      if (g_swap && w != SIZE_MINIMIZED) {
+        drop_rtv();
+        g_swap->ResizeBuffers(0, LOWORD(l), HIWORD(l), DXGI_FORMAT_UNKNOWN, 0);
+        make_rtv();
+      }
+      return 0;
+    case WM_NCHITTEST:
+      return HTTRANSPARENT;  // never takes a click
+    case WM_DESTROY:
+      PostQuitMessage(0);
+      return 0;
+  }
+  return DefWindowProcW(h, m, w, l);
+}
+
+// League's game window on screen (client area), if it's up.
+bool league_rect(RECT* r, bool* front) {
+  HWND lol = FindWindowW(nullptr, L"League of Legends (TM) Client");
+  if (!lol || IsIconic(lol)) return false;
+  RECT c;
+  GetClientRect(lol, &c);
+  POINT tl{0, 0};
+  ClientToScreen(lol, &tl);
+  *r = {tl.x, tl.y, tl.x + c.right, tl.y + c.bottom};
+  *front = GetForegroundWindow() == lol;
+  return c.right > 0 && c.bottom > 0;
+}
+
+}  // namespace
+
+int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
+  // One overlay at a time.
+  HANDLE one = CreateMutexW(nullptr, TRUE, L"DeepARAM-overlay");
+  if (GetLastError() == ERROR_ALREADY_EXISTS) return 0;
+  SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+
+  WNDCLASSEXW wc{sizeof(wc), CS_CLASSDC, wnd_proc, 0, 0, inst, nullptr, nullptr, nullptr, nullptr, L"DeepARAMOverlay",
+                 nullptr};
+  RegisterClassExW(&wc);
+  // Topmost, click-through (layered + transparent), never activated, not in the taskbar or Alt+Tab.
+  HWND hwnd = CreateWindowExW(WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
+                              wc.lpszClassName, L"DeepARAM", WS_POPUP, 0, 0, 1, 1, nullptr, nullptr, inst, nullptr);
+  SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA);
+  MARGINS all{-1, -1, -1, -1};
+  DwmExtendFrameIntoClientArea(hwnd, &all);  // the DirectX surface's alpha shows the game through
+  if (!make_device(hwnd)) {
+    drop_device();
+    return 1;
+  }
+
+  IMGUI_CHECKVERSION();
+  ImGui::CreateContext();
+  ImGui::GetIO().IniFilename = nullptr;
+  ImGui::StyleColorsDark();
+  ImGui_ImplWin32_Init(hwnd);
+  ImGui_ImplDX11_Init(g_dev, g_ctx);
+
+  std::thread work(worker);
+  bool shown = false;
+  RECT last{};
+  MSG msg{};
+  while (!g_quit) {
+    while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
+      TranslateMessage(&msg);
+      DispatchMessageW(&msg);
+      if (msg.message == WM_QUIT) g_quit = true;
+    }
+    if (g_quit) break;
+    RECT r;
+    bool front = false;
+    View v;
+    {
+      std::lock_guard<std::mutex> lk(g_view_mu);
+      v = g_view;
+    }
+    const bool want = league_rect(&r, &front) && front && v.in_game;
+    if (want != shown) {
+      ShowWindow(hwnd, want ? SW_SHOWNOACTIVATE : SW_HIDE);
+      shown = want;
+      g_changed = true;
+    }
+    if (want && memcmp(&r, &last, sizeof(r)) != 0) {
+      SetWindowPos(hwnd, HWND_TOPMOST, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOACTIVATE);
+      last = r;
+      g_changed = true;
+    }
+    // Drawn only when something changed; otherwise the overlay costs nothing per frame.
+    if (shown && g_changed.exchange(false)) {
+      ImGui_ImplDX11_NewFrame();
+      ImGui_ImplWin32_NewFrame();
+      ImGui::NewFrame();
+      if (!v.next.empty()) {
+        const float w = static_cast<float>(r.right - r.left);
+        ImGui::SetNextWindowPos(ImVec2(w - 16.0f, 16.0f), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
+        ImGui::SetNextWindowBgAlpha(0.6f);
+        ImGui::Begin("next", nullptr,
+                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs |
+                         ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
+        ImGui::TextUnformatted("Next");
+        for (const auto& n : v.next) ImGui::TextUnformatted(n.c_str());
+        ImGui::End();
+      }
+      ImGui::Render();
+      const float clear[4] = {0, 0, 0, 0};
+      g_ctx->OMSetRenderTargets(1, &g_rtv, nullptr);
+      g_ctx->ClearRenderTargetView(g_rtv, clear);
+      ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+      g_swap->Present(1, 0);
+    }
+    // About 10 checks a second at most: placement and changes, never a busy loop.
+    MsgWaitForMultipleObjects(0, nullptr, FALSE, 100, QS_ALLINPUT);
+  }
+  g_quit = true;
+  work.join();
+  ImGui_ImplDX11_Shutdown();
+  ImGui_ImplWin32_Shutdown();
+  ImGui::DestroyContext();
+  drop_device();
+  DestroyWindow(hwnd);
+  ReleaseMutex(one);
+  CloseHandle(one);
+  return 0;
+}

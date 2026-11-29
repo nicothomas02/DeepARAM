@@ -1,0 +1,56 @@
+name: Native app
+
+# The C++ rebuild of the desktop app (apps/native; plan https://claude.ai/artifact/3jMKD7TAnGiEPSREFdkpPg).
+# Nothing here ships: the Tauri app (apps/desktop) stays the released app until this passes its parity checklist.
+on:
+  push:
+    branches: [main]
+    paths: ["apps/native/**", "apps/desktop/ui/engine.js", ".github/workflows/native-app.yml"]
+  pull_request:
+    paths: ["apps/native/**", "apps/desktop/ui/engine.js", ".github/workflows/native-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: Core and engine parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: |
+          cmake -S apps/native -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j 4
+      - name: Tests
+        run: ctest --test-dir build --output-on-failure
+      # The engine host (QuickJS) answers exactly like node on the site's live data.
+      - name: Engine parity with node
+        run: node apps/native/tests/parity.mjs build/engine_eval
+
+  windows:
+    name: Windows overlay
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -S apps/native -B build
+          cmake --build build --config Release -j 4
+      - name: Tests
+        run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deeparam-overlay
+          path: build/overlay/Release/
+          retention-days: 7
