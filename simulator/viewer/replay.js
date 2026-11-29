@@ -1299,7 +1299,11 @@
     const aim = c.ax !== undefined ? scr({ x: c.ax, y: c.ay }) : target || from;
     const dir = { x: aim.x - from.x, y: aim.y - from.y }, dl = floorDist(dir.x, dir.y) || 1;
     const fl = c.fl || 0;
-    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: since, at: from, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
+    // Where a beam from you ends: a line's full range, or the target of one aimed at a champion
+    // (none for circles and self casts, whose beams join points the replay doesn't place).
+    const reach = c.x === "line" && geo.range > 0 ? geo.range * k : 0;
+    const end = reach ? { x: from.x + (dir.x / dl) * reach, y: from.y + (dir.y / dl) * reach } : c.x === "line" || c.x === "single" ? target || aim : null;
+    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
     // When the missile reaches the target: a line at its speed, otherwise the flight the trace gives.
     let hitAt = c.land + fl;
     if (roles.missile) {
@@ -1309,12 +1313,15 @@
         to = { x: from.x + (dir.x / dl) * range, y: from.y + (dir.y / dl) * range };
         dur = range / k / geo.speed;
         if (target) hitAt = c.land + floorDist(target.x - from.x, target.y - from.y) / k / geo.speed;
+        // One that stops on the first champion it hits (hooks, Ezreal's Q) ends there.
+        if (target && c.f && roles.stop) { to = target; dur = hitAt - c.land; }
       }
-      out.push({ champ: id, slot: s, role: "missile", t: time - c.land, from, to, dur, dir, h: 100 });
+      // A missile effect that starts with the cast (Lux's R charging) rather than as it ends.
+      out.push({ champ: id, slot: s, role: "missile", t: roles.early ? since : time - c.land, from, to, dur, dir, h: 100 });
     }
-    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, dir, dur: c.l || 1, h: 0 });
+    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, h: 0 });
     if (c.f && target) {
-      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, dir, dur: 0.5, h: 0 });
+      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.5, h: 0 });
       if (roles.buff) {
         const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
         out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: held ? held.a - held.t : 1.5, h: 0 });
@@ -1333,7 +1340,7 @@
       const to = posOf(a.u), dir = { x: to.x - me.x, y: to.y - me.y };
       if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, dir, h: 100 });
       const hit = a.f && atk.crit ? "crit" : "hit";
-      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, dir, dur: 0.4, h: 0 });
+      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
     }
     const pas = FX.has(id, "P") && FX.roles(id, "P");
     if (pas) for (const pr of fight.procs) {
@@ -1352,10 +1359,10 @@
         const roles = FX.has(en.champ, c.s) && FX.roles(en.champ, c.s);
         if (!roles) continue;
         const launch = c.t + 0.25, fly = Math.min(0.8, dist / 1400);
-        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, dir, dur: 0.6, h: 0 });
+        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0 });
         if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, dir, h: 100 });
         if (roles.area && !roles.missile) out.push({ champ: en.champ, slot: c.s, role: "area", t: time - launch, at: me, dir, dur: 1, h: 0 });
-        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, dir, dur: 0.5, h: 0 });
+        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.5, h: 0 });
         if (roles.buff && c.cc) {
           const held = fight.cc.find((x) => Math.abs(x.t - c.t - 0.3) < 0.5);
           out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: held ? held.a - held.t : 1.2, h: 0 });

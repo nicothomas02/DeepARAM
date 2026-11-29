@@ -6,7 +6,7 @@ import { readRepoJson } from "./repo-data";
 import { championPage } from "./champion-page";
 import { champList } from "./champions";
 import { championEstimates } from "./estimates";
-import { augmentLeads, augmentScores } from "./champion-augments";
+import { augmentLeads, augmentScores, byScore } from "./champion-augments";
 import { livePatch } from "./highlights";
 import { patchName } from "./patch-name";
 
@@ -83,12 +83,26 @@ export function augmentPicks(): AugmentPicks {
       // (augmentLeads, earlier patches pooled in where nothing changed), so the app and the page agree (2026-11-23: the
       // old estimated boost disagreed with the page's #1 in 63% of champion x rarity lists). Shown as DeepScore only.
       const real = deep.real ? augmentLeads(alias, thisPatch) : new Map<number, number>();
+      // Without real games (a new patch's first days, before its counts arrive) the page ranks by letter grade, then
+      // DeepScore (byScore). The app follows the same order: each augment's estimated boost, capped just under the one
+      // ranked above it (patch-day rehearsal 2026-11-28: ranking by the boost alone put another augment first in 20%
+      // of champion x rarity lists).
+      const cap = new Map<number, number>();
+      if (!deep.real) {
+        let prev = Infinity;
+        for (const a of [...p.augments].sort(byScore(deep))) {
+          const lift = est?.augments.get(a.id)?.lift;
+          const own = lift ?? ((scores.get(a.id) ?? 50) - 50) / 1000;
+          prev = Math.min(own, prev - 0.0001);
+          cap.set(a.id, prev);
+        }
+      }
       return p.augments.map((a) => {
         out.augments[a.id] = [a.name, a.rarity];
         const lead = real.get(a.id);
         const lift = lead === undefined ? est?.augments.get(a.id)?.lift : undefined;
         // No estimate: fall back to DeepScore around its middle (50), scaled to about the same size as a boost.
-        const score = lead ?? lift ?? ((scores.get(a.id) ?? 50) - 50) / 1000;
+        const score = lead ?? cap.get(a.id) ?? lift ?? ((scores.get(a.id) ?? 50) - 50) / 1000;
         const g = use(a);
         const se = lead !== undefined && g && g.games > 0 ? Math.round(Math.sqrt((g.winRate * (1 - g.winRate)) / g.games) * 10000) / 100 : -1;
         return [a.id, r4(score), deep.get(a.id) ?? -1, lift === undefined ? 0 : 1, se, r4(a.pickRate)] as [number, number, number, number, number, number];

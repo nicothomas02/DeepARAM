@@ -48,6 +48,7 @@ struct EnemyProfile {
     std::string id, name;
     int championId = 0;
     double weight = 1, hp = 3800, hpSd = 0, armor = 120, mr = 80;
+    double baseHp = 0;         // all-champion sim: its Health without items (bonus Health = hp - baseHp)
     double damageTaken = 1.0;  // the champion's ARAM damage-taken modifier
     double cc = 0;             // crowd-control rating (1-3) when known
     double physShare = 0.5;    // share of the champion's damage that is physical
@@ -86,6 +87,7 @@ struct Scenario {
     // How much damage Yunara takes relative to the average player (from real games).
     double damageTakenFactor = 1.0;
     double targetHp = 3800, targetArmor = 120, targetMr = 80;
+    double targetBonusHp = 0;  // the dummy's bonus Health (Lord Dominik's Giant Slayer)
     // Below 1, the training dummy's Health is held at this share of its max (0.5 = half), so
     // effects that read the target's missing or current Health see that value all fight. At 1 it
     // starts full and refills when emptied.

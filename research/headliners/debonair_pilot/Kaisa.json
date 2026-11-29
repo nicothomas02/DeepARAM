@@ -1,0 +1,344 @@
+{
+ "start": [
+  "guardians_blade",
+  "tear"
+ ],
+ "path": [
+  "ludens",
+  "shadowflame"
+ ],
+ "options": 817,
+ "budgets": {
+  "1400": {
+   "best": [
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "best_gain": 0.044,
+   "best_path_share": 0.7,
+   "best_onpath": [
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "onpath_gain": 0.044,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1350,
+     0.044
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade"
+     ],
+     1350,
+     0.033
+    ],
+    [
+     [
+      "guardians_blade",
+      "null_magic_mantle"
+     ],
+     1350,
+     0.019
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_blade"
+     ],
+     1250,
+     0.017
+    ],
+    [
+     [
+      "glowing_mote",
+      "guardians_blade"
+     ],
+     1200,
+     0.005
+    ]
+   ]
+  },
+  "1600": {
+   "best": [
+    "glowing_mote",
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "best_gain": 0.055,
+   "best_path_share": 0.75,
+   "best_onpath": [
+    "glowing_mote",
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "onpath_gain": 0.055,
+   "rule": [
+    "glowing_mote",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.009,
+   "top5": [
+    [
+     [
+      "glowing_mote",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1600,
+     0.055
+    ],
+    [
+     [
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1350,
+     0.044
+    ],
+    [
+     [
+      "amp_tome",
+      "glowing_mote",
+      "guardians_blade"
+     ],
+     1600,
+     0.04
+    ],
+    [
+     [
+      "cloth_armor",
+      "cloth_armor",
+      "guardians_blade"
+     ],
+     1550,
+     0.036
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade"
+     ],
+     1350,
+     0.033
+    ]
+   ]
+  },
+  "1750": {
+   "best": [
+    "guardians_blade",
+    "ruby_crystal",
+    "ruby_crystal"
+   ],
+   "best_gain": 0.083,
+   "best_path_share": 0.54,
+   "best_onpath": [
+    "amp_tome",
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "onpath_gain": 0.082,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.037,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "ruby_crystal",
+      "ruby_crystal"
+     ],
+     1750,
+     0.083
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1750,
+     0.082
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "guardians_blade"
+     ],
+     1750,
+     0.067
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1650,
+     0.064
+    ],
+    [
+     [
+      "guardians_blade",
+      "null_magic_mantle",
+      "ruby_crystal"
+     ],
+     1750,
+     0.064
+    ]
+   ]
+  },
+  "1900": {
+   "best": [
+    "guardians_blade",
+    "ruby_crystal",
+    "ruby_crystal"
+   ],
+   "best_gain": 0.083,
+   "best_path_share": 0.54,
+   "best_onpath": [
+    "amp_tome",
+    "guardians_blade",
+    "ruby_crystal"
+   ],
+   "onpath_gain": 0.082,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "tear"
+   ],
+   "rule_gain": 0.037,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "ruby_crystal",
+      "ruby_crystal"
+     ],
+     1750,
+     0.083
+    ],
+    [
+     [
+      "amp_tome",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1750,
+     0.082
+    ],
+    [
+     [
+      "cloth_armor",
+      "glowing_mote",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1900,
+     0.076
+    ],
+    [
+     [
+      "amp_tome",
+      "amp_tome",
+      "guardians_blade"
+     ],
+     1750,
+     0.067
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     1650,
+     0.064
+    ]
+   ]
+  },
+  "2100": {
+   "best": [
+    "guardians_blade",
+    "hextech_alternator"
+   ],
+   "best_gain": 0.156,
+   "best_path_share": 1.0,
+   "best_onpath": [
+    "guardians_blade",
+    "hextech_alternator"
+   ],
+   "onpath_gain": 0.156,
+   "rule": [
+    "amp_tome",
+    "guardians_blade",
+    "sapphire_crystal",
+    "tear"
+   ],
+   "rule_gain": 0.038,
+   "top5": [
+    [
+     [
+      "guardians_blade",
+      "hextech_alternator"
+     ],
+     2050,
+     0.156
+    ],
+    [
+     [
+      "cloth_armor",
+      "guardians_blade",
+      "ruby_crystal",
+      "ruby_crystal"
+     ],
+     2050,
+     0.107
+    ],
+    [
+     [
+      "amp_tome",
+      "cloth_armor",
+      "guardians_blade",
+      "ruby_crystal"
+     ],
+     2050,
+     0.102
+    ],
+    [
+     [
+      "guardians_hammer",
+      "hextech_alternator"
+     ],
+     2050,
+     0.1
+    ],
+    [
+     [
+      "glowing_mote",
+      "guardians_blade",
+      "ruby_crystal",
+      "ruby_crystal"
+     ],
+     2000,
+     0.095
+    ]
+   ]
+  }
+ },
+ "base_damage_per_life": 582,
+ "teams": [
+  "Malzahar:items=lost_chapter,Graves:items=long_sword+pickaxe,Udyr:items=amp_tome+fated_ashes,Caitlyn:items=long_sword+guardians_blade,Rumble:items=amp_tome+guardians_orb",
+  "Karthus:items=lost_chapter,Yasuo:items=cloak_of_agility+amp_tome,Twitch:items=serrated_dirk,Teemo:items=lost_chapter,Galio:items=ruby_crystal+guardians_horn"
+ ]
+}

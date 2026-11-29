@@ -1,0 +1,665 @@
+{
+ "Zeri": {
+  "path": [
+   "Yun Tal Wildarrows",
+   "Runaan's Hurricane",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 9.4,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 7.8,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 6.7,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.5,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -8.2,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 9.8,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 8.2,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 6.5,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 6.4,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": -7.4,
+    "best_swap": "Phantom Dancer",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Runaan's Hurricane",
+    "loss_pct": 42.1,
+    "best_swap": "Fiendhunter Bolts",
+    "real": {
+     "keep_share": 0.8,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Fiendhunter Bolts",
+       0.2,
+       0.493
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Yun Tal Wildarrows",
+    "loss_pct": 14.6,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 0.82,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Statikk Shiv",
+       0.18,
+       0.48
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 13.1,
+    "best_swap": "Mortal Reminder",
+    "real": {
+     "keep_share": 0.66,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Mortal Reminder",
+       0.34,
+       0.485
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": 10.2,
+    "best_swap": "Stormrazor",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.541,
+     "subs": []
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 8.8,
+    "best_swap": "Mercurial Scimitar",
+    "real": {
+     "keep_share": 0.45,
+     "keep_wr": 0.541,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.47,
+       0.466
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Xayah": {
+  "path": [
+   "The Collector",
+   "Infinity Edge",
+   "Lord Dominik's Regards",
+   "Navori Flickerblade",
+   "Bloodthirster"
+  ],
+  "base": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 6.8,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": 3.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 1.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.2,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "overcap": [
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": 6.4,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": 2.9,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Bloodthirster",
+    "loss_pct": 0.3,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -1.6,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -6.5,
+    "best_swap": "Yun Tal Wildarrows",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Bloodthirster",
+    "loss_pct": -1.1,
+    "best_swap": "Endless Hunger",
+    "real": {
+     "keep_share": 0.43,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.57,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Lord Dominik's Regards",
+    "loss_pct": -11.1,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Infinity Edge",
+    "loss_pct": -30.0,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Navori Flickerblade",
+    "loss_pct": -32.4,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.81,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Blade of The Ruined King",
+       0.19,
+       0.511
+      ]
+     ]
+    }
+   },
+   {
+    "item": "The Collector",
+    "loss_pct": -48.3,
+    "best_swap": "Runaan's Hurricane",
+    "real": {
+     "keep_share": 0.58,
+     "keep_wr": 0.528,
+     "subs": [
+      [
+       "Yun Tal Wildarrows",
+       0.28,
+       0.531
+      ],
+      [
+       "Blade of The Ruined King",
+       0.13,
+       0.511
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "Gwen": {
+  "path": [
+   "Dusk and Dawn",
+   "Nashor's Tooth",
+   "Shadowflame",
+   "Rabadon's Deathcap",
+   "Riftmaker",
+   "Void Staff"
+  ],
+  "base": [
+   {
+    "item": "Nashor's Tooth",
+    "loss_pct": 11.8,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Void Staff",
+    "loss_pct": 7.6,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 0.28,
+     "keep_wr": 0.587,
+     "subs": [
+      [
+       "Spirit Visage",
+       0.45,
+       0.569
+      ],
+      [
+       "Zhonya's Hourglass",
+       0.27,
+       0.505
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "loss_pct": 7.5,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Shadowflame",
+    "loss_pct": 4.3,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dusk and Dawn",
+    "loss_pct": -2.9,
+    "best_swap": "Lich Bane",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Riftmaker",
+    "loss_pct": -2.9,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   }
+  ],
+  "tanks": [
+   {
+    "item": "Void Staff",
+    "loss_pct": 6.3,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 0.28,
+     "keep_wr": 0.587,
+     "subs": [
+      [
+       "Spirit Visage",
+       0.45,
+       0.569
+      ],
+      [
+       "Zhonya's Hourglass",
+       0.27,
+       0.505
+      ]
+     ]
+    }
+   },
+   {
+    "item": "Nashor's Tooth",
+    "loss_pct": 3.9,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Rabadon's Deathcap",
+    "loss_pct": 1.0,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Shadowflame",
+    "loss_pct": -5.5,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Dusk and Dawn",
+    "loss_pct": -10.7,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   },
+   {
+    "item": "Riftmaker",
+    "loss_pct": -13.3,
+    "best_swap": "Liandry's Torment",
+    "real": {
+     "keep_share": 1.0,
+     "keep_wr": 0.587,
+     "subs": []
+    }
+   }
+  ]
+ }
+}

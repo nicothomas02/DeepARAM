@@ -52,8 +52,10 @@ body { margin: 0; font: 14px/1.5 var(--body); }
 header { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; justify-content: space-between; }
 h1 { font: 700 clamp(26px, 3.2vw, 32px)/1.1 var(--display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
 .eyebrow { font: 500 11.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-.picker { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.picker label[for="modeSel"], .picker label[for="patchSel"] { margin-left: 12px; }
+.picker { display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
+/* Each label stays on the same line as its menu, so a narrow window (half of an unfolded iPhone Duo) wraps
+   whole pairs instead of leaving "Patch" at the end of one line and its menu on the next. */
+.picker .pick-pair { display: inline-flex; gap: 8px; align-items: center; min-width: 0; }
 label.lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 select, button { font: 500 14px var(--body); color: var(--frost); background: transparent; border: 1px solid var(--line);
   border-radius: 10px; padding: 7px 12px; background: var(--surface); }
@@ -230,15 +232,21 @@ fieldset.wide { grid-column: 1 / -1; }
       <h1 id="title">Loading replays…</h1>
     </div>
     <div class="picker">
+      <span class="pick-pair">
       <label class="lbl" for="champ">Champion</label>
       <select id="champ" aria-label="Champion"></select>
       <button id="rand" type="button" title="Pick a random champion">Random</button>
+      </span>
+      <span class="pick-pair">
       <label class="lbl" for="modeSel" title="What the simulator measures, and what Optimize looks for">Optimize for</label>
       <select id="modeSel" disabled><option value="damage">Damage</option><option value="taken">Damage taken</option>
         <option value="mitigated">Damage mitigated</option><option value="healing">Healing done</option>
         <option value="shielding">Shielding</option><option value="cc">Crowd control (seconds)</option></select>
+      </span>
+      <span class="pick-pair">
       <label class="lbl" for="patchSel" title="The test server's upcoming patch">Patch</label>
       <select id="patchSel" disabled><option value="live">Live</option><option value="pbe">PBE (test server)</option></select>
+      </span>
     </div>
   </header>
 
@@ -345,12 +353,12 @@ fieldset.wide { grid-column: 1 / -1; }
   <p class="note">The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight (the median of 200) from the simulator, using the build it found best. Some champions' numbers are approximate, and passives that depend on allies, deaths or summons aren't counted.
   The map, champion models, animations, sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.</p>
 </div>
-<script>window.REPLAY_VERSION = "90";</script>
+<script>window.REPLAY_VERSION = "91";</script>
 <script src="i18n.js?v=82"></script>
-<script src="replay.js?v=90"></script>
+<script src="replay.js?v=91"></script>
 <script type="importmap">{"imports": {"three": "/assets/lib/three-0.160.0/build/three.module.js",
   "three/addons/": "/assets/lib/three-0.160.0/examples/jsm/"}}</script>
-<script type="module" src="models3d.js?v=90"></script>
+<script type="module" src="models3d.js?v=91"></script>
 <script src="sim-panel.js?v=82"></script>
 <!-- replay-page-end -->
 </body>

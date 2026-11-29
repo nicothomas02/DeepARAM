@@ -8,7 +8,8 @@ import championNames from "@/data/champion-names.json";
 import { setParams } from "@/lib/url-state";
 import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
-import { useNames, useT } from "./I18n";
+import { T, useNames, useT } from "./I18n";
+import { ARCH_LABEL } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
 import WinRate, { NextPatch, Sampled } from "./WinRate";
@@ -20,7 +21,7 @@ import type { TagInfo } from "@/lib/tag-info";
 export type Column = {
   key: string;
   label: string;
-  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags";
+  format?: "pct" | "pts" | "spread" | "num" | "num2" | "int" | "sec" | "text" | "champion" | "champion-icon" | "augment" | "item" | "items" | "ability" | "tier" | "deepscore" | "tags" | "mates";
   sortable?: boolean;
   /** For "augment" columns: the row key holding the augment id, for its icon; for "item" and "ability" columns, the
    *  icon's address. "items" columns hold several items: names, icons (iconKey) and pages (hrefKey), each joined by "|". */
@@ -38,6 +39,9 @@ export type Column = {
   rangeKeys?: [string, string];
   /** For "champion" columns: the row key holding a patch-day mark ("buff" or "nerf"), shown after the name. */
   markKey?: string;
+  /** For "champion" columns: the row key holding a build style (the Tier List's build rows, "ap"): its name shows after
+   *  the champion's, and the link opens the champion page on that build's tab (?build=). */
+  buildKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -99,6 +103,8 @@ function show(v: Row[string], format: Column["format"], pts: (n: string) => stri
 const ORDER = ["S", "A", "B", "C", "D"];
 /** Hover on a patch-day mark (components/ChampionTiers.tsx patchDay). */
 export const PATCH_MARK_WHY = "Changed in the new patch. Its numbers here are still from the last patch.";
+/** Hover on a Tier List build row's label (lib/tiers.ts SPLIT_GAP). */
+export const BUILD_ROW_WHY = "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.";
 
 /** Hover on a borderline tier (lib/tiers.ts tierEdges). */
 export const TIER_EDGE_WHY =
@@ -126,7 +132,7 @@ function TierChip({ tier, was, edge }: { tier: string; was: Row[string] | undefi
 
 // Numbers get a colour where it means something: win rates above or below an even 50%, and changes up or down.
 function cellClass(c: Column, v: Row[string]) {
-  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags"].includes(c.format)) return "";
+  if (!c.format || ["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format)) return "";
   const n = Number(v);
   if (v === null || v === "" || Number.isNaN(n)) return "num";
   if (c.format === "pct" && /win/.test(c.key)) return n >= 0.52 ? "num wr-high" : n <= 0.48 ? "num wr-low" : "num";
@@ -264,16 +270,54 @@ function ItemSet({ names, icons, hrefs }: { names: string; icons: string; hrefs:
   );
 }
 
-// A champion's name opens its page.
-function Champion({ id }: { id: string }) {
+// A champion's name opens its page (on one build's tab for a build row).
+function Champion({ id, build }: { id: string; build?: string }) {
   const name = useNames()("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
   const named = <Named key={id} src={`/icons/champions/${id}.webp`} name={name} />;
   return id in championIds ? (
-    <RowLink className="cell-link" href={`/champions/${id}`}>
+    <RowLink className="cell-link" href={build ? `/champions/${id}?build=${build}#build` : `/champions/${id}`}>
       {named}
     </RowLink>
   ) : (
     named
+  );
+}
+
+// A champion's best teammates (the Duos tab's default view): each "id:boost" in the cell, joined by "|", shown as the
+// teammate's icon and name (icon only on phones) with its win rate boost; each opens the teammate's page.
+function Mates({ cell, pts }: { cell: string; pts: (n: string) => string }) {
+  const names = useNames();
+  return (
+    <span className="mates">
+      {cell
+        .split("|")
+        .filter(Boolean)
+        .map((m) => {
+          const [id, d] = m.split(":");
+          const name = names("champions", id, NAMES[id] ?? id.replace(/([a-z])([A-Z])/g, "$1 $2"));
+          const boost = show(Number(d), "pts", pts);
+          const body = (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/icons/champions/${id}.webp`} alt="" width={24} height={24} loading="lazy" />
+              <span className="nm">{name}</span>
+              <span className={Number(d) >= 0 ? "mate-boost delta-up" : "mate-boost delta-down"}>
+                <span className="mate-full">{boost}</span>
+                <span className="mate-short">{tenths(Math.abs(Number(d)))}</span>
+              </span>
+            </>
+          );
+          return id in championIds ? (
+            <RowLink key={id} className="cell-link mate" href={`/champions/${id}`} title={`${name}: ${boost}`}>
+              {body}
+            </RowLink>
+          ) : (
+            <span key={id} className="mate" title={`${name}: ${boost}`}>
+              {body}
+            </span>
+          );
+        })}
+    </span>
   );
 }
 
@@ -459,7 +503,7 @@ export default function DataTable({
               {columns.map((c) => (
                 <th
                   key={c.key}
-                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags"].includes(c.format) ? "num" : "")}
+                  className={cls(c, c.format && !["text", "champion", "champion-icon", "augment", "item", "items", "ability", "tier", "tags", "mates"].includes(c.format) ? "num" : "")}
                   aria-sort={c.sortable !== false && sort.key === (c.sortKey ?? c.key) ? (sort.desc ? "descending" : "ascending") : undefined}
                 >
                   {c.sortable === false ? (
@@ -489,13 +533,20 @@ export default function DataTable({
                   <td key={c.key} className={cls(c, cellClass(c, r[c.key]))}>
                     {c.format === "champion" ? (
                       <>
-                        <Champion id={String(r[c.key])} />
+                        <Champion id={String(r[c.key])} build={c.buildKey && r[c.buildKey] ? String(r[c.buildKey]) : undefined} />
+                        {c.buildKey && r[c.buildKey] && (
+                          <small className="build-mark" title={t(BUILD_ROW_WHY)}>
+                            <T ns="champions">{ARCH_LABEL[String(r[c.buildKey])] ?? String(r[c.buildKey])}</T>
+                          </small>
+                        )}
                         {c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") && (
                           <small className={`patch-mark patch-mark-${r[c.markKey]}`} title={t(PATCH_MARK_WHY)}>
                             {t(r[c.markKey] === "buff" ? "Buffed" : "Nerfed")}
                           </small>
                         )}
                       </>
+                    ) : c.format === "mates" ? (
+                      <Mates cell={String(r[c.key] ?? "")} pts={pts} />
                     ) : c.format === "champion-icon" ? (
                       r[c.key] ? <ChampionIcon id={String(r[c.key])} /> : "–"
                     ) : c.format === "item" ? (

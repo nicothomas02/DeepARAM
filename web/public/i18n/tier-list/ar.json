@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "الاشتباك يثبت الأعداء للضرر الانفجاري.",
  "A frontline peels for the carry.": "خط أمامي يحمي الحامل.",
  "Crowd control groups enemies for area damage.": "التحكم الجماعي يجمع الأعداء لضرر المنطقة.",
- "Best pairs": "أفضل الثنائيات",
+ "Best partners": "أفضل الشركاء",
  "All pairs": "كل الثنائيات",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "صدر التحديث {patch}. حتى تصل مباريات يومه الأول، هذه الأرقام من التحديث {before}؛ والأبطال الذين غيّرهم موسومون بـ«مُعزَّز» أو «مُضعَف»."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "صدر التحديث {patch}. حتى تصل مباريات يومه الأول، هذه الأرقام من التحديث {before}؛ والأبطال الذين غيّرهم موسومون بـ«مُعزَّز» أو «مُضعَف».",
+ "Anti-heal": "مضاد الشفاء",
+ "Who should build anti-heal and Serpent's Fang": "من يجب أن يشتري مضاد الشفاء وناب الثعبان",
+ "Reaches the most enemies before they die": "يصل إلى أكبر عدد من الأعداء قبل موتهم",
+ "Best on your team": "الأفضل في فريقك",
+ "Top 10": "أفضل 10",
+ "Bottom 10": "أسوأ 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "الترتيب حسب عدد المرات التي يصل فيها ضرر كل بطل إلى الأعداء قبل موتهم في مباريات حقيقية. ناب الثعبان يشمل أبطال الضرر الجسدي فقط، وأبطال القتال القريب يقلّصون الدروع أكثر (50% مقابل 35%).",
+ "Add your teammates above to see who should build them.": "أضف زملاءك أعلاه لترى من يجب أن يشتريها."
 }

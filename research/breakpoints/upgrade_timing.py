@@ -1,0 +1,118 @@
+"""Upgrade-item timing: with an "Upgrade X" augment, from which legendary slot should X be built?
+Simulator math for Nico's question (2026-11-28: "find breakpoints for this item to calculate when it should be built").
+
+For every champion (data/cn/builds: top core + boots, later slots from its players' most built items of the same damage
+type, as aug_breakpoints.py) whose Mayhem pool (simulator/data/augment_pools.json) has an Upgrade augment the simulator
+models, and whose players build the upgraded item, at each legendary decision 1..6 (archive state per decision) compare
+simulated damage per second of
+    base + X   vs   base + the planned item y
+without and with the augment. X "wins" at a slot when it beats y by MARGIN %. The breakpoint is the first slot where X
+wins with the augment (breakpoint_none: without it); "planned" means X is already the path's item at that slot. Fights
+are five-enemy team fights at each decision's level (not one fixed target), so area (Ravenous, Stormsurge)
+and execute (Collector) upgrades count.
+    python3 research/breakpoints/upgrade_timing.py [--out research/breakpoints/upgrade_timing.jsonl] [--procs 4] [--only aug_key]
+Estimated (simulator). upgrade_analyse.py compares the breakpoints with how early real holders build X
+(web/src/data/augment-item-shift.json, early pull).
+"""
+import json, subprocess, sys, os, glob
+from multiprocessing import Pool
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SIM = os.environ.get("SIM") or os.path.join(ROOT, "simulator", "mayhem_sim")  # SIM: a copy, safe from rebuilds
+# decision -> (level, enemy HP, armor, MR), as aug_breakpoints.py (archive state per legendary decision)
+STATE = {1: (1, 621, 29.6, 36.4), 2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
+MARGIN = 2.0
+TRIALS = 600
+DMG = {"ap", "ad", "crit", "lethality", "ability_ad", "onhit", "ap_onhit", "bruiser"}
+AP, AD = {"ap", "ap_onhit"}, {"ad", "crit", "lethality", "ability_ad", "onhit", "bruiser"}
+lst = json.loads(subprocess.run([SIM, "--list", "--json"], capture_output=True, text=True, cwd=os.path.dirname(SIM)).stdout)
+KEY = {i["id"]: i["key"] for i in lst["items"] if i.get("modeled")}
+ID = {v: k for k, v in KEY.items()}
+ROLE = {i["id"]: set(i.get("roles") or [i.get("role")]) for i in lst["items"]}
+AUGS = json.load(open(os.path.join(ROOT, "simulator/data/augments.json")))["augments"]
+SPELLBLADE = {ID[k] for k in ("trinity", "lich_bane", "essence_reaver", "iceborn", "dusk_and_dawn") if k in ID}
+# Upgrade augments with a simulator effect: augment key -> items it upgrades (simulator ids)
+UPG = {}
+for k, a in AUGS.items():
+    if not k.startswith("upgrade_") or not (a.get("effects") or a.get("stats")): continue
+    if a.get("requires_item"): UPG[k] = (a["id"], {ID[a["requires_item"]]})
+    elif k == "upgrade_sheen": UPG[k] = (a["id"], SPELLBLADE)
+POOL = json.load(open(os.path.join(ROOT, "simulator/data/augment_pools.json")))["pools"]
+DD = sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/champion.json")), key=lambda p: [int(x) for x in p.split("/dd/")[1].split("/")[0].split(".")])[-1]
+names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
+
+
+def dps(champ, items, st, aug=None):
+    lvl, hp, ar, mr = st
+    # a real 5-enemy fight (drawn team, dying) so area and execute upgrades count; same seeds = same fights
+    cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", str(TRIALS), "--seed", "7", "--json",
+           "--set", f"level={lvl},enemy_level={lvl},team_size=5"]
+    if aug: cmd[5:5] = ["--augs", aug]
+    out = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SIM))
+    try: return json.loads(out.stdout)["builds"][0]["summary"]["mean_dps"]
+    except Exception: return None
+
+
+def rel(champ, base, x, y, st, aug=None):
+    a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
+    return round(100 * (p / a - 1), 1) if a and p else None
+
+
+def job(f):
+    b = json.load(open(os.path.join(ROOT, "data/cn/builds", f)))
+    it = b.get("items") or {}
+    core = ((it.get("core") or [{}])[0].get("items") or [])[:3]
+    boots = [r["items"][0] for r in (it.get("boots") or [])[:1]]
+    champ = names.get(int(b["id"])) if "id" in b else None
+    if not champ or not core or any(i not in KEY for i in core + boots): return []
+    pool = set(POOL.get(str(b["id"])) or [])
+    want = AP if any(ROLE.get(i, set()) & AP for i in core) else AD
+    other = sorted(it.get("other") or [], key=lambda r: -r.get("games", 0))
+    others = [r["items"][0] for r in other]
+    path = core + [x for x in others if x not in core and x in KEY and ROLE.get(x, set()) & want and x not in boots][:3]
+    built = {r["items"][0]: r.get("games", 0) for r in other}
+    for c in (it.get("core") or []):
+        for i in c.get("items") or []: built[i] = built.get(i, 0) + c.get("games", 0)
+    rows = []
+    for ak, (aid, targets) in UPG.items():
+        if ak not in pool: continue
+        cands = sorted((x for x in targets if x in KEY and (x in path or built.get(x, 0) >= 500)), key=lambda x: -built.get(x, 0))
+        if not cands: continue
+        x = cands[0]
+        row = {"champ": champ, "aug": ak, "item": KEY[x], "path": [KEY[i] for i in path], "slots": {}}
+        for s, st in STATE.items():
+            if s - 1 >= len(path): break
+            if x in path[: s - 1]: break
+            y, base = path[s - 1], boots + path[: s - 1]
+            if y == x:
+                row["slots"][s] = "planned"
+                continue
+            row["slots"][s] = {"vs": KEY[y], "none": rel(champ, base, x, y, st), "with": rel(champ, base, x, y, st, ak)}
+        def first(k):
+            for s, v in row["slots"].items():
+                if v == "planned" or (v.get(k) is not None and v[k] >= MARGIN): return s
+            return None
+        row["breakpoint"], row["breakpoint_none"] = first("with"), first("none")
+        rows.append(row)
+    return rows
+
+
+if __name__ == "__main__":
+    out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(os.path.dirname(os.path.abspath(__file__)), "upgrade_timing.jsonl")
+    procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 4
+    files = sorted(os.listdir(os.path.join(ROOT, "data/cn/builds")))
+    def ok(f):
+        try: return "id" in json.load(open(os.path.join(ROOT, "data/cn/builds", f)))
+        except ValueError: return False
+    files = [f for f in files if ok(f)]
+    # --only aug_key: recompute that augment's rows and keep the others already in the output
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    keep = []
+    if only:
+        for k in list(UPG):
+            if k != only: del UPG[k]
+        if os.path.exists(out): keep = [l for l in open(out) if json.loads(l)["aug"] != only]
+    with open(out, "w") as fo, Pool(procs) as pool:
+        fo.writelines(keep)
+        for n, rows in enumerate(pool.imap_unordered(job, files)):
+            for r in rows: fo.write(json.dumps(r) + "\n")
+            fo.flush(); print(n, len(files), len(rows), flush=True)

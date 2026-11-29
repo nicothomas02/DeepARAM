@@ -36,14 +36,17 @@ var DeepEngine = (() => {
     CORE_STRICTNESS: () => CORE_STRICTNESS,
     CRIT_AUGMENTS: () => CRIT_AUGMENTS,
     CRIT_CONVERTERS: () => CRIT_CONVERTERS,
+    CRIT_OVERCAP: () => CRIT_OVERCAP,
     DISABLES: () => DISABLES,
     EMPOWERS: () => EMPOWERS,
     ENGINE_VERSION: () => ENGINE_VERSION,
     FIRST_BUYS: () => FIRST_BUYS,
     FLASH_AUGMENTS: () => FLASH_AUGMENTS,
+    HACKED_TIER_UP: () => HACKED_TIER_UP,
     HEADLINER_EXTRA_PICKS: () => HEADLINER_EXTRA_PICKS,
     HEALERS: () => HEALERS,
     KING_ME: () => KING_ME,
+    KIT_PAIR_LIFT: () => KIT_PAIR_LIFT,
     KIT_PAIR_RATE: () => KIT_PAIR_RATE,
     LATE_BUYS: () => LATE_BUYS,
     LEAN_IN: () => LEAN_IN,
@@ -54,11 +57,15 @@ var DeepEngine = (() => {
     MARK_AUGMENTS: () => MARK_AUGMENTS,
     MEASURED_SWITCHES: () => MEASURED_SWITCHES,
     MIN_HOLDERS: () => MIN_HOLDERS,
+    NEXT_TIER: () => NEXT_TIER,
     OFFER_SLOPE: () => OFFER_SLOPE,
+    OWNER_AUGMENT_ITEMS: () => OWNER_AUGMENT_ITEMS,
     OwnedItems: () => OwnedItems,
     PCT_HEALTH: () => PCT_HEALTH,
     POINTS_PER_1000_GOLD: () => POINTS_PER_1000_GOLD,
     PROVEN: () => PROVEN,
+    QUEST_ITEMS: () => QUEST_ITEMS,
+    QUEST_REWARDS: () => QUEST_REWARDS,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -78,10 +85,12 @@ var DeepEngine = (() => {
     START_GOLD: () => START_GOLD,
     STAT_GOLD: () => STAT_GOLD,
     STICKERS: () => STICKERS,
+    STICKER_MODS: () => STICKER_MODS,
     STYLE_NAMES: () => STYLE_NAMES,
     STYLE_SHARE: () => STYLE_SHARE,
     STYLE_TYPE: () => STYLE_TYPE,
     SUSTAIN_ITEMS: () => SUSTAIN_ITEMS,
+    TEAR_ITEMS: () => TEAR_ITEMS,
     TEAR_OF_THE_GODDESS: () => TEAR_OF_THE_GODDESS,
     TIER_ODDS: () => TIER_ODDS,
     TO_AD: () => TO_AD,
@@ -127,6 +136,7 @@ var DeepEngine = (() => {
     picksLeft: () => picksLeft,
     plan: () => plan,
     rankAugments: () => rankAugments,
+    regularLeft: () => regularLeft,
     rerollAdvice: () => rerollAdvice,
     rerolledBetween: () => rerolledBetween,
     shiftOf: () => shiftOf,
@@ -162,19 +172,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 210,
             base: 0.603,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           },
           mixed: {
             holders: 111,
             built: 110,
             base: 0.715,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 129,
             built: 127,
             base: 0.463,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           }
         }
       },
@@ -192,19 +205,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 129,
             base: 0.098,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 90,
             built: 23,
             base: 0.113,
-            fits: true
+            fits: true,
+            top_builder_share: 0.3
           },
           ad: {
             holders: 141,
             built: 3,
             base: 0.019,
-            fits: false
+            fits: false,
+            top_builder_share: 0.33
           }
         }
       },
@@ -222,19 +238,22 @@ var DeepEngine = (() => {
             holders: 99,
             built: 30,
             base: 0.03,
-            fits: true
+            fits: true,
+            top_builder_share: 0.27
           },
           mixed: {
             holders: 23,
             built: 4,
             base: 8e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 58,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           }
         }
       },
@@ -252,19 +271,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 106,
             base: 0.067,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           },
           mixed: {
             holders: 90,
             built: 10,
             base: 0.038,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 141,
             built: 4,
             base: 0.03,
-            fits: false
+            fits: false,
+            top_builder_share: 0.5
           }
         }
       },
@@ -282,19 +304,22 @@ var DeepEngine = (() => {
             holders: 305,
             built: 44,
             base: 0.016,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 30,
             built: 1,
             base: 0.031,
-            fits: false
+            fits: false,
+            top_builder_share: 1
           },
           ad: {
             holders: 17,
             built: 3,
             base: 0.07,
-            fits: true
+            fits: null,
+            top_builder_share: 0.67
           }
         }
       },
@@ -312,19 +337,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 123,
             base: 0.19,
-            fits: true
+            fits: true,
+            top_builder_share: 0.23
           },
           mixed: {
             holders: 22,
             built: 4,
             base: 0.027,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 28,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -342,19 +370,22 @@ var DeepEngine = (() => {
             holders: 306,
             built: 194,
             base: 0.309,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 39,
             built: 5,
             base: 0.018,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 8,
             built: 1,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -372,19 +403,22 @@ var DeepEngine = (() => {
             holders: 8,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           },
           mixed: {
             holders: 26,
             built: 1,
             base: 0,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 154,
             built: 35,
             base: 0.029,
-            fits: true
+            fits: true,
+            top_builder_share: 0.2
           }
         }
       },
@@ -402,19 +436,22 @@ var DeepEngine = (() => {
             holders: 301,
             built: 29,
             base: 0.011,
-            fits: true
+            fits: true,
+            top_builder_share: 0.24
           },
           mixed: {
             holders: 96,
             built: 48,
             base: 0.339,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 243,
             built: 180,
             base: 0.477,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           }
         }
       },
@@ -432,19 +469,22 @@ var DeepEngine = (() => {
             holders: 300,
             built: 128,
             base: 0.251,
-            fits: true
+            fits: true,
+            top_builder_share: 0.14
           },
           mixed: {
             holders: 141,
             built: 73,
             base: 0.284,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 142,
             built: 59,
             base: 0.166,
-            fits: true
+            fits: true,
+            top_builder_share: 0.32
           }
         }
       },
@@ -462,19 +502,22 @@ var DeepEngine = (() => {
             holders: 155,
             built: 31,
             base: 0.039,
-            fits: true
+            fits: true,
+            top_builder_share: 0.06
           },
           mixed: {
             holders: 28,
             built: 5,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 26,
             built: 0,
             base: 1e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -492,19 +535,22 @@ var DeepEngine = (() => {
             holders: 11,
             built: 0,
             base: 0.025,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           mixed: {
             holders: 56,
             built: 3,
             base: 0.014,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 199,
             built: 30,
             base: 0.022,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -522,19 +568,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 36,
             base: 0.019,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 90,
             built: 33,
             base: 0.161,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           ad: {
             holders: 141,
             built: 64,
             base: 0.268,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -552,19 +601,22 @@ var DeepEngine = (() => {
             holders: 408,
             built: 109,
             base: 0.142,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 90,
             built: 20,
             base: 0.127,
-            fits: true
+            fits: true,
+            top_builder_share: 0.25
           },
           ad: {
             holders: 141,
             built: 3,
             base: 6e-3,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           }
         }
       },
@@ -582,19 +634,22 @@ var DeepEngine = (() => {
             holders: 582,
             built: 386,
             base: 0.499,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 42,
             built: 24,
             base: 0.141,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 1,
             built: 0,
             base: 9e-3,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -612,19 +667,22 @@ var DeepEngine = (() => {
             holders: 60,
             built: 18,
             base: 0.042,
-            fits: true
+            fits: true,
+            top_builder_share: 0.22
           },
           mixed: {
             holders: 18,
             built: 2,
             base: 0.036,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 6,
             built: 0,
             base: 0,
-            fits: null
+            fits: null,
+            top_builder_share: 0
           }
         }
       },
@@ -642,19 +700,22 @@ var DeepEngine = (() => {
             holders: 267,
             built: 38,
             base: 0.04,
-            fits: true
+            fits: true,
+            top_builder_share: 0.47
           },
           mixed: {
             holders: 22,
             built: 0,
             base: 2e-3,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           },
           ad: {
             holders: 28,
             built: 0,
             base: 0,
-            fits: false
+            fits: false,
+            top_builder_share: 0
           }
         }
       },
@@ -674,19 +735,22 @@ var DeepEngine = (() => {
             holders: 214,
             built: 9,
             base: 0.017,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 111,
             built: 21,
             base: 0.087,
-            fits: true
+            fits: true,
+            top_builder_share: 0.67
           },
           ad: {
             holders: 129,
             built: 63,
             base: 0.27,
-            fits: true
+            fits: true,
+            top_builder_share: 0.38
           }
         }
       },
@@ -706,19 +770,22 @@ var DeepEngine = (() => {
             holders: 100,
             built: 31,
             base: 0.147,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           mixed: {
             holders: 36,
             built: 15,
             base: 0.214,
-            fits: true
+            fits: true,
+            top_builder_share: 0.33
           },
           ad: {
             holders: 59,
             built: 19,
             base: 0.081,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           }
         }
       },
@@ -736,19 +803,22 @@ var DeepEngine = (() => {
             holders: 606,
             built: 351,
             base: 0.443,
-            fits: true
+            fits: true,
+            top_builder_share: 0.05
           },
           mixed: {
             holders: 51,
             built: 19,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.16
           },
           ad: {
             holders: 23,
             built: 7,
             base: 0.048,
-            fits: true
+            fits: true,
+            top_builder_share: 0.29
           }
         }
       },
@@ -766,19 +836,22 @@ var DeepEngine = (() => {
             holders: 288,
             built: 69,
             base: 0.15,
-            fits: true
+            fits: true,
+            top_builder_share: 0.28
           },
           mixed: {
             holders: 79,
             built: 29,
             base: 0.232,
-            fits: true
+            fits: true,
+            top_builder_share: 0.62
           },
           ad: {
             holders: 19,
             built: 7,
             base: 0.015,
-            fits: true
+            fits: true,
+            top_builder_share: 0.43
           }
         }
       },
@@ -796,19 +869,22 @@ var DeepEngine = (() => {
             holders: 17,
             built: 4,
             base: 0.045,
-            fits: true
+            fits: null,
+            top_builder_share: 0.75
           },
           mixed: {
             holders: 66,
             built: 46,
             base: 0.33,
-            fits: true
+            fits: true,
+            top_builder_share: 0.52
           },
           ad: {
             holders: 321,
             built: 278,
             base: 0.744,
-            fits: true
+            fits: true,
+            top_builder_share: 0.09
           }
         }
       },
@@ -826,19 +902,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 12,
             base: 0.142,
-            fits: true
+            fits: null,
+            top_builder_share: 0.92
           },
           mixed: {
             holders: 90,
             built: 64,
             base: 0.332,
-            fits: true
+            fits: true,
+            top_builder_share: 0.31
           },
           ad: {
             holders: 264,
             built: 135,
             base: 0.396,
-            fits: true
+            fits: true,
+            top_builder_share: 0.11
           }
         }
       },
@@ -856,19 +935,22 @@ var DeepEngine = (() => {
             holders: 244,
             built: 39,
             base: 0.064,
-            fits: true
+            fits: true,
+            top_builder_share: 0.21
           },
           mixed: {
             holders: 17,
             built: 6,
             base: 0.108,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 9,
             built: 2,
             base: 0.052,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           }
         }
       },
@@ -886,19 +968,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 8,
             base: 0.217,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 28,
             base: 0.302,
-            fits: true
+            fits: true,
+            top_builder_share: 0.64
           },
           ad: {
             holders: 253,
             built: 131,
             base: 0.356,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       },
@@ -916,19 +1001,22 @@ var DeepEngine = (() => {
             holders: 37,
             built: 16,
             base: 0.131,
-            fits: true
+            fits: true,
+            top_builder_share: 0.94
           },
           mixed: {
             holders: 90,
             built: 19,
             base: 0.068,
-            fits: true
+            fits: true,
+            top_builder_share: 0.63
           },
           ad: {
             holders: 264,
             built: 73,
             base: 0.181,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           }
         }
       },
@@ -947,19 +1035,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 24,
             base: 0.331,
-            fits: true
+            fits: null,
+            top_builder_share: 0.33
           },
           mixed: {
             holders: 17,
             built: 10,
             base: 0.405,
-            fits: false
+            fits: false,
+            top_builder_share: 0.4
           },
           ad: {
             holders: 18,
             built: 14,
             base: 0.182,
-            fits: true
+            fits: true,
+            top_builder_share: 0.36
           }
         }
       },
@@ -978,19 +1069,22 @@ var DeepEngine = (() => {
             holders: 40,
             built: 11,
             base: 0.121,
-            fits: true
+            fits: true,
+            top_builder_share: 0.18
           },
           mixed: {
             holders: 17,
             built: 9,
             base: 0.112,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           },
           ad: {
             holders: 18,
             built: 6,
             base: 0.097,
-            fits: true
+            fits: true,
+            top_builder_share: 0.5
           }
         }
       },
@@ -1009,19 +1103,22 @@ var DeepEngine = (() => {
             holders: 47,
             built: 23,
             base: 0.323,
-            fits: true
+            fits: true,
+            top_builder_share: 0.26
           },
           mixed: {
             holders: 4,
             built: 2,
             base: 0.013,
-            fits: null
+            fits: null,
+            top_builder_share: 1
           },
           ad: {
             holders: 12,
             built: 1,
             base: 0.012,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           }
         }
       },
@@ -1040,19 +1137,22 @@ var DeepEngine = (() => {
             holders: 20,
             built: 12,
             base: 0.373,
-            fits: true
+            fits: null,
+            top_builder_share: 1
           },
           mixed: {
             holders: 53,
             built: 8,
             base: 0.074,
-            fits: true
+            fits: null,
+            top_builder_share: 0.38
           },
           ad: {
             holders: 253,
             built: 34,
             base: 0.101,
-            fits: true
+            fits: true,
+            top_builder_share: 0.44
           }
         }
       },
@@ -1071,24 +1171,27 @@ var DeepEngine = (() => {
             holders: 36,
             built: 6,
             base: 0.035,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           },
           mixed: {
             holders: 9,
             built: 2,
             base: 0.033,
-            fits: null
+            fits: null,
+            top_builder_share: 0.5
           },
           ad: {
             holders: 40,
             built: 6,
             base: 0.033,
-            fits: true
+            fits: true,
+            top_builder_share: 0.17
           }
         }
       }
     ],
-    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base; null under 10 holders). data/estimates/augment_item_classes.py, 2026-11-28."
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; null under 10 holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28."
   };
 
   // src/data/augment-item-shift.json
@@ -3378,6 +3481,219 @@ var DeepEngine = (() => {
     }
   };
 
+  // src/data/upgrade-timing.json
+  var upgrade_timing_default = {
+    about: "Upgrade augments whose simulator timing moves the upgraded item earlier on this champion (research/breakpoints/upgrade_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot it wins with the augment, without = without it (null: never). Only augments Nico approved: Upgrade Sheen (2026-11-28).",
+    made: "2026-11-28",
+    augments: {
+      "1996": {
+        ahri: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        hecarim: {
+          item: 3078,
+          slot: 1,
+          without: 2
+        },
+        quinn: {
+          item: 3508,
+          slot: 3,
+          without: null
+        },
+        syndra: {
+          item: 3100,
+          slot: 1,
+          without: 5
+        },
+        aurelionsol: {
+          item: 2510,
+          slot: 2,
+          without: null
+        },
+        zoe: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kaisa: {
+          item: 2510,
+          slot: 1,
+          without: 2
+        },
+        velkoz: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        akshan: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        taliyah: {
+          item: 3100,
+          slot: 2,
+          without: 4
+        },
+        tristana: {
+          item: 3508,
+          slot: 2,
+          without: null
+        },
+        belveth: {
+          item: 3078,
+          slot: 1,
+          without: null
+        },
+        missfortune: {
+          item: 3100,
+          slot: 2,
+          without: 5
+        },
+        jinx: {
+          item: 3508,
+          slot: 4,
+          without: null
+        },
+        viego: {
+          item: 3078,
+          slot: 1,
+          without: 3
+        },
+        senna: {
+          item: 3508,
+          slot: 4,
+          without: 5
+        },
+        lucian: {
+          item: 3508,
+          slot: 3,
+          without: 5
+        },
+        evelynn: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        kassadin: {
+          item: 3100,
+          slot: 2,
+          without: 3
+        },
+        gangplank: {
+          item: 3508,
+          slot: 1,
+          without: 3
+        },
+        taric: {
+          item: 6662,
+          slot: 1,
+          without: 2
+        },
+        veigar: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        caitlyn: {
+          item: 3508,
+          slot: 3,
+          without: 6
+        },
+        elise: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        orianna: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        },
+        rumble: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        vayne: {
+          item: 3508,
+          slot: 2,
+          without: 5
+        },
+        leblanc: {
+          item: 3100,
+          slot: 3,
+          without: 6
+        },
+        nidalee: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        heimerdinger: {
+          item: 3100,
+          slot: 1,
+          without: 2
+        },
+        gragas: {
+          item: 3100,
+          slot: 4,
+          without: 5
+        },
+        vladimir: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        ezreal: {
+          item: 3078,
+          slot: 2,
+          without: null
+        },
+        garen: {
+          item: 3078,
+          slot: 2,
+          without: 3
+        },
+        aurora: {
+          item: 2510,
+          slot: 6,
+          without: null
+        },
+        smolder: {
+          item: 3508,
+          slot: 2,
+          without: 3
+        },
+        malzahar: {
+          item: 3100,
+          slot: 1,
+          without: 3
+        },
+        hwei: {
+          item: 3100,
+          slot: 3,
+          without: 4
+        },
+        kogmaw: {
+          item: 2510,
+          slot: 5,
+          without: 6
+        },
+        lux: {
+          item: 3100,
+          slot: 1,
+          without: 4
+        }
+      }
+    }
+  };
+
+  // src/data/crit-overcap.json
+  var crit_overcap_default = { about: "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap that keeps burst (short-fight DPS) and time alive within 1%: [swap item, simulator mean DPS gain %, under 2 = keep]. Estimated; research/crit-overcap/overcap_table.py.", champions: { akshan: { "6676": [3302, 0], "3031": [3302, 0], "3036": [3814, -16.3] }, aphelios: { "6676": [3153, 8.8], "3031": [3153, 4.3], "3036": [3153, -7.8], "3085": [3153, 13.4] }, ashe: { "3032": [3153, 0], "3036": [3153, -5.3], "3031": [3153, 0], "3085": [3153, 15.7], "2512": [3153, 12.4] }, belveth: { "3031": [3072, -1.4], "3032": [3072, -1.9], "3036": [3072, -7.7] }, caitlyn: { "6676": [6696, 0], "2523": [6696, 0], "3031": [6696, -4.4], "3036": [6696, -15], "3094": [3142, 7.2] }, corki: { "6676": [6696, -0.9], "3031": [6694, -6], "3036": [6694, -10.1], "3508": [6696, 0] }, gangplank: { "3508": [3142, 0], "6676": [3142, 0], "3031": [3142, -4.8], "3036": [3142, -14.2] }, garen: { "3046": [2517, 0], "3031": [2517, -7.1], "3036": [2517, -8.8] }, jhin: { "6676": [3142, 0], "3031": [3142, -6.3], "3036": [3142, -16.6], "3094": [3142, 13.1] }, jinx: { "6676": [3072, -1.9], "3085": [3072, 0], "3031": [3072, -7.3], "3036": [3072, -15.9] }, kindred: { "6676": [3302, 0], "3031": [3302, 0], "3036": [6672, -6.6], "3085": [6672, 12.1] }, lucian: { "6676": [6695, -1.1], "3031": [6695, -5.8], "3036": [6695, -16.8] }, masteryi: { "6676": [3124, 10.9], "3031": [3124, 8.6], "3036": [3124, -0.9] }, missfortune: { "3031": [3115, -10.6], "3036": [3115, -16.8], "6676": [3115, -3.1], "3094": [2517, 3.1] }, nilah: { "6676": [6695, -0.5], "3031": [6695, -6.8], "3036": [3153, 0], "6673": [3153, 25], "6675": [6695, -1.9] }, olaf: { "2512": [3153, 8.1], "3031": [3153, 3.1], "3046": [3153, 6.4], "3036": [3153, -2], "6675": [3153, 8.3] }, quinn: { "6676": [6672, 9.3], "3031": [6672, 5.8], "3036": [6672, -4.9] }, samira: { "6676": [3814, -1.8], "3031": [3814, -5.7], "3036": [3814, -16.3] }, senna: { "6676": [6694, 15.8], "3031": [6694, 12], "3036": [3814, -17.1], "3094": [3814, 5.1] }, sivir: { "3032": [6672, -2], "3031": [6672, 0], "3036": [6672, -5.9], "6675": [6672, 0] }, smolder: { "3508": [3072, -2.4], "3031": [3072, -7.8], "3036": [3072, -12.7], "3094": [3072, 7.1] }, tristana: { "6676": [6696, -5.5], "3031": [6696, -10.5], "3036": [3814, -15.7], "6675": [3814, -6.2] }, trundle: { "2523": [3302, 5.5], "3508": [3302, 4], "3032": [3302, -3.4], "3031": [3302, -1.5], "3036": [3302, -6.5] }, tryndamere: { "6675": [3074, 0], "3031": [2517, -2.9], "3046": [3074, -5.1], "3036": [2517, -10.4] }, twitch: { "6676": [6696, -1.4], "3085": [6696, -1.5], "3031": [6696, -6.2], "3036": [6696, -15] }, varus: { "6676": [6699, -2], "3031": [6699, -5.3], "3085": [3814, 0], "3036": [6699, -15.6] }, vayne: { "2512": [3072, -6.9], "3031": [3072, -6.6], "6676": [3072, -3.2], "3036": [2517, -12.3] }, viego: { "6676": [6699, -0.7], "3031": [6696, -2.4], "3036": [6699, -12.8] }, xayah: { "6676": [3072, -3.5], "3031": [6699, -10.5], "3036": [3072, -15.2], "6675": [6699, -9.2] }, yunara: { "3032": [6672, -4.2], "3085": [6672, 11.2], "3031": [6672, 2.5], "3036": [6672, -6.6] }, zeri: { "3032": [3153, -0.4], "3085": [3153, 14.5], "3031": [3153, 5.4], "3036": [3153, -2.2] } } };
+
   // src/lib/engine/first-buys.ts
   var FIRST_BUYS = /* @__PURE__ */ new Set([3084, 3032, 6657, 6697]);
   var LATE_BUYS = /* @__PURE__ */ new Set([3033, 3036, 3135, 3137, 3302, 6694, 8010]);
@@ -3443,49 +3759,91 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       ]
     },
     champions: {
+      aatrox: {
+        "3033": [
+          180,
+          50,
+          60,
+          40,
+          30,
+          50
+        ],
+        "3036": [
+          140,
+          30,
+          30,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          50,
+          30,
+          70,
+          50,
+          30,
+          60
+        ],
+        "6694": [
+          50,
+          30,
+          50,
+          40,
+          30,
+          50
+        ]
+      },
       ahri: {
         "3135": [
+          null,
           80,
-          80,
-          40,
+          90,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          120,
-          40,
-          60,
+          90,
+          null,
           20,
+          50,
           20
         ]
       },
       akali: {
         "3135": [
-          50,
+          70,
           70,
           50,
-          60,
+          50,
           50,
           60
         ],
         "3137": [
-          120,
-          120,
+          null,
+          110,
+          100,
           70,
-          60,
           50,
           60
         ]
       },
       akshan: {
+        "3033": [
+          100,
+          220,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          210,
+          30,
+          100,
           null,
-          null,
-          null,
-          null,
+          50,
+          70,
           20
         ]
       },
@@ -3502,9 +3860,43 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          40,
+          50,
           20,
           20
+        ]
+      },
+      ambessa: {
+        "3033": [
+          100,
+          70,
+          30,
+          50,
+          30,
+          20
+        ],
+        "3036": [
+          80,
+          50,
+          20,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          50,
+          30,
+          30,
+          40,
+          30,
+          20
+        ],
+        "6694": [
+          50,
+          30,
+          30,
+          40,
+          30,
+          40
         ]
       },
       amumu: {
@@ -3523,65 +3915,73 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           80,
           70
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          30,
+          110,
+          80
         ]
       },
       anivia: {
         "3135": [
           20,
-          50,
           20,
           20,
-          20,
-          60
+          30,
+          60,
+          20
         ],
         "3137": [
           20,
-          70,
           20,
           20,
           20,
-          60
+          90,
+          20
         ],
         "8010": [
-          null,
-          null,
-          null,
+          20,
+          30,
           20,
           20,
-          null
+          120,
+          20
         ]
       },
       annie: {
         "3135": [
-          70,
-          90,
-          220,
-          50,
+          null,
+          30,
+          20,
+          80,
           60,
-          70
+          60
         ],
         "3137": [
-          170,
-          190,
           null,
           20,
           20,
-          60
+          20,
+          50,
+          20
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
+          40,
           20,
-          null
+          110,
+          100,
+          20
         ]
       },
       aphelios: {
         "3033": [
+          110,
           null,
-          70,
-          20,
+          null,
           null,
           null,
           null
@@ -3593,40 +3993,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          150,
+          160,
           30
         ],
         "3036": [
           null,
           null,
           null,
+          30,
           50,
-          110,
-          30
+          20
         ],
         "3135": [
-          20,
-          null,
           null,
           60,
-          110,
-          160
+          null,
+          60,
+          50,
+          140
         ],
         "3137": [
-          20,
           null,
-          null,
-          50,
           120,
-          null
+          null,
+          40,
+          50,
+          200
         ],
         "3302": [
           null,
           null,
           null,
-          90,
-          null,
-          80
+          20,
+          60,
+          20
         ],
         "6694": [
           null,
@@ -3635,76 +4035,92 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           null,
           80
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          240,
+          null
         ]
       },
       aurelionsol: {
         "3135": [
-          80,
+          90,
+          20,
+          20,
           20,
           70,
-          40,
-          20,
-          30
+          70
         ],
         "3137": [
           null,
+          30,
           20,
-          130,
-          40,
           20,
-          40
+          90,
+          120
         ],
         "8010": [
           null,
+          70,
           20,
-          null,
-          null,
           20,
+          150,
           null
         ]
       },
       aurora: {
         "3135": [
+          170,
           60,
-          70,
-          50,
+          60,
           50,
           60,
           50
         ],
         "3137": [
-          120,
-          120,
-          70,
+          null,
+          60,
           50,
+          20,
           50,
           20
         ]
       },
       azir: {
         "3135": [
-          60,
-          150,
-          70,
+          100,
           20,
+          70,
+          60,
           20,
           30
         ],
         "3137": [
-          160,
           null,
-          130,
+          30,
+          120,
+          80,
+          20,
+          20
+        ],
+        "3302": [
+          null,
+          null,
+          null,
           20,
           20,
-          30
+          20
         ]
       },
       bard: {
         "3135": [
+          120,
           80,
-          30,
+          140,
           110,
-          null,
           70,
           50
         ],
@@ -3712,137 +4128,145 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
-          null,
-          30
+          20,
+          40,
+          20
         ]
       },
       belveth: {
         "3033": [
           null,
-          50,
+          null,
+          70,
           null,
           null,
-          20,
           null
         ],
         "3036": [
           null,
-          50,
           null,
-          100,
           20,
+          20,
+          40,
           null
         ],
         "3302": [
+          160,
+          70,
+          100,
           20,
-          190,
-          null,
-          30,
-          20,
-          null
+          60,
+          200
         ]
       },
       blitzcrank: {
         "3135": [
-          110,
-          110,
-          70,
-          60,
-          50,
-          null
+          null,
+          null,
+          null,
+          null,
+          90,
+          80
         ],
         "3137": [
-          250,
-          70,
-          20,
-          40,
-          40,
-          null
+          null,
+          null,
+          null,
+          200,
+          50,
+          30
         ]
       },
       brand: {
         "3135": [
-          null,
           20,
-          70,
+          200,
           20,
+          60,
           50,
           40
         ],
         "3137": [
+          20,
           null,
           20,
-          20,
-          20,
+          40,
           40,
           30
         ],
         "8010": [
+          30,
           null,
           20,
-          null,
-          20,
-          null,
-          null
+          50,
+          40,
+          40
         ]
       },
       briar: {
         "3033": [
-          200,
-          80,
-          190,
+          140,
+          90,
+          100,
           20,
-          70,
-          20
+          90,
+          60
         ],
         "3036": [
           110,
-          70,
-          120,
+          60,
+          60,
           20,
           50,
-          20
+          40
         ],
         "3071": [
+          40,
           20,
+          50,
+          40,
           60,
-          140,
-          20,
-          80,
-          40
+          70
         ]
       },
       caitlyn: {
+        "3033": [
+          null,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
         "3302": [
-          190,
+          130,
+          110,
           null,
-          null,
-          null,
+          80,
           20,
           20
         ],
         "6694": [
           null,
+          240,
           null,
-          130,
-          null,
-          110,
+          140,
+          100,
           50
         ]
       },
       camille: {
         "3033": [
+          240,
+          140,
+          20,
+          20,
           60,
-          null,
-          20,
-          20,
-          20,
           20
         ],
         "3036": [
-          50,
-          190,
+          150,
+          80,
           20,
           20,
           20,
@@ -3851,20 +4275,20 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       cassiopeia: {
         "3135": [
+          null,
+          80,
           20,
           20,
-          60,
-          90,
-          50,
+          70,
           50
         ],
         "8010": [
           null,
+          null,
           20,
-          null,
-          null,
-          null,
-          null
+          20,
+          80,
+          40
         ]
       },
       chogath: {
@@ -3872,27 +4296,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          50,
-          80,
-          50
+          60,
+          70,
+          100
         ],
         "3137": [
           null,
           null,
           null,
           20,
-          60,
-          30
+          50,
+          70
         ]
       },
       corki: {
         "6694": [
-          null,
-          20,
+          170,
+          150,
+          30,
+          180,
           60,
-          160,
-          50,
-          80
+          50
         ]
       },
       darius: {
@@ -3900,53 +4324,69 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          110,
-          50
+          70,
+          120,
+          60
         ],
         "3036": [
           null,
           null,
           null,
           20,
-          80,
-          50
+          40,
+          20
         ],
         "3071": [
           null,
           null,
           null,
           20,
-          90,
+          100,
           60
         ]
       },
       diana: {
         "3135": [
+          null,
+          null,
           50,
           70,
-          50,
-          60,
           60,
           50
         ],
         "3137": [
-          120,
-          120,
-          20,
-          50,
-          60,
-          20
+          null,
+          null,
+          90,
+          90,
+          90,
+          60
         ]
       },
       draven: {
-        "6694": [
-          null,
-          null,
-          140,
+        "3033": [
+          110,
+          70,
+          130,
+          40,
+          20,
+          50
+        ],
+        "3036": [
+          90,
           60,
-          100,
-          70
+          70,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          80,
+          140,
+          40,
+          70,
+          60
         ]
       },
       drmundo: {
@@ -3955,128 +4395,128 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
+          30,
           20
         ],
         "3135": [
           null,
           null,
           null,
-          70,
-          100,
-          100
+          50,
+          null,
+          20
         ]
       },
       ekko: {
         "3135": [
-          80,
+          20,
+          60,
           70,
-          40,
           50,
           60,
           50
         ],
         "3137": [
-          null,
-          150,
           40,
-          20,
+          120,
+          90,
+          50,
           50,
           20
         ]
       },
       elise: {
         "3135": [
-          40,
-          80,
-          60,
-          60,
           null,
-          50
+          70,
+          200,
+          70,
+          50,
+          60
         ],
         "3137": [
-          100,
-          70,
-          90,
-          20,
           null,
+          50,
+          null,
+          40,
+          50,
           60
         ]
       },
       evelynn: {
         "3135": [
-          40,
-          70,
+          90,
+          80,
+          100,
           60,
-          null,
-          50,
-          50
+          70,
+          70
         ]
       },
       ezreal: {
         "3033": [
-          null,
-          null,
-          null,
-          120,
-          70,
-          80
+          40,
+          20,
+          20,
+          60,
+          40,
+          120
         ],
         "3036": [
+          30,
+          20,
+          20,
+          20,
+          20,
+          30
+        ],
+        "3135": [
           null,
           null,
           null,
-          90,
+          110,
           60,
           60
         ],
-        "3135": [
-          80,
-          20,
-          90,
-          110,
-          140,
-          50
-        ],
         "3137": [
           null,
-          20,
-          100,
-          150,
-          100,
-          20
+          null,
+          null,
+          60,
+          40,
+          50
         ],
         "6694": [
-          null,
-          null,
-          null,
-          100,
-          50,
-          70
+          60,
+          30,
+          20,
+          70,
+          60,
+          150
         ]
       },
       fiddlesticks: {
         "3135": [
-          40,
-          20,
-          70,
           30,
+          20,
+          60,
+          60,
           30,
           20
         ],
         "3137": [
-          50,
-          20,
           70,
           20,
+          70,
+          40,
           20,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
-          80,
+          20,
+          90,
+          90,
           20,
           20
         ]
@@ -4085,42 +4525,42 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3033": [
           null,
           20,
-          90,
           20,
+          60,
           20,
-          20
+          40
         ],
         "3036": [
           null,
           20,
-          70,
+          20,
           20,
           20,
           20
         ],
         "3071": [
-          150,
-          50,
           null,
+          50,
+          50,
+          210,
           20,
-          20,
-          20
+          80
         ]
       },
       fizz: {
         "3135": [
+          20,
           70,
-          40,
-          70,
+          80,
           40,
           50,
           50
         ],
         "3137": [
-          220,
-          110,
-          110,
-          30,
+          60,
+          150,
+          150,
+          40,
           60,
           50
         ]
@@ -4130,7 +4570,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
+          60,
           70,
           80
         ],
@@ -4138,61 +4578,85 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          40,
-          60,
+          null,
+          50,
           60
         ]
       },
       gangplank: {
-        "3137": [
-          null,
-          null,
-          null,
-          20,
-          20,
-          null
-        ],
-        "6694": [
-          160,
-          null,
-          220,
-          110,
-          100,
-          70
-        ]
-      },
-      garen: {
         "3033": [
-          190,
-          20,
           null,
-          60,
+          70,
+          null,
+          20,
           20,
           20
         ],
         "3036": [
-          160,
+          null,
+          50,
+          100,
           20,
+          20,
+          20
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          50,
+          100
+        ],
+        "3137": [
+          null,
+          null,
           null,
           50,
           20,
           20
         ],
-        "3071": [
-          80,
+        "6694": [
+          null,
+          100,
+          null,
+          70,
+          60,
+          20
+        ]
+      },
+      garen: {
+        "3033": [
+          null,
           20,
           null,
-          90,
+          80,
           20,
           20
         ],
-        "6694": [
-          80,
-          20,
+        "3036": [
           null,
-          70,
+          20,
+          130,
           30,
+          20,
           20
+        ],
+        "3071": [
+          null,
+          20,
+          160,
+          90,
+          20,
+          100
+        ],
+        "6694": [
+          null,
+          20,
+          130,
+          70,
+          20,
+          90
         ]
       },
       gnar: {
@@ -4200,22 +4664,38 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          230,
-          null,
+          20,
+          60,
           20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          40
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          80,
+          null
         ],
         "3302": [
           null,
           null,
           null,
-          40,
-          null,
+          20,
+          90,
           20
         ]
       },
       gragas: {
         "3135": [
-          60,
+          200,
           70,
           50,
           50,
@@ -4223,118 +4703,134 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60
         ],
         "3137": [
-          180,
-          110,
+          null,
+          60,
+          40,
           20,
-          50,
           60,
           50
         ]
       },
       graves: {
+        "3033": [
+          90,
+          160,
+          null,
+          null,
+          null,
+          null
+        ],
         "6694": [
+          100,
+          120,
           null,
-          null,
-          200,
-          50,
-          110,
-          60
+          90,
+          70,
+          120
         ]
       },
       gwen: {
         "3135": [
+          130,
+          null,
+          90,
+          40,
+          140,
+          20
+        ],
+        "8010": [
+          null,
+          null,
+          null,
           70,
           null,
-          80,
-          30,
-          90,
-          20
+          30
         ]
       },
       hecarim: {
         "3033": [
+          20,
+          null,
           40,
           20,
-          30,
-          30,
-          70,
-          60
-        ],
-        "3036": [
-          30,
-          20,
-          30,
-          30,
-          60,
-          50
-        ],
-        "3071": [
-          100,
-          20,
-          20,
-          30,
-          80,
+          50,
           80
         ],
-        "6694": [
-          60,
+        "3036": [
+          20,
+          180,
           20,
           20,
+          20,
+          30
+        ],
+        "3071": [
           30,
-          70,
-          60
+          null,
+          40,
+          20,
+          20,
+          30
+        ],
+        "6694": [
+          20,
+          null,
+          30,
+          20,
+          60,
+          30
         ]
       },
       heimerdinger: {
         "3135": [
-          250,
+          210,
+          40,
+          60,
           20,
           50,
-          60,
-          70,
-          30
+          20
         ],
         "3137": [
           null,
           20,
           20,
-          30,
           20,
+          40,
           20
         ],
         "8010": [
           null,
+          30,
+          70,
           20,
-          null,
-          null,
-          null,
+          50,
           20
         ]
       },
       hwei: {
         "3135": [
-          40,
-          70,
-          80,
-          40,
-          40,
+          null,
+          30,
+          30,
+          60,
+          50,
           40
         ],
         "3137": [
-          110,
-          130,
-          120,
+          null,
           20,
           20,
-          20
+          20,
+          40,
+          40
         ],
         "8010": [
           null,
-          null,
-          null,
           20,
-          null,
-          20
+          20,
+          50,
+          40,
+          40
         ]
       },
       illaoi: {
@@ -4342,8 +4838,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
           20,
+          50,
           20
         ],
         "3071": [
@@ -4351,22 +4847,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
-          20
+          70,
+          60
         ]
       },
       irelia: {
         "3033": [
-          20,
-          170,
+          110,
+          50,
           20,
           20,
           20,
           20
         ],
         "3036": [
-          20,
-          110,
+          90,
+          50,
           20,
           20,
           20,
@@ -4374,26 +4870,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ],
         "3071": [
           null,
-          250,
+          190,
+          20,
           30,
           20,
-          110,
-          20
+          40
         ],
         "3135": [
           null,
           null,
           null,
-          140,
-          40,
-          20
+          100,
+          80,
+          30
         ],
         "3302": [
           20,
-          100,
+          30,
           20,
           20,
-          110,
+          20,
           20
         ]
       },
@@ -4402,33 +4898,83 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          100,
+          70,
+          60
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          100,
+          70,
+          60
+        ]
+      },
+      jarvaniv: {
+        "3033": [
           50,
-          80,
+          90,
+          20,
+          70,
+          90,
+          20
+        ],
+        "3036": [
+          50,
+          70,
+          20,
+          20,
+          70,
+          20
+        ],
+        "3071": [
+          190,
+          130,
+          50,
+          150,
+          null,
+          80
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          null,
+          70,
           80
         ],
         "3137": [
           null,
           null,
           null,
-          40,
-          60,
-          70
+          150,
+          30,
+          20
+        ],
+        "6694": [
+          100,
+          90,
+          50,
+          90,
+          120,
+          80
         ]
       },
       jax: {
         "3033": [
-          90,
+          200,
+          null,
           20,
           60,
-          20,
           20,
           20
         ],
         "3036": [
-          70,
+          140,
+          null,
           20,
-          50,
-          20,
+          30,
           20,
           20
         ],
@@ -4436,69 +4982,95 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
+          20,
           null,
           20
         ],
         "3302": [
           20,
-          20,
           null,
           20,
+          110,
           20,
           20
+        ]
+      },
+      jayce: {
+        "3033": [
+          null,
+          40,
+          20,
+          90,
+          20,
+          110
+        ],
+        "3036": [
+          160,
+          30,
+          20,
+          20,
+          20,
+          70
+        ],
+        "3071": [
+          60,
+          30,
+          20,
+          180,
+          100,
+          null
         ]
       },
       jhin: {
         "3033": [
-          110,
-          60,
-          20,
-          20,
-          80,
-          40
-        ],
-        "3036": [
-          100,
-          50,
-          20,
-          20,
-          60,
-          40
+          70,
+          120,
+          null,
+          null,
+          null,
+          null
         ],
         "6694": [
-          120,
           70,
+          90,
+          null,
           20,
-          30,
-          80,
-          50
+          120,
+          60
         ]
       },
       jinx: {
         "3033": [
-          null,
+          110,
           20,
           null,
-          null,
-          null,
-          null
+          220,
+          100,
+          30
+        ],
+        "3036": [
+          90,
+          20,
+          150,
+          80,
+          30,
+          20
         ],
         "3302": [
-          220,
+          30,
           20,
-          null,
-          null,
-          null,
-          null
+          150,
+          150,
+          50,
+          20
         ],
         "6694": [
-          null,
+          170,
           20,
           null,
-          150,
-          100,
-          90
+          null,
+          60,
+          30
         ]
       },
       kaisa: {
@@ -4506,111 +5078,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null,
-          100,
+          140,
+          20,
           null
         ],
         "3036": [
           null,
           null,
           null,
-          null,
-          90,
-          null
+          20,
+          20,
+          30
         ],
         "3135": [
-          170,
-          100,
-          50,
-          120,
-          60,
+          null,
+          20,
+          90,
+          130,
+          40,
           null
         ],
         "3137": [
           null,
-          50,
-          40,
+          20,
+          190,
           160,
-          60,
+          40,
           null
         ],
         "3302": [
           null,
           null,
           null,
-          30,
           20,
-          130
+          20,
+          20
         ]
       },
       kalista: {
         "3033": [
+          100,
           null,
           null,
-          230,
-          20,
+          null,
           20,
           20
         ],
         "3036": [
-          60,
+          70,
           null,
-          120,
-          20,
+          null,
+          70,
           20,
           20
         ]
       },
       karma: {
         "3135": [
-          50,
+          120,
           70,
           50,
-          50,
           60,
+          50,
           60
         ],
         "3137": [
-          130,
+          null,
           80,
-          60,
-          50,
-          50,
-          20
+          70,
+          80,
+          20,
+          50
         ]
       },
       karthus: {
+        "3135": [
+          140,
+          20,
+          70,
+          60,
+          40,
+          50
+        ],
         "3137": [
+          null,
+          20,
+          80,
           90,
+          40,
+          60
+        ],
+        "8010": [
+          null,
+          20,
           120,
-          null,
-          null,
-          null,
-          null
+          170,
+          40,
+          100
         ]
       },
       kassadin: {
         "3135": [
-          70,
-          70,
-          20,
           50,
-          110,
-          30
+          80,
+          80,
+          100,
+          70,
+          70
         ],
         "3137": [
-          160,
-          20,
-          20,
+          100,
           30,
-          110,
-          20
+          60,
+          70,
+          60,
+          70
         ]
       },
       katarina: {
         "3036": [
           null,
-          100,
+          130,
           null,
           20,
           20,
@@ -4620,71 +5208,123 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          200,
-          120,
-          60
+          null,
+          80,
+          80
         ]
       },
       kayle: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          20
+        ],
         "3135": [
           null,
-          20,
-          110,
-          70,
-          20,
+          40,
+          130,
+          80,
+          30,
           20
         ],
         "3302": [
           null,
           null,
           null,
-          null,
-          null,
-          40
+          20,
+          30,
+          20
+        ]
+      },
+      kayn: {
+        "3033": [
+          90,
+          30,
+          50,
+          80,
+          60,
+          20
+        ],
+        "3036": [
+          80,
+          30,
+          30,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          150,
+          30,
+          50,
+          90,
+          90,
+          70
+        ],
+        "6694": [
+          80,
+          30,
+          30,
+          70,
+          60,
+          70
         ]
       },
       kennen: {
         "3135": [
-          60,
-          70,
           50,
+          70,
+          70,
           50,
           20,
-          20
+          50
         ],
         "3137": [
+          80,
+          120,
           110,
-          130,
-          70,
           50,
           50,
           50
         ]
       },
-      kindred: {
+      khazix: {
         "3033": [
-          null,
-          70,
-          70,
-          40,
-          100,
-          120
+          80,
+          50,
+          20,
+          90,
+          20,
+          20
         ],
         "3036": [
-          null,
-          60,
-          60,
-          30,
           70,
-          90
-        ],
-        "3302": [
-          210,
-          150,
+          40,
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      kindred: {
+        "3033": [
+          110,
           null,
-          190,
+          null,
+          null,
           null,
           null
+        ],
+        "3302": [
+          30,
+          100,
+          200,
+          30,
+          20,
+          170
         ]
       },
       kled: {
@@ -4693,7 +5333,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          70,
+          40,
           20
         ],
         "3071": [
@@ -4701,33 +5341,33 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          80,
-          20
+          130,
+          60
         ]
       },
       kogmaw: {
         "3033": [
           null,
           null,
+          40,
           null,
-          20,
-          null,
-          20
+          60,
+          90
         ],
         "3036": [
-          null,
-          null,
+          180,
           null,
           20,
-          null,
+          100,
+          20,
           20
         ],
         "3135": [
           null,
           null,
           null,
-          80,
-          50,
+          90,
+          60,
           20
         ],
         "3137": [
@@ -4735,85 +5375,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          130,
+          30
+        ],
+        "3302": [
+          20,
+          null,
+          20,
           60,
+          20,
           20
         ]
       },
       leblanc: {
         "3135": [
-          50,
+          null,
           70,
-          40,
+          60,
           50,
           50,
           60
         ],
         "3137": [
-          120,
-          100,
+          null,
+          60,
+          40,
+          20,
+          20,
+          50
+        ]
+      },
+      leesin: {
+        "3033": [
+          80,
+          30,
+          20,
+          50,
+          20,
+          20
+        ],
+        "3036": [
+          70,
           30,
           20,
           20,
+          20,
           20
+        ],
+        "3071": [
+          140,
+          40,
+          30,
+          140,
+          40,
+          80
+        ],
+        "6694": [
+          80,
+          50,
+          30,
+          90,
+          40,
+          60
         ]
       },
       lillia: {
         "3135": [
           null,
-          30,
-          20,
-          20,
-          90,
-          20
-        ],
-        "3137": [
-          null,
           50,
           20,
           20,
-          110,
+          90,
+          40
+        ],
+        "3137": [
+          null,
+          90,
+          20,
+          20,
+          70,
           20
         ],
         "8010": [
           null,
-          null,
-          null,
+          240,
+          60,
           20,
-          null,
-          null
+          150,
+          30
         ]
       },
       lissandra: {
         "3135": [
-          60,
+          null,
           70,
+          60,
           30,
-          40,
           40,
           40
         ],
         "3137": [
-          160,
-          90,
-          30,
+          null,
+          70,
+          70,
+          20,
           40,
-          30,
           30
         ]
       },
       locke: {
         "3135": [
           100,
-          80,
+          70,
           90,
-          50,
+          60,
           50,
           60
         ],
         "3137": [
           null,
-          140,
-          70,
+          120,
+          60,
           20,
           20,
           50
@@ -4821,17 +5503,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lucian: {
         "3033": [
-          210,
-          null,
+          80,
+          160,
           null,
           null,
           null,
           null
         ],
-        "6694": [
-          160,
+        "3135": [
           null,
-          100,
+          null,
+          null,
+          190,
+          null,
+          null
+        ],
+        "6694": [
+          70,
+          130,
+          null,
           90,
           70,
           60
@@ -4839,64 +5529,64 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       lux: {
         "3135": [
+          null,
+          70,
           50,
-          70,
-          70,
-          40,
+          50,
           50,
           70
         ],
         "3137": [
-          100,
-          130,
-          70,
+          null,
           20,
+          40,
+          30,
           20,
           60
         ]
       },
       malphite: {
         "3135": [
-          50,
-          80,
-          50,
-          50,
-          60,
+          null,
+          null,
+          null,
+          40,
+          70,
           50
         ],
         "3137": [
-          130,
-          180,
-          60,
+          null,
+          null,
+          null,
           20,
-          50,
-          20
+          60,
+          40
         ]
       },
       malzahar: {
         "3135": [
           null,
-          30,
           20,
-          70,
+          60,
+          60,
           50,
           40
         ],
         "3137": [
           null,
           20,
-          20,
-          70,
+          60,
+          50,
           40,
           20
         ],
         "8010": [
           null,
-          null,
           20,
-          null,
-          null,
-          null
+          120,
+          90,
+          70,
+          30
         ]
       },
       maokai: {
@@ -4904,77 +5594,111 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          130,
+          100,
+          140,
           20
         ],
         "3137": [
           null,
           null,
           null,
-          40,
-          90,
+          60,
+          80,
           20
         ],
         "8010": [
           null,
           null,
           null,
-          null,
-          null,
-          200
+          140,
+          130,
+          20
         ]
       },
       masteryi: {
         "3033": [
+          140,
           null,
-          80,
-          80,
+          220,
           20,
           80,
           20
         ],
         "3036": [
-          null,
-          70,
-          60,
+          110,
+          190,
+          90,
           20,
-          60,
+          20,
           20
         ],
         "3071": [
+          120,
           null,
-          180,
           null,
           20,
           null,
-          30
+          50
         ],
         "3302": [
-          160,
-          80,
-          190,
           20,
-          null,
+          50,
+          50,
+          20,
+          30,
           20
         ],
         "6694": [
+          80,
           null,
-          110,
-          130,
+          200,
           20,
-          150,
+          140,
           20
         ]
       },
       mel: {
-        "3137": [
-          100,
+        "3135": [
           90,
+          70,
+          50,
+          110,
+          100,
+          50
+        ],
+        "3137": [
+          null,
           20,
+          20,
+          40,
+          90,
+          20
+        ],
+        "8010": [
+          null,
+          20,
+          40,
+          60,
+          null,
+          50
+        ]
+      },
+      milio: {
+        "3135": [
           null,
           null,
-          null
+          null,
+          120,
+          60,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          190,
+          80,
+          150
         ]
       },
       missfortune: {
@@ -4982,31 +5706,31 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          120,
+          80,
+          150,
           70
         ],
         "3036": [
           null,
           null,
           null,
-          60,
-          90,
-          60
+          30,
+          40,
+          20
         ],
         "3135": [
           null,
+          220,
+          80,
           null,
-          null,
-          140,
           20,
           20
         ],
         "3137": [
           null,
+          200,
+          90,
           null,
-          null,
-          150,
           20,
           20
         ],
@@ -5014,61 +5738,155 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          60,
+          120,
+          80
+        ],
+        "8010": [
+          null,
+          null,
+          null,
+          null,
+          20,
+          130
+        ]
+      },
+      monkeyking: {
+        "3033": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          60
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          20,
+          60,
+          150
+        ],
+        "3135": [
+          null,
+          null,
+          null,
+          80,
+          80,
+          null
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          20,
+          70,
+          90
+        ]
+      },
+      mordekaiser: {
+        "3135": [
+          null,
+          60,
+          null,
+          20,
           50,
-          90,
           70
         ],
         "8010": [
           null,
           null,
           null,
-          null,
-          20,
-          null
-        ]
-      },
-      mordekaiser: {
-        "3135": [
-          null,
-          40,
-          20,
           20,
           60,
-          50
-        ],
-        "8010": [
-          null,
-          null,
-          20,
-          null,
-          null,
-          null
+          80
         ]
       },
       morgana: {
         "3135": [
           null,
-          30,
+          50,
+          60,
           20,
           50,
-          70,
           30
         ],
         "3137": [
           null,
-          40,
+          50,
+          70,
           20,
           50,
-          60,
           20
         ],
         "8010": [
           null,
-          130,
+          120,
+          100,
           20,
-          null,
-          null,
+          90,
           30
+        ]
+      },
+      naafiri: {
+        "3033": [
+          80,
+          80,
+          50,
+          70,
+          20,
+          70
+        ],
+        "3036": [
+          70,
+          70,
+          20,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          110,
+          90,
+          60,
+          90,
+          60,
+          70
+        ],
+        "6694": [
+          80,
+          80,
+          50,
+          70,
+          70,
+          80
+        ]
+      },
+      nami: {
+        "3135": [
+          null,
+          null,
+          null,
+          60,
+          30,
+          30
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          20,
+          20,
+          40
         ]
       },
       nasus: {
@@ -5076,41 +5894,41 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          180,
           null,
-          20
+          null,
+          190
         ],
         "3036": [
           null,
           null,
           null,
           120,
-          150,
+          70,
           20
         ],
         "3135": [
           null,
+          110,
           20,
-          90,
-          60,
-          20,
+          50,
+          30,
           30
         ],
         "3137": [
-          160,
+          null,
+          50,
           20,
-          80,
-          30,
+          20,
           20,
           20
         ],
         "8010": [
           null,
-          110,
           null,
-          230,
           20,
-          null
+          30,
+          20,
+          20
         ]
       },
       nautilus: {
@@ -5118,61 +5936,97 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          120,
+          null,
           70,
           70
         ]
       },
       neeko: {
         "3135": [
-          50,
+          130,
           70,
           50,
-          50,
+          40,
           50,
           50
         ],
         "3137": [
-          120,
-          110,
+          null,
           70,
-          50,
+          40,
+          20,
           20,
           20
         ]
       },
       nidalee: {
         "3135": [
-          50,
           70,
-          40,
+          70,
+          50,
           50,
           70,
           60
         ],
         "3137": [
-          80,
+          110,
           20,
+          40,
           20,
+          50,
+          50
+        ]
+      },
+      nilah: {
+        "3033": [
+          110,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      nocturne: {
+        "3033": [
+          60,
           20,
           60,
-          50
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          50,
+          20,
+          50,
+          60,
+          20,
+          20
+        ],
+        "6694": [
+          90,
+          70,
+          90,
+          100,
+          70,
+          70
         ]
       },
       nunu: {
         "3135": [
-          50,
+          60,
+          80,
           70,
-          50,
           50,
           50,
           50
         ],
         "3137": [
           null,
-          170,
-          80,
-          50,
+          110,
+          110,
+          60,
           50,
           50
         ]
@@ -5180,37 +6034,45 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       olaf: {
         "3033": [
           null,
-          20,
           null,
-          40,
           20,
-          20
+          90,
+          null,
+          null
         ],
         "3036": [
           null,
-          20,
           null,
-          30,
           20,
-          20
+          30,
+          null,
+          null
         ],
         "3071": [
           null,
-          20,
           null,
-          110,
           30,
-          20
+          190,
+          null,
+          null
         ]
       },
       orianna: {
+        "3135": [
+          null,
+          70,
+          60,
+          50,
+          50,
+          60
+        ],
         "3137": [
-          150,
-          130,
+          null,
+          80,
+          60,
           20,
-          null,
-          null,
-          null
+          50,
+          50
         ]
       },
       ornn: {
@@ -5218,17 +6080,113 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          80,
-          null
+          150,
+          60,
+          40
         ],
         "3137": [
           null,
           null,
           null,
           20,
+          50,
+          20
+        ]
+      },
+      pantheon: {
+        "3033": [
+          null,
+          null,
+          null,
+          110,
+          50,
+          20
+        ],
+        "3036": [
+          null,
+          null,
+          null,
+          60,
           20,
+          20
+        ],
+        "3071": [
+          null,
+          null,
+          null,
+          60,
+          20,
+          30
+        ],
+        "6694": [
+          null,
+          null,
+          null,
+          60,
+          40,
+          40
+        ]
+      },
+      pyke: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          20
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          80,
+          50,
+          70,
+          80,
+          100
+        ]
+      },
+      qiyana: {
+        "3033": [
+          70,
+          20,
+          20,
+          70,
+          20,
+          70
+        ],
+        "3036": [
+          60,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "6694": [
+          80,
+          70,
+          60,
+          70,
+          70,
           80
+        ]
+      },
+      quinn: {
+        "3033": [
+          100,
+          null,
+          null,
+          null,
+          null,
+          null
         ]
       },
       reksai: {
@@ -5237,156 +6195,234 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          60,
+          20,
           20
         ]
       },
       renata: {
         "3137": [
           null,
-          null,
+          20,
           null,
           20,
-          20,
+          170,
           null
         ]
       },
       renekton: {
         "3033": [
-          70,
-          20,
           null,
+          50,
           20,
           50,
-          20
+          30,
+          60
         ],
         "3036": [
-          60,
-          20,
           null,
+          30,
           20,
-          40,
+          20,
+          20,
           20
         ],
         "3071": [
-          40,
-          20,
           null,
+          60,
           20,
-          50,
-          20
+          30,
+          60,
+          70
         ],
         "6694": [
-          30,
-          20,
           null,
+          50,
           20,
-          40,
-          20
+          30,
+          50,
+          60
         ]
       },
       rengar: {
+        "3033": [
+          130,
+          70,
+          110,
+          20,
+          20,
+          70
+        ],
+        "3036": [
+          110,
+          60,
+          70,
+          20,
+          20,
+          20
+        ],
         "3137": [
           null,
           null,
           null,
+          20,
           null,
-          230,
           20
         ],
         "6694": [
-          90,
+          70,
+          40,
+          70,
           20,
-          150,
-          60,
+          70,
+          90
+        ]
+      },
+      riven: {
+        "3033": [
           90,
-          70
+          30,
+          30,
+          30,
+          20,
+          50
+        ],
+        "3036": [
+          80,
+          30,
+          20,
+          30,
+          20,
+          20
+        ],
+        "3071": [
+          120,
+          30,
+          30,
+          30,
+          30,
+          60
+        ],
+        "6694": [
+          80,
+          30,
+          30,
+          30,
+          30,
+          60
         ]
       },
       rumble: {
         "3135": [
+          20,
+          60,
           50,
-          70,
-          30,
           40,
           50,
           30
         ],
         "3137": [
-          60,
-          70,
           20,
-          20,
-          40,
-          20
-        ]
-      },
-      senna: {
-        "3033": [
-          null,
-          70,
-          60,
-          30,
-          20,
-          20
-        ],
-        "3036": [
-          240,
-          60,
           50,
-          30,
-          20,
-          20
-        ],
-        "3071": [
-          null,
-          90,
-          90,
-          70,
-          30,
-          20
-        ],
-        "3302": [
-          190,
-          120,
-          250,
-          150,
-          20,
-          20
-        ],
-        "6694": [
-          220,
-          60,
-          70,
           40,
           20,
-          20
-        ]
-      },
-      seraphine: {
-        "3135": [
-          20,
-          70,
           40,
-          null,
-          50,
-          40
-        ],
-        "3137": [
-          20,
-          20,
-          20,
-          60,
-          50,
           20
         ],
         "8010": [
           20,
+          120,
+          100,
+          40,
+          40,
+          20
+        ]
+      },
+      ryze: {
+        "3135": [
+          null,
+          80,
+          80,
+          40,
+          40,
+          70
+        ],
+        "3137": [
+          null,
+          80,
+          60,
+          20,
+          20,
+          60
+        ]
+      },
+      samira: {
+        "3033": [
+          90,
+          220,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      senna: {
+        "3033": [
+          100,
+          230,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3071": [
+          130,
+          null,
+          null,
+          90,
+          160,
+          20
+        ],
+        "3302": [
+          30,
+          80,
+          20,
+          20,
+          60,
+          20
+        ],
+        "6694": [
+          70,
+          120,
+          null,
+          60,
+          110,
+          30
+        ]
+      },
+      seraphine: {
+        "3135": [
           null,
           50,
+          20,
+          70,
+          50,
+          30
+        ],
+        "3137": [
           null,
+          80,
+          20,
+          80,
+          50,
+          30
+        ],
+        "8010": [
           null,
-          20
+          190,
+          20,
+          120,
+          60,
+          30
         ]
       },
       sett: {
@@ -5394,95 +6430,127 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          80,
-          20
+          70,
+          50,
+          70
         ],
         "3036": [
           null,
           null,
           null,
-          50,
-          70,
+          40,
+          20,
           20
         ],
         "3071": [
           null,
           null,
           null,
-          40,
-          70,
+          60,
+          50,
           20
         ],
         "6694": [
           null,
           null,
           null,
+          70,
           50,
-          60,
-          40
+          70
         ]
       },
       shaco: {
+        "3033": [
+          80,
+          80,
+          null,
+          20,
+          60,
+          20
+        ],
+        "3036": [
+          70,
+          60,
+          90,
+          20,
+          40,
+          20
+        ],
         "3135": [
           null,
           null,
           null,
-          60,
           null,
-          120
+          50,
+          80
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          null,
+          110,
+          null
         ],
         "6694": [
+          110,
+          120,
+          null,
+          50,
+          80,
+          60
+        ],
+        "8010": [
           null,
           null,
-          170,
-          60,
+          null,
+          null,
           90,
-          100
+          null
         ]
       },
       shyvana: {
         "3135": [
           null,
-          20,
           null,
-          100,
           null,
-          50
+          50,
+          80,
+          null
         ],
         "3137": [
+          null,
           40,
-          20,
-          50,
+          null,
           20,
           20,
           20
         ],
         "8010": [
           null,
+          null,
+          null,
           20,
-          null,
-          160,
-          null,
-          20
+          40,
+          30
         ]
       },
       singed: {
         "3135": [
           20,
           20,
-          20,
-          40,
+          70,
+          50,
           90,
           30
         ],
         "8010": [
           20,
-          null,
           20,
-          null,
-          null,
-          null
+          100,
+          80,
+          170,
+          40
         ]
       },
       sion: {
@@ -5490,197 +6558,297 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          70,
-          110,
-          20
+          80,
+          130,
+          80
         ],
         "3036": [
           null,
           null,
           null,
-          60,
-          80,
+          30,
+          40,
           20
         ]
       },
       sivir: {
-        "3033": [
-          null,
-          40,
-          null,
-          null,
-          null,
-          null
-        ],
         "3302": [
-          190,
-          100,
-          20,
+          120,
+          120,
           null,
-          160,
-          null
+          70,
+          20,
+          30
         ],
         "6694": [
           null,
-          140,
           null,
           null,
-          70,
+          230,
+          80,
           110
         ]
       },
       smolder: {
+        "3033": [
+          170,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
         "3071": [
           null,
+          null,
+          null,
           20,
+          30,
+          70
+        ],
+        "6694": [
+          140,
+          190,
           null,
           20,
           20,
           60
-        ],
-        "6694": [
+        ]
+      },
+      sona: {
+        "3135": [
+          null,
+          null,
           null,
           20,
-          200,
+          90,
+          250
+        ],
+        "3137": [
+          null,
+          null,
+          null,
           20,
-          20,
-          50
+          210,
+          null
         ]
       },
       swain: {
         "3135": [
           null,
-          20,
           null,
+          null,
+          50,
           20,
-          20,
-          40
+          20
         ],
         "8010": [
           null,
           null,
           null,
-          null,
+          140,
           20,
-          null
+          20
         ]
       },
       sylas: {
+        "3036": [
+          null,
+          null,
+          null,
+          null,
+          120,
+          20
+        ],
         "3135": [
-          60,
-          40,
+          30,
           70,
+          80,
           80,
           20,
           20
         ],
         "3137": [
-          130,
-          20,
+          80,
+          40,
           20,
           20,
           20,
           20
         ],
         "8010": [
-          null,
-          null,
-          null,
-          null,
+          150,
+          70,
+          30,
+          40,
           20,
           20
         ]
       },
       syndra: {
+        "3135": [
+          null,
+          60,
+          50,
+          50,
+          60,
+          50
+        ],
         "3137": [
-          100,
-          90,
-          20,
           null,
-          null,
-          null
+          60,
+          60,
+          50,
+          50,
+          20
         ]
       },
       tahmkench: {
         "3135": [
           null,
           null,
-          null,
-          40,
+          80,
+          70,
           50,
-          50
+          60
         ],
         "3137": [
           null,
           null,
-          null,
-          60,
+          110,
           100,
-          80
+          60,
+          70
         ]
       },
       taliyah: {
+        "3135": [
+          null,
+          40,
+          70,
+          60,
+          40,
+          20
+        ],
         "3137": [
-          180,
-          130,
-          20,
           null,
-          null,
-          null
+          30,
+          70,
+          60,
+          40,
+          20
         ],
         "8010": [
           null,
-          null,
+          80,
+          120,
+          130,
+          40,
+          20
+        ]
+      },
+      talon: {
+        "3033": [
+          90,
+          70,
+          50,
+          70,
+          80,
+          20
+        ],
+        "3036": [
+          80,
           20,
-          null,
-          null,
-          null
+          20,
+          20,
+          70,
+          20
+        ],
+        "3071": [
+          180,
+          100,
+          50,
+          80,
+          90,
+          20
+        ],
+        "6694": [
+          120,
+          90,
+          50,
+          70,
+          90,
+          20
         ]
       },
       teemo: {
         "3135": [
-          60,
           20,
-          70,
-          30,
-          40,
-          null
+          20,
+          60,
+          60,
+          50,
+          130
         ],
         "3137": [
-          150,
-          20,
-          100,
-          20,
           40,
-          null
+          20,
+          30,
+          50,
+          40,
+          130
         ],
         "3302": [
           null,
           null,
           null,
-          null,
-          null,
-          110
+          20,
+          20,
+          20
+        ],
+        "8010": [
+          100,
+          40,
+          120,
+          130,
+          90,
+          null
         ]
       },
       thresh: {
+        "3036": [
+          null,
+          null,
+          null,
+          50,
+          30,
+          40
+        ],
         "3135": [
           null,
           null,
           null,
-          40,
-          30,
+          110,
+          50,
           70
         ]
       },
       tristana: {
-        "3302": [
-          200,
-          20,
-          170,
+        "3033": [
+          160,
+          null,
+          null,
           null,
           null,
           null
+        ],
+        "3302": [
+          20,
+          80,
+          20,
+          40,
+          220,
+          40
         ]
       },
       trundle: {
@@ -5688,7 +6856,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          100,
+          null,
           null,
           20
         ],
@@ -5696,8 +6864,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          80,
-          240,
+          90,
+          130,
           20
         ],
         "3071": [
@@ -5712,67 +6880,67 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
+          30,
           20,
-          20,
-          80
+          60
         ],
         "3137": [
           null,
           null,
           null,
-          30,
-          90,
-          110
+          110,
+          100,
+          80
         ],
         "3302": [
+          null,
+          null,
+          null,
+          170,
+          60,
+          20
+        ]
+      },
+      tryndamere: {
+        "3033": [
+          70,
+          120,
+          210,
+          20,
+          30,
+          50
+        ],
+        "3036": [
+          50,
+          70,
+          100,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          170,
+          null,
+          null,
+          70,
+          20,
+          40
+        ],
+        "3137": [
           null,
           null,
           null,
           null,
           null,
           20
-        ]
-      },
-      tryndamere: {
-        "3033": [
-          null,
-          30,
-          150,
-          30,
-          30,
-          50
-        ],
-        "3036": [
-          null,
-          30,
-          110,
-          20,
-          30,
-          50
-        ],
-        "3071": [
-          null,
-          160,
-          null,
-          70,
-          20,
-          50
-        ],
-        "3137": [
-          null,
-          null,
-          null,
-          null,
-          30,
-          null
         ],
         "3302": [
-          null,
-          60,
-          null,
-          140,
           20,
-          100
+          40,
+          110,
+          20,
+          20,
+          20
         ]
       },
       twistedfate: {
@@ -5782,21 +6950,21 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          null
+          70
         ],
         "3135": [
-          60,
+          null,
           70,
-          50,
-          90,
+          60,
+          100,
           50,
           70
         ],
         "3137": [
-          160,
-          130,
-          110,
-          80,
+          null,
+          50,
+          40,
+          70,
           20,
           50
         ],
@@ -5805,34 +6973,34 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          null,
-          null
+          20,
+          20
         ]
       },
       twitch: {
         "3033": [
-          null,
+          120,
           20,
-          80,
+          null,
           60,
           30,
-          100
+          250
         ],
         "3036": [
-          null,
+          100,
           20,
-          60,
-          50,
-          30,
-          80
+          210,
+          20,
+          20,
+          70
         ],
         "3302": [
-          null,
+          40,
           20,
-          null,
-          210,
-          220,
-          null
+          140,
+          40,
+          30,
+          90
         ]
       },
       udyr: {
@@ -5841,40 +7009,40 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          190,
-          80
+          null,
+          50
         ],
         "3036": [
           null,
           null,
           null,
-          70,
-          130,
-          70
+          20,
+          50,
+          20
         ],
         "3135": [
-          130,
-          90,
-          30,
-          40,
+          20,
+          80,
+          80,
+          190,
           50,
-          70
+          60
         ],
         "3137": [
           null,
-          210,
-          20,
-          20,
+          130,
+          40,
+          80,
           20,
           50
         ],
         "8010": [
           null,
+          190,
+          110,
           null,
           20,
-          null,
-          20,
-          null
+          60
         ]
       },
       urgot: {
@@ -5884,108 +7052,124 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          130
+          100
         ]
       },
       varus: {
         "3033": [
-          20,
-          110,
-          30,
           70,
-          160,
-          20
+          70,
+          20,
+          50,
+          40,
+          90
         ],
         "3036": [
-          20,
-          100,
-          30,
+          60,
           50,
-          110,
-          20
+          20,
+          40,
+          20,
+          40
         ],
         "3135": [
           null,
           null,
           null,
           null,
-          170,
-          70
+          70,
+          90
         ],
         "3137": [
           null,
           null,
           null,
           null,
-          null,
-          120
+          50,
+          110
+        ],
+        "3302": [
+          30,
+          20,
+          20,
+          50,
+          30,
+          90
         ],
         "6694": [
-          20,
-          110,
+          90,
+          90,
+          40,
+          90,
           60,
-          100,
-          null,
-          40
+          130
         ]
       },
       vayne: {
         "3033": [
           170,
-          20,
+          50,
           null,
-          100,
-          40,
-          null
+          160,
+          null,
+          120
         ],
         "3036": [
           110,
           20,
-          null,
+          20,
+          50,
           80,
-          30,
-          130
+          20
         ]
       },
       veigar: {
         "3135": [
-          20,
-          70,
+          80,
           50,
-          20,
-          50,
+          80,
+          60,
+          40,
           50
         ],
         "3137": [
+          null,
           20,
-          130,
           60,
-          20,
-          20,
+          40,
+          30,
           20
         ]
       },
       velkoz: {
+        "3135": [
+          60,
+          40,
+          80,
+          50,
+          40,
+          50
+        ],
         "3137": [
-          null,
-          160,
+          180,
           20,
-          null,
-          null,
-          null
+          50,
+          40,
+          20,
+          30
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
-          150,
-          null
+          30,
+          90,
+          60,
+          40,
+          40
         ]
       },
       vex: {
         "3135": [
-          40,
+          null,
           70,
           50,
           50,
@@ -5993,55 +7177,97 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50
         ],
         "3137": [
-          90,
-          130,
-          80,
-          20,
+          null,
           60,
+          40,
+          20,
+          50,
           20
         ]
       },
-      viktor: {
-        "3137": [
-          120,
-          130,
+      vi: {
+        "3033": [
+          60,
+          70,
+          110,
           20,
-          null,
-          null,
-          null
+          20,
+          40
         ],
-        "8010": [
-          null,
-          null,
+        "3036": [
+          50,
+          50,
+          60,
           20,
+          20,
+          20
+        ],
+        "3071": [
+          120,
+          110,
           null,
-          null,
-          null
+          40,
+          40,
+          40
+        ],
+        "6694": [
+          80,
+          70,
+          140,
+          40,
+          40,
+          40
         ]
       },
-      vladimir: {
+      viktor: {
         "3135": [
-          40,
-          80,
-          60,
-          60,
+          null,
+          30,
+          70,
+          50,
           40,
           50
         ],
         "3137": [
-          20,
-          40,
+          null,
           30,
+          90,
           60,
-          30,
-          20
+          40,
+          50
         ],
         "8010": [
           null,
-          null,
-          null,
-          null,
-          null,
+          50,
+          140,
+          150,
+          50,
+          120
+        ]
+      },
+      vladimir: {
+        "3135": [
+          80,
+          100,
+          60,
+          60,
+          50,
+          50
+        ],
+        "3137": [
+          40,
+          40,
+          50,
+          60,
+          40,
+          20
+        ],
+        "8010": [
+          40,
+          30,
+          40,
+          60,
+          40,
           20
         ]
       },
@@ -6049,26 +7275,26 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "3135": [
           null,
           null,
-          100,
+          120,
+          80,
           90,
-          40,
           null
         ],
         "3137": [
           null,
           null,
-          120,
-          120,
-          40,
+          null,
+          110,
+          210,
           null
         ],
         "3302": [
-          null,
-          null,
+          50,
           null,
           null,
           20,
-          null
+          20,
+          100
         ]
       },
       warwick: {
@@ -6077,103 +7303,145 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           80,
-          180,
+          60,
           40
         ],
         "3302": [
           null,
-          70,
+          60,
+          null,
           20,
-          30,
           20,
           20
         ]
       },
       xayah: {
+        "3033": [
+          null,
+          null,
+          null,
+          60,
+          60,
+          30
+        ],
+        "3036": [
+          240,
+          null,
+          130,
+          30,
+          20,
+          20
+        ],
         "3302": [
-          230,
+          120,
           null,
-          null,
-          null,
-          null,
-          null
+          150,
+          80,
+          40,
+          20
         ]
       },
       xerath: {
         "3135": [
-          60,
+          null,
           70,
-          240,
+          60,
           50,
-          50,
+          40,
           50
         ],
         "3137": [
-          150,
-          130,
           null,
+          70,
+          60,
           50,
           40,
-          60
+          70
         ]
       },
       xinzhao: {
         "3033": [
+          190,
           null,
-          null,
-          100,
           20,
-          80,
+          210,
+          60,
           20
         ],
         "3036": [
+          100,
           null,
-          null,
-          70,
           20,
-          70,
+          90,
+          20,
           20
         ],
         "3071": [
           null,
           null,
-          60,
           20,
-          80,
+          null,
+          90,
           50
         ],
         "3302": [
+          30,
           null,
+          20,
+          90,
+          40,
+          20
+        ]
+      },
+      yasuo: {
+        "3033": [
           null,
+          20,
+          20,
+          160,
+          190,
+          50
+        ],
+        "3036": [
           null,
+          20,
+          20,
+          70,
+          70,
+          20
+        ],
+        "3302": [
+          null,
+          20,
+          20,
+          80,
           50,
-          null,
-          null
+          20
         ]
       },
       yone: {
         "3033": [
           null,
-          null,
-          30,
-          80,
           20,
-          40
+          20,
+          230,
+          190,
+          20
         ],
         "3036": [
           null,
-          230,
           20,
+          20,
+          80,
           60,
-          20,
-          40
+          20
         ],
         "3302": [
           null,
-          null,
           20,
-          null,
           20,
+          70,
+          180,
           20
         ]
       },
@@ -6183,8 +7451,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           40,
-          20,
-          20
+          40,
+          30
         ]
       },
       yunara: {
@@ -6192,43 +7460,69 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          null,
-          null,
-          null
+          70,
+          100,
+          50
         ],
-        "3302": [
-          130,
+        "3036": [
+          null,
           20,
           null,
+          20,
+          20,
+          20
+        ],
+        "3302": [
+          150,
+          20,
+          140,
+          40,
+          70,
+          50
+        ]
+      },
+      yuumi: {
+        "3135": [
           null,
           null,
-          null
+          null,
+          70,
+          30,
+          50
+        ],
+        "3137": [
+          null,
+          null,
+          null,
+          50,
+          20,
+          30
         ]
       },
       zaahen: {
         "3033": [
+          110,
           40,
-          20,
-          null,
-          20,
+          30,
+          40,
           60,
           70
         ],
         "3036": [
-          40,
+          90,
+          30,
           20,
-          null,
           20,
-          50,
-          60
+          30,
+          20
         ],
         "3071": [
+          110,
           40,
-          20,
-          null,
-          20,
-          160,
-          120
+          40,
+          40,
+          120,
+          110
         ]
       },
       zac: {
@@ -6236,86 +7530,120 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
+          50,
           70,
-          30
+          40
+        ]
+      },
+      zed: {
+        "3033": [
+          110,
+          120,
+          20,
+          70,
+          70,
+          20
+        ],
+        "3036": [
+          80,
+          90,
+          20,
+          20,
+          20,
+          20
+        ],
+        "3071": [
+          70,
+          90,
+          50,
+          70,
+          80,
+          20
+        ],
+        "6694": [
+          70,
+          90,
+          50,
+          70,
+          80,
+          20
         ]
       },
       zeri: {
         "3033": [
           null,
+          20,
           null,
           20,
-          30,
           20,
-          150
+          130
         ],
         "3036": [
           null,
-          null,
+          20,
+          240,
           20,
           20,
-          20,
-          110
+          40
         ]
       },
       ziggs: {
         "3135": [
-          40,
-          70,
+          210,
           30,
-          90,
+          70,
+          50,
           40,
           40
         ],
         "3137": [
-          60,
-          90,
+          null,
+          20,
           20,
           40,
-          20,
+          30,
           30
         ],
         "8010": [
           null,
-          null,
           20,
-          null,
-          20,
-          null
+          70,
+          40,
+          40,
+          40
         ]
       },
       zilean: {
         "3135": [
-          60,
+          160,
           80,
-          40,
-          30,
+          60,
           20,
-          120
+          70,
+          20
         ],
         "3137": [
-          130,
-          140,
-          60,
-          50,
+          null,
+          170,
+          null,
+          80,
           20,
-          50
+          20
         ]
       },
       zoe: {
         "3135": [
-          40,
-          70,
-          40,
+          120,
           50,
+          50,
+          60,
           70,
-          70
+          60
         ],
         "3137": [
-          60,
-          60,
-          30,
+          null,
+          50,
+          40,
           20,
           60,
           60
@@ -6323,17 +7651,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
       },
       zyra: {
         "3135": [
+          80,
+          20,
           70,
           20,
-          20,
-          70,
           50,
           40
         ],
         "3137": [
           170,
           20,
-          20,
+          60,
           20,
           40,
           20
@@ -6341,10 +7669,10 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         "8010": [
           null,
           20,
-          null,
-          null,
-          null,
-          null
+          100,
+          20,
+          90,
+          30
         ]
       }
     }
@@ -6361,7 +7689,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.29";
+  var ENGINE_VERSION = "1.4.43";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -6370,13 +7698,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var ADAPT = 1205;
   var RULES = {
     // Backed by data or the game's own rules: on.
-    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games (Immolate and Hydras excepted)." },
+    itemLimits: { source: "game data", on: true, why: "The game's own-only-one groups; never broken in 1,730 public full builds or 1,245 archived games. Immolate and Hydras only with the augment that lifts them (Icathia's Fall, Ultra Hydra: their own text; archive 84/88 and 77/86 holders own them all, 3 + 3 of 12,440 other players ever held two)." },
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
+    armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
-    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King does hold on mages, 12 of 37 vs 14%). Archive, one-sided 95% bound, 10+ holders per kind (data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
+    pairFits: { source: "data", on: true, why: "An augment -> item pattern shows only on the kinds of champion it holds on (mages, physical-damage champions, mixed, by typeShare): measured over all champions, some don't carry over (Purist - Caster -> Nashor's Tooth on 0 of 26 physical-damage holders; Ethereal Weapon -> Nashor's Tooth and Lich Bane, Overflow -> Seraph's Embrace on physical-damage champions; Dual Wield -> Blade of the Ruined King on mages, 12 of 37 vs 14%, is left open: 11 of the 12 were Kai'Sa). Archive, one-sided 95% bound, 10+ holders per kind, and a verdict must still hold with the kind's top builder left out (Items review 2026-11-28; data/estimates/augment_item_classes.py). Champion deep review 2026-11-28, Nico asked for an in-depth study of every champion." },
     whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
     luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
@@ -6389,10 +7719,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
     sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
     jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
+    critOvercapWorth: { source: "assumption", on: true, why: `Past 100% crit, every unbought crit item in the path (core included) competes for the swap: as many as would land past 100% give way, picking those whose non-crit swap gains most in the simulator; one whose swap loses stays (Nico approved 2026-11-28: "allow overcapping if it's worth it", "compare all crit items before making decision"). Simulator mean DPS of each crit build's path with It's Critical, each crit item vs each non-crit later option (research/crit-overcap/overcap_table.py); a swap must gain 2%+ and keep burst (short-fight DPS) and time alive within 1% (Nico 2026-11-29: items count for more than damage per second; range and move speed aren't valued, the simulator has no kiting): 93 of 121 crit items keep; Infinity Edge and Lord Dominik's keep, Navori stays on Xayah and Sivir, Runaan's gives way on Yunara and Zeri. Must-haves compete too (50%+ of players hold them, mostly without a crit augment). Estimated: kit math.` },
     critCap: { source: "kit rule", on: true, why: "At 100% crit or more (live crit chance), a crit item not yet bought in a later slot gives way to that slot's best non-crit option (the data's order; an item a taken augment pulls in, then a kit match, go first), whose stats and passive keep full value (Mayhem turns crit over 100% into 0.75 adaptive force per 1%, wiki). Not Yasuo or Yone: their passive also turns extra crit into AD. Archive too small to test overcap (-1.7 +- 3.7 pts). Nico approved 2026-11-24 as a tiebreak, 2026-11-27 as a firm swap." },
     skillSplits: { source: "assumption", on: true, why: "Katarina and Kayn put 3 points in Q before maxing E (Katarina) or W (Kayn). Nico approved 2026-11-24 (his pick) after a one-time regular ARAM cross-check: the only two intentional splits that beat the champion's best standard order at levels 10 and 15 (800+ games each). Azir and Soraka (Q to 3, then max W) added by Nico the same day as weaker evidence: they lead at both levels but within luck. Dr. Mundo (Q to 3, then E), Ashe (W to 3, then Q) and Rumble (E to 3, then Q) added by Nico for their kit logic; about even on win rate. Kha'Zix and Sona (Q to 3, then W), Vayne and Smolder (W to 3, then Q) chosen by Nico too: about even, with a kit reason. Shown as estimated; no stats of its own." },
     pentakillBuild: { source: "assumption", on: true, why: "Pentakill's Empowers (HEAVY Q, POWER W, THRASH E: +20 haste and +10%) follow the ability your CURRENT build maxes first when the build switched style (e.g. AP Ashe): the champion's real-game Empower ranking (AramHex) is for its usual build. Not when the switched build maxes the same ability. 2026-11-25 check: the usual max-first ability is the champion's best Empower for 123 of 173 champions; for 38 the data clearly prefers another (z >= 3, e.g. Kai'Sa W, Malphite W, Trundle Q), and those keep the data pick on their usual build. Kit logic, estimated. Nico approved 2026-11-25 (he asked for it)." },
-    splitAugments: { source: "assumption", on: true, why: "For the weaker-evidence splits (close to the standard order), an augment that favors one of the two abilities tips it: Bread and Butter/Jam/Cheese (+100 haste) or Pentakill HEAVY/POWER/THRASH (+20 haste, +10%) on the split's 3-point ability maxes that ability first; on the maxed ability, it's maxed from the start (no split). Kit logic, estimated: no data splits skill orders by augment. Nico approved 2026-11-24 (he asked for it)." },
+    splitAugments: { source: "assumption", on: false, why: `OFF (Nico chose 2026-11-28 "Turn it off"): for the weaker-evidence splits, an augment that favors one of the two abilities (Bread and Butter/Jam/Cheese, Pentakill HEAVY/POWER/THRASH) tipped it: that ability maxed first, or no split. Archive (other players, 1,268 games): Bread holders who switched their first max to the Bread ability won 36% (69) vs 51% for those who kept their champion's usual order (350), z -2.4; correlation, and too few on the 9 weak-split champions to test them alone. Off, the split and order stay whatever augment you take.` },
     augmentSkills: { source: "assumption", on: true, why: "A few champions max another ability first once they take an augment (Gwen: E>Q>W with Ethereal Weapon). Nico approved 2026-11-24 (he asked for it); no source splits skill orders by augment, so it's estimated." },
     styleSkills: { source: "data", on: true, why: "When the build switches to another style (an augment, your items or a niche build), the skill max order switches to that build's own, from the same players' games the site's build toggle shows (15 champions differ, e.g. Miss Fortune AP E>W>Q vs crit Q>W>E). An augment's own order and the Archmage route still come first." },
     augmentStart: { source: "data", on: true, why: "The starting items follow the first augment when its first-screen pickers mostly start something else and it at least doubles that start for the champion (Upgrade Stormsurge: Hextech Alternator; Wooglet's Witchcap: Needlessly Large Rod). From the archive's other players against the same champions' players, estimated. Nico asked for it 2026-11-24." },
@@ -6401,6 +7732,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     extraAugments: { source: "data", on: true, why: "Headliners that add augment picks count them as picks left for combo potential: K/DA +0.93 (it gives a 5th augment, never a 6th (Nico); in 21 archive games that look like K/DA, 196 of 210 players had a 5th. Pentakill's empowerments are recorded as augments (3176 at the start; HEAVY, POWER or THRASH at 18), so they don't count), Superfans +0.29 (its 5th augment comes at level 21, which 29% of players reached in the 33 games above level 18). Used once the app knows the headliner; Nico asked 2026-11-24." },
     screenTiers: { source: "game data", on: true, why: "Wiki (ARAM: Mayhem): every player gets the same tier on a screen, and the first two screens are never both Silver. Archive since 16.21: after a Silver first screen the second was Gold 15 times, Prismatic 15, Silver 0. So when the first screen is Silver, a Silver partner has one screen fewer to come." },
     headlinerScreens: { source: "game data", on: true, why: "Used once the app knows the headliner (wiki + Nico 2026-11-24). Maestro: 4 cards a screen, each rerollable once, so 8 chances to see a partner instead of 6. Command Line: screens are only Silver or Gold, so a Prismatic partner only comes from a reroll; the first reroll on a screen draws one tier higher (Silver to Gold, Gold to Prismatic). Debonair: the gold on a card only breaks a tie." },
+    extraRound: { source: "data", on: true, why: "K/DA's extra augment is not a round: its screen opens at the next death once the 4 Photocards are in, so it falls between the regular rounds. Owner archive (24 K/DA games since 16.21, 225 players with a 5th augment; end-of-game augments are in pick order, and a regular round's tier is shared by the lobby): picked before round 2 for 10%, between rounds 2 and 3 for 18%, between 3 and 4 for 29%, after round 4 for 43%. So once the app passes extraTaken (extra picks among those taken) or extraScreen (the screen on offer is the extra one), the picks left count the regular rounds from the regular picks only, and the expected extra pick is used up. Without them nothing changes (research/headliners/kda_insert.py, 2026-11-28)." },
+    hackedTierUp: { source: "data", on: true, why: "Command Line's hacked reroll draws one tier higher, and a card's score is its win rate above the champion's average, which every tier shares (the whole lobby gets the same tier), so the next tier's scores alone can't say how much better that tier is. Transmute does: Transmute: Prismatic (a Gold card that becomes a random Prismatic) scores +1.1 pts above a random Prismatic draw on the same champion (median of 173 champions, IQR 0.8 to 1.3), and Transmute: Gold (a Silver card that becomes a random Gold) +0.5 above a random Gold draw (IQR 0.2 to 0.8). So a hacked draw is worth that much more against the screen's own cards: a random Prismatic is about 1.2 pts better than a random Gold, a random Gold about the same as a random Silver. Correlated (who takes Transmute), estimated; research/headliners/command_line_value.py, 2026-11-28. Nico: 'pretty much always worth it to reroll on weakest augment'." },
+    debonairNearTie: { source: "data", on: true, why: "Debonair pays gold on some cards: the gold breaks a tie between close cards (Nico 2026-11-28: 'Should gold just be used as tiebreaker between close augments?'). Close = inside the best card's 95% noise band (nearTies: 1.96 x the combined standard error of the two real-game scores), not only the same score to 0.1. Needs the champion (rerollAdvice opts.champ) and the card gold from the app." },
+    stickerSynergy: { source: "game data", on: true, why: "A sticker's stats are worth more with an augment that converts or multiplies them (augment text, simulator/data/augments.json, verified rows only): Purist - Caster turns Yone's 40% attack speed into 26 haste; ADAPt turns Ezreal's AD into AP (x1.67, then +15% AP) and escAPADe his AP into AD (x0.6, then +15% AD), so both halves count; Blunt Force, Big Shot, Goliath and Hand of Baron raise bonus AD/AP; Goliath raises Sett's health 35% and Gift of the Drowned turns 5% of it into lethality (30 gold each: Serrated Dirk minus its AD); K'Sante's level adds one level step to by-level augments held (Witchful Thinking, Ominous Pact, Gift of the Drowned; values extrapolate past 18, archive 2026-11-28). Counts augments taken and the card the sticker is on. Prices stay estimates (Nico asked 2026-11-28, thread 'Test every headliner's effect on picks')." },
     heartsteelStickers: { source: "assumption", on: true, why: "HEARTSTEEL stickers add their estimated value to the augment they're on: stats the champion uses, priced at basic-item gold, 0.45 win-rate points per 1,000 gold (Deft/Recursion on builders vs non-builders). Nico approved estimates 2026-11-24." },
     transmuteDraw: { source: "assumption", on: true, why: "Transmute: Gold/Prismatic/Chaos and Pandora's Box draw at random, so their score moves with what is left to draw: the card's own DeepScore on the champion, plus how far the champion's augments still drawable at that tier (minus the ones taken or already shown) sit above or below the full list, times how much a pool's strength moves the card across champions (AramHex 16.21-16.23, 173 champions: Gold 0.34, Prismatic 0.61, Chaos 0.54 on every tier; Pandora's per draw as Prismatic). Pandora's also swaps every augment you hold for a random Prismatic: that draw minus each held augment's score, and held synergy bonuses are lost. The draw is from the champion's own augments: the game files keep per-champion augment pools with a fallback pool per tier, and in Nico's archive 66% of augments held after Pandora's Box sit in that champion's pool (normal picks 72%, a draw from all 314 augments ~21%); a pool's strength also predicts the card (r 0.69). Still estimated: whether the draw skips augments already shown, and that held augments' values add up. Nico approved 2026-11-24 (he asked for it)." },
     tierOdds: { source: "data", on: true, why: "Combo potential uses the chance each later screen comes at the partner's tier (archive since 16.21, all players, 225 games: e.g. after a Prismatic screen the next is Prismatic only 18% of the time, Gold 43%) and the chance the partner is among the 6 cards a screen can show from the champion's augments left at that tier, instead of a flat 4% per pick. Split-half backtest: predicts the next screen's tier better than tier-blind odds (log loss 1.05-1.07 vs 1.10). Nico approved 2026-11-24." },
@@ -6410,11 +7745,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
     ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
     ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
+    upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     augmentRush: { source: "data", on: true, why: "An augment whose holders build one item far more and earlier (real lobbies, augment-item-shift: build z >= 3, early z >= 2, +15 pts build share, of the build's damage type unless ADAPt; 21 pairs, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's -> Zhonya's, Ultra Hydra -> a Hydra) puts it in the core and makes it Next. Nico 2026-11-24: the core should change when an augment calls for rushing an item; small augments don't churn it." },
     pathOnce: { source: "game data", on: true, why: "An item shows once in the path: a later slot that repeats an earlier item takes its next option." },
+    ownerAugmentItems: { source: "assumption", on: true, why: `Items Nico picked for one champion once it takes an augment, ahead of the converter's: Aurora with Ethereal Weapon goes Nashor's Tooth (Nico approved 2026-11-28: "even if increase is slight"; simulator +3.5% for her Nashor's builds with it, research/augment-builds/ethereal.json; Lich Bane beats Dusk and Dawn beside it there, 445 vs 403 mean DPS at five items, and Dusk and Dawn's second on-hit doesn't add a passive stack). Estimated.` },
     converterItems: { source: "kit rule", on: true, why: "Converter augments change what a stat is worth (augment text, wiki): ADAPt turns bonus AD into AP, EscAPADe AP into AD, Jeweled Gauntlet lets abilities crit, Ethereal Weapon and Double Tap apply on-hit, Purist - Caster turns attack speed into haste, No Mana, No Problem turns item mana into AP... The item of the re-priced kind its holders build most (augment-item-shift, pull >= 0.05, z >= 3) that fits the champion's damage type (or a taken ADAPt/EscAPADe converts it) joins the core. Nico 2026-11-24: kit rules go on unless data contradicts; archive check (data/estimates/augment_converters.py, within champion, difference in differences): damage share +1.7 +- 0.6 pts pooled, win rate within noise, none worse." },
     sellMismatch: { source: "data", on: true, why: "One finished item of the other damage type (pure AD on an AP build or the reverse, no ADAPt/EscAPADe): sell it when its 70% sell value plus your gold buys the next path item now. Archive, within champion: one such item in the first three legendaries goes with -2.0 +- 0.3 pts of team damage share (two: -4.3, three: -5.4), win rate flat (+0.1 +- 3.1). Nico 2026-11-24 asked for sell pushback when it's worth it; the 'buys it now' line is estimated." },
-    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble." },
+    questItems: { source: "game data", on: true, why: "A quest augment whose requirement is a set of items (its own text: Ultra Hydra = Ravenous, Profane and Titanic Hydra; Icathia's Fall = Sunfire Aegis and Hollow Radiance; Wooglet's Witchcap = Rabadon's Deathcap and Zhonya's Hourglass) gets every one of them in the path once the path or your items hold one, or the augment's build pull adds one that fits the kit (kitFit), so it never lands on a kit that builds none. Archive, all players: 77 of 86 Ultra Hydra, 84 of 88 Icathia's Fall and 268 of 290 Wooglet's holders own them all. Where the missing ones go in the order is estimated." },
+    augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
+    kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment, and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
     vowPartner: { source: "kit rule", on: true, why: "Knight's Vow heals its owner for 12% of the damage the pledged (Worthy) ally deals to champions (item text, Data Dragon 16.23), so on a frontliner or enchanter, with 2+ enemy frontliners (Warden/Vanguard/Juggernaut) and an ally whose kit hits max health (Vayne, Kog'Maw, Varus...) or a marksman, it lights up as a swap: pledge to that ally. Archive, within champion: each enemy frontliner adds +1.1 +- 0.3 pts of team damage share for max-health kits and +0.7 +- 0.2 for marksmen (assassins -0.8, artillery -0.7), so the heal grows with exactly that matchup. The heal itself isn't measured (estimated). Nico 2026-11-24 asked for unconventional mechanism ideas; his example (Knight's Vow on the max-health champion itself) doesn't work: the item heals its owner from the ally's damage, not the damage dealer." },
@@ -6431,6 +7770,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
     rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
     swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+    swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
     swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
     shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
     // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
@@ -6478,9 +7818,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
   };
   var champKey = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
-  function itemRules(k) {
+  function itemRules(k, taken = []) {
     const groups = /* @__PURE__ */ new Map();
-    (RULES.itemLimits.on ? k?.limits ?? [] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
+    const lifted = (k?.liftedLimits ?? []).flatMap((g) => {
+      if (!g.by.some((a) => taken.includes(a))) return [g.items];
+      const own = (g.lift ?? g.items).filter((i) => g.items.includes(i));
+      return own.map((i) => [i, ...g.items.filter((x) => !own.includes(x))]);
+    });
+    (RULES.itemLimits.on ? [...k?.limits ?? [], ...lifted] : []).forEach((g, n) => g.forEach((id) => groups.set(base2(id), [...groups.get(base2(id)) ?? [], n])));
     const subs = new Set((RULES.substitutes.on ? k?.substitutes ?? [] : []).map(([a, b]) => `${Math.min(base2(a), base2(b))}-${Math.max(base2(a), base2(b))}`));
     return {
       clash: (a, b) => base2(a) !== base2(b) && (groups.get(base2(a)) ?? []).some((g) => (groups.get(base2(b)) ?? []).includes(g)),
@@ -6541,9 +7886,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return out;
   }
   var headlinerKey = (h) => (h ?? "").toLowerCase().replace(/[^a-z]/g, "");
-  function picksLeft(taken, headliner) {
+  function regularLeft(taken, x = {}) {
+    if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS - 1 - taken);
+    return Math.max(0, AUGMENT_SCREENS - (taken - (x.extraTaken ?? 0)) - (x.extraScreen ? 0 : 1));
+  }
+  function picksLeft(taken, headliner, x = {}) {
     const extra = RULES.extraAugments.on && headliner ? HEADLINER_EXTRA_PICKS[headlinerKey(headliner)] ?? 0 : 0;
-    return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+    if (!RULES.extraRound.on) return Math.max(0, AUGMENT_SCREENS + extra - 1 - taken);
+    const used = (x.extraTaken ?? 0) + (x.extraScreen ? 1 : 0);
+    return regularLeft(taken, x) + Math.max(0, extra - used);
   }
   var TIER_ODDS = {
     second: {
@@ -6570,20 +7921,22 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return rarity === "prismatic" || sg <= 0 ? 0 : (t[rarity] ?? 0) / sg;
     };
     const screens = [];
-    const regular = Math.max(0, AUGMENT_SCREENS - 1 - taken);
+    const regular = regularLeft(taken, opts);
+    const firstNext = opts.tier && !(RULES.extraRound.on && opts.extraScreen);
+    const regularTaken = taken - (RULES.extraRound.on ? opts.extraTaken ?? 0 : 0);
     for (let k = 0; k < regular; k++) {
-      const t = k === 0 && opts.tier ? (taken === 0 ? TIER_ODDS.second[opts.tier] : TIER_ODDS.next[opts.tier]) ?? TIER_ODDS.later : TIER_ODDS.later;
+      const t = k === 0 && firstNext ? (regularTaken === 0 ? TIER_ODDS.second[opts.tier] : TIER_ODDS.next[opts.tier]) ?? TIER_ODDS.later : TIER_ODDS.later;
       screens.push({ p: odds(t), w: 1 });
     }
-    const extra = picksLeft(taken, opts.headliner) - regular;
+    const extra = picksLeft(taken, opts.headliner, opts) - regular;
     if (extra > 0) screens.push({ p: odds(TIER_ODDS.later), w: extra });
     return 1 - screens.reduce((miss, s) => miss * (1 - s.w * s.p * shown), 1);
   }
   var MAESTRO_CARDS = 4;
   function partnerPicks(taken, rarity, opts = {}) {
-    let n = picksLeft(taken, opts.headliner);
+    let n = picksLeft(taken, opts.headliner, opts);
     const hl = RULES.headlinerScreens.on ? headlinerKey(opts.headliner) : "";
-    if (RULES.screenTiers.on && taken === 0 && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
+    if (RULES.screenTiers.on && taken === 0 && !opts.extraScreen && opts.tier === "silver" && rarity === "silver") n = Math.max(0, n - 1);
     if (hl === "commandline" && rarity === "prismatic") n = 0;
     if (hl === "maestro") n *= MAESTRO_CARDS / 3;
     return n;
@@ -6689,12 +8042,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     Sett: "+30 health per level",
     Yone: "+40% attack speed and +20 ability haste"
   };
-  var STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6 };
+  var STAT_GOLD = { ad: 35, ap: 20, hp: 400 / 150, as: 25, haste: 50, vamp: 53.6, lethality: 30 };
   var POINTS_PER_1000_GOLD = 0.45;
   var AVERAGE_AUGMENT_POINTS = 1;
   var LEVEL_GOLD = 600;
   var STATS_AUGMENT = 1404;
-  function stickerValue(member, champ, kinds, picks, level = 1) {
+  var STICKER_MODS = {
+    1205: { name: "ADAPt", adToAp: 1.66666, ap: 0.15 },
+    1206: { name: "escAPADe", apToAd: 0.6, ad: 0.15 },
+    2018: { name: "Purist - Caster", asToAh: 0.65 },
+    1007: { name: "Blunt Force", ad: 0.2 },
+    3018: { name: "Big Shot", ad: 0.25 },
+    1041: { name: "Goliath", hp: 0.35, ad: 0.15, ap: 0.15 },
+    1389: { name: "Hand of Baron", ad: 0.25, ap: 0.25 },
+    3063: { name: "Gift of the Drowned", hpToLethality: 0.05, perLevel: { stat: "lethality", l1: 10, l18: 25 } },
+    1097: { name: "Witchful Thinking", perLevel: { stat: "ap", l1: 20, l18: 80 } },
+    1332: { name: "Ominous Pact", perLevel: { stat: "ap", l1: 75, l18: 150 } }
+  };
+  function stickerValue(member, champ, kinds, picks, level = 1, held = []) {
     if (!STICKERS[member] || !champ) return null;
     const magic = kinds?.champions?.[champ.id] ?? kinds?.champions?.[keyIn(kinds?.champions, champ.id) ?? ""] ?? 0.5;
     const build = [...champ.items ?? [], ...champ.rest ?? []].slice(0, 6).map((it) => itemId(it.icon));
@@ -6704,17 +8069,36 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = [];
     const add = (stat, gold2, used2) => parts.push({ stat, gold: Math.round(gold2), used: used2 });
     let flat = null;
+    const mods = RULES.stickerSynergy.on ? [...new Set(held)].map((id) => STICKER_MODS[id]).filter(Boolean) : [];
+    const has = (k) => mods.find((m) => m[k] !== void 0);
+    const mult = (k) => 1 + mods.reduce((t, m) => t + (m[k] ?? 0), 0);
+    const withs = (list) => list.length ? ` with ${list.map((m) => m.name).join(" and ")}` : "";
     if (member === "Yone") {
-      add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0);
-      add("ability haste", 20 * STAT_GOLD.haste, builds("haste") ? 1 : 0);
+      const purist = has("asToAh");
+      if (purist) add(`ability haste${withs([purist])}`, 40 * purist.asToAh * STAT_GOLD.haste, 1);
+      else add("attack speed", 40 * STAT_GOLD.as, builds("as") ? 1 : 0);
+      add("ability haste", 20 * STAT_GOLD.haste, purist || builds("haste") ? 1 : 0);
     }
     if (member === "Ezreal") {
-      add("attack damage", 4 * avgLevel * STAT_GOLD.ad, 1 - magic);
-      add("ability power", 4 * avgLevel * STAT_GOLD.ap, magic);
+      const ad = 4 * avgLevel, ap = 4 * avgLevel, toAp = has("adToAp"), toAd = has("apToAd");
+      const amp = mods.filter((m) => m.ad || m.ap);
+      if (toAp) add(`ability power${withs(amp)}`, (ap + ad * toAp.adToAp) * mult("ap") * STAT_GOLD.ap, 1);
+      else if (toAd) add(`attack damage${withs(amp)}`, (ad + ap * toAd.apToAd) * mult("ad") * STAT_GOLD.ad, 1);
+      else {
+        add(`attack damage${withs(amp.filter((m) => m.ad))}`, ad * mult("ad") * STAT_GOLD.ad, 1 - magic);
+        add(`ability power${withs(amp.filter((m) => m.ap))}`, ap * mult("ap") * STAT_GOLD.ap, magic);
+      }
     }
-    if (member === "Sett") add("health", 30 * avgLevel * STAT_GOLD.hp, tanky ? 1 : 0.5);
+    if (member === "Sett") {
+      const hp = 30 * avgLevel * mult("hp"), gift = has("hpToLethality");
+      add(`health${withs(mods.filter((m) => m.hp))}`, hp * STAT_GOLD.hp, tanky || mult("hp") > 1 ? 1 : 0.5);
+      if (gift) add(`lethality${withs([gift])}`, hp * gift.hpToLethality * STAT_GOLD.lethality, 1);
+    }
     if (member === "Kayn") add("omnivamp", 5 * STAT_GOLD.vamp, 1);
-    if (member === "K'Sante") add("a level", LEVEL_GOLD, 1);
+    if (member === "K'Sante") {
+      add("a level", LEVEL_GOLD, 1);
+      for (const m of mods) if (m.perLevel) add(`a level of ${m.name}`, (m.perLevel.l18 - m.perLevel.l1) / 17 * STAT_GOLD[m.perLevel.stat], 1);
+    }
     if (member === "Aphelios") {
       const ck = keyIn(picks?.champions, champ.id);
       const row = ck ? picks.champions[ck].find(([id]) => id === STATS_AUGMENT) : void 0;
@@ -6787,6 +8171,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return (id) => w.get(id) ?? 1;
   }
   var NEXT_TIER = { silver: "gold", gold: "prismatic", prismatic: "prismatic" };
+  var HACKED_TIER_UP = { gold: 0.5, prismatic: 1.1 };
   function rerollAdvice(picks, ranked, offered, taken, opts = {}) {
     if (!offered.length) return null;
     const tierOf = (id) => picks.augments[id]?.[1] ?? "";
@@ -6798,7 +8183,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const gone = /* @__PURE__ */ new Set([...taken, ...offered.map((o) => o.id), ...RULES.seenAugments.on ? opts.seen ?? [] : []]);
     const dead = (id) => RULES.rerollConflicts.on && !!ranked.find((a) => a.id === id)?.conflict;
     const weightAt = offerWeightsFor(picks, opts.champ);
-    const poolAt = (tier) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => ({ x: dead(a.id) ? -Infinity : a.score, raw: a.score, w: weightAt(a.id) }));
+    const poolAt = (tier, up = 0) => ranked.filter((a) => tierOf(a.id) === tier && !gone.has(a.id) && !locked(a.id, taken, opts.items)).map((a) => ({ x: dead(a.id) ? -Infinity : a.score + up, raw: a.score + up, w: weightAt(a.id) }));
+    const hackedAt = (tier) => {
+      const t = NEXT_TIER[tier] ?? "";
+      return poolAt(t, RULES.hackedTierUp.on && t !== tier ? HACKED_TIER_UP[t] ?? 0 : 0);
+    };
     const pool = poolAt(r);
     if (pool.length < 5) return null;
     const low = Math.min(...pool.map((p) => p.x).filter(Number.isFinite));
@@ -6813,7 +8202,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     v.forEach((_, j) => {
       if (done.has(offered[j].id)) return;
       if (j === bestJ0 && othersOpen(j)) return;
-      const draw = hacked ? poolAt(NEXT_TIER[tierOf(offered[j].id)] ?? "") : poolAt(tierOf(offered[j].id));
+      const draw = hacked ? hackedAt(tierOf(offered[j].id)) : poolAt(tierOf(offered[j].id));
       if (draw.length < 5) return;
       const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
       const g = after(draw, keep) - best;
@@ -6824,8 +8213,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     });
     const beats = pool.filter((p) => p.x > best).length / pool.length;
     const min = RULES.rerollMinGain.on ? REROLL_GAIN : 0;
+    const bestO = offered[v.indexOf(best)];
+    const band = hl === "debonair" && RULES.debonairNearTie.on && opts.champ && bestO ? new Set(nearTies(picks, opts.champ, offered.flatMap((o) => {
+      const a = ranked.find((x) => x.id === o.id);
+      return a && !dead(o.id) ? [a] : [];
+    }))) : /* @__PURE__ */ new Set();
     const same = (x) => Math.round(x * 10) === Math.round(best * 10);
-    const tied = offered.map((o, k) => ({ o, k })).filter((x) => same(v[x.k]));
+    const tied = offered.map((o, k) => ({ o, k })).filter((x) => same(v[x.k]) || band.has(x.o.id) && v[x.k] > -Infinity);
     const top = hl === "debonair" && tied.length > 1 ? tied.reduce((a, b) => (b.o.gold ?? 0) > (a.o.gold ?? 0) ? b : a) : { o: offered[v.indexOf(best)] };
     const bestId = top.o.id;
     let cards;
@@ -6834,7 +8228,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const bestJ = offered.findIndex((o) => o.id === bestId);
       offered.forEach((o, j) => {
         if (j === bestJ) {
-          const draw = hacked ? poolAt(NEXT_TIER[tierOf(o.id)] ?? "") : poolAt(tierOf(o.id));
+          const draw = hacked ? hackedAt(tierOf(o.id)) : poolAt(tierOf(o.id));
           const keep = Math.max(...v.filter((__, k) => k !== j), -Infinity);
           const g = draw.length >= 5 && !othersOpen(j) ? after(draw, keep) - best : -Infinity;
           cards[o.id] = !done.has(o.id) && g > 0 && g >= min ? "reroll" : "take";
@@ -6909,6 +8303,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PCT_HEALTH = /* @__PURE__ */ new Set(["aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"]);
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
+  var MERCURY = 3111;
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`) {
     const own = champ?.situational ?? [];
@@ -6942,9 +8337,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           augments: [c.by]
         });
     }
+    const t = triggers(k, fit, enemies);
+    const builds = [...champ?.items ?? []].some((it) => it?.icon && k.boots.includes(itemId(it.icon)));
+    if (RULES.mercuryVsMagic.on && t["Vs magic damage"] && builds && k.recipes[MERCURY] && ![...own, ...extra].some((it) => itemId(it.icon) === MERCURY))
+      extra.push({ name: k.recipes[MERCURY][0], icon: `${prefix}${22e4 + MERCURY}.png`, when: "Vs magic damage" });
+    const armorItem = (id) => (k.items[String(id)] ?? []).includes("armor") && (k.recipes[id]?.[1] ?? 0) >= 2e3 && !k.boots.includes(id);
+    const plain = (it) => !Array.isArray(it.augments);
+    if (RULES.armorVsMarksmen.on && t["Vs auto attacks"] && ![...own, ...extra].some((it) => plain(it) && armorItem(itemId(it.icon)))) {
+      const inCore = new Set((champ?.items ?? []).map((it) => itemId(it.icon)));
+      const augLit = (id) => [...own, ...extra].some((it) => !plain(it) && itemId(it.icon) === id && it.augments.some((a) => taken.includes(Number(a))));
+      const pick = [...champ?.rest ?? [], ...champ?.full ?? [], ...champ?.later ?? [], ...(champ?.laterSlots ?? []).flatMap((x) => x.items), ...own.filter((it) => !plain(it))].find((it) => it?.icon && armorItem(itemId(it.icon)) && !inCore.has(itemId(it.icon)) && !skip.has(itemId(it.icon)));
+      if (pick && !augLit(itemId(pick.icon))) extra.push({ name: pick.name, icon: pick.icon, when: "Vs auto attacks" });
+    }
     const list = [...own, ...extra].filter((it) => !skip.has(itemId(it.icon)));
     if (!list.length) return [];
-    const t = triggers(k, fit, enemies);
     const has = new Set(taken.map(Number));
     const armor = (id) => (k.items[String(id)] ?? []).includes("armor");
     const out = list.map((it) => {
@@ -6972,6 +8378,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var TYPE_MIN = 0.03;
   var KIT_PAIR_RATE = 0.5;
+  var KIT_PAIR_LIFT = 0.2;
   var STYLE_SHARE = { ap: "ap", enchanter: "ap", crit: "crit", onhit: "onhit", lethality: "lethality", fighter: "fighter" };
   var STYLE_TYPE = { ap: "ap", enchanter: "ap", crit: "ad", onhit: "ad", lethality: "ad", fighter: "ad" };
   var STYLE_NAMES = { crit: "Crit", onhit: "On-hit", ap: "AP", lethality: "Lethality", fighter: "AD", tank: "Tank", enchanter: "Enchanter" };
@@ -6984,6 +8391,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     134: { kind: "ranged", rule: "meleeOnly" }
   };
   var deadKinds = (taken) => new Map(taken.flatMap((a) => DISABLES[a] && RULES[DISABLES[a].rule]?.on ? [[DISABLES[a].kind, DISABLES[a].rule]] : []));
+  var QUEST_ITEMS = { 2141: [3074, 6698, 3748], 1361: [3068, 6664], 1156: [3089, 3157] };
+  var QUEST_REWARDS = { 2141: 6668, 1361: 3069, 1156: 8002 };
   var R_PASSIVE = /* @__PURE__ */ new Set(["ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel", "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"]);
   var BUILD_CHANGERS = { 1029: ["onhit"], 2018: ["ap"], 2123: ["ap"], 1388: ["ap"], 1205: ["ap"], 1206: ["lethality", "fighter"], 3049: ["tank"], 1324: ["tank"], 1353: ["tank"] };
   var MEASURED_SWITCHES = { 1029: "onhit" };
@@ -7035,6 +8444,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return null;
   }
   var LEAN_IN = augment_lean_in_default.pairs;
+  var UPGRADE_TIMING = upgrade_timing_default.augments;
   var SHIFT_ALL = augment_item_shift_default.pairs;
   var dropPairs = (drop) => Object.fromEntries(Object.entries(SHIFT_ALL).map(([a, m]) => [a, Object.fromEntries(Object.entries(m).filter(([i]) => !drop(a, Number(i))))]));
   var SHIFT_VS_FRONT = dropPairs((a, i) => RULES.leanIn.on && !!LEAN_IN[a]?.blocked.includes(i));
@@ -7048,6 +8458,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var RUSH_Z_EARLY = 2;
   var RUSH_LIFT = 0.15;
   var SHIFT_SWAP_MIN = 0.1;
+  var OWNER_AUGMENT_ITEMS = { aurora: { 1029: [3115] } };
   var CONVERTERS = augment_converters_default.pairs;
   var TO_AP = /* @__PURE__ */ new Set([1205, 205]);
   var TO_AD = /* @__PURE__ */ new Set([1206, 206]);
@@ -7165,16 +8576,18 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const fullRest = (champ?.full ?? []).filter((it) => it?.icon && !used.includes(itemId(it.icon)));
     const room = Math.max(0, 6 - (champ?.items ?? []).length);
     const out = [];
-    [...slots].sort((a, b) => a.slot - b.slot).slice(0, room).forEach((s, n) => {
+    for (const s of [...slots].sort((a, b) => a.slot - b.slot)) {
+      if (out.length >= room) break;
+      const n = out.length;
       const fr = fullRest[n] && ok(itemId(fullRest[n].icon)) ? fullRest[n] : null;
       const pick = fr ? [(s.items ?? []).find((x) => itemId(x.icon) === itemId(fr.icon)) ?? fr] : [];
       const items = [...pick, ...(s.items ?? []).filter((x) => !pick.length || itemId(x.icon) !== itemId(pick[0].icon))];
       const free = items.filter((it2) => ok(itemId(it2.icon)));
       const it = free.find((x) => owned.has(itemId(x.icon))) ?? free[0];
-      if (!it) return;
+      if (!it) continue;
       used.push(itemId(it.icon));
       out.push({ slot: s.slot, it, alts: free.filter((x) => x !== it).slice(0, 2) });
-    });
+    }
     return out.length ? out : null;
   }
   function buyNow(k, nextId, owned, gold) {
@@ -7185,19 +8598,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const parts = r[2].filter((c) => !owned.has(c) && (k.recipes[c]?.[1] ?? 1e9) <= gold).sort((x, y) => k.recipes[y][1] - k.recipes[x][1]);
     return parts.length ? { id: parts[0], name: k.recipes[parts[0]][0], whole: false, cost: k.recipes[parts[0]][1] } : null;
   }
-  function skillUp(order, pts, level, taken, champ, eCap = 5, split) {
+  function skillUp(order, pts, level, taken, champ, eCap = 5, split, ranks) {
     const spent = pts.reduce((a, b) => a + b, 0);
     if (!order?.length || !pts.length || spent >= level) return "";
+    const max = ranks?.length === 4 ? ranks : [5, 5, 5, 3];
+    const rBasic = max[3] >= max[0];
     const noR = !R_PASSIVE.has(champKey(champ)) && taken.some((id) => BACK_TO_BASICS.has(id));
-    const rDue = [6, 11, 16].filter((l) => l <= level).length;
-    if (!noR && pts[3] < rDue) return "R";
-    const idx = { Q: 0, W: 1, E: 2 };
-    const cap = Math.min(5, Math.ceil(level / 2));
+    if (!rBasic) {
+      const opens = (max[3] >= 4 ? [1, 6, 11, 16] : max[3] === 1 ? [1] : [6, 11, 16]).slice(0, max[3]);
+      const rDue = opens.filter((l) => l <= level).length;
+      if (!noR && (pts[3] ?? 0) < rDue) return "R";
+    }
+    const idx = { Q: 0, W: 1, E: 2, R: 3 };
+    const cap = (key) => Math.min(max[idx[key]] ?? 5, Math.ceil(level / 2), key === "E" ? eCap : Infinity);
     const lead = split && RULES.skillSplits.on ? [split.first, ...order] : order;
     const first = level <= 3 && lead.find((key) => pts[idx[key]] === 0);
     if (first) return first;
-    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < Math.min(split.points, cap)) return split.first;
-    return order.find((key) => pts[idx[key]] < Math.min(cap, key === "E" ? eCap : 5)) || "";
+    if (split && RULES.skillSplits.on && idx[split.first] !== void 0 && pts[idx[split.first]] < cap(split.first) && pts[idx[split.first]] < split.points) return split.first;
+    return order.find((key) => idx[key] !== void 0 && (pts[idx[key]] ?? 0) < cap(key)) || "";
   }
   var METRIC_WORD = { damage: "damage to champions", healing: "healing", mitigated: "damage mitigated", cc: "crowd control", deaths: "deaths per 10 min" };
   function whyBest(id, champ, name, taken, why, profiles) {
@@ -7273,7 +8691,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var PEN_BP = PEN_DATA.champions;
   var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
-  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1) {
+  function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1, last = 6) {
     const bp = PEN_BP[champKey(game.champ)];
     const st = bp ? enemyStats(game.enemies ?? [], game.level ?? 18) : null;
     if (!bp || !st) return null;
@@ -7291,7 +8709,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (clear(s) && q >= cut && wins(s))
           return { id, slot: s, why: `Enemy ${name} about ${Math.round(got)}: it beats your planned item as your ${ORD[s - 1]} item from about ${w[s - 1]} (simulator, estimated).` };
       if (d <= 6 && clear(d) && !wins(d)) {
-        for (let s = d + 1; s <= 6; s++)
+        for (let s = d + 1; s <= Math.min(6, last); s++)
           if (wins(s)) return { id, slot: s, why: `Enemy ${name} only about ${Math.round(got)}: your planned item does more as your ${ORD[d - 1]}; this wins as your ${ORD[s - 1]} (simulator, estimated).` };
       }
     }
@@ -7405,6 +8823,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     return { order: onFirst ? [split.first, ...order.filter((x) => x !== split.first)] : order, split: void 0, tipped: true };
   }
   var CRIT_CONVERTERS = /* @__PURE__ */ new Set(["yasuo", "yone"]);
+  var CRIT_OVERCAP = crit_overcap_default.champions;
   var CRIT_AUGMENTS = /* @__PURE__ */ new Set([1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009]);
   function withoutGated(champ, gated, rules) {
     const id = (it) => itemId(it.icon);
@@ -7432,8 +8851,24 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
-    const rules0 = itemRules(k);
-    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && rules0.clash(a, b) };
+    const rules0 = itemRules(k, taken);
+    const partsMemo = /* @__PURE__ */ new Map();
+    const partsOf = (id) => {
+      const b0 = ownedId(id);
+      let got = partsMemo.get(b0);
+      if (got) return got;
+      got = /* @__PURE__ */ new Set();
+      partsMemo.set(b0, got);
+      const walk = (x) => {
+        for (const c of k?.recipes[String(x)]?.[2] ?? []) if (!got.has(ownedId(c))) {
+          got.add(ownedId(c));
+          walk(ownedId(c));
+        }
+      };
+      walk(b0);
+      return got;
+    };
+    const rules = { ...rules0, clash: (a, b) => !(TEAR_ITEMS.has(ownedId(a)) && TEAR_ITEMS.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && !partsOf(a).has(ownedId(b)) && !partsOf(b).has(ownedId(a)) && rules0.clash(a, b) };
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
@@ -7472,8 +8907,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (champ !== champ4) appliedDead();
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
-    const placedOff = /* @__PURE__ */ new Set();
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
+    const augPulled = (i) => {
+      const id = ownedId(i);
+      if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+      if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id) || RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id) || RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id))) return true;
+      return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    };
     let forced = null;
     if (RULES.ownedReplan.on && k && picks) {
       const listed = new Set([...champ?.items ?? [], ...champ?.rest ?? [], ...(slotRows ?? []).flatMap((r) => [r.it, ...r.alts])].map((it) => ownedId(itemId(it.icon))));
@@ -7487,7 +8927,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const pathTyped = typed("ap") !== typed("ad");
       const pure = (i) => tag(i, "ap") && !tag(i, "ad") ? "ap" : tag(i, "ad") && !tag(i, "ap") ? "ad" : "";
       const want = pathMagic ? "ad" : "ap";
-      const offTyped = off.filter((i) => pure(i) === want);
+      const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
       const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
       const inPath2 = fin.filter((i) => listed.has(i)).length;
       const ownShare = champ0?.typeShare?.[want];
@@ -7505,7 +8945,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const cb = classBuild(picks, k, st, magic, rules);
           if (!cb) continue;
           const ids = new Set([...cb[0], ...cb[1]].map(base2));
-          const hit = fin.filter((i) => ids.has(i)).length;
+          const hit = fin.filter((i) => ids.has(i) || pure(i) === want && augPulled(i)).length;
           const pref = (ownStyles.has(st) ? 2 : 0) + (magic && st === "ap" ? 1 : 0);
           if (offTyped.filter((i) => ids.has(i)).length >= Math.min(2, offTyped.length) && hit + switches.length > inPath2 && (!best || hit > best.hit || hit === best.hit && pref > best.pref)) best = { st, hit, pref };
         }
@@ -7520,7 +8960,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const listed = new Set([...champ?.items ?? [], ...slotRows.map((r) => r.it)].map((it) => ownedId(itemId(it.icon))));
       const prefix = ((champ?.items ?? []).find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       const extra = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !(k.boots ?? []).includes(i) && !listed.has(i));
-      extra.forEach((i) => placedOff.add(i));
       for (const i of extra) {
         const row = slotRows.find((r) => !owned.has(itemId(r.it.icon)));
         if (!row) break;
@@ -7538,7 +8977,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const critRaw = (game.stats ?? [])[0] ?? 0;
     const critNow = critRaw > 2 ? critRaw / 100 : critRaw;
     const ahead = RULES.critCapAhead.on && taken.some((a) => CRIT_AUGMENTS.has(a));
-    if (slotRows && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+    const overcapTable = RULES.critOvercapWorth.on ? CRIT_OVERCAP[champKey(game.champ)] : void 0;
+    if (slotRows && k && RULES.critCap.on && !overcapTable && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
       const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
       const coreCrit = (champ?.items ?? []).filter((it) => isCrit(it) && !owned.has(itemId(it.icon))).length;
       const synergy = (it) => {
@@ -7552,9 +8992,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const before = coreCrit + slotRows.slice(0, n).filter((x) => isCrit(x.it) && !owned.has(itemId(x.it.icon))).length;
         const live = critNow >= 0.995;
         if (!live && !(ahead && critNow + 0.25 * before >= 0.995)) continue;
-        const list = [...r.alts, ...(champ?.laterSlots ?? []).find((s) => s.slot === r.slot)?.items ?? []];
+        const ls = champ?.laterSlots ?? [];
+        const list = [...r.alts, ...ls.find((s) => s.slot === r.slot)?.items ?? [], ...ls.filter((s) => s.slot !== r.slot).flatMap((s) => s.items), ...champ?.later ?? []];
         const held = pathIds().filter((i) => i !== itemId(r.it.icon));
-        const better = list.filter((x, n2) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n2 && !usedIds.has(itemId(x.icon)) && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n2) => ({ x, n: n2 })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n)[0]?.x;
+        const ranked = list.filter((x, n2) => !isCrit(x) && list.findIndex((y) => itemId(y.icon) === itemId(x.icon)) === n2 && !usedIds.has(itemId(x.icon)) && ![...owned, ...held].some((o) => rules.clash(o, itemId(x.icon)))).map((x, n2) => ({ x, n: n2 })).sort((a, b) => synergy(b.x) - synergy(a.x) || a.n - b.n);
+        const better = ranked[0]?.x;
         if (!better) continue;
         usedIds.delete(itemId(r.it.icon));
         usedIds.add(itemId(better.icon));
@@ -7592,8 +9034,33 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       else build.splice(j, 1);
       appliedDead();
     }
+    if (overcapTable && k && RULES.critCap.on && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(champKey(game.champ))) {
+      const isCrit = (it) => (k.items[String(itemId(it.icon))] ?? []).includes("crit");
+      const open2 = [...build.keys()].filter((j) => !owned.has(itemId(build[j].icon)) && isCrit(build[j]));
+      const over = open2.filter((_, n) => critNow + (critNow >= 0.995 ? 0 : 0.25) * n >= 0.995).length;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      const swaps2 = open2.map((j) => ({ j, v: overcapTable[String(itemId(build[j].icon))] })).filter((x) => x.v && x.v[1] > 0).sort((a, b) => b.v[1] - a.v[1]);
+      let done = 0;
+      for (const { j, v } of swaps2) {
+        if (done >= over) break;
+        const id = v[0];
+        const ids = build.map((it2) => itemId(it2.icon));
+        if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids.filter((_, x) => x !== j)].some((o) => rules.clash(o, id))) continue;
+        const was = build[j], it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        build[j] = it;
+        const row = slotRows?.find((r) => r.it === was || itemId(r.it.icon) === itemId(was.icon));
+        if (row) {
+          row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== id)].slice(0, 2);
+          row.it = it;
+        }
+        done++;
+        applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
+      }
+      if (over > done) applied("critOvercapWorth");
+    }
     const coreLen = picked.core ?? (champ?.items ?? []).length;
     const rushed = [];
+    const augName0 = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const converted = [];
     const must = mustHave(game.champ);
     const ownIds = new Set([champ0, ...champ0?.builds ?? []].flatMap((b) => [
@@ -7604,6 +9071,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       ...(b?.laterSlots ?? []).flatMap((x) => x.items)
     ]).map((it) => ownedId(itemId(it.icon))));
     const noMana = !!k?.manaless?.some((a) => champKey(a) === champKey(game.champ));
+    const melee = !!k?.melee?.some((a) => champKey(a) === champKey(game.champ));
     const needsMana = (i) => (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS);
     const kitFit = (i) => {
       if (!RULES.kitFit.on || !k) return true;
@@ -7611,8 +9079,11 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (noMana && needsMana(i)) return false;
       if (ownIds.has(ownedId(i))) return true;
       if (noMana && t.includes("mana")) return false;
+      if (melee && t.includes("ranged")) return false;
+      const cs = champ0?.critShare ?? champ0?.styleShare?.crit;
+      if (t.includes("crit") && cs !== void 0 && cs < TYPE_MIN && !taken.some((a) => CRIT_AUGMENTS.has(a))) return false;
       const p = t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
-      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
+      if (!p) return AUGMENT_ITEMS.some((x) => x.rate >= KIT_PAIR_RATE && x.rate - x.base >= KIT_PAIR_LIFT && taken.includes(x.augment) && ownedId(x.item) === ownedId(i));
       if (taken.some((a) => TO_AP.has(a) || TO_AD.has(a))) return true;
       const e = p;
       const share = champ0?.typeShare?.[e];
@@ -7623,7 +9094,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (RULES.augmentRush.on && k) {
       const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
       for (const a of taken) {
-        const top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        let top = Object.entries(AUGMENT_SHIFT[String(a)] ?? {}).filter(([i, v]) => v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY && v[0] >= RUSH_LIFT && !!k.recipes[i] && kitFit(Number(i))).sort((x, y) => y[1][4] - x[1][4])[0];
+        const timed = RULES.upgradeTiming.on && !top ? UPGRADE_TIMING[String(a)]?.[champKey(game.champ)] : void 0;
+        if (timed && k.recipes[String(timed.item)] && kitFit(timed.item)) {
+          top = [String(timed.item), []];
+          applied("upgradeTiming");
+        }
         if (!top) continue;
         const id = Number(top[0]);
         if (owned.has(id) || [...owned].some((o) => o !== id && rules.clash(o, id))) continue;
@@ -7646,7 +9122,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const pos = flex !== void 0 ? flex : must.size && build.slice(0, coreLen).some((x) => must.has(itemId(x.icon))) ? coreLen : coreLen - 1;
         if (flex === void 0 && pos === coreLen) applied("mustCore");
         build.splice(Math.min(Math.max(pos, 0), build.length), 0, it);
-        rushed.push({ item: it, by: a });
+        rushed.push({ item: it, by: a, sim: !!timed && Number(top[0]) === timed.item });
         applied("augmentRush");
       }
       if (rushed.length) slotRows = null;
@@ -7671,13 +9147,36 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const words = { Health: "health", Armor: "armor", SpellBlock: "magic resist", AbilityHaste: "ability haste", AttackSpeed: "attack speed", CriticalStrike: "crit", Mana: "mana", ArmorPenetration: "lethality" };
         return { name: l.name, kind: l.kit.join(", "), champs: null, does: `Scales with ${l.kit.map((t) => words[t]).filter(Boolean).join(" and ") || "it"}`, items, on: true };
       };
+      const mine = RULES.ownerAugmentItems.on ? OWNER_AUGMENT_ITEMS[champKey(game.champ)] : void 0;
+      for (const a of taken) for (const id of mine?.[a] ?? []) {
+        const ids = build.map((it2) => itemId(it2.icon));
+        if (ids.includes(id) || owned.has(id) || !k.recipes[id] || [...owned, ...ids].some((o) => rules.clash(o, id))) continue;
+        const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
+        const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+        const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        if (j === void 0) build.splice(Math.min(coreLen, build.length), 0, it);
+        else {
+          const [moved] = build.splice(j, 1, it);
+          build.splice(Math.min(coreLen, build.length), 0, moved);
+        }
+        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Fits this augment" });
+        applied("ownerAugmentItems");
+      }
       for (const a of taken) {
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
         const ids = build.map((it2) => itemId(it2.icon));
         if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
-        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
-        if (id === void 0) continue;
+        const early = (i) => {
+          if (!RULES.augmentItemsEarly.on) return true;
+          const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
+          return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+        };
+        const id = cv.items.find((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i)));
+        if (id === void 0) {
+          if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !early(i))) applied("augmentItemsEarly");
+          continue;
+        }
         const it = { name: k.recipes[id][0], icon: `${prefix}${22e4 + id}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const j = [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
@@ -7697,7 +9196,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const did = itemId(champ.destiny.icon);
       const fin0 = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i)).length;
       const ids = build.map((it) => itemId(it.icon));
-      if (!fin0 && did !== null && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
+      const pureOf = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const nAp = build.filter((x) => pureOf(itemId(x.icon)) === "ap").length, nAd = build.filter((x) => pureOf(itemId(x.icon)) === "ad").length;
+      const wrongType = did !== null && (pureOf(did) === "ap" && nAd > nAp || pureOf(did) === "ad" && nAp > nAd) && !taken.includes(ADAPT);
+      if (!fin0 && did !== null && !wrongType && k.recipes[did] && !ids.includes(did) && ![...owned, ...ids].some((o) => rules.clash(o, did))) {
         const prefix = (build.find((it2) => it2.icon)?.icon ?? "").replace(/\d+\.png$/, "");
         const it = { name: k.recipes[did][0], icon: `${prefix}${22e4 + did}.png` };
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
@@ -7707,6 +9212,57 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
+      }
+    }
+    const questAt = /* @__PURE__ */ new Map();
+    const questLive = /* @__PURE__ */ new Set();
+    if (RULES.questItems.on && k) for (const a of taken) {
+      const req = QUEST_ITEMS[a];
+      if (!req) continue;
+      const idOf = (it) => ownedId(itemId(it.icon));
+      const has0 = (i) => owned.has(i) || build.slice(0, 6).some((it) => idOf(it) === i);
+      if (!req.some((i) => has0(i) || augPulled(i) && kitFit(i))) continue;
+      const pureQ = (i) => {
+        const t = k.items[String(i)] ?? [];
+        return t.includes("ap") && !t.includes("ad") ? "ap" : t.includes("ad") && !t.includes("ap") ? "ad" : "";
+      };
+      const qAp = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ap").length, qAd = build.slice(0, 6).filter((x) => pureQ(idOf(x)) === "ad").length;
+      if (!taken.some((x) => TO_AP.has(x) || TO_AD.has(x)) && req.filter(has0).length * 2 < req.length && req.some((i) => pureQ(i) === "ap" && qAd > qAp || pureQ(i) === "ad" && qAp > qAd)) continue;
+      const missing = req.filter((i) => !has0(i));
+      if (missing.some((i) => !k.recipes[i] || sealed && (k.items[String(i)] ?? []).includes("ult") || [...owned].some((o) => rules.clash(o, i)))) continue;
+      const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
+      const free = (j) => {
+        const id = idOf(build[j]);
+        return !owned.has(id) && !bootIds.has(id) && !req.includes(id) && !claimed2.has(build[j]);
+      };
+      const loose = (j) => free(j) && !must.has(idOf(build[j]));
+      const head = build.slice(0, 6).filter((it) => !missing.includes(idOf(it)));
+      if (head.length + missing.length > 6 && head.filter((it) => free(build.indexOf(it))).length < head.length + missing.length - 6) continue;
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      for (const i of missing) {
+        const at0 = build.findIndex((it2) => idOf(it2) === i);
+        if (at0 >= 0) build.splice(at0, 1);
+        if (build.slice(0, 6).length >= 6) {
+          const back = [...build.keys()].slice(0, 6).reverse();
+          const drop = back.find((j) => j >= coreLen && loose(j)) ?? back.find(loose) ?? back.find(free);
+          if (drop === void 0) break;
+          build.splice(drop, 1);
+        }
+        const last = Math.max(...build.map((it2, j) => req.includes(idOf(it2)) ? j : -1));
+        const it = { name: k.recipes[i][0], icon: `${prefix}${22e4 + i}.png` };
+        build.splice(Math.min(last + 1, build.length), 0, it);
+        questAt.set(it, `${augName0(a)} quest needs it`);
+        applied("questItems");
+      }
+      req.forEach((i) => questLive.add(i));
+      if (questAt.size) slotRows = null;
+    }
+    if (k) for (let j = build.length - 1; j >= 0; j--) {
+      const id = ownedId(itemId(build[j].icon));
+      if (owned.has(id) || bootIds.has(id)) continue;
+      if ([...owned].some((o) => o !== id && !bootIds.has(o) && rules.clash(o, id))) {
+        build.splice(j, 1);
+        applied("itemLimits");
       }
     }
     const hasBoots = [...owned].some((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
@@ -7755,7 +9311,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     }
     for (const r of [...rushed].reverse()) {
       const idx = next.findIndex((it) => itemId(it.icon) === itemId(r.item.icon));
-      if (idx >= 0 && !timing.some((t) => t.item === next[idx])) front(idx, `${augName(r.by)}: players who take it rush this`);
+      if (idx >= 0 && !timing.some((t) => t.item === next[idx]))
+        front(idx, r.sim ? `${augName(r.by)}: worth buying next here (simulator, estimated)` : `${augName(r.by)}: players who take it rush this`);
     }
     const upgraded = /* @__PURE__ */ new Map();
     for (const a of taken) for (const id of UPGRADES[a] ?? []) if (RULES.upgradeLabel.on) upgraded.set(id, augName(a));
@@ -7809,7 +9366,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return finished + 1 + next.slice(0, Math.max(0, k2)).filter(isLeg).length;
     };
     const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0)) : null;
+    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
     if (penNow) {
       const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id);
       const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
@@ -7862,6 +9419,20 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (j === void 0) path.push(it);
         else path[j] = it;
         applied("ownedOffPath");
+      }
+      const myBoots = [...owned].find((i) => bootIds.has(i) && !TIER1_BOOTS.has(i));
+      if (myBoots !== void 0 && !path.some((it) => ownedId(itemId(it.icon)) === myBoots)) {
+        const it = { name: k.recipes[myBoots]?.[0] ?? "Boots", icon: `${prefix}${22e4 + myBoots}.png` };
+        const j = path.findIndex((x) => bootIds.has(itemId(x.icon)));
+        if (j >= 0) path[j] = it;
+        else if (path.length < 6) path.push(it);
+        if (j >= 0 || path.includes(it)) {
+          applied("ownedOffPath");
+          if (!missing.length) {
+            coreItems = path.slice(0, coreItems.length);
+            rest = path.slice(coreItems.length);
+          }
+        }
       }
       if (missing.length) {
         coreItems = path.slice(0, coreItems.length);
@@ -7931,7 +9502,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const isPen = (it) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
     const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
     const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-    const target = (id, taken0) => {
+    const target = (id, taken0, aug = false) => {
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
@@ -7943,11 +9514,17 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const out = RULES.augmentShift.on ? open.filter((p) => !taken0.has(p)).map((p) => [p, shiftOf(taken, itemId(p.icon)).build]).filter(([, b]) => b <= -0.05).sort((x, y) => x[1] - y[1])[0] : void 0;
       if (out) return out[0];
       if (!RULES.swapLastSlot.on) return null;
-      return [...open].reverse().find((p) => !taken0.has(p)) ?? null;
+      const free = [...open].reverse().filter((p) => !taken0.has(p));
+      if (RULES.swapKeepsPulled.on && aug) {
+        const keep = free.find((p) => !augPulled(itemId(p.icon)));
+        if (keep !== free[0]) applied("swapKeepsPulled");
+        return keep ?? null;
+      }
+      return free[0] ?? null;
     };
     const swaps = [];
     const pointers = [];
-    const claimed = /* @__PURE__ */ new Set();
+    const claimed = new Set(path.filter((it) => questLive.has(ownedId(itemId(it.icon)))));
     const resists = RULES.resistAugmentSwaps.on ? taken.flatMap((a) => RESIST_AUGMENTS[a] ?? []) : [];
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
@@ -7959,12 +9536,14 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         continue;
       }
       if (swaps.some((x) => rules.clash(itemId(x.item.icon), id))) continue;
+      if (id === MERCURY && path.some((p) => bootIds.has(itemId(p.icon)) && augPulled(itemId(p.icon)))) continue;
+      if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
       if (it.aug && !it.proven && !it.kit && !kitFit(id)) {
         applied("kitFit");
         continue;
       }
       if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-        const r = target(id, claimed);
+        const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
         if (it.proven) applied("provenCounters");
@@ -7994,6 +9573,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           at = legs[slot - 1] ?? path.length;
         }
         at = Math.max(at, ...path.map((p, j) => isOwned(p) ? j + 1 : 0));
+        if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
+          const early = (s.item.augments ?? []).some((a) => {
+            const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1e3)] ?? {})[String(ownedId(id))];
+            return !!v && v[4] >= RUSH_Z_BUILD && v[5] >= RUSH_Z_EARLY;
+          });
+          if (!early) {
+            at = Math.min(core0.size, path.length);
+            applied("augmentItemsEarly");
+          }
+        }
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why} Instead of ${s.replaces.name}.`);
         s.at = at;
@@ -8021,14 +9610,15 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const b = route && !picked.style ? i < coreLen ? route.need !== null ? `${augName(arch.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).` : `${augName(arch.augment)}: Ability Haste for Hawkshot and R.` : "Rest of the AP build, best DeepScore first." : picked.style ? `Switched to ${picked.style}${picked.because ? ` for ${picked.because}` : ""}${picked.classWide ? ": usual item for that style" : ""}.` : i < coreLen ? "Core: the most played build here with the best DeepScore." : slotRows ? `${slotName(i - coreLen)} item: players usually buy it ${slotName(i - coreLen)}.` : "Usually finishes this build.";
       const up = upgraded.get(itemId(it.icon));
       if (up) applied("upgradeLabel");
-      return [tm ? `Earlier: ${tm.because}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
+      const q = [...questAt].find(([x]) => itemId(x.icon) === itemId(it.icon))?.[1];
+      return [tm ? `Earlier: ${tm.because}.` : "", q ? `${q}.` : "", b, up ? `${up} upgrades it.` : "", r ? `${r.when}: ${r.why}` : ""].filter(Boolean).join(" ");
     });
     const tips = [];
     const styleOrder = RULES.styleSkills.on && picked.style && !augSkill && !route ? champ0?.builds?.find((b) => (STYLE_NAMES[b.style] ?? b.style) === picked.style)?.skills : void 0;
     if (styleOrder?.length && styleOrder.join() !== (champ?.skills ?? []).join()) applied("styleSkills");
     const sp = splitFor(styleOrder?.length ? styleOrder : champ?.skills, !augSkill && !route && !styleOrder?.length ? champ0?.skillSplit : void 0, taken);
     if (sp.tipped) applied("splitAugments");
-    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split);
+    const point = skillUp(sp.order, game.skills ?? [], game.level ?? 0, taken, game.champ, route?.eRank ?? 5, sp.split, champ0?.ranks);
     if (point) tips.push({ rank: 1, kind: "skill", text: point });
     const shop = game.dead ? "You're dead: a good time to shop." : (game.t ?? 999) < 60 ? "In base: a good time to shop." : "";
     if (shop) tips.push({ rank: 0, kind: "shop", text: shop });
@@ -8087,21 +9677,26 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       };
       const cores = [champ0?.items ?? [], ...(champ0?.builds ?? []).map((b) => b.items ?? [])];
       const own0 = cores.flat().map((it) => pure(itemId(it.icon))).filter(Boolean);
-      const type = own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
+      const ts = champ0?.typeShare;
+      const type = ts && ts.ap !== void 0 && ts.ad !== void 0 ? ts.ad < TYPE_MIN ? "ap" : ts.ap < TYPE_MIN ? "ad" : "" : own0.length && own0.every((t) => t === own0[0]) ? own0[0] : "";
       const lists = [champ0, ...champ0?.builds ?? []].flatMap((b) => [...b?.items ?? [], ...b?.rest ?? [], ...b?.full ?? [], ...b?.later ?? [], ...(b?.laterSlots ?? []).flatMap((x) => x.items)]);
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => (type === "ap" ? TO_AP : TO_AD).has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i));
+      const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
-      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
-        tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+      if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
+        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+          tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
+          applied("sellMismatch");
+        }
         const j = path.findIndex((it) => ownedId(itemId(it.icon)) === off[0]);
-        if (j >= 0 && placedOff.has(off[0])) {
+        if (j >= 0) {
           const row = (slotRows ?? []).find((r) => ownedId(itemId(r.it.icon)) === off[0]);
-          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0]);
+          const back = row?.alts.find((x) => !path.some((it) => itemId(it.icon) === itemId(x.icon)) && ownedId(itemId(x.icon)) !== off[0] && !path.some((it, n) => n !== j && rules.clash(itemId(it.icon), itemId(x.icon))));
           if (back) path[j] = back;
-          else if (j >= coreItems.length) path.splice(j, 1);
+          else path.splice(j, 1);
         }
       }
     }
@@ -8131,7 +9726,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     })();
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
-      coreLen: coreItems.length,
+      // sellMismatch can take an item out of the core
+      coreLen: Math.min(coreItems.length, path.length),
       next,
       why,
       lit,

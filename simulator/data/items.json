@@ -158,7 +158,10 @@
     "crit": 0.25,
     "armor_pen": 0.35
    },
-   "effects": {},
+   "effects": {
+    "giant_slayer_max": 0.15,
+    "giant_slayer_hp": 1500
+   },
    "confidence": "likely",
    "group": "last_whisper"
   },
@@ -211,9 +214,12 @@
     "crit": 0.25
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "energized": 1,
+    "energize_magic": 40
    },
-   "confidence": "likely"
+   "confidence": "likely",
+   "note": "Sharpshooter's bonus attack range isn't counted"
   },
   "navori": {
    "id": 6675,
@@ -249,7 +255,8 @@
    "effects": {
     "ms_pct": 0.05,
     "bolts": 2,
-    "bolts_ad": 0.4
+    "bolts_ad": 0.6,
+    "bolts_onhit": 1
    },
    "confidence": "approx"
   },
@@ -287,11 +294,12 @@
     "ah": 20
    },
    "effects": {
-    "spellblade_base_ad": 1.0,
-    "spellblade_bonus_ad": 0.4,
+    "spellblade_base_ad": 1.25,
+    "spellblade_crit_flat": 50,
     "spellblade_cd": 1.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "the spellblade's mana refund isn't counted"
   },
   "stormrazor": {
    "id": 3095,
@@ -307,10 +315,11 @@
     "crit": 0.25
    },
    "effects": {
-    "storm_every": 6,
-    "storm_magic": 100
+    "energized": 1,
+    "energize_magic": 100
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "Bolt's movement speed isn't counted"
   },
   "yuntal": {
    "id": 3032,
@@ -325,9 +334,15 @@
     "as": 0.45,
     "crit": 0.25
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "crit after its stacks are built"
+   "effects": {
+    "flurry_as": 0.3,
+    "flurry_duration": 6,
+    "flurry_cd": 30,
+    "flurry_cdr_hit": 1,
+    "flurry_cdr_crit": 2
+   },
+   "confidence": "approx",
+   "note": "crit at its full 25% (Practice Makes Perfect stacks are permanent: Mayhem 1% per attack, ranged 0.5%); assumed built by the time the item is held"
   },
   "hexoptics": {
    "id": 2523,
@@ -341,8 +356,12 @@
     "ad": 55,
     "crit": 0.25
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "dist_amp_max": 0.1,
+    "dist_amp_range": 500
+   },
+   "confidence": "approx",
+   "note": "Magnification counted; the takedown range bonus isn't"
   },
   "fiendhunter_bolts": {
    "id": 2512,
@@ -357,9 +376,16 @@
     "crit": 0.25
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "ah_r": 30,
+    "barrage_attacks": 3,
+    "barrage_as": 0.5,
+    "barrage_duration": 8,
+    "barrage_cd": 45,
+    "barrage_crit": 0.8,
+    "barrage_true": 0.15
    },
-   "confidence": "verified"
+   "confidence": "approx"
   },
   "atmas": {
    "id": 3039,
@@ -375,8 +401,11 @@
     "hp": 700,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "crit_per_bonus_hp": 0.0001,
+    "crit_bonus_hp_cap": 0.3
+   },
+   "confidence": "approx"
   },
   "botrk": {
    "id": 3153,
@@ -392,10 +421,11 @@
     "lifesteal": 0.1
    },
    "effects": {
-    "onhit_cur_hp": 0.06
+    "onhit_cur_hp": 0.09,
+    "onhit_cur_hp~ranged": 0.06
    },
-   "confidence": "likely",
-   "note": "ARAM on-hit override, same as the Yunara sim"
+   "confidence": "verified",
+   "note": "Siphon (the hit-3 drain and slow) isn't counted"
   },
   "kraken": {
    "id": 6672,
@@ -412,10 +442,12 @@
    "effects": {
     "ms_pct": 0.04,
     "kraken_every": 3,
-    "kraken_damage": 200,
+    "kraken_damage_b1": 150,
+    "kraken_damage_b18": 200,
     "kraken_missing_amp": 0.75
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "150 damage, +5 per level from 9 (200 at 18); Mayhem gives ranged champions the full amount"
   },
   "rageblade": {
    "id": 3124,
@@ -433,9 +465,13 @@
    },
    "effects": {
     "onhit_magic": 30,
-    "phantom_every": 3
+    "seethe_as": 0.08,
+    "seethe_max": 4,
+    "seethe_duration": 4,
+    "phantom_every": 3,
+    "phantom_after": 4
    },
-   "confidence": "likely"
+   "confidence": "verified"
   },
   "nashors": {
    "id": 3115,
@@ -489,9 +525,15 @@
     "as": 0.35
    },
    "effects": {
-    "onhit_magic": 30
+    "onhit_magic": 30,
+    "onhit_magic_bonus_ad": 0.1,
+    "onhit_magic_ap": 0.1,
+    "juxta_pen": 0.1,
+    "juxta_max": 3,
+    "juxta_duration": 5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "Juxtaposition: each Light/Dark pair of hits on a target adds 10% armor and magic penetration, up to 30%; the 6-8 resists it gives you aren't counted"
   },
   "statikk": {
    "id": 3087,
@@ -508,8 +550,12 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "storm_every": 4,
-    "storm_magic": 70
+    "energized": 1,
+    "energize_bonus": 9,
+    "energize_magic": 70,
+    "energize_targets": 4,
+    "energize_targets_grow": 1,
+    "energize_bounce_onhit": 1
    },
    "confidence": "approx"
   },
@@ -544,8 +590,8 @@
    "effects": {
     "awe_ad_max_mana": 0.02
    },
-   "confidence": "verified",
-   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
+   "confidence": "approx",
+   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Muramana counts the full mana"
   },
   "black_cleaver": {
    "id": 3071,
@@ -579,8 +625,15 @@
     "hp": 400,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "sky_cd": 10,
+    "sky_crit": 0.8,
+    "sky_heal_base_ad": 0.9,
+    "sky_heal_base_ad~ranged": 0.45,
+    "sky_heal_missing": 0.04
+   },
+   "confidence": "approx",
+   "note": "the overheal bonus Health isn't counted"
   },
   "trinity": {
    "id": 3078,
@@ -618,10 +671,17 @@
     "lifesteal": 0.12
    },
    "effects": {
-    "cleave_ad": 0.4
+    "cleave_ad": 0.4,
+    "cleave_ad~ranged": 0.2,
+    "trig_on": 1,
+    "trig_cd": 10,
+    "trig_ad": 1,
+    "trig_type": 0,
+    "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra"
+   "group": "hydra",
+   "note": "Ravenous Crescent (Mayhem 100% AD) is used on cooldown with an attack"
   },
   "titanic": {
    "id": 3748,
@@ -637,10 +697,21 @@
     "hp": 600
    },
    "effects": {
-    "onhit_own_hp": 0.015
+    "onhit_own_hp": 0.01,
+    "onhit_own_hp~ranged": 0.005,
+    "cleave_own_hp": 0.03,
+    "cleave_own_hp~ranged": 0.015,
+    "trig_on": 1,
+    "trig_cd": 10,
+    "trig_own_hp": 0.04,
+    "trig_splash_own_hp": 0.09,
+    "trig_radius": 350,
+    "trig_type": 0,
+    "trig_ranged": 0.5
    },
-   "confidence": "approx",
-   "group": "hydra"
+   "confidence": "verified",
+   "group": "hydra",
+   "note": "Titanic Crescent is used on cooldown; Cleave's cone is a circle around the target"
   },
   "profane_hydra": {
    "id": 6698,
@@ -656,10 +727,17 @@
     "lethality": 18
    },
    "effects": {
-    "cleave_ad": 0.4
+    "cleave_ad": 0.4,
+    "cleave_ad~ranged": 0.2,
+    "trig_on": 1,
+    "trig_cd": 10,
+    "trig_ad": 0.8,
+    "trig_type": 0,
+    "trig_around_me": 450
    },
    "confidence": "approx",
-   "group": "hydra"
+   "group": "hydra",
+   "note": "Heretical Cleave is used on cooldown with an attack"
   },
   "stridebreaker": {
    "id": 6631,
@@ -674,9 +752,18 @@
     "as": 0.25,
     "hp": 450
    },
-   "effects": {},
-   "confidence": "verified",
-   "group": "hydra"
+   "effects": {
+    "cleave_ad": 0.4,
+    "cleave_ad~ranged": 0.2,
+    "trig_on": 1,
+    "trig_cd": 15,
+    "trig_ad": 1,
+    "trig_type": 0,
+    "trig_around_me": 450
+   },
+   "confidence": "approx",
+   "group": "hydra",
+   "note": "Breaking Shockwave (Mayhem 100% AD) is used on cooldown; its slow and movement speed aren't counted"
   },
   "deaths_dance": {
    "id": 6333,
@@ -692,8 +779,15 @@
     "armor": 50,
     "ah": 15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "delay_taken": 0.3,
+    "delay_taken~ranged": 0.1,
+    "delay_duration": 3,
+    "trig_on": 8,
+    "trig_heal_bonus_ad": 1
+   },
+   "confidence": "approx",
+   "note": "Defy's heal (Mayhem 100% bonus AD) comes at once on a kill (assists aren't seen) and clears the stored damage; its movement speed isn't counted"
   },
   "steraks": {
    "id": 3053,
@@ -732,9 +826,16 @@
     "hp": 450
    },
    "effects": {
-    "ability_amp": 0.08
+    "ah_q": 25,
+    "ah_w": 25,
+    "ah_e": 25,
+    "focus_amp": 0.03,
+    "focus_amp~ranged": 0.015,
+    "focus_max": 4,
+    "focus_duration": 6
    },
-   "confidence": "approx"
+   "confidence": "verified",
+   "note": "Focused Will: +3% (ranged 1.5%) ability damage per stack, one stack per damaging cast, 4 max; the triggering hit isn't amplified"
   },
   "eclipse": {
    "id": 6692,
@@ -750,14 +851,17 @@
     "ah": 15
    },
    "effects": {
-    "maxhp_proc": 0.06,
+    "maxhp_proc": 0.08,
+    "maxhp_proc~ranged": 0.05,
     "maxhp_proc_cd": 6,
+    "maxhp_proc_window": 2,
     "proc_shield_flat": 150,
-    "proc_shield_bonus_ad": 0.5,
+    "proc_shield_bonus_ad": 0.4,
     "proc_shield_duration": 2,
     "shield_ranged": 0.5
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "Ever Rising Moon needs hits from 2 separate attacks or casts within 2 s. The Mayhem bin override MeleeShieldADRatio (0.5) names a value the shield's formula doesn't use (it reads MeleeBonusADShieldRatio, 0.4, as the wiki shows), so 0.4 is used"
   },
   "chempunk": {
    "id": 6609,
@@ -790,9 +894,16 @@
     "hp": 500
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "trig_on": 1,
+    "trig_every": 5,
+    "trig_base_ad": 1.2,
+    "trig_own_hp": 0.05,
+    "trig_type": 0,
+    "trig_ranged": 0.7
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Skipper on every 5th attack (4 stacks then the consuming hit); the minion resists aren't counted"
   },
   "hexplate": {
    "id": 3073,
@@ -807,8 +918,15 @@
     "as": 0.2,
     "hp": 450
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "ah_r": 30,
+    "overdrive_as": 0.5,
+    "overdrive_as~ranged": 0.25,
+    "overdrive_duration": 8,
+    "overdrive_cd": 30
+   },
+   "confidence": "approx",
+   "note": "Overdrive's movement speed isn't counted"
   },
   "overlords_bloodmail": {
    "id": 2501,
@@ -949,8 +1067,11 @@
     "hp": 250,
     "lethality": 15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "spell_shield_cd": 30,
+    "spell_shield_reset": 1
+   },
+   "confidence": "approx"
   },
   "spectral_cutlass": {
    "id": 4004,
@@ -982,8 +1103,16 @@
     "ah": 10,
     "lethality": 10
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "energized": 1,
+    "energize_on_ability": 1,
+    "energize_cur_hp": 0.08,
+    "energize_cur_hp~ranged": 0.06,
+    "energize_lethality": 15,
+    "energize_lethality~ranged": 12,
+    "energize_lethality_duration": 4
+   },
+   "confidence": "approx"
   },
   "rabadons": {
    "id": 3089,
@@ -1031,9 +1160,15 @@
     "ah": 20,
     "magic_pen_pct": 0.3
    },
-   "effects": {},
-   "confidence": "verified",
-   "group": "blight"
+   "effects": {
+    "trig_on": 8,
+    "trig_heal_flat": 100,
+    "trig_heal_ap": 0.2,
+    "trig_cd": 60
+   },
+   "confidence": "approx",
+   "group": "blight",
+   "note": "Life from Death heals you only (the ally part isn't counted); the heal is on a kill, assists aren't seen"
   },
   "shadowflame": {
    "id": 4645,
@@ -1048,9 +1183,10 @@
     "magic_pen": 15
    },
    "effects": {
-    "damage_amp": 0.05
+    "low_hp_amp": 0.2,
+    "low_hp_amp_threshold": 0.4
    },
-   "confidence": "approx"
+   "confidence": "verified"
   },
   "liandrys": {
    "id": 6653,
@@ -1067,7 +1203,9 @@
    },
    "effects": {
     "burn_max_hp": 0.018,
-    "burn_duration": 3
+    "burn_duration": 3,
+    "ramp_amp_per_s": 0.02,
+    "ramp_amp_max": 0.06
    },
    "confidence": "approx"
   },
@@ -1108,9 +1246,10 @@
     "proc_flat": 75,
     "proc_ap": 0.05,
     "proc_cd": 12,
-    "proc_targets": 4
+    "proc_targets": 6,
+    "proc_leftover_amp": 0.2
    },
-   "confidence": "approx"
+   "confidence": "verified"
   },
   "stormsurge": {
    "id": 4646,
@@ -1169,9 +1308,13 @@
     "ah": 15
    },
    "effects": {
-    "damage_amp": 0.08
+    "ap_per_bonus_hp": 0.02,
+    "ramp_amp_per_s": 0.02,
+    "ramp_amp_max": 0.08,
+    "ramp_omnivamp": 0.1,
+    "ramp_omnivamp~ranged": 0.06
    },
-   "confidence": "approx"
+   "confidence": "verified"
   },
   "horizon_focus": {
    "id": 4628,
@@ -1186,9 +1329,12 @@
     "ah": 25
    },
    "effects": {
-    "damage_amp": 0.1
+    "hypershot_amp": 0.1,
+    "hypershot_range": 600,
+    "hypershot_duration": 6
    },
-   "confidence": "approx"
+   "confidence": "approx",
+   "note": "Hypershot: ability damage from 600+ range marks the target for 6 s (+10% damage from you); the reveal isn't counted"
   },
   "malignance": {
    "id": 3118,
@@ -1203,8 +1349,17 @@
     "ah": 15,
     "mana": 600
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "ah_r": 20,
+    "trig_on": 2,
+    "trig_ult": 1,
+    "trig_flat": 120,
+    "trig_ap": 0.084,
+    "trig_per_target": 1,
+    "trig_cd": 3
+   },
+   "confidence": "approx",
+   "note": "Hatefog (Mayhem 40 + 2.8% AP per second for 3 s) counted as one hit per target per 3 s on ultimate damage; its 10 MR reduction isn't counted"
   },
   "archangels": {
    "id": 3003,
@@ -1222,8 +1377,8 @@
    "effects": {
     "awe_ap_bonus_mana": 0.01
    },
-   "confidence": "verified",
-   "note": "Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
+   "confidence": "approx",
+   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Seraph's counts the full mana"
   },
   "cosmic_drive": {
    "id": 4629,
@@ -1255,7 +1410,9 @@
     "ap": 105,
     "armor": 50
    },
-   "effects": {},
+   "effects": {
+    "stasis_duration": 2.5
+   },
    "confidence": "verified"
   },
   "banshees": {
@@ -1270,8 +1427,11 @@
     "ap": 105,
     "mr": 40
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "spell_shield_cd": 40,
+    "spell_shield_reset": 1
+   },
+   "confidence": "approx"
   },
   "morellonomicon": {
    "id": 3165,
@@ -1342,7 +1502,8 @@
     "omnivamp": 0.1
    },
    "effects": {
-    "active_flat": 175,
+    "active_flat_l1": 175,
+    "active_flat_l18": 253,
     "active_ap": 0.3,
     "active_cd": 60
    },
@@ -1378,8 +1539,13 @@
     "hp": 400,
     "ah": 15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "vile_shred": 0.075,
+    "vile_max": 4,
+    "vile_duration": 6
+   },
+   "confidence": "approx",
+   "note": "Vile Decay: magic damage from abilities and passives adds a stack (7.5% MR reduction each, 4 max)"
   },
   "rod_of_ages": {
    "id": 6657,
@@ -1414,7 +1580,7 @@
     "aura_flat": 20,
     "aura_bonus_hp": 0.015
    },
-   "confidence": "approx"
+   "confidence": "verified"
   },
   "hollow_radiance": {
    "id": 6664,
@@ -1465,8 +1631,11 @@
    "stats": {
     "hp": 1000
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "item_hp_amp": 0.12
+   },
+   "confidence": "approx",
+   "note": "Warmog's Heart counted (+12% Health from items); the out-of-combat regeneration isn't"
   },
   "thornmail": {
    "id": 3075,
@@ -1532,8 +1701,12 @@
     "armor": 45,
     "mr": 45
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "resist_boost": 0.3,
+    "resist_boost_after": 5
+   },
+   "confidence": "approx",
+   "note": "Voidborn Resilience: +30% bonus armor and MR after 5 s in combat"
   },
   "kaenic": {
    "id": 2504,
@@ -1547,8 +1720,11 @@
     "hp": 400,
     "mr": 80
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "magic_shield_own_hp": 0.15
+   },
+   "confidence": "approx",
+   "note": "Rookern: a 15% max Health shield against magic damage at the start of the fight (counted as its magic share)"
   },
   "spirit_visage": {
    "id": 3065,
@@ -1653,8 +1829,11 @@
     "mr": 45,
     "ah": 15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "magic_amp": 0.12
+   },
+   "confidence": "approx",
+   "note": "Abyssal Mask's Unmake: enemies near you take 12% more magic damage (from you only)"
   },
   "mercurial_scimitar": {
    "id": 3139,
@@ -1686,9 +1865,18 @@
     "ah": 10,
     "lethality": 18
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "Mayhem's copy (6697 isn't on the ARAM map); Eminence's takedown AD isn't counted"
+   "effects": {
+    "stack_on": 8,
+    "stack_first_ad": 15,
+    "stack_ad": 2,
+    "stack_max": 30,
+    "stack_duration": 90,
+    "stack_first_ad~ranged": 10.005,
+    "stack_ad~ranged": 1,
+    "stack_duration~ranged": 45
+   },
+   "confidence": "approx",
+   "note": "Mayhem's copy (6697 isn't on the ARAM map). Eminence counted from kills in the fight only (statues from earlier fights aren't); its bin gives 2 AD per statue (ranged 1, 45 s), the SR wiki text says 3"
   },
   "rite_of_ruin": {
    "id": 123430,
@@ -1705,10 +1893,22 @@
     "ah": 10
    },
    "effects": {
-    "ms_pct": 0.04
+    "ms_pct": 0.04,
+    "stack_on": 13,
+    "stack_crit": 0.025,
+    "stack_max": 8,
+    "stack_duration": 6,
+    "trig_on": 13,
+    "trig_chance_crit": 1,
+    "trig_shield_flat_l1": 70,
+    "trig_shield_flat_l18": 210,
+    "trig_shield_bonus_ad": 0.25,
+    "trig_shield_ap": 0.15,
+    "trig_shield_duration": 3,
+    "trig_shield_refresh": 1
    },
-   "confidence": "verified",
-   "note": "Mayhem's copy (3430 has other stats); Wrath and Ruin's spell-cast crit and Salvage the Wreckage's shield aren't counted"
+   "confidence": "approx",
+   "note": "Mayhem's copy (3430 has other stats). Wrath and Ruin: 2.5% crit per cast (8 max, 6 s), doubled for Yasuo and Yone, past 100% Adaptive Force. Salvage the Wreckage: each cast has crit chance odds of a 3 s shield, 70 to 210 by level + 25% bonus AD + 15% AP (counted as its expected size; a new one replaces the last, not confirmed). Both once per cast, hit or not (wiki); the bin's StaleCastTime 5 s isn't explained anywhere and isn't counted"
   },
   "blossoming_dawn": {
    "id": 124011,
@@ -1725,10 +1925,11 @@
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.12
+    "heal_shield_power": 0.12,
+    "as_per_hsp": 1.2
    },
-   "confidence": "verified",
-   "note": "Mayhem's copy; Effervescence's attack speed and Peppermint's ally heal aren't counted"
+   "confidence": "approx",
+   "note": "Mayhem's copy; Effervescence counted, Peppermint's ally heal isn't"
   },
   "endless_hunger": {
    "id": 2517,
@@ -1743,13 +1944,16 @@
    ],
    "stats": {
     "ad": 65,
-    "omnivamp": 0.05
+    "omnivamp": 0.05,
+    "ah": 5
    },
    "effects": {
-    "tenacity": 0.2
+    "tenacity": 0.2,
+    "ah_per_bonus_ad": 0.13,
+    "ah_per_bonus_ad~ranged": 0.1
    },
-   "confidence": "verified",
-   "note": "Famine's haste from bonus AD and Feast's takedown omnivamp aren't counted"
+   "confidence": "approx",
+   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast's takedown omnivamp isn't"
   },
   "dusk_and_dawn": {
    "id": 2510,
@@ -1770,7 +1974,10 @@
     "spellblade_base_ad": 0.75,
     "spellblade_ap": 0.1,
     "spellblade_magic": 1,
-    "spellblade_cd": 1.5
+    "spellblade_cd": 1.5,
+    "spellblade_heal_ap": 0.1,
+    "spellblade_heal_bonus_hp": 0.03,
+    "spellblade_onhit": 1
    },
    "confidence": "approx",
    "note": "the spellblade's heal and second on-hit aren't counted"
@@ -1788,14 +1995,15 @@
     "crit": 0.25
    },
    "effects": {
-    "lifeline_flat": 700,
+    "lifeline_flat_b1": 400,
+    "lifeline_flat_b18": 700,
     "lifeline_duration": 3,
     "lifeline_threshold": 0.3,
     "shield_ranged": 0.8
    },
    "confidence": "approx",
    "group": "lifeline",
-   "note": "level 18 shield"
+   "note": "Lifeline 400, +30 per level from 9 (700 at 18); its attack-speed buff isn't counted"
   },
   "protoplasm": {
    "id": 2525,
@@ -1835,8 +2043,8 @@
    "effects": {
     "awe_hp_bonus_mana": 0.15
    },
-   "confidence": "verified",
-   "note": "Fimbulwinter's shield isn't counted Awe from the wiki; Manaflow's grown mana and the transformed item are not modeled."
+   "confidence": "approx",
+   "note": "Mana Charge stacks aren't counted (only the item's own mana); its Fimbulwinter counts the full mana"
   },
   "dawncore": {
    "id": 6621,
@@ -1869,9 +2077,13 @@
     "ah": 15,
     "mana_regen": 1.5
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "mark and ally damage aren't counted"
+   "effects": {
+    "immob_vuln": 0.07,
+    "immob_vuln_duration": 4,
+    "immob_ah": 20
+   },
+   "confidence": "approx",
+   "note": "Control: 20 ability haste for abilities that immobilize. Command: immobilizing an enemy champion marks it 7% Vulnerable for 4 s (counted for your own damage; allies' damage isn't simulated)."
   },
   "mikaels": {
    "id": 3222,
@@ -1887,9 +2099,13 @@
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.12
+    "heal_shield_power": 0.12,
+    "active_cd": 120,
+    "active_heal_l1": 100,
+    "active_heal_l18": 250
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Purify: an ally champion is cleansed and healed 100 to 250 (by level, bin AmountToHeal), 120 s cooldown; counted in heal_shield_out on cooldown once the fight is on (assumes an ally needs it each time), never on yourself."
   },
   "knights_vow": {
    "id": 3109,
@@ -1905,7 +2121,8 @@
     "ah": 10
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "note": "Sacrifice (14% of your Worthy ally's damage taken redirected to you, heal for 12% of their damage to champions) isn't counted: allies aren't simulated."
   },
   "redemption": {
    "id": 3107,
@@ -1921,9 +2138,16 @@
     "mana_regen": 1
    },
    "effects": {
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "active_cd": 90,
+    "active_heal_l1": 150,
+    "active_heal_l18": 350,
+    "active_self": 1,
+    "active_max_hp_true": 0.1,
+    "active_radius": 550
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Intervention: 150 to 350 Health (by level, bin HealAmount) to allies and 10% max Health true damage to enemy champions in 550, 90 s cooldown; the 2.5 s delay isn't modeled. The heal counts once in heal_shield_out (you are in the circle)."
   },
   "bandlepipes": {
    "id": 2524,
@@ -1974,8 +2198,15 @@
     "ah": 20,
     "mana_regen": 1.25
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "soul_rate": 0.3,
+    "soul_conversion": 1,
+    "soul_min": 10,
+    "soul_max_l1": 80,
+    "soul_max_l18": 250
+   },
+   "confidence": "approx",
+   "note": "Soul Siphon: 30% of pre-mitigation damage to champions becomes Soul Charges, at most 80 + 10 per level (bin MaxCharges, not in the tooltip); healing or shielding an ally spends them all to heal that ally (from 10). Heal and Shield Power counted on that heal (unconfirmed)."
   },
   "moonstone": {
    "id": 6617,
@@ -1991,8 +2222,12 @@
     "ah": 20,
     "mana_regen": 1.25
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "ally_chain_heal": 0.3,
+    "ally_chain_shield": 0.35
+   },
+   "confidence": "approx",
+   "note": "Starlit Grace: healing or shielding an ally chains 30% of a heal / 35% of a shield to another ally (not you), counted in heal_shield_out for abilities whose text names allies and support item actives."
   },
   "ardent_censer": {
    "id": 3504,
@@ -2008,9 +2243,13 @@
    },
    "effects": {
     "ms_pct": 0.04,
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "censer_as": 0.25,
+    "censer_onhit": 20,
+    "censer_duration": 6
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Sanctify: healing or shielding an ally gives you both 25% attack speed and 20 magic on-hit for 6 s; your half counted, the ally's damage isn't simulated."
   },
   "locket": {
    "id": 3190,
@@ -2026,8 +2265,15 @@
     "mr": 30,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "active_cd": 75,
+    "active_shield_b1": 290,
+    "active_shield_b18": 360,
+    "active_shield_duration": 2.5,
+    "active_self": 1
+   },
+   "confidence": "approx",
+   "note": "Devotion: nearby allies and you get a 290 shield, +7 per level from 9 (360 at 18, bin ShieldAmount), 75 s cooldown in Mayhem (90 elsewhere); it decays over 2.5 s, counted as a full 2.5 s shield. Counted once in heal_shield_out."
   },
   "zekes": {
    "id": 3050,
@@ -2043,9 +2289,16 @@
     "mr": 25,
     "ah": 10
    },
-   "effects": {},
-   "confidence": "verified",
-   "note": "Frostfire Tempest isn't counted"
+   "effects": {
+    "trig_on": 13,
+    "trig_ult": 1,
+    "trig_around_me": 350,
+    "trig_flat": 150,
+    "trig_type": 1,
+    "trig_cd": 45
+   },
+   "confidence": "approx",
+   "note": "Frostfire Tempest: casting your ultimate starts a 350-radius storm around you for 5 s, 30 magic damage per second (counted as 150 at the cast to enemies within 350) and a 30% slow (not counted); the bin's 45 s cooldown isn't in the tooltip."
   },
   "shurelyas": {
    "id": 2065,
@@ -2079,9 +2332,11 @@
     "mana_regen": 0.75
    },
    "effects": {
-    "heal_shield_power": 0.08
+    "heal_shield_power": 0.08,
+    "hsp_pct_per_bonus_mana": 0.005
    },
-   "confidence": "verified"
+   "confidence": "approx",
+   "note": "Mana Charge stacks aren't counted (only the item's own mana); Harmony counted from that mana"
   },
   "boots_t1": {
    "id": 1001,
@@ -2202,7 +2457,8 @@
     "mr": 25
    },
    "effects": {
-    "lifeline_flat": 280,
+    "lifeline_flat_l1": 110,
+    "lifeline_flat_l18": 280,
     "lifeline_magic": 1,
     "lifeline_duration": 2.5,
     "lifeline_threshold": 0.3,
@@ -2210,7 +2466,7 @@
    },
    "confidence": "approx",
    "group": "lifeline",
-   "note": "level 18 shield"
+   "note": "Lifeline grows 110 to 280 with level"
   },
   "haunting_guise": {
    "id": 3147,
@@ -2223,10 +2479,11 @@
     "hp": 200
    },
    "effects": {
-    "damage_amp": 0.06
+    "ramp_amp_per_s": 0.02,
+    "ramp_amp_max": 0.06
    },
    "confidence": "approx",
-   "note": "Madness at its full 6% assumed"
+   "note": "Madness: +2% damage per second in combat, up to 6%"
   },
   "quicksilver_sash": {
    "id": 3140,
@@ -2304,7 +2561,8 @@
     "ad": 25
    },
    "effects": {
-    "cleave_ad": 0.4
+    "cleave_ad": 0.4,
+    "cleave_ad~ranged": 0.2
    },
    "confidence": "approx",
    "group": "hydra"
@@ -3002,12 +3260,21 @@
     "omnivamp": 0.15
    },
    "effects": {
-    "cleave_ad": 0.4,
-    "onhit_own_hp": 0.02
+    "cleave_ad": 0.8,
+    "cleave_own_hp": 0.02,
+    "trig_on": 1,
+    "trig_cd": 10,
+    "trig_ad": 1.6,
+    "trig_own_hp": 0.06,
+    "trig_splash_ad": 1.6,
+    "trig_splash_own_hp": 0.1,
+    "trig_radius": 450,
+    "trig_type": 0,
+    "trig_ranged": 0.5
    },
    "confidence": "approx",
    "group": "hydra",
-   "note": "its active isn't counted"
+   "note": "Ultra Cleave hits other enemies only; the empowered attack is used on cooldown"
   },
   "void_immolation": {
    "id": 223069,
@@ -3023,7 +3290,7 @@
    },
    "effects": {
     "aura_flat": 20,
-    "aura_bonus_hp": 0.025
+    "aura_bonus_hp": 0.035
    },
    "confidence": "approx",
    "note": "Desolate's explosion on kills isn't counted"
@@ -3045,6 +3312,98 @@
    "confidence": "approx",
    "group": "magical_opus",
    "note": "Time Stop isn't counted"
+  },
+  "muramana": {
+   "id": 3042,
+   "name": "Muramana",
+   "slot": "transformed",
+   "cost": 2900,
+   "roles": [
+    "ability_ad"
+   ],
+   "stats": {
+    "ad": 35,
+    "ah": 15,
+    "mana": 1000
+   },
+   "effects": {
+    "awe_ad_max_mana": 0.02,
+    "onhit_phys_max_mana": 0.012,
+    "trig_on": 2,
+    "trig_max_mana": 0.04,
+    "trig_max_mana~ranged": 0.03,
+    "trig_type": 0,
+    "trig_per_target": 1
+   },
+   "confidence": "approx",
+   "note": "Manamune after its Mana Charge stacks (the bin's full 1000 mana); Shock's ability hit counted once per cast per target"
+  },
+  "seraphs": {
+   "id": 3040,
+   "name": "Seraph's Embrace",
+   "slot": "transformed",
+   "cost": 2900,
+   "roles": [
+    "ap"
+   ],
+   "stats": {
+    "ap": 70,
+    "ah": 25,
+    "mana": 1000
+   },
+   "effects": {
+    "awe_ap_bonus_mana": 0.02,
+    "lifeline_max_mana": 0.18,
+    "lifeline_duration": 3,
+    "lifeline_threshold": 0.3
+   },
+   "confidence": "approx",
+   "group": "lifeline",
+   "note": "Archangel's Staff after its Mana Charge stacks (the bin's full 1000 mana)"
+  },
+  "fimbulwinter": {
+   "id": 3121,
+   "name": "Fimbulwinter",
+   "slot": "transformed",
+   "cost": 2400,
+   "roles": [
+    "tank"
+   ],
+   "stats": {
+    "hp": 550,
+    "ah": 15,
+    "mana": 1000
+   },
+   "effects": {
+    "awe_hp_bonus_mana": 0.15,
+    "trig_on": 5,
+    "trig_shield_flat": 180,
+    "trig_shield_max_mana": 0.081,
+    "trig_shield_duration": 3,
+    "trig_cd": 8
+   },
+   "confidence": "approx",
+   "note": "Winter's Approach after its Mana Charge stacks (the bin's full 1000 mana). Everlasting counted at its 80% stronger shield (more than one enemy champion near, as in teamfights), from max mana (its text says current mana) and on immobilizes only (melee slows aren't seen)"
+  },
+  "diadem_of_songs": {
+   "id": 2530,
+   "name": "Diadem of Songs",
+   "slot": "transformed",
+   "cost": 2250,
+   "roles": [
+    "support"
+   ],
+   "stats": {
+    "hp": 200,
+    "mana": 1000,
+    "mana_regen": 1
+   },
+   "effects": {
+    "heal_shield_power": 0.08,
+    "hsp_pct_per_bonus_mana": 0.005
+   },
+   "confidence": "approx",
+   "note": "Whispering Circlet after its Mana Charge stacks (the bin's full 1000 mana); Harmony counted, Consonance's ally heal isn't"
   }
  }
 }

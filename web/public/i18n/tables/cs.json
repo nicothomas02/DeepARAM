@@ -187,5 +187,7 @@
  "Top picker": "Nejčastěji bere",
  "The champion who picks this augment most often.": "Šampion, který tento augment bere nejčastěji.",
  "Used for": "Na co",
- "What it's for, in the Mayhem shop's own words.": "K čemu slouží, slovy samotného obchodu v Mayhem."
+ "What it's for, in the Mayhem shop's own words.": "K čemu slouží, slovy samotného obchodu v Mayhem.",
+ "Best with": "Nejlépe s",
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Tři nejlepší spoluhráči každého šampiona podle zvýšení win rate: o kolik víc spolu vyhrávají, než předpovídají jejich vlastní win rate. Jen spoluhráči, se kterými hraje aspoň v 0,8 % svých her (stejně jako na stránkách šampionů)."
 }

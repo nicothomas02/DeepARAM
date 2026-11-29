@@ -108,7 +108,15 @@
  "Engage locks enemies down for burst damage.": "Mở giao tranh khóa chặt địch cho sát thương dồn.",
  "A frontline peels for the carry.": "Tuyến đầu bảo vệ chủ lực.",
  "Crowd control groups enemies for area damage.": "Khống chế gom địch cho sát thương diện rộng.",
- "Best pairs": "Cặp đôi tốt nhất",
+ "Best partners": "Đồng đội hợp nhất",
  "All pairs": "Tất cả cặp đôi",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Bản {patch} đã ra. Cho đến khi có trận của ngày đầu, các số này là của bản {before}; tướng được thay đổi có nhãn Tăng sức mạnh hoặc Giảm sức mạnh."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Bản {patch} đã ra. Cho đến khi có trận của ngày đầu, các số này là của bản {before}; tướng được thay đổi có nhãn Tăng sức mạnh hoặc Giảm sức mạnh.",
+ "Anti-heal": "Giảm hồi máu",
+ "Who should build anti-heal and Serpent's Fang": "Ai nên mua đồ giảm hồi máu và Kiếm Ác Xà",
+ "Reaches the most enemies before they die": "Chạm tới nhiều kẻ địch nhất trước khi chúng chết",
+ "Best on your team": "Tốt nhất trong đội bạn",
+ "Top 10": "Top 10",
+ "Bottom 10": "10 cuối",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Xếp hạng theo tần suất sát thương của mỗi tướng chạm tới kẻ địch trước khi chúng chết trong các trận thật. Kiếm Ác Xà chỉ tính tướng sát thương vật lý, và tướng cận chiến giảm lá chắn nhiều hơn (50% so với 35%).",
+ "Add your teammates above to see who should build them.": "Thêm đồng đội ở trên để xem ai nên mua."
 }

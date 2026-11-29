@@ -80,5 +80,14 @@
  "A spinning ability per the wiki, so it deals more damage and comes back sooner.": "Podle wiki je to točivá schopnost, takže dává víc poškození a dřív se dobije.",
  "Can crit, and those crits heal too, so a crit build heals off this ability.": "Může kriticky zasáhnout a tyto kritické zásahy také léčí, takže kritický build se z této schopnosti léčí.",
  "While her Q is up she also gets 100 attack range and 40% attack speed.": "Dokud běží její Q, získá také 100 dosahu útoku a 40 % rychlosti útoku.",
- "She can't cast her R while this augment's barrage is firing.": "Během palby tohoto vylepšení nemůže seslat své R."
+ "She can't cast her R while this augment's barrage is firing.": "Během palby tohoto vylepšení nemůže seslat své R.",
+ "While her Q is up she also gets 150 attack range and 75% attack speed.": "Dokud běží její Q, získá také 150 dosahu útoku a 75 % rychlosti útoku.",
+ "Her spiderlings are pets, so they hit harder and last longer.": "Její pavoučci jsou mazlíčci, takže udeří silněji a déle vydrží.",
+ "Her tentacles are pets, so they hit harder and last longer.": "Její chapadla jsou mazlíčci, takže udeří silněji a déle vydrží.",
+ "His saplings are pets, so they hit harder and last longer.": "Jeho sazeničky jsou mazlíčci, takže udeří silněji a déle vydrží.",
+ "His W health stacks are permanent, so he gains twice as many.": "Jeho zdravotní nálože z W jsou trvalé, takže jich získá dvakrát víc.",
+ "His passive aura deals damage over time, so it counts as a burn and each tick takes time off his basic abilities' cooldowns.": "Jeho pasivní aura dává poškození v čase, takže se počítá jako hoření a každý tik zkrátí přebíjení jeho základních schopností.",
+ "Her W traps deal damage over time, so they count as burns and each tick takes time off her basic abilities' cooldowns.": "Pasti z jejího W dávají poškození v čase, takže se počítají jako hoření a každý tik zkrátí přebíjení jejích základních schopností.",
+ "His saplings thrown into a bush deal damage over time, so they count as burns and each tick takes time off his basic abilities' cooldowns.": "Jeho sazeničky hozené do křoví dávají poškození v čase, takže se počítají jako hoření a každý tik zkrátí přebíjení jeho základních schopností.",
+ "In dragon form her E leaves a burning field, which counts as a burn, so each tick takes time off her basic abilities' cooldowns.": "V dračí podobě její E zanechá hořící plochu, která se počítá jako hoření, takže každý tik zkrátí přebíjení jejích základních schopností."
 }

@@ -65,7 +65,8 @@ type Builds = { builds: { champion: string; title: string; augments: string[]; w
 
 type DummyDps = { champions: { champion: string; dps: number }[] };
 /** Damage per second of each champion's simulated best build on a training dummy with the average enemy's
- *  max Health and resists, held at 50% Health (so missing-Health damage counts the same for everyone). */
+ *  max Health and resists: how fast it takes the dummy from full Health to zero (simulator/tools/build_dummy_dps.py),
+ *  so Health thresholds and executes count for the share of a kill they really cover. */
 export function topDps(n = 5) {
   const dummy = readRepoJson<DummyDps>("simulator/viewer/replay-data/dummy-dps.json");
   return (dummy?.champions ?? [])

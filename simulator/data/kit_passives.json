@@ -7,6 +7,12 @@
   },
   "why": "Phenomenal Evil: 300 AP of stacks assumed by level 18"
  },
+ "KogMaw": {
+  "effects": {
+   "attack_rate": 0.6
+  },
+  "why": "Attack rate from his own real games, not the caster rate (0.4): Kog'Maw is a ranged kit with no physical ability hits, but Bio-Arcane Barrage makes his attacks his main damage. In the 1,244 archived Mayhem games (66 Kog'Maw players) his team damage share gap is -2.0 points at 0.4, 0.0 at 0.55, +1.9 at 0.7 and +4.6 at 1.0, and his physical share (real 32.3%) is matched near 0.65 (27.5% at 0.4, 30.7% at 0.55, 33.3% at 0.7); 0.6 sits between the two (simulator/tools/archive_check.py, 2026-11-28)"
+ },
  "Senna": {
   "stats": {
    "ad_l1": 0,
@@ -317,5 +323,17 @@
    "ap_per_bonus_hp": 0.0333
   },
   "why": "Crimson Pact: 3.33% of bonus Health as ability power and 160% of ability power as bonus Health; the two do not stack with each other (League wiki: \"gains (3.333% bonus health) as ability power and (160% AP) as bonus health. These two bonuses do not stack with each other\"). Was not modeled (champion deep review 2026-11-28)"
+ },
+ "Xayah": {
+  "effects": {
+   "feather_duration": 6,
+   "feather_stacks_per_cast": 3,
+   "feather_stacks_max": 5,
+   "feather_stacks_duration": 8,
+   "feather_falloff": 0.05,
+   "feather_floor": 0.1,
+   "feather_crit_amp": 0.5
+  },
+  "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted"
  }
 }

@@ -106,5 +106,16 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "Bonus unter fertigen Builds",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Der Bonus unter fertigen Builds vergleicht das Item mit den anderen fertigen Builds seiner Champions, sodass ein Champion, dessen fertige Spiele einfach besser oder schlechter laufen, nicht für oder gegen das Item zählt. Platz {n} von {total} legendären Items danach."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "Der Bonus unter fertigen Builds vergleicht das Item mit den anderen fertigen Builds seiner Champions, sodass ein Champion, dessen fertige Spiele einfach besser oder schlechter laufen, nicht für oder gegen das Item zählt. Platz {n} von {total} legendären Items danach.",
+ "What it's built for": "Wofür es gebaut wird",
+ "#{rank} of {of}": "#{rank} von {of}",
+ "{v} alive": "{v} am Leben",
+ "{v} damage taken": "{v} erlittener Schaden",
+ "{v} damage blocked": "{v} abgewehrter Schaden",
+ "{v} healing": "{v} Heilung",
+ "{v} shielding": "{v} Schilde",
+ "{v} heals and shields": "{v} Heilung und Schilde",
+ "{v} crowd control": "{v} Massenkontrolle",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Wo dieser Gegenstand unter den zehn am häufigsten gehaltenen Gegenständen jedes Champions steht, bewertet danach, wofür seine Rolle Gegenstände baut: Der Simulator spielt seinen echten Build mit und ohne jeden Gegenstand, und die Mischung jeder Rolle aus Schaden, erlittenem Schaden, Massenkontrolle, Heilung und Schilden ist an echten Gegenstands-Siegraten angepasst (Patch {patch}). Eine Rolle, deren Mischung auf zwei Patches nicht besser ist als Schaden allein, wird nach Schaden bewertet.",
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Bestfall: Der Simulator setzt die aktive Fähigkeit dieses Gegenstands in jedem Kampf perfekt ein, daher ist sein Rang hier eine Obergrenze."
 }

@@ -1,0 +1,20 @@
+{
+ "Q": {
+  "evolutions": 106,
+  "items_only_below_90": 27,
+  "items_only_below_90_with_anvils": 2,
+  "games_non_item_115_no_evolve": 8
+ },
+ "W": {
+  "evolutions": 114,
+  "items_only_below_90": 4,
+  "items_only_below_90_with_anvils": 0,
+  "games_non_item_115_no_evolve": 15
+ },
+ "E": {
+  "evolutions": 100,
+  "items_only_below_90": 3,
+  "items_only_below_90_with_anvils": 2,
+  "games_non_item_115_no_evolve": 134
+ }
+}

@@ -10,7 +10,10 @@ describe("pairFits", () => {
   it("reads the archive's per-kind verdict", () => {
     expect(pairFits(purist, { ap: 0.02, ad: 0.98 })).toBe(false);
     expect(pairFits(purist, { ap: 0.99, ad: 0.01 })).toBe(true);
-    expect(pairFits(dual, { ap: 1, ad: 0 })).toBe(true);
+    // 11 of the 12 mages who built it were Kai'Sa: a verdict one champion carries is no verdict (null).
+    expect(pairFits(dual, { ap: 1, ad: 0 })).toBeNull();
+    expect(dual.classes?.ap?.top_builder_share).toBeGreaterThan(0.9);
+    expect(pairFits(dual, { ap: 0, ad: 1 })).toBe(true);
     expect(pairFits(dual, undefined)).toBeNull();
   });
 

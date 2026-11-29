@@ -106,5 +106,16 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "完整出装内的提升",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "完整出装内的提升把该装备与使用它的英雄的其他完整出装相比较，因此完整对局本身打得更好或更差的英雄不会对它有利或不利。按此标准在 {total} 件传说装备中排第 {n}。"
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "完整出装内的提升把该装备与使用它的英雄的其他完整出装相比较，因此完整对局本身打得更好或更差的英雄不会对它有利或不利。按此标准在 {total} 件传说装备中排第 {n}。",
+ "What it's built for": "为何而出",
+ "#{rank} of {of}": "{of}件中第{rank}",
+ "{v} alive": "存活{v}",
+ "{v} damage taken": "承受伤害{v}",
+ "{v} damage blocked": "抵挡伤害{v}",
+ "{v} healing": "治疗{v}",
+ "{v} shielding": "护盾{v}",
+ "{v} heals and shields": "治疗与护盾{v}",
+ "{v} crowd control": "控制{v}",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "此装备在每位英雄最常持有的十件装备中的排名，按该英雄定位出装的目的评估：模拟器以真实出装分别带与不带每件装备进行模拟，每种定位在伤害、承受伤害、控制、治疗和护盾上的权重按真实装备胜率拟合（版本{patch}）。若某定位的权重组合在两个版本上都不优于仅看伤害，则按伤害评估。",
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "最佳情况：模拟器在每场战斗中都完美使用此装备的主动效果，因此这里的排名是上限。"
 }

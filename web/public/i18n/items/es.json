@@ -106,5 +106,16 @@
  "AD": "AD",
  "AP": "AP",
  "boost among finished builds": "mejora entre builds terminadas",
- "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "La mejora entre builds terminadas compara el objeto con las otras builds completadas de sus campeones, así que un campeón cuyas partidas terminadas simplemente van mejor o peor no cuenta a favor ni en contra. Puesto {n} de {total} objetos legendarios según esto."
+ "The boost among finished builds compares the item with its champions' other completed builds, so a champion whose finished games simply go better or worse does not count for or against it. Ranked {n} of {total} legendary items on it.": "La mejora entre builds terminadas compara el objeto con las otras builds completadas de sus campeones, así que un campeón cuyas partidas terminadas simplemente van mejor o peor no cuenta a favor ni en contra. Puesto {n} de {total} objetos legendarios según esto.",
+ "What it's built for": "Para qué se construye",
+ "#{rank} of {of}": "n.º {rank} de {of}",
+ "{v} alive": "{v} con vida",
+ "{v} damage taken": "{v} daño recibido",
+ "{v} damage blocked": "{v} daño bloqueado",
+ "{v} healing": "{v} curación",
+ "{v} shielding": "{v} escudos",
+ "{v} heals and shields": "{v} curación y escudos",
+ "{v} crowd control": "{v} control de masas",
+ "Where this item ranks among each champion's ten most held items, judged on what that champion's role builds items for: the simulator runs its real build with and without each item, and each role's mix of damage, damage taken, crowd control, healing and shields is fitted on real item win rates (patch {patch}). A role whose mix doesn't beat damage alone on two patches is judged on damage.": "Dónde queda este objeto entre los diez objetos que más conserva cada campeón, según aquello para lo que su rol construye objetos: el simulador juega su build real con y sin cada objeto, y la mezcla de cada rol entre daño, daño recibido, control de masas, curación y escudos se ajusta con tasas de victoria reales de los objetos (parche {patch}). Un rol cuya mezcla no supera al daño solo en dos parches se juzga por daño.",
+ "Best case: the simulator uses this item's active perfectly in every fight, so its rank here is an upper bound.": "Mejor caso: el simulador usa el activo de este objeto a la perfección en cada pelea, así que su puesto aquí es un límite superior."
 }

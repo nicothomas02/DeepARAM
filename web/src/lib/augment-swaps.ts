@@ -55,6 +55,9 @@ export function augmentSwaps(
   nameOf: (id: number) => string | undefined,
   upgradeIds: number[],
   typeShare?: { ap: number; ad: number },
+  /** The owner's picks for this champion by augment id (engine OWNER_AUGMENT_ITEMS): they replace that augment's
+   *  style tip (Aurora with Ethereal Weapon: Nashor's Tooth, not Dusk and Dawn). */
+  ownerItems: Record<number, number[]> = {},
 ): AugmentSwap[] {
   const out: AugmentSwap[] = [];
   const has = new Set(build);
@@ -72,6 +75,8 @@ export function augmentSwaps(
     const pick = fit
       .filter((r) => r.pickRate >= 0.25 * top && !has.has(r.items[0]))
       .sort((a, b) => (b.deepScore ?? 0) - (a.deepScore ?? 0))[0];
+    const mine = ids.flatMap((i) => ownerItems[i] ?? []).find((i) => !has.has(i) && nameOf(i));
+    if (mine !== undefined) { if (!out.some((o) => o.item === mine)) out.push({ augments: ids, item: mine, kind: "style", why: c.why }); continue; }
     if (pick && !out.some((o) => o.item === pick.items[0])) out.push({ augments: ids, item: pick.items[0], kind: "style", why: c.why });
   }
   // One item per augment: its most followed one the build doesn't already hold. The tip's share comes from all
@@ -89,7 +94,7 @@ export function augmentSwaps(
   for (const c of [...ITEM_CHANGERS].sort((x, y) => y.rate - x.rate)) {
     const ids = c.ids.filter((i) => own.has(i));
     // ...and only on a kind of champion the pattern holds on, where the archive measured that (pairFits).
-    if (ids.length && !tipped.has(ids[0]) && !has.has(c.item) && nameOf(c.item) && !out.some((o) => o.item === c.item) && holds(c, ids) && pairFits(c, typeShare) !== false) {
+    if (ids.length && !tipped.has(ids[0]) && !ids.some((i) => ownerItems[i]) && !has.has(c.item) && nameOf(c.item) && !out.some((o) => o.item === c.item) && holds(c, ids) && pairFits(c, typeShare) !== false) {
       out.push({ augments: ids, item: c.item, kind: "style", why: c.why });
       tipped.add(ids[0]);
     }
