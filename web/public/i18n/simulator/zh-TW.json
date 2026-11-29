@@ -285,5 +285,14 @@
  "Superfans: a 5th augment and level cap 21": "Superfans：第5個強化，等級上限21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "敵人等級（1-18；Superfans 為21）；其生命、抗性和傷害由等級和出裝決定",
  "The recommended build isn't available here.": "此處無法使用推薦出裝。",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等級（1-18；主打樂團 Superfans 為21）"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等級（1-18；主打樂團 Superfans 為21）",
+ "Realistic": "真實",
+ "Simple": "簡單",
+ "Simple fight": "簡單戰鬥",
+ "Simple fight: every realism factor is off.": "簡單戰鬥：所有真實性因素皆已關閉。",
+ "The default setup averaged {v} in a Realistic fight.": "預設設定在真實戰鬥中平均為 {v}。",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what}（相較真實預設）",
+ "Only Realistic fights can go to The Kitchen.": "只有真實戰鬥可以提交到 The Kitchen。",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "像真實玩家一樣打團：反應有延遲，時機與判斷不完美，也不知道接下來會發生什麼。預設選項。",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "關閉所有真實性因素的純計算，例如完美的裝備時機（中婭剛好擋在致命一擊上）。最適合比較原始數值。"
 }
