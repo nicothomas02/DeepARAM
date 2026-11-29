@@ -451,6 +451,16 @@ describe("build engine", () => {
     expect(run([]).rules).not.toContain("converterItems");
   }, 30_000);
 
+  it("no sell tip on an off-type item while ADAPt or EscAPADe makes it work (sellMismatch: Rengar's Lich Bane)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Rengar")!;
+    const run = (taken: number[]) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Rengar", items: [3145, 3100, 3158], gold: 1500, level: 11, t: 480 }, taken });
+    expect(run([2083, 1237, 1205]).tips.some((t) => t.kind === "sell")).toBe(false);
+    // without a converter the Lich Bane is off-type for Rengar and gets the tip
+    expect(run([2083, 1237]).tips.some((t) => t.kind === "sell" && t.item === 3100)).toBe(true);
+  }, 60_000);
+
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

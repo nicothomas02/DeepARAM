@@ -49,5 +49,7 @@
  "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.": "運命の武器の実際の試合から。高いスコアは武器として好成績だったことを示しますが、それを選ぶ試合やプレイヤーによる場合もあります。相関であり、勝利の原因の証明ではありません。",
  "How the best item does on this champion, 0 to 100 against every champion's best item: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.": "このチャンピオンでの最良アイテムの成績。全チャンピオンの最良アイテムと比べて0〜100：武器としての勝率がこのオーグメントでの普段の勝率をどれだけ上回るかで、試合数が多いほど信頼度が上がります。",
  "The second-best item to make the Weapon for this champion.": "このチャンピオンで武器にする2番目に良いアイテム。",
- "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "各チャンピオンの運命の武器に最適なアイテム。オーグメントの実際の試合から、よく武器にするアイテムのうち普段より最も勝っているもの。"
+ "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "各チャンピオンの運命の武器に最適なアイテム。オーグメントの実際の試合から、よく武器にするアイテムのうち普段より最も勝っているもの。",
+ "Simulated pick": "シミュレーターの選択",
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "推定：シミュレーターでこのチャンピオンの役割（ダメージ、回復とシールド、または受けたダメージ）に最も効く「運命の武器」のステータスを持つアイテム（このチャンピオンが作るアイテムの中から）。運命のステータスだけを評価し、アイテム自体は評価しません。"
 }

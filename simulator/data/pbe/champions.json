@@ -2593,7 +2593,8 @@
     "effects": {
      "weapons": 1,
      "weapon_ammo": 50,
-     "weapon_q_ammo": 10
+     "weapon_q_ammo": 10,
+     "attack_rate": 0.45
     }
    }
   },
@@ -2805,7 +2806,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.4
+    }
+   }
   },
   {
    "id": "AurelionSol",
@@ -13670,7 +13676,8 @@
      "stack_on": 1,
      "stack_max": 3,
      "stack_duration": 2.5,
-     "stack_as": 0.43
+     "stack_as": 0.43,
+     "attack_rate": 0.6
     }
    }
   },
@@ -14351,7 +14358,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.45
+    }
+   }
   },
   {
    "id": "Karma",
@@ -25937,26 +25949,15 @@
      },
      "hits": [
       {
-       "type": "physical",
-       "calc": "BaseDamageCalculation",
-       "scaling": {
-        "const": 170.0,
-        "bonus_ad": 0.6
-       },
-       "target": "flat",
+       "alt": false,
        "per_second": false,
-       "alt": false
-      },
-      {
+       "target": "flat",
        "type": "true",
        "calc": "EmpoweredDamageCalculation",
        "scaling": {
         "const": 204.0,
         "bonus_ad": 0.72
-       },
-       "target": "flat",
-       "per_second": false,
-       "alt": true
+       }
       }
      ],
      "mode_overrides": [],
@@ -34694,7 +34695,12 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.6
+    }
+   }
   },
   {
    "id": "Udyr",
@@ -39698,6 +39704,48 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list"
+     ],
+     "variants": [
+      {
+       "slot": "W",
+       "name": "Arc of Ruin",
+       "rank": 5,
+       "cooldown": 10.0,
+       "cast_time": 0.0,
+       "cc": {
+        "type": "slow",
+        "duration": 1.0,
+        "amount": 0.3
+       },
+       "cost": 60.0,
+       "targeting": "Location",
+       "area": "aoe",
+       "duration": 1.0,
+       "geometry": {
+        "shape": "circle",
+        "range": 1150.0,
+        "radius": 150.0,
+        "width": 0.0,
+        "angle": 0.0,
+        "speed": 2150,
+        "on_self": false
+       },
+       "hits": [
+        {
+         "alt": false,
+         "per_second": false,
+         "target": "flat",
+         "calc": "Calc_RW_Damage",
+         "type": "magic",
+         "scaling": {
+          "const": 480.0,
+          "bonus_ad": 1.2,
+          "ap": 0.75
+         }
+        }
+       ],
+       "notes": []
+      }
      ]
     },
     {
@@ -39756,7 +39804,16 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "crit_bonus_magic": 0.1,
+     "crit_bonus_magic_per_ap": 0.001,
+     "r_form": 15.0,
+     "r_form_cdr": 0.8,
+     "attack_rate": 0.5
+    }
+   }
   },
   {
    "id": "Yuumi",
