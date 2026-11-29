@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "Controlul de grup adună inamicii pentru daune în zonă.",
  "Best partners": "Cei mai buni parteneri",
  "All pairs": "Toate perechile",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch-ul {patch} a apărut. Până sosesc meciurile din prima zi, aceste cifre sunt din patch-ul {before}; campionii modificați sunt marcați Întărit sau Slăbit."
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "Patch-ul {patch} a apărut. Până sosesc meciurile din prima zi, aceste cifre sunt din patch-ul {before}; campionii modificați sunt marcați Întărit sau Slăbit.",
+ "Anti-heal": "Anti-vindecare",
+ "Who should build anti-heal and Serpent's Fang": "Cine ar trebui să cumpere anti-vindecare și Colțul șarpelui",
+ "Reaches the most enemies before they die": "Ajunge la cei mai mulți inamici înainte să moară",
+ "Best on your team": "Cel mai bun din echipa ta",
+ "Top 10": "Top 10",
+ "Bottom 10": "Ultimii 10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordonat după cât de des daunele fiecărui campion ajung la inamici înainte să moară, în meciuri reale. Colțul șarpelui ia în calcul doar campionii cu daune fizice, iar campionii de corp la corp reduc mai mult scuturile (50% față de 35%).",
+ "Add your teammates above to see who should build them.": "Adaugă-ți coechipierii mai sus ca să vezi cine ar trebui să le cumpere."
 }

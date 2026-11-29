@@ -110,5 +110,13 @@
  "Crowd control groups enemies for area damage.": "CCで敵をまとめて範囲ダメージにつなげる。",
  "Best partners": "相性の良い味方",
  "All pairs": "全ペア",
- "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "パッチ{patch}が配信されました。初日の試合データが入るまで、この数値はパッチ{before}のものです。変更されたチャンピオンには「強化」「弱体化」の印が付きます。"
+ "Patch {patch} is out. Until its first day of games is in, these numbers are from Patch {before}; champions it changed are marked Buffed or Nerfed.": "パッチ{patch}が配信されました。初日の試合データが入るまで、この数値はパッチ{before}のものです。変更されたチャンピオンには「強化」「弱体化」の印が付きます。",
+ "Anti-heal": "回復阻害",
+ "Who should build anti-heal and Serpent's Fang": "回復阻害と毒蛇の牙は誰が買うべきか",
+ "Reaches the most enemies before they die": "倒れる前の敵に最も多く攻撃が届く",
+ "Best on your team": "チーム内で最適",
+ "Top 10": "トップ10",
+ "Bottom 10": "ワースト10",
+ "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "実際の試合で、各チャンピオンのダメージが倒れる前の敵にどれだけ届いたかで順位付け。毒蛇の牙は物理ダメージのチャンピオンのみが対象で、近接チャンピオンはシールドをより大きく削ります（35%に対して50%）。",
+ "Add your teammates above to see who should build them.": "上にチームメイトを追加すると、誰が買うべきかがわかります。"
 }
