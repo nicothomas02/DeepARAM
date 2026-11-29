@@ -247,6 +247,7 @@ def main():
     args = ap.parse_args()
     if not args.root:
         sys.exit("No League client found; pass --root")
+    os.makedirs(args.out, exist_ok=True)
     final = os.path.join(args.root, "Game", "DATA", "FINAL", "Champions")
     wads = {os.path.basename(p)[:-len(".wad.client")].lower(): p
             for p in glob.glob(os.path.join(final, "*.wad.client"))

@@ -264,7 +264,8 @@ const effects = {
   beam(L, e, q, from, to, g, age, u, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k) {
     const src = q.src ? V.a.copy(q.src) : V.a.copy(from);
     let end = null;
-    if (q.role === "missile" && to && q.dur > 0) end = V.b.lerpVectors(from, to, Math.min(1, Math.max(0, q.t) / q.dur));
+    // A missile's beam reaches its head; one fired after a charge-up (q.early) spans its whole path at once.
+    if (q.role === "missile" && to && q.dur > 0 && !q.early) end = V.b.lerpVectors(from, to, Math.min(1, Math.max(0, q.t) / q.dur));
     else if (q.end) end = V.b.copy(q.end);
     else if (to) end = V.b.copy(to);
     else if (q.src) end = V.b.copy(from);

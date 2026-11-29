@@ -614,9 +614,10 @@ RENAME = {
 # Missiles that stop on the first champion they hit although their spell doesn't say so (a script ends
 # them): Thresh's hook (wiki: "stopping at the first enemy hit").
 STOP_ON_HIT = {"thresh": "Q"}
-# Missile effects that start with the cast rather than when it ends: Lux's R charges for its 1 second
-# delay (the red line) and then fires (wiki: "After a 1 second delay").
-EARLY = {"lux": "R"}
+# Missile effects with the charge-up built in: seconds from the effect's start to when it fires.
+# Lux's R draws its 1 second delay (the red line) and then the beam (wiki: "After a 1 second delay";
+# the bin's beam emitters start at 1.0 s). The replay lines the firing up with the sim's cast end.
+EARLY = {"lux": {"R": 1.0}}
 
 
 def ability_names(alias):
@@ -694,9 +695,9 @@ def build_champion(dump, meshes_dir, alias=""):
     for slot in stops:
         if "missile" in slots.get(slot, {}):
             slots[slot]["stop"] = 1
-    for slot in EARLY.get(alias, ""):
+    for slot, lead in EARLY.get(alias, {}).items():
         if "missile" in slots.get(slot, {}):
-            slots[slot]["early"] = 1
+            slots[slot]["early"] = lead
     return ch, slots
 
 
@@ -805,6 +806,13 @@ def main():
             size, roles = res
             total += size
             index["champions"][alias] = alias + ".json"
+            # Abilities whose missile ends on the first champion hit, for the 2D replay too (it reads
+            # only this small index, not the effect files).
+            stops = sorted(s for s, r in roles.items() if "stop" in r)
+            if stops:
+                index.setdefault("stop", {})[alias] = stops
+            else:
+                index.get("stop", {}).pop(alias, None)
             print(f"{alias}: {size // 1024} KB {roles}")
     # Mayhem's own effects the replay shows (Poro Charge's stampede), from the mode's bin.
     if not args.only or "mayhem" in args.only:
