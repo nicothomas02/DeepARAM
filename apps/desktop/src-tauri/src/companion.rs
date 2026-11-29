@@ -263,7 +263,9 @@ fn send(app: &AppHandle, script: String) {
         .title("DeepARAM")
         .inner_size(420.0, 680.0)
         .min_inner_size(320.0, 420.0)
-        .focused(false);
+        .focused(false)
+        // The page's owner switch (window.DEEPARAM_OWNER): his augment ranking instead of the public offer view.
+        .initialization_script(if crate::owner_pc(app.clone()) { "window.DEEPARAM_OWNER = true;" } else { "" });
     // Drawn on the processor unless the player turns the graphics card on: a few lines of text don't need it, and
     // the game keeps the whole card. WebView2 only takes other options in a profile of its own, so this window gets
     // its own folder (its saved choices, like Feeling lucky, live there).

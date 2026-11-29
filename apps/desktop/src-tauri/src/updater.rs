@@ -153,7 +153,7 @@ fn quiet(app: &AppHandle) -> bool {
 /// features (Nico 2026-11-27).
 #[cfg(windows)]
 fn owner_pc(app: &AppHandle) -> bool {
-    app.path().app_data_dir().is_ok_and(|d| d.join("record-offers").exists())
+    app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d))
 }
 
 #[cfg(windows)]

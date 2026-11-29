@@ -122,7 +122,7 @@ pub fn file_last_game(app: &AppHandle) {
 
 fn recording_dir(app: &AppHandle) -> Option<std::path::PathBuf> {
     let base = app.path().app_data_dir().ok()?;
-    base.join("record-offers").exists().then(|| base.join("offers"))
+    crate::owner_dir(&base).then(|| base.join("offers"))
 }
 
 /// A whole new view (champion select, the game, the review). A new champion select starts a new game's list.
@@ -439,7 +439,7 @@ fn serve(app: &AppHandle, mut stream: TcpStream, token: &str) {
 /// the PC a new address, where the phone can look names up).
 pub fn start(app: &AppHandle) {
     let Ok(dir) = app.path().app_data_dir() else { return };
-    if dir.join("record-offers").exists() {
+    if crate::owner_dir(&dir) {
         let _ = std::fs::create_dir_all(dir.join("offers"));
         *RECORD.lock().unwrap() = Some(dir.join("offers").join("screens.jsonl"));
     }

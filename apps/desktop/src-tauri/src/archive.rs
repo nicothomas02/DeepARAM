@@ -129,12 +129,19 @@ impl Git {
     fn run(&self, cwd: &Path, args: &[&str]) -> Result<String, String> {
         let user = format!("user.name={}", COMMITTER.0);
         let mail = format!("user.email={}", COMMITTER.1);
-        let out = hidden(Command::new(&self.exe).current_dir(cwd).args(["-c", &self.header, "-c", &user, "-c", &mail]).args(args))
-            .output()
-            .map_err(|e| format!("git {}: {e}", args[0]))?;
+        let out = hidden(
+            Command::new(&self.exe).current_dir(cwd).args(["-c", &self.header, "-c", &user, "-c", &mail]).args(args),
+        )
+        .output()
+        .map_err(|e| format!("git {}: {e}", args[0]))?;
         if !out.status.success() {
-            let err = String::from_utf8_lossy(if out.stderr.is_empty() { &out.stdout } else { &out.stderr }).to_string();
-            return Err(format!("git {}: {}", args[0], err.trim().chars().rev().take(300).collect::<String>().chars().rev().collect::<String>()));
+            let err =
+                String::from_utf8_lossy(if out.stderr.is_empty() { &out.stdout } else { &out.stderr }).to_string();
+            return Err(format!(
+                "git {}: {}",
+                args[0],
+                err.trim().chars().rev().take(300).collect::<String>().chars().rev().collect::<String>()
+            ));
         }
         Ok(String::from_utf8_lossy(&out.stdout).to_string())
     }
@@ -174,7 +181,8 @@ fn sync(app: &AppHandle) -> Result<(), String> {
     let offers = base.join("offers").join("offers.jsonl");
     // what this PC already sent: no git at all when nothing is new
     let sent_path = base.join("archive-sent.json");
-    let sent: Value = fs::read_to_string(&sent_path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
+    let sent: Value =
+        fs::read_to_string(&sent_path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
     let has = |k: &str, id: u64| sent[k].as_array().is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(id)));
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
     let todo: Vec<u64> = ids.iter().copied().filter(|&id| !has("games", id) || !has("timelines", id)).collect();
@@ -182,7 +190,10 @@ fn sync(app: &AppHandle) -> Result<(), String> {
         return Ok(());
     }
     let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
-    let header = format!("http.extraHeader=Authorization: Basic {}", crate::sharing::base64(format!("x-access-token:{token}").as_bytes()));
+    let header = format!(
+        "http.extraHeader=Authorization: Basic {}",
+        crate::sharing::base64(format!("x-access-token:{token}").as_bytes())
+    );
     let dir = app.path().app_local_data_dir().map_err(|e| e.to_string())?.join("archive-repo");
     let git = Git { dir, header, exe: program("git", r"C:\Program Files\Git\cmd\git.exe") };
     let mut tries = 0;
@@ -206,7 +217,9 @@ fn sync(app: &AppHandle) -> Result<(), String> {
             let timeline = if in_tls {
                 None
             } else {
-                lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}")).ok().filter(|t| t["frames"].as_array().is_some_and(|f| !f.is_empty()))
+                lcu.get(&format!("/lol-match-history/v1/game-timelines/{id}"))
+                    .ok()
+                    .filter(|t| t["frames"].as_array().is_some_and(|f| !f.is_empty()))
             };
             if !in_games {
                 let Ok(mut game) = lcu.get(&format!("/lol-match-history/v1/games/{id}")) else { continue };

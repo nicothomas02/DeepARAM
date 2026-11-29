@@ -147,9 +147,18 @@ struct Saved {
 /// Which key Flash goes on in recommended spell pairs: "D" (default) or "F" (the tray's "Flash on F").
 /// The owner's PC (its `record-offers` file): the companion sets his defaults once (Top 5%, Feeling lucky; Nico
 /// 2026-11-28), and his later choices stick.
+/// The owner's data folder: only in the owner build (cargo feature "owner", DeepARAM-PC owner-app.yml) and only
+/// with its `record-offers` file. Every owner-only piece (win chance and surrender call, his augment ranking, the
+/// replay window, the phone companion, test recording, the archive backup, the private update feed) asks this, so
+/// the public build (release.yml, no feature) can't turn them on: Riot's rules for public apps,
+/// research/public-vs-owner-app-features-2026-11-29.md.
+pub(crate) fn owner_dir(base: &std::path::Path) -> bool {
+    cfg!(feature = "owner") && base.join("record-offers").exists()
+}
+
 #[tauri::command]
 fn owner_pc(app: AppHandle) -> bool {
-    app.path().app_data_dir().is_ok_and(|d| d.join("record-offers").exists())
+    app.path().app_data_dir().is_ok_and(|d| crate::owner_dir(&d))
 }
 
 /// One whole line appended to a recording in a single write, one writer at a time: `writeln!` on a file writes in
@@ -167,7 +176,7 @@ pub fn append_line(f: &mut std::fs::File, line: &str) -> std::io::Result<()> {
 #[tauri::command]
 fn shown_log(app: AppHandle, line: serde_json::Value) {
     let Ok(base) = app.path().app_data_dir() else { return };
-    if !base.join("record-offers").exists() {
+    if !crate::owner_dir(&base) {
         return;
     }
     let dir = base.join("offers");
@@ -252,7 +261,7 @@ fn set_full_screen(app: &AppHandle, ask: Option<bool>) {
     if let Some(win) = main_window(app) {
         let on = ask.unwrap_or_else(|| !win.is_fullscreen().unwrap_or(false));
         let _ = win.set_fullscreen(on);
-        let _ = win.eval(&format!("window.__appFull = {on};"));
+        let _ = win.eval(format!("window.__appFull = {on};"));
     }
 }
 
@@ -762,6 +771,17 @@ mod tests {
     #[test]
     fn page_script_has_the_platform_slot() {
         assert!(PAGE_SCRIPT.contains("DESKTOP_PLATFORM"));
+    }
+
+    #[test]
+    fn owner_parts_need_the_owner_build() {
+        let dir = std::env::temp_dir().join(format!("deeparam-owner-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(!owner_dir(&dir));
+        std::fs::write(dir.join("record-offers"), "").unwrap();
+        // The file alone turns nothing on in the public build.
+        assert_eq!(owner_dir(&dir), cfg!(feature = "owner"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

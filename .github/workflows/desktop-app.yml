@@ -45,6 +45,9 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
+          # The owner build (DeepARAM-PC owner-app.yml) is the same code with the "owner" feature.
+          cargo clippy --locked --all-targets --features owner -- -D warnings
+          cargo test --locked --features owner
       - name: Augment tracking gate (simulator, 300 runs per scenario; no wrong picks allowed)
         working-directory: crates/augtrack
         env:

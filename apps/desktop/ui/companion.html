@@ -156,6 +156,8 @@
   details.best > summary { cursor: pointer; list-style: none; } details.best > summary h2 { display: inline; } details.best > summary::-webkit-details-marker { display: none; } details.best > summary::before { content: "▸ "; } details.best[open] > summary::before { content: "▾ "; }
   svg.i, svg.arr { display: inline-block; width: 1em; height: 1em; margin: 0; vertical-align: -0.125em; flex: none; }
   .badge { display: inline-flex; align-items: center; gap: 5px; }
+  /* the public build's Popular / Combo / Kit badges */
+  .row.aug .badge { margin-right: 4px; } .badge img { width: 20px; height: 20px; border-radius: 50%; } .badge.gold { color: #1a1204; background: var(--gold); }
   .combo { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
   .combo .lbl { font-size: 12px; font-weight: 600; color: var(--gold); margin-right: 4px; }
   .combo .ci { display: inline-flex; line-height: 0; }
@@ -577,7 +579,7 @@
   }
   function setTaken(g, ids) {
     const had = getTaken(g);
-    for (const id of ids) if (!had.includes(id) && calls.length < 60) { calls.push({ t: Math.round(g.t ?? 0), kind: "aug", got: id, app: appCall }); appCall = null; }
+    for (const id of ids) if (!had.includes(id) && calls.length < 60) { calls.push({ t: Math.round(g.t ?? 0), kind: "aug", got: id, app: Array.isArray(appCall) ? (appCall.includes(id) ? id : appCall[0] ?? -1) : appCall }); appCall = null; }
     takenNow = { champ: g.champ, ids };
     try { localStorage.setItem("taken", JSON.stringify({ champ: g.champ, start: Date.now() / 1000 - g.t, ids })); } catch {}
     renderQuick();
@@ -699,7 +701,90 @@
   const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
       <span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span></div>`;
 
+  // The public build's offer (Riot's rules, research/public-vs-owner-app-features-2026-11-29.md): no augment win rates,
+  // DeepScore or points, no single pick, no reroll order, no Transmute number. Up to three cards highlighted with one
+  // word each (Popular, Combo, Kit), and "Often taken" in pick-rate order. The owner build (cargo feature "owner",
+  // window.DEEPARAM_OWNER) keeps his full ranking below.
+  const OWNER = window.DEEPARAM_OWNER === true;
+  let kitData = null;
+  const loadKit = () => kitData ?? (kitData = fetch(`${SITE}/data/kit-interactions.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  async function renderAugmentsPublic() {
+    const box = document.getElementById("augs");
+    if (!box || !game) return;
+    const [d0] = await Promise.all([loadPicks(), loadMech()]);
+    const ck = keyIn(d0?.champions, game.champ);
+    if (!d0 || !ck) { box.innerHTML = `<p class="note">No augment ranking for this champion yet.</p>`; return; }
+    const d = d0;
+    const taken = getTaken(game);
+    const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
+    const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
+    const ranked = rankAugments(d, ck, taken, tier);
+    const kit = await loadKit();
+    // Riot-friendly offer (Nico 2026-11-27; Riot: "Products cannot display win rates for Augments", apps may highlight
+    // but not dictate, and should widen the choices players make). No numbers and no single pick: up to three cards
+    // are highlighted with one word each, from data that isn't a result:
+    //   Popular  the card this champion's players take most often (pick rate on the champion)
+    //   Combo    pairs with an augment you took (augment pair rules; only that a pair exists and helps)
+    //   Kit      works with the champion's own abilities (hand-checked kit interactions)
+    // A hidden floor keeps a Combo or Kit card from being highlighted when players almost never take it next to the
+    // others on offer (pick rate under FLOOR x the most-taken card's). FLOOR and RARE are first values, checked
+    // offline (research/public-app-highlights), not fitted.
+    const FLOOR = 0.25, RARE = 0.5;
+    const rows = d.champions?.[ck] ?? [];
+    const pickOf = (id) => rows.find((r) => r[0] === id)?.[5] ?? 0;
+    const kitOf = (id) => kit?.champions?.[Object.keys(kit.champions).find((c) => c.toLowerCase() === String(ck).toLowerCase())]?.find((x) => x[0] === Number(id)) ?? null;
+    const byId = new Map(ranked.map((a) => [a.id, a]));
+    const onOffer = offer.filter((id) => !taken.includes(id));
+    const top = Math.max(0, ...onOffer.map(pickOf));
+    const popular = top > 0 ? onOffer.find((id) => pickOf(id) === top) : null;
+    const tagsOf = (id) => {
+      const a = byId.get(id) ?? {};
+      const k = kitOf(id);
+      const tags = [];
+      if (id === popular) tags.push(["Popular", "", "Taken most often by this champion's players among these cards"]);
+      if (a.mate != null && !a.conflict) tags.push(["Combo", "gold", `Works with ${name(a.mate)}, which you took`, a.mate]);
+      if (k) tags.push(["Kit", "green", `${k[2]}${k[1] ? "" : " (estimated)"}`]);
+      const ok = id === popular || (top > 0 && pickOf(id) >= FLOOR * top);
+      const rare = ok && id !== popular && top > 0 && pickOf(id) < RARE * top && tags.length > 0;
+      return { tags, ok, rare, conflict: a.conflict ?? null };
+    };
+    const offered = onOffer.map((id) => ({ id, ...tagsOf(id) }));
+    const lit = offered.filter((c) => c.ok && c.tags.length && !c.conflict).map((c) => c.id).slice(0, 3);
+    // For the review's "Followed the app": the highlighted cards.
+    if (offered.length) appCall = lit;
+    const badge = ([t, tone, , mate]) => `<span class="badge ${tone || "blue"}">${t === "Combo" ? `${ico("bolt")}${augIco(mate)}` : t === "Kit" ? icon(ck) : ""}${t}</span>`;
+    const card = (c) => {
+      const hover = [...c.tags.map((t) => t[2]), c.rare ? "Rare find: few players take it" : "", c.conflict ? `Conflicts: ${c.conflict}` : "", whatItDoes("augments", Number(c.id))].filter(Boolean).join("\n");
+      const on = lit.includes(c.id);
+      return `
+      <div class="row aug card${on ? " best" : ""}" data-r="${d.augments[c.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
+        ${augIcon(c.id)}
+        <div><div class="name">${esc(name(c.id))}${c.rare && on ? ` ${ico("star")}` : ""}</div>${c.conflict ? `<div class="cue sm red">${ico("warn")} Conflicts</div>` : on ? c.tags.map(badge).join(" ") : ""}</div>
+      </div>`;
+    };
+    // Not offered: this champion's most-taken augments (pick rate order), with their Combo and Kit words.
+    const shown = rows.map((r) => r[0]).filter((id) => !onOffer.includes(id) && !taken.includes(id) && !seen.has(id) && !PENTA[id]).sort((x, y) => pickOf(y) - pickOf(x)).slice(0, 8);
+    const row = (id) => {
+      const { tags } = tagsOf(id);
+      const t = tags.filter((x) => x[0] !== "Popular");
+      const hover = [...t.map((x) => x[2]), whatItDoes("augments", Number(id))].filter(Boolean).join("\n");
+      return `
+      <div class="row aug" data-r="${d.augments[id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
+        ${augIcon(id)}
+        <div><div class="name">${esc(name(id))}</div>${t.map(badge).join(" ")}</div>
+      </div>`;
+    };
+    // What you took, learned from the card you clicked (no tap needed): shown, nothing to press.
+    const took = taken.length ? `<div class="taken"><span class="tag">Taken</span>${taken.map((id) => `<span class="chip aug" data-r="${d.augments[id]?.[1] ?? ""}">${augIcon(id)}${esc(name(id))}</span>`).join("")}</div>` : "";
+    // Narrow window: the cards go first while they're up (most important on top).
+    document.querySelector(".cols")?.classList.toggle("offer-up", offered.length > 0);
+    box.innerHTML = `${took}
+      ${offered.length ? `<div class="offer">${offered.map(card).join("")}</div>` : ""}
+      ${shown.length ? `<details class="best"${bestOpen ? " open" : ""}><summary><h2>Often taken${offered.length ? ` <span class="tag">not offered</span>` : ""}</h2></summary><div class="${offered.length ? "dim" : ""}">${shown.map(row).join("")}</div></details>` : ""}`;
+  }
+
   async function renderAugments() {
+    if (!OWNER) return renderAugmentsPublic();
     const box = document.getElementById("augs");
     if (!box || !game) return;
     const [d0] = await Promise.all([loadPicks(), loadMech()]);
@@ -955,9 +1040,9 @@
         <section id="augSec"><h2 id="augHead">Augments</h2>
         <div id="augs"></div></section>
         </div>
-        <details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
+        ${!OWNER ? "" : `<details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
         <input id="augFind" type="search" placeholder="Find an augment" autocomplete="off" spellcheck="false">
-        <div id="bestRows"></div></details>`);
+        <div id="bestRows"></div></details>`}`);
       document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = e.target.value; filterBest(); });
       renderQuick();
       renderAugments();
@@ -983,7 +1068,7 @@
     // Redrawn only when it changes, to keep the window's work small during a game.
     if (ff.lastHtml !== ffHtml) { ff.lastHtml = ffHtml; ff.innerHTML = ffHtml; }
     const head = document.getElementById("augHead");
-    head.textContent = waiting ? "Augment at your next death" : pickNow ? "Pick now" : "Augments";
+    head.textContent = waiting ? "Augment at your next death" : pickNow ? (OWNER ? "Pick now" : "Augment offer") : "Augments";
     head.classList.toggle("now", pickNow);
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
@@ -999,7 +1084,7 @@
     if (setOffer(ids) && game) {
       renderAugments();
       const h = document.getElementById("augHead");
-      if (h && offer.length) { h.textContent = "Pick now"; h.classList.add("now"); }
+      if (h && offer.length) { h.textContent = OWNER ? "Pick now" : "Augment offer"; h.classList.add("now"); }
     }
   };
 

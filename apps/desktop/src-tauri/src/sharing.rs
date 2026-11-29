@@ -289,7 +289,8 @@ pub fn keep_offers(app: &AppHandle, game: GameOffers) {
         return;
     }
     let file = offers_file(app);
-    let mut all: Vec<GameOffers> = fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    let mut all: Vec<GameOffers> =
+        fs::read(&file).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
     all.push(game);
     let extra = all.len().saturating_sub(KEEP_OFFERS);
     all.drain(..extra);
@@ -365,7 +366,8 @@ pub fn watch(app: AppHandle) {
                 let s = sharing.state.lock().unwrap();
                 (s.sent.iter().copied().collect(), s.trends.iter().map(|t| t.id).collect())
             };
-            let me = lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
+            let me =
+                lcu.get("/lol-summoner/v1/current-summoner").ok().and_then(|s| s["puuid"].as_str().map(String::from));
             let (backfilled, seat_ok, offers_ok) = {
                 let s = sharing.state.lock().unwrap();
                 (s.backfilled, s.seat_ok, s.offers_ok)
@@ -882,7 +884,10 @@ mod tests {
         }
         assert!(anonymise(&game, Some("stranger"), None).unwrap().get("me").is_none());
         // The sharer's augment cards go with the seat, never without it.
-        let reads = GameOffers { start: 1_795_132_860, reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])] };
+        let reads = GameOffers {
+            start: 1_795_132_860,
+            reads: vec![(9, 3, vec![1012, 1205, 1044]), (14, 3, vec![1012, 1300, 1044])],
+        };
         let with = anonymise(&game, Some("abc-123"), Some(&reads)).unwrap();
         assert_eq!(with["offers"], json!([[9, 3, [1012, 1205, 1044]], [14, 3, [1012, 1300, 1044]]]));
         assert!(anonymise(&game, None, Some(&reads)).unwrap().get("offers").is_none());

@@ -127,7 +127,7 @@ fn publish(app: &AppHandle, events: Vec<augtrack::Event>) {
 /// offers/inputs.jsonl, so a recorded game can be replayed through the real tracker (crates/augtrack) in tests.
 fn input_log(app: &AppHandle, line: serde_json::Value) {
     let Ok(base) = app.path().app_data_dir() else { return };
-    if !base.join("record-offers").exists() {
+    if !crate::owner_dir(&base) {
         return;
     }
     let dir = base.join("offers");
@@ -143,7 +143,7 @@ fn input_log(app: &AppHandle, line: serde_json::Value) {
 fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
     static LAST: std::sync::Mutex<(f64, u32)> = std::sync::Mutex::new((f64::NEG_INFINITY, 0));
     let Ok(base) = app.path().app_data_dir() else { return };
-    if !base.join("record-offers").exists() {
+    if !crate::owner_dir(&base) {
         return;
     }
     let seen: Vec<_> = lines.iter().take(60).map(|l| serde_json::json!([l.text, l.x, l.y, l.w, l.h])).collect();
@@ -167,7 +167,7 @@ fn partial_read(app: &AppHandle, now: f64, lines: &[augscan::Line]) {
 
 fn record(app: &AppHandle, e: &augtrack::Event) {
     let Ok(base) = app.path().app_data_dir() else { return };
-    if !base.join("record-offers").exists() {
+    if !crate::owner_dir(&base) {
         return;
     }
     let dir = base.join("offers");
@@ -250,7 +250,8 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.next_sample = 0.0;
         s.result = None;
         s.reads.clear();
-        s.started = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        s.started =
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     }
     if scan_on(app) {
         let first = app.state::<Store>().update(|s| !std::mem::replace(&mut s.scan_hint_shown, true));
@@ -272,7 +273,13 @@ pub fn stop(app: &AppHandle) {
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.track = augtrack::Tracker::new();
-        (std::mem::take(&mut s.in_game), std::mem::take(&mut s.samples), s.result.take(), std::mem::take(&mut s.reads), s.started)
+        (
+            std::mem::take(&mut s.in_game),
+            std::mem::take(&mut s.samples),
+            s.result.take(),
+            std::mem::take(&mut s.reads),
+            s.started,
+        )
     };
     if was {
         crate::sharing::keep_offers(app, crate::sharing::GameOffers { start: started, reads });
@@ -493,10 +500,15 @@ fn scan(app: &AppHandle) {
         // each screen accepted (new or rerolled), for opt-in sharing (#838): [game seconds, level, cards]
         let gt = s.track.game_time().max(0.0).round() as u64;
         let level = s.level;
-        let offers: Vec<Vec<i64>> = s.track.events.iter().filter_map(|e| match e {
-            augtrack::Event::Offer(ids) => Some(ids.clone()),
-            _ => None,
-        }).collect();
+        let offers: Vec<Vec<i64>> = s
+            .track
+            .events
+            .iter()
+            .filter_map(|e| match e {
+                augtrack::Event::Offer(ids) => Some(ids.clone()),
+                _ => None,
+            })
+            .collect();
         for ids in offers {
             if s.reads.len() < MAX_READS {
                 s.reads.push((gt, level, ids));

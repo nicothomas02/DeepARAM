@@ -8,6 +8,11 @@ publish = false
 [build-dependencies]
 tauri-build = { version = "2.7", features = [] }
 
+[features]
+# The owner's build (DeepARAM-PC owner-app.yml): his win rates, chance to win, replay, phone, backup. Never in the
+# public release (release.yml builds without it).
+owner = []
+
 [dependencies]
 tauri = { version = "2.12", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2.5"

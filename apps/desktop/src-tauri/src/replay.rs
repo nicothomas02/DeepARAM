@@ -19,7 +19,7 @@ use tauri::{AppHandle, Manager, WebviewUrl, WebviewWindowBuilder};
 /// The recordings folder, on the owner's PC only.
 fn offers_dir(app: &AppHandle) -> Option<PathBuf> {
     let base = app.path().app_data_dir().ok()?;
-    base.join("record-offers").exists().then(|| base.join("offers"))
+    crate::owner_dir(&base).then(|| base.join("offers"))
 }
 
 /// A game folder's name: its game id, or "current" for the files of the game not yet filed (offers/ itself).
@@ -263,7 +263,7 @@ pub fn replay_png(app: AppHandle, id: String, name: String) -> Option<String> {
 #[tauri::command(async)]
 pub fn replay_history(app: AppHandle) -> Option<String> {
     let base = app.path().app_data_dir().ok()?;
-    base.join("record-offers").exists().then_some(())?;
+    crate::owner_dir(&base).then_some(())?;
     let dir = base.join("replay-history");
     let file = dir.join(HISTORY_PAGE);
     let stale = fs::metadata(&file)
@@ -282,7 +282,7 @@ pub fn replay_history(app: AppHandle) -> Option<String> {
 pub fn replay_history_part(app: AppHandle, name: String) -> Option<String> {
     history_part_name(&name).then_some(())?;
     let base = app.path().app_data_dir().ok()?;
-    base.join("record-offers").exists().then_some(())?;
+    crate::owner_dir(&base).then_some(())?;
     fs::read_to_string(base.join("replay-history").join(name)).ok()
 }
 
