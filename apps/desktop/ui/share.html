@@ -41,6 +41,7 @@
     <li>Champions, items, augments, runes and summoner spells</li>
     <li>Kills, deaths, damage, gold, game length and who won</li>
     <li>Which of the ten players you were (no name), so stats can follow how players improve on a champion</li>
+    <li>The augment cards DeepARAM read on your screen each round, rerolls included, so stats can learn how often each augment is offered</li>
   </ul>
 </div>
 <div class="box no">
@@ -59,7 +60,7 @@
 <script>
   const answer = (enabled) => {
     const ipc = window.__TAURI_INTERNALS__;
-    if (ipc) ipc.invoke("share_choice", { enabled }).catch(() => window.close());
+    if (ipc) ipc.invoke("share_choice", { enabled, offers: enabled }).catch(() => window.close());
     else window.close();
   };
   document.getElementById("yes").addEventListener("click", () => answer(true));
