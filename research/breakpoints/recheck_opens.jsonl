@@ -1,0 +1,423 @@
+{"aug": "1030", "champ": "amumu", "alts": [3102, 4628], "gain": 2.7, "item": 4629, "slot": 4, "vs": 6696, "skip": "path differs"}
+{"aug": "1030", "champ": "braum", "alts": [3102, 3157, 3116], "gain": 7.5, "item": 2522, "slot": 2, "vs": 3083, "none": -3.1, "with": -0.8}
+{"aug": "1030", "champ": "blitzcrank", "alts": [3504, 3116], "gain": 5.9, "item": 6621, "slot": 2, "vs": 3119, "none": -5.0, "with": -3.6}
+{"aug": "1030", "champ": "annie", "alts": [], "gain": 4.9, "item": 2522, "slot": 2, "vs": 6653, "none": -6.7, "with": -5.9}
+{"aug": "1030", "champ": "alistar", "alts": [], "gain": 2.9, "item": 2065, "slot": 3, "vs": 2502, "none": 4.2, "with": 4.9}
+{"aug": "1030", "champ": "ekko", "alts": [], "gain": 7.0, "item": 2522, "slot": 2, "vs": 4645, "none": -9.5, "with": -9.1}
+{"aug": "1030", "champ": "evelynn", "alts": [2522], "gain": 20.5, "item": 6657, "slot": 3, "vs": 3089, "none": -15.4, "with": -16.7}
+{"aug": "1030", "champ": "chogath", "alts": [], "gain": 2.2, "item": 6616, "slot": 3, "vs": 2502, "none": 3.4, "with": 4.4}
+{"aug": "1030", "champ": "katarina", "alts": [3137, 2503, 4629], "gain": 5.8, "item": 6655, "slot": 4, "vs": 6333, "skip": "path differs"}
+{"aug": "1030", "champ": "jax", "alts": [], "gain": 8.5, "item": 2522, "slot": 3, "vs": 6333, "none": -9.0, "with": -1.2}
+{"aug": "1030", "champ": "karma", "alts": [], "gain": 2.9, "item": 8010, "slot": 4, "vs": 3118, "none": -0.1, "with": -1.2}
+{"aug": "1030", "champ": "kassadin", "alts": [], "gain": 2.3, "item": 4646, "slot": 2, "vs": 3003, "none": 5.9, "with": 4.2}
+{"aug": "1030", "champ": "kayle", "alts": [], "gain": 2.7, "item": 2503, "slot": 2, "vs": 2510, "none": -5.0, "with": -4.8}
+{"aug": "1030", "champ": "kogmaw", "alts": [4005, 124011], "gain": 4.5, "item": 8010, "slot": 3, "vs": 3085, "none": -16.6, "with": -13.7}
+{"aug": "1030", "champ": "locke", "alts": [], "gain": 8.3, "item": 2522, "slot": 2, "vs": 4645, "none": -11.4, "with": -11.4}
+{"aug": "1030", "champ": "maokai", "alts": [3102, 3152], "gain": 4.6, "item": 2522, "slot": 3, "vs": 2502, "none": 3.6, "with": 4.2}
+{"aug": "1030", "champ": "milio", "alts": [], "gain": 6.3, "item": 3102, "slot": 4, "vs": 123430, "none": 0.4, "with": -1.3}
+{"aug": "1030", "champ": "morgana", "alts": [], "gain": 2.4, "item": 6621, "slot": 4, "vs": 3116, "none": 4.8, "with": 4.5}
+{"aug": "1030", "champ": "nami", "alts": [], "gain": 4.8, "item": 3102, "slot": 4, "vs": 123430, "none": 1.2, "with": -1.0}
+{"aug": "1030", "champ": "rakan", "alts": [3157, 2522, 124011], "gain": 13.9, "item": 3102, "slot": 3, "vs": 2502, "none": 14.3, "with": 14.9}
+{"aug": "1030", "champ": "sejuani", "alts": [], "gain": 4.0, "item": 3504, "slot": 2, "vs": 3083, "none": -3.4, "with": -1.7}
+{"aug": "1030", "champ": "nautilus", "alts": [], "gain": 4.5, "item": 6616, "slot": 3, "vs": 2502, "none": 2.0, "with": 3.2}
+{"aug": "1030", "champ": "sona", "alts": [], "gain": 2.9, "item": 4629, "slot": 4, "vs": 123430, "none": -11.3, "with": -8.8}
+{"aug": "1030", "champ": "taliyah", "alts": [4005], "gain": 6.2, "item": 4633, "slot": 2, "vs": 6653, "none": -10.0, "with": -8.9}
+{"aug": "1030", "champ": "taric", "alts": [], "gain": 4.9, "item": 4005, "slot": 2, "vs": 3119, "none": -0.0, "with": -1.6}
+{"aug": "1030", "champ": "soraka", "alts": [3157], "gain": 6.0, "item": 3102, "slot": 4, "vs": 123430, "none": 10.8, "with": 7.4}
+{"aug": "1030", "champ": "thresh", "alts": [124011, 3102, 3157], "gain": 9.5, "item": 2522, "slot": 3, "vs": 2502, "none": 12.0, "with": 10.7}
+{"aug": "1030", "champ": "udyr", "alts": [2522], "gain": 10.4, "item": 6655, "slot": 2, "vs": 4645, "none": 12.5, "with": 9.6}
+{"aug": "1030", "champ": "xerath", "alts": [], "gain": 7.7, "item": 2522, "slot": 4, "vs": 4628, "none": -3.1, "with": -0.3}
+{"aug": "1030", "champ": "xinzhao", "alts": [], "gain": 3.9, "item": 3100, "slot": 2, "vs": 2510, "none": -3.3, "with": -3.2}
+{"aug": "1048", "champ": "aatrox", "alts": [6673], "gain": 2.3, "item": 2523, "slot": 2, "vs": 6333, "none": -20.8, "with": -18.9}
+{"aug": "1048", "champ": "ambessa", "alts": [], "gain": 2.7, "item": 3046, "slot": 4, "vs": 3161, "none": -19.1, "with": -13.9}
+{"aug": "1030", "champ": "zac", "alts": [], "gain": 5.4, "item": 3116, "slot": 2, "vs": 2502, "none": -2.6, "with": -1.5}
+{"aug": "1048", "champ": "annie", "alts": [3508], "gain": 5.2, "item": 123430, "slot": 2, "vs": 6653, "none": -2.9, "with": 7.4}
+{"aug": "1048", "champ": "aurelionsol", "alts": [3039, 3046, 2523], "gain": 4.3, "item": 3095, "slot": 4, "vs": 6657, "none": -4.4, "with": -2.4}
+{"aug": "1048", "champ": "bard", "alts": [], "gain": 3.8, "item": 3508, "slot": 2, "vs": 3100, "none": -4.3, "with": -5.9}
+{"aug": "1048", "champ": "brand", "alts": [3033], "gain": 2.6, "item": 6673, "slot": 3, "vs": 3116, "none": -4.4, "with": -2.1}
+{"aug": "1048", "champ": "drmundo", "alts": [], "gain": 4.1, "item": 123430, "slot": 4, "vs": 2517, "skip": "path differs"}
+{"aug": "1048", "champ": "braum", "alts": [], "gain": 2.6, "item": 123430, "slot": 3, "vs": 2502, "none": 4.5, "with": 3.9}
+{"aug": "1048", "champ": "cassiopeia", "alts": [6675], "gain": 5.5, "item": 3039, "slot": 4, "vs": 3116, "none": -0.5, "with": 2.9}
+{"aug": "1048", "champ": "elise", "alts": [], "gain": 5.4, "item": 6675, "slot": 4, "vs": 3089, "none": -12.0, "with": -10.3}
+{"aug": "1048", "champ": "fiddlesticks", "alts": [], "gain": 7.1, "item": 123430, "slot": 2, "vs": 6653, "none": -8.3, "with": -3.5}
+{"aug": "1048", "champ": "chogath", "alts": [], "gain": 5.0, "item": 6673, "slot": 3, "vs": 2502, "none": -0.1, "with": -1.8}
+{"aug": "1048", "champ": "gragas", "alts": [], "gain": 4.2, "item": 6675, "slot": 3, "vs": 3089, "none": -14.4, "with": -11.3}
+{"aug": "1048", "champ": "illaoi", "alts": [], "gain": 3.5, "item": 123430, "slot": 4, "vs": 6333, "skip": "path differs"}
+{"aug": "1048", "champ": "hecarim", "alts": [], "gain": 2.6, "item": 3046, "slot": 3, "vs": 2517, "none": -11.5, "with": -4.6}
+{"aug": "1048", "champ": "hwei", "alts": [], "gain": 5.1, "item": 6675, "slot": 2, "vs": 6653, "none": -1.7, "with": -1.0}
+{"aug": "1048", "champ": "heimerdinger", "alts": [3033, 6673, 3046], "gain": 4.2, "item": 3039, "slot": 4, "vs": 3116, "none": -0.0, "with": 0.7}
+{"aug": "1048", "champ": "janna", "alts": [], "gain": 3.8, "item": 3033, "slot": 2, "vs": 2526, "none": -1.0, "with": -3.4}
+{"aug": "1048", "champ": "kaisa", "alts": [2512, 3094], "gain": 21.6, "item": 6673, "slot": 2, "vs": 4645, "none": 13.3, "with": 18.4}
+{"aug": "1048", "champ": "kennen", "alts": [3036], "gain": 3.2, "item": 123430, "slot": 4, "vs": 3157, "none": -1.6, "with": 0.7}
+{"aug": "1048", "champ": "karthus", "alts": [], "gain": 3.3, "item": 3508, "slot": 2, "vs": 6653, "none": -9.7, "with": -8.3}
+{"aug": "1048", "champ": "lillia", "alts": [], "gain": 4.0, "item": 3508, "slot": 2, "vs": 6653, "none": -37.1, "with": -30.9}
+{"aug": "1048", "champ": "ksante", "alts": [], "gain": 6.1, "item": 123430, "slot": 2, "vs": 2502, "none": 3.9, "with": 6.4}
+{"aug": "1048", "champ": "lissandra", "alts": [], "gain": 2.0, "item": 6675, "slot": 4, "vs": 3157, "none": -3.7, "with": -0.8}
+{"aug": "1048", "champ": "locke", "alts": [], "gain": 2.2, "item": 3036, "slot": 4, "vs": 4646, "none": -12.2, "with": -5.7}
+{"aug": "1048", "champ": "maokai", "alts": [], "gain": 3.7, "item": 123430, "slot": 4, "vs": 3004, "skip": "path differs"}
+{"aug": "1048", "champ": "lulu", "alts": [123430], "gain": 4.7, "item": 6675, "slot": 4, "vs": 3153, "none": 9.8, "with": 8.0}
+{"aug": "1048", "champ": "lux", "alts": [], "gain": 3.2, "item": 3508, "slot": 4, "vs": 3118, "none": -3.5, "with": -2.2}
+{"aug": "1048", "champ": "malzahar", "alts": [2512, 3046, 3039], "gain": 4.5, "item": 3033, "slot": 2, "vs": 3116, "none": -6.2, "with": -3.2}
+{"aug": "1048", "champ": "milio", "alts": [], "gain": 3.3, "item": 6675, "slot": 3, "vs": 3504, "none": -3.9, "with": -5.0}
+{"aug": "1048", "champ": "mordekaiser", "alts": [], "gain": 2.3, "item": 3095, "slot": 2, "vs": 4633, "none": -15.8, "with": -11.4}
+{"aug": "1048", "champ": "morgana", "alts": [2512, 3095, 3046], "gain": 6.6, "item": 3039, "slot": 4, "vs": 3116, "none": -1.9, "with": -4.1}
+{"aug": "1048", "champ": "poppy", "alts": [3095], "gain": 2.6, "item": 6675, "slot": 4, "vs": 126697, "skip": "path differs"}
+{"aug": "1048", "champ": "nasus", "alts": [3094], "gain": 6.9, "item": 123430, "slot": 2, "vs": 6653, "none": -13.6, "with": -7.5}
+{"aug": "1048", "champ": "neeko", "alts": [], "gain": 2.9, "item": 123430, "slot": 4, "vs": 3118, "none": -5.0, "with": -1.0}
+{"aug": "1048", "champ": "olaf", "alts": [], "gain": 2.2, "item": 123430, "slot": 2, "vs": 6631, "none": -32.7, "with": -24.4}
+{"aug": "1048", "champ": "rakan", "alts": [3033, 2512, 2523], "gain": 5.3, "item": 3039, "slot": 3, "vs": 2502, "none": 8.9, "with": 4.8}
+{"aug": "1048", "champ": "seraphine", "alts": [3094], "gain": 4.0, "item": 3039, "slot": 3, "vs": 3116, "none": -4.3, "with": -6.5}
+{"aug": "1048", "champ": "rell", "alts": [123430], "gain": 6.5, "item": 3039, "slot": 3, "vs": 2502, "none": 5.9, "with": 5.3}
+{"aug": "1048", "champ": "sejuani", "alts": [], "gain": 3.3, "item": 3094, "slot": 3, "vs": 2502, "none": 3.1, "with": 2.1}
+{"aug": "1048", "champ": "shyvana", "alts": [3036], "gain": 4.6, "item": 6675, "slot": 2, "vs": 2510, "none": -4.8, "with": 1.3}
+{"aug": "1048", "champ": "skarner", "alts": [], "gain": 2.5, "item": 6675, "slot": 2, "vs": 3083, "none": -3.6, "with": -4.2}
+{"aug": "1048", "champ": "soraka", "alts": [6675], "gain": 3.8, "item": 3046, "slot": 3, "vs": 6621, "none": -5.3, "with": -7.7}
+{"aug": "1048", "champ": "sion", "alts": [], "gain": 9.5, "item": 3039, "slot": 2, "vs": 2502, "none": 2.4, "with": 1.9}
+{"aug": "1048", "champ": "taliyah", "alts": [], "gain": 2.4, "item": 3508, "slot": 2, "vs": 6653, "none": -15.4, "with": -12.4}
+{"aug": "1048", "champ": "swain", "alts": [], "gain": 7.1, "item": 3039, "slot": 2, "vs": 2502, "none": -1.2, "with": 0.9}
+{"aug": "1048", "champ": "thresh", "alts": [123430, 3033, 3039], "gain": 3.7, "item": 6673, "slot": 3, "vs": 2502, "none": -20.5, "with": -22.4}
+{"aug": "1048", "champ": "veigar", "alts": [], "gain": 2.9, "item": 3508, "slot": 2, "vs": 3003, "none": -2.6, "with": 0.9}
+{"aug": "1048", "champ": "yorick", "alts": [123430], "gain": 4.0, "item": 3039, "slot": 3, "vs": 6662, "none": -3.3, "with": 4.8}
+{"aug": "1048", "champ": "yasuo", "alts": [], "gain": 7.2, "item": 3039, "slot": 2, "vs": 123430, "none": -3.6, "with": 2.5}
+{"aug": "1048", "champ": "yuumi", "alts": [3046, 2512, 3094], "gain": 6.9, "item": 3039, "slot": 3, "vs": 6621, "none": -8.1, "with": -11.7}
+{"aug": "1048", "champ": "zilean", "alts": [3033, 6673, 3046], "gain": 5.4, "item": 123430, "slot": 4, "vs": 3003, "none": 1.8, "with": -6.8}
+{"aug": "1048", "champ": "zaahen", "alts": [], "gain": 3.6, "item": 123430, "slot": 3, "vs": 2517, "none": -9.0, "with": 0.0}
+{"aug": "1048", "champ": "zac", "alts": [], "gain": 3.8, "item": 3094, "slot": 2, "vs": 2502, "none": -1.7, "with": -2.3}
+{"aug": "1048", "champ": "zyra", "alts": [123430], "gain": 4.7, "item": 6675, "slot": 2, "vs": 6653, "none": -11.9, "with": -9.5}
+{"aug": "1129", "champ": "akali", "alts": [], "gain": 8.6, "item": 3124, "slot": 4, "vs": 4646, "none": -7.4, "with": -1.0}
+{"aug": "1129", "champ": "ekko", "alts": [], "gain": 5.4, "item": 3124, "slot": 4, "vs": 3135, "none": -15.0, "with": -7.4}
+{"aug": "1129", "champ": "taric", "alts": [], "gain": 3.7, "item": 3124, "slot": 4, "vs": 3153, "skip": "path differs"}
+{"aug": "1129", "champ": "gragas", "alts": [], "gain": 5.9, "item": 3124, "slot": 4, "vs": 4646, "none": -13.7, "with": -9.2}
+{"aug": "1129", "champ": "shaco", "alts": [], "gain": 3.8, "item": 3124, "slot": 3, "vs": 3031, "none": -3.9, "with": 0.0}
+{"aug": "1129", "champ": "soraka", "alts": [], "gain": 3.4, "item": 3087, "slot": 2, "vs": 2526, "none": -2.9, "with": -5.0}
+{"aug": "1129", "champ": "zilean", "alts": [], "gain": 4.0, "item": 3046, "slot": 4, "vs": 3003, "none": 11.0, "with": 6.4}
+{"aug": "1129", "champ": "udyr", "alts": [], "gain": 4.4, "item": 3124, "slot": 4, "vs": 3118, "none": -23.2, "with": -12.4}
+{"aug": "1205", "champ": "annie", "alts": [3161, 6692, 3074], "gain": 7.9, "item": 3508, "slot": 2, "vs": 6653, "none": -9.7, "with": -3.5}
+{"aug": "1205", "champ": "aurelionsol", "alts": [3031, 3508, 3087], "gain": 4.8, "item": 3072, "slot": 2, "vs": 6653, "none": -16.8, "with": -10.3}
+{"aug": "1205", "champ": "anivia", "alts": [], "gain": 4.0, "item": 3508, "slot": 2, "vs": 3003, "none": -5.7, "with": 0.3}
+{"aug": "1205", "champ": "azir", "alts": [3078, 3072, 3095], "gain": 14.4, "item": 3032, "slot": 2, "vs": 6653, "none": -9.0, "with": -1.9}
+{"aug": "1205", "champ": "brand", "alts": [3142, 6673, 4004], "gain": 9.5, "item": 3072, "slot": 3, "vs": 3116, "none": -5.1, "with": 0.2}
+{"aug": "1205", "champ": "cassiopeia", "alts": [6692, 3074, 3508], "gain": 11.9, "item": 3161, "slot": 3, "vs": 6653, "none": -4.5, "with": 0.8}
+{"aug": "1205", "champ": "ezreal", "alts": [], "gain": 4.1, "item": 6692, "slot": 4, "vs": 6676, "none": 0.3, "with": 7.1}
+{"aug": "1205", "champ": "fiddlesticks", "alts": [6692, 3161, 2517], "gain": 9.1, "item": 3074, "slot": 2, "vs": 6653, "none": -8.7, "with": -6.3}
+{"aug": "1205", "champ": "fizz", "alts": [], "gain": 2.4, "item": 6692, "slot": 4, "vs": 6655, "none": -7.2, "with": 0.7}
+{"aug": "1205", "champ": "gangplank", "alts": [6672, 3124], "gain": 17.4, "item": 3302, "slot": 3, "vs": 3031, "none": -8.9, "with": 4.3}
+{"aug": "1205", "champ": "heimerdinger", "alts": [6692, 3074, 6696], "gain": 6.7, "item": 3161, "slot": 2, "vs": 6653, "none": -14.3, "with": -8.3}
+{"aug": "1205", "champ": "gragas", "alts": [], "gain": 3.2, "item": 3161, "slot": 4, "vs": 4646, "none": -5.2, "with": 3.4}
+{"aug": "1205", "champ": "hwei", "alts": [6696, 3074, 3179], "gain": 8.8, "item": 6692, "slot": 2, "vs": 6653, "none": 64.7, "with": 58.4}
+{"aug": "1205", "champ": "ivern", "alts": [6673, 6609, 3139], "gain": 16.5, "item": 3072, "slot": 3, "vs": 6621, "none": -2.0, "with": -4.7}
+{"aug": "1205", "champ": "kassadin", "alts": [3074], "gain": 2.9, "item": 6692, "slot": 2, "vs": 3003, "none": -2.5, "with": 11.9}
+{"aug": "1205", "champ": "kennen", "alts": [3087, 3508, 3072], "gain": 7.5, "item": 3031, "slot": 4, "vs": 3157, "none": -3.1, "with": 1.9}
+{"aug": "1205", "champ": "karthus", "alts": [3161, 6692, 3074], "gain": 9.0, "item": 3508, "slot": 2, "vs": 6653, "none": -9.7, "with": -6.6}
+{"aug": "1205", "champ": "leblanc", "alts": [], "gain": 2.2, "item": 3161, "slot": 4, "vs": 4646, "none": -4.8, "with": 2.4}
+{"aug": "1205", "champ": "lillia", "alts": [], "gain": 4.5, "item": 3508, "slot": 2, "vs": 6653, "none": -37.1, "with": -27.4}
+{"aug": "1205", "champ": "lulu", "alts": [6609], "gain": 3.0, "item": 3139, "slot": 2, "vs": 3504, "none": -4.1, "with": -2.7}
+{"aug": "1205", "champ": "lux", "alts": [3078, 6692], "gain": 5.8, "item": 3508, "slot": 4, "vs": 3118, "none": -3.5, "with": 0.4}
+{"aug": "1205", "champ": "lissandra", "alts": [3074, 6696, 3179], "gain": 7.4, "item": 6692, "slot": 4, "vs": 3157, "none": -1.8, "with": 2.2}
+{"aug": "1205", "champ": "malzahar", "alts": [4004, 3814, 3139], "gain": 5.9, "item": 6695, "slot": 2, "vs": 3116, "none": -6.5, "with": -2.7}
+{"aug": "1205", "champ": "mel", "alts": [], "gain": 2.1, "item": 3161, "slot": 2, "vs": 4645, "none": 2.7, "with": 5.0}
+{"aug": "1205", "champ": "milio", "alts": [6609, 6695, 4004], "gain": 4.8, "item": 3161, "slot": 3, "vs": 3504, "none": -8.3, "with": -8.5}
+{"aug": "1205", "champ": "nami", "alts": [126697, 3072, 6699], "gain": 2.8, "item": 6698, "slot": 4, "vs": 123430, "none": 2.5, "with": 1.6}
+{"aug": "1205", "champ": "morgana", "alts": [2523, 3095, 6673], "gain": 8.9, "item": 3072, "slot": 4, "vs": 3116, "none": 2.2, "with": 1.6}
+{"aug": "1205", "champ": "neeko", "alts": [3087, 3032, 3078], "gain": 3.8, "item": 6696, "slot": 4, "vs": 3118, "none": -5.3, "with": -1.8}
+{"aug": "1205", "champ": "senna", "alts": [6698, 3142, 6692], "gain": 14.1, "item": 3078, "slot": 2, "vs": 3031, "none": -1.9, "with": -4.0}
+{"aug": "1205", "champ": "renata", "alts": [3179, 3153, 3156], "gain": 4.2, "item": 3074, "slot": 2, "vs": 3118, "none": -4.2, "with": -3.5}
+{"aug": "1205", "champ": "rakan", "alts": [6333, 126697, 6699], "gain": 4.9, "item": 3156, "slot": 3, "vs": 2502, "none": 9.7, "with": 14.1}
+{"aug": "1205", "champ": "seraphine", "alts": [3139], "gain": 3.6, "item": 3814, "slot": 3, "vs": 3116, "none": 0.8, "with": 0.7}
+{"aug": "1205", "champ": "taliyah", "alts": [], "gain": 6.6, "item": 3508, "slot": 2, "vs": 6653, "none": -15.4, "with": -10.9}
+{"aug": "1205", "champ": "shaco", "alts": [], "gain": 2.3, "item": 6692, "slot": 2, "vs": 6676, "none": 11.1, "with": 14.1}
+{"aug": "1205", "champ": "teemo", "alts": [3071], "gain": 3.7, "item": 6692, "slot": 2, "vs": 6653, "none": -11.3, "with": -4.4}
+{"aug": "1205", "champ": "tryndamere", "alts": [3095], "gain": 6.6, "item": 3508, "slot": 3, "vs": 3031, "none": -2.7, "with": 8.2}
+{"aug": "1205", "champ": "veigar", "alts": [3161, 6692], "gain": 6.6, "item": 3508, "slot": 2, "vs": 3003, "none": -2.6, "with": 1.5}
+{"aug": "1205", "champ": "zac", "alts": [], "gain": 2.4, "item": 2517, "slot": 4, "vs": 123430, "skip": "path differs"}
+{"aug": "1205", "champ": "varus", "alts": [], "gain": 8.1, "item": 3078, "slot": 2, "vs": 6676, "none": 4.9, "with": 6.4}
+{"aug": "1205", "champ": "velkoz", "alts": [6696, 6692, 3078], "gain": 7.1, "item": 3161, "slot": 2, "vs": 6653, "none": -10.7, "with": -7.7}
+{"aug": "1205", "champ": "yuumi", "alts": [3031, 2517, 6698], "gain": 7.9, "item": 3072, "slot": 3, "vs": 6621, "none": -2.0, "with": -2.5}
+{"aug": "1205", "champ": "ziggs", "alts": [3074, 3179, 6696], "gain": 9.5, "item": 6692, "slot": 2, "vs": 6653, "none": -9.8, "with": -5.7}
+{"aug": "1205", "champ": "zyra", "alts": [3031, 3078, 6692], "gain": 7.3, "item": 6696, "slot": 2, "vs": 6653, "none": -13.1, "with": -8.3}
+{"aug": "1205", "champ": "zeri", "alts": [3124, 3508, 3078], "gain": 27.3, "item": 3302, "slot": 3, "vs": 3031, "none": -10.9, "with": 18.1}
+{"aug": "1206", "champ": "akshan", "alts": [], "gain": 2.8, "item": 3115, "slot": 4, "vs": 3153, "none": -14.3, "with": -2.8}
+{"aug": "1206", "champ": "aphelios", "alts": [], "gain": 2.5, "item": 4628, "slot": 4, "vs": 3085, "none": -29.1, "with": -19.5}
+{"aug": "1206", "champ": "belveth", "alts": [3087], "gain": 3.5, "item": 3115, "slot": 2, "vs": 3153, "none": -28.0, "with": -23.1}
+{"aug": "1206", "champ": "briar", "alts": [3100, 2503, 4633], "gain": 3.5, "item": 3118, "slot": 2, "vs": 6676, "none": -17.3, "with": -6.9}
+{"aug": "1206", "champ": "corki", "alts": [3118], "gain": 9.9, "item": 3115, "slot": 2, "vs": 3031, "none": -11.8, "with": 0.7}
+{"aug": "1206", "champ": "illaoi", "alts": [2503, 3100], "gain": 4.3, "item": 4629, "slot": 4, "vs": 6333, "skip": "path differs"}
+{"aug": "1206", "champ": "hecarim", "alts": [3087], "gain": 8.7, "item": 3115, "slot": 3, "vs": 2517, "none": -6.4, "with": -1.8}
+{"aug": "1206", "champ": "fiora", "alts": [123430, 2510], "gain": 4.3, "item": 3100, "slot": 2, "vs": 6333, "none": -23.1, "with": -6.9}
+{"aug": "1206", "champ": "graves", "alts": [], "gain": 4.9, "item": 3115, "slot": 4, "vs": 126697, "none": -5.4, "with": 5.8}
+{"aug": "1206", "champ": "irelia", "alts": [], "gain": 7.1, "item": 3115, "slot": 2, "vs": 3078, "none": -8.1, "with": -9.3}
+{"aug": "1206", "champ": "jarvaniv", "alts": [3115], "gain": 2.7, "item": 3087, "slot": 2, "vs": 6696, "none": -6.3, "with": 0.1}
+{"aug": "1206", "champ": "jayce", "alts": [123430, 2503, 3100], "gain": 4.9, "item": 2510, "slot": 2, "vs": 3004, "none": 0.0, "with": 7.3}
+{"aug": "1206", "champ": "jax", "alts": [3137], "gain": 6.5, "item": 3102, "slot": 2, "vs": 6610, "none": -7.9, "with": -9.0}
+{"aug": "1206", "champ": "jhin", "alts": [4633, 2503, 3137], "gain": 9.6, "item": 3100, "slot": 4, "vs": 3094, "none": -4.9, "with": 2.5}
+{"aug": "1206", "champ": "jinx", "alts": [2503, 3003, 2522], "gain": 17.8, "item": 3118, "slot": 2, "vs": 3085, "none": -21.1, "with": -15.7}
+{"aug": "1206", "champ": "khazix", "alts": [3087], "gain": 7.9, "item": 3115, "slot": 2, "vs": 6699, "none": -9.6, "with": 4.9}
+{"aug": "1206", "champ": "kindred", "alts": [], "gain": 9.2, "item": 3115, "slot": 4, "vs": 3153, "none": -18.4, "with": -7.0}
+{"aug": "1206", "champ": "leesin", "alts": [], "gain": 12.7, "item": 3115, "slot": 2, "vs": 6692, "none": -13.7, "with": -2.2}
+{"aug": "1206", "champ": "masteryi", "alts": [], "gain": 9.0, "item": 3115, "slot": 2, "vs": 3153, "none": -32.5, "with": -16.1}
+{"aug": "1206", "champ": "lucian", "alts": [], "gain": 5.5, "item": 3115, "slot": 4, "vs": 6696, "none": -5.4, "with": 1.2}
+{"aug": "1206", "champ": "monkeyking", "alts": [], "gain": 6.0, "item": 3124, "slot": 3, "vs": 2501, "none": -10.0, "with": -4.0}
+{"aug": "1206", "champ": "nidalee", "alts": [4629, 3087, 3124], "gain": 9.9, "item": 4633, "slot": 3, "vs": 3089, "none": 3.1, "with": 16.0}
+{"aug": "1206", "champ": "nocturne", "alts": [3115], "gain": 6.5, "item": 3087, "slot": 2, "vs": 6696, "none": -7.3, "with": -1.7}
+{"aug": "1206", "champ": "pantheon", "alts": [3157, 6621, 6657], "gain": 32.4, "item": 3102, "slot": 2, "vs": 3083, "none": -3.7, "with": 7.4}
+{"aug": "1206", "champ": "poppy", "alts": [3157, 3165, 4628], "gain": 22.8, "item": 3102, "slot": 2, "vs": 2502, "none": 0.1, "with": -1.8}
+{"aug": "1206", "champ": "qiyana", "alts": [3115], "gain": 3.2, "item": 3087, "slot": 2, "vs": 6696, "none": -6.3, "with": 0.1}
+{"aug": "1206", "champ": "quinn", "alts": [], "gain": 7.2, "item": 3115, "slot": 4, "vs": 3153, "none": -22.0, "with": -9.4}
+{"aug": "1206", "champ": "renekton", "alts": [3115], "gain": 9.7, "item": 3087, "slot": 2, "vs": 6692, "none": -11.8, "with": -3.3}
+{"aug": "1206", "champ": "reksai", "alts": [3157, 3118, 4646], "gain": 38.1, "item": 3102, "slot": 2, "vs": 2502, "none": -24.5, "with": 0.0}
+{"aug": "1206", "champ": "rengar", "alts": [3087], "gain": 8.5, "item": 3115, "slot": 2, "vs": 6676, "none": -7.2, "with": 3.3}
+{"aug": "1206", "champ": "shaco", "alts": [], "gain": 2.0, "item": 3124, "slot": 3, "vs": 3031, "none": -3.9, "with": 0.6}
+{"aug": "1206", "champ": "shen", "alts": [3157, 2522, 3118], "gain": 21.8, "item": 3102, "slot": 2, "vs": 2502, "none": -0.6, "with": -1.2}
+{"aug": "1206", "champ": "skarner", "alts": [3157, 3135, 3116], "gain": 16.4, "item": 3102, "slot": 2, "vs": 3083, "none": -6.6, "with": -7.3}
+{"aug": "1206", "champ": "smolder", "alts": [], "gain": 2.5, "item": 4628, "slot": 4, "vs": 3161, "none": -14.2, "with": -2.6}
+{"aug": "1206", "champ": "sion", "alts": [3102, 3157, 2522], "gain": 10.9, "item": 3135, "slot": 2, "vs": 2502, "none": -4.4, "with": -5.7}
+{"aug": "1206", "champ": "tristana", "alts": [], "gain": 4.6, "item": 3115, "slot": 4, "vs": 6675, "none": -5.2, "with": 4.0}
+{"aug": "1206", "champ": "trundle", "alts": [], "gain": 4.4, "item": 3102, "slot": 2, "vs": 2503, "none": -7.3, "with": 0.4}
+{"aug": "1206", "champ": "twistedfate", "alts": [4005, 8010], "gain": 4.4, "item": 4633, "slot": 3, "vs": 3089, "none": -2.5, "with": 2.6}
+{"aug": "1206", "champ": "twitch", "alts": [2522, 3118], "gain": 7.6, "item": 123430, "slot": 2, "vs": 3085, "none": -37.4, "with": -29.6}
+{"aug": "1206", "champ": "varus", "alts": [], "gain": 8.8, "item": 123430, "slot": 3, "vs": 3004, "none": 0.9, "with": 7.5}
+{"aug": "1206", "champ": "udyr", "alts": [3087], "gain": 11.2, "item": 3124, "slot": 4, "vs": 3118, "none": -23.2, "with": -6.6}
+{"aug": "1206", "champ": "vi", "alts": [], "gain": 8.8, "item": 3115, "slot": 2, "vs": 6676, "none": -3.0, "with": 3.7}
+{"aug": "1206", "champ": "viego", "alts": [3087], "gain": 4.3, "item": 3115, "slot": 2, "vs": 3036, "none": -10.4, "with": -4.0}
+{"aug": "1206", "champ": "volibear", "alts": [], "gain": 2.3, "item": 123430, "slot": 4, "vs": 4645, "none": -1.4, "with": 3.9}
+{"aug": "1206", "champ": "warwick", "alts": [6621, 3504], "gain": 8.2, "item": 3116, "slot": 3, "vs": 3065, "none": -1.4, "with": 6.8}
+{"aug": "1206", "champ": "yorick", "alts": [2503, 2510, 123430], "gain": 11.7, "item": 3100, "slot": 2, "vs": 6610, "none": -4.2, "with": -0.2}
+{"aug": "1206", "champ": "yasuo", "alts": [], "gain": 2.4, "item": 3100, "slot": 3, "vs": 6333, "none": -24.5, "with": -9.2}
+{"aug": "1206", "champ": "yunara", "alts": [2510, 4633, 123430], "gain": 7.6, "item": 4628, "slot": 2, "vs": 3085, "none": -20.6, "with": -17.3}
+{"aug": "2016", "champ": "ashe", "alts": [3119], "gain": 3.5, "item": 6657, "slot": 3, "vs": 4628, "none": -9.2, "with": -0.4}
+{"aug": "1206", "champ": "zeri", "alts": [3100, 3102, 3157], "gain": 10.3, "item": 123430, "slot": 2, "vs": 3085, "none": -22.9, "with": -17.6}
+{"aug": "2016", "champ": "alistar", "alts": [], "gain": 4.7, "item": 2526, "slot": 2, "vs": 3083, "none": -0.4, "with": -0.9}
+{"aug": "2016", "champ": "braum", "alts": [2522, 2526], "gain": 9.3, "item": 6657, "slot": 2, "vs": 3083, "none": -1.9, "with": -3.2}
+{"aug": "2016", "champ": "camille", "alts": [], "gain": 3.4, "item": 3124, "slot": 2, "vs": 3074, "none": -20.7, "with": -17.2}
+{"aug": "2016", "champ": "darius", "alts": [3119], "gain": 7.1, "item": 3118, "slot": 2, "vs": 2502, "none": -18.0, "with": -13.7}
+{"aug": "2016", "champ": "ekko", "alts": [], "gain": 2.9, "item": 3032, "slot": 3, "vs": 3089, "none": -16.9, "with": -13.9}
+{"aug": "2016", "champ": "diana", "alts": [], "gain": 2.5, "item": 2503, "slot": 3, "vs": 4633, "none": -0.8, "with": 2.2}
+{"aug": "2016", "champ": "evelynn", "alts": [3110], "gain": 5.7, "item": 3119, "slot": 2, "vs": 4645, "none": -13.8, "with": -6.6}
+{"aug": "2016", "champ": "elise", "alts": [], "gain": 5.5, "item": 6675, "slot": 4, "vs": 3089, "none": -12.0, "with": -10.5}
+{"aug": "2016", "champ": "gragas", "alts": [], "gain": 3.7, "item": 3124, "slot": 2, "vs": 4645, "none": -13.1, "with": -10.4}
+{"aug": "2016", "champ": "gwen", "alts": [2503], "gain": 5.7, "item": 3118, "slot": 4, "vs": 4633, "none": -2.3, "with": 3.1}
+{"aug": "2016", "champ": "irelia", "alts": [6655], "gain": 2.9, "item": 2503, "slot": 3, "vs": 6333, "none": -9.2, "with": -4.3}
+{"aug": "2016", "champ": "hecarim", "alts": [], "gain": 2.3, "item": 3046, "slot": 3, "vs": 2517, "none": -11.5, "with": -7.4}
+{"aug": "2016", "champ": "janna", "alts": [], "gain": 2.2, "item": 3046, "slot": 3, "vs": 3504, "none": 0.1, "with": -1.2}
+{"aug": "2016", "champ": "jax", "alts": [], "gain": 3.8, "item": 2526, "slot": 2, "vs": 6610, "none": -18.5, "with": -14.9}
+{"aug": "2016", "champ": "jayce", "alts": [], "gain": 2.2, "item": 2512, "slot": 3, "vs": 6694, "none": -4.8, "with": -1.5}
+{"aug": "2016", "champ": "jinx", "alts": [6655, 3118], "gain": 5.3, "item": 2503, "slot": 2, "vs": 3085, "none": -16.0, "with": -14.9}
+{"aug": "2016", "champ": "kaisa", "alts": [3094], "gain": 16.8, "item": 2512, "slot": 2, "vs": 4645, "none": 9.4, "with": 13.3}
+{"aug": "2016", "champ": "kassadin", "alts": [6672, 3302, 2503], "gain": 9.2, "item": 3124, "slot": 3, "vs": 3089, "none": -18.4, "with": -8.9}
+{"aug": "2016", "champ": "khazix", "alts": [], "gain": 2.0, "item": 3124, "slot": 3, "vs": 6694, "none": -8.3, "with": -5.7}
+{"aug": "2016", "champ": "kayle", "alts": [], "gain": 3.0, "item": 2503, "slot": 2, "vs": 2510, "none": -5.0, "with": -2.0}
+{"aug": "2016", "champ": "ksante", "alts": [3118], "gain": 7.4, "item": 6655, "slot": 2, "vs": 2502, "none": 0.1, "with": -0.7}
+{"aug": "2016", "champ": "leona", "alts": [], "gain": 5.7, "item": 2522, "slot": 3, "vs": 2502, "none": 5.0, "with": 4.0}
+{"aug": "2016", "champ": "locke", "alts": [3091], "gain": 10.2, "item": 2503, "slot": 3, "vs": 3089, "none": -4.6, "with": 1.0}
+{"aug": "2016", "champ": "maokai", "alts": [], "gain": 3.0, "item": 2526, "slot": 2, "vs": 3083, "none": 0.6, "with": 0.1}
+{"aug": "2016", "champ": "mel", "alts": [6675], "gain": 2.8, "item": 3124, "slot": 3, "vs": 3089, "none": -5.8, "with": -4.1}
+{"aug": "2016", "champ": "nautilus", "alts": [], "gain": 2.0, "item": 2522, "slot": 4, "vs": 123430, "skip": "path differs"}
+{"aug": "2016", "champ": "malphite", "alts": [], "gain": 2.5, "item": 2526, "slot": 3, "vs": 3083, "none": -0.2, "with": -0.6}
+{"aug": "2016", "champ": "milio", "alts": [], "gain": 3.6, "item": 3046, "slot": 4, "vs": 123430, "none": -0.4, "with": -2.2}
+{"aug": "2016", "champ": "poppy", "alts": [], "gain": 3.1, "item": 3124, "slot": 4, "vs": 126697, "skip": "path differs"}
+{"aug": "2016", "champ": "rammus", "alts": [], "gain": 4.6, "item": 2526, "slot": 2, "vs": 3075, "none": 8.4, "with": 8.0}
+{"aug": "2016", "champ": "pantheon", "alts": [2526], "gain": 8.2, "item": 6657, "slot": 2, "vs": 3083, "none": -3.1, "with": 0.1}
+{"aug": "2016", "champ": "monkeyking", "alts": [], "gain": 6.2, "item": 2526, "slot": 2, "vs": 3083, "none": -9.3, "with": -5.9}
+{"aug": "2016", "champ": "sion", "alts": [], "gain": 2.3, "item": 6655, "slot": 4, "vs": 6676, "skip": "path differs"}
+{"aug": "2016", "champ": "ornn", "alts": [], "gain": 7.3, "item": 6655, "slot": 3, "vs": 2502, "none": 2.8, "with": 3.6}
+{"aug": "2016", "champ": "rell", "alts": [], "gain": 6.6, "item": 2526, "slot": 2, "vs": 3083, "none": -3.6, "with": -3.8}
+{"aug": "2016", "champ": "sona", "alts": [3085], "gain": 2.2, "item": 2522, "slot": 4, "vs": 123430, "none": -3.9, "with": -4.5}
+{"aug": "2016", "champ": "shaco", "alts": [], "gain": 2.2, "item": 3124, "slot": 3, "vs": 3031, "none": -3.9, "with": -1.4}
+{"aug": "2016", "champ": "soraka", "alts": [], "gain": 3.2, "item": 3046, "slot": 3, "vs": 6621, "none": -5.3, "with": -6.4}
+{"aug": "2016", "champ": "udyr", "alts": [], "gain": 7.5, "item": 6655, "slot": 2, "vs": 4645, "none": 12.5, "with": 18.3}
+{"aug": "2016", "champ": "tahmkench", "alts": [], "gain": 4.5, "item": 6657, "slot": 2, "vs": 3083, "none": -2.9, "with": -3.4}
+{"aug": "2016", "champ": "taric", "alts": [3118], "gain": 6.1, "item": 6655, "slot": 3, "vs": 2502, "none": 7.3, "with": 5.0}
+{"aug": "2016", "champ": "volibear", "alts": [3118], "gain": 4.7, "item": 2503, "slot": 3, "vs": 4633, "none": -3.0, "with": 1.7}
+{"aug": "2016", "champ": "xinzhao", "alts": [], "gain": 5.5, "item": 2503, "slot": 2, "vs": 2510, "none": -1.3, "with": 3.0}
+{"aug": "2016", "champ": "warwick", "alts": [], "gain": 3.5, "item": 6655, "slot": 4, "vs": 6333, "none": -6.9, "with": -3.3}
+{"aug": "2018", "champ": "ahri", "alts": [], "gain": 5.3, "item": 2510, "slot": 4, "vs": 4646, "none": -0.4, "with": 2.6}
+{"aug": "2016", "champ": "yorick", "alts": [6655, 3118], "gain": 10.2, "item": 2503, "slot": 2, "vs": 6610, "none": -3.4, "with": 5.3}
+{"aug": "2018", "champ": "annie", "alts": [3091, 2512], "gain": 7.1, "item": 3046, "slot": 3, "vs": 3116, "none": -6.5, "with": -0.6}
+{"aug": "2018", "champ": "belveth", "alts": [2510], "gain": 4.1, "item": 3095, "slot": 3, "vs": 6333, "none": -9.3, "with": -9.6}
+{"aug": "2018", "champ": "briar", "alts": [], "gain": 4.1, "item": 3073, "slot": 3, "vs": 2517, "none": 3.3, "with": 3.0}
+{"aug": "2018", "champ": "cassiopeia", "alts": [2512, 3032, 3091], "gain": 6.1, "item": 3046, "slot": 4, "vs": 3116, "none": -5.4, "with": 0.7}
+{"aug": "2018", "champ": "elise", "alts": [], "gain": 2.3, "item": 3078, "slot": 3, "vs": 3100, "none": -4.2, "with": -2.7}
+{"aug": "2018", "champ": "fiddlesticks", "alts": [], "gain": 2.5, "item": 2510, "slot": 4, "vs": 3089, "none": -0.9, "with": 0.4}
+{"aug": "2018", "champ": "heimerdinger", "alts": [], "gain": 3.4, "item": 3046, "slot": 4, "vs": 3116, "none": -4.7, "with": -1.3}
+{"aug": "2018", "champ": "illaoi", "alts": [3032, 6672], "gain": 11.1, "item": 3078, "slot": 3, "vs": 2501, "none": -7.6, "with": -2.5}
+{"aug": "2018", "champ": "janna", "alts": [], "gain": 11.2, "item": 3046, "slot": 3, "vs": 3504, "none": 0.1, "with": -4.3}
+{"aug": "2018", "champ": "karma", "alts": [3078], "gain": 7.1, "item": 2510, "slot": 2, "vs": 4645, "none": 4.3, "with": 6.5}
+{"aug": "2018", "champ": "leblanc", "alts": [], "gain": 2.5, "item": 2510, "slot": 3, "vs": 3089, "none": -4.4, "with": -1.0}
+{"aug": "2018", "champ": "kogmaw", "alts": [], "gain": 3.8, "item": 6631, "slot": 3, "vs": 3085, "none": -15.6, "with": -5.8}
+{"aug": "2018", "champ": "lillia", "alts": [], "gain": 2.4, "item": 3085, "slot": 4, "vs": 3116, "none": -5.2, "with": -4.6}
+{"aug": "2018", "champ": "lissandra", "alts": [], "gain": 4.2, "item": 2510, "slot": 3, "vs": 3089, "none": -1.6, "with": -0.7}
+{"aug": "2018", "champ": "malzahar", "alts": [], "gain": 2.9, "item": 3046, "slot": 2, "vs": 3116, "none": -7.9, "with": -5.1}
+{"aug": "2018", "champ": "milio", "alts": [], "gain": 4.0, "item": 6675, "slot": 3, "vs": 3504, "none": -3.9, "with": -2.8}
+{"aug": "2018", "champ": "morgana", "alts": [2512, 3085, 3095], "gain": 12.6, "item": 3046, "slot": 4, "vs": 3116, "none": 3.0, "with": 1.3}
+{"aug": "2018", "champ": "rakan", "alts": [6631], "gain": 3.6, "item": 2512, "slot": 4, "vs": 123430, "skip": "path differs"}
+{"aug": "2018", "champ": "rammus", "alts": [], "gain": 3.6, "item": 3078, "slot": 4, "vs": 3153, "skip": "path differs"}
+{"aug": "2018", "champ": "nami", "alts": [2512, 3091], "gain": 6.0, "item": 3046, "slot": 4, "vs": 123430, "none": 5.0, "with": 1.9}
+{"aug": "2018", "champ": "nasus", "alts": [3094], "gain": 7.4, "item": 3085, "slot": 2, "vs": 6653, "none": -17.6, "with": -15.1}
+{"aug": "2018", "champ": "neeko", "alts": [], "gain": 2.9, "item": 3078, "slot": 4, "vs": 3118, "none": -2.4, "with": 0.3}
+{"aug": "2018", "champ": "rengar", "alts": [], "gain": 3.1, "item": 6675, "slot": 3, "vs": 3031, "none": -4.2, "with": 1.2}
+{"aug": "2018", "champ": "riven", "alts": [], "gain": 2.5, "item": 3073, "slot": 4, "vs": 3161, "none": -0.1, "with": -1.5}
+{"aug": "2018", "champ": "rumble", "alts": [], "gain": 3.5, "item": 3046, "slot": 4, "vs": 3118, "none": -8.8, "with": 3.1}
+{"aug": "2018", "champ": "ryze", "alts": [], "gain": 4.2, "item": 3078, "slot": 4, "vs": 2522, "none": -0.7, "with": 3.0}
+{"aug": "2018", "champ": "seraphine", "alts": [3078], "gain": 7.6, "item": 2510, "slot": 2, "vs": 6653, "none": 7.3, "with": 6.3}
+{"aug": "2018", "champ": "tryndamere", "alts": [], "gain": 10.9, "item": 3078, "slot": 2, "vs": 3046, "none": 8.8, "with": 20.8}
+{"aug": "2018", "champ": "shyvana", "alts": [], "gain": 3.7, "item": 2512, "slot": 4, "vs": 6653, "none": -13.1, "with": -5.0}
+{"aug": "2018", "champ": "varus", "alts": [], "gain": 4.0, "item": 3078, "slot": 4, "vs": 3153, "none": -5.4, "with": 3.9}
+{"aug": "2018", "champ": "vex", "alts": [], "gain": 3.5, "item": 2510, "slot": 3, "vs": 3089, "none": 2.2, "with": 7.0}
+{"aug": "2018", "champ": "yuumi", "alts": [3091, 2512, 3032], "gain": 19.3, "item": 3046, "slot": 3, "vs": 6621, "none": -2.2, "with": -5.9}
+{"aug": "2018", "champ": "viktor", "alts": [], "gain": 8.3, "item": 3078, "slot": 2, "vs": 6653, "none": -9.3, "with": -6.1}
+{"aug": "2018", "champ": "yorick", "alts": [], "gain": 4.8, "item": 2510, "slot": 2, "vs": 6610, "none": -1.2, "with": 4.2}
+{"aug": "2018", "champ": "zilean", "alts": [3087, 2512, 3091], "gain": 16.9, "item": 2510, "slot": 2, "vs": 4645, "none": -8.3, "with": -11.4}
+{"aug": "2018", "champ": "zyra", "alts": [3087, 3046, 3124], "gain": 11.9, "item": 3078, "slot": 2, "vs": 6653, "none": -9.3, "with": -4.7}
+{"aug": "3018", "champ": "kindred", "alts": [3078], "gain": 7.6, "item": 6673, "slot": 4, "vs": 3153, "none": -6.1, "with": 5.1}
+{"aug": "3018", "champ": "garen", "alts": [], "gain": 5.8, "item": 123430, "slot": 2, "vs": 3046, "none": -5.1, "with": 0.8}
+{"aug": "3018", "champ": "masteryi", "alts": [], "gain": 9.2, "item": 2523, "slot": 2, "vs": 3153, "none": -25.5, "with": -12.8}
+{"aug": "3018", "champ": "quinn", "alts": [6673], "gain": 10.6, "item": 2523, "slot": 4, "vs": 3153, "none": -15.1, "with": -1.2}
+{"aug": "3018", "champ": "sivir", "alts": [], "gain": 4.6, "item": 6673, "slot": 4, "vs": 6675, "none": 3.3, "with": 10.9}
+{"aug": "3018", "champ": "tristana", "alts": [], "gain": 2.9, "item": 6673, "slot": 4, "vs": 6675, "none": -2.3, "with": 5.8}
+{"aug": "3018", "champ": "tryndamere", "alts": [6673], "gain": 7.4, "item": 2523, "slot": 2, "vs": 3046, "none": -3.9, "with": 10.2}
+{"aug": "3018", "champ": "varus", "alts": [], "gain": 8.7, "item": 6673, "slot": 4, "vs": 3153, "none": -7.4, "with": 5.3}
+{"aug": "3018", "champ": "twitch", "alts": [], "gain": 5.9, "item": 6673, "slot": 4, "vs": 3153, "none": -22.2, "with": -6.4}
+{"aug": "3058", "champ": "aurora", "alts": [], "gain": 3.2, "item": 3302, "slot": 4, "vs": 4646, "none": -6.7, "with": -4.6}
+{"aug": "3058", "champ": "azir", "alts": [3032, 3031, 3078], "gain": 19.8, "item": 3072, "slot": 2, "vs": 6653, "none": -13.9, "with": -5.0}
+{"aug": "3058", "champ": "bard", "alts": [3078], "gain": 4.4, "item": 3508, "slot": 2, "vs": 3100, "none": -4.3, "with": -6.7}
+{"aug": "3058", "champ": "belveth", "alts": [3508], "gain": 4.3, "item": 6696, "slot": 3, "vs": 6333, "none": -9.2, "with": -9.9}
+{"aug": "3058", "champ": "briar", "alts": [3142, 2523, 6673], "gain": 9.1, "item": 3181, "slot": 3, "vs": 2517, "none": -5.2, "with": 16.1}
+{"aug": "3058", "champ": "garen", "alts": [], "gain": 7.7, "item": 6672, "slot": 3, "vs": 3031, "none": -5.1, "with": 4.3}
+{"aug": "3058", "champ": "gwen", "alts": [], "gain": 6.9, "item": 3153, "slot": 2, "vs": 3115, "none": 13.1, "with": 24.6}
+{"aug": "3058", "champ": "diana", "alts": [3072, 6692, 3074], "gain": 28.2, "item": 3031, "slot": 3, "vs": 4633, "none": -13.3, "with": 11.4}
+{"aug": "3058", "champ": "gnar", "alts": [3508, 3072, 2523], "gain": 6.2, "item": 3181, "slot": 4, "vs": 3078, "none": -6.6, "with": 2.4}
+{"aug": "3058", "champ": "irelia", "alts": [4004, 3072, 3814], "gain": 15.7, "item": 3181, "slot": 4, "vs": 2517, "none": 0.4, "with": 8.8}
+{"aug": "3058", "champ": "kaisa", "alts": [3074, 6673, 3142], "gain": 25.7, "item": 126697, "slot": 2, "vs": 4645, "none": 8.9, "with": 18.8}
+{"aug": "3058", "champ": "ivern", "alts": [], "gain": 3.5, "item": 3072, "slot": 3, "vs": 6621, "none": -2.0, "with": -1.5}
+{"aug": "3058", "champ": "kayle", "alts": [6333, 3181, 4004], "gain": 4.8, "item": 3156, "slot": 2, "vs": 2510, "none": -8.9, "with": -4.3}
+{"aug": "3058", "champ": "kennen", "alts": [], "gain": 2.1, "item": 3087, "slot": 4, "vs": 3157, "none": -0.8, "with": -0.0}
+{"aug": "3058", "champ": "kled", "alts": [], "gain": 3.5, "item": 3072, "slot": 4, "vs": 6333, "none": -2.9, "with": -2.1}
+{"aug": "3058", "champ": "lulu", "alts": [6609], "gain": 12.4, "item": 3139, "slot": 2, "vs": 3504, "none": -4.1, "with": -8.2}
+{"aug": "3058", "champ": "kogmaw", "alts": [2501, 3814, 3748], "gain": 6.3, "item": 3181, "slot": 3, "vs": 3085, "none": -23.0, "with": -20.7}
+{"aug": "3058", "champ": "olaf", "alts": [], "gain": 9.7, "item": 3181, "slot": 3, "vs": 6333, "none": -7.1, "with": 1.8}
+{"aug": "3058", "champ": "renata", "alts": [3179, 3074, 3072], "gain": 12.2, "item": 3153, "slot": 2, "vs": 3118, "none": -7.2, "with": -12.1}
+{"aug": "3058", "champ": "senna", "alts": [3181], "gain": 9.2, "item": 2501, "slot": 4, "vs": 3087, "none": -3.0, "with": -5.2}
+{"aug": "3058", "champ": "teemo", "alts": [6692, 3179, 3074], "gain": 20.1, "item": 3072, "slot": 2, "vs": 6653, "none": -19.7, "with": -3.7}
+{"aug": "3058", "champ": "tristana", "alts": [6673, 3179, 6699], "gain": 6.2, "item": 3508, "slot": 4, "vs": 6675, "none": -2.8, "with": 4.7}
+{"aug": "3058", "champ": "tryndamere", "alts": [2523, 6673, 3142], "gain": 7.1, "item": 3179, "slot": 2, "vs": 3046, "none": -1.9, "with": 10.2}
+{"aug": "3058", "champ": "varus", "alts": [2501], "gain": 8.3, "item": 3181, "slot": 3, "vs": 3004, "none": 1.0, "with": 10.9}
+{"aug": "3058", "champ": "vi", "alts": [], "gain": 8.0, "item": 3181, "slot": 4, "vs": 6333, "none": -9.3, "with": 3.4}
+{"aug": "3058", "champ": "viego", "alts": [3748, 2501], "gain": 8.7, "item": 3181, "slot": 3, "vs": 6333, "none": -5.9, "with": 2.7}
+{"aug": "3058", "champ": "yasuo", "alts": [3748], "gain": 7.6, "item": 3181, "slot": 3, "vs": 6333, "none": -8.8, "with": 2.6}
+{"aug": "3058", "champ": "yunara", "alts": [], "gain": 3.9, "item": 3748, "slot": 2, "vs": 3085, "none": -4.7, "with": 7.3}
+{"aug": "3059", "champ": "alistar", "alts": [], "gain": 3.7, "item": 2526, "slot": 2, "vs": 3083, "none": -0.4, "with": -2.3}
+{"aug": "3059", "champ": "annie", "alts": [], "gain": 6.9, "item": 2526, "slot": 3, "vs": 3116, "none": -4.6, "with": -1.9}
+{"aug": "3059", "champ": "cassiopeia", "alts": [], "gain": 6.0, "item": 3118, "slot": 2, "vs": 3003, "none": -0.0, "with": 1.1}
+{"aug": "3059", "champ": "anivia", "alts": [], "gain": 2.5, "item": 2522, "slot": 3, "vs": 6653, "none": -10.5, "with": -8.0}
+{"aug": "3059", "champ": "diana", "alts": [], "gain": 3.8, "item": 2503, "slot": 3, "vs": 4633, "none": -0.8, "with": 4.9}
+{"aug": "3059", "champ": "gwen", "alts": [2503], "gain": 4.8, "item": 3118, "slot": 4, "vs": 4633, "none": -2.3, "with": 2.0}
+{"aug": "3059", "champ": "ivern", "alts": [], "gain": 2.8, "item": 3119, "slot": 3, "vs": 6621, "none": -3.9, "with": -6.3}
+{"aug": "3059", "champ": "galio", "alts": [], "gain": 4.1, "item": 2526, "slot": 3, "vs": 3083, "none": -2.6, "with": -3.8}
+{"aug": "3059", "champ": "kaisa", "alts": [6657, 2522], "gain": 5.4, "item": 3118, "slot": 2, "vs": 4645, "none": -5.2, "with": 0.6}
+{"aug": "3059", "champ": "kassadin", "alts": [], "gain": 3.6, "item": 2503, "slot": 3, "vs": 3089, "none": -3.7, "with": 2.8}
+{"aug": "3059", "champ": "locke", "alts": [], "gain": 8.9, "item": 2503, "slot": 3, "vs": 3089, "none": -4.6, "with": 2.3}
+{"aug": "3059", "champ": "kayle", "alts": [], "gain": 10.0, "item": 2503, "slot": 2, "vs": 2510, "none": -5.0, "with": 6.9}
+{"aug": "3059", "champ": "milio", "alts": [], "gain": 2.7, "item": 6657, "slot": 3, "vs": 3504, "none": -1.2, "with": -4.1}
+{"aug": "3059", "champ": "nautilus", "alts": [], "gain": 3.0, "item": 2522, "slot": 4, "vs": 123430, "skip": "path differs"}
+{"aug": "3059", "champ": "lulu", "alts": [], "gain": 7.2, "item": 3118, "slot": 4, "vs": 3153, "none": 12.9, "with": 11.5}
+{"aug": "3059", "champ": "nami", "alts": [], "gain": 2.9, "item": 3110, "slot": 4, "vs": 123430, "none": 0.0, "with": -1.0}
+{"aug": "3059", "champ": "morgana", "alts": [], "gain": 4.6, "item": 3110, "slot": 4, "vs": 3116, "none": -2.0, "with": -3.0}
+{"aug": "3059", "champ": "rakan", "alts": [], "gain": 3.7, "item": 2526, "slot": 2, "vs": 3083, "none": 10.3, "with": 10.3}
+{"aug": "3059", "champ": "sejuani", "alts": [], "gain": 5.0, "item": 3003, "slot": 4, "vs": 3039, "skip": "path differs"}
+{"aug": "3059", "champ": "rammus", "alts": [], "gain": 2.5, "item": 2526, "slot": 3, "vs": 3083, "none": -1.6, "with": -2.4}
+{"aug": "3059", "champ": "ryze", "alts": [], "gain": 3.9, "item": 3118, "slot": 2, "vs": 3003, "none": -2.4, "with": 0.2}
+{"aug": "3059", "champ": "renata", "alts": [], "gain": 2.1, "item": 6657, "slot": 4, "vs": 3165, "none": 1.7, "with": -0.1}
+{"aug": "3059", "champ": "tahmkench", "alts": [], "gain": 5.6, "item": 6657, "slot": 2, "vs": 3083, "none": -2.9, "with": -4.3}
+{"aug": "3059", "champ": "singed", "alts": [], "gain": 2.5, "item": 3118, "slot": 3, "vs": 6653, "none": 3.7, "with": 2.1}
+{"aug": "3059", "champ": "thresh", "alts": [], "gain": 2.5, "item": 2526, "slot": 2, "vs": 3083, "none": 9.4, "with": 6.6}
+{"aug": "3059", "champ": "twitch", "alts": [], "gain": 4.1, "item": 3118, "slot": 2, "vs": 3085, "none": -43.5, "with": -37.6}
+{"aug": "3059", "champ": "udyr", "alts": [], "gain": 3.3, "item": 6655, "slot": 2, "vs": 4645, "none": 12.5, "with": 20.0}
+{"aug": "3059", "champ": "volibear", "alts": [], "gain": 3.0, "item": 2503, "slot": 2, "vs": 2510, "none": -2.2, "with": 2.6}
+{"aug": "3059", "champ": "xinzhao", "alts": [6655], "gain": 3.8, "item": 2503, "slot": 2, "vs": 2510, "none": -1.3, "with": 1.6}
+{"aug": "3059", "champ": "yunara", "alts": [], "gain": 2.1, "item": 2503, "slot": 2, "vs": 3085, "none": -20.1, "with": -13.3}
+{"aug": "3063", "champ": "aatrox", "alts": [3181, 3748], "gain": 9.8, "item": 6631, "slot": 2, "vs": 6333, "none": 2.4, "with": 3.6}
+{"aug": "3063", "champ": "akshan", "alts": [], "gain": 4.2, "item": 3071, "slot": 3, "vs": 3036, "none": -6.6, "with": -4.6}
+{"aug": "3063", "champ": "ambessa", "alts": [6631, 3181, 3748], "gain": 11.5, "item": 3073, "slot": 2, "vs": 6333, "none": -2.4, "with": -2.8}
+{"aug": "3063", "champ": "aphelios", "alts": [], "gain": 3.0, "item": 3078, "slot": 2, "vs": 3031, "none": -4.1, "with": -3.0}
+{"aug": "3063", "champ": "ashe", "alts": [3119, 2525, 3116], "gain": 20.6, "item": 3083, "slot": 2, "vs": 3118, "none": -2.3, "with": 8.7}
+{"aug": "3063", "champ": "belveth", "alts": [6609, 3181, 3814], "gain": 8.4, "item": 3071, "slot": 3, "vs": 6333, "none": 1.0, "with": 0.0}
+{"aug": "3063", "champ": "briar", "alts": [6631, 3073], "gain": 10.3, "item": 6609, "slot": 2, "vs": 6676, "none": -4.0, "with": -3.5}
+{"aug": "3063", "champ": "caitlyn", "alts": [3078, 6631, 3748], "gain": 10.3, "item": 3071, "slot": 4, "vs": 6676, "none": -4.1, "with": 1.1}
+{"aug": "3063", "champ": "camille", "alts": [6631, 6609, 3071], "gain": 7.1, "item": 3073, "slot": 2, "vs": 3074, "none": -15.3, "with": -13.1}
+{"aug": "3063", "champ": "corki", "alts": [], "gain": 6.7, "item": 3073, "slot": 3, "vs": 3036, "none": -2.5, "with": -2.7}
+{"aug": "3063", "champ": "darius", "alts": [124011], "gain": 2.7, "item": 4629, "slot": 2, "vs": 2502, "none": -14.5, "with": -3.7}
+{"aug": "3063", "champ": "drmundo", "alts": [6617, 6620], "gain": 5.7, "item": 4629, "slot": 2, "vs": 3083, "none": 4.6, "with": 12.7}
+{"aug": "3063", "champ": "draven", "alts": [6631], "gain": 9.4, "item": 3078, "slot": 2, "vs": 6676, "none": 4.8, "with": 5.2}
+{"aug": "3063", "champ": "ezreal", "alts": [3073, 3181, 6610], "gain": 12.4, "item": 6631, "slot": 2, "vs": 3004, "none": 18.9, "with": 18.1}
+{"aug": "3063", "champ": "fiora", "alts": [3039], "gain": 12.6, "item": 3181, "slot": 2, "vs": 6333, "none": -6.5, "with": -6.9}
+{"aug": "3063", "champ": "garen", "alts": [], "gain": 2.0, "item": 4629, "slot": 2, "vs": 3046, "none": -3.3, "with": -1.9}
+{"aug": "3063", "champ": "gangplank", "alts": [6631], "gain": 6.5, "item": 3071, "slot": 2, "vs": 6676, "none": -1.4, "with": -1.2}
+{"aug": "3063", "champ": "gnar", "alts": [3181, 3161, 3814], "gain": 17.0, "item": 3073, "slot": 3, "vs": 2501, "none": 1.0, "with": 17.7}
+{"aug": "3063", "champ": "graves", "alts": [6631, 3073, 3071], "gain": 6.7, "item": 3078, "slot": 2, "vs": 3031, "none": -2.4, "with": 2.1}
+{"aug": "3063", "champ": "irelia", "alts": [6609, 2525, 4633], "gain": 13.5, "item": 3039, "slot": 3, "vs": 6333, "none": -5.4, "with": -5.5}
+{"aug": "3063", "champ": "hecarim", "alts": [6631, 3814, 3039], "gain": 14.8, "item": 3748, "slot": 3, "vs": 2517, "none": 7.3, "with": 11.5}
+{"aug": "3063", "champ": "illaoi", "alts": [6631, 3073, 6609], "gain": 23.9, "item": 3078, "slot": 3, "vs": 2501, "none": -7.6, "with": 9.3}
+{"aug": "3063", "champ": "jarvaniv", "alts": [], "gain": 4.9, "item": 6631, "slot": 2, "vs": 6696, "none": 20.0, "with": 25.7}
+{"aug": "3063", "champ": "jhin", "alts": [3161, 3748, 3078], "gain": 8.2, "item": 3071, "slot": 2, "vs": 3031, "none": -2.3, "with": -1.5}
+{"aug": "3063", "champ": "jax", "alts": [3152, 3116, 3119], "gain": 12.4, "item": 6609, "slot": 3, "vs": 6333, "none": -6.0, "with": -5.7}
+{"aug": "3063", "champ": "jayce", "alts": [6631, 6610, 3181], "gain": 13.3, "item": 3073, "slot": 2, "vs": 3004, "none": 7.0, "with": 4.8}
+{"aug": "3063", "champ": "jinx", "alts": [3053, 3039, 3084], "gain": 14.3, "item": 3119, "slot": 2, "vs": 3085, "none": -17.9, "with": -21.1}
+{"aug": "3063", "champ": "kalista", "alts": [3078, 3161], "gain": 15.2, "item": 3071, "slot": 2, "vs": 3124, "none": 0.1, "with": -7.6}
+{"aug": "3063", "champ": "kayn", "alts": [3748], "gain": 12.0, "item": 3181, "slot": 2, "vs": 6333, "none": -8.2, "with": -7.5}
+{"aug": "3063", "champ": "kaisa", "alts": [3814, 3748, 3181], "gain": 15.6, "item": 3071, "slot": 2, "vs": 4645, "none": 12.5, "with": 14.4}
+{"aug": "3063", "champ": "khazix", "alts": [3073, 6610, 3181], "gain": 13.0, "item": 6631, "slot": 2, "vs": 6699, "none": 31.5, "with": 35.7}
+{"aug": "3063", "champ": "ksante", "alts": [3161], "gain": 15.8, "item": 3078, "slot": 4, "vs": 3036, "skip": "path differs"}
+{"aug": "3063", "champ": "kindred", "alts": [], "gain": 3.9, "item": 3071, "slot": 3, "vs": 3036, "none": -11.4, "with": -8.5}
+{"aug": "3063", "champ": "kled", "alts": [3181], "gain": 6.0, "item": 6609, "slot": 2, "vs": 3748, "none": -21.1, "with": -8.4}
+{"aug": "3063", "champ": "kogmaw", "alts": [], "gain": 3.5, "item": 3119, "slot": 2, "vs": 3124, "none": -5.5, "with": -12.2}
+{"aug": "3063", "champ": "leesin", "alts": [], "gain": 9.9, "item": 3181, "slot": 2, "vs": 6692, "none": -7.4, "with": -6.7}
+{"aug": "3063", "champ": "leona", "alts": [3165, 6620, 6617], "gain": 8.7, "item": 124011, "slot": 3, "vs": 2502, "none": 5.0, "with": 0.8}
+{"aug": "3063", "champ": "lucian", "alts": [3071], "gain": 2.5, "item": 3078, "slot": 2, "vs": 3031, "none": 2.9, "with": 2.5}
+{"aug": "3063", "champ": "masteryi", "alts": [3078], "gain": 3.6, "item": 6631, "slot": 2, "vs": 3153, "none": -2.0, "with": 2.5}
+{"aug": "3063", "champ": "missfortune", "alts": [3053, 3083, 3039], "gain": 14.0, "item": 3084, "slot": 3, "vs": 4645, "none": 3.8, "with": 3.0}
+{"aug": "3063", "champ": "naafiri", "alts": [3078, 6631], "gain": 12.7, "item": 3073, "slot": 2, "vs": 6696, "none": 2.7, "with": 4.5}
+{"aug": "3063", "champ": "nilah", "alts": [3039, 3161, 3181], "gain": 19.0, "item": 3748, "slot": 4, "vs": 3072, "none": 15.0, "with": 20.0}
+{"aug": "3063", "champ": "monkeyking", "alts": [3181], "gain": 15.4, "item": 6631, "slot": 3, "vs": 2501, "none": 1.5, "with": 31.5}
+{"aug": "3063", "champ": "nocturne", "alts": [3181], "gain": 8.6, "item": 3078, "slot": 2, "vs": 6696, "none": -5.5, "with": 1.1}
+{"aug": "3063", "champ": "pantheon", "alts": [3109, 3190], "gain": 2.6, "item": 2524, "slot": 2, "vs": 3083, "none": -6.1, "with": -2.9}
+{"aug": "3063", "champ": "qiyana", "alts": [3073], "gain": 10.2, "item": 6631, "slot": 2, "vs": 6696, "none": 18.2, "with": 25.7}
+{"aug": "3063", "champ": "poppy", "alts": [4629], "gain": 2.2, "item": 3050, "slot": 2, "vs": 2502, "none": 0.7, "with": 0.4}
+{"aug": "3063", "champ": "quinn", "alts": [], "gain": 2.0, "item": 3071, "slot": 3, "vs": 3036, "none": -14.0, "with": -11.0}
+{"aug": "3063", "champ": "reksai", "alts": [3152, 3050, 4629], "gain": 5.2, "item": 4633, "slot": 2, "vs": 2502, "none": -20.0, "with": -1.3}
+{"aug": "3063", "champ": "renekton", "alts": [], "gain": 9.0, "item": 3181, "slot": 2, "vs": 6692, "none": -12.0, "with": -7.8}
+{"aug": "3063", "champ": "rengar", "alts": [6631, 6609], "gain": 9.2, "item": 3073, "slot": 2, "vs": 6676, "none": 5.3, "with": 1.1}
+{"aug": "3063", "champ": "riven", "alts": [3748], "gain": 13.4, "item": 3181, "slot": 2, "vs": 6333, "none": -11.9, "with": -8.4}
+{"aug": "3063", "champ": "samira", "alts": [3073, 6631], "gain": 6.8, "item": 3071, "slot": 2, "vs": 3031, "none": 1.9, "with": 5.9}
+{"aug": "3063", "champ": "senna", "alts": [], "gain": 2.2, "item": 3073, "slot": 2, "vs": 3031, "none": -2.6, "with": -3.0}
+{"aug": "3063", "champ": "sett", "alts": [6609], "gain": 7.4, "item": 3181, "slot": 2, "vs": 2501, "none": -11.8, "with": 1.9}
+{"aug": "3063", "champ": "shaco", "alts": [], "gain": 8.8, "item": 6631, "slot": 2, "vs": 6676, "none": 38.7, "with": 37.4}
+{"aug": "3063", "champ": "sivir", "alts": [3073, 6631], "gain": 7.0, "item": 3071, "slot": 4, "vs": 6675, "none": -3.6, "with": 2.3}
+{"aug": "3063", "champ": "skarner", "alts": [2524, 3050, 3116], "gain": 5.9, "item": 124011, "slot": 2, "vs": 3083, "none": -1.4, "with": 2.2}
+{"aug": "3063", "champ": "sion", "alts": [8020, 2525, 3152], "gain": 3.1, "item": 124011, "slot": 2, "vs": 2502, "none": 1.2, "with": 2.6}
+{"aug": "3063", "champ": "talon", "alts": [3073, 6631], "gain": 11.2, "item": 3078, "slot": 2, "vs": 6696, "none": -1.4, "with": 2.7}
+{"aug": "3063", "champ": "thresh", "alts": [3181, 6662, 3814], "gain": 13.1, "item": 6609, "slot": 3, "vs": 2502, "none": 10.3, "with": -0.2}
+{"aug": "3063", "champ": "tryndamere", "alts": [], "gain": 6.2, "item": 3078, "slot": 2, "vs": 3046, "none": 8.8, "with": 11.6}
+{"aug": "3063", "champ": "trundle", "alts": [3152, 8020, 3742], "gain": 12.9, "item": 2525, "slot": 2, "vs": 2503, "none": 3.0, "with": 5.4}
+{"aug": "3063", "champ": "tristana", "alts": [], "gain": 2.4, "item": 3078, "slot": 2, "vs": 3031, "none": -0.5, "with": -0.6}
+{"aug": "3063", "champ": "twistedfate", "alts": [], "gain": 3.2, "item": 3078, "slot": 2, "vs": 4645, "none": 8.0, "with": 5.3}
+{"aug": "3063", "champ": "udyr", "alts": [6609, 3053], "gain": 11.2, "item": 6610, "slot": 2, "vs": 4645, "none": 1.4, "with": 1.6}
+{"aug": "3063", "champ": "twitch", "alts": [3039], "gain": 9.1, "item": 3053, "slot": 2, "vs": 3085, "none": -28.6, "with": -33.1}
+{"aug": "3063", "champ": "urgot", "alts": [3161, 6610, 6609], "gain": 14.6, "item": 3073, "slot": 3, "vs": 2501, "none": -3.6, "with": 12.1}
+{"aug": "3063", "champ": "varus", "alts": [3073], "gain": 9.6, "item": 3078, "slot": 2, "vs": 6676, "none": 4.9, "with": 4.4}
+{"aug": "3063", "champ": "vayne", "alts": [3181, 6631, 6610], "gain": 7.2, "item": 3748, "slot": 2, "vs": 3124, "none": 4.5, "with": -3.0}
+{"aug": "3063", "champ": "vi", "alts": [3073, 3181], "gain": 14.1, "item": 6631, "slot": 2, "vs": 6676, "none": 29.4, "with": 33.5}
+{"aug": "3063", "champ": "viego", "alts": [3073, 6631], "gain": 10.3, "item": 3071, "slot": 2, "vs": 3036, "none": 0.3, "with": -0.4}
+{"aug": "3063", "champ": "volibear", "alts": [3053, 6610, 3039], "gain": 12.9, "item": 6609, "slot": 4, "vs": 4645, "none": 2.0, "with": 6.8}
+{"aug": "3063", "champ": "xinzhao", "alts": [], "gain": 3.8, "item": 3039, "slot": 2, "vs": 2510, "none": -3.9, "with": -1.0}
+{"aug": "3063", "champ": "xayah", "alts": [], "gain": 2.8, "item": 3071, "slot": 3, "vs": 3031, "none": -9.0, "with": -1.7}
+{"aug": "3063", "champ": "yasuo", "alts": [6609, 6610], "gain": 24.8, "item": 3039, "slot": 2, "vs": 123430, "none": -3.6, "with": -2.6}
+{"aug": "3063", "champ": "yone", "alts": [6610, 3053, 3083], "gain": 14.7, "item": 6609, "slot": 2, "vs": 123430, "none": -5.6, "with": -4.9}
+{"aug": "3063", "champ": "yunara", "alts": [6610, 3039], "gain": 16.2, "item": 3748, "slot": 2, "vs": 3085, "none": -4.7, "with": -10.9}
+{"aug": "3063", "champ": "zed", "alts": [6631, 6610, 3181], "gain": 15.8, "item": 3073, "slot": 3, "vs": 6699, "none": 2.0, "with": 8.4}
+{"aug": "3063", "champ": "zaahen", "alts": [6609, 2510, 3039], "gain": 10.8, "item": 3181, "slot": 3, "vs": 2517, "none": -3.7, "with": -0.1}
+{"aug": "3063", "champ": "zeri", "alts": [3053, 3084], "gain": 9.6, "item": 3039, "slot": 2, "vs": 3085, "none": -22.1, "with": -24.7}
+{"aug": "3094", "champ": "evelynn", "alts": [], "gain": 2.2, "item": 3119, "slot": 2, "vs": 4645, "none": -13.8, "with": -8.1}
+{"aug": "3094", "champ": "kaisa", "alts": [], "gain": 2.1, "item": 3071, "slot": 2, "vs": 4645, "none": 12.5, "with": 14.7}
+{"aug": "3094", "champ": "kogmaw", "alts": [], "gain": 4.2, "item": 3119, "slot": 2, "vs": 3124, "none": -5.5, "with": -0.6}
+{"aug": "3094", "champ": "milio", "alts": [], "gain": 2.3, "item": 3161, "slot": 3, "vs": 3504, "none": -8.3, "with": -9.6}
+{"aug": "3094", "champ": "nunu", "alts": [], "gain": 3.9, "item": 8010, "slot": 4, "vs": 6655, "none": 4.6, "with": 5.1}

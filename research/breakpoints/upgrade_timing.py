@@ -41,6 +41,28 @@ DD = sorted(glob.glob(os.path.join(ROOT, "web/public/assets/dd/*/data/en_US/cham
 names = {int(v["key"]): k for k, v in json.load(open(DD))["data"].items()}
 
 
+# UT_SCORE=role (Nico 2026-11-29: "pure dps isn't only consideration"): compare items by the champion role's fitted
+# score (web/src/data/item-purpose.json, fitted on real item lifts) over damage per fight, time alive, damage taken,
+# mitigated, healing, shielding, heals and shields on allies and CC, each as a relative change, instead of damage per
+# second alive (which never credits staying alive). Fighters, assassins and marksmen fit to damage alone, so for them
+# this is damage per fight: an item that keeps you alive longer now counts through the damage you get to deal.
+SCORE = os.environ.get("UT_SCORE", "dps")
+WEIGHTS = {r: v["weights"] for r, v in json.load(open(os.path.join(ROOT, "web/src/data/item-purpose.json")))["roles"].items()}
+CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROOT, "simulator/data/champions.json")))["champions"]}
+METRIC = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
+          "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds"}
+
+
+def summary(champ, items, st, aug=None):
+    lvl, hp, ar, mr = st
+    cmd = [SIM, "--champ", champ, "--items", ",".join(KEY[i] for i in items), "--trials", str(TRIALS), "--seed", "7", "--json",
+           "--set", f"level={lvl},enemy_level={lvl},team_size=5"]
+    if aug: cmd[5:5] = ["--augs", aug]
+    out = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SIM))
+    try: return json.loads(out.stdout)["builds"][0]["summary"]
+    except Exception: return None
+
+
 def dps(champ, items, st, aug=None):
     lvl, hp, ar, mr = st
     # a real 5-enemy fight (drawn team, dying) so area and execute upgrades count; same seeds = same fights
@@ -53,6 +75,13 @@ def dps(champ, items, st, aug=None):
 
 
 def rel(champ, base, x, y, st, aug=None):
+    if SCORE == "role":
+        w = WEIGHTS.get(CROLE.get(champ.lower()) or "", {"damage": 1.0})
+        a, p = summary(champ, base + [y], st, aug), summary(champ, base + [x], st, aug)
+        if not a or not p: return None
+        # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
+        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0)
+                     / max(sum(abs(wt) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0), 1e-9), 1)
     a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
     return round(100 * (p / a - 1), 1) if a and p else None
 

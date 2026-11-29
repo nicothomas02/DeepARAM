@@ -1,0 +1,6 @@
+{
+  // The service worker (public/sw.js), served as-is from the site's root.
+  "extends": "./base.json",
+  "compilerOptions": { "lib": ["ES2023", "WebWorker"] },
+  "include": ["../public/sw.js"]
+}

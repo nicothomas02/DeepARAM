@@ -7,8 +7,10 @@ const KEEP_STATIC = 400;
 const OFFLINE = "/offline";
 // Never kept: account pages, admin, live checks and anything personal.
 const SKIP = /^\/(api|admin|stats)(\/|$)|^\/data\/version\.json$/;
+// This file runs as the service worker (types: web/typecheck/sw.json).
+const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 
-self.addEventListener("install", (e) => {
+sw.addEventListener("install", (e) => {
   // The offline page and every build file it needs, so it works even if it was never opened.
   e.waitUntil(
     (async () => {
@@ -18,20 +20,20 @@ self.addEventListener("install", (e) => {
       const files = [...new Set(html.match(/\/_next\/static\/[^"'\s)\\]+/g) || [])];
       const stat = await caches.open(STATIC);
       await Promise.all(files.map((f) => stat.add(f).catch(() => {})));
-      await self.skipWaiting();
+      await sw.skipWaiting();
     })(),
   );
 });
 
-self.addEventListener("activate", (e) => {
+sw.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith("deeparam-") && k !== PAGES && k !== STATIC).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
+      .then(() => sw.clients.claim())
       // The page that installed this worker loaded before the worker could see it: keep it too, so the very
       // first page a visitor opens also works offline.
-      .then(() => self.clients.matchAll({ type: "window" }))
+      .then(() => sw.clients.matchAll({ type: "window" }))
       .then((wins) =>
         Promise.all(
           wins.map(async (w) => {
@@ -49,6 +51,7 @@ self.addEventListener("activate", (e) => {
 });
 
 // Keep the newest entries: re-adding moves a page to the end, and the oldest are dropped.
+/** @param {string} name @param {RequestInfo} req @param {Response} res @param {number} max */
 async function keep(name, req, res, max) {
   const cache = await caches.open(name);
   await cache.delete(req);
@@ -57,7 +60,7 @@ async function keep(name, req, res, max) {
   for (const k of keys.slice(0, Math.max(0, keys.length - max))) if (new URL(k.url).pathname !== OFFLINE) await cache.delete(k);
 }
 
-self.addEventListener("fetch", (e) => {
+sw.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
@@ -66,7 +69,8 @@ self.addEventListener("fetch", (e) => {
   if (req.headers.get("RSC") || url.searchParams.has("_rsc")) return;
 
   if (req.mode === "navigate") {
-    e.respondWith(
+    // With not even /offline kept the answer is undefined and the navigation fails, as it would offline anyway.
+    e.respondWith(/** @type {Promise<Response>} */ (
       fetch(req)
         .then((res) => {
           if (res.ok && res.type === "basic") {
@@ -75,7 +79,7 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(async () => (await caches.match(url.origin + url.pathname + url.search, { cacheName: PAGES })) || (await caches.match(url.origin + url.pathname, { cacheName: PAGES, ignoreSearch: true })) || caches.match(OFFLINE)),
+        .catch(async () => (await caches.match(url.origin + url.pathname + url.search, { cacheName: PAGES })) || (await caches.match(url.origin + url.pathname, { cacheName: PAGES, ignoreSearch: true })) || caches.match(OFFLINE))),
     );
     return;
   }
