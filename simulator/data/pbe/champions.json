@@ -3062,7 +3062,12 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.14
+    }
+   }
   },
   {
    "id": "Aurora",
@@ -14835,6 +14840,11 @@
    "notes": [],
    "death": {
     "act": 7
+   },
+   "kit": {
+    "effects": {
+     "attack_rate": 0.15
+    }
    }
   },
   {
@@ -18010,7 +18020,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Lissandra",
@@ -25641,7 +25656,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.66
+    }
+   }
   },
   {
    "id": "Rammus",
@@ -28744,7 +28764,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.64
+    }
+   }
   },
   {
    "id": "Sett",
@@ -31264,7 +31289,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.73
+    }
+   }
   },
   {
    "id": "Soraka",
@@ -31487,7 +31517,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.23
+    }
+   }
   },
   {
    "id": "Swain",
@@ -31758,6 +31793,9 @@
     "stats": {
      "hp_l1": 0,
      "hp_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.79
     }
    }
   },
@@ -32246,7 +32284,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "TahmKench",
@@ -32704,7 +32747,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Talon",
@@ -35959,6 +36007,9 @@
     "stats": {
      "ap_l1": 0,
      "ap_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.22
     }
    }
   },
@@ -36214,7 +36265,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.25
+    }
+   }
   },
   {
    "id": "Vex",
@@ -37165,7 +37221,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "Vladimir",
@@ -37411,7 +37472,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.56
+    }
+   }
   },
   {
    "id": "Volibear",
@@ -38606,7 +38672,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.69
+    }
+   }
   },
   {
    "id": "XinZhao",

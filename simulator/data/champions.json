@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T20:26:03+00:00",
+  "built_at": "2026-11-29T23:03:44+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -3064,7 +3064,12 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.14
+    }
+   }
   },
   {
    "id": "Aurora",
@@ -14887,6 +14892,11 @@
    ],
    "parse_quality": "good",
    "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.15
+    }
+   },
    "death": {
     "act": 7
    }
@@ -18080,7 +18090,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Lissandra",
@@ -25723,7 +25738,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.66
+    }
+   }
   },
   {
    "id": "Rammus",
@@ -28833,7 +28853,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.64
+    }
+   }
   },
   {
    "id": "Sett",
@@ -31357,7 +31382,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.73
+    }
+   }
   },
   {
    "id": "Soraka",
@@ -31580,7 +31610,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.23
+    }
+   }
   },
   {
    "id": "Swain",
@@ -31851,6 +31886,9 @@
     "stats": {
      "hp_l1": 0,
      "hp_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.79
     }
    }
   },
@@ -32339,7 +32377,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "TahmKench",
@@ -32796,7 +32839,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Talon",
@@ -36055,6 +36103,9 @@
     "stats": {
      "ap_l1": 0,
      "ap_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.22
     }
    }
   },
@@ -36310,7 +36361,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.25
+    }
+   }
   },
   {
    "id": "Vex",
@@ -37261,7 +37317,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "Vladimir",
@@ -37519,7 +37580,8 @@
    "kit": {
     "effects": {
      "hp_per_ap": 1.6,
-     "ap_per_bonus_hp": 0.0333
+     "ap_per_bonus_hp": 0.0333,
+     "attack_rate": 0.56
     }
    }
   },
@@ -38715,7 +38777,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.69
+    }
+   }
   },
   {
    "id": "XinZhao",

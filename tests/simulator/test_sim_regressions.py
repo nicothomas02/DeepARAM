@@ -596,3 +596,18 @@ def test_anivia_storm_stays_where_it_was_placed(run_json):
     src = s["share_by_source"]
     assert 0.02 < src["R"] < 0.2
     assert src["E"] > 3 * src["R"]
+
+
+def test_casters_attack_at_their_own_measured_rate(run_json):
+    """Casters' basic attacks follow each champion's own real games (Nico 2026-11-29: some poke from range, others
+    weave attacks between abilities). Range doesn't predict it, so champions whose archived attack damage was clearly
+    off at the caster rate (0.4) carry their own kit attack_rate. Simple mode (realistic=0) uses every attack window,
+    so going from Realistic to Simple adds the most attacks for Vel'Koz (0.25), fewer for Ahri (0.4, matched by her
+    games) and the fewest for Swain (0.79)."""
+    def attacks(champ, realistic):
+        s = summary(run_json("mayhem_sim", ["--champ", champ, "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
+        return s["share_by_source"]["Basic attacks"]
+    kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
+    more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
+    assert more["Velkoz"] > more["Ahri"] > more["Swain"]

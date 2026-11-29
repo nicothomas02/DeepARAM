@@ -162,3 +162,22 @@ player's damage per second over the stages against their team's. The stage level
 timestamps in the archive). Per player the error goes 5.866 -> 5.729, but per champion it gets worse, 2.479 ->
 2.840, and Kayle only moves +12.9 -> +11.5. So it doesn't explain the kit gaps and stays out of the model;
 `archive_check.replay(upto=, augs_upto=)` keeps the option for later checks.
+
+### Casters' attacks and their reach (kept)
+
+Nico (2026-11-29) asked whether the simulator misses casters who poke from beyond their attack range, while
+shorter-range ones like Ahri weave attacks between abilities. `caster_range.py` replays the archive once and, for
+each of the 54 ranged casters (no physical ability hits) with 12+ players, compares their basic-attack damage
+(physical, for these kits) with the simulator's at the caster rate 0.4, both as a share of their own damage and as
+a share of their team's (which doesn't move when their abilities are off in the simulator).
+
+- Range doesn't predict it: the implied rate correlates 0.0 with attack range and 0.1 with ability reach. Short
+  reach Lillia, Viktor and Malzahar attack less than 0.4; long reach Xerath and Seraphine attack more.
+- On average 0.4 is right (players-weighted 0.38). Ahri measures 0.41, so her Lich Bane value is already right.
+- 15 champions are clearly off (team-share gap over 3.1 standard errors, which allows for testing 54 champions,
+  and their own physical share off the same way) and now carry their own `attack_rate` in `kit_passives.json`:
+  Aurelion Sol 0.14, Karthus 0.15, Veigar 0.22, Soraka 0.23, Lillia and Taliyah 0.24, Vel'Koz 0.25, Syndra and
+  Viktor 0.27, Vladimir 0.56, Seraphine 0.64, Rakan 0.66, Xerath 0.69, Sona 0.73, Swain 0.79.
+- Their attack-damage error falls from 0.40 to 0.12 points of team damage (own physical share error 2.7 -> 1.1
+  points). Team share error, champion error (2.47 -> 2.48) and the 101 check (0.653) stay where they were, so the
+  change is about which items pay off (on-hit and attack items), not about overall damage.
