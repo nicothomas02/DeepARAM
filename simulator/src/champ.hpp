@@ -277,6 +277,10 @@ struct Rules {
     // 1: realistic fights (attack rates measured from real games, skillshots that get dodged, enemy abilities
     // that miss); 0: a simple calculation where every attack window is used and every hit lands, both ways.
     double realistic = 1;
+    // Realistic Zhonya's (no foresight): the player presses it once their Health is seen under stasisHp of its
+    // maximum, stasisReact seconds later on average (0.5-1.5x); a hit that kills before then kills. Simple mode
+    // keeps the perfect Stasis on the exact killing hit.
+    double stasisHp = 0.3, stasisReact = 0.35;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;

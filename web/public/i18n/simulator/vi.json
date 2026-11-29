@@ -295,5 +295,7 @@
  "Only Realistic fights can go to The Kitchen.": "Chỉ trận đánh thực tế mới gửi được tới The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Đánh như người chơi thật: phản xạ chậm, căn thời điểm và phán đoán không hoàn hảo, không biết trước điều sắp xảy ra. Mặc định.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Phép tính thuần với mọi yếu tố thực tế đều tắt, ví dụ dùng trang bị đúng thời điểm hoàn hảo (Zhonya đúng đòn kết liễu). Tốt nhất để so sánh số liệu thô.",
- "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: giao tranh thực tế (tần suất đánh từ trận thật, kỹ năng định hướng bị né, kỹ năng địch đánh trượt); 0: tính toán đơn giản, tận dụng mọi lượt đánh và mọi đòn đều trúng"
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: giao tranh thực tế (tần suất đánh từ trận thật, kỹ năng định hướng bị né, kỹ năng địch đánh trượt); 0: tính toán đơn giản, tận dụng mọi lượt đánh và mọi đòn đều trúng",
+ "realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya thực tế: bấm ngay khi thấy Máu dưới tỉ lệ này của mức tối đa",
+ "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya thực tế: số giây từ lúc thấy Máu thấp như vậy đến lúc bấm (trung bình)"
 }

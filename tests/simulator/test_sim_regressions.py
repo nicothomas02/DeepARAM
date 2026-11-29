@@ -571,3 +571,17 @@ def test_simple_mode_uses_every_attack_window_and_every_hit_lands(run_json):
     real, simple = run("realistic=1"), run("realistic=0")
     assert simple["damage_per_fight"] > 1.2 * real["damage_per_fight"]
     assert run("realistic=0,dodge_chance=0.9")["damage_per_fight"] == simple["damage_per_fight"]
+
+
+def test_realistic_zhonyas_is_pressed_on_what_the_player_sees(run_json):
+    """Realistic Zhonya's has no foresight (Nico 2026-11-29): it is pressed once Health is seen under stasis_hp of
+    its maximum, after a reaction (stasis_react seconds on average), and a hit that kills first kills. So a quicker
+    reaction keeps Lux alive longer, pressing it at all beats never pressing it (stasis_hp=0), and Simple mode
+    (realistic=0) keeps the perfect Stasis on the exact killing hit, ignoring both settings."""
+    def run(sets):
+        return summary(run_json("mayhem_sim", ["--champ", "Lux", "--items", "sorcerers,ludens,rabadons,shadowflame,void_staff,zhonyas",
+                                               "--augs", "back_to_basics,marksmage,witchful_thinking,archmage", "--set", sets,
+                                               "--trials", "200", "--seed", "4", "--json"]))
+    never, default, instant = run("stasis_hp=0"), run("realistic=1"), run("stasis_react=0")
+    assert never["time_alive"] < default["time_alive"] < instant["time_alive"]
+    assert run("realistic=0,stasis_hp=0,stasis_react=1") == run("realistic=0")

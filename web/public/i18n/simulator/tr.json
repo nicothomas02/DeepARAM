@@ -295,5 +295,7 @@
  "Only Realistic fights can go to The Kitchen.": "The Kitchen'a yalnızca gerçekçi savaşlar gönderilebilir.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Savaşları oyuncular gibi oynar: gecikmeli tepki, kusurlu zamanlama ve okuma, sonrasını bilmeden. Varsayılan.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Tüm gerçekçilik etkenleri kapalı düz hesap; örneğin kusursuz eşya zamanlaması (Zhonya tam öldürücü vuruşta). Ham sayıları karşılaştırmak için en iyisi.",
- "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: gerçekçi dövüşler (gerçek oyunlardan saldırı oranı, kaçınılan yetenek atışları, ıskalayan düşman yetenekleri); 0: basit hesap, her saldırı fırsatı kullanılır ve her vuruş isabet eder"
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: gerçekçi dövüşler (gerçek oyunlardan saldırı oranı, kaçınılan yetenek atışları, ıskalayan düşman yetenekleri); 0: basit hesap, her saldırı fırsatı kullanılır ve her vuruş isabet eder",
+ "realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "gerçekçi Zhonya: Canın maksimumun bu oranının altında göründüğü anda basılır",
+ "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "gerçekçi Zhonya: Canını bu kadar düşük görmenden basmana kadar geçen saniye (ortalama)"
 }

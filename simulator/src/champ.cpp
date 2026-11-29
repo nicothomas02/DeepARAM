@@ -450,13 +450,16 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"reaction_time", "seconds before a dodging enemy starts moving"},
         {"aim_lead", "how far ahead of a moving enemy skillshots are aimed (0-1)"},
         {"combo_order", "1: cast abilities in each champion's recommended combo order; 0: strongest first"},
+        {"stasis_hp", "realistic Zhonya's: pressed once your Health is seen under this share of its maximum"},
+        {"stasis_react", "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
 }
 
 static bool isModelKey(const std::string& k) {
-    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic";
+    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
+           k == "stasis_hp" || k == "stasis_react";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -532,6 +535,10 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("reaction_time", lib.rules.reactionTime);
     setRule("aim_lead", lib.rules.aimLead);
     setRule("combo_order", lib.rules.comboOrder);
+    lib.rules.stasisHp = m["stasis_hp"].asNumber(lib.rules.stasisHp);
+    lib.rules.stasisReact = m["stasis_react"].asNumber(lib.rules.stasisReact);
+    setRule("stasis_hp", lib.rules.stasisHp);
+    setRule("stasis_react", lib.rules.stasisReact);
     lib.rules.realistic = m["realistic"].asNumber(lib.rules.realistic);
     setRule("realistic", lib.rules.realistic);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
@@ -1071,6 +1078,8 @@ private:
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
     double stasisUntil_ = -1;  // Zhonya's: untargetable until then
+    double stasisAt_ = -1;     // realistic Zhonya's: when the player's press lands (Health seen low, then reacting)
+    Rng playerRng_{1, 6};      // the player's own reactions, apart from the fight's other draws
     double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1710,6 +1719,7 @@ private:
         abilityRng_ = Rng(targetSeed_, 3);
         respawnRng_ = Rng(targetSeed_, 4);
         surgeRng_ = Rng(targetSeed_, 5);
+        playerRng_ = Rng(targetSeed_, 6);
         // The enemies this fight leaves out of a team of five: does any of them carry Grievous Wounds?
         teamAntiHeal_ = false;
         if (rules_.teamAntiHeal > 0 && sc_.antiHealShare > 0 && !sc_.fixedTarget) {
@@ -2113,22 +2123,32 @@ private:
                 incoming *= 1.0 - share;
             }
             incoming += bleed;
+            // Zhonya's Stasis (once a fight; its cooldown outlasts one): invulnerable and unable to act for its
+            // duration, and the hit it is used on is avoided.
+            const bool hasStasis = get(fx_, "stasis_duration") > 0 && !stasisUsed_;
+            auto enterStasis = [&](double avoided) {
+                stasisUsed_ = true;
+                const double until = now + get(fx_, "stasis_duration");
+                invulnUntil_ = std::max(invulnUntil_, until);
+                stasisUntil_ = until;
+                cc_.push_back({now, until});
+                // The avoided hit counts as mitigated only up to the Health it would have taken (the rest was
+                // overkill: it counted up to 13,000 per fight; research/deep-review/zhonya).
+                res_.mitigated += avoided;
+                recordSelf(now, "defy");
+                recordPositions(now, false);
+            };
+            // Realistic: the press the player started when their Health looked low lands now, whatever comes next.
+            if (hasStasis && rules_.realistic >= 0.5 && stasisAt_ >= 0 && now >= stasisAt_) {
+                enterStasis(std::min(std::max(0.0, rawTick), myHp_));
+                continue;
+            }
             if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 const double lost = absorb(incoming, now);
-                if (lost >= myHp_ && get(fx_, "stasis_duration") > 0 && !stasisUsed_) {
-                    // Zhonya's Stasis: used on the hit that would kill (once a fight; its cooldown outlasts one),
-                    // invulnerable and unable to act for its duration, the hit is avoided.
-                    stasisUsed_ = true;
-                    const double until = now + get(fx_, "stasis_duration");
-                    invulnUntil_ = std::max(invulnUntil_, until);
-                    stasisUntil_ = until;
-                    cc_.push_back({now, until});
-                    // The avoided hit counts as mitigated only up to the Health it would have taken (the rest was
-                    // overkill: it counted up to 13,000 per fight; research/deep-review/zhonya).
-                    res_.mitigated += myHp_;
-                    recordSelf(now, "defy");
-                    recordPositions(now, false);
+                if (lost >= myHp_ && hasStasis && rules_.realistic < 0.5) {
+                    // Simple: used on the exact hit that would kill (perfect foresight).
+                    enterStasis(myHp_);
                     continue;
                 }
                 // Everything the enemies threw at you that didn't come off your Health.
@@ -2143,6 +2163,9 @@ private:
                 }
                 myHp_ -= lost;
                 res_.damageTaken += lost;
+                // Realistic Zhonya's: Health seen under the line starts the press, which lands after the player reacts.
+                if (hasStasis && rules_.realistic >= 0.5 && stasisAt_ < 0 && myHp_ < rules_.stasisHp * maxHp_)
+                    stasisAt_ = now + rules_.stasisReact * (0.5 + playerRng_.uniform());
                 lifeline(now);
                 afterDamageTaken(now, incoming);
                 recordSelf(now);

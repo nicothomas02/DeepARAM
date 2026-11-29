@@ -100,3 +100,36 @@ None of the splits is supported for any champion: the bootstrap 90% range of the
   - Simple: item stat and DPS numbers, breakpoints, Calculators, augment math.
   - Realistic: the Simulator page, build swaps, item rankings, survival and counter items, role scores.
 - Realism factors still to add, each kept only if it improves the match with real games: Zhonya's and Banshee's timing without foresight, takedowns and resets, summoner spells, sustain between fights, fitted hit and dodge rates, target choice, peel and blocking, poke before engage, numbers advantage, level gaps, ally buffs, buy timing, Mayhem effects, mana and channels, wasted heals and shields, tenacity and cleanse, the map.
+
+## Zhonya's without foresight (`stasis_hp`, `stasis_react`, 2026-11-29)
+
+Nico: "Try to mimic player behavior (no complete foresight)". Before, Zhonya's Stasis went off on the exact hit that
+would kill, which no player can know. In Realistic mode the player now presses it once their Health is seen under
+`stasis_hp` (0.3) of its maximum, `stasis_react` (0.35 s) later on average (each press 0.5-1.5x that, its own random
+stream so other draws don't move). A hit that kills before the press lands kills, and a press can be spent on a fight
+that wasn't going to kill. Simple mode (`realistic=0`) keeps the perfect Stasis.
+
+Both values are ESTIMATES, not fits: no data has activation timing. Tested against the archive with `item_gap.py`
+(within each champion, Zhonya's holders' simulated-minus-real share of team damage against the champion's other
+players; 63 champions, 916 holders; 90% bootstrap ranges):
+
+| Zhonya's | holders' gap vs others, points | archive error | champion error |
+| --- | --- | --- | --- |
+| perfect (before) | -2.19 (-2.55 to -1.80) | 5.928 | 2.541 |
+| **0.3 / 0.35 s (shipped)** | **-0.81 (-1.19 to -0.42)** | **5.897** | **2.531** |
+| 0.15 / 0.35 s | -0.55 | 5.893 | 2.529 |
+| 0.5 / 0.35 s | -1.15 | 5.903 | 2.534 |
+| 0.3 / 0.1 s | -1.40 | 5.907 | 2.535 |
+| never pressed | -0.15 (-0.53 to 0.25) | 5.891 | 2.530 |
+
+Why the values aren't fitted to this table: the archive check's share is damage per second alive, so every second
+in Stasis (alive, dealing nothing) counts against the item, and none of what surviving buys in a real game (the next
+fight, no death timer) counts for it. "Never pressed" scores best for that reason, not because players never press
+it. Fitting the threshold here would push it to 0, so the shipped values stay the estimates, and the table is
+evidence that realistic timing is closer to real holders than the perfect Stasis. Crediting survival is the job of
+the takedowns/death-timer factor. Team fights: holders' simulated deaths vs other players went +11.1% (perfect) ->
++6.3% (real games, earlier `zhonya/archive_zhonya.py`: +5.5%, not significant). Independent 101 check: rank 0.649,
+role-adjusted 0.664, taken 0.845 -> 0.842 (flat). Lux's pinned fight (Zhonya's at level 13): damage per fight 7,815
+-> 5,859, since a burst that kills her from above 30% Health now kills her.
+
+Banshee's Veil needs no change: it blocks the next ability on its own, with no player timing.

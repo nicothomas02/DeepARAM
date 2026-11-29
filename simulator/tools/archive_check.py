@@ -122,7 +122,8 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
                 st_ = m["summary"].get("share_by_type")
                 rows.append({"c": c, "items": items, "real": own / team, "sim": m["share"], "foes": [f[0] for f in foes], "key": (p["game"], p["champion_id"]),
                              "rt": [t[k] / own for k in TYPES], "st": [st_[k] for k in TYPES] if st_ else None,
-                             "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {})})
+                             "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {}),
+                             "survival": m["summary"].get("survival_rate"), "team_survival": m.get("survival")})
         return rows
 
     with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
