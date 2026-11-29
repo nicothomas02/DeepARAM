@@ -65,10 +65,21 @@ jobs:
           ENGINE_SELFPLAY_OUT="$OUT" ENGINE_SELFPLAY_STEPS="$OUT/steps.json" npx vitest run tests/unit/engine-selfplay.test.ts
       - name: Engine sanity rules on every moment
         run: ENGINE_SANITY_STEPS="$OUT/steps.json" ENGINE_SANITY_OUT="$OUT/sanity.json" npx vitest run tests/unit/engine-sanity.test.ts --silent
+      - name: Replay the games Nico reviewed (2026-11-29), strict
+        run: |
+          mkdir -p "$OUT/reviewed"
+          ENGINE_SELFPLAY_GAMES=$(node -p 'require("./scripts/practice-sim/reviewed-games.json").games_of') \
+          ENGINE_SELFPLAY_SEED=$(node -p 'require("./scripts/practice-sim/reviewed-games.json").seed') \
+          ENGINE_SELFPLAY_ONLY=$(node -p 'require("./scripts/practice-sim/reviewed-games.json").games.join(",")') \
+          ENGINE_SELFPLAY_REVIEW=1 ENGINE_SELFPLAY_OUT="$OUT/reviewed" npx vitest run tests/unit/engine-selfplay.test.ts
       - name: Summary
         if: always()
         run: |
           [ -f "$OUT/summary.md" ] && cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$OUT/reviewed/summary.md" ]; then
+            printf '\n## Games Nico reviewed (2026-11-29)\n\n' >> "$GITHUB_STEP_SUMMARY"
+            cat "$OUT/reviewed/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -f "$OUT/sanity.json" ]; then
             node -e '
               const s = require(process.argv[1]);
