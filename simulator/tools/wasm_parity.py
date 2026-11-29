@@ -77,6 +77,9 @@ def main() -> int:
     ap.add_argument("--module", default=str(SIM / "viewer" / "replay-data" / "mayhem_sim.js"))
     ap.add_argument("--only", nargs="*", help="case names to run")
     opts = ap.parse_args()
+    # The runs start in simulator/, so paths given from elsewhere (CI runs from the repo root) are made absolute.
+    opts.native = str(Path(opts.native).resolve())
+    opts.module = str(Path(opts.module).resolve())
 
     failed = []
     todo = cases()
