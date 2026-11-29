@@ -1297,6 +1297,30 @@ describe("crit cap (critCap)", () => {
     expect(it.rules).toContain("critCapAhead");
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
   });
+
+  it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
+    const { plan } = await import("@/lib/engine/build-engine");
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "KogMaw",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }],
+      laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70, tie: true }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 68, tie: true }] }],
+    };
+    const kinds = {
+      champions: { KogMaw: 0.1 },
+      items: { "3031": ["ad", "crit"], "3036": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    // 75% crit from three Gold crit shards, nothing bought: Yun Tal (25%) lands at 100%, so Infinity Edge after it gives way
+    const at = (anvilCrit?: number) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [], stats: [0.75], ...(anvilCrit !== undefined ? { anvilCrit } : {}) }, taken: [] } as never);
+    expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
+    const anvil = at(0.75);
+    expect(anvil.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
+    expect(anvil.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(anvil.rules).toContain("critCapAhead");
+  });
 });
 
 describe("a switch to the most played style when the card shows another (baseStyle)", () => {

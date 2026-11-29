@@ -138,149 +138,156 @@ function slotTie(best: ItemRow, r: ItemRow): boolean {
 
 export function quickBuilds(): QuickBuild[] {
   const tiers = new Map(liveTiers().map((t) => [t.id, t]));
-  return champList().flatMap(({ id, name }) => {
-    const p = championPage(id);
-    if (!p) return [];
-    const t = tiers.get(id);
-    // Same picks as the champion page's card: the best core (with boots when the champion buys them), then the
-    // best item for each situation.
-    const named = (i: number | undefined) =>
-      i !== undefined && p.itemInfo[i] ? { name: p.itemInfo[i].name, icon: p.itemInfo[i].icon ?? null, id: i } : null;
-    const itemScore = new Map(p.items.map((r) => [r.items[0], r.deepScore ?? null]));
-    const laterOf = (r: ItemRow) => {
-      const n = named(r.items[0]);
-      return n ? [{ ...n, deepScore: r.deepScore ?? null }] : [];
-    };
-    const pieces = (core: ItemRow | undefined, st: ItemRow | null, situ: SituationRow[], rushIds: number[], augSwaps: AugmentSwap[]) => ({
-      items: (core ? buildOrder(core) : []).flatMap((i) => named(i) ?? []),
-      start: (st?.items ?? []).flatMap((i) => named(i) ?? []),
-      rest: (core?.rest ?? []).flatMap((i) => named(i) ?? []),
-      full: (core?.full ?? []).flatMap(laterOf),
-      later: (core?.later ?? []).flatMap(laterOf),
-      // tie: inside the 95% win-rate band of the slot's best item, the same band as the augment near-ties; the build
-      // engine's crit cap only swaps between tied items (lib/engine critCap).
-      laterSlots: (core?.slots ?? []).map((sl) => ({
-        slot: sl.slot,
-        items: sl.items.flatMap((r) => laterOf(r).map((x) => (sl.items[0] && slotTie(sl.items[0], r) ? { ...x, tie: true } : x))),
-      })),
-      situational: situ.flatMap((s): QuickBuild["situational"] => {
-        const id = s.options[0]?.items[0];
-        const n = named(id);
-        return n ? [{ ...n, when: SITUATIONS[s.situation], deepScore: s.options[0].deepScore ?? null }] : [];
-      }).concat(augSwaps.flatMap((sw) => {
-        const n = named(sw.item);
-        const a = p.augments.find((x) => sw.augments.includes(x.id));
-        return n && a ? [{ ...n, when: `With ${a.name}`, why: sw.why, augments: sw.augments, deepScore: itemScore.get(sw.item) ?? null }] : [];
-      })).map((s) => {
-        // An item the game won't let you own with one of the build's items swaps that one out (Mortal Reminder for
-        // Lord Dominik's): name it, so the card and the apps replace it instead of adding a seventh item.
-        const id = Number(/(\d+)\.png$/.exec(s.icon ?? "")?.[1] ?? NaN);
-        const clash = Number.isNaN(id) ? undefined : clashWith(id, [...(core?.items ?? []), ...(core?.rest ?? []), ...(core?.full ?? []).map((r) => r.items[0])]);
-        const replaces = named(clash);
-        return replaces ? { ...s, replaces } : s;
-      }),
-      rush: rushIds.flatMap((i) => named(i) ?? []),
-    });
-    const ranks = skillRanks(Number((championIds as Record<string, number>)[id]));
-    const rawSpells = fillSpells(id, t?.winRate ?? p.winRate ?? 0.5);
-    const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
-    const spells = spellRows[0];
-    const rare = spells && fewPlayersSpell(spells, spellRows) ? rareSpellRow(id, spells.spells.map((s) => s.id)) : null;
-    const spellWhy: SpellWhy | null =
-      rare && spells
-        ? { verdict: rare.verdict, template: rare.template, key: rare.key, ability: rare.ability, edge: rare.edge, patches: rare.patches.length }
-        : null;
+  return champList().flatMap(({ id, name }) => oneBuild(id, name, tiers.get(id)));
+}
 
-    const swaps = p.swaps.flatMap((sw) => {
-      const item = named(sw.item);
-      const a = p.augments.find((x) => x.id === sw.augment);
-      return item && a ? [{ augment: { name: a.name, icon: `/icons/augments/${a.id}.webp` }, item }] : [];
-    });
-    // The site's one augment ranking for this champion (lib/champion-augments.ts), as on its page.
-    const deep = augmentScores(id);
-    // Best picks only among augments the game offers on their own (offeredAlone: not Flashbang without Flashy).
-    const byScore = [...p.augments].filter((a) => offeredAlone(a.id)).sort(augmentOrder(deep));
-    const augsOf = (ids?: number[]) => {
-      const keep = ids ? byScore.filter((a) => ids.includes(a.id)) : [];
-      const list = keep.length >= 3 ? keep : byScore;
-      return Object.fromEntries(
-      RARITIES.map((r) => [
-        r,
-        list
-          .filter((a) => a.rarity === r)
-          .slice(0, 3)
-          .map((a) => ({ name: a.name, icon: `/icons/augments/${a.id}.webp`, id: a.id, deepScore: deep.get(a.id) })),
-      ]),
-    ) as QuickBuild["augments"];
-    };
-    // Feeling lucky (lib/engine luckyBuild): a style counts as a near-tie with the best when their win rates' 95%
-    // ranges overlap. Only the yes/no ships, never the win rates.
-    const lead = p.builds[0];
-    const se = (b: { winRate: number; games: number }) => (b.winRate * (1 - b.winRate)) / Math.max(1, b.games);
-    const near = (b: { winRate: number; games: number }) =>
-      !!lead && b !== lead && lead.games > 0 && b.games > 0 && Math.abs(lead.winRate - b.winRate) <= 1.96 * Math.sqrt(se(lead) + se(b));
-    const builds = p.builds.map((b) => ({
-      style: b.style,
-      share: Math.round(b.share * 1000) / 1000,
-      deepScore: b.deepScore,
-      nearBest: near(b),
-      // Skill orders per build style where enough players took it (lib/skill-orders.ts), else the champion's; Nico's
-      // per-champion order wins over both (lib/augment-skills.ts CHAMPION_SKILLS).
-      skills: CHAMPION_SKILLS[id] ?? b.skills[0]?.max ?? p.skills[0]?.max ?? [],
-      ...pieces(b.core, b.start, b.situational, b.rush, b.augmentSwaps),
-      augments: augsOf(b.augments),
-    }));
-    const apArch = p.builds.find((b) => b.archmage?.length);
-    const arch = apArch
-      ? {
-          augment: ARCHMAGE,
-          style: apArch.style,
-          skills: CHAMPION_SKILLS[id] ?? apArch.skills[0]?.max ?? p.skills[0]?.max ?? [],
-          routes: apArch.archmage!.map((r) => ({ ...r, items: r.items.flatMap((i) => named(i) ?? []) })),
-        }
-      : null;
-    const augStarts = p.augmentStarts.flatMap((a) => {
-      const start = a.items.flatMap((i) => named(i) ?? []);
-      return start.length ? [{ augment: a.augment, start, ...(a.toward ? { toward: a.toward } : {}) }] : [];
-    });
-    const rich = p.richStarts.slice(0, 3).flatMap((r) => {
-      const start = r.items.flatMap((i) => named(i) ?? []);
-      return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
-    });
-    const first = builds[0] ?? { ...pieces(p.core[0], p.cardStart, p.situational, p.rush, p.augmentSwaps), augments: augsOf() };
-    const { start, items, rest, full, later, laterSlots, situational, rush, augments } = first;
-    return [
-      {
-        id,
-        name,
-        tier: t?.tier ?? null,
-        winRate: t?.winRate ?? null,
-        deepScore: t?.deepScore ?? null,
-        skills: builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
-        ...(ranks ? { ranks } : {}),
-        spells: spells?.spells.map((s) => ({ name: s.name, icon: s.icon ?? null })) ?? [],
-        spellWhy,
-        start,
-        items,
-        rest,
-        full,
-        later,
-        laterSlots,
-        situational,
-        rush,
-        swaps,
-        augments,
-        builds,
-        typeShare: p.typeShare,
-        styleShare: p.styleShare,
-        critShare: p.critShare,
-        bought: p.bought,
-        ...(arch ? { archmage: arch } : {}),
-        ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
-        ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
-        ...(augStarts.length ? { augmentStarts: augStarts } : {}),
-        ...(rich.length ? { richStarts: rich } : {}),
-      },
-    ];
+/** One champion's entry of quickBuilds, or null (the champion page's crit picker, app/data/champion-build). */
+export function quickBuild(alias: string): QuickBuild | null {
+  const c = champList().find((x) => x.id === alias);
+  return c ? (oneBuild(c.id, c.name, liveTiers().find((t) => t.id === alias))[0] ?? null) : null;
+}
+
+function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[number] | undefined): QuickBuild[] {
+  const p = championPage(id);
+  if (!p) return [];
+  // Same picks as the champion page's card: the best core (with boots when the champion buys them), then the
+  // best item for each situation.
+  const named = (i: number | undefined) =>
+    i !== undefined && p.itemInfo[i] ? { name: p.itemInfo[i].name, icon: p.itemInfo[i].icon ?? null, id: i } : null;
+  const itemScore = new Map(p.items.map((r) => [r.items[0], r.deepScore ?? null]));
+  const laterOf = (r: ItemRow) => {
+    const n = named(r.items[0]);
+    return n ? [{ ...n, deepScore: r.deepScore ?? null }] : [];
+  };
+  const pieces = (core: ItemRow | undefined, st: ItemRow | null, situ: SituationRow[], rushIds: number[], augSwaps: AugmentSwap[]) => ({
+    items: (core ? buildOrder(core) : []).flatMap((i) => named(i) ?? []),
+    start: (st?.items ?? []).flatMap((i) => named(i) ?? []),
+    rest: (core?.rest ?? []).flatMap((i) => named(i) ?? []),
+    full: (core?.full ?? []).flatMap(laterOf),
+    later: (core?.later ?? []).flatMap(laterOf),
+    // tie: inside the 95% win-rate band of the slot's best item, the same band as the augment near-ties; the build
+    // engine's crit cap only swaps between tied items (lib/engine critCap).
+    laterSlots: (core?.slots ?? []).map((sl) => ({
+      slot: sl.slot,
+      items: sl.items.flatMap((r) => laterOf(r).map((x) => (sl.items[0] && slotTie(sl.items[0], r) ? { ...x, tie: true } : x))),
+    })),
+    situational: situ.flatMap((s): QuickBuild["situational"] => {
+      const id = s.options[0]?.items[0];
+      const n = named(id);
+      return n ? [{ ...n, when: SITUATIONS[s.situation], deepScore: s.options[0].deepScore ?? null }] : [];
+    }).concat(augSwaps.flatMap((sw) => {
+      const n = named(sw.item);
+      const a = p.augments.find((x) => sw.augments.includes(x.id));
+      return n && a ? [{ ...n, when: `With ${a.name}`, why: sw.why, augments: sw.augments, deepScore: itemScore.get(sw.item) ?? null }] : [];
+    })).map((s) => {
+      // An item the game won't let you own with one of the build's items swaps that one out (Mortal Reminder for
+      // Lord Dominik's): name it, so the card and the apps replace it instead of adding a seventh item.
+      const id = Number(/(\d+)\.png$/.exec(s.icon ?? "")?.[1] ?? NaN);
+      const clash = Number.isNaN(id) ? undefined : clashWith(id, [...(core?.items ?? []), ...(core?.rest ?? []), ...(core?.full ?? []).map((r) => r.items[0])]);
+      const replaces = named(clash);
+      return replaces ? { ...s, replaces } : s;
+    }),
+    rush: rushIds.flatMap((i) => named(i) ?? []),
   });
+  const ranks = skillRanks(Number((championIds as Record<string, number>)[id]));
+  const rawSpells = fillSpells(id, t?.winRate ?? p.winRate ?? 0.5);
+  const spellRows = rawSpells.some((r) => r.estimated) ? rawSpells : starterLast(leading(scoreRows(rawSpells, FIT.items, { bound: true }), SPELL_FOLLOWING, SPELL_MIN_GAMES));
+  const spells = spellRows[0];
+  const rare = spells && fewPlayersSpell(spells, spellRows) ? rareSpellRow(id, spells.spells.map((s) => s.id)) : null;
+  const spellWhy: SpellWhy | null =
+    rare && spells
+      ? { verdict: rare.verdict, template: rare.template, key: rare.key, ability: rare.ability, edge: rare.edge, patches: rare.patches.length }
+      : null;
+
+  const swaps = p.swaps.flatMap((sw) => {
+    const item = named(sw.item);
+    const a = p.augments.find((x) => x.id === sw.augment);
+    return item && a ? [{ augment: { name: a.name, icon: `/icons/augments/${a.id}.webp` }, item }] : [];
+  });
+  // The site's one augment ranking for this champion (lib/champion-augments.ts), as on its page.
+  const deep = augmentScores(id);
+  // Best picks only among augments the game offers on their own (offeredAlone: not Flashbang without Flashy).
+  const byScore = [...p.augments].filter((a) => offeredAlone(a.id)).sort(augmentOrder(deep));
+  const augsOf = (ids?: number[]) => {
+    const keep = ids ? byScore.filter((a) => ids.includes(a.id)) : [];
+    const list = keep.length >= 3 ? keep : byScore;
+    return Object.fromEntries(
+    RARITIES.map((r) => [
+      r,
+      list
+        .filter((a) => a.rarity === r)
+        .slice(0, 3)
+        .map((a) => ({ name: a.name, icon: `/icons/augments/${a.id}.webp`, id: a.id, deepScore: deep.get(a.id) })),
+    ]),
+  ) as QuickBuild["augments"];
+  };
+  // Feeling lucky (lib/engine luckyBuild): a style counts as a near-tie with the best when their win rates' 95%
+  // ranges overlap. Only the yes/no ships, never the win rates.
+  const lead = p.builds[0];
+  const se = (b: { winRate: number; games: number }) => (b.winRate * (1 - b.winRate)) / Math.max(1, b.games);
+  const near = (b: { winRate: number; games: number }) =>
+    !!lead && b !== lead && lead.games > 0 && b.games > 0 && Math.abs(lead.winRate - b.winRate) <= 1.96 * Math.sqrt(se(lead) + se(b));
+  const builds = p.builds.map((b) => ({
+    style: b.style,
+    share: Math.round(b.share * 1000) / 1000,
+    deepScore: b.deepScore,
+    nearBest: near(b),
+    // Skill orders per build style where enough players took it (lib/skill-orders.ts), else the champion's; Nico's
+    // per-champion order wins over both (lib/augment-skills.ts CHAMPION_SKILLS).
+    skills: CHAMPION_SKILLS[id] ?? b.skills[0]?.max ?? p.skills[0]?.max ?? [],
+    ...pieces(b.core, b.start, b.situational, b.rush, b.augmentSwaps),
+    augments: augsOf(b.augments),
+  }));
+  const apArch = p.builds.find((b) => b.archmage?.length);
+  const arch = apArch
+    ? {
+        augment: ARCHMAGE,
+        style: apArch.style,
+        skills: CHAMPION_SKILLS[id] ?? apArch.skills[0]?.max ?? p.skills[0]?.max ?? [],
+        routes: apArch.archmage!.map((r) => ({ ...r, items: r.items.flatMap((i) => named(i) ?? []) })),
+      }
+    : null;
+  const augStarts = p.augmentStarts.flatMap((a) => {
+    const start = a.items.flatMap((i) => named(i) ?? []);
+    return start.length ? [{ augment: a.augment, start, ...(a.toward ? { toward: a.toward } : {}) }] : [];
+  });
+  const rich = p.richStarts.slice(0, 3).flatMap((r) => {
+    const start = r.items.flatMap((i) => named(i) ?? []);
+    return start.length === r.items.length ? [{ start, cost: r.cost }] : [];
+  });
+  const first = builds[0] ?? { ...pieces(p.core[0], p.cardStart, p.situational, p.rush, p.augmentSwaps), augments: augsOf() };
+  const { start, items, rest, full, later, laterSlots, situational, rush, augments } = first;
+  return [
+    {
+      id,
+      name,
+      tier: t?.tier ?? null,
+      winRate: t?.winRate ?? null,
+      deepScore: t?.deepScore ?? null,
+      skills: builds[0]?.skills ?? CHAMPION_SKILLS[id] ?? p.skills[0]?.max ?? [],
+      ...(ranks ? { ranks } : {}),
+      spells: spells?.spells.map((s) => ({ name: s.name, icon: s.icon ?? null })) ?? [],
+      spellWhy,
+      start,
+      items,
+      rest,
+      full,
+      later,
+      laterSlots,
+      situational,
+      rush,
+      swaps,
+      augments,
+      builds,
+      typeShare: p.typeShare,
+      styleShare: p.styleShare,
+      critShare: p.critShare,
+      bought: p.bought,
+      ...(arch ? { archmage: arch } : {}),
+      ...(AUGMENT_SKILLS[id] ? { augmentSkills: AUGMENT_SKILLS[id] } : {}),
+      ...(championSplit(id) ? { skillSplit: championSplit(id)! } : {}),
+      ...(augStarts.length ? { augmentStarts: augStarts } : {}),
+      ...(rich.length ? { richStarts: rich } : {}),
+    },
+  ];
 }

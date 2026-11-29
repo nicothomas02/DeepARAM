@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "Vybrat {name} jako jeden ze svých augmentů.",
  "Select as one of your augments.": "Vybrat jako jeden ze svých augmentů.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "Odhad: potvrzený partner je stále v poolu, dokud zbývají volby.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ znamená hry z tohoto patche a z dřívějších patchů, kde se výsledky volby nezměnily, s největší váhou pro {patch}. Platí pro buildy, augmenty, předměty a kouzla. Win rate, pick rate a tier vycházejí jen z patche {patch}."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ znamená hry z tohoto patche a z dřívějších patchů, kde se výsledky volby nezměnily, s největší váhou pro {patch}. Platí pro buildy, augmenty, předměty a kouzla. Win rate, pick rate a tier vycházejí jen z patche {patch}.",
+ "Add crit from augments or Stat Anvils": "Přidat kritický zásah z vylepšení nebo Bonusu k atributům",
+ "Crit augments": "Vylepšení na kritický zásah",
+ "Remove one": "Odebrat jeden",
+ "Add one": "Přidat jeden",
+ "{n}% crit": "{n} % krit.",
+ "Replaces {item}: past 100% crit": "Nahrazuje {item}: přes 100 % krit.",
+ "Replaces {item}": "Nahrazuje {item}",
+ "Kept past 100% crit: still worth it": "Ponecháno i přes 100 % krit.: pořád se vyplatí"
 }

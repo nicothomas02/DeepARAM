@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "Chọn {name} làm một lõi nâng cấp của bạn.",
  "Select as one of your augments.": "Chọn làm một lõi nâng cấp của bạn.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "Ước tính: một cặp đã xác nhận vẫn còn trong nhóm khi còn lượt chọn.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ nghĩa là các trận của bản này cùng các bản trước mà kết quả của lựa chọn đó không đổi, ưu tiên {patch} nhiều nhất. Áp dụng cho lối lên đồ, lõi nâng cấp, trang bị và phép bổ trợ. Tỉ lệ thắng, tỉ lệ chọn và hạng chỉ dùng bản {patch}."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ nghĩa là các trận của bản này cùng các bản trước mà kết quả của lựa chọn đó không đổi, ưu tiên {patch} nhiều nhất. Áp dụng cho lối lên đồ, lõi nâng cấp, trang bị và phép bổ trợ. Tỉ lệ thắng, tỉ lệ chọn và hạng chỉ dùng bản {patch}.",
+ "Add crit from augments or Stat Anvils": "Thêm chí mạng từ lõi nâng cấp hoặc Thưởng Chỉ Số",
+ "Crit augments": "Lõi nâng cấp chí mạng",
+ "Remove one": "Bớt một",
+ "Add one": "Thêm một",
+ "{n}% crit": "{n}% chí mạng",
+ "Replaces {item}: past 100% crit": "Thay {item}: vượt 100% chí mạng",
+ "Replaces {item}": "Thay {item}",
+ "Kept past 100% crit: still worth it": "Giữ lại khi vượt 100% chí mạng: vẫn đáng giá"
 }

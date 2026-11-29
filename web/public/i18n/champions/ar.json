@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "اختر {name} كأحد تعزيزاتك.",
  "Select as one of your augments.": "اختر كأحد تعزيزاتك.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "تقديري: شريك مؤكد لا يزال متاحًا ما دامت هناك اختيارات متبقية.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ تعني مباريات هذا التحديث مع التحديثات السابقة التي لم تتغير فيها نتائج الاختيار، مع ترجيح {patch}. يشمل ذلك البنيات والتعزيزات والعناصر والتعاويذ. أما نسبة الفوز ونسبة الاختيار والمستوى فتعتمد على التحديث {patch} وحده."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ تعني مباريات هذا التحديث مع التحديثات السابقة التي لم تتغير فيها نتائج الاختيار، مع ترجيح {patch}. يشمل ذلك البنيات والتعزيزات والعناصر والتعاويذ. أما نسبة الفوز ونسبة الاختيار والمستوى فتعتمد على التحديث {patch} وحده.",
+ "Add crit from augments or Stat Anvils": "أضف الضربة الحرجة من التعزيزات أو الإحصاء الإضافي",
+ "Crit augments": "تعزيزات الضربة الحرجة",
+ "Remove one": "إزالة واحد",
+ "Add one": "إضافة واحد",
+ "{n}% crit": "{n}% ضربة حرجة",
+ "Replaces {item}: past 100% crit": "يحل محل {item}: فوق 100% ضربة حرجة",
+ "Replaces {item}": "يحل محل {item}",
+ "Kept past 100% crit: still worth it": "يبقى فوق 100% ضربة حرجة: ما زال يستحق"
 }
