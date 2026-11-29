@@ -1,0 +1,184 @@
+{
+ "now": {
+  "marksman": [
+   0.25,
+   0.25,
+   0.25
+  ],
+  "mage": [
+   0.3,
+   0.4,
+   0.25
+  ],
+  "assassin": [
+   0.25,
+   0.25,
+   0.25
+  ],
+  "fighter": [
+   0.5,
+   0.5,
+   0.4
+  ],
+  "tank": [
+   0.8,
+   1.0,
+   0.6
+  ],
+  "support": [
+   1.0,
+   1.0,
+   0.5
+  ]
+ },
+ "fitted": {
+  "assassin": [
+   1.0,
+   0.25,
+   0.25
+  ],
+  "fighter": [
+   0.25,
+   0.1,
+   0.4
+  ],
+  "mage": [
+   0.75,
+   0.5,
+   0.25
+  ],
+  "marksman": [
+   0.75,
+   0.25,
+   1.0
+  ],
+  "support": [
+   1.0,
+   0.25,
+   0.4
+  ],
+  "tank": [
+   0.75,
+   0.1,
+   0.6
+  ]
+ },
+ "train 16.21+16.22": {
+  "now": {
+   "regret": 1.093,
+   "n": 173,
+   "clear": 145,
+   "agree": 84
+  },
+  "fitted": {
+   "regret": 0.851,
+   "n": 173,
+   "clear": 145,
+   "agree": 95
+  }
+ },
+ "held-out 16.23": {
+  "now": {
+   "regret": 1.205,
+   "n": 157,
+   "clear": 41,
+   "agree": 24
+  },
+  "fitted": {
+   "regret": 0.986,
+   "n": 157,
+   "clear": 41,
+   "agree": 28
+  }
+ },
+ "2-fold champions, 16.23 regret now - fitted (pts)": [
+  0.004,
+  0.079
+ ],
+ "held-out 16.23 by role": {
+  "assassin": {
+   "now": {
+    "regret": 2.212,
+    "n": 13,
+    "clear": 6,
+    "agree": 3
+   },
+   "fitted": {
+    "regret": 1.956,
+    "n": 13,
+    "clear": 6,
+    "agree": 4
+   }
+  },
+  "fighter": {
+   "now": {
+    "regret": 0.791,
+    "n": 46,
+    "clear": 8,
+    "agree": 6
+   },
+   "fitted": {
+    "regret": 0.553,
+    "n": 46,
+    "clear": 8,
+    "agree": 7
+   }
+  },
+  "mage": {
+   "now": {
+    "regret": 0.968,
+    "n": 32,
+    "clear": 8,
+    "agree": 2
+   },
+   "fitted": {
+    "regret": 0.755,
+    "n": 32,
+    "clear": 8,
+    "agree": 3
+   }
+  },
+  "marksman": {
+   "now": {
+    "regret": 1.999,
+    "n": 26,
+    "clear": 7,
+    "agree": 3
+   },
+   "fitted": {
+    "regret": 1.673,
+    "n": 26,
+    "clear": 7,
+    "agree": 4
+   }
+  },
+  "support": {
+   "now": {
+    "regret": 0.812,
+    "n": 16,
+    "clear": 6,
+    "agree": 6
+   },
+   "fitted": {
+    "regret": 0.631,
+    "n": 16,
+    "clear": 6,
+    "agree": 6
+   }
+  },
+  "tank": {
+   "now": {
+    "regret": 1.173,
+    "n": 24,
+    "clear": 6,
+    "agree": 4
+   },
+   "fitted": {
+    "regret": 1.089,
+    "n": 24,
+    "clear": 6,
+    "agree": 4
+   }
+  }
+ }
+}

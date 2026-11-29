@@ -1047,12 +1047,12 @@ describe("build engine", () => {
     expect(tip([])).toBe("Q");
     expect(tip([1029])).toBe("E");
     expect(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [1029] }).rules).toContain("augmentSkills");
-    // Gwen's live order is E>Q>W in every game (Nico 2026-11-24, lib/augment-skills.ts CHAMPION_SKILLS), in every
-    // build style, so her Ethereal Weapon entry is gone.
+    // Gwen's Ethereal Weapon entry is gone, and so is her "always E>Q>W" pin (2026-11-29 rule review: the feed now
+    // lists E first at 57.0% vs 57.4% for Q>E>W), so she follows an order her own players' data lists.
     const gwen = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions.find((x) => x.id === "Gwen");
-    expect(gwen?.skills).toEqual(["E", "Q", "W"]);
     expect(gwen?.augmentSkills).toBeUndefined();
-    for (const b of (gwen as unknown as { builds: { skills: string[] }[] }).builds) expect(b.skills).toEqual(["E", "Q", "W"]);
+    const listed = (JSON.parse(readFileSync(new URL("../../../data/cn/builds/887.json", import.meta.url), "utf8")) as { skills: { max_order: string[] }[] }).skills.map((s) => s.max_order.join(""));
+    expect(listed).toContain(gwen?.skills?.join(""));
     // The first overlay build of the run reads every champion's data (about 3 s here, past 5 s on CI runners).
   }, 30_000);
 
