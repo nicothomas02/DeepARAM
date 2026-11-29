@@ -10,6 +10,7 @@
 (function (root) {
   "use strict";
 
+  /** @param {number} seed */
   function rng(seed) {
     let a = seed >>> 0;
     return function () {
@@ -22,14 +23,20 @@
   }
 
   const HASTE_CAP = 500;
+  /** @typedef {"Q" | "W" | "E" | "R"} GravesKey */
+  /** @type {GravesKey[]} */
   const KEYS = ["Q", "W", "E", "R"];
+  /** @param {GravesData} data @param {string} key */
   const aug = (data, key) => data.augments.find((a) => a.key === key);
+  /** @param {number} base @param {number} haste */
   const hasted = (base, haste, purist = 0) => Math.max(0, base * (100 / (100 + Math.min(HASTE_CAP, haste)) - purist));
 
+  /** @param {number} base @param {number} growth @param {number} level */
   function statAt(base, growth, level) {
     const n = level - 1;
     return base + growth * n * (0.7025 + 0.0175 * n);
   }
+  /** @param {GravesData} data */
   function baseMana(data, level = 18) {
     const c = data.champion;
     return { max: statAt(c.baseMana, c.manaPerLevel, level), regen5: 5 * statAt(c.manaRegen, c.manaRegenPerLevel, level) };
@@ -37,6 +44,7 @@
 
   // Seconds to reload both shells at this attack speed. 2.08 s with no bonus attack speed, down to the level-18 cap
   // (1 / 0.891 s) at 150% bonus attack speed, in a straight line between (an estimate: the in-between isn't documented).
+  /** @param {GravesData["champion"]["attack"]} A @param {number} attackSpeed */
   function reloadTime(A, attackSpeed) {
     const bonus = Math.max(0, (attackSpeed - A.baseAS) / A.ratioAS);
     const share = Math.min(1, bonus / A.reloadCapBonusAS);
@@ -46,14 +54,19 @@
 
   // build: { qRank, wRank, eRank 1-5, rRank 1-3, haste, attackSpeed, crit (0-1), pellets (1-4 that hit), targets (1-4
   //          enemies per shot), castQ, castW, castR, maxMana, regen5, augments: [key...] }
+  /** @param {GravesData} data @param {GravesBuild} build */
   function setup(data, build) {
     const S = data.champion.spells;
     const A = data.champion.attack;
+    /** @param {string} k */
     const has = (k) => build.augments.includes(k);
+    /** @param {string} k @param {string} name @param {number} def @returns {number} */
     const v = (k, name, def) => ((aug(data, k) || {}).values || {})[name] ?? def;
+    /** @param {number} r @param {number} def */
     const rank = (r, def, top = 5) => Math.min(top, Math.max(1, Math.round(+r || def))) - 1;
     const i = { Q: rank(build.qRank, 1), W: rank(build.wRank, 1), E: rank(build.eRank, 5), R: rank(build.rRank, 3, 3) };
-    const base = {};
+    /** @type {Record<GravesKey, number>} */
+    const base = { Q: 0, W: 0, E: 0, R: 0 };
     for (const k of KEYS) base[k] = S[k].cooldown[i[k]];
     const asked = Math.min(2.5, Math.max(0.2, +build.attackSpeed || A.baseAS));
     // Purist - Caster turns all bonus attack speed into ability haste (0.65 per 1%), so Graves shoots and reloads at
@@ -64,6 +77,7 @@
     const attackSpeed = purist ? Math.min(asked, A.baseAS) : asked;
     const awaken = has("UltimateAwakening");
     const m = baseMana(data);
+    /** @param {number | undefined} x @param {number} lo @param {number} hi @param {number} def */
     const clamp = (x, lo, hi, def) => Math.min(hi, Math.max(lo, Math.round(x ?? def)));
     return {
       base, i,
@@ -86,23 +100,29 @@
       archmage: has("ARAM_Archmage") ? v("ARAM_Archmage", "RefundPercent", 0.3) : 0,
       awaken: awaken && { haste: v("UltimateAwakening", "AdditionalHaste", 300), buff: v("UltimateAwakening", "BuffDuration", 15), cd: v("UltimateAwakening", "Cooldown", 20) },
       punch: has("ARAM_MysticPunch") ? { cut: v("ARAM_MysticPunch", "CooldownRefund", 1.25), floor: v("ARAM_MysticPunch", "MinCDR", 0.5) } : null,
-      maxMana: build.maxMana > 0 ? +build.maxMana : m.max,
-      regen: (build.regen5 >= 0 && build.regen5 !== "" && build.regen5 != null ? +build.regen5 : m.regen5) / 5,
+      maxMana: build.maxMana && build.maxMana > 0 ? +build.maxMana : m.max,
+      // (A box left empty would read "", which isn't a value.)
+      regen: (build.regen5 != null && build.regen5 >= 0 && /** @type {unknown} */ (build.regen5) !== "" ? +build.regen5 : m.regen5) / 5,
     };
   }
 
   // One fight of `seconds`. Graves shoots whenever a shell and his attack are ready, dashes with Quickdraw when it is
   // up and dashing is quicker than waiting (for the attack timer, or for the reload), and casts Q, W or R on cooldown
   // if set.
+  /** @param {ReturnType<typeof setup>} p @param {number} seconds @param {number} seed */
   function fight(p, seconds, seed, mana = true) {
     const rand = rng(seed);
     let t = 0, free = 0, pool = p.maxMana, manaOut = Infinity;
     let shells = 2, reloadAt = Infinity, attackAt = 0, buffUntil = -1, awakenAt = 0;
     const share = { Q: 0, W: 0, E: 0, R: 0 };
+    /** @type {Record<GravesKey | "shots" | "reloads", number[]>} */
     const log = { shots: [], E: [], Q: [], W: [], R: [], reloads: [] };
 
-    const len = (k) => hasted(p.base[k], p.haste + (k !== "R" && t < buffUntil ? p.awaken.haste : 0) + p.bonus[k], p.purist);
+    /** @param {GravesKey} k */
+    const len = (k) => hasted(p.base[k], p.haste + (k !== "R" && t < buffUntil && p.awaken ? p.awaken.haste : 0) + p.bonus[k], p.purist);
+    /** @param {GravesKey} k */
     const left = (k) => share[k] * len(k);
+    /** @param {GravesKey} k @param {number} sec */
     function cut(k, sec, floor = 0) {
       const now = left(k);
       if (now <= 0) return;
@@ -110,14 +130,18 @@
       if (after < 1e-6) after = 0;
       share[k] = len(k) > 0 ? after / len(k) : 0;
     }
+    /** @param {GravesKey} k */
     function archmage(k) {
       if (!p.archmage) return;
       const others = KEYS.filter((x) => x !== k && left(x) > 0);
       if (!others.length) return;
       cut(others[Math.floor(rand() * others.length)], p.archmage * p.base[k]);
     }
+    /** @param {GravesKey} k */
     const afford = (k) => !mana || pool >= p.cost[k] - 1e-9;
+    /** @param {GravesKey} k */
     const ready = (k) => share[k] <= 1e-9;
+    /** @param {GravesKey} k */
     function cast(k) {
       if (mana) pool -= p.cost[k];
       free = t + p.cast[k];
@@ -173,10 +197,12 @@
     return { ...log, manaOut };
   }
 
+  /** @param {GravesData} data @param {GravesBuild} build @param {LabRunOpts} [opts] */
   function compute(data, build, opts = {}) {
     const p = setup(data, build);
     const runs = opts.runs ?? 30, minutes = opts.minutes ?? 4;
     const n = p.archmage || p.crit > 0 ? runs : 1;
+    /** @param {number[]} arr */
     const late = (arr) => arr.filter((x) => x >= 60).length;
     let shots = 0, es = 0, reloads = 0, mShots = 0, manaOut = 0;
     let plainShots = 0;
@@ -191,7 +217,9 @@
     }
     // Shots a minute with no Quickdraw at all: two shots, then a reload.
     plainShots = 60 * 2 / (p.attackEvery + Math.max(p.attackEvery, p.reload));
+    /** @param {number} x */
     const per = (x) => x / n / (minutes - 1);
+    /** @param {GravesKey} k */
     const len = (k) => hasted(p.base[k], p.haste + p.bonus[k], p.purist);
     const ePer = per(es), sPer = per(shots);
     return {
@@ -213,6 +241,7 @@
     };
   }
 
+  /** @param {GravesData} data @param {GravesBuild} build */
   function curve(data, build, { from = 0, to = 500, step = 10, runs = 6, minutes = 2 } = {}) {
     const out = [];
     for (let h = from; h <= to; h += step) {
@@ -223,7 +252,9 @@
   }
 
   // The lowest haste from which Quickdraw replaces at least `share` of reloads, up to `to`, or null.
+  /** @param {GravesData} data @param {GravesBuild} build */
   function threshold(data, build, { share = 0.9, to = 500, runs = 8, minutes = 3 } = {}) {
+    /** @param {number} h */
     const ok = (h) => compute(data, { ...build, haste: h }, { runs, minutes, mana: false }).loop >= share;
     // Binary search: the loop share rises with haste (random Archmage picks aside), so this needs ~9 fights, not 100.
     if (!ok(to)) return null;

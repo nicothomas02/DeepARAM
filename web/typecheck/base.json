@@ -1,0 +1,16 @@
+{
+  // Shared settings for type-checking the plain-script pages the site serves as they are (no build step):
+  // the files stay .js, carry `// @ts-check` and JSDoc types, and tsc checks them against the .d.ts files here.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
+    "useUnknownInCatchVariables": false
+  }
+}

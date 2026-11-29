@@ -76,4 +76,5 @@ so the errors are, if anything, too small.
 and augment_free.py (daily, fill.yml) feed the card's DeepScore (champion-page.ts augmentFree, card-score.ts scoreRows):
 single items, starts and six-item builds rank without augment-driven players, shown numbers unchanged. Live: 12 starts,
 19 paths and situational picks on 51 champions change; fair test -0.1 +- 0.3, augment-aware +0.6 +- 0.3. Must-haves
-follow in an engine-queue PR (core-strictness.json is bundled into the engine).
+follow in an engine-queue PR (core-strictness.json is bundled into the engine): 404 -> 324 must-haves on 78 champions, 11 card
+paths, fair test +0.2 +- 0.2. The committed core-strictness.json was already 19 lists behind a fresh regen (daily data).
