@@ -88,4 +88,13 @@ describe("Weapon of Destiny by champion", () => {
       expect(r.games, r.champion).toBeGreaterThan(0);
     }
   });
+
+  it("adds the simulator's pick as its own column without changing the real best item (Nico chose 2026-11-29)", () => {
+    const withSim = rows.filter((r) => r.sim);
+    expect(withSim.length).toBeGreaterThan(140);
+    for (const r of withSim) expect(pages.get(r.sim!.id)?.tier, r.champion).toBe("legendary");
+    // Jinx: players' best is from real games; the simulator's Destiny-stat pick is Endless Hunger (AD and Omnivamp).
+    const jinx = rows.find((r) => r.champion === "Jinx");
+    expect(jinx?.sim?.name).toBe("Endless Hunger");
+  });
 });

@@ -1063,7 +1063,7 @@ private:
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
     double stasisUntil_ = -1;  // Zhonya's: untargetable until then
-    double msDiffAmp_ = 0, hsp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
+    double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
@@ -1488,12 +1488,17 @@ private:
         vulnCd_ = get(fx_, "item_crit_cd");
         trueExtra_ = ranged_ && get(fx_, "true_extra_ranged") > 0 ? get(fx_, "true_extra_ranged") : get(fx_, "true_extra");
         msDiffAmp_ = get(fx_, "ms_diff_amp");
-        hsp_ = 1.0 + get(fx_, "heal_shield_power") + get(fx_, "hsp_per_resist") * (bonusArmor_ + bonusMr_) +
-               get(fx_, "heal_shield_crit") * crit_ + overflow +
-               (ch_.resource == 1 ? get(fx_, "hsp_pct_per_bonus_mana") * 0.01 * bonusMana_ : 0.0);  // Diadem of Songs' Harmony
+        // Heal and shield power (the stat: items, First-Aid Kit, Protein Shake, Diadem of Songs' Harmony) adds up; other
+        // "increased healing and shielding" modifiers (Back To Basics, Bolstered, Critical Healing's crit, Overflow)
+        // multiply on top of it, as the League wiki's Heal and shield power page says ("stacks additively with
+        // itself, but multiplicatively with other heal modifiers"). hspStat_ is the stat alone, for what scales with it.
+        hspStat_ = get(fx_, "heal_shield_power") + get(fx_, "hsp_per_resist") * (bonusArmor_ + bonusMr_) +
+                   (ch_.resource == 1 ? get(fx_, "hsp_pct_per_bonus_mana") * 0.01 * bonusMana_ : 0.0);
+        healAmp_ = (1.0 + get(fx_, "heal_shield_amp")) * (1.0 + get(fx_, "heal_shield_crit") * crit_) * (1.0 + overflow);
+        hsp_ = (1.0 + hspStat_) * healAmp_;
         // Sword of Blossoming Dawn's Effervescence: bonus attack speed per heal and shield power (1.2% per 1%).
         if (get(fx_, "as_per_hsp") > 0) {
-            bonusAs_ += get(fx_, "as_per_hsp") * (hsp_ - 1.0);
+            bonusAs_ += get(fx_, "as_per_hsp") * hspStat_;
             updateAs();
         }
         cdr_ = get(fx_, "cdr");
@@ -3319,7 +3324,7 @@ private:
         // Mercy's Strike: the attack after the bound cast deals a share of the target's max Health (more with heal and
         // shield power) as magic damage. Its 300 range and 75% attack speed for that attack are not modeled.
         if (mercy_ && e->alive) {
-            deal(e, (get(*mercy_, "cast_empower_max_hp") + get(*mercy_, "cast_empower_max_hp_per_hsp") * (hsp_ - 1)) * e->maxHp,
+            deal(e, (get(*mercy_, "cast_empower_max_hp") + get(*mercy_, "cast_empower_max_hp_per_hsp") * hspStat_) * e->maxHp,
                  DamageType::Magic, SrcItems);
             mercy_ = nullptr;
         }
@@ -3854,6 +3859,9 @@ private:
         resistBoosted_ = true;
         const double before = teamMitigation(), b = get(fx_, "resist_boost");
         armor_ += b * bonusArmor_; mr_ += b * bonusMr_;
+        // Protein Shake reads bonus resists, so the boosted resists raise heal and shield power too.
+        hspStat_ += get(fx_, "hsp_per_resist") * b * (bonusArmor_ + bonusMr_);
+        hsp_ = (1.0 + hspStat_) * healAmp_;
         bonusArmor_ *= 1.0 + b; bonusMr_ *= 1.0 + b;
         const double after = teamMitigation();
         mitigation_ *= before > 0 ? after / before : 1.0;
