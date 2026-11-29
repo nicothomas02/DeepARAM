@@ -218,6 +218,30 @@
   "Q": {
    "onhit_every": 1,
    "why": "Q's passive is on-hit (the Yunara simulator models her fully)"
+  },
+  "W": {
+   "why": "During Transcend One's Self (R, 15 s) W is Arc of Ruin: a beam of 480 (+120% bonus AD, +75% AP) magic damage at R rank 3 (game data Calc_RW_Damage, RW_Damage_Base 160/320/480), slowing for 1 s (RW_Slow_Duration). The kit swaps it in while R lasts (kit_passives r_form)",
+   "variants": [
+    {
+     "name": "Arc of Ruin",
+     "hits": [
+      {
+       "calc": "Calc_RW_Damage",
+       "type": "magic",
+       "scaling": {
+        "const": 480.0,
+        "bonus_ad": 1.2,
+        "ap": 0.75
+       }
+      }
+     ],
+     "cc": {
+      "type": "slow",
+      "duration": 1.0,
+      "amount": 0.3
+     }
+    }
+   ]
   }
  },
  "Zeri": {

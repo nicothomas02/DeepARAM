@@ -47,7 +47,7 @@ The simulator has no weight in augment advice (house rule). These are for the au
 
 ## Champions (archive, 1,244 games)
 
-**Team damage share** (sim minus real, points). The simulator gives too much to Kalista +13, Kayle +13, Ashe +12, Anivia +12, Aphelios +10, Tryndamere +9, Yasuo +9, Yunara +8 and Jinx +8. It gives too little to Mel −10, Twisted Fate −10, Elise −9, Vel'Koz −9, K'Sante −8, Teemo −8, Gwen −7, Rumble −7, Sett −6 and Thresh −6.
+**Team damage share** (sim minus real, points). The simulator gives too much to Kalista +13, Kayle +13, Ashe +12, Anivia +12, Aphelios +10, Tryndamere +9, Yasuo +9 and Jinx +8 (Yunara was +8, now −0.5). It gives too little to Mel −10, Twisted Fate −10, Elise −9, Vel'Koz −9, K'Sante −8, Teemo −8, Gwen −7, Rumble −7, Sett −6 and Thresh −6.
 
 - Marksmen run high as a group. `ranged_attack_rate` stays at 1 by the 2026-11-28 decision (a lower rate fixed marksmen but hurt the rank checks). A per-champion fit, like Kog'Maw's, would fix them one at a time.
 - Mel: Rebuttal's reflected missiles likely aren't counted. Twisted Fate and Teemo: the gap is in the kit, not the attack rate (2026-11-28 check).
@@ -55,9 +55,11 @@ The simulator has no weight in augment advice (house rule). These are for the au
 **Damage type** (points of damage on the wrong type):
 
 - **Rek'Sai 24.1 → 8.7, FIXED in this PR.** Furious Bite at full Fury deals 120% damage as true damage (wiki). Fury fills at 25 per attack or ability hit, so in a fight E is cast at full Fury. The simulator had it physical, giving a true share of 1% against 18% real.
-- **Yunara 23.6 (146 players).** Real magic is 38%, simulated 16%. Two kit pieces are missing from the general simulator (wiki):
-  - Vow of the First Lands: crits deal 10% (+10% per 100 AP) bonus magic damage.
-  - Transcend One's Self (R): for 15 s, W becomes Arc of Ruin: 175/350/525 + 150% bonus AD + 75% AP magic, with its cooldown cut 80% on entry and exit.
-  - The simulator has no "ability empowered while R is active" mechanism yet.
+- **Yunara 23.6 → 9.7, FIXED in this PR (146 players).** Real magic is 38%; the simulator had 16%. Two kit pieces were missing (game data):
+  - Vow of the First Lands: crits deal 10% (+0.1% per AP) of the crit's damage as bonus magic damage (`YunaraPassive` Calc_Damage_Amp).
+  - Transcend One's Self (R, 15 s): W becomes Arc of Ruin, 480 (+120% bonus AD, +75% AP) magic at R rank 3 (`Calc_RW_Damage`, 160/320/480). W's cooldown is cut 80% (`RW_CDR`) as R starts and as it ends. This is a new kit mechanism: `r_form` / `r_form_cdr` in kit_passives.json, with the form's version of a slot as that slot's first variant. Reading "cut 80%" as 80% off the cooldown left is my reading of the wiki.
+  - With both, her team share gap went from +8.4 to +10.6. Her attack rate then comes from her own games, as Kog'Maw's does: share gap +10.6 at 1.0, +6.7 at 0.8, +3.4 at 0.65, −0.5 at 0.5. Physical share is 75%, 74%, 72% and 70% at those rates (real 60%). Both point the same way, so it's set to 0.5.
+  - Overall archive scores: share MAE 6.35 → 6.29 and champion MAE 3.21 → 3.15. Champion Spearman went 0.699 → 0.695.
+  - Her damage in a single-champion fight drops about 38% (15,852 → 9,843 per fight in the pinned crit test).
 - **Tanks.** Physical runs 10 to 16 points under: Nautilus 0.37 real vs 0.21 sim, Rammus, Sejuani, Shen, Alistar and Leona. Their item holders' team share is also low: Sunfire −3.4, Hollow Radiance −3.4, Jak'Sho −3.1. Tanks attack more in real games than the fight model lets them.
 - **True damage overall** is 7.8% real vs 3.1% sim. Summoner spells (Ignite) aren't simulated. Partly kit too: Ahri's Q return pass, Master Yi's Wuju Style, Sett's Haymaker, Pyke's R and Vel'Koz's passive.

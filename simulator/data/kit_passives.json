@@ -335,5 +335,15 @@
    "feather_crit_amp": 0.5
   },
   "why": "Clean Cuts: each ability cast gives 3 stacks (up to 5, 8 s); each attack spends one to plant a Feather for 6 s, which Bladecaller recalls (wiki). The feather's 35-55% AD to enemies behind the target isn't counted"
+ },
+ "Yunara": {
+  "effects": {
+   "crit_bonus_magic": 0.1,
+   "crit_bonus_magic_per_ap": 0.001,
+   "r_form": 15.0,
+   "r_form_cdr": 0.8,
+   "attack_rate": 0.5
+  },
+  "why": "Vow of the First Lands: crits deal 10% (+0.1% per AP, so +10% per 100 AP) of the crit's damage as bonus magic damage (game data YunaraPassive Calc_Damage_Amp). Transcend One's Self: for 15 s (Buff_Duration) W is Arc of Ruin (the W variant in champion_overrides.json), and W's cooldown is cut 80% (RW_CDR) as R starts and as it ends. Attack rate 0.5 from her own real games, like Kog'Maw: in the 1,244 archived Mayhem games (146 Yunara players), with the two pieces above, her team damage share gap is +10.6 points at the ranged rate 1.0, +3.4 at 0.65 and -0.5 at 0.5, and her physical share (real 60%) is 75% at 1.0, 72% at 0.65 and 70% at 0.5 (simulator/tools/archive_check.py, 2026-11-29)"
  }
 }
