@@ -123,7 +123,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       const lit = new Set([...out.lit.map((l) => ownedId(itemId(l.item.icon))), ...out.swaps.map((x) => ownedId(itemId(x.item.icon)))]);
       for (const i of open) if (legend(i) && !kn.has(i) && !lit.has(i)) {
         const w = out.why[path.indexOf(i)] ?? "";
-        const rule = /quest needs it/.test(w) ? "a quest" : /^Switched to/.test(w) ? `a style switch: ${w.match(/^Switched to (\w+)/)?.[1]}` : /^Earlier: /.test(w) ? `an augment rush: ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /players usually buy it|most played build/.test(w) ? "the card's own order" : /^With /.test(w) ? "an augment swap" : "other";
+        // augmentOpens and converterTiming (simulator breakpoints, Nico-approved 2026-11-29) get their own labels, so a
+        // jump in them reads as those rules at work and not as noise
+        const rule = /quest needs it/.test(w) ? "a quest" : /it pays from the \w+ item \(simulator/.test(w) ? `an augment opening (simulator): ${w.match(/^(?:Earlier: [^.]*\. )?([^:]+):/)?.[1]}` : /^Earlier: [^:]+: [^.]*\(simulator, estimated\)/.test(w) ? `an augment timing (simulator): ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /^Switched to/.test(w) ? `a style switch: ${w.match(/^Switched to (\w+)/)?.[1]}` : /^Earlier: /.test(w) ? `an augment rush: ${w.match(/^Earlier: ([^:]+):/)?.[1]}` : /players usually buy it|most played build/.test(w) ? "the card's own order" : /^With /.test(w) ? "an augment swap" : "other";
         // an item a taken augment's quest asks for (Ultra Hydra: build a Hydra) is the augment's own requirement, not noise
         if (rule === "a quest") continue;
         flag(`item in no public build (from ${rule})`, champ.id, `${i} why "${w.slice(0, 90)}" ${at}`, i);
