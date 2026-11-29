@@ -4,6 +4,7 @@ import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
 import { MIN_FOLLOWING } from "@/lib/card-score";
+import coreStrictness from "@/data/core-strictness.json";
 
 // Champion page builds: the core shows its boots where they're bought, then the 4th, 5th and 6th item options.
 describe("champion page core build", () => {
@@ -95,14 +96,18 @@ describe("DeepScore ranking of build lists", () => {
 
   it("takes Yasuo's core from his best real build holding his must-haves, in a real buying order, with a start that builds into it", () => {
     const p = championPage("Yasuo")!;
-    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have (Rite of Ruin,
-    // Blade of the Ruined King), as the most played real buying order inside it. Which order that is moves with the
-    // day's data (2026-11-29 refresh: Yun Tal, Rite of Ruin, Death's Dance), so the rule is pinned, not the items.
+    // build first (2026-11-28): the core comes from his best real six-item build holding every must-have, as the most
+    // played real buying order inside it. Which order that is moves with the day's data (2026-11-29 refresh: Yun Tal,
+    // Rite of Ruin, Death's Dance), and which items are must-haves too: since 2026-11-29 they count holders without
+    // augment-driven players, and Blade of the Ruined King (held by 55%, 49% without them) dropped out. So the rule is
+    // pinned, not the items: Rite of Ruin, and every must-have core-strictness.json lists.
     const core = p.core[0].items.map((i) => i % 10000);
     expect(p.core[0].games ?? 0).toBeGreaterThan(0);
     expect(core).toContain(3430);
     const path = [...core, ...(p.core[0].full ?? []).map((r) => r.items[0] % 10000)];
-    expect(path).toEqual(expect.arrayContaining([3430, 3153]));
+    const must = (coreStrictness.champions as Record<string, { must: number[] }>).Yasuo.must;
+    expect(must).toContain(3430);
+    expect(path).toEqual(expect.arrayContaining(must));
     expect(new Set(path).size).toBe(path.length);
     expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
   });

@@ -4,6 +4,9 @@ players" reason) still hold it at game end, on AramHex's 16.22 + 16.23 games (mi
 core is flexible: augments and buys may move or replace it.
 
 Writes web/src/data/core-strictness.json: champion alias -> {must: [item ids, most held first], hold: {item: share}}.
+Must-haves count holders without the players an augment made build the item (data/estimates/augment_free.json, Nico
+chose 2026-11-29 "Yes, everywhere (estimated)": Upgrade Stormsurge holders made LeBlanc's Stormsurge look held by 51%,
+31% without them); `hold` keeps every player (the card's "about X% finish it" hover).
 Hold rates are behavior, not proof of value; the with/without win gap is printed for reference only (correlated:
 held at game end, so short stomps and long games mix in).
 Run: python3 data/estimates/core_strictness.py
@@ -27,12 +30,16 @@ def main():
             for i, (g, w) in v["items"].items():
                 if int(i) % 10000 in fin:
                     held[int(c)][int(i) % 10000][0] += g; held[int(c)][int(i) % 10000][1] += w
+    driven = json.load(open(os.path.join(ROOT, "data/estimates/augment_free.json")))["champions"]
     out, sizes = {}, collections.Counter()
     for c, (G, W) in sorted(tot.items()):
         if c not in champs or G < 1000:
             continue
         rows = sorted(((g / G, i, w / g - (W - w) / (G - g) if G > g else 0) for i, (g, w) in held[c].items() if g >= 200), reverse=True)
-        must = [i for s, i, _ in rows if s >= MUST]
+        # Without augment-driven holders: of the share s held, a part d came from the augment, so (s - s d) / (1 - s d).
+        dr = driven.get(str(c), {}).get("hold", {})
+        free = lambda s, i: s * (1 - dr.get(str(i), [0])[0]) / (1 - s * dr.get(str(i), [0])[0])
+        must = [i for s, i, _ in sorted(rows, key=lambda r: -free(r[0], r[1])) if free(s, i) >= MUST]
         sizes[len(must)] += 1
         out[champs[c]] = {"must": must, "hold": {str(i): round(s, 2) for s, i, _ in rows if s >= 0.05}}
     json.dump({"about": __doc__.split("\n\n")[0], "patches": PATCHES, "champions": out}, open(os.path.join(ROOT, "web/src/data/core-strictness.json"), "w"), separators=(",", ":"))
