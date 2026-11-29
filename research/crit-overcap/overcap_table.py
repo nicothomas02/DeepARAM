@@ -18,7 +18,7 @@ def dps(champ, ids):
     if None in ks: return None
     r = subprocess.run(["./mayhem_sim", "--champ", champ, "--items", ",".join(ks), "--augs", "its_critical", "--trials", "300",
                         "--seed", "1", "--threads", "2", "--json"], capture_output=True, text=True, cwd=SIM)
-    try: return json.loads(r.stdout)["builds"][0]["summary"]["mean_dps"]
+    try: return json.loads(r.stdout)["builds"][0]["summary"]
     except Exception: return None
 jobs = {}
 for b in dump.values():
@@ -30,6 +30,11 @@ for b in dump.values():
 with ThreadPoolExecutor(8) as ex:
     for k, v in zip(jobs, ex.map(lambda k: dps(k[0], list(k[1])), jobs)): jobs[k] = v
 out = {}
+# A swap must gain mean DPS AND keep burst (the simulator's short-fight DPS) and time alive within 1% (Nico 2026-11-28:
+# items count for more than damage per second). Range and move speed aren't valued: the simulator has no kiting.
+TOL = -1.0
+MIN_GAIN = 2.0  # below this the swap is within simulator noise, and the crit item's unvalued range or speed can outweigh it
+pct = lambda a, b, k: 100 * (b[k] / a[k] - 1) if a.get(k) else 0.0
 for name, b in dump.items():
     p, champ = b["path"], b["champ"]
     keep = jobs[(champ, tuple(p))]
@@ -40,10 +45,14 @@ for name, b in dump.items():
         res = [(jobs[(champ, tuple(alt if i == c else i for i in p))], alt) for alt in b["cands"]]
         res = [(v, a) for v, a in res if v]
         if not res: continue
-        v, a = max(res)
-        out.setdefault(ck, {})[str(c)] = [a, round(100 * (v / keep - 1), 1)]
-json.dump({"about": "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap: [swap item, simulator mean DPS "
-           "gain %]. Estimated; research/crit-overcap/overcap_table.py.", "champions": out},
+        ok = [(pct(keep, v, "mean_dps"), a) for v, a in res if pct(keep, v, "dps_short_fight") >= TOL and pct(keep, v, "time_alive") >= TOL]
+        best = max(ok) if ok else None
+        if best and best[0] >= MIN_GAIN: out.setdefault(ck, {})[str(c)] = [best[1], round(best[0], 1)]
+        else:  # no swap gains without losing burst or time alive: overcap stays (largest DPS gain shown, capped at 0)
+            g, a = max((pct(keep, v, "mean_dps"), a) for v, a in res)
+            out.setdefault(ck, {})[str(c)] = [a, round(min(g, 0.0), 1)]
+json.dump({"about": "Crit item at overcap (It's Critical, +50% crit) vs its best non-crit swap that keeps burst (short-fight DPS) and time "
+           "alive within 1%: [swap item, simulator mean DPS gain %, under 2 = keep]. Estimated; research/crit-overcap/overcap_table.py.", "champions": out},
           open(os.path.join(ROOT, "web/src/data/crit-overcap.json"), "w"), separators=(",", ":"))
 n = sum(len(v) for v in out.values()); keepn = sum(g <= 0 for v in out.values() for _, g in v.values())
 print(len(out), "champions,", n, "crit items;", keepn, "keep their crit item at overcap")

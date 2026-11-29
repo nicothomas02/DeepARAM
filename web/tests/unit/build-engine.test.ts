@@ -551,7 +551,7 @@ describe("build engine", () => {
     expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
   });
 
-  it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir)", async () => {
+  it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const jinx = champs.find((x) => x.id === "Jinx")!;
@@ -565,14 +565,14 @@ describe("build engine", () => {
     expect(capped.rules).toContain("critOvercapWorth");
     expect(crit(ids)).toBe(crit(base));
     expect(ids).toContain(3036);
-    // Sivir: Navori Flickerblade past 100% loses to Kraken Slayer (+12.7% in the table), so it gives way
+    // Sivir: Navori past 100% gains mean DPS as Kraken Slayer (+12%) but loses burst or time alive, so it stays
+    // (Nico 2026-11-29: items count for more than damage per second)
     const sivir = champs.find((x) => x.id === "Sivir")!;
     const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
     const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
     expect(sBase).toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
-    expect(sCap.rules).toContain("critCapAhead");
+    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6675);
+    expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
     // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
     const yunara = champs.find((x) => x.id === "Yunara")!;
