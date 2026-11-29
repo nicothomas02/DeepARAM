@@ -33,6 +33,9 @@ export type ItemRow = Rated & {
   augment?: number;
   /** Starting items: a boot start from the archived lobbies (data/estimates/boot_starts.json), not from the stats feed. */
   estimated?: boolean;
+  /** The share of the row's players an augment made buy it, and the win-rate points they carry (estimated,
+   *  data/estimates/augment_free.py). DeepScore ranks the row without them; its shown numbers stay the real ones. */
+  augmentFree?: { share: number; points: number };
 };
 
 /** A row's items in the order they're bought: the boots go in at bootsAt (after the core when it isn't known). */
@@ -55,9 +58,16 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   if (!given.length) return given;
   // Rows with earlier patches pooled in score on those (Nico 2026-11-23: small samples); the rows returned are the
   // given ones, with their live-patch numbers.
+  // Rows an augment pushes (augmentFree, Nico chose 2026-11-29 "Yes, everywhere (estimated)") score without the
+  // players the augment made buy them: their games out, and the win rate they carried (an augment's win effect isn't
+  // the item's). Held-out fair test of the card: 0.0 +- 0.4 pts, augment-aware +0.7 +- 0.3 (research/rule-audit).
   const list = given.map((r) => {
     const p = (r as { pooled?: Pooled }).pooled;
-    return p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    const a = (r as { augmentFree?: ItemRow["augmentFree"] }).augmentFree;
+    const row = p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    if (!a || !a.share) return row;
+    const g = (row as { games?: number }).games;
+    return { ...row, winRate: row.winRate - a.points / 100, ...(g ? { games: g * (1 - a.share) } : {}) };
   });
   const picks = list.map((r) => r.pickRate).sort((x, y) => x - y);
   const median = picks[Math.floor(picks.length / 2)] || 1;

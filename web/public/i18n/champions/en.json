@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "Select {name} as one of your augments.",
  "Select as one of your augments.": "Select as one of your augments.",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "Estimated: a confirmed partner is still in the pool while picks remain.",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone."
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.",
+ "Add crit from augments or Stat Anvils": "Add crit from augments or Stat Anvils",
+ "Crit augments": "Crit augments",
+ "Remove one": "Remove one",
+ "Add one": "Add one",
+ "{n}% crit": "{n}% crit",
+ "Replaces {item}: past 100% crit": "Replaces {item}: past 100% crit",
+ "Replaces {item}": "Replaces {item}",
+ "Kept past 100% crit: still worth it": "Kept past 100% crit: still worth it"
 }

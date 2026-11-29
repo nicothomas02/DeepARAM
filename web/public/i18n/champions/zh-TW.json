@@ -377,5 +377,13 @@
  "Select {name} as one of your augments.": "選擇{name}作為你的強化符文之一。",
  "Select as one of your augments.": "選擇作為你的強化符文之一。",
  "Estimated: a confirmed partner is still in the pool while picks remain.": "估算：只要還有選擇次數，已確認的搭檔仍在池中。",
- "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ 指本版本的對局，加上該選擇結果沒有變化的較早版本，並以 {patch} 為最主要權重。適用於出裝、強化、裝備和召喚師技能。勝率、選用率和梯度只使用 {patch} 版本。"
+ "{patch}+ means this patch's games plus earlier patches where a pick's results didn't change, weighted toward {patch}. It covers builds, augments, items and spells. Win rate, pick rate and tier use patch {patch} alone.": "{patch}+ 指本版本的對局，加上該選擇結果沒有變化的較早版本，並以 {patch} 為最主要權重。適用於出裝、強化、裝備和召喚師技能。勝率、選用率和梯度只使用 {patch} 版本。",
+ "Add crit from augments or Stat Anvils": "透過強化或能力值加成增加暴擊",
+ "Crit augments": "暴擊強化",
+ "Remove one": "減少一個",
+ "Add one": "增加一個",
+ "{n}% crit": "{n}% 暴擊",
+ "Replaces {item}: past 100% crit": "取代 {item}：暴擊超過 100%",
+ "Replaces {item}": "取代 {item}",
+ "Kept past 100% crit: still worth it": "暴擊超過 100% 仍保留：依然值得"
 }

@@ -13,6 +13,8 @@ const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = on
 import {
   itemId,
   ownedId,
+  heldForm,
+  OwnedItems,
   TEAR_ITEMS,
   CRIT_AUGMENTS,
   FIRST_BUYS,
@@ -237,6 +239,28 @@ describe("build engine", () => {
     expect(ownedId(3042)).toBe(3004);
     expect(ownedId(223121)).toBe(3119);
     expect(ownedId(2530)).toBe(2526);
+  });
+
+  // moved from DeepARAM-PC tools/replay/regress.py (its Python app is being retired), so the site's CI guards them
+  it("shows a path item in the form you hold (heldForm) and owns both forms (OwnedItems)", () => {
+    const k = { recipes: { 3040: ["Seraph's Embrace", 2900] } } as unknown as Kinds;
+    const h = heldForm({ name: "Archangel's Staff", icon: "https://x/item/3003.png" }, [3040], k);
+    expect([h.name, h.icon]).toEqual(["Seraph's Embrace", "https://x/item/3040.png"]);
+    // other items are untouched
+    const n = heldForm({ name: "Rabadon's Deathcap", icon: "https://x/item/3089.png" }, [3040], k);
+    expect(n.name).toBe("Rabadon's Deathcap");
+    expect(n.icon).toBe("https://x/item/3089.png");
+    // the Mayhem icon prefix (2230xx) stays
+    expect(heldForm({ name: "Archangel's Staff", icon: "https://x/item/223003.png" }, [223040], k).icon).toBe("https://x/item/223040.png");
+    // without recipes the built-in name still applies
+    expect(heldForm({ name: "Tear item", icon: "https://x/item/3004.png" }, [3042], null).name).toBe("Muramana");
+    const o = new OwnedItems([3040, 3020]);
+    expect(o.has(3003)).toBe(true);
+    expect(o.has(3040)).toBe(true);
+    expect(o.has(3089)).toBe(false);
+    expect(o.size).toBe(2);
+    expect(ownedId(3040)).toBe(3003);
+    expect(ownedId(223040)).toBe(3003);
   });
 
   it("levels like the switched build's own players (styleSkills)", () => {
@@ -1300,6 +1324,30 @@ describe("crit cap (critCap)", () => {
     expect(it.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
     expect(it.rules).toContain("critCapAhead");
     expect(plan({ champ: champ0, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [3006], stats: [0.5, 1.5, 0], level: 9 }, taken: [1047] } as never).path.map((x) => x.name)).toContain("Infinity Edge");
+  });
+
+  it("looks ahead with Stat Anvil crit as with a crit augment (critCapAhead, anvilCrit)", async () => {
+    const { plan } = await import("@/lib/engine/build-engine");
+    const icon = (id: number) => `/assets/dd/16.23.1/img/item/${220000 + id}.png`;
+    const champ = {
+      id: "KogMaw",
+      skills: ["Q", "E", "W"],
+      items: [{ name: "Berserker's Greaves", icon: icon(3006) }, { name: "Yun Tal Wildarrows", icon: icon(3032) }],
+      laterSlots: [{ slot: 2, items: [{ name: "Infinity Edge", icon: icon(3031), deepScore: 70, tie: true }, { name: "Lord Dominik's Regards", icon: icon(3036), deepScore: 68, tie: true }] }],
+    };
+    const kinds = {
+      champions: { KogMaw: 0.1 },
+      items: { "3031": ["ad", "crit"], "3036": ["ad"], "3032": ["ad", "crit", "as"], "3006": ["as"] },
+      boots: [3006],
+      recipes: { "3031": ["Infinity Edge", 3500, []], "3036": ["Lord Dominik's Regards", 3100, []], "3032": ["Yun Tal Wildarrows", 3000, []], "3006": ["Berserker's Greaves", 1100, []] },
+    } as never;
+    // 75% crit from three Gold crit shards, nothing bought: Yun Tal (25%) lands at 100%, so Infinity Edge after it gives way
+    const at = (anvilCrit?: number) => plan({ champ, kinds, picks: null, fit: null, game: { champ: "KogMaw", items: [], stats: [0.75], ...(anvilCrit !== undefined ? { anvilCrit } : {}) }, taken: [] } as never);
+    expect(at().path.map((x) => x.name)).toContain("Infinity Edge");
+    const anvil = at(0.75);
+    expect(anvil.path.map((x) => x.name)).toContain("Lord Dominik's Regards");
+    expect(anvil.path.map((x) => x.name)).not.toContain("Infinity Edge");
+    expect(anvil.rules).toContain("critCapAhead");
   });
 });
 
