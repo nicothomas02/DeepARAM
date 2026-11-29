@@ -3629,7 +3629,8 @@ private:
                 const double dl = len(d);
                 if (dl > 0) {
                     const Vec u = d * (1.0 / dl);
-                    const double spread = std::tan(p.lineAngle / 2 * 3.14159265358979 / 180);
+                    const double half = p.lineAngle / 2 * 3.14159265358979 / 180;  // tan from detmath's cos (no std::tan, #902)
+                    const double spread = detmath::cos(1.5707963267948966 - half) / detmath::cos(half);
                     for (Enemy& o : enemies_) {
                         if (!o.alive || &o == e) continue;
                         const Vec r = o.pos - me_;
