@@ -3,10 +3,10 @@ isn't only consideration"; "Drop essence reaver but reconsider with jg/vuln/ethe
 
 conv_breakpoints.py --augs opens found the items a held augment opens with damage per second against one fixed target
 (100 trials). Each entry it kept (opens_rule.py) is replayed here at its own decision with upgrade_timing.py's scoring
-(UT_SCORE=role: five-enemy fights, 600 trials, the role's fitted weights over damage per fight, time alive, damage
+(UT_SCORE=role: five-enemy fights, 4 seeds x 300 trials, the role's fitted weights over damage per fight, time alive, damage
 taken, healing, shielding, heals on allies and CC). An entry stays only if the item still clearly loses without the
-augment (<= -2) and clearly wins with it (>= +2); alternatives are dropped (not rechecked). Pairs (aug + a second augment) are tested with --pairs.
-    UT_SCORE=role python3 research/breakpoints/recheck_opens.py [--procs 4]
+augment and clearly wins with it (mean of 4 seeds past both 1% and twice its seed noise, upgrade_timing.need); alternatives are dropped (not rechecked). Pairs (aug + a second augment) are tested with --pairs.
+    UT_SCORE=role python3 research/breakpoints/recheck_opens.py [--procs 4] [--reuse]
         -> research/breakpoints/recheck_opens.jsonl, then web/src/data/augment-opens.json rewritten with the survivors
 Estimated (simulator).
 """
@@ -39,8 +39,14 @@ def job(e):
     s = o["slot"]
     if s - 1 >= len(path) or path[s - 1] != o["vs"] or o["item"] not in ut.KEY: return {"aug": a, "champ": c, **o, "skip": "path differs"}
     base, st = boots + path[: s - 1], ut.STATE[s]
-    none, with_ = ut.rel(name, base, o["item"], o["vs"], st), ut.rel(name, base, o["item"], o["vs"], st, AKEY[int(a)])
-    return {"aug": a, "champ": c, **o, "none": none, "with": with_}
+    (none, ns), (with_, ws) = ut.rel2(name, base, o["item"], o["vs"], st), ut.rel2(name, base, o["item"], o["vs"], st, AKEY[int(a)])
+    return {"aug": a, "champ": c, **o, "none": none, "none_se": ns, "with": with_, "with_se": ws}
+
+
+# Nico 2026-11-29: "Drop essence reaver but reconsider with jg/vuln/ethereal". Essence Reaver stays out of mages'
+# opens from one augment until the augment pair is checked against real holders.
+MAGES = {key(c["id"]) for c in json.load(open(os.path.join(ut.ROOT, "simulator/data/champions.json")))["champions"] if c.get("role") == "mage"}
+ESSENCE_REAVER = 3508
 
 
 if __name__ == "__main__":
@@ -48,14 +54,19 @@ if __name__ == "__main__":
     entries = [(a, c, o) for a, v in data["augments"].items() for c, o in v.items() if c in CHAMP and int(a) in AKEY]
     out = os.path.join(HERE, "recheck_opens.jsonl")
     rows = []
-    with open(out, "w") as fh, Pool(procs) as p:
-        for i, r in enumerate(p.imap_unordered(job, entries)):
-            rows.append(r); fh.write(json.dumps(r) + "\n"); fh.flush()
-            if i % 25 == 0: print(f"{i + 1}/{len(entries)}", file=sys.stderr, flush=True)
+    if "--reuse" in sys.argv:  # re-apply the keep rule to the last run's rows
+        rows = [json.loads(l) for l in open(out)]
+        entries = rows
+    else:
+        with open(out, "w") as fh, Pool(procs) as p:
+            for i, r in enumerate(p.imap_unordered(job, entries)):
+                rows.append(r); fh.write(json.dumps(r) + "\n"); fh.flush()
+                if i % 25 == 0: print(f"{i + 1}/{len(entries)}", file=sys.stderr, flush=True)
     keep = {}
     for r in rows:
         if r.get("skip") or r.get("none") is None or r.get("with") is None: continue
-        if r["none"] <= -ut.MARGIN and r["with"] >= ut.MARGIN:
+        if r["item"] % 10000 == ESSENCE_REAVER and r["champ"] in MAGES: continue
+        if r["none"] <= -ut.need(r.get("none_se")) and r["with"] >= ut.need(r.get("with_se")):
             keep.setdefault(r["aug"], {})[r["champ"]] = {k: r[k] for k in ("slot", "item", "vs")} | {"alts": [], "gain": r["with"]}
     data["augments"] = keep
     data["about"] = ("Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win "
