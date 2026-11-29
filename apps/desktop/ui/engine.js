@@ -14357,7 +14357,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.52";
+  var ENGINE_VERSION = "1.4.53";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -16562,7 +16562,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const known = new Set(lists.map((it) => ownedId(itemId(it.icon))));
       const converts = taken.some((a) => TO_AP.has(a) || TO_AD.has(a));
       const critAug = taken.some((a) => CRIT_AUGMENTS.has(a));
-      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
+      const sk = keyIn(picks?.builds, game.champ);
+      const mineSt = new Set((sk ? picks.builds[sk] : []).map((x) => x[0]));
+      const styleItems = new Set(Object.values(picks?.builds ?? {}).flatMap((b) => b.filter(([st]) => st === "enchanter" && mineSt.has(st)).flatMap(([, , , c3, rest2]) => [...c3, ...rest2].map(base2))));
+      const off = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2e3 && !bootIds.has(i) && type && pure(i) && pure(i) !== type && !known.has(i) && !styleItems.has(base2(i)) && !(augPulled(i) && kitFit(i)) && !opens(i) && !(critAug && (k.items[String(i)] ?? []).includes("crit")) && !taken.some((a) => QUEST_REWARDS[a] === i));
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");

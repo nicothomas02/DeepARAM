@@ -490,6 +490,15 @@ describe("build engine", () => {
     expect(run([2083, 1237]).tips.some((t) => t.kind === "sell" && t.item === 3100)).toBe(true);
   }, 60_000);
 
+  it("no sell tip on a support item of the champion's own enchanter style (sellMismatch: Senna's Moonstone Renewer)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "Senna")!;
+    // replay 2026-11-29 (engine 1.4.51): "Sell Moonstone Renewer for Whispering Circlet: it doesn't fit this build"
+    const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Senna", items: [6617, 4011, 3158], gold: 1500, level: 13, t: 720 }, taken: [] });
+    expect(p.tips.some((t) => t.kind === "sell" && t.item === 6617)).toBe(false);
+  }, 60_000);
+
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
