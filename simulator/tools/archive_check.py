@@ -41,28 +41,20 @@ MIN_N = 12
 TYPES = ("physical", "magic", "true")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("players")
-    ap.add_argument("damage")
-    ap.add_argument("--trials", default="60")
-    ap.add_argument("--out")
-    ap.add_argument("--set", action="append", default=[])
-    ap.add_argument("--patch", action="append", default=[], help="only games on these patches")
-    ap.add_argument("--rules", help="rules file for the simulator (model keys can't go through --set)")
-    ap.add_argument("--sim", default=os.path.join(SIM, "mayhem_sim"))
-    ap.add_argument("--top", type=int, default=15)
-    args = ap.parse_args()
-
+def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None):
+    """Simulates every archived game and returns (rows, games replayed, errors): one row per player with
+    the real and simulated team share, damage-type splits, damage by source, the enemy team's champions
+    and resists, and the finished items held. Rows are private game data: aggregate them, never print them."""
+    sim = sim or os.path.join(SIM, "mayhem_sim")
+    extra = list(extra)
     by_id, aug_by_id = load()
     items_data = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
     champs = {c["champion_id"]: c["id"] for c in json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]}
-    extra = [x for s in args.set for x in ("--set", s)] + (["--rules", args.rules] if args.rules else [])
 
-    dmg = {(r["game"], r["champion_id"]): r for r in json.load(open(args.damage))}
+    dmg = {(r["game"], r["champion_id"]): r for r in json.load(open(damage_path))}
     games = defaultdict(list)
-    for p in json.load(open(args.players)):
-        if args.patch and p["patch"] not in args.patch:
+    for p in json.load(open(players_path)):
+        if patches and p["patch"] not in patches:
             continue
         if "items_in_order" in p and (p["game"], p["champion_id"]) in dmg:
             games[p["game"]].append(p)
@@ -105,7 +97,7 @@ def main():
         if any(c is None for c, _, _ in sa + sb):
             return None
         me = sa[0]
-        cmd = [args.sim, "--champ", me[0], "--json", "--trials", args.trials, "--threads", "1", "--seed", "7",
+        cmd = [sim, "--champ", me[0], "--json", "--trials", str(trials), "--threads", "1", "--seed", "7",
                "--allies", ",".join(fmt(*x) for x in sa[1:]), "--team", ",".join(fmt(*x) for x in sb)] + extra
         if me[1]:
             cmd += ["--items", ",".join(me[1])]
@@ -123,12 +115,12 @@ def main():
             tot = [dmg[(p["game"], p["champion_id"])] for p in real]
             team = sum(t["physical"] + t["magic"] + t["true"] for t in tot) or 1
             ear, emr = resists(foes)
-            for t, m, (c, items, _) in zip(tot, simmed, specs):
+            for p, t, m, (c, items, _) in zip(real, tot, simmed, specs):
                 own = t["physical"] + t["magic"] + t["true"]
                 if own <= 0:
                     continue
                 st_ = m["summary"].get("share_by_type")
-                rows.append({"c": c, "items": items, "real": own / team, "sim": m["share"],
+                rows.append({"c": c, "items": items, "real": own / team, "sim": m["share"], "foes": [f[0] for f in foes], "key": (p["game"], p["champion_id"]),
                              "rt": [t[k] / own for k in TYPES], "st": [st_[k] for k in TYPES] if st_ else None,
                              "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {})})
         return rows
@@ -137,9 +129,28 @@ def main():
         results = list(ex.map(run, games.values()))
     errors = sum(1 for r in results if r == "error")
     rows = [x for r in results if r and r != "error" for x in r]
+    replayed = sum(1 for r in results if r and r != "error")
+    return rows, replayed, errors, dict(errs)
+
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("players")
+    ap.add_argument("damage")
+    ap.add_argument("--trials", default="60")
+    ap.add_argument("--out")
+    ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--patch", action="append", default=[], help="only games on these patches")
+    ap.add_argument("--rules", help="rules file for the simulator (model keys can't go through --set)")
+    ap.add_argument("--sim", default=os.path.join(SIM, "mayhem_sim"))
+    ap.add_argument("--top", type=int, default=15)
+    args = ap.parse_args()
+
+    extra = [x for s in args.set for x in ("--set", s)] + (["--rules", args.rules] if args.rules else [])
+    rows, replayed, errors, errs = replay(args.players, args.damage, args.trials, extra, args.patch, args.sim)
     if not rows:
         sys.exit("no games could be replayed")
-
     def share_stats(rs):
         return {"n": len(rs), "mean_gap_points": round(100 * st.mean(r["sim"] - r["real"] for r in rs), 2),
                 "mae_points": round(100 * st.mean(abs(r["sim"] - r["real"]) for r in rs), 2)}
@@ -178,7 +189,7 @@ def main():
     real_all = [r["real"] for r in rows]
     sim_all = [r["sim"] for r in rows]
     summary = {
-        "games": sum(1 for r in results if r and r != "error"), "errors": errors, "players": len(rows),
+        "games": replayed, "errors": errors, "players": len(rows),
         "trials": int(args.trials), "set": args.set, "patches": args.patch or "all",
         "share": {"spearman": round(spearman(sim_all, real_all), 3),
                   "mae_points": round(100 * st.mean(abs(s - r) for r, s in zip(real_all, sim_all)), 2),

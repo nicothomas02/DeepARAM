@@ -1,0 +1,858 @@
+{
+ "augments": {
+  "2010": {
+   "akshan": {
+    "3085": {
+     "slot": 3,
+     "without": 3,
+     "gain": -5.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 4.3
+    },
+    "6672": {
+     "slot": 5,
+     "without": 5,
+     "gain": -2.5
+    }
+   },
+   "aphelios": {
+    "3085": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.9
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.0
+    }
+   },
+   "ashe": {
+    "3085": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.9
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 1.5
+    }
+   },
+   "azir": {
+    "3085": {
+     "slot": 5,
+     "without": 5,
+     "gain": 1.7
+    },
+    "3153": {
+     "slot": 5,
+     "without": null,
+     "gain": 2.0
+    },
+    "6672": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    }
+   },
+   "belveth": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 2.2
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    }
+   },
+   "briar": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 0.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.2
+    },
+    "6672": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.1
+    }
+   },
+   "caitlyn": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.1
+    },
+    "6672": {
+     "slot": 4,
+     "without": 5,
+     "gain": 0.7
+    }
+   },
+   "corki": {
+    "3085": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.1
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.6
+    }
+   },
+   "draven": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -2.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.2
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.1
+    }
+   },
+   "ezreal": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 3.8
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.1
+    }
+   },
+   "gangplank": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": -0.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.4
+    },
+    "6672": {
+     "slot": 5,
+     "without": 5,
+     "gain": 1.0
+    }
+   },
+   "garen": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 0.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.4
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.4
+    }
+   },
+   "gnar": {
+    "3085": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.8
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.7
+    }
+   },
+   "graves": {
+    "3085": {
+     "slot": 3,
+     "without": 3,
+     "gain": -4.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.0
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.1
+    }
+   },
+   "jhin": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.5
+    },
+    "3153": {
+     "slot": 4,
+     "without": 4,
+     "gain": 4.9
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.8
+    }
+   },
+   "jinx": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.3
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.1
+    }
+   },
+   "kaisa": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 3.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.4
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 2.0
+    }
+   },
+   "kalista": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 1.6
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.9
+    }
+   },
+   "kayle": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 1.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 2.7
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.3
+    }
+   },
+   "kennen": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.8
+    },
+    "3153": {
+     "slot": 4,
+     "without": 4,
+     "gain": 1.9
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.7
+    }
+   },
+   "kindred": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -6.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.3
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.7
+    }
+   },
+   "kogmaw": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.2
+    }
+   },
+   "lucian": {
+    "3085": {
+     "slot": 3,
+     "without": 3,
+     "gain": 0.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.6
+    },
+    "6672": {
+     "slot": 4,
+     "without": 5,
+     "gain": 0.9
+    }
+   },
+   "masteryi": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.6
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -1.1
+    }
+   },
+   "missfortune": {
+    "3085": {
+     "slot": 3,
+     "without": 5,
+     "gain": 2.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 4.4
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 1.3
+    }
+   },
+   "nilah": {
+    "3085": {
+     "slot": null,
+     "without": 4,
+     "gain": -0.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 14.7
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 1.7
+    }
+   },
+   "nocturne": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": -0.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 3.9
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.2
+    }
+   },
+   "quinn": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -6.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.8
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.6
+    }
+   },
+   "rengar": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": -1.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.2
+    },
+    "6672": {
+     "slot": 2,
+     "without": 5,
+     "gain": 0.6
+    }
+   },
+   "samira": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.1
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.8
+    }
+   },
+   "senna": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -2.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 2,
+     "gain": 6.3
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": -1.6
+    }
+   },
+   "shaco": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 11.5
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 2.6
+    }
+   },
+   "sivir": {
+    "3085": {
+     "slot": 3,
+     "without": 2,
+     "gain": -2.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 12.7
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": -0.6
+    }
+   },
+   "smolder": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.2
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 7.2
+    },
+    "6672": {
+     "slot": 4,
+     "without": 4,
+     "gain": 0.7
+    }
+   },
+   "teemo": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 3.9
+    },
+    "6672": {
+     "slot": null,
+     "without": null,
+     "gain": 1.3
+    }
+   },
+   "tristana": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -1.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 10.9
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.9
+    }
+   },
+   "tryndamere": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": -0.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "6672": {
+     "slot": 4,
+     "without": 2,
+     "gain": -1.1
+    }
+   },
+   "twistedfate": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 1.9
+    },
+    "3153": {
+     "slot": 2,
+     "without": 2,
+     "gain": 4.6
+    },
+    "6672": {
+     "slot": null,
+     "without": null,
+     "gain": 1.8
+    }
+   },
+   "twitch": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.4
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 8.1
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.2
+    }
+   },
+   "udyr": {
+    "3085": {
+     "slot": null,
+     "without": null,
+     "gain": 0.6
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 3.9
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 1.4
+    }
+   },
+   "urgot": {
+    "3085": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 2.5
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": 0.4
+    }
+   },
+   "varus": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 1.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 5.1
+    },
+    "6672": {
+     "slot": 1,
+     "without": 1,
+     "gain": -0.7
+    }
+   },
+   "vayne": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": null
+    },
+    "6672": {
+     "slot": 5,
+     "without": 4,
+     "gain": -1.4
+    }
+   },
+   "vi": {
+    "3085": {
+     "slot": 4,
+     "without": 4,
+     "gain": -1.3
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.7
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.2
+    }
+   },
+   "viego": {
+    "3085": {
+     "slot": null,
+     "without": 3,
+     "gain": -4.0
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 4.9
+    },
+    "6672": {
+     "slot": 3,
+     "without": 1,
+     "gain": -1.6
+    }
+   },
+   "xayah": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -1.7
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 9.8
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.7
+    }
+   },
+   "yasuo": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.5
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 15.8
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.9
+    }
+   },
+   "yone": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.1
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 12.7
+    },
+    "6672": {
+     "slot": 2,
+     "without": 2,
+     "gain": 2.3
+    }
+   },
+   "yunara": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": 0.9
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.1
+    },
+    "6672": {
+     "slot": 6,
+     "without": 6,
+     "gain": 0.1
+    }
+   },
+   "zeri": {
+    "3085": {
+     "slot": 2,
+     "without": 2,
+     "gain": -0.8
+    },
+    "3153": {
+     "slot": 1,
+     "without": 1,
+     "gain": 6.3
+    },
+    "6672": {
+     "slot": 5,
+     "without": 5,
+     "gain": 0.5
+    }
+   }
+  }
+ },
+ "about": "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item beats the planned one by 2% with the augment, without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts). The engine's converterTiming rule adds a listed item only when gain >= 2 and buys it from its slot.",
+ "made": "2026-11-29"
+}

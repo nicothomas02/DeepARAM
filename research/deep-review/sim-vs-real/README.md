@@ -63,3 +63,40 @@ The simulator has no weight in augment advice (house rule). These are for the au
   - Her damage in a single-champion fight drops about 38% (15,852 → 9,843 per fight in the pinned crit test).
 - **Tanks.** Physical runs 10 to 16 points under: Nautilus 0.37 real vs 0.21 sim, Rammus, Sejuani, Shen, Alistar and Leona. Their item holders' team share is also low: Sunfire −3.4, Hollow Radiance −3.4, Jak'Sho −3.1. Tanks attack more in real games than the fight model lets them.
 - **True damage overall** is 7.8% real vs 3.1% sim. Summoner spells (Ignite) aren't simulated. Partly kit too: Ahri's Q return pass, Master Yi's Wuju Style, Sett's Haymaker, Pyke's R and Vel'Koz's passive.
+
+## Every champion's attack rate from its own games (2026-11-29)
+
+Nico (2026-11-29): "can we do this to all other champs as well to ensure fairness and accuracy/precision?" and "see if state of matches affect it (would expect higher attack rate on immobile tanks and lower on dashing assassins for example)".
+
+- **Tool:** `fit_rates.py` replays the 1,244 archived games at attack rates 0.25 to 1.0. Champions are split into 3 groups; each run moves one group, so teammates mostly keep their own rate. Result: `fit-rates.json` (per champion, aggregates only).
+- **A rate is applied only when all of these hold:**
+  - the champion has 30+ players;
+  - the gap at the current rate is more than twice its noise (8 points per player over √players);
+  - the rate closes the gap;
+  - physical share is no further from real at the new rate (0.3-point tolerance);
+  - the rate is 0.35 or more (below that the attacks all but vanish, so the gap is in the kit).
+- **Applied (14):** Akshan 0.6, Ashe 0.35 (was 0.4), Caitlyn 0.82, Draven 0.8, Kindred 0.63, Pyke 0.46, Quinn 0.78, Samira 0.49, Smolder 0.53, Tryndamere 0.46, Varus 0.77, Viego 0.58, Xayah 0.65, Zeri 0.75. Each one's gap is now within ±0.5 points.
+- **Archive check:** share error 6.03 → 5.93 points, champion error 2.83 → 2.54, champion rank 0.694 → 0.697, player rank 0.504 → 0.502.
+- **Independent check** (101 data, `simulator/tools/validation.py`, not used in the fit): rank 0.652 → 0.649, role-adjusted 0.662 → 0.664, damage taken 0.843 → 0.845. Flat within its 95% range (0.53–0.74), so the gain is real on the archive and costs nothing elsewhere.
+- **Not applied, fitted rate under 0.35:** Garen 0.27 and Rengar 0.25. Their gap (+3.5) is likely in the kit (Garen's E, Rengar's empowered abilities).
+- **Not applied, physical share moves away:** Kayle +12.6, Tristana +6.6, Vayne, Master Yi, Jayce, Corki, Kog'Maw (stays 0.6). Their gap is in the kit.
+
+**Match state.** Each champion's games were split in half three ways:
+- **Mobility:** the enemy team's dashes and blinks, more than 3 vs 3 or fewer.
+- **Frontline:** enemy tanks and fighters, more than 2 vs 2 or fewer.
+- **Stage:** finished items held, more than 4 vs 4 or fewer.
+
+None of the splits is supported for any champion: the bootstrap 90% range of the rate difference always includes 0. The directions don't agree either. Against mobile teams, 14 champions fit a lower rate and 14 a higher one. With 25 to 75 players per half, a real effect would have to be large to show. So every champion keeps one rate. This is worth re-testing as the archive grows.
+
+**Gaps attack rate can't explain (kit work, 30+ players):**
+- Simulator too high: Anivia +13.3, Kayle +12.6, Yasuo +9.1, Karthus +9.0, Nocturne +8.7, Aatrox +7.9, Shyvana +7.0, Cassiopeia +6.7, LeBlanc +6.7, Tristana +6.6, Yone +6.0, Brand +4.9, Zed +4.4.
+- Simulator too low: Mel −9.2, Twisted Fate −9.1, Vel'Koz −7.2, Gwen −7.0, Elise −6.9, Rumble −6.5, Teemo −6.4, Sett −6.0, Maokai −5.9, Thresh −5.6, Rell −5.3, Jhin −5.0, Leona −5.0, Graves −4.8.
+- 70 of the 124 kit cases are outside noise.
+
+## Realistic vs Simple (`realistic`)
+
+- `--set realistic=0` is the plain calculation: every attack window used (no attack rates), no skillshot dodged, every enemy ability lands. The default is 1 (realistic).
+- Split (2026-11-29, Nico approved):
+  - Simple: item stat and DPS numbers, breakpoints, Calculators, augment math.
+  - Realistic: the Simulator page, build swaps, item rankings, survival and counter items, role scores.
+- Realism factors still to add, each kept only if it improves the match with real games: Zhonya's and Banshee's timing without foresight, takedowns and resets, summoner spells, sustain between fights, fitted hit and dodge rates, target choice, peel and blocking, poke before engage, numbers advantage, level gaps, ally buffs, buy timing, Mayhem effects, mana and channels, wasted heals and shields, tenacity and cleanse, the map.

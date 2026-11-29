@@ -294,5 +294,6 @@
  "{pct}% {what} vs the Realistic default": "{pct}% {what} dibanding default realistis",
  "Only Realistic fights can go to The Kitchen.": "Hanya pertarungan realistis yang bisa dikirim ke The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Memainkan pertarungan seperti pemain sungguhan: reaksi tertunda, timing dan pembacaan yang tidak sempurna, dan tanpa tahu apa yang akan terjadi. Default.",
- "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Perhitungan murni dengan semua faktor realisme dimatikan, misalnya timing item yang sempurna (Zhonya tepat pada serangan mematikan). Paling cocok untuk membandingkan angka mentah."
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Perhitungan murni dengan semua faktor realisme dimatikan, misalnya timing item yang sempurna (Zhonya tepat pada serangan mematikan). Paling cocok untuk membandingkan angka mentah.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: pertarungan realistis (laju serangan dari game nyata, skillshot yang dihindari, kemampuan musuh yang meleset); 0: perhitungan sederhana, setiap peluang serangan dipakai dan setiap serangan kena"
 }
