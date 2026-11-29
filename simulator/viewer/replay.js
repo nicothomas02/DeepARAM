@@ -1614,9 +1614,6 @@
       if (p && p.catch) p.catch(() => {});
       voices.push(a);
     }
-    pickVoice = new Audio(silent);
-    const p = pickVoice.play();
-    if (p && p.catch) p.catch(() => {});
   }
   // A short synthesized tone per ability (lower for the ultimate, falling for a death).
   let audio = null;
@@ -1762,19 +1759,6 @@
     if (mapSounds) announce(fight.death ? "defeat" : "victory");
   }
 
-  // The champion's pick quote, when you choose a champion.
-  let pickVoice = null;
-  function playPickQuote(c) {
-    if (!pickVoice || !soundOn || masterVolume === 0 || !c) return;
-    const path = `plugins/rcp-be-lol-game-data/global/default/v1/champion-choose-vo/${c.key}.ogg`;
-    const urls = [CDRAGON + path, `${DATA}pick/${c.key}.ogg`];
-    let i = 0;
-    pickVoice.pause();
-    pickVoice.onerror = () => { if (++i < urls.length) { pickVoice.src = urls[i]; pickVoice.play().catch(() => {}); } };
-    pickVoice.src = urls[0];
-    pickVoice.volume = masterVolume;
-    pickVoice.play().catch(() => {});
-  }
   function syncSound() {
     if (gestured) requestSounds();
     video.muted = !(soundOn && gestured) || masterVolume === 0;
@@ -1782,7 +1766,6 @@
     for (const a of voices) if (!a.paused) a.volume = Math.min(a.volume, masterVolume);
     if (!soundOn) for (const a of voices) a.pause();
     syncAmbience();
-    if (pickVoice) { pickVoice.volume = Math.min(pickVoice.volume, masterVolume); if (!soundOn) pickVoice.pause(); }
     const b = $("sound");
     b.textContent = soundOn ? T("Sound on") : T("Sound off");
     b.setAttribute("aria-pressed", String(soundOn));
@@ -2009,11 +1992,11 @@
   }
 
   // ---------- controls ----------
-  $("champ").addEventListener("change", (e) => { load(e.target.value); playPickQuote(champ); });
+  $("champ").addEventListener("change", (e) => { load(e.target.value); });
   $("rand").addEventListener("click", () => {
     const opts = $("champ").options;
     const pick = opts[Math.floor(Math.random() * opts.length)].value;
-    $("champ").value = pick; load(pick); playPickQuote(champ);
+    $("champ").value = pick; load(pick);
   });
   $("play").addEventListener("click", () => {
     if (!fight) return;
