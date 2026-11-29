@@ -146,7 +146,7 @@ async function play(d: Data) {
     const enemyU = enemies.map(() => r());
     const detours = [...ids(champ.situational), ...ids(champ.rest), ...(champ.laterSlots ?? []).flatMap((s) => ids(s.items))].filter(legend);
     const taken: number[] = [], seen: number[] = [], tiers: string[] = [], items: number[] = [];
-    let prev: { path: string; quiet: boolean } | null = null;
+    let prev: { path: string; quiet: boolean; game: GameState } | null = null;
     // the headliner, from its own source so games without one play as before
     const hr = rng(SEED * 31337 + g * 104729);
     const headliner = hr() < (thin ? 0.8 : 0.5) ? HEADLINERS[Math.floor(hr() * HEADLINERS.length)] : undefined;
@@ -323,8 +323,15 @@ async function play(d: Data) {
       // soft: the path moved with nothing of yours changing (no buy, no augment)
       const key = path.join();
       if (prev && prev.quiet && !newAug && prev.path !== key) {
-        soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
-        review("path changed with no buy or augment", { ...ctx, before: prev.path.split(",").map(Number) });
+        // what moved it: the same plan with the enemies as they were a minute ago (their items, levels) gives the old
+        // path back when it was the enemies; else the champion's own level, the clock or gold. A path answering the enemies
+        // is the engine working (counter items), so only the rest is a call to review.
+        const samePath = (g2: typeof input.game) => E.plan({ ...input, game: g2 }).path.map((x) => E.ownedId(E.itemId(x.icon))).join() === prev!.path;
+        const cause = samePath({ ...input.game, enemies: prev.game.enemies }) ? "enemies"
+          : samePath({ ...input.game, level: prev.game.level, t: prev.game.t, gold: prev.game.gold, dead: prev.game.dead }) ? "own level, clock or gold" : "other";
+        const label = `path changed with no buy or augment (${cause})`;
+        soft.set(label, (soft.get(label) ?? 0) + 1);
+        if (cause !== "enemies") review(label, { ...ctx, before: prev.path.split(",").map(Number), cause });
       }
 
       // buys at the real legendary times: the engine player buys Next, the random one a detour 40% of the time
@@ -343,7 +350,7 @@ async function play(d: Data) {
       }
       const boots = out.path.map((x) => E.itemId(x.icon)).find((i) => k.boots.includes(E.ownedId(i)));
       if (boots && items.some(legend) && !items.some((i) => k.boots.includes(E.ownedId(i))) && items.length < 6) { items.push(boots); bought = true; }
-      prev = { path: key, quiet: !bought };
+      prev = { path: key, quiet: !bought, game: input.game };
     }
     if (SEQUENCES) {
       // enemies' augments, from their own source: each takes a card of its own pool at the regular rounds by its level
