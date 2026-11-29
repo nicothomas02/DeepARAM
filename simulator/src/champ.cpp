@@ -3248,6 +3248,9 @@ private:
         // no physical hit of their own, on-hit effects at 50%; the stab is an onhit_every ability).
         const double attackRaw = ad_ * attackMult_ * get(fx_, "attack_ad_mult", 1.0) * hitMult;
         const double hit = deal(e, attackRaw, DamageType::Physical, SrcAttack, true);
+        if (crit && get(fx_, "crit_bonus_magic") > 0)  // Yunara's Vow of the First Lands: part of the crit as magic
+            deal(e, attackRaw * (get(fx_, "crit_bonus_magic") + get(fx_, "crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
+                 SrcPassive);
         if (barrageTrue > 0) deal(e, barrageTrue * attackRaw, DamageType::True, SrcItems);
         if (sky)  // Lightshield Strike's heal: base AD and missing Health
             heal((get(fx_, "sky_heal_base_ad") * baseAd_ + get(fx_, "sky_heal_missing") * (maxHp_ - myHp_)) * hsp_);
@@ -3970,6 +3973,24 @@ private:
         a.variants.clear();
     }
     std::vector<int> variantOf_;  // the variant each slot holds (-1: its own ability)
+    // A form the ultimate puts on (Yunara's Transcend One's Self): until when. While it lasts each slot
+    // with versions holds its first one (Arc of Ruin for W); entering and leaving cut those slots'
+    // cooldowns left by r_form_cdr.
+    double rFormUntil_ = -1;
+    void formCut() {
+        const double cut = get(ch_.kitEffects, "r_form_cdr");
+        for (size_t i = 0; i < readyAt_.size(); ++i)
+            if (!base_.abilities[i].variants.empty() && readyAt_[i] > t_ && readyAt_[i] < 1e17)
+                readyAt_[i] = t_ + (readyAt_[i] - t_) * (1.0 - cut);
+    }
+    void holdForm() {
+        const int want = t_ < rFormUntil_ ? 0 : -1;
+        for (size_t i = 0; i < ch_.abilities.size(); ++i) {
+            if (base_.abilities[i].variants.empty() || variantOf_[i] == want) continue;
+            setAbility(i, want < 0 ? base_.abilities[i] : base_.abilities[i].variants[0]);
+            variantOf_[i] = want;
+        }
+    }
     // Viego: the kit he wears and until when, and his own while he wears it.
     const EnemyProfile* possessPending_ = nullptr;
     double possessHp_ = 0, possessUntil_ = -1;
@@ -4022,6 +4043,14 @@ private:
         if (weapons_) {
             holdWeapon(weaponQ_, mainHand_);
             holdWeapon(weaponW_, offHand_);
+            return;
+        }
+        if (get(ch_.kitEffects, "r_form") > 0) {
+            if (rFormUntil_ >= 0 && t_ >= rFormUntil_) {
+                rFormUntil_ = -1;
+                formCut();
+            }
+            holdForm();
             return;
         }
         pickVariants();
@@ -4203,6 +4232,10 @@ private:
             return;
         }
         if (a.slot != 'R') return;
+        if (get(ch_.kitEffects, "r_form") > 0) {
+            rFormUntil_ = t_ + get(ch_.kitEffects, "r_form");
+            formCut();
+        }
         if (possessUntil_ >= 0) possessUntil_ = t_;  // Heartbreaker discards the soul he wears
         if (get(ch_.kitEffects, "hijack") > 0) {
             if (stolen_) unsteal_ = true;  // the stolen ultimate is spent: R is Hijack again, on its own cooldown
