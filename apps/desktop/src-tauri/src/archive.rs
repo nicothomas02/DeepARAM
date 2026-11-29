@@ -26,8 +26,8 @@ const REPO: &str = "https://github.com/nicothomas02/DeepARAM-PC.git";
 const COMMITTER: (&str, &str) = ("nicothomas02", "24816836+nicothomas02@users.noreply.github.com");
 /// How often to look for new games (a game's timeline can take a while to appear in the client).
 const EVERY: Duration = Duration::from_secs(15 * 60);
-/// The newest games looked at each time.
-const RECENT: usize = 40;
+/// The newest matches looked at each time (enough to cover the gap since the old app stopped, 2026-11-27).
+const RECENT: usize = 100;
 
 pub fn watch(app: AppHandle) {
     thread::spawn(move || {
