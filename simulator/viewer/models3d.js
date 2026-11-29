@@ -329,7 +329,8 @@ class Actor {
 }
 
 function makeRenderer(canvas, antialias) {
-  const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true });
+  // high-performance: on laptops with two GPUs (the XPS's GTX 1650 Ti) the browser draws on the stronger one.
+  const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: "high-performance" });
   r.setClearColor(0x000000, 0);
   r.outputColorSpace = THREE.SRGBColorSpace;
   return r;
@@ -409,11 +410,12 @@ const api = {
   pendingKeys: new Set(),
   preview: null,
 
-  // low: no antialiasing (a WebGL canvas keeps the choice it was made with), and no 3D map.
-  // mapCanvas: where the map is drawn, under the page's 2D layer.
-  attach(arenaCanvas, low, mapCanvas) {
+  // noAA: no antialiasing (a WebGL canvas keeps the choice it was made with). noMap: no 3D map
+  // (low graphics). mapCanvas: where the map is drawn, under the page's 2D layer.
+  attach(arenaCanvas, noAA, mapCanvas, noMap = noAA) {
+    const low = noMap;
     try {
-      this.arena = { renderer: makeRenderer(arenaCanvas, !low), scene: new THREE.Scene(),
+      this.arena = { renderer: makeRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
         camera: new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 100) };
       this.arena.camera.position.set(0, 11, 11);
       this.arena.camera.lookAt(0, 0, 0);
