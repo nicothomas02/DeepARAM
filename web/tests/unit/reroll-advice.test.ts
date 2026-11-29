@@ -80,6 +80,26 @@ describe("reroll advice", () => {
     expect(on.gain).toBeGreaterThan(even.gain);
   });
 
+  it("a combo partner's odds follow its offer weight (offerWeights in partnerOdds)", () => {
+    // 60 Gold augments, so the chance a partner is shown stays under the combo cap; G0 is the most picked, G59 the least
+    const many = Array.from({ length: 60 }, (_, n) => 600 + n);
+    const p = {
+      augments: Object.fromEntries(many.map((id, n) => [String(id), [`G${n}`, "gold"]])),
+      champions: { Ashe: many.map((id, n) => [id, 0.05, 50, 0, 0.5, 0.06 - n * 0.001]) },
+      pairs: { Ashe: [[610, 600, 5], [611, 659, 5]] },
+      styles: {},
+    } as unknown as Picks;
+    const taken = [620, 621]; // one regular screen left
+    const pot = () => Object.fromEntries(rankAugments(p, "Ashe", taken, { tier: "gold" }).map((a) => [a.id, a.potential]));
+    const on = pot();
+    RULES.offerWeights.on = false;
+    let even: Record<number, number>;
+    try { even = pot(); } finally { RULES.offerWeights.on = true; }
+    expect(even[610]).toBeCloseTo(even[611], 9);
+    expect(on[610]).toBeGreaterThan(even[610]); // popular partner: offered more often
+    expect(on[611]).toBeLessThan(even[611]); // rare partner: offered less often
+  });
+
   it("tracks every card rerolled between two reads, also two at once (rerolledBetween)", () => {
     expect(rerolledBetween([1, 2, 3], [1, 2, 4])).toEqual([3, 4]);
     // Briar's first screen, 2026-11-28: Clown College kept, two cards rerolled before the next read
