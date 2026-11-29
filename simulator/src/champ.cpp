@@ -1,4 +1,5 @@
 #include "champ.hpp"
+#include "simio.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -22,7 +23,7 @@ namespace mayhem {
 
 const char* const kSourceNames[SrcCount] = {"Basic attacks", "Q", "W", "E", "R", "Items and augments", "Passive"};
 
-double get(const Bag& b, const std::string& key, double fallback) {
+double get(const Bag& b, std::string_view key, double fallback) {
     auto it = b.find(key);
     return it == b.end() ? fallback : it->second;
 }
@@ -34,11 +35,9 @@ double get(const Bag& b, const std::string& key, double fallback) {
 namespace {
 
 std::string readFile(const std::string& path) {
-    std::ifstream in(path, std::ios::binary);
-    if (!in) throw std::runtime_error("cannot open " + path);
-    std::ostringstream ss;
-    ss << in.rdbuf();
-    return ss.str();
+    std::string data;
+    if (!simio::readFile(path, data)) throw std::runtime_error("cannot open " + path);
+    return data;
 }
 
 std::string dirOf(const std::string& path) {
@@ -444,6 +443,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"on_fire", "1: your champion is On Fire! (faster attacks and movement, less healing, more damage taken)"},
         {"random_respawn", "1: each enemy that dies is replaced by a new random champion; 0: the same champion comes back"},
         {"fight_cap", "longest a fight can run when it lasts until you die, seconds"},
+        {"tick_hz", "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)"},
         {"team_size", "how many enemies are in the fight (1-5)"},
         {"engage_min", "earliest time enemies start hitting you, seconds"},
         {"engage_max", "latest time enemies start hitting you, seconds"},
@@ -486,9 +486,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     const std::string game = gameDir.empty() ? dir : gameDir;
     // A game-data dir may hold only some files (data/removed: augments only); the rest come from the live data.
     // A dir without even augments.json is a wrong path: no fallback, so it fails loudly.
-    const bool partial = game != dir && std::ifstream(game + "/augments.json").good();
+    const bool partial = game != dir && simio::exists(game + "/augments.json");
     auto gameFile = [&](const std::string& name) {
-        return partial && !std::ifstream(game + "/" + name) ? dir + "/" + name : game + "/" + name;
+        return partial && !simio::exists(game + "/" + name) ? dir + "/" + name : game + "/" + name;
     };
     const json::Value root = json::parse(readFile(rulesPath));
     const json::Value& r = root["rules"];
@@ -580,8 +580,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
         lib.mayhemDamageTaken[lib.champions.back().championId] = lib.champions.back().damageTaken;
     }
     // Recommended combos: the order each champion casts abilities in when several are ready.
-    std::ifstream comboFile(dir + "/combos.json");
-    if (comboFile) {
+    if (simio::exists(dir + "/combos.json")) {
         const json::Value combos = json::parse(readFile(dir + "/combos.json"));
         for (auto& c : lib.champions) {
             const std::string combo = combos[c.id].asString();
@@ -593,8 +592,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     const std::string pool = root["scenario"]["enemy_pool"].asString();
     if (!pool.empty()) lib.enemyPool = json::parse(readFile(dir + "/" + pool));
     // Headliner pieces and stat shards (data/headliners.json): extra "augments" tagged with their headliner.
-    std::ifstream hlFile(dir + "/headliners.json");
-    if (hlFile) {
+    if (simio::exists(dir + "/headliners.json")) {
         const json::Value hl = json::parse(readFile(dir + "/headliners.json"));
         for (auto& [key, e] : loadEffects(hl["augments"], "augment"))
             if (!lib.augments.count(key)) lib.augments[key] = e;
@@ -611,11 +609,11 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             lib.headliners.push_back(x);
         }
     }
+    lib.buildFindIndex();
     // A game-data dir (the PBE patch) carries its own pools; otherwise use the live ones.
     std::string poolPath = game + "/augment_pools.json";
-    if (!std::ifstream(poolPath)) poolPath = dir + "/augment_pools.json";
-    std::ifstream poolFile(poolPath);
-    if (poolFile) {
+    if (!simio::exists(poolPath)) poolPath = dir + "/augment_pools.json";
+    if (simio::exists(poolPath)) {
         const json::Value pools = json::parse(readFile(poolPath));
         for (const auto& [id, list] : pools["pools"].obj) {
             auto& out = lib.augmentPools[std::stoi(id)];
@@ -652,7 +650,23 @@ void Library::setCombo(ChampionKit& c, const std::string& combo) {
     c.combo = out;
 }
 
+void Library::buildFindIndex() {
+    findIndex.clear();
+    // The first champion with a key wins, as in the scan below.
+    for (size_t i = 0; i < champions.size(); ++i) {
+        const ChampionKit& c = champions[i];
+        findIndex.emplace(lower(c.id), i);
+        findIndex.emplace(lower(c.name), i);
+        findIndex.emplace(std::to_string(c.championId), i);
+    }
+}
+
 const ChampionKit* Library::find(const std::string& nameOrId) const {
+    if (!findIndex.empty()) {
+        // A key matches a champion's id or name (lowercased) or its number (exactly, digits have no case).
+        const auto it = findIndex.find(lower(nameOrId));
+        return it == findIndex.end() || it->second >= champions.size() ? nullptr : &champions[it->second];
+    }
     const std::string want = lower(nameOrId);
     for (const auto& c : champions)
         if (lower(c.id) == want || lower(c.name) == want || std::to_string(c.championId) == nameOrId) return &c;
@@ -857,6 +871,8 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     if (auto it = fight.find("on_fire"); it != fight.end()) sc.onFire = it->second > 0;
     if (auto it = fight.find("random_respawn"); it != fight.end()) sc.randomRespawn = it->second > 0;
     set("fight_cap", sc.fightCap);
+    set("tick_hz", sc.tickHz);
+    if (sc.tickHz > 0) sc.tickHz = std::clamp(sc.tickHz, 10.0, 240.0);
     sc.fightCap = std::clamp(sc.fightCap, 5.0, 600.0);
     sc.fightMax = std::max(sc.fightMax, sc.fightMin + 0.5);
     set("engage_min", sc.engageMin);
@@ -1172,6 +1188,13 @@ private:
     Rng moveRng_{1, 2};
     double exposureSum_ = 0, exposureTime_ = 0;
     static constexpr double kStep = 0.05;     // movement and damage-taken step, seconds
+    // Server ticks (Scenario::tickHz): 0 for continuous time; else the step is one tick.
+    double tickHz_ = 0, step_ = kStep;
+    // The first tick at or after t (t itself without ticks). A time within a millionth of a tick of one
+    // counts as on it, so float noise never costs a whole tick.
+    double onTick(double t) const { return tickHz_ > 0 ? std::ceil(t * tickHz_ - 1e-6) / tickHz_ : t; }
+    // How long something of length d started at from really takes: to the next tick (d itself without ticks).
+    double ticked(double from, double d) const { return tickHz_ > 0 ? onTick(from + d) - from : d; }
     static constexpr double kPosEvery = 0.2;  // replay position snapshots, seconds
     static constexpr double kSummonMs = 600;  // how fast a following summon moves in the replay
     bool rUp_ = false;
@@ -1648,6 +1671,8 @@ private:
 
     // Draws everything about the fight that doesn't depend on the build.
     void setupScenario() {
+        tickHz_ = sc_.tickHz > 0 ? sc_.tickHz : 0;
+        step_ = tickHz_ > 0 ? 1.0 / tickHz_ : kStep;
         duration_ = sc_.untilDeath ? sc_.fightCap
                                    : std::clamp(rng_.normal(sc_.fightMean, sc_.fightSd), sc_.fightMin, sc_.fightMax);
         for (const auto& e : sc_.enemies) totalWeight_ += e.weight;
@@ -2061,7 +2086,7 @@ private:
         if (dead_) return true;
         t = std::min(t, duration_);
         while (posClock_ < t - 1e-9) {
-            const double dt = std::min(kStep, t - posClock_);
+            const double dt = std::min(step_, t - posClock_);
             const double now = posClock_ + dt;
             for (auto& e : enemies_)
                 if (!e.alive && now >= e.respawnAt) respawn(e, now);
@@ -3360,6 +3385,9 @@ private:
         if (get(fx_, "second_bolt") > 0 && e->alive) {
             deal(e, get(fx_, "second_bolt") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
             applyOnHit(e, get(fx_, "second_bolt_onhit"));
+            // Double Tap: the bolt crits with its attack, so it applies its on-hit an additional time too (Nico
+            // 2026-11-29: "Dual wield should follow", as Runaan's bolts below)
+            if (crit && get(fx_, "crit_onhit_extra") > 0) applyOnHit(e, get(fx_, "second_bolt_onhit") * get(fx_, "crit_onhit_extra"));
         }
         // Hydras' Cleave (ranged champions get their ranged values: "cleave_ad~ranged"); Titanic Hydra and Ultra
         // Hydra add a share of your max Health.
@@ -3374,6 +3402,11 @@ private:
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
                 if (get(fx_, "bolts_onhit") > 0) applyOnHit(s, get(fx_, "bolts_onhit"));
+                // Double Tap: a bolt crits with its attack, so it applies on-hit an additional time too (Nico
+                // 2026-11-29: "Assume double tap works on runaan since online consensus is that it does (as long as
+                // bolt crits with attack)"; the wiki text doesn't say either way)
+                if (crit && get(fx_, "crit_onhit_extra") > 0 && get(fx_, "bolts_onhit") > 0)
+                    applyOnHit(s, get(fx_, "bolts_onhit") * get(fx_, "crit_onhit_extra"));
             }
         }
         onhitProcs(e, true);
@@ -4482,7 +4515,7 @@ Result Fight::run() {
         // Crowd control: you can't act or move, but everyone else keeps going.
         const double free = std::min(freeTime(t_), duration_);
         if (advance(free)) break;
-        t_ = std::max(t_, free);
+        t_ = onTick(std::max(t_, free));  // with server ticks, you act only on a tick
         if (advance(t_) || t_ >= duration_) break;
         kitTick();
 
@@ -4499,7 +4532,7 @@ Result Fight::run() {
             if (primary_ < 0) {  // everyone is down: wait for the next one to walk in
                 double next = duration_;
                 for (const auto& e : enemies_) next = std::min(next, e.respawnAt);
-                t_ = std::max(t_ + kStep, next);
+                t_ = std::max(t_ + step_, next);
                 continue;
             }
             recordFocus();
@@ -4534,7 +4567,7 @@ Result Fight::run() {
             if (holding) continue;
             // Casting and attacking never overlap: the cast winds up, fires, and a channel
             // holds the caster for its lock before anything else can start.
-            const double ct = castTimeOf(a);
+            const double ct = ticked(t_, castTimeOf(a));  // a cast ending between ticks ends on the next
             busyUntil_ = t_ + ct;
             t_ += ct;
             if (t_ >= duration_ || advance(t_)) break;
@@ -4564,8 +4597,8 @@ Result Fight::run() {
             afterCast(i);
             kitAfterCast(i);
             if (a.lock > 0) {
-                busyUntil_ = t_ + a.lock;
-                t_ = std::min(t_ + a.lock, duration_);
+                busyUntil_ = onTick(t_ + a.lock);
+                t_ = std::min(busyUntil_, duration_);
                 if (advance(t_)) break;
             }
             nextAttack_ = a.attackReset ? t_ : std::max(nextAttack_, t_);
@@ -4619,8 +4652,8 @@ Result Fight::run() {
         const bool inRange = distTo(P()) <= attackReach();
         if (nextAttack_ > t_ || !inRange || attached_) {
             // Attached (Yuumi on an ally): no attacks of her own, only her abilities.
-            double nt = attached_ ? duration_ : inRange ? nextAttack_ : t_ + kStep;
-            if (waiting) nt = std::min(nt, t_ + kStep);
+            double nt = attached_ ? duration_ : inRange ? nextAttack_ : t_ + step_;
+            if (waiting) nt = std::min(nt, t_ + step_);
             for (size_t i : order_) {
                 const Ability& a = ch_.abilities[i];
                 const double ready = std::max(readyAt_[i], affordable(a, t_) || manaRegen_ <= 0
@@ -4628,13 +4661,13 @@ Result Fight::run() {
                                                                : t_ + (costOf(a) - manaAt(t_)) / manaRegen_);
                 if (ready > t_) nt = std::min(nt, ready);
             }
-            t_ = std::max(nt, t_ + 1e-9);
+            t_ = std::max(nt, t_ + (tickHz_ > 0 ? step_ : 1e-9));  // with server ticks, at least the next tick
             continue;
         }
         // An attack winds up before it lands and can't be mixed with a cast; once it fires,
         // the rest of the attack timer is free for casting (or walking).
         if (get(fx_, "as_missing") > 0) updateAs();  // attack speed that grows as Health drops
-        const double start = t_, wu = windupTime();
+        const double start = t_, wu = ticked(t_, windupTime());
         busyUntil_ = t_ + wu;
         t_ += wu;
         if (t_ >= duration_ || advance(t_)) break;

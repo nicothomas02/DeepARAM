@@ -295,5 +295,6 @@
  "Only Realistic fights can go to The Kitchen.": "يمكن إرسال المعارك الواقعية فقط إلى The Kitchen.",
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "يلعب المعارك كما يلعبها اللاعبون: تأخر في رد الفعل، وتوقيت وقراءة غير مثاليين، ودون معرفة ما سيحدث لاحقًا. الوضع الافتراضي.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "حساب مباشر مع إيقاف كل عوامل الواقعية، مثل توقيت مثالي للعناصر (Zhonya على الضربة القاتلة تمامًا). الأفضل لمقارنة الأرقام الخام.",
- "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: معارك واقعية (معدلات هجوم من مباريات حقيقية، مهارات موجّهة يتم تفاديها، قدرات أعداء تخطئ)؛ 0: حساب بسيط، كل فرصة هجوم مستغلة وكل ضربة تصيب"
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: معارك واقعية (معدلات هجوم من مباريات حقيقية، مهارات موجّهة يتم تفاديها، قدرات أعداء تخطئ)؛ 0: حساب بسيط، كل فرصة هجوم مستغلة وكل ضربة تصيب",
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: وقت متصل؛ 30: نبضات خادم League (تبدأ الأفعال على نبضة، وما ينتهي بين نبضتين يكتمل في النبضة التالية)"
 }

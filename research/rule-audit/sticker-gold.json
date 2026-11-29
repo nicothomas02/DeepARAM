@@ -1,0 +1,70 @@
+{
+ "patch": "16.23",
+ "augments": [
+  {
+   "augment": "Deft",
+   "stats": {
+    "as": 0.6
+   },
+   "gold": 1500,
+   "champions": 71,
+   "slope_pts": 1.91,
+   "se": 1.23,
+   "per_1000_gold": 1.275,
+   "per_1000_se": 0.819
+  },
+  {
+   "augment": "It's Critical",
+   "stats": {
+    "crit": 0.5
+   },
+   "gold": 2000,
+   "champions": 43,
+   "slope_pts": 2.85,
+   "se": 1.47,
+   "per_1000_gold": 1.425,
+   "per_1000_se": 0.733
+  },
+  {
+   "augment": "Infinite Recursion",
+   "stats": {
+    "ah": 90
+   },
+   "gold": 4500,
+   "champions": 171,
+   "slope_pts": 4.0,
+   "se": 1.28,
+   "per_1000_gold": 0.889,
+   "per_1000_se": 0.285
+  },
+  {
+   "augment": "Lonely Warrior",
+   "stats": {
+    "as": 0.3,
+    "armor": 20,
+    "mr": 20
+   },
+   "gold": 1470,
+   "champions": 101,
+   "slope_pts": 1.2,
+   "se": 2.1,
+   "per_1000_gold": 0.819,
+   "per_1000_se": 1.427
+  },
+  {
+   "augment": "Recursion",
+   "stats": {
+    "ah": 60
+   },
+   "gold": 3000,
+   "champions": 170,
+   "slope_pts": 0.06,
+   "se": 0.57,
+   "per_1000_gold": 0.02,
+   "per_1000_se": 0.189
+  }
+ ],
+ "pooled_per_1000_gold": 0.373,
+ "pooled_se": 0.151,
+ "Q": 10.1
+}

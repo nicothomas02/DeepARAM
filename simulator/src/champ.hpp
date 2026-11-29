@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "json.hpp"
@@ -19,8 +20,9 @@ using yunara::EnemyProfile;
 using yunara::Scenario;
 
 // Flat numeric properties: stats and effect parameters by name.
-using Bag = std::map<std::string, double>;
-double get(const Bag& b, const std::string& key, double fallback = 0.0);
+// Keys compare without building a std::string (std::less<>), so get(bag, "key") costs no allocation.
+using Bag = std::map<std::string, double, std::less<>>;
+double get(const Bag& b, std::string_view key, double fallback = 0.0);
 
 enum class DamageType { Physical, Magic, True };
 enum class HitTarget { Flat, MaxHp, CurrentHp, MissingHp };
@@ -351,6 +353,10 @@ struct Library {
     // the live patch; data/pbe for the PBE patch).
     static Library load(const std::string& rulesPath, const Settings& settings = {}, const std::string& gameDir = "");
     const ChampionKit* find(const std::string& nameOrId) const;
+    // find's answers by lowercased id, lowercased name and champion number, built by load (a fight looks up
+    // every enemy's kit, so this is hot). Empty: find scans the list.
+    std::map<std::string, size_t, std::less<>> findIndex;
+    void buildFindIndex();
     // Sets a champion's cast order, e.g. "EQRW" (Q, W, E and R, each at most once). Throws if invalid.
     static void setCombo(ChampionKit& c, const std::string& combo);
     // The fight scenario for one champion: enemy pool without that champion and its
@@ -502,5 +508,8 @@ struct TeamResult {
 // each with its most popular build.
 std::vector<TeamPick> defaultEnemyTeam(const Library& lib, const std::vector<TeamPick>& allies);
 TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, const std::vector<TeamPick>& enemies, int trials);
+
+// The command line (champ_main.cpp): mayhem_sim's main, also run by the C interface (mayhem_capi.h).
+int cliMain(int argc, char** argv);
 
 }  // namespace mayhem
