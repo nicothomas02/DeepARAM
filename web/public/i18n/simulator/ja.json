@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans：5つ目のオーグメントとレベル上限21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "敵のレベル（1-18、Superfansでは21）。体力・防御・ダメージはレベルとビルドから決まります",
  "The recommended build isn't available here.": "おすすめビルドはここでは利用できません。",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "あなたのチャンピオンのレベル（1-18、ヘッドライナーSuperfansでは21）"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "あなたのチャンピオンのレベル（1-18、ヘッドライナーSuperfansでは21）",
+ "Realistic": "リアル",
+ "Simple": "シンプル",
+ "Simple fight": "シンプルな戦闘",
+ "Simple fight: every realism factor is off.": "シンプルな戦闘：リアルさの要素はすべてオフです。",
+ "The default setup averaged {v} in a Realistic fight.": "デフォルト設定はリアルな戦闘で平均 {v} でした。",
+ "{pct}% {what} vs the Realistic default": "リアルなデフォルト比 {what} {pct}%",
+ "Only Realistic fights can go to The Kitchen.": "The Kitchenに送れるのはリアルな戦闘だけです。",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "プレイヤーと同じように戦います：反応の遅れ、不完全なタイミングと読み、先のことは分からない。デフォルトです。",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "リアルさの要素をすべてオフにした単純計算です。たとえばアイテムのタイミングが完璧（ゾーニャはとどめの一撃ちょうどに発動）。素の数値の比較に最適です。",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: リアルな戦闘（実戦データに基づく攻撃頻度、回避されるスキルショット、外れる敵スキル）、0: 単純計算（すべての攻撃機会を使い、すべての攻撃が命中）"
 }

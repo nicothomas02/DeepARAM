@@ -108,9 +108,16 @@ describe("DeepScore ranking of build lists", () => {
   });
 
   it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {
-    // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item
+    // build first (2026-11-28): six-item builds list Seraph's Embrace, cores Archangel's Staff; the same item. Pinned
+    // as the rule, not Ryze's items: since 2026-11-29 builds score without augment-driven players (Overflow drives 54%
+    // of Ryze's Archangel's), and his card may lead with his Rod of Ages + Cosmic Drive build instead.
     const ryze = championPage("Ryze")!;
-    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657, 3003]));
+    expect(ryze.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
+    // A core lists the Tear item in the form players buy, never the Seraph's Embrace / Muramana it turns into.
+    for (const alias of ["Ryze", "Ezreal", "Veigar", "Kassadin", "Karthus", "Anivia"]) {
+      const c = championPage(alias)?.core[0];
+      expect(c?.items.map((i) => i % 10000).filter((i) => i === 3040 || i === 3042) ?? []).toEqual([]);
+    }
     const p = championPage("Kassadin")!;
     expect(p.coreFromEarlier).toBe(true);
     // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item

@@ -465,12 +465,13 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"reaction_time", "seconds before a dodging enemy starts moving"},
         {"aim_lead", "how far ahead of a moving enemy skillshots are aimed (0-1)"},
         {"combo_order", "1: cast abilities in each champion's recommended combo order; 0: strongest first"},
+        {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
 }
 
 static bool isModelKey(const std::string& k) {
-    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order";
+    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -546,6 +547,13 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("reaction_time", lib.rules.reactionTime);
     setRule("aim_lead", lib.rules.aimLead);
     setRule("combo_order", lib.rules.comboOrder);
+    lib.rules.realistic = m["realistic"].asNumber(lib.rules.realistic);
+    setRule("realistic", lib.rules.realistic);
+    if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
+        lib.rules.dodgeChance = 0;
+        lib.rules.enemyHitChance = 1;
+        lib.rules.casterAttackRate = lib.rules.rangedAttackRate = 1;
+    }
     const json::Value& o = root["optimizer"];
     OptimizerSettings& os = lib.optimizer;
     os.legendarySlots = static_cast<int>(o["legendary_slots"].asNumber(os.legendarySlots));
@@ -1527,7 +1535,8 @@ private:
             return std::any_of(ab.hits.begin(), ab.hits.end(), [](const Hit& h) { return h.type == DamageType::Physical; });
         });
         // A kit's own attack rate, measured from its real games, wins over the caster and ranged rates.
-        attackRate_ = get(ch_.kitEffects, "attack_rate") > 0 ? std::clamp(get(ch_.kitEffects, "attack_rate"), 0.05, 1.0)
+        attackRate_ = rules_.realistic < 0.5                 ? 1.0
+                    : get(ch_.kitEffects, "attack_rate") > 0 ? std::clamp(get(ch_.kitEffects, "attack_rate"), 0.05, 1.0)
                     : casterKit_ ? rules_.casterAttackRate : ch_.ranged ? rules_.rangedAttackRate : 1.0;
         hasGrit_ = std::any_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) { return ab.gritCap > 0; });
         shrink_ = get(fx_, "shrink");

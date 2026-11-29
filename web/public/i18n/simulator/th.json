@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: ออคเมนต์ที่ 5 และเลเวลสูงสุด 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "เลเวลของศัตรู (1-18; 21 กับ Superfans) พลังชีวิต ค่าต้านทาน และดาเมจมาจากเลเวลและบิลด์",
  "The recommended build isn't available here.": "บิลด์ที่แนะนำไม่มีให้ที่นี่",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "เลเวลแชมเปี้ยนของคุณ (1-18; 21 กับเฮดไลเนอร์ Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "เลเวลแชมเปี้ยนของคุณ (1-18; 21 กับเฮดไลเนอร์ Superfans)",
+ "Realistic": "สมจริง",
+ "Simple": "แบบง่าย",
+ "Simple fight": "การต่อสู้แบบง่าย",
+ "Simple fight: every realism factor is off.": "การต่อสู้แบบง่าย: ปิดปัจจัยความสมจริงทั้งหมด",
+ "The default setup averaged {v} in a Realistic fight.": "ค่าเริ่มต้นได้เฉลี่ย {v} ในการต่อสู้แบบสมจริง",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} เทียบกับค่าเริ่มต้นแบบสมจริง",
+ "Only Realistic fights can go to The Kitchen.": "ส่งไปยัง The Kitchen ได้เฉพาะการต่อสู้แบบสมจริง",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "ต่อสู้แบบที่ผู้เล่นจริงเล่น: ตอบสนองช้า จังหวะและการอ่านเกมไม่สมบูรณ์ และไม่รู้ว่าจะเกิดอะไรต่อ เป็นค่าเริ่มต้น",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "คำนวณตรง ๆ โดยปิดปัจจัยความสมจริงทั้งหมด เช่น ใช้ไอเทมได้จังหวะพอดี (Zhonya ตรงกับดาเมจที่จะฆ่าพอดี) เหมาะสำหรับเทียบตัวเลขดิบ",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: การต่อสู้สมจริง (อัตราการโจมตีจากเกมจริง สกิลช็อตที่ถูกหลบ สกิลศัตรูที่พลาด) 0: คำนวณแบบง่าย ใช้ทุกจังหวะโจมตีและโดนทุกครั้ง"
 }

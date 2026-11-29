@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. ulepszenie i limit poziomu 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Poziom wrogów (1-18; 21 z Superfans); ich zdrowie, odporności i obrażenia wynikają z niego oraz z buildu",
  "The recommended build isn't available here.": "Zalecany build nie jest tu dostępny.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Poziom twojego bohatera (1-18; 21 z gwiazdą wieczoru Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Poziom twojego bohatera (1-18; 21 z gwiazdą wieczoru Superfans)",
+ "Realistic": "Realistyczna",
+ "Simple": "Prosta",
+ "Simple fight": "Prosta walka",
+ "Simple fight: every realism factor is off.": "Prosta walka: wszystkie czynniki realizmu są wyłączone.",
+ "The default setup averaged {v} in a Realistic fight.": "Ustawienia domyślne dały średnio {v} w realistycznej walce.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} względem realistycznych domyślnych",
+ "Only Realistic fights can go to The Kitchen.": "Do The Kitchen trafiają tylko realistyczne walki.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Rozgrywa walki tak jak gracze: opóźniona reakcja, niedoskonałe wyczucie czasu i ocena sytuacji, bez wiedzy o tym, co nastąpi. Domyślna.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Czyste obliczenie bez żadnych czynników realizmu, np. idealne użycie przedmiotów (Zhonya dokładnie przy śmiertelnym ciosie). Najlepsza do porównywania surowych liczb.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistyczne walki (tempo ataków z prawdziwych gier, unikane umiejętności kierunkowe, chybione umiejętności wrogów); 0: proste obliczenie, każde okno ataku wykorzystane i każde trafienie trafia"
 }

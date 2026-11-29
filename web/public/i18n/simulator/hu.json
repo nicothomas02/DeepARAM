@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5. fejlesztés és 21-es szintkorlát",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Az ellenfelek szintje (1-18; Superfansszal 21); életerejük, ellenállásuk és sebzésük ebből és a buildjükből adódik",
  "The recommended build isn't available here.": "Az ajánlott build itt nem érhető el.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "A bajnokod szintje (1-18; a Superfans főfellépővel 21)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "A bajnokod szintje (1-18; a Superfans főfellépővel 21)",
+ "Realistic": "Valósághű",
+ "Simple": "Egyszerű",
+ "Simple fight": "Egyszerű harc",
+ "Simple fight: every realism factor is off.": "Egyszerű harc: minden realizmustényező ki van kapcsolva.",
+ "The default setup averaged {v} in a Realistic fight.": "Az alapbeállítás átlaga valósághű harcban {v} volt.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} a valósághű alaphoz képest",
+ "Only Realistic fights can go to The Kitchen.": "Csak valósághű harcok kerülhetnek a The Kitchenbe.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Úgy játssza a harcokat, ahogy a játékosok: késleltetett reakció, tökéletlen időzítés és helyzetfelmérés, és nem tudja, mi jön. Ez az alap.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Egyszerű számítás minden realizmustényező nélkül, például tökéletes tárgyidőzítéssel (Zhonya pont a halálos találatra). A nyers számok összevetésére a legjobb.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: valósághű harcok (támadási arány valódi meccsekből, kitérés a célzott képességek elől, mellé menő ellenséges képességek); 0: egyszerű számítás, minden támadási lehetőség kihasználva és minden találat betalál"
 }

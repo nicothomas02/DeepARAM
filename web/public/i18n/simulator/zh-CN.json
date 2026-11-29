@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans：第5个增强，等级上限21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "敌人等级（1-18；Superfans 为21）；其生命、抗性和伤害由等级和出装决定",
  "The recommended build isn't available here.": "此处无法使用推荐出装。",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等级（1-18；主打乐队 Superfans 为21）"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "你的英雄等级（1-18；主打乐队 Superfans 为21）",
+ "Realistic": "真实",
+ "Simple": "简单",
+ "Simple fight": "简单战斗",
+ "Simple fight: every realism factor is off.": "简单战斗：所有真实性因素均已关闭。",
+ "The default setup averaged {v} in a Realistic fight.": "默认设置在真实战斗中平均为 {v}。",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what}（较真实默认）",
+ "Only Realistic fights can go to The Kitchen.": "只有真实战斗可以提交到 The Kitchen。",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "像真实玩家一样打团：反应有延迟，时机和判断不完美，也不知道接下来会发生什么。默认选项。",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "关闭所有真实性因素的纯计算，例如完美的装备时机（中娅恰好挡在致命一击上）。最适合比较原始数值。",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1：真实战斗（攻击频率来自真实对局，技能会被躲开，敌方技能会落空）；0：简单计算，利用每个攻击时机，每次攻击都命中"
 }

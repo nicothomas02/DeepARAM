@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: un 5.º aumento y nivel máximo 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Nivel de los enemigos (1-18; 21 con Superfans); su vida, resistencias y daño salen de él y de su build",
  "The recommended build isn't available here.": "La build recomendada no está disponible aquí.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Nivel de tu campeón (1-18; 21 con el cabeza de cartel Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Nivel de tu campeón (1-18; 21 con el cabeza de cartel Superfans)",
+ "Realistic": "Realista",
+ "Simple": "Simple",
+ "Simple fight": "Pelea simple",
+ "Simple fight: every realism factor is off.": "Pelea simple: todos los factores de realismo están desactivados.",
+ "The default setup averaged {v} in a Realistic fight.": "La configuración predeterminada promedió {v} en una pelea realista.",
+ "{pct}% {what} vs the Realistic default": "{pct} % {what} frente a lo predeterminado realista",
+ "Only Realistic fights can go to The Kitchen.": "Solo las peleas realistas pueden ir a The Kitchen.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Juega las peleas como lo hacen los jugadores: reacciones con retraso, tiempos y lecturas imperfectos y sin saber lo que viene. La opción predeterminada.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Cálculo directo con todos los factores de realismo desactivados, como el uso perfecto de objetos (Zhonya justo en el golpe mortal). Ideal para comparar cifras en bruto.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: combates realistas (ritmo de ataque de partidas reales, habilidades esquivadas, habilidades enemigas que fallan); 0: cálculo simple, se usa cada ventana de ataque y todo impacta"
 }

@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Each champion's augment-driven share of every start item and built item, and the win-rate points those players
+carry (augment_free.json, estimated). Nico chose 2026-11-29 ("Yes, everywhere (estimated)"): the card scores single
+items, starts and six-item builds without them (web/src/lib/champion-page.ts augmentFree), and must-haves count
+holders without them (core_strictness.py). Shown numbers stay the real ones.
+
+share(c, i) = sum over driver augments a (augment_drivers.json) of x_a / (1 + sum x), x_a = games(c, a) / games(c) x
+(share of a's holders who took it before the decision) x (rise - 1), rise = (observed + 5) / (expected + 5): the augment
+multiplies the champion's own rate, so a champion that rarely buys an item isn't credited with the pooled absolute rise.
+points(c, i) = sum over a of share_a x (win rate of c with a - c's win rate), on the live AramHex patch.
+Held-out check of the card without them (research/rule-audit, fair test on the archive): 0.0 +- 0.4 pts, augment-aware
++0.7 +- 0.3; 23 paths, 12 starts and situational picks on ~50 champions change.
+
+    python3 data/estimates/augment_free.py
+Standard library only; daily in fill.yml after the AramHex merge.
+"""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+OUT = os.path.join(HERE, "augment_free.json")
+SHRINK, MIN_SHARE = 5, 0.01
+
+
+def patch_dir():
+    idx = json.load(open(os.path.join(ROOT, "data/aramhex/patches/index.json")))
+    return os.path.join(ROOT, "data/aramhex/patches", idx["patches"][-1]), idx["patches"][-1]
+
+
+def tables():
+    drivers = json.load(open(os.path.join(HERE, "augment_drivers.json")))["augments"]
+    P, patch = patch_dir()
+    A = json.load(open(os.path.join(P, "augments.json"))); I = json.load(open(os.path.join(P, "items.json")))
+    out = {}
+    for cid, row in I.items():
+        G, W = row["all"]
+        if not G or cid not in A: continue
+        wr_c, ca = W / G, A[cid]
+        champ = {}
+        for d in ("start", "hold"):
+            parts = {}
+            for a, dec in drivers.items():
+                if a not in ca or d not in dec or not ca[a][0]: continue
+                ga, wa = ca[a]
+                for i, (n, obs, exp, before) in dec[d].items():
+                    x = ga / G * before * ((obs + SHRINK) / (exp + SHRINK) - 1)
+                    if x > 0: parts.setdefault(i, []).append((x, wa / ga))
+            for i, ps in parts.items():
+                tot = sum(x for x, _ in ps)
+                share = tot / (1 + tot)
+                if share < MIN_SHARE: continue
+                pts = sum(x / (1 + tot) * (w - wr_c) for x, w in ps) * 100
+                champ.setdefault(d, {})[i] = [round(share, 3), round(pts, 2)]
+        if champ: out[cid] = champ
+    return out, patch
+
+
+def main():
+    out, patch = tables()
+    json.dump({"about": __doc__.split("\n\n")[0], "patch": patch,
+               "format": "champion id -> start | hold -> item -> [augment-driven share of its players, win-rate points they carry]",
+               "champions": out}, open(OUT, "w"), separators=(",", ":"))
+    print("champions:", len(out), "patch:", patch)
+
+
+if __name__ == "__main__":
+    main()

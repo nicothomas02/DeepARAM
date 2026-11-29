@@ -1,4 +1,4 @@
-name: Self-play
+name: Practice game self-play
 
 # Plays practice games headless every night to find engine bugs and new test cases (Nico 2026-11-28: "run practice
 # games automatically constantly to find new test cases and bugs"). Same mechanics as the owner's practice page

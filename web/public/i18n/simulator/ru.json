@@ -285,5 +285,15 @@
  "Superfans: a 5th augment and level cap 21": "Superfans: 5-й аугмент и предел уровня 21",
  "The enemies' level (1-18; 21 with Superfans); their Health, resists and damage come from it plus their build": "Уровень врагов (1-18; 21 с Superfans); от него и сборки зависят их здоровье, сопротивления и урон",
  "The recommended build isn't available here.": "Рекомендуемая сборка здесь недоступна.",
- "Your champion's level (1-18; 21 with the Superfans headliner)": "Уровень вашего чемпиона (1-18; 21 с хедлайнером Superfans)"
+ "Your champion's level (1-18; 21 with the Superfans headliner)": "Уровень вашего чемпиона (1-18; 21 с хедлайнером Superfans)",
+ "Realistic": "Реалистичный",
+ "Simple": "Простой",
+ "Simple fight": "Простой бой",
+ "Simple fight: every realism factor is off.": "Простой бой: все факторы реализма отключены.",
+ "The default setup averaged {v} in a Realistic fight.": "Настройки по умолчанию в реалистичном бою дали в среднем {v}.",
+ "{pct}% {what} vs the Realistic default": "{pct}% {what} относительно реалистичных значений по умолчанию",
+ "Only Realistic fights can go to The Kitchen.": "В The Kitchen можно отправлять только реалистичные бои.",
+ "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Бой идёт так, как играют люди: задержка реакции, неидеальные тайминги и оценки, никакого знания о будущем. По умолчанию.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Чистый расчёт без факторов реализма, например идеальный тайминг предметов (Жонья ровно на смертельный удар). Лучше всего для сравнения чистых цифр.",
+ "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: реалистичные бои (частота атак по реальным играм, увороты от умений-снарядов, промахи вражеских умений); 0: простой расчёт, каждое окно атаки использовано и каждый удар попадает"
 }

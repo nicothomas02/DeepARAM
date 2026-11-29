@@ -33,6 +33,9 @@ export type ItemRow = Rated & {
   augment?: number;
   /** Starting items: a boot start from the archived lobbies (data/estimates/boot_starts.json), not from the stats feed. */
   estimated?: boolean;
+  /** The share of the row's players an augment made buy it, and the win-rate points they carry (estimated,
+   *  data/estimates/augment_free.py). DeepScore ranks the row without them; its shown numbers stay the real ones. */
+  augmentFree?: { share: number; points: number };
 };
 
 /** A row's items in the order they're bought: the boots go in at bootsAt (after the core when it isn't known). */
@@ -55,9 +58,16 @@ export function scoreRows<T extends { winRate: number; pickRate: number }>(
   if (!given.length) return given;
   // Rows with earlier patches pooled in score on those (Nico 2026-11-23: small samples); the rows returned are the
   // given ones, with their live-patch numbers.
+  // Rows an augment pushes (augmentFree, Nico chose 2026-11-29 "Yes, everywhere (estimated)") score without the
+  // players the augment made buy them: their games out, and the win rate they carried (an augment's win effect isn't
+  // the item's). Held-out fair test of the card: 0.0 +- 0.4 pts, augment-aware +0.7 +- 0.3 (research/rule-audit).
   const list = given.map((r) => {
     const p = (r as { pooled?: Pooled }).pooled;
-    return p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    const a = (r as { augmentFree?: ItemRow["augmentFree"] }).augmentFree;
+    const row = p ? { ...r, winRate: p.winRate, games: p.games } : r;
+    if (!a || !a.share) return row;
+    const g = (row as { games?: number }).games;
+    return { ...row, winRate: row.winRate - a.points / 100, ...(g ? { games: g * (1 - a.share) } : {}) };
   });
   const picks = list.map((r) => r.pickRate).sort((x, y) => x - y);
   const median = picks[Math.floor(picks.length / 2)] || 1;
@@ -354,8 +364,6 @@ export function laterItems<T extends ItemRow>(pool: T[], core: ItemRow, classesO
 
 /** Per item id: how many players first bought it as their 1st to 6th legendary (data/estimates/item_slots.json). */
 export type SlotCounts = Record<string, number[]>;
-/** Champion counts lean on the item's all-champion slot split until they have about this many buys after the core. */
-const SLOT_PRIOR = 10;
 /** An item is listed in a slot once at least this share of its buys after the core land there. */
 const SLOT_SHARE = 0.34;
 /** Items per slot. */
@@ -364,8 +372,9 @@ export const PER_SLOT = 3;
 /**
  * The items after the core split into the 4th, 5th and 6th item slots (Nico, 2026-11-23). Which items and their
  * order (best DeepScore first among followed items) are laterItems' pool; only the slot comes from purchase order.
- * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts,
- * shrunk to the item's split over all champions). Slots left short fill with the closest remaining items.
+ * An item is listed in every slot that holds at least SLOT_SHARE of its later buys (the champion's own counts; the
+ * item's split over all champions only when the champion has no buys of it after the core). Slots left short fill with
+ * the closest remaining items.
  * Null when no item has purchase-order data.
  */
 export function slotItems<T extends ItemRow>(
@@ -392,7 +401,12 @@ export function slotItems<T extends ItemRow>(
     if (!aTot) continue;
     const c = slots.map((s) => champ?.[id]?.[s - 1] ?? 0);
     const cTot = c.reduce((t, x) => t + x, 0);
-    shares.set(r.items[0], c.map((x, k) => (x + (SLOT_PRIOR * a[k]) / aTot) / (cTot + SLOT_PRIOR)));
+    // The champion's own buys only (Nico 2026-11-29: "make sure no champs are pulling from others since every case is
+    // unique"). They used to be shrunk toward the all-champion split with 10 buys of weight, which placed items on 98
+    // champions' paths partly by other champions' buys; own counts only: 33 card orders and 14 item sets change, held-out
+    // fair test +0.1 +- 0.2 pts (a tie), odd picks 13 -> 10 (research/rule-audit). The split stands in only when the
+    // champion has no buys of the item after the core.
+    shares.set(r.items[0], cTot ? c.map((x) => x / cTot) : a.map((x) => x / aTot));
   }
   if (!shares.size) return null;
   const out = slots.map((slot, k) => ({

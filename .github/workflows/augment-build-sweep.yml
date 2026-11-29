@@ -5,12 +5,14 @@ name: Augment build sweep
 # models beyond flat stats and conversions, does holding it change which item should come next, per champion and
 # buy slot, with the items its real holders pull (augment-item-shift.json) as candidates? Research only: commits
 # research/breakpoints/mech_sweep.jsonl and mech_flips.txt; nothing in the engine reads them.
+# --augs opens (Nico 2026-11-29): the conversions plus Jeweled Gauntlet, with every item of the stat the augment converts as
+# a candidate, so held augments can open off-type items (ADAPt -> AD items, Purist - Caster -> attack speed items).
 # By hand only (12 shards, about an hour each).
 on:
   workflow_dispatch:
     inputs:
       augs:
-        description: "conv or mech"
+        description: "conv, mech or opens"
         default: mech
 
 permissions:

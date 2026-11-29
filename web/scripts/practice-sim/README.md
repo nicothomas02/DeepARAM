@@ -34,7 +34,7 @@ npx vite-node --config vitest.config.ts scripts/practice-sim/replay-flag.ts flag
 
 A flag that shows a real bug becomes a case in a unit test (the `input` object goes straight into `plan()`).
 
-## Self-play (nightly bug hunt)
+## Practice game self-play (nightly bug hunt)
 
 The page's draw and clock mechanics live in `src/lib/practice-game.ts` (bundled into the page as `window.Practice`), and
 `tests/unit/engine-selfplay.test.ts` plays the same game headless: an "engine" player that follows every Take, Reroll and

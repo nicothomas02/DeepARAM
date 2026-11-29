@@ -103,6 +103,9 @@ import { publicPair } from "@/lib/synergy-picks";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { augmentBuilds, buildChangers, CHANGES_BUILD } from "@/lib/augment-builds";
 import AugmentBuildPicker from "@/components/champion/AugmentBuildPicker";
+import CritPicker from "@/components/champion/CritPicker";
+import { critPool } from "@/lib/crit-amounts";
+import { damageTypes } from "@/lib/damage-types";
 import { augmentSynergy } from "@/lib/augment-synergy";
 import Synergies from "@/components/Synergies";
 import { championSynergies, fewGames } from "@/lib/synergies";
@@ -364,28 +367,25 @@ export default async function ChampionPage({
     situ: typeof p.situational,
     rush: number[],
     swaps: typeof p.augmentSwaps,
+    // The card's build-style tab, for the crit picker (null on a card without tabs).
+    tab: number | null = null,
     // The card's whole build, for the "Replaces" note on situational items that share an item limit with one of it.
     owned = [...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])],
-  ) => (
-    <>
-      <div className="cp-best cp-best-wide">
-        <h4>
-          <T ns={NS}>{(core.full ?? []).length ? "Full build" : "Best core build"}</T>
-          {p.coreFromEarlier && (
-            <>
-              {" "}
-              <small className="cp-stale-tag" title="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items.">
-                <T ns={NS}>Estimated</T>
-              </small>
-            </>
-          )}
-        </h4>
+  ) => {
+    // The path as drawn below: the first-buy lead, the core in buying order, then the full build's later picks.
+    const lead = leadOf(core);
+    const path = [
+      ...(lead !== undefined ? [{ id: lead, full: true }] : []),
+      ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
+      ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
+    ];
+    const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
               the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
-          {leadOf(core) !== undefined && (
+          {lead !== undefined && (
             <li className="cp-full-pick" title="Most players buy it as their first legendary">
-              <ItemIcon id={leadOf(core)!} info={info} named />
+              <ItemIcon id={lead} info={info} named />
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
@@ -400,12 +400,36 @@ export default async function ChampionPage({
             );
           })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
-          {(core.full ?? []).filter((r) => r.items[0] !== leadOf(core)).map((r) => (
+          {(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
               <ItemIcon id={r.items[0]} info={info} named />
             </li>
           ))}
         </ol>
+    );
+    return (
+    <>
+      <div className="cp-best cp-best-wide">
+        <h4>
+          <T ns={NS}>{(core.full ?? []).length ? "Full build" : "Best core build"}</T>
+          {p.coreFromEarlier && (
+            <>
+              {" "}
+              <small className="cp-stale-tag" title="The first items are in the order players bought them on earlier patches: this patch's numbers only list finished builds. Shown while today's builds still use these items.">
+                <T ns={NS}>Estimated</T>
+              </small>
+            </>
+          )}
+        </h4>
+        {/* Crit from augments or Stat Anvils re-plans the path with the apps' build engine (CritPicker.tsx): only where
+            the path has a crit item and the champion's pool has crit augments. */}
+        {critAugs.length > 0 && path.some((x) => critItems.has(x.id % 10000)) ? (
+          <CritPicker alias={c.alias} tab={tab} augments={critAugs} card={path.map((x) => ({ id: x.id, name: info[x.id]?.name ?? "" }))} full={path.map((x) => x.full)}>
+            {pathList}
+          </CritPicker>
+        ) : (
+          pathList
+        )}
         <BuildWhy
           why={buildWhy(c.alias, cardBuyOrder([...buildOrder(core), ...(core.full ?? []).map((r) => r.items[0])], (i) => i === core.boots).filter((i) => i !== core.boots))}
           champion={c.name}
@@ -529,9 +553,17 @@ export default async function ChampionPage({
         </div>
       )}
     </>
-  );
+    );
+  };
   // Augments rank by their DeepScore on this champion, the same ranking the rest of the site uses (lib/champion-augments.ts).
   const scores = augmentScores(c.alias);
+  // The card's crit picker (buildPlan): the crit augments of the champion's pool, best first, and the crit items.
+  const critAugs = critPool([...p.augments].filter((a) => offeredAlone(a.id)).sort(byScore(scores)).map((a) => a.id)).map((id) => ({
+    id,
+    name: AUG_NAMES[id] ?? "",
+    rarity: p.augments.find((a) => a.id === id)?.rarity ?? "",
+  }));
+  const critItems = new Set(Object.entries(damageTypes().items).filter(([, tags]) => tags.includes("crit")).map(([id]) => Number(id)));
   // Each augment's Tier List DeepScore across all champions, for the table's "vs all champions" marker.
   const everywhere = Object.fromEntries(augmentTiers().map((x) => [x.id, x.deepScore]));
   // Each augment's share of this champion's picks at the 1st to 4th augment pick (estimated).
@@ -990,7 +1022,7 @@ export default async function ChampionPage({
             <StyleTabs
               whole
               param="build"
-              tabs={p.builds.map((b) => ({
+              tabs={p.builds.map((b, i) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
                 share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
@@ -999,7 +1031,7 @@ export default async function ChampionPage({
                   styleAugs(b.augments),
                   b.skills[0] ?? bestSkill,
                   <>
-                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps)}
+                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
                     {b.archmage && archmageTile(b.archmage)}
                   </>,
                   true,
