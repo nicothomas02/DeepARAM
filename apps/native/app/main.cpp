@@ -198,6 +198,11 @@ LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_SIZE:
       if (p) fit(*p);
       return 0;
+    case WM_KEYDOWN:
+      // F11/Esc also when only the frame has focus (the page's accelerator handler sees keys only with page focus)
+      if (p && w == VK_F11) return set_full(*p, std::nullopt), 0;
+      if (p && w == VK_ESCAPE && p->full) return set_full(*p, false), 0;
+      break;
     case WM_CLOSE:
       if (h == g_site.hwnd) {
         // the main window closes the whole app (the job object takes WebView2's processes with it)

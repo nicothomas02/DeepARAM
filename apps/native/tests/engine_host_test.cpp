@@ -70,6 +70,20 @@ int main() {
     CHECK(host.eval_json("(live.allPlayers[2].items.push({slot:1,itemID:3065}), 0)", &err));
     auto k3 = host.eval_json("liveKey(live)", &err);
     CHECK(k3 && *k3 != *k1);
+
+    // flags for the test-case miner: a buy off the plan's path, an item the data doesn't know, each once per game
+    const char* setup =
+        "(globalThis.rec = {3006:['Boots',1100,[1001]],1001:['Boots',300,[]],3031:['IE',3400,[1038]],1038:['BF',1300,[]],"
+        "3065:['Visage',2900,[]],3153:['BotRK',3200,[]]}, globalThis.pl = {path:[{icon:'x/3031.png'},{icon:'x/3153.png'}]},"
+        "flagsReset(), liveFlags(liveGame(live,1,[],null), pl, rec, 1).length)";
+    auto f0 = host.eval_json(setup, &err);
+    CHECK(f0 && *f0 == "0");
+    CHECK(host.eval_json("(live.allPlayers[0].items.push({slot:2,itemID:1038},{slot:3,itemID:3065},{slot:4,itemID:9999}), 0)", &err));
+    auto f1 = host.eval_json("liveFlags(liveGame(live,2,[],null), pl, rec, 2).map((f) => f.kind + ':' + f.what + ':' + f.seen)", &err);
+    CHECK(f1 && *f1 == R"(["prediction_miss:item_not_in_path:3065","new_situation:unseen_item:9999"])");
+    if (f1) std::fprintf(stderr, "%s\n", f1->c_str());
+    auto f2 = host.eval_json("liveFlags(liveGame(live,3,[],null), pl, rec, 3).length", &err);
+    CHECK(f2 && *f2 == "0");
   }
 
   CHECK(host.memory_used() > 0);
