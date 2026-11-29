@@ -59,6 +59,8 @@ jobs:
         run: ctest --test-dir build -C Release --output-on-failure
       - uses: actions/upload-artifact@v4
         with:
-          name: deeparam-overlay
-          path: build/overlay/Release/
+          name: deeparam-native
+          path: |
+            build/overlay/Release/
+            build/app/Release/
           retention-days: 7

@@ -66,4 +66,5 @@ add_test(NAME bridge COMMAND bridge_test)
 
 if(WIN32)
   add_subdirectory(overlay)
+  add_subdirectory(app)
 endif()
