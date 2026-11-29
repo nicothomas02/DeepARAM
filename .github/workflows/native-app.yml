@@ -5,9 +5,9 @@ name: Native app
 on:
   push:
     branches: [main]
-    paths: ["apps/native/**", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   pull_request:
-    paths: ["apps/native/**", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   workflow_dispatch:
 
 permissions:
@@ -35,6 +35,10 @@ jobs:
           cmake --build build -j 4
       - name: Tests
         run: ctest --test-dir build --output-on-failure
+      # The screen readers' tracker against crates/augtrack's own 7 test files (the Rust tests, compiled against C++)
+      - name: Readers parity with the Rust tracker
+        working-directory: apps/native/readers/parity
+        run: cargo test --release
       # The engine's input feeds, from their route handlers in this checkout (deeparam.com's bot check blocks runners)
       - name: Engine input feeds
         working-directory: web

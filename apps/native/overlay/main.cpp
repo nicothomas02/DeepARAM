@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "engine_host.h"
+#include "readers/readers.h"
 #include "imgui.h"
 #include "imgui_impl_dx11.h"
 #include "imgui_impl_win32.h"
@@ -150,6 +151,11 @@ class Logs {
     std::lock_guard<std::mutex> lk(mu_);
     game_.clear();
   }
+  // This game's folder (the screen readers write theirs there too).
+  std::filesystem::path dir() {
+    std::lock_guard<std::mutex> lk(mu_);
+    return game_.empty() ? log_root() : log_root() / game_;
+  }
 
  private:
   static constexpr std::uintmax_t kCap = 5u << 20;
@@ -228,6 +234,12 @@ void worker() {
   auto last_seen = std::chrono::steady_clock::now();
   std::string last_next, last_key;
   const auto start = std::chrono::steady_clock::now();
+  // The screen readers (apps/native/readers): augment offers, rerolls and picks, HUD icons, headliner, Tab (owner),
+  // death recap and anvil text. Shadow mode only for now: they read and log, nothing is shown. They capture only
+  // while a screen may be up and it can't cost a fight (dead, the start platform, a screen up), and go logging-only
+  // for the rest of a game if they ever cost more than 2% CPU or a 50 ms frame read (Nico 2026-11-29).
+  std::unique_ptr<readers::Readers> screen;
+  std::string picks_json;
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
     if (engine && !ready && now >= next_try) {
@@ -235,6 +247,7 @@ void worker() {
       for (const auto& d : kData) {
         std::wstring path(d[1], d[1] + strlen(d[1]));
         std::string json = http_get(L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, path.c_str(), false);
+        if (std::string(d[0]) == "augment_picks") picks_json = json;
         if (json.empty() || !host.set_global_json(d[0], json, &err)) {
           g_logs.line("app.jsonl", "\"data\":" + jstr(d[0]) + ",\"ok\":false,\"retry_s\":" + std::to_string(wait_s));
           ready = false;
@@ -242,6 +255,20 @@ void worker() {
         }
       }
       if (ready) g_logs.line("app.jsonl", "\"data\":\"all\",\"ok\":true");
+      if (ready && g_shadow && !screen && !picks_json.empty()) {
+        readers::Options o;
+        o.log_dir = log_root().wstring();
+#ifdef DEEPARAM_OWNER
+        o.owner = true;
+#else
+        o.owner = wcsstr(GetCommandLineW(), L"--owner") != nullptr;
+#endif
+        o.names_json = picks_json;
+        o.shadow = true;
+        screen = std::make_unique<readers::Readers>(std::move(o), nullptr);
+        screen->start();
+        g_logs.line("app.jsonl", "\"readers\":\"started\"");
+      }
       next_try = now + std::chrono::seconds(wait_s);
       wait_s = std::min(wait_s * 2, 600);
     }
@@ -254,17 +281,23 @@ void worker() {
       if (!was_in_game) {
         g_logs.new_game();
         g_logs.line("game.jsonl", "\"game\":\"start\"");
+        if (screen) screen->set_game_dir(g_logs.dir().wstring());
         was_in_game = true;
         last_next.clear();
         last_key.clear();
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
       g_logs.line("game.jsonl", "\"game\":\"end\"");
+      if (screen) {
+        screen->on_live("");  // the game is over: the readers end theirs and go idle
+        screen->set_game_dir(L"");
+      }
       g_logs.end_game();
       was_in_game = false;
     }
     // Re-plan only when what the plan depends on changed, or while dead (Nico 2026-11-29: work on death timers is
     // fine); otherwise a tick is one fetch and one small call, so a quiet stretch of the game costs next to nothing.
+    if (screen && !data.empty()) screen->on_live(data);
     bool replan = false;
     if (!data.empty() && host.set_global_json("live", data, &err)) {
       auto key = host.eval_json("liveKey(live)", &err);

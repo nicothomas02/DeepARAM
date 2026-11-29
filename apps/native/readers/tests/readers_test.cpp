@@ -1,0 +1,122 @@
+// The readers end to end on a scripted platform: game after game (re-arms), offers read off a fake screen, a click
+// pick, the post-game list, and a capture that fails and recovers.
+#include <atomic>
+#include <mutex>
+
+#include "check.h"
+#include "readers/platform.h"
+#include "readers/readers.h"
+
+using namespace readers;
+
+namespace {
+struct Script {
+  double clock = 0;
+  std::vector<Line> lines;  // what the card area shows
+  bool fail = false;
+};
+
+class FakePlatform : public Platform {
+ public:
+  explicit FakePlatform(Script* s) : s_(s) {}
+  double now() override { return s_->clock; }
+  void sleep(double) override {}
+  bool game_window(GameWindow* g) override {
+    *g = GameWindow{0, 0, 1920, 1200, true, false, 1};
+    return true;
+  }
+  bool capture(int, int, int w, int h, int, int, Picture* out) override {
+    if (s_->fail) return false;
+    out->w = w;
+    out->h = h;
+    out->bgra.assign(static_cast<size_t>(w) * h * 4, 128);
+    out->source = Source::Fake;
+    return true;
+  }
+  void capture_wanted(bool) override {}
+  void capture_reset() override {}
+  bool ocr(const Picture&, std::vector<Line>* out) override {
+    // the fake screen's lines are in screen pixels; the readers map picture pixels back with the card area's offset
+    for (Line l : s_->lines) {
+      l.x -= 192;
+      l.y -= 120;
+      out->push_back(l);
+    }
+    return true;
+  }
+  bool mouse(bool*, bool*, int*, int*) override { return false; }
+  bool pointer(int* x, int* y) override {
+    *x = 960;
+    *y = 1190;
+    return true;
+  }
+  bool point_on_league(int, int) override { return true; }
+  bool key_down(int) override { return false; }
+  Settings league_settings() override { return Settings{1920, 1200, 2, 1.0, "en_US", true}; }
+  void lower_priority() override {}
+  double cpu_seconds() override { return 0; }
+  void append(const std::wstring&, const std::string&) override {}
+
+ private:
+  Script* s_;
+};
+
+std::string live(double gt, int level, bool dead) {
+  return R"({"activePlayer":{"riotId":"me#1","level":)" + std::to_string(level) +
+         R"(},"allPlayers":[{"riotId":"me#1","level":)" + std::to_string(level) + R"(,"isDead":)" +
+         (dead ? "true" : "false") + R"(,"items":[]}],"gameData":{"gameMode":"KIWI","gameTime":)" +
+         std::to_string(gt) + "}}";
+}
+}  // namespace
+
+
+int main() {
+  Script s;
+  std::vector<ReaderEvent> events;
+  Options o;
+  o.names_json = R"({"augments":{"1011":["Can't Touch This","p"],"1100":["Ethereal Weapon","g"],"1101":["Mystic Punch","g"]}})";
+  Readers r(o, [&](const ReaderEvent& e) { events.push_back(e); }, std::make_unique<FakePlatform>(&s));
+  for (int game = 0; game < 4; ++game) {
+    events.clear();
+    s.clock = 1000.0 * (game + 1);
+    r.on_live(live(5, 3, true));  // game start, on the platform: the first screen is owed
+    CHECK(!events.empty() && events[0].kind == ReaderEvent::Kind::Game);
+    // the cards come up
+    s.lines = {{"Can't Touch This", 576, 400, 180, 24}, {"Ethereal Weapon", 960, 400, 180, 24},
+               {"Mystic Punch", 1344, 400, 180, 24}};
+    for (int k = 0; k < 3; ++k) {
+      s.clock += 0.3;
+      r.scan_now();
+    }
+    // a capture failure mid-offer changes nothing
+    s.fail = true;
+    s.clock += 0.3;
+    r.scan_now();
+    s.fail = false;
+    // click the middle card, the screen closes
+    s.clock += 0.2;
+    r.on_click(960 + 90, 480);
+    s.lines.clear();
+    for (int k = 0; k < 12; ++k) {
+      s.clock += 0.3;
+      r.scan_now();
+    }
+    bool offered = false, closed = false;
+    for (auto& e : events) {
+      if (e.kind == ReaderEvent::Kind::Offer) offered = true;
+      if (e.kind == ReaderEvent::Kind::Closed && e.line.find("\"pick\":1100") != std::string::npos) closed = true;
+    }
+    CHECK(offered);
+    CHECK(closed);
+    CHECK((r.picked() == std::vector<int64_t>{1100}));
+    r.on_eog({1100});
+    // the game ends: Live Client Data answers no game (end-of-game and requeue screens)
+    s.clock += 30;
+    r.on_live("");
+    bool ended = false;
+    for (auto& e : events)
+      if (e.kind == ReaderEvent::Kind::Game && e.line.find("\"end\"") != std::string::npos) ended = true;
+    CHECK(ended);
+  }
+  return done("readers");
+}
