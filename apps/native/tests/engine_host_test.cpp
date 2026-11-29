@@ -62,6 +62,14 @@ int main() {
           R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","level":6}],)"
           R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
+    // the re-plan key ignores the clock, gold and score
+    auto k1 = host.eval_json("liveKey(live)", &err);
+    CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));
+    auto k2 = host.eval_json("liveKey(live)", &err);
+    CHECK(k1 && k2 && *k1 == *k2 && k1->find("Caitlyn") != std::string::npos);
+    CHECK(host.eval_json("(live.allPlayers[2].items.push({slot:1,itemID:3065}), 0)", &err));
+    auto k3 = host.eval_json("liveKey(live)", &err);
+    CHECK(k3 && *k3 != *k1);
   }
 
   CHECK(host.memory_used() > 0);

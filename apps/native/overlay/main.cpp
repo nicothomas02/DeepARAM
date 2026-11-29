@@ -226,7 +226,7 @@ void worker() {
   auto next_health = std::chrono::steady_clock::now();
   bool was_in_game = false;
   auto last_seen = std::chrono::steady_clock::now();
-  std::string last_next;
+  std::string last_next, last_key;
   const auto start = std::chrono::steady_clock::now();
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
@@ -256,13 +256,23 @@ void worker() {
         g_logs.line("game.jsonl", "\"game\":\"start\"");
         was_in_game = true;
         last_next.clear();
+        last_key.clear();
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
       g_logs.line("game.jsonl", "\"game\":\"end\"");
       g_logs.end_game();
       was_in_game = false;
     }
+    // Re-plan only when what the plan depends on changed, or while dead (Nico 2026-11-29: work on death timers is
+    // fine); otherwise a tick is one fetch and one small call, so a quiet stretch of the game costs next to nothing.
+    bool replan = false;
     if (!data.empty() && host.set_global_json("live", data, &err)) {
+      auto key = host.eval_json("liveKey(live)", &err);
+      const std::string k = key ? *key : "";
+      replan = k != last_key || k.find("\"dead\":true") != std::string::npos;
+      last_key = k;
+    }
+    if (replan) {
       const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
       const auto e0 = std::chrono::steady_clock::now();
       // E.plan as the companion calls it (apps/desktop/ui/companion.html renderItems), on the same game state.
@@ -299,6 +309,11 @@ void worker() {
       g_logs.line(was_in_game ? "health.jsonl" : "app.jsonl", health.sample() +
                                                                 ",\"in_game\":" + (was_in_game ? "true" : "false"));
       next_health = std::chrono::steady_clock::now() + std::chrono::seconds(60);
+    }
+    if (!data.empty() && !replan) {
+      std::lock_guard<std::mutex> lk(g_view_mu);
+      v = g_view;  // nothing the plan reads changed: keep what's shown
+      v.in_game = true;
     }
     {
       std::lock_guard<std::mutex> lk(g_view_mu);

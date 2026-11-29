@@ -33,3 +33,11 @@ function liveGame(data, t, offer, headliner) {
     live: null,
   };
 }
+
+// What the plan depends on, without the clock, gold and score that change every tick: the overlay re-plans only
+// when this changes, or while dead (the shop is open), so a quiet stretch of the game costs one cheap call.
+function liveKey(data) {
+  const g = liveGame(data, 0, [], null);
+  if (!g) return null;
+  return JSON.stringify({ ...g, t: undefined, gold: undefined, kda: undefined });
+}
