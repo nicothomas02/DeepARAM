@@ -87,7 +87,9 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       flags.set(kind, f);
     };
     let n = 0;
-    for (const s of raw) {
+    for (const [i, s] of raw.entries()) {
+      // let vitest's worker report progress now and then: a self-play night (180k moments) runs over its 60 s RPC timeout
+      if (i % 2000 === 1999) await new Promise((res) => setImmediate(res));
       const champ = byId.get(s.champ.toLowerCase());
       if (!champ) continue;
       const out = plan({ champ, kinds: k, picks, fit, game: { ...s.game, champ: champ.id }, taken: s.taken });
