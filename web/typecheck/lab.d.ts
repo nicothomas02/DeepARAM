@@ -272,8 +272,6 @@ declare var GravesCalc: typeof import("../../tools/fun/graves-calculator/calc.js
 declare var KarmaCalc: typeof import("../../tools/fun/karma-calculator/calc.js");
 declare var RyzeCalc: typeof import("../../tools/fun/ryze-calculator/calc.js");
 declare var ZileanCalc: typeof import("../../tools/fun/zilean-calculator/calc.js");
-/** The calc files also export their functions to Node (tests/data/test_data_lab_tools.py). */
-declare var module: { exports: unknown } | undefined;
 
 // ---------------------------------------------------------------- calculator builds (the page's settings, also the URL hash)
 

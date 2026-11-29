@@ -248,7 +248,7 @@
   }
 
   // The haste from which the loop is at least `share` full (R back for nearly every Hawkshot) and stays that way up to `to`.
-  /** @param {AsheData} data @param {AsheBuild} build */
+  /** @param {AsheData} data @param {Omit<AsheBuild, "haste">} build (haste is what it searches) */
   function threshold(data, build, { share = 0.9, to = 500, step = 5, runs = 40 } = {}) {
     let found = null;
     for (let h = to; h >= 0; h -= step) {
