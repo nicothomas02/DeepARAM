@@ -1,54 +1,112 @@
 name: Deploy watch
 
-# After something lands on main, waits for the Cloudflare deploy of that commit, then checks the
-# live site answers. If either fails this run fails, and GitHub emails whoever pushed (Nico's inbox).
+# After something lands on main, waits for the Cloudflare deploy of that commit, then checks the live site answers,
+# champion pages included. If the deploy is broken (a key page answers 5xx twice, a minute apart) and this commit is
+# still the newest on main, it rolls the Worker back to the previous version with wrangler and fails, so GitHub emails
+# whoever pushed (Nico's inbox).
+#
+# Why (2026-11-29): a production deploy went live without its prerendered champion pages, and every /champions/<alias>
+# page answered 500 for about 40 minutes. This watch passed: it only checked /, /tier-list and the like, and the
+# site's bot protection challenges GitHub's runners on deeparam.com (403, cf-mitigated). The checks now go to the
+# Worker's workers.dev address, which serves the same production version without the zone's bot protection.
+#
+# Workers Builds already deploys one commit at a time; deploys here are watched in order (cancel-in-progress false:
+# a newer push waits for the running watch, and GitHub keeps only the newest waiting one).
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: "Roll back when the check fails (false: check only)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-watch
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   checks: read
   contents: read
 
+env:
+  SITE: https://deeparam.nico-ac-thomas.workers.dev
+  # Prerendered pages read from the static-assets cache. A champion page is the canary: rendered without its cache
+  # entry it has no repo files and fails (500), while pages built from bundled data still answer.
+  PAGES: / /tier-list /simulator /patches /methodology /champions /champions/Ahri /champions/Caitlyn /champions/Yasuo /items /data/version.json
+
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Wait for the deploy
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          for i in $(seq 1 50); do
+          for i in $(seq 1 60); do
             run=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/check-runs" \
               --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))][0] | "\(.status) \(.conclusion) \(.details_url)"')
             set -- $run
             if [ "${1:-null}" = null ] && [ "$i" -ge 20 ]; then
-              echo "::notice::No deploy check showed up for ${GITHUB_SHA::7}; skipping the deploy wait."; exit 0
+              echo "::notice::No deploy check showed up for ${GITHUB_SHA::7} (Workers Builds skips commits a newer one replaced); skipping."
+              echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
             fi
             if [ "${1:-}" = completed ]; then
               echo "Deploy finished: $2 ($3)"
               [ "$2" = success ] && exit 0
+              [ "$2" = cancelled ] && { echo "::notice::Deploy of ${GITHUB_SHA::7} was cancelled (a newer commit replaced it)."; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; }
               echo "::error::The deploy of ${GITHUB_SHA::7} failed. Build log: $3"; exit 1
             fi
             sleep 30
           done
-          echo "::error::The deploy of ${GITHUB_SHA::7} was still running after 25 minutes."; exit 1
+          echo "::error::The deploy of ${GITHUB_SHA::7} was still running after 30 minutes."; exit 1
+
       - name: Check the live site
+        id: check
+        if: env.SKIP != '1'
         run: |
-          sleep 20
-          for path in / /tier-list /simulator /pbe /data/version.json; do
-            code=$(curl -s -o /dev/null -D headers.txt -w '%{http_code}' --retry 3 --retry-delay 10 "https://deeparam.com$path")
-            echo "$path $code"
-            # The site's bot protection challenges GitHub's runners (403 with a cf-mitigated header) while visitors get
-            # the page, so that answer says nothing about the deploy: skip the check rather than fail every run.
-            if [ "$code" = 403 ] && grep -qi '^cf-mitigated:' headers.txt; then
-              echo "::notice::The site's bot protection challenged this runner; skipping the live check."; exit 0
-            fi
-            [ "$code" = 200 ] || { grep -i -E '^(server|cf-)' headers.txt; echo "::error::https://deeparam.com$path answered $code after the deploy."; exit 1; }
-          done
+          check() {
+            bad=""
+            for path in $PAGES; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --retry 2 --retry-delay 5 -A "DeepARAM deploy watch" "$SITE$path")
+              echo "$path $code"
+              case "$code" in 5*|000) bad="$bad $path:$code" ;; esac
+            done
+            [ -z "$bad" ] || { echo "Failing:$bad"; return 1; }
+          }
+          sleep 30
+          if check; then echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "Checking again in 60 s, so a page still warming up isn't taken for a broken deploy."
+          sleep 60
+          if check; then echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ok=no" >> "$GITHUB_OUTPUT"
+          echo "::error::After the deploy of ${GITHUB_SHA::7}, key pages answer 5xx twice a minute apart."
+
+      - name: Roll back to the previous version
+        if: steps.check.outputs.ok == 'no' && (github.event_name == 'push' || inputs.rollback)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 5d91be637d1a1dde747c985811fbeb88
+        run: |
+          # Only the newest commit's watch may roll back: rolling back under a newer deploy would undo that one instead.
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::Not rolling back: main moved on to ${head::7}; its own watch decides."; exit 1
+          fi
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::No CLOUDFLARE_API_TOKEN secret: roll back by hand (Cloudflare > Workers > deeparam > Deployments)."; exit 1; }
+          npx -y wrangler@4.169.0 deployments list --name deeparam | tail -20
+          npx -y wrangler@4.169.0 rollback --name deeparam -y -m "Deploy watch: ${GITHUB_SHA::7} broke key pages"
+          sleep 30
+          for path in /champions/Ahri /; do echo "after rollback $path $(curl -s -o /dev/null -w '%{http_code}' "$SITE$path")"; done
+          echo "::error::Rolled the Worker back after the broken deploy of ${GITHUB_SHA::7}. The next push to main deploys again; fix the cause first."
+          exit 1
+
+      - name: Fail on a broken site
+        if: steps.check.outputs.ok == 'no'
+        run: exit 1
