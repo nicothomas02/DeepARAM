@@ -152,7 +152,10 @@ const effects = {
     // know the end, an emitter that runs for 30 s or more is one the game stops itself: it ends with the part.
     const endless = life >= 30 || (e.delay || 0) + (e.rate > 0 ? active : 0) + life >= 30;
     const kill = (q.kill !== undefined ? q.kill : endless ? Math.max(0.05, q.dur || 1) : Infinity) - (e.delay || 0);
-    const stopAt = kill + (e.el || 0), goneAt = stopAt + (e.lg || 0);
+    // A particle built to live until killed (30 s or more) ends at the kill itself: lingering would
+    // leave it up for most of its life (Wukong's W clone stayed a minute; in game it pops at once).
+    const lg = life >= 30 ? 0 : e.lg || 0, el = life >= 30 ? 0 : e.el || 0;
+    const stopAt = kill + el, goneAt = stopAt + Math.min(lg, life);
     if (t >= goneAt) return;
     if (e.rate > 0) active = Math.min(active, Math.max(0, stopAt));
     let first = 0, last = (e.count || 1) - 1, step = 0;
@@ -171,13 +174,13 @@ const effects = {
     if (e.k === "l") {
       for (let k = first; k <= last; k++) {
         const age = t - (step ? k * step : 0);
-        if (age >= 0 && age < life && t < Math.max(t - age, stopAt) + (e.lg || 0)) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
+        if (age >= 0 && age < life && t < Math.max(t - age, stopAt) + lg) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
       }
       return;
     }
     for (let k = first; k <= last; k++) {
       const birth = step ? k * step : 0, age = t - birth;
-      if (age < 0 || age >= life || t >= Math.max(birth, stopAt) + (e.lg || 0)) continue;
+      if (age < 0 || age >= life || t >= Math.max(birth, stopAt) + lg) continue;
       if (L.nv + (mesh ? mesh.p.length / 3 : 4) > MAX_V || L.ni + (mesh ? mesh.i.length : 6) > MAX_I) return;
       const u = age / life;
       // Where it was born: on a missile, its point along the flight then (a burst rides the head).
