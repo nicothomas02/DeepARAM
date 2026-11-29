@@ -10,8 +10,14 @@ name: Simulator replays
 # sounds need a local League install and stay with `make replay LOCAL=1 SOUNDS=1 MODELS=1`.
 # Start it from the Actions tab or the API on a work branch (never main); it commits to that branch, then
 # starts Tests on the new commit (commits made with the workflow token don't start workflows themselves).
+# If only the last part failed, start it again with from_run set to the failed run's id: it reuses that run's live,
+# PBE and analysis results and redoes only the rest (those results stay downloadable for 90 days).
 on:
   workflow_dispatch:
+    inputs:
+      from_run:
+        description: "Reuse the live, PBE and analysis results of this earlier run (its id); empty = run everything"
+        default: ""
 
 permissions:
   contents: write
@@ -23,6 +29,7 @@ concurrency:
 
 jobs:
   live:
+    if: inputs.from_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -48,7 +55,7 @@ jobs:
   pbe:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && inputs.from_run == ''
     steps:
       - uses: actions/checkout@v4
       - name: PBE best builds
@@ -64,7 +71,7 @@ jobs:
   analysis:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
-    if: github.ref_name != 'main'
+    if: github.ref_name != 'main' && inputs.from_run == ''
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -82,6 +89,9 @@ jobs:
 
   finish:
     needs: [live, pbe, analysis]
+    if: >-
+      !cancelled() && github.ref_name != 'main' && (inputs.from_run != '' ||
+      (needs.live.result == 'success' && needs.pbe.result == 'success' && needs.analysis.result == 'success'))
     runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
     timeout-minutes: 120
     steps:
@@ -92,14 +102,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: live
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/viewer/replay-data
       - uses: actions/download-artifact@v4
         with:
           name: pbe
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/viewer/replay-data/pbe
       - uses: actions/download-artifact@v4
         with:
           name: analysis
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/analysis
       - uses: mymindstorm/setup-emsdk@v14
         with:
@@ -108,7 +124,7 @@ jobs:
       - name: Replay index, WASM and the files built from the best builds
         working-directory: simulator
         run: |
-          pip install xxhash pytest
+          pip install xxhash pytest pillow
           make mayhem_sim
           python3 tools/build_replay_assets.py --traces viewer/replay-data/traces --out viewer/replay-data
           make wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm viewer/replay-data/
