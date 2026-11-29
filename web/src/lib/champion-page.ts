@@ -495,9 +495,10 @@ export function championPage(alias: string): ChampionPage | null {
       const own = slotsOf?.champions[String(id)]?.[String(i % 10000)] ?? [], all0 = slotsOf?.all[String(i % 10000)] ?? [];
       const n = (xs: number[]) => xs.reduce((t, x) => t + x, 0);
       const w = (xs: number[]) => xs.reduce((t, x, k) => t + x * k, 0);
-      const prior = n(all0) ? 10 / n(all0) : 0;
-      const den = n(own) + prior * n(all0);
-      return den ? (w(own) + prior * w(all0)) / den : 9;
+      // The champion's own buys; all champions' only when it has none (no pulling from other champions, Nico
+      // 2026-11-29; card-score slotItems).
+      const xs = n(own) ? own : all0;
+      return n(xs) ? w(xs) / n(xs) : 9;
     };
     // in the form players buy (Archangel's, not the Seraph's Embrace it turns into)
     const three = buildPick.items.filter(legendary).map((i) => (boughtForm(i) !== i % 10000 ? boughtForm(i) : i)).sort((a, b) => meanSlot(a) - meanSlot(b)).slice(0, 3);
