@@ -9,11 +9,16 @@ let ready = MayhemSim({
   print: (s) => { out.push(s); },
   printErr: (s) => { err.push(s); },
 });
-let out = [], err = [];
+/** @type {string[]} */
+let out = [];
+/** @type {string[]} */
+let err = [];
 
 // The PBE patch's data (--game-data data/pbe) isn't built in: it's fetched the first time it's
 // needed, fresh, so a daily refresh of replay-data/pbe/ shows up without rebuilding the engine.
+/** @type {Promise<void> | null} */
 let pbe = null;
+/** @param {MayhemSimModule} sim */
 function loadPbe(sim) {
   if (!pbe) pbe = Promise.all(["champions", "items", "augments", "augment_pools"].map((n) =>
     fetch("replay-data/pbe/" + n + ".json", { cache: "no-cache" }).then((r) => {
@@ -27,7 +32,7 @@ function loadPbe(sim) {
 }
 
 self.onmessage = async (e) => {
-  const { id, args } = e.data;
+  const { id, args } = /** @type {SimWorkerRequest} */ (e.data);
   const sim = await ready;
   if (args.includes("--game-data")) {
     try { await loadPbe(sim); } catch (x) {
@@ -36,7 +41,9 @@ self.onmessage = async (e) => {
     }
   }
   out = []; err = [];
-  let ok = true, trace = null;
+  let ok = true;
+  /** @type {string | null} */
+  let trace = null;
   try {
     try { sim.FS.unlink("/trace.json"); } catch (x) { /* none yet */ }
     const code = sim.callMain(args);

@@ -1,0 +1,49 @@
+{
+ "patch": "16.23",
+ "trials": 400,
+ "builds": 1702,
+ "champions": 173,
+ "agree_by_sim_gap": {
+  "0-0.5": {
+   "share": 0.479,
+   "pairs": 311,
+   "low95": 0.424
+  },
+  "0.5-1": {
+   "share": 0.549,
+   "pairs": 255,
+   "low95": 0.488
+  },
+  "1-2": {
+   "share": 0.589,
+   "pairs": 608,
+   "low95": 0.549
+  },
+  "2-3": {
+   "share": 0.618,
+   "pairs": 372,
+   "low95": 0.567
+  },
+  "3-4": {
+   "share": 0.629,
+   "pairs": 412,
+   "low95": 0.58
+  },
+  "4-6": {
+   "share": 0.644,
+   "pairs": 644,
+   "low95": 0.606
+  },
+  "6-10": {
+   "share": 0.698,
+   "pairs": 853,
+   "low95": 0.664
+  },
+  "10+": {
+   "share": 0.664,
+   "pairs": 1399,
+   "low95": 0.638
+  }
+ },
+ "note": "pairs of one champion's items with a clear real gap (2+ SE); share the simulator orders the same way, by simulator gap in %"
+}

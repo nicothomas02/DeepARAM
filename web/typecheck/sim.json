@@ -1,0 +1,24 @@
+{
+  // The Simulator's browser pages (simulator/viewer/), published under /embed/simulator by scripts/sync-embeds.mjs.
+  // The page's import map loads three.js; its types come from the site's @types/three (the same 0.160).
+  "extends": "./base.json",
+  "compilerOptions": {
+    "types": [],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "three": ["../node_modules/@types/three"],
+      "three/addons/*": ["../node_modules/@types/three/examples/jsm/*"]
+    }
+  },
+  // sim-panel.js joins in the next step.
+  "include": [
+    "sim.d.ts",
+    "../../simulator/viewer/i18n.js",
+    "../../simulator/viewer/clips.js",
+    "../../simulator/viewer/effects3d.js",
+    "../../simulator/viewer/models3d.js",
+    "../../simulator/viewer/team.js",
+    "../../simulator/viewer/replay.js"
+  ]
+}

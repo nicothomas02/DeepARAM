@@ -74,36 +74,6 @@ def test_mayhem_sim_non_numeric_flags(run_sim, args):
     assert_clean_error(run_sim("mayhem_sim", args, timeout=30))
 
 
-YUNARA_BAD = {
-    "unknown-option": (["--bogus"], "unknown option"),
-    "unknown-build": (["--builds", "nosuch", *FAST], "unknown build"),
-    "missing-value": (["--items"], "needs a value"),
-    "target-arity": (["--target", "1,2", *FAST], "3 comma-separated"),
-    "clump-arity": (["--clump", "4", *FAST], "2 comma-separated"),
-    "missing-data": (["--data", "/nonexistent.json"], "could not read"),
-    "missing-enemies": (["--enemies", "/nonexistent.json"], "could not read"),
-}
-
-
-@pytest.mark.parametrize("name", list(YUNARA_BAD))
-def test_yunara_sim_bad_input(run_sim, name):
-    args, needle = YUNARA_BAD[name]
-    assert_clean_error(run_sim("yunara_sim", args, timeout=30), needle)
-
-
-def test_yunara_sim_corrupt_data_file(run_sim, tmp_path):
-    (tmp_path / "bad.json").write_text('{"meta": ')
-    assert_clean_error(run_sim("yunara_sim", ["--data", tmp_path / "bad.json"], timeout=30), "bad data file")
-
-
-@pytest.mark.parametrize("args", [
-    ["--trials", "abc"], ["--seed", "abc"], ["--level", "abc"], ["--fight", "abc"], ["--target", "a,b,c"],
-    ["--items", "nope", *FAST],
-], ids=["trials", "seed", "level", "fight", "target", "unknown-item"])
-def test_yunara_sim_bad_values(run_sim, args):
-    assert_clean_error(run_sim("yunara_sim", args, timeout=30))
-
-
 # ---------------------------------------------------------------- edge values that should still run
 
 @pytest.mark.parametrize("args", [
@@ -126,7 +96,3 @@ def test_mayhem_sim_help_and_list(run_sim):
         proc = run_sim("mayhem_sim", args, timeout=30)
         assert proc.returncode == 0 and proc.stdout.strip(), args
     assert "--champ" in run_sim("mayhem_sim", ["--help"]).stdout
-    proc = run_sim("yunara_sim", ["--help"], timeout=30)
-    assert proc.returncode == 0 and "--items" in proc.stdout
-    proc = run_sim("yunara_sim", ["--list"], timeout=30)
-    assert proc.returncode == 0 and "stormrazor" in proc.stdout

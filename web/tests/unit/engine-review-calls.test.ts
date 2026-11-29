@@ -157,8 +157,9 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
 
   it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
     const { k } = await get();
-    E.RULES.simKitShort.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; }
+    // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
+    E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
@@ -171,7 +172,7 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
       const base = new Set(E.plan({ champ: c, kinds: k, picks, fit, game: g, taken: [] }).path.map((x) => E.ownedId(E.itemId(x.icon))));
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: g, taken: [dt] });
       for (const [i, r] of Object.entries(rows)) {
-        if (r.slot !== null && (r.gain === null || r.gain >= E.CONVERTER_GAIN)) continue;
+        if (r.slot !== null && (r.gain === null || r.gain >= E.simGainBar(r.se))) continue;
         const at = out.path.findIndex((x) => E.ownedId(E.itemId(x.icon)) === Number(i));
         // (another rule may still list it, e.g. an augment swap from real holders; never as the converter's rush)
         if (at >= 0 && !base.has(Number(i))) expect(out.why[at], `${c.id} ${i}`).not.toContain("on-hit effects twice");
@@ -181,11 +182,11 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
 
   it("is a switch: off, Xayah rushes Runaan's again", async () => {
     const { k } = await get();
-    E.RULES.converterTiming.on = false;
+    E.RULES.converterTiming.on = false; E.RULES.pairFdr.on = false; // as above: early z 2.3 is under the false-discovery bar
     try {
       expect(legs((await path("Xayah", ["Double Tap"])).out, k)[0]).toBe(item(k, "Runaan's Hurricane"));
     } finally {
-      E.RULES.converterTiming.on = true;
+      E.RULES.converterTiming.on = true; E.RULES.pairFdr.on = true;
     }
   }, 120_000);
 });
@@ -265,11 +266,12 @@ describe("augment rushes only to items the champion's own players build (ownAugm
   }, 120_000);
 
   it("is a switch", async () => {
-    E.RULES.ownAugmentRush.on = false;
+    // pairFdr off too: Double Time -> Tear's early pull (z 2.5) no longer passes the false-discovery bar on its own
+    E.RULES.ownAugmentRush.on = false; E.RULES.pairFdr.on = false;
     try {
       expect((await path("Ornn", ["Double Time"])).out.why.join(" ")).toContain("Double Time: players who take it rush this");
     } finally {
-      E.RULES.ownAugmentRush.on = true;
+      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true;
     }
   }, 120_000);
 });
@@ -334,8 +336,14 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
   it("every entry is an item the champion's players don't build, at a 2nd-4th item decision", () => {
     for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
       expect([2, 3, 4]).toContain(o.slot);
-      expect(o.gain).toBeGreaterThanOrEqual(2);
+      // simNoise: past the 1% floor (and twice its seed noise, checked in recheck_opens.py)
+      expect(o.gain).toBeGreaterThanOrEqual(E.SIM_GAIN_FLOOR);
     }
+  });
+
+  it("no mage gets Essence Reaver from a single augment (Nico 2026-11-29: drop it; no archive mage with ADAPt built it)", () => {
+    for (const ck of ["annie", "lux", "veigar", "anivia", "karthus", "taliyah"])
+      for (const champs of Object.values(E.AUGMENT_OPENS)) expect(champs[ck]?.item).not.toBe(3508);
   });
 
   it("is a switch", async () => {
@@ -387,5 +395,101 @@ describe("a thin card doesn't win a near-tie on 'fewer players' alone (thinTie, 
     const p = mk(0.04), ranked = E.rankAugments(p, "Ashe", []);
     E.RULES.thinTie.on = false;
     try { expect(E.tieBreak(p, "Ashe", [300, 301], ranked)?.id).toBe(301); } finally { E.RULES.thinTie.on = true; }
+  });
+});
+
+describe("augment rush bars come from a false-discovery control (pairFdr, rules audit 2026-11-29)", () => {
+  it("bars are Benjamini-Hochberg cuts over all augment -> item pulls", () => {
+    const rows = Object.values(E.AUGMENT_SHIFT).flatMap((m) => Object.values(m));
+    expect(rows.length).toBeGreaterThan(1000);
+    expect(E.FDR_Z_BUILD).toBeGreaterThan(2); expect(E.FDR_Z_BUILD).toBeLessThan(4);
+    expect(E.FDR_Z_EARLY).toBeGreaterThan(2); expect(E.FDR_Z_EARLY).toBeLessThan(4);
+    // BH on pure noise passes nothing; on a clear signal it does
+    expect(E.bhBar(Array.from({ length: 1000 }, (_, i) => (i % 2 ? 0.5 : -0.5)))).toBe(Infinity);
+    expect(E.bhBar([10, 0, 0, 0])).toBe(10);
+  });
+
+  it("the item an Upgrade augment upgrades skips the early test; others don't", () => {
+    expect(E.rushBars(1320, 6676).early).toBe(-Infinity); // Upgrade Collector -> The Collector
+    expect(E.rushBars(3036, 3003).early).toBe(E.FDR_Z_EARLY); // Double Time -> Tear
+  });
+
+  it("Ornn with Double Time gets no Tear rush, and is a switch", async () => {
+    E.RULES.ownAugmentRush.on = false;
+    try {
+      expect((await path("Ornn", ["Double Time"])).out.why.join(" ")).not.toContain("Double Time: players who take it rush this");
+      E.RULES.pairFdr.on = false;
+      expect(E.rushBars(3036, 3003)).toEqual({ build: E.RUSH_Z_BUILD, early: E.RUSH_Z_EARLY });
+    } finally {
+      E.RULES.ownAugmentRush.on = true; E.RULES.pairFdr.on = true;
+    }
+  }, 120_000);
+});
+
+describe("own players' items need a share of the champion's games too (OWN_ITEM_SHARE, Nico 2026-11-29)", () => {
+  it("Ezreal's Runaan's (about 0.3% of his games) is not one of his own bought items", async () => {
+    const { champs, k } = await get();
+    const ez = champs.find((x) => x.id === "Ezreal")!;
+    expect((ez.bought ?? []).map(([i]) => E.ownedId(i))).not.toContain(item(k, "Runaan's Hurricane"));
+    expect((ez.bought ?? []).length).toBeGreaterThan(0);
+  });
+});
+
+// Nico 2026-11-29 (archive replay via thread "Auto-build app test cases from past matches"): "Heartsteel would make
+// most sense for tank builds. For AP, lich bane", then "After the core" for Lich Bane on AP champions.
+describe("Ethereal Weapon's Lich Bane: never on tanks, after the core on AP champions (tankConverter, converterLater)", () => {
+  const EW = 1029;
+  async function ids(champ: string, items: number[], taken: number[], level: number) {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items, level, t: 480, gold: 1500 }, taken });
+    return { out, ids: out.path.map((x) => E.itemId(x.icon)) };
+  }
+  it("Nautilus and Braum get no Lich Bane, Braum keeps Heartsteel", { timeout: 60000 }, async () => {
+    const n = await ids("Nautilus", [3020], [1156, EW], 10);
+    expect(n.ids).not.toContain(3100);
+    const b = await ids("Braum", [3084, 3083], [2102, EW], 10);
+    expect(b.ids).not.toContain(3100);
+    expect(b.ids).toContain(3084);
+  });
+  it("Lux keeps Lich Bane, right after the core", async () => {
+    const l = await ids("Lux", [3158, 1058], [2100, 1318, EW], 11);
+    const at = l.ids.indexOf(3100);
+    expect(at).toBeGreaterThanOrEqual(0);
+    expect(at).toBeGreaterThanOrEqual(l.out.coreLen);
+    expect(l.out.rules).toContain("converterLater");
+  });
+  it("both are switches: tankConverter off, Lich Bane can come back on Braum; converterLater off, Lux has none", async () => {
+    E.RULES.tankConverter.on = false;
+    E.RULES.converterLater.on = false;
+    try {
+      expect((await ids("Lux", [3158, 1058], [2100, 1318, EW], 11)).ids).not.toContain(3100);
+      E.RULES.converterLater.on = true;
+      const b = await ids("Braum", [3084, 3083], [2102, EW], 10);
+      expect(b.ids).toContain(3100);
+    } finally {
+      E.RULES.tankConverter.on = true;
+      E.RULES.converterLater.on = true;
+    }
+  });
+});
+
+// Nico 2026-11-29 (review flag 9): escAPADe's Lich Bane on Jhin, Nashor's Tooth on Graves and Kha'Zix: "the ap scaling
+// passive can be hard to justify ... don't attack often enough to make nashor viable (unless purist caster)".
+describe("escAPADe opens no on-hit AP item on kit-short marksmen and assassins (simKitShort)", () => {
+  const ESCAPADE = 1206, PURIST = 2018;
+  async function ids(champ: string, taken: number[], items: number[] = [], level = 11) {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    return E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items, level, t: 600 }, taken }).path.map((x) => E.itemId(x.icon));
+  }
+  it("Jhin gets no Lich Bane, Graves and Kha'Zix no Nashor's Tooth", { timeout: 60000 }, async () => {
+    expect(await ids("Jhin", [ESCAPADE])).not.toContain(3100);
+    expect(await ids("Jhin", [ESCAPADE], [3006, 6676, 3031], 13)).not.toContain(3100);
+    expect(await ids("Graves", [ESCAPADE])).not.toContain(3115);
+    expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
+  });
+  it("with Purist - Caster, Nashor's Tooth can come back", async () => {
+    expect(await ids("Khazix", [ESCAPADE, PURIST])).toContain(3115);
   });
 });
