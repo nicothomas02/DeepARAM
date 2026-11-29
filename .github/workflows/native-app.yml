@@ -5,9 +5,9 @@ name: Native app
 on:
   push:
     branches: [main]
-    paths: ["apps/native/**", "apps/desktop/ui/engine.js", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   pull_request:
-    paths: ["apps/native/**", "apps/desktop/ui/engine.js", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "apps/desktop/ui/engine.js", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,15 +27,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
       - name: Build
         run: |
           cmake -S apps/native -B build -DCMAKE_BUILD_TYPE=Release
           cmake --build build -j 4
       - name: Tests
         run: ctest --test-dir build --output-on-failure
-      # The engine host (QuickJS) answers exactly like node on the site's live data.
+      # The engine's input feeds, from their route handlers in this checkout (deeparam.com's bot check blocks runners)
+      - name: Engine input feeds
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/feeds"
+      # The engine host (QuickJS) answers exactly like node on the same data.
       - name: Engine parity with node
-        run: node apps/native/tests/parity.mjs build/engine_eval
+        run: node apps/native/tests/parity.mjs build/engine_eval "$RUNNER_TEMP/feeds"
 
   windows:
     name: Windows overlay
