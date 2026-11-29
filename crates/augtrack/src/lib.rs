@@ -204,7 +204,9 @@ impl Tracker {
     }
 
     /// Seconds until the next read: 0.15 just after a click on the cards, while an offer is up or while dead with a
-    /// round owed; 0.3 while a screen may be up and League is in front, else 1.
+    /// round owed; 0.3 while a screen may be up, League is in front and the shop can be open (dead, the first 90 s, or
+    /// 15 s after respawn on the platform), else 1. Alive in a fight a screen can't open, so the read window only checks once a
+    /// second there (Nico 2026-11-29: the overlay must not interfere with the game, "ok on my death timers").
     pub fn nap(&self, now: f64, in_front: bool) -> f64 {
         // an offer on screen, or the shop open with a round owed: read nonstop (Nico 2026-11-28, "augment rounds
         // should capture continuously"), so a reroll and the pick right after it are seen
@@ -212,7 +214,10 @@ impl Tracker {
             || (in_front && (!self.offer.is_empty() || (self.owed > 0 && self.dead)))
         {
             0.15
-        } else if self.window && in_front {
+        } else if self.window
+            && in_front
+            && (self.dead || now - self.alive_at < 15.0 || self.game_time < 90.0)
+        {
             0.3
         } else {
             1.0
@@ -276,7 +281,11 @@ impl Tracker {
         }
         self.was_dead = dead;
         self.dead = dead;
-        self.window = game_time < 90.0
+        // the first 90 s only until the start screen is done: once it closed with nothing owed, reading on while
+        // alive in the fountain found nothing (practice self-play: 48% of the reads made while alive, ~200 a game);
+        // a close stays watched 20 s, since a reroll's flip can read as one (Fiora 2026-11-27)
+        let just_closed = self.closed.as_ref().is_some_and(|c| now - c.at < 20.0);
+        self.window = (game_time < 90.0 && (self.owed > 0 || self.rounds == 0 || just_closed))
             || self.reached.iter().any(|&(_, at)| now - at < 60.0)
             || !self.offer.is_empty()
             || (self.owed > 0 && (dead || now - self.alive_at < 15.0))
@@ -689,7 +698,25 @@ impl Tracker {
             if here.is_empty() || !other {
                 continue;
             }
-            let aid = here.iter().max_by(|a, b| a.2.total_cmp(&b.2))?.0;
+            // titles that disagree at the click's column (a misread frame): the one read most, seen at least twice,
+            // else unknown (practice self-play: a start screen up 1 s took a misread title)
+            let count = |a: i64| here.iter().filter(|c| c.0 == a).count();
+            let latest = here.iter().max_by(|a, b| a.2.total_cmp(&b.2))?.0;
+            let aid = if here.iter().all(|c| c.0 == latest) {
+                latest
+            } else {
+                let best = here
+                    .iter()
+                    .map(|c| c.0)
+                    .max_by_key(|&a| (count(a), a == latest))?;
+                let tied = here
+                    .iter()
+                    .any(|c| c.0 != best && count(c.0) == count(best));
+                if count(best) < 2 || tied {
+                    continue;
+                }
+                best
+            };
             self.early_clicks.clear();
             if !self.picked.contains(&aid) {
                 self.picked.push(aid);

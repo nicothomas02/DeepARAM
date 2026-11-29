@@ -256,7 +256,10 @@ fn script(g: &Value, rng: &mut Rng, fault_rate: f64) -> (Script, Vec<Screen>) {
             s.hud.push((close + rng.u(1.5, 20.0), picks, pick));
         }
         let end = close + rng.u(1.0, 8.0);
-        s.dead.push((death, end));
+        // the start screen is on the spawn platform, alive (Live Client Data says not dead)
+        if !(t == 0.0 && !extra) {
+            s.dead.push((death, end));
+        }
         busy_until = end;
         out.push(Screen {
             open,
@@ -320,6 +323,8 @@ struct Outcome {
     rounds: (u32, u32),
     extra: (u32, u32),
     faults: Vec<&'static str>,
+    /// screen reads made while alive and while dead, and seconds of the game
+    reads: (u32, u32, f64),
 }
 
 fn play(g: &Value, seed: u64, fault_rate: f64, use_hud: bool) -> Outcome {
@@ -350,6 +355,7 @@ fn play(g: &Value, seed: u64, fault_rate: f64, use_hud: bool) -> Outcome {
     };
     let mut t = Tracker::new();
     let mut now = 0.0;
+    let (mut reads_alive, mut reads_dead) = (0u32, 0u32);
     let mut ci = 0;
     let mut clicks = s.clicks.clone();
     clicks.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -416,6 +422,11 @@ fn play(g: &Value, seed: u64, fault_rate: f64, use_hud: bool) -> Outcome {
             frozen = None;
         }
         if want {
+            if dead {
+                reads_dead += 1;
+            } else {
+                reads_alive += 1;
+            }
             t.read(now, read, cursor);
         }
         now += t.nap(now, in_front);
@@ -473,6 +484,7 @@ fn play(g: &Value, seed: u64, fault_rate: f64, use_hud: bool) -> Outcome {
         rounds,
         extra,
         faults,
+        reads: (reads_alive, reads_dead, length),
     }
 }
 
@@ -510,6 +522,8 @@ fn selfplay_games_mark_no_wrong_pick() {
     let mut by_hl: BTreeMap<String, Tally> = BTreeMap::new();
     let mut fails: Vec<String> = vec![];
     let mut n_games = 0;
+    // the reader's load on the game: reads while alive (in a fight) and while dead, per minute of game
+    let (mut alive_reads, mut dead_reads, mut minutes) = (0u64, 0u64, 0.0f64);
     for run in 0..runs {
         for g in games {
             let gid = g["g"].as_u64().unwrap();
@@ -555,6 +569,9 @@ fn selfplay_games_mark_no_wrong_pick() {
                 }
                 if !use_hud {
                     n_games += 1;
+                    alive_reads += o.reads.0 as u64;
+                    dead_reads += o.reads.1 as u64;
+                    minutes += o.reads.2 / 60.0;
                 }
                 for (fault, extra, hl, live) in o.rows {
                     let key = if extra {
@@ -585,6 +602,8 @@ fn selfplay_games_mark_no_wrong_pick() {
     };
     let report = serde_json::json!({
         "engine": d["engine"], "games": n_games, "runs": runs, "fault_rate": 0.5,
+        "reads_per_min_alive": (alive_reads as f64 / minutes * 100.0).round() / 100.0,
+        "reads_per_min_dead": (dead_reads as f64 / minutes * 100.0).round() / 100.0,
         "failures": fails.len(), "failure_list": fails, "by_fault": table(&by_fault), "by_headliner": table(&by_hl),
     });
     eprintln!("{}", serde_json::to_string_pretty(&report).unwrap());
