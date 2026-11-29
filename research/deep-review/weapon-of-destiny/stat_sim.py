@@ -67,6 +67,11 @@ def champ_job(champ):
         print("popular failed", champ, e, file=sys.stderr); return None
     its, ags = b["items"][:N], b["augments"]
     kind = SCORE.get(champ) or rs.default_score(champ, SUBS)
+    # Tanks by what they soak, juggernauts by damage and soak (Nico 2026-11-28: Mundo damage taken, Rammus
+    # mitigated); role_scores keeps "damage" for them because it tracked public win rates better.
+    if kind == "damage":
+        main = (SUBS.get(champ) or ("",))[0]
+        kind = "frontline" if main in ("Vanguard", "Warden") else "bruiser" if main == "Juggernaut" else kind
     base = ["--champ", str(champ), "--trials", "400", "--seed", "7", "--game-data", tmp, "--any-augments",
             "--items", ",".join(its)] + (["--team", TANKS] if TEAM == "tanks" else [])
     try:
