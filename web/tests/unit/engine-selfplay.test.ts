@@ -8,7 +8,8 @@ import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import * as E from "@/lib/engine/build-engine";
 import type { Fit, GameState, Kinds, OverlayChamp, Picks, Plan, RankedAugment } from "@/lib/engine/build-engine";
 import { teamEdge, rankPicks, type TeamFitData } from "@/lib/team-fit-score";
-import { AUGMENT_LEVELS, GAME_LENGTH, at, cardPool, drawCard, drawScreen, legendaryAt, levelAt, rng, screenTier, shuffle, type Rng } from "@/lib/practice-game";
+import { aramhexLatest } from "@/lib/aramhex-real";
+import { AUGMENT_LEVELS, GAME_LENGTH, at, cardPool, drawCard, drawScreen, legendaryAt, levelAt, rng, screenTier, shuffle, wpick, type Rng } from "@/lib/practice-game";
 
 // Self-play (Nico 2026-11-28: "run practice games automatically constantly to find new test cases and bugs"). Plays the
 // owner's practice game (scripts/practice-sim) headless with the same mechanics (lib/practice-game.ts): champion select,
@@ -32,6 +33,16 @@ import { AUGMENT_LEVELS, GAME_LENGTH, at, cardPool, drawCard, drawScreen, legend
 // 2 18%, 3 29%, 4 43%), Superfans (a 5th screen after round 4 for 29%) and HEARTSTEEL (a member's sticker on a card a
 // third of the time, valued by stickerValue with the augments held). The engine gets the headliner, the extra-screen
 // fields and the sticker points, as the apps pass them.
+//
+// Thin data (Nico 2026-11-29: "focus on things we have least data on while staying realistic"):
+// ENGINE_SELFPLAY_THIN = the share of games (0-1, default 0) that go where the public data is thinnest, by the latest
+// AramHex patch's real game counts. Each such game is still a real game: the champion's own augment pool, the engine's
+// tier odds and offer weights, the real level and buy clock, the headliners' own rules. Only which game gets played
+// moves: the champion is drawn by 1/(its games) (about 30x more often for the least played than the most played) and
+// both players keep it; a headliner comes in 80% of them instead of half; the random player takes the card with the
+// fewest games on this champion 75% of the time (else a random one) and rerolls the card with the most; its detours
+// (60% of buys instead of 40%) favour the champion's own listed items with the fewest games, by 1/sqrt(games + 50).
+// Which games are thin comes from their own seeded source, so the other games play exactly as before.
 
 const GAMES = Number(process.env.ENGINE_SELFPLAY_GAMES ?? 24);
 const SEED = Number(process.env.ENGINE_SELFPLAY_SEED ?? 1);
@@ -39,21 +50,40 @@ const OUT = process.env.ENGINE_SELFPLAY_OUT;
 const STEPS = process.env.ENGINE_SELFPLAY_STEPS;
 /** The nightly run reports instead of failing: a strict failure there is read by the thread that runs it. */
 const REPORT_ONLY = process.env.ENGINE_SELFPLAY_REPORT_ONLY === "1";
+/** ENGINE_SELFPLAY_REVIEW=1: also save borderline calls no check fails on (close calls, rerolling an A-tier card, keeping
+ *  a weak card, a sticker that flips the pick, a path that moves with nothing changed) as "review:" cases for Nico
+ *  (they never fail the test). DeepScores here are each card's score on the champion (RankedAugment.deep), before the
+ *  synergy and combo points the pick also counts. */
+const REVIEW = process.env.ENGINE_SELFPLAY_REVIEW === "1";
+/** ENGINE_SELFPLAY_ONLY=1174,2552: play only these games (of the GAMES with this SEED), to replay a saved case. */
+const ONLY = new Set((process.env.ENGINE_SELFPLAY_ONLY ?? "").split(",").filter(Boolean).map(Number));
+const THIN = Math.min(1, Math.max(0, Number(process.env.ENGINE_SELFPLAY_THIN ?? 0) || 0));
 /** About 0.6 s a game on a laptop; GitHub runners are slower, so allow 3 s a game (at least 15 minutes). */
 const TIMEOUT = Math.max(900_000, GAMES * 3_000);
 
-type Data = { champs: OverlayChamp[]; k: Kinds; picks: Picks; fit: Fit & TeamFitData };
+/** Real game counts (latest AramHex patch): per champion, its games, and its games with each augment and item. */
+type Counts = { champ: (alias: string) => number; aug: (alias: string, id: number) => number; item: (alias: string, id: number) => number };
+type Data = { champs: OverlayChamp[]; k: Kinds; picks: Picks; fit: Fit & TeamFitData; counts: Counts };
 type Case = Record<string, unknown> & { check: string; strict: boolean; champ: string; g: number };
 // Engine options that only newer engines take (offerWeightsFor and rerollAdvice's champ, engine 1.4.26+ / PR #814).
 const Ex = E as unknown as { offerWeightsFor?: (p: Picks, champ?: string) => (id: number) => number };
 
 async function load(): Promise<Data> {
   const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-  return { champs, k: (await kindsGET().json()) as Kinds, picks: (await picksGET().json()) as Picks, fit: (await fitGET().json()) as Fit & TeamFitData };
+  const fit = (await fitGET().json()) as Fit & TeamFitData;
+  const items = aramhexLatest<Record<string, { all: [number, number]; items: Record<string, [number, number]> }>>("items") ?? {};
+  const augs = aramhexLatest<Record<string, Record<string, [number, number]>>>("augments") ?? {};
+  const num = (a: string) => String(fit.ids?.[a] ?? "");
+  const counts: Counts = {
+    champ: (a) => items[num(a)]?.all?.[0] ?? 0,
+    aug: (a, id) => augs[num(a)]?.[String(id)]?.[0] ?? 0,
+    item: (a, id) => items[num(a)]?.items?.[String(id)]?.[0] ?? 0,
+  };
+  return { champs, k: (await kindsGET().json()) as Kinds, picks: (await picksGET().json()) as Picks, fit, counts };
 }
 
 async function play(d: Data) {
-  const { champs, k, picks, fit } = d;
+  const { champs, k, picks, fit, counts } = d;
   const cases: Case[] = [];
   const soft = new Map<string, number>();
   const steps: { g: number; champ: string; taken: number[]; game: GameState }[] = [];
@@ -64,6 +94,7 @@ async function play(d: Data) {
   const legend = (id: number) => cost(id) >= 2000 && !k.boots.includes(E.ownedId(id));
   const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => E.itemId(x.icon)).filter((i) => i > 0 && k.recipes[i]);
   let moments = 0, screens = 0, rerolls = 0;
+  const thinTally = { games: 0, champGames: [] as number[], augGames: [] as number[], detourGames: [] as number[] };
   const byHl = new Map<string, { games: number; screens: number; extra: number; stickers: number }>();
   const tally = (h: string) => byHl.get(h) ?? (byHl.set(h, { games: 0, screens: 0, extra: 0, stickers: 0 }), byHl.get(h)!);
 
@@ -71,18 +102,24 @@ async function play(d: Data) {
     // give the event loop a turn now and then, so vitest's worker can report progress on long runs (without it, a
     // 1,500-game run on a slow machine ends with "Timeout calling onTaskUpdate")
     if (g % 25 === 0) await new Promise((res) => setImmediate(res));
+    if (ONLY.size && !ONLY.has(g)) continue;
     const r: Rng = rng(SEED * 100003 + g * 7919);
     const player = g % 2 ? "engine" : "random";
     const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
-    // champion select: ten champions and a bench; the engine player takes the option with the best Team score
-    const deal = shuffle(roster, r);
+    const thin = THIN > 0 && rng(SEED * 7727 + g * 15485863)() < THIN;
+    // champion select: ten champions and a bench; the engine player takes the option with the best Team score (a thin
+    // game first draws a thin-data champion, the rest of the lobby as usual, and both players keep it)
+    const thinPick = thin ? wpick(roster, (a) => 1 / Math.max(1, counts.champ(a)), r) : null;
+    const deal = thinPick ? [thinPick, ...shuffle(roster.filter((a) => a !== thinPick), r)] : shuffle(roster, r);
     let mine = deal[0];
     const allies = deal.slice(1, 5), enemies = deal.slice(5, 10), bench = deal.slice(10, 14);
     const add = (check: string, strict: boolean, extra: Record<string, unknown>) => cases.push({ check, strict, champ: mine, g, player, seed: SEED, ...extra });
+    const review = (kind: string, extra: Record<string, unknown>) => { if (REVIEW) add(`review: ${kind}`, false, extra); };
     const opts = rankPicks(fit, allies, [mine, ...bench]);
     for (const p of opts) if (![p.score, p.strength, p.fit].every(Number.isFinite)) add("champ select score not a number", true, { select: { mine, allies, bench, enemies }, option: p });
     if (opts.length !== new Set([mine, ...bench]).size) add("champ select dropped an option", true, { select: { mine, allies, bench, enemies }, options: opts.map((p) => p.id) });
-    if (player === "engine" && opts[0]) mine = opts[0].id;
+    if (player === "engine" && opts[0] && !thin) mine = opts[0].id;
+    if (thin) { thinTally.games++; thinTally.champGames.push(counts.champ(mine)); }
     for (const team of [[...allies, mine], enemies]) { const e = teamEdge(fit, team); if (!Number.isFinite(e) || Math.abs(e) > 0.6) add("team edge out of range", true, { team, edge: e }); }
 
     const champ = byId.get(mine)!, ck = E.keyIn(picks.champions, mine)!;
@@ -95,7 +132,7 @@ async function play(d: Data) {
     let prev: { path: string; quiet: boolean } | null = null;
     // the headliner, from its own source so games without one play as before
     const hr = rng(SEED * 31337 + g * 104729);
-    const headliner = hr() < 0.5 ? HEADLINERS[Math.floor(hr() * HEADLINERS.length)] : undefined;
+    const headliner = hr() < (thin ? 0.8 : 0.5) ? HEADLINERS[Math.floor(hr() * HEADLINERS.length)] : undefined;
     const hl = headliner ? E.headlinerKey(headliner) : "";
     let kdaAfter = -1;
     if (hl === "kda" && hr() < 0.93) { let x = hr(); kdaAfter = KDA_AFTER.findIndex((p) => (x -= p) <= 0); if (kdaAfter < 0) kdaAfter = 4; }
@@ -143,8 +180,10 @@ async function play(d: Data) {
           const ropts = { seen: [...seen], rerolled, champ: mine, headliner };
           const rr = offered.length >= 2 ? E.rerollAdvice(picks, ranked, offered, taken, ropts) : null;
           const ctx = { input: { game: game(offerIds), taken: [...taken], lucky: false }, seen: [...seen], tiers: [...tiers], headliner: headliner ?? null, extra: xp, stickers,
+            ...(stickerOf.size ? { members: Object.fromEntries([...stickerOf].filter(([id]) => offerIds.includes(id))) } : {}),
             screen: { tier, n: taken.length + 1, cards: cards.map((c) => ({ ...c })) },
-            out: { offer: offered.map((a) => ({ id: a.id, score: a.score, deep: a.deep, conflict: a.conflict ?? null })), reroll: rr } };
+            out: { offer: offered.map((a) => ({ id: a.id, score: a.score, deep: a.deep, conflict: a.conflict ?? null })), reroll: rr },
+            data: { thin, champGames: counts.champ(mine), augGames: Object.fromEntries(offerIds.map((id) => [id, counts.aug(mine, id)])) } };
           // --- augment checks
           for (const a of ranked) if (taken.includes(a.id)) add("ranked an augment already taken", true, { ...ctx, id: a.id });
           if (offered.length < offerIds.length) add("offered card missing from the ranking", true, { ...ctx, missing: offerIds.filter((id) => !offered.some((a) => a.id === id)) });
@@ -164,15 +203,36 @@ async function play(d: Data) {
           }
           const ties = offered.length >= 2 ? E.nearTies(picks, ck, offered) : [];
           if (ties.some((id) => !offerIds.includes(id))) add("near tie not on screen", true, { ...ctx, ties });
+          // --- borderline calls for review (first read of each screen only)
+          if (REVIEW && step === 0 && rr && offered.length >= 2) {
+            const ok = [...offered].filter((a) => !a.conflict).sort((a, b) => b.deep - a.deep);
+            if (ok.length >= 2 && ok[0].deep - ok[1].deep <= 1 && !ties.length && rr.cards?.[ok[0].id] !== rr.cards?.[ok[1].id])
+              review("close call, different verdicts, no near-tie shown", { ...ctx, ties, pair: [ok[0].id, ok[1].id] });
+            if (hl === "commandline" && ok[0] && ok[0].deep >= 59 && !offerIds.some((id) => rr.cards?.[id] === "take")) review("Command Line: every card says Reroll, the top one A tier or better", { ...ctx, id: ok[0].id });
+            const keep = offered.find((a) => a.id === rr.best);
+            const higher = ok.filter((a) => a.id !== rr.best && rr.cards?.[a.id] === "reroll" && keep && Math.round(a.deep) - Math.round(keep.deep) >= 2);
+            if (keep && higher.length) review("the card to keep has a lower DeepScore on this champion than one marked reroll", { ...ctx, id: keep.id, higher: higher.map((a) => a.id) });
+            if (Object.keys(stickers).length) {
+              const plain = E.rankAugments(picks, ck, taken, { seen: [...seen], tier, headliner, ...xp }).filter((a) => offerIds.includes(a.id) && !a.conflict);
+              const pb = plain.length ? plain.reduce((x, y) => (y.score > x.score ? y : x)) : null;
+              const sb = ok.length ? ok.reduce((x, y) => (y.score > x.score ? y : x)) : null;
+              const gap = pb && sb ? (plain.find((a) => a.id === pb.id)?.deep ?? 0) - (plain.find((a) => a.id === sb.id)?.deep ?? 0) : 0;
+              if (pb && sb && pb.id !== sb.id && gap > 5) review("a HEARTSTEEL sticker flips the pick by more than 5 DeepScore", { ...ctx, without: pb.id, with: sb.id, gap });
+            }
+          }
           // --- the player's move: reroll a card, or take one
           const can = cards.map((c, j) => (c.rerolled ? -1 : j)).filter((j) => j >= 0);
           let j = -1;
           if (player === "engine") {
             const want = rr?.cards ? Object.entries(rr.cards).filter(([, v]) => v === "reroll").map(([id]) => Number(id)) : rr?.action === "reroll" && rr.card !== null ? [rr.card] : [];
             j = cards.findIndex((c) => want.includes(c.id) && !c.rerolled);
-          } else if (can.length && r() < 0.4) j = pick(can);
+          } else if (can.length && r() < 0.4) j = thin ? can.reduce((x, y) => (counts.aug(mine, cards[y].id) > counts.aug(mine, cards[x].id) ? y : x)) : pick(can);
           if (j < 0) {
-            const choice = player === "engine" ? (rr?.best ?? offered[0]?.id ?? cards[0].id) : pick(cards).id;
+            const fewest = () => cards.reduce((x, y) => (counts.aug(mine, y.id) < counts.aug(mine, x.id) ? y : x)).id;
+            const choice = player === "engine" ? (rr?.best ?? offered[0]?.id ?? cards[0].id) : thin && r() < 0.75 ? fewest() : pick(cards).id;
+            if (thin && player === "random") thinTally.augGames.push(counts.aug(mine, choice));
+            const ca = offered.find((a) => a.id === choice);
+            if (player === "engine" && ca && ca.deep < 32 && cards.some((c) => !c.rerolled)) review("keeps a C-or-lower card with rerolls left", { ...ctx, id: choice });
             seen.push(...cards.map((c) => c.id));
             taken.push(choice);
             if (extra) extraTaken++; else tiers.push(tier);
@@ -220,7 +280,10 @@ async function play(d: Data) {
       if (legOwned.length <= 6 && dropped.length > (out.rules.includes("sellMismatch") ? 1 : 0)) add("owned legendary missing from the path", true, { ...ctx, dropped });
       // soft: the path moved with nothing of yours changing (no buy, no augment)
       const key = path.join();
-      if (prev && prev.quiet && !newAug && prev.path !== key) soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
+      if (prev && prev.quiet && !newAug && prev.path !== key) {
+        soft.set("path changed with no buy or augment", (soft.get("path changed with no buy or augment") ?? 0) + 1);
+        review("path changed with no buy or augment", { ...ctx, before: prev.path.split(",").map(Number) });
+      }
 
       // buys at the real legendary times: the engine player buys Next, the random one a detour 40% of the time
       let bought = false;
@@ -231,7 +294,9 @@ async function play(d: Data) {
         const free = (i: number) => !items.some((o) => E.ownedId(o) === E.ownedId(i) || rules.clash(o, i));
         const nx = out.next.map((x) => E.itemId(x.icon)).find((i) => legend(i) && free(i)) ?? out.path.map((x) => E.itemId(x.icon)).find((i) => legend(i) && free(i));
         const det = detours.filter(free);
-        const buy = player === "random" && det.length && r() < 0.4 ? pick(det) : nx;
+        const buy = player === "random" && det.length && r() < (thin ? 0.6 : 0.4)
+          ? (thin ? wpick(det, (i) => 1 / Math.sqrt(counts.item(mine, E.ownedId(i)) + 50), r) : pick(det)) : nx;
+        if (thin && buy !== undefined && buy !== nx) thinTally.detourGames.push(counts.item(mine, E.ownedId(buy)));
         if (buy !== undefined) { items.push(buy); bought = true; }
       }
       const boots = out.path.map((x) => E.itemId(x.icon)).find((i) => k.boots.includes(E.ownedId(i)));
@@ -239,7 +304,7 @@ async function play(d: Data) {
       prev = { path: key, quiet: !bought };
     }
   }
-  return { cases, soft, steps, moments, screens, rerolls, byHl };
+  return { cases, soft, steps, moments, screens, rerolls, byHl, thinTally };
 }
 
 const HEADLINERS = ["Command Line", "Maestro", "K/DA", "Superfans", "HEARTSTEEL"];
@@ -252,23 +317,36 @@ const games = () => (cache ??= load().then(play));
 describe("self-play practice games (logic only)", () => {
   it("plays games end to end", async () => {
     const { moments, screens } = await games();
-    expect(moments).toBeGreaterThan(GAMES * 5);
-    expect(screens).toBeGreaterThan(GAMES * 2);
+    expect(moments).toBeGreaterThan((ONLY.size || GAMES) * 5);
+    expect(screens).toBeGreaterThan((ONLY.size || GAMES) * 2);
   }, TIMEOUT);
 
   it("plays the headliners' augment rules", async () => {
     const { byHl } = await games();
+    if (ONLY.size) return;
     expect(byHl.get("none")?.games).toBeGreaterThan(0);
     expect([...byHl.keys()].filter((h) => h !== "none").length).toBeGreaterThanOrEqual(3);
   }, TIMEOUT);
 
+  it("thin-data games play the thinner champions (ENGINE_SELFPLAY_THIN)", async () => {
+    const { thinTally } = await games();
+    if (!THIN) return expect(thinTally.games).toBe(0);
+    const d = await load();
+    const all = d.champs.map((c) => d.counts.champ(c.id)).filter((n) => n > 0).sort((x, y) => x - y);
+    const played = [...thinTally.champGames].sort((x, y) => x - y);
+    expect(played[Math.floor(played.length / 2)]).toBeLessThan(all[Math.floor(all.length / 2)]);
+  }, TIMEOUT);
+
   it("never breaks a strict check; writes the cases and report", async () => {
-    const { cases, soft, steps, moments, screens, rerolls, byHl } = await games();
+    const { cases, soft, steps, moments, screens, rerolls, byHl, thinTally } = await games();
+    const med = (l: number[]) => (l.length ? [...l].sort((x, y) => x - y)[Math.floor(l.length / 2)] : 0);
+    const allChamp = ((d) => d.champs.map((c) => d.counts.champ(c.id)).filter((n) => n > 0))(await load());
+    const under = (l: number[], n: number) => (l.length ? `${Math.round((100 * l.filter((x) => x < n).length) / l.length)}%` : "-");
     const strict = cases.filter((c) => c.strict);
     const byCheck = new Map<string, Case[]>();
     for (const c of cases) byCheck.set(c.check, [...(byCheck.get(c.check) ?? []), c]);
     const lines = [
-      `# Self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}`,
+      `# Self-play: ${GAMES} games, seed ${SEED}, engine ${E.ENGINE_VERSION}${THIN ? `, ${Math.round(THIN * 100)}% thin-data focus` : ""}`,
       "",
       `${moments} item moments, ${screens} augment screens, ${rerolls} rerolls. ${strict.length} strict failures.`,
       "",
@@ -280,6 +358,11 @@ describe("self-play practice games (logic only)", () => {
       "| Headliner | Games | Screens | Extra screens | Stickers |",
       "|---|---|---|---|---|",
       ...[...byHl].map(([h, v]) => `| ${h} | ${v.games} | ${v.screens} | ${v.extra} | ${v.stickers} |`),
+      ...(thinTally.games ? ["", `Thin-data games: ${thinTally.games} of ${GAMES} (latest AramHex patch's game counts).`, "",
+        "| In thin games | Median games | Under 1,000 games |", "|---|---|---|",
+        `| Champion played (all champions' median ${med(allChamp)}) | ${med(thinTally.champGames)} | ${under(thinTally.champGames, 1000)} |`,
+        `| Augment the random player took, on that champion | ${med(thinTally.augGames)} | ${under(thinTally.augGames, 1000)} |`,
+        `| Detour item bought, on that champion | ${med(thinTally.detourGames)} | ${under(thinTally.detourGames, 1000)} |`] : []),
     ];
     if (OUT) {
       mkdirSync(join(OUT, "cases"), { recursive: true });
