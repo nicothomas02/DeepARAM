@@ -299,6 +299,9 @@ void worker() {
           // owner build: the readers' read_conflict flags go in this game's flags.jsonl, next to the overlay's own
           screen = std::make_unique<readers::Readers>(std::move(o), [](const readers::ReaderEvent& e) {
             if (e.kind == readers::ReaderEvent::Kind::Flag) g_logs.raw("flags.jsonl", e.line);
+            // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
+            if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
+              g_logs.line("app.jsonl", "\"readers_capture\":" + e.line);
           });
           screen->start();
           g_logs.line("app.jsonl", "\"readers\":\"started\"");

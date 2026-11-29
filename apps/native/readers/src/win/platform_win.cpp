@@ -103,16 +103,27 @@ class WgcCapture {
     if (checked_) return usable_;
     checked_ = true;
     try {
-      if (!wgc::GraphicsCaptureSession::IsSupported()) return usable_ = false;
+      supported_ = wgc::GraphicsCaptureSession::IsSupported();
+      if (!supported_) return usable_ = false;
       using wf::Metadata::ApiInformation;
-      if (!ApiInformation::IsPropertyPresent(L"Windows.Graphics.Capture.GraphicsCaptureSession", L"IsBorderRequired"))
-        return usable_ = false;
+      border_api_ =
+          ApiInformation::IsPropertyPresent(L"Windows.Graphics.Capture.GraphicsCaptureSession", L"IsBorderRequired");
+      if (!border_api_) return usable_ = false;
       auto status = wgc::GraphicsCaptureAccess::RequestAccessAsync(wgc::GraphicsCaptureAccessKind::Borderless).get();
+      access_ = static_cast<int>(status);
       usable_ = status == winrt::Windows::Security::Authorization::AppCapabilityAccess::AppCapabilityAccessStatus::Allowed;
     } catch (...) {
       usable_ = false;
     }
     return usable_;
+  }
+  // What usable() found, for the logs: IsSupported, IsBorderRequired present, RequestAccessAsync status
+  // (AppCapabilityAccessStatus: 0 DeniedBySystem, 1 NotDeclaredByApp, 2 DeniedByUser, 3 UserPromptRequired, 4 Allowed;
+  // -1 not asked).
+  std::string report() const {
+    return std::string("\"supported\":") + (supported_ ? "true" : "false") + ",\"border_api\":" +
+           (border_api_ ? "true" : "false") + ",\"access\":" + std::to_string(access_) + ",\"usable\":" +
+           (usable_ ? "true" : "false");
   }
 
   void close() {
@@ -258,7 +269,8 @@ class WgcCapture {
   }
 
  private:
-  bool checked_ = false, usable_ = false;
+  bool checked_ = false, usable_ = false, supported_ = false, border_api_ = false;
+  int access_ = -1;
   winrt::com_ptr<ID3D11Device> device_;
   winrt::com_ptr<ID3D11DeviceContext> ctx_;
   wd3d::IDirect3DDevice rt_device_{nullptr};
@@ -507,10 +519,14 @@ class WinPlatform : public Platform {
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
     SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
   }
-  void prepare() override {
+  std::string prepare() override {
     std::unique_lock<std::timed_mutex> lock(mu_, std::defer_lock);
-    if (!lock.try_lock_for(std::chrono::seconds(2))) return;
+    if (!lock.try_lock_for(std::chrono::seconds(2))) return "{\"busy\":true}";
+    double t0 = now();
     wgc_.usable();  // asked once and remembered; League needn't be open
+    char ms[32];
+    std::snprintf(ms, sizeof ms, "%.1f", (now() - t0) * 1000.0);
+    return "{" + wgc_.report() + ",\"ms\":" + ms + "}";
   }
 
   void thread_init() override {

@@ -661,7 +661,12 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     p->lower_priority();
     p->thread_init();
     try {
-      p->prepare();
+      std::string got = p->prepare();
+      if (!got.empty()) {
+        std::lock_guard<std::mutex> g(m);
+        double t = in_game ? clock() : 0;
+        emit(ReaderEvent::Kind::Capture, t, "{\"t\":" + num(t) + ",\"prepare\":" + got + "}");
+      }
     } catch (...) {
     }
     double backoff = 0.25;
