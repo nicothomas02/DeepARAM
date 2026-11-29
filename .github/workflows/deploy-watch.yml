@@ -52,3 +52,35 @@ jobs:
             fi
             [ "$code" = 200 ] || { grep -i -E '^(server|cf-)' headers.txt; echo "::error::https://deeparam.com$path answered $code after the deploy."; exit 1; }
           done
+
+  # After the deploy: opens the main pages in a real browser at desktop and phone size, checks each shows
+  # its content with no script errors or failed files, and keeps full-page screenshots for 7 days.
+  screenshots:
+    needs: watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - name: Check the live pages
+        env:
+          # The production Worker's own address: same deploy as deeparam.com, without the bot check.
+          LIVE_URL: https://deeparam.nico-ac-thomas.workers.dev
+        run: npx playwright test -c playwright.live.config.ts --trace off
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots-${{ github.sha }}
+          path: web/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
