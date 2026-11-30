@@ -116,7 +116,7 @@ def test_champion_stats_are_sane(patch):
 
 
 @pytest.mark.parametrize("name", ["champion_overrides.json", "passives.json", "kit_passives.json", "combos.json"])
-def test_hand_written_files_name_real_champions(name):
+def test_data_files_name_real_champions(name):
     ids = {c["id"] for c in champions("live")}
     keys = {k for k in load_json(DATA_DIR / name) if not k.startswith("_")}
     assert keys <= ids, f"{name} names champions champions.json doesn't have: {sorted(keys - ids)}"
@@ -130,11 +130,13 @@ def test_champion_overrides_target_real_slots():
         assert set(ov) <= {"Q", "W", "E", "R", "death"}, (champ, set(ov))
 
 
-def test_every_champion_has_a_valid_combo():
+def test_listed_combos_are_valid():
+    """combos.json lists only the orders the simulator picked (research/combos/sim_combos.py); a champion it doesn't
+    list casts by the generic order (R when up, then by damage per cast)."""
     combos = load_json(DATA_DIR / "combos.json")
     for c in champions("live"):
         combo = combos.get(c["id"])
-        assert combo and re.fullmatch(r"[QWER]{1,4}", combo) and len(set(combo)) == len(combo), (c["id"], combo)
+        assert combo is None or (re.fullmatch(r"[QWER]{1,4}", combo) and len(set(combo)) == len(combo)), (c["id"], combo)
 
 
 # ---------------------------------------------------------------- items and augments
