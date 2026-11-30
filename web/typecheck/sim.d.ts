@@ -485,7 +485,7 @@ interface SimEvHeal { k: "heal"; t: number; a?: number; tot?: number }
 interface SimEvShield { k: "shield"; t: number; s: string; a: number; l?: number }
 interface SimEvSelf { k: "self" | "death"; t: number; hp: number; max: number; tk: number; mt: number; ab?: number; sh?: number }
 /** Death defied (Anivia's egg, Sion, Zac...) or a revive: no Health of its own. */
-interface SimEvMark { k: "defy" | "revive"; t: number; hp?: undefined; max?: undefined; tk?: undefined; mt?: undefined; ab?: undefined; sh?: undefined }
+interface SimEvMark { k: "defy" | "revive"; t: number }
 interface SimEvSpawn { k: "spawn"; t: number; u: number; x: string; a?: number; hp: number; max: number }
 /** uid, x, y for everyone standing; uid -1 is the champion. */
 interface SimEvPos { k: "pos"; t: number; p: number[] }
@@ -555,7 +555,10 @@ interface SimFight {
   procs: SimEvProc[];
   cc: SimEvCc[];
   kills: SimEvKill[];
-  self: (SimEvSelf | SimEvMark)[];
+  /** Health samples, in time order. */
+  self: SimEvSelf[];
+  /** Death defied or a revive. */
+  marks: SimEvMark[];
   spawns: Map<number, SimEvSpawn>;
   focus: SimEvFocus[];
   numbers: SimNumber[];
