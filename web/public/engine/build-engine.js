@@ -1057,7 +1057,7 @@ var DeepEngine = (() => {
             holders: 17,
             built: 10,
             base: 0.405,
-            fits: false,
+            fits: null,
             top_builder_share: 0.4
           },
           ad: {
@@ -1206,7 +1206,7 @@ var DeepEngine = (() => {
         }
       }
     ],
-    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; null under 10 holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28."
+    classes_note: "classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or less, mixed between), holders, how many built the item, the same champions' rate without the augment, and fits (true: one-sided 95% lower bound above that base, also without the champion with the most builders; false: the 95% upper bound under the pattern's pooled rate, or no lift over the base; null under 10 holders, when one champion carries it, or when neither is shown). data/estimates/augment_item_classes.py, 2026-11-28, false rule 2026-11-30."
   };
 
   // src/data/augment-item-shift.json
