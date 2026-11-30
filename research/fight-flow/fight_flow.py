@@ -108,9 +108,8 @@ def main():
 
     queues = Counter()
     games = 0
-    first_kill, fight_span, kills_per_fight, lull, all_alive, death_len = [], [], Counter(), [], [], []
+    first_kill, fight_span, kills_per_fight, lull, all_alive = [], [], Counter(), [], []
     lull_by_min = defaultdict(list)
-    death_len_by_min = defaultdict(list)
     fights_n = 0
     # targeting
     first_death_role, present_role = Counter(), Counter()
@@ -128,6 +127,7 @@ def main():
     assassin_victim_rank = Counter()
     # snowball and kill value
     fk_win = [0, 0]                          # fights the first-kill side won, decided fights
+    fk_multi = [0, 0, 0]                     # fights of 2+ kills: first-kill side won, tied, all
     next_kill_by_adv = defaultdict(lambda: [0, 0])   # numbers advantage of side A -> [A got next kill, kills]
     win_after_win = [0, 0]
     win_after_win_quick = [0, 0]             # next fight starts within 30 s of the last
@@ -137,6 +137,11 @@ def main():
     building_delay = []
     ace_fights = [0, 0]
 
+    # Pass 1: compact records, and how long a death keeps a champion out of the fights. The archived games carry
+    # no death lengths, so a death lasts until the victim next takes part in a kill (as killer, assister, victim or
+    # damage dealer/taker), and the respawn time by level is a low percentile of that (respawn plus the walk back).
+    recs = []
+    reappear_by_level = defaultdict(list)
     for f in sorted(os.listdir(tdir)):
         gp = os.path.join(gdir, f)
         if not os.path.exists(gp):
@@ -152,41 +157,77 @@ def main():
         dur = dur / 1000.0 if dur > 20000 else dur
         if dur < a.min_duration:
             continue
-        queues[g.get("queueId")] += 1
-        games += 1
+        st = {p["participantId"]: (p.get("stats") or p) for p in parts}
         team_of = {p["participantId"]: p.get("teamId") for p in parts}
         role = {p["participantId"]: role_of_champ.get(int(p.get("championId", 0)), "?") for p in parts}
-        win_team = {p.get("teamId") for p in parts if p.get("win")}
+        win_team = {p.get("teamId") for p in parts if st[p["participantId"]].get("win")}
+        for tm in g.get("teams", []):
+            if tm.get("win") in (True, "Win"):
+                win_team.add(tm.get("teamId"))
         rank = {}
         for team in set(team_of.values()):
-            mates = sorted((p for p in parts if p.get("teamId") == team),
-                           key=lambda p: -p.get("totalDamageDealtToChampions", 0))
-            for i, p in enumerate(mates):
-                rank[p["participantId"]] = i + 1
-        enemy_roles = {team: Counter(role[p] for p in team_of if team_of[p] != team) for team in set(team_of.values())}
-        avg_death = {}
-        for p in parts:
-            if p.get("deaths"):
-                avg_death[p["participantId"]] = p.get("totalTimeSpentDead", 0) / p["deaths"]
-                death_len.append(avg_death[p["participantId"]])
-                death_len_by_min[min(int(dur // 300) * 5, 30)].append(avg_death[p["participantId"]])
-
+            mates = sorted((p for p in team_of if team_of[p] == team),
+                           key=lambda pid: -(st[pid].get("totalDamageDealtToChampions") or 0))
+            for i, pid in enumerate(mates):
+                rank[pid] = i + 1
         frames = t.get("frames", [])
+        level_at = []  # per minute: pid -> level
+        for fr in frames:
+            pf = fr.get("participantFrames") or {}
+            level_at.append({int(k): v.get("level", 0) for k, v in pf.items()})
         events = [e for fr in frames for e in fr.get("events", [])]
         kills = sorted((e for e in events if e.get("type") == "CHAMPION_KILL"), key=lambda e: e.get("timestamp", 0))
-        buildings = sorted(e.get("timestamp", 0) / 1000.0 for e in events if e.get("type") == "BUILDING_KILL")
         building_team = [(e.get("timestamp", 0) / 1000.0, e.get("teamId")) for e in events if e.get("type") == "BUILDING_KILL"]
         if not kills:
             continue
-        first_kill.append(kills[0]["timestamp"] / 1000.0)
+        seen = defaultdict(list)  # pid -> times it took part in a kill
+        for e in kills:
+            ts = e["timestamp"] / 1000.0
+            ids = {e.get("killerId"), e.get("victimId"), *(e.get("assistingParticipantIds") or [])}
+            ids |= {x.get("participantId") for x in (e.get("victimDamageReceived") or []) + (e.get("victimDamageDealt") or [])
+                    if x.get("type") == "OTHER"}
+            for pid in ids:
+                if pid in team_of:
+                    seen[pid].append(ts)
 
-        # respawn estimate: each death lasts that player's average death length this game
-        dead_until = []  # (death time, back time, pid)
+        def level(pid, ts):
+            i = min(len(level_at) - 1, int(ts // 60)) if level_at else -1
+            return level_at[i].get(pid, 0) if i >= 0 else 0
+
+        for e in kills:
+            v, ts = e.get("victimId"), e["timestamp"] / 1000.0
+            nxt = [x for x in seen.get(v, []) if x > ts + 1]
+            if nxt and v in team_of:
+                reappear_by_level[level(v, ts)].append(min(nxt) - ts)
+        recs.append(dict(queue=g.get("queueId"), dur=dur, team_of=team_of, role=role, win_team=win_team, rank=rank,
+                         kills=kills, building_team=building_team, level=level))
+
+    def pct(xs, p):
+        xs = sorted(xs)
+        return xs[min(len(xs) - 1, int(p * (len(xs) - 1)))] if xs else None
+
+    back_after = {lv: pct(xs, 0.10) for lv, xs in reappear_by_level.items() if len(xs) >= 50}
+    back_levels = sorted(back_after)
+
+    def back_time(lv):
+        if lv in back_after:
+            return back_after[lv]
+        near = min(back_levels, key=lambda x: abs(x - lv)) if back_levels else None
+        return back_after[near] if near is not None else 30.0
+
+    for rec in recs:
+        team_of, role, win_team, rank = rec["team_of"], rec["role"], rec["win_team"], rec["rank"]
+        kills, building_team, level, dur = rec["kills"], rec["building_team"], rec["level"], rec["dur"]
+        queues[rec["queue"]] += 1
+        games += 1
+        enemy_roles = {team: Counter(role[p] for p in team_of if team_of[p] != team) for team in set(team_of.values())}
+        first_kill.append(kills[0]["timestamp"] / 1000.0)
+        dead_until = []  # (death time, back in the fight, pid)
         for e in kills:
             v = e.get("victimId")
-            if v in avg_death:
+            if v in team_of:
                 td = e["timestamp"] / 1000.0
-                dead_until.append((td, td + avg_death[v], v))
+                dead_until.append((td, td + back_time(level(v, td)), v))
 
         def last_all_alive_before(ts):
             back = [b for d, b, _ in dead_until if d < ts]
@@ -267,11 +308,21 @@ def main():
                 winner = teams[1] if deaths[teams[0]] > deaths[teams[1]] else teams[0]
             fv_team = team_of.get(fv)
             fk_team = next((tm for tm in teams if tm != fv_team), None) if fv_team else None
+            if fk_team is not None and len(ks) >= 2:
+                fk_multi[2] += 1
+                if winner is None:
+                    fk_multi[1] += 1
+                else:
+                    fk_multi[0] += winner == fk_team
             if winner is not None and fk_team is not None:
                 fk_win[1] += 1
                 fk_win[0] += winner == fk_team
+            if winner is not None and fk_team is not None and len(ks) >= 2:
+                fk_role = role.get(ks[0].get("killerId"), "?")
                 keys = ["all", f"first_victim_role:{role.get(fv)}",
-                        "first_victim_top2_damage" if rank.get(fv, 9) <= 2 else "first_victim_not_top2_damage"]
+                        "first_victim_top2_damage" if rank.get(fv, 9) <= 2 else "first_victim_not_top2_damage",
+                        f"first_victim_damage_rank:{rank.get(fv)}",
+                        f"first_killer:{fk_role}|victim:{'front' if role.get(fv) in ('tank', 'fighter') else 'back'}"]
                 for key in keys:
                     fight_win_by_first_victim[key][1] += 1
                     fight_win_by_first_victim[key][0] += winner == fk_team
@@ -339,8 +390,8 @@ def main():
             "lull_between_fights_s": q(lull),
             "lull_by_game_minute": {str(k): q(v) for k, v in sorted(lull_by_min.items())},
             "all_ten_alive_before_next_first_kill_s": q(all_alive),
-            "death_length_s": q(death_len),
-            "death_length_by_game_length_min": {str(k): q(v) for k, v in sorted(death_len_by_min.items())},
+            "back_in_a_fight_after_death_by_level_s": {str(k): q(v, (0.05, 0.1, 0.25, 0.5)) for k, v in sorted(reappear_by_level.items()) if len(v) >= 50},
+            "back_in_a_fight_used_p10_by_level_s": {str(k): round(v, 1) for k, v in sorted(back_after.items())},
         },
         "targeting": {
             "first_death_ratio_by_role": {r: round((first_death_role[r] / max(1, sum(first_death_role.values())))
@@ -360,6 +411,10 @@ def main():
         },
         "snowball": {
             "first_kill_side_wins_fight": rate(*fk_win),
+            "fights_of_2plus_kills_first_kill_side": {"won": round(fk_multi[0] / max(1, fk_multi[2]), 4),
+                                                     "tied": round(fk_multi[1] / max(1, fk_multi[2]), 4),
+                                                     "lost": round(1 - (fk_multi[0] + fk_multi[1]) / max(1, fk_multi[2]), 4),
+                                                     "n": fk_multi[2]},
             "next_kill_by_numbers_advantage": {str(k): rate(*v) for k, v in sorted(next_kill_by_adv.items())},
             "win_next_fight_after_winning": rate(*win_after_win),
             "win_next_fight_after_winning_within_30s": rate(*win_after_win_quick),
@@ -368,7 +423,7 @@ def main():
             "building_delay_s": q(building_delay),
             "ace_share_of_fights": rate(*ace_fights),
         },
-        "kill_value": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
+        "kill_value_fights_of_2plus_kills": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
         "note": ("Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. "
                  "Lifts compare where a role's damage landed with an even spread over its enemy team's roles "
                  "(1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); "
