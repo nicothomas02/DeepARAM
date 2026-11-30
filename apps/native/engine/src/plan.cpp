@@ -42,6 +42,9 @@ std::string sv(const Val& v) { return js::to_string(v); }
 bool same(const Val& a, const Val& b) { return js::strict_eq(a, b); }
 /** x || y for numbers (0 and NaN are falsy) */
 double or_num(double a, double b) { return (a != 0 && a == a) ? a : b; }
+/** Grievous Wounds items (TS ANTI_HEAL): Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon,
+ * Oblivion Orb, Chempunk Chainsword. */
+const NumSet ANTI_HEAL{3076, 3075, 3033, 3123, 3165, 3916, 6609};
 /** arr.includes(s) for a string */
 bool has_str(const Val& arr, std::string_view s) {
   for (const Val& x : each(arr)) if (x.is_str() && x.str() == s) return true;
@@ -2322,6 +2325,33 @@ void PlanRun::swap_list() {
 // Swaps go into the path itself (swapsInPath)
 void PlanRun::swaps_in_path() {
   if (!rule("swapsInPath")) return;
+  // counterInCore: what an augment's item answers in this game, "" when nothing (TS counterNow)
+  auto counterNow = [&](double id) -> std::string {
+    if (!rule("counterInCore") || !k.truthy()) return "";
+    std::vector<Val> foes;
+    for (const Val& e : each(js::coalesce(game.get("enemies"), Val::arr()))) if (e.get("champ").truthy()) foes.push_back(e);
+    const Val fitChamps = fit.get("champions");
+    auto arch = [&](const Val& e) {
+      if (!fitChamps.truthy()) return Val::arr();
+      return js::coalesce(fitChamps.get(key_in_or(fitChamps, js::to_string(e.get("champ")))).get(1), Val::arr());
+    };
+    double marksmen = 0;
+    for (const Val& e : foes) if (has_str(arch(e), "Marksman")) marksmen += 1;
+    if (tag(id, "armor") && marksmen >= 2) return js::num_str(marksmen) + " enemies are marksmen, so its armor counts now.";
+    double healers = 0;
+    for (const Val& e : foes) {
+      for (const Val& i : each(e.get("items")))
+        if (is_sustain_item(base(i.num()))) { healers += 1; break; }
+    }
+    bool allyCut = false;
+    for (const Val& a : each(game.get("allies"))) {
+      for (const Val& i : each(a.get("items")))
+        if (ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
+      if (allyCut) break;
+    }
+    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally has anti-heal yet.";
+    return "";
+  };
   RefSet core0;
   for (const Val& it : coreItems) core0.add(it);
   for (const Val& s : swaps) {
@@ -2351,7 +2381,10 @@ void PlanRun::swaps_in_path() {
       at = js::max_of(xs);
     }
     // augmentItemsEarly: an augment's swap takes a core place only when the augment's holders build it earlier
-    if (s.get("kind").is_str() && s.get("kind").str() == "augment" && rule("augmentItemsEarly") && at < static_cast<double>(core0.size())) {
+    // counterInCore: an augment's item that also answers this game takes a core place
+    const bool isAug = s.get("kind").is_str() && s.get("kind").str() == "augment";
+    const std::string answers = isAug ? counterNow(owned_id(id)) : "";
+    if (isAug && rule("augmentItemsEarly") && at < static_cast<double>(core0.size()) && answers.empty()) {
       bool early = false;
       const Val augs = js::coalesce(s.get("item").get("augments"), Val::arr());
       for (const Val& a : each(augs)) {
@@ -2364,8 +2397,19 @@ void PlanRun::swaps_in_path() {
         applied("augmentItemsEarly");
       }
     }
+    if (!answers.empty()) {
+      // past the core: it takes the core's last place you haven't bought, that item moving just past it
+      const size_t lim = std::min(core0.size(), path.size());
+      double last = -1;
+      for (size_t j = lim; j-- > 0;)
+        if (!is_owned(path[j]) && !bootIds.has(iid(path[j]))) { last = static_cast<double>(j); break; }
+      double ownedEnd = 0;
+      for (size_t j = 0; j < path.size(); ++j) if (is_owned(path[j])) ownedEnd = std::max(ownedEnd, static_cast<double>(j + 1));
+      if (at >= static_cast<double>(core0.size()) && last >= 0 && last >= ownedEnd) at = last;
+      if (at < static_cast<double>(core0.size())) applied("counterInCore");
+    }
     insert_at(path, at, item);
-    swapAt.set(item, sv(s.get("why")) + " Instead of " + sv(rep.get("name")) + ".");
+    swapAt.set(item, sv(s.get("why")) + (answers.empty() ? "" : " " + answers) + " Instead of " + sv(rep.get("name")) + ".");
     s.set("at", Val(at));
     applied("swapsInPath");
   }

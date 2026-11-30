@@ -70,6 +70,8 @@ double base(double id);
 double owned_id(double id);
 /** BP_FINISHED.has(id) (breakpoints.json "finished"). */
 bool bp_finished(double id);
+/** SUSTAIN_ITEMS.has(id). */
+bool is_sustain_item(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
