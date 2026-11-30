@@ -141,7 +141,8 @@ const effects = {
       const qq = q.src || q.end ? Object.assign({}, q, {
         src: q.src ? toWorld(q.src.x, q.src.y, W, H, new THREE.Vector3()) : null,
         end: q.end ? toWorld(q.end.x, q.end.y, W, H, new THREE.Vector3()) : null }) : /** @type {SimVfxPlaced} */ (q);
-      if (q.dir && (q.dir.x || q.dir.y)) { toWorld(at.x + q.dir.x, at.y + q.dir.y, W, H, V.b); V.f.subVectors(V.b, from); }
+      // A short step along the screen direction (a long one could reach past the horizon, where nothing is floor).
+      if (q.dir && (q.dir.x || q.dir.y)) { const k = 8 / Math.hypot(q.dir.x, q.dir.y); toWorld(at.x + q.dir.x * k, at.y + q.dir.y * k, W, H, V.b); V.f.subVectors(V.b, from); }
       else if (to) V.f.subVectors(to, from);
       else V.f.set(1, 0, 0);
       V.f.y = 0;

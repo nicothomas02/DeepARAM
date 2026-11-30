@@ -617,7 +617,8 @@ const api = {
     TMP.ndc.set((px / W) * 2 - 1, -(py / H) * 2 + 1);
     TMP.ray.setFromCamera(TMP.ndc, this.arena.camera);
     const p = out || new THREE.Vector3();
-    TMP.ray.ray.intersectPlane(TMP.floor, p);
+    // Above the horizon there is no floor: the point stays far out along the ray instead.
+    if (!TMP.ray.ray.intersectPlane(TMP.floor, p)) TMP.ray.ray.at(1e5, p).setY(0);
     return p;
   },
   /** @param {import("three").Vector3} v @param {number} W @param {number} H */
@@ -669,7 +670,8 @@ const api = {
       // Facing: toward a screen direction when given (screen down is toward the camera), else left or right.
       // The screen direction is taken onto the floor, so a direction across the lane is as long as on the map.
       if (f.dir && (f.dir.x || f.dir.y)) {
-        const b = this.toWorld(f.x + f.dir.x, f.y + f.dir.y, W, H, TMP.dir);
+        const k = 8 / Math.hypot(f.dir.x, f.dir.y);  // a short step (a long one could pass the horizon)
+        const b = this.toWorld(f.x + f.dir.x * k, f.y + f.dir.y * k, W, H, TMP.dir);
         a.group.rotation.y = Math.atan2(b.x - a.group.position.x, b.z - a.group.position.z);
       } else a.group.rotation.y = f.face > 0 ? Math.PI / 2 : -Math.PI / 2;
       // The world is in game units: a model stands at its in-game size wherever it is on screen.
