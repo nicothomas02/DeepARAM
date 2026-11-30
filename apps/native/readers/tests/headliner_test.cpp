@@ -1,0 +1,51 @@
+// headliner.rs's tests, on the C++ port.
+#include <cstring>
+
+#include "check.h"
+#include "readers/headliner.h"
+
+using namespace readers;
+static bool is(const char* got, const char* want) {
+  return (!got && !want) || (got && want && std::strcmp(got, want) == 0);
+}
+
+int main() {
+  CHECK(is(headliner_from_line("K/DA"), nullptr));
+  CHECK(is(headliner_from_line("KD A"), nullptr));
+  CHECK(is(headliner_from_line("KDA nico"), nullptr));
+  CHECK(is(headliner_from_line("Bit Rush Riven"), "Arcade"));
+  CHECK(is(headliner_from_line("COLLECT COINS BY GETTING TAKEDOWNS"), "Arcade"));
+  CHECK(is(headliner_from_line("We're Bit Rush. Got soundtracks and extra lives for you."), nullptr));
+  CHECK(is(headliner_from_line("Command Line"), "Command Line"));
+  CHECK(is(headliner_from_line("HEARTSTEEL"), "HEARTSTEEL"));
+  CHECK(is(headliner_from_line("HEARTSTEFL"), "HEARTSTEEL"));
+  CHECK(is(headliner_from_line("Disco"), "Space Groove"));
+  CHECK(is(headliner_from_line("KDA is here tonight"), nullptr));
+  CHECK(is(headliner_from_line("Archmage"), nullptr));
+  CHECK(is(headliner_from_line("Kda1"), nullptr));
+  {
+    HeadlinerDetector d;
+    d.lines({"45 vs 42", "COLLECT ALL CARDS", "REWARD"});
+    CHECK(is(d.name, "K/DA"));
+    CHECK(is(d.how, "its HUD panel"));
+    CHECK(d.for_tracker() == Headliner::Kda);
+    CHECK(is(headliner_from_line("COLLECT ALL CARD5"), "K/DA"));
+  }
+  {
+    HeadlinerDetector d;
+    d.cards({1001, 3171, 1002});
+    CHECK(is(d.name, "Pentakill"));
+    HeadlinerDetector e;
+    e.top_level(19);
+    CHECK(is(e.name, nullptr));
+    e.top_level(20);
+    CHECK(is(e.name, "Superfans"));
+  }
+  {
+    HeadlinerDetector d;
+    d.lines({"Debonair"});
+    d.top_level(20);
+    CHECK(is(d.name, "Debonair"));
+  }
+  return done("headliner");
+}

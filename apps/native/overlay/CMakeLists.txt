@@ -18,7 +18,7 @@ add_executable(deeparam-overlay WIN32
 target_include_directories(deeparam-overlay PRIVATE ${imgui_SOURCE_DIR} ${imgui_SOURCE_DIR}/backends)
 target_compile_definitions(deeparam-overlay PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN
 )
-target_link_libraries(deeparam-overlay PRIVATE deeparam_core d3d11 dxgi dwmapi winhttp psapi shell32 ole32 uuid)
+target_link_libraries(deeparam-overlay PRIVATE deeparam_core deeparam_readers d3d11 dxgi dwmapi winhttp psapi shell32 ole32 uuid)
 # The engine and the game-state adapter sit next to the exe (the installer ships them the same way).
 add_custom_command(TARGET deeparam-overlay POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/../../desktop/ui/engine.js $<TARGET_FILE_DIR:deeparam-overlay>/engine.js

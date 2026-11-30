@@ -126,6 +126,12 @@ bool Engine::load(std::string_view name, std::string_view json, std::string* err
   return true;
 }
 
+std::string Engine::feed_json(std::string_view name) const {
+  std::lock_guard<std::mutex> lock(impl_->mu);
+  auto it = impl_->feeds.find(feed_name(name));
+  return it == impl_->feeds.end() ? std::string() : js::stringify(it->second);
+}
+
 std::string Engine::call(std::string_view fn, std::string_view args_json) {
   const auto& t = table();
   auto it = t.find(std::string(fn));

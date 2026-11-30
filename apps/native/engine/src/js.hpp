@@ -9,7 +9,9 @@
 // Everything else (loops, sets, numbers) is plain C++.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
+#include <cstring>
 #include <functional>
 #include <memory>
 #include <string>
@@ -32,14 +34,27 @@ struct StrHash {
 
 enum class T : uint8_t { Undef, Null, Bool, Num, Str, Arr, Obj };
 
-/** A JavaScript value. Primitives are held inline; arrays and objects are shared references, as in JS. */
+/** The reference-counted heap part of a string, array or object value. */
+struct Box {
+  mutable std::atomic<uint32_t> rc{1};
+};
+/** Deletes a box whose last reference went (its type decides which). */
+void destroy_box(T t, Box* b) noexcept;
+inline void retain(Box* b) noexcept { b->rc.fetch_add(1, std::memory_order_relaxed); }
+inline void release(T t, Box* b) noexcept {
+  if (b->rc.fetch_sub(1, std::memory_order_acq_rel) == 1) destroy_box(t, b);
+}
+
+/** A JavaScript value in 16 bytes. Primitives are held inline; strings, arrays and objects are reference-counted boxes
+ *  (shared references, as in JS: copying a Val never copies text, an array or an object). The site feeds are hundreds
+ *  of thousands of values, so the size of one Val is most of the native engine's memory. */
 struct Val {
   T t = T::Undef;
   bool b = false;
-  double n = 0;
-  std::shared_ptr<std::string> s;  // T::Str (shared: copying a Val never copies text)
-  std::shared_ptr<Arr> a;          // T::Arr
-  std::shared_ptr<Obj> o;          // T::Obj
+  union {
+    double n = 0;  // T::Num
+    Box* p;        // T::Str, T::Arr, T::Obj
+  };
 
   Val() = default;
   Val(std::nullptr_t) : t(T::Null) {}
@@ -51,14 +66,63 @@ struct Val {
   Val(unsigned v) : t(T::Num), n(v) {}
   Val(unsigned long v) : t(T::Num), n(static_cast<double>(v)) {}
   Val(unsigned long long v) : t(T::Num), n(static_cast<double>(v)) {}
-  Val(const char* v) : t(T::Str), s(std::make_shared<std::string>(v)) {}
-  Val(std::string v) : t(T::Str), s(std::make_shared<std::string>(std::move(v))) {}
-  Val(std::string_view v) : t(T::Str), s(std::make_shared<std::string>(v)) {}
-  Val(Arr v) : t(T::Arr), a(std::make_shared<Arr>(std::move(v))) {}
-  Val(std::shared_ptr<Arr> v) : t(T::Arr), a(std::move(v)) {}
-  Val(std::shared_ptr<Obj> v) : t(T::Obj), o(std::move(v)) {}
+  Val(const char* v);
+  Val(std::string v);
+  Val(std::string_view v);
+  Val(Arr v);
   template <class X>
-  Val(const std::vector<X>& v) : t(T::Arr), a(std::make_shared<Arr>(v.begin(), v.end())) {}
+  Val(const std::vector<X>& v) : Val(Arr(v.begin(), v.end())) {}
+
+  Val(const Val& x) noexcept : t(x.t), b(x.b) {
+    if (boxed()) {
+      p = x.p;
+      retain(p);
+    } else {
+      n = x.n;
+    }
+  }
+  Val(Val&& x) noexcept : t(x.t), b(x.b) {
+    if (boxed()) p = x.p;
+    else n = x.n;
+    x.t = T::Undef;
+    x.b = false;
+    x.n = 0;
+  }
+  Val& operator=(const Val& x) noexcept {
+    if (this != &x) {
+      Val tmp(x);
+      swap(tmp);
+    }
+    return *this;
+  }
+  Val& operator=(Val&& x) noexcept {
+    if (this != &x) {
+      Val tmp(std::move(x));
+      swap(tmp);
+    }
+    return *this;
+  }
+  ~Val() {
+    if (boxed()) release(t, p);
+  }
+  void swap(Val& x) noexcept {
+    std::swap(t, x.t);
+    std::swap(b, x.b);
+    // the union's bytes, a number or a pointer (copied as bytes: a pointer never passes through a double)
+    unsigned char tmp[sizeof(n)];
+    std::memcpy(tmp, &n, sizeof(n));
+    std::memcpy(&n, &x.n, sizeof(n));
+    std::memcpy(&x.n, tmp, sizeof(n));
+  }
+
+  /** A new empty object / array. */
+  static Val new_obj();
+  static Val new_arr();
+  bool boxed() const { return t >= T::Str; }
+  /** The boxed string / array / object (only for that type). */
+  std::string& sv() const;
+  Arr& av() const;
+  Obj& ov() const;
 
   static Val undef() { return Val(); }
   static Val null() { return Val(nullptr); }
@@ -116,20 +180,55 @@ struct Val {
   std::vector<std::pair<std::string, Val>> entries() const;
 };
 
+static_assert(sizeof(Val) == 16, "a Val is 16 bytes: the feeds hold hundreds of thousands of them");
+
 /** An object: insertion-ordered properties with an index; integer-like keys list first when enumerated. */
 struct Obj {
   std::vector<std::pair<std::string, Val>> props;
-  std::unordered_map<std::string, uint32_t, StrHash, std::equal_to<>> index;
+  /** Key -> position, built once an object has more than 8 properties (small ones are scanned). */
+  std::unique_ptr<std::unordered_map<std::string, uint32_t, StrHash, std::equal_to<>>> index;
   bool int_keys = false;
-  mutable std::vector<uint32_t> order_cache;
   mutable bool order_ok = false;
+  mutable std::vector<uint32_t> order_cache;  // only used when int_keys
 
   const Val* find(std::string_view k) const;
   Val* find(std::string_view k);
   void set(std::string_view k, Val v);
-  /** Property positions in JS enumeration order. */
+  /** Property positions in JS enumeration order: integer-like keys ascending, then insertion order. */
+  template <class F>
+  void each_in_order(F f) const {
+    if (!int_keys) {
+      for (uint32_t i = 0; i < props.size(); ++i) f(props[i]);
+      return;
+    }
+    for (uint32_t i : order()) f(props[i]);
+  }
+  /** Releases spare capacity (after a parse). */
+  void shrink() { props.shrink_to_fit(); }
+
+ private:
   const std::vector<uint32_t>& order() const;
 };
+
+struct StrBox : Box {
+  std::string v;
+  explicit StrBox(std::string s) : v(std::move(s)) {}
+};
+struct ArrBox : Box {
+  Arr v;
+  explicit ArrBox(Arr a) : v(std::move(a)) {}
+};
+struct ObjBox : Box {
+  Obj v;
+};
+
+inline Val::Val(const char* v) : t(T::Str), p(new StrBox(std::string(v))) {}
+inline Val::Val(std::string v) : t(T::Str), p(new StrBox(std::move(v))) {}
+inline Val::Val(std::string_view v) : t(T::Str), p(new StrBox(std::string(v))) {}
+inline Val::Val(Arr v) : t(T::Arr), p(new ArrBox(std::move(v))) {}
+inline std::string& Val::sv() const { return static_cast<StrBox*>(p)->v; }
+inline Arr& Val::av() const { return static_cast<ArrBox*>(p)->v; }
+inline Obj& Val::ov() const { return static_cast<ObjBox*>(p)->v; }
 
 /** Whether a property key is an array index (canonical integer 0..2^32-2), which JS lists first. */
 bool is_index_key(std::string_view k);

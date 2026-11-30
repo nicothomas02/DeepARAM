@@ -131,6 +131,35 @@ int main() {
     auto js2 = nh.eval_json(call, &err);
     CHECK(js2 && js2->find(",3]") != std::string::npos && *js2 == *nat2);
     CHECK(nh.take_native_error().empty());
+
+    // While native runs, the JavaScript copies of the feeds (all but damage_types) are dropped and come back from the
+    // native engine's copy: on set_native(false), or for a call that has to run in JavaScript (__deeparam_full).
+    const char* kinds = R"({"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3089":["ap"],"3031":["ad"]}})";
+    CHECK(nh.set_global_json("why_best", kinds, &err));
+    CHECK(nh.set_global_json("overlay", R"({"champions":[{"id":"Ahri","x":1},{"id":"Garen","y":[1,2]}],"patch":"16.23"})", &err));
+    const char* wcall = "DeepEngine.enemyMagic(why_best, [{champ:'Ahri',items:[3089]},{champ:'Garen',items:[3031]}])";
+    auto wjs = nh.eval_json(wcall, &err);
+    CHECK(!nh.feeds_dropped());
+    CHECK(nh.set_native(true) && nh.feeds_dropped());
+    auto stub = nh.eval_json("[why_best, overlay, damage_types.items[3089]]", &err);
+    CHECK(stub && *stub == R"([{},{"champions":[{"id":"Ahri"},{"id":"Garen"}]},["ap"]])");
+    auto wnat = nh.eval_json(wcall, &err);  // the stand-in goes by reference: same answer
+    CHECK(wjs && wnat && *wjs == *wnat);
+    std::string e3;
+    CHECK(!nh.native_same("enemyMagic", "[why_best, []]", &detail, &e3) && e3.find("dropped") != std::string::npos);
+    auto full = nh.eval_json("(() => { const a = __deeparam_full([why_best, { champ: overlay.champions[1], n: 1 }, 7]);"
+                             " return [a, Object.keys(__deeparam_stubbed)]; })()", &err);
+    // (JSON.parse lists integer keys first, ascending: the native copy prints them the same way)
+    CHECK(full && *full == R"([[{"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3031":["ad"],"3089":["ap"]}},)"
+                           R"({"champ":{"id":"Garen","y":[1,2]},"n":1},7],[]])");
+    CHECK(!nh.feeds_dropped());
+    // on again, then off: back from the native copy, the same data
+    CHECK(nh.set_native(true) && nh.feeds_dropped());
+    CHECK(nh.set_native(false) && !nh.feeds_dropped());
+    auto back = nh.eval_json("[why_best, overlay]", &err);
+    CHECK(back && *back == std::string("[") + R"({"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3031":["ad"],"3089":["ap"]}})" +
+                               R"(,{"champions":[{"id":"Ahri","x":1},{"id":"Garen","y":[1,2]}],"patch":"16.23"}])");
+    CHECK(nh.take_native_error().empty());
   }
 
   {

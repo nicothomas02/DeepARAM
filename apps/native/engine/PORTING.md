@@ -74,7 +74,13 @@ two versions, port the change, regenerate `data/rules.json` (`node tools/gen-rul
 The overlay keeps running the site's engine.js in QuickJS (`core/engine_host.cpp`) and routes `DeepEngine.plan`,
 `rankAugments`, `rerollAdvice` and `enemyMagic` to this engine (`EngineHost::attach_native`, `set_native`). It uses
 native only while `ENGINE_VERSION` here equals the site's live `/engine/build-engine.js` and both engines answer a
-plan call the same (once at load on a fixed game, once on the first plan of each game). Any difference, or a native
-error, puts it back on JavaScript for the session and writes a `read_conflict` flag (what `engine_native_vs_js`).
-`app.jsonl` says which one runs (`engine_impl` native|js, with both versions). `tests/parity.mjs` checks both routes
-against node on the site's data (`engine_eval --native`).
+plan call the same (at load, on a fixed game). Any difference, or a native error, puts it back on JavaScript for the
+session and writes a `read_conflict` flag (what `engine_native_vs_js`). `app.jsonl` says which one runs (`engine_impl`
+native|js, with both versions). `tests/parity.mjs` checks both routes against node on the site's data
+(`engine_eval --native`).
+
+Memory: while native runs, QuickJS drops its copies of the feeds the glue doesn't read (all but `damage_types`;
+`overlay` keeps its champions' ids), so each feed is held once, in this engine; `set_native(false)` or a call that
+has to run in JavaScript puts them back from `Engine::feed_json`. A `js::Val` is 16 bytes (strings, arrays and objects
+are reference-counted boxes), since the feeds are ~600,000 values: the six feeds take ~27 MB here (64-byte values took
+70 MB).
