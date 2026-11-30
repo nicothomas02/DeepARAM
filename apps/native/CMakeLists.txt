@@ -36,11 +36,11 @@ foreach(t qjs qjsc qjs_exe run-test262)
   endif()
 endforeach()
 
-# nlohmann/json (header only): the companion bridge's messages.
-FetchContent_Declare(json
-  URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
-  DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
-FetchContent_MakeAvailable(json)
+# nlohmann/json 3.11.3 (header only, MIT): the companion bridge's messages. Vendored in third_party/ because the
+# release download flaked in CI (HTTP 618); single_include/nlohmann/json.hpp, sha256 9bea4c80...103ea6.
+add_library(nlohmann_json INTERFACE)
+target_include_directories(nlohmann_json INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/third_party)
+add_library(nlohmann_json::nlohmann_json ALIAS nlohmann_json)
 
 # The build engine in C++ (stage E): deeparam_engine, the port of web/src/lib/engine (apps/native/engine/PORTING.md).
 # The engine host can route the engine calls to it (EngineHost::attach_native), so the core links it.
