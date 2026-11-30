@@ -240,6 +240,7 @@ struct PlanRun {
   std::vector<Val> timing;  // {item, because}
   RefMap<double> convSlot;
   RefMap<std::string> convWhy;
+  RefMap<std::string> typeWhy;
   NumMap<std::string> upgraded;
   int stack = -1;
   bool nearCap = false;
@@ -539,6 +540,7 @@ struct PlanRun {
   void pick();
   void sealed_build();
   void crit_overcap();
+  void stick_to_type();
   void prep_rush();
   void augment_rush();
   void converters();
@@ -1085,6 +1087,86 @@ void PlanRun::crit_overcap() {
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
   if (over > done) applied("critOvercapWorth");
+}
+
+// stickToType (Nico 2026-11-30, flag review 24-31: "should stick to one path"): once two or more finished items you own
+// are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's
+// own items of the owned type (ownBuild: its players' buys of that type, at least TYPE_MIN of them, never a pooled
+// build). Exceptions (Nico): ADAPt and escAPADe convert one type into the other, and items from Pandora's Box or a
+// Transmute are random, not a choice.
+void PlanRun::stick_to_type() {
+  if (!(rule("stickToType") && k.truthy() && picks.truthy() && !picked.get("style").truthy())) return;
+  for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || is_transmute(a)) return;
+  auto legend = [&](double i) { return cost(i) >= 2000 && !bootIds.has(i); };
+  std::vector<std::string> types;
+  for (double i : owned.list()) {
+    if (!legend(i)) continue;
+    const std::string p = pure(i);
+    if (!p.empty()) types.push_back(p);
+  }
+  bool all = types.size() >= 2;
+  for (const auto& x : types) if (x != types[0]) { all = false; break; }
+  if (!all) return;
+  const std::string commit = types[0];
+  std::vector<size_t> wrong;
+  for (size_t j = 0; j < build.size(); ++j) {
+    const double id = owned_id(iid(build[j]));
+    if (!owned.has(id) && legend(id) && !pure(id).empty() && pure(id) != commit) wrong.push_back(j);
+  }
+  if (wrong.empty()) return;
+  Want w;
+  w.is_type = true;
+  w.type = commit;
+  if (!own_build(champ0.get("bought"), picks, k, rules, w)) return;
+  // only items of the champion's own build styles that hold what you own, the ones holding most of it first; a crit
+  // item only when you own crit. Nothing fits: the item stays.
+  struct List {
+    Ids l;
+    double hit;
+  };
+  std::vector<List> lists;
+  const auto ck = key_in(picks.get("builds"), gchamp);
+  if (ck)
+    for (const Val& x : each(picks.get("builds").get(*ck))) {
+      List e{{}, 0};
+      for (const Val& i : each(x.get(3))) e.l.push_back(base(i.num()));
+      for (const Val& i : each(x.get(4))) e.l.push_back(base(i.num()));
+      for (double i : e.l) if (owned.has(i)) e.hit++;
+      if (e.hit > 0) lists.push_back(std::move(e));
+    }
+  js::sort_by(lists, [](const List& x, const List& y) { return y.hit - x.hit; });
+  bool critOwned = false;
+  for (double i : owned.list()) if (tag(i, "crit")) { critOwned = true; break; }
+  Ids cands;
+  for (const List& e : lists)
+    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit"))) cands.push_back(c);
+  const std::string prefix = prefix_of(build);
+  const std::string name = commit == "ap" ? "AP" : "AD";
+  for (size_t j : wrong) {
+    Ids idl;
+    for (const Val& it : build) idl.push_back(owned_id(iid(it)));
+    Ids with = owned.list();
+    with.insert(with.end(), idl.begin(), idl.end());
+    std::optional<double> pick;
+    for (double c : cands)
+      if (!includes(idl, c) && !owned.has(c) && !clash_any(with, c)) { pick = c; break; }
+    if (!pick) continue;
+    const double id = *pick;
+    const Val was = build[j];
+    const Val it = named(recipe(id).get(0), prefix + js::num_str(220000 + id) + ".png");
+    Val row;
+    for (const Val& r : each(slotRows))
+      if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+    if (row.truthy()) {
+      Arr a{was};
+      for (const Val& x : each(row.get("alts"))) if (iid(x) != id) a.push_back(x);
+      row.set("alts", Val(slice(a, 0, 2)));
+      row.set("it", it);
+    }
+    build[j] = it;
+    typeWhy.set(it, "Your finished items are " + name + ": the rest stays " + name + " (its own players' " + name + " items).");
+    applied("stickToType");
+  }
 }
 
 void PlanRun::prep_rush() {
@@ -2330,6 +2412,7 @@ std::string PlanRun::why_of(const Val& it, size_t i0) {
   for (const Val& t : timing) if (same(t.get("item"), it)) { tm = t; break; }
   std::string b;
   if (const std::string* cw = convWhy.find(it)) b = *cw;
+  else if (const std::string* tw = typeWhy.find(it)) b = *tw;
   else if (route.truthy() && !picked.get("style").truthy()) {
     if (i < coreLen) {
       if (!route.get("need").is_null())
@@ -2750,6 +2833,7 @@ Val plan(const Val& input) {
   p.pick();
   p.sealed_build();
   p.crit_overcap();
+  p.stick_to_type();
   p.prep_rush();
   p.augment_rush();
   p.converters();
