@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.62";
+export const ENGINE_VERSION = "1.4.63";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -76,12 +76,13 @@ export const RULES: Record<string, Rule> = {
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
   nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
+  nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's core you own that the main build doesn't list. Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
   measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
   destinyFirst: { source: "data", on: true, why: "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)." },
   upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
   archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
   critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated'). Stat Anvil crit shards (game.anvilCrit) look ahead the same way (Nico 2026-11-29: adjust the build for crit from augments and/or anvils)." },
-  augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too')." },
+  augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too'). Alone, an augment flips the build only when most holders switched (over 50%: Wooglet's, Eureka, Witchful Thinking, Marksmage, Phenomenal Evil); From Downtown (23/47), Scopier Weapons (10/27) and Skilled Sniper (26/102) count only next to an off-type item you bought (Nico 2026-11-30)." },
   meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
   sealedUlt: { source: "kit rule", on: true, why: "Back To Basics seals the ultimate for good (wiki: 'your ultimate ability is permanently sealed'), so an item whose passive or haste works through the ultimate (shop text names it: Axiom Arc, Malignance, Experimental Hexplate, Zeke's Convergence, Fiendhunter Bolts) loses that part; not yet bought, it leaves the path and the slot takes the champion's next listed item. For every champion: an R passive still works, but nothing casts the ultimate. Nico asked 2026-11-28 ('Axiom shouldn't be recommended after taking back to basics')." },
   jgCrit: { source: "data", on: true, why: "On a champion whose kit deals mostly magic damage (Simulator champion file), a default build with an AD crit item (Sylas: Infinity Edge + Essence Reaver, 12% of players) is a Jeweled Gauntlet build: without a crit augment taken, the plan takes the champion's best other style. Archive (all lobbies): players building 2+ AP items add an AD crit item 13% of the time with Jeweled Gauntlet vs 4.8% without; Jeweled Gauntlet holders build Infinity Edge +15.5 pts (z 14.9, augment-item-shift.json). Nico asked 2026-11-28 ('generic crit items recommended without jeweled gauntlet')." },
@@ -155,6 +156,7 @@ export const RULES: Record<string, Rule> = {
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
   // No evidence either way: off until a test passes (Nico 2026-11-23, apply defaults).
   upgradeNext: { source: "assumption", on: false, why: "'Upgrade X' means buy X next. Off: augmentShift moves items by how much earlier holders really buy them." },
+  augmentItemsOwn: { source: "data", on: true, why: "An item an augment brings in (augmentItems, augmentShift) must be one this champion's own players build (bought: 1,000+ games and 0.5%+ of its games, the ownStyleBuild bar). The augment -> item patterns are measured over all champions, so First-Aid Kit put Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) and Windspeaker's Blessing put Moonstone and Dawncore into Mordekaiser (31 and 63). Nico 2026-11-30: 'The tag-only flips don't look right either.' Upgrade augments and the owner's picks are unaffected." },
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
@@ -1128,7 +1130,7 @@ export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264
  * doesn't). Augment-driven entries light up once you take one of their augments and come first. Armor items also
  * answer "Vs auto attacks". `proven` marks the counters that passed the mechanism test.
  */
-export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`): LitItem[] {
+export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit | null, enemies: Enemy[], taken: number[], skip: Set<number>, augName: (id: number) => string = (id) => `#${id}`, styleItems?: Set<number>): LitItem[] {
   const own = champ?.situational ?? [];
   // Measured augment -> item patterns the champion's list doesn't already have.
   const prefix = ([...(champ?.items ?? []), ...own].find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
@@ -1138,7 +1140,11 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
   const hasAd = [...(champ?.items ?? []), ...(champ?.rest ?? []), ...(champ?.full ?? [])].some((it) => it?.icon && (k.items[String(itemId(it.icon))] ?? []).includes("ad"));
   const fitsBuild = (id: number) => hasAd || taken.includes(ADAPT) || !(k.items[String(id)] ?? []).includes("ad");
   // Where the archive measured the pattern on this kind of champion, that decides (pairFits); else the type guard.
-  const fitsPair = (x: AugmentItem) => pairFits(x, champ?.typeShare) ?? fitsBuild(x.item);
+  const fitsPair0 = (x: AugmentItem) => pairFits(x, champ?.typeShare) ?? fitsBuild(x.item);
+  // augmentItemsOwn: only an item the champion's own players build (no list: as before)
+  const ownBuilt = (id: number) => !RULES.augmentItemsOwn.on || !champ?.bought?.length || k.boots.includes(ownedId(id)) || (k.recipes[ownedId(id)]?.[1] ?? 0) < 2000
+    || champ.bought.some(([i]) => ownedId(i) === ownedId(id)) || !!styleItems?.has(ownedId(id));
+  const fitsPair = fitsPair0;
   const extra: Situational[] = RULES.augmentItems.on
     ? [...AUGMENT_ITEMS]
         .sort((x, y) => y.rate - x.rate)
@@ -1158,7 +1164,7 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     for (const a of taken)
       for (const [i, v] of Object.entries(AUGMENT_SHIFT[String(a)] ?? {})) {
         const id = Number(i);
-        if (known.has(id) || skip.has(id) || !k.recipes[id] || k.boots.includes(id) || !fits(id)) continue;
+        if (known.has(id) || skip.has(id) || !k.recipes[id] || k.boots.includes(id) || !fits(id) || !ownBuilt(id)) continue;
         const sh = shiftOf(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, { pull: sh.build, by: a, sure: shiftSure(v, 0) });
       }
@@ -1257,7 +1263,10 @@ export const BUILD_CHANGERS: Record<number, string[]> = { 1029: ["onhit"], 2018:
 export const MEASURED_SWITCHES: Record<number, string> = { 1029: "onhit" };
 /** Augments after which players build the other damage type than their champion usually does (archive, z >= 4,
  *  research/type-switch/augment_type_switch.py). */
-export const TYPE_SWITCH = (typeSwitchData as unknown as { augments: Record<string, { to: "ap" | "ad"; name: string; z: number }> }).augments;
+export const TYPE_SWITCH = (typeSwitchData as unknown as { augments: Record<string, { to: "ap" | "ad"; name: string; z: number; holders: number; flipped: number }> }).augments;
+// An augment flips a build on its own only when most of its holders switched (Nico 2026-11-30: Scopier Weapons, 10 of
+// 27, switched Diana to AD); a weaker one still counts next to an off-type item you bought.
+export const typeSwitchAlone = (a: number) => { const t = TYPE_SWITCH[String(a)]; return !!t && t.flipped / t.holders > 0.5; };
 // Confirmed augment -> item follow patterns (data/augment-items.json, shared with the site's lib/build-plan.ts).
 export type AugmentItem = {
   augment: number; augmentName: string; item: number; itemName: string; rate: number; base: number; payoff: Record<string, number> | null; holders: number;
@@ -1516,11 +1525,19 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
   const ck = keyIn(picks.builds, champ);
   const styles = ck ? picks.builds![ck] : [];
   const votes: Record<string, number> = {}, because: Record<string, number> = {};
+  // nicheIntent: a niche style's trigger switches the build alone only when it converts one damage type into the other
+  // (ADAPt, escAPADe) or most of its holders switch type (typeSwitchAlone); any other trigger waits for a second signal:
+  // another of that style's triggers, or an item of that style's core you own that the main build doesn't have.
+  const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
+  const intent = (st: string, trig: number[]) =>
+    !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a)))
+    || taken.filter((a) => trig.includes(a)).length >= 2
+    || (styles.find(([y]) => y === st)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)));
   for (const id of taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (RULES.nicheBuilds.on)
       for (const [st, , , , , triggers] of styles)
-        if (triggers?.includes(id)) { votes[st] = (votes[st] ?? 0) + 3; because[st] = id; }
+        if (triggers?.includes(id) && intent(st, triggers)) { votes[st] = (votes[st] ?? 0) + 3; because[st] = id; }
     const measured = RULES.measuredReplan.on && MEASURED_SWITCHES[id] ? [MEASURED_SWITCHES[id]] : undefined;
     const strong = measured ?? (RULES.augmentReplan.on ? BUILD_CHANGERS[id] : undefined);
     for (const st of strong ?? (RULES.augmentReplan.on ? picks.styles[id] : undefined) ?? []) {
@@ -2112,7 +2129,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // an item a taken augment called for is no evidence against the path (it was the path's own advice, augPulled), but
     // it does fit a style the evidence switches to (below)
     const offTyped = off.filter((i) => pure(i) === want && !augPulled(i));
-    const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want) : [];
+    const switches = RULES.augmentTypeSwitch.on ? taken.filter((a) => TYPE_SWITCH[String(a)]?.to === want && (typeSwitchAlone(a) || offTyped.length > 0)) : [];
     const inPath = fin.filter((i) => listed.has(i)).length;
     // Only to a damage type the champion's own players build (typeShare, AramHex item buys, at least TYPE_MIN as for a
     // build style) or to one of the champion's own build styles; replay sweep 2026-11-28: Infinity Edge on Ahri switched her to a crit marksman build, Rabadon's on
@@ -2855,7 +2872,10 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // Situational: lit items in the path explain themselves; the rest become swaps (augment-driven or proven) or
   // pointers.
   const inPath = new Set(path.map((it) => itemId(it.icon)));
-  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName) : []).filter((x) => !ultGated(x));
+  // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
+  const ownStyles = picks?.builds ? picks.builds[keyIn(picks.builds, game.champ) ?? ""] ?? [] : [];
+  const styleItems = new Set(ownStyles.flatMap(([, , b, c, l]) => [...b, ...c, ...l]).map(ownedId));
+  const all = (k ? situational(champ, k, fit, game.enemies ?? [], taken, owned, augName, styleItems) : []).filter((x) => !ultGated(x));
   // Headliners that feed one situation (headlinerItems): candle shields (La Ilusion) and stronger health relics (Cafe
   // Cuties) light the champion's own anti-shield / anti-heal pick as a pointer, never a swap.
   const hlWhy: Record<string, [string, string]> = { lailusion: ["Vs shields", "La Ilusion: candles shield the enemy team."], cafecuties: ["Vs healing", "Cafe Cuties: health relics heal more."] };

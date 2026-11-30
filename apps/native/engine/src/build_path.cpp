@@ -208,7 +208,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
 }
 
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name0) {
+                const AugName& aug_name0, const NumSet* style_items) {
   const AugName aug_name = or_default_name(aug_name0);
   const Val own = arr_or_empty(champ.get("situational"));
   const Val c_items = arr_or_empty(champ.get("items")), c_rest = arr_or_empty(champ.get("rest")), c_full = arr_or_empty(champ.get("full"));
@@ -234,6 +234,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   };
   const Val recipes = k.get("recipes");
   const Val boots = k.get("boots");
+  // augmentItemsOwn: only an item the champion's own players build (no list: as before)
+  const Val bought = champ.get("bought");
+  auto own_built = [&](double id) {
+    if (!rule("augmentItemsOwn") || !(bought.is_arr() && bought.size() > 0)) return true;
+    const double o = owned_id(id);
+    if (has_num(boots, o) || js::coalesce(recipes.get(o).get(1), Val(0.0)).num() < 2000) return true;
+    for (const auto& b : bought.items()) if (owned_id(b.get(0).num()) == o) return true;
+    return style_items != nullptr && style_items->has(o);
+  };
   js::Arr extra;
   if (rule("augmentItems")) {
     js::Arr all = AUGMENT_ITEMS().items();
@@ -287,7 +296,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     for (double a : taken)
       for (const auto& [i, v] : AUGMENT_SHIFT().get(key(a)).entries()) {
         const double id = Val(i).num_coerce();
-        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id)) continue;
+        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id)) continue;
         const Shift sh = shift_of(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, Cand{sh.build, a, shift_sure(v, 0)});
       }
@@ -473,6 +482,11 @@ const std::vector<std::string>* resist_augments(double augment) {
 const Val& TYPE_SWITCH() {
   static const Val v = data("augment-type-switch").get("augments");
   return v;
+}
+
+bool type_switch_alone(double a) {
+  const Val t = TYPE_SWITCH().get(a);
+  return t.truthy() && t.get("flipped").num() / t.get("holders").num() > 0.5;
 }
 
 const Val& AUGMENT_ITEMS() {
@@ -868,11 +882,32 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   const Val styles = ck && !ck->empty() ? picks.get("builds").get(*ck) : Val::arr();
   Val votes = Val::obj(), because = Val::obj();
   auto add_vote = [&](const std::string& st, double n) { votes.set(st, js::coalesce(votes.get(st), Val(0)).num() + n); };
+  // nicheIntent (TS pickBuild): a trigger switches alone only as a type converter or when most holders switch type;
+  // otherwise a second trigger of that style, or an owned item of its core the main build doesn't list.
+  NumSet mainItems;
+  if (styles.size() > 0) {
+    const Val s0 = styles.get(0);
+    for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
+    for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
+  }
+  auto intent = [&](const std::string& st, const Val& trig) {
+    if (!rule("nicheIntent")) return true;
+    for (double a : taken)
+      if (has_val(trig, Val(a)) && (TO_AP.has(a) || TO_AD.has(a) || type_switch_alone(a))) return true;
+    int n = 0;
+    for (double a : taken) if (has_val(trig, Val(a))) ++n;
+    if (n >= 2) return true;
+    Val found;
+    for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
+    for (const auto& i : found.get(3).items())
+      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num()))) return true;
+    return false;
+  };
   for (double id : taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (rule("nicheBuilds"))
       for (const auto& row : styles.items())
-        if (has_val(row.get(5), Val(id))) {
+        if (has_val(row.get(5), Val(id)) && intent(js::to_string(row.get(0)), row.get(5))) {
           const std::string st = js::to_string(row.get(0));
           add_vote(st, 3);
           because.set(st, id);
