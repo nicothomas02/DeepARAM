@@ -99,6 +99,9 @@ struct Ability {
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
     double onHitEff = 1.0;     // the on-hit effectiveness it applies them at (Urgot W: 50%; data/onhit_effects.json)
+    int onHitRepeat = 0;       // later strikes on the same target that apply them again (Master Yi Q: 3 more marks)
+    double onHitRepeatEff = 0; // at this effectiveness (Master Yi Q: 18.75%)
+    std::string onHitSkip;     // what its own applications don't set off: slots, I = innate (Master Yi Q: Double Strike, its own cooldown cut)
     bool onHitEffect = false;  // an on-hit effect of the champion's own: applies again whenever on-hit effects are
                                // applied again (League wiki's Phantom Hit record, data/onhit_effects.json `again`)
     // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).

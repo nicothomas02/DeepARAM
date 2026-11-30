@@ -67,7 +67,26 @@ def descriptions(text):
     return " ".join(parts)
 
 
+ARITH = r"[\d.+\-*/() ]+"
+
+
+def resolve(text):
+    """The page's own variables ({{#vardefine:ohmod|75}} ... {{#var:ohmod}}) and the arithmetic built on them
+    ({{ap|75*0.25}}, {{#expr:0.25*100}}, {{fd|25}}) as plain numbers (Master Yi Q's on-hit effectiveness)."""
+    for k, v in re.findall(r"\{\{#vardefine:(\w+)\|([^{}|]*)\}\}", text):
+        text = text.replace("{{#var:%s}}" % k, v.strip())
+    num = lambda x: ("%.4f" % x).rstrip("0").rstrip(".")  # noqa: E731
+    pat = re.compile(r"\{\{(?:#expr:|ap\||fd\|)(" + ARITH + r")\}\}")
+    while True:
+        new = pat.sub(lambda m: num(eval(m.group(1), {"__builtins__": {}})) if re.fullmatch(ARITH, m.group(1)) else m.group(0),
+                      text)
+        if new == text:
+            return text
+        text = new
+
+
 def clean(s):
+    s = re.sub(r"\{\{ft\|([^|}]*)\|[^}]*\}\}", r"\1 ", s)  # {{ft|short|long}}: the short text
     s = re.sub(r"\{\{(?:tip|sti|as|nie|sbc|tt)\|([^|}]*)(?:\|[^}]*)?\}\}", r"\1", s)
     s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
     s = re.sub(r"'''?", "", s)
@@ -90,7 +109,7 @@ def applies(text):
     on-hit effects; None when it doesn't. An ability that empowers the next basic attack (Kayle E, Locke E) applies
     them through that attack, which the simulator already counts, unless it strikes more than once (Shyvana Q's second strike, Renekton W and
     Pantheon W: each strike applies them)."""
-    desc = clean(descriptions(text))
+    desc = clean(descriptions(resolve(text)))
     empowered = bool(EMPOWER.search(desc))
     for sent in re.split(r"(?<=[.!])\s", desc):
         if empowered and not SECOND.search(sent):
@@ -109,6 +128,34 @@ def applies(text):
         num = re.sub(r"\{\{[^}]*\}\}", "", m.group(1)).strip()
         return (float(num) / 100 if re.fullmatch(r"\d+(\.\d+)?", num) else None), sent.strip()
     return None
+
+
+REPEAT = re.compile(r"after the first on the same target", re.I)
+TIMES = re.compile(r"\bup to (\d+) times\b", re.I)
+
+
+def repeats(text):
+    """(count, effectiveness) when later strikes of the cast on the same target apply on-hit effects again at a lower
+    effectiveness ("Marks after the first on the same target ... apply on-hit effects, with on-hit damage reduced to
+    18.75% effectiveness", "up to 3 times": Master Yi Q against a lone target); None otherwise."""
+    desc = clean(descriptions(resolve(text)))
+    times = TIMES.search(desc)
+    for sent in re.split(r"(?<=[.!])\s", desc):
+        m = EFF.search(sent)
+        if REPEAT.search(sent) and APPLY.search(sent) and m and times and re.fullmatch(r"\d+(\.\d+)?", m.group(1).strip()):
+            return int(times.group(1)), float(m.group(1)) / 100
+    return None
+
+
+def skips(text):
+    """What the cast's own on-hit applications don't set off ("does not trigger its cooldown reduction nor grant a
+    stack of Double Strike when applying on-hit effects"): ability names ({{ai|...}}), and "its" = the ability itself."""
+    names, own = [], False
+    for sent in re.split(r"(?<=[.!])\s", descriptions(resolve(text))):
+        if re.search(r"\bdoes not\b", sent) and re.search(r"applying \{\{tip\|on-hit\}\}|applying on-hit", sent):
+            names += re.findall(r"\{\{ai\|([^|}]+)", sent)
+            own |= bool(re.search(r"\bits cooldown reduction\b", sent))
+    return names, own
 
 
 def phantom_lists():
@@ -146,7 +193,7 @@ def main():
             titles += [(champ, slot, f"Template:Data {WIKI_NAME.get(champ, champ)}/{f}") for f in ab.get("forms", [])]
     text = pages([t for _, _, t in titles])
 
-    out_applies, unknown, per_attack = {}, {}, {}
+    out_applies, unknown, per_attack, out_repeats, out_skips = {}, {}, {}, {}, {}
     for champ, slot, title in titles:
         res = applies(text.get(title, ""))
         if res is None or champ not in sim:
@@ -160,6 +207,13 @@ def main():
             continue
         cur = out_applies.setdefault(sim[champ], {})
         cur[slot] = max(cur.get(slot, 0.0), eff)  # forms of one slot (Elise human / spider): the one that applies
+        rep = repeats(text.get(title, ""))
+        if rep:
+            out_repeats.setdefault(sim[champ], {})[slot] = list(rep)
+        names, own = skips(text.get(title, ""))
+        sk = sorted({slot_of[(champ, n)] for n in names if (champ, n) in slot_of} | ({slot} if own else set()))
+        if sk:
+            out_skips.setdefault(sim[champ], {})[slot] = sk
 
     again, not_again = phantom_lists()
 
@@ -181,7 +235,9 @@ def main():
     # out: only effects that apply again in full count
     out = {
         "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they "
-                 "apply on-hit effects, with the on-hit effectiveness the text gives. again: champion effects the "
+                 "apply on-hit effects, with the on-hit effectiveness the text gives (page variables resolved). "
+                 "repeats: [count, effectiveness] of later strikes of the cast on the same target that apply them again "
+                 "(Master Yi Q). skips: what the cast's own applications don't set off. again: champion effects the "
                  "wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record "
                  "of which champion effects are on-hit effects); not_again: the ones it records as not interacting. "
                  "unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities "
@@ -189,6 +245,8 @@ def main():
                  "I = innate passive.",
         "fetched": time.strftime("%Y-%m-%d"),
         "applies": dict(sorted(out_applies.items())),
+        "repeats": dict(sorted(out_repeats.items())),
+        "skips": dict(sorted(out_skips.items())),
         "again": {c: [s for s in v if s not in not_slots.get(c, [])] for c, v in sorted(again_slots.items())
                   if [s for s in v if s not in not_slots.get(c, [])]},
         "not_again": dict(sorted(not_slots.items())),

@@ -228,6 +228,10 @@ def test_onhit_effects_data():
     assert oh["applies"]["MissFortune"]["Q"] == 1.0  # "applying on-attack effects to the primary ... and on-hit effects to both"
     assert "Zac" not in oh["applies"]  # Stretching Strikes "cannot critically strike nor apply on-hit effects"
     assert "Yunara" not in oh["applies"] and "Q" in oh["per_attack"]["Yunara"]  # per spread attack, not per cast
+    # Master Yi Q (Nico 2026-11-30: model it from the wiki): the page's own variables give 75% on the first mark, then
+    # 3 more marks on a lone target at 75% x 25% = 18.75%; they don't grant Double Strike stacks nor Q's own cooldown cut
+    assert oh["applies"]["MasterYi"]["Q"] == 0.75 and oh["repeats"]["MasterYi"]["Q"] == [3, 0.1875]
+    assert oh["skips"]["MasterYi"]["Q"] == ["I", "Q"] and not oh["unknown"]
 
 
 def _dps_with(run_sim, tmp_path, champ, items, aug, changes):

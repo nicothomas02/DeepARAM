@@ -612,7 +612,13 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             for (auto& a : c.abilities) {
                 const std::string slot(1, a.slot);
                 const double eff = oh["applies"][c.id][slot].asNumber(-1);
-                if (eff > 0 && a.onhitEvery == 0) { a.appliesOnHit = true; a.onHitEff = eff; }
+                if (eff > 0 && a.onhitEvery == 0) {
+                    a.appliesOnHit = true;
+                    a.onHitEff = eff;
+                    const json::Value& rep = oh["repeats"][c.id][slot];
+                    if (rep.arr.size() == 2) { a.onHitRepeat = static_cast<int>(rep.arr[0].asNumber(0)); a.onHitRepeatEff = rep.arr[1].asNumber(0); }
+                    for (const auto& k : oh["skips"][c.id][slot].arr) a.onHitSkip += k.asString();
+                }
                 for (const auto& s : oh["again"][c.id].arr)
                     if (s.asString() == slot) a.onHitEffect = true;
             }
@@ -3180,7 +3186,10 @@ private:
                     if (ch_.passives[i].abilityCdr > 0 && !ch_.passives[i].perTarget)
                         passiveState_[i].readyAt -= ch_.passives[i].abilityCdr;
             if (first && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: on-hit effects on the first target
+                onHitSkip_ = &a.onHitSkip;
                 onHitAgain(e, a.onHitEff);
+                for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
+                onHitSkip_ = nullptr;
                 onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
             }
             if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
@@ -3639,10 +3648,13 @@ private:
     // only the ones that are on-hit effects (data/onhit_effects.json), at the given effectiveness; their every-Nth
     // count counts the application on your main target (Vayne's Silver Bolts: a Phantom Hit adds a stack).
     std::map<const Ability*, int> onhitN_;
+    // While an ability applies on-hit effects: what its applications don't set off (Ability::onHitSkip).
+    const std::string* onHitSkip_ = nullptr;
+    bool skipped(char slot) const { return onHitSkip_ && onHitSkip_->find(slot) != std::string::npos; }
     std::map<const Ability*, double> vulnDotReady_;  // Vulnerability's 5 s per damage-over-time effect
     void onhitProcs(Enemy* e, bool attack, bool again = false, double eff = 1.0, bool primary = true) {
         for (const Ability* a : onhitAbilities_) {
-            if (again && (!a->onHitEffect || (!primary && a->onhitEvery > 1))) continue;
+            if (again && (!a->onHitEffect || (!primary && a->onhitEvery > 1) || skipped(a->slot))) continue;
             if (attack || again) {
                 if (++onhitN_[a] % a->onhitEvery != 0 || !e->alive) continue;
             } else if (a->onhitEvery != 1 || a->onHitEffect || !e->alive) {  // on-hit effects: onHitAgain did them
@@ -3709,7 +3721,7 @@ private:
             PassiveState& st = passiveState_[i];
             using T = Passive::Trigger;
             if (attack ? p.trigger == T::Ability : (p.trigger == T::Attack || p.trigger == T::AfterAbility)) continue;
-            if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1))) continue;
+            if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
             double& ready = p.perTarget ? st.targetReady[e->uid] : st.readyAt;
             if (t_ < ready) continue;
             if (p.belowHp > 0 && e->hp > p.belowHp * e->maxHp) continue;
