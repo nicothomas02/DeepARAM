@@ -57,7 +57,7 @@ h1 { font: 700 clamp(26px, 3.2vw, 32px)/1.1 var(--display); letter-spacing: -.02
    whole pairs instead of leaving "Patch" at the end of one line and its menu on the next. */
 .picker .pick-pair { display: inline-flex; gap: 8px; align-items: center; min-width: 0; }
 label.lbl, span.lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-/* Realistic / Simple: two joined buttons, the picked one filled. */
+/* Realistic / Perfect play: two joined buttons, the picked one filled. */
 .seg { display: inline-flex; }
 .seg button { border-radius: 0; margin-left: -1px; }
 .seg button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
@@ -257,7 +257,7 @@ fieldset.wide { grid-column: 1 / -1; }
       <span class="lbl" id="fightLbl">Fight</span>
       <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
         <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
-        <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Simple</button>
+        <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Every hit lands, both ways, and items are timed perfectly (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Perfect play</button>
       </span>
       </span>
     </div>

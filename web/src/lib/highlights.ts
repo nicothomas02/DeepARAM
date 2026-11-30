@@ -112,7 +112,7 @@ export function counts() {
 
 export const searchPages = (): SearchItem[] => [
   { group: "Pages", name: "Home", hint: "Page", href: "/" },
-  ...[...navPages(), { href: "/download", label: "Desktop app" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
+  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator/leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language
