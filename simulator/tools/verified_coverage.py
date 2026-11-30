@@ -99,7 +99,7 @@ def main():
     def level(kind, k, v):
         if (kind, k) in best:
             return best[(kind, k)][0]
-        if kind == "augment" and not (v.get("effects") or v.get("stats")):
+        if kind == "augment" and not (v.get("effects") or v.get("stats") or v.get("lifts_limit")):
             return "none"
         return "client" if v.get("confidence") == "verified" else "modeled"
 

@@ -220,7 +220,7 @@
   "ultimate_recursion": {"id": 3055, "name": "Ultimate Recursion", "rarity": "silver", "effects": {"ah_r": 50}, "confidence": "verified"},
   "ultimate_revolution": {"id": 1088, "name": "Ultimate Revolution", "rarity": "prismatic", "effects": {"r_refresh_cd": 75}, "confidence": "verified"},
   "ultimate_unstoppable": {"id": 1112, "name": "Ultimate Unstoppable", "rarity": "silver", "effects": {"r_unstoppable": 3, "r_unstoppable_cd": 8}, "confidence": "verified"},
-  "ultra_hydra": {"id": 2141, "name": "Ultra Hydra", "rarity": "prismatic", "note": "No effect in the simulator: it depends on gold, items or random augments"},
+  "ultra_hydra": {"id": 2141, "name": "Ultra Hydra", "rarity": "prismatic", "lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"], "confidence": "approx", "note": "Lets Tiamat, Profane, Ravenous and Titanic Hydra be held together, each Cleave and active its own (wiki); the free Tiamat and the quest's Ultra Hydra item are items in the build"},
   "upgrade_collector": {"id": 1320, "name": "Upgrade Collector", "rarity": "silver", "effects": {"execute": 0.025}, "requires_item": "collector", "confidence": "approx", "note": "Five executes assumed (+2.5% threshold); the Gold has no effect"},
   "upgrade_deaths_dance": {"id": 2157, "name": "Upgrade Death's Dance", "rarity": "silver", "effects": {"delay_taken": 0.1, "delay_taken__ranged": 0.05, "trig_on": 8, "trig_heal_bonus_ad": 0.25}, "requires_item": "deaths_dance", "confidence": "approx", "note": "The extra over Death's Dance: delay 30% -> 40% (ranged 10% -> 15%), takedown heal 100% -> 125% bonus AD"},
   "upgrade_immolate": {"id": 1319, "name": "Upgrade Immolate", "rarity": "silver", "note": "No effect in the simulator: it depends on gold, items or random augments"},

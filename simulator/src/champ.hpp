@@ -247,6 +247,9 @@ struct Effect {
     // Not a regular augment (data/headliners.json): a headliner's piece (pentakill, heartsteel) or a stat
     // shard (anvil). Never offered in augment slots or searched; added with --extra-augs.
     std::string headliner;
+    // Augments that lift a group's limit for some of its items (Ultra Hydra: Tiamat, Profane, Ravenous and Titanic
+    // Hydra together); each item keeps its own passives and actives, as the wiki notes.
+    std::vector<std::string> liftsItems;
     int id = 0;
     double cost = 0;
     std::vector<std::string> roles;
@@ -255,6 +258,9 @@ struct Effect {
 
 struct Rules {
     double critMult = 2.0, critOverflowAf = 0.75, asCap = 5.0;
+    // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion;
+    // 0, the default, converts first). Open question for real games: tools/stat_check.py --sim-args.
+    double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus

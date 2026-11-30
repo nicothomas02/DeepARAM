@@ -1,10 +1,10 @@
 """The Simulator's stat sheet (mayhem_sim --sheet / --sheets) and the stat conversions real games confirmed.
 
 The sheet is named as Live Client Data's championStats, so in-game readings compare one to one
-(simulator/tools/stat_check.py). The conversion tests hold what Nico's real games measured (per-minute stats of all
-10 players, 1,257 games, aggregates in /mnt/project-files/research/conversion-checks.md, 2026-11-30); each one is in
-verified_interactions.json with source "game". Open orderings (Rabadon's before escAPADe, ADAPt with Blunt Force)
-are not locked here until games settle them.
+(simulator/tools/stat_check.py). The conversion tests lock formulas whose sheet matched the game's own per-minute
+stats in Nico's archive (medians within 0.5%, stat-check-archive.md, 2026-11-30); each is in
+verified_interactions.json with source "game". Open orderings (Rabadon's before escAPADe: rule
+ap_amp_before_conversion, off) are not locked here until games settle them.
 """
 from __future__ import annotations
 
@@ -40,33 +40,41 @@ def test_sheets_answers_one_line_per_request(sim_bins):
 
 
 def test_escapade_turns_all_ap_into_ad(run_sim):
-    """Real games: AP reads 0 in 98% of 2,375 escAPADe holder-minutes, and each point of AP it took became
-    0.64 +- 0.06 AD (the simulator: 1 per 1.66 AP, then x1.15 total AD = 0.69)."""
+    """escAPADe: AP becomes bonus AD at 1 per 1.66 AP, then total AD x1.15. In real games the sheet's AD sits +0.06%
+    from the game's (median of 1,439 readings) and AP reads 0."""
     plain = _sheet(run_sim, "Ahri", "shadowflame")
     esc = _sheet(run_sim, "Ahri", "shadowflame", "escapade")
-    base = _sheet(run_sim, "Ahri", "", "escapade")
     assert esc["abilityPower"] == 0
-    per_ap = (esc["attackDamage"] - base["attackDamage"]) / plain["abilityPower"]
-    assert 0.64 - 2 * 0.06 <= per_ap <= 0.64 + 2 * 0.06, per_ap
-
-
-def test_escapade_amplifies_attack_damage(run_sim):
-    """Real games: escAPADe multiplies item AD by 1.18 +- 0.05 (the wiki: "increase your total attack damage by 15%")."""
-    gain = _sheet(run_sim, "Garen", "bf_sword")["attackDamage"] - _sheet(run_sim, "Garen")["attackDamage"]
-    esc = _sheet(run_sim, "Garen", "bf_sword", "escapade")["attackDamage"] - _sheet(run_sim, "Garen", "", "escapade")["attackDamage"]
-    assert 1.18 - 2 * 0.05 <= esc / gain <= 1.18 + 2 * 0.05, esc / gain
+    assert esc["attackDamage"] == pytest.approx((plain["attackDamage"] + 0.6 * plain["abilityPower"]) * 1.15, rel=1e-3)
 
 
 def test_adapt_leaves_attack_damage_at_base(run_sim):
-    """Real games: with ADAPt, AD reads 99.6% of base AD (median of 2,831 minutes, 350 players): all bonus AD goes."""
+    """ADAPt: all bonus AD becomes AP (1 per 0.6 AD), then AP x1.15. Real games: AD +0.43% (1,955 readings), AP 0.00%."""
     base = _sheet(run_sim, "Garen")["attackDamage"]
+    bonus = _sheet(run_sim, "Garen", "bf_sword,eclipse")["bonusAttackDamage"]
     s = _sheet(run_sim, "Garen", "bf_sword,eclipse", "adapt")
     assert s["bonusAttackDamage"] == 0 and s["attackDamage"] == pytest.approx(base)
-    assert s["abilityPower"] > 0
+    assert s["abilityPower"] == pytest.approx(bonus / 0.6 * 1.15, rel=1e-3)
 
 
 def test_blunt_force_adds_a_fifth_of_attack_damage(run_sim):
-    """Real games: +22% +- 1.3% of base plus item AD (415 players without a converter); the simulator: +20%."""
+    """Blunt Force: total AD x1.2. Real games: the sheet's AD +0.04% from the game's (2,418 readings)."""
     plain = _sheet(run_sim, "Garen", "bf_sword")["attackDamage"]
-    blunt = _sheet(run_sim, "Garen", "bf_sword", "blunt_force")["attackDamage"]
-    assert 0.22 - 2 * 0.013 <= blunt / plain - 1 <= 0.22 + 2 * 0.013, blunt / plain - 1
+    assert _sheet(run_sim, "Garen", "bf_sword", "blunt_force")["attackDamage"] == pytest.approx(plain * 1.2, rel=1e-3)
+
+
+def test_rabadons_amplifies_all_ability_power(run_sim):
+    """Rabadon's: total AP x1.3. Real games: the sheet's AP 0.00% from the game's (8,679 readings)."""
+    rod = _sheet(run_sim, "Ahri", "shadowflame")["abilityPower"]
+    cap = _sheet(run_sim, "Ahri", "rabadons")["abilityPower"]
+    both = _sheet(run_sim, "Ahri", "shadowflame,rabadons")["abilityPower"]
+    assert both == pytest.approx((rod + cap / 1.3) * 1.3, rel=1e-3)
+
+
+def test_ultra_hydra_lets_hydras_stack(run_sim):
+    """Ultra Hydra (wiki): Tiamat, Profane, Ravenous and Titanic Hydra can be held together, each with its own Cleave
+    and active. Real Mayhem inventories hold such pairs; without the augment they stay one per build."""
+    s = _sheet(run_sim, "Darius", "profane_hydra,ravenous,tiamat", "ultra_hydra")
+    assert s["attackDamage"] == pytest.approx(_sheet(run_sim, "Darius")["attackDamage"] + 55 + 65 + 25, abs=40)
+    p = run_sim("mayhem_sim", ["--champ", "Darius", "--items", "profane_hydra,ravenous", "--sheet"])
+    assert p.returncode != 0 and "can't be bought together" in p.stderr

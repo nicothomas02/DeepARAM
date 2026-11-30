@@ -352,7 +352,7 @@ def other_augment(aid, entry, kiwi, names):
         a.pop("effects", None)
         a["note"] = "No effect in the simulator: its values couldn't be read"
         return a
-    for k in ("spell_bind", "requires_item"):
+    for k in ("spell_bind", "requires_item", "lifts_limit"):
         if k in spec:
             a[k] = spec[k]
     a["confidence"] = "approx" if spec.get("note") else "verified"

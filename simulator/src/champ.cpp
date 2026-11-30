@@ -85,6 +85,7 @@ std::map<std::string, Effect> loadEffects(const json::Value& obj, const char* de
         e.group = v["group"].asString();
         e.bind = v["spell_bind"].asString();
         e.headliner = v["headliner"].asString();
+        for (const auto& it : v["lifts_limit"].arr) e.liftsItems.push_back(it.asString());
         out[key] = e;
     }
     return out;
@@ -517,6 +518,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.abyssManaRegen = ruleValue(r, "howling_abyss_mana_regen", 0.001);
     lib.rules.critOverflowAf = ruleValue(r, "crit_overflow_adaptive_per_percent", 0.75);
     lib.rules.asCap = ruleValue(r, "attack_speed_cap", 5.0);
+    lib.rules.ampBeforeConvert = ruleValue(r, "ap_amp_before_conversion", 0.0);
     lib.rules.mayhemHpMelee = ruleValue(r, "mayhem_health_melee", 600);
     lib.rules.mayhemHpRanged = ruleValue(r, "mayhem_health_ranged", 400);
     lib.rules.mayhemResistMelee = ruleValue(r, "mayhem_resists_melee", 15);
@@ -979,7 +981,14 @@ void Library::validate(const Build& b) const {
         if (!items.count(i)) throw std::runtime_error("unknown item '" + i + "'");
     for (size_t i = 0; i < b.items.size(); ++i)
         for (size_t j = i + 1; j < b.items.size(); ++j)
-            if (!items.at(b.items[i]).group.empty() && items.at(b.items[i]).group == items.at(b.items[j]).group)
+            if (!items.at(b.items[i]).group.empty() && items.at(b.items[i]).group == items.at(b.items[j]).group &&
+                !std::any_of(b.augments.begin(), b.augments.end(), [&](const std::string& a) {
+                    const auto it = augments.find(a);
+                    if (it == augments.end()) return false;
+                    const auto& l = it->second.liftsItems;
+                    return std::find(l.begin(), l.end(), b.items[i]) != l.end() &&
+                           std::find(l.begin(), l.end(), b.items[j]) != l.end();
+                }))
                 throw std::runtime_error(items.at(b.items[i]).name + " and " + items.at(b.items[j]).name +
                                          " can't be bought together");
     for (const auto& a : b.augments)
@@ -1477,7 +1486,11 @@ private:
         // AP that grows with level (Witchful Thinking: ap_min at level 1 up to ap_max at 18).
         if (get(fx_, "ap_max") > 0) ap_ += get(fx_, "ap_min") + (get(fx_, "ap_max") - get(fx_, "ap_min")) * std::min(1.0, (sc_.level - 1) / 17.0);
         // Converting one damage stat into the other (escAPADe, ADAPt).
-        if (get(fx_, "ap_to_ad") > 0) { bonusAd_ += ap_ * get(fx_, "ap_to_ad"); ap_ = 0; }
+        if (get(fx_, "ap_to_ad") > 0) {
+            const double amp = rules_.ampBeforeConvert > 0 ? 1.0 + get(fx_, "ap_amp") : 1.0;
+            bonusAd_ += ap_ * amp * get(fx_, "ap_to_ad");
+            ap_ = 0;
+        }
         if (get(fx_, "ad_to_ap") > 0) { ap_ += bonusAd_ * get(fx_, "ad_to_ap"); bonusAd_ = 0; }
         // Draw Your Sword: melee, with stats that grow with the range given up (most from 500 range up).
         double sword = 0;

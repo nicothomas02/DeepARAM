@@ -15,6 +15,11 @@ any other item or augment the Simulator doesn't model is skipped (and counted).
 Usage:
   python3 tools/stat_check.py READINGS.jsonl [...] [--out report.md] [--min-readings 3] [--tol 0.03]
 
+Known differences that are not model errors: Glass Cannon caps current Health at 70% (the game's maxHealth stays
+whole; the sheet carries the cap), stacking and out-of-combat effects (Outlaw's Grit, Titan's Resolve, Homeguard,
+Hubris) the sheet holds at their fight values, augments the Simulator gives no effect, and small real AP on AD
+builds (-100% abilityPower rows).
+
 Prints and writes aggregates only (per stat and per item or augment), never a reading, so it can run on private
 game logs. Readings mid-fight carry temporary buffs and in-fight stacks the sheet leaves out (it is the start of a
 fight), so misses are judged on medians over several readings, not one.
@@ -23,6 +28,7 @@ import argparse
 import collections
 import json
 import os
+import shlex
 import statistics
 import subprocess
 import sys
@@ -37,8 +43,10 @@ STATS = {
     "maxHealth": "rel", "armor": "rel", "magicResist": "rel", "abilityHaste": "abs", "physicalLethality": "abs",
     "lifeSteal": "abs", "omnivamp": "abs", "moveSpeed": "rel",
 }
-# Items the Simulator leaves out on purpose: trinkets, wards, consumables (no stats in a fight).
-IGNORED_ITEMS = {3340, 3363, 3364, 2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3513}
+# Items the Simulator leaves out on purpose: trinkets, wards, consumables (no stats in a fight), and Mayhem's
+# Stat Bonus anvil (6032: its hat stays in the slot; the stat it rolled is unknown, so such readings carry noise) and
+# Cappa Juice (2141, does nothing).
+IGNORED_ITEMS = {3340, 3363, 3364, 2003, 2031, 2033, 2055, 2138, 2139, 2140, 2150, 2151, 2152, 3513, 6032, 2141}
 
 
 def key_maps():
@@ -77,9 +85,9 @@ def to_request(r, maps):
     return {"champ": r["champ"], "level": int(r.get("level") or 18), "items": items, "augs": augs}, None
 
 
-def sheets(requests, sim):
+def sheets(requests, sim, extra=()):
     text = "".join(json.dumps(q) + "\n" for q in requests)
-    out = subprocess.run([sim, "--sheets", "-"], input=text, capture_output=True, text=True, cwd=SIM_DIR, check=True)
+    out = subprocess.run([sim, *extra, "--sheets", "-"], input=text, capture_output=True, text=True, cwd=SIM_DIR, check=True)
     return [json.loads(line) for line in out.stdout.splitlines()]
 
 
@@ -96,6 +104,8 @@ def main():
     ap.add_argument("--out", help="also write the report here (Markdown)")
     ap.add_argument("--min-readings", type=int, default=3, help="readings an item or augment needs to be judged")
     ap.add_argument("--tol", type=float, default=0.03, help="relative miss that counts as a mismatch (abs: x100)")
+    ap.add_argument("--sim-args", default="", help='extra mayhem_sim options for a variant, e.g. '
+                    '"--rules data/variant.json" or "--game-data DIR"')
     ap.add_argument("--all", action="store_true", help="also list every item and augment's medians, misses or not")
     args = ap.parse_args()
 
@@ -113,7 +123,7 @@ def main():
             pairs.append((r, q))
         else:
             skipped[why] += 1
-    answers = sheets([q for _, q in pairs], args.sim) if pairs else []
+    answers = sheets([q for _, q in pairs], args.sim, shlex.split(args.sim_args)) if pairs else []
 
     per_stat = collections.defaultdict(list)
     per_object = collections.defaultdict(lambda: collections.defaultdict(list))

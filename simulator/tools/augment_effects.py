@@ -512,6 +512,11 @@ SPEC = {
                        "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration")},
            "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
                    "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
+    # Ultra Hydra: Tiamat, Profane, Ravenous and Titanic Hydra together, each Cleave and active its own (wiki notes).
+    # The free Tiamat shows in the inventory as an item; the quest's Ultra Hydra item is its own item.
+    2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
+           "note": "lets Tiamat, Profane, Ravenous and Titanic Hydra be held together, each Cleave and active its own "
+                   "(wiki); the free Tiamat and the quest's Ultra Hydra item are items in the build"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.
@@ -520,7 +525,7 @@ NOT_MODELED = {
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
-                                       2095, 2128, 2141, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
+                                       2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
