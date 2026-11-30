@@ -13,7 +13,7 @@ import { woundsFit, type Situation } from "./situations";
 import { championTraits } from "./why-best";
 import { buyingOrder, restOfBuild, rushParts, startFirst, starterFits, styleCores, upgradeSwaps } from "./build-plan";
 import { augmentSwaps, type AugmentSwap } from "./augment-swaps";
-import { mustHave, OWNER_AUGMENT_ITEMS, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
+import { mustHave, TO_AD, TO_AP, TYPE_MIN } from "./engine/build-engine";
 import { damageTypes } from "./damage-types";
 
 import { orderedCores } from "./champion-history";
@@ -652,7 +652,6 @@ export function championPage(alias: string): ChampionPage | null {
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
           typeShare,
-          OWNER_AUGMENT_ITEMS[alias.toLowerCase().replace(/[^a-z]/g, "")],
         ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {
@@ -677,6 +676,7 @@ export function championPage(alias: string): ChampionPage | null {
   const niches = readRepoJson<{ champions: Record<string, Archetype[]> }>("data/estimates/niche_builds.json")?.champions[String(id)] ?? [];
   const archetypes = archetypes0.length ? [...archetypes0, ...niches.filter((n) => !archetypes0.some((a) => a.style === n.style))] : [];
   const known = (i: number) => (all.has(i) ? i : ([...all.keys()].find((k) => base10k(k) === base10k(i)) ?? i));
+  const bought = (i: number) => known(boughtForm(i) !== i % 10000 ? boughtForm(i) : i);
   // A build no listed start fits (the feeds list starts per champion, not per build: AP Amumu, crit Shaco) takes the
   // most common start of players whose first Legendary is the build's first item, when it fits (estimated;
   // data/estimates/first_item_starts.py, Nico 2026-11-24: "find solutions for missing/empty data").
@@ -755,7 +755,9 @@ export function championPage(alias: string): ChampionPage | null {
           if (a === mainArch)
             return { style: a.style, share: buyShare(a), games: a.games, winRate: a.win_rate, deepScore: sc.deepScore ?? 50, main: true,
               core: core[0], start: cardStart, situational: situationalItems(core[0], single, full, traits), augmentSwaps: swapsFor(core[0]), rush: rushParts(core[0].items[0], itemRecipe), augments: augs, skills: skillsFor(a.style) };
-          const coreIds = (a.core ?? []).map(known);
+          // A style's items in the form you buy (Karma's enchanter core listed Diadem of Songs, which only Whispering Circlet
+          // turns into; the main core already reads the bought form, card-score boughtForm).
+          const coreIds = [...new Set((a.core ?? []).map(bought))];
           // A style whose core already holds boots (Bel'Veth: Gluttonous Greaves) gets no second pair.
           const coreHasBoots = coreIds.some((i) => itemTier(i) === "boots");
           const bootsId = noBoots || coreHasBoots ? undefined : a.boots?.[0] !== undefined ? known(a.boots[0]) : undefined;
@@ -766,7 +768,7 @@ export function championPage(alias: string): ChampionPage | null {
           // that core (restOfBuild) when the style names too few (champion audit 2026-11-28: crit Bel'Veth showed seven
           // items, its 3-item core + boots + 3 later; fighter Ezreal four, no later items).
           const room = Math.max(0, 6 - ordered.length - (bootsId !== undefined ? 1 : 0));
-          const fromLater = withoutClashes((a.later ?? []).map(known).filter((i) => !ordered.includes(i)), ordered).slice(0, room);
+          const fromLater = withoutClashes([...new Set((a.later ?? []).map(bought))].filter((i) => !ordered.includes(i)), ordered).slice(0, room);
           const filled = [...fromLater, ...withoutClashes(restOfBuild([...ordered, ...fromLater], bootsId, full, isBoots), [...ordered, ...fromLater])].slice(0, room);
           const c0: ItemRow = { ...row, items: ordered, rest: filled };
           const c: ItemRow = withLater(c0);

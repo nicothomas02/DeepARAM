@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { adminFlag } from "./admin-flag";
 import type { SynergyPair } from "./synergy-picks";
 
-// The owner view (Nico 2026-11-27): augment win-rate points stay off the public site (lib/augment-policy.ts), and the
+// The owner view (Nico 2026-11-27; raw win rates back for the owner 2026-11-30): augment win-rate points stay off the public site (lib/augment-policy.ts), and the
 // signed-in owner gets them back from /api/owner/points (lib/owner-points.ts builds them). Pages render the public
 // version; for the owner, these hooks fetch the numbers after load and the components put them back in.
 
@@ -12,19 +12,23 @@ type N = number | null;
 
 export type OwnerPoints = {
   /** Tier List augments tab: augment id -> win rate boost, lead over its rarity's average (for the DeepScore hover),
-   *  how much the boost varies by champion, and the champion with the biggest boost. Fractions. */
-  tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null }>;
-  /** Augment pages: id -> DeepScore lead, best champions by boost [alias, boost], and each champion's synergy score. */
-  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number> }>;
-  /** Champion pages: alias -> each augment's [boost, DeepScore lead (pooled), DeepScore lead (live patch only)], and the
+   *  how much the boost varies by champion, the champion with the biggest boost, and the live win rate. Fractions. */
+  tierList: Record<string, { lift: N; edge: N; spread: N; best: string | null; wr: N }>;
+  /** Augment pages: id -> DeepScore lead, best champions by boost [alias, boost], each champion's synergy score, and the
+   *  live win rate with its rank among all augments. */
+  augments: Record<string, { edge: N; best: [string, N][]; champions: Record<string, number>; wr: N; rank: N }>;
+  /** Champion pages: alias -> each augment's [boost, DeepScore lead (pooled), DeepScore lead (live patch only), estimated
+   *  win rate on this champion], and the
    *  synergy pairs' points [a, b, points, then the two pick-order points when order matters]. */
-  champions: Record<string, { rows: Record<string, [N, N, N]>; pairs: [number, number, number, ...number[]][] }>;
+  champions: Record<string, { rows: Record<string, [N, N, N, N?]>; pairs: [number, number, number, ...number[]][] }>;
   /** Patches page scorecard: from-patch -> augment [DeepScore picks' lead, most picked's lead] (fractions). */
   patches: Record<string, [number, number]>;
+  /** Home: the Chef's Special core's win rate. */
+  home: { chef: N };
 };
 
 export type OwnerView = keyof OwnerPoints;
-type Slice<V extends OwnerView> = V extends "tierList" | "patches" ? OwnerPoints[V] : OwnerPoints[V][string];
+type Slice<V extends OwnerView> = V extends "tierList" | "patches" | "home" ? OwnerPoints[V] : V extends "augments" | "champions" ? OwnerPoints[V][string] : never;
 
 const cache = new Map<string, Promise<unknown>>();
 

@@ -184,19 +184,21 @@ inline const NumSet STACKING{6697, 3084, 3070, 3004, 3003, 3119};
 inline const NumSet BACK_TO_BASICS{1004, 4};
 inline const NumSet TO_AP{1205, 205};
 inline const NumSet TO_AD{1206, 206};
+/** TRANSMUTE[id] is set: Transmute Gold/Prismatic/Chaos or Pandora's Box (a random draw, not a choice). */
+bool is_transmute(double id);
 inline const NumSet CRIT_AUGMENTS{1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009};
-inline const StrSet CRIT_CONVERTERS{"yasuo", "yone"};
+/** CRIT_CONVERTERS: kit-lists.json .critToAd (innate turns crit past 100% into AD; data/wiki/kit_lists.py). */
+const StrSet& CRIT_CONVERTERS();
+/** R_PASSIVE: kit-lists.json .rPassive (the ultimate has a passive, Riot's R text). */
+const StrSet& R_PASSIVE();
 inline const StrSet TANKY{"Vanguard", "Warden", "Juggernaut"};
 inline const StrSet VOW_OWNERS{"Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"};
-inline const StrSet PCT_HEALTH{"aatrox", "kogmaw", "reksai", "sett", "shen", "sion", "varus", "vayne", "warwick", "zac"};
 /** QUEST_ITEMS[a] (nullptr when none). */
 const Ids* quest_items(double augment);
 /** QUEST_REWARDS[a] (nullopt when none). */
 std::optional<double> quest_reward(double augment);
 /** RESIST_AUGMENTS[a] (nullptr when none). */
 const std::vector<std::string>* resist_augments(double augment);
-/** OWNER_AUGMENT_ITEMS: { aurora: { 1029: [3115] } } as a JS object. */
-const Val& OWNER_AUGMENT_ITEMS();
 /** DISABLES[a]: {kind, rule} or undefined. */
 Val disables(double augment);
 

@@ -240,6 +240,7 @@ struct PlanRun {
   std::vector<Val> timing;  // {item, because}
   RefMap<double> convSlot;
   RefMap<std::string> convWhy;
+  RefMap<std::string> typeWhy;
   NumMap<std::string> upgraded;
   int stack = -1;
   bool nearCap = false;
@@ -539,6 +540,7 @@ struct PlanRun {
   void pick();
   void sealed_build();
   void crit_overcap();
+  void stick_to_type();
   void prep_rush();
   void augment_rush();
   void converters();
@@ -869,7 +871,7 @@ void PlanRun::crit_cap() {
   critNow = critRaw > 2 ? critRaw / 100 : critRaw;
   ahead = rule("critCapAhead") && (any_taken(CRIT_AUGMENTS) || game.get("anvilCrit").num_or(0) > 0);
   overcapTable = rule("critOvercapWorth") ? CRIT_OVERCAP().get(gkey) : Val();
-  if (!(slotRows.truthy() && k.truthy() && rule("critCap") && !overcapTable.truthy() && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(gkey)))
+  if (!(slotRows.truthy() && k.truthy() && rule("critCap") && !overcapTable.truthy() && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS().has(gkey)))
     return;
   auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
   double coreCrit = 0;
@@ -1039,7 +1041,7 @@ void PlanRun::sealed_build() {
 
 // Overcap when it pays (critOvercapWorth): swap the unbought crit items whose simulator swap gains most.
 void PlanRun::crit_overcap() {
-  if (!(overcapTable.truthy() && k.truthy() && rule("critCap") && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS.has(gkey))) return;
+  if (!(overcapTable.truthy() && k.truthy() && rule("critCap") && (critNow >= 0.995 || ahead) && !CRIT_CONVERTERS().has(gkey))) return;
   auto isCrit = [&](const Val& it) { return has_str(tags(iid(it)), "crit"); };
   std::vector<size_t> open0;
   for (size_t j = 0; j < build.size(); ++j) if (!owned.has(iid(build[j])) && isCrit(build[j])) open0.push_back(j);
@@ -1085,6 +1087,86 @@ void PlanRun::crit_overcap() {
     applied(critNow >= 0.995 ? "critCap" : "critCapAhead");
   }
   if (over > done) applied("critOvercapWorth");
+}
+
+// stickToType (Nico 2026-11-30, flag review 24-31: "should stick to one path"): once two or more finished items you own
+// are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's
+// own items of the owned type (ownBuild: its players' buys of that type, at least TYPE_MIN of them, never a pooled
+// build). Exceptions (Nico): ADAPt and escAPADe convert one type into the other, and items from Pandora's Box or a
+// Transmute are random, not a choice.
+void PlanRun::stick_to_type() {
+  if (!(rule("stickToType") && k.truthy() && picks.truthy() && !picked.get("style").truthy())) return;
+  for (double a : taken) if (TO_AP.has(a) || TO_AD.has(a) || is_transmute(a)) return;
+  auto legend = [&](double i) { return cost(i) >= 2000 && !bootIds.has(i); };
+  std::vector<std::string> types;
+  for (double i : owned.list()) {
+    if (!legend(i)) continue;
+    const std::string p = pure(i);
+    if (!p.empty()) types.push_back(p);
+  }
+  bool all = types.size() >= 2;
+  for (const auto& x : types) if (x != types[0]) { all = false; break; }
+  if (!all) return;
+  const std::string commit = types[0];
+  std::vector<size_t> wrong;
+  for (size_t j = 0; j < build.size(); ++j) {
+    const double id = owned_id(iid(build[j]));
+    if (!owned.has(id) && legend(id) && !pure(id).empty() && pure(id) != commit) wrong.push_back(j);
+  }
+  if (wrong.empty()) return;
+  Want w;
+  w.is_type = true;
+  w.type = commit;
+  if (!own_build(champ0.get("bought"), picks, k, rules, w)) return;
+  // only items of the champion's own build styles that hold what you own, the ones holding most of it first; a crit
+  // item only when you own crit. Nothing fits: the item stays.
+  struct List {
+    Ids l;
+    double hit;
+  };
+  std::vector<List> lists;
+  const auto ck = key_in(picks.get("builds"), gchamp);
+  if (ck)
+    for (const Val& x : each(picks.get("builds").get(*ck))) {
+      List e{{}, 0};
+      for (const Val& i : each(x.get(3))) e.l.push_back(base(i.num()));
+      for (const Val& i : each(x.get(4))) e.l.push_back(base(i.num()));
+      for (double i : e.l) if (owned.has(i)) e.hit++;
+      if (e.hit > 0) lists.push_back(std::move(e));
+    }
+  js::sort_by(lists, [](const List& x, const List& y) { return y.hit - x.hit; });
+  bool critOwned = false;
+  for (double i : owned.list()) if (tag(i, "crit")) { critOwned = true; break; }
+  Ids cands;
+  for (const List& e : lists)
+    for (double c : e.l) if (legend(c) && pure(c) == commit && (critOwned || !tag(c, "crit"))) cands.push_back(c);
+  const std::string prefix = prefix_of(build);
+  const std::string name = commit == "ap" ? "AP" : "AD";
+  for (size_t j : wrong) {
+    Ids idl;
+    for (const Val& it : build) idl.push_back(owned_id(iid(it)));
+    Ids with = owned.list();
+    with.insert(with.end(), idl.begin(), idl.end());
+    std::optional<double> pick;
+    for (double c : cands)
+      if (!includes(idl, c) && !owned.has(c) && !clash_any(with, c)) { pick = c; break; }
+    if (!pick) continue;
+    const double id = *pick;
+    const Val was = build[j];
+    const Val it = named(recipe(id).get(0), prefix + js::num_str(220000 + id) + ".png");
+    Val row;
+    for (const Val& r : each(slotRows))
+      if (same(r.get("it"), was) || iid(r.get("it")) == iid(was)) { row = r; break; }
+    if (row.truthy()) {
+      Arr a{was};
+      for (const Val& x : each(row.get("alts"))) if (iid(x) != id) a.push_back(x);
+      row.set("alts", Val(slice(a, 0, 2)));
+      row.set("it", it);
+    }
+    build[j] = it;
+    typeWhy.set(it, "Your finished items are " + name + ": the rest stays " + name + " (its own players' " + name + " items).");
+    applied("stickToType");
+  }
 }
 
 void PlanRun::prep_rush() {
@@ -1198,7 +1280,7 @@ void PlanRun::augment_rush() {
   if (!rushed.empty()) slotRows = Val(nullptr);
 }
 
-// Converters (converterItems), owner picks (ownerAugmentItems), lean-in items (leanIn) and augmentOpens.
+// Converters (converterItems), lean-in items (leanIn) and augmentOpens.
 void PlanRun::converters() {
   if (!((rule("converterItems") || rule("leanIn")) && k.truthy() && !picked.get("style").truthy())) return;
   const bool magic = champ_magic();
@@ -1242,26 +1324,6 @@ void PlanRun::converters() {
                      {"items", Val(std::move(items))},
                      {"on", Val(true)}});
   };
-  // ownerAugmentItems: an item the owner picked for this champion with this augment joins the core first
-  const Val mine = rule("ownerAugmentItems") ? OWNER_AUGMENT_ITEMS().get(gkey) : Val();
-  for (double a : taken) {
-    const Val list = js::coalesce(mine.get(a), Val::arr());
-    for (const Val& idv : each(list)) {
-      const double id = idv.num();
-      Ids idl;
-      for (const Val& it : build) idl.push_back(iid(it));
-      Ids with = owned.list();
-      with.insert(with.end(), idl.begin(), idl.end());
-      if (includes(idl, id) || owned.has(id) || !recipe(id).truthy() || clash_any(with, id)) continue;
-      const Val it = named(recipe(id).get(0), prefix + js::num_str(220000 + id) + ".png");
-      const RefSet claimed = claimed_items();
-      const auto j = last_core_free(claimed);
-      if (!j) insert_after_core(it);
-      else swap_out(*j, it);
-      converted.push_back({it, a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Fits this augment")), Val()});
-      applied("ownerAugmentItems");
-    }
-  }
   // tankConverter: a tank build takes no converter damage item its own builds don't list (rule text above)
   Val mainStyle;
   {
@@ -2042,10 +2104,12 @@ void PlanRun::situ() {
       for (const Val& x : each(a)) if (str_in(VOW_OWNERS, x)) { owner = true; break; }
     }
     const Val allies = owner && front >= 2 ? js::coalesce(game.get("allies"), Val::arr()) : Val::arr();
+    // the ally who deals the most of a team's damage on average, if more than an even fifth (build-engine.ts vowPartner)
+    const Val dealtMap = k.get("dealt");
+    auto dealt = [&](const Val& c) { return by_key(dealtMap, c).num_or(0); };
     Val ally;
-    for (const Val& a : each(allies)) if (PCT_HEALTH.has(champ_key(sv(a.get("champ"))))) { ally = a; break; }
-    if (ally.nullish())
-      for (const Val& a : each(allies)) if (has_str(archOf(a.get("champ")), "Marksman")) { ally = a; break; }
+    for (const Val& a : each(allies))
+      if (dealt(a.get("champ")) > 0.2 && (ally.nullish() || dealt(a.get("champ")) > dealt(ally.get("champ")))) ally = a;
     const std::string prefix = prefix_of(path);
     const std::string whyv = "Pledge to " + sv(ally.get("champ")) + ": you heal 12% of their damage, and they hit " + js::num_str(front) + " frontliners hard.";
     // the champion's own Knight's Vow entry, if it has one, takes the pledge reason unless another rule already lit it
@@ -2330,6 +2394,7 @@ std::string PlanRun::why_of(const Val& it, size_t i0) {
   for (const Val& t : timing) if (same(t.get("item"), it)) { tm = t; break; }
   std::string b;
   if (const std::string* cw = convWhy.find(it)) b = *cw;
+  else if (const std::string* tw = typeWhy.find(it)) b = *tw;
   else if (route.truthy() && !picked.get("style").truthy()) {
     if (i < coreLen) {
       if (!route.get("need").is_null())
@@ -2750,6 +2815,7 @@ Val plan(const Val& input) {
   p.pick();
   p.sealed_build();
   p.crit_overcap();
+  p.stick_to_type();
   p.prep_rush();
   p.augment_rush();
   p.converters();

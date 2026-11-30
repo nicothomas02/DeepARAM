@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5 % omnivampirismu",
  "+1 level and +1 level cap": "+1 úroveň a +1 maximální úroveň",
  "+30 health per level": "+30 zdraví za úroveň",
- "+40% attack speed and +20 ability haste": "+40 % rychlosti útoku a +20 zrychlení schopností"
+ "+40% attack speed and +20 ability haste": "+40 % rychlosti útoku a +20 zrychlení schopností",
+ "Champions it helps most": "Šampioni, kterým pomáhá nejvíc",
+ "Best sticker for this champion": "Nejlepší nálepka pro tohoto šampiona",
+ "Best": "Nejlepší",
+ "Show fewer": "Zobrazit méně",
+ "Show all {n}": "Zobrazit všech {n}",
+ "Worth the same on every champion: {pts}": "Na každém šampionovi má stejnou hodnotu: {pts}"
 }

@@ -5,6 +5,7 @@ import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { styleBadges } from "@/lib/build-badges";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
@@ -866,6 +867,8 @@ export default async function ChampionPage({
     </>
   );
   // The glance row follows the card's default build (the first tab: best DeepScore).
+  // Tech and few-games badges on the style tabs (lib/build-badges.ts).
+  const badges = styleBadges(p.builds);
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
   const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
@@ -1023,6 +1026,7 @@ export default async function ChampionPage({
               tabs={p.builds.map((b, i) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
+                badges: badges[b.style]?.join(","),
                 share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
                 panel: cardTiles(
                   b.start,

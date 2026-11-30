@@ -215,8 +215,7 @@ function BuildWho({
   const names = useNames();
   const bw = data.buildWho;
   if (!bw) return null;
-  const itemName = (id: number) =>
-    names("items", id, bw.items[id]?.name ?? "");
+  const itemName = (id: number) => names("items", id, bw.items[id]?.name ?? "");
   const itemIcon = (id: number | undefined) => {
     const it = id !== undefined ? bw.items[id] : undefined;
     if (!it?.icon || id === undefined) return null;
@@ -247,12 +246,22 @@ function BuildWho({
     </RowLink>
   );
   const kinds = [
-    { kind: "antiheal" as const, title: t("Anti-heal"), item: (id: string) => bw.item[id] },
-    { kind: "fang" as const, title: itemName(SERPENTS_FANG), item: () => SERPENTS_FANG },
+    {
+      kind: "antiheal" as const,
+      title: t("Anti-heal"),
+      item: (id: string) => bw.item[id],
+    },
+    {
+      kind: "fang" as const,
+      title: itemName(SERPENTS_FANG),
+      item: () => SERPENTS_FANG,
+    },
   ];
   return (
     <section className="build-who">
-      <h3 className="tf-h">{t("Who should build anti-heal and Serpent's Fang")}</h3>
+      <h3 className="tf-h">
+        {t("Who should build anti-heal and Serpent's Fang")}
+      </h3>
       <div className="bw-grid">
         {kinds.map(({ kind, title, item }) => {
           const best = bestApplier(data, team, kind);
@@ -280,7 +289,9 @@ function BuildWho({
               </p>
               <p className="bw-row">
                 <span className="bw-label">{t("Bottom 10")}</span>
-                <span className="bw-icons">{bottom.map((id) => champ(id))}</span>
+                <span className="bw-icons">
+                  {bottom.map((id) => champ(id))}
+                </span>
               </p>
             </div>
           );
@@ -288,9 +299,9 @@ function BuildWho({
       </div>
       <p className="patch-note">
         {team.length
-          ? t(
+          ? `${t(
               "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).",
-            )
+            )} ${t("Draw Your Sword makes a ranged champion count as melee.")}`
           : t("Add your teammates above to see who should build them.")}
       </p>
     </section>

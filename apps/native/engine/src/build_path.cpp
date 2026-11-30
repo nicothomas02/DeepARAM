@@ -76,9 +76,6 @@ const char* shield_augment(const Val& a) {
   return nullptr;
 }
 const NumSet SHIELD_ITEMS{6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156};
-const StrSet HEALERS{"aatrox", "akshan", "alistar", "belveth", "briar", "drmundo", "fiddlesticks", "illaoi", "ivern", "kayn", "kled", "maokai",
-                     "milio", "nami", "nidalee", "olaf", "renataglasc", "senna", "sona", "soraka", "swain", "sylas", "taric", "trundle", "vladimir",
-                     "warwick", "yuumi", "zac", "seraphine", "darius", "fiora", "irelia", "masteryi", "udyr", "volibear", "yone"};
 struct Proven {
   const char* when;
   Ids items;
@@ -90,8 +87,6 @@ const std::vector<Proven>& PROVEN() {
   return p;
 }
 const NumSet CC_ITEMS{3111, 3140, 3139, 6035};
-const StrSet R_PASSIVE{"ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel",
-                       "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"};
 /** BUILD_CHANGERS[id] (nullptr when none). */
 const std::vector<std::string>* build_changers(double id) {
   static const NumMap<std::vector<std::string>> m = [] {
@@ -175,7 +170,8 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
     for (const auto& x : tags(e)) if (x.is_str() && x.str() == "crit") n += 1;
     if (n >= 2) crit += 1;
   }
-  for (const auto& e : list) if (HEALERS.has(champ_key(js::to_string(e.get("champ")))) || owns(e, SUSTAIN_ITEMS)) healers += 1;
+  // "Vs healing" (dormant) counts sustain items only (the hand list of healing champions is gone, Nico 2026-11-30)
+  for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
   for (const auto& e : list) if (arch_has(e, "Marksman")) marksmen += 1;
   const Val magic_v = enemy_magic(k, Val(list));
@@ -723,9 +719,18 @@ bool rush_pass(double a, double i, const Val& v) {
   return v.get(4).num_coerce() >= b.build && v.get(5).num_coerce() >= b.early;
 }
 
-const Val& OWNER_AUGMENT_ITEMS() {
-  static const Val v = Val::obj({{"aurora", Val::obj({{"1029", Val::arr({3115})}})}});
-  return v;
+static StrSet kit_list(const char* name) {
+  StrSet x;
+  for (const Val& v : data("kit-lists").get(name).items()) x.add(v.str());
+  return x;
+}
+const StrSet& CRIT_CONVERTERS() {
+  static const StrSet s = kit_list("critToAd");
+  return s;
+}
+const StrSet& R_PASSIVE() {
+  static const StrSet s = kit_list("rPassive");
+  return s;
 }
 const Val& CONVERTERS() {
   static const Val v = data("augment-converters").get("pairs");
@@ -1082,7 +1087,7 @@ std::string skill_up(const Val& order, const Val& pts, double level, const Ids& 
   const bool r_basic = max.get(3).num() >= max.get(0).num();
   bool b2b = false;
   for (double id : taken) if (BACK_TO_BASICS.has(id)) { b2b = true; break; }
-  const bool no_r = !R_PASSIVE.has(champ_key(champ)) && b2b;
+  const bool no_r = !R_PASSIVE().has(champ_key(champ)) && b2b;
   if (!r_basic) {
     const double m3 = max.get(3).num();
     std::vector<double> opens = m3 >= 4 ? std::vector<double>{1, 6, 11, 16} : js::strict_eq(max.get(3), Val(1)) ? std::vector<double>{1} : std::vector<double>{6, 11, 16};
@@ -1233,7 +1238,7 @@ struct BpItem {
 // TS: Lord Dominik's (3036) is listed twice (armor, then hp); breakpoints() keeps one row and moves it to hp only when
 // the armor check failed and the hp one passed (Object.assign keeps the row's key order).
 const std::vector<BpItem> BP_ITEMS{{3036, "armor", "ad"}, {3033, "armor", "ad"}, {6694, "armor", "ad"}, {3071, "armor", "ad"}, {3135, "mr", "ap"},
-                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"},    {4637, "hp", "ap"}};
+                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"}};
 double grow_stat(double base_, double per, double lvl) { return base_ + per * (lvl - 1) * (0.7025 + 0.0175 * (lvl - 1)); }
 const Val& PEN_DATA() {
   static const Val v = data("pen-breakpoints");

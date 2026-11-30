@@ -47,6 +47,7 @@ replay: mayhem_sim
 	$(if $(MODELS),node tools/build_models.mjs --index viewer/replay-data/index.json --out viewer/replay-data/models)
 	python3 tools/build_team_pairs.py
 	python3 tools/build_dummy_dps.py
+	python3 tools/build_sim_leaderboards.py
 	python3 tools/common_builds.py
 	python3 tools/build_item_icons.py
 	python3 ../web/scripts/build_item_sim.py
