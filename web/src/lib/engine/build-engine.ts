@@ -76,6 +76,7 @@ export const RULES: Record<string, Rule> = {
   whyBest: { source: "data", on: true, why: "One line per item, only from tested reasons: augment trigger, most players build it, kit match (10 items with held-out R2 > 0.2), what it does (estimated). Otherwise none. Nico approved 2026-11-23." },
   luckyTilt: { source: "assumption", on: true, why: "Feeling lucky: among options whose 95% ranges overlap the leader's, rarer picks get up to +0.3 points; never past a clearly better one. Nico approved 2026-11-23." },
   nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
+  nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's core you own that the main build doesn't list. Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
   measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
   destinyFirst: { source: "data", on: true, why: "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)." },
   upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
@@ -1524,11 +1525,19 @@ export function pickBuild(base0: Named[], picks: Picks | null, k: Kinds | null, 
   const ck = keyIn(picks.builds, champ);
   const styles = ck ? picks.builds![ck] : [];
   const votes: Record<string, number> = {}, because: Record<string, number> = {};
+  // nicheIntent: a niche style's trigger switches the build alone only when it converts one damage type into the other
+  // (ADAPt, escAPADe) or most of its holders switch type (typeSwitchAlone); any other trigger waits for a second signal:
+  // another of that style's triggers, or an item of that style's core you own that the main build doesn't have.
+  const mainItems = new Set(styles[0] ? [...styles[0][3], ...styles[0][4]].map(ownedId) : []);
+  const intent = (st: string, trig: number[]) =>
+    !RULES.nicheIntent.on || taken.some((a) => trig.includes(a) && (TO_AP.has(a) || TO_AD.has(a) || typeSwitchAlone(a)))
+    || taken.filter((a) => trig.includes(a)).length >= 2
+    || (styles.find(([y]) => y === st)?.[3] ?? []).some((i) => !mainItems.has(ownedId(i)) && owned.has(ownedId(i)));
   for (const id of taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (RULES.nicheBuilds.on)
       for (const [st, , , , , triggers] of styles)
-        if (triggers?.includes(id)) { votes[st] = (votes[st] ?? 0) + 3; because[st] = id; }
+        if (triggers?.includes(id) && intent(st, triggers)) { votes[st] = (votes[st] ?? 0) + 3; because[st] = id; }
     const measured = RULES.measuredReplan.on && MEASURED_SWITCHES[id] ? [MEASURED_SWITCHES[id]] : undefined;
     const strong = measured ?? (RULES.augmentReplan.on ? BUILD_CHANGERS[id] : undefined);
     for (const st of strong ?? (RULES.augmentReplan.on ? picks.styles[id] : undefined) ?? []) {

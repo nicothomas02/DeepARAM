@@ -882,11 +882,32 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   const Val styles = ck && !ck->empty() ? picks.get("builds").get(*ck) : Val::arr();
   Val votes = Val::obj(), because = Val::obj();
   auto add_vote = [&](const std::string& st, double n) { votes.set(st, js::coalesce(votes.get(st), Val(0)).num() + n); };
+  // nicheIntent (TS pickBuild): a trigger switches alone only as a type converter or when most holders switch type;
+  // otherwise a second trigger of that style, or an owned item of its core the main build doesn't list.
+  NumSet mainItems;
+  if (styles.size() > 0) {
+    const Val s0 = styles.get(0);
+    for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
+    for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
+  }
+  auto intent = [&](const std::string& st, const Val& trig) {
+    if (!rule("nicheIntent")) return true;
+    for (double a : taken)
+      if (has_val(trig, Val(a)) && (TO_AP.has(a) || TO_AD.has(a) || type_switch_alone(a))) return true;
+    int n = 0;
+    for (double a : taken) if (has_val(trig, Val(a))) ++n;
+    if (n >= 2) return true;
+    Val found;
+    for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
+    for (const auto& i : found.get(3).items())
+      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num()))) return true;
+    return false;
+  };
   for (double id : taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (rule("nicheBuilds"))
       for (const auto& row : styles.items())
-        if (has_val(row.get(5), Val(id))) {
+        if (has_val(row.get(5), Val(id)) && intent(js::to_string(row.get(0)), row.get(5))) {
           const std::string st = js::to_string(row.get(0));
           add_vote(st, 3);
           because.set(st, id);

@@ -15,7 +15,9 @@ describe("lean-in builds and augment items", () => {
     const run = (id: string, taken: number[]) => plan({ champ: champs.find((c) => c.id === id)!, kinds: k, picks, fit,
       game: { champ: id, items: [], gold: 1500, t: 540, level: 9, dead: true, allies: [], enemies: [] } as never, taken });
     const path = (id: string, taken: number[]) => run(id, taken).path.map((x) => itemId(x.icon) % 10000);
-    expect(run("Amumu", [1181]).switched).toBeTruthy(); // Heavy Hitter: 1.5 points below, simulator +2%
+    // Heavy Hitter: the lean-in holds (1.5 points below, simulator +2%), but it isn't a type converter, so alone it waits
+    // for a second signal (nicheIntent, Nico 2026-11-30)
+    expect(run("Amumu", [1181]).switched).toBeNull();
     expect(run("Ashe", [1205]).switched).toBeNull(); // ADAPt: simulator -65%
     expect(run("Senna", [1047]).switched).toBeNull(); // It's Critical: 8.6 points below enchanter
     expect(run("Qiyana", [1206]).switched).toBeTruthy(); // escAPADe: clearly wins more in real games (+7.8)
