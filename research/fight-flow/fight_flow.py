@@ -493,8 +493,8 @@ def main():
         "note": ("Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. "
                  "Lifts compare where a role's damage landed with an even spread over its enemy team's roles "
                  "(1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); "
-                 "damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Death lengths use "
-                 "each player's average death that game. Correlations in real games, not causes."),
+                 "damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Time back in a fight "
+                 "after a death is the 10th percentile, by level, of the time until the champion next kills or dies. Correlations in real games, not causes."),
     }
     with open(a.out, "w") as fh:
         json.dump(out, fh, indent=1)
