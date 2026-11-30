@@ -3,6 +3,8 @@
 // engine_cli replays calls.jsonl and must print outs.jsonl byte for byte (tests/golden_test.cpp, CI parity job).
 //
 //   node apps/native/engine/tools/golden.mjs --feeds <dir> --out <dir> [--games 2] [--seed 1] [--steps archive.json]
+//     [--calls more.jsonl]   (extra {"fn", "args"} lines with the same placeholders, e.g. the archive's offers as
+//                             rankAugments / rerollAdvice calls; any function in FNS below)
 //
 // <dir> holds the six site feeds (web/scripts/dump-feeds.ts). A call is {"fn": name, "args": [positional args]};
 // {"$feed": "damage-types"} stands for a loaded feed and {"$champ": "Ahri"} for that champion's overlay.json entry, so
@@ -23,6 +25,7 @@ const OUT = opt("out");
 const GAMES = Number(opt("games", 2));
 const SEED = Number(opt("seed", 1));
 const STEPS = opt("steps");
+const CALLS = opt("calls");
 const ENGINE = opt("engine", join(repo, "apps/desktop/ui/engine.js"));
 if (!FEEDS || !OUT) throw new Error("usage: golden.mjs --feeds <dir> --out <dir>");
 
@@ -172,6 +175,18 @@ if (STEPS) {
   }
 }
 
+// Extra calls as given (private archive offers etc., never committed): one {"fn", "args"} per line.
+let extra = 0;
+if (CALLS) {
+  for (const line of readFileSync(CALLS, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    const { fn, args } = JSON.parse(line);
+    if (!FNS[fn]) throw new Error(`--calls: unknown function ${fn}`);
+    call(fn, args);
+    extra++;
+  }
+}
+
 // The apps' own parity cases (apps/native/tests/parity.mjs): 6 champions, plan early and mid game, rankAugments, enemyMagic.
 const appEnemies = [{ champ: "Ahri", items: [] }, { champ: "Garen", items: [3068] }, { champ: "Lux", items: [] }, { champ: "Jinx", items: [3031] }, { champ: "Leona", items: [] }];
 for (const name of ["Caitlyn", "Ahri", "Garen", "Nami", "Kaisa", "Sion"]) {
@@ -186,5 +201,5 @@ call("enemyMagic", [K, appEnemies.slice(0, 3)]);
 
 writeFileSync(join(OUT, "calls.jsonl"), calls.join("\n") + "\n");
 writeFileSync(join(OUT, "outs.jsonl"), outs.join("\n") + "\n");
-writeFileSync(join(OUT, "meta.json"), JSON.stringify({ engine: E.ENGINE_VERSION, calls: calls.length, games: GAMES, seed: SEED, steps: !!STEPS }, null, 1) + "\n");
+writeFileSync(join(OUT, "meta.json"), JSON.stringify({ engine: E.ENGINE_VERSION, calls: calls.length, games: GAMES, seed: SEED, steps: !!STEPS, extra }, null, 1) + "\n");
 console.log(`golden: ${calls.length} calls, engine ${E.ENGINE_VERSION} -> ${OUT}`);
