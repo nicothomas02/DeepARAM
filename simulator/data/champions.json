@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-30T23:08:36+00:00",
+  "built_at": "2026-11-30T23:34:42+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -241,7 +241,10 @@
    "notes": [],
    "kit": {
     "stats": {
-     "omnivamp": 0.2
+     "omnivamp": 0.16
+    },
+    "effects": {
+     "omnivamp_per_bonus_hp": 0.00013
     }
    }
   },
@@ -1513,7 +1516,13 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "ability_vamp": 0.2,
+     "ability_vamp_per_lifesteal": 0.5
+    }
+   }
   },
   {
    "id": "Amumu",
@@ -3654,7 +3663,18 @@
       "ARAM:SlowDuration",
       "ARAM:StunDuration"
      ],
-     "notes": []
+     "notes": [
+      "hand override: Cosmic Binding stuns only if the bolt goes on to hit a second enemy or a wall within about 300 units behind the first (wiki); otherwise the first target is slowed 60% for 2 s (game files SlowAmountPercentage, SlowDuration)"
+     ],
+     "wall_stun": {
+      "reach": 300,
+      "or_second_hit": true,
+      "else": {
+       "type": "slow",
+       "duration": 2.0,
+       "amount": 0.6
+      }
+     }
     },
     {
      "slot": "W",
@@ -4821,6 +4841,15 @@
      "rank": 5,
      "cooldown": 10.0,
      "cast_time": 0.0,
+     "heal": {
+      "scaling": {
+       "const": 112.0,
+       "bonus_hp": 0.05
+      }
+     },
+     "heal_dealt": {
+      "const": 0.4
+     },
      "targeting": "Direction",
      "area": "line",
      "duration": 5.0,
@@ -4934,8 +4963,18 @@
       "ARAM:DRPercent"
      ],
      "notes": [
-      "hand override: Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one"
-     ]
+      "hand override: Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s)"
+     ],
+     "wall_stun": {
+      "reach": 575,
+      "hits": [
+       "WallHitDamage"
+      ],
+      "else": {
+       "type": "knockup",
+       "duration": 0.32
+      }
+     }
     },
     {
      "slot": "R",
@@ -6276,6 +6315,10 @@
      "rank": 5,
      "cooldown": 5.0,
      "cast_time": 0.75,
+     "heal_missing": {
+      "share": 0.17,
+      "max_hits": 3
+     },
      "cost": 45.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -6933,6 +6976,15 @@
      "rank": 3,
      "cooldown": 120.0,
      "cast_time": 0.0,
+     "heal_missing": {
+      "share": 0.25
+     },
+     "heal_over": {
+      "scaling": {
+       "max_hp": 0.6
+      },
+      "duration": 10.0
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 10.0,
@@ -8213,6 +8265,9 @@
      "cooldown": 8.0,
      "cast_time": 0.0,
      "lock": 2.0,
+     "heal_dealt": {
+      "const": 0.55
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -8250,7 +8305,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Bountiful Harvest heals from the pre-mitigation damage (wiki), not the damage dealt"
+     ],
+     "heal_of_listed": true
     },
     {
      "slot": "E",
@@ -9213,6 +9271,15 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0.0,
+     "heal": {
+      "scaling": {
+       "const": 145.0,
+       "ap": 0.9
+      }
+     },
+     "heal_missing": {
+      "share": 0.13
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -9806,7 +9873,22 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: GNAR! knocks enemies up to 590 units in the direction Gnar picks; into a wall they are stunned and take 50% more (WallDamage replaces Damage, so a third of it on top), otherwise slowed 45% for 1.75 s (wiki, game files RSlowPercent, RCCDuration)"
+     ],
+     "wall_stun": {
+      "reach": 590,
+      "aim": "free",
+      "hits": [
+       "WallDamage"
+      ],
+      "weight": 0.3333,
+      "else": {
+       "type": "slow",
+       "duration": 1.75,
+       "amount": 0.45
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -10628,6 +10710,7 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0,
+     "heal_dealt": null,
      "cost": 70.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -10656,7 +10739,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s"
+      "hand override: Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s; the tooltip's heal share is that same buff, so the parsed heal_dealt is dropped"
      ],
      "buff": {
       "duration": 4,
@@ -23169,6 +23252,10 @@
       "type": "knockup",
       "duration": 0.75
      },
+     "heal_dealt": {
+      "const": 0.2,
+      "crit": 0.1
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23214,7 +23301,12 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "lifesteal_per_crit": 0.2
+    }
+   }
   },
   {
    "id": "Nocturne",
@@ -24931,7 +25023,15 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Heroic Charge carries the target up to 400 units; the stun and the second tackle damage only on hitting a wall (wiki); the carry's own airborne time is not in the files, so none is counted"
+     ],
+     "wall_stun": {
+      "reach": 400,
+      "hits": [
+       "TackleDamage"
+      ]
+     }
     },
     {
      "slot": "R",
@@ -32607,6 +32707,15 @@
       "duration": 2.0,
       "amount": 0.4
      },
+     "heal": {
+      "scaling": {
+       "const": 50.0
+      }
+     },
+     "heal_missing": {
+      "share": 0.07,
+      "max_hits": 1
+     },
      "cost": 34.0,
      "targeting": "LocationClamped",
      "area": "aoe",
@@ -34335,7 +34444,15 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Frozen Domain (game files ASBonus, MSBonus, HealingBonus; wiki): 110% attack speed, 52% move speed and 25% more healing while Trundle stands in the 8-second area; he fights inside it, so the whole duration counts (as Viego's Mist)"
+     ],
+     "buff": {
+      "duration": 8,
+      "as": 1.1,
+      "ms_pct": 0.52,
+      "heal_amp": 0.25
+     }
     },
     {
      "slot": "E",
@@ -36037,8 +36154,18 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Condemn wall-collision damage is the alternative (bonus) value, not an extra hit"
-     ]
+      "hand override: Condemn wall-collision damage is the alternative (bonus) value, not an extra hit; Condemn knocks back 475 units and stuns (with bonus damage) only if the target hits a wall (wiki); otherwise the knockback's flight (475 at 2000 speed, 0.24 s)"
+     ],
+     "wall_stun": {
+      "reach": 475,
+      "hits": [
+       "EmpoweredDamageTT"
+      ],
+      "else": {
+       "type": "knockup",
+       "duration": 0.24
+      }
+     }
     },
     {
      "slot": "R",
@@ -38119,6 +38246,9 @@
      "cooldown": 6.0,
      "cast_time": 0.0,
      "lock": 0.25,
+     "heal_dealt": {
+      "const": 0.75
+     },
      "cost": 100.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -38222,6 +38352,9 @@
      "cc": {
       "type": "suppress",
       "duration": 1.5
+     },
+     "heal_dealt": {
+      "const": 1.0
      },
      "cost": 100.0,
      "targeting": "Location",
@@ -39813,6 +39946,14 @@
      "rank": 5,
      "cooldown": 4.0,
      "cast_time": 0.0,
+     "heal": {
+      "scaling": {
+       "const": 68.0
+      }
+     },
+     "heal_missing": {
+      "share": 0.08
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -40709,6 +40850,7 @@
      "rank": 3,
      "cooldown": 80.0,
      "cast_time": 0.5,
+     "heal_dealt": null,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -40738,7 +40880,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Grim Deliverance heals 33% of its damage per champion hit"
+      "hand override: Grim Deliverance heals 33% of its damage per champion hit; the parsed heal_dealt is dropped since this flat heal already is the game's (bugged, wiki) 33% of listed damage"
      ],
      "heal": {
       "scaling": {

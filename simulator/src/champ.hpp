@@ -72,6 +72,17 @@ struct Ability {
     double shieldDuration = 0;
     double cost = 0;           // mana or energy per cast
     Bag heal;                  // Health restored to yourself when cast (its scaling)
+    // Heals read from the tooltip's <healing> text: a share of the damage this cast deals (Fiddlesticks W,
+    // Warwick Q), a share of your missing Health (Darius Q, Gangplank W), once per cast or per champion hit up to
+    // healMissingMax hits (healOnHit: the flat heal too needs a hit), and a heal over time (Dr. Mundo R).
+    Bag healDealt;
+    bool healOfListed = false;  // the share is of the damage before resists, not what was dealt
+    double healMissing = 0;
+    int healMissingMax = 0;
+    bool healOnHit = false;
+    Bag healOver;
+    double healOverDuration = 0;
+    bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
@@ -154,7 +165,16 @@ struct Ability {
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
     Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
-    bool toTerrain = false;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
+    bool toTerrain = false;
+    // A knockback that stuns only into a wall (Vayne E, Poppy E, Gnar R, Bard Q): the stun, and wallHits (bonus
+    // damage on impact), land only when a lane wall lies within wallReach behind the target, pushed away from
+    // where the cast started (wallFree: in the direction the caster picks, so the nearest wall); wallOrSecond also
+    // when the cast hits a second enemy (Bard Q). Otherwise elseCc, if any (the knockback's airborne, a slow).
+    double wallReach = 0;
+    bool wallFree = false, wallOrSecond = false;
+    std::string elseCc;
+    double elseCcDuration = 0, elseCcSlow = 0;
+    std::vector<Hit> wallHits;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
     bool missingIsolated = false;  // the missing-Health bonus only on an immobilized target or a lone hit (Hwei's Severing Bolt)
     bool placeholder = false;     // a slot kept empty until the kit fills it mid-fight (Viego's possessions, Aphelios' off-hand)
     // A summon that fights on its own for petDuration seconds: an attack every 1/petAs seconds on your

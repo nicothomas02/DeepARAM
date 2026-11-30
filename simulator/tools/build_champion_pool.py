@@ -479,6 +479,7 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
     durations = [v for k, v in ev.values.items() if "duration" in k and v]
     duration = float(durations[0][min(rank, len(durations[0]) - 1)]) if durations else 0.0
     buffs = parse_buffs(body, ev)
+    more_heal = parse_heal_more(body, ev)
     targeting = (spell.get("mTargetingTypeData") or {}).get("__type", "")
     area = "aoe" if targeting in AOE_TARGETING else "line" if targeting in LINE_TARGETING else "single"
     return {
@@ -489,7 +490,8 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **cast_timing(spell, rank, targeting),
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
-        **({"heal": hl} if (hl := parse_heal(body, ev)) else {}),
+        **({"heal": hl} if (hl := parse_heal(body, ev) or more_heal[1]) else {}),
+        **more_heal[0],
         **({"buff": bf} if (bf := buffs[0]) else {}),
         **({"passive_stats": buffs[1]} if buffs[1] else {}),
         # a heal or shield the text says can go to allies (Moonstone, Helia and Ardent react to those); self-only
@@ -773,6 +775,87 @@ def parse_heal(body, ev):
             continue
         return {"scaling": round_lin(lin)}
     return None
+
+
+REF_OR_NUM = r"(?:@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.{}]+?)(?:\*(-?[0-9.]+))?@|\b(\d+(?:\.\d+)?)(?=%))"
+HEAL_DEALT = re.compile(REF_OR_NUM + r"\s*%?\s*(?:\(\+[^)]*\)\s*)?of (?:all |the )?(?:post-mitigation )?damage(?! taken)", re.I)
+HEAL_MISSING = re.compile(REF_OR_NUM + r"\s*%\s*(?:of (?:his|her|its|their) )?missing Health", re.I)
+HEAL_MAX_HP = re.compile(REF_OR_NUM + r"\s*%\s*(?:of (?:his|her|its|their) )?max(?:imum)? Health", re.I)
+
+
+def heal_share(m, ev):
+    """A heal's share (0-1) from a REF@...@ or a literal number before '%': a *100 display or a percent calc
+    already holds the fraction; otherwise the shown number is a percent."""
+    if m.group(3):
+        return Lin({"const": float(m.group(3)) / 100})
+    lin, is_pct = ev.calc(m.group(1))
+    if lin is None:
+        return None
+    if m.group(2) or is_pct:
+        return lin
+    shown_pct = m.string[m.end(1):m.end(1) + 3].lstrip("@").startswith("%")
+    return lin.scale(0.01) if shown_pct or lin.const() > 1.5 else lin
+
+
+def parse_heal_more(body, ev):
+    """The self-heals parse_heal leaves out, from each <healing> text: a share of the ability's damage
+    (heal_dealt), a share of missing Health (heal_missing: per champion hit up to max_hits when the text says
+    "per enemy champion ... up to a max of", one hit when it says "On champion hit", else once per cast) and a
+    share of max Health restored over a duration (heal_over). Passive parts (the kit's, not the cast's),
+    alternative forms ("Instead") and heals for allies only are skipped. Returns (fields, flat heal or None):
+    the flat heal written beside a missing-Health share (Gangplank W), which parse_heal skips."""
+    out, flat = {}, None
+    for m in HEAL_TAG.finditer(body):
+        t = m.group(1)
+        before = re.split(r"(?<=[.!?])\s+|<br\s*/?>", body[:m.start()])[-1]
+        so_far = plain_text(body[:m.start()])
+        after = body[m.end():m.end() + 120]
+        if (so_far.rfind("Passive") > so_far.rfind("Active") or re.search(r"Instead|^\s*Allies", plain_text(before))
+                or re.match(r"\s*to (?:them|allies|\w+ allies)", plain_text(after))):
+            continue
+        if (d := HEAL_DEALT.search(t)) and "heal_dealt" not in out:
+            lin = heal_share(d, ev)
+            if lin is not None and (lin.const() > 0 or not lin.is_const()):
+                out["heal_dealt"] = round_lin(lin)
+                flat = flat_before(t, d, ev) or flat
+            continue
+        if (mm := HEAL_MISSING.search(t)) and "heal_missing" not in out:
+            lin = heal_share(mm, ev)
+            if lin is None or not lin.is_const() or lin.const() <= 0:
+                continue
+            hm = {"share": round(lin.const(), 4)}
+            cap = re.search(r"per enemy champion.{0,80}?up to a max of\s*<healing>\s*" + REF_OR_NUM, body[m.start():], re.S)
+            if cap and (cl := heal_share(cap, ev)) is not None and cl.is_const():
+                hm["max_hits"] = max(1, round(cl.const() / lin.const()))
+            elif re.search(r"On (?:enemy )?champion hit", before, re.I):
+                hm["max_hits"] = 1
+            out["heal_missing"] = hm
+            flat = flat_before(t, mm, ev) or flat
+            continue
+        if (mx := HEAL_MAX_HP.search(t)) and "heal_over" not in out:
+            dur = re.match(r"\s*over\s*(?:@([A-Za-z0-9_.{}]+?)@|(\d+(?:\.\d+)?))\s*seconds", plain_text(after))
+            lin = heal_share(mx, ev)
+            if dur and lin is not None and lin.is_const():
+                dl = Lin({"const": float(dur.group(2))}) if dur.group(2) else ev.calc(dur.group(1))[0]
+                d = dl.const() if dl is not None and dl.is_const() else 0
+                if 0.5 <= d <= 30:
+                    out["heal_over"] = {"scaling": {"max_hp": round(lin.const(), 4)}, "duration": round(d, 3)}
+    return out, flat
+
+
+def flat_before(t, share_match, ev):
+    """The flat heal written before a share in the same <healing> text ("@BaseHeal@ plus @Pct@% missing Health")."""
+    first = REF.search(t)
+    if not first or first.start() >= share_match.start() or t[first.end():first.end() + 1] == "%":
+        return None
+    fl, is_pct = ev.calc(first.group(1))
+    if fl is None or is_pct or (fl.is_const() and fl.const() <= 0):
+        return None
+    return {"scaling": round_lin(fl)}
+
+
+def plain_text(s):
+    return re.sub(r"<[^>]+>", "", s)
 
 
 def attack_windup(record):
