@@ -3451,6 +3451,7 @@ private:
         if (ranged_ && get(fx_, "bolts") > 0) {
             int bolts = static_cast<int>(get(fx_, "bolts"));
             for (Enemy* s : near(me_, attackRange_ + rules_.hitbox, e)) {
+                if (dot(s->pos - me_, e->pos - me_) < 0) continue;  // only enemies in front of you (wiki: 180 degrees)
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
                 if (get(fx_, "bolts_onhit") > 0) applyOnHit(s, get(fx_, "bolts_onhit"));

@@ -613,3 +613,15 @@ def test_a_ready_ultimate_is_not_starved_by_high_haste(run_json):
     assert s["share_by_source"].get("R", 0) > 0.01
     xerath = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Xerath")
     assert next(a for a in xerath["abilities"] if a["slot"] == "R")["geometry"]["range"] == 5000
+
+
+def test_runaans_bolts_only_go_to_enemies_in_front(run_json):
+    """Wind's Fury fires its bolts at up to 2 enemies in front of you (180 degrees, League wiki), not at enemies behind.
+    Before 2026-11-30 any enemy within attack range got one, and Runaan's holders were the simulator's most overrated
+    item in the archive (+6.1 points of team damage against the champion's other players; +5.9 with this rule). In a
+    5v5 the bolts still land: Yunara's Runaan's build deals more item damage than the same build without it."""
+    def items_dps(items):
+        s = summary(run_json("mayhem_sim", ["--champ", "Yunara", "--items", items, "--set", "team_size=5",
+                                            "--trials", "120", "--seed", "7", "--json"]))
+        return s["share_by_source"]["Items and augments"] * s["mean_dps"]
+    assert items_dps("berserkers,infinity_edge,yuntal,lord_dominiks,runaans") > 1.1 * items_dps("berserkers,infinity_edge,yuntal,lord_dominiks")
