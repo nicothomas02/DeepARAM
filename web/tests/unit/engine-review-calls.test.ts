@@ -554,7 +554,7 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
     const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
     const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
-    const heals = [foe("Soraka"), foe("Vladimir"), foe("Lux"), foe("Malphite"), foe("Zed")];
+    const heals = [foe("Soraka", [6673]), foe("Vladimir", [3153]), foe("Lux"), foe("Malphite"), foe("Zed")];  // two own a sustain item
     const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
       const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Leona", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
       const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
