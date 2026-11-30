@@ -33,7 +33,7 @@ for (const group of INLINE) {
     const html = join(web, group.dir, page);
     const text = readFileSync(html, "utf8");
     let code = text.replace(/[^\n]/g, " ");
-    for (const m of text.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+    for (const m of text.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       if (/\ssrc\s*=/i.test(m[1] || "")) continue;
       const at = m.index + m[0].indexOf(">") + 1;
       code = code.slice(0, at) + m[2] + code.slice(at + m[2].length);
