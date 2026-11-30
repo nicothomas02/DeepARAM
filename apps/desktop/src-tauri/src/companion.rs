@@ -591,7 +591,8 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
             json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
         })
         .collect();
-    // Teammates' champions and levels, for Ornn's Masterwork upgrades (the slot-1 cue).
+    // Teammates' champions, items and levels: Ornn's Masterwork upgrades (the slot-1 cue), and an ally's anti-heal
+    // counting toward yours (the engine ignores items where it doesn't use them).
     let allies: Vec<Value> = players
         .iter()
         .filter(|p| {
@@ -600,7 +601,7 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         })
         .map(|p| {
             let champ = p.get("rawChampionName").and_then(Value::as_str).and_then(champion_alias).unwrap_or_default();
-            json!({ "champ": champ, "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
+            json!({ "champ": champ, "items": items_of(p), "level": p.get("level").and_then(Value::as_u64).unwrap_or(0) })
         })
         .collect();
     let skills: Vec<u64> = ["Q", "W", "E", "R"]

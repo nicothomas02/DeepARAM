@@ -24,7 +24,9 @@ function liveGame(data, t, offer, headliner) {
     items: itemsOf(row),
     enemies: players.filter((p) => typeof p.team === "string" && p.team !== team)
       .map((p) => ({ champ: alias(p.rawChampionName), items: itemsOf(p), level: lvl(p) })),
-    allies: players.filter((p) => p.team === team && p !== row).map((p) => ({ champ: alias(p.rawChampionName), level: lvl(p) })),
+    // allies' items (engine: an ally's anti-heal counts, so you don't double it); ignored by engines before it
+    allies: players.filter((p) => p.team === team && p !== row)
+      .map((p) => ({ champ: alias(p.rawChampionName), items: itemsOf(p), level: lvl(p) })),
     gold: typeof ap.currentGold === "number" ? ap.currentGold : 0,
     stats: ["critChance", "attackSpeed", "abilityHaste"].map((k) => ap.championStats?.[k] ?? 0),
     skills: ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0),

@@ -60,7 +60,7 @@ int main() {
     auto lg = host.eval_json("liveGame(live, 300, [1001], 'kda')", &err);
     CHECK(lg && *lg ==
           R"({"t":300,"champ":"Caitlyn","level":7,"kda":[3,1,4],"dead":true,"items":[3006,3031],)"
-          R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","level":6}],)"
+          R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","items":[],"level":6}],)"
           R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
     // the re-plan key ignores the clock, gold and score
