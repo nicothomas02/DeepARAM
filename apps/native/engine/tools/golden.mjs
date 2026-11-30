@@ -176,6 +176,26 @@ for (let i = 0; i < 300; i++) {
   const five = sample(fitIds, 5);
   call("teamEdge", [F, five]);
 }
+// The site's build-time helpers: whyBest over each champion's build items (why-best.ts passes no augments or typeShare;
+// the apps' plan passes both) and pairBoost on random pairs (team-fit.ts), fit pairs and unknown champions included.
+const augIds = Object.keys(picks.augments).map(Number);
+for (const c of champs) {
+  const ids = [...new Set([...(c.items ?? []), ...(c.rest ?? []), ...(c.full ?? [])].map((x) => Number(x?.id ?? x)).concat(sample(finished, 4)).filter(Number.isFinite))];
+  for (const id of ids) {
+    call("whyBest", [id, c.id, c.name ?? c.id, [], W, M]);
+    if (rnd() < 0.3) call("whyBest", [id, c.id, c.name ?? c.id, sample(augIds, 3), W, M, ...(rnd() < 0.5 ? [c.typeShare ?? { ap: 0.5, ad: 0.5 }] : [])]);
+  }
+}
+call("whyBest", [3031, "Nobody", "Nobody", [], W]);
+call("whyBest", [3031, "Ahri", "Ahri", [], null]);
+const pairKeys = Object.keys(fit.pairs ?? {});
+for (let i = 0; i < 400; i++) {
+  const [a, b] = sample(fitIds, 2);
+  call("pairBoost", [F, a, b]);
+  if (pairKeys.length && rnd() < 0.3) { const k = pick(pairKeys).split(" "); if (k.length === 2) call("pairBoost", [F, k[1], k[0]]); }
+}
+call("pairBoost", [F, "Nobody", fitIds[0]]);
+
 // Real archived game states (private, never committed): ENGINE_ARCHIVE_STEPS-style list.
 if (STEPS) {
   for (const s of JSON.parse(readFileSync(STEPS, "utf8"))) {

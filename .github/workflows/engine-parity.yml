@@ -16,11 +16,11 @@ on:
 permissions:
   contents: read
 
-# REPORT-ONLY until the site/app switch (agreed with "Coordinate engine merges and releases"): TS engine PRs keep
-# merging and the C++ port follows, so a parity miss is a warning plus a job summary, never a red check. At the switch
-# set PARITY_GATING to "true" and parity becomes a gate.
+# GATING since the switch (Nico 2026-11-30: skip switch step 2, make parity a gate): a parity miss is a red check, so
+# a TS engine PR carries its C++ side (port + publish-wasm.sh) in the same PR. Before the switch this was report-only;
+# "false" brings that back (warning plus job summary, never red).
 env:
-  PARITY_GATING: "false"
+  PARITY_GATING: "true"
 
 concurrency:
   group: engine-parity-${{ github.ref }}
@@ -96,7 +96,7 @@ jobs:
           if [ "${{ steps.parity.outcome }}" = "success" ] && [ "${{ steps.selfplay.outcome }}" != "failure" ]; then
             echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
           else
-            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Report-only until the switch; the port follows the TS engine."
+            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Port the TS change to C++ in the same PR (apps/native/engine/PORTING.md) and run publish-wasm.sh."
             [ "$ts" != "$cpp" ] && msg="$msg The port lags: TS is $ts, C++ is $cpp."
             echo "::warning::$msg"
             echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
@@ -139,7 +139,7 @@ jobs:
           if [ "${{ steps.parity.outcome }}" = "success" ]; then
             echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
           else
-            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Report-only until the switch; the port follows the TS engine."
+            msg="C++ engine parity: NOT identical (TS $ts, C++ $cpp). Port the TS change to C++ in the same PR (apps/native/engine/PORTING.md) and run publish-wasm.sh."
             [ "$ts" != "$cpp" ] && msg="$msg The port lags: TS is $ts, C++ is $cpp."
             echo "::warning::$msg"
             echo "### $msg" >> "$GITHUB_STEP_SUMMARY"
