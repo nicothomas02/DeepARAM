@@ -31,7 +31,7 @@ jobs:
   live:
     if: inputs.from_run == ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 330   # about 3 h on the 30 Hz tick (2026-11-30); GitHub's limit is 6 h
     steps:
       - name: Refuse main
         if: github.ref_name == 'main'
@@ -54,7 +54,7 @@ jobs:
 
   pbe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 330
     if: github.ref_name != 'main' && inputs.from_run == ''
     steps:
       - uses: actions/checkout@v7
