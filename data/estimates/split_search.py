@@ -67,10 +67,19 @@ def players(archive):
             seq = sk[pid]
             if not ch or len(seq) < LATE:
                 continue
-            # max order: abilities by points at the end of the late window, ties to the one that got there first
+            # max order: abilities by points at the end of the late window; two at the same count (both maxed) rank by
+            # which reached that count first, so a plain "max E, then Q" order isn't read as a split of Q
             late = seq[:LATE]
             cnt = collections.Counter(late)
-            rank = sorted("QWE", key=lambda x: (-cnt[x], late.index(x) if x in late else 99))
+
+            def reached(x):
+                n = 0
+                for i, s in enumerate(late):
+                    n += s == x
+                    if n == cnt[x] and n:
+                        return i
+                return 99
+            rank = sorted("QWE", key=lambda x: (-cnt[x], reached(x)))
             rel = {rank[0]: "M", rank[1]: "S", rank[2]: "T"}
             out.append({"champ": ch, "max": "".join(rank), "shape": "".join(rel[s] for s in seq[:EARLY]),
                         "own": ids.get(pid) == me and me is not None, "win": 1 if p["stats"].get("win") else 0,
