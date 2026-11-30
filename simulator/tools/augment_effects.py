@@ -152,7 +152,10 @@ SPEC = {
            "note": "Aftershock's burst only; its resists and Glacial Augment's slows aren't modeled"},
     1150: {"effects": {"ah_w": dv("WAbilityHaste")}},
     1151: {"effects": {"ah_e": dv("EAbilityHaste")}},
-    1156: {"stats": {"ap": 60}, "note": "the Needlessly Large Rod it gives at once; the quest reward isn't counted"},
+    # Wooglet's Witchcap: the Rod it gives is an item in the build (and is built into Rabadon's), so no stats of its
+    # own (real games: +60 AP read +22-25% too high with Rabadon's or Zhonya's); a finished quest is the wooglets item.
+    1156: {"note": "no stats of its own: the Needlessly Large Rod it gives is an item in the build, and a finished "
+                   "quest is the Wooglet's Witchcap item (wooglets) in place of Rabadon's and Zhonya's"},
     1170: {"effects": {"range_melee": dv("MeleeRangeIncrease"), "range_ranged": dv("RangedRangeIncrease")}},
     1180: {"effects": {"start_shield_ap": dv("APRatio")}},
     1194: {"effects": {"r_cc": dv("PolyDuration"), "r_cc_cd": dv("PolyCooldown")}},

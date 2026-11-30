@@ -258,8 +258,8 @@ struct Effect {
 
 struct Rules {
     double critMult = 2.0, critOverflowAf = 0.75, asCap = 5.0;
-    // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion;
-    // 0, the default, converts first). Open question for real games: tools/stat_check.py --sim-args.
+    // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
+    // 1 in mayhem_rules.json from real games' stats; 0 converts first).
     double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second

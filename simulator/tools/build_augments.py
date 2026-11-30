@@ -179,7 +179,7 @@ MAPPING = {
         "effects.missile_cd": dv("Cooldown"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
-    "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp": dv("AFAmp")},
+    "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
     "jeweled_gauntlet": {
         "stats.crit": dv("CritChance"),                  # the flat part of CritGranted
         "effects.ability_crit_damage": dv("CritDamage"),  # ability crits deal this share of damage

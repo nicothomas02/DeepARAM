@@ -78,3 +78,32 @@ def test_ultra_hydra_lets_hydras_stack(run_sim):
     assert s["attackDamage"] == pytest.approx(_sheet(run_sim, "Darius")["attackDamage"] + 55 + 65 + 25, abs=40)
     p = run_sim("mayhem_sim", ["--champ", "Darius", "--items", "profane_hydra,ravenous", "--sheet"])
     assert p.returncode != 0 and "can't be bought together" in p.stderr
+
+
+def test_rabadons_applies_before_escapade_converts(run_sim):
+    """Rabadon's 30% applies to AP before escAPADe turns it into AD (rule ap_amp_before_conversion). Real games: the
+    sheet's AD went from -13.5% to +0.0% on the clean minutes (16 readings, 5 players, every one closer)."""
+    rod = _sheet(run_sim, "Ahri", "rabadons")["abilityPower"]
+    base = _sheet(run_sim, "Ahri", "", "escapade")["attackDamage"]
+    esc = _sheet(run_sim, "Ahri", "rabadons", "escapade")
+    assert esc["abilityPower"] == 0
+    assert esc["attackDamage"] - base == pytest.approx(rod * 0.6 * 1.15, rel=1e-3)
+
+
+def test_goliath_amplifies_total_attack_damage(run_sim):
+    """Goliath's 15% Adaptive Force: AD builds get 15% of total AD (base included), AP builds 15% AP and no AD. Real
+    games: AD-leading holders' AD -12.6% with bonus AD only, +0.2% with total AD (2,196 readings); AP-leading
+    holders' AD exact without an AD boost (834), their AP exact (791)."""
+    ad = _sheet(run_sim, "Garen", "bf_sword")["attackDamage"]
+    assert _sheet(run_sim, "Garen", "bf_sword", "goliath")["attackDamage"] == pytest.approx(ad * 1.15, rel=1e-3)
+    plain = _sheet(run_sim, "Ahri", "shadowflame")
+    gol = _sheet(run_sim, "Ahri", "shadowflame", "goliath")
+    assert gol["attackDamage"] == pytest.approx(plain["attackDamage"])
+    assert gol["abilityPower"] == pytest.approx(plain["abilityPower"] * 1.15, rel=1e-3)
+
+
+def test_wooglets_witchcap_has_no_stats_of_its_own(run_sim):
+    """The Needlessly Large Rod Wooglet's Witchcap gives is an item in the build (and goes into Rabadon's): the augment
+    adds no AP itself. Real games: its old +60 AP read 22-25% too high with Rabadon's or Zhonya's."""
+    assert _sheet(run_sim, "Ahri", "rabadons", "wooglets_witchcap")["abilityPower"] == \
+        pytest.approx(_sheet(run_sim, "Ahri", "rabadons")["abilityPower"])

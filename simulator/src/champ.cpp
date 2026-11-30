@@ -741,7 +741,7 @@ static double offense(const ChampionKit& k, int level, const std::vector<const E
     for (const Effect* e : gear) {
         ad += stat(e->stats, "ad"); ap += stat(e->stats, "ap"); as += stat(e->stats, "as");
         crit += stat(e->stats, "crit"); critDamage += stat(e->stats, "crit_damage");
-        adaptive += stat(e->effects, "adaptive_amp"); apAmp += stat(e->effects, "ap_amp");
+        adaptive += stat(e->effects, "adaptive_amp") + stat(e->effects, "adaptive_amp_total"); apAmp += stat(e->effects, "ap_amp");
         amp += stat(e->effects, "damage_amp");
     }
     if (ap >= ad) ap *= 1.0 + adaptive; else ad *= 1.0 + adaptive;
@@ -1515,6 +1515,11 @@ private:
         const double adaptive = get(fx_, "adaptive_amp");
         if (ap_ >= bonusAd_) ap_ *= 1.0 + adaptive;
         else bonusAd_ *= 1.0 + adaptive;
+        // Goliath's Adaptive Force amp (adaptive_amp_total): AP builds get AP, AD builds get TOTAL AD, base included
+        // (real games: AD -12.6% with bonus-AD-only, +0.2% with total, over 2,196 readings; AP builds' AD unchanged).
+        const double adaptiveTotal = get(fx_, "adaptive_amp_total");
+        if (ap_ >= bonusAd_) ap_ *= 1.0 + adaptiveTotal;
+        else bonusAd_ += adaptiveTotal * (baseAd_ + bonusAd_);
         ap_ *= 1.0 + get(fx_, "ap_amp");
         bonusAd_ *= 1.0 + get(fx_, "bonus_ad_pct");  // "% bonus Attack Damage" (Big Shot, Heavy Is The Crown)
         crit_ = get(stats, "crit") + get(fx_, "crit_per_ap") * ap_;

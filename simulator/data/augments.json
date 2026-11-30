@@ -9,7 +9,7 @@
   "tank_engine": {"id": 1353, "name": "Tank Engine", "rarity": "gold", "effects": {"hp_pct": 0.5}, "confidence": "approx", "note": "5% max Health per takedown, 65% of stacks lost on death; 10 late-game takedowns assumed"},
   "magic_missile": {"id": 1133, "name": "Magic Missile", "rarity": "gold", "effects": {"missile_count": 3, "missile_max_hp": 0.00334, "missile_cd": 6}, "confidence": "verified", "note": "Up to 1% max Health true damage in all; the sim assumes full distance traveled"},
   "mystic_punch": {"id": 1058, "name": "Mystic Punch", "rarity": "prismatic", "effects": {"attack_cdr_flat": 1.25, "attack_cdr_min": 0.5}, "confidence": "verified"},
-  "goliath": {"id": 1041, "name": "Goliath", "rarity": "prismatic", "effects": {"hp_pct": 0.35, "adaptive_amp": 0.15}, "confidence": "verified"},
+  "goliath": {"id": 1041, "name": "Goliath", "rarity": "prismatic", "effects": {"hp_pct": 0.35, "adaptive_amp_total": 0.15}, "confidence": "verified"},
   "jeweled_gauntlet": {"id": 1048, "name": "Jeweled Gauntlet", "rarity": "prismatic", "stats": {"crit": 0.25}, "effects": {"abilities_crit": 1, "ability_crit_damage": 1.45, "crit_per_ap": 0.00045}, "confidence": "verified"},
   "dual_wield": {"id": 1225, "name": "Dual Wield", "rarity": "prismatic", "effects": {"total_as_mult": 0.1, "second_bolt": 0.4, "second_bolt_onhit": 0.4}, "confidence": "verified"},
   "infernal_conduit": {"id": 1045, "name": "Infernal Conduit", "rarity": "prismatic", "effects": {"conduit_ap": 0.036, "conduit_ad": 0.084, "conduit_duration": 3, "conduit_cdr_per_tick": 0.08, "conduit_flat_l1": 6, "conduit_flat_l18": 60}, "confidence": "verified", "note": "Burn per second is 2-20 by level + 1.2% AP + 2.8% bonus AD for 3 s, dealt at once per application (the League wiki says 14% bonus AD and 6% AP over the duration; the client's numbers are used)"},
@@ -239,7 +239,7 @@
   "wee_woo_wee_woo": {"id": 1005, "name": "Wee Woo Wee Woo", "rarity": "gold", "note": "No effect in the simulator: it depends on allies"},
   "windspeakers_blessing": {"id": 1095, "name": "Windspeaker's Blessing", "rarity": "prismatic", "note": "No effect in the simulator: it depends on allies"},
   "with_haste": {"id": 1098, "name": "With Haste", "rarity": "gold", "effects": {"ms_per_ah": 0.7}, "confidence": "verified"},
-  "wooglets_witchcap": {"id": 1156, "name": "Wooglet's Witchcap", "rarity": "prismatic", "stats": {"ap": 60}, "confidence": "approx", "note": "The Needlessly Large Rod it gives at once; the quest reward isn't counted"},
+  "wooglets_witchcap": {"id": 1156, "name": "Wooglet's Witchcap", "rarity": "prismatic", "confidence": "approx", "note": "No stats of its own: the Needlessly Large Rod it gives is an item in the build, and a finished quest is the Wooglet's Witchcap item (wooglets) in place of Rabadon's and Zhonya's"},
   "zealot": {"id": 2009, "name": "Zealot", "rarity": "silver", "stats": {"as": 0.35, "crit": 0.25}, "effects": {"as_per_ap": 0.0005, "crit_per_ap": 0.0005}, "confidence": "verified"}
  }
 }
