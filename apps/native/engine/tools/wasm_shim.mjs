@@ -4,6 +4,8 @@
 // Usage: node wasm_shim.mjs <engine.js> <deeparam_engine_sync.js> <out.js>
 // Big objects (the data feeds: kinds, picks, fit, why, profiles) load into the engine once per object identity, so a
 // caller must not mutate a feed after passing it (the apps and the replay load them once).
+// Where WebAssembly is missing or fails to start (the overlay's QuickJS host has none), DeepEngine stays the TS bundle,
+// so one served file works everywhere; DeepEngine.NATIVE_ENGINE is set only when the C++ engine answers.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const [engineJs, syncJs, out] = process.argv.slice(2);
@@ -13,7 +15,14 @@ const shim = `
   var g = typeof globalThis !== "undefined" ? globalThis : this;
   var TS = DeepEngine;
   var M = {};
-  DeepEngineWasmSync(M); // WASM_ASYNC_COMPILATION=0: M is ready on return
+  if (typeof WebAssembly === "undefined" || typeof DeepEngineWasmSync !== "function") return;  // stays TS
+  try {
+    DeepEngineWasmSync(M); // WASM_ASYNC_COMPILATION=0: M is ready on return
+    if (typeof M._deeparam_engine_new !== "function") return;
+  } catch (err) {
+    if (typeof console !== "undefined") console.warn("DeepEngine: C++ engine unavailable, using TS", err);
+    return;
+  }
   var enc = typeof TextEncoder !== "undefined" ? new TextEncoder() : { encode: function (s) { var u = unescape(encodeURIComponent(s)), b = new Uint8Array(u.length); for (var i = 0; i < u.length; i++) b[i] = u.charCodeAt(i); return b; } };
   var e = M._deeparam_engine_new();
   function cstr(s) { var b = enc.encode(s); var p = M._malloc(b.length + 1); M.HEAPU8.set(b, p); M.HEAPU8[p + b.length] = 0; return [p, b.length]; }
