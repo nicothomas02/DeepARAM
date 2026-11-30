@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
 import { text } from "@/lib/content";
 import { chefsSpecial, detailDate, statsDate, counts, kitchenBuilds, livePatch, liveTiers, topAugments, topDps, topItems } from "@/lib/highlights";
@@ -399,6 +400,7 @@ export default function Home() {
                 <T v={{ wr: pct(special.winRate) }}>{"Won {wr} of games with this core."}</T>
               </p>
             )}
+            {!SHOW_AUGMENT_WIN_RATES && <OwnerChefWinRate />}
           </section>
         )}
         {Object.values(fun).some((l) => l.length) && (

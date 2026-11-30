@@ -5,6 +5,9 @@ import championIds from "@/data/champion-ids.json";
 import { champName } from "@/lib/highlights";
 import { pageMeta } from "@/lib/meta";
 import { profileByRiotId, profilePath } from "@/lib/profiles";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import banner from "@/data/profile-banner.json";
 
 // A player's public page, published by them from My Stats. Nothing appears here unless they publish.
 export const dynamic = "force-dynamic";
@@ -30,14 +33,26 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     `${p.name}#${p.tag}'s ARAM Mayhem stats: ${d.games} matches, ${pct(d.wins / d.games)} win rate, top champions and achievements.`);
 }
 
+// The site owner's own profile page carries a splash banner (Nico 2026-11-30: a skin splash on his profile page only,
+// shown to everyone). The skin is set in src/data/profile-banner.json and its art is self-hosted, compressed, in
+// public/assets/profile/; with no skin set it uses the champion's default art. No other page shows skins.
+function bannerArt(d: { champions: { id: number }[] }): string | null {
+  const b = banner as { champion: string | null; skin: number };
+  const champion = b.champion ?? ALIAS[d.champions[0]?.id];
+  if (!champion) return null;
+  const art = b.skin ? `/assets/profile/${champion}_${b.skin}.webp` : `/assets/splash-lite/${champion}_0.webp`;
+  return existsSync(join(process.cwd(), "public", art)) ? art : null;
+}
+
 export default async function ProfilePage(props: Props) {
   const p = await load(props);
   if (!p) notFound();
   const d = p.data;
   const rate = d.wins / d.games;
+  const art = p.owner ? bannerArt(d) : null;
   return (
     <>
-      <section className="intro compact">
+      <section className={`intro compact${art ? " profile-banner" : ""}`} style={art ? ({ "--banner": `url("${art}")` } as React.CSSProperties) : undefined}>
         <p className="eyebrow">Player · {p.platform.toUpperCase()}</p>
         <h1>
           {p.name}
