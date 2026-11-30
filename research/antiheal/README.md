@@ -58,8 +58,8 @@ Shield Reaver triggers on any damage to an enemy champion, abilities included (w
 holder's attack type at the moment of the hit: 50% melee, 35% ranged. A melee champion's ranged ability (Kha'Zix W)
 still cuts 50%.
 - Melee AD champions are in the death recap of 0.635 of enemy deaths, ranged ones 0.666: ranged reach only 5% more,
-  far from the 43% they would need (50/35). The best ranged reach (Varus 0.672) is below the 0.907 that would match
-  an average melee champion. Melee champions are not more dependent on basic attacks: 35.5% of their hits on
+  far from the 43% they would need (50/35). The best ranged reach (Sivir 0.731) is below the 0.91 that would match
+  the median melee champion. Melee champions are not more dependent on basic attacks: 35.5% of their hits on
   dying enemies were abilities only (Kha'Zix 54%), against 32.9% for ranged.
 - Form switchers now count each hit in the form it was dealt (spell names in the recap; Kayle ranged from level 6):
   Gnar is in melee form for 30% of his hits, Jayce 62%, Nidalee 33%, Elise 34%, Kayle 12%. Gnar drops from 90 to
