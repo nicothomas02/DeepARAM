@@ -1,5 +1,6 @@
 // The post-game review's simulator comparison (core/sim_review.cpp) on the simulator's own data.
 #include <cstdio>
+#include <sstream>
 #include <string>
 
 #include <nlohmann/json.hpp>
@@ -38,6 +39,20 @@ int main() {
   CHECK(!nlohmann::json::parse(r.compare(R"({"champ":"Nobody","a":[3031],"b":[3046],"enemies":[{"champ":"Ahri"}]})")).value("ok", true));
   CHECK(!nlohmann::json::parse(r.compare(R"({"champ":"Jinx","a":[3031],"b":[3031],"enemies":[{"champ":"Ahri"}]})")).value("ok", true));
   CHECK(!nlohmann::json::parse(r.compare("not json")).value("ok", true));
+  // every data file the site's simulator build embeds is one the app loads (a new one needs adding to data_files)
+  {
+    std::istringstream embed(SIM_EMBED);
+    std::string name;
+    int n = 0;
+    while (embed >> name) {
+      ++n;
+      bool known = false;
+      for (const auto& f : deeparam::SimReview::data_files()) known = known || name == f.name;
+      if (!known) std::fprintf(stderr, "simulator data file unknown to the app: %s\n", name.c_str());
+      CHECK(known);
+    }
+    CHECK(n >= 8);
+  }
   std::printf("%s\n", fails ? "FAILED" : "ok");
   return fails ? 1 : 0;
 }

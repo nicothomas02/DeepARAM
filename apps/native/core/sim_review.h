@@ -7,6 +7,7 @@
 #include <map>
 #include <set>
 #include <string>
+#include <vector>
 
 namespace deeparam {
 
@@ -27,6 +28,14 @@ class SimReview {
   std::string compare(const std::string& request) const;
 
   bool ready() const { return !items_.empty(); }
+
+  // The simulator's data files by name, in load order; `required` false for files newer simulator builds read when
+  // present (the list mirrors MAYHEM_EMBED in simulator/CMakeLists.txt, the site's WebAssembly build).
+  struct DataFile {
+    const char* name;
+    bool required;
+  };
+  static const std::vector<DataFile>& data_files();
 
  private:
   std::map<int, std::string> items_, augs_;

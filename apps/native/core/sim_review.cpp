@@ -15,9 +15,6 @@ namespace {
 
 using json = nlohmann::json;
 
-const char* kNames[] = {"mayhem_rules", "champions", "items", "augments", "augment_pools", "cn_enemy_pool", "combos",
-                        "headliners"};
-
 std::string lower(std::string s) {
   std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
   return s;
@@ -48,11 +45,20 @@ Run run_sim(const std::vector<std::string>& args) {
 
 }  // namespace
 
+const std::vector<SimReview::DataFile>& SimReview::data_files() {
+  static const std::vector<DataFile> files = {
+      {"mayhem_rules", true},  {"champions", true},     {"items", true},  {"augments", true},
+      {"augment_pools", true}, {"cn_enemy_pool", true}, {"combos", true}, {"headliners", true},
+      {"onhit_effects", false}, {"targetability", false}};
+  return files;
+}
+
 bool SimReview::load(const std::string& dir, std::string* err) {
   std::map<std::string, std::string> files;
-  for (const char* n : kNames) {
+  for (const auto& [n, required] : data_files()) {
     std::ifstream f(dir + "/" + n + ".json", std::ios::binary);
     if (!f) {
+      if (!required) continue;
       if (err) *err = std::string("simulator data missing: ") + n;
       return false;
     }

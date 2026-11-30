@@ -5,9 +5,9 @@ name: Native app
 on:
   push:
     branches: [main]
-    paths: ["apps/native/**", "cmake/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "cmake/**", "simulator/src/**", "simulator/data/**", "simulator/CMakeLists.txt", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   pull_request:
-    paths: ["apps/native/**", "cmake/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "cmake/**", "simulator/src/**", "simulator/data/**", "simulator/CMakeLists.txt", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   workflow_dispatch:
 
 permissions:

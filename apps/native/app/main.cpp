@@ -132,17 +132,21 @@ void sim_compare(const std::string& request, std::function<void(const std::strin
       std::lock_guard<std::mutex> lk(g_sim_mu);
       std::string err;
       if (!g_sim.ready()) {
-        // the site's live copies (kept equal to simulator/data by the replays workflow), all eight or none; else the
-        // copies built with the app
-        const wchar_t* names[] = {L"mayhem_rules", L"champions", L"items", L"augments", L"augment_pools",
-                                  L"cn_enemy_pool", L"combos", L"headliners"};
+        // the site's live copies (kept equal to simulator/data by the replays workflow), every required one or none
+        // (optional ones when the site has them); else the copies built with the app
         std::map<std::string, std::string> live;
-        for (const wchar_t* n : names) {
-          std::string body = fetch_site((std::wstring(L"/embed/simulator/replay-data/live/") + n + L".json").c_str());
-          if (body.empty() || body[0] != '{') break;
-          live[narrow(n)] = std::move(body);
+        bool all = true;
+        for (const auto& [n, required] : deeparam::SimReview::data_files()) {
+          const std::string path = std::string("/embed/simulator/replay-data/live/") + n + ".json";
+          std::string body = fetch_site(std::wstring(path.begin(), path.end()).c_str());
+          if (body.empty() || body[0] != '{') {
+            if (!required) continue;
+            all = false;
+            break;
+          }
+          live[n] = std::move(body);
         }
-        if (live.size() != std::size(names) || !g_sim.load_texts(live, &err)) {
+        if (!all || !g_sim.load_texts(live, &err)) {
           g_sim = deeparam::SimReview();
           g_sim.load((exe_dir() / L"simdata").string(), &err);
         }
