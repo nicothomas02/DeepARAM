@@ -103,6 +103,14 @@ if(EMSCRIPTEN)
     -sMODULARIZE -sEXPORT_NAME=DeepEngineWasm -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node -sSTACK_SIZE=4MB
     "-sEXPORTED_FUNCTIONS=['_deeparam_engine_new','_deeparam_engine_free','_deeparam_engine_load','_deeparam_engine_call','_deeparam_engine_error','_deeparam_engine_free_string','_deeparam_engine_version','_malloc','_free']"
     "-sEXPORTED_RUNTIME_METHODS=['UTF8ToString','stringToUTF8','lengthBytesUTF8','ccall','cwrap','HEAPU8']")
+  # One self-contained script that instantiates synchronously, so it can stand in for engine.js (tools/wasm_shim.mjs).
+  add_executable(deeparam_engine_sync tools/wasm_main.cpp)
+  target_link_libraries(deeparam_engine_sync PRIVATE deeparam_engine)
+  target_link_options(deeparam_engine_sync PRIVATE -O2 -fexceptions
+    -sMODULARIZE -sEXPORT_NAME=DeepEngineWasmSync -sSINGLE_FILE=1 -sWASM_ASYNC_COMPILATION=0 -sALLOW_MEMORY_GROWTH
+    -sENVIRONMENT=worker,web,node -sSTACK_SIZE=4MB
+    "-sEXPORTED_FUNCTIONS=['_deeparam_engine_new','_deeparam_engine_free','_deeparam_engine_load','_deeparam_engine_call','_deeparam_engine_error','_deeparam_engine_free_string','_deeparam_engine_version','_malloc','_free']"
+    "-sEXPORTED_RUNTIME_METHODS=['UTF8ToString','HEAPU8']")
 endif()
 
 if(DEEPARAM_ENGINE_TESTS AND NOT EMSCRIPTEN)

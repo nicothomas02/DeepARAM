@@ -75,6 +75,8 @@
   "until_death": 1,
   "until_death_note": "Each fight runs until the champion dies (cheat-death passives and ultimates from champion_overrides.json included), at most fight_cap seconds. fight_mean/sd/min/max only apply with until_death 0.",
   "fight_cap": 90,
+  "tick_hz": 30,
+  "tick_hz_note": "League's server runs at 30 ticks a second (Riot); an action ending between ticks finishes on the next (League wiki, Tick and updates). Archive check 2026-11-29: as good or slightly better than continuous time (share error 5.93 -> 5.91); Nico chose it as the default. 0 = continuous time.",
   "until_death_damage_scale": 5.2,
   "until_death_damage_scale_note": "Multiplies the enemies' damage in fights that last until you die, tuned so a typical champion with its usual build lasted about 20-25 seconds against real games' average enemy (one enemy can't reach a kiting champion as often as a team does). Level-18 enemies with full builds hit about 1.5x harder on top, so about 12 seconds now. Lowered from 6 to 4.7 when enemies started casting their own abilities (their long-range hits reach kiting champions), keeping the median champion alive about 12 seconds with its usual build. Lowered to 2.6 when enemies stopped waiting 2-6 s before engaging (they now fight from the first second, as you do), keeping the median champion with its usual build alive about 13.5 seconds as before. Raised to 2.8 with focus_ramp, for the same 13.5 seconds. Raised to 5.2 with focus fire (surge_share): bursts waste less of the enemies' damage on healing, and the quiet spells between them let everyone live longer, so the same median life needs harder hits.",
   "team_size": 1,

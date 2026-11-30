@@ -9,7 +9,8 @@
 //
 // A call's arguments are the TS function's positional arguments as a JSON array. {"$feed": name} stands for a loaded
 // feed and {"$champ": id} for that champion's overlay.json entry (case-insensitive), so the native side passes the
-// very objects the companion would. Functions: plan, rankAugments, rerollAdvice, tieBreak, nearTies, enemyMagic,
+// very objects the companion would. {"$undefined": true} is an undefined argument (startFor(champ, taken, undefined,
+// kinds)), which JSON would otherwise turn into null. Functions: plan, rankAugments, rerollAdvice, tieBreak, nearTies, enemyMagic,
 // startFor, rerolledBetween, stickerValue, whyBest, skillUp, mustHave, rankPicks, teamEdge, pairBoost, plus "rules"
 // (the RULES table) and "version".
 #pragma once

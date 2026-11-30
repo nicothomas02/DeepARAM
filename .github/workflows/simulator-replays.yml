@@ -38,14 +38,14 @@ jobs:
         run: |
           echo "Run this on a work branch, not main." >&2
           exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Live best builds and their replay traces
         working-directory: simulator
         run: |
           make mayhem_sim
           mkdir -p viewer/replay-data/traces
           ./mayhem_sim --all --search smart --trace-dir viewer/replay-data/traces --json > viewer/replay-data/best-builds.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: live
           path: |
@@ -57,13 +57,13 @@ jobs:
     timeout-minutes: 240
     if: github.ref_name != 'main' && inputs.from_run == ''
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: PBE best builds
         working-directory: simulator
         run: |
           make mayhem_sim
           ./mayhem_sim --all --search smart --game-data data/pbe --json > viewer/replay-data/pbe/best-builds.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: pbe
           path: simulator/viewer/replay-data/pbe/best-builds.json
@@ -73,8 +73,8 @@ jobs:
     timeout-minutes: 240
     if: github.ref_name != 'main' && inputs.from_run == ''
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Accuracy and Tuning reports
@@ -82,7 +82,7 @@ jobs:
         run: |
           make mayhem_sim
           make analysis
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: analysis
           path: simulator/analysis
@@ -95,29 +95,29 @@ jobs:
     runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: live
           run-id: ${{ inputs.from_run || github.run_id }}
           github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/viewer/replay-data
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pbe
           run-id: ${{ inputs.from_run || github.run_id }}
           github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/viewer/replay-data/pbe
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: analysis
           run-id: ${{ inputs.from_run || github.run_id }}
           github-token: ${{ inputs.from_run != '' && github.token || '' }}
           path: simulator/analysis
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
         with:
           version: 4.0.12
           actions-cache-folder: emsdk-cache
