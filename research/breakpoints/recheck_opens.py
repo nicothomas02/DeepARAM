@@ -103,6 +103,7 @@ def job(e):
 # opens from one augment until the augment pair is checked against real holders.
 MAGES = {key(c["id"]) for c in json.load(open(os.path.join(ut.ROOT, "simulator/data/champions.json")))["champions"] if c.get("role") == "mage"}
 ESSENCE_REAVER = 3508
+NICO_KEEP = {("gift_of_the_drowned", "garen")}
 
 
 if __name__ == "__main__":
@@ -124,6 +125,11 @@ if __name__ == "__main__":
         if r["item"] % 10000 == ESSENCE_REAVER and r["champ"] in MAGES: continue
         if r.get("keep_slot"):
             keep.setdefault(r["aug"], {})[r["champ"]] = {"slot": r["keep_slot"], "item": r["item"], "vs": r["keep_vs"], "alts": [], "gain": r["with"]}
+    # Nico's own verdicts hold over this run until he changes them: 2026-11-30 flag 37, "Experimental Hexplate on garen
+    # makes sense with gift of the drowned" (this rule has it losing to Lord Dominik's, which his path buys 5th)
+    for r in rows:
+        if (AKEY.get(int(r["aug"])), r["champ"]) in NICO_KEEP and r["champ"] not in keep.get(r["aug"], {}):
+            keep.setdefault(r["aug"], {})[r["champ"]] = {k: r[k] for k in ("slot", "item", "vs")} | {"alts": [], "gain": r["steps"][0]["with"], "nico": True}
     data["augments"] = keep
     data["about"] = ("Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win "
                      "with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only "

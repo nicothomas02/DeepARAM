@@ -17350,6 +17350,14 @@ var DeepEngine = (() => {
         }
       },
       "3063": {
+        garen: {
+          alts: [],
+          gain: 2.3,
+          item: 3073,
+          nico: true,
+          slot: 4,
+          vs: 6676
+        },
         illaoi: {
           alts: [],
           gain: 11.5,
