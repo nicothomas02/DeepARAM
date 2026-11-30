@@ -15279,7 +15279,13 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Preparation: tosses a dagger (it lands at her feet after 1.25 s: kit_passives dagger_w) and gains 90% move speed (rank 5, the spell's MovespeedAmount) decaying over 1.25 s, 45% on average"
+     ],
+     "buff": {
+      "duration": 1.25,
+      "ms_pct": 0.45
+     }
     },
     {
      "slot": "E",
@@ -15390,13 +15396,13 @@
    ],
    "passives": [
     {
-     "trigger": "ability",
-     "every": 2,
+     "trigger": "pickup",
+     "every": 1,
      "cooldown": 0.0,
      "per_target": false,
      "charges": 1,
      "max_charges": 1,
-     "aoe": true,
+     "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "hits": [
@@ -15416,7 +15422,22 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "takedown_cdr": 15,
+     "dagger_q": 1,
+     "dagger_q_behind": 350,
+     "dagger_q_delay": 1.0,
+     "dagger_w": 1,
+     "dagger_w_delay": 1.25,
+     "dagger_life": 4,
+     "dagger_radius": 340,
+     "dagger_e_cut": 0.96,
+     "dagger_walk": 150,
+     "dagger_hold": 1.5
+    }
+   }
   },
   {
    "id": "Kayle",

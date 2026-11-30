@@ -148,6 +148,32 @@ def test_spell_sent_at_a_wall_lands_on_the_wall(run_sim, tmp_path):
     import json
     trace = tmp_path / "viego.json"
     run_sim("mayhem_sim", ["--champ", "Viego", "--set", "team_size=5", "--trials", "50", "--trace", trace], check=True)
-    casts = [e for e in json.loads(trace.read_text())["events"] if e["k"] == "cast" and e.get("s") == "E"
-             and e.get("x") in ("terrain", "buff")]
-    assert casts and all(e["x"] == "terrain" and abs(e["ay"]) == 550 and e.get("u", -1) == -1 for e in casts)
+    ev = json.loads(trace.read_text())["events"]
+    casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
+    # His own E before the first kill (after it, he may wear a possessed champion's E).
+    first_kill = min([e["t"] for e in ev if e["k"] == "kill"] + [1e9])
+    own = [e for e in casts if e["t"] < first_kill]
+    assert own and all(e["x"] == "terrain" and e.get("u", -1) == -1 for e in own)
+    assert all(abs(e["ay"]) == 550 for e in casts if e["x"] == "terrain")
+
+
+def test_katarina_daggers_follow_the_game_files():
+    """Voracity and Sinister Steel (game file KatarinaPassive, Shunpo's DaggerCooldownReduction at level 18; wiki):
+    a takedown cuts current cooldowns by 15 s; a dagger slashes within 340, stays 4 s, and picking it up cuts
+    Shunpo's cooldown by 96% of its total. The slash goes off on pickup, not on every other cast."""
+    fx = CHAMPS["Katarina"]["kit"]["effects"]
+    assert (fx["takedown_cdr"], fx["dagger_radius"], fx["dagger_life"], fx["dagger_e_cut"]) == (15, 340, 4, 0.96)
+    assert (fx["dagger_q_delay"], fx["dagger_q_behind"], fx["dagger_w_delay"]) == (1.0, 350, 1.25)
+    assert CHAMPS["Katarina"]["passives"][0]["trigger"] == "pickup"
+
+
+def test_katarina_shunpos_onto_her_daggers(run_sim, tmp_path):
+    """In a fight she picks daggers up (each one a Sinister Steel slash) and Shunpo comes back for the next one."""
+    import json
+    trace = tmp_path / "kat.json"
+    run_sim("mayhem_sim", ["--champ", "Katarina", "--items", "sorcerers,ludens,shadowflame,rabadons,zhonyas,void_staff",
+                           "--set", "team_size=1", "--trials", "50", "--trace", trace], check=True)
+    ev = json.loads(trace.read_text())["events"]
+    picks = [e for e in ev if e["k"] == "proc" and e.get("s") == "P"]
+    shunpos = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
+    assert len(picks) >= 2 and len(shunpos) >= 3

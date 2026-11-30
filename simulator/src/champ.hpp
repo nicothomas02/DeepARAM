@@ -189,7 +189,7 @@ struct Ability {
 
 // A champion passive's damage and when it lands (data/passives.json via data/champions.json).
 struct Passive {
-    enum class Trigger { Attack, Ability, Hit, AfterAbility } trigger = Trigger::Attack;
+    enum class Trigger { Attack, Ability, Hit, AfterAbility, Pickup } trigger = Trigger::Attack;  // Pickup: on picking up a dagger (Katarina)
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;

@@ -70,6 +70,22 @@
   },
   "why": "Courage: full 30 Armor and Magic Resist stacks"
  },
+ "Katarina": {
+  "effects": {
+   "takedown_cdr": 15,
+   "dagger_q": 1,
+   "dagger_q_behind": 350,
+   "dagger_q_delay": 1.0,
+   "dagger_w": 1,
+   "dagger_w_delay": 1.25,
+   "dagger_life": 4,
+   "dagger_radius": 340,
+   "dagger_e_cut": 0.96,
+   "dagger_walk": 150,
+   "dagger_hold": 1.5
+  },
+  "why": "Voracity and Sinister Steel (League wiki; game file KatarinaPassive ResetCDR 15, DaggerRadius 340, DaggerDuration 4; Shunpo's DaggerCooldownReduction 78% +6% at levels 6, 11 and 16, so 96% at 18): a takedown cuts the current cooldown of each ability by 15 s; picking up a dagger slashes everyone within 340 (Sinister Steel, with on-hit on champions) and cuts Shunpo's current cooldown by 96% of its total. Bouncing Blade's dagger lands about 350 units past its target 1 s after it strikes, Preparation's at her feet after 1.25 s, and a dagger stays 4 s. Shunpo goes to daggers first (wiki) and is held for a dagger about to land (up to 1.5 s: Bouncing Blade's flight plus its 1 s fall). Assumed: she walks over a dagger within 150 units (the game files give no pickup radius)."
+ },
  "Kayle": {
   "effects": {
    "attack_range_set": 525,

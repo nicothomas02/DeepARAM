@@ -1152,6 +1152,13 @@
   }
  },
  "Katarina": {
+  "W": {
+   "buff": {
+    "duration": "MovespeedDuration",
+    "ms_pct": 0.45
+   },
+   "why": "Preparation: tosses a dagger (it lands at her feet after 1.25 s: kit_passives dagger_w) and gains 90% move speed (rank 5, the spell's MovespeedAmount) decaying over 1.25 s, 45% on average"
+  },
   "R": {
    "lock": 2.5,
    "alt_calcs": [

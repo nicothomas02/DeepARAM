@@ -201,7 +201,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         Passive ps;
         const std::string t = p["trigger"].asString("attack");
         ps.trigger = t == "ability" ? Passive::Trigger::Ability : t == "hit" ? Passive::Trigger::Hit
-                     : t == "after_ability" ? Passive::Trigger::AfterAbility : Passive::Trigger::Attack;
+                     : t == "after_ability" ? Passive::Trigger::AfterAbility : t == "pickup" ? Passive::Trigger::Pickup
+                     : Passive::Trigger::Attack;
         ps.every = std::max(1, static_cast<int>(p["every"].asNumber(1)));
         ps.cooldown = std::max(0.0, p["cooldown"].asNumber(0));
         ps.perTarget = p["per_target"].asBool(false);
@@ -1680,6 +1681,7 @@ private:
         // still lasts as long as her ally's (she is knocked off when it dies), so her damage taken stays.
         attached_ = get(ch_.kitEffects, "attached") > 0;
         grit_.clear();
+        daggers_.clear();
         casterKit_ = ch_.ranged && std::none_of(ch_.abilities.begin(), ch_.abilities.end(), [](const Ability& ab) {
             return std::any_of(ab.hits.begin(), ab.hits.end(), [](const Hit& h) { return h.type == DamageType::Physical; });
         });
@@ -2203,6 +2205,7 @@ private:
     // How close you need to be to the target to use ability a on it.
     double needRange(const Ability& a) const {
         const Geometry& g = a.geo;
+        if (daggerFor(a) >= 0) return distTo(P()) + 1;  // Shunpo onto a dagger by the target
         if (g.selfBuff || g.shape == Shape::Single) return (g.selfBuff ? attackRange_ : g.range) + 2 * rules_.hitbox;
         if (g.shape == Shape::Circle) return (g.onSelf ? g.radius : g.range + 0.6 * g.radius) + rules_.hitbox;
         if (g.move != Move::None) return g.range + rules_.hitbox;
@@ -2679,6 +2682,11 @@ private:
         trigger(OnKill, nullptr);
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
         kitOnKill(*target);
+        // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
+        // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
+        if (get(ch_.kitEffects, "takedown_cdr") > 0)
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (readyAt_[i] > t_ && readyAt_[i] < 1e17) readyAt_[i] = std::max(t_, readyAt_[i] - get(ch_.kitEffects, "takedown_cdr"));
         // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
         if (get(fx_, "kill_reset_basics") > 0)
             for (size_t i = 0; i < readyAt_.size(); ++i)
@@ -2875,6 +2883,14 @@ private:
     // at your attack range (ranged champions keep some distance).
     void dashFor(const Geometry& g) {
         if (g.move == Move::None || !hasPrimary()) return;
+        if (blinkDagger_ >= 0) {  // Shunpo onto a dagger: she lands by it
+            const Vec to = daggers_[static_cast<size_t>(blinkDagger_)].pos;
+            energizeMoved(len(to - me_));
+            me_ = to;
+            clampLane(me_);
+            recordPositions(t_, true);
+            return;
+        }
         const Vec toT = P().pos - me_;
         const double d = len(toT);
         const double stopAt = attackRange_ >= 300 ? 0.8 * attackRange_ : 2 * rules_.hitbox;
@@ -3773,6 +3789,7 @@ private:
             const Passive& p = ch_.passives[i];
             PassiveState& st = passiveState_[i];
             using T = Passive::Trigger;
+            if (p.trigger == T::Pickup) continue;  // goes off when a dagger is picked up (pickDagger)
             if (attack ? p.trigger == T::Ability : (p.trigger == T::Attack || p.trigger == T::AfterAbility)) continue;
             if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
             double& ready = p.perTarget ? st.targetReady[e->uid] : st.readyAt;
@@ -4538,6 +4555,7 @@ private:
     }
 
     bool kitCanCast(size_t i) const {
+        if (holdForDagger(ch_.abilities[i])) return false;
         if (!own_) return true;
         const Ability& a = ch_.abilities[i];
         if (a.slot != 'R') return true;
@@ -4551,8 +4569,97 @@ private:
         return true;
     }
     // After a cast: what it changes for the kit's next swap (applied at the next kitTick).
+    // Katarina's daggers (League wiki, Voracity, Bouncing Blade, Preparation, Shunpo): Q's lands dagger_q_behind
+    // units past its target dagger_q_delay s after it strikes, W's at her feet dagger_w_delay s after the toss; each
+    // stays dagger_life s. Picking one up (walking within dagger_walk, or Shunpo onto it: Shunpo goes to daggers
+    // first) slashes everyone within dagger_radius (the Pickup passive, with on-hit on champions) and cuts Shunpo's
+    // current cooldown by dagger_e_cut of its total. Shunpo is held for a dagger about to land.
+    struct Dagger { Vec pos; double readyAt, gone; };
+    std::vector<Dagger> daggers_;
+    int blinkDagger_ = -1;  // the dagger the Shunpo being cast goes to
+    bool daggerKit() const { return get(ch_.kitEffects, "dagger_life") > 0; }
+    static bool daggerBlink(const Ability& a) { return a.slot == 'E' && a.geo.move != Move::None; }
+    // The ready dagger Shunpo can reach whose slash catches the target, nearest the target first (-1: none).
+    int daggerFor(const Ability& a) const {
+        if (!daggerKit() || !daggerBlink(a) || !hasPrimary()) return -1;
+        const double slash = get(ch_.kitEffects, "dagger_radius", 340) + rules_.hitbox;
+        int best = -1;
+        double bestD = 1e18;
+        for (size_t k = 0; k < daggers_.size(); ++k) {
+            const Dagger& d = daggers_[k];
+            if (t_ < d.readyAt || t_ >= d.gone || len(d.pos - me_) > a.geo.range + rules_.hitbox) continue;
+            const double toT = len(P().pos - d.pos);
+            if (toT <= slash && toT < bestD) { bestD = toT; best = static_cast<int>(k); }
+        }
+        return best;
+    }
+    bool holdForDagger(const Ability& a) const {
+        if (!daggerKit() || !daggerBlink(a) || daggerFor(a) >= 0) return false;
+        for (const Dagger& d : daggers_)
+            if (d.readyAt > t_ && d.readyAt - t_ <= get(ch_.kitEffects, "dagger_hold", 1.25)) return true;
+        return false;
+    }
+    void afterCastDaggers(const Ability& a, size_t i) {
+        if (!daggerKit()) return;
+        const double life = get(ch_.kitEffects, "dagger_life");
+        if (a.slot == 'Q' && get(ch_.kitEffects, "dagger_q") > 0 && hasPrimary()) {
+            const Vec at = P().pos + unit(P().pos - me_, Vec{1, 0}) * get(ch_.kitEffects, "dagger_q_behind", 350);
+            const double ready = t_ + (a.geo.speed > 0 ? distTo(P()) / a.geo.speed : 0.0) + get(ch_.kitEffects, "dagger_q_delay");
+            Vec p = at;
+            clampLane(p);
+            daggers_.push_back({p, ready, ready + life});
+        }
+        if (a.slot == 'W' && get(ch_.kitEffects, "dagger_w") > 0) {
+            const double ready = t_ + get(ch_.kitEffects, "dagger_w_delay");
+            daggers_.push_back({me_, ready, ready + life});
+        }
+        if (blinkDagger_ >= 0 && daggerBlink(a)) {
+            const size_t k = static_cast<size_t>(blinkDagger_);
+            blinkDagger_ = -1;
+            pickDagger(k, i);
+        }
+    }
+    // Walking over a landed dagger picks it up.
+    void walkDaggers() {
+        if (!daggerKit()) return;
+        for (size_t k = 0; k < daggers_.size();) {
+            if (t_ >= daggers_[k].gone) { daggers_.erase(daggers_.begin() + static_cast<long>(k)); continue; }
+            if (t_ >= daggers_[k].readyAt && len(daggers_[k].pos - me_) <= get(ch_.kitEffects, "dagger_walk") + rules_.hitbox) {
+                pickDagger(k, daggerSlot());
+                continue;
+            }
+            ++k;
+        }
+    }
+    size_t daggerSlot() const {
+        for (size_t j = 0; j < ch_.abilities.size(); ++j)
+            if (daggerBlink(ch_.abilities[j])) return j;
+        return ch_.abilities.size();
+    }
+    void pickDagger(size_t k, size_t eIdx) {
+        daggers_.erase(daggers_.begin() + static_cast<long>(k));
+        const double radius = get(ch_.kitEffects, "dagger_radius", 340);
+        for (size_t pi = 0; pi < ch_.passives.size(); ++pi) {
+            const Passive& p = ch_.passives[pi];
+            if (p.trigger != Passive::Trigger::Pickup) continue;
+            for (Enemy* t : near(me_, radius)) {
+                for (const auto& h : p.hits)
+                    if (t->alive) dealHit(t, hitRaw(h, *t), h, SrcPassive);
+                if (t->alive) onHitAgain(t, 1.0);  // on-hit on the champions it slashes (wiki)
+            }
+        }
+        if (trace_) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "proc"; ev.slot = 'P'; ev.target = hasPrimary() ? P().uid : -1;
+            record(ev);
+        }
+        if (eIdx < readyAt_.size() && readyAt_[eIdx] > t_ && readyAt_[eIdx] < 1e17)
+            readyAt_[eIdx] = std::max(t_, readyAt_[eIdx] - get(ch_.kitEffects, "dagger_e_cut") * cooldownOf(ch_.abilities[eIdx]));
+    }
+
     void kitAfterCast(size_t i) {
         if (ch_.abilities[i].petDuration > 0) startPet(ch_.abilities[i]);
+        afterCastDaggers(ch_.abilities[i], i);
         if (!own_) return;
         const Ability& a = ch_.abilities[i];
         if (weapons_ && (i == weaponQ_ || i == weaponW_)) {
@@ -4822,6 +4929,8 @@ Result Fight::run() {
                 chainCast_[i] = 0;
                 readyAt_[i] = std::max(readyAt_[i], chainUntil_[i] + cooldownOf(ch_.abilities[i]));
             }
+        walkDaggers();
+        if (!hasPrimary()) continue;
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
@@ -4868,6 +4977,7 @@ Result Fight::run() {
                 else riseCount_ = 0;
             }
             castingR_ = a.slot == 'R';
+            blinkDagger_ = daggerFor(a);
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
