@@ -150,8 +150,11 @@ struct Ability {
     // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.
     double gritCap = 0, gritRatio = 0, gritPer100BonusAd = 0, gritHold = 4, gritDecay = 0.3, gritShieldDuration = 3;
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
-    // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp and healing received.
+    // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
+    // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
+    double buffMsPct = 0, buffMsAp = 0;
+    bool toTerrain = false;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
     bool missingIsolated = false;  // the missing-Health bonus only on an immobilized target or a lone hit (Hwei's Severing Bolt)
     bool placeholder = false;     // a slot kept empty until the kit fills it mid-fight (Viego's possessions, Aphelios' off-hand)
     // A summon that fights on its own for petDuration seconds: an attack every 1/petAs seconds on your

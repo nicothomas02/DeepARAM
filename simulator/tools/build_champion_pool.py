@@ -924,6 +924,16 @@ def apply_fix(a, fix, spell_obj, base):
                     dval = round(x / 100.0 if share and x > 1 else x, 4)
                 out[dk] = dval
             a["debuff"] = out
+        elif k == "buff":  # {duration, as, ms_pct, ms_ap, ...}: a number, or the name of one of the spell's own values
+            # at the level-18 rank (a percent written as a whole number, like 35, becomes 0.35; duration stays)
+            ev = Evaluator((spell_obj or {}).get("mSpell") or {}, rank_for(a["slot"]), base, set())
+            out = {}
+            for bk, bval in v.items():
+                if isinstance(bval, str):
+                    x = ev.dv(bval)
+                    bval = round(x / 100.0 if bk != "duration" and abs(x) > 1 else x, 6)
+                out[bk] = bval
+            a["buff"] = out
         elif k == "pet" and isinstance(v, dict):
             a["pet"] = {pk: (eval_hits(pv, spell_obj, a["slot"], base) if pk in ("hits", "slam") else pv) for pk, pv in v.items()}
         elif k not in ("why", "variants", "ally_only"):

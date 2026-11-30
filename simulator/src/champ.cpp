@@ -362,7 +362,10 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
             ab.buffAttackMult = b["attack_mult"].asNumber(1);
             ab.buffVamp = b["omnivamp"].asNumber(0);
             ab.buffHealAmp = b["heal_amp"].asNumber(0);
+            ab.buffMsPct = b["ms_pct"].asNumber(0);
+            ab.buffMsAp = b["ms_ap"].asNumber(0);
         }
+        ab.toTerrain = a["to_terrain"].asBool(false);
 
         // Which tooltip numbers count: the first main number fully, repeats of the
         // same formula fully (e.g. Ahri Q out and back), other numbers at
@@ -1272,6 +1275,7 @@ private:
         else if (ms > 415) ms = 415 + 0.8 * (ms - 415);
         return ms;
     }
+    double msFlat_ = 335;  // base and flat bonus move speed, which share bonuses multiply
     double moveSpeed_ = 335, posClock_ = 0, nextPosAt_ = 0, busyUntil_ = 0, wantRange_ = 0;
     Rng moveRng_{1, 2};
     double exposureSum_ = 0, exposureTime_ = 0;
@@ -1643,7 +1647,8 @@ private:
         damageAmp_ = (1.0 + get(fx_, "damage_amp")) * (1.0 + overflow) * ch_.damageDealt;
         abilityAmp_ = 1.0 + get(fx_, "ability_amp");
         myHp_ = maxHp_;
-        moveSpeed_ = (ch_.moveSpeed + get(fx_, "ms") + get(fx_, "ms_per_ah") * ah_) * (sc_.onFire ? 1.0 + rules_.fireMs : 1.0);
+        msFlat_ = ch_.moveSpeed + get(fx_, "ms") + get(fx_, "ms_per_ah") * ah_;
+        moveSpeed_ = msFlat_ * (sc_.onFire ? 1.0 + rules_.fireMs : 1.0);
         moveSpeed_ *= 1.0 + get(fx_, "ms_pct") + sword * get(fx_, "sword_ms");
         updateAs();
         execute_ = get(fx_, "execute");
@@ -3088,6 +3093,11 @@ private:
             ev.text = g.selfBuff ? "buff" : g.shape == Shape::Line ? "line" : g.shape == Shape::Cone ? "cone"
                       : g.shape == Shape::Circle ? (g.onSelf ? "self" : "circle") : "single";
             ev.x = shot.aim.x; ev.y = shot.aim.y; ev.flight = shot.flight;
+            if (a.toTerrain) {  // the nearest wall of the lane, a little toward the fight
+                ev.target = -1; ev.text = "terrain"; ev.flag = 0;
+                ev.x = me_.x + 0.5 * std::clamp(shot.aim.x - me_.x, -300.0, 300.0);
+                ev.y = me_.y >= 0 ? rules_.laneHalfWidth : -rules_.laneHalfWidth;
+            }
             record(ev);
             if (!a.summon.empty()) summonAt(a.summon, shot.aim, a.duration > 0 ? a.duration : 1.0, a.slot, false);
             if (a.movesSoldiers || a.wallCount > 0) soldierCast(a, shot.aim);
@@ -4141,7 +4151,10 @@ private:
         if (sign > 0) {
             buffs_.push_back({t_ + a.buffDuration, &a});
             buffGain_[&a] = buffAdOf(a);
+            // Bonus move speed as a share adds to the other shares, so it scales the speed before them.
+            buffMsGain_[&a] = (a.buffMsPct + a.buffMsAp * ap_) * msFlat_;
         }
+        moveSpeed_ += sign * buffMsGain_[&a];
         const double ad = sign * buffGain_[&a];
         ad_ += ad; bonusAd_ += ad;
         tempAs_ += sign * a.buffAs;
@@ -4156,7 +4169,7 @@ private:
         buffEffect(a, 1);
         updateAs();
     }
-    std::map<const Ability*, double> buffGain_;
+    std::map<const Ability*, double> buffGain_, buffMsGain_;
     double fullStackVamp() const {  // Conqueror: heals at full stacks
         double v = 0;
         for (const auto& s : stacks_)

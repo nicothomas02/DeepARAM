@@ -37034,12 +37034,15 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Harrowed Path: 50% attack speed while in the Mist it spreads along a wall for 8 s (ARAM's lane is lined with walls)"
+      "hand override: Harrowed Path: the spectre haunts the first wall it reaches; inside the Mist around it Viego gains attack speed, move speed (more with AP) and Camouflage for 8 s (the spell's own values). Assumed to fight inside it throughout, since ARAM's lane is lined with walls. Camouflage is not modeled"
      ],
      "buff": {
-      "duration": 8,
-      "as": 0.5
-     }
+      "duration": 8.0,
+      "as": 0.5,
+      "ms_pct": 0.35,
+      "ms_ap": 0.0004
+     },
+     "to_terrain": true
     },
     {
      "slot": "R",

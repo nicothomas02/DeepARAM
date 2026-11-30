@@ -82,6 +82,13 @@ FACTS = [
     ("Aurora", "W", "geometry.move", "dash", "Across the Veil: Aurora hops in the target direction"),
     ("Ambessa", "R", "geometry.move", "blink", "Public Execution: blinks behind the farthest enemy champion and seizes them"),
     ("Ryze", "Q", "hits.QDamageCalc.const", 310.0, "Overload: 75 to 155; Flux bonus 10 to 100% by Realm Warp's rank"),
+    # Harrowed Path (game file ViegoE, rank 5): "Viego gains Camouflage, 35% (+4% per 100 AP) Move Speed, and 50%
+    # Attack Speed while inside the Mist" for 8 s; the spectre haunts the first terrain hit, never a champion.
+    ("Viego", "E", "buff.as", 0.5, "Harrowed Path: Attack Speed 30 to 50% (rank 5 50%)"),
+    ("Viego", "E", "buff.ms_pct", 0.35, "Harrowed Path: Move Speed 25 to 35% (+4% per 100 AP)"),
+    ("Viego", "E", "buff.ms_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
+    ("Viego", "E", "buff.duration", 8.0, "Harrowed Path: surrounding it with Mist for 8 seconds"),
+    ("Viego", "E", "to_terrain", True, "Harrowed Path: sends forth a spectre to haunt the first terrain hit"),
 ]
 
 # Abilities whose only slow is on the caster: no crowd control on enemies.
@@ -134,3 +141,13 @@ def test_no_slow_falls_back_to_the_default_by_accident():
     defaulted = [f"{c['id']} {a['slot']}" for c in CHAMPS.values() for a in c["abilities"]
                  if (a.get("cc") or {}).get("type") == "slow" and a["cc"].get("amount") == 0.3]
     assert len(defaulted) <= 30, defaulted
+
+
+def test_spell_sent_at_a_wall_lands_on_the_wall(run_sim, tmp_path):
+    """Viego's Harrowed Path goes to the lane's nearest wall, not at an enemy: the replay shows the Mist there."""
+    import json
+    trace = tmp_path / "viego.json"
+    run_sim("mayhem_sim", ["--champ", "Viego", "--set", "team_size=5", "--trials", "50", "--trace", trace], check=True)
+    casts = [e for e in json.loads(trace.read_text())["events"] if e["k"] == "cast" and e.get("s") == "E"
+             and e.get("x") in ("terrain", "buff")]
+    assert casts and all(e["x"] == "terrain" and abs(e["ay"]) == 550 and e.get("u", -1) == -1 for e in casts)
