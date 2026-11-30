@@ -7221,3 +7221,18 @@ html[data-view="detailed"] .wr-ci {
   display: block;
   border-radius: 0.3rem;
 }
+
+/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+.build-badge {
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+  cursor: help;
+}
+.build-badge-tech { color: var(--accent, #c8a24a); }
+.build-badge-low { color: var(--muted, #8a8f98); font-weight: 500; border-style: dashed; }
