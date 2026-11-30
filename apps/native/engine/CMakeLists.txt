@@ -54,6 +54,7 @@ set(ENGINE_DATA
   ${ENGINE_WEB_DATA}/augment-opens.json
   ${ENGINE_WEB_DATA}/grit-stacks.json
   ${ENGINE_WEB_DATA}/crit-overcap.json
+  ${ENGINE_WEB_DATA}/kit-lists.json
   ${ENGINE_WEB_DATA}/breakpoints.json
   ${ENGINE_WEB_DATA}/pen-breakpoints.json
   ${ENGINE_WEB_DATA}/item-buy-slot.json

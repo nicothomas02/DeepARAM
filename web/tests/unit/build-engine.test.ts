@@ -594,14 +594,16 @@ describe("build engine", () => {
     expect(plan({ champ, kinds, picks, fit, game: game([]), taken: [] }).empower).toBeNull(); // usual build: data pick stands
   });
 
-  it("a frontliner pledges Knight's Vow to an ally who shreds 2+ enemy frontliners (vowPartner)", () => {
+  it("a frontliner pledges Knight's Vow to the ally who deals the most damage, with 2+ enemy frontliners (vowPartner)", () => {
     const f: Fit = { champions: { ...fit.champions, Braum: [0, ["Warden"]], Leona: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], Vayne: [0, ["Marksman"]] } };
-    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] } } as Kinds;
+    // shares of team damage (real games): the pick is by damage dealt, not a list of champions
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] }, dealt: { Lux: 0.24, Vayne: 0.27, Brand: 0.19, Janna: 0.08 } } as Kinds;
     const vow = (allies: string[], enemies: string[]) =>
       plan({ champ: { ...champ, id: "Braum" }, kinds: k2, picks, fit: f, game: { ...game(enemies), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
     expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ kind: "kit", why: expect.stringContaining("Vayne") })]);
+    expect(vow(["Janna", "Lux"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ why: expect.stringContaining("Lux") })]);
     expect(vow(["Lux", "Vayne"], ["Leona", "Lux"])).toEqual([]); // one frontliner
-    expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
+    expect(vow(["Janna", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no ally above an even fifth of the damage
   });
 
   it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {
@@ -639,14 +641,19 @@ describe("build engine", () => {
     expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
   }, 30_000);
 
-  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
+  it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const aurora = champs.find((x) => x.id === "Aurora")!;
-    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
-    expect(path([])).not.toContain(3115);
-    expect(path([1029]).slice(0, 4)).toContain(3115);
-    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
+    const go = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken });
+    const path = (taken: number[]) => go(taken).path.map((x) => itemId(x.icon));
+    // Ethereal Weapon's holders build Nashor's more but not earlier (augmentItemsEarly), and the simulator's gain for it on
+    // her (+5.0) would not count anyway: her simulated kit falls short of her real damage share, so it comes from too
+    // many basic attacks (simKitShort), and her players don't list it. The owner pick that placed it is gone.
+    expect(path([1029])).not.toContain(3115);
+    expect(path([1029])).toContain(3100);
+    expect(go([1029]).rules).toContain("augmentItemsEarly");
+    expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {
