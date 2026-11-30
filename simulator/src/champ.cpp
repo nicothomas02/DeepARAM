@@ -244,6 +244,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.geo = geometryOf(a["geometry"], ab.area, k.attackRange);
         ab.onhitEvery = static_cast<int>(a["onhit_every"].asNumber(0));
         ab.casts = std::max(1, static_cast<int>(a["casts"].asNumber(1)));
+        ab.recastGap = std::max(0.0, a["recast_gap"].asNumber(0));
+        ab.recastWindow = std::max(ab.recastGap, a["recast_window"].asNumber(4));
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
         ab.trail = std::max(0.0, a["trail"].asNumber(0));
@@ -1162,6 +1164,9 @@ private:
     double spellbladeArmedAt_ = 0;
     int attacks_ = 0;
     std::vector<double> readyAt_;
+    std::vector<int> chainCast_;        // casts made so far in each chained ability's chain (Riven Q)
+    std::vector<double> chainUntil_;    // when that chain's window for the next cast runs out
+    static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
     int stackUid_ = -1, stackCount_ = 0;
     std::vector<std::pair<int, int>> castStack_;
@@ -1573,6 +1578,8 @@ private:
         // Ability order: the champion's recommended combo when it has one (and the
         // combo_order setting is on), otherwise R when it's up, then the rest by damage per cast.
         readyAt_.assign(ch_.abilities.size(), 0.0);
+        chainCast_.assign(ch_.abilities.size(), 0);
+        chainUntil_.assign(ch_.abilities.size(), 0.0);
         castStack_.assign(ch_.abilities.size(), {-1, 0});
         passiveState_.assign(ch_.passives.size(), PassiveState{});
         std::vector<std::pair<double, size_t>> byDamage;
@@ -2937,8 +2944,10 @@ private:
         // up to 50% (League wiki). Feathers are assumed to fly back through the target.
         const double featherF = a.featherRecall ? featherHits() * (1.0 + get(fx_, "feather_crit_amp") * std::min(1.0, crit_)) : 1.0;
         if (a.featherRecall) feathers_.clear();
+        // A chained cast deals its share of the hits, and only the last one has the crowd control.
+        const bool chain = isChain(a), ccNow = !chain || chainCast_[idx] == a.casts - 1;
         const double amp = abilityAmp_ * (alreadyCrits ? 1.0 : abilityCritFactor()) * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus *
-                           featherF;
+                           featherF * (chain ? 1.0 / a.casts : 1.0);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;
@@ -3048,7 +3057,7 @@ private:
                 e->markType = a.markType;
                 e->markPost = a.markPost;
             }
-            if (!a.cc.empty() && e->alive) {
+            if (!a.cc.empty() && ccNow && e->alive) {
                 applyCc(*e, a);
                 if (immobilizes(a)) {
                     trigger(OnImmobilize, e);
@@ -3089,7 +3098,7 @@ private:
             }
         }
         if (shot.primaryHit) restore(a.refund);
-        if (!targets.empty() && immobilizes(a)) stackEvent(OnImmobilize);
+        if (!targets.empty() && immobilizes(a) && ccNow) stackEvent(OnImmobilize);
         // Echo Cast: a copy of the ability goes off again.
         if (recast > 0)
             for (auto& [e, w] : targets)
@@ -3112,7 +3121,7 @@ private:
                 if (static_cast<int>(get(*tr.fx, "trig_on")) == OnChannel) fireTrig(tr, nullptr, a.lock, a.lock + 0.5);
         if (a.slot == 'R') { onUltimate(shot.hits); itemUltimate(); }
         curSlot_ = 0;
-        passivesCast(a.casts, !targets.empty() && !a.hits.empty());
+        passivesCast(chain ? 1 : a.casts, !targets.empty() && !a.hits.empty());
         if (spellblade_ && t_ >= spellbladeReady_) {
             spellbladeArmed_ = true;
             spellbladeArmedAt_ = t_;
@@ -4544,6 +4553,12 @@ Result Fight::run() {
                 if (ch_.abilities[i].slot == 'R') readyAt_[i] = std::max(readyAt_[i], riseSaved_);
             riseUntil_ = -1;
         }
+        // A chain not continued in time ends: the cooldown starts when its window runs out.
+        for (size_t i = 0; i < chainCast_.size(); ++i)
+            if (chainCast_[i] > 0 && t_ > chainUntil_[i]) {
+                chainCast_[i] = 0;
+                readyAt_[i] = std::max(readyAt_[i], chainUntil_[i] + cooldownOf(ch_.abilities[i]));
+            }
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
@@ -4588,6 +4603,10 @@ Result Fight::run() {
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a);
+            if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
+                readyAt_[i] = t_ + a.recastGap;
+                chainUntil_[i] = t_ + a.recastWindow;
+            } else chainCast_[i] = 0;
             if (a.slot == 'R') {
                 const double own = riseCast_ ? riseSaved_ : readyAt_[i];
                 if (riseUntil_ >= 0) { riseSaved_ = own; readyAt_[i] = t_; }  // this cast's kill armed a recast
