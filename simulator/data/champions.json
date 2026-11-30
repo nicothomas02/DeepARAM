@@ -27232,11 +27232,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer; Broken Wings is three casts per cooldown (listed twice, so x1.5); real AoE radius ~150; each of the three casts grants a Runic Blade charge"
+      "hand override: resets the basic attack timer; Broken Wings is three casts per cooldown (listed twice, so x1.5), cast separately 0.3125 s apart within 4 s of the one before, each resetting the attack timer, the third knocking up, the cooldown starting after the third (League wiki); real AoE radius ~150; each of the three casts grants a Runic Blade charge"
      ],
      "attack_reset": true,
      "casts": 3,
-     "spinning": true
+     "spinning": true,
+     "recast_gap": 0.3125,
+     "recast_window": 4
     },
     {
      "slot": "W",
