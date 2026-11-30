@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04   # the Simulator's fight snapshots are pinned on Ubuntu 24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Is the Simulator's data behind the live patch?
         id: fresh
         run: |
@@ -39,7 +39,7 @@ jobs:
           else
             echo "run=false" >> "$GITHUB_OUTPUT"; echo "Simulator data already on $live"
           fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.fresh.outputs.run == 'true'
         with:
           python-version: "3.12"
@@ -61,7 +61,7 @@ jobs:
           python3 tools/build_enemy_builds.py
           make mayhem_sim
           make test
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
         if: steps.fresh.outputs.run == 'true'
         with:
           version: 4.0.12
