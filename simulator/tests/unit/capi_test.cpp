@@ -89,7 +89,7 @@ TEST(Capi, TraceStaysInMemory) {
 TEST(Capi, DataFromMemory) {
     // The whole data folder as in-memory files under a name that exists nowhere on disk.
     const char* names[] = {"mayhem_rules", "champions", "items", "augments", "augment_pools", "cn_enemy_pool", "combos",
-                           "headliners"};
+                           "headliners", "onhit_effects"};
     for (const char* n : names) {
         const std::string disk = std::string(MAYHEM_DATA_DIR) + "/" + n + ".json";
         std::FILE* f = std::fopen(disk.c_str(), "rb");
