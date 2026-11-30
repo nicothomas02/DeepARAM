@@ -18,6 +18,8 @@
 #include <filesystem>
 #include <functional>
 #include <future>
+#include <iterator>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -82,14 +84,15 @@ bool owner_pc() {
 // The site's live engine (deeparam.com/engine/build-engine.js, what Nico's PC app loads), fetched once at start and
 // checked in a scratch engine host. The companion's engine.js request gets it, so every engine merge and its tuning
 // reach the app without a new build; the copy bundled in ui/ answers when the site's can't be had or fails the check.
-std::string fetch_live_engine() {
+// One file from deeparam.com over HTTPS ("" on any failure or a status other than 200).
+std::string fetch_site(const wchar_t* path) {
   std::string body;
   HINTERNET s = WinHttpOpen(L"DeepARAM-app", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
                             WINHTTP_NO_PROXY_BYPASS, 0);
   if (!s) return body;
   WinHttpSetTimeouts(s, 2000, 2000, 3000, 8000);
   if (HINTERNET c = WinHttpConnect(s, L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, 0)) {
-    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", L"/engine/build-engine.js", nullptr, WINHTTP_NO_REFERER,
+    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", path, nullptr, WINHTTP_NO_REFERER,
                                          WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE)) {
       DWORD status = 0, len = sizeof(status), avail = 0;
       if (WinHttpSendRequest(r, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
@@ -107,6 +110,11 @@ std::string fetch_live_engine() {
     WinHttpCloseHandle(c);
   }
   WinHttpCloseHandle(s);
+  return body;
+}
+
+std::string fetch_live_engine() {
+  const std::string body = fetch_site(L"/engine/build-engine.js");
   std::string ver, err;
   return deeparam::engine_ok(body, &ver, &err) ? body : std::string();
 }
@@ -123,7 +131,23 @@ void sim_compare(const std::string& request, std::function<void(const std::strin
     {
       std::lock_guard<std::mutex> lk(g_sim_mu);
       std::string err;
-      if (!g_sim.ready() && !g_sim.load((exe_dir() / L"simdata").string(), &err))
+      if (!g_sim.ready()) {
+        // the site's live copies (kept equal to simulator/data by the replays workflow), all eight or none; else the
+        // copies built with the app
+        const wchar_t* names[] = {L"mayhem_rules", L"champions", L"items", L"augments", L"augment_pools",
+                                  L"cn_enemy_pool", L"combos", L"headliners"};
+        std::map<std::string, std::string> live;
+        for (const wchar_t* n : names) {
+          std::string body = fetch_site((std::wstring(L"/embed/simulator/replay-data/live/") + n + L".json").c_str());
+          if (body.empty() || body[0] != '{') break;
+          live[narrow(n)] = std::move(body);
+        }
+        if (live.size() != std::size(names) || !g_sim.load_texts(live, &err)) {
+          g_sim = deeparam::SimReview();
+          g_sim.load((exe_dir() / L"simdata").string(), &err);
+        }
+      }
+      if (!g_sim.ready())
         answer = R"({"ok":false,"err":"simulator data missing"})";
       else
         answer = g_sim.compare(request);
