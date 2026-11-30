@@ -89,14 +89,187 @@
    }
   },
   "all_ten_alive_before_next_first_kill_s": {
-   "n": 46528,
-   "mean": 23.22,
-   "p25": 10.84,
-   "p50": 17.04,
-   "p75": 28.64
+   "n": 46019,
+   "mean": 21.2,
+   "p25": 8.69,
+   "p50": 14.9,
+   "p75": 26.48
   },
-  "death_length_s": {},
-  "death_length_by_game_length_min": {}
+  "back_in_a_fight_after_death_by_level_s": {
+   "1": {
+    "n": 301,
+    "mean": 29.45,
+    "p5": 1.87,
+    "p10": 3.01,
+    "p25": 7.72,
+    "p50": 24.84
+   },
+   "3": {
+    "n": 5003,
+    "mean": 21.01,
+    "p5": 1.57,
+    "p10": 2.2,
+    "p25": 4.54,
+    "p50": 12.67
+   },
+   "4": {
+    "n": 6727,
+    "mean": 23.36,
+    "p5": 1.6,
+    "p10": 2.2,
+    "p25": 4.68,
+    "p50": 14.43
+   },
+   "5": {
+    "n": 7991,
+    "mean": 21.85,
+    "p5": 1.57,
+    "p10": 2.14,
+    "p25": 4.48,
+    "p50": 13.56
+   },
+   "6": {
+    "n": 7641,
+    "mean": 25.15,
+    "p5": 1.5,
+    "p10": 2.21,
+    "p25": 4.94,
+    "p50": 15.73
+   },
+   "7": {
+    "n": 7333,
+    "mean": 24.38,
+    "p5": 1.64,
+    "p10": 2.31,
+    "p25": 4.94,
+    "p50": 15.2
+   },
+   "8": {
+    "n": 8132,
+    "mean": 25.18,
+    "p5": 1.57,
+    "p10": 2.24,
+    "p25": 4.72,
+    "p50": 15.7
+   },
+   "9": {
+    "n": 8519,
+    "mean": 25.29,
+    "p5": 1.64,
+    "p10": 2.27,
+    "p25": 5.02,
+    "p50": 15.93
+   },
+   "10": {
+    "n": 8683,
+    "mean": 27.39,
+    "p5": 1.61,
+    "p10": 2.3,
+    "p25": 5.14,
+    "p50": 18.64
+   },
+   "11": {
+    "n": 8671,
+    "mean": 27.57,
+    "p5": 1.62,
+    "p10": 2.33,
+    "p25": 5.08,
+    "p50": 18.78
+   },
+   "12": {
+    "n": 8613,
+    "mean": 29.02,
+    "p5": 1.64,
+    "p10": 2.37,
+    "p25": 5.36,
+    "p50": 20.78
+   },
+   "13": {
+    "n": 7515,
+    "mean": 29.95,
+    "p5": 1.61,
+    "p10": 2.4,
+    "p25": 5.35,
+    "p50": 20.92
+   },
+   "14": {
+    "n": 7595,
+    "mean": 31.55,
+    "p5": 1.64,
+    "p10": 2.38,
+    "p25": 5.28,
+    "p50": 22.25
+   },
+   "15": {
+    "n": 7259,
+    "mean": 31.63,
+    "p5": 1.58,
+    "p10": 2.34,
+    "p25": 5.45,
+    "p50": 22.15
+   },
+   "16": {
+    "n": 6264,
+    "mean": 32.62,
+    "p5": 1.6,
+    "p10": 2.3,
+    "p25": 5.48,
+    "p50": 22.31
+   },
+   "17": {
+    "n": 5287,
+    "mean": 32.5,
+    "p5": 1.63,
+    "p10": 2.34,
+    "p25": 5.18,
+    "p50": 18.47
+   },
+   "18": {
+    "n": 10614,
+    "mean": 31.79,
+    "p5": 1.57,
+    "p10": 2.24,
+    "p25": 4.68,
+    "p50": 15.28
+   },
+   "19": {
+    "n": 102,
+    "mean": 31.24,
+    "p5": 2.71,
+    "p10": 3.31,
+    "p25": 5.73,
+    "p50": 14.18
+   },
+   "21": {
+    "n": 118,
+    "mean": 32.01,
+    "p5": 2.06,
+    "p10": 2.87,
+    "p25": 4.79,
+    "p50": 13.79
+   }
+  },
+  "back_in_a_fight_used_p10_by_level_s": {
+   "1": 3.0,
+   "3": 2.2,
+   "4": 2.2,
+   "5": 2.1,
+   "6": 2.2,
+   "7": 2.3,
+   "8": 2.2,
+   "9": 2.3,
+   "10": 2.3,
+   "11": 2.3,
+   "12": 2.4,
+   "13": 2.4,
+   "14": 2.4,
+   "15": 2.3,
+   "16": 2.3,
+   "17": 2.3,
+   "18": 2.2,
+   "19": 3.3,
+   "21": 2.6
+  }
  },
  "targeting": {
   "first_death_ratio_by_role": {
@@ -108,25 +281,25 @@
    "support": 0.748
   },
   "first_death_damage_rank": {
-   "1": 0.1996,
-   "2": 0.1991,
-   "3": 0.2016,
-   "4": 0.1936,
-   "5": 0.2061
+   "1": 0.1976,
+   "2": 0.1985,
+   "3": 0.2042,
+   "4": 0.2093,
+   "5": 0.1903
   },
   "any_death_damage_rank": {
-   "1": 0.1998,
-   "2": 0.2002,
-   "3": 0.2007,
-   "4": 0.197,
-   "5": 0.2023
+   "1": 0.2041,
+   "2": 0.2025,
+   "3": 0.2042,
+   "4": 0.2032,
+   "5": 0.186
   },
   "assassin_kill_victim_damage_rank": {
-   "1": 0.199,
-   "2": 0.205,
-   "3": 0.2042,
-   "4": 0.195,
-   "5": 0.1968
+   "1": 0.2088,
+   "2": 0.2037,
+   "3": 0.2023,
+   "4": 0.1964,
+   "5": 0.1888
   },
   "first_killer_role": {
    "assassin": 0.1298,
@@ -418,6 +591,12 @@
    "rate": 0.8838,
    "n": 39049
   },
+  "fights_of_2plus_kills_first_kill_side": {
+   "won": 0.5933,
+   "tied": 0.2531,
+   "lost": 0.1536,
+   "n": 29544
+  },
   "next_kill_by_numbers_advantage": {
    "-3": {
     "rate": 0.301,
@@ -457,7 +636,7 @@
    "n": 24953
   },
   "first_fight_winner_wins_game": {
-   "rate": 0.0,
+   "rate": 0.5288,
    "n": 991
   },
   "building_within_45s_after_fight_won_by_2plus": {
@@ -476,42 +655,281 @@
    "n": 46528
   }
  },
- "kill_value": {
+ "kill_value_fights_of_2plus_kills": {
   "all": {
-   "rate": 0.8838,
-   "n": 39049
+   "rate": 0.7943,
+   "n": 22065
+  },
+  "first_killer:?|victim:back": {
+   "rate": 0.9836,
+   "n": 61
+  },
+  "first_killer:?|victim:front": {
+   "rate": 0.9286,
+   "n": 14
+  },
+  "first_killer:assassin|victim:back": {
+   "rate": 0.7836,
+   "n": 1941
+  },
+  "first_killer:assassin|victim:front": {
+   "rate": 0.783,
+   "n": 931
+  },
+  "first_killer:fighter|victim:back": {
+   "rate": 0.7814,
+   "n": 3651
+  },
+  "first_killer:fighter|victim:front": {
+   "rate": 0.7841,
+   "n": 2052
+  },
+  "first_killer:mage|victim:back": {
+   "rate": 0.7988,
+   "n": 2574
+  },
+  "first_killer:mage|victim:front": {
+   "rate": 0.8273,
+   "n": 1592
+  },
+  "first_killer:marksman|victim:back": {
+   "rate": 0.7818,
+   "n": 3327
+  },
+  "first_killer:marksman|victim:front": {
+   "rate": 0.8108,
+   "n": 2437
+  },
+  "first_killer:support|victim:back": {
+   "rate": 0.8145,
+   "n": 744
+  },
+  "first_killer:support|victim:front": {
+   "rate": 0.833,
+   "n": 527
+  },
+  "first_killer:tank|victim:back": {
+   "rate": 0.785,
+   "n": 1414
+  },
+  "first_killer:tank|victim:front": {
+   "rate": 0.7963,
+   "n": 800
+  },
+  "first_victim_damage_rank:1": {
+   "rate": 0.8261,
+   "n": 4336
+  },
+  "first_victim_damage_rank:2": {
+   "rate": 0.805,
+   "n": 4364
+  },
+  "first_victim_damage_rank:3": {
+   "rate": 0.7883,
+   "n": 4492
+  },
+  "first_victim_damage_rank:4": {
+   "rate": 0.7769,
+   "n": 4599
+  },
+  "first_victim_damage_rank:5": {
+   "rate": 0.7763,
+   "n": 4274
   },
   "first_victim_not_top2_damage": {
-   "rate": 0.884,
-   "n": 23441
+   "rate": 0.7805,
+   "n": 13365
   },
   "first_victim_role:assassin": {
-   "rate": 0.8897,
-   "n": 3916
+   "rate": 0.79,
+   "n": 2057
   },
   "first_victim_role:fighter": {
-   "rate": 0.8924,
-   "n": 9624
+   "rate": 0.8075,
+   "n": 5381
   },
   "first_victim_role:mage": {
-   "rate": 0.8644,
-   "n": 8446
+   "rate": 0.764,
+   "n": 4851
   },
   "first_victim_role:marksman": {
-   "rate": 0.8837,
-   "n": 8125
+   "rate": 0.8094,
+   "n": 4959
   },
   "first_victim_role:support": {
-   "rate": 0.882,
-   "n": 3245
+   "rate": 0.7924,
+   "n": 1845
   },
   "first_victim_role:tank": {
-   "rate": 0.8951,
-   "n": 5693
+   "rate": 0.7991,
+   "n": 2972
   },
   "first_victim_top2_damage": {
-   "rate": 0.8835,
-   "n": 15608
+   "rate": 0.8155,
+   "n": 8700
+  }
+ },
+ "engage": {
+  "definition": "engager = dash/blink of 500+ with hard CC; catcher = hard CC reaching 900+ without moving (stun, knockup, suppress, charm, taunt, fear, sleep, polymorph). strict = engagers only, broad = engagers or catchers. From each kit in simulator/data/champions.json.",
+  "champions": {
+   "engagers": 30,
+   "catchers_only": 8
+  },
+  "by_teams_with_engage": {
+   "broad:0_teams": {
+    "first_kill_s": {
+     "n": 130,
+     "mean": 94.06,
+     "p25": 74.23,
+     "p50": 89.81,
+     "p75": 114.57
+    },
+    "lull_s": {
+     "n": 4793,
+     "mean": 21.76,
+     "p25": 10.75,
+     "p50": 16.87,
+     "p75": 27.68
+    },
+    "fights_per_10min": {
+     "n": 130,
+     "mean": 20.49,
+     "p25": 18.11,
+     "p50": 20.23,
+     "p75": 23.12
+    }
+   },
+   "broad:1_teams": {
+    "first_kill_s": {
+     "n": 545,
+     "mean": 90.44,
+     "p25": 69.35,
+     "p50": 84.49,
+     "p75": 105.76
+    },
+    "lull_s": {
+     "n": 20197,
+     "mean": 21.68,
+     "p25": 10.76,
+     "p50": 16.72,
+     "p75": 27.55
+    },
+    "fights_per_10min": {
+     "n": 545,
+     "mean": 20.77,
+     "p25": 18.66,
+     "p50": 20.9,
+     "p75": 22.88
+    }
+   },
+   "broad:2_teams": {
+    "first_kill_s": {
+     "n": 536,
+     "mean": 86.5,
+     "p25": 67.5,
+     "p50": 82.83,
+     "p75": 98.72
+    },
+    "lull_s": {
+     "n": 20327,
+     "mean": 21.17,
+     "p25": 10.66,
+     "p50": 16.5,
+     "p75": 27.13
+    },
+    "fights_per_10min": {
+     "n": 536,
+     "mean": 21.22,
+     "p25": 19.29,
+     "p50": 21.14,
+     "p75": 23.08
+    }
+   },
+   "strict:0_teams": {
+    "first_kill_s": {
+     "n": 227,
+     "mean": 95.98,
+     "p25": 74.77,
+     "p50": 89.76,
+     "p75": 116.54
+    },
+    "lull_s": {
+     "n": 8327,
+     "mean": 21.77,
+     "p25": 10.79,
+     "p50": 16.98,
+     "p75": 27.79
+    },
+    "fights_per_10min": {
+     "n": 227,
+     "mean": 20.52,
+     "p25": 18.26,
+     "p50": 20.31,
+     "p75": 22.9
+    }
+   },
+   "strict:1_teams": {
+    "first_kill_s": {
+     "n": 592,
+     "mean": 88.23,
+     "p25": 66.83,
+     "p50": 83.15,
+     "p75": 102.86
+    },
+    "lull_s": {
+     "n": 21989,
+     "mean": 21.68,
+     "p25": 10.79,
+     "p50": 16.7,
+     "p75": 27.52
+    },
+    "fights_per_10min": {
+     "n": 592,
+     "mean": 20.83,
+     "p25": 18.75,
+     "p50": 20.99,
+     "p75": 22.83
+    }
+   },
+   "strict:2_teams": {
+    "first_kill_s": {
+     "n": 392,
+     "mean": 86.37,
+     "p25": 68.81,
+     "p50": 83.2,
+     "p75": 98.72
+    },
+    "lull_s": {
+     "n": 15001,
+     "mean": 20.96,
+     "p25": 10.59,
+     "p50": 16.33,
+     "p75": 26.88
+    },
+    "fights_per_10min": {
+     "n": 392,
+     "mean": 21.34,
+     "p25": 19.41,
+     "p50": 21.28,
+     "p75": 23.31
+    }
+   }
+  },
+  "games_where_only_one_team_has_it": {
+   "strict": {
+    "games": 592,
+    "engage_team_wins_game": 0.5051,
+    "engage_team_gets_fights_first_kill": 0.5126,
+    "engage_team_wins_fight": 0.5018,
+    "fights": 22581
+   },
+   "broad": {
+    "games": 545,
+    "engage_team_wins_game": 0.5101,
+    "engage_team_gets_fights_first_kill": 0.5144,
+    "engage_team_wins_fight": 0.5018,
+    "fights": 20742
+   }
   }
  },
  "note": "Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. Lifts compare where a role's damage landed with an even spread over its enemy team's roles (1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Death lengths use each player's average death that game. Correlations in real games, not causes."
