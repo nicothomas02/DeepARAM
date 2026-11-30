@@ -42,9 +42,13 @@ FetchContent_Declare(json
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(json)
 
+# The build engine in C++ (stage E): deeparam_engine, the port of web/src/lib/engine (apps/native/engine/PORTING.md).
+# The engine host can route the engine calls to it (EngineHost::attach_native), so the core links it.
+add_subdirectory(engine)
+
 add_library(deeparam_core STATIC core/engine_host.cpp core/bridge.cpp)
 target_include_directories(deeparam_core PUBLIC core)
-target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json)
+target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json deeparam_engine)
 if(DEEPARAM_OWNER)
   target_compile_definitions(deeparam_core PUBLIC DEEPARAM_OWNER=1)
 endif()
@@ -63,9 +67,6 @@ add_test(NAME engine_host COMMAND engine_host_test)
 add_executable(bridge_test tests/bridge_test.cpp)
 target_link_libraries(bridge_test PRIVATE deeparam_core)
 add_test(NAME bridge COMMAND bridge_test)
-
-# The build engine in C++ (stage E): deeparam_engine, the port of web/src/lib/engine (apps/native/engine/PORTING.md).
-add_subdirectory(engine)
 
 if(WIN32)
   add_subdirectory(overlay)
