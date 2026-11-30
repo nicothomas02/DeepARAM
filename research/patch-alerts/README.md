@@ -18,5 +18,4 @@ Realistic simulator and flag any champion whose best build flipped, before the r
 - **Output:** `<patch>.json` (every champion's builds with their lead over the default, both patches) and
   `latest.md` (flips, and default-vs-best gaps that moved 3+ points).
 
-Limits: estimated, the simulator, not real games. Builds with an item the simulator lacks are skipped and listed
-(on 16.23: Hubris and Rite of Ruin, 24 champions; reported to the simulator thread).
+Limits: estimated, the simulator, not real games. Builds with an item the simulator lacks are skipped and listed.

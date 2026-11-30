@@ -38,7 +38,9 @@ CROLE = {c["id"].lower(): c.get("role") for c in json.load(open(os.path.join(ROO
 
 
 def base_id(i):
-    return i % 10000 if i >= 100000 else i  # Mayhem copies (22xxxx, 12xxxx) are the base item in the simulator
+    """The simulator's id: Mayhem-only items keep their own id (Hubris 126697, Rite of Ruin 123430); other Mayhem
+    copies (22xxxx) are the base item."""
+    return i if i in KEY or i < 100000 else i % 10000
 
 
 GAME_DATA = []  # --before DIR: that patch's game data (set per worker)
@@ -87,7 +89,7 @@ def styles_of(c):
     out = []
     for b in c.get("builds") or [{"style": "default", "items": c.get("items") or []}]:  # one style: the page's core
         ids = [base_id(int(i["id"])) for i in (b.get("items") or []) if i.get("id")][:6]
-        if len(ids) < 4 or any(i not in KEY for i in ids): continue
+        if len(ids) < 3 or any(i not in KEY for i in ids): continue  # a core: three legendaries (boots when bought)
         out.append({"style": b.get("style") or "default", "ids": ids, "keys": [KEY[i] for i in ids]})
     if not out: return out
     d = out[0]["ids"]
