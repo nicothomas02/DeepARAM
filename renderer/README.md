@@ -11,6 +11,8 @@ only what the simulator's trace says, and draws nothing while paused or hidden.
 
 - `src/scene.{hpp,cpp}` (`fight_scene`): a trace turned into where everyone stands at time t, a port of
   replay.js `prepare()` and `worldAt()`, including the dash spread. No graphics API.
+- `src/camera.hpp`: the game's camera (pitch, field of view, zoom; project and unproject), the same numbers and
+  maths as the site's simulator/viewer/game-camera.js (checked by tests/simulator/test_game_camera.py).
 - `tools/scene_dump.cpp`: prints those positions every 0.1 s as JSON.
 - `tests/parity_positions.mjs`: compares them with replay.js in Chromium (via `ReplayViewer.worldAt`).
   173/173 champions match, worst gap 0.0007 game units.
