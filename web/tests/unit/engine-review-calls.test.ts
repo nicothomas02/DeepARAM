@@ -493,3 +493,24 @@ describe("escAPADe opens no on-hit AP item on kit-short marksmen and assassins (
     expect(await ids("Khazix", [ESCAPADE, PURIST])).toContain(3115);
   });
 });
+
+// Nico 2026-11-29 (review flag 23): "Armored impact makes sense with thornmail". 38 self-play moments held Armored
+// Impact with no Thornmail: mixed-kind tanks read "doesn't hold" from 10 of 17 holders (unproven, not contradicted), so
+// the augment's tip fell through to Randuin's Omen.
+describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items false rule)", () => {
+  const ARMORED = 3049, THORNMAIL = 3075;
+  async function ids(champ: string) {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === champ)!;
+    return E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600 }, taken: [ARMORED] }).path.map((x) => E.itemId(x.icon));
+  }
+  it("Leona, Gnar, Shen and Braum build Thornmail with it", { timeout: 60000 }, async () => {
+    for (const c of ["Leona", "Gnar", "Shen", "Braum"]) expect(await ids(c), c).toContain(THORNMAIL);
+  });
+  it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
+    const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;
+    expect(E.pairFits(p, { ap: 0.67, ad: 0.33 })).toBeNull();
+    const purist = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Purist - Caster" && x.itemName === "Nashor's Tooth")!;
+    expect(E.pairFits(purist, { ap: 0.05, ad: 0.95 })).toBe(false);
+  });
+});
