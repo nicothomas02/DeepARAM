@@ -97,6 +97,9 @@ struct Ability {
     bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
+    double onHitEff = 1.0;     // the on-hit effectiveness it applies them at (Urgot W: 50%; data/onhit_effects.json)
+    bool onHitEffect = false;  // an on-hit effect of the champion's own: applies again whenever on-hit effects are
+                               // applied again (League wiki's Phantom Hit record, data/onhit_effects.json `again`)
     // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).
     double asCdPer = 0, asCdMax = 0;
     // Xayah: Feathers this cast plants (Double Daggers 2, Featherstorm 5); feather_recall: Bladecaller hits once per
@@ -190,6 +193,7 @@ struct Passive {
     double restore = 0;     // mana or energy it gives back when it procs (Ambessa)
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
+    bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
     std::vector<Hit> hits;
 };
 

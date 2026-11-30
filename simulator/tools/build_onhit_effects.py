@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Build data/onhit_effects.json: which champion abilities apply on-hit effects, and which champion effects are
+on-hit effects (they apply again whenever on-hit effects are applied again), from the League wiki.
+
+Nico 2026-11-30: account for every champion x augment x item interaction. The simulator already passed item and
+augment on-hit damage to every extra on-hit application (Guinsoo's Phantom Hit, Double Tap, Dual Wield, Typhoon,
+Runaan's bolts, Dusk and Dawn, abilities that apply on-hit, Ethereal Weapon), but not the champion's own on-hit
+effects (Vayne's Silver Bolts, Kog'Maw's Bio-Arcane Barrage...), and only four abilities applied on-hit effects.
+Both lists come from the wiki, so nothing here is hand-picked per champion:
+
+  - applies: abilities (Q/W/E/R) whose wiki text says they apply on-hit effects (Template:Data <Champion>/<form>
+    description fields), with the effectiveness the text gives ("with on-hit damage reduced to 25% effectiveness").
+    A text whose effectiveness is a variable the page doesn't define is left out and listed in `unknown`.
+  - again: the champion effects the League wiki's Guinsoo's Rageblade page records as applying an additional time
+    from Phantom Hit (stack generation, bonus damage, healing, cooldown reduction, fury): the wiki's record of which
+    champion effects are on-hit effects. `not_again`: the ones it records as not interacting.
+
+Slots: Q, W, E, R, or I for the innate passive. Champions are the simulator's ids (data/champions.json).
+
+    python3 simulator/tools/build_onhit_effects.py
+"""
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+OUT = os.path.join(HERE, "..", "data", "onhit_effects.json")
+TAGS = os.path.join(ROOT, "data", "wiki", "ability_tags.json")
+CHAMPS = os.path.join(HERE, "..", "data", "champions.json")
+API = "https://wiki.leagueoflegends.com/en-us/api.php"
+WIKI_NAME = {"Nunu & Willump": "Nunu"}
+
+
+def get(params):
+    url = API + "?" + urllib.parse.urlencode({**params, "format": "json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "deeparam-data/1.0"})
+    for attempt in range(4):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=60))
+        except Exception:
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError("wiki request failed")
+
+
+def pages(titles):
+    out = {}
+    for i in range(0, len(titles), 50):
+        res = get({"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                   "titles": "|".join(titles[i:i + 50])})
+        for p in res.get("query", {}).get("pages", {}).values():
+            if p.get("revisions"):
+                out[p["title"]] = p["revisions"][0]["slots"]["main"]["*"]
+        time.sleep(0.5)
+    return out
+
+
+def descriptions(text):
+    """The description fields only (notes hold edge cases such as 'does not apply on-hit effects to minions')."""
+    parts = []
+    for m in re.finditer(r"^\|(description\d*)\s*=", text, re.M):
+        nxt = re.search(r"^\|[a-z ]+\d*\s*=", text[m.end():], re.M)
+        parts.append(text[m.end(): m.end() + (nxt.start() if nxt else len(text))])
+    return " ".join(parts)
+
+
+def clean(s):
+    s = re.sub(r"\{\{(?:tip|sti|as|nie|sbc|tt)\|([^|}]*)(?:\|[^}]*)?\}\}", r"\1", s)
+    s = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s)
+    s = re.sub(r"'''?", "", s)
+    return re.sub(r"\s+", " ", s)
+
+
+APPLY = re.compile(r"\bappl(?:y|ies|ying)\s+(?:both\s+)?on-hit", re.I)
+NEGATE = re.compile(r"\b(?:cannot|can't|not|nor|without|only once)\b", re.I)
+EFF = re.compile(r"on-hit(?: and on-attack)? damage (?:is )?reduced to ([^%]*)% effectiveness", re.I)
+
+
+EMPOWER = re.compile(r"empower(?:s|ing)? (?:\w+ ){0,2}next (?:basic )?attack", re.I)
+SECOND = re.compile(r"\bsecond strike\b|\bstrike again\b|\beach (?:strike|hit)\b", re.I)
+
+
+def applies(text):
+    """(effectiveness or None when the page leaves it to a variable, sentence) when an active's text says it applies
+    on-hit effects; None when it doesn't. An ability that empowers the next basic attack (Kayle E, Locke E) applies
+    them through that attack, which the simulator already counts, unless it strikes more than once (Shyvana Q's second strike, Renekton W and
+    Pantheon W: each strike applies them)."""
+    desc = clean(descriptions(text))
+    empowered = bool(EMPOWER.search(desc))
+    for sent in re.split(r"(?<=[.!])\s", desc):
+        if empowered and not SECOND.search(sent):
+            continue
+        # "cannot ... nor apply on-hit", "apply on-hit effects only once" (Ashe Q: the attacks' own once)
+        if not APPLY.search(sent) or NEGATE.search(sent):
+            continue
+        m = EFF.search(sent)
+        if not m:
+            return 1.0, sent.strip()
+        num = re.sub(r"\{\{[^}]*\}\}", "", m.group(1)).strip()
+        return (float(num) / 100 if re.fullmatch(r"\d+(\.\d+)?", num) else None), sent.strip()
+    return None
+
+
+def phantom_lists():
+    """The Guinsoo's Rageblade page's Phantom Hit interaction lists: {(champion, ability name)} that apply again,
+    and those that don't."""
+    text = get({"action": "parse", "page": "Guinsoo's Rageblade", "prop": "wikitext"})["parse"]["wikitext"]["*"]
+    start = text.find("|-|On-Hit Effects=")
+    stop = text.find("|-|On-Action Effects=", start)
+    block = text[start:stop]
+    split = block.find("The following do not interact")
+    again_part, not_part = block[:split], block[split:]
+    # "On being hit" lists effects of the target, not of the attacker
+    again_part = again_part[:again_part.find(";On being hit")] if ";On being hit" in again_part else again_part
+    cai = re.compile(r"\{\{cai\|([^|}]+)\|([^|}]+)")
+    return set((c, a) for a, c in cai.findall(again_part)), set((c, a) for a, c in cai.findall(not_part))
+
+
+def main():
+    tags = json.load(open(TAGS, encoding="utf-8"))
+    sim = {c["name"]: c["id"] for c in json.load(open(CHAMPS, encoding="utf-8"))["champions"]}
+    sim.update({k: v for k, v in [("Nunu & Willump", sim.get("Nunu & Willump", "Nunu"))]})
+
+    # ability name / form -> slot, per champion
+    slot_of = {}
+    for champ, kit in tags.items():
+        for slot, ab in kit.items():
+            for name in [ab.get("name", "")] + ab.get("forms", []):
+                slot_of[(champ, name)] = slot
+
+    titles = []
+    for champ, kit in tags.items():
+        for slot, ab in kit.items():
+            if slot == "I" or ("on-hit" not in ab.get("tips", []) and "on-hit" not in ab.get("note_tips", [])):
+                continue
+            titles += [(champ, slot, f"Template:Data {WIKI_NAME.get(champ, champ)}/{f}") for f in ab.get("forms", [])]
+    text = pages([t for _, _, t in titles])
+
+    out_applies, unknown = {}, {}
+    for champ, slot, title in titles:
+        res = applies(text.get(title, ""))
+        if res is None or champ not in sim:
+            continue
+        eff, sent = res
+        if eff is None:
+            unknown.setdefault(sim[champ], {})[slot] = sent[:200]
+            continue
+        cur = out_applies.setdefault(sim[champ], {})
+        cur[slot] = max(cur.get(slot, 0.0), eff)  # forms of one slot (Elise human / spider): the one that applies
+
+    again, not_again = phantom_lists()
+
+    def by_slot(pairs):
+        res, missed = {}, []
+        for champ, name in sorted(pairs):
+            slot = slot_of.get((champ, name))
+            if slot is None or champ not in sim:
+                missed.append(f"{champ}: {name}")
+                continue
+            res.setdefault(sim[champ], [])
+            if slot not in res[sim[champ]]:
+                res[sim[champ]].append(slot)
+        return res, missed
+
+    again_slots, missed = by_slot(again)
+    not_slots, missed2 = by_slot(not_again)
+    # a part of an effect that doesn't interact (Mordekaiser's aura stacks, Akshan during Heroic Swing) keeps the slot
+    # out: only effects that apply again in full count
+    out = {
+        "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they "
+                 "apply on-hit effects, with the on-hit effectiveness the text gives. again: champion effects the "
+                 "wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record "
+                 "of which champion effects are on-hit effects); not_again: the ones it records as not interacting. "
+                 "unknown: texts whose effectiveness is a variable the page doesn't define (left out). Slots Q/W/E/R, "
+                 "I = innate passive.",
+        "fetched": time.strftime("%Y-%m-%d"),
+        "applies": dict(sorted(out_applies.items())),
+        "again": {c: [s for s in v if s not in not_slots.get(c, [])] for c, v in sorted(again_slots.items())
+                  if [s for s in v if s not in not_slots.get(c, [])]},
+        "not_again": dict(sorted(not_slots.items())),
+        "unknown": dict(sorted(unknown.items())),
+        "unmatched": sorted(missed + missed2),
+    }
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    print(f"applies {sum(len(v) for v in out_applies.values())} abilities, again {sum(len(v) for v in again_slots.values())}, "
+          f"not_again {sum(len(v) for v in not_slots.values())}, unknown {len(unknown)}, unmatched {len(missed + missed2)}")
+
+
+if __name__ == "__main__":
+    main()

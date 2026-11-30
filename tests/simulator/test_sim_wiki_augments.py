@@ -170,3 +170,57 @@ def test_jeweled_skips_abilities_that_already_crit():
     for (cid, slot), words in SIM_ONLY_CRITS.items():
         spell = next(s for s in text[cid]["spells"] if s["spellKey"].upper() == slot)
         assert words in re.sub(r"<[^>]+>", "", f"{spell.get('dynamicDescription')} {spell.get('description')}"), (cid, slot)
+
+
+# On-hit wording (Nico 2026-11-25, interaction sweep): "basic attacks on-hit" and "deal ... on-hit" are on-hit effects,
+# so they apply again with every extra on-hit application (Guinsoo's Phantom Hit, Double Tap, Dual Wield, Typhoon,
+# Runaan's bolts, abilities that apply on-hit, Ethereal Weapon: champ.cpp onHitAgain). "Your next basic attack"
+# (empowered once) and "basic attacks launch" (on-attack) are not.
+ONHIT_WORDING = re.compile(r"[Bb]asic attacks on-hit|basic attacks deal [^.]*on-hit|basic attacks on-hit against")
+NOT_ONHIT = re.compile(r"next basic attack")
+
+
+def onhit_augments():
+    out = []
+    for k, a in SIM.items():
+        fx = a.get("effects") or {}
+        text = wiki(a)
+        if not ONHIT_WORDING.search(text) or NOT_ONHIT.search(text.split(".")[0]):
+            continue
+        if fx.get("trig_on") in (ATTACK, HIT) or fx.get("stack_on") in (ATTACK, HIT):
+            out.append(k)
+    return out
+
+
+@pytest.mark.parametrize("key", onhit_augments())
+def test_onhit_augments_apply_again(key):
+    fx = SIM[key]["effects"]
+    flagged = (fx.get("trig_on") in (ATTACK, HIT) and fx.get("trig_onhit_aug")) or \
+              (fx.get("stack_on") in (ATTACK, HIT) and fx.get("stack_onhit_aug"))
+    assert flagged, f"{SIM[key]['name']}: the wiki calls it an on-hit effect: '{wiki(SIM[key])[:90]}...'"
+
+
+def test_onhit_wording_finds_the_known_ones():
+    keys = set(onhit_augments())
+    assert {"firebrand", "third_times_the_harm", "light_em_up", "master_of_duality", "tap_dancer"} <= keys, keys
+
+
+def test_boom_and_bass_does_not_apply_onhit_twice():
+    # Its empowered attack deals bonus damage; the wiki doesn't say it applies on-hit effects again.
+    assert "trig_onhit" not in SIM["the_boom_and_the_bass"]["effects"]
+
+
+def test_bees_applies_onhit_four_times_at_40():
+    text = wiki(SIM["bees"])
+    assert "on-hit effects at 40% effectiveness every 0.5 seconds (4 times total)" in text
+    fx = SIM["bees"]["effects"]
+    assert (fx["trig_onhit"], fx["trig_onhit_times"]) == (0.4, 4)
+
+
+def test_onhit_effects_data():
+    """data/onhit_effects.json (tools/build_onhit_effects.py, League wiki): a few anchors from the wiki texts."""
+    oh = load_json(DATA_DIR / "onhit_effects.json")
+    assert oh["applies"]["Ezreal"]["Q"] == 1.0 and oh["applies"]["Urgot"]["W"] == 0.5 and oh["applies"]["Akshan"]["E"] == 0.25
+    assert "Kayle" not in oh["applies"] and "Locke" not in oh["applies"]  # their empowered attack applies them itself
+    assert "W" in oh["again"]["Vayne"] and "W" in oh["again"]["KogMaw"] and "E" in oh["again"]["Teemo"]
+    assert "I" not in oh["again"].get("Jax", [])  # Relentless Assault doesn't interact with Phantom Hit

@@ -602,6 +602,24 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
         lib.champions.push_back(loadChampion(c, lib.rules));
         lib.mayhemDamageTaken[lib.champions.back().championId] = lib.champions.back().damageTaken;
     }
+    // On-hit effects from the League wiki (data/onhit_effects.json, tools/build_onhit_effects.py): abilities whose
+    // text says they apply on-hit effects (at the effectiveness it gives), and the champion effects that are on-hit
+    // effects (they apply again with Guinsoo's Phantom Hit, Double Tap, bolts and other extra on-hit applications).
+    if (simio::exists(dir + "/onhit_effects.json")) {
+        const json::Value oh = json::parse(readFile(dir + "/onhit_effects.json"));
+        for (auto& c : lib.champions) {
+            for (auto& a : c.abilities) {
+                const std::string slot(1, a.slot);
+                const double eff = oh["applies"][c.id][slot].asNumber(-1);
+                if (eff > 0 && a.onhitEvery == 0) { a.appliesOnHit = true; a.onHitEff = eff; }
+                for (const auto& s : oh["again"][c.id].arr)
+                    if (s.asString() == slot) a.onHitEffect = true;
+            }
+            for (const auto& s : oh["again"][c.id].arr)
+                if (s.asString() == "I")
+                    for (auto& p : c.passives) p.onHitEffect = true;
+        }
+    }
     // Recommended combos: the order each champion casts abilities in when several are ready.
     if (simio::exists(dir + "/combos.json")) {
         const json::Value combos = json::parse(readFile(dir + "/combos.json"));
@@ -1238,6 +1256,7 @@ private:
     struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
+    const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
     bool dead_ = false;
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
@@ -3065,6 +3084,7 @@ private:
             const double byMissing = 1.0 + (isolated ? a.missingAmp : 0.0) * (a.missingMax > 0 ? std::min(missing, a.missingMax) : missing);
             const double solo = targets.size() == 1 ? a.soloMult : 1.0;
             if (a.debuffDuration > 0 && a.debuffOwnHits) applyDebuff(*e, a);
+            abilityOnHitOn_ = first && a.appliesOnHit ? e : nullptr;
             for (const auto& h : a.hits) {
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
@@ -3126,13 +3146,14 @@ private:
                 for (size_t i = 0; i < ch_.passives.size(); ++i)
                     if (ch_.passives[i].abilityCdr > 0 && !ch_.passives[i].perTarget)
                         passiveState_[i].readyAt -= ch_.passives[i].abilityCdr;
-            if (first && a.appliesOnHit && e->alive) {  // Bel'Veth Q: on-hit effects on the first target
-                applyOnHit(e, 1.0);
-                onhitProcs(e, false);
+            if (first && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: on-hit effects on the first target
+                onHitAgain(e, a.onHitEff);
+                onhitProcs(e, false);  // the champion's every-hit on-hit abilities, as before
             }
             if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
             first = false;
         }
+        abilityOnHitOn_ = nullptr;
         if (!targets.empty() && !a.hits.empty()) {
             stackEvent(OnAbility);
             if (get(fx_, "focus_amp") > 0) {
@@ -3358,13 +3379,13 @@ private:
             heal((get(fx_, "sky_heal_base_ad") * baseAd_ + get(fx_, "sky_heal_missing") * (maxHp_ - myHp_)) * hsp_);
         if (crit) heal(hit * get(fx_, "crit_lifesteal"));  // Soul Siphon
         applyOnHit(e, get(fx_, "attack_onhit_mult", 1.0));
-        if (crit && get(fx_, "crit_onhit_extra") > 0) applyOnHit(e, get(fx_, "crit_onhit_extra"));  // Double Tap
+        if (crit && get(fx_, "crit_onhit_extra") > 0) onHitAgain(e, get(fx_, "crit_onhit_extra"));  // Double Tap
         if (shrink_ > 0) e->shrinkUntil = t_ + get(fx_, "shrink_duration");
         // Typhoon: a missile at a second enemy, for part of the attack plus on-hit.
         if (get(fx_, "typhoon_ad") > 0)
             for (Enemy* o : near(me_, attackReach() + 300, e)) {
                 deal(o, get(fx_, "typhoon_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
-                applyOnHit(o, 1.0);
+                onHitAgain(o, 1.0);
                 break;
             }
         trigger(OnAttack, e);
@@ -3384,7 +3405,10 @@ private:
         // (every third) applies on-hit effects again.
         if (get(fx_, "phantom_every") > 0 && seethe_ >= get(fx_, "phantom_after", 0) && ++phantomN_ >= get(fx_, "phantom_every")) {
             phantomN_ = 0;
-            applyOnHit(e, 1.0);
+            onHitAgain(e, 1.0);
+            // Kraken Slayer's stacks count the Phantom Hit (wiki: special-cased; its empowered hit isn't doubled,
+            // so the next attack that reaches the count fires it).
+            if (hasKraken_) ++kraken_.counter;
         }
         // Terminus' Juxtaposition: hits on it alternate Light and Dark.
         if (get(fx_, "juxta_pen") > 0) {
@@ -3422,7 +3446,7 @@ private:
             // Dusk and Dawn: a heal, and on-hit effects again.
             const double bladeHeal = get(f, "spellblade_heal_ap") * ap_ + get(f, "spellblade_heal_bonus_hp") * bonusHp_;
             if (bladeHeal > 0) heal(bladeHeal * hsp_);
-            if (get(f, "spellblade_onhit") > 0) applyOnHit(e, get(f, "spellblade_onhit"));
+            if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
             spellbladeArmed_ = false;
             spellbladeReady_ = t_ + get(f, "spellblade_cd");
         }
@@ -3436,16 +3460,14 @@ private:
         // Dual Wield: a second, weaker bolt with partial on-hit.
         if (get(fx_, "second_bolt") > 0 && e->alive) {
             deal(e, get(fx_, "second_bolt") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
-            applyOnHit(e, get(fx_, "second_bolt_onhit"));
+            onHitAgain(e, get(fx_, "second_bolt_onhit"));
             // Double Tap: the bolt crits with its attack, so it applies its on-hit an additional time too (Nico
             // 2026-11-29: "Dual wield should follow", as Runaan's bolts below)
-            if (crit && get(fx_, "crit_onhit_extra") > 0) applyOnHit(e, get(fx_, "second_bolt_onhit") * get(fx_, "crit_onhit_extra"));
+            if (crit && get(fx_, "crit_onhit_extra") > 0) onHitAgain(e, get(fx_, "second_bolt_onhit") * get(fx_, "crit_onhit_extra"));
         }
         // Hydras' Cleave (ranged champions get their ranged values: "cleave_ad~ranged"); Titanic Hydra and Ultra
         // Hydra add a share of your max Health.
-        if (get(fx_, "cleave_ad") > 0 || get(fx_, "cleave_own_hp") > 0)
-            for (Enemy* s : near(e->pos, 350, e))
-                deal(s, get(fx_, "cleave_ad") * ad_ + get(fx_, "cleave_own_hp") * maxHp_, DamageType::Physical, SrcItems, false, FxCleave);
+        cleave(e, 1.0);
         // Runaan's Hurricane's Wind's Fury: bolts at other enemies, which crit only when the attack does and apply
         // on-hit effects.
         if (ranged_ && get(fx_, "bolts") > 0) {
@@ -3454,12 +3476,12 @@ private:
                 if (dot(s->pos - me_, e->pos - me_) < 0) continue;  // only enemies in front of you (wiki: 180 degrees)
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
-                if (get(fx_, "bolts_onhit") > 0) applyOnHit(s, get(fx_, "bolts_onhit"));
+                if (get(fx_, "bolts_onhit") > 0) onHitAgain(s, get(fx_, "bolts_onhit"));
                 // Double Tap: a bolt crits with its attack, so it applies on-hit an additional time too (Nico
                 // 2026-11-29: "Assume double tap works on runaan since online consensus is that it does (as long as
                 // bolt crits with attack)"; the wiki text doesn't say either way)
                 if (crit && get(fx_, "crit_onhit_extra") > 0 && get(fx_, "bolts_onhit") > 0)
-                    applyOnHit(s, get(fx_, "bolts_onhit") * get(fx_, "crit_onhit_extra"));
+                    onHitAgain(s, get(fx_, "bolts_onhit") * get(fx_, "crit_onhit_extra"));
             }
         }
         onhitProcs(e, true);
@@ -3572,7 +3594,7 @@ private:
                 for (Enemy* o : near(e->pos, 500, e)) {
                     if (more-- <= 0) break;
                     deal(o, magic, DamageType::Magic, SrcItems, false, FxStorm);
-                    if (get(f, "energize_bounce_onhit") > 0) applyOnHit(o, 1.0);
+                    if (get(f, "energize_bounce_onhit") > 0) onHitAgain(o, 1.0);
                 }
             }
             if (get(f, "energize_cur_hp") > 0) deal(e, get(f, "energize_cur_hp") * e->hp, DamageType::Physical, SrcItems, false, FxStorm);
@@ -3580,10 +3602,18 @@ private:
     }
 
     // Abilities that are on-hit passives: every Nth attack (attack), or every on-hit (an ability
-    // that applies on-hit effects: only the every-hit ones).
-    void onhitProcs(Enemy* e, bool attack) {
+    // that applies on-hit effects: only the every-hit ones). again: on-hit effects applied again (onHitAgain):
+    // only the ones that are on-hit effects (data/onhit_effects.json), at the given effectiveness; their every-Nth
+    // count counts the application on your main target (Vayne's Silver Bolts: a Phantom Hit adds a stack).
+    std::map<const Ability*, int> onhitN_;
+    void onhitProcs(Enemy* e, bool attack, bool again = false, double eff = 1.0, bool primary = true) {
         for (const Ability* a : onhitAbilities_) {
-            if ((attack ? attacks_ % a->onhitEvery != 0 : a->onhitEvery != 1) || !e->alive) continue;
+            if (again && (!a->onHitEffect || (!primary && a->onhitEvery > 1))) continue;
+            if (attack || again) {
+                if (++onhitN_[a] % a->onhitEvery != 0 || !e->alive) continue;
+            } else if (a->onhitEvery != 1 || a->onHitEffect || !e->alive) {  // on-hit effects: onHitAgain did them
+                continue;
+            }
             const Source src = a->slot == 'Q' ? SrcQ : a->slot == 'W' ? SrcW : a->slot == 'E' ? SrcE : SrcR;
             if (trace_) {
                 TraceEvent ev;
@@ -3599,17 +3629,53 @@ private:
                 stacks = r.first;
             }
             const double spin = a->spinning ? 1 + get(fx_, a->slot == 'R' ? "spin_amp_r" : "spin_amp") : 1;  // Spin To Win
-            for (const auto& h : a->hits) dealHit(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin, h, src);
+            for (const auto& h : a->hits) dealHit(e, hitRaw(h, *e) * abilityAmp_ * stacks * spin * eff, h, src);
         }
     }
 
-    // The champion's passive: an attack (attack = true) or an ability hit landed on e.
-    void passivesOn(Enemy* e, bool attack) {
+    // Hydras' Cleave: the other enemies around an on-hit target take a share of it (an on-hit effect, League wiki).
+    void cleave(Enemy* e, double eff) {
+        if (get(fx_, "cleave_ad") > 0 || get(fx_, "cleave_own_hp") > 0)
+            for (Enemy* s : near(e->pos, 350, e))
+                deal(s, (get(fx_, "cleave_ad") * ad_ + get(fx_, "cleave_own_hp") * maxHp_) * eff, DamageType::Physical, SrcItems, false, FxCleave);
+    }
+
+    // On-hit effects applied again, beyond the basic attack's own application: Guinsoo's Phantom Hit, Double Tap,
+    // Dual Wield's bolt, Typhoon's missile, Runaan's bolts, Dusk and Dawn, Statikk Shiv's bounces, abilities that
+    // apply on-hit effects and Ethereal Weapon. "Applies on-hit effects" is all of them (League wiki, Attack
+    // effects): item and augment on-hit damage at the source's effectiveness; the augments that trigger on basic
+    // attacks on-hit (trig_onhit_aug, stack_onhit_aug: Firebrand, Third Times the Harm, Light 'Em Up, Master of
+    // Duality...), whose every-Nth counts count each application; Mystic Punch; and the champion's own on-hit
+    // effects (data/onhit_effects.json `again`). from: the proc that applied them (it doesn't set itself off).
+    void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
+        if (!e || !e->alive || eff <= 0) return;
+        applyOnHit(e, eff);
+        cleave(e, eff);  // Tiamat, Stridebreaker and Titanic Hydra's Cleave apply again (wiki Phantom Hit record)
+        // Counted procs (every Nth on-hit: Third Times the Harm, Light 'Em Up) and stacks count on your main target,
+        // as the simulator tracks them there; other enemies hit (Runaan's bolts, Typhoon) only take the per-hit ones.
+        const bool primary = hasPrimary() && e == &P();
+        for (auto& other : trigs_)
+            if (&other != from && get(*other.fx, "trig_onhit_aug") > 0 && e->alive && (primary || get(*other.fx, "trig_every", 1) <= 1))
+                fireTrig(other, e, eff);
+        if (primary) stackEvent(OnHit, nullptr, true);
+        // Mystic Punch: basic attacks on-hit take seconds off your cooldowns (Ethereal's ability on-hits too, Nico
+        // 2026-11-20, data/cook-builds/MECHANICS.md).
+        if (get(fx_, "attack_cdr_flat") > 0) reduceCooldowns(get(fx_, "attack_cdr_flat"), 0.0, false, get(fx_, "attack_cdr_min"));
+        if (e->alive) onhitProcs(e, false, true, eff, primary);
+        if (e->alive) passivesOn(e, true, true, eff, primary);
+    }
+
+    // The champion's passive: an attack (attack = true) or an ability hit landed on e. again: on-hit effects applied
+    // again (onHitAgain): only the passives that are on-hit effects, at the given effectiveness; empowered attacks
+    // aren't (the first application uses them up, wiki Phantom Hit notes), and counted stacks only on your main
+    // target.
+    void passivesOn(Enemy* e, bool attack, bool again = false, double eff = 1.0, bool primary = true) {
         for (size_t i = 0; i < ch_.passives.size() && e->alive; ++i) {
             const Passive& p = ch_.passives[i];
             PassiveState& st = passiveState_[i];
             using T = Passive::Trigger;
             if (attack ? p.trigger == T::Ability : (p.trigger == T::Attack || p.trigger == T::AfterAbility)) continue;
+            if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1))) continue;
             double& ready = p.perTarget ? st.targetReady[e->uid] : st.readyAt;
             if (t_ < ready) continue;
             if (p.belowHp > 0 && e->hp > p.belowHp * e->maxHp) continue;
@@ -3653,7 +3719,7 @@ private:
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)
-                    if (t->alive) dealHit(t, hitRaw(h, *t), h, SrcPassive);
+                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff, h, SrcPassive);
         }
     }
     // Abilities charge "after using an Ability" passives (Riven, Zoe, Lucian...).
@@ -3898,16 +3964,15 @@ private:
             // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
             if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
                 reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * get(f, "trig_burn_ticks"), 0.0, false);
-            if (onhit > 0) {
-                applyOnHit(h, onhit * count);
-                // Ethereal Weapon: an ability's on-hit also triggers Mystic Punch (Nico 2026-11-20,
-                // data/cook-builds/MECHANICS.md), though its text says basic attacks.
-                if (get(fx_, "attack_cdr_flat") > 0)
-                    reduceCooldowns(get(fx_, "attack_cdr_flat"), 0.0, false, get(fx_, "attack_cdr_min"));
-                // ...and on-hit augments (Firebrand, Light 'Em Up, Tickle Monster: trig_onhit_aug) (Nico 2026-11-20).
-                for (auto& other : trigs_)
-                    if (&other != &tr && get(*other.fx, "trig_onhit_aug") > 0) fireTrig(other, h, 1.0);
-            }
+            // A proc that applies on-hit effects (Ethereal Weapon: an ability's on-hit also triggers Mystic Punch
+            // and on-hit augments, Nico 2026-11-20, data/cook-builds/MECHANICS.md), unless the ability applied them
+            // to this target itself (abilities that apply on-hit effects don't apply them twice).
+            // BEES!!!: the swarm's own on-hit applications (trig_onhit_times of them, 40% each), not the ability's.
+            const int times = static_cast<int>(get(f, "trig_onhit_times"));
+            if (onhit > 0 && times > 0)
+                for (int i = 0; i < times && h->alive; ++i) onHitAgain(h, onhit * count, &tr);
+            else if (onhit > 0 && h != abilityOnHitOn_)
+                onHitAgain(h, onhit * count, &tr);
             if (cc > 0) ccEnemy(*h, cc, "stun");
             if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
@@ -3924,12 +3989,14 @@ private:
     }
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).
-    void stackEvent(int kind, const Bag* only = nullptr) {
+    // onHitAgain: on-hit effects applied again: only stacks gained on basic attacks on-hit (stack_onhit_aug).
+    void stackEvent(int kind, const Bag* only = nullptr, bool onHitAgain = false) {
         for (auto& s : stacks_) {
             if (only && s.fx != only) continue;
             const Bag& f = *s.fx;
             const int on = static_cast<int>(get(f, s.p + "on"));
-            if (on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility))) continue;
+            if (onHitAgain ? get(f, s.p + "onhit_aug") <= 0
+                           : on != kind && !(on == OnHit && (kind == OnAttack || kind == OnAbility))) continue;
             expireStack(s);
             if (t_ < s.readyAt) continue;
             s.readyAt = t_ + get(f, s.p + "cd");
