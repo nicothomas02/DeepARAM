@@ -50,6 +50,30 @@ def roles_by_id():
     return {int(c["champion_id"]): c.get("role", "?") for c in (champs.values() if isinstance(champs, dict) else champs)}
 
 
+HARD_CC = {"stun", "knockup", "suppress", "charm", "taunt", "fear", "sleep", "polymorph"}
+
+
+def engage_flags():
+    """Generic, from each champion's own kit (no champion list): an ENGAGER has a dash or blink of 500+ units on an
+    ability with hard crowd control (Vi R, Malphite R, Amumu Q, Nautilus Q); a CATCHER has hard crowd control reaching
+    900+ units without moving (Blitzcrank Q) and is a tank or fighter (a mage's, marksman's or enchanter's long stun is
+    poke or peel, not a catch). Roots count only on a dash (Leona E); slows never count."""
+    champs = json.load(open(os.path.join(ROOT, "simulator", "data", "champions.json")))
+    champs = champs.get("champions", champs)
+    eng, catch = set(), set()
+    for c in (champs.values() if isinstance(champs, dict) else champs):
+        for ab in c.get("abilities", []):
+            cc = (ab.get("cc") or {}).get("type")
+            geo = ab.get("geometry") or {}
+            rng = geo.get("range") or 0
+            dash = geo.get("move") in ("dash", "blink") and rng >= 500
+            if dash and (cc in HARD_CC or cc == "root"):
+                eng.add(int(c["champion_id"]))
+            elif cc in HARD_CC and rng >= 900 and c.get("role") in ("tank", "fighter"):
+                catch.add(int(c["champion_id"]))
+    return eng, catch
+
+
 def q(xs, ps=(0.25, 0.5, 0.75)):
     xs = sorted(xs)
     if not xs:
@@ -104,6 +128,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "fight-flow.json"))
     a = ap.parse_args()
     role_of_champ = roles_by_id()
+    engagers, catchers = engage_flags()
     gdir, tdir = os.path.join(a.archive, "games"), os.path.join(a.archive, "timelines")
 
     queues = Counter()
@@ -136,6 +161,8 @@ def main():
     building_after = [0, 0]
     building_delay = []
     ace_fights = [0, 0]
+    eng_games = defaultdict(lambda: defaultdict(list))
+    eng_one = defaultdict(Counter)
 
     # Pass 1: compact records, and how long a death keeps a champion out of the fights. The archived games carry
     # no death lengths, so a death lasts until the victim next takes part in a kill (as killer, assister, victim or
@@ -160,6 +187,12 @@ def main():
         st = {p["participantId"]: (p.get("stats") or p) for p in parts}
         team_of = {p["participantId"]: p.get("teamId") for p in parts}
         role = {p["participantId"]: role_of_champ.get(int(p.get("championId", 0)), "?") for p in parts}
+        champ = {p["participantId"]: int(p.get("championId", 0)) for p in parts}
+        engage = {}
+        for tm in set(team_of.values()):
+            mine = [champ[pid] for pid in team_of if team_of[pid] == tm]
+            engage[tm] = {"strict": any(c in engagers for c in mine),
+                          "broad": any(c in engagers or c in catchers for c in mine)}
         win_team = {p.get("teamId") for p in parts if st[p["participantId"]].get("win")}
         for tm in g.get("teams", []):
             if tm.get("win") in (True, "Win"):
@@ -200,7 +233,7 @@ def main():
             if nxt and v in team_of:
                 reappear_by_level[level(v, ts)].append(min(nxt) - ts)
         recs.append(dict(queue=g.get("queueId"), dur=dur, team_of=team_of, role=role, win_team=win_team, rank=rank,
-                         kills=kills, building_team=building_team, level=level))
+                         kills=kills, building_team=building_team, level=level, engage=engage))
 
     def pct(xs, p):
         xs = sorted(xs)
@@ -364,7 +397,30 @@ def main():
                         building_after[0] += 1
                         building_delay.append(min(nxt) - fight["end"])
             fight["winner"] = winner
+            fight["fk_team"] = fk_team
             prev = fight
+
+        # engage: does a team with an engager (or catcher) start and win more fights, and are games without one slower?
+        teams_ = sorted(set(team_of.values()))
+        real = [fg for fg in fights if fg.get("winner", "x") != "x" and len(Counter(team_of[p] for p in fg["who"])) == 2]
+        gaps = [b["start"] - a_["end"] for a_, b in zip(real, real[1:])]
+        for kind in ("strict", "broad"):
+            n_eng = sum(rec["engage"][tm][kind] for tm in teams_)
+            key = f"{kind}:{n_eng}_teams"
+            eng_games[key]["first_kill_s"].append(kills[0]["timestamp"] / 1000.0)
+            eng_games[key]["lull_s"].extend(gaps)
+            eng_games[key]["fights_per_10min"].append(len(real) / (dur / 600.0))
+            if n_eng == 1:
+                et = next(tm for tm in teams_ if rec["engage"][tm][kind])
+                eng_one[kind]["games"] += 1
+                eng_one[kind]["engage_team_won_game"] += et in win_team
+                for fg in real:
+                    if fg.get("fk_team") is not None:
+                        eng_one[kind]["fights"] += 1
+                        eng_one[kind]["engage_team_first_kill"] += fg["fk_team"] == et
+                    if fg.get("winner") is not None:
+                        eng_one[kind]["decided"] += 1
+                        eng_one[kind]["engage_team_won_fight"] += fg["winner"] == et
 
     def lift(obs, base):
         out = {}
@@ -424,6 +480,19 @@ def main():
             "ace_share_of_fights": rate(*ace_fights),
         },
         "kill_value_fights_of_2plus_kills": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
+        "engage": {
+            "definition": "engager = dash/blink of 500+ with hard CC; catcher = hard CC reaching 900+ without moving "
+                          "(stun, knockup, suppress, charm, taunt, fear, sleep, polymorph). strict = engagers only, "
+                          "broad = engagers or catchers. From each kit in simulator/data/champions.json.",
+            "champions": {"engagers": len(engagers), "catchers_only": len(catchers - engagers)},
+            "by_teams_with_engage": {k: {m: q(v, (0.25, 0.5, 0.75)) for m, v in d.items()} for k, d in sorted(eng_games.items())},
+            "games_where_only_one_team_has_it": {k: {
+                "games": c["games"],
+                "engage_team_wins_game": round(c["engage_team_won_game"] / max(1, c["games"]), 4),
+                "engage_team_gets_fights_first_kill": round(c["engage_team_first_kill"] / max(1, c["fights"]), 4),
+                "engage_team_wins_fight": round(c["engage_team_won_fight"] / max(1, c["decided"]), 4),
+                "fights": c["fights"]} for k, c in eng_one.items()},
+        },
         "note": ("Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. "
                  "Lifts compare where a role's damage landed with an even spread over its enemy team's roles "
                  "(1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); "
