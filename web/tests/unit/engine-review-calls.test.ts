@@ -333,9 +333,10 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(out.path.map((x) => x.name)).toContain("Rite of Ruin");
   }, 120_000);
 
-  it("every entry is an item the champion's players don't build, at a 2nd-4th item decision", () => {
+  it("every entry is an item the champion's players don't build, at a 2nd-5th item decision", () => {
     for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
-      expect([2, 3, 4]).toContain(o.slot);
+      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py)
+      expect([2, 3, 4, 5]).toContain(o.slot);
       // simNoise: past the 1% floor (and twice its seed noise, checked in recheck_opens.py)
       expect(o.gain).toBeGreaterThanOrEqual(E.SIM_GAIN_FLOOR);
     }
@@ -344,6 +345,26 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
   it("no mage gets Essence Reaver from a single augment (Nico 2026-11-29: drop it; no archive mage with ADAPt built it)", () => {
     for (const ck of ["annie", "lux", "veigar", "anivia", "karthus", "taliyah"])
       for (const champs of Object.values(E.AUGMENT_OPENS)) expect(champs[ck]?.item).not.toBe(3508);
+  });
+
+  it("an opened item needs the item it was compared with in the build (Nico 2026-11-30 flag 38: tank Rengar)", async () => {
+    const o = E.AUGMENT_OPENS[String(aug((await get()).picks, "escAPADe"))]?.rengar;
+    expect(o?.item).toBe(3115);
+    const tank = await path("Rengar", ["escAPADe"], ["Heartsteel", "Unending Despair", "Overlord's Bloodmail"], 14);
+    expect(tank.names).not.toContain("Nashor's Tooth");
+    const usual = await path("Rengar", ["escAPADe"], [], 9);
+    if (usual.out.path.some((x) => x.icon?.endsWith(`${220000 + o!.vs}.png`) || x.icon?.endsWith(`${o!.vs}.png`))) expect(usual.names).toContain("Nashor's Tooth");
+  }, 120_000);
+
+  it("an item the path buys later that beats the opened item goes first (Nico 2026-11-30: 'weigh opportunity cost')", async () => {
+    // Tristana with Tickle Monster: Essence Reaver beat Navori by +3.9 but lost to Blade of the Ruined King (-31.9), her 6th
+    // item; Lillia's Frozen Heart lost to Rabadon's, Kassadin's Eclipse to Malignance, Cassiopeia's Atma's to Blackfire
+    const { picks } = await get();
+    const at = (a: string, c: string) => E.AUGMENT_OPENS[String(aug(picks, a))]?.[c];
+    expect(at("Tickle Monster", "tristana")?.item).not.toBe(3508);
+    expect(at("No Mana, No Problem", "lillia")?.item).not.toBe(3110);
+    expect(at("ADAPt", "kassadin")?.item).not.toBe(6692);
+    expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
 
   it("is a switch", async () => {
