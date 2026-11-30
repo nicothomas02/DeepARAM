@@ -707,3 +707,89 @@ interface SimReplayElements {
   video: HTMLVideoElement;
   volume: HTMLInputElement;
 }
+
+// ---------------------------------------------------------------- sim-panel.js
+
+/** `--champ … --json`: the builds simulated or found, best first. */
+interface SimBuildsResult {
+  builds: { build: SimBuild; summary: SimSummary }[];
+}
+
+/** The fight the panel shows: a loaded trace, or a build put into the slots before it is simulated. */
+interface SimPanelTrace {
+  build: { items: { key: string }[]; augments: { key: string }[] };
+  fight: SimTraceFight;
+  patch?: string;
+  simple?: boolean;
+}
+
+type SimPanelStat = "hp" | "armor" | "mr" | "damage_share";
+
+/** A chosen enemy: its champion, changed stats, items and augments. */
+interface SimPanelPick {
+  id: string;
+  stats: Partial<Record<SimPanelStat, number>>;
+  items: string[];
+  augs: string[];
+}
+
+/** A simulated build offered to The Kitchen. */
+interface SimKitchenBuild {
+  champion: string;
+  items: string[];
+  augments: string[];
+  sim: { mode: string; mean_dps: number; survival_rate: number; time_alive: number };
+}
+
+/** /data/sim-builds.json: the champion page's recommended build, by item and augment number. */
+interface SimRecBuilds {
+  champions: Record<string, { items: number[]; augments: number[] }>;
+}
+
+/** The site's bot check (Cloudflare Turnstile). */
+interface SimTurnstile {
+  render(el: HTMLElement, opts: { sitekey: string; appearance: string; callback: (token: string) => void; "error-callback": () => void }): string;
+  remove(id: string): void;
+}
+
+interface Window {
+  turnstile?: SimTurnstile;
+}
+
+/** The panel's elements by id; the null ones are added by the panel itself or only on some pages. */
+interface SimPanelElements {
+  simStatus: HTMLDivElement;
+  runBuild: HTMLButtonElement;
+  findBest: HTMLButtonElement;
+  patchSel: HTMLSelectElement;
+  modeSel: HTMLSelectElement;
+  fightPair: HTMLSpanElement;
+  buildTitle: HTMLHeadingElement;
+  buildBox: HTMLFieldSetElement;
+  enemyDetail: HTMLDivElement;
+  advGrid: HTMLDivElement;
+  enemyCards: HTMLFieldSetElement | null;
+  dummyNote: HTMLParagraphElement | null;
+  set_target_hp: HTMLInputElement | null;
+  emodePick: HTMLInputElement;
+  emodeDummy: HTMLInputElement;
+  fightBox: HTMLFieldSetElement;
+  castBox: HTMLFieldSetElement | null;
+  comboInput: HTMLInputElement | null;
+  advCount: HTMLSpanElement;
+  advDialog: HTMLDialogElement;
+  advTitle: HTMLHeadingElement;
+  advBtn: HTMLButtonElement;
+  advApply: HTMLButtonElement;
+  advCancel: HTMLButtonElement;
+  submitBox: HTMLDivElement;
+  submitCheck: HTMLDivElement | null;
+  kitchenBtn: HTMLButtonElement;
+  kitchenForm: HTMLFormElement;
+  kitchenNote: HTMLSpanElement;
+  kitchenTitle: HTMLInputElement;
+  kitchenDesc: HTMLTextAreaElement;
+  kitchenSend: HTMLButtonElement;
+  kitchenCancel: HTMLButtonElement;
+  alts: HTMLDivElement;
+}
