@@ -547,6 +547,33 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const ids = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Taric", items: [], level: 10, t: 600 }, taken: [ARMORED] }).path.map((x) => E.itemId(x.icon));
     expect(ids).toContain(THORNMAIL);
   });
+  it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Leona")!;
+    const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
+    const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
+    const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
+    const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
+    const heals = [foe("Soraka"), foe("Vladimir"), foe("Lux"), foe("Malphite"), foe("Zed")];
+    const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Leona", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+      const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
+      return { at: legs.indexOf(THORNMAIL), out };
+    };
+    const after = run(quiet);
+    expect(after.at).toBeGreaterThanOrEqual(3);
+    for (const [name, team] of [["marksmen", marks], ["healers", heals]] as const) {
+      const r = run(team);
+      // before the core's last item moves past it (vs a magic-heavy team a proven Spirit Visage can take a place first)
+      expect(r.at, name).toBeGreaterThanOrEqual(0);
+      expect(r.at, name).toBeLessThan(after.at);
+      expect(r.out.rules, name).toContain("counterInCore");
+    }
+    // an ally's Morellonomicon already cuts the healing
+    expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+    E.RULES.counterInCore.on = false;
+    try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+  });
   it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
     const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;
     expect(E.pairFits(p, { ap: 0.67, ad: 0.33 })).toBeNull();
