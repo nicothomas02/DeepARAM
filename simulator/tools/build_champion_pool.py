@@ -1086,6 +1086,13 @@ def main():
                 notes.append(f"{slot}: spell data not found")
                 continue
             abilities.append(parse_spell(slot, obj, strings, base, s["attackrange"]))
+            # The game tags the spells that reset the basic attack timer (Trait_AttackReset), on the slot's
+            # spell or a recast form of it (K'Sante's Q3, Katarina's E). Overrides turn off the ones the wiki
+            # lists as tagged by mistake.
+            box = path.rsplit("/", 1)[0] + "/"
+            if any("Trait_AttackReset" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["attack_reset"] = True
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):

@@ -1,0 +1,7 @@
+{
+  // The desktop app's UI pages (apps/desktop/ui/*.html). Their scripts sit inline in the HTML, so
+  // scripts/typecheck-pages.mjs copies each page's inline scripts to typecheck/.inline/<page>.js (the rest of the
+  // page blanked, so lines and columns match the HTML) and checks each page on its own with these settings.
+  // engine.js (the build engine bundle) is not checked here; companion.json types it from its TypeScript source.
+  "extends": "../base.json"
+}

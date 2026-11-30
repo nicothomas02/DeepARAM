@@ -229,55 +229,79 @@
   const SITE = "https://deeparam.com";
   // The app's answer to a question the page asks it (the window), or the same answer over Wi-Fi (the owner's phone
   // companion, src-tauri/src/phone.rs, which has no app calls of its own).
+  /** @param {string} cmd */
   const appAsk = (cmd) => (TAURI ? TAURI.invoke(cmd) : window.phoneInvoke ? window.phoneInvoke(cmd) : Promise.reject());
-  const view = document.getElementById("view");
+  const view = /** @type {HTMLElement} */ (document.getElementById("view")); // in the page's HTML
+  /** @param {number} p */
   const pct = (p) => `${Math.round(p * 100)}%`;
+  /** @param {number} n */
   const pts = (n) => (Math.abs(n) < 0.0005 ? "0.0" : `${n > 0 ? "+" : "−"}${Math.abs(n * 100).toFixed(1)}`);
+  /** @param {number} t */
   const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  /** @param {number} p */
   const color = (p) => (p >= 0.6 ? "var(--good)" : p >= 0.4 ? "var(--gold)" : "var(--bad)");
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** @param {unknown} s */
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => /** @type {Record<string, string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  /** @param {string} alias */
   const icon = (alias) => `<img src="${SITE}/icons/champions/${encodeURIComponent(alias)}.webp" alt="">`;
+  /** @param {string} alias */
   const label = (alias) => alias.replace(/([a-z])([A-Z])/g, "$1 $2");
   // Each champion's colour [hue, saturation %], worked out ahead of time from the site's splash tiles with the site's
   // own method (SplashAccent dominantHue): the site's images can't be read from this page. The header glows in it,
   // as on the site's champion page, instead of showing the splash (Nico 2026-11-24).
+  /** @type {Record<string, [number, number]>} */
   const HUES = {"Aatrox":[5,69],"Ahri":[218,71],"Akali":[7,55],"Akshan":[38,74],"Alistar":[277,55],"Ambessa":[5,55],"Amumu":[203,60],"Anivia":[203,68],"Annie":[21,55],"Aphelios":[204,81],"Ashe":[217,68],"AurelionSol":[219,82],"Aurora":[8,55],"Azir":[23,56],"Bard":[34,56],"Belveth":[230,55],"Blitzcrank":[39,65],"Brand":[22,73],"Braum":[39,83],"Briar":[326,55],"Caitlyn":[250,57],"Cassiopeia":[22,55],"Chogath":[339,55],"Corki":[23,55],"Darius":[38,56],"DrMundo":[276,55],"Draven":[9,55],"Ekko":[175,69],"Elise":[342,65],"Evelynn":[308,66],"Ezreal":[218,67],"FiddleSticks":[24,55],"Fiora":[214,55],"Fizz":[217,55],"Galio":[215,55],"Gangplank":[36,67],"Garen":[22,55],"Gnar":[22,73],"Gragas":[11,66],"Graves":[7,63],"Gwen":[203,75],"Hecarim":[175,73],"Heimerdinger":[9,78],"Hwei":[187,55],"Illaoi":[154,58],"Irelia":[340,74],"Ivern":[39,55],"Janna":[200,55],"JarvanIV":[23,73],"Jax":[214,55],"Jayce":[40,55],"Jhin":[23,55],"Jinx":[216,55],"KSante":[22,62],"Kaisa":[233,65],"Kalista":[190,73],"Karma":[171,77],"Karthus":[202,55],"Kassadin":[278,79],"Katarina":[354,61],"Kayle":[25,55],"Kayn":[353,55],"Kennen":[290,62],"Khazix":[189,55],"Kindred":[205,57],"Kled":[24,55],"KogMaw":[71,55],"Leblanc":[2,55],"LeeSin":[349,55],"Leona":[37,73],"Lillia":[9,55],"Lissandra":[216,55],"Locke":[228,68],"Lucian":[7,55],"Lulu":[8,55],"Lux":[23,55],"Malphite":[4,55],"Malzahar":[261,77],"Maokai":[200,55],"MasterYi":[51,63],"Mel":[352,55],"Milio":[24,63],"MissFortune":[19,63],"MonkeyKing":[7,77],"Mordekaiser":[159,55],"Morgana":[306,71],"Naafiri":[6,55],"Nami":[183,65],"Nasus":[51,59],"Nautilus":[21,76],"Neeko":[202,56],"Nidalee":[23,55],"Nilah":[35,55],"Nocturne":[204,71],"Nunu":[8,55],"Olaf":[33,62],"Orianna":[229,55],"Ornn":[350,73],"Pantheon":[22,69],"Poppy":[23,55],"Pyke":[171,55],"Qiyana":[21,66],"Quinn":[8,55],"Rakan":[350,55],"Rammus":[39,76],"RekSai":[232,55],"Rell":[38,55],"Renata":[335,55],"Renekton":[24,55],"Rengar":[169,55],"Riven":[37,55],"Rumble":[19,67],"Ryze":[233,79],"Samira":[24,55],"Sejuani":[203,67],"Senna":[183,55],"Seraphine":[336,76],"Sett":[24,55],"Shaco":[353,64],"Shen":[216,55],"Shyvana":[23,55],"Singed":[115,55],"Sion":[351,83],"Sivir":[24,61],"Skarner":[22,62],"Smolder":[216,55],"Sona":[217,55],"Soraka":[7,55],"Swain":[3,56],"Sylas":[230,55],"Syndra":[262,55],"Taliyah":[20,57],"Talon":[201,73],"Taric":[262,78],"Teemo":[37,55],"Thresh":[171,81],"Tristana":[353,55],"Trundle":[203,55],"Tryndamere":[169,59],"TwistedFate":[8,69],"Twitch":[157,62],"Udyr":[204,55],"Urgot":[100,55],"Varus":[335,66],"Vayne":[232,59],"Veigar":[264,55],"Velkoz":[294,60],"Vex":[202,55],"Vi":[339,55],"Viego":[203,55],"Viktor":[201,55],"Vladimir":[5,61],"Volibear":[219,63],"Warwick":[67,55],"Xayah":[339,55],"Xerath":[218,60],"XinZhao":[21,75],"Yasuo":[216,55],"Yone":[351,86],"Yorick":[174,55],"Yunara":[249,55],"Yuumi":[21,55],"Zaahen":[3,55],"Zac":[110,55],"Zed":[8,60],"Zeri":[67,71],"Ziggs":[23,55],"Zilean":[201,63],"Zoe":[7,59],"Zyra":[354,59]};
-  const hueOf = (alias) => HUES[Object.keys(HUES).find((k) => k.toLowerCase() === String(alias).toLowerCase())] ?? null;
-  const hero = (alias, title, sub, subId = "", slim = false) => `<div class="hero glow${slim ? " slim" : ""}"${alias && hueOf(alias) ? ` data-style="--champ-h:${hueOf(alias)[0]};--champ-s:${hueOf(alias)[1]}%"` : ""}>
+  // A champion not in the table finds no key, and HUES[undefined] is undefined, so it reads null.
+  /** @param {string | null | undefined} alias @returns {[number, number] | null} */
+  const hueOf = (alias) => HUES[/** @type {string} */ (Object.keys(HUES).find((k) => k.toLowerCase() === String(alias).toLowerCase()))] ?? null;
+  /** @param {string | null | undefined} alias @param {string} title @param {string} sub */
+  const hero = (alias, title, sub, subId = "", slim = false) => `<div class="hero glow${slim ? " slim" : ""}"${alias && hueOf(alias) ? ` data-style="--champ-h:${/** @type {[number, number]} */ (hueOf(alias))[0]};--champ-s:${/** @type {[number, number]} */ (hueOf(alias))[1]}%"` : ""}>
       ${alias ? icon(alias) : `<img src="icon.png" alt="">`}<div><div class="title">${title}</div><div class="sub"${subId ? ` id="${subId}"` : ""}>${sub}</div></div>
 </div>`; // no full screen button: F11 does it (Nico 2026-11-27)
   // Full screen from the button, F11 or Esc; the app answers with the state it ended in, which labels the button.
   let isFull = false;
   window.fullScreen = (on) => TAURI?.invoke("companion_fullscreen", { on: on ?? null })
-    .then((full) => { isFull = full; document.querySelectorAll(".hero .fs").forEach((b) => (b.textContent = full ? "Exit full screen" : "Full screen")); })
+    .then((full) => { isFull = /** @type {boolean} */ (full); document.querySelectorAll(".hero .fs").forEach((b) => (b.textContent = full ? "Exit full screen" : "Full screen")); })
     .catch((e) => console.error("fullscreen", e));
   // The app went full screen by itself (second monitor): relabel the button.
   window.setFull = (full) => { isFull = full; document.querySelectorAll(".hero .fs").forEach((b) => (b.textContent = full ? "Exit full screen" : "Full screen")); };
+  /** @type {string | null} */
   let lastChamp = null;
   // The game's last update, kept for the review's recap (your augments, your items, the enemy damage).
+  /** @type {CompLastGame | null} */
   let lastGame = null;
+  /** @param {string} html */
   const setView = (html) => { document.body.classList.remove("idle"); view.innerHTML = html; };
 
   // Same scoring as the site's Best pick (web/src/lib/team-fit-score.ts): ranked on strength; fit is context only.
+  /** @type {Promise<CompFit | null> | null} */
   let fit = null;
+  /** @returns {Promise<CompFit | null>} */
   const loadFit = () => fit ?? (fit = fetch(`${SITE}/data/team-fit.json`).then((r) => r.json()).catch(() => null));
   // The site's Duos list (same pairs as team-fit.json): each pair's "why it works" (kit-based, estimated) and how many
   // earlier patches it held on. Hover text only; scores come from team-fit.json, where pairs that didn't hold on
   // earlier patches are already dropped (they score as their archetype average).
+  /** @type {Promise<Map<string, CompDuo> | null> | null} */
   let duos = null;
+  /** @returns {Promise<Map<string, CompDuo> | null>} */
   const loadDuos = () => duos ?? (duos = fetch(`${SITE}/data/duos.json`).then((r) => r.json())
-    .then((rows) => new Map(rows.map((r) => [[r.a, r.b].sort().join(" "), r]))).catch(() => { setTimeout(() => (duos = null), 60000); return null; }));
+    .then((/** @type {CompDuo[]} */ rows) => new Map(rows.map((r) => [[r.a, r.b].sort().join(" "), r]))).catch(() => { setTimeout(() => (duos = null), 60000); return null; }));
+  /** @type {Map<string, CompDuo> | null} */
   let duoNow = null;
+  /** @param {string} a @param {string} b @param {number} boost */
   const pairNote = (a, b, boost) => {
     const r = duoNow?.get([a, b].sort().join(" "));
     const held = r?.held ? `, held ${r.held} earlier patch${r.held > 1 ? "es" : ""}` : r || !duoNow ? "" : ", archetype average";
     return `${label(b)} ${pts(boost)}${held}${r?.why ? ` · ${r.why} (estimated)` : ""}`;
   };
+  /** @param {CompRankedPick} p */
   const fitTitle = (p) => p.parts.length ? "\n" + [...p.parts].sort((x, y) => Math.abs(y.boost) - Math.abs(x.boost)).map((q) => pairNote(p.id, q.ally, q.boost)).join("\n") : "";
   // Only champions you can take (Nico 2026-11-24): the bench and trades need a champion you own or one in the free
   // rotation, so by default the choices and the best team leave the others out. On a switch, remembered here.
   let ownedOnly = (() => { try { return localStorage.getItem("ownedOnly") !== "0"; } catch { return true; } })();
+  /** @param {number} v */
   const tone = (v) => (v >= 0.005 ? "up" : v <= -0.005 ? "down" : "flat");
+  /** @param {CompFit} d @param {string} a @param {string} b @returns {number} */
   function pairBoost(d, a, b) {
     const exact = d.pairs[[a, b].sort().join(" ")];
     if (exact !== undefined) return exact;
@@ -291,43 +315,50 @@
   // Champion strength by skill bracket, like the site's Tier List picker (Nico 2026-11-23): All players by default,
   // Casual / Top 5% on a toggle, remembered on this computer. Mid was merged into All players (Nico 2026-11-28).
   const BRACKETS = [["all", "All players"], ["casual", "Casual"], ["high", "Top 5%"]];
-  let bracket = (() => { try { const b = localStorage.getItem("bracket"); return BRACKETS.some(([k]) => k === b) ? b : "all"; } catch { return "all"; } })();
+  // A saved bracket that is one of BRACKETS (so not null), else All players.
+  let bracket = (() => { try { const b = localStorage.getItem("bracket"); return BRACKETS.some(([k]) => k === b) ? /** @type {string} */ (b) : "all"; } catch { return "all"; } })();
+  /** @param {CompFit} d @param {string} id */
   const strengthOf = (d, id) => (bracket !== "all" ? d.brackets?.[bracket]?.[id] : undefined) ?? d.champions[id][0];
+  /** @type {CompPickArgs | null} */
   let lastPick = null;
   // "Your record" (Nico 2026-11-24, everyone with a published profile, only their own games): the player's record on
   // each choice, pulled toward 50% by 10 games, nudges its strength. Same formula as the PC app: 0.36 x (shrunk record
   // - 0.5) win-rate points, from 3 games on. Fitted on one player's 1,017 games (t = 2.0), so it stays small.
   const REC_COEF = 0.36, REC_MIN = 3;
-  let myRec = null, myRecAt = 0;
+  let myRec = /** @type {Map<number, CompRec> | null} */ (null), myRecAt = 0;
   const loadRecord = async () => {
     if (myRec && Date.now() - myRecAt < 10 * 60e3) return myRec;
     // From the player's own recent games kept on this computer while sharing is on (sharing.rs my_trends); nothing
     // is asked of the site and no sign-in token is sent (Riot's developer policies, Nico 2026-11-27).
-    const r = await appAsk("my_trends").catch(() => null);
+    const r = /** @type {CompTrends | null} */ (await appAsk("my_trends").catch(() => null));
     myRec = new Map();
     for (const g of r?.games ?? []) { const x = myRec.get(g.champ) ?? { n: 0, w: 0 }; x.n++; if (g.win) x.w++; myRec.set(g.champ, x); }
     myRecAt = Date.now();
     return myRec;
   };
+  /** @param {CompRec | null | undefined} r */
   const recNudge = (r) => (r && r.n >= REC_MIN ? REC_COEF * ((r.w + 5) / (r.n + 10) - 0.5) : 0);
+  /** @param {CompFit} d @param {string[]} allies @param {string[]} options @returns {CompRankedPick[]} */
   function rank(d, allies, options) {
     const team = allies.filter((a) => d.champions[a]);
     const others = Object.keys(d.champions).filter((id) => !team.includes(id));
     const avg = new Map(team.map((a) => [a, others.reduce((s, id) => s + pairBoost(d, id, a), 0) / (others.length || 1)]));
     return options.filter((id) => d.champions[id]).map((id) => {
-      const parts = team.map((ally) => ({ ally, boost: pairBoost(d, id, ally) - avg.get(ally) }));
+      const parts = team.map((ally) => ({ ally, boost: pairBoost(d, id, ally) - /** @type {number} */ (avg.get(ally)) })); // every ally is in avg
       const fitSum = parts.reduce((s, p) => s + p.boost, 0);
-      const rec = myRec?.get(d.ids?.[id]);
+      const rec = myRec?.get(/** @type {number} */ (d.ids?.[id])); // no id finds nothing
       const nudge = recNudge(rec);
       const strength = strengthOf(d, id) - 0.5 + nudge;
-      return { id, strength, base: strength - nudge, fit: fitSum, score: strength, parts, rec: nudge ? { ...rec, nudge } : null };
+      return { id, strength, base: strength - nudge, fit: fitSum, score: strength, parts, rec: nudge ? { .../** @type {CompRec} */ (rec), nudge } : null }; // a nudge needs a record
     }).sort((a, b) => b.score - a.score);
   }
 
 
   // Flash on the player's key (the tray's "Flash on F"; D unless set): the pair shows D then F, Flash on that side.
   let flashKey = "D";
+  /** @param {CompSpell | undefined} sp */
   const isFlash = (sp) => /flash/i.test(sp?.name ?? "") || /SummonerFlash/.test(sp?.icon ?? "");
+  /** @param {CompSpell[]} sp */
   function flashOrder(sp) {
     const f = sp.findIndex(isFlash), want = flashKey === "F" ? 1 : 0;
     return sp.length === 2 && f >= 0 && f !== want ? [sp[1], sp[0]] : sp;
@@ -348,6 +379,7 @@
     // Champions you can take: owned or free this week (from the client). Unknown list or the switch off: all of them.
     const can = new Set(playable ?? []);
     const filterOn = ownedOnly && can.size > 0;
+    /** @param {number} id */
     const takeable = (id) => !filterOn || can.has(id) || id === mine;
     const options = [mine, ...bench.filter(takeable)].map((id) => byId[id]).filter(Boolean);
     const hidden = bench.filter((id) => !takeable(id)).length + (filterOn ? allies.filter((id) => !can.has(id)).length : 0);
@@ -369,7 +401,7 @@
         ${icon(p.id)}
         <div><div class="name">${esc(label(p.id))}${p.id === mineA ? " <span class=\"why\">(yours)</span>" : p.trade ? ` <span class="why" title="A teammate's champion: yours by trading">${ico("swap")}</span>` : ""}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
         <div class="num pickn"><span class="tm" title="For your team (projected): strength ${pts(p.strength)} + fit with ${p.trade ? "the other four" : "your teammates"} ${pts(p.fit)} (pair synergy against an average pick). Ranked on strength.${esc(fitTitle(p))}"><small>Team</small> <b class="${tone(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span>
-          <span title="Strength this patch${bracket !== "all" ? ` for ${esc(BRACKETS.find(([b]) => b === bracket)[1])} players` : ""}, in win-rate points. A guide, not a promise."><small>Strength</small> ${pts(p.strength)}</span></div>
+          <span title="Strength this patch${bracket !== "all" ? ` for ${esc(/** @type {string[]} */ (BRACKETS.find(([b]) => b === bracket))[1])} players` : ""}, in win-rate points. A guide, not a promise."><small>Strength</small> ${pts(p.strength)}</span></div>
       </div>`).join("");
     // Champion reroll: a random champion you can play that isn't in this select, so its value for your team is the
     // average over those. Needs the client's champion list; shown with a reroll in hand only.
@@ -391,16 +423,21 @@
     // as the site's Full teams: each champion's strength plus the ten pair synergies. Projected (no data records whole
     // teams), so it shows the team, the swaps and the gain, never a win rate.
     const pool = [...new Set([...team, ...options])].filter((a) => d.champions[a]);
+    /** @param {string} a */
     const str = (a) => strengthOf(d, a) - 0.5;
+    /** @type {Map<string, number>} */
     const pb = new Map();
-    const pr = (a, b) => { const k = a < b ? a + " " + b : b + " " + a; if (!pb.has(k)) pb.set(k, pairBoost(d, a, b)); return pb.get(k); };
+    /** @param {string} a @param {string} b */
+    const pr = (a, b) => { const k = a < b ? a + " " + b : b + " " + a; if (!pb.has(k)) pb.set(k, pairBoost(d, a, b)); return /** @type {number} */ (pb.get(k)); }; // set just before
     // Each pair counts against the average pair (team-fit.json pairMean, about +0.24 pts): listed pairs lean positive,
     // so without it an average team read about +2.4 (archive check 2026-11-28). Same for every team, so the best team
     // and its gain don't change.
     const pm = d.pairMean ?? 0;
+    /** @param {string[]} t @returns {number} */
     const teamScore = (t) => t.reduce((v, a, i) => v + str(a) + t.slice(i + 1).reduce((u, b) => u + pr(a, b) - pm, 0), 0);
-    let bestTeam = null;
+    let bestTeam = /** @type {{ t: string[], v: number } | null} */ (null);
     if (pool.length >= 5 && pool.length <= 20) {
+      /** @param {number} from @param {string[]} acc */
       const pick = (from, acc) => {
         if (acc.length === 5) { const v = teamScore(acc); if (!bestTeam || v > bestTeam.v) bestTeam = { t: [...acc], v }; return; }
         for (let i = from; i <= pool.length - (5 - acc.length); i++) { acc.push(pool[i]); pick(i + 1, acc); acc.pop(); }
@@ -416,10 +453,11 @@
     let bestHtml = "";
     if (bestTeam && nowTeam.length >= 5) {
       const ins = bestTeam.t.filter((a) => !nowTeam.includes(a));
-      const outs = nowTeam.filter((a) => !bestTeam.t.includes(a));
+      const outs = nowTeam.filter((a) => !/** @type {CompBestTeam} */ (bestTeam).t.includes(a)); // set (checked above)
       const gain = nowTeam.every((a) => d.champions[a]) ? bestTeam.v - teamScore(nowTeam) : null;
+      /** @param {string} a */
       const memberTitle = (a) => `${label(a)}${ins.includes(a) ? ": swap in" : ""}\nStrength ${pts(str(a))}\n` +
-        bestTeam.t.filter((b) => b !== a).map((b) => ({ b, v: pr(a, b) })).sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).map((m) => pairNote(a, m.b, m.v)).join("\n");
+        /** @type {CompBestTeam} */ (bestTeam).t.filter((b) => b !== a).map((b) => ({ b, v: pr(a, b) })).sort((x, y) => Math.abs(y.v) - Math.abs(x.v)).map((m) => pairNote(a, m.b, m.v)).join("\n");
       bestHtml = `<h2 title="Every five champions in this select (your team and the bench), scored as the site's Full teams: strength plus the ten pair synergies (lift over what the two champions' own win rates predict, only pairs that held on earlier patches). Projected, not measured.">Best team here (projected)</h2>
         <div class="box bestteam"><span class="mates">${bestTeam.t.map((a) => `<span class="${ins.includes(a) ? "in" : ""}" title="${esc(memberTitle(a))}">${icon(a)}</span>`).join("")}</span>
         ${ins.length ? `<span class="swap" title="Swaps to get there">${outs.map((a) => `<span class="out">${icon(a)}</span>`).join("")} ${ico("swap")} ${ins.map(icon).join("")}</span>${gain != null ? `<span class="gain" title="Projected team score over your team now (strength + pair synergy, win-rate points)">${pts(gain)}</span>` : ""}` : `<span class="keep">✓ Already</span>`}</div>`;
@@ -431,12 +469,14 @@
     // Most important first (Nico 2026-11-24): spells, then skills, then start › the six-item path (no Core box since
     // 2026-11-28, as on the site card). No item twice (Mayhem and regular ids count as one).
     const seen = new Set();
+    /** @param {CompItem} it */
     const once = (it) => { const k = (it.id ?? 0) % 10000; if (seen.has(k)) return false; seen.add(k); return true; };
+    /** @param {CompItem | CompSpell} it */
     const ic = (it, pre = "") => `<img src="${SITE}${it.icon}" alt="" title="${pre}${esc(it.name)}">`;
     const coreItems = plan ? plan.items.filter(once) : [];
     const restItems = plan ? (plan.full ?? []).filter(once).slice(0, Math.max(0, 6 - coreItems.length)) : [];
     const planHtml = plan ? `<div class="box plan">
-        ${(plan.spells ?? []).length ? `<span class="mates spells"${plan.spellWhy ? ` title="${esc(spellWhyText(plan.spellWhy, plan.name))}"` : ""}>${flashOrder(plan.spells).map((sp) => ic(sp)).join("")}</span>` : ""}
+        ${(plan.spells ?? []).length ? `<span class="mates spells"${plan.spellWhy ? ` title="${esc(spellWhyText(plan.spellWhy, plan.name))}"` : ""}>${flashOrder(/** @type {CompSpell[]} */ (plan.spells)).map((sp) => ic(sp)).join("")}</span>` : ""}
         <span class="keys"${plan.skillSplit ? ` title="${plan.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${plan.skillSplit ? `<b>${plan.skillSplit.first}</b> to ${plan.skillSplit.points}, then ` : ""}${(plan.skills ?? []).map((x) => `<b>${x}</b>`).join(" › ")}</span>
         <span class="buildline">${plan.start?.length ? `<span class="mates">${plan.start.map((it) => ic(it, "Start: ")).join("")}</span><span class="why">›</span>` : ""}${coreItems.length + restItems.length ? `<span class="mates">${[...coreItems, ...restItems].map((it) => ic(it)).join("")}</span>` : ""}</span></div>` : "";
     // Team gap: one line, only once the whole team is in and only when something is missing.
@@ -444,7 +484,7 @@
     const all = [...team, ...(me ? [me] : [])];
     if (all.length >= 5) {
       const FRONT = new Set(["Vanguard", "Warden", "Juggernaut"]);
-      const front = all.some((a) => (d.champions[a]?.[1] ?? []).some((x) => FRONT.has(x)));
+      const front = all.some((a) => (d.champions[a]?.[1] ?? []).some((/** @type {string} */ x) => FRONT.has(x)));
       const lower = new Map(Object.entries(k?.champions ?? {}).map(([a, m]) => [a.toLowerCase(), m]));
       const magic = all.reduce((t, a) => t + (lower.get(a.toLowerCase()) ?? 0.5), 0) / all.length;
       // Only the tested half of the team gap line (2026-11-23): teams over 75% magic won 9.7 ± 7.2 points below
@@ -462,17 +502,18 @@
       ${team.length ? `<h2>Your team</h2><div class="teamline"><div class="mates">${team.map(icon).join("")}</div>${teamNow != null ? `<span class="teamds ${teamNow >= 0.05 ? "up" : teamNow < -0.05 ? "down" : "flat"}" title="Team edge (projected): your five champions' strength plus their ten pair synergies, in win-rate points (0 = an average team). Extras like frontline, damage mix or crowd control didn't predict better when tested.">${pts(teamNow)}</span>` : ""}</div>` : ""}
       ${gap ? `<div class="cue gold" title="${esc(gap)}">${ico("warn")} ${esc(gapShort)}</div>` : ""}
       <h2>Your choices, best first</h2>
-      ${Object.keys(d.brackets ?? {}).length ? `<div class="filters" title="Skill brackets come from a rating built from game results, not official ranks.${d.bracketPatch && d.bracketPatch !== d.patch ? ` This patch's brackets aren't out yet, so they use patch ${esc(d.bracketPatch)}.` : ""}">${BRACKETS.filter(([b]) => b === "all" || d.brackets[b]).map(([b, l]) => `<button class="chip br${b === bracket ? " on" : ""}" data-b="${b}">${l}</button>`).join("")}</div>` : ""}
+      ${Object.keys(d.brackets ?? {}).length ? `<div class="filters" title="Skill brackets come from a rating built from game results, not official ranks.${d.bracketPatch && d.bracketPatch !== d.patch ? ` This patch's brackets aren't out yet, so they use patch ${esc(d.bracketPatch)}.` : ""}">${BRACKETS.filter(([b]) => b === "all" || /** @type {Record<string, Record<string, number>>} */ (d.brackets)[b]).map(([b, l]) => `<button class="chip br${b === bracket ? " on" : ""}" data-b="${b}">${l}</button>`).join("")}</div>` : ""}
       ${can.size ? `<div class="filters"><button class="chip own${ownedOnly ? " on" : ""}" title="Only champions you own or that are free this week: the bench and trades need one of those">Only champions I can play</button>${filterOn && hidden ? `<span class="why" title="Champions in this select you can't take">${hidden} hidden</span>` : ""}</div>` : ""}
       ${rows || `<p class="note">Waiting for your champion and bench…</p>`}
       ${rollHtml}
       ${bestHtml}`);
   };
 
+  /** @param {[number, number][]} points @param {number | null | undefined} from */
   function chart(points, from) {
     if (points.length < 2) return "";
     const end = Math.max(points[points.length - 1][0], 60);
-    const x = (t) => (t / end) * 500, y = (p) => 130 - p * 120;
+    const x = (/** @type {number} */ t) => (t / end) * 500, y = (/** @type {number} */ p) => 130 - p * 120;
     const path = points.map(([t, p], i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${y(p).toFixed(1)}`).join(" ");
     const ff = from != null ? `<line x1="${x(from)}" x2="${x(from)}" y1="10" y2="130" stroke="var(--bad)" stroke-dasharray="3 4"/>` : "";
     return `<svg viewBox="0 0 500 140" role="img" aria-label="Predicted chance to win over the game">
@@ -484,22 +525,32 @@
   // it) and your next item. Rankings only, never win rates (Riot's policy for overlays). The live chance and the
   // surrender line come only for the site owner (game.live).
   const AUGMENT_LEVELS = [1, 7, 11, 15];
-  let picks = null, builds = null, kinds = null;
+  let picks = /** @type {Promise<CompPicks | null> | null} */ (null), builds = /** @type {Promise<CompBuilds | null> | null} */ (null), kinds = /** @type {Promise<CompKinds | null> | null} */ (null);
   // What changed the game (post-game only): each finished buy and augment taken, with what the app called then.
-  let calls = [], appCall = null, lastNext = -1, reviewPoints = [];
+  let calls = /** @type {CompCall[]} */ ([]), appCall = /** @type {number | number[] | null} */ (null), lastNext = -1, reviewPoints = /** @type {[number, number][]} */ ([]);
   // The path's next two items by name (for the iPhone app's Live Activity, window.companionState).
+  /** @type {string[]} */
   let nextNames = [];
+  /** @returns {Promise<CompKinds | null>} */
   const loadKinds = () => kinds ?? (kinds = fetch(`${SITE}/data/damage-types.json`).then((r) => r.json()).catch(() => null));
+  /** @returns {Promise<CompPicks | null>} */
   const loadPicks = () => picks ?? (picks = fetch(`${SITE}/data/augment-picks.json`).then((r) => r.json()).catch(() => null));
+  /** @returns {Promise<CompBuilds | null>} */
   const loadBuilds = () => builds ?? (builds = fetch(`${SITE}/data/overlay.json`).then((r) => r.json()).catch(() => null));
+  /** @param {number} id */
   const augIcon = (id) => `<img src="${SITE}/icons/augments/${id}.webp" alt="">`;
   // "What it does (estimated)": the same rule as the site's lib/mechanisms.ts whatItDoes (|z| >= 3, at least 8% a
   // minute or 0.3 deaths per 10 minutes, largest |z| first, at most 2, no healing line on picks that shield). Hover only.
-  let mech = null, mechData = null;
+  let mech = /** @type {Promise<CompMechData | null> | null} */ (null), mechData = /** @type {CompMechData | null} */ (null);
+  /** @type {Promise<CompWhy | null> | null} */
   let whyB = null;
+  /** @returns {Promise<CompWhy | null>} */
   const loadWhy = () => whyB ?? (whyB = fetch(`${SITE}/data/why-best.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  /** @returns {Promise<CompMechData | null>} */
   const loadMech = () => mech ?? (mech = fetch(`${SITE}/data/mechanism-profiles.json`).then((r) => r.json()).then((j) => (mechData = j)).catch(() => null));
+  /** @type {Record<string, string>} */
   const MECH_LABEL = { damage: "damage to champions", healing: "healing", mitigated: "damage blocked", cc: "crowd control", deaths: "deaths per 10 minutes" };
+  /** @param {"items" | "augments"} kind @param {number} id */
   const whatItDoes = (kind, id) => {
     const all = mechData?.[kind];
     if (!all) return "";
@@ -507,7 +558,8 @@
     const key = all[String(base)] ? String(base) : kind === "augments" && base < 1000 && all[String(base + 1000)] ? String(base + 1000) : "";
     const p = key && all[key];
     if (!p) return "";
-    const shield = (mechData.shield?.[kind] ?? []).includes(key);
+    const shield = (/** @type {CompMechData} */ (mechData).shield?.[kind] ?? []).includes(key); // set: all came from it
+    /** @param {string} m */
     const big = (m) => Math.abs(p[m].change) >= (m === "deaths" ? 0.3 : 8);
     const fx = Object.keys(MECH_LABEL).filter((m) => p[m] && Math.abs(p[m].z) >= 3 && big(m) && !(shield && m === "healing"))
       .sort((a, b) => Math.abs(p[b].z) - Math.abs(p[a].z)).slice(0, 2)
@@ -517,10 +569,12 @@
       });
     return fx.length ? `What it does (estimated): ${fx.join(", ")}` : "";
   };
+  /** @param {number} id */
   const augIco = (id) => `<img class="ii round" src="${SITE}/icons/augments/${id}.webp" alt="" data-drop>`;
+  /** @param {string} icon */
   const itemId = (icon) => Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
   // No taps in game (Nico 2026-11-24: "Mayhem is fast-paced and can't afford it"): nothing here waits on a click.
-  let game = null, reached = {}, offer = [], closedAt = null;
+  let game = /** @type {CompGame | null} */ (null), reached = /** @type {Record<number, number>} */ ({}), offer = /** @type {number[]} */ ([]), closedAt = /** @type {number | null} */ (null);
   // Which view is up: "idle", "pick", "game" or "over" (for the iPhone app, window.companionState).
   let viewNow = "idle";
   // Augment screens owed: levels 7/11/15 reached while watching whose screen hasn't come yet. A screen only opens with
@@ -530,15 +584,18 @@
   // still fails to load just disappears.
   let iconPrefix = "";
   // Finished items have Mayhem art (220000 + id); parts only the plain id: try one, fall back to the other (data-alt).
+  /** @param {number} id */
   const itemImg = (id, cls = "ii") => { if (!iconPrefix) return ""; const b = (iconPrefix.startsWith("http") ? "" : SITE) + iconPrefix, m = id < 10000 ? 220000 + id : id, plain = m % 10000;
     return `<img class="${cls}" src="${b}${m}.png" data-alt="${b}${plain}.png" alt="" data-drop>`; };
   // The enemy team's physical/magic split as a bar, with their portraits: reads at a glance, no text to parse.
+  /** @param {number} magic */
   function splitBar(magic) {
     const m = Math.round(magic * 100);
     return `<div class="split" title="Enemy damage: about ${100 - m}% physical, ${m}% magic"><span class="ad" data-style="width:${100 - m}%"></span><span class="ap" data-style="width:${m}%"></span></div>
       <div class="split-key"><span>Physical <b>${100 - m}%</b></span><span>Magic <b>${m}%</b></span></div>`;
   }
   // A new reading of the offer. Which card you took comes from the app, by the card you clicked (window.autoTaken).
+  /** @param {number[] | undefined} ids */
   function setOffer(ids) {
     ids = ids ?? [];
     if (JSON.stringify(ids) === JSON.stringify(offer)) return false;
@@ -563,13 +620,17 @@
     return true;
   }
   // The champion's key in a data file, whatever its capitals (the game says "FiddleSticks", files may not).
+  /** @param {object | null | undefined} obj @param {string | undefined} champ */
   const keyIn = (obj, champ) => (obj && champ ? Object.keys(obj).find((k) => k.toLowerCase() === champ.toLowerCase()) : undefined);
 
   // What you took, kept per game (your champion plus when the game started) so a reopened window remembers.
+  /** @returns {{ champ: string, start: number, ids: number[], eog?: number[] } | null} */
   function readTaken() { try { return JSON.parse(localStorage.getItem("taken") ?? "null"); } catch { return null; } }
   // The list for the game in progress is also held here, so it never resets mid-game when the game clock and the
   // wall clock drift apart (PC app 1.26.24). It's let go when the game ends or the champion changes.
+  /** @type {{ champ: string, ids: number[] } | null} */
   let takenNow = null;
+  /** @param {CompGame} g @returns {number[]} */
   function getTaken(g) {
     if (takenNow && takenNow.champ === g.champ) return takenNow.ids;
     const s = readTaken(), start = Date.now() / 1000 - g.t;
@@ -577,6 +638,7 @@
     if (mine.length) takenNow = { champ: g.champ, ids: mine };
     return mine;
   }
+  /** @param {CompGame} g @param {number[]} ids */
   function setTaken(g, ids) {
     const had = getTaken(g);
     for (const id of ids) if (!had.includes(id) && calls.length < 60) { calls.push({ t: Math.round(g.t ?? 0), kind: "aug", got: id, app: Array.isArray(appCall) ? (appCall.includes(id) ? id : appCall[0] ?? -1) : appCall }); appCall = null; }
@@ -587,6 +649,7 @@
 
   // Why a rare spell pair without Flash leads (Nico 2026-11-25): the champion page's "Few players" line, in English, on
   // hover only. Same templates as web/src/components/champion/FewPlayers.tsx; keep the two in step.
+  /** @type {Record<string, string>} */
   const SPELL_KIT = {
     escape: "{name}'s {key} already does much of Flash's job, so Barrier takes the slot: in ARAM it is back about every 106 s, Flash every 176 s. Ghost covers kiting.",
     nodash: "{name} has no escape dash, so Ghost is how {name} keeps distance while still hitting, and Barrier is back about every 106 s in ARAM vs Flash's 176 s.",
@@ -596,7 +659,9 @@
     engage: "{name}'s {key} already moves {name} onto targets, so Flash adds less; Mark adds a second way in and Ignite adds kill pressure.",
     barrels: "{name} has no dash, so Ghost and Heal's speed move {name} between barrels and out of fights.",
   };
-  const fill = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
+  /** @param {string} tpl @param {Record<string, string | number>} v */
+  const fill = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (m, k) => String(v[k] ?? m)); // replace turns the answer into a string itself
+  /** @param {CompSpellWhy | undefined} w @param {string} name */
   function spellWhyText(w, name) {
     if (!w) return "";
     // overlay.json carries no raw pick rates (Riot overlay policy, tests/unit/overlay-data.test.ts), so the app says
@@ -610,6 +675,7 @@
   }
 
   // Icons as inline SVG in the text colour (Nico 2026-11-24, as PC 1.26.9), not emoji glyphs.
+  /** @type {Record<string, string>} */
   const SVG = {
     warn: '<path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="currentColor"/>',
@@ -624,11 +690,14 @@
     dice: '<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="15" cy="15" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   };
+  /** @param {string} n */
   const ico = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
   // Pentakill's empowerments come as augment ids the ranking data doesn't name (Nico 2026-11-24: not "#3172").
+  /** @type {Record<number, string>} */
   const PENTA = { 3170: "HEAVY · Q", 3171: "POWER · W", 3172: "THRASH · E", 3173: "DOOM · R", 3176: "Pentakill" };
 
   // DeepScore tier, as on the site: 50 is average, S from 70, A 59, B 44, C 32, D below.
+  /** @param {number} x */
   const deepTier = (x) => { const ds = Math.round(x); return ds >= 70 ? "S" : ds >= 59 ? "A" : ds >= 44 ? "B" : ds >= 32 ? "C" : "D"; };
 
   // Ranking, reroll advice, the item path, swaps and tips come from the shared build engine (engine.js, built from
@@ -639,33 +708,40 @@
   // research/options-audit): lucky changed the top augment on 4% of screens for -0.06 pts a game, and the live patch
   // alone ranked augments worse than the pooled default.
   // Per game: every augment shown on a card (it can't come back) and the cards already rerolled (once each).
-  let seen = new Set(), rerolled = new Set();
+  let seen = /** @type {Set<number>} */ (new Set()), rerolled = /** @type {Set<number>} */ (new Set());
   // The last full reading of the screen up now (or just closed by a reroll's flip); cleared when a card is taken.
+  /** @type {number[]} */
   let lastScreen = [];
   let bestOpen = false;
-  document.addEventListener("toggle", (e) => { if (e.target.matches?.("details.best")) bestOpen = e.target.open; }, true);
+  document.addEventListener("toggle", (e) => { if (/** @type {HTMLDetailsElement} */ (e.target).matches?.("details.best")) bestOpen = /** @type {HTMLDetailsElement} */ (e.target).open; }, true);
   // K/DA's extra screen, from the app's tracker (engine #849): the screen up is the extra one, and extra picks taken.
   // Sent under K/DA only; otherwise nothing is passed and the ranking is as before.
+  /** @type {CompExtraPicks | null} */
   let kdaX = null;
   const kdaPicks = () => (kdaX ? { extraScreen: !!kdaX.screen, extraTaken: kdaX.taken || 0 } : {});
   window.setExtraPicks = (x) => { kdaX = x && typeof x === "object" ? x : null; if (game) renderAugments(); };
   const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; kdaX = null; };
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
-  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: game?.headliner, items: game?.items ?? [], ...kdaPicks() });
+  // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
+  /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
+  const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], ...kdaPicks() });
+  /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string }} */
   function rerollAdvice(d, all, offered, taken) {
-    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: game?.headliner, items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
+    const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
     if (!a) return { html: "", card: null };
     // In game only a glance (Nico 2026-11-24: a few seconds per alt-tab): the cue, with the reason on hover.
+    /** @param {number} id */
     const plain = (id) => d.augments[id]?.[0] ?? `#${id}`;
     // Reroll: the card's own badge says it (reason on its hover). Keep: one line under the cards.
     return a.action === "reroll"
-      ? { card: a.card, html: "", why: `${pct(a.beats)} of ${label(game.champ)}'s ${a.rarity ?? ""} augments beat ${plain(a.best)}, worth about +${a.gain.toFixed(1)} on average.` }
-      : { card: null, html: `<div class="cue green" title="${esc(`${a.beats ? `Only ${pct(a.beats)}` : "None"} of ${label(game.champ)}'s ${a.rarity ?? ""} augments beat ${plain(a.best)}. A reroll is unlikely to help.`)}">✓ Keep, no reroll</div>` };
+      ? { card: a.card, html: "", why: `${pct(a.beats)} of ${label(/** @type {CompGame} */ (game).champ)}'s ${a.rarity ?? ""} augments beat ${plain(a.best)}, worth about +${a.gain.toFixed(1)} on average.` }
+      : { card: null, html: `<div class="cue green" title="${esc(`${a.beats ? `Only ${pct(a.beats)}` : "None"} of ${label(/** @type {CompGame} */ (game).champ)}'s ${a.rarity ?? ""} augments beat ${plain(a.best)}. A reroll is unlikely to help.`)}">✓ Keep, no reroll</div>` };
   }
   // A score in this game (synergy, combo odds and headliner included) on the champion's own DeepScore scale: read off
   // its rows' score→DeepScore curve ([id, score, DeepScore, ...]), so it compares with the list's numbers.
+  /** @param {CompPicks} d @param {string} ck @param {number} score */
   function gameDeep(d, ck, score) {
-    const pts = (d.champions?.[ck] ?? []).filter((r) => typeof r[1] === "number" && typeof r[2] === "number").map((r) => [r[1], r[2]]).sort((x, y) => x[0] - y[0]);
+    const pts = (d.champions?.[ck] ?? []).filter((r) => typeof r[1] === "number" && typeof r[2] === "number").map((r) => /** @type {[number, number]} */ ([r[1], r[2]])).sort((x, y) => x[0] - y[0]);
     if (typeof score !== "number" || pts.length < 2) return -1;
     if (score <= pts[0][0]) return pts[0][1];
     if (score >= pts[pts.length - 1][0]) return Math.min(100, pts[pts.length - 1][1]);
@@ -674,11 +750,14 @@
     return Math.round(b[0] === a[0] ? b[1] : a[1] + ((score - a[0]) / (b[0] - a[0])) * (b[1] - a[1]));
   }
   // The site's tier colours (S red, A orange, B yellow, C blue, D grey), on the number alone (Nico: one value).
+  /** @param {number} ds */
   const tierCls = (ds) => `t-${deepTier(ds).toLowerCase()}`;
 
   // Owner recording (main.rs shown_log): what the companion shows, a line each time it changes. The app writes it
   // only on the owner's PC; elsewhere the call does nothing.
+  /** @type {Record<string, string>} */
   const shownLast = {};
+  /** @param {string} kind @param {object} v */
   const logShown = (kind, v) => {
     const s = JSON.stringify(v);
     if (shownLast[kind] === s || !TAURI) return;
@@ -689,15 +768,20 @@
   // Augment combos from pick data only (Nico 2026-11-27, Riot-friendly): a pair counts when the augment pair rules say
   // the two work together (positive sign only, never its points), and pairs are ordered by how often this champion's
   // players take each augment (product of the two pick rates). No numbers are shown.
+  /** @param {CompPicks | null} ap @param {string | null | undefined} champ @returns {CompCombo[]} */
   function combosFor(ap, champ) {
     const ck = champ ? keyIn(ap?.champions, champ) : undefined;
     if (!ck) return [];
-    const rows = ap.champions[ck] ?? [];
+    // ck was found in ap, so ap is loaded.
+    const rows = /** @type {CompPicks} */ (ap).champions[ck] ?? [];
+    /** @param {number} id */
     const pick = (id) => rows.find((r) => r[0] === id)?.[5] ?? 0;
-    return (ap.pairs?.[ck] ?? []).filter(([a, b, v]) => v > 0 && a !== b && !PENTA[a] && !PENTA[b])
+    return (/** @type {CompPicks} */ (ap).pairs?.[ck] ?? []).filter(([a, b, v]) => v > 0 && a !== b && !PENTA[a] && !PENTA[b])
       .map(([a, b]) => ({ a, b, n: pick(a) * pick(b) })).filter((c) => c.n > 0).sort((x, y) => y.n - x.n);
   }
+  /** @param {CompPicks | null} ap @param {number} id */
   const augName = (ap, id) => ap?.augments?.[id]?.[0] ?? `#${id}`;
+  /** @param {CompPicks | null} ap @param {CompCombo} c @param {string} label @param {string} hover */
   const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
       <span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span></div>`;
 
@@ -706,7 +790,9 @@
   // word each (Popular, Combo, Kit), and "Often taken" in pick-rate order. The owner build (cargo feature "owner",
   // window.DEEPARAM_OWNER) keeps his full ranking below.
   const OWNER = window.DEEPARAM_OWNER === true;
+  /** @type {Promise<CompKit | null> | null} */
   let kitData = null;
+  /** @returns {Promise<CompKit | null>} */
   const loadKit = () => kitData ?? (kitData = fetch(`${SITE}/data/kit-interactions.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
   async function renderAugmentsPublic() {
     const box = document.getElementById("augs");
@@ -716,6 +802,7 @@
     if (!d0 || !ck) { box.innerHTML = `<p class="note">No augment ranking for this champion yet.</p>`; return; }
     const d = d0;
     const taken = getTaken(game);
+    /** @param {number} id */
     const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
@@ -731,15 +818,20 @@
     // offline (research/public-app-highlights), not fitted.
     const FLOOR = 0.25, RARE = 0.5;
     const rows = d.champions?.[ck] ?? [];
+    /** @param {number} id */
     const pickOf = (id) => rows.find((r) => r[0] === id)?.[5] ?? 0;
-    const kitOf = (id) => kit?.champions?.[Object.keys(kit.champions).find((c) => c.toLowerCase() === String(ck).toLowerCase())]?.find((x) => x[0] === Number(id)) ?? null;
+    // A champion missing from kit-interactions.json finds no key, and champions[undefined] is undefined.
+    /** @param {number} id */
+    const kitOf = (id) => kit?.champions?.[/** @type {string} */ (Object.keys(kit.champions).find((c) => c.toLowerCase() === String(ck).toLowerCase()))]?.find((x) => x[0] === Number(id)) ?? null;
     const byId = new Map(ranked.map((a) => [a.id, a]));
     const onOffer = offer.filter((id) => !taken.includes(id));
     const top = Math.max(0, ...onOffer.map(pickOf));
     const popular = top > 0 ? onOffer.find((id) => pickOf(id) === top) : null;
+    /** @param {number} id */
     const tagsOf = (id) => {
-      const a = byId.get(id) ?? {};
+      const a = /** @type {Partial<CompRanked>} */ (byId.get(id) ?? {});
       const k = kitOf(id);
+      /** @type {CompTag[]} */
       const tags = [];
       if (id === popular) tags.push(["Popular", "", "Taken most often by this champion's players among these cards"]);
       if (a.mate != null && !a.conflict) tags.push(["Combo", "gold", `Works with ${name(a.mate)}, which you took`, a.mate]);
@@ -752,7 +844,9 @@
     const lit = offered.filter((c) => c.ok && c.tags.length && !c.conflict).map((c) => c.id).slice(0, 3);
     // For the review's "Followed the app": the highlighted cards.
     if (offered.length) appCall = lit;
-    const badge = ([t, tone, , mate]) => `<span class="badge ${tone || "blue"}">${t === "Combo" ? `${ico("bolt")}${augIco(mate)}` : t === "Kit" ? icon(ck) : ""}${t}</span>`;
+    /** @param {CompTag} tag */
+    const badge = ([t, tone, , mate]) => `<span class="badge ${tone || "blue"}">${t === "Combo" ? `${ico("bolt")}${augIco(/** @type {number} */ (mate))}` : t === "Kit" ? icon(ck) : ""}${t}</span>`;
+    /** @param {CompPublicCard} c */
     const card = (c) => {
       const hover = [...c.tags.map((t) => t[2]), c.rare ? "Rare find: few players take it" : "", c.conflict ? `Conflicts: ${c.conflict}` : "", whatItDoes("augments", Number(c.id))].filter(Boolean).join("\n");
       const on = lit.includes(c.id);
@@ -764,6 +858,7 @@
     };
     // Not offered: this champion's most-taken augments (pick rate order), with their Combo and Kit words.
     const shown = rows.map((r) => r[0]).filter((id) => !onOffer.includes(id) && !taken.includes(id) && !seen.has(id) && !PENTA[id]).sort((x, y) => pickOf(y) - pickOf(x)).slice(0, 8);
+    /** @param {number} id */
     const row = (id) => {
       const { tags } = tagsOf(id);
       const t = tags.filter((x) => x[0] !== "Popular");
@@ -792,31 +887,36 @@
     if (!d0 || !ck) { box.innerHTML = `<p class="note">No augment ranking for this champion yet.</p>`; return; }
     const d = d0;
     const taken = getTaken(game);
+    /** @param {number} id */
     const name = (id) => d.augments[id]?.[0] ?? PENTA[id] ?? `#${id}`;
     const tier = offer.length ? d.augments[offer[0]]?.[1] : undefined;
     const ranked = rankAugments(d, ck, taken, tier);
     // An offer on screen: its augments side by side in ranking order (highlighted, never picked for you). The rest of
     // the list stays below for when the reading misses a card.
     const onOffer = offer.filter((id) => !taken.includes(id));
+    /** @type {CompOffered[]} */
     const offered = onOffer.length ? [...ranked.filter((a) => onOffer.includes(a.id)), ...onOffer.filter((id) => !ranked.some((a) => a.id === id)).map((id) => ({ id, boost: null, deep: -1, mate: null, combo: null, potential: 0 }))] : [];
     if (offered.length) appCall = offered[0].id;
     const advice = offered.length >= 2 ? rerollAdvice(d, ranked, offered, taken) : { html: "", card: null };
     // Cards within noise of the best: highlighted too, "either is fine".
-    const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(d, ck, offered) : [];
+    const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(d, ck, /** @type {CompRanked[]} */ (offered)) : []; // every card has a score here
     // Can't decide between them: more combo potential, else the less common pick (Nico 2026-11-24).
     const tb = ties.length ? E.tieBreak(d, ck, [offered[0].id, ...ties], ranked) : null;
     // Best augments (Nico 2026-11-27): at the bottom, every augment of this round's rarity in rank order, so you see
     // where the cards on offer rank (highlighted in place). Cards already shown this game can't come back: left out.
     // Command Line mixes rarities (a hacked reroll is a tier up): every rarity on the screen, and the next one up.
+    /** @type {Record<string, string>} */
     const NEXT = { silver: "gold", gold: "prismatic" };
-    const tiers = new Set(offer.map((id) => d.augments[id]?.[1]).filter(Boolean));
+    const tiers = new Set(/** @type {string[]} */ (offer.map((id) => d.augments[id]?.[1]).filter(Boolean)));
     if (/command/i.test(game?.headliner ?? "")) for (const t of [...tiers]) if (NEXT[t]) tiers.add(NEXT[t]);
     const shown = ranked.filter((a) => (onOffer.includes(a.id) || !seen.has(a.id)) && !PENTA[a.id] && (!tiers.size || tiers.has(d.augments[a.id]?.[1])));
     // A one-word label at most; the reason and what the augment does are on hover.
     // [label html, colour, hover]
+    /** @param {CompOffered} a @returns {[string, string, string]} */
     const reason = (a) => a.conflict ? [`${ico("warn")} Conflicts`, "red", `Conflicts: ${a.conflict}`] : a.mate !== null ? [`${ico("plus")}${augIco(a.mate)}${esc(name(a.mate))}`, "green", `Synergy with ${name(a.mate)}`]
       : a.combo !== null && a.potential >= 0.3 ? [`${ico("bolt")}${augIco(a.combo)}${esc(name(a.combo))}`, "gold", `Combo potential with ${name(a.combo)} (+${a.potential.toFixed(1)})`] : ["", "", ""];
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
+    /** @param {CompOffered} a @param {number} i */
     const card = (a, i) => {
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
@@ -832,6 +932,7 @@
         <div class="num big ${gd >= 0 ? tierCls(gd) : ""}" title="DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted">${gd >= 0 ? gd : ""}</div>
       </div>`;
     };
+    /** @param {CompRanked} a @param {boolean} best */
     const row = (a, best) => {
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
@@ -864,10 +965,13 @@
   let augQuery = "";
   function filterBest() {
     const q = augQuery.trim().toLowerCase();
-    document.querySelectorAll("#bestRows .row").forEach((r) => { r.hidden = !!q && !r.dataset.n.includes(q); });
+    // Each row carries data-n (its name, set as the rows are drawn).
+    document.querySelectorAll("#bestRows .row").forEach((r) => { const el = /** @type {HTMLElement} */ (r); el.hidden = !!q && !/** @type {string} */ (el.dataset.n).includes(q); });
   }
 
+  /** @param {CompKinds} k @param {CompEnemy[]} enemies */
   const enemyMagic = (k, enemies) => E.enemyMagic(k, enemies);
+  /** @param {CompKinds} k @param {CompGame} g */
   function damageLine(k, g, live = false) {
     const magic = enemyMagic(k, g.enemies ?? []);
     if (magic === null) return "";
@@ -880,6 +984,7 @@
   }
 
   // The banner's enemy strip: their portraits and their physical/magic split, updated as they buy items.
+  /** @param {CompKinds | null} k */
   function renderFoes(k) {
     const box = document.getElementById("foes");
     if (!box || !game || !k) return;
@@ -892,10 +997,10 @@
     const box = document.getElementById("items");
     if (!box || !game) return;
     const [d, k, picks, fitData, , whyData] = await Promise.all([loadBuilds(), loadKinds(), loadPicks(), loadFit(), loadMech(), loadWhy()]);
-    const champ = d?.champions?.find((c) => c.id.toLowerCase() === game.champ.toLowerCase());
+    const champ = d?.champions?.find((c) => c.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase());
     if (champ?.items?.[0]?.icon) iconPrefix = champ.items[0].icon.replace(/\d+\.png$/, "");
     renderFoes(k);
-    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game, taken: getTaken(game), why: whyData, profiles: mechData });
+    const p = E.plan({ champ, kinds: k, picks, fit: fitData, game: /** @type {CompEngineGame} */ (game), taken: getTaken(game), why: whyData, profiles: mechData }); // a null headliner reads as none
     // Engine 1.4.3 (site #733): the plan carries the skill order and split of the build it actually follows (a
     // switched build has its own); the Quick bar follows it (as PC 1.26.27). Older engines leave them out.
     const sk = JSON.stringify([p.skills, p.skillSplit]);
@@ -908,31 +1013,37 @@
     // hover). A skill point only when an augment changed the max order, a split is still owed, or Back to Basics skips R.
     const augOrder = (p.rules ?? []).some((r) => r === "augmentSkills" || r === "archmageRoute");
     const split = !augOrder ? (planSkills ? planSkills.skillSplit : champ?.skillSplit) : null;
-    const si = split ? ({ Q: 0, W: 1, E: 2 }[split.first] ?? -1) : -1;
-    const inSplit = si >= 0 && (game.skills ?? [])[si] < split.points;
+    const si = split ? (/** @type {Record<string, number>} */ ({ Q: 0, W: 1, E: 2 })[split.first] ?? -1) : -1;
+    const inSplit = si >= 0 && (game.skills ?? [])[si] < /** @type {NonNullable<typeof split>} */ (split).points; // si >= 0 needs a split
     const skillCue = augOrder || inSplit || getTaken(game).some((id) => id === 1004 || id === 4);
-    const nextId0 = p.next[0] ? itemId(p.next[0].icon) : -1;
+    // Path and next items carry their icons.
+    const nextId0 = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
+    /** @type {Record<string, string>} */
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
+    /** @param {CompTip} t */
     const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.text)}</span>`
       : t.kind === "buy" && t.item === nextId0 ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
       : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) : esc(tipItem(t))}`;
     // The item's name, from the engine's sentence ("Buy B. F. Sword now...", "Full build: sell X for Y.").
+    /** @param {CompTip} t */
     function tipItem(t) {
       const m = /^Buy (.+?) now/.exec(t.text) ?? /buys (.+?) now/.exec(t.text) ?? /sell (.+?) for/.exec(t.text) ?? /^Build done: buy (?:an? )?(.+?)(?: \(| \.|\.)/.exec(t.text) ?? /^(.+?) (?:next|stacks)/.exec(t.text);
       return m ? m[1] : "";
     }
+    /** @param {CompTip} t */
     const tone = (t) => (t.kind === "skill" ? "blue" : "gold");
     const tip = tipLines.filter((t) => ACT[t.kind] && (t.kind !== "skill" || skillCue)).slice(0, 2).map((t) => `<div class="cue ${tone(t)}" title="${esc(t.text)}">${tipHtml(t)}</div>`).join("");
     if (!p.path.length) { box.innerHTML = `<p class="note">No build for this champion yet.</p>` + tip; return; }
     // One full six-item path (Nico, 2026-11-23): the core, then the 4th/5th/6th picks, as icons labelled with their
     // slot. A real swap (an augment's item, or a counter that passed its test) takes the slot it replaces, with a
     // dashed gold ring; other lit situational items are options under the path. Owned items fade; next is ringed.
+    /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
     const owned = new Set(game.items.map((i) => i % 10000));
     const bootIds = new Set(k?.boots ?? []);
     const hasBoots = [...owned].some((i) => bootIds.has(i));
-    const nextId = p.next[0] ? itemId(p.next[0].icon) : -1;
+    const nextId = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     const seenIds = new Set();
     lastNext = nextId;
     nextNames = p.next.slice(0, 2).map((x) => x.name).filter(Boolean);
@@ -941,49 +1052,58 @@
     const deadShop = (() => {
       if (!game.dead || nextId < 0 || !k?.recipes || !p.next[0]?.icon) return "";
       const base = src(p.next[0].icon).replace(/\d+\.png$/, "");
+      /** @param {number} id */
       const cost = (id) => k.recipes[id]?.[1] ?? 0;
+      /** @param {number} id @param {number[]} pool @returns {number} */
       const rem = (id, pool) => { const j = pool.indexOf(id); if (j >= 0) { pool.splice(j, 1); return 0; }
         return cost(id) - (k.recipes[id]?.[2] ?? []).reduce((s, c) => s + cost(c) - rem(c, pool), 0); };
+      /** @param {number} id @param {number[]} pool @param {number} gold @param {number[]} out @returns {number} */
       const buy = (id, pool, gold, out) => {
         const trial = [...pool], need = rem(id, trial);
         if (need <= gold) { pool.splice(0, pool.length, ...trial); if (need > 0) out.push(id); return gold - need; }
         for (const c of [...(k.recipes[id]?.[2] ?? [])].sort((a, b) => cost(b) - cost(a))) gold = buy(c, pool, gold, out);
         return gold;
       };
-      const out = [], left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
+      const out = /** @type {number[]} */ ([]), left = buy(nextId, game.items.map((i) => i % 10000), game.gold ?? 0, out);
       if (!out.length) return "";
+      /** @param {number} i */
       const pic = (i) => { const fin = cost(i) >= 2000; return `<img src="${base}${fin ? 220000 + i : i}.png" data-alt="${base}${fin ? i : 220000 + i}.png" alt="" data-drop>`; };
       return `<div class="deadshop" title="Dead: buy now (${esc(out.map((i) => k.recipes[i]?.[0] ?? i).join(", "))}), ${Math.round(left)} gold left">${out.map(pic).join("")}</div>`;
     })();
     const shown = p.path.map((it, i) => {
       // engine 1.4.13 (swapsInPath): the swap is in the path itself, in the slot its buyers usually take it
-      const sw = p.swaps.find((x) => x.replaces && itemId(x.item.icon) === itemId(it.icon));
+      const sw = p.swaps.find((x) => x.replaces && itemId(/** @type {string} */ (x.item.icon)) === itemId(/** @type {string} */ (it.icon)));
       // The hover: the engine's tested "why it's best" line (Nico approved 2026-11-23) when there is one, else the slot reason.
       const r = p.reasons?.[i];
       // a swap's tile reads its one-word situation ("Vs AP", engine 1.4.12) instead of the slot number
       const pen = (p.rules ?? []).includes("penSecond") && /simulator, estimated/.test(p.why[i] ?? "");
-      return sw ? { it, why: `${sw.why}\nInstead of ${sw.replaces.name}`, sw: true, does: false, tag: sw.label }
+      return sw ? { it, why: `${sw.why}\nInstead of ${/** @type {CompNamed} */ (sw.replaces).name}`, sw: true, does: false, tag: sw.label }
         : { it, why: r?.text ?? p.why[i] ?? "", sw: false, does: r?.kind === "does", tag: pen ? `${/only about/.test(p.why[i]) ? "Low" : "Vs"} ${/Enemy armor/.test(p.why[i]) ? "armor" : "MR"}` : "" };
     }).filter(({ it }) => { const k = itemId(it.icon ?? "") % 10000; if (seenIds.has(k)) return false; seenIds.add(k); return true; });
     logShown("items", { path: shown.map(({ it, sw }) => (sw ? -1 : 1) * itemId(it.icon ?? "")), next: nextId, taken: getTaken(game) });
+    /** @param {CompNamed} it */
     const state = (it) => {
-      const id = itemId(it.icon);
+      const id = itemId(/** @type {string} */ (it.icon));
       return owned.has(id) || (hasBoots && bootIds.has(id)) ? " own" : id === nextId ? " nx" : "";
     };
     // Share of the item's cost already in your inventory as its parts (the parts' parts count too).
+    /** @param {number} id */
     const partsOwned = (id) => {
       const rec = k?.recipes ?? {}, total = rec[id]?.[1];
       if (!total) return 0;
-      const left = [...game.items.map((i) => i % 10000)];
+      const left = [.../** @type {CompGame} */ (game).items.map((i) => i % 10000)];
+      /** @param {number} pid @returns {number} */
       const have = (pid) => { const j = left.indexOf(pid); if (j >= 0) { left.splice(j, 1); return rec[pid]?.[1] ?? 0; } return (rec[pid]?.[2] ?? []).reduce((t, c) => t + have(c), 0); };
       return Math.min(1, (rec[id][2] ?? []).reduce((t, c) => t + have(c), 0) / total);
     };
+    /** @param {number} n */
     const ord = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
     let n = 0;
     // No Core box (Nico 2026-11-28: the engine keeps must-have items and puts swaps where they fit itself); the item
     // being built reads "Building".
+    /** @param {CompTile} slot */
     const tile = ({ it, why, sw, does, tag }) => {
-      const boot = bootIds.has(itemId(it.icon));
+      const boot = bootIds.has(itemId(/** @type {string} */ (it.icon)));
       const slotN = boot ? "Boots" : ord(++n);
       const lbl = tag || slotN;
       const st = state(it);
@@ -994,6 +1114,7 @@
     };
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
+    /** @param {CompNamed | null | undefined} it @param {unknown} why */
     const tipImg = (it, why) => (it?.icon ? `<img class="ii" src="${src(it.icon)}" alt="" title="${esc(`${it.name}: ${String(why ?? "").replace(/\.$/, "")}`)}" data-drop>` : "");
     // Extras: never an item already in the path, nor one that only replaces something you own (no item twice on screen).
     const inPath = new Set(shown.map((x) => itemId(x.it.icon ?? "") % 10000));
@@ -1003,6 +1124,7 @@
     const opts = p.pointers.filter((x) => x.item?.icon && !inPath.has(itemId(x.item.icon) % 10000) && !(x.replaces?.name && ownedNames.has(x.replaces.name)))
       .map((x) => `${tipImg(x.item, `${x.why ?? ""}${x.replaces?.name ? `\nOption: take it instead of ${x.replaces.name}` : ""}`)}${x.replaces?.icon ? ` ${ico("swap")} <img class="ii fade" src="${src(x.replaces.icon)}" alt="" title="${esc(`Keep ${x.replaces.name} if this game doesn't call for it`)}" data-drop>` : ""}${x.label ? ` ${esc(x.label)}` : ""}`).join("");
     // Breakpoints (engine 1.4.0+): a stat threshold you've just passed, as an icon, an arrow and the stat.
+    /** @param {CompBreakpoint} b */
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
@@ -1043,7 +1165,7 @@
         ${!OWNER ? "" : `<details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
         <input id="augFind" type="search" placeholder="Find an augment" autocomplete="off" spellcheck="false">
         <div id="bestRows"></div></details>`}`);
-      document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = e.target.value; filterBest(); });
+      document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = /** @type {HTMLInputElement} */ (e.target).value; filterBest(); });
       renderQuick();
       renderAugments();
     }
@@ -1055,11 +1177,11 @@
     // Lit while an offer is on screen or a screen is owed; "waiting" while alive (it comes at the next death).
     const waiting = owed > 0 && !offer.length && !g.dead;
     const pickNow = offer.length > 0 || owed > 0;
-    const head0 = document.getElementById("head");
+    const head0 = /** @type {HTMLElement} */ (document.getElementById("head")); // the hero's line, drawn above
     head0.textContent = `In game · ${clock(g.t)} · Level ${g.level}${g.dead ? " · Dead: shop now" : ""}`;
     head0.classList.toggle("now", !!g.dead);
     // The owner's chance to win and surrender call: small, under the build, so the build stays the focus.
-    let ff = document.getElementById("ff");
+    let ff = /** @type {CompFfBox | null} */ (document.getElementById("ff"));
     if (!ff) { ff = document.createElement("div"); ff.id = "ff"; document.querySelector(".cols section")?.append(ff); }
     // Owner build only: Riot's rules keep an in-game chance to win and surrender call out of the public app.
     const l = OWNER ? g.live : null;
@@ -1068,11 +1190,12 @@
       ${l.surrender ? `<div class="box yes" title="A new game is worth more than this one now.">Surrender: yes</div>` : ""}` : "";
     // Redrawn only when it changes, to keep the window's work small during a game.
     if (ff.lastHtml !== ffHtml) { ff.lastHtml = ffHtml; ff.innerHTML = ffHtml; }
-    const head = document.getElementById("augHead");
+    const head = /** @type {HTMLElement} */ (document.getElementById("augHead")); // drawn with the view
     head.textContent = waiting ? "Augment at your next death" : pickNow ? (OWNER ? "Pick now" : "Augment offer") : "Augments";
     head.classList.toggle("now", pickNow);
     // Only what the item advice reads: attack speed near its cap and ability haste from 100 (in steps of 10), so a
     // buff that ticks attack speed up and down doesn't redraw the items every two seconds.
+    /** @param {CompGame} x */
     const key = (x) => JSON.stringify([x.champ, x.items, x.dead, x.t < 60, x.t >= 600, x.enemies, x.skills, x.level, x.stats && [x.stats[0] >= 0.995, x.stats[1] >= 4.5, x.stats[2] >= 100 ? Math.floor(x.stats[2] / 10) : 0], x.dead && Math.round((x.gold ?? 0) / 100)]);
     if (setOffer(g.offer)) renderAugments();
     if (!prev || key(prev) !== key(g)) renderItems();
@@ -1113,22 +1236,25 @@
   };
 
   // Bought anything yet (Poro-Snax, which ARAM hands out, doesn't count)?
+  /** @param {CompGame} g */
   const bought = (g) => (g.items ?? []).some((i) => i % 10000 !== 2052);
 
   // The champion's quick build, as on the site's card: skill order and spells (the items are just above, live).
-  let planSkills = null, planSkillsKey = "";
+  let planSkills = /** @type {CompPlanSkills | null} */ (null), planSkillsKey = "";
   async function renderQuick() {
     const box = document.getElementById("quick");
     if (!box || !game) return;
     const d = await loadBuilds();
-    const c = d?.champions?.find((x) => x.id.toLowerCase() === game.champ.toLowerCase());
+    const c = d?.champions?.find((x) => x.id.toLowerCase() === /** @type {CompGame} */ (game).champ.toLowerCase());
     if (!c) { box.innerHTML = `<p class="note">No quick build for this champion yet.</p>`; return; }
-    const b0 = (c.builds ?? []).length > 1 ? { ...c, ...c.builds[0] } : c;
+    const b0 = (c.builds ?? []).length > 1 ? { ...c, .../** @type {NonNullable<typeof c.builds>} */ (c.builds)[0] } : c;
     const b = planSkills ? { ...b0, ...planSkills } : b0;
+    /** @param {string | null | undefined} u */
     const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     // The first augment can change the start (Upgrade Stormsurge: Hextech Alternator), as the engine says.
     // With extra gold (Debonair, Upgrade augments) the rest goes on the first item's parts (engine goldFill).
     const k = await loadKinds();
+    /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
     const st = E.startFor ? E.startFor(b, getTaken(game), bought(game) ? undefined : game.gold, k) : { start: b.start ?? [], augment: null };
     box.innerHTML = `<div class="quick">
       <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key">${esc(k)}</span>`).join("")}</div>
@@ -1140,6 +1266,7 @@
   // The app's page rules block inline handlers (onclick=, onerror=), so these listen on the document instead.
   // Outside a game the app is the site itself (the main window shows deeparam.com, so its pages can't drift from
   // the site's): these open it at the page asked for. Not in a replay or on the phone, which have no main window.
+  /** @param {string | null} alias */
   const siteRow = (alias) => !TAURI ? "" : `<div class="chips site-row">
       ${alias ? `<button class="chip" data-site="/champions/${encodeURIComponent(alias)}">${esc(label(alias))} page</button>` : ""}
       <button class="chip" data-site="/tier-list">Tier List</button>
@@ -1147,19 +1274,19 @@
       <button class="chip" data-site="/patches">Patches</button></div>`;
   document.getElementById("idle-site")?.insertAdjacentHTML("beforeend", siteRow(null));
   document.addEventListener("click", (e) => {
-    const site = e.target.closest?.("[data-site]");
+    const site = /** @type {HTMLElement | null | undefined} */ (/** @type {Element} */ (e.target).closest?.("[data-site]"));
     if (site) TAURI?.invoke("open_site", { path: site.dataset.site }).catch((err) => console.error("open_site", err));
-    if (e.target.closest?.(".hero .fs")) fullScreen();
-    const own = e.target.closest?.(".chip.own");
+    if (/** @type {Element} */ (e.target).closest?.(".hero .fs")) fullScreen();
+    const own = /** @type {Element} */ (e.target).closest?.(".chip.own");
     if (own) {
       ownedOnly = !ownedOnly;
       try { localStorage.setItem("ownedOnly", ownedOnly ? "1" : "0"); } catch {}
       if (lastPick) window.showPick(lastPick);
       return;
     }
-    const br = e.target.closest?.(".chip.br");
+    const br = /** @type {HTMLElement | null | undefined} */ (/** @type {Element} */ (e.target).closest?.(".chip.br"));
     if (br) {
-      bracket = br.dataset.b;
+      bracket = /** @type {string} */ (br.dataset.b); // every bracket chip has data-b
       try { localStorage.setItem("bracket", bracket); } catch {}
       if (lastPick) window.showPick(lastPick);
     }
@@ -1177,7 +1304,7 @@
   const prefsNow = () => ({ bracket, ownedOnly });
   const sendPrefs = () => TAURI?.invoke("companion_prefs", { prefs: prefsNow() }).catch(() => {});
   sendPrefs();
-  document.addEventListener("click", (e) => { if (e.target.closest?.(".chip.own, .chip.br")) sendPrefs(); });
+  document.addEventListener("click", (e) => { if (/** @type {Element} */ (e.target).closest?.(".chip.own, .chip.br")) sendPrefs(); });
   // The owner's defaults (Nico 2026-11-28): Top 5%, set once on his PC; what he picks later sticks.
   TAURI?.invoke("owner_pc").then((own) => {
     let done = true;
@@ -1201,11 +1328,14 @@
   };
   // The page rules also drop style="" attributes (Tauri's nonce turns off 'unsafe-inline'), which left the bars
   // empty: widths and colors ride in data-style and are set from script, which the rules allow.
-  const restyle = (el) => { el.style.cssText = el.dataset.style; el.removeAttribute("data-style"); };
+  /** @param {HTMLElement} el (one with data-style) */
+  const restyle = (el) => { el.style.cssText = /** @type {string} */ (el.dataset.style); el.removeAttribute("data-style"); };
   // Hover cards (Nico 2026-11-25, as the site): pointing at an item or augment icon for a moment shows its name, its
   // stats and the official description, with the app's reason for it, if any. Hover only: nothing shows unless you point.
-  let prevs = null, hvT = 0, hvEl = null, hvTitled = null, hvTitle = "";
+  let prevs = /** @type {Promise<CompPreviews | null> | null} */ (null), hvT = 0, hvEl = /** @type {Element | null | undefined} */ (null), hvTitled = /** @type {HTMLElement | null} */ (null), hvTitle = "";
+  /** @returns {Promise<CompPreviews | null>} */
   const loadPrevs = () => prevs ?? (prevs = fetch(`${SITE}/data/previews.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  /** @param {string} n */
   const slugOf = (n) => n.toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const hoverCard = document.createElement("div");
   hoverCard.className = "hovercard";
@@ -1216,6 +1346,7 @@
     if (hvTitled) { hvTitled.title = hvTitle; hvTitled = null; }
     hvEl = null;
   };
+  /** @param {Element} img @param {"items" | "augments"} kind @param {number} id @param {number} x @param {number} y */
   async function showCard(img, kind, id, x, y) {
     const [pv, pk, kd] = await Promise.all([loadPrevs(), loadPicks(), loadKinds()]);
     if (hvEl !== img) return;
@@ -1225,7 +1356,7 @@
     // official description. Never a win or pick rate.
     const pe = pv?.[`/${kind}/${slugOf(name)}`] ?? (kind === "augments" ? pv?.[`icon:/icons/augments/${id}.webp`] : null);
     const lines = pe?.lines ?? [], desc = pe?.desc ?? "";
-    hvTitled = img.closest("[title]");
+    hvTitled = /** @type {HTMLElement | null} */ (img.closest("[title]"));
     hvTitle = hvTitled?.title ?? "";
     if (hvTitled) hvTitled.title = "";
     const reason = hvTitle.startsWith(`${name} · `) ? hvTitle.slice(name.length + 3) : hvTitle.startsWith(`${name}: `) ? hvTitle.slice(name.length + 2) : hvTitle === name ? "" : hvTitle;
@@ -1242,38 +1373,39 @@
   const fromTouch = () => Date.now() - touchAt < 1000;
   document.addEventListener("mouseover", (e) => {
     if (fromTouch()) return;
-    const img = e.target.closest?.("img");
+    const img = /** @type {Element} */ (e.target).closest?.("img");
     if (img === hvEl) return;
     hideCard();
     const m = img && /\/img\/item\/(\d+)\.png|\/icons\/augments\/(\d+)\.webp/.exec(img.src);
     if (!m) return;
     hvEl = img;
-    const [kind, id] = m[1] ? ["items", Number(m[1]) % 10000] : ["augments", Number(m[2])];
-    hvT = setTimeout(() => showCard(img, kind, id, e.clientX, e.clientY), 300);
+    const [kind, id] = /** @type {["items" | "augments", number]} */ (m[1] ? ["items", Number(m[1]) % 10000] : ["augments", Number(m[2])]);
+    hvT = setTimeout(() => showCard(/** @type {HTMLImageElement} */ (img), kind, id, e.clientX, e.clientY), 300); // m matched its src
   });
-  document.addEventListener("mouseout", (e) => { if (!fromTouch() && e.target === hvEl && !hvEl.contains(e.relatedTarget)) hideCard(); });
+  document.addEventListener("mouseout", (e) => { if (!fromTouch() && e.target === hvEl && !/** @type {Element} */ (hvEl).contains(/** @type {Node | null} */ (e.relatedTarget))) hideCard(); });
   // A touch screen has no pointing (the phone companion): a tap on an item or augment shows its card at once, a
   // second tap or a tap anywhere else hides it.
   document.addEventListener("pointerup", (e) => {
     if (e.pointerType !== "touch") return;
-    const img = e.target.closest?.("img");
+    const img = /** @type {Element} */ (e.target).closest?.("img");
     const m = img && /\/img\/item\/(\d+)\.png|\/icons\/augments\/(\d+)\.webp/.exec(img.src);
     const again = img === hvEl && !hoverCard.hidden;
     hideCard();
     if (!m || again) return;
     hvEl = img;
-    const [kind, id] = m[1] ? ["items", Number(m[1]) % 10000] : ["augments", Number(m[2])];
-    showCard(img, kind, id, e.clientX, e.clientY);
+    const [kind, id] = /** @type {["items" | "augments", number]} */ (m[1] ? ["items", Number(m[1]) % 10000] : ["augments", Number(m[2])]);
+    showCard(/** @type {HTMLImageElement} */ (img), kind, id, e.clientX, e.clientY); // m matched its src
   });
   addEventListener("blur", hideCard);
 
   new MutationObserver((list) => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) {
-    if (n.dataset.style !== undefined) restyle(n);
-    n.querySelectorAll("[data-style]").forEach(restyle);
+    const el = /** @type {HTMLElement} */ (n); // an element (nodeType 1)
+    if (el.dataset.style !== undefined) restyle(el);
+    /** @type {NodeListOf<HTMLElement>} */ (el.querySelectorAll("[data-style]")).forEach(restyle);
   } })
     .observe(document.body, { childList: true, subtree: true });
   // a picture that fails tries its data-alt once (finished items: Mayhem art id vs plain id), then goes
-  document.addEventListener("error", (e) => { const im = e.target; if (!im.matches?.("img[data-drop]")) return; if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.src = a; } else im.remove(); }, true);
+  document.addEventListener("error", (e) => { const im = /** @type {HTMLImageElement} */ (e.target); if (!im.matches?.("img[data-drop]")) return; if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.src = a; } else im.remove(); }, true);
   // Esc leaves full screen, F11 flips it.
   addEventListener("keydown", (e) => {
     if ((e.key === "Escape" || e.key === "F11") && TAURI) {
@@ -1336,7 +1468,7 @@
       <div id="mattered"></div>
       <div id="changed"></div>
       ${traced ? `<h2 title="Predicted, not measured: an estimate from kills, towers, levels and team strength.">Chance to win</h2>
-      ${chart(points, ffFrom)}` : ""}
+      ${chart(/** @type {[number, number][]} */ (points), ffFrom)}` : ""}
       ${turnRows ? `<h2>Turning points</h2><div class="chips">${turnRows}</div>` : ""}
       ${traced ? `<h2>Surrender</h2>${ff}` : ""}
       <div id="trends"></div>
@@ -1351,19 +1483,23 @@
   // Owner build only: "what mattered" after a game (data/estimates/role_scores.py, what_mattered). The app hands over
   // the client's match-history game and your participant id; each stat of your champion's post-game score is compared
   // with the typical player on that champion. Descriptive, not advice. Kept until the review shows.
+  /** @type {CompMattered | null} */
   let mattered = null;
+  /** @param {CompMatchGame | null | undefined} g @param {number} pid @returns {Record<string, number> | null} */
   const statsOf = (g, pid) => {
     const parts = g?.participants ?? [];
     if ((g?.gameDuration ?? 0) < 300 || parts.some((p) => p.stats?.gameEndedInEarlySurrender)) return null;
     const me = parts.find((p) => p.participantId === pid);
     if (!me) return null;
+    /** @type {Record<number, Record<string, number>>} */
     const team = {};
     for (const p of parts) {
       const t = (team[p.teamId] ??= {});
       for (const k of ["totalDamageDealtToChampions", "totalHeal", "timeCCingOthers", "kills", "totalDamageTaken", "damageSelfMitigated"])
-        t[k] = (t[k] ?? 0) + (p.stats?.[k] ?? 0);
+        t[k] = (t[k] ?? 0) + /** @type {number} */ (p.stats?.[k] ?? 0); // these stats are numbers
     }
-    const s = me.stats ?? {}, tm = team[me.teamId], mins = g.gameDuration / 60, v = (k) => s[k] ?? 0;
+    const s = me.stats ?? {}, tm = team[me.teamId], mins = /** @type {{ gameDuration: number }} */ (g).gameDuration / 60, v = (/** @type {string} */ k) => /** @type {number} */ (s[k] ?? 0); // a game of 5+ minutes
+    /** @param {string} k */
     const share = (k) => v(k) / (tm[k] || 1);
     return {
       champ: me.championId, win: s.win ? 1 : 0, deaths: v("deaths") / mins, assists: v("assists") / mins,
@@ -1372,6 +1508,7 @@
       kp: (v("kills") + v("assists")) / (tm.kills || 1), kda: (v("kills") + v("assists")) / Math.max(1, v("deaths")),
     };
   };
+  /** @param {CompRoleScores} rs @param {CompMatchGame} g @param {number} pid @returns {CompMattered | null} */
   const matteredOf = (rs, g, pid) => {
     const row = statsOf(g, pid);
     const name = row && rs?.champions?.[row.champ];
@@ -1381,6 +1518,7 @@
     const norm = own ?? (pooled ? rs?.subclass_norms?.[pooled] : null);
     const spec = name && rs.scores?.[name];
     if (!spec || !norm) return null;
+    /** @param {string} k */
     const z = (k) => { const [m, sd] = norm.stats?.[k] ?? [0, 0]; return sd > 0 ? (row[k] - m) / sd : 0; };
     const stats = spec.filter(([k]) => k !== "win").map(([k, sign]) => ({ stat: k, label: rs.labels?.[k] ?? k, z: sign * z(k), you: row[k], typical: norm.stats?.[k]?.[0] }));
     stats.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
@@ -1397,7 +1535,9 @@
     const box = document.getElementById("mattered");
     if (!box || !mattered) return;
     const m = mattered;
+    /** @param {string} k @param {number | null | undefined} x */
     const num = (k, x) => x == null ? "" : /share|kp/.test(k) ? `${Math.round(x * 100)}%` : x.toFixed(k === "units_healed" ? 0 : 2);
+    /** @param {number} z */
     const sd = (z) => `${z >= 0 ? "+" : "−"}${Math.abs(z).toFixed(1)}`;
     const rows = m.stats.slice(0, 3).map((s) => `<div class="trend" title="${esc(`${s.label}: you ${num(s.stat, s.you)}, typical ${num(s.stat, s.typical)}`)}"><span>${esc(s.label)}</span><span></span><span class="num ${s.z >= 0 ? "up" : "down"}">${ico("up")}</span><span class="num">${sd(s.z)}</span></div>`).join("");
     box.innerHTML = `<h2 title="Your game vs typical ${esc(m.pooled ? `${m.pooled} players (pooled: few players on ${lastChamp ?? "this champion"})` : `${lastChamp ?? ""} players`)} (${m.players} players). In standard deviations, positive = better for this champion's role.">What mattered</h2>
@@ -1409,17 +1549,19 @@
   async function inviteToShare() {
     const box = document.getElementById("invite");
     if (!box || !TAURI) return;
+    /** @param {string} cmd @param {Record<string, unknown>} [args] */
     const invoke = (cmd, args) => TAURI.invoke(cmd, args);
     let st = { n: 0, at: 0, never: false };
     try { st = { ...st, ...JSON.parse(localStorage.getItem("shareInvite") ?? "{}") }; } catch {}
     if (st.never || st.n >= 3 || Date.now() - st.at < 14 * 864e5) return;
     if (await invoke("share_status").catch(() => true)) return;
+    /** @param {object} x */
     const save = (x) => { try { localStorage.setItem("shareInvite", JSON.stringify({ ...st, ...x })); } catch {} };
     save({ n: st.n + 1, at: Date.now() });
     box.innerHTML = `<div class="box invite"><b>Nice win.</b> Share your Mayhem games to see your own trends here after each game, and to help DeepARAM's builds get sharper once enough players share. Champions, items, augments, the augment cards read on your screen, the result and which of the ten players you were, never your name or account. You can turn it off any time from the tray, which removes what was sent.
       <div class="filters" data-style="margin:10px 0 0"><button class="chip on" data-share="yes">Share my games</button><button class="chip" data-share="later">Not now</button><button class="chip" data-share="never">Don't ask again</button></div></div>`;
     box.querySelectorAll("[data-share]").forEach((b) => b.addEventListener("click", () => {
-      const v = b.dataset.share;
+      const v = /** @type {HTMLElement} */ (b).dataset.share;
       if (v === "yes") invoke("share_choice", { enabled: true, offers: true }).catch(() => {});
       if (v === "never") save({ never: true });
       box.innerHTML = v === "yes" ? `<div class="box">Thanks! Sharing is on. Your trends fill in from your recent games within a few minutes. The tray's "Share match data" turns it off.</div>` : "";
@@ -1427,6 +1569,7 @@
   }
 
   // Chance to win at time t, read off the review's chart points ([seconds, chance]).
+  /** @param {[number, number][]} pts @param {number} t */
   const chanceAt = (pts, t) => {
     if (!pts.length) return null;
     if (t <= pts[0][0]) return pts[0][1];
@@ -1436,26 +1579,34 @@
   // What changed the game: the 2-3 buys or picks followed by the biggest swing in the chance to win over the next
   // 3 minutes, each beside what the app called then, and how many of the app's calls you followed. Post-game only.
   // A lead, not proof: kills, towers and levels move the chance too.
+  /** @param {CompKinds | null} k @param {CompPicks | null} p @param {(i: number) => string} itemPic */
   function whatChanged(k, p, itemPic) {
     const pts = reviewPoints, end = pts.length ? pts[pts.length - 1][0] : 0;
+    /** @param {number} i */
     const finished = (i) => { const r = k?.recipes[i % 10000]; return !!r && ((r[1] ?? 0) >= 2000 || (r[2] ?? []).includes(1001)); };
     const mine = calls.filter((c) => c.kind === "aug" || finished(c.got));
-    const rows = mine.map((c) => {
+    const rows = /** @type {CompChange[]} */ (mine.map((c) => {
       const to = Math.min(end, c.t + 180);
       if (to - c.t < 60) return null;
       const a = chanceAt(pts, c.t), b = chanceAt(pts, to);
       return a == null || b == null ? null : { ...c, a, b, d: b - a };
-    }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3).filter((r) => Math.abs(r.d) >= 0.03);
+    }).filter(Boolean)).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3).filter((r) => Math.abs(r.d) >= 0.03);
+    /** @param {CompCall} r @param {number} id */
     const nameOf = (r, id) => r.kind === "aug" ? (p?.augments?.[id]?.[0] ?? `#${id}`) : (k?.recipes[id % 10000]?.[0] ?? `#${id}`);
+    /** @param {CompCall} r @param {number} id */
     const pic = (r, id) => r.kind === "aug" ? augIcon(id) : itemPic(id);
+    /** @param {CompCall} r @returns {r is CompCall & { app: number }} */
     const known = (r) => r.app != null && r.app >= 0;
+    /** @param {CompChange} r */
     const row = (r) => {
       const same = known(r) && r.app % 10000 === r.got % 10000;
       const tip = `${clock(r.t)}: ${r.kind === "aug" ? "took" : "finished"} ${nameOf(r, r.got)}. ${!known(r) ? "The app's call wasn't read." : same ? "The app called the same." : `The app called ${nameOf(r, r.app)}.`} Chance to win ${pct(r.a)} → ${pct(r.b)} over the next 3 minutes (estimated; kills, towers and levels move it too).`;
       return `<div class="box chg" title="${esc(tip)}"><span class="why">${clock(r.t)}</span> ${pic(r, r.got)}${!known(r) ? "" : same ? ` <span class="ok">✓</span>` : ` <span class="why">App</span> ${pic(r, r.app)}`} <span class="d ${r.d >= 0 ? "up" : "down"}">${r.d >= 0 ? "+" : "−"}${Math.round(Math.abs(r.d) * 100)}%</span></div>`;
     };
-    const held = (kind) => { const xs = mine.filter((c) => c.kind === kind && known(c)); return xs.length ? `${xs.filter((c) => c.app % 10000 === c.got % 10000).length}/${xs.length}` : ""; };
-    lastFollow = Object.fromEntries(["aug", "item"].map((kd) => { const xs = mine.filter((c) => c.kind === kd && known(c)); return [kd, [xs.filter((c) => c.app % 10000 === c.got % 10000).length, xs.length]]; }));
+    // xs: calls whose app call was read (known), so app is a number.
+    /** @param {string} kind */
+    const held = (kind) => { const xs = mine.filter((c) => c.kind === kind && known(c)); return xs.length ? `${xs.filter((c) => /** @type {number} */ (c.app) % 10000 === c.got % 10000).length}/${xs.length}` : ""; };
+    lastFollow = Object.fromEntries(["aug", "item"].map((kd) => { const xs = mine.filter((c) => c.kind === kd && known(c)); return [kd, [xs.filter((c) => /** @type {number} */ (c.app) % 10000 === c.got % 10000).length, xs.length]]; }));
     const acc = [["aug", "Augments"], ["item", "Items"]].map(([kd, l]) => held(kd) ? `<span title="${l}: the app's calls you followed this game">${l} <b>${held(kd)}</b></span>` : "").filter(Boolean).join(" · ");
     return (rows.length ? `<h2 title="The buys and picks followed by the biggest swings in your chance to win (estimated)">What changed the game</h2>${rows.map(row).join("")}` : "")
       + (acc ? `<div class="box why" title="How many of the app's calls you followed this game">Followed the app: ${acc}</div>` : "");
@@ -1465,15 +1616,20 @@
   // recent Mayhem games, which the app keeps on this computer while sharing is on (sharing.rs my_trends). Shares of
   // your team, so long and short games compare. No win rates. Players who don't share see a short note instead,
   // at most once a day, never after "Don't ask again".
+  /** @type {CompFollow | null} */
   let lastFollow = null;
+  /** @param {number[]} xs */
   const median = (xs) => { const v = [...xs].sort((a, b) => a - b); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+  /** @param {number[]} xs */
   const spark = (xs) => {
     const lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo || 1;
     const pts = xs.map((x, i) => `${(i / Math.max(1, xs.length - 1) * 118 + 1).toFixed(1)},${(22 - (x - lo) / span * 20).toFixed(1)}`).join(" ");
     return `<svg viewBox="0 0 120 24" aria-hidden="true"><polyline points="${pts}"/></svg>`;
   };
+  /** @returns {CompFollowLog[]} */
   function logFollow() {
     if (!lastFollow) return [];
+    /** @type {CompFollowLog[]} */
     let log = [];
     try { log = JSON.parse(localStorage.getItem("followLog") ?? "[]"); } catch {}
     const id = lastGame ? `${lastGame.champ}:${Math.floor(Date.now() / 6e5)}` : String(Date.now());
@@ -1486,11 +1642,13 @@
   async function renderTrends() {
     const box = document.getElementById("trends");
     if (!box || !TAURI) return;
+    /** @param {string} cmd @param {Record<string, unknown>} [args] */
     const invoke = (cmd, args) => TAURI.invoke(cmd, args);
     const log = logFollow();
-    const t = await invoke("my_trends").catch(() => null);
+    const t = /** @type {CompTrends | null} */ (await invoke("my_trends").catch(() => null));
     if (!t) return;
     if (!t.sharing) {
+      /** @type {{ never?: boolean }} */
       let st = {};
       try { st = JSON.parse(localStorage.getItem("shareInvite") ?? "{}"); } catch {}
       let seen = 0;
@@ -1512,7 +1670,7 @@
         ask.innerHTML = `<div class="box why seatask">Also share which of the ten players you were in each game? No name or account, just your place in the game, so DeepARAM's stats can follow how players improve on a champion. It goes when you turn sharing off.
           <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-seat="1">Yes, include it</button><button class="chip" data-seat="0">No thanks</button></div></div>`;
         ask.querySelectorAll("[data-seat]").forEach((b) => b.addEventListener("click", () => {
-          invoke("seat_choice", { ok: b.dataset.seat === "1" }).catch(() => {});
+          invoke("seat_choice", { ok: /** @type {HTMLElement} */ (b).dataset.seat === "1" }).catch(() => {});
           ask.innerHTML = "";
         }));
       }
@@ -1525,7 +1683,7 @@
         ask.innerHTML = `<div class="box why seatask">Also share the augment cards DeepARAM read on your screen each round, rerolls included? Just the cards, so DeepARAM can learn how often each augment is offered on each champion. They go when you turn sharing off.
           <div class="filters" data-style="margin:8px 0 0"><button class="chip on" data-offers="1">Yes, include them</button><button class="chip" data-offers="0">No thanks</button></div></div>`;
         ask.querySelectorAll("[data-offers]").forEach((b) => b.addEventListener("click", () => {
-          invoke("offers_choice", { ok: b.dataset.offers === "1" }).catch(() => {});
+          invoke("offers_choice", { ok: /** @type {HTMLElement} */ (b).dataset.offers === "1" }).catch(() => {});
           ask.innerHTML = "";
         }));
       }
@@ -1535,23 +1693,27 @@
       box.innerHTML = `<h2>Your trends</h2><div class="box why">They show once 3 of your Mayhem games are in (${games.length} so far). Recent games fill in within a few minutes.</div>`;
       return;
     }
+    /** @param {number} v */
     const pctOf = (v) => `${Math.round(v * 100)}%`;
+    /** @param {number} v */
     const one = (v) => v.toFixed(1);
-    const rows = [
+    const rows = /** @type {[string, string, (g: CompTrendGame) => number, (v: number) => string][]} */ ([
       ["Damage share", "Your damage to champions, as a share of your team's", (g) => g.dmgShare, pctOf],
       ["Damage taken", "Damage you took, as a share of what your team took", (g) => g.takenShare, pctOf],
       ["Kill participation", "Kills and assists over your team's kills", (g) => g.kp, pctOf],
       ["Deaths per 10 min", "Deaths for every 10 minutes played", (g) => g.deathsPer10, one],
-    ].map(([label, tip, get, fmt]) => {
+    ]).map(([label, tip, get, fmt]) => {
       const xs = games.map(get);
       return `<div class="trend" title="${esc(tip)}"><span>${label}</span>${spark(xs)}<span class="num">${fmt(median(xs.slice(-5)))}</span><span class="num">${fmt(median(xs))}</span></div>`;
     }).join("");
     const fit = await loadFit();
     const byId = Object.fromEntries(Object.entries(fit?.ids ?? {}).map(([a, id]) => [id, a]));
+    /** @type {Record<number, number>} */
     const counts = {};
     for (const g of t.games ?? []) counts[g.champ] = (counts[g.champ] ?? 0) + 1;
     const champs = Object.entries(counts).filter(([id]) => byId[id]).sort((a, b) => b[1] - a[1]).slice(0, 6)
       .map(([id, n]) => `<span title="${esc(label(byId[id]))}: ${n} of your last ${(t.games ?? []).length} games">${icon(byId[id])}${n}</span>`).join("");
+    /** @param {"aug" | "item"} kd */
     const sum = (kd) => log.reduce((a, x) => [a[0] + (x[kd]?.[0] ?? 0), a[1] + (x[kd]?.[1] ?? 0)], [0, 0]);
     const [fa, na] = sum("aug"), [fi, ni] = sum("item");
     const follow = na || ni ? `<div class="box why" title="The app's calls you followed over your last ${log.length} reviewed games">Followed the app: ${na ? `Augments <b>${fa}/${na}</b>` : ""}${na && ni ? " · " : ""}${ni ? `Items <b>${fi}/${ni}</b>` : ""}</div>` : "";
@@ -1568,6 +1730,7 @@
     const [d, k, p] = await Promise.all([loadBuilds(), loadKinds(), loadPicks()]);
     const champ = d?.champions?.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());
     const prefix = (champ?.items?.[0]?.icon ?? "").replace(/\d+\.png$/, "");
+    /** @param {string} u */
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
     const items = g.items.filter((i) => (k?.recipes[i % 10000]?.[1] ?? 0) >= 1000);
     const itemRow = prefix && items.length
@@ -1585,7 +1748,7 @@
       next ? comboHtml(p, next, "Try next time", `${augName(p, next.a)} + ${augName(p, next.b)}: they work together, and both are often taken on this champion.`) : "",
     ].join("");
     const magic = k ? enemyMagic(k, g.enemies ?? []) : null;
-    const dmg = magic === null ? "" : `<div class="mates" title="${esc(damageLine(k, g))}">${(g.enemies ?? []).filter((e) => e.champ).map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
+    const dmg = magic === null ? "" : `<div class="mates" title="${esc(damageLine(/** @type {CompKinds} */ (k), g))}">${(g.enemies ?? []).filter((e) => e.champ).map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
     const ch = document.getElementById("changed");
     if (ch) ch.innerHTML = whatChanged(k, p, (i) => prefix ? `<img src="${src(prefix + (i < 10000 ? 220000 + i : i) + ".png")}" data-alt="${src(prefix + (i % 10000) + ".png")}" alt="" data-drop>` : "");
     if (!itemRow && !augs && !dmg && !comboRow) return;

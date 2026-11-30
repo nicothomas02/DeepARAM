@@ -1,0 +1,94 @@
+// The companion's game state from League's Live Client Data (/liveclientdata/allgamedata), the same fields
+// apps/desktop/src-tauri/src/companion.rs (live_game) sends to window.showGame, so E.plan sees the same game.
+// Runs in the engine host (QuickJS) until the engine moves to C++ (stage E).
+function liveGame(data, t, offer, headliner) {
+  const alias = (raw) => (typeof raw === "string" && raw.startsWith("game_character_displayname_") ? raw.slice(27) : "");
+  const me = data?.activePlayer?.riotId ?? "";
+  const players = Array.isArray(data?.allPlayers) ? data.allPlayers : [];
+  const row = players.find((p) => p.riotId === me || p.summonerName === me);
+  if (!row) return null;
+  const team = row.team ?? "";
+  // In inventory slot order (Weapon of Destiny, King Me and Ornn's Masterwork upgrade the first Legendary).
+  const itemsOf = (p) => (Array.isArray(p.items) ? p.items : [])
+    .filter((i) => typeof i.itemID === "number")
+    .map((i) => [typeof i.slot === "number" ? i.slot : 99, i.itemID])
+    .sort((a, b) => a[0] - b[0]).map((r) => r[1]);
+  const lvl = (p) => (typeof p.level === "number" ? p.level : 0);
+  const ap = data.activePlayer ?? {};
+  return {
+    t,
+    champ: alias(row.rawChampionName),
+    level: lvl(row),
+    kda: ["kills", "deaths", "assists"].map((k) => row.scores?.[k] ?? 0),
+    dead: row.isDead === true,
+    items: itemsOf(row),
+    enemies: players.filter((p) => typeof p.team === "string" && p.team !== team)
+      .map((p) => ({ champ: alias(p.rawChampionName), items: itemsOf(p), level: lvl(p) })),
+    allies: players.filter((p) => p.team === team && p !== row).map((p) => ({ champ: alias(p.rawChampionName), level: lvl(p) })),
+    gold: typeof ap.currentGold === "number" ? ap.currentGold : 0,
+    stats: ["critChance", "attackSpeed", "abilityHaste"].map((k) => ap.championStats?.[k] ?? 0),
+    skills: ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0),
+    offer: offer ?? [],
+    headliner: headliner ?? null,
+    live: null,
+  };
+}
+
+// What the plan depends on, without the clock, gold and score that change every tick: the overlay re-plans only
+// when this changes, or while dead (the shop is open), so a quiet stretch of the game costs one cheap call.
+function liveKey(data) {
+  const g = liveGame(data, 0, [], null);
+  if (!g) return null;
+  return JSON.stringify({ ...g, t: undefined, gold: undefined, kda: undefined });
+}
+
+// Situations the test set has not seen, for the test-case miner (DeepARAM-PC tools/replay/mine.py overlay_flags,
+// Nico 2026-11-29: catch new cases in game instead of reporting them by hand). Cheap: one comparison of this tick's
+// game against the last plan, run only when the overlay re-plans. Each flag counts once per game.
+//   prediction_miss/item_not_in_path: you bought an item that is neither in the plan's path nor part of one.
+//   new_situation/unseen_item: an item (yours or an enemy's) the site's item data does not know.
+// read_conflict flags come from the screen readers (HUD icon against the marked pick), not from here.
+let __flags;
+function flagsReset() { __flags = { items: null, planned: new Set(), plannedPath: [], seen: new Set() }; }
+flagsReset();
+function liveFlags(g, plan, recipes, t) {
+  if (!g) return [];
+  const out = [];
+  const id = (x) => Number(x) % 10000;
+  const add = (kind, what, subject, extra) => {
+    const key = kind + "|" + what + "|" + subject;
+    if (__flags.seen.has(key)) return;
+    __flags.seen.add(key);
+    out.push({ gameId: null, t, kind, what, champ: g.champ, augments: [], items: g.items.map(id), ...extra });
+  };
+  const known = (i) => !recipes || !!recipes[i];  // no item data: flag nothing as unseen
+  const mine = g.items.map(id);
+  if (__flags.items) {
+    for (const i of mine) {
+      if (__flags.items.includes(i)) continue;
+      if (!known(i)) add("new_situation", "unseen_item", i, { seen: i });
+      else if (__flags.planned.size && !__flags.planned.has(i))
+        add("prediction_miss", "item_not_in_path", i, { expected: [...__flags.plannedPath], seen: i });
+    }
+  }
+  for (const e of g.enemies ?? []) for (const x of e.items ?? []) {
+    const i = id(x);
+    if (!known(i)) add("new_situation", "unseen_item", "enemy:" + i, { seen: i, note: "enemy " + e.champ });
+  }
+  __flags.items = mine;
+  // What the plan expects next time: its path and everything that builds into it.
+  if (plan) {
+    const path = (plan.path ?? []).map((it) => id((String(it.icon ?? "").match(/(\d+)\.png$/) ?? [])[1] ?? it.id ?? 0));
+    const planned = new Set();
+    const walk = (i, depth) => {
+      if (!i || planned.has(i) || depth > 6) return;
+      planned.add(i);
+      for (const c of recipes?.[i]?.[2] ?? []) walk(id(c), depth + 1);
+    };
+    for (const i of path) walk(i, 0);
+    for (const tip of plan.tips ?? []) if (tip.item != null) planned.add(id(tip.item));
+    __flags.planned = planned;
+    __flags.plannedPath = path;
+  }
+  return out;
+}

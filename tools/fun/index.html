@@ -14,7 +14,7 @@
       var go = location.hash.slice(1).replace(/[^a-z0-9-]/g, "");
       var moved = { "ryze-calculator": "/calculators?tab=infinite-ryze", "ashe-calculator": "/calculators?tab=infinite-ashe", "zilean-calculator": "/calculators?tab=infinite-zilean", "karma-calculator": "/calculators?tab=infinite-karma", "graves-calculator": "/calculators?tab=infinite-graves", "ezreal-calculator": "/calculators", "region-teams": "/info" }[go];
       if (moved) {
-        try { if (window.top !== window) return void window.top.location.replace(moved); } catch (e) { /* not same origin */ }
+        try { if (window.top !== window) return void /** @type {Window} */ (window.top).location.replace(moved); } catch (e) { /* not same origin */ }
         return location.replace(go + "/index.html");
       }
       location.replace("cook-builds/index.html" + (/^(chefs-special|chef-archive|community$)/.test(go) ? "#" + go : ""));

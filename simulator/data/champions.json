@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T23:45:27+00:00",
+  "built_at": "2026-11-30T01:26:34+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -177,7 +177,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -2703,8 +2704,8 @@
       "cooldown unknown; assumed 8s",
       "hand override: Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer"
      ],
-     "no_haste": true,
      "attack_reset": true,
+     "no_haste": true,
      "buff": {
       "duration": 6,
       "as": 0.6,
@@ -3849,8 +3850,8 @@
      "notes": [
       "hand override: Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target"
      ],
-     "no_haste": true,
      "attack_reset": true,
+     "no_haste": true,
      "applies_onhit": true
     },
     {
@@ -4802,6 +4803,7 @@
      "notes": [
       "hand override: Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
      ],
+     "attack_reset": true,
      "debuff": {
       "duration": 5.0,
       "armor_shred": 0.2,
@@ -4865,7 +4867,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -5904,7 +5907,8 @@
       "cooldown is the ammo recharge time",
       "stack-based scaling ignored",
       "hand override: Vorpal Spikes empowers the next three attacks, not one"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -6904,7 +6908,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Blunt Force Trauma: the empowered attack deals its bonus once; PassiveBonusAD is attack damage (kit_passives.json), and the second AdditionalDamage only hits units a killed enemy is knocked into"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -8662,7 +8667,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Seastone Trident cooldown is 7/6.5/6/5.5/5, not 3; Seastone Trident's cast deals the active hit; its bleed and the 5s on-hit buff are attack passives (passives.json)"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -10397,7 +10403,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -13865,7 +13872,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -14222,7 +14230,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     }
    ],
    "passives": [
@@ -15301,7 +15310,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -15581,7 +15591,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Starfire Spellblade's 35 + 20% AP + 10% bonus AD is a passive on every attack (passives.json), not part of the 6 s active; the active keeps the missing-Health hit"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -19427,7 +19438,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -20118,7 +20130,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -23074,7 +23087,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown is the ammo recharge time"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -25545,7 +25559,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Vault is a short knockback (plus a decaying slow), not a 1.5s airborne"
-     ]
+     ],
+     "attack_reset": true
     }
    ],
    "passives": [
@@ -26318,7 +26333,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -28026,7 +28042,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -28973,7 +28990,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Knuckle Down empowers the next two attacks"
-     ]
+     ],
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -29060,8 +29078,9 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Facebreaker only stuns with enemies on both sides; one target is just slowed"
-     ]
+      "hand override: Facebreaker only stuns with enemies on both sides; one target is just slowed; the game tags Facebreaker as an attack reset but it doesn't reset (League wiki, Basic attack: bug)"
+     ],
+     "attack_reset": false
     },
     {
      "slot": "R",
@@ -30723,7 +30742,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -32059,7 +32079,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: the game tags Kingslayer as an attack reset but it doesn't reset (League wiki, Basic attack: bug)"
+     ],
+     "attack_reset": false
     },
     {
      "slot": "E",
@@ -32099,7 +32122,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -32124,7 +32148,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Hijack has no damage of its own: it takes the target's ultimate (src/champ.cpp steal), cast next with Sylas' stats"
-     ]
+     ],
+     "attack_reset": true
     }
    ],
    "passives": [
@@ -32973,6 +32998,7 @@
       "unsupported stat 9",
       "hand override: melee crit version replaces the leap damage; Noxian Diplomacy leaps Talon to his target when out of melee range"
      ],
+     "attack_reset": true,
      "crits": true
     },
     {
@@ -34611,9 +34637,10 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: one card per cast (Gold, matching the stun); the card is a single-target empowered attack; Pick a Card: the cooldown starts after the card is thrown (cdstart post-effect) and the cards cycle 0.5 s each from a random start, so waiting for Gold adds about 0.5 s that haste and refunds don't shorten; the empowered attack has a 0.25 s cast time"
+      "hand override: one card per cast (Gold, matching the stun); the card is a single-target empowered attack; Pick a Card: the cooldown starts after the card is thrown (cdstart post-effect) and the cards cycle 0.5 s each from a random start, so waiting for Gold adds about 0.5 s that haste and refunds don't shorten; the empowered attack has a 0.25 s cast time; Pick a Card resets the basic attack timer though the game doesn't tag it (League wiki, Basic attack)"
      ],
-     "ready_delay": 0.5
+     "ready_delay": 0.5,
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -36968,7 +36995,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -37694,7 +37722,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -38457,6 +38486,7 @@
      "notes": [
       "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
      ],
+     "attack_reset": true,
      "buff": {
       "duration": 4,
       "as": 0.55,
@@ -38896,6 +38926,7 @@
      "notes": [
       "hand override: Three Talon Strike empowers the next three attacks"
      ],
+     "attack_reset": true,
      "crits": true
     },
     {
@@ -39912,6 +39943,7 @@
       "cooldown unknown; assumed 8s",
       "hand override: Q's passive is on-hit (the Yunara simulator models her fully)"
      ],
+     "attack_reset": true,
      "onhit_every": 1
     },
     {
@@ -40037,7 +40069,8 @@
      "mode_overrides": [
       "ARAM:Move_Speed"
      ],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "R",
@@ -40062,7 +40095,8 @@
      "mode_overrides": [],
      "notes": [
       "ARAM cooldown"
-     ]
+     ],
+     "attack_reset": true
     }
    ],
    "parse_quality": "good",
@@ -40398,6 +40432,7 @@
      "notes": [
       "hand override: The Darkin Glaive's recast (free, 1.5s after the first) always follows, so its bonus damage counts fully; the double strike heals 9% of max Health (rank 5) when it hits a champion"
      ],
+     "attack_reset": true,
      "heal": {
       "scaling": {
        "const": 286.0,
@@ -40674,7 +40709,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -41254,6 +41290,7 @@
       "unsupported stat 9",
       "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
+     "attack_reset": true,
      "attack_cdr": 0.5,
      "crits": true
     },

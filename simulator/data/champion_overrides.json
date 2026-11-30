@@ -15,9 +15,10 @@
     "range": 600,
     "on_self": false
    },
-   "why": "one card per cast (Gold, matching the stun); the card is a single-target empowered attack; Pick a Card: the cooldown starts after the card is thrown (cdstart post-effect) and the cards cycle 0.5 s each from a random start, so waiting for Gold adds about 0.5 s that haste and refunds don't shorten; the empowered attack has a 0.25 s cast time",
+   "why": "one card per cast (Gold, matching the stun); the card is a single-target empowered attack; Pick a Card: the cooldown starts after the card is thrown (cdstart post-effect) and the cards cycle 0.5 s each from a random start, so waiting for Gold adds about 0.5 s that haste and refunds don't shorten; the empowered attack has a 0.25 s cast time; Pick a Card resets the basic attack timer though the game doesn't tag it (League wiki, Basic attack)",
    "cast_time": 0.25,
-   "ready_delay": 0.5
+   "ready_delay": 0.5,
+   "attack_reset": true
   }
  },
  "Teemo": {
@@ -2353,7 +2354,8 @@
     "duration": 0.5,
     "amount": 0.5
    },
-   "why": "Facebreaker only stuns with enemies on both sides; one target is just slowed"
+   "why": "Facebreaker only stuns with enemies on both sides; one target is just slowed; the game tags Facebreaker as an attack reset but it doesn't reset (League wiki, Basic attack: bug)",
+   "attack_reset": false
   }
  },
  "Shaco": {
@@ -2497,6 +2499,10 @@
   },
   "R": {
    "why": "Hijack has no damage of its own: it takes the target's ultimate (src/champ.cpp steal), cast next with Sylas' stats"
+  },
+  "W": {
+   "attack_reset": false,
+   "why": "the game tags Kingslayer as an attack reset but it doesn't reset (League wiki, Basic attack: bug)"
   }
  },
  "Syndra": {
