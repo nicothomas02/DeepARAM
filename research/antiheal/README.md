@@ -52,3 +52,23 @@ checked: the saved games carry no shield totals.
 ## Site (`export_site.py` -> web/src/data/build-who.json)
 Tier List > Champions > Best pick: the best-placed teammate for anti-heal (with the item their players buy) and for
 Serpent's Fang (AD only), plus the top 10 and bottom 10 of each. Scores stay hidden.
+
+## Serpent's Fang: does melee really apply it more? (2026-11-30, `fang_apply.py`)
+Shield Reaver triggers on any damage to an enemy champion, abilities included (wiki), and its strength follows the
+holder's attack type at the moment of the hit: 50% melee, 35% ranged. A melee champion's ranged ability (Kha'Zix W)
+still cuts 50%.
+- Melee AD champions are in the death recap of 0.635 of enemy deaths, ranged ones 0.666: ranged reach only 5% more,
+  far from the 43% they would need (50/35). The best ranged reach (Sivir 0.731) is below the 0.91 that would match
+  the median melee champion. Melee champions are not more dependent on basic attacks: 35.5% of their hits on
+  dying enemies were abilities only (Kha'Zix 54%), against 32.9% for ranged.
+- Form switchers now count each hit in the form it was dealt (spell names in the recap; Kayle ranged from level 6):
+  Gnar is in melee form for 30% of his hits, Jayce 62%, Nidalee 33%, Elise 34%, Kayle 12%. Gnar drops from 90 to
+  41 on the Fang list and Jayce from 70 to 43; the rest moves by noise.
+- Draw Your Sword (ranged champion becomes melee): reach unchanged in those games (0.665 vs 0.667 for the same
+  champions, 169 games), so a ranged champion that took it is a top Fang user (Jhin, Lucian, Varus 98, Samira 100,
+  Caitlyn 69). It is a per-game pick, so the ranking leaves it out and the site says it in the note.
+- OK Boomerang: no extra reach for AD champions (-0.9 points, within noise); its damage is not named in the recap,
+  so the data can't show whether it triggers Shield Reaver. Typhoon +2.1, Scopier Weapons +1.3.
+- Simulator with enemies hitting back agrees on the group (melee 0.93 vs ranged 0.86 enemies hit at once) but not
+  per champion (rank agreement 0.04 with real reach), so it stays out of the score.
+- Not measurable: whether the hit landed on a shielded enemy (the saved games carry no shield totals).

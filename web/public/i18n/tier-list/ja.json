@@ -118,5 +118,6 @@
  "Top 10": "トップ10",
  "Bottom 10": "ワースト10",
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "実際の試合で、各チャンピオンのダメージが倒れる前の敵にどれだけ届いたかで順位付け。毒蛇の牙は物理ダメージのチャンピオンのみが対象で、近接チャンピオンはシールドをより大きく削ります（35%に対して50%）。",
- "Add your teammates above to see who should build them.": "上にチームメイトを追加すると、誰が買うべきかがわかります。"
+ "Add your teammates above to see who should build them.": "上にチームメイトを追加すると、誰が買うべきかがわかります。",
+ "Draw Your Sword makes a ranged champion count as melee.": "「剣を構えよ」を取った遠隔チャンピオンは近接として扱われます。"
 }
