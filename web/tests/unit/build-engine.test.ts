@@ -68,7 +68,7 @@ import {
   AUGMENT_ITEMS,
   TYPE_MIN,
 } from "@/lib/engine/build-engine";
-import { bundleEngine, ENGINE_OUT } from "../../scripts/build-engine.mjs";
+import { engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -113,8 +113,7 @@ const ids = (list: { icon: string | null }[]) => list.map((x) => itemId(x.icon))
 
 describe("build engine", () => {
   it("ships the same code to both apps", () => {
-    const js = bundleEngine();
-    for (const f of ENGINE_OUT as string[]) expect(readFileSync(f, "utf8"), `${f} is stale: run node scripts/build-engine.mjs`).toBe(js);
+    for (const [f, js] of engineOutputs() as Map<string, string>) expect(readFileSync(f, "utf8"), `${f} is stale: run node scripts/build-engine.mjs`).toBe(js);
   });
 
   it("keeps assumption rules off (Nico 2026-11-23: apply defaults, then test)", () => {

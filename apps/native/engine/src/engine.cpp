@@ -88,6 +88,7 @@ struct Engine::Impl {
       return Val(std::move(out));
     }
     if (v.is_obj()) {
+      if (v.get("$undefined").truthy()) return Val();  // an undefined argument (JSON has no way to say it)
       Val f = v.get("$feed");
       if (f.is_str()) {
         auto it = feeds.find(feed_name(f.str()));
