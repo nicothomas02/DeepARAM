@@ -3085,18 +3085,31 @@ private:
             const double solo = targets.size() == 1 ? a.soloMult : 1.0;
             if (a.debuffDuration > 0 && a.debuffOwnHits) applyDebuff(*e, a);
             abilityOnHitOn_ = first && a.appliesOnHit ? e : nullptr;
+            double dotTicks = 0;  // seconds of damage over time this cast puts on e (one tick a second assumed)
             for (const auto& h : a.hits) {
                 double raw = hitRaw(h, *e) * amp * w * byRange * byMissing * solo;
                 if (!h.perSecond && a.slot != 'R') raw *= rules_.longRange(from);  // ARAM long-range cut
                 if (h.perSecond) {
                     // Damage over time lasts its duration, but no longer than the ability's
                     // cooldown: a recast replaces it (and channels stop other actions anyway).
-                    raw *= std::min(a.duration > 0 ? a.duration : rules_.dotDuration, cooldownOf(a));
+                    const double dotSecs = std::min(a.duration > 0 ? a.duration : rules_.dotDuration, cooldownOf(a));
+                    raw *= dotSecs;
+                    dotTicks = std::max(dotTicks, dotSecs);
+                    // Vulnerability: damage over time can crit, once per 5 s per effect (expected crit), unless the
+                    // ability can already crit (wiki notes). Like item burns, the lumped DoT is what crits.
+                    if (itemCrit_ > 0 && !a.crits && !a.canCrit && t_ >= vulnDotReady_[&a]) {
+                        raw *= 1.0 + crit_ * (itemCrit_ - 1.0);
+                        vulnDotReady_[&a] = t_ + vulnCd_;
+                    }
                 }
                 executeHit_ = h.target == HitTarget::MissingHp;
                 dealt += dealHit(e, raw, h, src);
                 executeHit_ = false;
             }
+            // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
+            // counts (items' burns don't: wiki notes, a bug), at one tick a second like Firebrand.
+            if (dotTicks > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
+                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * dotTicks, 0.0, false);
             if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
@@ -3606,6 +3619,7 @@ private:
     // only the ones that are on-hit effects (data/onhit_effects.json), at the given effectiveness; their every-Nth
     // count counts the application on your main target (Vayne's Silver Bolts: a Phantom Hit adds a stack).
     std::map<const Ability*, int> onhitN_;
+    std::map<const Ability*, double> vulnDotReady_;  // Vulnerability's 5 s per damage-over-time effect
     void onhitProcs(Enemy* e, bool attack, bool again = false, double eff = 1.0, bool primary = true) {
         for (const Ability* a : onhitAbilities_) {
             if (again && (!a->onHitEffect || (!primary && a->onhitEvery > 1))) continue;

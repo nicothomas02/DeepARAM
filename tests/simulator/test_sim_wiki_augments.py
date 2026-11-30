@@ -6,6 +6,7 @@ and the numbers can't: what triggers an effect, and the melee/ranged split.
 """
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
@@ -227,3 +228,32 @@ def test_onhit_effects_data():
     assert oh["applies"]["MissFortune"]["Q"] == 1.0  # "applying on-attack effects to the primary ... and on-hit effects to both"
     assert "Zac" not in oh["applies"]  # Stretching Strikes "cannot critically strike nor apply on-hit effects"
     assert "Yunara" not in oh["applies"] and "Q" in oh["per_attack"]["Yunara"]  # per spread attack, not per cast
+
+
+def _dps_with(run_sim, tmp_path, champ, items, aug, changes):
+    """Mean DPS with one augment whose effect keys are changed in a --game-data copy of augments.json."""
+    data = load_json(DATA_DIR / "augments.json")
+    data["augments"][aug]["effects"].update(changes)
+    d = tmp_path / ("-".join(f"{k}{v}" for k, v in changes.items()) or "base")
+    d.mkdir()
+    (d / "augments.json").write_text(json.dumps(data))
+    out = run_sim("mayhem_sim", ["--game-data", d, "--champ", champ, "--items", items, "--augs", aug,
+                                 "--trials", 300, "--seed", 7, "--json"], check=True).stdout
+    return json.loads(out)["builds"][0]["summary"]["mean_dps"]
+
+
+def test_conduit_counts_champion_damage_over_time(run_sim, tmp_path):
+    """Infernal Conduit: 'Damage over time effects from all sources except items (bug) count as Burn sources' (wiki
+    notes). With Conduit's own burn off, Viktor's R (damage per second) alone still cuts his cooldowns."""
+    off = {"conduit_duration": 0, "conduit_flat_l1": 0, "conduit_flat_l18": 0, "conduit_ap": 0, "conduit_ad": 0}
+    cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", off)
+    no_cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", {**off, "conduit_cdr_per_tick": 0})
+    assert cut > no_cut
+
+
+def test_vulnerability_crits_champion_damage_over_time(run_sim, tmp_path):
+    """Vulnerability: 'damage over time effects can now critically strike' (wiki). Rabadon's has no item damage, so
+    only Rumble's R (damage per second) can crit."""
+    crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {})
+    no_crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {"item_crit_damage": 1.0})
+    assert crit > no_crit
