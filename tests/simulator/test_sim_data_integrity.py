@@ -405,3 +405,11 @@ def test_published_live_data_matches_the_data(name):
     assert published.exists(), f"{rel(published)} is missing: run `make wasm-mayhem`"
     want = strip_notes.strip(load_json(DATA_DIR / f"{name}.json"))
     assert load_json(published) == want, f"{rel(published)} is stale: run `make wasm-mayhem`"
+
+
+def test_published_live_data_lists_every_file():
+    """live/files.json tells the apps which files to fetch; it must list exactly the embedded files."""
+    listed = load_json(VIEWER_DIR / "replay-data" / "live" / "files.json")["files"]
+    assert listed == [f"{n}.json" for n in _embed_data()]
+    on_disk = sorted(p.name for p in (VIEWER_DIR / "replay-data" / "live").glob("*.json") if p.name != "files.json")
+    assert on_disk == sorted(listed), "replay-data/live/ has files the WASM doesn't embed (or misses some)"
