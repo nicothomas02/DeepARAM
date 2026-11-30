@@ -739,10 +739,10 @@
   window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: step " + step() + ", " + DEVICE.gpu + ")" : "");
   // Auto: frame times over windows of about 1.5 s of playback. A step down when frames average slower than
   // about 45 a second; a step up after 6 s averaging faster than about 57 (on the lowest step, which draws
-  // about 30, as fast as that allows) with the page's own work under 6 ms a frame. Each fall doubles the wait before the next rise, so a device on the edge settles instead of
-  // flickering between two steps.
+  // about 30, as fast as that allows) with the page's own work under 6 ms a frame. A fall straight after a
+  // rise doubles the wait before the next rise, so a device on the edge settles instead of flickering.
   const SLOW_MS = 1000 / 45, FAST_MS = 1000 / 57, WORK_MS = 6;
-  const fps = { since: 0, frames: 0, time: 0, work: 0, settle: 0, fastFor: 0, upWait: 6000, falls: 0, worst: 0 };
+  const fps = { since: 0, frames: 0, time: 0, work: 0, settle: 0, fastFor: 0, upWait: 6000, roseAt: -Infinity };
   /** @type {{fps: number, step: number}[]} */
   const speedLog = [];
   window.replaySpeed = () => ({ step: step(), log: speedLog.slice(-20), device: DEVICE });
@@ -751,6 +751,9 @@
     // A hidden tab, a seek or a change of step isn't slowness: those frames aren't counted. A very slow frame
     // counts as 250 ms (a device that draws a few frames a second is the one that most needs a lighter step).
     if (qualitySetting !== "auto" || now < fps.settle || now - loadedAt < 1500) return;
+    // Models still loading (and their first draw) stall frames too.
+    const M = window.Models3D;
+    if (M && M.ok && M.pendingKeys.size) { fps.settle = now + 1000; fps.since = 0; fps.frames = 0; fps.time = 0; fps.work = 0; return; }
     if (!fps.since) fps.since = now;
     fps.frames++; fps.time += Math.min(ms, 250); fps.work += work;
     if (now - fps.since < 1500) return;
@@ -759,12 +762,13 @@
     speedLog.push({ fps: Math.round(1000 / avg), step: autoStep });
     if (avg > SLOW_MS) {
       fps.fastFor = 0;
-      if (autoStep < LOWEST) { autoStep++; fps.falls++; fps.upWait = Math.min(120000, fps.upWait * 2); qualityChanged(now); }
+      // A fall within 15 s of a rise: that step was too much, so wait twice as long before trying it again.
+      if (autoStep < LOWEST) { autoStep++; if (now - fps.roseAt < 15000) fps.upWait = Math.min(120000, fps.upWait * 2); qualityChanged(now); }
       // Even the lightest step can't keep up: suggest the 2D replay (Performance mode).
       else if (avg > 1000 / 28) suggestLite();
     } else if (avg < (lowQuality() ? 1000 / 28 : FAST_MS) && avgWork < WORK_MS && autoStep > 0) {
       fps.fastFor += 1500;
-      if (fps.fastFor >= fps.upWait) { autoStep--; fps.fastFor = 0; qualityChanged(now); }
+      if (fps.fastFor >= fps.upWait) { autoStep--; fps.fastFor = 0; fps.roseAt = now; qualityChanged(now); }
     } else fps.fastFor = 0;
   }
   let loadedAt = 0;
