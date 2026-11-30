@@ -1,0 +1,97 @@
+name: Fun builds
+
+# Every champion's playstyles (AP, on-hit, crit, lethality, bruiser, tank), each with its best simulated build, judged
+# by its average and by its best 5% of matchups against the usual build at its own best (research/fun-builds/).
+# Feeds the Tier List's Fun builds tab and the champion pages' More playstyles card (web/src/data/fun-builds.json).
+# About 9 minutes per champion on 4 cores, so the champions are split across 24 jobs (about 1 hour each).
+# Start it from the Actions tab or the API on a work branch (never main); it commits the data to that branch, then
+# starts Tests on the new commit. Re-run after simulator changes that move the numbers.
+# A workflow that isn't on main yet can't be started from the Actions tab: on a work branch, change
+# research/fun-builds/RUN (champion list, or "all") and push.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [research/fun-builds/RUN]
+  workflow_dispatch:
+    inputs:
+      champs:
+        description: "Only these champions (comma list); empty = all"
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fun-builds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        working-directory: simulator
+        run: make mayhem_sim
+      - name: Champions to run
+        if: github.event_name == 'push'
+        run: |
+          c=$(tr -d ' \n' < research/fun-builds/RUN)
+          [ "$c" = "all" ] && c=""
+          echo "CHAMPS_PUSH=$c" >> "$GITHUB_ENV"
+      - name: Playstyles for this shard
+        run: python3 research/fun-builds/batch.py --shard ${{ matrix.shard }} --shards 24 --out fb-out --champs "${CHAMPS_PUSH:-$CHAMPS}"
+        env:
+          CHAMPS: ${{ inputs.champs }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fun-builds-${{ matrix.shard }}
+          path: fb-out
+
+  data:
+    needs: run
+    if: always() && github.ref_name != 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: fun-builds-*
+          path: fb-parts
+      - name: Merge into the research outputs and the site data
+        working-directory: simulator
+        run: |
+          make mayhem_sim
+          cd ..
+          mkdir -p research/fun-builds/out
+          find fb-parts -name '*.json' -exec cp {} research/fun-builds/out/ \;
+          python3 research/fun-builds/build_data.py
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/fun-builds/out/*.json web/src/data/fun-builds.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Fun builds: every champion's playstyles, simulated"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Start Tests on the new commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tests.yml --ref "$GITHUB_REF_NAME"

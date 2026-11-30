@@ -1,0 +1,502 @@
+{
+ "_note": "Estimated (simulator, Realistic, level 18). research/fun-builds/README.md. Each style's best build vs the usual build at its own best (both with their best augments and 2 Gold stat anvils), over 120 matchups: mean = average gain %, best = 95th percentile (the 5% of matchups that suit it best), bestLow = its 95% lower bound.",
+ "anvils": 2,
+ "teams": 60,
+ "champions": {
+  "Akshan": {
+   "role": "marksman",
+   "noise": 5.4,
+   "usual": {
+    "items": [
+     3006,
+     6676,
+     3031,
+     3036,
+     3153,
+     6672
+    ],
+    "augments": [
+     1004,
+     1225,
+     1048,
+     3123
+    ],
+    "anvils": [
+     "Lethality",
+     "Lethality"
+    ]
+   },
+   "styles": [
+    {
+     "style": "lethality",
+     "items": [
+      3006,
+      3036,
+      6694,
+      6698,
+      6696,
+      3179
+     ],
+     "augments": [
+      1004,
+      1058,
+      1007,
+      2087
+     ],
+     "anvils": [
+      "Lethality",
+      "Attack Damage"
+     ],
+     "mean": 18.5,
+     "best": 31.2,
+     "bestLow": 29.7,
+     "wins": 0.983,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "squishy"
+     ],
+     "usual": false,
+     "rare": [
+      6694,
+      6698,
+      3179
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3006,
+      3153,
+      3036,
+      3302,
+      6672,
+      3124
+     ],
+     "augments": [
+      1225,
+      1004,
+      2127,
+      2010
+     ],
+     "anvils": [
+      "Critical",
+      "Critical"
+     ],
+     "mean": -17.4,
+     "best": -1.2,
+     "bestLow": -5.0,
+     "wins": 0.033,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": []
+    },
+    {
+     "style": "ap",
+     "items": [
+      3020,
+      3036,
+      6653,
+      2503,
+      3135,
+      4645
+     ],
+     "augments": [
+      2127,
+      1349,
+      1206,
+      1335
+     ],
+     "anvils": [
+      "Might",
+      "Lethality"
+     ],
+     "mean": -22.5,
+     "best": -15.2,
+     "bestLow": -17.7,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6653,
+      2503,
+      3135,
+      4645
+     ]
+    }
+   ]
+  },
+  "Amumu": {
+   "role": "tank",
+   "noise": 6.0,
+   "usual": {
+    "items": [
+     3111,
+     3084,
+     3083,
+     2502,
+     3075,
+     3118
+    ],
+    "augments": [
+     1041,
+     3094,
+     1349,
+     1025
+    ],
+    "anvils": [
+     "Magic Penetration",
+     "Magic Penetration"
+    ]
+   },
+   "styles": [
+    {
+     "style": "tank",
+     "items": [
+      3111,
+      6333,
+      8020,
+      4633,
+      6653,
+      8010
+     ],
+     "augments": [
+      1349,
+      1025,
+      3094,
+      1323
+     ],
+     "anvils": [
+      "Ability Power",
+      "Health"
+     ],
+     "mean": 27.0,
+     "best": 37.2,
+     "bestLow": 35.7,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "tanky"
+     ],
+     "usual": false,
+     "rare": [
+      6333,
+      8010
+     ]
+    },
+    {
+     "style": "fighter",
+     "items": [
+      3111,
+      3089,
+      6333,
+      3748,
+      3156,
+      3071
+     ],
+     "augments": [
+      1349,
+      1205,
+      1025,
+      1129
+     ],
+     "anvils": [
+      "Unbreakable",
+      "Attack Speed"
+     ],
+     "mean": 21.4,
+     "best": 28.7,
+     "bestLow": 27.8,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [
+      "gives up its role job"
+     ],
+     "cues": [
+      "tanky",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6333,
+      3748,
+      3156,
+      3071
+     ]
+    }
+   ]
+  },
+  "Sylas": {
+   "role": "mage",
+   "noise": 16.1,
+   "usual": {
+    "items": [
+     3111,
+     3100,
+     4645,
+     3089,
+     4633,
+     6657
+    ],
+    "augments": [
+     1030,
+     1004,
+     2087,
+     1389
+    ],
+    "anvils": [
+     "Magic Penetration",
+     "Magic Penetration"
+    ]
+   },
+   "styles": [
+    {
+     "style": "ap",
+     "items": [
+      3020,
+      3089,
+      3135,
+      4645,
+      6655,
+      4646
+     ],
+     "augments": [
+      1030,
+      1004,
+      2087,
+      1048
+     ],
+     "anvils": [
+      "Ability Power",
+      "Magic Penetration"
+     ],
+     "mean": 45.2,
+     "best": 64.4,
+     "bestLow": 62.1,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": []
+    },
+    {
+     "style": "crit",
+     "items": [
+      3006,
+      3153,
+      3032,
+      3031,
+      3095,
+      3036
+     ],
+     "augments": [
+      1025,
+      1004,
+      1054,
+      1058
+     ],
+     "anvils": [
+      "Lethality",
+      "Lethality"
+     ],
+     "mean": -8.9,
+     "best": 10.4,
+     "bestLow": 8.2,
+     "wins": 0.25,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3153,
+      3032,
+      3095,
+      3036
+     ]
+    },
+    {
+     "style": "fighter",
+     "items": [
+      3006,
+      3153,
+      3078,
+      6631,
+      3071,
+      3004
+     ],
+     "augments": [
+      1054,
+      1004,
+      2009,
+      1129
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Swiftness"
+     ],
+     "mean": -28.4,
+     "best": -13.5,
+     "bestLow": -15.8,
+     "wins": 0.0,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3153,
+      3078,
+      6631,
+      3071
+     ]
+    }
+   ]
+  },
+  "Yunara": {
+   "role": "marksman",
+   "noise": 1.2,
+   "usual": {
+    "items": [
+     3006,
+     3032,
+     3085,
+     3031,
+     3036,
+     3153
+    ],
+    "augments": [
+     1225,
+     2127,
+     2010,
+     3058
+    ],
+    "anvils": [
+     "Lethality",
+     "Lethality"
+    ]
+   },
+   "styles": [
+    {
+     "style": "onhit",
+     "items": [
+      3006,
+      3153,
+      3036,
+      3124,
+      3302,
+      3087
+     ],
+     "augments": [
+      1225,
+      3058,
+      1054,
+      1129
+     ],
+     "anvils": [
+      "Might",
+      "Might"
+     ],
+     "mean": -5.7,
+     "best": 4.9,
+     "bestLow": 3.8,
+     "wins": 0.217,
+     "verdict": "high-ceiling",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": []
+    },
+    {
+     "style": "crit",
+     "items": [
+      3006,
+      3153,
+      3085,
+      3036,
+      3032,
+      3031
+     ],
+     "augments": [
+      1225,
+      2127,
+      2010,
+      1022
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Lethality"
+     ],
+     "mean": -1.8,
+     "best": 2.3,
+     "bestLow": 1.9,
+     "wins": 0.317,
+     "verdict": "high-ceiling",
+     "flags": [],
+     "cues": [
+      "squishy"
+     ],
+     "usual": true,
+     "rare": []
+    },
+    {
+     "style": "ap",
+     "items": [
+      3006,
+      3085,
+      3115,
+      2510,
+      3124,
+      3089
+     ],
+     "augments": [
+      2127,
+      1129,
+      1058,
+      1054
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Ability Power"
+     ],
+     "mean": -15.6,
+     "best": 0.6,
+     "bestLow": -0.8,
+     "wins": 0.083,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      2510
+     ]
+    }
+   ]
+  }
+ }
+}
