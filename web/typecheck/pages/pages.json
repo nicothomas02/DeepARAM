@@ -1,0 +1,6 @@
+{
+  // Small pages whose scripts sit inline in their HTML: web/public/duo-check.html, dashboard/coach.html and
+  // played.html, tools/fun/preview_shell.html and index.html. scripts/typecheck-pages.mjs copies each page's inline
+  // scripts to typecheck/.inline/ (lines and columns kept) and checks each page on its own with these settings.
+  "extends": "../base.json"
+}

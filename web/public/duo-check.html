@@ -64,7 +64,10 @@
   var probe = document.createElement("div");
   probe.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
   document.body.appendChild(probe);
+  // The page's own elements below are all in its HTML.
+  /** @type {[string, unknown][]} */
   var rows = [];
+  /** @param {string} v */
   function px(v) { return Math.round(parseFloat(v) || 0); }
   function measure() {
     var cs = getComputedStyle(probe);
@@ -73,7 +76,7 @@
     var sw = Math.max(screen.width, screen.height), sh = Math.min(screen.width, screen.height);
     var screenW = landscape ? sw : sh, screenH = landscape ? sh : sw;
     var vv = window.visualViewport;
-    var edge = document.querySelector(".edge").getBoundingClientRect();
+    var edge = /** @type {HTMLElement} */ (document.querySelector(".edge")).getBoundingClientRect();
     var gap = screenW - innerWidth;
     rows = [
       ["Held", landscape ? "sideways" : "upright"],
@@ -87,28 +90,28 @@
       ["Standalone (Home Screen app)", (navigator.standalone || matchMedia("(display-mode: standalone)").matches) ? "yes" : "no"],
       ["Browser", navigator.userAgent]
     ];
-    document.getElementById("t").innerHTML = rows.map(function (r) {
+    /** @type {HTMLElement} */ (document.getElementById("t")).innerHTML = rows.map(function (r) {
       return "<tr><td>" + r[0] + "</td><td>" + String(r[1]).replace(/</g, "&lt;") + "</td></tr>";
     }).join("");
     var v;
     if (gap > 2) v = "The page is " + gap + " px narrower than the screen: Safari or iOS keeps a strip for itself, so the red line can't reach the glass on that side.";
     else if (ins.right > 0) v = "The page reaches the full screen width, but iOS marks " + ins.right + " px on the right as unsafe (camera or system bar). Check whether anything covers the red line.";
     else v = "The page reaches the full screen width and nothing on the right is marked unsafe: a right-side bar could sit at the edge. Check the red line touches the glass.";
-    document.getElementById("verdict").textContent = v;
+    /** @type {HTMLElement} */ (document.getElementById("verdict")).textContent = v;
   }
-  var rail = document.getElementById("rail");
-  document.getElementById("railEdge").onclick = function () { rail.className = "rail on"; };
-  document.getElementById("railSafe").onclick = function () { rail.className = "rail on safe-pos"; };
-  document.getElementById("railOff").onclick = function () { rail.className = "rail"; };
-  document.getElementById("copy").onclick = function () {
-    var text = "Screen check\n" + document.getElementById("verdict").textContent + "\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
-    var done = function () { document.getElementById("copied").textContent = "Copied"; };
+  var rail = /** @type {HTMLElement} */ (document.getElementById("rail"));
+  /** @type {HTMLElement} */ (document.getElementById("railEdge")).onclick = function () { rail.className = "rail on"; };
+  /** @type {HTMLElement} */ (document.getElementById("railSafe")).onclick = function () { rail.className = "rail on safe-pos"; };
+  /** @type {HTMLElement} */ (document.getElementById("railOff")).onclick = function () { rail.className = "rail"; };
+  /** @type {HTMLElement} */ (document.getElementById("copy")).onclick = function () {
+    var text = "Screen check\n" + /** @type {HTMLElement} */ (document.getElementById("verdict")).textContent + "\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+    var done = function () { /** @type {HTMLElement} */ (document.getElementById("copied")).textContent = "Copied"; };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { prompt("Copy this:", text); });
     else prompt("Copy this:", text);
   };
   addEventListener("resize", measure);
   addEventListener("orientationchange", function () { setTimeout(measure, 300); });
-  if (window.visualViewport) visualViewport.addEventListener("resize", measure);
+  if (window.visualViewport) /** @type {VisualViewport} */ (visualViewport).addEventListener("resize", measure);
   measure();
 })();
 </script>
