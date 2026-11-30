@@ -383,3 +383,25 @@ def test_awe_items_keep_their_mana_conversion_in_the_source():
     assert hand["3004"]["effects"]["awe_ad_max_mana"] == 0.02   # Manamune: 2% max mana as bonus AD (wiki)
     assert hand["3003"]["effects"]["awe_ap_bonus_mana"] == 0.01  # Archangel's: 1% bonus mana as AP
     assert hand["3119"]["effects"]["awe_hp_bonus_mana"] == 0.15  # Winter's Approach: 15% bonus mana as health
+
+
+def _embed_data():
+    """The data files the WASM build embeds (EMBED_DATA in simulator/Makefile)."""
+    m = re.search(r"^EMBED_DATA\s*=\s*(.+)$", (SIM_DIR / "Makefile").read_text(), re.M)
+    assert m, "EMBED_DATA not found in simulator/Makefile"
+    return m.group(1).split()
+
+
+@pytest.mark.parametrize("name", _embed_data())
+def test_published_live_data_matches_the_data(name):
+    """replay-data/live/ is what the native apps load from the site: it must be the note-stripped copy of
+    the current data file (the same bytes the WASM embeds). Rebuild with `make wasm-mayhem` (or the
+    Simulator WASM workflow) after changing simulator/data."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("strip_notes", SIM_DIR / "tools" / "strip_notes.py")
+    strip_notes = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(strip_notes)
+    published = VIEWER_DIR / "replay-data" / "live" / f"{name}.json"
+    assert published.exists(), f"{rel(published)} is missing: run `make wasm-mayhem`"
+    want = strip_notes.strip(load_json(DATA_DIR / f"{name}.json"))
+    assert load_json(published) == want, f"{rel(published)} is stale: run `make wasm-mayhem`"
