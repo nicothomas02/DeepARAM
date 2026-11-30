@@ -874,7 +874,7 @@
  "Nasus": {
   "Q": {
    "attack_reset": true,
-   "hit_adds": {
+   "stack_adds": {
     "TotalDamage": {
      "const": 350
     }

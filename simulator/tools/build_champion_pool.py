@@ -888,10 +888,13 @@ def apply_fix(a, fix, spell_obj, base):
             for h in a["hits"]:
                 if h["calc"] in v:
                     h["scaling"] = {s: round_coef(c * v[h["calc"]]) for s, c in h["scaling"].items()}
-        elif k == "hit_adds":  # {calc name: {stat: amount}}: stacks added to a hit (Nasus Q)
+        elif k in ("hit_adds", "stack_adds"):  # {calc name: {stat: amount}} added to a hit (Renekton's Rampage);
+            # stack_adds: permanent stacks assumed at level 18 (Nasus Q), kept apart too so Stackosaurus Rex can double them
             for h in a["hits"]:
                 for stat, amt in v.get(h["calc"], {}).items():
                     h["scaling"][stat] = round_coef(h["scaling"].get(stat, 0) + amt)
+                    if k == "stack_adds":
+                        h.setdefault("stack_adds", {})[stat] = amt
         elif k == "true_share":  # {calc name: share or {base, per_level}} dealt as true damage (Gwen Q centre)
             for h in a["hits"]:
                 if h["calc"] in v:

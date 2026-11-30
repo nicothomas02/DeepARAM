@@ -38,6 +38,7 @@ struct Hit {
     double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
+    Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
 };
 
 // Where an ability reaches and what it covers on the ground, in game units

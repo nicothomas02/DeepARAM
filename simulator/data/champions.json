@@ -22082,7 +22082,10 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "stack_adds": {
+        "const": 350
+       }
       }
      ],
      "mode_overrides": [

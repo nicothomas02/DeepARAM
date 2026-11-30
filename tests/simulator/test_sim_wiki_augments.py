@@ -257,3 +257,21 @@ def test_vulnerability_crits_champion_damage_over_time(run_sim, tmp_path):
     crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {})
     no_crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {"item_crit_damage": 1.0})
     assert crit > no_crit
+
+
+def _dps(run_sim, champ, items, augs, *extra):
+    args = ["--champ", champ, "--items", items, "--trials", 300, "--seed", 7, "--json", *extra]
+    if augs:
+        args += ["--augs", augs]
+    return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["builds"][0]["summary"]["mean_dps"]
+
+
+def test_stackosaurus_rex_adds_stacks_gained_after_the_pick(run_sim):
+    """Stackosaurus Rex: 'Increase the number of permanent stacks you gain from abilities by 100%' (wiki), for the
+    stacks gained after it is taken (level 6 on average in the archive). Veigar's Phenomenal Evil AP (kit stats that
+    grow from 0) and Nasus' Siphoning Strike stacks (stack_adds) grow; at the pick level nothing has doubled yet."""
+    assert "Increase the number of permanent stacks you gain from abilities by 100%" in wiki(SIM["stackosaurus_rex"])
+    assert _dps(run_sim, "Veigar", "rabadons", "stackosaurus_rex") > _dps(run_sim, "Veigar", "rabadons", "")
+    assert _dps(run_sim, "Nasus", "rabadons", "stackosaurus_rex") > _dps(run_sim, "Nasus", "rabadons", "")
+    lv = ["--set", "level=6"]
+    assert _dps(run_sim, "Veigar", "rabadons", "stackosaurus_rex", *lv) == _dps(run_sim, "Veigar", "rabadons", "", *lv)

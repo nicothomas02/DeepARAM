@@ -187,6 +187,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         hit.perSecond = h["per_second"].asBool(false);
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
+        if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
         if (h["true_share"].isObject()) {
             hit.trueShare = h["true_share"]["base"].asNumber(0);
             hit.trueSharePerLevel = h["true_share"]["per_level"].asNumber(0);
@@ -1150,6 +1151,7 @@ private:
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
     Effect kitFx_;  // the champion's own stat and stacking passives
+    double stackAmp_ = 0;  // Stackosaurus Rex: extra stacks as a share of the level-18 count (those gained after the pick)
     std::map<const EnemyProfile*, EnemyKit> enemyKits_;
     double ccRate_ = 0;
     Rng abilityRng_{1, 3};
@@ -1345,9 +1347,26 @@ private:
         // the exposure probe (meanExposure), which leaves them out like the rest of the build.
         if (!b.items.empty() || !b.augments.empty())
             for (const auto& id : lib_.extraAugments) effects.push_back(&lib_.augments.at(id));
+        // Stackosaurus Rex: more permanent stacks from abilities, from the level it is taken on. The kit's stacks that
+        // build up over a game are its stats that grow from 0 at level 1 to an assumed count at 18
+        // (data/kit_passives.json), one level's worth a level; those gained after the pick count again.
+        stackAmp_ = 0;
+        for (const Effect* e : effects)
+            if (get(e->effects, "permanent_stack_amp") > 0)
+                stackAmp_ += get(e->effects, "permanent_stack_amp") *
+                             std::clamp((std::min(static_cast<double>(sc_.level), 18.0) - get(e->effects, "permanent_stack_from_level", 1)) / 17.0, 0.0, 1.0);
         if (!ch_.kitStats.empty() || !ch_.kitEffects.empty()) {
             kitFx_.stats = ch_.kitStats;
             kitFx_.effects = ch_.kitEffects;
+            if (stackAmp_ > 0) {
+                std::vector<std::pair<std::string, double>> more;
+                for (const auto& [k, v] : kitFx_.stats) {
+                    if (k.size() < 4 || k.compare(k.size() - 4, 4, "_l18") != 0) continue;
+                    const std::string base = k.substr(0, k.size() - 4);
+                    if (get(kitFx_.stats, base + "_l1") == 0 && v > 0) more.push_back({base, stackAmp_ * v});
+                }
+                for (const auto& [base, extra] : more) kitFx_.stats[base] += extra;
+            }
             effects.push_back(&kitFx_);
         }
         ranged_ = ch_.ranged;
@@ -2915,6 +2934,7 @@ private:
 
     double hitRaw(const Hit& h, const Enemy& e) const {
         double v = scaled(h.scaling);
+        if (stackAmp_ > 0 && !h.stackAdds.empty()) v += stackAmp_ * scaled(h.stackAdds);  // Stackosaurus Rex (stacks after the pick)
         switch (h.target) {
             case HitTarget::MaxHp: v *= e.maxHp; break;
             case HitTarget::CurrentHp: v *= e.hp; break;

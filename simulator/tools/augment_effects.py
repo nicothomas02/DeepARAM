@@ -123,6 +123,13 @@ SPEC = {
     1084: {"stats": {"armor_pen": dv("PercentPen"), "magic_pen_pct": dv("PercentPen")}},
     1087: {"effects": {"typhoon_ad": dv("ADRatio")}},
     1088: {"effects": {"r_refresh_cd": dv("Cooldown")}},
+    1204: {"effects": {"permanent_stack_amp": 1.0, "permanent_stack_from_level": 6},
+           "note": "the description's +100% permanent stacks from abilities, for stacks gained after it is taken: the "
+                   "champion's assumed level-18 stacks (kit stats that grow from 0, one level's worth a level, and "
+                   "stack_adds hits such as Nasus Q) grow by (level - 6) / 17 of themselves. Level 6 is the average pick "
+                   "level in the archive (augment screens at 1, 7, 11, 15; 8 of 42 holders took it on the first, 33 on "
+                   "the second, 1 on the third, reading the archive's augment order as pick order). Offered only to "
+                   "champions with such stacks (its pool); not augment or item stacks (patch 26.14)"},
     1092: {"stats": {"crit": dv("CritChance")}, "effects": {"item_crit_damage": dv("CritDamage"), "item_crit_cd": dv("SpellIDCD")}},
     1098: {"effects": {"ms_per_ah": dv("AbilityHasteToMSConversion")}},
     1103: {"effects": {"ah_q": dv("QAbilityHaste")}},
@@ -516,6 +523,5 @@ NOT_MODELED = {
                                        2095, 2128, 2141, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
 }
