@@ -16,6 +16,9 @@ name: Fight simulator check
 # print the same bytes on every parity case, on a new seed each night. It runs on GitHub's machines, never on Nico's
 # PC, so it can't touch a game. A mismatch fails that job and shows on the findings issue.
 #
+# The builds job sweeps build interactions (simulator/tools/build_sweep.py): every champion's most-played real build
+# with each modeled augment and legendary item added, flagging crashes, impossible numbers and odd interactions.
+#
 # Reports instead of failing: the run summary has the list, the artifact has the full report and every fight's
 # trace, and the open issue "Fight simulator check: findings" is updated with the latest list (one issue, kept current).
 on:
@@ -99,8 +102,31 @@ jobs:
           python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --module simulator/build-wasm/mayhem_sim.js \
             --seed "${{ inputs.seed || github.run_number }}"
 
+  builds:
+    # Build interactions (Nico 2026-11-29: build tests, synergies and interactions keep running in the background):
+    # every champion's most-played real build, then each modeled augment in its Mayhem pool and each legendary item
+    # in place of the last one, flagging crashes, impossible numbers, outliers and champion-specific odd results.
+    # Public data only (simulator/tools/build_sweep.py). About 10 minutes on 4 cores.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the simulator
+        run: make -C simulator mayhem_sim
+      - name: Sweep builds
+        run: |
+          python3 simulator/tools/build_sweep.py --sweep --trials 100 --out "$RUNNER_TEMP/build-sweep.json" --md "$RUNNER_TEMP/build-sweep.md"
+          cat "$RUNNER_TEMP/build-sweep.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-sweep-report
+          path: |
+            ${{ runner.temp }}/build-sweep.json
+            ${{ runner.temp }}/build-sweep.md
+          retention-days: 30
+
   check:
-    needs: [fights, parity]
+    needs: [fights, parity, builds]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -111,6 +137,11 @@ jobs:
           pattern: traces-*
           merge-multiple: true
           path: ${{ runner.temp }}/traces
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # the builds job may have failed; the fights are still reported
+        with:
+          name: build-sweep-report
+          path: ${{ runner.temp }}/builds
       - name: Check the fights
         run: |
           python3 simulator/tools/fight_check.py "$RUNNER_TEMP/traces" --json "$RUNNER_TEMP/fight-check.json" --md "$RUNNER_TEMP/fight-check.md"
@@ -133,7 +164,9 @@ jobs:
             echo
             echo "C++ simulator matches the site (native, the site's WebAssembly bundle and a fresh build): ${{ needs.parity.result }}"
             echo
-            head -c 60000 "$RUNNER_TEMP/fight-check.md"
+            head -c 45000 "$RUNNER_TEMP/fight-check.md"
+            echo
+            if [ -f "$RUNNER_TEMP/builds/build-sweep.md" ]; then head -c 15000 "$RUNNER_TEMP/builds/build-sweep.md"; else echo "Build interactions: no report (${{ needs.builds.result }})"; fi
           } > "$RUNNER_TEMP/body.md"
           num=$(gh issue list --repo "${{ github.repository }}" --state open --search "\"$title\" in:title" --json number,title \
                 --jq ".[] | select(.title == \"$title\") | .number" | head -1)

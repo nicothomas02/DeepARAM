@@ -209,7 +209,12 @@
  "Kayle": [
   {
    "trigger": "attack",
-   "aoe": true
+   "line": {
+    "length": 755,
+    "width": 200,
+    "angle": 18
+   },
+   "why": "Aflame fire wave (wiki Template:Data_Kayle/Divine_Ascent): launched from Kayle through her target, 755 effective range, 200 wide, spreading 18 degrees; it hit every enemy within 350 of the target before. Not modeled: it rolls crit per target"
   },
   {
    "trigger": "attack",

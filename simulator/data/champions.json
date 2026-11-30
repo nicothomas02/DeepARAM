@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-29T23:25:47+00:00",
+  "built_at": "2026-11-30T03:22:05+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -1946,8 +1946,8 @@
        "type": "magic",
        "calc": "TotalDamagePerSecond",
        "scaling": {
-        "const": 150.0,
-        "ap": 0.3125
+        "const": 60.0,
+        "ap": 0.125
        },
        "target": "flat",
        "per_second": true,
@@ -1967,9 +1967,16 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Glacial Storm is a toggle kept on the target while it stays in range; it grows to 400 radius and triples its damage once fully formed (1.5s), counted as x2.5"
+      "hand override: Glacial Storm (wiki Template:Data_Anivia/Glacial_Storm): placed on the target location and stays there; while it grows over 1.5 s it deals 3 half ticks (half the normal rate), then 300% at 400 radius. It ends on cast-inhibiting crowd control, when Anivia is over 1000 from it, or when she can't pay 35-55 mana a second (55 at R rank 3), and its 4-2 s cooldown starts after. Was a toggle that followed the target at x2.5, which put her +12.5 points of team damage over real games (37 archive players). Assumed: she lets it go once no enemy has been in it for a second (a player's choice), and its smaller radius while forming isn't modeled"
      ],
-     "toggle": true
+     "toggle": true,
+     "placed": {
+      "form": 1.5,
+      "forming_mult": 0.5,
+      "formed_mult": 3,
+      "tether": 1000,
+      "drain": 55
+     }
     }
    ],
    "parse_quality": "good",
@@ -3058,7 +3065,12 @@
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.14
+    }
+   }
   },
   {
    "id": "Aurora",
@@ -9314,7 +9326,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.62
+    }
+   }
   },
   {
    "id": "Garen",
@@ -14908,6 +14925,11 @@
    ],
    "parse_quality": "good",
    "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.15
+    }
+   },
    "death": {
     "act": 7
    }
@@ -15621,9 +15643,14 @@
      "per_target": false,
      "charges": 1,
      "max_charges": 1,
-     "aoe": true,
+     "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "line": {
+      "length": 755,
+      "width": 200,
+      "angle": 18
+     },
      "hits": [
       {
        "type": "magic",
@@ -18098,7 +18125,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Lissandra",
@@ -25745,7 +25777,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.66
+    }
+   }
   },
   {
    "id": "Rammus",
@@ -27400,7 +27437,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.53
+    }
+   }
   },
   {
    "id": "Rumble",
@@ -28859,7 +28901,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.64
+    }
+   }
   },
   {
    "id": "Sett",
@@ -31386,7 +31433,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.73
+    }
+   }
   },
   {
    "id": "Soraka",
@@ -31609,7 +31661,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.23
+    }
+   }
   },
   {
    "id": "Swain",
@@ -31880,6 +31937,9 @@
     "stats": {
      "hp_l1": 0,
      "hp_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.79
     }
    }
   },
@@ -32373,7 +32433,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "TahmKench",
@@ -32830,7 +32895,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.24
+    }
+   }
   },
   {
    "id": "Talon",
@@ -36091,6 +36161,9 @@
     "stats": {
      "ap_l1": 0,
      "ap_l18": 300
+    },
+    "effects": {
+     "attack_rate": 0.22
     }
    }
   },
@@ -36346,7 +36419,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.25
+    }
+   }
   },
   {
    "id": "Vex",
@@ -37298,7 +37376,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.27
+    }
+   }
   },
   {
    "id": "Vladimir",
@@ -37556,7 +37639,8 @@
    "kit": {
     "effects": {
      "hp_per_ap": 1.6,
-     "ap_per_bonus_hp": 0.0333
+     "ap_per_bonus_hp": 0.0333,
+     "attack_rate": 0.56
     }
    }
   },
@@ -38715,7 +38799,7 @@
      "duration": 10.0,
      "geometry": {
       "shape": "circle",
-      "range": 900.0,
+      "range": 5000,
       "radius": 300.0,
       "width": 0.0,
       "angle": 0.0,
@@ -38749,12 +38833,17 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted"
+      "hand override: Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted; 5000 range (wiki target range; the game data has none, so the parser guessed 900)"
      ]
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.69
+    }
+   }
   },
   {
    "id": "XinZhao",
