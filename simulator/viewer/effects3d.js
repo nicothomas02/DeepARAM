@@ -99,6 +99,8 @@ const effects = {
   scene: null,
   /** The champion being drawn (for meshBeam). @type {VfxChamp | null} */
   current: null,
+  // Share of the particles drawn (1: all; 0.5 on lighter graphics: every other one of an emitter's many).
+  detail: 1,
   // Whether a champion has effects for an ability (starts loading it the first time it's asked).
   /** @param {string | number} id @param {string} slot */
   has(id, slot) {
@@ -187,6 +189,8 @@ const effects = {
       first = Math.max(0, Math.ceil((t - life) / step));
       last = Math.floor(Math.min(t, active - 1e-6) / step);
     }
+    // Lighter graphics: every stride-th particle of an emitter with many.
+    const stride = this.detail < 1 && last > first ? Math.round(1 / Math.max(0.1, this.detail)) : 1;
     const key = e.b ? "a" : "add";
     const L = c.layers[key] || (c.layers[key] = makeLayer(c.tex, !e.b, /** @type {import("three").Scene} */ (this.scene)));
     const [fx, fy, fw, fh] = data.frames[e.f];
@@ -202,6 +206,7 @@ const effects = {
       return;
     }
     for (let k = first; k <= last; k++) {
+      if (stride > 1 && k % stride) continue;
       const birth = step ? k * step : 0, age = t - birth;
       if (age < 0 || age >= life || t >= Math.min(Math.max(birth, stopAt) + lg, goneAt)) continue;
       if (L.nv + (mesh ? mesh.p.length / 3 : 4) > MAX_V || L.ni + (mesh ? mesh.i.length : 6) > MAX_I) return;

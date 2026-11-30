@@ -679,6 +679,8 @@ interface Window {
   replayFrames?: number;
   /** Frames where the whole fight fit on screen at the game's zoom, of all frames with positions, for tests. */
   replayCamFit?: { fit: number; all: number };
+  /** The auto graphics step now and the frame rates it measured, for tests. */
+  replaySpeed?: () => { step: number; log: { fps: number; step: number }[]; device: { tier: string; gpu: string; why: string } };
   webkitAudioContext?: typeof AudioContext;
 }
 

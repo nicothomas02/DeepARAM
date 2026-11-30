@@ -698,39 +698,118 @@
   }
 
   // ---------- graphics quality ----------
-  // The site setting graphics: auto (default), low or high. Auto picks a tier from the device (below) and
-  // drops one tier for the rest of the visit when frames run slow anyway. Tiers:
-  //   high:   up to 2x pixel ratio, antialiased 3D, the 3D map, every effect.
-  //   medium: up to 1.5x pixel ratio, antialiasing only on screens under 2x, otherwise as high.
-  //   low:    1x pixel ratio, 3D models drawn smaller without antialiasing, no 3D map, a few effects
-  //           skipped, about 30 frames a second.
-  // High (the setting) always draws high; Low always draws low.
+  // The site setting graphics: auto (default), low or high. High always draws the top step below and Low the
+  // bottom one. Auto starts where the device's GPU says (detectDevice), then follows the frame times it measures:
+  // a step down when frames run slow, a step back up (more slowly, and less readily after each fall) when they
+  // have room again. The steps, lightest last, in the order they give up quality:
+  //   pixel ratio (2, 1.5, 1.25, 1), then fewer effect particles and no antialiasing or 2D extras (shadows,
+  //   shield rings, grey fallen), then models drawn at 3/4 size and stretched, no 3D map, about 30 frames a second.
+  // tier(): "high" (the top step), "low" (the bottom one) or "medium".
+  /** @typedef {{dpr: number, aa: boolean, fx: number, extras: boolean, s3d: number, low: boolean}} QualityStep */
+  /** @type {QualityStep[]} */
+  const STEPS = [
+    { dpr: 2, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1.5, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1.25, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1, aa: false, fx: 0.5, extras: false, s3d: 1, low: false },
+    { dpr: 1, aa: false, fx: 0.5, extras: false, s3d: 0.75, low: true },
+  ];
+  const LOWEST = STEPS.length - 1;
+  /** @type {Record<string, number>} */
+  const TIER_STEP = { high: 0, medium: 1, low: LOWEST };
+  // At most this many pixels in each of the arena's layers (a full-screen Retina laptop would draw 5 million).
+  const PIXEL_BUDGET = 2.4e6;
   const DEVICE = detectDevice();
   window.replayDevice = DEVICE;
   window.replayClassifyDevice = classifyDevice;
   const readQuality = () => { const v = siteSettings().graphics; return v === "low" || v === "high" ? v : "auto"; };
-  let qualitySetting = readQuality(), autoTier = DEVICE.tier;
-  const tier = () => (qualitySetting === "auto" ? autoTier : qualitySetting);
-  const lowQuality = () => tier() === "low";
-  const pixelRatio = () => Math.min(tier() === "high" ? 2 : tier() === "medium" ? 1.5 : 1, window.devicePixelRatio || 1);
-  // Antialiasing is fixed when a WebGL canvas is made, so it is chosen once from the tier at that point.
-  const antialias = () => tier() === "high" || (tier() === "medium" && (window.devicePixelRatio || 1) < 2);
-  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: " + DEVICE.gpu + ")" : "");
-  // Auto: frame times of the last couple of seconds of playback.
-  let slowSince = 0, slowFrames = 0, slowTime = 0;
-  /** @param {number} now @param {number} ms */
-  function watchSpeed(now, ms) {
-    if (qualitySetting !== "auto" || autoTier === "low" || ms > 250) return;  // a hidden tab or a load stall isn't slowness
-    if (!slowSince) slowSince = now;
-    slowFrames++; slowTime += ms;
-    if (now - slowSince < 2500) return;
-    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoTier = autoTier === "high" ? "medium" : "low"; qualityChanged(); }
-    slowSince = 0; slowFrames = 0; slowTime = 0;
+  let qualitySetting = readQuality(), autoStep = TIER_STEP[DEVICE.tier] ?? 1;
+  const step = () => (qualitySetting === "auto" ? autoStep : TIER_STEP[qualitySetting]);
+  const quality = () => STEPS[step()];
+  const tier = () => (step() === 0 ? "high" : step() === LOWEST ? "low" : "medium");
+  const lowQuality = () => quality().low;
+  // Shadows under fighters, shield rings and the like (the 2D layer's extras).
+  const extras = () => quality().extras;
+  const pixelRatio = () => {
+    const r = arena.getBoundingClientRect(), css = Math.max(1, r.width * (r.height || r.width * 9 / 16));
+    return Math.max(1, Math.min(quality().dpr, window.devicePixelRatio || 1, Math.sqrt(PIXEL_BUDGET / css)));
+  };
+  const antialias = () => quality().aa;
+  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: step " + step() + ", " + DEVICE.gpu + ")" : "");
+  // Auto: frame times over windows of about 1.5 s of playback. A step down when frames average slower than
+  // about 45 a second; a step up after 6 s averaging faster than about 57 (on the lowest step, which draws
+  // about 30, as fast as that allows) with the page's own work under 6 ms a frame. Each fall doubles the wait before the next rise, so a device on the edge settles instead of
+  // flickering between two steps.
+  const SLOW_MS = 1000 / 45, FAST_MS = 1000 / 57, WORK_MS = 6;
+  const fps = { since: 0, frames: 0, time: 0, work: 0, settle: 0, fastFor: 0, upWait: 6000, falls: 0, worst: 0 };
+  /** @type {{fps: number, step: number}[]} */
+  const speedLog = [];
+  window.replaySpeed = () => ({ step: step(), log: speedLog.slice(-20), device: DEVICE });
+  /** @param {number} now @param {number} ms @param {number} work */
+  function watchSpeed(now, ms, work) {
+    // A hidden tab, a seek or a change of step isn't slowness: those frames aren't counted. A very slow frame
+    // counts as 250 ms (a device that draws a few frames a second is the one that most needs a lighter step).
+    if (qualitySetting !== "auto" || now < fps.settle || now - loadedAt < 1500) return;
+    if (!fps.since) fps.since = now;
+    fps.frames++; fps.time += Math.min(ms, 250); fps.work += work;
+    if (now - fps.since < 1500) return;
+    const avg = fps.time / fps.frames, avgWork = fps.work / fps.frames;
+    fps.since = 0; fps.frames = 0; fps.time = 0; fps.work = 0;
+    speedLog.push({ fps: Math.round(1000 / avg), step: autoStep });
+    if (avg > SLOW_MS) {
+      fps.fastFor = 0;
+      if (autoStep < LOWEST) { autoStep++; fps.falls++; fps.upWait = Math.min(120000, fps.upWait * 2); qualityChanged(now); }
+      // Even the lightest step can't keep up: suggest the 2D replay (Performance mode).
+      else if (avg > 1000 / 28) suggestLite();
+    } else if (avg < (lowQuality() ? 1000 / 28 : FAST_MS) && avgWork < WORK_MS && autoStep > 0) {
+      fps.fastFor += 1500;
+      if (fps.fastFor >= fps.upWait) { autoStep--; fps.fastFor = 0; qualityChanged(now); }
+    } else fps.fastFor = 0;
   }
   let loadedAt = 0;
-  function qualityChanged() {
+  /** @param {number} [now] */
+  function qualityChanged(now) {
     trackKey = "";
+    // The first frames after a change (new canvas sizes) are slow for their own reasons.
+    fps.settle = (now || performance.now()) + 700;
+    const M = window.Models3D;
+    if (M && M.ok) M.setDetail(antialias(), quality().fx);
   }
+  // A small note over the arena, once a visit: this device can't draw the 3D replay smoothly.
+  let liteHinted = false;
+  function suggestLite() {
+    // Only the 3D page (the 2D one is Performance mode already).
+    if (liteHinted || !window.Models3D) return;
+    liteHinted = true;
+    const box = document.createElement("div");
+    box.className = "lite-hint";
+    box.setAttribute("role", "status");
+    const p = document.createElement("span");
+    p.textContent = T("The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.");
+    const use = document.createElement("button");
+    use.type = "button";
+    use.textContent = T("Use Performance mode");
+    use.addEventListener("click", () => {
+      // On the site, the page around this one switches (and remembers it); on its own, open the 2D page.
+      try { if (window.parent !== window) { window.parent.postMessage({ type: "deeparam-sim-lite" }, location.origin); return; } } catch (e) { /* not same-origin */ }
+      location.href = "index.html" + location.search + location.hash;
+    });
+    const close = document.createElement("button");
+    close.type = "button"; close.className = "lite-hint-x"; close.textContent = "\u00d7";
+    close.setAttribute("aria-label", T("Close"));
+    close.addEventListener("click", () => box.remove());
+    box.append(p, use, close);
+    const host = document.querySelector(".arena");
+    if (host) host.append(box);
+  }
+  // Battery: on a laptop or phone running on a low battery (where the browser says), start a step lighter.
+  try {
+    const nav = /** @type {Navigator & {getBattery?: () => Promise<{charging: boolean, level: number}>}} */ (navigator);
+    if (nav.getBattery) nav.getBattery().then((b) => {
+      if (!b.charging && b.level <= 0.2 && autoStep < LOWEST - 1) { autoStep++; qualityChanged(); }
+    }).catch(() => {});
+  } catch (e) { /* no battery API */ }
 
   // What the device can draw, from the GPU's name where the browser shares it (Chrome and Edge give the
   // real one, Firefox a rounded one, Safari only "Apple GPU"), the CPU core count, memory (Chrome) and
@@ -775,7 +854,11 @@
     if (/adreno|mali|immortalis|xclipse|apple gpu/.test(g) && (ios || touch)) return set("medium", "phone or tablet");
     // Desktop GPUs: a discrete card or Apple silicon draws everything at full size.
     if (/nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|radeon\(tm\) rx|arc\(tm\) a|intel\(r\) arc/.test(g)) return set("high", "dedicated GPU");
-    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("high", "Apple silicon");
+    // Apple silicon: the Pro, Max and Ultra chips draw everything at full size. The base chips (most MacBooks)
+    // share a laptop GPU with a 2x screen, four times the pixels, so they start a step lower, as does Safari,
+    // which names none of them ("Apple GPU"); the frame-time check steps up a Mac that keeps up.
+    if (/apple m\d+ (pro|max|ultra)/.test(g)) return set("high", "Apple silicon (Pro, Max or Ultra)");
+    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("medium", "Apple silicon");
     // Intel HD Graphics 2000-5000 and GMA (2011-2014 laptops); HD 5xx/6xx and later are medium.
     if (/\bhd graphics( [2-5]\d{3})?\b(?! \d)|\bgma\b/.test(g) && /intel/.test(g)) return set("low", "older integrated GPU");
     if (/intel|radeon|amd|apple|mali|adreno/.test(g)) return set("medium", "integrated GPU");
@@ -962,6 +1045,7 @@
   // A soft pool of light in the team's colour under a model, so it stands out from the floor.
   /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} rx @param {string} rgb */
   function footShadow(g, x, y, rx, rgb) {
+    if (!extras()) return;
     g.save();
     g.translate(x, y); g.scale(1, FLOOR_TILT);
     const grd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
@@ -989,7 +1073,7 @@
     // The 3D layers look through the same camera (a trace without positions: the default view).
     if (M3) M3.setView(view ? view.cam : { x: 0, y: 0, d: GCAM.zoomDefault, W, H });
     // Low graphics (set, or picked automatically on a slow device) keeps the plain lane.
-    const onMap = !!(view && M3 && !lowQuality() && M3.drawGround(W, H));
+    const onMap = !!(view && M3 && !lowQuality() && !mapOff && M3.drawGround(W, H));
     if (onMap) {
       g.clearRect(0, 0, W, H);
       // A dark band along the top keeps the HUD readable over the snow.
@@ -1091,7 +1175,7 @@
         const hop = Math.abs(Math.sin(since * 12 + i * 1.9)) * 8 * u;
         g.save();
         g.beginPath(); g.arc(p.x, p.y - hop, rad, 0, Math.PI * 2); g.closePath();
-        if (poroImg && !lowQuality()) { g.clip(); g.drawImage(poroImg, p.x - rad, p.y - hop - rad, rad * 2, rad * 2); }
+        if (poroImg && extras()) { g.clip(); g.drawImage(poroImg, p.x - rad, p.y - hop - rad, rad * 2, rad * 2); }
         else { g.fillStyle = "#f2f6fb"; g.fill(); }
         g.restore();
         g.strokeStyle = "#fff"; g.lineWidth = 2 * u;
@@ -1185,7 +1269,7 @@
     }
 
     // Who is hurting you: a faint line from each enemy whose reach you're inside.
-    if (world && time > fight.engage && !s.dead && !lowQuality()) {
+    if (world && time > fight.engage && !s.dead && extras()) {
       g.strokeStyle = "rgba(240,96,90,.22)"; g.lineWidth = 2 * u;
       for (const en of alive) {
         if (en.died !== null) continue;
@@ -1290,7 +1374,7 @@
       for (const f of fighters) if (f.lift) f.up = f.lift * 100;
       if (FX) moreEffects(fx, FX, time, s, posOf, { x: meX, y: meY }, alive);
       endWithDeaths(fx, time, s);
-      heads = M.frame(fighters, W, H, lowQuality() ? 0.75 : 1, fx);
+      heads = M.frame(fighters, W, H, quality().s3d, fx);
       // Keep the bars and badges above heads clear of the HUD along the top.
       for (const k in heads) heads[k].y = Math.max(heads[k].y, 56 * dpr);
     }
@@ -1381,7 +1465,7 @@
       g.globalAlpha = Math.max(0, fade) * born;
       g.fillStyle = "rgba(240,96,90,.25)";
       g.beginPath(); g.arc(p.x, p.y, rr + 5 * u, 0, Math.PI * 2); g.fill();
-      if (en.died !== null && !lowQuality()) g.filter = "grayscale(1)";
+      if (en.died !== null && extras()) g.filter = "grayscale(1)";
       drawIcon(g, iconRow(en.champ), 0, p.x - rr, p.y - rr, rr * 2, true);
       g.filter = "none";
       g.strokeStyle = en.uid === s.focus ? "#f0605a" : "rgba(240,96,90,.6)"; g.lineWidth = 3 * u;
@@ -1482,7 +1566,7 @@
     $("modeHud").hidden = !showMode;
     if (showMode) { $("modeName").textContent = MODES[mode].label; $("modeVal").textContent = modeValue(mode, MODES[mode].now(s)); }
     // Crits: a flash where the attack lands.
-    if (!lowQuality() && !(atkFx && atkFx.crit))
+    if (extras() && !(atkFx && atkFx.crit))
       for (const a of fight.attacks) {
         const age = time - a.t;
         if (!a.f || age < 0 || age > 0.25) continue;
@@ -1512,7 +1596,7 @@
       const top = myHead ? myHead.y - 30 * u : meY - R - 40 * u;
       if (age < 1) floatText(og, T("+{n} shield", { n: Math.round(sh.a) }), meX - 40 * u, top - age * 50 * u, 1 - age, "#eef3f8", 14 * u);
     }
-    if ((s.shield || 0) > 1 && !s.dead && !lowQuality()) {
+    if ((s.shield || 0) > 1 && !s.dead && extras()) {
       og.globalAlpha = 0.35 + 0.15 * Math.sin(time * 6);
       og.strokeStyle = "#dbe8ff"; og.lineWidth = 3 * u;
       og.beginPath(); og.ellipse(meX, myHead ? meY : meY, R * 1.35, myHead ? R * 0.6 : R * 1.35, 0, 0, Math.PI * 2); og.stroke();
@@ -1524,7 +1608,7 @@
       const age = time - k.t;
       if (age < 0 || age > 0.9) continue;
       const p = posOf(k.u), head = heads["e" + k.u], y = head ? head.y : p.y - r;
-      if (!lowQuality() && age < 0.5) {
+      if (extras() && age < 0.5) {
         og.globalAlpha = 1 - age / 0.5; og.strokeStyle = k.f ? "#ff5a4f" : "#ffd36b"; og.lineWidth = 4 * u;
         og.beginPath(); og.ellipse(p.x, p.y, (30 + age * 160) * u, (12 + age * 60) * u, 0, 0, Math.PI * 2); og.stroke();
         og.globalAlpha = 1;
@@ -1533,7 +1617,7 @@
     }
 
     // Dashes: a streak from where you set off.
-    if (world && !lowQuality())
+    if (world && extras())
       for (const c of fight.casts) {
         if (c.t > time) break;
         const age = time - c.land;
@@ -1837,14 +1921,15 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // The 3D map (4.5 MB) is left out on auto for touch screens (phone data and battery).
+  const mapOff = qualitySetting === "auto" && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   let modelMode = false;
   function attachModels() {
     if (!FULL) return;
     const M = window.Models3D;
-    // Antialiasing is fixed when the 3D canvas is made (see antialias()). The 3D map (4.5 MB) is left out
-    // on low, and on auto for touch screens (phone data and battery).
-    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || (qualitySetting === "auto" && coarse))) return;
+    // The 3D map waits until a step above the lowest draws it (mapOff: never on auto on touch screens).
+    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || mapOff)) return;
+    M.setDetail(antialias(), quality().fx);
     if (champ) setupModels();
   }
   window.addEventListener("models3d-ready", attachModels);
@@ -2313,10 +2398,12 @@
   // ---------- main loop ----------
   /** @param {number} now */
   function frame(now) {
-    // Low quality: about 30 frames a second (skip a screen refresh when the last frame was recent).
-    if (lowQuality() && lastFrame && now - lastFrame < 28) { requestAnimationFrame(frame); return; }
+    // Low quality, or a simulation running on a device with few cores (the engine's worker needs one of them):
+    // about 30 frames a second (skip a screen refresh when the last frame was recent).
+    const busy = simBusy();
+    if ((lowQuality() || (busy && FEW_CORES)) && lastFrame && now - lastFrame < 28) { requestAnimationFrame(frame); return; }
     const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
-    if (lastFrame && playing && !document.hidden) watchSpeed(now, now - lastFrame);
+    if (lastFrame && playing && !document.hidden && !busy) watchSpeed(now, now - lastFrame, lastWork);
     lastFrame = now;
     window.replayFrames = (window.replayFrames || 0) + 1;
     if (fight) {
@@ -2348,8 +2435,14 @@
       renderBars(s);
       $("now").textContent = t.toFixed(1);
     }
+    lastWork = performance.now() - now;
     requestAnimationFrame(frame);
   }
+  // The page's own work in the last frame (ms), for watchSpeed.
+  let lastWork = 0;
+  // A simulation running in the engine's worker (sim-panel.js marks the page while it runs).
+  const simBusy = () => document.documentElement.dataset.simBusy === "1";
+  const FEW_CORES = (navigator.hardwareConcurrency || 4) <= 4;
 
   // ---------- controls ----------
   $("champ").addEventListener("change", () => { load($("champ").value); });

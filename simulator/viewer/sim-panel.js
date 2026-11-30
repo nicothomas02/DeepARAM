@@ -113,6 +113,8 @@
     return new Promise((resolve) => {
       const id = nextId++;
       pending.set(id, resolve);
+      // The replay draws less while the engine runs (replay.js simBusy).
+      document.documentElement.dataset.simBusy = "1";
       /** @type {Worker} */ (worker).postMessage({ id, args });
     });
   }
@@ -124,7 +126,11 @@
   }
   try {
     worker = new Worker("sim-worker.js?v=" + (window.REPLAY_VERSION || "0"));
-    worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };
+    worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => {
+      const r = pending.get(e.data.id); pending.delete(e.data.id);
+      if (!pending.size) delete document.documentElement.dataset.simBusy;
+      if (r) r(e.data);
+    };
     worker.onerror = () => status(T("The simulator couldn't start in this browser. The replays above still work."), "err");
     window.I18N.ready.then(loadMeta).then((ok) => { if (ok) status(T("Change anything below, then simulate. Changed values are marked with a dot.")); });
   } catch (e) {

@@ -48,7 +48,7 @@ const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 // Ability effects (effects3d.js), loaded with this page's version so a new release isn't cached.
 /** @type {typeof import("./effects3d.js").default | null} */
 let effects = null;
-import("./effects3d.js" + BUST).then((m) => { effects = m.default; api.effects = effects; }).catch(() => {});
+import("./effects3d.js" + BUST).then((m) => { effects = m.default; m.default.detail = api.fxDetail; api.effects = effects; }).catch(() => {});
 
 /** @typedef {import("three/addons/loaders/GLTFLoader.js").GLTF} GLTF */
 /** @typedef {{ gltf: GLTF; entry: SimModelEntry; anim: SimAnimEntry | null | undefined }} LoadedModel */
@@ -476,12 +476,19 @@ const api = {
   preview: null,
   /** @type {{ role: string; start: number; n: number } | null} */
   lastPreview: null,
+  aa: true,
+  // Share of effect particles drawn (effects3d.js detail).
+  fxDetail: 1,
+  /** Where the 3D map is drawn once wanted. @type {HTMLCanvasElement | null} */
+  mapCanvas: null,
 
   // noAA: no antialiasing (a WebGL canvas keeps the choice it was made with). noMap: no 3D map
   // (low graphics). mapCanvas: where the map is drawn, under the page's 2D layer.
   /** @param {HTMLCanvasElement} arenaCanvas @param {boolean} noAA @param {HTMLCanvasElement | null} [mapCanvas] @param {boolean} [noMap] */
   attach(arenaCanvas, noAA, mapCanvas, noMap = noAA) {
     const low = noMap;
+    this.aa = !noAA;
+    this.mapCanvas = mapCanvas || null;
     try {
       this.arena = { renderer: makeRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
         camera: new THREE.PerspectiveCamera(GCAM.fov, 16 / 9, GCAM.near, GCAM.far) };
@@ -490,16 +497,37 @@ const api = {
     } catch (e) {
       this.ok = false;
     }
-    if (this.ok && mapCanvas && !low) {
-      try {
-        ground.renderer = makeRenderer(mapCanvas, false);
-        ground.scene = new THREE.Scene();
-        loadGround();
-      } catch (e) {
-        ground.renderer = null;
-      }
-    }
+    if (this.ok && !low) this.startMap();
     return this.ok;
+  },
+  // Starts loading the 3D map (attach leaves it out on the lowest graphics; drawGround starts it when wanted).
+  startMap() {
+    if (ground.renderer || !this.mapCanvas) return;
+    try {
+      ground.renderer = makeRenderer(this.mapCanvas, false);
+      ground.scene = new THREE.Scene();
+      loadGround();
+    } catch (e) {
+      ground.renderer = null;
+      this.mapCanvas = null;
+    }
+  },
+  // The graphics step's 3D detail: antialiasing (fixed when a WebGL canvas is made, so a change swaps in a
+  // fresh canvas; the scene's models stay) and the share of effect particles drawn.
+  /** @param {boolean} aa @param {number} fx */
+  setDetail(aa, fx) {
+    this.fxDetail = fx;
+    if (effects) effects.detail = fx;
+    if (!this.ok || aa === this.aa) return;
+    const old = this.arena.renderer, canvas = old.domElement;
+    const fresh = /** @type {HTMLCanvasElement} */ (canvas.cloneNode(false));
+    try {
+      const r = makeRenderer(fresh, aa);
+      canvas.replaceWith(fresh);
+      old.dispose();
+      this.arena.renderer = r;
+      this.aa = aa;
+    } catch (e) { /* keep the canvas there is */ }
   },
   // Points the camera: the game's camera looking at floor point (v.x, v.y) from v.d game units away, for a
   // v.W x v.H canvas (the page's view, so its 2D layer and these 3D layers line up exactly).
@@ -515,6 +543,7 @@ const api = {
   // (or when there is none), so the page draws its own plain lane instead. scale < 1 draws fewer pixels.
   /** @param {number} W @param {number} H */
   drawGround(W, H, scale = 1) {
+    if (this.ok && !ground.renderer) this.startMap();
     if (!this.ok || !ground.root || !ground.renderer || !ground.scene || !(W > 0 && H > 0)) return false;
     const r = ground.renderer, rw = Math.round(W * scale), rh = Math.round(H * scale);
     if (r.domElement.width !== rw || r.domElement.height !== rh) r.setSize(rw, rh, false);
