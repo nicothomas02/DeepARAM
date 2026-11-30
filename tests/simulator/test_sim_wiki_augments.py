@@ -224,3 +224,6 @@ def test_onhit_effects_data():
     assert "Kayle" not in oh["applies"] and "Locke" not in oh["applies"]  # their empowered attack applies them itself
     assert "W" in oh["again"]["Vayne"] and "W" in oh["again"]["KogMaw"] and "E" in oh["again"]["Teemo"]
     assert "I" not in oh["again"].get("Jax", [])  # Relentless Assault doesn't interact with Phantom Hit
+    assert oh["applies"]["MissFortune"]["Q"] == 1.0  # "applying on-attack effects to the primary ... and on-hit effects to both"
+    assert "Zac" not in oh["applies"]  # Stretching Strikes "cannot critically strike nor apply on-hit effects"
+    assert "Yunara" not in oh["applies"] and "Q" in oh["per_attack"]["Yunara"]  # per spread attack, not per cast

@@ -74,12 +74,14 @@ def clean(s):
     return re.sub(r"\s+", " ", s)
 
 
-APPLY = re.compile(r"\bappl(?:y|ies|ying)\s+(?:both\s+)?on-hit", re.I)
+# "applies on-hit", or "applying on-attack effects to the primary target and on-hit effects to both" (Miss Fortune Q)
+APPLY = re.compile(r"\bappl(?:y|ies|ying)\s+(?:both\s+)?on-hit|\bappl(?:y|ies|ying)\b[^.]*\band on-hit effects\b", re.I)
 NEGATE = re.compile(r"\b(?:cannot|can't|not|nor|without|only once)\b", re.I)
 EFF = re.compile(r"on-hit(?: and on-attack)? damage (?:is )?reduced to ([^%]*)% effectiveness", re.I)
 
 
 EMPOWER = re.compile(r"empower(?:s|ing)? (?:\w+ ){0,2}next (?:basic )?attack", re.I)
+ATTACKS_EMPOWERED = re.compile(r"\bbasic attacks (?:are )?(?:also )?(?:empowered|augmented)\b|\baugmenting (?:his|her|their|its) basic attacks\b", re.I)
 SECOND = re.compile(r"\bsecond strike\b|\bstrike again\b|\beach (?:strike|hit)\b", re.I)
 
 
@@ -96,6 +98,11 @@ def applies(text):
         # "cannot ... nor apply on-hit", "apply on-hit effects only once" (Ashe Q: the attacks' own once)
         if not APPLY.search(sent) or NEGATE.search(sent):
             continue
+        # "her basic attacks are also empowered to spread ... each spread attack applies on-hit effects" (Yunara Q): the
+        # ability changes her basic attacks for a while;
+        # the extra applications come per attack, not per cast, so they are not this list's (see `per_attack`)
+        if ATTACKS_EMPOWERED.search(desc):
+            return "attack", sent.strip()
         m = EFF.search(sent)
         if not m:
             return 1.0, sent.strip()
@@ -139,12 +146,15 @@ def main():
             titles += [(champ, slot, f"Template:Data {WIKI_NAME.get(champ, champ)}/{f}") for f in ab.get("forms", [])]
     text = pages([t for _, _, t in titles])
 
-    out_applies, unknown = {}, {}
+    out_applies, unknown, per_attack = {}, {}, {}
     for champ, slot, title in titles:
         res = applies(text.get(title, ""))
         if res is None or champ not in sim:
             continue
         eff, sent = res
+        if eff == "attack":
+            per_attack.setdefault(sim[champ], {})[slot] = sent[:200]
+            continue
         if eff is None:
             unknown.setdefault(sim[champ], {})[slot] = sent[:200]
             continue
@@ -174,7 +184,8 @@ def main():
                  "apply on-hit effects, with the on-hit effectiveness the text gives. again: champion effects the "
                  "wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record "
                  "of which champion effects are on-hit effects); not_again: the ones it records as not interacting. "
-                 "unknown: texts whose effectiveness is a variable the page doesn't define (left out). Slots Q/W/E/R, "
+                 "unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities "
+                 "that make each attack apply on-hit again for a while (left out, not modeled). Slots Q/W/E/R, "
                  "I = innate passive.",
         "fetched": time.strftime("%Y-%m-%d"),
         "applies": dict(sorted(out_applies.items())),
@@ -182,6 +193,7 @@ def main():
                   if [s for s in v if s not in not_slots.get(c, [])]},
         "not_again": dict(sorted(not_slots.items())),
         "unknown": dict(sorted(unknown.items())),
+        "per_attack": dict(sorted(per_attack.items())),
         "unmatched": sorted(missed + missed2),
     }
     with open(OUT, "w", encoding="utf-8") as f:
