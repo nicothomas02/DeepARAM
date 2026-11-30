@@ -68,6 +68,9 @@ add_executable(bridge_test tests/bridge_test.cpp)
 target_link_libraries(bridge_test PRIVATE deeparam_core)
 add_test(NAME bridge COMMAND bridge_test)
 
+# The screen readers (stage B): rules and tests build everywhere; capture and OCR on Windows.
+add_subdirectory(readers)
+
 if(WIN32)
   add_subdirectory(overlay)
   add_subdirectory(app)

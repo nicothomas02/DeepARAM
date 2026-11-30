@@ -229,3 +229,4 @@ dashboard/data/
 # Aggregates of the owner's private game archive stay out of the repo (owner_archive.py, game_length.py)
 data/analysis/archive_aggregates.json
 data/analysis/game_length.json
+apps/native/readers/parity/target/
