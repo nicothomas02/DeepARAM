@@ -15,10 +15,15 @@ const TRANSITION = /_to_|to_?idle|to_?run|2idle|2run|_in\d*$|idle_?in|run_?in|le
 const ANGLE = /_-?(0|45|90|135|180)$|_(north|south|east|west)$/;
 const SKIP = /homeguard|haste|recall|dance|joke|taunt|laugh|respawn|channel|sheath|knockup|_ult|_idle$|_loop$/;
 
+/** @typedef {"idle" | "run" | "attack" | "crit" | "Q" | "W" | "E" | "R" | "stunned" | "death" | "dance" | "respawn" | "laugh" | "taunt" | "joke" | "knockup" | "haste"} ClipKey */
+/** @param {string[]} names */
 export function pickClips(names) {
+  /** @param {string} n */
   const clean = (n) => n.replace(/\.anm$/i, "").toLowerCase();
   const list = names.map((n) => ({ n, c: clean(n) }));
+  /** @param {string} c */
   const transition = (c) => TRANSITION.test(c);
+  /** @param {...(string | RegExp)} patterns @returns {string | null} */
   const find = (...patterns) => {
     for (const p of patterns) {
       const hit = list.find(({ c }) => (p instanceof RegExp ? p.test(c) : c === p) && !transition(c));
@@ -26,8 +31,10 @@ export function pickClips(names) {
     }
     return null;
   };
+  /** @param {number} k */
   const spell = (k) => find(`spell${k}`, `spell${k}_base`, `spell${k}_cast`, `spell${k}a`, `spell${k}_nomove`,
     new RegExp(`^spell${k}(_|$)`), new RegExp(`(^|_)spell${k}(_base|_cast)?$`), new RegExp(`spell${k}`));
+  /** @type {Record<ClipKey, string | null>} */
   const clips = {
     idle: find("idle1", "idle_base", "idle1_base", "idle", /^idle/, /(^|_)idle0?1(_base|_raw)?$/, /(^|_)idle\d*(_base|v\d|_raw)?$/),
     run: find("run_base", "run", "run1", /^run(?!_homeguard|_slow)/, /(^|_)run(1|_base)?$/),
@@ -50,26 +57,32 @@ export function pickClips(names) {
   // Other versions of the same move, in name order: one idle and one attack variation, up to
   // two more versions of each ability (kept few so the built models stay small).
   // The same clip sometimes appears twice, with and without a champion prefix (riven_spell1a.anm).
+  /** @param {string} c */
   const bare = (c) => c.replace(/^[a-z0-9]+_(?=(idle|attack|spell|run|crit))/, "");
+  /** @param {RegExp} re @param {string | null} main @param {number} max */
   const family = (re, main, max) => {
-    const seen = new Set([main && bare(clean(main))]), out = [];
+    const seen = new Set([main && bare(clean(main))]);
+    /** @type {string[]} */
+    const out = [];
     for (const { n, c } of [...list].sort((a, b) => a.c.length - b.c.length || a.n.localeCompare(b.n))) {
       if (n === main || !re.test(c) || transition(c) || ANGLE.test(c) || SKIP.test(c) || seen.has(bare(c))) continue;
       seen.add(bare(c)); out.push(n);
     }
     return out.sort().slice(0, max);
   };
+  /** @type {Partial<Record<ClipKey, string[]>>} */
   const extra = {
     idle: family(/(^|_)idle_?(var)?\d/, clips.idle, 1),
     attack: family(/(^|_)attack_?\d$/, clips.attack, 1),
   };
+  /** @type {Partial<Record<"Q" | "W" | "E" | "R", string>>} */
   const after = {};
-  for (const [slot, k] of [["Q", 1], ["W", 2], ["E", 3], ["R", 4]]) {
+  for (const [slot, k] of /** @type {const} */ ([["Q", 1], ["W", 2], ["E", 3], ["R", 4]])) {
     if (!clips[slot]) continue;
     extra[slot] = family(new RegExp(`(^|_)spell${k}(_?[a-d]|_\\d|_dash|_2nd|_3rd)?$`), clips[slot], 2);
     const end = list.find(({ c }) => new RegExp(`(^|_)spell${k}(_base)?_?to_?idle(_\\d)?$`).test(c));
     if (end) after[slot] = end.n;
   }
-  for (const k of Object.keys(extra)) if (!extra[k].length) delete extra[k];
+  for (const k of /** @type {ClipKey[]} */ (Object.keys(extra))) if (!extra[k]?.length) delete extra[k];
   return { clips, extra, after };
 }
