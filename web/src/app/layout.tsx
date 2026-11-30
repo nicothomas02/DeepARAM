@@ -178,7 +178,7 @@ export default function RootLayout({
             )}
           </nav>
           <p className="footer-pitch">
-            <T>DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.</T>
+            <T>DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.</T>
           </p>
           <p>
             <T>{text("footer")}</T>

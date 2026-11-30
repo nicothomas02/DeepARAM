@@ -66,7 +66,7 @@ const PILLARS: [string, string][] = [
   ],
   [
     "A fight simulator to play with",
-    "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.",
+    "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.",
   ],
 ];
 
