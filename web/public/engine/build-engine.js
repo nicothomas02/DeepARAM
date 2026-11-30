@@ -19112,16 +19112,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
 
   // src/data/pen-breakpoints.json
   var pen_breakpoints_default = {
-    _about: "Per champion and pen or shred item (MR: Void Staff 3135, Cryptbloom 3137, Bloodletter's 8010; armor: Lord Dominik's 3036, Mortal Reminder 3033, Serylda's 6694, Terminus 3302, Black Cleaver 3071; health: Liandry's 6653, Blade of the Ruined King 3153, Voltaic Cyclosword 6699, Eclipse 6692): for the 1st to 6th legendary, the enemy resist (health for the health items) from which it beats the core's planned item of the same damage type there (null: never to 250 resist or 8,000 health, or a different type). Simulator (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; typical = that state's resist and health). The engine uses a slot only when it is a clear breakpoint (above typical). Estimated.",
+    _about: "Per champion and pen or shred item (MR: Void Staff 3135, Cryptbloom 3137, Bloodletter's 8010; armor: Lord Dominik's 3036, Mortal Reminder 3033, Serylda's 6694, Terminus 3302, Black Cleaver 3071): for the 1st to 6th legendary, the enemy resist from which it beats the core's planned item of the same damage type there (null: never to 250, or a different type). Simulator (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; typical = that state's resist). The engine uses a slot only when it is a clear breakpoint (above typical). Estimated.",
     typical: {
-      hp: [
-        621,
-        1321,
-        2068,
-        2758,
-        3331,
-        3725
-      ],
       armor: [
         29.6,
         53,
@@ -19146,8 +19138,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           30,
           50,
-          50,
-          60
+          30,
+          50
         ],
         "3036": [
           120,
@@ -19155,39 +19147,23 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           30,
           20,
-          40
+          20
         ],
         "3071": [
           40,
           30,
           80,
           40,
-          40,
-          50
-        ],
-        "6692": [
-          2200,
-          400,
-          null,
-          4800,
-          6200,
-          null
+          30,
+          100
         ],
         "6694": [
           50,
           30,
           60,
           40,
-          40,
-          50
-        ],
-        "6699": [
-          null,
-          400,
-          null,
-          8e3,
-          null,
-          null
+          30,
+          70
         ]
       },
       ahri: {
@@ -19206,14 +19182,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
-        ],
-        "6653": [
-          8e3,
-          5e3,
-          6200,
-          5e3,
-          1e3,
-          800
         ]
       },
       akali: {
@@ -19232,14 +19200,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           50,
           60
-        ],
-        "6653": [
-          4200,
-          6e3,
-          5800,
-          6e3,
-          800,
-          null
         ]
       },
       akshan: {
@@ -19251,21 +19211,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null
         ],
-        "3153": [
-          1400,
-          3600,
-          null,
-          4800,
-          4400,
-          null
-        ],
         "3302": [
           40,
           130,
           null,
-          120,
-          20,
-          200
+          40,
+          90,
+          20
         ]
       },
       alistar: {
@@ -19284,14 +19236,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           20,
           20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          3800,
-          4400,
-          5200
         ]
       },
       ambessa: {
@@ -19300,8 +19244,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           30,
           50,
-          80,
-          50
+          30,
+          20
         ],
         "3036": [
           80,
@@ -19316,32 +19260,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           30,
           40,
-          80,
-          50
-        ],
-        "6692": [
-          1600,
-          400,
-          1e3,
-          6400,
-          null,
-          4400
+          30,
+          20
         ],
         "6694": [
           60,
           30,
           30,
           40,
-          60,
-          50
-        ],
-        "6699": [
-          null,
-          400,
-          400,
-          null,
-          null,
-          4200
+          30,
+          40
         ]
       },
       amumu: {
@@ -19360,14 +19288,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           80,
           70
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          600,
-          2200,
-          2400
         ],
         "8010": [
           null,
@@ -19438,14 +19358,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          1600,
-          4200,
-          null,
-          400,
-          1400,
-          6600
         ]
       },
       ashe: {
@@ -19454,16 +19366,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          20,
-          120
+          80,
+          20
         ],
         "3036": [
           null,
           null,
           null,
           30,
-          20,
-          30
+          30,
+          20
         ],
         "3135": [
           null,
@@ -19481,37 +19393,21 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           190
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1400,
-          600,
-          4400
-        ],
         "3302": [
           null,
           null,
           null,
           40,
-          20,
-          110
-        ],
-        "6653": [
-          null,
-          1e3,
-          1800,
-          1200,
-          1400,
-          3600
+          50,
+          20
         ],
         "6694": [
           null,
           null,
           null,
           80,
-          30,
-          190
+          null,
+          30
         ],
         "8010": [
           null,
@@ -19564,14 +19460,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           50,
           20
-        ],
-        "6653": [
-          5200,
-          5200,
-          null,
-          null,
-          6600,
-          400
         ]
       },
       azir: {
@@ -19591,14 +19479,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          null,
-          4400,
-          400
-        ],
         "3302": [
           null,
           null,
@@ -19617,20 +19497,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           50
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          2400,
-          400,
-          3800
-        ],
         "3302": [
           null,
           null,
           null,
           20,
-          20,
+          40,
           20
         ]
       },
@@ -19676,14 +19548,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           80,
           110
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          4e3,
-          1800,
-          2600
         ]
       },
       brand: {
@@ -19703,14 +19567,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           30
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          null,
-          1e3,
-          3800
-        ],
         "8010": [
           20,
           null,
@@ -19727,7 +19583,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           120,
           40,
           60,
-          50
+          90
         ],
         "3036": [
           100,
@@ -19735,7 +19591,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           20,
           40,
-          20
+          50
         ],
         "3071": [
           20,
@@ -19743,31 +19599,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           50,
           100,
-          50
-        ],
-        "3153": [
-          1e3,
-          1e3,
-          2400,
-          400,
-          3800,
-          1600
-        ],
-        "6692": [
-          800,
-          400,
-          2400,
-          400,
-          4e3,
-          5400
-        ],
-        "6699": [
-          5600,
-          400,
-          400,
-          400,
-          null,
-          4400
+          80
         ]
       },
       caitlyn: {
@@ -19778,14 +19610,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          3800,
-          3600,
-          null,
-          5e3,
-          3e3,
-          400
         ],
         "3302": [
           130,
@@ -19802,14 +19626,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           130,
           110,
           60
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          400
         ]
       },
       camille: {
@@ -19828,14 +19644,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
-        ],
-        "6692": [
-          2e3,
-          2200,
-          400,
-          6200,
-          5200,
-          400
         ]
       },
       cassiopeia: {
@@ -19872,25 +19680,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           80
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2600,
-          4200,
-          null
         ]
       },
       corki: {
-        "3153": [
-          1e3,
-          3400,
-          1600,
-          6e3,
-          400,
-          400
-        ],
         "6694": [
           160,
           140,
@@ -19898,14 +19690,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           180,
           60,
           50
-        ],
-        "6699": [
-          null,
-          null,
-          400,
-          null,
-          400,
-          400
         ]
       },
       darius: {
@@ -19932,14 +19716,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           120,
           70
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          400,
-          null,
-          null
         ]
       },
       diana: {
@@ -19958,14 +19734,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           100,
           60
-        ],
-        "6653": [
-          null,
-          null,
-          3200,
-          4200,
-          4600,
-          3800
         ]
       },
       draven: {
@@ -19985,14 +19753,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          1800,
-          2e3,
-          3800,
-          400,
-          800,
-          400
-        ],
         "6694": [
           90,
           80,
@@ -20000,14 +19760,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           60,
           60
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          2400,
-          null,
-          null
         ]
       },
       drmundo: {
@@ -20024,16 +19776,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           50,
-          30,
-          50
-        ],
-        "6653": [
           null,
-          null,
-          null,
-          400,
-          1200,
-          400
+          60
         ]
       },
       ekko: {
@@ -20052,14 +19796,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           50,
           20
-        ],
-        "6653": [
-          1e3,
-          4200,
-          4800,
-          4e3,
-          3200,
-          400
         ]
       },
       elise: {
@@ -20069,7 +19805,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           200,
           70,
           50,
-          50
+          60
         ],
         "3137": [
           null,
@@ -20078,14 +19814,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           50,
           50
-        ],
-        "6653": [
-          6200,
-          2400,
-          5e3,
-          4800,
-          4600,
-          3800
         ]
       },
       evelynn: {
@@ -20096,14 +19824,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           70,
           70
-        ],
-        "6653": [
-          2200,
-          3600,
-          4200,
-          3e3,
-          3e3,
-          3200
         ]
       },
       ezreal: {
@@ -20139,22 +19859,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           50
         ],
-        "3153": [
-          600,
-          600,
-          1600,
-          2800,
-          2400,
-          7e3
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2e3,
-          2200,
-          3400
-        ],
         "6694": [
           60,
           30,
@@ -20162,14 +19866,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           50,
           140
-        ],
-        "6699": [
-          400,
-          400,
-          400,
-          null,
-          null,
-          null
         ]
       },
       fiddlesticks: {
@@ -20222,22 +19918,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           230,
           20,
           70
-        ],
-        "3153": [
-          1200,
-          400,
-          400,
-          1800,
-          400,
-          1e3
-        ],
-        "6692": [
-          1800,
-          400,
-          1200,
-          5e3,
-          400,
-          3600
         ]
       },
       fizz: {
@@ -20256,14 +19936,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           20
-        ],
-        "6653": [
-          3e3,
-          5600,
-          7200,
-          5e3,
-          5800,
-          400
         ]
       },
       galio: {
@@ -20282,14 +19954,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40,
           40
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          null,
-          7600,
-          null
         ]
       },
       gangplank: {
@@ -20325,22 +19989,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          1800,
-          2e3,
-          3400,
-          1800,
-          2e3,
-          1200
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          400,
-          400
-        ],
         "6694": [
           null,
           110,
@@ -20375,14 +20023,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           90
         ],
-        "3153": [
-          null,
-          400,
-          2600,
-          1800,
-          1200,
-          1600
-        ],
         "6694": [
           null,
           20,
@@ -20390,14 +20030,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           20,
           20
-        ],
-        "6699": [
-          null,
-          400,
-          null,
-          null,
-          400,
-          null
         ]
       },
       gnar: {
@@ -20406,7 +20038,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
+          50,
           20
         ],
         "3071": [
@@ -20414,8 +20046,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          20
+          null,
+          30
         ],
         "3135": [
           null,
@@ -20425,20 +20057,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           null
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1200,
-          1400,
-          400
-        ],
         "3302": [
           null,
           null,
           null,
           20,
-          20,
+          70,
           20
         ]
       },
@@ -20458,14 +20082,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           60,
           50
-        ],
-        "6653": [
-          6200,
-          6e3,
-          5200,
-          6200,
-          null,
-          5200
         ]
       },
       graves: {
@@ -20475,22 +20091,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          null
-        ],
-        "3153": [
-          1200,
-          2400,
-          null,
-          2e3,
-          1400,
-          5400
-        ],
-        "6692": [
-          3200,
-          7200,
-          null,
-          7400,
-          7200,
           null
         ],
         "6694": [
@@ -20511,14 +20111,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           140,
           20
         ],
-        "6653": [
-          1400,
-          6600,
-          4200,
-          1800,
-          null,
-          400
-        ],
         "8010": [
           null,
           null,
@@ -20535,7 +20127,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           50,
-          90
+          80
         ],
         "3036": [
           20,
@@ -20551,23 +20143,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           80,
-          40
-        ],
-        "3153": [
-          400,
-          2400,
-          1400,
-          400,
-          400,
-          2800
-        ],
-        "6692": [
-          400,
-          6600,
-          1400,
-          400,
-          5400,
-          5600
+          30
         ],
         "6694": [
           20,
@@ -20690,16 +20266,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20
         ]
       },
-      ivern: {
-        "6653": [
-          null,
-          null,
-          null,
-          1e3,
-          400,
-          6200
-        ]
-      },
       janna: {
         "3135": [
           null,
@@ -20716,14 +20282,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           70,
           50
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2e3,
-          2e3,
-          2600
         ]
       },
       jarvaniv: {
@@ -20767,30 +20325,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50
         ],
-        "3153": [
-          400,
-          1e3,
-          400,
-          1400,
-          3600,
-          800
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          400,
-          400
-        ],
-        "6692": [
-          1800,
-          3e3,
-          400,
-          6e3,
-          null,
-          7e3
-        ],
         "6694": [
           90,
           80,
@@ -20798,14 +20332,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           130,
           70
-        ],
-        "6699": [
-          6e3,
-          null,
-          400,
-          null,
-          null,
-          null
         ]
       },
       jax: {
@@ -20813,7 +20339,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           220,
           null,
           20,
-          20,
+          60,
           20,
           20
         ],
@@ -20821,7 +20347,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           150,
           null,
           20,
-          20,
+          40,
           20,
           20
         ],
@@ -20833,19 +20359,11 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20
         ],
-        "3153": [
-          800,
-          null,
-          400,
-          400,
-          400,
-          400
-        ],
         "3302": [
           20,
           null,
           20,
-          20,
+          110,
           20,
           20
         ]
@@ -20856,48 +20374,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           20,
           90,
-          140,
-          20
+          20,
+          110
         ],
         "3036": [
           140,
           30,
           20,
           20,
-          60,
-          20
+          20,
+          70
         ],
         "3071": [
           60,
           30,
           20,
           200,
-          null,
-          20
-        ],
-        "3153": [
-          1e3,
-          600,
-          1200,
-          1800,
-          3400,
-          600
-        ],
-        "6692": [
-          800,
-          400,
-          3400,
-          5e3,
-          null,
-          5400
-        ],
-        "6699": [
-          3200,
-          400,
-          null,
-          null,
-          null,
-          400
+          100,
+          null
         ]
       },
       jhin: {
@@ -20909,14 +20403,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null
         ],
-        "3153": [
-          2600,
-          400,
-          null,
-          400,
-          7200,
-          1400
-        ],
         "6694": [
           60,
           90,
@@ -20924,14 +20410,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           110,
           60
-        ],
-        "6699": [
-          2600,
-          400,
-          null,
-          400,
-          7200,
-          400
         ]
       },
       jinx: {
@@ -20940,8 +20418,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           null,
           180,
-          40,
-          80
+          70,
+          30
         ],
         "3036": [
           80,
@@ -20951,20 +20429,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          1800,
-          400,
-          4200,
-          7400,
-          2200,
-          3800
-        ],
         "3302": [
           30,
           20,
           180,
           200,
-          20,
+          30,
           20
         ],
         "6694": [
@@ -20972,16 +20442,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           190,
           190,
-          30,
-          70
-        ],
-        "6699": [
-          null,
-          400,
-          null,
-          null,
-          400,
-          null
+          50,
+          20
         ]
       },
       kaisa: {
@@ -21017,14 +20479,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           null
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          1e3,
-          2600
-        ],
         "3302": [
           null,
           null,
@@ -21032,14 +20486,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
-        ],
-        "6653": [
-          5e3,
-          1200,
-          1200,
-          4e3,
-          1600,
-          null
         ]
       },
       kalista: {
@@ -21047,33 +20493,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           90,
           null,
+          120,
           20,
-          20,
-          80
+          20
         ],
         "3036": [
           null,
           50,
           null,
-          20,
+          40,
           20,
           20
-        ],
-        "3153": [
-          1400,
-          2e3,
-          3200,
-          400,
-          800,
-          1800
-        ],
-        "6699": [
-          null,
-          400,
-          null,
-          400,
-          400,
-          null
         ]
       },
       karma: {
@@ -21083,7 +20513,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           60,
           50,
-          50
+          60
         ],
         "3137": [
           null,
@@ -21091,15 +20521,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           80,
           20,
-          20
-        ],
-        "6653": [
-          4200,
-          3600,
-          3400,
-          4800,
-          4200,
-          1400
+          50
         ]
       },
       karthus: {
@@ -21165,20 +20587,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
         ]
       },
       kayle: {
-        "3033": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          20
-        ],
         "3036": [
           null,
           null,
           null,
           null,
-          20,
+          null,
           20
         ],
         "3135": [
@@ -21189,20 +20603,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          3600,
-          1600,
-          400
-        ],
         "3302": [
           null,
           null,
           null,
           20,
-          20,
+          50,
           20
         ]
       },
@@ -21213,7 +20619,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           70,
           50,
-          50
+          20
         ],
         "3036": [
           80,
@@ -21229,15 +20635,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           80,
           90,
-          60
-        ],
-        "6692": [
-          2800,
-          400,
-          2800,
-          5200,
-          8e3,
-          3200
+          70
         ],
         "6694": [
           80,
@@ -21245,15 +20643,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           70,
           60,
-          60
-        ],
-        "6699": [
-          6e3,
-          400,
-          1400,
-          null,
-          null,
-          400
+          70
         ]
       },
       kennen: {
@@ -21272,22 +20662,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           50,
           50
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          5e3,
-          400,
-          1600
-        ],
-        "6653": [
-          3e3,
-          4800,
-          4400,
-          1e3,
-          400,
-          600
         ]
       },
       khazix: {
@@ -21306,14 +20680,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
-        ],
-        "6692": [
-          1600,
-          2e3,
-          5e3,
-          5e3,
-          400,
-          4e3
         ]
       },
       kindred: {
@@ -21325,21 +20691,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null
         ],
-        "3153": [
-          1200,
-          4e3,
-          7e3,
-          2200,
-          5200,
-          5600
-        ],
         "3302": [
           50,
           130,
           null,
+          30,
           20,
-          160,
-          100
+          130
         ]
       },
       kled: {
@@ -21348,7 +20706,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          20,
+          30,
           20
         ],
         "3071": [
@@ -21356,16 +20714,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          60,
-          40
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          1200,
-          400
+          90,
+          60
         ]
       },
       kogmaw: {
@@ -21408,14 +20758,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           20,
           20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          6e3,
-          6600,
-          1200
         ]
       },
       leblanc: {
@@ -21434,14 +20776,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           50
-        ],
-        "6653": [
-          null,
-          5600,
-          5200,
-          5600,
-          600,
-          7200
         ]
       },
       leesin: {
@@ -21469,14 +20803,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           80
         ],
-        "3153": [
-          800,
-          400,
-          400,
-          1400,
-          400,
-          400
-        ],
         "6694": [
           80,
           50,
@@ -21484,14 +20810,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           40,
           60
-        ],
-        "6699": [
-          5200,
-          400,
-          400,
-          null,
-          400,
-          null
         ]
       },
       lillia: {
@@ -21527,7 +20845,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           30,
           40,
-          50
+          40
         ],
         "3137": [
           null,
@@ -21535,15 +20853,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           20,
           40,
-          20
-        ],
-        "6653": [
-          6600,
-          4600,
-          5e3,
-          400,
-          4400,
-          4800
+          40
         ]
       },
       locke: {
@@ -21581,22 +20891,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null
         ],
-        "3153": [
-          1800,
-          3400,
-          null,
-          3600,
-          4800,
-          1200
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          1200,
-          1200
-        ],
         "6694": [
           70,
           110,
@@ -21604,24 +20898,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           100,
           70,
           60
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          400
-        ]
-      },
-      lulu: {
-        "3153": [
-          null,
-          null,
-          null,
-          3e3,
-          1600,
-          800
         ]
       },
       lux: {
@@ -21640,14 +20916,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           60
-        ],
-        "6653": [
-          6600,
-          3800,
-          3600,
-          3600,
-          4400,
-          6400
         ]
       },
       malphite: {
@@ -21666,14 +20934,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           60,
           40
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          1600,
-          2800,
-          3e3
         ]
       },
       malzahar: {
@@ -21693,14 +20953,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1600,
-          3200,
-          5600
-        ],
         "8010": [
           null,
           20,
@@ -21715,33 +20967,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          60,
-          30,
-          40
+          100,
+          100,
+          30
         ],
         "3137": [
           null,
           null,
           null,
-          40,
-          20,
+          70,
+          80,
           20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          1800,
-          400,
-          800
         ],
         "8010": [
           null,
           null,
           null,
-          50,
-          20,
-          30
+          110,
+          110,
+          20
         ]
       },
       masteryi: {
@@ -21784,14 +21028,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           140,
           20
-        ],
-        "6699": [
-          1400,
-          null,
-          null,
-          400,
-          null,
-          400
         ]
       },
       mel: {
@@ -21800,7 +21036,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           50,
           110,
-          60,
+          100,
           50
         ],
         "3137": [
@@ -21808,24 +21044,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           40,
-          20,
-          50
-        ],
-        "6653": [
-          2e3,
-          1400,
-          1400,
-          3200,
-          2e3,
-          600
+          90,
+          20
         ],
         "8010": [
           null,
           20,
           30,
           60,
-          20,
-          50
+          null,
+          20
         ]
       },
       milio: {
@@ -21844,14 +21072,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           140,
           80,
           160
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2600,
-          2400,
-          3600
         ]
       },
       missfortune: {
@@ -21887,14 +21107,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1800,
-          5200,
-          3200
-        ],
         "6694": [
           null,
           null,
@@ -21902,14 +21114,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           120,
           70
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          600,
-          null,
-          null
         ],
         "8010": [
           null,
@@ -21953,22 +21157,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           null
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          800,
-          1600
-        ],
-        "6692": [
-          null,
-          null,
-          null,
-          400,
-          2400,
-          6800
-        ],
         "6694": [
           null,
           null,
@@ -21976,14 +21164,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           70,
           100
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          400,
-          6800,
-          null
         ]
       },
       mordekaiser: {
@@ -21992,32 +21172,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           null,
           20,
-          60,
-          80
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          600,
-          3400
-        ],
-        "6653": [
-          null,
-          3400,
-          null,
-          400,
-          4e3,
-          5800
+          50,
+          60
         ],
         "8010": [
           null,
           null,
           null,
           20,
-          90,
-          140
+          80,
+          80
         ]
       },
       morgana: {
@@ -22071,22 +21235,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           70
         ],
-        "3153": [
-          800,
-          1800,
-          1200,
-          1400,
-          400,
-          600
-        ],
-        "6692": [
-          2400,
-          4200,
-          3400,
-          5600,
-          400,
-          5200
-        ],
         "6694": [
           80,
           80,
@@ -22112,14 +21260,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           40
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2600,
-          1800,
-          2e3
         ]
       },
       nasus: {
@@ -22172,14 +21312,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           70,
           70
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          6e3,
-          3e3,
-          4200
         ]
       },
       neeko: {
@@ -22198,14 +21330,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           20
-        ],
-        "6653": [
-          6e3,
-          4200,
-          5e3,
-          3e3,
-          5400,
-          400
         ]
       },
       nidalee: {
@@ -22224,14 +21348,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           50
-        ],
-        "6653": [
-          3e3,
-          3800,
-          3600,
-          4e3,
-          6e3,
-          5e3
         ]
       },
       nilah: {
@@ -22242,14 +21358,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          800,
-          2e3,
-          4400,
-          400,
-          2800,
-          7e3
         ]
       },
       nocturne: {
@@ -22269,14 +21377,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          600,
-          1e3,
-          1600,
-          3e3,
-          1200,
-          400
-        ],
         "6694": [
           80,
           70,
@@ -22284,14 +21384,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           110,
           80,
           70
-        ],
-        "6699": [
-          4400,
-          6e3,
-          null,
-          null,
-          null,
-          400
         ]
       },
       nunu: {
@@ -22310,14 +21402,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           50,
           50
-        ],
-        "6653": [
-          2200,
-          3400,
-          3600,
-          3200,
-          600,
-          400
         ]
       },
       olaf: {
@@ -22325,7 +21409,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          null,
+          90,
           null,
           null
         ],
@@ -22333,7 +21417,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          null,
+          30,
           null,
           null
         ],
@@ -22341,15 +21425,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           30,
-          null,
-          null,
-          null
-        ],
-        "3153": [
-          null,
-          null,
-          800,
-          null,
+          220,
           null,
           null
         ]
@@ -22370,14 +21446,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           50
-        ],
-        "6653": [
-          7800,
-          4200,
-          4400,
-          4400,
-          2400,
-          5400
         ]
       },
       ornn: {
@@ -22396,14 +21464,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          null,
-          400,
-          600
         ]
       },
       pantheon: {
@@ -22431,22 +21491,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          3200,
-          1600,
-          400
-        ],
-        "6692": [
-          null,
-          null,
-          null,
-          5e3,
-          3200,
-          400
-        ],
         "6694": [
           null,
           null,
@@ -22454,14 +21498,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           50,
           40
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          4200,
-          400
         ]
       },
       pyke: {
@@ -22524,22 +21560,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          1400,
-          2400,
-          7400,
-          null,
-          400,
-          1200
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          400,
-          null
         ]
       },
       reksai: {
@@ -22558,16 +21578,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           null,
           20,
-          230,
-          20
-        ],
-        "6653": [
-          null,
-          1600,
-          null,
-          400,
-          null,
-          2e3
+          70,
+          150
         ]
       },
       renekton: {
@@ -22595,14 +21607,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           70
         ],
-        "3153": [
-          null,
-          400,
-          600,
-          1400,
-          1800,
-          2200
-        ],
         "6694": [
           null,
           50,
@@ -22610,14 +21614,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           50,
           60
-        ],
-        "6699": [
-          null,
-          400,
-          400,
-          2200,
-          7600,
-          null
         ]
       },
       rengar: {
@@ -22626,16 +21622,16 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           70,
           110,
           20,
-          60,
-          20
+          20,
+          90
         ],
         "3036": [
           110,
           60,
           70,
           20,
-          50,
-          20
+          20,
+          70
         ],
         "3137": [
           null,
@@ -22645,37 +21641,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40
         ],
-        "3153": [
-          1400,
-          1e3,
-          1400,
-          1800,
-          2800,
-          800
-        ],
-        "6692": [
-          1400,
-          1400,
-          3600,
-          6600,
-          null,
-          400
-        ],
         "6694": [
           70,
           40,
           60,
-          80,
-          80,
-          60
-        ],
-        "6699": [
-          2600,
-          400,
-          null,
-          null,
-          null,
-          400
+          40,
+          70,
+          90
         ]
       },
       riven: {
@@ -22684,48 +21656,32 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           30,
           30,
-          60,
-          70
+          40,
+          50
         ],
         "3036": [
           100,
           20,
           20,
           20,
-          20,
-          40
+          30,
+          20
         ],
         "3071": [
           90,
           30,
           40,
           30,
-          50,
-          50
-        ],
-        "6692": [
-          2400,
-          400,
-          2600,
-          1400,
-          3200,
-          null
+          40,
+          90
         ],
         "6694": [
           70,
           30,
           30,
           30,
-          50,
-          50
-        ],
-        "6699": [
-          null,
-          400,
-          400,
-          400,
-          5e3,
-          null
+          30,
+          80
         ]
       },
       rumble: {
@@ -22770,14 +21726,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           70
-        ],
-        "6653": [
-          null,
-          4600,
-          5800,
-          3800,
-          4800,
-          null
         ]
       },
       samira: {
@@ -22788,14 +21736,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          2400,
-          5200,
-          null,
-          1800,
-          2200,
-          3400
         ]
       },
       senna: {
@@ -22812,23 +21752,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           60,
-          20,
-          20
-        ],
-        "3153": [
-          1e3,
-          2600,
-          null,
-          1200,
-          400,
-          400
+          180,
+          30
         ],
         "3302": [
           30,
           80,
           20,
           20,
-          20,
+          60,
           20
         ],
         "6694": [
@@ -22836,8 +21768,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           120,
           null,
           50,
-          20,
-          20
+          130,
+          30
         ]
       },
       seraphine: {
@@ -22891,14 +21823,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           20
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1200,
-          1400,
-          1200
-        ],
         "6694": [
           null,
           null,
@@ -22906,14 +21830,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           60,
           60
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          2600,
-          null
         ]
       },
       shaco: {
@@ -22921,15 +21837,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           80,
           null,
-          40,
           20,
+          50,
           20
         ],
         "3036": [
           60,
           60,
           90,
-          30,
+          20,
           20,
           20
         ],
@@ -22937,57 +21853,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
-          70,
-          50
+          null,
+          null,
+          80
         ],
         "3137": [
           null,
           null,
           null,
-          50,
-          60,
-          40
-        ],
-        "3153": [
-          400,
-          800,
-          2200,
-          1200,
-          400,
-          400
-        ],
-        "6653": [
           null,
           null,
-          null,
-          400,
-          400,
-          400
+          160
         ],
         "6694": [
           100,
           140,
           null,
-          90,
           60,
-          70
-        ],
-        "6699": [
-          3200,
-          6400,
-          null,
-          null,
-          null,
-          400
-        ],
-        "8010": [
-          null,
-          null,
-          null,
-          70,
-          110,
-          170
+          80,
+          60
         ]
       },
       shyvana: {
@@ -22995,41 +21879,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          100,
-          null,
-          50
+          50,
+          80,
+          null
         ],
         "3137": [
           null,
           40,
           null,
-          30,
+          20,
           20,
           20
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          2600,
-          4e3,
-          1200
-        ],
-        "6653": [
-          null,
-          6400,
-          8e3,
-          5800,
-          null,
-          3600
         ],
         "8010": [
           null,
           null,
           null,
+          20,
           40,
-          60,
-          20
+          40
         ]
       },
       singed: {
@@ -23066,33 +21934,9 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           40,
           20
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          800,
-          2200,
-          2400
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          400,
-          5600,
-          null
         ]
       },
       sivir: {
-        "3153": [
-          2600,
-          3200,
-          5600,
-          3200,
-          2400,
-          2200
-        ],
         "3302": [
           120,
           130,
@@ -23107,25 +21951,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           160,
           80,
-          50
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          null,
-          5600,
-          400
-        ]
-      },
-      skarner: {
-        "6653": [
-          null,
-          null,
-          null,
-          7e3,
-          400,
-          1600
+          90
         ]
       },
       smolder: {
@@ -23145,22 +21971,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           70
         ],
-        "3153": [
-          2600,
-          5600,
-          null,
-          1600,
-          400,
-          2200
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          1800,
-          400
-        ],
         "6694": [
           110,
           120,
@@ -23168,14 +21978,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           60
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          400,
-          400,
-          400
         ]
       },
       sona: {
@@ -23194,24 +21996,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           200,
           null
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          2e3,
-          5e3
-        ]
-      },
-      soraka: {
-        "6653": [
-          null,
-          null,
-          null,
-          400,
-          1200,
-          1e3
         ]
       },
       swain: {
@@ -23222,14 +22006,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           20,
           20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          2600,
-          400,
-          400
         ],
         "8010": [
           null,
@@ -23265,14 +22041,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "6653": [
-          2600,
-          7200,
-          null,
-          null,
-          400,
-          400
-        ],
         "8010": [
           150,
           70,
@@ -23298,14 +22066,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
-        ],
-        "6653": [
-          null,
-          5e3,
-          5200,
-          5800,
-          4200,
-          400
         ]
       },
       tahmkench: {
@@ -23324,14 +22084,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           100,
           50,
           70
-        ],
-        "6653": [
-          null,
-          null,
-          3400,
-          4800,
-          4e3,
-          7200
         ]
       },
       taliyah: {
@@ -23385,14 +22137,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           90,
           20
         ],
-        "6692": [
-          3200,
-          4200,
-          4200,
-          6e3,
-          null,
-          4400
-        ],
         "6694": [
           120,
           80,
@@ -23419,14 +22163,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           120
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          3200,
-          400,
-          2e3
-        ],
         "3302": [
           null,
           null,
@@ -23451,7 +22187,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           40,
           30,
-          20
+          30
         ],
         "3135": [
           null,
@@ -23460,14 +22196,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           110,
           50,
           70
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          2e3,
-          2e3,
-          2e3
         ]
       },
       tristana: {
@@ -23478,14 +22206,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null
-        ],
-        "3153": [
-          1e3,
-          2600,
-          5800,
-          3600,
-          7e3,
-          2e3
         ],
         "3302": [
           30,
@@ -23502,15 +22222,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          30,
-          40
+          null,
+          20
         ],
         "3036": [
           null,
           null,
           null,
-          90,
-          20,
+          100,
+          110,
           20
         ],
         "3071": [
@@ -23518,8 +22238,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           null,
-          20,
-          80
+          200,
+          20
         ],
         "3135": [
           null,
@@ -23537,21 +22257,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          2800,
-          800,
-          2400
-        ],
         "3302": [
           null,
           null,
           null,
-          140,
-          20,
-          60
+          180,
+          60,
+          20
         ]
       },
       tryndamere: {
@@ -23594,14 +22306,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           20
-        ],
-        "6699": [
-          400,
-          null,
-          null,
-          4800,
-          400,
-          600
         ]
       },
       twistedfate: {
@@ -23611,7 +22315,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           30,
-          20
+          70
         ],
         "3135": [
           null,
@@ -23629,29 +22333,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          3600,
-          3e3
-        ],
         "3302": [
           null,
           null,
           null,
           20,
           20,
-          20
-        ],
-        "6653": [
-          null,
-          3200,
-          3600,
-          6600,
-          4200,
-          7800
+          30
         ]
       },
       twitch: {
@@ -23659,41 +22347,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           120,
           40,
           null,
-          50,
-          null,
-          40
+          80,
+          30,
+          160
         ],
         "3036": [
           100,
           30,
           190,
+          30,
           20,
-          80,
-          20
-        ],
-        "3153": [
-          800,
-          400,
-          3200,
-          2400,
-          4400,
-          2200
+          40
         ],
         "3302": [
           20,
           20,
           120,
-          20,
-          100,
-          20
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          1200,
-          7600,
-          6600
+          40,
+          30,
+          70
         ]
       },
       udyr: {
@@ -23729,22 +22401,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50
         ],
-        "3153": [
-          null,
-          null,
-          null,
-          1e3,
-          2800,
-          400
-        ],
-        "6699": [
-          null,
-          null,
-          null,
-          2400,
-          null,
-          4800
-        ],
         "8010": [
           null,
           180,
@@ -23761,15 +22417,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          80
-        ],
-        "3153": [
-          null,
-          null,
-          null,
-          400,
-          400,
-          3400
+          90
         ]
       },
       varus: {
@@ -23777,17 +22425,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           70,
           20,
+          60,
           40,
-          130,
-          40
+          90
         ],
         "3036": [
           70,
           50,
           20,
+          40,
           20,
-          50,
-          20
+          40
         ],
         "3135": [
           null,
@@ -23805,45 +22453,21 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           150
         ],
-        "3153": [
-          1200,
-          2200,
-          400,
-          1400,
-          6400,
-          3600
-        ],
         "3302": [
           40,
           20,
           20,
-          20,
-          150,
-          40
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          7e3,
-          400,
-          800
+          40,
+          30,
+          100
         ],
         "6694": [
           90,
           70,
           40,
+          60,
           40,
-          200,
-          60
-        ],
-        "6699": [
-          4600,
-          5600,
-          400,
-          1800,
-          null,
-          null
+          140
         ]
       },
       vayne: {
@@ -23862,14 +22486,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           70,
           20
-        ],
-        "6699": [
-          400,
-          null,
-          null,
-          4200,
-          null,
-          null
         ]
       },
       veigar: {
@@ -23888,14 +22504,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           30,
           20
-        ],
-        "6653": [
-          4400,
-          3800,
-          5600,
-          7e3,
-          1400,
-          1600
         ]
       },
       velkoz: {
@@ -23940,14 +22548,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           50,
           20
-        ],
-        "6653": [
-          null,
-          3400,
-          3200,
-          3400,
-          4400,
-          400
         ]
       },
       vi: {
@@ -23957,7 +22557,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           110,
           20,
           20,
-          70
+          40
         ],
         "3036": [
           50,
@@ -23973,23 +22573,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           30,
           40,
-          80
-        ],
-        "3153": [
-          600,
-          800,
-          2e3,
-          400,
-          400,
-          800
-        ],
-        "6692": [
-          1600,
-          1600,
-          8e3,
-          400,
-          4400,
-          null
+          40
         ],
         "6694": [
           80,
@@ -23997,33 +22581,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           140,
           40,
           40,
-          70
-        ],
-        "6699": [
-          6200,
-          1600,
-          null,
-          400,
-          4e3,
-          null
-        ]
-      },
-      viego: {
-        "3153": [
-          2e3,
-          3600,
-          1e3,
-          4400,
-          1800,
-          3e3
-        ],
-        "6699": [
-          null,
-          400,
-          400,
-          null,
-          null,
-          null
+          40
         ]
       },
       viktor: {
@@ -24059,30 +22617,22 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           60,
           70,
           50,
-          60
+          50
         ],
         "3137": [
           40,
           40,
           40,
           60,
-          20,
+          40,
           20
-        ],
-        "6653": [
-          2400,
-          3400,
-          2800,
-          4e3,
-          3200,
-          1e3
         ],
         "8010": [
           40,
           30,
           40,
           60,
-          20,
+          40,
           20
         ]
       },
@@ -24103,21 +22653,13 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           190,
           null
         ],
-        "3153": [
-          1200,
-          null,
-          null,
-          1200,
-          400,
-          1e3
-        ],
         "3302": [
           70,
           null,
           null,
           20,
           20,
-          20
+          90
         ]
       },
       warwick: {
@@ -24144,8 +22686,8 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           240,
           60,
-          40,
-          20
+          50,
+          30
         ],
         "3036": [
           150,
@@ -24155,20 +22697,12 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20
         ],
-        "3153": [
-          2200,
-          6400,
-          5200,
-          5600,
-          2600,
-          400
-        ],
         "3302": [
           140,
           null,
           150,
           100,
-          20,
+          30,
           20
         ]
       },
@@ -24188,14 +22722,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           40,
           70
-        ],
-        "6653": [
-          null,
-          4400,
-          4800,
-          6e3,
-          4400,
-          3600
         ]
       },
       xinzhao: {
@@ -24203,15 +22729,15 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           190,
           null,
           20,
-          20,
+          130,
           40,
-          20
+          30
         ],
         "3036": [
           100,
           null,
           20,
-          20,
+          60,
           20,
           20
         ],
@@ -24219,33 +22745,17 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           null,
           20,
-          150,
-          50,
-          20
-        ],
-        "3153": [
-          800,
           null,
-          600,
-          1600,
-          1400,
-          600
+          40,
+          50
         ],
         "3302": [
           30,
           null,
           20,
-          20,
+          90,
           20,
           20
-        ],
-        "6692": [
-          2600,
-          null,
-          400,
-          7400,
-          4600,
-          2800
         ]
       },
       yasuo: {
@@ -24253,32 +22763,24 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          null,
-          50,
-          20
+          180,
+          190,
+          50
         ],
         "3036": [
           null,
           20,
           20,
-          120,
-          20,
+          70,
+          60,
           20
-        ],
-        "3153": [
-          3600,
-          400,
-          400,
-          3800,
-          1e3,
-          1200
         ],
         "3302": [
           null,
           20,
           20,
+          60,
           110,
-          20,
           20
         ]
       },
@@ -24288,43 +22790,27 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           20,
           null,
-          20,
+          190,
           20
         ],
         "3036": [
           null,
           20,
           20,
-          100,
-          20,
+          90,
+          60,
           20
-        ],
-        "3153": [
-          3600,
-          400,
-          400,
-          3200,
-          400,
-          400
         ],
         "3302": [
           null,
           20,
           20,
-          60,
-          20,
+          50,
+          180,
           20
         ]
       },
       yorick: {
-        "6653": [
-          null,
-          null,
-          null,
-          800,
-          400,
-          400
-        ],
         "6694": [
           null,
           null,
@@ -24339,33 +22825,25 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           null,
-          100,
-          60,
-          70
+          70,
+          70,
+          60
         ],
         "3036": [
           null,
           20,
           null,
-          30,
+          20,
           20,
           20
-        ],
-        "3153": [
-          2800,
-          400,
-          5600,
-          3800,
-          3200,
-          1800
         ],
         "3302": [
           null,
           20,
           240,
-          70,
-          60,
-          20
+          50,
+          50,
+          50
         ]
       },
       yuumi: {
@@ -24384,14 +22862,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           50,
           20,
           30
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          1600,
-          1e3,
-          2e3
         ]
       },
       zaahen: {
@@ -24418,22 +22888,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           40,
           110,
           80
-        ],
-        "3153": [
-          1600,
-          600,
-          400,
-          1e3,
-          2400,
-          1600
-        ],
-        "6692": [
-          3200,
-          400,
-          400,
-          2200,
-          null,
-          7800
         ]
       },
       zac: {
@@ -24443,15 +22897,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           70,
           70,
-          60
-        ],
-        "6653": [
-          null,
-          null,
-          null,
-          5400,
-          3400,
-          6600
+          50
         ]
       },
       zed: {
@@ -24479,22 +22925,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           80,
           20
         ],
-        "3153": [
-          1200,
-          2400,
-          1400,
-          2e3,
-          1e3,
-          1200
-        ],
-        "6692": [
-          1800,
-          4200,
-          3200,
-          5800,
-          5200,
-          3200
-        ],
         "6694": [
           70,
           80,
@@ -24511,7 +22941,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           null,
           20,
           20,
-          50
+          110
         ],
         "3036": [
           null,
@@ -24519,15 +22949,7 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           230,
           20,
           20,
-          20
-        ],
-        "3153": [
-          2800,
-          400,
-          4e3,
-          1e3,
-          1600,
-          2200
+          30
         ]
       },
       ziggs: {
@@ -24572,14 +22994,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           30,
           20,
           20
-        ],
-        "6653": [
-          2400,
-          1800,
-          2200,
-          600,
-          3400,
-          400
         ]
       },
       zoe: {
@@ -24598,14 +23012,6 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
           20,
           60,
           50
-        ],
-        "6653": [
-          3800,
-          3e3,
-          3400,
-          6e3,
-          7200,
-          4400
         ]
       },
       zyra: {
@@ -24755,7 +23161,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
     lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
-    penSecond: { source: "assumption", on: true, why: "A pen or shred item, or one whose damage scales with the target's health (Liandry's, Blade of the Ruined King, Voltaic Cyclosword, Eclipse: enemy max health in place of resist, typical 621/1,321/2,068/2,758/3,331/3,725 per slot; Nico 2026-11-30: 'Liandry should be treated like pen items by looking for breakpoints based on enemy champs' max health'; Kraken Slayer and The Collector grow with damage already dealt, not a tankier target, so they stay out), in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
+    penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
     boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
     stackingFirst: { source: "assumption", on: false, why: "Stacking items first while no legendary is finished. Tested: +1.2 ± 1.7 pts, not shown; stays off." },
     attackSpeedNudge: { source: "assumption", on: false, why: "Attack-speed items move back from 4.5 attack speed. Off: 451 archive frames show attack speed above 5.0 (up to 11.7); Nico: the cap may be 99." },
@@ -25771,7 +24177,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   }
   var PEN_DATA = pen_breakpoints_default;
   var PEN_BP = PEN_DATA.champions;
-  var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1, 6653: 0, 3153: 0, 6699: 0, 6692: 0 };
+  var PEN_STAT = { 3135: 2, 3137: 2, 8010: 2, 3036: 1, 3033: 1, 6694: 1, 3302: 1, 3071: 1 };
   var ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
   function penSecond(game, ids, finished = 0, at = () => 3, from = finished + 1, last = 6) {
     const bp = PEN_BP[champKey(game.champ)];
@@ -25779,10 +24185,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (!bp || !st) return null;
     for (const id of ids) {
       const w = bp[String(id)], j = PEN_STAT[id];
-      if (!w || j === void 0 || j === 0 && !PEN_DATA.typical.hp) continue;
-      const typ = j === 2 ? PEN_DATA.typical.mr : j === 1 ? PEN_DATA.typical.armor : PEN_DATA.typical.hp;
-      const got = st.got[j], q = got / st.usual[j], cut = j === 2 ? BP.cut.mr : j === 1 ? BP.cut.armor : BP.cut.hp;
-      const name = j === 2 ? "magic resist" : j === 1 ? "armor" : "health";
+      if (!w || !j) continue;
+      const typ = j === 2 ? PEN_DATA.typical.mr : PEN_DATA.typical.armor;
+      const got = st.got[j], q = got / st.usual[j], cut = j === 2 ? BP.cut.mr : BP.cut.armor;
+      const name = j === 2 ? "magic resist" : "armor";
       const proj = (s) => typ[s - 1] * q;
       const clear = (s) => w[s - 1] != null && w[s - 1] > typ[s - 1];
       const wins = (s) => w[s - 1] != null && proj(s) >= w[s - 1];
