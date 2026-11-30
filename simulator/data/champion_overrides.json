@@ -1,5 +1,5 @@
 {
- "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R). buff: a self-buff, {duration, as, ad, bonus_ad_pct, attack_mult, omnivamp, heal_amp, ms_pct, ms_ap (bonus move speed share per AP)}, each a number or the name of one of the spell's own values. to_terrain: the ability is sent at the nearest wall, not at an enemy (Viego E).",
+ "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R). buff: a self-buff, {duration, as, ad, bonus_ad_pct, attack_mult, omnivamp, heal_amp, ms, ms_pct, armor, mr, ap; any of them with _ap, _ad, _bonus_ad, _hp, _bonus_hp, _bonus_armor, _bonus_mr, _lethality for a share of that stat (ms_pct_ap: move speed per AP)}, each a number or the name of one of the spell's own values. to_terrain: the ability is sent at the nearest wall, not at an enemy (Viego E).",
  "TwistedFate": {
   "E": {
    "onhit_every": 4,
@@ -2662,7 +2662,7 @@
     "duration": "MistDuration",
     "as": "AttackSpeed",
     "ms_pct": "MoveSpeed",
-    "ms_ap": "MSAPRatio"
+    "ms_pct_ap": "MSAPRatio"
    },
    "to_terrain": true,
    "why": "Harrowed Path: the spectre haunts the first wall it reaches; inside the Mist around it Viego gains attack speed, move speed (more with AP) and Camouflage for 8 s (the spell's own values). Assumed to fight inside it throughout, since ARAM's lane is lined with walls. Camouflage is not modeled"

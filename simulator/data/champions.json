@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-30T03:22:05+00:00",
+  "built_at": "2026-11-30T23:08:36+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -350,6 +350,10 @@
      "rank": 5,
      "cooldown": 5.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.2
+     },
      "cost": 30.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -5429,6 +5433,10 @@
       "type": "stun",
       "duration": 0.75
      },
+     "buff": {
+      "duration": 5.0,
+      "as": 0.6
+     },
      "cost": 70.0,
      "targeting": "Direction",
      "area": "line",
@@ -6379,7 +6387,9 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_pen 0.4 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "R",
@@ -6456,7 +6466,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "stats": {
+     "armor_pen": 0.4
+    }
+   }
   },
   {
    "id": "Diana",
@@ -7043,6 +7058,11 @@
      "rank": 5,
      "cooldown": 12.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.175,
+      "as": 0.4
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -7749,6 +7769,10 @@
      "rank": 5,
      "cooldown": 8.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.5
+     },
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -10648,6 +10672,10 @@
       "type": "knockup",
       "duration": 0.75
      },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.25
+     },
      "cost": 60.0,
      "targeting": "Self",
      "area": "aoe",
@@ -12788,7 +12816,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive as 0.3 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "R",
@@ -12857,7 +12887,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "as": 0.3
+    }
+   }
   },
   {
    "id": "Jax",
@@ -15264,6 +15299,10 @@
      "rank": 5,
      "cooldown": 11.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 1.25,
+      "ms_pct": 0.45
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 1.25,
@@ -15281,11 +15320,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Preparation: tosses a dagger (it lands at her feet after 1.25 s: kit_passives dagger_w) and gains 90% move speed (rank 5, the spell's MovespeedAmount) decaying over 1.25 s, 45% on average"
-     ],
-     "buff": {
-      "duration": 1.25,
-      "ms_pct": 0.45
-     }
+     ]
     },
     {
      "slot": "E",
@@ -16103,6 +16138,10 @@
      "rank": 5,
      "cooldown": 6.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4,
+      "as": 0.9
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -16133,11 +16172,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Lightning Rush: +90% attack speed for 4s after the ball (rank 5)"
-     ],
-     "buff": {
-      "duration": 4,
-      "as": 0.9
-     }
+     ]
     },
     {
      "slot": "R",
@@ -17001,7 +17036,8 @@
       "ARAM:ShredAmount"
      ],
      "notes": [
-      "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)"
+      "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)",
+      "passive as 0.25 from the tooltip (kit stats)"
      ],
      "debuff": {
       "duration": 4.0,
@@ -17153,6 +17189,9 @@
    "kit": {
     "effects": {
      "attack_rate": 0.6
+    },
+    "stats": {
+     "as": 0.25
     }
    },
    "death": {
@@ -20831,6 +20870,10 @@
      "rank": 5,
      "cooldown": 12.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4,
+      "as": 1.0
+     },
      "cost": 45.0,
      "targeting": "Self",
      "area": "aoe",
@@ -20848,11 +20891,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Strut active: +100% attack speed for 4s (rank 5)"
-     ],
-     "buff": {
-      "duration": 4,
-      "as": 1.0
-     }
+     ]
     },
     {
      "slot": "E",
@@ -23782,6 +23821,10 @@
       },
       "duration": 2.5
      },
+     "buff": {
+      "duration": 5,
+      "as": 0.8
+     },
      "cost": 50.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23801,11 +23844,7 @@
      "notes": [
       "hand override: Tough It Out: +80% attack speed for 5s (rank 5) and resets the attack timer"
      ],
-     "attack_reset": true,
-     "buff": {
-      "duration": 5,
-      "as": 0.8
-     }
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -23850,6 +23889,11 @@
      "cooldown": 80.0,
      "cast_time": 0,
      "cc": null,
+     "buff": {
+      "duration": 20,
+      "ad": 67,
+      "bonus_ad_pct": 0.25
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23868,12 +23912,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Ragnarok makes Olaf immune to crowd control; it puts none on enemies; Ragnarok: +30 (+25% AD) attack damage (about 67 + 25% bonus AD at 18) for 3s, extended 2.5s by every attack on a champion, so for the rest of a fight"
-     ],
-     "buff": {
-      "duration": 20,
-      "ad": 67,
-      "bonus_ad_pct": 0.25
-     }
+     ]
     }
    ],
    "parse_quality": "good",
@@ -24658,13 +24697,20 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_pen 0.3 from the tooltip (kit stats)"
+     ]
     }
    ],
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "armor_pen": 0.3
+    }
+   }
   },
   {
    "id": "Poppy",
@@ -24800,6 +24846,10 @@
       "type": "slow",
       "duration": 2.0,
       "amount": 0.25
+     },
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.4
      },
      "cost": 50.0,
      "targeting": "SelfAoe",
@@ -25319,7 +25369,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive as 0.35 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "E",
@@ -25435,7 +25487,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "stats": {
+     "as": 0.35
+    }
+   }
   },
   {
    "id": "Quinn",
@@ -25769,6 +25826,10 @@
      "cc": {
       "type": "charm",
       "duration": 1.5
+     },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.75
      },
      "cost": 100.0,
      "targeting": "Self",
@@ -26361,7 +26422,8 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "cooldown from the champion's ability list"
+      "cooldown from the champion's ability list",
+      "passive ms 40.0 from the tooltip (kit effects)"
      ],
      "attack_reset": true
     },
@@ -26433,7 +26495,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "ms": 40.0
+    }
+   }
   },
   {
    "id": "Renata",
@@ -30880,6 +30947,10 @@
       "type": "suppress",
       "duration": 1.5
      },
+     "buff": {
+      "duration": 1.5,
+      "ms_pct": 0.4
+     },
      "cost": 100.0,
      "targeting": "Direction",
      "area": "line",
@@ -31370,6 +31441,11 @@
       "type": "slow",
       "duration": 2.0,
       "amount": 0.5
+     },
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.2,
+      "ms_pct_ap": 0.0002
      },
      "cost": 65.0,
      "targeting": "SelfAoe",
@@ -34714,7 +34790,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
-      "hand override: Stacked Deck procs on every 4th attack"
+      "hand override: Stacked Deck procs on every 4th attack",
+      "passive as 0.55 from the tooltip (kit stats)"
      ],
      "onhit_every": 4
     },
@@ -34745,7 +34822,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "as": 0.55
+    }
+   }
   },
   {
    "id": "Twitch",
@@ -35047,6 +35129,10 @@
      "rank": 5,
      "cooldown": 6.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4.0,
+      "as": 0.68
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -35151,6 +35237,11 @@
      "cc": {
       "type": "stun",
       "duration": 0.75
+     },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.245,
+      "ms_pct_bonus_ad": 0.00025
      },
      "cost": 40.0,
      "targeting": "Self",
@@ -35952,6 +36043,10 @@
      "rank": 3,
      "cooldown": 70.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 12.0,
+      "ad": 65.0
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -37061,7 +37156,7 @@
       "duration": 8.0,
       "as": 0.5,
       "ms_pct": 0.35,
-      "ms_ap": 0.0004
+      "ms_pct_ap": 0.0004
      },
      "to_terrain": true
     },
@@ -37734,6 +37829,10 @@
       "type": "stun",
       "duration": 1.0
      },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.26
+     },
      "cost": 50.0,
      "targeting": "Self",
      "area": "aoe",
@@ -38350,6 +38449,10 @@
       "type": "knockup",
       "duration": 0.6
      },
+     "buff": {
+      "duration": 0.6,
+      "ms_pct": 0.2
+     },
      "cost": 100.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -38507,6 +38610,11 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 4,
+      "as": 0.55,
+      "attack_mult": 1.25
+     },
      "cost": 40.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -38525,12 +38633,7 @@
      "notes": [
       "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
      ],
-     "attack_reset": true,
-     "buff": {
-      "duration": 4,
-      "as": 0.55,
-      "attack_mult": 1.25
-     }
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -40089,6 +40192,10 @@
      "rank": 5,
      "cooldown": 9.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 1.5,
+      "ms_pct": 0.6
+     },
      "cost": 40.0,
      "targeting": "Self",
      "area": "aoe",
@@ -40281,6 +40388,11 @@
        "ap": 0.4
       },
       "duration": 3.0
+     },
+     "buff": {
+      "duration": 3.0,
+      "as": 0.35,
+      "as_ap": 0.0008
      },
      "ally": true,
      "cost": 120.0,
@@ -41920,6 +42032,10 @@
      "cooldown": 8.0,
      "cast_time": 0.0,
      "lock": 1.0,
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.7
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 3.0,

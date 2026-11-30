@@ -153,7 +153,7 @@ struct Ability {
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
-    double buffMsPct = 0, buffMsAp = 0;
+    Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
     bool toTerrain = false;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
     bool missingIsolated = false;  // the missing-Health bonus only on an immobilized target or a lone hit (Hwei's Severing Bolt)
     bool placeholder = false;     // a slot kept empty until the kit fills it mid-fight (Viego's possessions, Aphelios' off-hand)
