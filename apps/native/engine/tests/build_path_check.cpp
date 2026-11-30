@@ -185,7 +185,11 @@ const std::map<std::string, Fn>& table() {
          if (n == "CORE_STRICTNESS") return eng::CORE_STRICTNESS();
          if (n == "BUY_SLOT") return eng::BUY_SLOT();
          if (n == "AUGMENT_SHIFT") return eng::AUGMENT_SHIFT();
-         if (n == "OWNER_AUGMENT_ITEMS") return eng::OWNER_AUGMENT_ITEMS();
+         if (n == "CRIT_CONVERTERS" || n == "R_PASSIVE") {
+           js::Arr out;
+           for (const auto& s : n == "R_PASSIVE" ? eng::R_PASSIVE() : eng::CRIT_CONVERTERS()) out.emplace_back(s);
+           return Val(std::move(out));
+         }
          if (n == "PAIR_MIN_RATE") return Val(eng::PAIR_MIN_RATE());
          if (n == "SIM_KIT_SHORT") {
            js::Arr out;

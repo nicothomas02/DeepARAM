@@ -29,7 +29,7 @@ const DEEP: Column = {
   format: "deepscore",
   hint: TIER_HELP,
 };
-const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build" };
+const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build", badgeKey: "badges" };
 
 const CHANGE: Column = {
   key: "change",
@@ -129,6 +129,8 @@ type Props = {
   /** Champions whose builds get their own rows when the live patch is in view (data/estimates/tier_splits.json, by
    *  name; lib/tiers.ts SPLIT_GAP). Nico 2026-11-28: "own row per build". */
   splits?: TierSplits;
+  /** Build badges by champion ("Sylas") or build row ("Sylas:ap"), comma-separated (lib/build-badges.ts). */
+  badges?: Record<string, string>;
 };
 
 const BRACKET_LABELS = Object.entries(BRACKET_LABEL) as [string, string][];
@@ -145,6 +147,7 @@ export default function ChampionTiers({
   brackets = {},
   patchDay,
   splits,
+  badges,
 }: Props) {
   const t = useT("tier-list");
   const tt = useT("tags");
@@ -249,6 +252,8 @@ export default function ChampionTiers({
         change: was === undefined ? null : (c.champ_win_rate ?? c.win_rate) - was.win_rate,
         tier_was: c.build ? null : (was?.tier ?? null),
         patch_mark: marks?.[c.name] ?? null,
+        // Build badges follow the live patch's builds, so only with it in view.
+        badges: picked.has(live) ? (badges?.[c.build ? `${c.name}:${c.build}` : c.name] ?? null) : null,
         games: one === live && activeBracket === "all" && g != null ? Math.round(g * (c.build_share ?? 1)) : null,
         archetype: (tags[c.name] ?? [])
           .filter((t) => tagInfo[t]?.kind !== "play")
@@ -277,6 +282,7 @@ export default function ChampionTiers({
     activeBracket,
     brackets,
     marks,
+    badges,
     bracketsHere,
     borrowed,
     splits,

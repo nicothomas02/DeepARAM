@@ -230,3 +230,4 @@ dashboard/data/
 data/analysis/archive_aggregates.json
 data/analysis/game_length.json
 apps/native/readers/parity/target/
+.deps-cache/
