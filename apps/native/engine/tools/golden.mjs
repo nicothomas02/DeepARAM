@@ -3,6 +3,8 @@
 // engine_cli replays calls.jsonl and must print outs.jsonl byte for byte (tests/golden_test.cpp, CI parity job).
 //
 //   node apps/native/engine/tools/golden.mjs --feeds <dir> --out <dir> [--games 2] [--seed 1] [--steps archive.json]
+//     [--engine <engine.js>] [--wasm <deeparam_engine.wasm>]   (--wasm: the served engine's C++ swap, awaited;
+//                             e.g. --engine web/public/engine/build-engine.js --wasm web/public/engine/cpp/deeparam_engine.wasm)
 //     [--calls more.jsonl]   (extra {"fn", "args"} lines with the same placeholders, e.g. the archive's offers as
 //                             rankAugments / rerollAdvice calls; any function in FNS below)
 //
@@ -27,6 +29,7 @@ const SEED = Number(opt("seed", 1));
 const STEPS = opt("steps");
 const CALLS = opt("calls");
 const ENGINE = opt("engine", join(repo, "apps/desktop/ui/engine.js"));
+const WASM = opt("wasm");
 if (!FEEDS || !OUT) throw new Error("usage: golden.mjs --feeds <dir> --out <dir>");
 
 export const FEED_NAMES = ["overlay", "damage-types", "augment-picks", "team-fit", "mechanism-profiles", "why-best"];
@@ -34,8 +37,13 @@ const feeds = Object.fromEntries(FEED_NAMES.map((n) => [n, JSON.parse(readFileSy
 
 // The engine as the apps load it, plus the champion-select scoring (lib/team-fit-score.ts) the native engine also serves.
 // Web globals a WebAssembly stand-in (tools/wasm_shim.mjs) needs; the TS bundle uses none.
-const ctx = vm.createContext({ TextEncoder, TextDecoder, atob, console });
+const ctx = vm.createContext({ TextEncoder, TextDecoder, atob, console, ...(WASM ? { DEEPENGINE_WASM_BINARY: new Uint8Array(readFileSync(WASM)) } : {}) });
 vm.runInContext(readFileSync(ENGINE, "utf8"), ctx);
+if (ctx.DeepEngineReady) {
+  const impl = await ctx.DeepEngineReady;
+  console.log(`golden: served engine runs ${impl} (C++ ${ctx.DeepEngine.NATIVE_ENGINE ?? "not loaded"})`);
+  if (WASM && impl !== "cpp") throw new Error("--wasm given but the C++ engine did not load");
+}
 const tf = buildSync({ entryPoints: [join(repo, "web/src/lib/team-fit-score.ts")], bundle: true, format: "iife", globalName: "TeamFit", write: false, target: "es2020" });
 vm.runInContext(tf.outputFiles[0].text, ctx);
 const E = ctx.DeepEngine, TF = ctx.TeamFit;

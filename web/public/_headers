@@ -41,3 +41,11 @@
   Access-Control-Allow-Origin: *
 /data/previews.json
   Access-Control-Allow-Origin: *
+
+# The shared build engine and its C++ WebAssembly (scripts/build-engine.mjs), for apps that fetch them from another
+# origin. The engine asks for the .wasm with ?v=<engine version>, so a new engine never reads an old copy.
+/engine/build-engine.js
+  Access-Control-Allow-Origin: *
+/engine/cpp/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

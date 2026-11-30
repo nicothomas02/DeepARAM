@@ -6,9 +6,9 @@ name: C++ engine parity
 on:
   push:
     branches: [main]
-    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", ".github/workflows/engine-parity.yml"]
+    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
   pull_request:
-    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", ".github/workflows/engine-parity.yml"]
+    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
   schedule:
     - cron: "40 8 * * *"
   workflow_dispatch:
@@ -69,12 +69,30 @@ jobs:
           node apps/native/engine/tools/selfplay_corpus.mjs "$sp/corpus" "$sp/c"
           build/engine/engine_cli --data "$sp/c/feeds" --in "$sp/c/calls.jsonl" --expect "$sp/c/outs.jsonl" --time
           node apps/native/engine/tools/wasm_replay.mjs build/engine-wasm/deeparam_engine.js "$sp/c/feeds" "$sp/c/calls.jsonl" "$sp/c/outs.jsonl"
+      # The served engine (web/public/engine/build-engine.js) carries the committed C++ WebAssembly: it must be this
+      # source's build byte for byte (apps/native/engine/tools/publish-wasm.sh) and answer like the TS bundle.
+      - name: Served engine (committed WebAssembly)
+        id: served
+        continue-on-error: ${{ env.PARITY_GATING != 'true' }}
+        run: |
+          cmp build/engine-wasm/deeparam_engine.wasm web/public/engine/cpp/deeparam_engine.wasm
+          cmp build/engine-wasm/deeparam_engine.js web/public/engine/cpp/deeparam_engine.js
+          d="$RUNNER_TEMP/served"
+          (cd web && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$d/feeds")
+          node apps/native/engine/tools/golden.mjs --feeds "$d/feeds" --out "$d/ts" --games 1
+          node apps/native/engine/tools/golden.mjs --feeds "$d/feeds" --out "$d/cpp" --games 1 \
+            --engine web/public/engine/build-engine.js --wasm web/public/engine/cpp/deeparam_engine.wasm
+          cmp "$d/ts/outs.jsonl" "$d/cpp/outs.jsonl" && echo "served engine: $(wc -l < "$d/ts/outs.jsonl") answers identical"
       - name: Parity summary
         if: always()
         shell: bash
         run: |
           ts=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' web/src/lib/engine/build-engine.ts | head -1)
           cpp=$(sed -nE 's/.*ENGINE_VERSION = "([^"]+)".*/\1/p' apps/native/engine/src/core.cpp | head -1)
+          if [ "${{ steps.served.outcome }}" = "failure" ]; then
+            echo "::warning::The served engine's committed WebAssembly is stale or differs: run apps/native/engine/tools/publish-wasm.sh (it keeps answering TS until the versions match)."
+            echo "### Served engine: committed WebAssembly stale or different" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "${{ steps.parity.outcome }}" = "success" ] && [ "${{ steps.selfplay.outcome }}" != "failure" ]; then
             echo "### C++ engine parity: identical (TS $ts, C++ $cpp)" >> "$GITHUB_STEP_SUMMARY"
           else
@@ -112,6 +130,20 @@ jobs:
           (cd web && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/p/feeds")
           node apps/native/engine/tools/golden.mjs --feeds "$RUNNER_TEMP/p/feeds" --out "$RUNNER_TEMP/p/golden" --games 1
           build/engine/Release/engine_cli.exe --data "$RUNNER_TEMP/p/feeds" --in "$RUNNER_TEMP/p/golden/calls.jsonl" --expect "$RUNNER_TEMP/p/golden/outs.jsonl" --time
+      # The served engine (web/public/engine/build-engine.js) carries the committed C++ WebAssembly: it must be this
+      # source's build byte for byte (apps/native/engine/tools/publish-wasm.sh) and answer like the TS bundle.
+      - name: Served engine (committed WebAssembly)
+        id: served
+        continue-on-error: ${{ env.PARITY_GATING != 'true' }}
+        run: |
+          cmp build/engine-wasm/deeparam_engine.wasm web/public/engine/cpp/deeparam_engine.wasm
+          cmp build/engine-wasm/deeparam_engine.js web/public/engine/cpp/deeparam_engine.js
+          d="$RUNNER_TEMP/served"
+          (cd web && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$d/feeds")
+          node apps/native/engine/tools/golden.mjs --feeds "$d/feeds" --out "$d/ts" --games 1
+          node apps/native/engine/tools/golden.mjs --feeds "$d/feeds" --out "$d/cpp" --games 1 \
+            --engine web/public/engine/build-engine.js --wasm web/public/engine/cpp/deeparam_engine.wasm
+          cmp "$d/ts/outs.jsonl" "$d/cpp/outs.jsonl" && echo "served engine: $(wc -l < "$d/ts/outs.jsonl") answers identical"
       - name: Parity summary
         if: always()
         shell: bash
