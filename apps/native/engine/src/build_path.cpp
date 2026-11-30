@@ -1233,7 +1233,7 @@ struct BpItem {
 // TS: Lord Dominik's (3036) is listed twice (armor, then hp); breakpoints() keeps one row and moves it to hp only when
 // the armor check failed and the hp one passed (Object.assign keeps the row's key order).
 const std::vector<BpItem> BP_ITEMS{{3036, "armor", "ad"}, {3033, "armor", "ad"}, {6694, "armor", "ad"}, {3071, "armor", "ad"}, {3135, "mr", "ap"},
-                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"},    {4637, "hp", "ap"}};
+                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"}};
 double grow_stat(double base_, double per, double lvl) { return base_ + per * (lvl - 1) * (0.7025 + 0.0175 * (lvl - 1)); }
 const Val& PEN_DATA() {
   static const Val v = data("pen-breakpoints");
