@@ -296,5 +296,7 @@
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "像真实玩家一样打团：反应有延迟，时机和判断不完美，也不知道接下来会发生什么。默认选项。",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "关闭所有真实性因素的纯计算，例如完美的装备时机（中娅恰好挡在致命一击上）。最适合比较原始数值。",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1：真实战斗（攻击频率来自真实对局，技能会被躲开，敌方技能会落空）；0：简单计算，利用每个攻击时机，每次攻击都命中",
+ "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "真实的中娅：一看到生命值低于最大值的这一比例就按下",
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "真实的中娅：从看到生命值这么低到按下的秒数（平均）",
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0：连续时间；30：League 服务器刻（动作在刻上开始，在两刻之间结束的动作在下一刻完成）"
 }

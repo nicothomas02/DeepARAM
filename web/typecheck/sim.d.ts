@@ -485,7 +485,7 @@ interface SimEvHeal { k: "heal"; t: number; a?: number; tot?: number }
 interface SimEvShield { k: "shield"; t: number; s: string; a: number; l?: number }
 interface SimEvSelf { k: "self" | "death"; t: number; hp: number; max: number; tk: number; mt: number; ab?: number; sh?: number }
 /** Death defied (Anivia's egg, Sion, Zac...) or a revive: no Health of its own. */
-interface SimEvMark { k: "defy" | "revive"; t: number; hp?: undefined; max?: undefined; tk?: undefined; mt?: undefined; ab?: undefined; sh?: undefined }
+interface SimEvMark { k: "defy" | "revive"; t: number }
 interface SimEvSpawn { k: "spawn"; t: number; u: number; x: string; a?: number; hp: number; max: number }
 /** uid, x, y for everyone standing; uid -1 is the champion. */
 interface SimEvPos { k: "pos"; t: number; p: number[] }
@@ -555,7 +555,10 @@ interface SimFight {
   procs: SimEvProc[];
   cc: SimEvCc[];
   kills: SimEvKill[];
-  self: (SimEvSelf | SimEvMark)[];
+  /** Health samples, in time order. */
+  self: SimEvSelf[];
+  /** Death defied or a revive. */
+  marks: SimEvMark[];
   spawns: Map<number, SimEvSpawn>;
   focus: SimEvFocus[];
   numbers: SimNumber[];
@@ -703,4 +706,90 @@ interface SimReplayElements {
   trackCanvas: HTMLCanvasElement;
   video: HTMLVideoElement;
   volume: HTMLInputElement;
+}
+
+// ---------------------------------------------------------------- sim-panel.js
+
+/** `--champ … --json`: the builds simulated or found, best first. */
+interface SimBuildsResult {
+  builds: { build: SimBuild; summary: SimSummary }[];
+}
+
+/** The fight the panel shows: a loaded trace, or a build put into the slots before it is simulated. */
+interface SimPanelTrace {
+  build: { items: { key: string }[]; augments: { key: string }[] };
+  fight: SimTraceFight;
+  patch?: string;
+  simple?: boolean;
+}
+
+type SimPanelStat = "hp" | "armor" | "mr" | "damage_share";
+
+/** A chosen enemy: its champion, changed stats, items and augments. */
+interface SimPanelPick {
+  id: string;
+  stats: Partial<Record<SimPanelStat, number>>;
+  items: string[];
+  augs: string[];
+}
+
+/** A simulated build offered to The Kitchen. */
+interface SimKitchenBuild {
+  champion: string;
+  items: string[];
+  augments: string[];
+  sim: { mode: string; mean_dps: number; survival_rate: number; time_alive: number };
+}
+
+/** /data/sim-builds.json: the champion page's recommended build, by item and augment number. */
+interface SimRecBuilds {
+  champions: Record<string, { items: number[]; augments: number[] }>;
+}
+
+/** The site's bot check (Cloudflare Turnstile). */
+interface SimTurnstile {
+  render(el: HTMLElement, opts: { sitekey: string; appearance: string; callback: (token: string) => void; "error-callback": () => void }): string;
+  remove(id: string): void;
+}
+
+interface Window {
+  turnstile?: SimTurnstile;
+}
+
+/** The panel's elements by id; the null ones are added by the panel itself or only on some pages. */
+interface SimPanelElements {
+  simStatus: HTMLDivElement;
+  runBuild: HTMLButtonElement;
+  findBest: HTMLButtonElement;
+  patchSel: HTMLSelectElement;
+  modeSel: HTMLSelectElement;
+  fightPair: HTMLSpanElement;
+  buildTitle: HTMLHeadingElement;
+  buildBox: HTMLFieldSetElement;
+  enemyDetail: HTMLDivElement;
+  advGrid: HTMLDivElement;
+  enemyCards: HTMLFieldSetElement | null;
+  dummyNote: HTMLParagraphElement | null;
+  set_target_hp: HTMLInputElement | null;
+  emodePick: HTMLInputElement;
+  emodeDummy: HTMLInputElement;
+  fightBox: HTMLFieldSetElement;
+  castBox: HTMLFieldSetElement | null;
+  comboInput: HTMLInputElement | null;
+  advCount: HTMLSpanElement;
+  advDialog: HTMLDialogElement;
+  advTitle: HTMLHeadingElement;
+  advBtn: HTMLButtonElement;
+  advApply: HTMLButtonElement;
+  advCancel: HTMLButtonElement;
+  submitBox: HTMLDivElement;
+  submitCheck: HTMLDivElement | null;
+  kitchenBtn: HTMLButtonElement;
+  kitchenForm: HTMLFormElement;
+  kitchenNote: HTMLSpanElement;
+  kitchenTitle: HTMLInputElement;
+  kitchenDesc: HTMLTextAreaElement;
+  kitchenSend: HTMLButtonElement;
+  kitchenCancel: HTMLButtonElement;
+  alts: HTMLDivElement;
 }

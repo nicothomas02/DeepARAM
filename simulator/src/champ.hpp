@@ -75,10 +75,20 @@ struct Ability {
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
     bool toggle = false; // switched on while enemies are in reach (Singed Q, Karthus E, Amumu W)
+    // A placed toggle (Anivia R): the area stays where it was put, deals placedForming of its damage while it
+    // forms (placedForm seconds) and placedFormed after; it ends when no enemy has been in it for a second, you
+    // are hard crowd controlled, walk beyond placedTether, or can't pay placedDrain mana a second, and its
+    // cooldown starts then.
+    bool placed = false;
+    double placedForm = 0, placedForming = 1, placedFormed = 1, placedTether = 1e9, placedDrain = 0;
     double trail = 0;    // > 0: an aura that also lingers this long where you walked (Singed Q's cloud)
     double linger = 0;   // > 0: an aura's damage keeps ticking this long after a target leaves it (poison)
     int onhitEvery = 0; // > 0: a passive that procs on every Nth attack instead of a cast
     int casts = 1;      // casts per cooldown, each granting after-ability passive charges (Riven Q: 3)
+    // A chain: with recastGap set, the casts are separate (Riven Q: League wiki, 0.3125 s apart within 4 s of
+    // the one before), each dealing its share of the hits; crowd control comes on the last; the cooldown starts
+    // after the last cast or when the window runs out.
+    double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
@@ -174,6 +184,7 @@ struct Passive {
     bool perTarget = false;
     int charges = 1, maxCharges = 1;  // AfterAbility: empowered attacks per cast, and how many can be stored
     bool aoe = false;       // also hits enemies near the target
+    double lineLength = 0, lineWidth = 0, lineAngle = 0;  // > 0: instead hits enemies in a wave from you through the target (Kayle's Aflame)
     double belowHp = 0;     // only against targets below this share of their max Health
     double abilityCdr = 0;  // seconds off its current cooldown whenever an ability cast hits (Galio)
     double restore = 0;     // mana or energy it gives back when it procs (Ambessa)
@@ -290,6 +301,10 @@ struct Rules {
     // 1: realistic fights (attack rates measured from real games, skillshots that get dodged, enemy abilities
     // that miss); 0: a simple calculation where every attack window is used and every hit lands, both ways.
     double realistic = 1;
+    // Realistic Zhonya's (no foresight): the player presses it once their Health is seen under stasisHp of its
+    // maximum, stasisReact seconds later on average (0.5-1.5x); a hit that kills before then kills. Simple mode
+    // keeps the perfect Stasis on the exact killing hit.
+    double stasisHp = 0.3, stasisReact = 0.35;
     // Enemies cast their own abilities: their damage partly arrives as those abilities' hits (on
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;

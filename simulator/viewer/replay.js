@@ -239,7 +239,7 @@
     // A fight that ends with your death plays on for a few seconds after it (the enemies dance).
     const end = ev.find((e) => e.k === "end");
     const f = /** @type {SimFight} */ ({ duration: Math.max(tr.fight.duration, end ? end.t : 0), length: tr.fight.duration, engage: tr.fight.engage_at, maxHp: tr.fight.max_hp, events: ev,
-      casts: [], attacks: [], procs: [], cc: [], kills: [], self: [], spawns: new Map(), focus: [], numbers: [],
+      casts: [], attacks: [], procs: [], cc: [], kills: [], self: [], marks: [], spawns: new Map(), focus: [], numbers: [],
       ecc: [], heals: [], shields: [], toggles: [],
       damage: [], death: null, pos: [], geo: {}, poros: [], summons: [], sattacks: [], enemyCasts: new Map(), positional: false });
     for (const a of tr.abilities || []) f.geo[a.slot] = a;
@@ -263,7 +263,8 @@
         case "shield": f.shields.push(e); break;
         case "self": f.self.push(e); break;
         case "death": f.death = e; f.self.push(e); break;
-        case "defy": case "revive": f.self.push(e); break;
+        // Defy and revive marks carry no Health, so they stay out of the Health samples.
+        case "defy": case "revive": f.marks.push(e); break;
         case "spawn": f.spawns.set(e.u, e); break;
         case "pos": {
           // Where everyone stands: uid, x, y triples in game units; uid -1 is you.
@@ -555,16 +556,15 @@
     let lo = 0, hi = S.length;  // first sample after time
     while (lo < hi) { const mid = (lo + hi) >> 1; if (S[mid].t <= time) lo = mid + 1; else hi = mid; }
     const prev = lo > 0 ? S[lo - 1] : null, next = lo < S.length ? S[lo] : null;
-    // A defy or revive mark has no Health of its own, so until the next sample the numbers read as undefined.
     if (prev) {
-      s.selfHp = /** @type {number} */ (prev.hp);
+      s.selfHp = prev.hp;
       s.shield = prev.sh || 0;
       s.taken = prev.tk || 0;
       s.mitigated = prev.mt || 0;
       s.shielded = prev.ab || 0;
       if (next && next.t > prev.t) {
         const k = (time - prev.t) / (next.t - prev.t);
-        s.selfHp = /** @type {number} */ (prev.hp) + (/** @type {number} */ (next.hp) - /** @type {number} */ (prev.hp)) * k;
+        s.selfHp = prev.hp + (next.hp - prev.hp) * k;
         s.shield = (prev.sh || 0) + ((next.sh || 0) - (prev.sh || 0)) * k;
         if (next.tk !== undefined) s.taken += (next.tk - s.taken) * k;
         if (next.mt !== undefined) s.mitigated += (next.mt - s.mitigated) * k;
@@ -1697,7 +1697,7 @@
     // Your HP line.
     tg.strokeStyle = "#f0605a"; tg.lineWidth = 1.5 * dpr; tg.beginPath();
     tg.moveTo(0, H * 0.1);
-    for (const e of fight.self) tg.lineTo(X(e.t), H * (0.1 + 0.8 * (1 - /** @type {number} */ (e.hp) / fight.maxHp)));  // NaN at a defy or revive mark: skipped
+    for (const e of fight.self) tg.lineTo(X(e.t), H * (0.1 + 0.8 * (1 - e.hp / fight.maxHp)));
     tg.stroke();
     for (const c of fight.casts) {
       tg.fillStyle = SLOT_COLORS[c.s];
@@ -1990,7 +1990,7 @@
     fight.announcer = fight.announcer || announcerLines(fight);
     for (const a of fight.announcer) if (at(a)) announce(a.line);
     const hellbent = trace && trace.build && (trace.build.augments || []).some((a) => a.key === "hellbent");
-    if (hellbent) for (const e of fight.self) if (e.k === "revive" && at(e)) playMapSound(C.revive, 0.8);
+    if (hellbent) for (const e of fight.marks) if (e.k === "revive" && at(e)) playMapSound(C.revive, 0.8);
     for (const w of fight.poros) {
       if (at(w)) playMapSound(C.poro, 0.45);
       if (w.f && at({ t: w.t + (w.fl || 0) })) playMapSound(C.porohit, 0.6);

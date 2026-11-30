@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Is a patch due within 9 days?
@@ -42,7 +42,7 @@ jobs:
           soon = [p for p in s["patches"] if 0 <= (datetime.date.fromisoformat(p["date"]) - today).days <= 9]
           print("run=" + ("true" if soon else "false"))
           PY
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: github.event_name != 'schedule' || steps.due.outputs.run == 'true'
         with:
           node-version: 22
@@ -56,7 +56,7 @@ jobs:
       - name: Step table
         if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
         run: cat "$RUNNER_TEMP/rehearsal/summary.md" >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
         with:
           name: patch-rehearsal

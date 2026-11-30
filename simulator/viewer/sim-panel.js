@@ -2,14 +2,19 @@
 // re-run the simulator in a Web Worker (sim-worker.js) and replay the new fight.
 (() => {
   "use strict";
-  const $ = (id) => document.getElementById(id);
+  /** @template {keyof SimPanelElements} K @param {K} id @returns {SimPanelElements[K]} */
+  const $ = (id) => /** @type {SimPanelElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
+  // The replay (replay.js) loads first and sets window.ReplayViewer.
+  const RV = () => /** @type {SimReplayViewer} */ (window.ReplayViewer);
   const DUMMY_KEYS = ["fixed_target", "target_hp", "target_armor", "target_mr", "dummy_hp"];
   // The Fight box shows the four settings most people change; the rest sit under "Advanced settings", by topic.
   const BASIC_KEYS = ["level", "enemy_level", "until_death", "enemy_damage_scale"];
   const WHOLE_KEYS = ["level", "enemy_level", "until_death", "on_fire", "random_respawn", "team_size", "fixed_target", "combo_order"];  // integer steps
   // Allowed range of the number fields that have one; a typed value outside it snaps back in.
+  /** @type {Record<string, [number, number]>} */
   const RANGES = { level: [1, 18], enemy_level: [1, 18], enemy_damage_scale: [0.1, 5], team_size: [1, 5] };
-  const inRange = (key, v) => (RANGES[key] ? Math.min(RANGES[key][1], Math.max(RANGES[key][0], v)) : v);
+  const inRange = (/** @type {string} */ key, /** @type {number} */ v) => (RANGES[key] ? Math.min(RANGES[key][1], Math.max(RANGES[key][0], v)) : v);
+  /** @type {[string, string[]][]} */
   const ADVANCED = [
     ["Fight length", ["fight_cap", "fight_mean", "fight_sd", "fight_min", "fight_max", "engage_min", "engage_max"]],
     ["Crowd control on you", ["cc_scale", "cc_min", "cc_max"]],
@@ -18,6 +23,7 @@
     ["Training dummy", ["target_hp", "target_armor", "target_mr", "dummy_hp"]],
   ];
   // Short names for the settings; the engine's own description shows under each in small print.
+  /** @type {Record<string, string>} */
   const LABELS = {
     level: "Your level", enemy_level: "Enemy level", until_death: "Fight lasts", enemy_damage_scale: "Enemy damage ×",
     team_size: "Number of enemies", fight_cap: "Time limit (s)", fight_mean: "Usual length (s)", fight_sd: "Length spread (s)",
@@ -30,17 +36,23 @@
     random_respawn: "Next enemy",
   };
   // Settings that are a choice rather than a number.
+  /** @type {Record<string, [number, string][]>} */
   const CHOICES = {
     until_death: [[1, "Until you fall"], [0, "A usual fight length"]],
     combo_order: [[1, "Recommended combo"], [0, "Strongest first"]],
     on_fire: [[0, "Off"], [1, "On"]],
     random_respawn: [[1, "A new random champion"], [0, "The same champion"]],
   };
+  /** @type {[SimPanelStat, string, number][]} */
   const ENEMY_STATS = [
     ["hp", "HP", 1], ["armor", "Armor", 1], ["mr", "MR", 1], ["damage_share", "Dmg share", 0.01],
   ];
 
-  let meta = null, champ = null, trace = null, busy = false;
+  // meta is null until the engine lists its data, and champ and trace until the first replay loads; every use waits for them.
+  let meta = /** @type {SimMeta} */ (/** @type {unknown} */ (null));
+  let champ = /** @type {SimIndexChampion} */ (/** @type {unknown} */ (null));
+  let trace = /** @type {SimPanelTrace} */ (/** @type {unknown} */ (null));
+  let busy = false;
   // What the simulator measures and Optimize looks for (MODES in replay.js).
   let mode = "damage";
   // Live patch by default; PBE runs the same model on the test server's numbers (data/pbe).
@@ -55,8 +67,9 @@
   try { if (localStorage.getItem(FIGHT_KEY) === "simple") fight = "simple"; } catch (e) { /* storage blocked */ }
   const fightSupported = () => !!meta && meta.settings.some((x) => x.key === "realistic");
   const simple = () => fight === "simple" && fightSupported();
-  const fightButtons = () => [...document.querySelectorAll("#fightSeg button")];
-  const CONTROLS = ["runBuild", "findBest", "patchSel", "modeSel"];
+  const fightButtons = () => /** @type {HTMLButtonElement[]} */ ([...document.querySelectorAll("#fightSeg button")]);
+  const CONTROLS = /** @type {const} */ (["runBuild", "findBest", "patchSel", "modeSel"]);
+  /** @param {boolean} on */
   function lock(on) {
     for (const b of CONTROLS) $(b).disabled = on;
     for (const b of fightButtons()) b.disabled = on;
@@ -67,29 +80,43 @@
   }
   // The PBE patch's best builds (replay-data/pbe/best-builds.json), by champion id in lower case:
   // what the build slots start from on the PBE patch until you simulate something yourself.
-  let pbeBest = null, custom = false;
+  /** @type {Record<string, SimBuild> | null} */
+  let pbeBest = null;
+  let custom = false;
+  /** @type {SimPanelPick[] | null} */
   let picks = null; // five enemies [{id, stats:{hp, armor, mr, damage_share}, items:[], augs:[]}]; the first team_size fight
+  /** @type {Record<string, string>} */
   const combos = {};  // champion id -> combo the user typed
   // Mayhem extras on top of the build (data/headliners.json, sent as --extra-augs): the game's headliner
   // (one per match: K/DA and Superfans add a 5th augment, Superfans and K'Sante's sticker raise the level cap,
   // Pentakill empowers abilities, HEARTSTEEL puts members' stickers on augment cards), and stat anvils bought
   // in the shop (750 gold each, one shard picked from each).
   let headliner = "", anyAugs = false;
-  const empower = [], stickers = [], anvils = [];
+  /** @type {string[]} */
+  const empower = [];
+  /** @type {string[]} */
+  const stickers = [];
+  /** @type {string[]} */
+  const anvils = [];
   const MAX_ANVILS = 8;
+  /** @type {Map<string, SimMetaEnemy>} */
   const enemyById = new Map();
 
   // ---------- worker ----------
+  /** @type {Worker | null} */
   let worker = null;
+  /** @type {Map<number, (r: SimWorkerResult) => void>} */
   const pending = new Map();
   let nextId = 1;
+  /** @param {string[]} args @returns {Promise<SimWorkerResult>} */
   function call(args) {
     return new Promise((resolve) => {
       const id = nextId++;
       pending.set(id, resolve);
-      worker.postMessage({ id, args });
+      /** @type {Worker} */ (worker).postMessage({ id, args });
     });
   }
+  /** @param {string} text @param {string} [kind] */
   function status(text, kind) {
     const el = $("simStatus");
     el.textContent = text;
@@ -97,7 +124,7 @@
   }
   try {
     worker = new Worker("sim-worker.js?v=" + (window.REPLAY_VERSION || "0"));
-    worker.onmessage = (e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };
+    worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };
     worker.onerror = () => status(T("The simulator couldn't start in this browser. The replays above still work."), "err");
     window.I18N.ready.then(loadMeta).then((ok) => { if (ok) status(T("Change anything below, then simulate. Changed values are marked with a dot.")); });
   } catch (e) {
@@ -109,7 +136,7 @@
     lock(true);
     const best = patch === "pbe" && !pbeBest
       ? fetch("replay-data/pbe/best-builds.json?v=" + (window.REPLAY_VERSION || "0")).then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
+        .then((/** @type {{champions: {champion: string, build: SimBuild}[]} | null} */ d) => {
           pbeBest = {};
           for (const c of (d && d.champions) || []) pbeBest[c.champion.toLowerCase()] = c.build;
         }).catch(() => {})
@@ -133,8 +160,8 @@
       return true;
     });
   }
-  $("patchSel").addEventListener("change", (e) => {
-    patch = e.target.value;
+  $("patchSel").addEventListener("change", () => {
+    patch = $("patchSel").value;
     loadMeta().then((ok) => {
       if (!ok) return;
       status(patch === "pbe"
@@ -146,7 +173,7 @@
   for (const b of fightButtons())
     b.addEventListener("click", () => {
       if (busy || b.dataset.fight === fight) return;
-      fight = b.dataset.fight;
+      fight = /** @type {string} */ (b.dataset.fight);
       try { localStorage.setItem(FIGHT_KEY, fight); } catch (e) { /* the pick lasts until the page closes */ }
       showFight();
       if (meta && champ) run(true);  // the build in the slots, fought the new way
@@ -156,10 +183,10 @@
     if (simple() && champ && !custom && !busy) run(true);
   }
 
-  $("modeSel").addEventListener("change", (e) => {
-    mode = e.target.value;
-    window.ReplayViewer.setMode(mode);
-    const label = window.ReplayViewer.modes[mode].label;
+  $("modeSel").addEventListener("change", () => {
+    mode = $("modeSel").value;
+    RV().setMode(mode);
+    const label = RV().modes[mode].label;
     status(mode === "damage"
       ? T("Optimizing for damage: Optimize looks for the build with the most damage per second.")
       : T("Optimizing for {mode}: Simulate shows it per fight, and Optimize looks for the build with the most per fight.", { mode: label }));
@@ -187,7 +214,7 @@
   // The enemy a shared build is simulated against, the same for every champion so a link always gives the
   // same fight: Ashe (the most picked enemy) with her most popular build, and Teemo for Ashe herself.
   const SURVIVAL = { enemy: "Ashe", fallback: "Teemo" };
-  const survivalEnemy = (id) => (id.toLowerCase() === SURVIVAL.enemy.toLowerCase() ? SURVIVAL.fallback : SURVIVAL.enemy);
+  const survivalEnemy = (/** @type {string} */ id) => (id.toLowerCase() === SURVIVAL.enemy.toLowerCase() ? SURVIVAL.fallback : SURVIVAL.enemy);
   // A shared build link (#Jinx&items=…&augs=…) loads that build into the slots and simulates it, once,
   // against that enemy.
   function runLinked() {
@@ -198,13 +225,14 @@
     custom = true;
     fillFromTrace();
     const foe = survivalEnemy(champ.id);
-    picks = [withBuild({ id: foe, stats: {} }), ...picks.filter((p) => p.id !== foe)].slice(0, 5);
+    picks = [withBuild({ id: foe, stats: {} }), .../** @type {SimPanelPick[]} */ (picks).filter((p) => p.id !== foe)].slice(0, 5);  // fillFromTrace just set them
     $("emodePick").checked = true;
     renderEnemies();
     run(true);
   }
 
   // ---------- build ----------
+  /** @param {{key: string, name: string, rarity?: string}[]} options @param {string | undefined} value @param {string} label */
   function select(options, value, label) {
     const s = document.createElement("select");
     s.setAttribute("aria-label", label);
@@ -213,10 +241,12 @@
     s.value = value || "";
     return s;
   }
-  function rarityName(r) { return T({ S: "Silver", G: "Gold", P: "Prismatic" }[r] || r.charAt(0).toUpperCase() + r.slice(1)); }
+  /** @param {string} r */
+  function rarityName(r) { return T(/** @type {Record<string, string>} */ ({ S: "Silver", G: "Gold", P: "Prismatic" })[r] || r.charAt(0).toUpperCase() + r.slice(1)); }
   // The augments a champion can be offered, sorted by name; ones the simulator can't model yet are marked.
   // Only the champion's Mayhem pool unless "Include augments outside its pool" is ticked (any = true); those
   // outside it are marked. Headliner pieces and stat shards never show here: they have their own rows.
+  /** @param {string} id @param {string[] | undefined} keep @param {boolean} any @returns {SimMetaEffect[]} */
   function augmentsFor(id, keep, any) {
     const c = meta.champions.find((x) => x.id.toLowerCase() === String(id).toLowerCase());
     const pool = new Set((c && c.augments) || []);
@@ -230,12 +260,13 @@
       })
       .sort((a, b) => a.name.localeCompare(b.name));
   }
-  const headlinerOf = (key) => (meta.headliners || []).find((h) => h.key === key) || null;
+  const headlinerOf = (/** @type {string} */ key) => (meta.headliners || []).find((h) => h.key === key) || null;
   const augmentSlots = () => (headlinerOf(headliner) || { augment_slots: 4 }).augment_slots;
   // Highest level the headliner allows (Superfans 21); K'Sante's sticker adds its level when the fight runs.
   const levelCap = () => (headlinerOf(headliner) || { level_cap: 18 }).level_cap;
+  /** @type {Record<string, string>} */
   const SLOT_OF = { heavy: "Q", power: "W", thrash: "E", doom: "R" };
-  const extrasOf = (tag) => meta.augments.filter((a) => a.headliner === tag)
+  const extrasOf = (/** @type {string} */ tag) => meta.augments.filter((a) => a.headliner === tag)
     .map((a) => ({ ...a, rarity: "", name: SLOT_OF[a.key] ? `${a.name} (${SLOT_OF[a.key]})` : a.name }));
   // The extras that go with this fight, in --extra-augs order.
   function extraAugs() {
@@ -255,11 +286,12 @@
     const items = build.items.map((i) => i.key);
     const bootKey = items.find((k) => boots.some((b) => b.key === k)) || "";
     const legKeys = items.filter((k) => k !== bootKey);
-    const row = (label, el) => {
+    const row = (/** @type {string} */ label, /** @type {HTMLElement} */ el) => {
       const r = document.createElement("div"); r.className = "slot-row";
       const l = document.createElement("span"); l.textContent = label;
       r.append(l, el); box.append(r);
     };
+    /** @template {HTMLElement} E @param {E} el @param {string} k @returns {E} */
     const kind = (el, k) => { el.dataset.kind = k; return el; };
     // The champion page's card build (the site's shared build engine), when the site serves it.
     const rec = document.createElement("div"); rec.className = "slot-row rec-row";
@@ -294,7 +326,7 @@
     // A champion never fights itself in Mayhem.
     for (const p of picks)
       if (p.id.toLowerCase() === champ.id.toLowerCase())
-        p.id = meta.enemies.find((e) => !picks.some((q) => q.id === e.id) && e.id.toLowerCase() !== champ.id.toLowerCase()).id;
+        p.id = /** @type {SimMetaEnemy} */ (meta.enemies.find((e) => !/** @type {SimPanelPick[]} */ (picks).some((q) => q.id === e.id) && e.id.toLowerCase() !== champ.id.toLowerCase())).id;
     renderEnemies();
   }
   function defaultCombo() {
@@ -302,7 +334,7 @@
     return (c && c.combo) || "";
   }
   function chosenBuild() {
-    const vals = (k) => [...$("buildBox").querySelectorAll(`select[data-kind="${k}"]`)].map((s) => s.value).filter(Boolean);
+    const vals = (/** @type {string} */ k) => [.../** @type {NodeListOf<HTMLSelectElement>} */ ($("buildBox").querySelectorAll(`select[data-kind="${k}"]`))].map((s) => s.value).filter(Boolean);
     return { items: vals("item"), augs: vals("aug") };
   }
   // Redraws the build rows (after the headliner or the pool switch changes) keeping what's picked.
@@ -315,6 +347,7 @@
   }
   // The champion page's recommended build (/data/sim-builds.json, the shared build engine): items and augments the
   // simulator models go into the slots and are simulated. Only on the site itself.
+  /** @type {Promise<SimRecBuilds | null> | null} */
   let recBuilds = null;
   async function loadRecommended() {
     if (!recBuilds) recBuilds = fetch("/data/sim-builds.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -323,11 +356,12 @@
     if (!b) { recBuilds = null; status(T("The recommended build isn't available here.")); return; }
     // Mayhem sells some items under their own ids (Hubris 126697, Rite of Ruin 123430): a base id on the card finds
     // that copy (any id from 100000 maps to id % 10000), after an exact match.
-    const base = (id) => (id >= 100000 ? id % 10000 : id);
+    const base = (/** @type {number} */ id) => (id >= 100000 ? id % 10000 : id);
+    /** @param {SimMetaEffect[]} list @param {number[]} ids */
     const byId = (list, ids, mayhemCopies = false) =>
-      ids.map((id) => list.find((x) => x.id === id && !x.headliner) ||
+      /** @type {SimMetaEffect[]} */ (ids.map((id) => list.find((x) => x.id === id && !x.headliner) ||
         (mayhemCopies ? list.find((x) => base(x.id) === base(id) && !x.headliner) : undefined))
-        .filter(Boolean).map((x) => x.key);
+        .filter(Boolean)).map((x) => x.key);
     const boots = new Set(meta.items.filter((i) => i.slot === "boots").map((i) => i.key));
     let items = byId(meta.items, b.items, true);
     const boot = items.find((k) => boots.has(k));
@@ -340,10 +374,12 @@
     run(true);
   }
   // Headliner, its pieces (Pentakill empowerments, HEARTSTEEL stickers) and stat anvils, under the augments.
+  /** @param {HTMLElement} box @param {(label: string, el: HTMLElement) => void} row */
   function renderExtras(box, row) {
     const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = T("Mayhem extras"); box.append(sub);
     const hl = document.createElement("select"); hl.setAttribute("aria-label", T("Headliner"));
     hl.add(new Option(T("No headliner"), ""));
+    /** @type {Record<string, string>} */
     const HL_NOTE = {
       kda: T("K/DA: a 5th augment"), superfans: T("Superfans: a 5th augment and level cap 21"),
       pentakill: T("Pentakill: two empowered abilities"), heartsteel: T("HEARTSTEEL: stickers on augment cards"),
@@ -359,6 +395,7 @@
       keepBuild();
     });
     row("H", hl);
+    /** @param {string} tag @param {string[]} list @param {number} count @param {(i: number) => string} label */
     const pieceRows = (tag, list, count, label) => {
       const opts = extrasOf(tag);
       for (let i = 0; i < count; i++) {
@@ -385,7 +422,7 @@
   // ---------- enemies ----------
   // The Enemies box holds how many enemies fight and how they're chosen; each chosen enemy's
   // champion, stats, items and augments sit under Advanced settings.
-  function enemyMode() { return document.querySelector('input[name="emode"]:checked').value; }
+  function enemyMode() { return /** @type {HTMLInputElement} */ (document.querySelector('input[name="emode"]:checked')).value; }
   for (const r of document.querySelectorAll('input[name="emode"]')) r.addEventListener("change", renderEnemies);
   const teamSize = () => {
     const s = meta && meta.settings.find((x) => x.key === "team_size");
@@ -399,7 +436,7 @@
     const size = meta.settings.find((s) => s.key === "team_size");
     if (size) {
       const f = field(size, false);
-      f.querySelector("input").addEventListener("change", renderEnemies);
+      /** @type {HTMLInputElement} */ (f.querySelector("input")).addEventListener("change", renderEnemies);
       box.append(f);
     }
     const mode = enemyMode();
@@ -422,7 +459,7 @@
   function dummyNote() {
     const p = $("dummyNote");
     if (!p || !meta) return;
-    const val = (k) => {
+    const val = (/** @type {string} */ k) => {
       const s = meta.settings.find((x) => x.key === k);
       return Math.round(fieldValues[k] !== undefined ? fieldValues[k] : s ? s.default : 0).toLocaleString();
     };
@@ -442,16 +479,20 @@
     p.append(b);
   }
   // Each enemy starts with its own most popular items and augments.
+  /** @param {string} id @returns {{items: string[], augs: string[]}} */
   function defaultBuild(id) {
-    const e = enemyById.get(String(id).toLowerCase()) || {};
-    return { items: (e.items || []).slice(), augs: (e.augments || []).slice() };
+    const e = enemyById.get(String(id).toLowerCase());
+    return { items: ((e && e.items) || []).slice(), augs: ((e && e.augments) || []).slice() };
   }
+  /** @param {{id: string, stats: SimPanelPick["stats"]}} pick @returns {SimPanelPick} */
   function withBuild(pick) { return Object.assign(pick, defaultBuild(pick.id)); }
-  const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const sameList = (/** @type {string[]} */ a, /** @type {string[]} */ b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  /** @param {SimPanelPick} pick */
   function changedBuild(pick) {
     const d = defaultBuild(pick.id);
     return { items: !sameList(pick.items, d.items), augs: !sameList(pick.augs, d.augs) };
   }
+  /** @param {SimPanelPick} pick */
   function changedPick(pick) {
     const c = changedBuild(pick);
     return Object.keys(pick.stats).length > 0 || c.items || c.augs;
@@ -487,13 +528,14 @@
       s.value = pick.id;
       s.addEventListener("change", () => { pick.id = s.value; pick.stats = {}; withBuild(pick); useChosen(); renderEnemyCards(); });
       const stats = document.createElement("div"); stats.className = "enemy-stats";
-      const base = enemyById.get(pick.id.toLowerCase()) || {};
+      // An enemy missing from the pool has no stats: each reads as undefined, so nothing counts as changed.
+      const base = /** @type {Record<SimPanelStat, number>} */ (enemyById.get(pick.id.toLowerCase()) || {});
       for (const [key, label, step] of ENEMY_STATS) {
         const l = document.createElement("label");
         l.append(T(label));
         const inp = document.createElement("input");
-        inp.type = "number"; inp.step = step; inp.min = 0;
-        inp.value = pick.stats[key] !== undefined ? pick.stats[key] : base[key];
+        inp.type = "number"; inp.step = String(step); inp.min = "0";
+        inp.value = String(pick.stats[key] !== undefined ? pick.stats[key] : base[key]);
         const markInput = () => inp.classList.toggle("changed", Math.abs(parseFloat(inp.value) - base[key]) > 1e-9);
         inp.addEventListener("input", () => {
           const v = parseFloat(inp.value);
@@ -503,6 +545,7 @@
         markInput();
         l.append(inp); stats.append(l);
       }
+      /** @param {string} label @param {{key: string, name: string, rarity?: string}[]} list @param {string[]} chosen @param {number} count */
       const gear = (label, list, chosen, count) => {
         const wrap = document.createElement("div"); wrap.className = "enemy-gear";
         const h = document.createElement("span"); h.textContent = T(label); wrap.append(h);
@@ -525,7 +568,9 @@
   }
 
   // ---------- fight settings ----------
+  /** @type {Record<string, number>} */
   const fieldValues = {};
+  /** @param {SimMetaSetting} s */
   function field(s, hint = true) {
     const wrap = document.createElement("div"); wrap.className = "field";
     const id = "set_" + s.key;
@@ -540,24 +585,26 @@
         const sm = document.createElement("small"); sm.textContent = words; l.append(sm);
       }
     }
+    /** @type {HTMLSelectElement | HTMLInputElement} */
     let inp;
     if (CHOICES[s.key]) {
       inp = document.createElement("select"); wrap.classList.add("has-select");  // :has(select) is too new for some browsers
-      for (const [v, name] of CHOICES[s.key]) inp.add(new Option(T(name), v));
+      for (const [v, name] of CHOICES[s.key]) inp.add(new Option(T(name), String(v)));
     } else {
       inp = document.createElement("input");
       inp.type = "number";
-      inp.step = WHOLE_KEYS.includes(s.key) ? 1 : Math.abs(s.default) <= 1 ? 0.05 : s.default >= 100 ? 10 : 1;
-      if (RANGES[s.key]) [inp.min, inp.max] = RANGES[s.key];
+      inp.step = String(WHOLE_KEYS.includes(s.key) ? 1 : Math.abs(s.default) <= 1 ? 0.05 : s.default >= 100 ? 10 : 1);
+      if (RANGES[s.key]) [inp.min, inp.max] = RANGES[s.key].map(String);
       // Leaving the field shows the value the fight will use.
-      inp.addEventListener("change", () => {
-        const v = parseFloat(inp.value);
-        inp.value = Number.isFinite(v) ? inRange(s.key, WHOLE_KEYS.includes(s.key) ? Math.round(v) : v) : s.default;
-        inp.dispatchEvent(new Event("input"));
+      const num = inp;
+      num.addEventListener("change", () => {
+        const v = parseFloat(num.value);
+        num.value = String(Number.isFinite(v) ? inRange(s.key, WHOLE_KEYS.includes(s.key) ? Math.round(v) : v) : s.default);
+        num.dispatchEvent(new Event("input"));
       });
     }
     inp.id = id;
-    inp.value = fieldValues[s.key] !== undefined ? fieldValues[s.key] : s.default;
+    inp.value = String(fieldValues[s.key] !== undefined ? fieldValues[s.key] : s.default);
     const mark = () => wrap.classList.toggle("changed", Math.abs(parseFloat(inp.value) - s.default) > 1e-9);
     inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", () => {
       const v = inRange(s.key, parseFloat(inp.value));
@@ -576,14 +623,14 @@
     const byKey = new Map(meta.settings.map((s) => [s.key, s]));
     const box = $("fightBox");
     box.querySelectorAll(".field, .sub").forEach((n) => n.remove());
-    for (const k of BASIC_KEYS) if (byKey.has(k)) box.append(field(byKey.get(k), false));  // short names only; Advanced settings explain each
+    for (const k of BASIC_KEYS) if (byKey.has(k)) box.append(field(/** @type {SimMetaSetting} */ (byKey.get(k)), false));  // short names only; Advanced settings explain each
     const grid = $("advGrid");
     grid.textContent = "";
     // realistic: the Fight switch up top. tick_hz: server ticks stay off on the site until the archive check backs them.
     const placed = new Set([...BASIC_KEYS, ...DUMMY_KEYS, "team_size", "realistic", "tick_hz"]);
     const groups = ADVANCED.map(([name, keys]) => {
       keys.forEach((k) => placed.add(k));
-      return [name, keys.filter((k) => byKey.has(k))];
+      return /** @type {[string, string[]]} */ ([name, keys.filter((k) => byKey.has(k))]);
     });
     // Settings the engine adds later still show up, in the first group.
     groups[0][1].push(...meta.settings.map((s) => s.key).filter((k) => !placed.has(k)));
@@ -592,7 +639,7 @@
       const lg = document.createElement("legend"); lg.textContent = T(name); fs.append(lg);
       if (keys.includes("combo_order")) fs.id = "castBox";
       if (!keys.length) continue;
-      for (const k of keys) fs.append(field(byKey.get(k)));
+      for (const k of keys) fs.append(field(/** @type {SimMetaSetting} */ (byKey.get(k))));
       grid.append(fs);
     }
     if (champ) renderCombo();
@@ -617,7 +664,7 @@
     });
     wrap.append(l, combo);
     box.prepend(wrap);
-    box.prepend(box.querySelector("legend"));
+    box.prepend(/** @type {HTMLLegendElement} */ (box.querySelector("legend")));
     mark();
   }
   // "Advanced settings (2 changed)", so changes hidden in the closed section aren't forgotten.
@@ -627,6 +674,7 @@
   }
 
   // Advanced settings open in a dialog and only count once applied: Cancel (or Esc) puts back what was there.
+  /** @type {{fields: Record<string, number>, combos: Record<string, string>, picks: SimPanelPick[] | null, emode: string} | null} */
   let advSnap = null;
   function openAdvanced() {
     if ($("advDialog").open) return;
@@ -635,6 +683,7 @@
     // Focus the heading, not the first field: a focused champion menu opens by itself on some browsers.
     $("advTitle").focus();
   }
+  /** @param {boolean} apply */
   function closeAdvanced(apply) {
     const snap = advSnap;
     advSnap = null;
@@ -644,7 +693,7 @@
       for (const k of Object.keys(combos)) delete combos[k];
       Object.assign(combos, snap.combos);
       picks = snap.picks;
-      document.querySelector(`input[name="emode"][value="${snap.emode}"]`).checked = true;
+      /** @type {HTMLInputElement} */ (document.querySelector(`input[name="emode"][value="${snap.emode}"]`)).checked = true;
       if (meta) buildFightForm();
     } else if (apply) status(T("Advanced settings applied. Simulate to see them."));
     countAdvanced();
@@ -657,20 +706,23 @@
   $("advDialog").addEventListener("cancel", (e) => { e.preventDefault(); closeAdvanced(false); });
 
   // ---------- running ----------
+  /** @param {boolean} withBuild @returns {string[]} */
   function args(withBuild) {
     const a = ["--champ", champ.id, "--json", "--trace", "/trace.json", ...patchArgs()];
     if (mode !== "damage") a.push("--metric", mode);
+    /** @type {[string, number][]} */
     const set = Object.entries(fieldValues).filter(([k]) => !DUMMY_KEYS.includes(k) || enemyMode() === "dummy");
     if (enemyMode() === "dummy") set.push(["fixed_target", 1]);
     if (simple()) set.push(["realistic", 0]);
     if (set.length) a.push("--set", set.map(([k, v]) => `${k}=${v}`).join(","));
     if (enemyMode() === "pick")
-      a.push("--team", picks.slice(0, teamSize()).map((p) => {
+      a.push("--team", /** @type {SimPanelPick[]} */ (picks).slice(0, teamSize()).map((p) => {
         const c = changedBuild(p);  // a changed build replaces the enemy's own
         return [p.id, ...Object.entries(p.stats).map(([k, v]) => `${k}=${v}`),
           ...(c.items ? ["items=" + p.items.join("+")] : []), ...(c.augs ? ["augs=" + p.augs.join("+")] : [])].join(":");
       }).join(","));
-    const combo = $("comboInput") ? $("comboInput").value : "";
+    const comboInput = $("comboInput");
+    const combo = comboInput ? comboInput.value : "";
     if (combo && combo !== defaultCombo()) {
       if (new Set(combo).size !== combo.length) throw new Error(T("Use each of Q, W, E and R at most once in the combo."));
       a.push("--combo", combo);
@@ -696,10 +748,12 @@
     }
     return a;
   }
+  /** @param {boolean} withBuild */
   async function run(withBuild) {
     if (busy || !meta) return;
+    /** @type {string[]} */
     let a;
-    try { a = args(withBuild); } catch (e) { status(e.message, "err"); return; }
+    try { a = args(withBuild); } catch (e) { status(/** @type {Error} */ (e).message, "err"); return; }
     busy = true;
     lock(true);
     const isSimple = simple();
@@ -712,20 +766,22 @@
       status((r.stderr || T("The simulation failed.")).replace(/^error:\s*/, ""), "err");
       return;
     }
+    /** @type {SimBuildsResult} */
     const res = JSON.parse(r.stdout);
+    /** @type {SimTrace} */
     const tr = JSON.parse(r.trace);
     tr.patch = patch;
     tr.simple = isSimple;
     const best = res.builds[0].summary;
-    const def = window.ReplayViewer.defaultTrace().summary.mean_dps;
+    const def = RV().defaultTrace().summary.mean_dps;
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
-    const M = window.ReplayViewer.modes[mode], fmt = window.ReplayViewer.modeValue;
-    const defSum = window.ReplayViewer.defaultTrace().summary;
+    const M = RV().modes[mode], fmt = RV().modeValue;
+    const defSum = RV().defaultTrace().summary;
     const defVal = mode === "damage" ? def : defSum[M.key];
     const where = (patch === "pbe" ? T("Done in {s} s on the PBE patch.", { s: secs }) : T("Done in {s} s.", { s: secs })) + " " +
       (isSimple ? T("Simple fight: every realism factor is off.") + " " : "");
     // The default setup is always a Realistic fight, so in Simple the comparison says so.
-    const defText = (v) => (isSimple ? T("The default setup averaged {v} in a Realistic fight.", { v }) : T("The default setup averaged {v}.", { v }));
+    const defText = (/** @type {string} */ v) => (isSimple ? T("The default setup averaged {v} in a Realistic fight.", { v }) : T("The default setup averaged {v}.", { v }));
     const after = T("The replay above now shows a typical fight with these settings.");
     const alive = best.time_alive.toFixed(1), dps = Math.round(best.mean_dps).toLocaleString();
     if (mode === "damage")
@@ -746,16 +802,18 @@
     offerKitchen({ champion: champ.id, items: res.builds[0].build.items, augments: res.builds[0].build.augments,
       sim: { mode, mean_dps: best.mean_dps, survival_rate: best.survival_rate, time_alive: best.time_alive } }, patch === "live", isSimple);
     showAlternatives(withBuild ? [] : res.builds);
-    window.ReplayViewer.showTrace(tr);
+    RV().showTrace(tr);
     trace = tr;
     fillFromTrace();
   }
   // ---------- The Kitchen ----------
   // A simulated build can be sent to The Kitchen with a title and a few words, by a signed-in visitor.
   // It goes into The Kitchen's review queue (POST /api/kitchen/submissions) and shows there once accepted.
+  /** @type {SimKitchenBuild | null} */
   let kitchen = null;
-  const entry = (list, key) => (meta && meta[list].find((e) => e.key === key)) || null;
+  const entry = (/** @type {"items" | "augments"} */ list, /** @type {string} */ key) => (meta && meta[list].find((e) => e.key === key)) || null;
   // Only Realistic fights go, so every build there is measured the same way.
+  /** @param {SimKitchenBuild | null} build @param {boolean} [live] @param {boolean} [isSimple] */
   function offerKitchen(build, live, isSimple) {
     $("submitBox").hidden = !build;
     kitchen = build && live && !isSimple ? build : null;
@@ -766,36 +824,45 @@
       : build && isSimple ? T("Only Realistic fights can go to The Kitchen.") : "";
   }
   // The site's bot check, when it's switched on: usually invisible, sometimes a box to tick under the button.
+  /** @type {string | null} */
   let checkWidget = null;
+  /** @returns {Promise<string>} */
   async function botCheck() {
+    /** @type {{siteKey?: string, script?: string}} */
     const cfg = await fetch("/api/bot-check").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     if (!cfg.siteKey) return "";
     if (!window.turnstile) {
       await new Promise((ok, fail) => {
         const s = document.createElement("script");
-        s.src = cfg.script; s.async = true; s.onload = ok;
+        s.src = /** @type {string} */ (cfg.script); s.async = true; s.onload = ok;
         s.onerror = () => fail(new Error(T("The bot check couldn't load. Try again in a moment.")));
         document.head.append(s);
       });
     }
     let box = $("submitCheck");
     if (!box) { box = document.createElement("div"); box.id = "submitCheck"; $("submitBox").append(box); }
-    if (checkWidget !== null) window.turnstile.remove(checkWidget);
+    // The script above sets window.turnstile.
+    const turnstile = /** @type {SimTurnstile} */ (window.turnstile);
+    if (checkWidget !== null) turnstile.remove(checkWidget);
+    const into = box;
     return new Promise((ok, fail) => {
-      checkWidget = window.turnstile.render(box, {
-        sitekey: cfg.siteKey, appearance: "interaction-only",
+      checkWidget = turnstile.render(into, {
+        sitekey: /** @type {string} */ (cfg.siteKey), appearance: "interaction-only",
         callback: ok,
         "error-callback": () => fail(new Error(T("The bot check didn't pass. Try again."))),
       });
     });
   }
   // The Kitchen's own messages come in English and are translated from its dictionary (/i18n/kitchen/).
+  /** @type {Promise<Record<string, string>> | null} */
   let kitchenDict = null;
+  /** @param {string} s */
   async function kitchenText(s) {
     if (window.I18N.lang === "en") return s;
     if (!kitchenDict) kitchenDict = fetch(`/i18n/kitchen/${window.I18N.lang}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     return (await kitchenDict)[s] || s;
   }
+  /** @param {string} text @param {{href: string, text: string}} [link] */
   function kitchenNote(text, link) {
     const n = $("kitchenNote");
     n.textContent = text;
@@ -809,6 +876,7 @@
     if (!kitchen) return;
     $("kitchenBtn").disabled = true;
     kitchenNote(T("Checking your account…"));
+    /** @type {{signedIn?: boolean}} */
     const acct = await fetch("/api/account", { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     $("kitchenBtn").disabled = false;
     if (!acct.signedIn) {
@@ -835,16 +903,18 @@
     kitchenNote(T("Sending…"));
     try {
       const check = await botCheck();
+      /** @type {SimKitchenBuild & {title: string, description: string, lang: string, item_ids: number[], augment_ids: number[], item_names: string[], augment_names: string[], check?: string}} */
       const body = {
         ...kitchen, title, description, lang: window.I18N.lang,
         // Ids for the names in other languages, and the English names, both in build order.
-        item_ids: kitchen.items.map((k) => entry("items", k)?.id).filter(Boolean),
-        augment_ids: kitchen.augments.map((k) => entry("augments", k)?.id).filter(Boolean),
-        item_names: kitchen.items.map((k) => entry("items", k)?.en).filter(Boolean),
-        augment_names: kitchen.augments.map((k) => entry("augments", k)?.en).filter(Boolean),
+        item_ids: /** @type {number[]} */ (kitchen.items.map((k) => entry("items", k)?.id).filter(Boolean)),
+        augment_ids: /** @type {number[]} */ (kitchen.augments.map((k) => entry("augments", k)?.id).filter(Boolean)),
+        item_names: /** @type {string[]} */ (kitchen.items.map((k) => entry("items", k)?.en).filter(Boolean)),
+        augment_names: /** @type {string[]} */ (kitchen.augments.map((k) => entry("augments", k)?.en).filter(Boolean)),
       };
       if (check) body.check = check;
       const r = await fetch("/api/kitchen/submissions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      /** @type {{error?: string}} */
       const b = await r.json().catch(() => ({}));
       if (r.status === 401) {
         kitchenNote(T("Sign in to send builds to The Kitchen."), { href: "/account", text: T("Sign in") });
@@ -857,12 +927,13 @@
       kitchen = null;
       kitchenNote(T("Sent! It shows in The Kitchen once it's approved."));
     } catch (err) {
-      kitchenNote(err.message || T("The Kitchen couldn't be reached. Try again in a moment."));
+      kitchenNote(/** @type {Error} */ (err).message || T("The Kitchen couldn't be reached. Try again in a moment."));
     } finally {
       $("kitchenSend").disabled = false;
     }
   });
 
+  /** @param {SimBuildsResult["builds"]} builds */
   function showAlternatives(builds) {
     const box = $("alts");
     box.textContent = "";
@@ -870,11 +941,11 @@
     if (builds.length < 2) return;
     const h = document.createElement("div"); h.className = "sub"; h.textContent = T("Other strong builds (click to load into the build slots)");
     box.append(h);
-    const name = (k, list) => (list.find((x) => x.key === k) || { name: k }).name;
+    const name = (/** @type {string} */ k, /** @type {SimMetaEffect[]} */ list) => (list.find((x) => x.key === k) || { name: k }).name;
     builds.slice(1).forEach((b) => {
       const btn = document.createElement("button"); btn.type = "button";
-      const M = window.ReplayViewer.modes[mode];
-      const dps = document.createElement("b"); dps.textContent = window.ReplayViewer.modeValue(mode, b.summary[M.key]);
+      const M = RV().modes[mode];
+      const dps = document.createElement("b"); dps.textContent = RV().modeValue(mode, b.summary[M.key]);
       const txt = document.createElement("span");
       txt.textContent = b.build.items.map((k) => name(k, meta.items)).join(", ") + " | " + b.build.augments.map((k) => name(k, meta.augments)).join(", ");
       btn.append(dps, txt);

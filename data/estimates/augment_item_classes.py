@@ -10,10 +10,14 @@ Kinds, by the share of a champion's typed legendary buys that are magic damage (
 site computes it): "ap" at 80%+, "ad" at 20% or less, "mixed" between. Per pattern and kind, in the owner's archived
 lobbies (all ten players; final items): holders, how many built the item, and the rate the same champions' players
 without the augment built it. fits = true when the one-sided 95% lower bound of the holders' rate clears that base,
-false when it doesn't with at least MIN_HOLDERS holders, null (too few) otherwise. The site and the build engine
+false when the kind contradicts it with at least MIN_HOLDERS holders (the one-sided 95% upper bound of the holders'
+rate is under the pattern's pooled rate, or the holders build it no more than the base), null otherwise (too few, or
+a lift that isn't proven either way: Armored Impact -> Thornmail on mixed tanks, 10 of 17 vs 40%, was read as "doesn't
+hold" and kept Thornmail off Leona, Gnar, Shen and Braum; Nico 2026-11-29: "Armored impact makes sense with thornmail"). The site and the build engine
 hide a pattern on a kind where fits is false (lib/engine pairFits); null keeps the earlier damage-type guard.
 
 Usage: python3 data/estimates/augment_item_classes.py /path/to/DeepARAM-PC/archive [overlay.json]
+       python3 data/estimates/augment_item_classes.py --rejudge     (re-apply the verdict rule to the stored counts)
 """
 
 import collections
@@ -46,7 +50,52 @@ def wilson_low(k, n):
     return (c - r) / d
 
 
+def wilson_high(k, n):
+    if not n:
+        return 1.0
+    p = k / n
+    d = 1 + Z * Z / n
+    c = p + Z * Z / (2 * n)
+    r = Z * math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n))
+    return (c + r) / d
+
+
+def verdict(built, n, base, pooled):
+    """true: the lift holds on this kind; false: the kind contradicts the pattern; None: too few or unproven."""
+    if n < MIN_HOLDERS:
+        return None
+    if wilson_low(built, n) > base:
+        return True
+    if wilson_high(built, n) < pooled or built / n <= base:
+        return False
+    return None
+
+
+def rejudge():
+    """Re-apply verdict() to the stored counts (no archive needed): only the entries the old rule judged false change."""
+    data = json.load(open(PAIRS, encoding="utf-8"))
+    for pr in data["pairs"]:
+        for k, c in (pr.get("classes") or {}).items():
+            if c["fits"] is False:
+                c["fits"] = verdict(c["built"], c["holders"], c["base"], pr["rate"])
+                if c["fits"] is not False:
+                    print(f"{pr['augmentName']} -> {pr['itemName']}: {k} {c['built']}/{c['holders']} vs {c['base']:.0%} now {c['fits']}")
+    data["classes_note"] = NOTE
+    with open(PAIRS, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+NOTE = ("classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or "
+        "less, mixed between), holders, how many built the item, the same champions' rate without the "
+        "augment, and fits (true: one-sided 95% lower bound above that base, also without the champion with the most builders; "
+        "false: the 95% upper bound under the pattern's pooled rate, or no lift over the base; null under "
+        f"{MIN_HOLDERS} holders, when one champion carries it, or when neither is shown). data/estimates/augment_item_classes.py, 2026-11-28, false rule 2026-11-30.")
+
+
 def main():
+    if "--rejudge" in sys.argv:
+        return rejudge()
     archive = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/deeparam-pc/archive")
     if len(sys.argv) > 2:
         ov = json.load(open(sys.argv[2], encoding="utf-8"))
@@ -86,7 +135,7 @@ def main():
                 if rest:
                     exp += n * sum(1 for r in rest if item in r[3]) / len(rest)
             b = exp / len(h) if h else 0.0
-            return built, b, (None if len(h) < MIN_HOLDERS else wilson_low(built, len(h)) > b)
+            return built, b, verdict(built, len(h), b, pr["rate"])
 
         for k in ("ap", "mixed", "ad"):
             h = [r for r in rows if r[0] == k and r[2] & augs]
@@ -102,10 +151,7 @@ def main():
             out[k] = {"holders": len(h), "built": built, "base": round(b, 3), "fits": fits,
                       "top_builder_share": round(top[0][1] / built, 2) if top and built else 0}
         pr["classes"] = out
-    data["classes_note"] = ("classes: per kind of champion (ap = 80%+ of typed legendary buys magic damage, ad = 20% or "
-                            "less, mixed between), holders, how many built the item, the same champions' rate without the "
-                            "augment, and fits (one-sided 95% lower bound above that base, also without the champion with the most builders; "
-                            f"null under {MIN_HOLDERS} holders or when one champion carries it). data/estimates/augment_item_classes.py, 2026-11-28.")
+    data["classes_note"] = NOTE
     with open(PAIRS, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")

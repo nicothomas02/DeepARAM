@@ -206,6 +206,11 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ps.charges = std::max(1, static_cast<int>(p["charges"].asNumber(1)));
         ps.maxCharges = std::max(1, static_cast<int>(p["max_charges"].asNumber(1)));
         ps.aoe = p["aoe"].asBool(false);
+        if (p["line"].isObject()) {
+            ps.lineLength = p["line"]["length"].asNumber(0);
+            ps.lineWidth = p["line"]["width"].asNumber(0);
+            ps.lineAngle = p["line"]["angle"].asNumber(0);
+        }
         ps.belowHp = p["below_hp"].asNumber(0);
         ps.abilityCdr = std::max(0.0, p["ability_cdr"].asNumber(0));
         ps.restore = p["restore"].asNumber(0);
@@ -244,8 +249,19 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.geo = geometryOf(a["geometry"], ab.area, k.attackRange);
         ab.onhitEvery = static_cast<int>(a["onhit_every"].asNumber(0));
         ab.casts = std::max(1, static_cast<int>(a["casts"].asNumber(1)));
+        ab.recastGap = std::max(0.0, a["recast_gap"].asNumber(0));
+        ab.recastWindow = std::max(ab.recastGap, a["recast_window"].asNumber(4));
         ab.afterAttacks = static_cast<int>(a["after_attacks"].asNumber(0));
         ab.toggle = a["toggle"].asBool(false);
+        if (a["placed"].isObject()) {
+            const json::Value& pl = a["placed"];
+            ab.placed = true;
+            ab.placedForm = pl["form"].asNumber(0);
+            ab.placedForming = pl["forming_mult"].asNumber(1);
+            ab.placedFormed = pl["formed_mult"].asNumber(1);
+            ab.placedTether = pl["tether"].asNumber(1e9);
+            ab.placedDrain = pl["drain"].asNumber(0);
+        }
         ab.trail = std::max(0.0, a["trail"].asNumber(0));
         ab.linger = std::max(0.0, a["linger"].asNumber(0));
         ab.ramp = a["ramp"].asNumber(0);
@@ -465,13 +481,16 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"reaction_time", "seconds before a dodging enemy starts moving"},
         {"aim_lead", "how far ahead of a moving enemy skillshots are aimed (0-1)"},
         {"combo_order", "1: cast abilities in each champion's recommended combo order; 0: strongest first"},
+        {"stasis_hp", "realistic Zhonya's: pressed once your Health is seen under this share of its maximum"},
+        {"stasis_react", "realistic Zhonya's: seconds from seeing your Health that low to the press (on average)"},
         {"realistic", "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands"},
     };
     return keys;
 }
 
 static bool isModelKey(const std::string& k) {
-    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic";
+    return k == "dodge_chance" || k == "reaction_time" || k == "aim_lead" || k == "combo_order" || k == "realistic" ||
+           k == "stasis_hp" || k == "stasis_react";
 }
 
 Library Library::load(const std::string& rulesPath, const Settings& settings, const std::string& gameDir) {
@@ -547,6 +566,10 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     setRule("reaction_time", lib.rules.reactionTime);
     setRule("aim_lead", lib.rules.aimLead);
     setRule("combo_order", lib.rules.comboOrder);
+    lib.rules.stasisHp = m["stasis_hp"].asNumber(lib.rules.stasisHp);
+    lib.rules.stasisReact = m["stasis_react"].asNumber(lib.rules.stasisReact);
+    setRule("stasis_hp", lib.rules.stasisHp);
+    setRule("stasis_react", lib.rules.stasisReact);
     lib.rules.realistic = m["realistic"].asNumber(lib.rules.realistic);
     setRule("realistic", lib.rules.realistic);
     if (lib.rules.realistic < 0.5) {  // simple calculation: nothing dodged, nothing missed, every attack window used
@@ -1102,6 +1125,8 @@ private:
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
     double stasisUntil_ = -1;  // Zhonya's: untargetable until then
+    double stasisAt_ = -1;     // realistic Zhonya's: when the player's press lands (Health seen low, then reacting)
+    Rng playerRng_{1, 6};      // the player's own reactions, apart from the fight's other draws
     double msDiffAmp_ = 0, hsp_ = 1, hspStat_ = 0, healAmp_ = 1, cdr_ = 0, incomingMult_ = 1, shrink_ = 0, rWindowAmp_ = 0, openAmp_ = 0, openFor_ = 0;
     double rInvulnReady_ = 0, rBuffReady_ = 0, rRefreshReady_ = 0, rAwakenReady_ = 0, rWindowReady_ = 0, rCcReady_ = 0;
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
@@ -1162,6 +1187,9 @@ private:
     double spellbladeArmedAt_ = 0;
     int attacks_ = 0;
     std::vector<double> readyAt_;
+    std::vector<int> chainCast_;        // casts made so far in each chained ability's chain (Riven Q)
+    std::vector<double> chainUntil_;    // when that chain's window for the next cast runs out
+    static bool isChain(const Ability& a) { return a.casts > 1 && a.recastGap > 0; }
     // Attacks on one target in a row (afterAttacks), and the count each ability last cast at.
     int stackUid_ = -1, stackCount_ = 0;
     std::vector<std::pair<int, int>> castStack_;
@@ -1197,12 +1225,18 @@ private:
     double ticked(double from, double d) const { return tickHz_ > 0 ? onTick(from + d) - from : d; }
     static constexpr double kPosEvery = 0.2;  // replay position snapshots, seconds
     static constexpr double kSummonMs = 600;  // how fast a following summon moves in the replay
+    // A ready ultimate kept waiting this long behind basic abilities that keep coming back (very high ability
+    // haste: Vladimir and Xerath with Eureka never cast it) goes next: players don't hold it through a fight.
+    // Estimated, no data on ultimate timing; a normal rotation reaches its ultimate well inside it.
+    static constexpr double kUltWait = 3.0;
     bool rUp_ = false;
     double throughResists_ = 1, burstRaw_ = 0;  // for damage mitigated: see setupDefences and enemyCasts
     double myHp_ = 0, incomingDps_ = 0, engageAt_ = 0, damageClock_ = 0, auraClock_ = 0, auraDps_ = 0;
     std::vector<std::pair<const Ability*, const Hit*>> auraHits_;
     std::map<const Ability*, std::deque<std::pair<double, Vec>>> auraTrail_;  // where a trail aura's cloud lies
     std::map<std::pair<const Ability*, size_t>, double> auraLast_;           // when each enemy last stood in it
+    struct Placed { bool on = false; Vec at; double since = 0, lastIn = 0, readyAt = 0, clock = -1; };
+    std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
     bool dead_ = false;
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
@@ -1573,6 +1607,8 @@ private:
         // Ability order: the champion's recommended combo when it has one (and the
         // combo_order setting is on), otherwise R when it's up, then the rest by damage per cast.
         readyAt_.assign(ch_.abilities.size(), 0.0);
+        chainCast_.assign(ch_.abilities.size(), 0);
+        chainUntil_.assign(ch_.abilities.size(), 0.0);
         castStack_.assign(ch_.abilities.size(), {-1, 0});
         passiveState_.assign(ch_.passives.size(), PassiveState{});
         std::vector<std::pair<double, size_t>> byDamage;
@@ -1750,6 +1786,7 @@ private:
         abilityRng_ = Rng(targetSeed_, 3);
         respawnRng_ = Rng(targetSeed_, 4);
         surgeRng_ = Rng(targetSeed_, 5);
+        playerRng_ = Rng(targetSeed_, 6);
         // The enemies this fight leaves out of a team of five: does any of them carry Grievous Wounds?
         teamAntiHeal_ = false;
         if (rules_.teamAntiHeal > 0 && sc_.antiHealShare > 0 && !sc_.fixedTarget) {
@@ -2153,22 +2190,32 @@ private:
                 incoming *= 1.0 - share;
             }
             incoming += bleed;
+            // Zhonya's Stasis (once a fight; its cooldown outlasts one): invulnerable and unable to act for its
+            // duration, and the hit it is used on is avoided.
+            const bool hasStasis = get(fx_, "stasis_duration") > 0 && !stasisUsed_;
+            auto enterStasis = [&](double avoided) {
+                stasisUsed_ = true;
+                const double until = now + get(fx_, "stasis_duration");
+                invulnUntil_ = std::max(invulnUntil_, until);
+                stasisUntil_ = until;
+                cc_.push_back({now, until});
+                // The avoided hit counts as mitigated only up to the Health it would have taken (the rest was
+                // overkill: it counted up to 13,000 per fight; research/deep-review/zhonya).
+                res_.mitigated += avoided;
+                recordSelf(now, "defy");
+                recordPositions(now, false);
+            };
+            // Realistic: the press the player started when their Health looked low lands now, whatever comes next.
+            if (hasStasis && rules_.realistic >= 0.5 && stasisAt_ >= 0 && now >= stasisAt_) {
+                enterStasis(std::min(std::max(0.0, rawTick), myHp_));
+                continue;
+            }
             if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
                 const double lost = absorb(incoming, now);
-                if (lost >= myHp_ && get(fx_, "stasis_duration") > 0 && !stasisUsed_) {
-                    // Zhonya's Stasis: used on the hit that would kill (once a fight; its cooldown outlasts one),
-                    // invulnerable and unable to act for its duration, the hit is avoided.
-                    stasisUsed_ = true;
-                    const double until = now + get(fx_, "stasis_duration");
-                    invulnUntil_ = std::max(invulnUntil_, until);
-                    stasisUntil_ = until;
-                    cc_.push_back({now, until});
-                    // The avoided hit counts as mitigated only up to the Health it would have taken (the rest was
-                    // overkill: it counted up to 13,000 per fight; research/deep-review/zhonya).
-                    res_.mitigated += myHp_;
-                    recordSelf(now, "defy");
-                    recordPositions(now, false);
+                if (lost >= myHp_ && hasStasis && rules_.realistic < 0.5) {
+                    // Simple: used on the exact hit that would kill (perfect foresight).
+                    enterStasis(myHp_);
                     continue;
                 }
                 // Everything the enemies threw at you that didn't come off your Health.
@@ -2183,6 +2230,9 @@ private:
                 }
                 myHp_ -= lost;
                 res_.damageTaken += lost;
+                // Realistic Zhonya's: Health seen under the line starts the press, which lands after the player reacts.
+                if (hasStasis && rules_.realistic >= 0.5 && stasisAt_ < 0 && myHp_ < rules_.stasisHp * maxHp_)
+                    stasisAt_ = now + rules_.stasisReact * (0.5 + playerRng_.uniform());
                 lifeline(now);
                 afterDamageTaken(now, incoming);
                 recordSelf(now);
@@ -2937,8 +2987,10 @@ private:
         // up to 50% (League wiki). Feathers are assumed to fly back through the target.
         const double featherF = a.featherRecall ? featherHits() * (1.0 + get(fx_, "feather_crit_amp") * std::min(1.0, crit_)) : 1.0;
         if (a.featherRecall) feathers_.clear();
+        // A chained cast deals its share of the hits, and only the last one has the crowd control.
+        const bool chain = isChain(a), ccNow = !chain || chainCast_[idx] == a.casts - 1;
         const double amp = abilityAmp_ * (alreadyCrits ? 1.0 : abilityCritFactor()) * ownCrit * spellAmp * (1.0 + crit_ * spellCrit) * focus *
-                           featherF;
+                           featherF * (chain ? 1.0 / a.casts : 1.0);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_ - castTime; ev.kind = "cast"; ev.slot = a.slot; ev.amount = castTime; ev.flag = shot.primaryHit;
@@ -3048,7 +3100,7 @@ private:
                 e->markType = a.markType;
                 e->markPost = a.markPost;
             }
-            if (!a.cc.empty() && e->alive) {
+            if (!a.cc.empty() && ccNow && e->alive) {
                 applyCc(*e, a);
                 if (immobilizes(a)) {
                     trigger(OnImmobilize, e);
@@ -3089,7 +3141,7 @@ private:
             }
         }
         if (shot.primaryHit) restore(a.refund);
-        if (!targets.empty() && immobilizes(a)) stackEvent(OnImmobilize);
+        if (!targets.empty() && immobilizes(a) && ccNow) stackEvent(OnImmobilize);
         // Echo Cast: a copy of the ability goes off again.
         if (recast > 0)
             for (auto& [e, w] : targets)
@@ -3112,7 +3164,7 @@ private:
                 if (static_cast<int>(get(*tr.fx, "trig_on")) == OnChannel) fireTrig(tr, nullptr, a.lock, a.lock + 0.5);
         if (a.slot == 'R') { onUltimate(shot.hits); itemUltimate(); }
         curSlot_ = 0;
-        passivesCast(a.casts, !targets.empty() && !a.hits.empty());
+        passivesCast(chain ? 1 : a.casts, !targets.empty() && !a.hits.empty());
         if (spellblade_ && t_ >= spellbladeReady_) {
             spellbladeArmed_ = true;
             spellbladeArmedAt_ = t_;
@@ -3399,6 +3451,7 @@ private:
         if (ranged_ && get(fx_, "bolts") > 0) {
             int bolts = static_cast<int>(get(fx_, "bolts"));
             for (Enemy* s : near(me_, attackRange_ + rules_.hitbox, e)) {
+                if (dot(s->pos - me_, e->pos - me_) < 0) continue;  // only enemies in front of you (wiki: 180 degrees)
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
                 if (get(fx_, "bolts_onhit") > 0) applyOnHit(s, get(fx_, "bolts_onhit"));
@@ -3579,7 +3632,24 @@ private:
                 record(ev);
             }
             std::vector<Enemy*> targets{e};
-            if (p.aoe)
+            if (p.lineLength > 0) {
+                // A wave launched from you through the target: every enemy within its width (widening by its
+                // angle) along its length.
+                const Vec d = e->pos - me_;
+                const double dl = len(d);
+                if (dl > 0) {
+                    const Vec u = d * (1.0 / dl);
+                    const double half = p.lineAngle / 2 * 3.14159265358979 / 180;  // tan from detmath's cos (no std::tan, #902)
+                    const double spread = detmath::cos(1.5707963267948966 - half) / detmath::cos(half);
+                    for (Enemy& o : enemies_) {
+                        if (!o.alive || &o == e) continue;
+                        const Vec r = o.pos - me_;
+                        const double along = dot(r, u);
+                        if (along < 0 || along > p.lineLength) continue;
+                        if (std::abs(cross(u, r)) <= p.lineWidth / 2 + along * spread + rules_.hitbox) targets.push_back(&o);
+                    }
+                }
+            } else if (p.aoe)
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)
@@ -3615,11 +3685,12 @@ private:
         for (const auto& [a, h] : auraHits_) {
             const Source src = a->slot == 'Q' ? SrcQ : a->slot == 'W' ? SrcW : a->slot == 'E' ? SrcE : SrcR;
             Vec at;
-            const bool centered = auraCenter(*a, at);
+            const bool centered = auraCenter(*a, at, until);
             if (a->trail <= 0 && a->linger <= 0) {
                 if (!centered) continue;
+                const double form = a->placed ? (until - placed_[a].since < a->placedForm ? a->placedForming : a->placedFormed) : 1.0;
                 for (Enemy* e : near(at, auraRadius(*a))) {
-                    deal(e, hitRaw(*h, *e) * abilityAmp_ * dt, h->type, src);
+                    deal(e, hitRaw(*h, *e) * abilityAmp_ * form * dt, h->type, src);
                     if (e->alive) onAbilityDamage(e, false);  // a damage-over-time ability still lights Liandry's
                 }
                 continue;
@@ -3649,11 +3720,40 @@ private:
     }
     // Where an aura burns: around you, or for a placed toggle (Anivia R) on your target
     // while it stands within cast range.
-    bool auraCenter(const Ability& a, Vec& at) {
+    bool auraCenter(const Ability& a, Vec& at, double now = -1) {
         at = me_;
         if (!a.toggle || a.geo.onSelf || a.geo.shape != Shape::Circle) return true;
+        if (a.placed) return placedCenter(a, at, now < 0 ? t_ : now);
         if (!hasPrimary() || distTo(P()) > a.geo.range + a.geo.radius) return false;
         at = P().pos;
+        return true;
+    }
+    // A placed toggle (Anivia R) stands where it was put. The player places it on the target once it is in
+    // range and the cooldown is up, keeps it while an enemy stands in it (a second's grace), and loses it to hard
+    // crowd control, walking out of its tether or running out of mana; the cooldown starts when it ends.
+    bool placedCenter(const Ability& a, Vec& at, double now) {
+        Placed& p = placed_[&a];
+        const double dt = p.clock < 0 ? 0.0 : std::max(0.0, now - p.clock);
+        p.clock = now;
+        if (p.on) {
+            bool end = inCc(now) || len(me_ - p.at) > a.placedTether;
+            if (a.placedDrain > 0 && dt > 0) {
+                if (manaAt(now) < a.placedDrain * dt) end = true;
+                else spend(a.placedDrain * dt, now);
+            }
+            if (!near(p.at, auraRadius(a)).empty()) p.lastIn = now;
+            else if (now - p.lastIn > 1.0) end = true;
+            if (end) { p.on = false; p.readyAt = now + a.cooldown; }
+        }
+        if (!p.on) {
+            if (now < p.readyAt || inCc(now) || !hasPrimary() || distTo(P()) > a.geo.range + a.geo.radius) return false;
+            if (a.cost > 0) {
+                if (manaAt(now) < a.cost) return false;
+                spend(a.cost, now);
+            }
+            p.on = true; p.at = P().pos; p.since = now; p.lastIn = now;
+        }
+        at = p.at;
         return true;
     }
     // The replay shows a toggle switching on (a cast, then its ring stays up) when an enemy comes
@@ -3664,7 +3764,10 @@ private:
         for (const Ability& a : ch_.abilities) {
             if (!a.toggle) continue;
             Vec at;
-            if (auraCenter(a, at) && !near(at, auraRadius(a)).empty()) toggleSeen_[a.slot] = t_;
+            // A placed toggle is read as it stands (looking must not move its clock or spend mana).
+            const auto pl = placed_.find(&a);
+            const bool centered = a.placed ? pl != placed_.end() && pl->second.on && ((at = pl->second.at), true) : auraCenter(a, at);
+            if (centered && !near(at, auraRadius(a)).empty()) toggleSeen_[a.slot] = t_;
             const bool on = toggleSeen_.count(a.slot) && t_ - toggleSeen_[a.slot] < 1.5;
             if (on == static_cast<bool>(toggleOn_.count(a.slot))) continue;
             if (on) toggleOn_.insert(a.slot); else toggleOn_.erase(a.slot);
@@ -4544,11 +4647,23 @@ Result Fight::run() {
                 if (ch_.abilities[i].slot == 'R') readyAt_[i] = std::max(readyAt_[i], riseSaved_);
             riseUntil_ = -1;
         }
+        // A chain not continued in time ends: the cooldown starts when its window runs out.
+        for (size_t i = 0; i < chainCast_.size(); ++i)
+            if (chainCast_[i] > 0 && t_ > chainUntil_[i]) {
+                chainCast_[i] = 0;
+                readyAt_[i] = std::max(readyAt_[i], chainUntil_[i] + cooldownOf(ch_.abilities[i]));
+            }
         // Cast the first ready ability that reaches the target; otherwise walk
         // until it (or your attack) does.
         wantRange_ = attackReach();
         bool cast = false, waiting = false, holding = false;
-        for (size_t i : order_) {
+        constexpr size_t kNone = static_cast<size_t>(-1);
+        size_t jump = kNone;  // an ultimate past kUltWait goes first
+        for (size_t i : order_)
+            if (ch_.abilities[i].slot == 'R' && readyAt_[i] <= t_ - kUltWait) { jump = i; break; }
+        for (size_t k = 0; k <= order_.size(); ++k) {
+            const size_t i = k == 0 ? jump : order_[k - 1];
+            if (i == kNone || (k > 0 && i == jump)) continue;
             if (readyAt_[i] > t_ || !kitCanCast(i)) continue;
             const Ability& a = ch_.abilities[i];
             if (!affordable(a, t_)) continue;  // out of mana or energy: wait for it to come back
@@ -4588,6 +4703,10 @@ Result Fight::run() {
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
             readyAt_[i] = t_ + cooldownOf(a);
+            if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
+                readyAt_[i] = t_ + a.recastGap;
+                chainUntil_[i] = t_ + a.recastWindow;
+            } else chainCast_[i] = 0;
             if (a.slot == 'R') {
                 const double own = riseCast_ ? riseSaved_ : readyAt_[i];
                 if (riseUntil_ >= 0) { riseSaved_ = own; readyAt_[i] = t_; }  // this cast's kill armed a recast

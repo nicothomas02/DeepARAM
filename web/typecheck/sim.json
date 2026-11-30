@@ -11,7 +11,6 @@
       "three/addons/*": ["../node_modules/@types/three/examples/jsm/*"]
     }
   },
-  // sim-panel.js joins in the next step.
   "include": [
     "sim.d.ts",
     "../../simulator/viewer/i18n.js",
@@ -19,6 +18,7 @@
     "../../simulator/viewer/effects3d.js",
     "../../simulator/viewer/models3d.js",
     "../../simulator/viewer/team.js",
-    "../../simulator/viewer/replay.js"
+    "../../simulator/viewer/replay.js",
+    "../../simulator/viewer/sim-panel.js"
   ]
 }
