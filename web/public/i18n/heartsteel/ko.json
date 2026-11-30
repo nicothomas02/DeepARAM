@@ -16,5 +16,11 @@
  "+5% omnivamp": "모든 피해 흡혈 +5%",
  "+1 level and +1 level cap": "레벨 +1, 레벨 상한 +1",
  "+30 health per level": "레벨당 체력 +30",
- "+40% attack speed and +20 ability haste": "공격 속도 +40%, 스킬 가속 +20"
+ "+40% attack speed and +20 ability haste": "공격 속도 +40%, 스킬 가속 +20",
+ "Champions it helps most": "가장 도움이 되는 챔피언",
+ "Best sticker for this champion": "이 챔피언에게 가장 좋은 스티커",
+ "Best": "최고",
+ "Show fewer": "간략히",
+ "Show all {n}": "{n}명 모두 보기",
+ "Worth the same on every champion: {pts}": "모든 챔피언에게 같은 가치: {pts}"
 }

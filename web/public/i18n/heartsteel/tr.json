@@ -16,5 +16,11 @@
  "+5% omnivamp": "%5 her şeyi emme",
  "+1 level and +1 level cap": "+1 seviye ve +1 seviye sınırı",
  "+30 health per level": "Seviye başına +30 can",
- "+40% attack speed and +20 ability haste": "%40 saldırı hızı ve +20 yetenek hızı"
+ "+40% attack speed and +20 ability haste": "%40 saldırı hızı ve +20 yetenek hızı",
+ "Champions it helps most": "En çok yardım ettiği şampiyonlar",
+ "Best sticker for this champion": "Bu şampiyon için en iyi çıkartma",
+ "Best": "En iyi",
+ "Show fewer": "Daha az göster",
+ "Show all {n}": "{n} şampiyonun tümünü göster",
+ "Worth the same on every champion: {pts}": "Her şampiyonda aynı değerde: {pts}"
 }

@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% de onivampirismo",
  "+1 level and +1 level cap": "+1 nível e +1 nível máximo",
  "+30 health per level": "+30 de vida por nível",
- "+40% attack speed and +20 ability haste": "+40% de velocidade de ataque e +20 de aceleração de habilidade"
+ "+40% attack speed and +20 ability haste": "+40% de velocidade de ataque e +20 de aceleração de habilidade",
+ "Champions it helps most": "Campeões que ele mais ajuda",
+ "Best sticker for this champion": "Melhor adesivo para este campeão",
+ "Best": "Melhor",
+ "Show fewer": "Mostrar menos",
+ "Show all {n}": "Mostrar todos os {n}",
+ "Worth the same on every champion: {pts}": "Vale o mesmo em todos os campeões: {pts}"
 }

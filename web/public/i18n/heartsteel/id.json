@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% omnivamp",
  "+1 level and +1 level cap": "+1 level dan +1 batas level",
  "+30 health per level": "+30 health per level",
- "+40% attack speed and +20 ability haste": "+40% attack speed dan +20 ability haste"
+ "+40% attack speed and +20 ability haste": "+40% attack speed dan +20 ability haste",
+ "Champions it helps most": "Champion yang paling terbantu",
+ "Best sticker for this champion": "Stiker terbaik untuk champion ini",
+ "Best": "Terbaik",
+ "Show fewer": "Tampilkan lebih sedikit",
+ "Show all {n}": "Tampilkan semua {n}",
+ "Worth the same on every champion: {pts}": "Nilainya sama untuk setiap champion: {pts}"
 }

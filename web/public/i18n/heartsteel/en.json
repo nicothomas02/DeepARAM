@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% omnivamp",
  "+1 level and +1 level cap": "+1 level and +1 level cap",
  "+30 health per level": "+30 health per level",
- "+40% attack speed and +20 ability haste": "+40% attack speed and +20 ability haste"
+ "+40% attack speed and +20 ability haste": "+40% attack speed and +20 ability haste",
+ "Champions it helps most": "Champions it helps most",
+ "Best sticker for this champion": "Best sticker for this champion",
+ "Best": "Best",
+ "Show fewer": "Show fewer",
+ "Show all {n}": "Show all {n}",
+ "Worth the same on every champion: {pts}": "Worth the same on every champion: {pts}"
 }

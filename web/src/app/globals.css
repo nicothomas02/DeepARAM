@@ -6935,6 +6935,7 @@ html[data-view="detailed"] .wr-ci {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
   gap: 0.6rem;
 }
 .hs-stickers li {
@@ -6966,6 +6967,59 @@ html[data-view="detailed"] .wr-ci {
 .hs-nums small {
   font-size: 13px;
   color: var(--muted);
+}
+/* Each sticker's champion list (Nico 2026-11-30): every champion it helps, most points first. */
+.hs-list {
+  grid-column: 1 / -1;
+  font-size: 14px;
+}
+.hs-flat {
+  margin: 0;
+  color: var(--muted);
+}
+.hs-list summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.hs-list ol {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.hs-stickers .hs-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  background: none;
+}
+.hs-list li a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hs-list img {
+  border-radius: 50%;
+}
+.hs-top {
+  font-size: 12px;
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  color: var(--accent);
+  border: 1px solid currentColor;
+}
+.hs-more {
+  margin-top: 0.4rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
 }
 
 /* Light mode readability (Nico, 2026-11-24): augment icons are pale glyphs that fade on a light card, so they get a dark
