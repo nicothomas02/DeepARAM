@@ -172,6 +172,19 @@ int main() {
     CHECK(!deeparam::engine_ok("var DeepEngine = {};" + std::string(2000, ' '), &ver, &e2));
   }
 
+  {
+    // the in-game skill cue: only with a point unspent, and only when the usual order changed
+    std::string e3;
+    auto c = [&](const char* expr) { auto r = host.eval_json(expr, &e3); return r ? *r : std::string("ERR ") + e3; };
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'E'}], rules:['styleSkills']}, {level:6, skills:[2,1,1,1]}, [])") == "\"E\"");
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'E'}], rules:[]}, {level:6, skills:[2,1,1,1]}, [])") == "null");
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'E'}], rules:['augmentSkills']}, {level:5, skills:[2,1,1,1]}, [])") == "null");
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'Q'}], rules:[], skillSplit:{first:'Q',points:3}}, {level:3, skills:[1,1,0,0]}, [])") == "\"Q\"");
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'W'}], rules:[], skillSplit:{first:'Q',points:3}}, {level:6, skills:[3,1,1,0]}, [])") == "null");
+    CHECK(c("skillCue({tips:[{kind:'skill',text:'W'}], rules:[]}, {level:6, skills:[3,1,1,0]}, [1004])") == "\"W\"");
+    CHECK(c("skillCue({tips:[], rules:['styleSkills']}, {level:6, skills:[1,1,1,0]}, [])") == "null");
+  }
+
   CHECK(host.memory_used() > 0);
   std::printf("%s (%zu KB in the engine)\n", fails ? "FAILED" : "ok", host.memory_used() / 1024);
   return fails ? 1 : 0;

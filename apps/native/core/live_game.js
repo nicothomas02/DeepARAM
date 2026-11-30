@@ -92,3 +92,21 @@ function liveFlags(g, plan, recipes, t) {
   }
   return out;
 }
+
+// The ability to level now, shown in game only when something changed the champion's usual max order (Nico
+// 2026-11-30, as the companion's skill cue since 1.26.18): the build style's own order, an augment's order, the
+// Archmage route, a split still owed, or Back to Basics (no R). Only while a point is unspent; null otherwise.
+// The key itself is the engine's (plan tips, skillUp), so it follows the same data as the site.
+function skillCue(plan, g, taken) {
+  const tip = (plan?.tips ?? []).find((t) => t.kind === "skill");
+  if (!tip || !g) return null;
+  const pts = g.skills ?? [];
+  if (pts.reduce((a, b) => a + b, 0) >= (g.level ?? 0)) return null;
+  const rules = plan.rules ?? [];
+  const changed = rules.some((r) => r === "styleSkills" || r === "augmentSkills" || r === "archmageRoute");
+  const split = plan.skillSplit;
+  const si = split ? ({ Q: 0, W: 1, E: 2 }[split.first] ?? -1) : -1;
+  const owed = si >= 0 && (pts[si] ?? 0) < split.points;
+  const noR = (taken ?? []).some((id) => id === 1004 || id === 4);
+  return changed || owed || noR ? String(tip.text) : null;
+}
