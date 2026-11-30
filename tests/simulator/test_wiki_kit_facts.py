@@ -297,8 +297,9 @@ def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
     to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
     import json
     trace = tmp_path / "fiora.json"
+    # E pinned early in the cast order so the fight has attacks after it (the test is about the buff, not the order).
     run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
-                           "--seed", "2", "--trace", trace], check=True)
+                           "--seed", "2", "--combo", "QEWR", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     attacks = [e["t"] for e in ev if e["k"] == "attack"]
     e_cast = next(e["t"] for e in ev if e["k"] == "cast" and e.get("s") == "E")
