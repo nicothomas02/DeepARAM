@@ -1,5 +1,6 @@
 // The one build engine (lib/engine/build-engine.ts) the site and both apps share (Nico 2026-11-23). Small made-up data
 // pins each rule; the last tests run the engine over every champion's real data.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
@@ -68,7 +69,7 @@ import {
   AUGMENT_ITEMS,
   TYPE_MIN,
 } from "@/lib/engine/build-engine";
-import { engineOutputs } from "../../scripts/build-engine.mjs";
+import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -114,6 +115,11 @@ const ids = (list: { icon: string | null }[]) => list.map((x) => itemId(x.icon))
 describe("build engine", () => {
   it("ships the same code to both apps", () => {
     for (const [f, js] of engineOutputs() as Map<string, string>) expect(readFileSync(f, "utf8"), `${f} is stale: run node scripts/build-engine.mjs`).toBe(js);
+  });
+
+  it("asks for the served wasm by its own hash, so a republish at the same version isn't paired with a cached one", () => {
+    const hash = createHash("sha256").update(readFileSync(`${CPP_DIR}/deeparam_engine.wasm`)).digest("hex").slice(0, 12);
+    expect(readFileSync(SERVED_ENGINE, "utf8")).toContain(`var hash = "${hash}";`);
   });
 
   it("keeps assumption rules off (Nico 2026-11-23: apply defaults, then test)", () => {
