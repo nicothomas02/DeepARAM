@@ -1,0 +1,764 @@
+{
+ "champion": "Yuumi",
+ "role": "support",
+ "anvils": 2,
+ "teams": 60,
+ "sizes": [
+  1,
+  5
+ ],
+ "trials": 200,
+ "screen": [],
+ "builds": {
+  "usual": {
+   "items": [
+    "ionian",
+    "moonstone",
+    "whispering_circlet",
+    "dawncore",
+    "ardent_censer",
+    "mikaels"
+   ],
+   "augments": [
+    "first_aid_kit",
+    "divine_intervention",
+    "critical_healing",
+    "circle_of_death"
+   ],
+   "anvils": [],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Moonstone Renewer",
+     "Whispering Circlet",
+     "Dawncore",
+     "Ardent Censer",
+     "Mikael's Blessing"
+    ],
+    "augments": [
+     "First-Aid Kit",
+     "Divine Intervention",
+     "Critical Healing",
+     "Circle of Death"
+    ],
+    "anvils": []
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "ionian": 0,
+    "moonstone": 0.7924,
+    "whispering_circlet": 0.7276,
+    "dawncore": 0.4662,
+    "ardent_censer": 0.5836,
+    "mikaels": 0.3439
+   },
+   "aug_pick": {
+    "first_aid_kit": 0.1629,
+    "divine_intervention": 0.1165,
+    "critical_healing": 0.1149,
+    "circle_of_death": 0.0997
+   },
+   "vs_usual_best": {
+    "mean": -76.54069131534065,
+    "p95": -74.45838084378563,
+    "p95_lo": -74.75059382422803,
+    "p95_hi": -74.29311969839773,
+    "p50": -76.5562649640862,
+    "p5": -78.40226228349239,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5679.37,
+     "armor": 163.14,
+     "mr": 98.79,
+     "phys": 0.67,
+     "cc": 2.13,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 120.07833333333333,
+    "damage": 1320.5833333333333,
+    "alive": 11.030333333333335,
+    "healing": 0.0,
+    "shielding": 480.93333333333334,
+    "heal_shield_out": 1637.3833333333334,
+    "mitigated": 3218.5
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -35.4
+  },
+  "usual_best": {
+   "items": [
+    "ionian",
+    "moonstone",
+    "whispering_circlet",
+    "dawncore",
+    "ardent_censer",
+    "mikaels"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "overloaded",
+    "jeweled_gauntlet",
+    "skilled_sniper"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Moonstone Renewer",
+     "Whispering Circlet",
+     "Dawncore",
+     "Ardent Censer",
+     "Mikael's Blessing"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Overloaded",
+     "Jeweled Gauntlet",
+     "Skilled Sniper"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "ionian": 0,
+    "moonstone": 0.7924,
+    "whispering_circlet": 0.7276,
+    "dawncore": 0.4662,
+    "ardent_censer": 0.5836,
+    "mikaels": 0.3439
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0143,
+    "overloaded": 0.032,
+    "jeweled_gauntlet": 0.0111,
+    "skilled_sniper": 0.0168
+   },
+   "vs_usual_best": null,
+   "raw": {
+    "dps": 514.4566666666667,
+    "damage": 5655.45,
+    "alive": 11.041,
+    "healing": 0.0,
+    "shielding": 745.1,
+    "heal_shield_out": 1811.25,
+    "mitigated": 3204.9333333333334
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "style:ap": {
+   "items": [
+    "sorcerers",
+    "blackfire",
+    "redemption",
+    "shadowflame",
+    "void_staff",
+    "liandrys"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "overloaded",
+    "forged_by_the_master",
+    "jeweled_gauntlet"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Blackfire Torch",
+     "Redemption",
+     "Shadowflame",
+     "Void Staff",
+     "Liandry's Torment"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Overloaded",
+     "Forged By The Master",
+     "Jeweled Gauntlet"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "blackfire",
+    "void_staff",
+    "liandrys"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "blackfire": 0.0092,
+    "redemption": 0.2692,
+    "shadowflame": 0.0635,
+    "void_staff": 0.0156,
+    "liandrys": 0.0132
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0143,
+    "overloaded": 0.032,
+    "forged_by_the_master": 0.0224,
+    "jeweled_gauntlet": 0.0111
+   },
+   "vs_usual_best": {
+    "mean": 143.11563770432267,
+    "p95": 198.47930160518166,
+    "p95_lo": 190.23740310077514,
+    "p95_hi": 202.2384542884072,
+    "p50": 142.34766178554557,
+    "p5": 94.73131454577282,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6308.98,
+     "armor": 171.71,
+     "mr": 91.2,
+     "phys": 0.57,
+     "cc": 1.73,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1233.5583333333334,
+    "damage": 13612.833333333334,
+    "alive": 11.025,
+    "healing": 11.25,
+    "shielding": 844.0666666666667,
+    "heal_shield_out": 1520.65,
+    "mitigated": 3233.5333333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -16.0,
+   "verdict": "tech, gives up its role job"
+  },
+  "style:onhit": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "gunblade",
+    "nashors",
+    "statikk",
+    "rageblade"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "archmage",
+    "jeweled_gauntlet"
+   ],
+   "anvils": [
+    "shard_g_ah",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Hextech Gunblade",
+     "Nashor's Tooth",
+     "Statikk Shiv",
+     "Guinsoo's Rageblade"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Archmage",
+     "Jeweled Gauntlet"
+    ],
+    "anvils": [
+     "Ability Haste shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "gunblade",
+    "nashors",
+    "statikk",
+    "rageblade"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.2692,
+    "gunblade": 0,
+    "nashors": 0.0065,
+    "statikk": 0.0015,
+    "rageblade": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0143,
+    "adapt": 0.0257,
+    "archmage": 0.0384,
+    "jeweled_gauntlet": 0.0111
+   },
+   "vs_usual_best": {
+    "mean": 8.198721031177637,
+    "p95": 25.644297014544538,
+    "p95_lo": 22.802134075620483,
+    "p95_hi": 28.246124031007746,
+    "p50": 8.326271186440671,
+    "p5": -5.169050715214574,
+    "win_share": 0.7666666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 5828.18,
+     "armor": 138.61,
+     "mr": 86.19,
+     "phys": 0.6,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 550.67,
+    "damage": 5878.683333333333,
+    "alive": 10.7065,
+    "healing": 99.2,
+    "shielding": 972.8666666666667,
+    "heal_shield_out": 1823.5833333333333,
+    "mitigated": 3250.866666666667
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 0.7,
+   "verdict": "high-ceiling"
+  },
+  "style:crit": {
+   "items": [
+    "sorcerers",
+    "rite_of_ruin",
+    "ludens",
+    "infinity_edge",
+    "lord_dominiks",
+    "collector"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "jeweled_gauntlet",
+    "overloaded",
+    "adapt"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Rite of Ruin",
+     "Luden's Echo",
+     "Infinity Edge",
+     "Lord Dominik's Regards",
+     "The Collector"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Jeweled Gauntlet",
+     "Overloaded",
+     "ADAPt"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin",
+    "infinity_edge",
+    "lord_dominiks",
+    "collector"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "rite_of_ruin": 0.0121,
+    "ludens": 0.1082,
+    "infinity_edge": 0.0005,
+    "lord_dominiks": 0,
+    "collector": 0.0005
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0143,
+    "jeweled_gauntlet": 0.0111,
+    "overloaded": 0.032,
+    "adapt": 0.0257
+   },
+   "vs_usual_best": {
+    "mean": 45.37512043099025,
+    "p95": 60.702468821583096,
+    "p95_lo": 54.31012817290777,
+    "p95_hi": 65.72307692307693,
+    "p50": 43.97003745318351,
+    "p5": 33.891417425227566,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 4773.12,
+     "armor": 124.01,
+     "mr": 76.85,
+     "phys": 0.67,
+     "cc": 1.6,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 744.4599999999999,
+    "damage": 8488.05,
+    "alive": 11.444333333333333,
+    "healing": 0.0,
+    "shielding": 1474.4833333333333,
+    "heal_shield_out": 4567.333333333333,
+    "mitigated": 4042.9
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 98.0,
+   "verdict": "tech"
+  },
+  "style:lethality": {
+   "items": [
+    "ionian",
+    "redemption",
+    "eclipse",
+    "umbral_glaive",
+    "voltaic",
+    "axiom_arc"
+   ],
+   "augments": [
+    "adapt",
+    "ultimate_awakening",
+    "archmage",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Redemption",
+     "Eclipse",
+     "Umbral Glaive",
+     "Voltaic Cyclosword",
+     "Axiom Arc"
+    ],
+    "augments": [
+     "ADAPt",
+     "Ultimate Awakening",
+     "Archmage",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "eclipse",
+    "umbral_glaive",
+    "voltaic",
+    "axiom_arc"
+   ],
+   "item_share": {
+    "ionian": 0,
+    "redemption": 0.2692,
+    "eclipse": 0,
+    "umbral_glaive": 0,
+    "voltaic": 0,
+    "axiom_arc": 0
+   },
+   "aug_pick": {
+    "adapt": 0.0257,
+    "ultimate_awakening": 0.0143,
+    "archmage": 0.0384,
+    "forged_by_the_master": 0.0224
+   },
+   "vs_usual_best": {
+    "mean": 4.554302165267958,
+    "p95": 25.844594594594604,
+    "p95_lo": 21.056927157722892,
+    "p95_hi": 29.168646080760084,
+    "p50": 2.5037131338849994,
+    "p5": -11.874326197443386,
+    "win_share": 0.5666666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 6161.32,
+     "armor": 136.31,
+     "mr": 94.52,
+     "phys": 0.33,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 531.18,
+    "damage": 5559.766666666666,
+    "alive": 10.492666666666667,
+    "healing": 10.666666666666666,
+    "shielding": 1002.3833333333333,
+    "heal_shield_out": 1761.3666666666666,
+    "mitigated": 3268.0833333333335
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -2.7,
+   "verdict": "high-ceiling"
+  },
+  "style:fighter": {
+   "items": [
+    "sorcerers",
+    "redemption",
+    "manamune",
+    "ravenous",
+    "bloodthirster",
+    "shojin"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "skilled_sniper",
+    "jeweled_gauntlet"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Redemption",
+     "Manamune",
+     "Ravenous Hydra",
+     "Bloodthirster",
+     "Spear of Shojin"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Skilled Sniper",
+     "Jeweled Gauntlet"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "manamune",
+    "ravenous",
+    "bloodthirster",
+    "shojin"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "redemption": 0.2692,
+    "manamune": 0.0037,
+    "ravenous": 0,
+    "bloodthirster": 0,
+    "shojin": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0143,
+    "adapt": 0.0257,
+    "skilled_sniper": 0.0168,
+    "jeweled_gauntlet": 0.0111
+   },
+   "vs_usual_best": {
+    "mean": 48.28812188039326,
+    "p95": 62.794533459000945,
+    "p95_lo": 57.899183328639815,
+    "p95_hi": 66.94552132217915,
+    "p50": 47.994907702100576,
+    "p5": 35.143042912873845,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6723.76,
+     "armor": 161.21,
+     "mr": 97.63,
+     "phys": 0.33,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 759.3866666666667,
+    "damage": 8489.433333333332,
+    "alive": 11.202166666666667,
+    "healing": 11.233333333333333,
+    "shielding": 971.0166666666667,
+    "heal_shield_out": 1746.75,
+    "mitigated": 3458.3333333333335
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -3.6,
+   "verdict": "tech"
+  },
+  "style:tank": {
+   "items": [
+    "sorcerers",
+    "blackfire",
+    "liandrys",
+    "winters_approach",
+    "riftmaker",
+    "bloodletters"
+   ],
+   "augments": [
+    "back_to_basics",
+    "archmage",
+    "skilled_sniper",
+    "forged_by_the_master"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Blackfire Torch",
+     "Liandry's Torment",
+     "Winter's Approach",
+     "Riftmaker",
+     "Bloodletter's Curse"
+    ],
+    "augments": [
+     "Back To Basics",
+     "Archmage",
+     "Skilled Sniper",
+     "Forged By The Master"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "blackfire",
+    "liandrys",
+    "winters_approach",
+    "riftmaker",
+    "bloodletters"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "blackfire": 0.0092,
+    "liandrys": 0.0132,
+    "winters_approach": 0.008,
+    "riftmaker": 0.0012,
+    "bloodletters": 0.0011
+   },
+   "aug_pick": {
+    "back_to_basics": 0.0212,
+    "archmage": 0.0384,
+    "skilled_sniper": 0.0168,
+    "forged_by_the_master": 0.0224
+   },
+   "vs_usual_best": {
+    "mean": 85.55431516819816,
+    "p95": 114.9357274025709,
+    "p95_lo": 103.02810077519382,
+    "p95_hi": 121.04147031102737,
+    "p50": 84.03969054826771,
+    "p5": 62.277210590067476,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6308.98,
+     "armor": 171.71,
+     "mr": 91.2,
+     "phys": 0.57,
+     "cc": 1.73,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4449.26,
+     "armor": 140.67,
+     "mr": 84.94,
+     "phys": 0.52,
+     "cc": 1.84,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 949.0916666666667,
+    "damage": 12733.966666666667,
+    "alive": 13.410166666666667,
+    "healing": 188.46666666666667,
+    "shielding": 1338.8,
+    "heal_shield_out": 1734.6166666666666,
+    "mitigated": 4758.866666666667
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -4.2,
+   "verdict": "tech"
+  }
+ },
+ "noise_floor_p95": 11.457670273711006
+}

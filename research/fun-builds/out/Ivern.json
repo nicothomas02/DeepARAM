@@ -1,0 +1,764 @@
+{
+ "champion": "Ivern",
+ "role": "support",
+ "anvils": 2,
+ "teams": 60,
+ "sizes": [
+  1,
+  5
+ ],
+ "trials": 200,
+ "screen": [],
+ "builds": {
+  "usual": {
+   "items": [
+    "ionian",
+    "moonstone",
+    "whispering_circlet",
+    "dawncore",
+    "ardent_censer",
+    "malignance"
+   ],
+   "augments": [
+    "first_aid_kit",
+    "recursion",
+    "critical_healing",
+    "protein_shake"
+   ],
+   "anvils": [],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Moonstone Renewer",
+     "Whispering Circlet",
+     "Dawncore",
+     "Ardent Censer",
+     "Malignance"
+    ],
+    "augments": [
+     "First-Aid Kit",
+     "Recursion",
+     "Critical Healing",
+     "Protein Shake"
+    ],
+    "anvils": []
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "ionian": 0,
+    "moonstone": 0.7121,
+    "whispering_circlet": 0.627,
+    "dawncore": 0.3393,
+    "ardent_censer": 0.4365,
+    "malignance": 0.269
+   },
+   "aug_pick": {
+    "first_aid_kit": 0.1257,
+    "recursion": 0.0947,
+    "critical_healing": 0.0892,
+    "protein_shake": 0.0804
+   },
+   "vs_usual_best": {
+    "mean": -52.69647662510202,
+    "p95": -49.766751484308735,
+    "p95_lo": -50.11994242763473,
+    "p95_hi": -48.96203478586124,
+    "p50": -52.54532775453278,
+    "p5": -55.62854583457748,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5326.48,
+     "armor": 133.87,
+     "mr": 92.55,
+     "phys": 0.27,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 276.725,
+    "damage": 3196.866666666667,
+    "alive": 11.572666666666667,
+    "healing": 0.0,
+    "shielding": 1584.35,
+    "heal_shield_out": 3440.6666666666665,
+    "mitigated": 5581.583333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -20.5
+  },
+  "usual_best": {
+   "items": [
+    "ionian",
+    "moonstone",
+    "whispering_circlet",
+    "dawncore",
+    "ardent_censer",
+    "malignance"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "master_of_duality",
+    "cruelty",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Ionian Boots of Lucidity",
+     "Moonstone Renewer",
+     "Whispering Circlet",
+     "Dawncore",
+     "Ardent Censer",
+     "Malignance"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Master of Duality",
+     "Cruelty",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "ionian": 0,
+    "moonstone": 0.7121,
+    "whispering_circlet": 0.627,
+    "dawncore": 0.3393,
+    "ardent_censer": 0.4365,
+    "malignance": 0.269
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "master_of_duality": 0.0044,
+    "cruelty": 0.0129,
+    "marksmage": 0.0109
+   },
+   "vs_usual_best": null,
+   "raw": {
+    "dps": 586.3866666666667,
+    "damage": 6907.066666666667,
+    "alive": 11.799166666666668,
+    "healing": 0.0,
+    "shielding": 1956.1333333333334,
+    "heal_shield_out": 4315.016666666666,
+    "mitigated": 6225.266666666666
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "style:ap": {
+   "items": [
+    "sorcerers",
+    "stormsurge",
+    "rabadons",
+    "void_staff",
+    "shadowflame",
+    "lich_bane"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "jeweled_gauntlet",
+    "hand_of_baron",
+    "witchful_thinking"
+   ],
+   "anvils": [
+    "shard_g_ap",
+    "shard_g_ap"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Stormsurge",
+     "Rabadon's Deathcap",
+     "Void Staff",
+     "Shadowflame",
+     "Lich Bane"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Jeweled Gauntlet",
+     "Hand of Baron",
+     "Witchful Thinking"
+    ],
+    "anvils": [
+     "Ability Power shard (Gold)",
+     "Ability Power shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "stormsurge",
+    "void_staff",
+    "shadowflame",
+    "lich_bane"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "stormsurge": 0.0033,
+    "rabadons": 0.0616,
+    "void_staff": 0.0085,
+    "shadowflame": 0.0273,
+    "lich_bane": 0.0096
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "jeweled_gauntlet": 0.0094,
+    "hand_of_baron": 0.004,
+    "witchful_thinking": 0.0182
+   },
+   "vs_usual_best": {
+    "mean": 127.5033879715059,
+    "p95": 148.37778155257345,
+    "p95_lo": 146.17624223602485,
+    "p95_hi": 153.87650424146779,
+    "p50": 124.82369534555713,
+    "p5": 105.66851509550217,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6131.5,
+     "armor": 166.36,
+     "mr": 97.54,
+     "phys": 0.27,
+     "cc": 2.07,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1327.5366666666666,
+    "damage": 15720.416666666666,
+    "alive": 11.861166666666666,
+    "healing": 0.0,
+    "shielding": 2275.9333333333334,
+    "heal_shield_out": 4293.783333333334,
+    "mitigated": 6570.25
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -0.4,
+   "verdict": "tech"
+  },
+  "style:onhit": {
+   "items": [
+    "berserkers",
+    "rabadons",
+    "gunblade",
+    "statikk",
+    "dusk_and_dawn",
+    "nashors"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "marksmage",
+    "ethereal_weapon"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_ad"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rabadon's Deathcap",
+     "Hextech Gunblade",
+     "Statikk Shiv",
+     "Dusk and Dawn",
+     "Nashor's Tooth"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Marksmage",
+     "Ethereal Weapon"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Attack Damage shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "gunblade",
+    "statikk",
+    "dusk_and_dawn",
+    "nashors"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rabadons": 0.0616,
+    "gunblade": 0,
+    "statikk": 0.0116,
+    "dusk_and_dawn": 0.0051,
+    "nashors": 0.0265
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "adapt": 0.0171,
+    "marksmage": 0.0109,
+    "ethereal_weapon": 0.0163
+   },
+   "vs_usual_best": {
+    "mean": 109.12860858819121,
+    "p95": 125.67331912420072,
+    "p95_lo": 124.47024138566425,
+    "p95_hi": 126.8021472392638,
+    "p50": 108.62443590172157,
+    "p5": 92.03853955375251,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 4356.24,
+     "armor": 124.05,
+     "mr": 92.82,
+     "phys": 0.53,
+     "cc": 1.53,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1221.9033333333332,
+    "damage": 15186.366666666667,
+    "alive": 12.453666666666667,
+    "healing": 378.35,
+    "shielding": 2285.8166666666666,
+    "heal_shield_out": 3997.0,
+    "mitigated": 6980.733333333334
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -7.2,
+   "verdict": "tech"
+  },
+  "style:crit": {
+   "items": [
+    "berserkers",
+    "rite_of_ruin",
+    "infinity_edge",
+    "statikk",
+    "lord_dominiks",
+    "yuntal"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "master_of_duality",
+    "tickle_monster",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rite of Ruin",
+     "Infinity Edge",
+     "Statikk Shiv",
+     "Lord Dominik's Regards",
+     "Yun Tal Wildarrows"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Master of Duality",
+     "Tickle Monster",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "rite_of_ruin",
+    "infinity_edge",
+    "statikk",
+    "lord_dominiks",
+    "yuntal"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rite_of_ruin": 0.0157,
+    "infinity_edge": 0,
+    "statikk": 0.0116,
+    "lord_dominiks": 0,
+    "yuntal": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "master_of_duality": 0.0044,
+    "tickle_monster": 0.0074,
+    "marksmage": 0.0109
+   },
+   "vs_usual_best": {
+    "mean": 108.71901519314443,
+    "p95": 142.84645595661115,
+    "p95_lo": 135.30495669799149,
+    "p95_hi": 146.3476070528967,
+    "p50": 107.5643691028307,
+    "p5": 79.66717941546635,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5763.69,
+     "armor": 168.37,
+     "mr": 113.45,
+     "phys": 0.5,
+     "cc": 2.13,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1214.7733333333333,
+    "damage": 13993.95,
+    "alive": 11.490166666666665,
+    "healing": 0.0,
+    "shielding": 2036.5166666666667,
+    "heal_shield_out": 4681.866666666667,
+    "mitigated": 6168.0
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 4.0,
+   "verdict": "tech"
+  },
+  "style:lethality": {
+   "items": [
+    "berserkers",
+    "rabadons",
+    "edge_of_night",
+    "umbral_glaive",
+    "seryldas",
+    "profane_hydra"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "jeweled_gauntlet",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rabadon's Deathcap",
+     "Edge of Night",
+     "Umbral Glaive",
+     "Serylda's Grudge",
+     "Profane Hydra"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Jeweled Gauntlet",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "edge_of_night",
+    "umbral_glaive",
+    "seryldas",
+    "profane_hydra"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rabadons": 0.0616,
+    "edge_of_night": 0,
+    "umbral_glaive": 0,
+    "seryldas": 0,
+    "profane_hydra": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "adapt": 0.0171,
+    "jeweled_gauntlet": 0.0094,
+    "marksmage": 0.0109
+   },
+   "vs_usual_best": {
+    "mean": 62.88904886156567,
+    "p95": 74.99575335484967,
+    "p95_lo": 72.99979744784282,
+    "p95_hi": 82.27336967494448,
+    "p50": 62.430683918669125,
+    "p5": 48.84483742156303,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 4356.24,
+     "armor": 124.05,
+     "mr": 92.82,
+     "phys": 0.53,
+     "cc": 1.53,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 952.295,
+    "damage": 11323.133333333333,
+    "alive": 11.930833333333334,
+    "healing": 0.0,
+    "shielding": 2244.45,
+    "heal_shield_out": 3916.0666666666666,
+    "mitigated": 6624.783333333334
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -9.1,
+   "verdict": "tech"
+  },
+  "style:fighter": {
+   "items": [
+    "berserkers",
+    "rabadons",
+    "manamune",
+    "ravenous",
+    "black_cleaver",
+    "bloodthirster"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "marksmage",
+    "ethereal_weapon"
+   ],
+   "anvils": [
+    "shard_g_might",
+    "shard_g_might"
+   ],
+   "names": {
+    "items": [
+     "Berserker's Greaves",
+     "Rabadon's Deathcap",
+     "Manamune",
+     "Ravenous Hydra",
+     "Black Cleaver",
+     "Bloodthirster"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Marksmage",
+     "Ethereal Weapon"
+    ],
+    "anvils": [
+     "Might shard (Gold)",
+     "Might shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "manamune",
+    "ravenous",
+    "black_cleaver",
+    "bloodthirster"
+   ],
+   "item_share": {
+    "berserkers": 0,
+    "rabadons": 0.0616,
+    "manamune": 0.0025,
+    "ravenous": 0,
+    "black_cleaver": 0,
+    "bloodthirster": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "adapt": 0.0171,
+    "marksmage": 0.0109,
+    "ethereal_weapon": 0.0163
+   },
+   "vs_usual_best": {
+    "mean": 69.10432003889674,
+    "p95": 82.71652780468901,
+    "p95_lo": 81.45065398335313,
+    "p95_hi": 84.7769028871391,
+    "p50": 67.54082137555666,
+    "p5": 57.10659898477157,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 4861.11,
+     "armor": 133.26,
+     "mr": 100.17,
+     "phys": 0.5,
+     "cc": 1.4,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 987.9216666666667,
+    "damage": 12440.6,
+    "alive": 12.621333333333332,
+    "healing": 258.9,
+    "shielding": 2514.8333333333335,
+    "heal_shield_out": 4616.45,
+    "mitigated": 7277.966666666666
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 7.1,
+   "verdict": "tech"
+  },
+  "style:tank": {
+   "items": [
+    "sorcerers",
+    "rabadons",
+    "heartsteel",
+    "liandrys",
+    "riftmaker",
+    "bloodletters"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "cruelty",
+    "lich_brain",
+    "master_of_duality"
+   ],
+   "anvils": [
+    "shard_g_ap",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Sorcerer's Shoes",
+     "Rabadon's Deathcap",
+     "Heartsteel",
+     "Liandry's Torment",
+     "Riftmaker",
+     "Bloodletter's Curse"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Cruelty",
+     "Lich Brain",
+     "Master of Duality"
+    ],
+    "anvils": [
+     "Ability Power shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "heartsteel",
+    "riftmaker",
+    "bloodletters"
+   ],
+   "item_share": {
+    "sorcerers": 0,
+    "rabadons": 0.0616,
+    "heartsteel": 0.0287,
+    "liandrys": 0.0893,
+    "riftmaker": 0.004,
+    "bloodletters": 0.0036
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0218,
+    "cruelty": 0.0129,
+    "lich_brain": 0.0133,
+    "master_of_duality": 0.0044
+   },
+   "vs_usual_best": {
+    "mean": 68.93545375345984,
+    "p95": 81.14239416649787,
+    "p95_lo": 78.07803006076112,
+    "p95_hi": 85.5397148676171,
+    "p50": 67.67397936946098,
+    "p5": 54.235982747997525,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6589.23,
+     "armor": 172.64,
+     "mr": 96.93,
+     "phys": 0.47,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4549.01,
+     "armor": 141.44,
+     "mr": 85.32,
+     "phys": 0.49,
+     "cc": 1.87,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 988.7266666666667,
+    "damage": 13666.55,
+    "alive": 13.822833333333334,
+    "healing": 220.16666666666666,
+    "shielding": 2328.233333333333,
+    "heal_shield_out": 3814.016666666667,
+    "mitigated": 7965.9
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -11.5,
+   "verdict": "tech"
+  }
+ },
+ "noise_floor_p95": 6.69589477879633
+}
