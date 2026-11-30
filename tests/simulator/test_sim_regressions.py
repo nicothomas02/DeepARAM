@@ -279,8 +279,8 @@ def test_combo_changes_cast_order(run_json):
     """--combo / combo_order (ffed6fa3): a different cast order changes the fight."""
     base = ["--champ", "Ahri", "--items", AP_ITEMS, "--trials", "300", "--seed", "2", "--json"]
     default = summary(run_json("mayhem_sim", base))
-    explicit = summary(run_json("mayhem_sim", [*base, "--combo", "RWEQ"]))  # Ahri's simulator-picked combo (combos.json)
-    other = summary(run_json("mayhem_sim", [*base, "--combo", "EQWR"]))
+    explicit = summary(run_json("mayhem_sim", [*base, "--combo", "EQRW"]))  # Ahri's recommended combo
+    other = summary(run_json("mayhem_sim", [*base, "--combo", "WRQE"]))
     strongest = summary(run_json("mayhem_sim", [*base, "--set", "combo_order=0"]))
     assert default == explicit
     assert other != default and strongest != default
