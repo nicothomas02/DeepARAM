@@ -165,8 +165,8 @@ def main():
     eng_one = defaultdict(Counter)
 
     # Pass 1: compact records, and how long a death keeps a champion out of the fights. The archived games carry
-    # no death lengths, so a death lasts until the victim next takes part in a kill (as killer, assister, victim or
-    # damage dealer/taker), and the respawn time by level is a low percentile of that (respawn plus the walk back).
+    # no death lengths, so a death lasts until the victim next kills or dies (assist credit and kill recaps can name
+    # damage from before the death), and the time back in a fight by level is a low percentile of that.
     recs = []
     reappear_by_level = defaultdict(list)
     for f in sorted(os.listdir(tdir)):
@@ -213,13 +213,10 @@ def main():
         building_team = [(e.get("timestamp", 0) / 1000.0, e.get("teamId")) for e in events if e.get("type") == "BUILDING_KILL"]
         if not kills:
             continue
-        seen = defaultdict(list)  # pid -> times it took part in a kill
+        seen = defaultdict(list)  # pid -> times it killed or died (assists and damage can come from before a death)
         for e in kills:
             ts = e["timestamp"] / 1000.0
-            ids = {e.get("killerId"), e.get("victimId"), *(e.get("assistingParticipantIds") or [])}
-            ids |= {x.get("participantId") for x in (e.get("victimDamageReceived") or []) + (e.get("victimDamageDealt") or [])
-                    if x.get("type") == "OTHER"}
-            for pid in ids:
+            for pid in (e.get("killerId"), e.get("victimId")):
                 if pid in team_of:
                     seen[pid].append(ts)
 
@@ -229,7 +226,7 @@ def main():
 
         for e in kills:
             v, ts = e.get("victimId"), e["timestamp"] / 1000.0
-            nxt = [x for x in seen.get(v, []) if x > ts + 1]
+            nxt = [x for x in seen.get(v, []) if x > ts + 5]
             if nxt and v in team_of:
                 reappear_by_level[level(v, ts)].append(min(nxt) - ts)
         recs.append(dict(queue=g.get("queueId"), dur=dur, team_of=team_of, role=role, win_team=win_team, rank=rank,
@@ -351,7 +348,7 @@ def main():
                 fk_win[1] += 1
                 fk_win[0] += winner == fk_team
             if winner is not None and fk_team is not None and len(ks) >= 2:
-                fk_role = role.get(ks[0].get("killerId"), "?")
+                fk_role = role.get(ks[0].get("killerId"), "unknown")
                 keys = ["all", f"first_victim_role:{role.get(fv)}",
                         "first_victim_top2_damage" if rank.get(fv, 9) <= 2 else "first_victim_not_top2_damage",
                         f"first_victim_damage_rank:{rank.get(fv)}",
