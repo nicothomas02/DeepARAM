@@ -144,6 +144,8 @@ interface SimVfxPart {
   kill?: number;
   /** A missile fired after a charge-up: its beam spans the whole path at once. */
   early?: boolean;
+  /** The champion it's on (uid; -1 for you): it ends when they fall. */
+  on?: number;
 }
 
 /** A part with its ends already on the floor (world points). */
@@ -675,6 +677,8 @@ interface Window {
   replayClassifyDevice?: (facts: { gpu?: string; software?: boolean; astc?: boolean; mac?: boolean; ios?: boolean; touch?: boolean; cores?: number; memory?: number }) => { tier: string; why: string };
   /** Frames drawn so far, for tests. */
   replayFrames?: number;
+  /** Frames where the whole fight fit on screen at the game's zoom, of all frames with positions, for tests. */
+  replayCamFit?: { fit: number; all: number };
   webkitAudioContext?: typeof AudioContext;
 }
 

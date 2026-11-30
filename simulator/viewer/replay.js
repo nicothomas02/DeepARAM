@@ -512,37 +512,41 @@
     }
     return true;
   }
+  // How often the whole fight fits on screen at the game's zoom (window.replayCamFit, for tests): frames that fit, all.
+  const camFit = { fit: 0, all: 0 };
+  window.replayCamFit = camFit;
   // rate: playback speed, so the view keeps up with the fight at 2x and doesn't race it at 0.25x.
   /** @param {number} W @param {number} H @param {SimWorld} world @param {number} focus @param {number} dt @param {number} rate */
   function camera(W, H, world, focus, dt, rate) {
-    // Everyone on the field is framed, at the game's default zoom unless they don't all fit (then only as far
-    // out as they need).
-    const pts = [world.me, ...world.m.values()];
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const p of pts) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    // At the game's own zoom (its default, the widest it allows): everyone on the field when they fit, else
+    // you and the enemy you're on, as a player keeps their own fight in view.
     const f = focus >= 0 && world.m.get(focus);
-    // With one enemy, between you and it; with more, the middle of the group.
-    const wantX = pts.length > 2 ? (x0 + x1) / 2 : f ? world.me.x * 0.55 + f.x * 0.45 : world.me.x + 300;
-    // Across the lane: the middle of the group, kept near the lane's middle so its edges stay in view.
-    const wantY = Math.max(-LANE / 2, Math.min(LANE / 2, (y0 + y1) / 2));
-    if (cam.x === null || dt <= 0 || dt > 0.5) { cam.x = wantX; cam.y = wantY; cam.d = GCAM.zoomDefault; }
+    /** @param {SimXY[]} pts */
+    const middle = (pts) => {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const p of pts) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      // With one enemy, between you and it (a little toward you); with more, the middle of the group.
+      // Across the lane: the middle, kept near the lane's middle so its edges stay in view.
+      return { x: pts.length > 2 ? (x0 + x1) / 2 : f ? world.me.x * 0.55 + f.x * 0.45 : world.me.x + 300,
+        y: Math.max(-LANE / 2, Math.min(LANE / 2, (y0 + y1) / 2)) };
+    };
+    const all = [world.me, ...world.m.values()];
+    /** @type {SimCamView} */
+    const v = { x: 0, y: 0, d: GCAM.zoomDefault, W, H };
+    let want = middle(all);
+    v.x = want.x; v.y = want.y;
+    const whole = fits(v, all);
+    if (!whole) want = middle(f ? [world.me, f] : [world.me]);
+    camFit.all++; if (whole) camFit.fit++;
+    if (cam.x === null || dt <= 0 || dt > 0.5) { cam.x = want.x; cam.y = want.y; }
     else {
       const k = 1 - Math.exp(-dt * (rate || 1) * 3);
-      cam.x += (wantX - cam.x) * k; cam.y += (wantY - cam.y) * k;
+      cam.x += (want.x - cam.x) * k; cam.y += (want.y - cam.y) * k;
     }
-    // The zoom that fits everyone from where the view now looks: out at once (no one leaves the screen while
-    // the view catches up), back in gently.
-    /** @type {SimCamView} */
-    const v = { x: /** @type {number} */ (cam.x), y: cam.y, d: GCAM.zoomDefault, W, H };
-    let need = GCAM.zoomDefault;
-    if (!fits(v, pts)) {
-      let lo = GCAM.zoomDefault, hi = GCAM.zoomDefault * 6;
-      for (let i = 0; i < 16; i++) { v.d = (lo + hi) / 2; if (fits(v, pts)) hi = v.d; else lo = v.d; }
-      need = hi;
-    }
-    if (need >= cam.d || dt <= 0 || dt > 0.5) cam.d = need;
-    else cam.d += (need - cam.d) * (1 - Math.exp(-dt * (rate || 1) * 1.5));
-    v.d = cam.d;
+    v.x = cam.x; v.y = cam.y;
+    // A dash never carries you off screen while the view catches up.
+    if (!fits(v, [world.me])) { cam.x = v.x = want.x; cam.y = v.y = want.y; }
+    cam.d = v.d;
     return makeView(v);
   }
   // Floor points (game units) to screen px and back, for one camera view.
@@ -1105,7 +1109,7 @@
       const at = e.u !== undefined ? posOf(e.u) : st.me;
       const roles = FX && FX.has(champ.id, slot) && FX.roles(champ.id, slot);
       const part = roles && /** @type {SimVfxRole[]} */ (["buff", "area", "cast"]).find((k) => roles[k]);
-      if (part) { fx.push({ champ: champ.id, slot, role: part, t: time - e.t, at, dur: time - e.t + 1, h: 0 }); continue; }
+      if (part) { fx.push({ champ: champ.id, slot, role: part, t: time - e.t, at, dur: time - e.t + 1, h: 0, on: e.u !== undefined ? e.u : -1 }); continue; }
       const rad = world ? Math.max(20 * u, (e.a || 300) * kAt(at)) : (e.u !== undefined ? 50 : 70) * u;
       const col = SLOT_COLORS[slot] || "#fff";
       g.save();
@@ -1285,6 +1289,7 @@
       // Knocked up into the air: raised off the floor (the model's spot on the floor stays where it was hit).
       for (const f of fighters) if (f.lift) f.up = f.lift * 100;
       if (FX) moreEffects(fx, FX, time, s, posOf, { x: meX, y: meY }, alive);
+      endWithDeaths(fx, time, s);
       heads = M.frame(fighters, W, H, lowQuality() ? 0.75 : 1, fx);
       // Keep the bars and badges above heads clear of the HUD along the top.
       for (const k in heads) heads[k].y = Math.max(heads[k].y, 56 * dpr);
@@ -1570,7 +1575,7 @@
     const end = reach ? along(from, aim, reach) : c.x === "line" || c.x === "single" ? target || aim : null;
     // An effect with its charge-up built in (Lux's R: roles.early seconds) fires as the cast ends.
     const lead = roles.early ? time - c.land + roles.early : null;
-    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
+    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.5, h: 0, on: -1 });
     // When the missile reaches the target: a line at its speed, otherwise the flight the trace gives.
     let hitAt = c.land + fl;
     if (roles.missile) {
@@ -1587,11 +1592,11 @@
     }
     if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, kill: c.l || undefined, h: 0 });
     if (c.f && target) {
-      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.5, h: 0 });
+      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.6, h: 0, on: c.u });
       if (roles.buff) {
         const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
         const hold = held ? held.a - held.t : 1.5;
-        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0 });
+        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0, on: c.u });
       }
     }
   }
@@ -1608,22 +1613,22 @@
       const to = posOf(a.u), dir = { x: to.x - me.x, y: to.y - me.y };
       if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, kill: a.fly, dir, h: 100 });
       const hit = a.f && atk.crit ? "crit" : "hit";
-      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
+      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0, on: a.u });
     }
     // Crowd control's own look, the game's (a stun's swirl over the head), on whoever it holds: your crowd
     // control on enemies and the enemies' on you, from when it lands until it ends.
     if (FX.has("cc", "stun")) {
-      /** @param {SimEvCc | SimEvEcc} c @param {SimXY} at */
-      const held = (c, at) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190 }); };
-      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u)); }
-      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me); }
+      /** @param {SimEvCc | SimEvEcc} c @param {SimXY} at @param {number} on */
+      const held = (c, at, on) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190, on }); };
+      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u), c.u); }
+      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me, -1); }
     }
     const pas = FX.has(id, "P") && FX.roles(id, "P");
     if (pas) for (const pr of fight.procs) {
       if (pr.t > time) break;
       if (time - pr.t > 1.5) continue;
       const role = pas.hit ? "hit" : "buff";
-      out.push({ champ: id, slot: "P", role, t: time - pr.t, at: posOf(pr.u), dur: 0.6, h: 0 });
+      out.push({ champ: id, slot: "P", role, t: time - pr.t, at: posOf(pr.u), dur: 0.6, h: 0, on: pr.u });
     }
     for (const en of alive) {
       if (!FX.has(en.champ, "Q") && !FX.has(en.champ, "R")) continue;
@@ -1635,16 +1640,30 @@
         const roles = FX.has(en.champ, c.s) && FX.roles(en.champ, c.s);
         if (!roles) continue;
         const launch = c.t + 0.25, fly = Math.min(0.8, dist / 1400);
-        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0 });
+        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0, on: en.uid });
         if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, kill: fly, dir, h: 100 });
         if (roles.area && !roles.missile) out.push({ champ: en.champ, slot: c.s, role: "area", t: time - launch, at: me, dir, dur: 1, h: 0 });
-        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.5, h: 0 });
+        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.6, h: 0, on: -1 });
         if (roles.buff && c.cc) {
           const held = fight.cc.find((x) => Math.abs(x.t - c.t - 0.3) < 0.5);
           const hold = held ? held.a - held.t : 1.2;
-          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0 });
+          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0, on: -1 });
         }
       }
+    }
+  }
+
+  // A part on a champion (its cast, a buff or crowd control on it, a hit on it) ends when that champion falls,
+  // as the game removes them with it; missiles and zones already out keep going.
+  /** @param {SimVfxPart[]} fx @param {number} time @param {SimFrameState} s */
+  function endWithDeaths(fx, time, s) {
+    for (const q of fx) {
+      if (q.on === undefined) continue;
+      const en = q.on >= 0 ? s.enemies.get(q.on) : null;
+      const died = q.on < 0 ? (fight.death && fight.death.t <= time ? fight.death.t : null) : en ? en.died : null;
+      if (died === null) continue;
+      const end = died - (time - q.t);
+      if (end < (q.kill !== undefined ? q.kill : q.dur)) q.kill = Math.max(0, end);
     }
   }
 
