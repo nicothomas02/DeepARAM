@@ -41,10 +41,12 @@ MIN_N = 12
 TYPES = ("physical", "magic", "true")
 
 
-def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None):
+def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=None, upto=None, augs_upto=None):
     """Simulates every archived game and returns (rows, games replayed, errors): one row per player with
     the real and simulated team share, damage-type splits, damage by source, the enemy team's champions
-    and resists, and the finished items held. Rows are private game data: aggregate them, never print them."""
+    and resists, and the finished items held. Rows are private game data: aggregate them, never print them.
+    upto: only each player's first `upto` finished items in the order bought (an earlier stage of the game);
+    augs_upto: only their first `augs_upto` augments."""
     sim = sim or os.path.join(SIM, "mayhem_sim")
     extra = list(extra)
     by_id, aug_by_id = load()
@@ -63,6 +65,15 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
         # Newest first: an earlier item of the same limit group (two hydras, two last-whispers) or
         # beyond the sixth was sold, since the archive lists buys, not the final inventory.
         items, groups = [], set()
+        if upto is not None:
+            for i in p["items_in_order"]:
+                k = by_id.get(i)
+                g = k and (items_data[k].get("group") or k)
+                if k and g not in groups and len(items) < upto:
+                    items.append(k)
+                    groups.add(g)
+            augs = [aug_by_id[a] for a in p["augments"][:augs_upto] if a in aug_by_id]
+            return champs.get(p["champion_id"]), items, augs
         for i in reversed(p["items_in_order"]):
             k = by_id.get(i)
             g = k and (items_data[k].get("group") or k)
@@ -122,7 +133,9 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
                 st_ = m["summary"].get("share_by_type")
                 rows.append({"c": c, "items": items, "real": own / team, "sim": m["share"], "foes": [f[0] for f in foes], "key": (p["game"], p["champion_id"]),
                              "rt": [t[k] / own for k in TYPES], "st": [st_[k] for k in TYPES] if st_ else None,
-                             "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {})})
+                             "armor": ear, "mr": emr, "src": m["summary"].get("share_by_source", {}),
+                             "survival": m["summary"].get("survival_rate"), "team_survival": m.get("survival"), "team_alive": m.get("time_alive"),
+                             "dps": m["summary"].get("mean_dps")})
         return rows
 
     with cf.ThreadPoolExecutor(os.cpu_count()) as ex:

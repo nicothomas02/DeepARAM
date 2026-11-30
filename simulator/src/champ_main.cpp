@@ -461,6 +461,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"retarget_delay", sc.retargetDelay}, {"fixed_target", 0}, {"target_hp", dummy[0]},
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
+            {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},
             {"realistic", r.realistic}};
         simio::printf("],\n \"settings\": [");
         bool first = true;

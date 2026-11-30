@@ -21,6 +21,20 @@ type Raw = { g: number; champ: string; taken: number[]; game: GameState };
 const JEWELED = new Set([1048, 48]);
 /** Tear items: they stack and scale with mana spent, so a champion with no mana never fills them. */
 const TEAR = new Set([3003, 3004, 3040, 3042, 3119, 3121]);
+/** Flags Nico reviewed and called fine (/mnt/project-files/test-cases/nico-review.md): the check stops flagging these and
+ *  counts them under "reviewed fine" instead, so a new kind of case still shows. kind: a part of the flag's name; champs:
+ *  champion ids (empty = any champion); items: the flagged items. */
+const REVIEWED_FINE: { kind: string; champs: string[]; items: number[]; why: string }[] = [
+  { kind: "augment rush: Wooglet's Witchcap", champs: [], items: [3157], why: "Nico 2026-11-29 (2, 16): fine when the augment is taken on purpose" },
+  { kind: "augment rush: Upgrade Zhonya's", champs: [], items: [3157], why: "Nico 2026-11-29 (2): fine when the augment is taken on purpose" },
+  { kind: "off-type item (in a public build)", champs: ["Senna"], items: [4011, 6621, 3504], why: "Nico 2026-11-29 (13): her own utility build" },
+  { kind: "crit item, no crit source", champs: ["Bard"], items: [3094], why: "Nico 2026-11-29 (15): Rapid Firecannon's first auto, like Twisted Fate's" },
+  { kind: "(simulator): Gift of the Drowned", champs: ["Urgot"], items: [3073], why: "Nico 2026-11-29 (18): Hexplate gives health" },
+  { kind: "(simulator): ADAPt", champs: ["Gragas", "Leblanc"], items: [3161], why: "Nico 2026-11-29 (11): Shojin is a universal item with ADAPt" },
+  { kind: "(simulator): Tickle Monster", champs: ["Vi", "Gnar"], items: [3181], why: "Nico 2026-11-29 (21): Hullbreaker's 5th-attack passive" },
+];
+const reviewedFine = (kind: string, champ: string, item?: number) =>
+  item !== undefined && REVIEWED_FINE.some((r) => kind.includes(r.kind) && (!r.champs.length || r.champs.includes(champ)) && r.items.includes(item % 10000));
 
 function synth(champs: OverlayChamp[], k: Kinds, picks: Picks): Raw[] {
   const ids = (l?: { icon: string | null }[]) => (l ?? []).map((x) => itemId(x.icon)).filter((i) => i > 0);
@@ -81,6 +95,7 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
     const rows: string[] = [];
     let cur: Raw | null = null;
     const flag = (kind: string, champ: string, ex: string, item?: number) => {
+      if (reviewedFine(kind, champ, item)) kind = "reviewed fine";
       if (cur) rows.push(JSON.stringify({ g: cur.g, champ, t: cur.game.t, kind, item: item ?? null }));
       const f = flags.get(kind) ?? { n: 0, champs: new Map<string, number>(), ex: [] as string[] };
       f.n++; f.champs.set(champ, (f.champs.get(champ) ?? 0) + 1); if (f.ex.length < 6 && !f.ex.some((e) => e.startsWith(champ + " "))) f.ex.push(`${champ} ${ex}`);
@@ -155,6 +170,6 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
     // the same summary as the log (top champions and examples), so a --silent run's file says where each flag comes from
     if (process.env.ENGINE_SANITY_OUT) writeFileSync(process.env.ENGINE_SANITY_OUT, JSON.stringify({ plans: n, flags: summary }));
     expect(n).toBeGreaterThan(0);
-    if (process.env.ENGINE_SANITY_STRICT) expect([...flags.keys()]).toEqual([]);
+    if (process.env.ENGINE_SANITY_STRICT) expect([...flags.keys()].filter((x) => x !== "reviewed fine")).toEqual([]);
   }, 1_800_000);
 });

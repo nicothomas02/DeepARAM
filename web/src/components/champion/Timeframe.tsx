@@ -151,7 +151,7 @@ export function TimeframePicker({ patches, buildPatches }: { patches: string[]; 
     patchList.length > 1
       ? tl("{n} patches", { n: patchList.length })
       : t("Patch {patch}", { patch: patchName(patchList[0] ?? live) });
-  const setLabel = setList.length > 1 ? t("{n} sets", { n: setList.length }) : tl(setList[0] ?? sets[0].set.name);
+  const setLabel = setList.length > 1 ? t("{n} sets", { n: setList.length }) : tl(setList[0] ?? sets[0]?.set.name ?? "");
 
   const picked = patchesOf(pick, patches);
   const inBuilds = picked ? picked.filter((p) => buildPatches.includes(p)) : [live];

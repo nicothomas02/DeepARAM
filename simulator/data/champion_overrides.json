@@ -538,10 +538,14 @@
    "geometry": {
     "radius": 400
    },
-   "hit_mults": {
-    "TotalDamagePerSecond": 2.5
-   },
-   "why": "Glacial Storm is a toggle kept on the target while it stays in range; it grows to 400 radius and triples its damage once fully formed (1.5s), counted as x2.5"
+   "why": "Glacial Storm (wiki Template:Data_Anivia/Glacial_Storm): placed on the target location and stays there; while it grows over 1.5 s it deals 3 half ticks (half the normal rate), then 300% at 400 radius. It ends on cast-inhibiting crowd control, when Anivia is over 1000 from it, or when she can't pay 35-55 mana a second (55 at R rank 3), and its 4-2 s cooldown starts after. Was a toggle that followed the target at x2.5, which put her +12.5 points of team damage over real games (37 archive players). Assumed: she lets it go once no enemy has been in it for a second (a player's choice), and its smaller radius while forming isn't modeled",
+   "placed": {
+    "form": 1.5,
+    "forming_mult": 0.5,
+    "formed_mult": 3,
+    "tether": 1000,
+    "drain": 55
+   }
   }
  },
  "Zac": {
@@ -982,9 +986,11 @@
    "geometry": {
     "radius": 150
    },
-   "why": "resets the basic attack timer; Broken Wings is three casts per cooldown (listed twice, so x1.5); real AoE radius ~150; each of the three casts grants a Runic Blade charge",
+   "why": "resets the basic attack timer; Broken Wings is three casts per cooldown (listed twice, so x1.5), cast separately 0.3125 s apart within 4 s of the one before, each resetting the attack timer, the third knocking up, the cooldown starting after the third (League wiki); real AoE radius ~150; each of the three casts grants a Runic Blade charge",
    "casts": 3,
-   "spinning": true
+   "spinning": true,
+   "recast_gap": 0.3125,
+   "recast_window": 4
   },
   "R": {
    "hit_mults": {
@@ -1181,7 +1187,10 @@
    "alt_calcs": [
     "RampDamageCalc"
    ],
-   "why": "Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted"
+   "why": "Rite of the Arcane: about 4 seconds of shots in a fight; about four shots in the 4 seconds counted; 5000 range (wiki target range; the game data has none, so the parser guessed 900)",
+   "geometry": {
+    "range": 5000
+   }
   },
   "Q": {
    "geometry": {

@@ -296,5 +296,7 @@
  "Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.": "Бой идёт так, как играют люди: задержка реакции, неидеальные тайминги и оценки, никакого знания о будущем. По умолчанию.",
  "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Чистый расчёт без факторов реализма, например идеальный тайминг предметов (Жонья ровно на смертельный удар). Лучше всего для сравнения чистых цифр.",
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: реалистичные бои (частота атак по реальным играм, увороты от умений-снарядов, промахи вражеских умений); 0: простой расчёт, каждое окно атаки использовано и каждый удар попадает",
+ "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "реалистичный Жонья: нажимается, как только видно, что здоровье ниже этой доли максимума",
+ "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "реалистичный Жонья: секунды от момента, когда видно такое низкое здоровье, до нажатия (в среднем)",
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: непрерывное время; 30: серверные тики League (действия начинаются на тике, а действие, закончившееся между тиками, завершается на следующем)"
 }
