@@ -1256,6 +1256,9 @@ const Val& ORD() {
 }
 }  // namespace
 
+/** BP_FINISHED.has(id): a finished item in breakpoints.json (augmentOpens' usual-path check, plan.cpp). */
+bool bp_finished(double id) { return BP_FINISHED().has(id); }
+
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   const Val champs = BP().get("champions");
   js::Arr list;

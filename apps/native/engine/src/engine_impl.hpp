@@ -68,6 +68,8 @@ double item_id(const Val& icon);
 double base(double id);
 /** TRANSFORMED_FROM[base(id)] ?? base(id). */
 double owned_id(double id);
+/** BP_FINISHED.has(id) (breakpoints.json "finished"). */
+bool bp_finished(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
