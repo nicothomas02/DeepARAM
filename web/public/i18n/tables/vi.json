@@ -189,5 +189,8 @@
  "Used for": "Dùng để",
  "What it's for, in the Mayhem shop's own words.": "Công dụng, theo cách chính cửa hàng Mayhem mô tả.",
  "Best with": "Hợp nhất với",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Ba đồng đội tốt nhất của mỗi tướng theo mức tăng tỉ lệ thắng: hai tướng thắng cùng nhau nhiều hơn bao nhiêu so với dự đoán từ tỉ lệ thắng riêng. Chỉ tính đồng đội xuất hiện trong ít nhất 0,8% số trận của tướng đó (như trên trang tướng)."
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Ba đồng đội tốt nhất của mỗi tướng theo mức tăng tỉ lệ thắng: hai tướng thắng cùng nhau nhiều hơn bao nhiêu so với dự đoán từ tỉ lệ thắng riêng. Chỉ tính đồng đội xuất hiện trong ít nhất 0,8% số trận của tướng đó (như trên trang tướng).",
+ "Tech": "Tech",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Ít người chơi xây bản này hơn, nhưng nó có DeepScore cao hơn bản được chơi nhiều nhất.",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Bản build này có dưới 10.000 trận, nên tỉ lệ thắng có thể lệch khoảng 1 điểm theo cả hai hướng và thứ hạng của nó giữa các build của tướng này kém chắc chắn hơn."
 }
