@@ -10,6 +10,8 @@ struct JSContext;
 
 namespace deeparam {
 
+class Engine;  // the C++ build engine (apps/native/engine, deeparam/engine.h)
+
 class EngineHost {
  public:
   EngineHost();
@@ -30,10 +32,34 @@ class EngineHost {
   // Memory the engine holds, in bytes (for the overlay's budget).
   size_t memory_used() const;
 
+  // The C++ engine route (stage E, after the site switch). Once attached, DeepEngine.plan, rankAugments, rerollAdvice
+  // and enemyMagic can run in `native` (deeparam::Engine, linked in) instead of the engine.js loaded here; the rest of
+  // DeepEngine and all glue (live_game.js) stay JavaScript. The site feeds set with set_global_json (overlay,
+  // damage_types, augment_picks, team_fit, mechanism_profiles, why_best) are loaded into `native` too and passed to
+  // it by reference ({"$feed"}, {"$champ"}), so a call sends only the game state. Off until set_native(true); a call
+  // the native side can't take (an undefined argument in the middle) or that throws runs in JavaScript instead.
+  // `native` must outlive the host.
+  void attach_native(Engine* native);
+  Engine* native() const { return native_; }
+  // Turns the route on or off. False when there is nothing to route (no native engine or no DeepEngine loaded).
+  bool set_native(bool on);
+  bool native_on() const { return native_on_; }
+  // Runs one call through both engines (`args_expr` is a JavaScript expression giving the argument array) and compares
+  // JSON.stringify of the engine.js answer with the native answer, byte for byte. nullopt when it can't compare (no
+  // route, or the expression failed: `err`). `detail` gets a JSON object: {"same":true,"bytes":n} or
+  // {"same":false,"at":offset,"js":"...","native":"..."} with the text around the first difference.
+  std::optional<bool> native_same(const std::string& fn, const std::string& args_expr, std::string* detail,
+                                  std::string* err);
+  // The last native call that failed and ran in JavaScript instead, as {"fn":..,"err":..}; "" if none. Clears it.
+  std::string take_native_error();
+
  private:
   std::string exception_text();
+  bool eval_void(const char* code, std::string* err);
   JSRuntime* rt_ = nullptr;
   JSContext* ctx_ = nullptr;
+  Engine* native_ = nullptr;
+  bool native_on_ = false;
 };
 
 // Checks an engine.js in a scratch host before it is used: it must run and expose the calls the overlay and the
