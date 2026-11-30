@@ -74,6 +74,27 @@ def engage_flags():
     return eng, catch
 
 
+def engage_reach():
+    """Continuous, from each kit: the longest reach (game units) of an ability that puts hard crowd control on an
+    enemy (roots only on a dash), split into reach with a dash or blink (the caster goes in) and reach standing
+    still (a hook or long stun). 0 when the kit has none."""
+    champs = json.load(open(os.path.join(ROOT, "simulator", "data", "champions.json")))
+    champs = champs.get("champions", champs)
+    out = {}
+    for c in (champs.values() if isinstance(champs, dict) else champs):
+        go, stand = 0.0, 0.0
+        for ab in c.get("abilities", []):
+            cc = (ab.get("cc") or {}).get("type")
+            geo = ab.get("geometry") or {}
+            rng = float(geo.get("range") or 0)
+            if geo.get("move") in ("dash", "blink") and (cc in HARD_CC or cc == "root"):
+                go = max(go, rng)
+            elif cc in HARD_CC:
+                stand = max(stand, rng)
+        out[int(c["champion_id"])] = (go, stand)
+    return out
+
+
 def q(xs, ps=(0.25, 0.5, 0.75)):
     xs = sorted(xs)
     if not xs:
@@ -129,6 +150,7 @@ def main():
     a = ap.parse_args()
     role_of_champ = roles_by_id()
     engagers, catchers = engage_flags()
+    reach = engage_reach()
     gdir, tdir = os.path.join(a.archive, "games"), os.path.join(a.archive, "timelines")
 
     queues = Counter()
@@ -162,6 +184,8 @@ def main():
     building_delay = []
     ace_fights = [0, 0]
     eng_games = defaultdict(lambda: defaultdict(list))
+    pace = defaultdict(lambda: defaultdict(list))
+    start_diff = defaultdict(lambda: [0, 0])
     eng_one = defaultdict(Counter)
 
     # Pass 1: compact records, and how long a death keeps a champion out of the fights. The archived games carry
@@ -189,6 +213,12 @@ def main():
         role = {p["participantId"]: role_of_champ.get(int(p.get("championId", 0)), "?") for p in parts}
         champ = {p["participantId"]: int(p.get("championId", 0)) for p in parts}
         engage = {}
+        starters = {}  # champions per team whose kit can start a fight: hard CC on a 500+ dash, or reaching 900+
+        for tm in set(team_of.values()):
+            mine = [reach.get(champ[pid], (0.0, 0.0)) for pid in team_of if team_of[pid] == tm]
+            starters[tm] = {"go_in": sum(1 for g_, s_ in mine if g_ >= 500),
+                            "long_cc": sum(1 for g_, s_ in mine if g_ < 500 and s_ >= 900)}
+        total_dmg = sum((st[pid].get("totalDamageDealtToChampions") or 0) for pid in team_of)
         for tm in set(team_of.values()):
             mine = [champ[pid] for pid in team_of if team_of[pid] == tm]
             engage[tm] = {"strict": any(c in engagers for c in mine),
@@ -230,7 +260,8 @@ def main():
             if nxt and v in team_of:
                 reappear_by_level[level(v, ts)].append(min(nxt) - ts)
         recs.append(dict(queue=g.get("queueId"), dur=dur, team_of=team_of, role=role, win_team=win_team, rank=rank,
-                         kills=kills, building_team=building_team, level=level, engage=engage))
+                         kills=kills, building_team=building_team, level=level, engage=engage,
+                         starters=starters, total_dmg=total_dmg))
 
     def pct(xs, p):
         xs = sorted(xs)
@@ -397,6 +428,26 @@ def main():
             fight["fk_team"] = fk_team
             prev = fight
 
+        # pace by how many fight starters the game has (both teams), and wins by the difference between teams
+        real = [fg for fg in fights if fg.get("winner", "x") != "x" and len(Counter(team_of[p] for p in fg["who"])) == 2]
+        kills_n = len(kills)
+        teams_ = sorted(set(team_of.values()))
+        for kind in ("go_in", "long_cc"):
+            n_start = sum(rec["starters"][tm][kind] for tm in teams_)
+            bucket = f"{kind}:{min(n_start, 6)}" + ("+" if n_start >= 6 else "")
+            pace[bucket]["game_min"].append(dur / 60.0)
+            pace[bucket]["first_kill_s"].append(kills[0]["timestamp"] / 1000.0)
+            pace[bucket]["kills_per_min"].append(kills_n / (dur / 60.0))
+            pace[bucket]["damage_per_kill"].append(rec["total_dmg"] / max(1, kills_n))
+            pace[bucket]["single_pick_share"].append(sum(1 for fg in real if len(fg["kills"]) == 1) / max(1, len(real)))
+            pace[bucket]["big_fight_share"].append(sum(1 for fg in real if len(fg["kills"]) >= 4) / max(1, len(real)))
+            ta, tb = teams_
+            diff = rec["starters"][ta][kind] - rec["starters"][tb][kind]
+            for tm, d in ((ta, diff), (tb, -diff)):
+                k = f"{kind}:{max(-3, min(3, d))}"
+                start_diff[k][1] += 1
+                start_diff[k][0] += tm in win_team
+
         # engage: does a team with an engager (or catcher) start and win more fights, and are games without one slower?
         teams_ = sorted(set(team_of.values()))
         real = [fg for fg in fights if fg.get("winner", "x") != "x" and len(Counter(team_of[p] for p in fg["who"])) == 2]
@@ -477,6 +528,13 @@ def main():
             "ace_share_of_fights": rate(*ace_fights),
         },
         "kill_value_fights_of_2plus_kills": {k: rate(*v) for k, v in sorted(fight_win_by_first_victim.items())},
+        "pace_by_fight_starters_in_game": {
+            "definition": "go_in = champions (both teams) whose kit has hard CC on a 500+ unit dash or blink; long_cc = "
+                          "other champions with hard CC reaching 900+ units (hooks, long stuns, any role). damage_per_kill = all champion damage in the game "
+                          "/ kills (higher = more damage that kills nobody, i.e. poke).",
+            "by_starters": {k: {m: q(v) for m, v in d.items()} for k, d in sorted(pace.items())},
+            "team_win_by_starter_difference": {k: rate(*v) for k, v in sorted(start_diff.items(), key=lambda kv: (kv[0].split(":")[0], int(kv[0].split(":")[1])))},
+        },
         "engage": {
             "definition": "engager = dash/blink of 500+ with hard CC; catcher = hard CC reaching 900+ without moving "
                           "(stun, knockup, suppress, charm, taunt, fear, sleep, polymorph). strict = engagers only, "
