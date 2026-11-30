@@ -30,7 +30,8 @@ export const FEED_NAMES = ["overlay", "damage-types", "augment-picks", "team-fit
 const feeds = Object.fromEntries(FEED_NAMES.map((n) => [n, JSON.parse(readFileSync(join(FEEDS, `${n}.json`), "utf8"))]));
 
 // The engine as the apps load it, plus the champion-select scoring (lib/team-fit-score.ts) the native engine also serves.
-const ctx = vm.createContext({});
+// Web globals a WebAssembly stand-in (tools/wasm_shim.mjs) needs; the TS bundle uses none.
+const ctx = vm.createContext({ TextEncoder, TextDecoder, atob, console });
 vm.runInContext(readFileSync(ENGINE, "utf8"), ctx);
 const tf = buildSync({ entryPoints: [join(repo, "web/src/lib/team-fit-score.ts")], bundle: true, format: "iife", globalName: "TeamFit", write: false, target: "es2020" });
 vm.runInContext(tf.outputFiles[0].text, ctx);
