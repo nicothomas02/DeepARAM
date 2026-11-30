@@ -734,7 +734,7 @@ void PlanRun::owned_replan() {
   if (rule("augmentTypeSwitch"))
     for (double a : taken) {
       const Val to = TYPE_SWITCH().get(a).get("to");
-      if (to.is_str() && to.str() == want) switches.push_back(a);
+      if (to.is_str() && to.str() == want && (type_switch_alone(a) || !offTyped.empty())) switches.push_back(a);
     }
   double inPath0 = 0;
   for (double i : fin) if (listed.has(i)) inPath0++;
@@ -2094,7 +2094,13 @@ void PlanRun::situ() {
   for (const Val& it : path) inPath.add(iid(it));
   {
     const AugName an = [this](double id) { return aug_name(id); };
-    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an) : Val::arr();
+    // the champion's own builds, niche ones too (enchanter Annie): their items count as its own for augmentItemsOwn
+    NumSet styleItems;
+    if (picks.get("builds").truthy())
+      for (const Val& x : each(js::coalesce(picks.get("builds").get(key_in_or(picks.get("builds"), gchamp)), Val::arr())))
+        for (int j : {2, 3, 4})
+          for (const Val& i : each(x.get(j))) styleItems.add(owned_id(i.num()));
+    const Val s = k.truthy() ? situational(champ, k, fit, js::coalesce(game.get("enemies"), Val::arr()), taken, owned, an, &styleItems) : Val::arr();
     all.clear();
     for (const Val& x : each(s)) if (!ult_gated(x)) all.push_back(x);
   }

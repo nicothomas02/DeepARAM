@@ -20,7 +20,6 @@ import championNames from "@/data/champion-names.json";
 
 const NAMES = championNames as Record<string, string>;
 const ALIAS = Object.fromEntries(Object.entries(championIds as Record<string, number>).map(([alias, id]) => [id, alias]));
-import RecentPlayed from "@/components/RecentPlayed";
 import FreshChefSpecial from "@/components/FreshChefSpecial";
 import { TourChip } from "@/components/FirstVisitTour";
 import { LocalDate, ModeName, Name, T } from "@/components/I18n";
@@ -148,6 +147,9 @@ export default function Home() {
           <Link className="btn ghost" href="/simulator">
             <T>Simulator</T>
           </Link>
+          <Link className="btn ghost hero-app" href="/download">
+            <T>Get the app</T>
+          </Link>
           <TourChip />
         </div>
       </section>
@@ -209,7 +211,6 @@ export default function Home() {
             )}
           </section>
         )}
-        <RecentPlayed />
         {tiers.length > 0 && (
           <section className="card span-7" data-accent="tier">
             <div className="card-head">

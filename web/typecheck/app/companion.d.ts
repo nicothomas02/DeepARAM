@@ -39,7 +39,7 @@ interface CompGame {
   dead?: boolean;
   items: number[];
   enemies?: CompEnemy[];
-  allies?: { champ: string; level: number }[];
+  allies?: { champ: string; items?: number[]; level: number }[];
   gold?: number;
   stats?: number[];
   skills?: number[];
@@ -211,6 +211,28 @@ interface CompCall {
   kind: "aug" | "item";
   got: number;
   app: number | null;
+  /** A buy's game state, for the post-game simulator comparison (C++ app, owner): what you held besides it. */
+  snap?: CompSnap;
+}
+
+/** The game at a buy: items held besides the buy, your level and augments, both teams. */
+interface CompSnap {
+  have: number[];
+  level: number;
+  taken: number[];
+  allies: { champ: string; items?: number[]; level: number }[];
+  enemies: CompEnemy[];
+}
+
+/** The simulator's answer for one buy (core/sim_review.cpp): fight win rate with the app's call (a) vs yours (b). */
+interface CompSimAnswer {
+  ok: boolean;
+  err?: string;
+  a?: { win: number; dps?: number };
+  b?: { win: number; dps?: number };
+  diff?: number;
+  se?: number;
+  z?: number;
 }
 
 /** "What mattered": one stat against the typical player. */
