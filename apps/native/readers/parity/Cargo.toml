@@ -1,0 +1,37 @@
+[package]
+# crates/augtrack's own tests, run against the C++ tracker (apps/native/readers/src/tracker.cpp) through its C
+# interface. The library is named `augtrack` so the test files compile unchanged. Linux/macOS (uses the system c++).
+name = "augtrack_cpp_parity"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "augtrack"
+path = "src/lib.rs"
+
+[dev-dependencies]
+serde_json = "1"
+
+[[test]]
+name = "beta_cases"
+path = "../../../../crates/augtrack/tests/beta_cases.rs"
+[[test]]
+name = "clicks"
+path = "../../../../crates/augtrack/tests/clicks.rs"
+[[test]]
+name = "hud"
+path = "../../../../crates/augtrack/tests/hud.rs"
+[[test]]
+name = "kda"
+path = "../../../../crates/augtrack/tests/kda.rs"
+[[test]]
+name = "sim"
+path = "../../../../crates/augtrack/tests/sim.rs"
+[[test]]
+name = "stress"
+path = "../../../../crates/augtrack/tests/stress.rs"
+[[test]]
+name = "traces"
+path = "../../../../crates/augtrack/tests/traces.rs"

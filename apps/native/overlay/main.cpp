@@ -30,7 +30,9 @@
 
 #include <nlohmann/json.hpp>
 
+#include "deeparam/engine.h"
 #include "engine_host.h"
+#include "readers/readers.h"
 #include "imgui.h"
 #include "imgui_impl_dx11.h"
 #include "imgui_impl_win32.h"
@@ -164,6 +166,11 @@ class Logs {
     std::lock_guard<std::mutex> lk(mu_);
     game_.clear();
   }
+  // This game's folder (the screen readers write theirs there too).
+  std::filesystem::path dir() {
+    std::lock_guard<std::mutex> lk(mu_);
+    return game_.empty() ? log_root() : log_root() / game_;
+  }
 
  private:
   static constexpr std::uintmax_t kCap = 5u << 20;
@@ -223,10 +230,33 @@ const char* kData[][2] = {{"overlay", "/data/overlay.json"},
                           {"mechanism_profiles", "/data/mechanism-profiles.json"},
                           {"why_best", "/data/why-best.json"}};
 
+// The native-vs-JS check at load: one plan call on a fixed game (Live Client Data shape, through liveGame as in game).
+const char* kCheckLive = R"({"activePlayer":{"riotId":"Me#NA1","currentGold":1250,
+  "championStats":{"critChance":0.25,"attackSpeed":1.3,"abilityHaste":10},
+  "abilities":{"Q":{"abilityLevel":5},"W":{"abilityLevel":2},"E":{"abilityLevel":3},"R":{"abilityLevel":2}}},
+  "allPlayers":[
+  {"riotId":"Me#NA1","team":"ORDER","level":11,"rawChampionName":"game_character_displayname_Caitlyn",
+   "scores":{"kills":5,"deaths":3,"assists":7},"items":[{"slot":0,"itemID":3006},{"slot":1,"itemID":3031}]},
+  {"riotId":"A#NA1","team":"ORDER","level":10,"rawChampionName":"game_character_displayname_Leona","items":[]},
+  {"riotId":"B#NA1","team":"CHAOS","level":11,"rawChampionName":"game_character_displayname_Ahri","items":[{"slot":0,"itemID":3089}]},
+  {"riotId":"C#NA1","team":"CHAOS","level":12,"rawChampionName":"game_character_displayname_Garen","items":[{"slot":0,"itemID":3068}]},
+  {"riotId":"D#NA1","team":"CHAOS","level":10,"rawChampionName":"game_character_displayname_Lux","items":[]},
+  {"riotId":"E#NA1","team":"CHAOS","level":11,"rawChampionName":"game_character_displayname_Jinx","items":[{"slot":0,"itemID":3031}]},
+  {"riotId":"F#NA1","team":"ORDER","level":9,"rawChampionName":"game_character_displayname_Nami","items":[]}]})";
+const char* kCheckArgs =
+    "(() => { const g = liveGame(__check_live, 600, [], null); if (!g) return null;"
+    " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase()) ?? overlay.champions[0];"
+    " return [{ champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: { ...g, champ: champ.id },"
+    " taken: [], why: why_best, profiles: mechanism_profiles }]; })()";
+
 // The low-priority worker: loads the engine and data once, then follows the game every 2 s.
 void worker() {
   SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+  // The C++ engine (apps/native/engine), declared first so it outlives the host. The host routes the engine calls to
+  // it only while it is the same engine version as the site's live engine.js and answers the same (choose_impl).
+  deeparam::Engine native;
   deeparam::EngineHost host;
+  host.attach_native(&native);
   std::string err;
   const auto dir = exe_dir();
   const std::string bundled = read_file(dir / "engine.js");
@@ -245,6 +275,64 @@ void worker() {
   auto last_seen = std::chrono::steady_clock::now();
   std::string last_next, last_key;
   const auto start = std::chrono::steady_clock::now();
+  // The screen readers (apps/native/readers): augment offers, rerolls and picks, HUD icons, headliner, Tab (owner),
+  // death recap and anvil text. Shadow mode only for now: they read and log, nothing is shown. They capture only
+  // while a screen may be up and it can't cost a fight (dead, the start platform, a screen up), and go logging-only
+  // for the rest of a game if they ever cost more than 2% CPU or a 50 ms frame read (Nico 2026-11-29).
+  std::unique_ptr<readers::Readers> screen;
+  std::string picks_json;
+  // Which engine runs (rebuild thread 2026-11-30): native only when its ENGINE_VERSION equals the site's live
+  // /engine/build-engine.js and both answer one plan call the same; JavaScript otherwise. A difference at load or a
+  // native error turns native off for the rest of the session (a difference is a read_conflict flag, what
+  // "engine_native_vs_js", for the test-case miner). While native runs the JavaScript copies of the feeds are dropped
+  // (idle memory), so there is no per-game comparison; the engines' parity is CI's (golden calls, archive replays).
+  std::string js_ver = bundled_ver;
+  bool js_live = false, native_bad = false;
+  std::string pending_flag;
+  const std::string native_ver = deeparam::Engine::version();
+  auto log_impl = [&](const std::string& extra) {
+    g_logs.line("app.jsonl", "\"engine_impl\":" + jstr(host.native_on() ? "native" : "js") + ",\"native_version\":" +
+                                 jstr(native_ver) + ",\"js_version\":" + jstr(js_ver) +
+                                 ",\"js_live\":" + (js_live ? "true" : "false") + extra);
+  };
+  auto conflict = [&](const std::string& detail, const char* when, const std::string& champ, const nlohmann::json& t) {
+    native_bad = true;
+    host.set_native(false);
+    auto d = nlohmann::json::parse(detail, nullptr, false);
+    nlohmann::json f = {{"at", std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()},
+                        {"gameId", nullptr},
+                        {"t", t},
+                        {"kind", "read_conflict"},
+                        {"what", "engine_native_vs_js"},
+                        {"champ", champ},
+                        {"augments", nlohmann::json::array()},
+                        {"items", nlohmann::json::array()},
+                        {"expected", d.is_object() ? d.value("js", "") : ""},
+                        {"seen", d.is_object() ? d.value("native", "") : detail},
+                        {"note", std::string("plan differs (") + when + "), from char " +
+                                     (d.is_object() ? std::to_string(d.value("at", 0)) : "?") + "; JavaScript runs"},
+                        {"js_version", js_ver},
+                        {"native_version", native_ver}};
+    log_impl(",\"engine_native_vs_js\":" + f.dump());
+#ifdef DEEPARAM_OWNER
+    if (was_in_game) g_logs.raw("flags.jsonl", f.dump());
+    else pending_flag = f.dump();  // flags live in a game's folder: the next game's
+#endif
+  };
+  auto choose_impl = [&]() {
+    bool use = js_live && js_ver == native_ver && !native_bad;
+    std::string detail, e3;
+    if (use && host.set_global_json("__check_live", kCheckLive, &e3)) {
+      host.set_native(false);
+      auto same = host.native_same("plan", kCheckArgs, &detail, &e3);
+      if (!same || !*same) {
+        conflict(same ? detail : e3, "load", "Caitlyn", nullptr);
+        return;
+      }
+    }
+    host.set_native(use);
+    log_impl(detail.empty() ? "" : ",\"check\":" + detail);
+  };
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
     // Loads before the first game and again after each game (the overlay runs for days; the site's data updates daily
@@ -270,7 +358,34 @@ void worker() {
         const bool ok = deeparam::engine_ok(live, &ver, &e2) && host.load(live, &e2);
         g_logs.line("app.jsonl", "\"engine_live\":" + std::string(ok ? "true" : "false") + ",\"bundled\":" +
                                      jstr(bundled_ver) + (ok ? ",\"version\":" + jstr(ver) : ",\"err\":" + jstr(e2)));
+        if (ok) js_ver = ver, js_live = true;
+        choose_impl();
+        // the data just loaded twice (the engines' check) and one copy went: give the freed pages back
+        HeapCompact(GetProcessHeap(), 0);
         ready = true, refresh = false, wait_s = 5;
+        for (size_t i = 0; i < got.size(); ++i)
+          if (std::string(kData[i][0]) == "augment_picks") picks_json = got[i];
+        // the screen readers start once, on the first full load (not on each between-game refresh)
+        if (g_shadow && !screen && !picks_json.empty()) {
+          readers::Options o;
+          o.log_dir = log_root().wstring();
+#ifdef DEEPARAM_OWNER
+          o.owner = true;
+#else
+          o.owner = wcsstr(GetCommandLineW(), L"--owner") != nullptr;
+#endif
+          o.names_json = picks_json;
+          o.shadow = true;
+          // owner build: the readers' read_conflict flags go in this game's flags.jsonl, next to the overlay's own
+          screen = std::make_unique<readers::Readers>(std::move(o), [](const readers::ReaderEvent& e) {
+            if (e.kind == readers::ReaderEvent::Kind::Flag) g_logs.raw("flags.jsonl", e.line);
+            // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
+            if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
+              g_logs.line("app.jsonl", "\"readers_capture\":" + e.line);
+          });
+          screen->start();
+          g_logs.line("app.jsonl", "\"readers\":\"started\"");
+        }
       } else {
         next_try = now + std::chrono::seconds(wait_s);
         wait_s = std::min(wait_s * 2, 600);
@@ -285,19 +400,28 @@ void worker() {
       if (!was_in_game) {
         g_logs.new_game();
         g_logs.line("game.jsonl", "\"game\":\"start\"");
+        if (screen) screen->set_game_dir(g_logs.dir().wstring());
         was_in_game = true;
         last_next.clear();
         last_key.clear();
         host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
+#ifdef DEEPARAM_OWNER
+        if (!pending_flag.empty()) g_logs.raw("flags.jsonl", pending_flag), pending_flag.clear();
+#endif
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
       g_logs.line("game.jsonl", "\"game\":\"end\"");
+      if (screen) {
+        screen->on_live("");  // the game is over: the readers end theirs and go idle
+        screen->set_game_dir(L"");
+      }
       g_logs.end_game();
       was_in_game = false;
       refresh = true, next_try = std::chrono::steady_clock::now();
     }
     // Re-plan only when what the plan depends on changed, or while dead (Nico 2026-11-29: work on death timers is
     // fine); otherwise a tick is one fetch and one small call, so a quiet stretch of the game costs next to nothing.
+    if (screen && !data.empty()) screen->on_live(data);
     bool replan = false;
     if (!data.empty() && host.set_global_json("live", data, &err)) {
       auto key = host.eval_json("liveKey(live)", &err);
@@ -309,16 +433,29 @@ void worker() {
       const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
       const auto e0 = std::chrono::steady_clock::now();
       // E.plan as the companion calls it (apps/desktop/ui/companion.html renderItems), on the same game state.
-      auto out = host.eval_json(
-          "(() => { const g = liveGame(live, " + std::to_string(t) +
+      host.eval_json(
+          "(globalThis.__opts = null, globalThis.__opts = (() => { const g = liveGame(live, " + std::to_string(t) +
               ", [], null); if (!g) return null;"
               " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());"
               " if (!champ) return null;"
-              " const p = DeepEngine.plan({ champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
-              " taken: [], why: why_best, profiles: mechanism_profiles }); globalThis.__plan = p;"
-              " return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
+              " return { champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
+              " taken: [], why: why_best, profiles: mechanism_profiles }; })()) && __opts.champ.id",
+          &err);
+      auto out = host.eval_json(
+          "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
+          " globalThis.__plan = p; return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
+      const bool ran_native = host.native_on();
+      if (ran_native) {
+        // a native call that failed ran in JavaScript; stop using native for the session
+        const std::string ne = host.take_native_error();
+        if (!ne.empty()) {
+          native_bad = true;
+          host.set_native(false);
+          log_impl(",\"engine_native_error\":" + ne);
+        }
+      }
       v.in_game = true;
       if (out && *out != "null") {
         // A JSON array of plain names: split on the quotes.
@@ -334,7 +471,8 @@ void worker() {
       snprintf(ms, sizeof(ms), "\"fetch_ms\":%.1f,\"eval_ms\":%.1f", fetch_ms, eval_ms);
       const std::string next = out ? *out : "null";
       // every tick's timing; the plan only when it changes
-      g_logs.line("ticks.jsonl", std::string(ms) + (out ? "" : ",\"err\":" + jstr(err)) +
+      g_logs.line("ticks.jsonl", std::string(ms) + ",\"impl\":" + jstr(ran_native ? "native" : "js") +
+                                     (out ? "" : ",\"err\":" + jstr(err)) +
                                      (next != last_next ? ",\"next\":" + next : ""));
       last_next = next;
 #ifdef DEEPARAM_OWNER

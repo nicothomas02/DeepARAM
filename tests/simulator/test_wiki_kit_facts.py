@@ -124,7 +124,8 @@ def test_soul_and_pact_kits():
     # Thresh: "For each stack, Thresh gains 1 ability power and 1 bonus armor" (70 souls assumed).
     assert KIT["Thresh"]["stats"]["ap_l18"] == KIT["Thresh"]["stats"]["armor_l18"]
     # Vladimir's Crimson Pact: 3.333% bonus health as AP and 160% AP as bonus health.
-    assert KIT["Vladimir"]["effects"] == {"hp_per_ap": 1.6, "ap_per_bonus_hp": 0.0333}
+    # (His kit also carries his own measured attack rate, research/deep-review/sim-vs-real/caster_range.py.)
+    assert {k: KIT["Vladimir"]["effects"][k] for k in ("hp_per_ap", "ap_per_bonus_hp")} == {"hp_per_ap": 1.6, "ap_per_bonus_hp": 0.0333}
 
 
 def test_no_slow_falls_back_to_the_default_by_accident():

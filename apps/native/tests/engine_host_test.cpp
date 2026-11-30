@@ -4,6 +4,7 @@
 #include <sstream>
 #include <string>
 
+#include "deeparam/engine.h"
 #include "engine_host.h"
 
 static int fails = 0;
@@ -84,6 +85,81 @@ int main() {
     if (f1) std::fprintf(stderr, "%s\n", f1->c_str());
     auto f2 = host.eval_json("liveFlags(liveGame(live,3,[],null), pl, rec, 3).length", &err);
     CHECK(f2 && *f2 == "0");
+  }
+
+  {
+    // The C++ engine route (EngineHost::attach_native): the four engine calls go native, everything else stays JS.
+    deeparam::Engine native;
+    deeparam::EngineHost nh;
+    CHECK(nh.load(src, &err));
+    nh.attach_native(&native);
+    auto routed = nh.eval_json("Object.keys(DeepEngine.__js).join()", &err);
+    CHECK(routed && *routed == R"("plan,rankAugments,rerollAdvice,enemyMagic")");
+    CHECK(!nh.native_on());
+    CHECK(nh.set_global_json("damage_types", R"({"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3089":["ap"],"3031":["ad"]}})", &err));
+    const char* call = "[DeepEngine.enemyMagic(damage_types, [{champ:'Ahri',items:[3089]},{champ:'Garen',items:[3031]}]),"
+                       " globalThis.__deeparam_native_calls]";
+    auto js = nh.eval_json(call, &err);  // off: engine.js answers, no native call
+    CHECK(nh.set_native(true) && nh.native_on());
+    auto nat = nh.eval_json(call, &err);
+    CHECK(js && nat && js->substr(0, js->rfind(',')) == nat->substr(0, nat->rfind(',')));
+    CHECK(js && js->find(",0]") != std::string::npos && js->find("null") == std::string::npos);
+    CHECK(nat && nat->find(",1]") != std::string::npos);
+    if (js && nat) std::fprintf(stderr, "route: js %s native %s\n", js->c_str(), nat->c_str());
+    // the same call through both engines, compared byte for byte (not counted as a routed call)
+    std::string detail;
+    auto same = nh.native_same("enemyMagic", "[damage_types, [{champ:'Ahri',items:[]}]]", &detail, &err);
+    CHECK(same && *same);
+    CHECK(detail.find("\"bytes\"") != std::string::npos);
+    // an undefined argument in the middle goes as {"$undefined": true}; the C++ engine answers
+    auto u = nh.eval_json("DeepEngine.enemyMagic(damage_types, undefined === 1 ? [] : [{champ:'Ahri',items:[]}], undefined, 1)", &err);
+    CHECK(u && *u != "null");
+    auto n0 = nh.eval_json("globalThis.__deeparam_native_calls", &err);
+    CHECK(n0 && *n0 == "2");
+    // glue loaded later keeps the route; a new engine.js is routed again
+    std::ifstream g(LIVE_GAME_JS, std::ios::binary);
+    std::stringstream gs;
+    gs << g.rdbuf();
+    CHECK(nh.load(gs.str(), &err));
+    CHECK(nh.load(src, &err));
+    auto again = nh.eval_json("[typeof DeepEngine.__js.plan, typeof liveGame, DeepEngine.ENGINE_VERSION]", &err);
+    CHECK(again && again->find(R"(["function","function","1.)") == 0);
+    auto nat2 = nh.eval_json(call, &err);
+    CHECK(nat2 && nat2->find(",3]") != std::string::npos);
+    // off again: engine.js
+    CHECK(nh.set_native(false) && !nh.native_on());
+    auto js2 = nh.eval_json(call, &err);
+    CHECK(js2 && js2->find(",3]") != std::string::npos && *js2 == *nat2);
+    CHECK(nh.take_native_error().empty());
+
+    // While native runs, the JavaScript copies of the feeds (all but damage_types) are dropped and come back from the
+    // native engine's copy: on set_native(false), or for a call that has to run in JavaScript (__deeparam_full).
+    const char* kinds = R"({"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3089":["ap"],"3031":["ad"]}})";
+    CHECK(nh.set_global_json("why_best", kinds, &err));
+    CHECK(nh.set_global_json("overlay", R"({"champions":[{"id":"Ahri","x":1},{"id":"Garen","y":[1,2]}],"patch":"16.23"})", &err));
+    const char* wcall = "DeepEngine.enemyMagic(why_best, [{champ:'Ahri',items:[3089]},{champ:'Garen',items:[3031]}])";
+    auto wjs = nh.eval_json(wcall, &err);
+    CHECK(!nh.feeds_dropped());
+    CHECK(nh.set_native(true) && nh.feeds_dropped());
+    auto stub = nh.eval_json("[why_best, overlay, damage_types.items[3089]]", &err);
+    CHECK(stub && *stub == R"([{},{"champions":[{"id":"Ahri"},{"id":"Garen"}]},["ap"]])");
+    auto wnat = nh.eval_json(wcall, &err);  // the stand-in goes by reference: same answer
+    CHECK(wjs && wnat && *wjs == *wnat);
+    std::string e3;
+    CHECK(!nh.native_same("enemyMagic", "[why_best, []]", &detail, &e3) && e3.find("dropped") != std::string::npos);
+    auto full = nh.eval_json("(() => { const a = __deeparam_full([why_best, { champ: overlay.champions[1], n: 1 }, 7]);"
+                             " return [a, Object.keys(__deeparam_stubbed)]; })()", &err);
+    // (JSON.parse lists integer keys first, ascending: the native copy prints them the same way)
+    CHECK(full && *full == R"([[{"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3031":["ad"],"3089":["ap"]}},)"
+                           R"({"champ":{"id":"Garen","y":[1,2]},"n":1},7],[]])");
+    CHECK(!nh.feeds_dropped());
+    // on again, then off: back from the native copy, the same data
+    CHECK(nh.set_native(true) && nh.feeds_dropped());
+    CHECK(nh.set_native(false) && !nh.feeds_dropped());
+    auto back = nh.eval_json("[why_best, overlay]", &err);
+    CHECK(back && *back == std::string("[") + R"({"champions":{"Ahri":0.9,"Garen":0.1},"items":{"3031":["ad"],"3089":["ap"]}})" +
+                               R"(,{"champions":[{"id":"Ahri","x":1},{"id":"Garen","y":[1,2]}],"patch":"16.23"}])");
+    CHECK(nh.take_native_error().empty());
   }
 
   {

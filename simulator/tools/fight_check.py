@@ -61,7 +61,10 @@ def visible_end(e, qdur, kill):
     k = kill if kill is not None else (max(0.05, qdur or 1) if endless else None)
     if k is None:
         return natural
-    return min(natural, k + (e.get("el", 0) or 0) + (e.get("lg", 0) or 0))
+    # After the emitter stops each particle still dies at its own life, so linger never keeps one past it; one
+    # built to live until killed (30 s or more) goes at the kill (effects3d.js emit()).
+    el, lg = (0, 0) if life >= 30 else (e.get("el", 0) or 0, min(e.get("lg", 0) or 0, life))
+    return min(natural, k + el + lg)
 
 
 class Vfx:

@@ -41,13 +41,16 @@
   const params = new URLSearchParams(location.search);
   const path = (params.get("path") || "/").startsWith("/") ? params.get("path") || "/" : "/";
   const patch = params.get("patch");
-  if (patch) document.getElementById("msg").textContent = `Last seen patch ${patch}. DeepARAM will open as soon as your connection is back.`;
+  // The page's own elements, always there.
+  const byId = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
+  if (patch) byId("msg").textContent = `Last seen patch ${patch}. DeepARAM will open as soon as your connection is back.`;
 
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;
   async function open() {
     clearTimeout(timer);
-    document.getElementById("loading").hidden = false;
-    document.getElementById("offline").hidden = true;
+    byId("loading").hidden = false;
+    byId("offline").hidden = true;
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 8000);
@@ -55,12 +58,12 @@
       clearTimeout(t);
       location.replace(SITE + path);
     } catch {
-      document.getElementById("loading").hidden = true;
-      document.getElementById("offline").hidden = false;
+      byId("loading").hidden = true;
+      byId("offline").hidden = false;
       timer = setTimeout(open, 15000);
     }
   }
-  document.getElementById("retry").addEventListener("click", open);
+  byId("retry").addEventListener("click", open);
   addEventListener("online", open);
   open();
 </script>

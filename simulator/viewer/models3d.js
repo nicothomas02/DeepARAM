@@ -15,6 +15,7 @@ const BUST = "?v=" + (window.REPLAY_VERSION || "0");
 // without it, a champion 200 game units tall (about average) stands this many world units.
 const GAME_UNITS = 100;
 const HEIGHT = 2.6;
+/** @type {Record<string, string[]>} */
 const FALLBACK = { Q: ["attack"], W: ["attack"], E: ["attack"], R: ["attack"], crit: ["attack"],
   stunned: ["idle"], death: ["idle"], attack: ["idle"], run: ["idle"], dance: ["idle"],
   respawn: ["idle"], laugh: ["taunt", "joke", "idle"], taunt: ["laugh", "joke", "idle"], joke: ["laugh", "taunt", "idle"],
@@ -22,32 +23,44 @@ const FALLBACK = { Q: ["attack"], W: ["attack"], E: ["attack"], R: ["attack"], c
 
 // Models built next to the page (replay-data/models/) win; otherwise the website's copies in /assets/models/.
 const SITE = "/assets/models/";
-let manifest = null, modelBase = DATA;
+/** @type {Record<string, SimModelEntry> | null} */
+let manifest = null;
+let modelBase = DATA;
+/** @param {string} dir @returns {Promise<Record<string, SimModelEntry> | null>} */
 const readManifest = (dir) => fetch(dir + "models.json" + BUST).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 // On the website (/embed/...) nothing is built next to the page, so go straight to /assets/models/.
 const ON_SITE = location.pathname.startsWith("/embed/");
 const manifestReady = (ON_SITE ? Promise.resolve(null) : readManifest(DATA)).then((m) => m || (modelBase = SITE, readManifest(SITE))).then((m) => {
-  manifest = {};
-  for (const [k, v] of Object.entries(m || {})) manifest[k.toLowerCase()] = v;
+  /** @type {Record<string, SimModelEntry>} */
+  const byKey = {};
+  for (const [k, v] of Object.entries(m || {})) byKey[k.toLowerCase()] = v;
+  manifest = byKey;
 });
 // How each champion animates:
 // idle variations, death, and each ability's clips in order, one list per successive cast.
+/** @type {Record<string, SimAnimEntry>} */
 let anims = {};
 const animsReady = fetch("replay-data/anims.json" + BUST).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-  .then((a) => { for (const [k, v] of Object.entries(a)) anims[k.toLowerCase()] = v; });
+  .then((/** @type {Record<string, SimAnimEntry>} */ a) => { for (const [k, v] of Object.entries(a)) anims[k.toLowerCase()] = v; });
 const FADE = 0.15;               // seconds to blend from one clip into the next
 const LOOPS = /loop|channel|_idle$|hold/i;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 // Ability effects (effects3d.js), loaded with this page's version so a new release isn't cached.
+/** @type {typeof import("./effects3d.js").default | null} */
 let effects = null;
 import("./effects3d.js" + BUST).then((m) => { effects = m.default; api.effects = effects; }).catch(() => {});
 
+/** @typedef {import("three/addons/loaders/GLTFLoader.js").GLTF} GLTF */
+/** @typedef {{ gltf: GLTF; entry: SimModelEntry; anim: SimAnimEntry | null | undefined }} LoadedModel */
+/** @type {Map<string, Promise<LoadedModel | null>>} */
 const gltfs = new Map();         // champion id (lower case) -> Promise<gltf | null>
 
 // Summons ("summon:tibbers"): models next to the map (summons.json from tools/build_props3d.py), drawn
 // like a champion; a tint makes one glow (Viego's souls).
 const SUMMONS = "/assets/map3d/";
+/** @type {Promise<Record<string, SimModelEntry>> | null} */
 let summonList = null;
+/** @param {string} key @returns {Promise<LoadedModel | null>} */
 function loadSummon(key) {
   summonList = summonList || fetch(SUMMONS + "summons.json" + BUST).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return summonList.then((list) => {
@@ -55,7 +68,8 @@ function loadSummon(key) {
     if (!entry) return null;
     return loader.loadAsync(SUMMONS + entry.file + BUST).then((g) => {
       // Unlit, as the props on the map.
-      g.scene.traverse((o) => {
+      g.scene.traverse((obj) => {
+        const o = /** @type {import("three").Mesh<import("three").BufferGeometry, import("three").MeshStandardMaterial | import("three").MeshBasicMaterial>} */ (obj);
         if (!o.isMesh) return;
         o.material = entry.tint
           ? new THREE.MeshBasicMaterial({ map: o.material.map, color: new THREE.Color(entry.tint), transparent: true, opacity: 0.85,
@@ -67,15 +81,16 @@ function loadSummon(key) {
   });
 }
 
+/** @param {string | number} id @returns {Promise<LoadedModel | null>} */
 function loadChampion(id) {
   const key = String(id).toLowerCase();
   if (key.startsWith("summon:")) {
     if (!gltfs.has(key)) gltfs.set(key, loadSummon(key));
-    return gltfs.get(key);
+    return /** @type {Promise<LoadedModel | null>} */ (gltfs.get(key));
   }
   if (!gltfs.has(key)) {
     gltfs.set(key, Promise.all([manifestReady, animsReady]).then(() => {
-      const entry = manifest[key];
+      const entry = /** @type {Record<string, SimModelEntry>} */ (manifest)[key];
       if (!entry) return null;
       // A ".txt" file is the same .glb in base64, for hosts that only serve text.
       const load = entry.file.endsWith(".txt")
@@ -88,33 +103,44 @@ function loadChampion(id) {
       return load.then((g) => ({ gltf: g, entry, anim: anims[key] })).catch(() => null);
     }));
   }
-  return gltfs.get(key);
+  return /** @type {Promise<LoadedModel | null>} */ (gltfs.get(key));
 }
+
+/** @typedef {{ action: import("three").AnimationAction; duration: number; name: string }} Clip */
+/** @typedef {import("three").Mesh<import("three").BufferGeometry, import("three").MeshStandardMaterial>} ModelMesh */
+/** @typedef {{ startFrame?: number; endFrame?: number | null; hideSubmeshList?: string[]; showSubmeshList?: string[] }} PartEvent */
 
 // One posed copy of a champion model.
 class Actor {
+  /** @param {LoadedModel} model */
   constructor({ gltf, entry, anim }) {
     this.group = new THREE.Group();
     this.root = cloneSkinned(gltf.scene);
     this.group.add(this.root);
     this.mixer = new THREE.AnimationMixer(this.root);
+    /** @param {string | null} name @returns {Clip | null} */
     const make = (name) => {
       const clip = name && gltf.animations.find((a) => a.name === name);
-      return clip ? { action: this.mixer.clipAction(clip), duration: clip.duration, name } : null;
+      return clip && name ? { action: this.mixer.clipAction(clip), duration: clip.duration, name } : null;
     };
+    /** @type {Record<string, Clip>} */
     this.clips = {};
     for (const [role, name] of Object.entries(entry.clips)) { const c = make(name); if (c) this.clips[role] = c; }
     // Where the game's graph doesn't cover a move: other versions of it picked by name
     // (viewer/clips.js), played in turn, and the clip that eases an ability back to idle.
+    /** @type {Record<string, Clip[]>} */
     this.variants = {};
     for (const [role, names] of Object.entries(entry.extra || {}))
-      if (this.clips[role]) this.variants[role] = [this.clips[role], ...names.map(make).filter(Boolean)];
+      if (this.clips[role]) this.variants[role] = [this.clips[role], ...names.map(make).filter((c) => c !== null)];
+    /** @type {Record<string, Clip>} */
     this.after = {};
     for (const [slot, name] of Object.entries(entry.after || {})) { const c = make(name); if (c) this.after[slot] = c; }
     // The game's own clip lists, where the model has those clips. A clip is named either after
     // the graph ("Spell1A") or the .anm file ("riven_spell1a", "Zed_spell1.anm").
+    /** @type {Map<string, import("three").AnimationClip>} */
     const byName = new Map();
     for (const a of gltf.animations) byName.set(a.name.toLowerCase().replace(/\.anm$/, ""), a);
+    /** @param {string} alts @returns {Clip | null} */
     const one = (alts) => {
       for (const n of alts.split("|")) {
         const a = byName.get(n.toLowerCase());
@@ -122,27 +148,39 @@ class Actor {
       }
       return null;
     };
-    const seq = (list) => { const out = (list || []).map(one).filter(Boolean); return out.length ? out : null; };
+    /** @param {string[] | undefined} list */
+    const seq = (list) => { const out = (list || []).map(one).filter((c) => c !== null); return out.length ? out : null; };
+    /** One list of clips per successive cast (idle: one clip per variation). @type {{ idle?: Clip[]; death?: Clip[][]; Q?: Clip[][]; W?: Clip[][]; E?: Clip[][]; R?: Clip[][] }} */
     this.seq = {};
     if (anim) {
-      const idles = (anim.idle || []).map(seq).filter(Boolean).map((x) => x[x.length - 1]);
+      const idles = (anim.idle || []).map(seq).filter((x) => x !== null).map((x) => x[x.length - 1]);
       if (idles.length) this.seq.idle = idles;
-      if (seq(anim.death)) this.seq.death = [seq(anim.death)];
-      for (const k of ["Q", "W", "E", "R"]) {
-        const casts = ((anim[k] || {}).casts || []).map(seq).filter(Boolean);
+      if (seq(anim.death)) this.seq.death = [/** @type {Clip[]} */ (seq(anim.death))];
+      for (const k of /** @type {const} */ (["Q", "W", "E", "R"])) {
+        const casts = ((anim[k] || {}).casts || []).map(seq).filter((x) => x !== null);
         if (casts.length) this.seq[k] = casts;
       }
     }
+    /** @type {Clip | null} */
     this.current = null;
+    /** @type {{ c: Clip; time: number; at: number } | null} */
     this.prev = null;
+    /** @type {{ role: string | null; t: number; v: number }} */
     this.phase = { role: null, t: 0, v: 0 };
     this.alpha = 1;
     // Parts the game hides (Teemo's mushroom, Ornn's poro) start hidden; some clips show or
     // hide parts partway through (submeshVisibilityEvents on the skeleton, frames at 30 fps).
+    /** @type {{ mesh: ModelMesh; hash: string; shown: boolean }[]} */
     this.meshes = [];
+    /** By clip name. @type {Record<string, PartEvent[]>} */
     this.events = {};
+    /** @type {import("three").Bone | null} */
     this.rootBone = null;
-    this.root.traverse((o) => {
+    /** @type {Map<string, boolean> | undefined} */
+    this.vis = undefined;
+    this.ownMaterials = false;
+    this.root.traverse((obj) => {
+      const o = /** @type {ModelMesh} */ (obj);
       if (o.isMesh) {
         o.frustumCulled = false;
         const ud = o.material.userData || {};
@@ -152,9 +190,11 @@ class Actor {
     });
     // The skeleton's root: the top bone named Root, else the top bone with the most bones under it. (The first bone
     // in the file is often a weapon or an effect anchor: Ziggs' bomb, Nautilus' anchor, Zilean's channel point.)
+    /** @type {import("three").Bone[]} */
     const tops = [];
-    this.root.traverse((o) => { if (o.isBone && !(o.parent && o.parent.isBone)) tops.push(o); });
-    const size = (b) => { let n = 0; b.traverse((o) => { if (o.isBone) n++; }); return n; };
+    this.root.traverse((o) => { if (/** @type {import("three").Bone} */ (o).isBone && !(o.parent && /** @type {import("three").Bone} */ (o.parent).isBone)) tops.push(/** @type {import("three").Bone} */ (o)); });
+    /** @param {import("three").Object3D} b */
+    const size = (b) => { let n = 0; b.traverse((o) => { if (/** @type {import("three").Bone} */ (o).isBone) n++; }); return n; };
     this.rootBone = tops.find((b) => /^root$/i.test(b.name)) || tops.reduce((a, b) => (size(b) > size(a) ? b : a), tops[0]) || null;
     // In game units at the champion's in-game size, feet on the ground, measured on the
     // visible parts in the idle pose.
@@ -164,10 +204,12 @@ class Actor {
     this.rootRest = this.rootBone ? this.rootBone.position.clone() : null;
     // Bones beside the root rather than under it (Garen's sword, some champions' weapons and props) carry the
     // same root motion in their own tracks, so they are held back by as much as the root, or they float off.
+    /** @type {import("three").Bone[]} */
     this.loose = [];
     if (this.rootBone) {
       for (const b of tops) if (b !== this.rootBone) this.loose.push(b);
     }
+    /** @type {Map<Clip, Set<string>>} */
     this.movedBy = new Map();     // clip -> names of the loose bones its tracks move
     this.root.updateMatrixWorld(true);
     const box = new THREE.Box3();
@@ -181,6 +223,7 @@ class Actor {
     this.root.position.z = -((box.max.z + box.min.z) / 2) * s;
     this.height = h * s;
   }
+  /** @param {string} role @returns {Clip | null} */
   clip(role) {
     if (this.clips[role]) return this.clips[role];
     for (const r of FALLBACK[role] || []) if (this.clips[r]) return this.clips[r];
@@ -189,8 +232,10 @@ class Actor {
   // Which clip plays for a role at time t, and where in it: an ability's clips in order (the
   // last one looping if it is a channel), idle variations now and then, else the single clip.
   // base: the plain idle loop only (no variations).
+  /** @param {string} role @param {number} t @param {boolean | undefined} loop @param {number | undefined} n @param {boolean | undefined} base
+   * @returns {{ c: Clip; time: number } | null} */
   choose(role, t, loop, n, base) {
-    const casts = this.seq[role];
+    const casts = role === "idle" ? undefined : /** @type {Record<string, Clip[][] | undefined>} */ (this.seq)[role];
     if (casts && role !== "idle") {
       const list = casts[(n || 0) % casts.length];
       let at = Math.max(0, t);
@@ -238,8 +283,9 @@ class Actor {
     return { c, time: Math.min(Math.max(0, t), c.duration - 1e-3) };
   }
   // Total length of an ability's clips for its n-th cast (0 if the model has none).
+  /** @param {string} role @param {number} [n] */
   castLength(role, n) {
-    const casts = this.seq[role];
+    const casts = role === "idle" ? undefined : /** @type {Record<string, Clip[][] | undefined>} */ (this.seq)[role];
     if (!casts) {
       const vars = this.variants[role], c = vars ? vars[(n || 0) % vars.length] : this.clip(role);
       return (c ? c.duration : 0) + (this.after[role] ? this.after[role].duration : 0);
@@ -249,6 +295,7 @@ class Actor {
   // Shows the role's clip at time t, blending briefly from the previous clip.
   // rate (loops only): the loop starts from its first frame when the role begins and then runs
   // at rate times the timeline (a run sped up to the walking pace); pausing holds it.
+  /** @param {string} role @param {number} t @param {boolean} [loop] @param {number} [n] @param {number} [rate] @param {boolean} [base] */
   pose(role, t, loop, n, rate, base) {
     if (loop && rate) {
       const ph = this.phase;
@@ -275,7 +322,7 @@ class Actor {
     c.action.setEffectiveWeight(w);
     c.action.time = time;
     this.mixer.update(0);
-    if (this.rootRest) {
+    if (this.rootRest && this.rootBone) {
       const d = TMP.drift.copy(this.rootBone.position).sub(this.rootRest);
       this.rootBone.position.copy(this.rootRest);
       if (this.loose.length && d.lengthSq() > 0) {
@@ -287,6 +334,7 @@ class Actor {
     return c.duration;
   }
   // Names of the loose bones (beside the root) whose position a clip animates.
+  /** @param {Clip} c */
   moved(c) {
     let set = this.movedBy.get(c);
     if (!set) {
@@ -300,6 +348,7 @@ class Actor {
     }
     return set;
   }
+  /** @param {string} clipName @param {number} frame */
   showParts(clipName, frame) {
     const list = this.events[clipName];
     if (!list) { for (const m of this.meshes) m.mesh.visible = m.shown; return; }
@@ -314,9 +363,11 @@ class Actor {
     }
     for (const m of this.meshes) m.mesh.visible = vis.get(m.hash) !== false;
   }
+  /** @param {string} role */
   duration(role) { const c = this.clip(role); return c ? c.duration : 0; }
   // Fades the model out (a fallen champion). Materials are shared between copies of a champion,
   // so the first fade gives this copy its own.
+  /** @param {number} a */
   setAlpha(a) {
     if (a === this.alpha) return;
     if (!this.ownMaterials) {
@@ -328,6 +379,7 @@ class Actor {
   }
 }
 
+/** @param {HTMLCanvasElement} canvas @param {boolean} antialias */
 function makeRenderer(canvas, antialias) {
   // high-performance: on laptops with two GPUs (the XPS's GTX 1650 Ti) the browser draws on the stronger one.
   const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: "high-performance" });
@@ -341,22 +393,27 @@ function makeRenderer(canvas, antialias) {
 // is in lane units: x along the lane from where the fight starts, z across it, y up, one game unit each.
 const MAP_FILE = "/assets/map3d/howling-abyss.glb";
 const MAP_LIGHT = 1.7;           // the light maps are stored at half strength; a little under keeps the floor quiet
-const ground = { renderer: null, scene: null, root: null, loading: false };
+/** @typedef {{ obj: import("three").Object3D; at: SimPropsFile["places"][number]; size: number; mixer: import("three").AnimationMixer;
+ *   clips: import("three").AnimationClip[]; n: number; action: import("three").AnimationAction | null }} MapProp */
+/** @type {{ renderer: import("three").WebGLRenderer | null; scene: import("three").Scene | null; root: import("three").Object3D | null;
+ *   loading: boolean; props: MapProp[]; clock?: number; shown?: boolean }} */
+const ground = { renderer: null, scene: null, root: null, loading: false, props: [] };
 function loadGround() {
   if (ground.loading) return;
   ground.loading = true;
   loader.loadAsync(MAP_FILE + BUST).then((g) => {
-    g.scene.traverse((o) => {
+    g.scene.traverse((obj) => {
+      const o = /** @type {import("three").Mesh<import("three").BufferGeometry, import("three").MeshStandardMaterial | import("three").MeshBasicMaterial>} */ (obj);
       if (!o.isMesh) return;
       // Lit by its baked light (the second set of texture coordinates), not by scene lights.
-      const m = o.material, light = m.aoMap;
+      const m = /** @type {import("three").MeshStandardMaterial} */ (o.material), light = m.aoMap;
       const basic = new THREE.MeshBasicMaterial({ map: m.map, alphaTest: m.alphaTest, side: THREE.DoubleSide });
       if (light) { light.channel = 1; basic.lightMap = light; basic.lightMapIntensity = MAP_LIGHT; }
       o.material = basic;
       m.dispose();
     });
     ground.root = g.scene;
-    ground.scene.add(g.scene);
+    /** @type {import("three").Scene} */ (ground.scene).add(g.scene);
     loadProps();
   }).catch(() => {});
 }
@@ -364,24 +421,28 @@ function loadGround() {
 // Each stands at a lane position and plays its clips in turn, on the page's clock, not the fight's.
 ground.props = [];
 function loadProps() {
+  const scene = /** @type {import("three").Scene} */ (ground.scene);
   const dir = MAP_FILE.slice(0, MAP_FILE.lastIndexOf("/") + 1);
-  fetch(dir + "props.json" + BUST).then((r) => (r.ok ? r.json() : null)).then((list) => {
+  fetch(dir + "props.json" + BUST).then((r) => (r.ok ? r.json() : null)).then((/** @type {SimPropsFile | null} */ list) => {
     if (!list) return;
+    /** @type {Record<string, Promise<GLTF | null> | undefined>} */
     const models = {};
     for (const [name, file] of Object.entries(list.models)) models[name] = loader.loadAsync(dir + file + BUST).catch(() => null);
-    list.places.forEach((p, i) => models[p.model] && models[p.model].then((g) => {
+    list.places.forEach((p, i) => models[p.model] && /** @type {Promise<GLTF | null>} */ (models[p.model]).then((g) => {
       if (!g) return;
       const obj = cloneSkinned(g.scene);
-      obj.traverse((o) => {
+      obj.traverse((x) => {
+        const o = /** @type {import("three").Mesh<import("three").BufferGeometry, import("three").MeshStandardMaterial | import("three").MeshBasicMaterial>} */ (x);
         if (!o.isMesh) return;
         // Unlit like the map, a touch darker so it sits in the map's light.
         o.material = new THREE.MeshBasicMaterial({ map: o.material.map, color: 0xc8d0dc });
         o.frustumCulled = false;
       });
       obj.rotation.y = (p.yaw || 0) * Math.PI / 180;
-      ground.scene.add(obj);
+      scene.add(obj);
       const mixer = new THREE.AnimationMixer(obj);
       const clips = (p.clips || []).map((n) => THREE.AnimationClip.findByName(g.animations, n)).filter(Boolean);
+      /** @type {MapProp} */
       const prop = { obj, at: p, size: (list.scale && list.scale[p.model]) || 1, mixer, clips, n: i % Math.max(1, clips.length), action: null };
       const next = () => {
         if (!prop.clips.length) return;
@@ -405,13 +466,20 @@ const TMP = { drift: new THREE.Vector3(), ndc: new THREE.Vector2(), ray: new THR
 
 const api = {
   ok: false,
-  arena: null,
+  // Made by attach(); the other methods run only once it has (ok is true).
+  arena: /** @type {{ renderer: import("three").WebGLRenderer; scene: import("three").Scene; camera: import("three").OrthographicCamera }} */ (/** @type {unknown} */ (null)),
+  /** @type {Map<string, { actor: Actor; champ: string }>} */
   actors: new Map(),             // key -> {actor, champ}
+  /** @type {Set<string>} */
   pendingKeys: new Set(),
+  /** @type {{ role: string; start: number; n: number } | null} */
   preview: null,
+  /** @type {{ role: string; start: number; n: number } | null} */
+  lastPreview: null,
 
   // noAA: no antialiasing (a WebGL canvas keeps the choice it was made with). noMap: no 3D map
   // (low graphics). mapCanvas: where the map is drawn, under the page's 2D layer.
+  /** @param {HTMLCanvasElement} arenaCanvas @param {boolean} noAA @param {HTMLCanvasElement | null} [mapCanvas] @param {boolean} [noMap] */
   attach(arenaCanvas, noAA, mapCanvas, noMap = noAA) {
     const low = noMap;
     try {
@@ -435,6 +503,7 @@ const api = {
     return this.ok;
   },
   // Keeps the floor 16 units wide whatever the canvas shape.
+  /** @param {number} W @param {number} H */
   fit(W, H) {
     const camera = this.arena.camera, aspect = H / W;
     if (camera.top === 8 * aspect) return;
@@ -444,8 +513,9 @@ const api = {
   // Draws the map under the fight: (ox, oy) is where the lane's x = 0, y = 0 is on the canvas (device px)
   // and k is px per game unit along the lane, as the page draws it. Returns false until the map is loaded
   // (or when there is none), so the page draws its own plain lane instead.
+  /** @param {number} ox @param {number} oy @param {number} k @param {number} W @param {number} H */
   drawGround(ox, oy, k, W, H, scale = 1) {
-    if (!this.ok || !ground.root || !(W > 0 && H > 0)) return false;
+    if (!this.ok || !ground.root || !ground.renderer || !ground.scene || !(W > 0 && H > 0)) return false;
     const r = ground.renderer, rw = Math.round(W * scale), rh = Math.round(H * scale);
     if (r.domElement.width !== rw || r.domElement.height !== rh) r.setSize(rw, rh, false);
     this.fit(W, H);
@@ -471,11 +541,12 @@ const api = {
   // Takes the map away (the page went back to its plain lane).
   clearGround() {
     if (!ground.shown) return;
-    ground.renderer.clear();
+    /** @type {import("three").WebGLRenderer} */ (ground.renderer).clear();
     ground.shown = false;
   },
 
   // Starts loading a fight's models. Resolves to whether your champion has a model.
+  /** @param {string} champId @param {string[]} enemyIds */
   setFight(champId, enemyIds) {
     for (const [, a] of this.actors) this.arena.scene.remove(a.actor.group);
     this.actors.clear();
@@ -484,22 +555,26 @@ const api = {
     for (const id of new Set(enemyIds)) loadChampion(id);
     return loadChampion(champId).then((g) => !!g);
   },
+  /** @param {string} champId */
   hasModel(champId) { return !!(manifest && manifest[String(champId).toLowerCase()]); },
 
   // Click on an ability: your champion plays it once in the arena.
   // Clicking the same ability again plays its next cast (Riven's Q: A, B, C).
+  /** @param {string} role */
   previewRole(role) {
     const last = this.lastPreview;
     const n = last && last.role === role ? last.n + 1 : 0;
     this.preview = this.lastPreview = { role, start: performance.now(), n };
   },
   // Length of a fighter's n-th cast of an ability, once its model is loaded (0 before).
+  /** @param {string} key @param {string} role @param {number} [n] */
   castLength(key, role, n) {
     const e = this.actors.get(key);
     return e ? e.actor.castLength(role, n) : 0;
   },
 
   // Converts canvas pixels (device px) to a point on the arena floor (into out, when given).
+  /** @param {number} px @param {number} py @param {number} W @param {number} H @param {import("three").Vector3} [out] */
   toWorld(px, py, W, H, out) {
     TMP.ndc.set((px / W) * 2 - 1, -(py / H) * 2 + 1);
     TMP.ray.setFromCamera(TMP.ndc, this.arena.camera);
@@ -507,19 +582,23 @@ const api = {
     TMP.ray.ray.intersectPlane(TMP.floor, p);
     return p;
   },
+  /** @param {import("three").Vector3} v @param {number} W @param {number} H */
   toScreen(v, W, H) {
     const p = v.clone().project(this.arena.camera);
     return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H };
   },
 
   // Ability effects (effects3d.js), once loaded: the page asks which casts have them and passes this frame's to frame().
+  /** @type {typeof import("./effects3d.js").default | null} */
   effects: null,
 
   // fighters: [{key, champ, x, y, face: 1 | -1, dir?: {x, y}, role, t, loop, visible}] in device px.
   // Returns {key: {x, y}}, the point above each loaded model's head, so the 2D overlay can place HP bars.
   // scale < 1 renders the models smaller and lets the page stretch them (cheaper on slow devices).
   // fx: this frame's ability effects (effects3d.js draw), unit: px per game unit.
+  /** @param {SimFighter[]} fighters @param {number} W @param {number} H @param {SimVfxPart[] | null} [fx] @param {number | null} [unit] */
   frame(fighters, W, H, scale = 1, fx = null, unit = null) {
+    /** @type {Record<string, SimPoint>} */
     const out = {};
     // A hidden page (another Simulator tab is open) has no size: every position would divide by 0.
     if (!this.ok || !(W > 0 && H > 0)) return out;
@@ -586,4 +665,5 @@ const api = {
 };
 
 window.Models3D = api;
+export default api;
 window.dispatchEvent(new Event("models3d-ready"));

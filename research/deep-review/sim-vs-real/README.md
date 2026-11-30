@@ -100,3 +100,100 @@ None of the splits is supported for any champion: the bootstrap 90% range of the
   - Simple: item stat and DPS numbers, breakpoints, Calculators, augment math.
   - Realistic: the Simulator page, build swaps, item rankings, survival and counter items, role scores.
 - Realism factors still to add, each kept only if it improves the match with real games: Zhonya's and Banshee's timing without foresight, takedowns and resets, summoner spells, sustain between fights, fitted hit and dodge rates, target choice, peel and blocking, poke before engage, numbers advantage, level gaps, ally buffs, buy timing, Mayhem effects, mana and channels, wasted heals and shields, tenacity and cleanse, the map.
+
+## Zhonya's without foresight (`stasis_hp`, `stasis_react`, 2026-11-29)
+
+Nico: "Try to mimic player behavior (no complete foresight)". Before, Zhonya's Stasis went off on the exact hit that
+would kill, which no player can know. In Realistic mode the player now presses it once their Health is seen under
+`stasis_hp` (0.3) of its maximum, `stasis_react` (0.35 s) later on average (each press 0.5-1.5x that, its own random
+stream so other draws don't move). A hit that kills before the press lands kills, and a press can be spent on a fight
+that wasn't going to kill. Simple mode (`realistic=0`) keeps the perfect Stasis.
+
+Both values are ESTIMATES, not fits: no data has activation timing. Tested against the archive with `item_gap.py`
+(within each champion, Zhonya's holders' simulated-minus-real share of team damage against the champion's other
+players; 63 champions, 916 holders; 90% bootstrap ranges):
+
+| Zhonya's | holders' gap vs others, points | archive error | champion error |
+| --- | --- | --- | --- |
+| perfect (before) | -2.19 (-2.55 to -1.80) | 5.928 | 2.541 |
+| **0.3 / 0.35 s (shipped)** | **-0.81 (-1.19 to -0.42)** | **5.897** | **2.531** |
+| 0.15 / 0.35 s | -0.55 | 5.893 | 2.529 |
+| 0.5 / 0.35 s | -1.15 | 5.903 | 2.534 |
+| 0.3 / 0.1 s | -1.40 | 5.907 | 2.535 |
+| never pressed | -0.15 (-0.53 to 0.25) | 5.891 | 2.530 |
+
+Why the values aren't fitted to this table: the archive check's share is damage per second alive, so every second
+in Stasis (alive, dealing nothing) counts against the item, and none of what surviving buys in a real game (the next
+fight, no death timer) counts for it. "Never pressed" scores best for that reason, not because players never press
+it. Fitting the threshold here would push it to 0, so the shipped values stay the estimates, and the table is
+evidence that realistic timing is closer to real holders than the perfect Stasis. Crediting survival is the job of
+the takedowns/death-timer factor. Team fights: holders' simulated deaths vs other players went +11.1% (perfect) ->
++6.3% (real games, earlier `zhonya/archive_zhonya.py`: +5.5%, not significant). Independent 101 check: rank 0.649,
+role-adjusted 0.664, taken 0.845 -> 0.842 (flat). Lux's pinned fight (Zhonya's at level 13): damage per fight 7,815
+-> 5,859, since a burst that kills her from above 30% Health now kills her.
+
+Banshee's Veil needs no change: it blocks the next ability on its own, with no player timing.
+
+## Kit gaps, biggest first
+
+Summoner spells and crediting survival were measured first and each moves the archive match by under 0.1 point
+(Mark is 15-100 true damage on an 80 s cooldown; Ignite is under 1% of picks, AramHex 16.23; weighting the share by
+time alive: 5.85 -> 5.78 per player, champion error flat). Single champions' kits are off by up to 13 points, so
+those come next, one at a time, each from the wiki and checked against the archive.
+
+- **Anivia** (37 players): Glacial Storm followed its target at x2.5. Now it stays where it was placed, deals half
+  its rate while forming (1.5 s) and 300% after, drains 55 mana a second, and ends on hard crowd control, past its
+  1,000 tether or once no enemy has been in it for a second (an assumed player choice), with its cooldown after.
+  Gap +12.5 -> +3.3 points (noise about 2.6). Archive error 5.897 -> 5.874, champion error 2.531 -> 2.477; the
+  independent 101 check 0.649 -> 0.653 (role-adjusted 0.664 -> 0.666). Frostbite still doubles every cast (assumed
+  chilled), which is most of what's left.
+- **Kayle** (79 players): Aflame's fire wave hit every enemy within 350 of her target. Per the wiki it is launched
+  from Kayle through the target, 755 long, 200 wide, spreading 18 degrees; now modeled as that line (`line` on a
+  passive). Gap +13.5 -> +12.6; archive error 5.874 -> 5.868. Most of her gap is game stage: the archive replays
+  every player at level 18 with all their items, while Kayle only gets 525 range at 6, waves at 11 and 625 range plus
+  permanent Exalted at 16, so a whole game's share is far below her level-18 share. That is the next factor
+  (buy timing and level over a game), not more Kayle tuning. Not modeled: the wave rolls crit per target.
+
+### Game stage (tested, not kept)
+
+`game_stage.py` replays each archived game at six stages (each player's first 1-6 finished items in the order
+bought, at levels 7/10/12/14/16/18 with the augments Mayhem offers by then: levels 3, 7, 11, 15) and sums each
+player's damage per second over the stages against their team's. The stage levels are estimates (no levels or
+timestamps in the archive). Per player the error goes 5.866 -> 5.729, but per champion it gets worse, 2.479 ->
+2.840, and Kayle only moves +12.9 -> +11.5. So it doesn't explain the kit gaps and stays out of the model;
+`archive_check.replay(upto=, augs_upto=)` keeps the option for later checks.
+
+### Casters' attacks and their reach (kept)
+
+Nico (2026-11-29) asked whether the simulator misses casters who poke from beyond their attack range, while
+shorter-range ones like Ahri weave attacks between abilities. `caster_range.py` replays the archive once and, for
+each of the 54 ranged casters (no physical ability hits) with 12+ players, compares their basic-attack damage
+(physical, for these kits) with the simulator's at the caster rate 0.4, both as a share of their own damage and as
+a share of their team's (which doesn't move when their abilities are off in the simulator).
+
+- Range doesn't predict it: the implied rate correlates 0.0 with attack range and 0.1 with ability reach. Short
+  reach Lillia, Viktor and Malzahar attack less than 0.4; long reach Xerath and Seraphine attack more.
+- On average 0.4 is right (players-weighted 0.38). Ahri measures 0.41, so her Lich Bane value is already right.
+- 15 champions are clearly off (team-share gap over 3.1 standard errors, which allows for testing 54 champions,
+  and their own physical share off the same way) and now carry their own `attack_rate` in `kit_passives.json`:
+  Aurelion Sol 0.14, Karthus 0.15, Veigar 0.22, Soraka 0.23, Lillia and Taliyah 0.24, Vel'Koz 0.25, Syndra and
+  Viktor 0.27, Vladimir 0.56, Seraphine 0.64, Rakan 0.66, Xerath 0.69, Sona 0.73, Swain 0.79.
+- Their attack-damage error falls from 0.40 to 0.12 points of team damage (own physical share error 2.7 -> 1.1
+  points). Team share error, champion error (2.47 -> 2.48) and the 101 check (0.653) stay where they were, so the
+  change is about which items pay off (on-hit and attack items), not about overall damage.
+
+## Rates rechecked on the 30 Hz tick (2026-11-30)
+
+The simulator moved to League's 30 Hz server tick (#930), so both fits were rerun on it.
+
+- **Casters (`caster_range.py`):** every caster's gap moved by 0.4 standard errors or less. The same 15 stand out,
+  the correlations stay at 0.0 (attack range) and 0.1 (ability reach), and the players-weighted rate is 0.39. No
+  caster rate changes.
+- **Every champion (`fit_rates.py`, `fit-rates.json`):** the 14 rates applied on 2026-11-29 are all within noise on
+  the tick. Ashe fits 0.34 against her 0.35. Two champions whose gap was just inside the noise now clear it, with
+  physical share moving toward real, and get their own rate: **Gangplank 0.62** (gap +1.8 at 1.0, physical 78% → 75%,
+  real 70%) and **Riven 0.53** (gap +2.3, physical 97.9% → 97.5%, real 90%).
+- With those two: share error 5.85 → 5.84, champion error 2.45 → 2.42, champion rank 0.711 → 0.714, damage-type
+  error 11.1 unchanged. 101 check (not used in the fit): rank 0.660 → 0.663, role-adjusted 0.676 → 0.679.
+- Still not applied: Garen (0.31) and the casters' kit cases, for the same reasons as above.
+- After Riven's Broken Wings became three casts with attacks between (#942), her gap at 0.53 is +0.9 points (58 players, inside the noise), so 0.53 stays.

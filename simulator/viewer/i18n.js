@@ -17,9 +17,14 @@
     return "en";
   }
   const lang = pick();
-  let dict = {}, names = {};
+  /** @type {Record<string, string>} */
+  let dict = {};
+  /** @type {Record<string, Record<string, string> | undefined>} */
+  let names = {};
+  /** @param {string} s @param {Record<string, string | number>} [v] */
   const fill = (s, v) => (v ? s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : s);
   window.T = (s, v) => fill(dict[s] || s, v);
+  /** @type {Window["NAME"]} */
   window.NAME = (kind, id, fallback) => (names[kind] && names[kind][String(id)]) || fallback;
 
   const html = document.documentElement;
@@ -29,16 +34,19 @@
 
   // The page's HTML: each text node and attribute keeps its English original, so it can be looked up again.
   const ATTRS = ["title", "aria-label", "placeholder"];
+  /** @type {WeakMap<Node, { en: string; out: string }>} */
   const orig = new WeakMap();
+  /** @param {Node} n */
   function translateText(n) {
     const known = orig.get(n);
-    const en = known && n.nodeValue === known.out ? known.en : n.nodeValue;
+    const en = known && n.nodeValue === known.out ? known.en : /** @type {string} */ (n.nodeValue);
     const key = en.trim().replace(/\s+/g, " ");
     if (!key || !dict[key]) return;
-    const out = en.match(/^\s*/)[0] + dict[key] + en.match(/\s*$/)[0];
+    const out = /** @type {RegExpMatchArray} */ (en.match(/^\s*/))[0] + dict[key] + /** @type {RegExpMatchArray} */ (en.match(/\s*$/))[0];
     orig.set(n, { en, out });
     if (n.nodeValue !== out) n.nodeValue = out;
   }
+  /** @param {Element} el */
   function translateEl(el) {
     for (const a of ATTRS) {
       const v = el.getAttribute(a);
@@ -46,20 +54,23 @@
       if (k && dict[k]) el.setAttribute(a, dict[k]);
     }
   }
+  /** @param {Node} root */
   function walk(root) {
     if (root.nodeType === 3) { translateText(root); return; }
-    if (root.nodeType !== 1 || root.tagName === "SCRIPT" || root.tagName === "STYLE") return;
-    translateEl(root);
+    const el = /** @type {Element} */ (root);
+    if (root.nodeType !== 1 || el.tagName === "SCRIPT" || el.tagName === "STYLE") return;
+    translateEl(el);
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-      acceptNode: (n) => (n.nodeType === 1 && (n.tagName === "SCRIPT" || n.tagName === "STYLE") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.nodeType === 1 && (/** @type {Element} */ (n).tagName === "SCRIPT" || /** @type {Element} */ (n).tagName === "STYLE") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
-    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? translateText(n) : translateEl(n);
+    for (let n = w.nextNode(); n; n = w.nextNode()) n.nodeType === 3 ? translateText(n) : translateEl(/** @type {Element} */ (n));
   }
 
+  /** @param {string} url @returns {Promise<unknown>} */
   const get = (url) => fetch(url).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   const ready = lang === "en" ? Promise.resolve() : Promise.all([get(`/i18n/simulator/${lang}.json`), get(`/i18n/names/${lang}.json`)])
     .then(([d, n]) => {
-      dict = d; names = n;
+      dict = /** @type {Record<string, string>} */ (d); names = /** @type {Record<string, Record<string, string>>} */ (n);
       const start = () => {
         const title = document.title.trim().replace(/\s+/g, " ");
         if (dict[title]) document.title = dict[title];

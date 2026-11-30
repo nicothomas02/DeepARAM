@@ -109,47 +109,53 @@ h1 { font: 700 clamp(30px, 4.6vw, 44px)/1.04 var(--display); letter-spacing: -.0
 <script>
 (function () {
   "use strict";
-  const PAGES = /*PAGES*/null;
+  // build_preview.py writes the pages in place of /*PAGES*/null: page id -> its HTML.
+  const PAGES = /** @type {Record<string, string> | null} */ (/*PAGES*/null);
+  /** @type {Record<string, HTMLIFrameElement>} */
   const frames = {};
 
+  /** @param {Document} doc */
   function syncTheme(doc) {
     const t = document.documentElement.getAttribute("data-theme");
     if (t) doc.documentElement.setAttribute("data-theme", t);
     else doc.documentElement.removeAttribute("data-theme");
   }
 
+  /** @param {HTMLIFrameElement} frame */
   function fit(frame) {
     const doc = frame.contentDocument;
     if (doc && doc.body) frame.style.height = doc.documentElement.scrollHeight + "px";
   }
 
+  /** @param {string} id */
   function load(id) {
     const panel = document.getElementById("panel-" + id);
     const frame = panel && panel.querySelector("iframe");
     if (!frame || frames[id]) return;
     frames[id] = frame;
     frame.addEventListener("load", () => {
-      const doc = frame.contentDocument;
+      const doc = /** @type {Document} */ (frame.contentDocument); // its own srcdoc, loaded
       syncTheme(doc);
       const preset = doc.getElementById("preset");
       if (preset) preset.click();
       fit(frame);
       new ResizeObserver(() => fit(frame)).observe(doc.body);
     });
-    frame.srcdoc = PAGES[id];
+    frame.srcdoc = /** @type {Record<string, string>} */ (PAGES)[id]; // written by the build
   }
 
+  /** @param {string} id */
   function show(id) {
-    if (id !== "home" && !PAGES[id]) id = "home";
-    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.go === id)));
-    document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "panel-" + id; });
+    if (id !== "home" && !/** @type {Record<string, string>} */ (PAGES)[id]) id = "home";
+    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(/** @type {HTMLElement} */ (t).dataset.go === id)));
+    document.querySelectorAll(".panel").forEach((p) => { /** @type {HTMLElement} */ (p).hidden = p.id !== "panel-" + id; });
     load(id);
     if (frames[id]) fit(frames[id]);
   }
 
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-go]");
-    if (b) show(b.dataset.go);
+    const b = /** @type {HTMLElement | null} */ (/** @type {Element} */ (e.target).closest("[data-go]"));
+    if (b) show(/** @type {string} */ (b.dataset.go)); // it matched [data-go]
   });
   window.addEventListener("message", (e) => { if (e.data === "fun-home") show("home"); });
   new MutationObserver(() => Object.values(frames).forEach((f) => f.contentDocument && syncTheme(f.contentDocument)))

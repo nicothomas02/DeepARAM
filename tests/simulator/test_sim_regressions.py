@@ -561,3 +561,67 @@ def test_simple_mode_uses_every_attack_window_and_every_hit_lands(run_json):
     real, simple = run("realistic=1"), run("realistic=0")
     assert simple["damage_per_fight"] > 1.2 * real["damage_per_fight"]
     assert run("realistic=0,dodge_chance=0.9")["damage_per_fight"] == simple["damage_per_fight"]
+
+
+def test_realistic_zhonyas_is_pressed_on_what_the_player_sees(run_json):
+    """Realistic Zhonya's has no foresight (Nico 2026-11-29): it is pressed once Health is seen under stasis_hp of
+    its maximum, after a reaction (stasis_react seconds on average), and a hit that kills first kills. So a quicker
+    reaction keeps Lux alive longer, pressing it at all beats never pressing it (stasis_hp=0), and Simple mode
+    (realistic=0) keeps the perfect Stasis on the exact killing hit, ignoring both settings."""
+    def run(sets):
+        return summary(run_json("mayhem_sim", ["--champ", "Lux", "--items", "sorcerers,ludens,rabadons,shadowflame,void_staff,zhonyas",
+                                               "--augs", "back_to_basics,marksmage,witchful_thinking,archmage", "--set", sets,
+                                               "--trials", "200", "--seed", "4", "--json"]))
+    never, default, instant = run("stasis_hp=0"), run("realistic=1"), run("stasis_react=0")
+    assert never["time_alive"] < default["time_alive"] < instant["time_alive"]
+    assert run("realistic=0,stasis_hp=0,stasis_react=1") == run("realistic=0")
+
+
+def test_anivia_storm_stays_where_it_was_placed(run_json):
+    """Glacial Storm is placed on the target's spot and stays there (wiki), dealing half its rate while it forms
+    and 300% after; it ends when no enemy has been in it for a second, on hard crowd control, beyond its tether
+    or without mana. It used to follow the target at x2.5 and was about a third of Anivia's damage, which put her
+    +12.5 points of team damage over real games. It still deals damage, but Frostbite now leads by far."""
+    s = summary(run_json("mayhem_sim", ["--champ", "Anivia", "--set", "team_size=5", "--trials", "200", "--seed", "4", "--json"]))
+    src = s["share_by_source"]
+    assert 0.02 < src["R"] < 0.2
+    assert src["E"] > 3 * src["R"]
+
+
+def test_casters_attack_at_their_own_measured_rate(run_json):
+    """Casters' basic attacks follow each champion's own real games (Nico 2026-11-29: some poke from range, others
+    weave attacks between abilities). Range doesn't predict it, so champions whose archived attack damage was clearly
+    off at the caster rate (0.4) carry their own kit attack_rate. Simple mode (realistic=0) uses every attack window,
+    so going from Realistic to Simple adds more basic-attack damage for Vel'Koz (0.25) and Ahri (0.4, matched by her
+    games) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
+    switches move the rest of the damage too (on the 30 Hz tick a share ordered Ahri over Vel'Koz)."""
+    def attacks(champ, realistic):
+        s = summary(run_json("mayhem_sim", ["--champ", champ, "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
+        return s["share_by_source"]["Basic attacks"] * s["mean_dps"]
+    kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
+    assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
+    more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
+    assert min(more["Velkoz"], more["Ahri"]) > 1.3 * more["Swain"]
+
+
+def test_a_ready_ultimate_is_not_starved_by_high_haste(run_json):
+    """With very high ability haste (Eureka, Recursion) Vladimir's basic abilities came back before his ultimate's
+    turn in the cast order, so Hemoplague was never cast (found by tools/build_sweep.py, 2026-11-29). A ready
+    ultimate that has waited 3 seconds now goes next. Xerath's Rite of the Arcane reaches 5000 (wiki)."""
+    s = summary(run_json("mayhem_sim", ["--champ", "Vladimir", "--items", "spirit_visage,warmogs,heartsteel,rabadons,cosmic_drive,riftmaker",
+                                        "--augs", "tank_engine,eureka,warlock_juicebox,recursion", "--trials", "60", "--seed", "7", "--json"]))
+    assert s["share_by_source"].get("R", 0) > 0.01
+    xerath = next(c for c in load_json(DATA_DIR / "champions.json")["champions"] if c["id"] == "Xerath")
+    assert next(a for a in xerath["abilities"] if a["slot"] == "R")["geometry"]["range"] == 5000
+
+
+def test_runaans_bolts_only_go_to_enemies_in_front(run_json):
+    """Wind's Fury fires its bolts at up to 2 enemies in front of you (180 degrees, League wiki), not at enemies behind.
+    Before 2026-11-30 any enemy within attack range got one, and Runaan's holders were the simulator's most overrated
+    item in the archive (+6.1 points of team damage against the champion's other players; +5.9 with this rule). In a
+    5v5 the bolts still land: Yunara's Runaan's build deals more item damage than the same build without it."""
+    def items_dps(items):
+        s = summary(run_json("mayhem_sim", ["--champ", "Yunara", "--items", items, "--set", "team_size=5",
+                                            "--trials", "120", "--seed", "7", "--json"]))
+        return s["share_by_source"]["Items and augments"] * s["mean_dps"]
+    assert items_dps("berserkers,infinity_edge,yuntal,lord_dominiks,runaans") > 1.1 * items_dps("berserkers,infinity_edge,yuntal,lord_dominiks")

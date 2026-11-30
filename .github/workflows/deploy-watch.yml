@@ -48,8 +48,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           for i in $(seq 1 60); do
-            run=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/check-runs" \
-              --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))][0] | "\(.status) \(.conclusion) \(.details_url)"')
+            # a failed GitHub API call (2026-11-30: "unexpected end of JSON input") is retried, not taken for a broken deploy
+            if ! run=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/check-runs" \
+              --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))][0] | "\(.status) \(.conclusion) \(.details_url)"'); then
+              echo "GitHub API call failed; trying again in 30 s."; sleep 30; continue
+            fi
             set -- $run
             if [ "${1:-null}" = null ] && [ "$i" -ge 20 ]; then
               echo "::notice::No deploy check showed up for ${GITHUB_SHA::7} (Workers Builds skips commits a newer one replaced); skipping."
@@ -95,7 +98,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 5d91be637d1a1dde747c985811fbeb88
         run: |
           # Only the newest commit's watch may roll back: rolling back under a newer deploy would undo that one instead.
-          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha || { sleep 10; gh api "repos/$GH_REPO/commits/main" --jq .sha; })
           if [ "$head" != "$GITHUB_SHA" ]; then
             echo "::error::Not rolling back: main moved on to ${head::7}; its own watch decides."; exit 1
           fi
@@ -111,6 +114,49 @@ jobs:
         if: steps.check.outputs.ok == 'no'
         run: exit 1
 
+  # After the deploy check passes: the build engine the apps load from the site (/engine/build-engine.js) answers, and
+  # once it carries the C++ engine (WebAssembly, Nico 2026-11-29 "C++ for both"), its .wasm is served with the headers
+  # the apps need and the C++ engine starts at the bundle's own version. A broken .wasm doesn't break anything (the
+  # engine falls back to TS), so this only fails and emails; it never rolls back.
+  engine:
+    needs: watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check the served engine
+        run: |
+          cat > check.mjs <<'EOF'
+          // node check.mjs <build-engine.js> [<deeparam_engine.wasm>]: prints which engine answers; with the .wasm given,
+          // fails unless the C++ engine answers at the bundle's ENGINE_VERSION.
+          import { readFileSync } from "node:fs";
+          import vm from "node:vm";
+          const [js, wasm] = process.argv.slice(2);
+          const ctx = vm.createContext({ WebAssembly, TextEncoder, TextDecoder, console, setTimeout, clearTimeout,
+            DEEPENGINE_WASM_BINARY: wasm ? new Uint8Array(readFileSync(wasm)) : undefined });
+          vm.runInContext(readFileSync(js, "utf8"), ctx);
+          const E = ctx.DeepEngine;
+          if (!E || typeof E.plan !== "function" || !E.ENGINE_VERSION) { console.log("::error::/engine/build-engine.js defines no DeepEngine"); process.exit(1); }
+          const got = ctx.DeepEngineReady ? await ctx.DeepEngineReady : "ts";
+          console.log(`answers: ${got}, ENGINE_VERSION ${E.ENGINE_VERSION}, NATIVE_ENGINE ${E.NATIVE_ENGINE ?? "-"}`);
+          if (wasm && (got !== "cpp" || E.NATIVE_ENGINE !== E.ENGINE_VERSION)) { console.log("::error::The served C++ engine doesn't start at the bundle's version (apps fall back to TS)"); process.exit(1); }
+          EOF
+          get() { curl -sS -f --retry 2 --retry-delay 5 -A "DeepARAM deploy watch" -D "$2.headers" -o "$2" "$1"; }
+          get "$SITE/engine/build-engine.js" build-engine.js || { echo "::error::/engine/build-engine.js doesn't answer"; exit 1; }
+          ver=$(grep -o 'ENGINE_VERSION = "[^"]*"' build-engine.js | head -1 | cut -d'"' -f2)
+          [ -n "$ver" ] || { echo "::error::/engine/build-engine.js has no ENGINE_VERSION"; exit 1; }
+          echo "Served engine $ver ($(wc -c < build-engine.js) bytes)"
+          if ! grep -q DeepEngineWasm build-engine.js; then node check.mjs build-engine.js; exit; fi
+          wasm="$SITE/engine/cpp/deeparam_engine.wasm?v=$ver"
+          get "$wasm" engine.wasm || { echo "::error::$wasm doesn't answer"; exit 1; }
+          echo "Served wasm $(wc -c < engine.wasm) bytes"; grep -i '^content-type\|^access-control-allow-origin\|^cache-control' engine.wasm.headers
+          [ "$(head -c 4 engine.wasm | od -An -tx1 | tr -d ' \n')" = 0061736d ] || { echo "::error::$wasm isn't WebAssembly"; exit 1; }
+          grep -qi '^access-control-allow-origin: \*' engine.wasm.headers || { echo "::error::$wasm has no Access-Control-Allow-Origin (the PC app loads it from another origin)"; exit 1; }
+          grep -qi '^content-type: application/wasm' engine.wasm.headers || echo "::warning::$wasm isn't served as application/wasm (browsers then compile it slower)"
+          node check.mjs build-engine.js engine.wasm
+
   # After the deploy check passes: opens the main pages in a real browser at desktop and phone size, checks each shows
   # its content with no script errors or failed files, and keeps full-page screenshots for 7 days.
   screenshots:
@@ -121,8 +167,8 @@ jobs:
       run:
         working-directory: web
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -134,7 +180,7 @@ jobs:
         env:
           LIVE_URL: ${{ env.SITE }}
         run: npx playwright test -c playwright.live.config.ts --trace off
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: live-screenshots-${{ github.sha }}
