@@ -1,0 +1,7 @@
+{
+  // The desktop app's in-game companion page (apps/desktop/ui/companion.html), checked like the other app pages
+  // (see app.json) plus the build engine's own types: engine.js is generated from src/lib/engine/build-engine.ts,
+  // so window.DeepEngine is typed straight from that file and the page is checked against the real engine API.
+  "extends": "./app.json",
+  "compilerOptions": { "resolveJsonModule": true, "module": "esnext", "moduleResolution": "bundler" }
+}

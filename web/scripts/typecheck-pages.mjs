@@ -25,6 +25,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "bas
 // page's own, and each page is checked as its own program (every page is its own global scope).
 const INLINE = [
   { dir: "../apps/desktop/ui", pages: ["index.html", "share.html", "replay.html"], config: "app/app.json", dts: ["app/app.d.ts"] },
+  { dir: "../apps/desktop/ui", pages: ["companion.html"], config: "app/companion.json", dts: ["app/app.d.ts", "app/companion.d.ts"] },
 ];
 const inlineDir = join(dir, ".inline");
 mkdirSync(inlineDir, { recursive: true });
