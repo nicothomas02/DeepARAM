@@ -509,5 +509,17 @@
    "attack_rate": 0.25
   },
   "why": "Attack rate 0.25 from Velkoz's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (67 players) its basic attacks (physical damage) were 0.3% of its team's damage, 0.5% simulated at 0.4 (5.8 standard errors apart; its own physical share 1.4% real, 3.5% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games"
+ },
+ "Gangplank": {
+  "effects": {
+   "attack_rate": 0.62
+  },
+  "why": "Attack rate 0.62 from Gangplank's own real games (fitted 2026-11-30 on the 30 Hz tick, research/deep-review/sim-vs-real/fit_rates.py; Nico 2026-11-29: \"can we do this to all other champs as well\"): in the 1,244 archived Mayhem games (90 players) the team damage share gap is -2.5 at 0.25, -1.4 at 0.4, -0.4 at 0.55, +0.4 at 0.7, +1.1 at 0.85, +1.8 at 1.0 points; physical share is 70% real, 78% simulated at 1.0 and 75% at 0.62. Kept because the gap was more than twice its noise, physical share moves toward real, and the rate is 0.35 or more (on continuous time the gap was just inside the noise)"
+ },
+ "Riven": {
+  "effects": {
+   "attack_rate": 0.53
+  },
+  "why": "Attack rate 0.53 from Riven's own real games (fitted 2026-11-30 on the 30 Hz tick, research/deep-review/sim-vs-real/fit_rates.py; Nico 2026-11-29: \"can we do this to all other champs as well\"): in the 1,244 archived Mayhem games (58 players) the team damage share gap is -1.7 at 0.25, -0.8 at 0.4, +0.1 at 0.55, +1.0 at 0.7, +1.7 at 0.85, +2.3 at 1.0 points; physical share is 90% real, 98% simulated at 1.0 and 98% at 0.53. Kept because the gap was more than twice its noise, physical share moves toward real, and the rate is 0.35 or more (on continuous time the gap was just inside the noise)"
  }
 }

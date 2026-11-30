@@ -9287,7 +9287,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.62
+    }
+   }
   },
   {
    "id": "Garen",
@@ -27325,7 +27330,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.53
+    }
+   }
   },
   {
    "id": "Rumble",

@@ -181,3 +181,18 @@ a share of their team's (which doesn't move when their abilities are off in the 
 - Their attack-damage error falls from 0.40 to 0.12 points of team damage (own physical share error 2.7 -> 1.1
   points). Team share error, champion error (2.47 -> 2.48) and the 101 check (0.653) stay where they were, so the
   change is about which items pay off (on-hit and attack items), not about overall damage.
+
+## Rates rechecked on the 30 Hz tick (2026-11-30)
+
+The simulator moved to League's 30 Hz server tick (#930), so both fits were rerun on it.
+
+- **Casters (`caster_range.py`):** every caster's gap moved by 0.4 standard errors or less. The same 15 stand out,
+  the correlations stay at 0.0 (attack range) and 0.1 (ability reach), and the players-weighted rate is 0.39. No
+  caster rate changes.
+- **Every champion (`fit_rates.py`, `fit-rates.json`):** the 14 rates applied on 2026-11-29 are all within noise on
+  the tick. Ashe fits 0.34 against her 0.35. Two champions whose gap was just inside the noise now clear it, with
+  physical share moving toward real, and get their own rate: **Gangplank 0.62** (gap +1.8 at 1.0, physical 78% → 75%,
+  real 70%) and **Riven 0.53** (gap +2.3, physical 97.9% → 97.5%, real 90%).
+- With those two: share error 5.85 → 5.84, champion error 2.45 → 2.42, champion rank 0.711 → 0.714, damage-type
+  error 11.1 unchanged. 101 check (not used in the fit): rank 0.660 → 0.663, role-adjusted 0.676 → 0.679.
+- Still not applied: Garen (0.31) and the casters' kit cases, for the same reasons as above.
