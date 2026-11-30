@@ -1,0 +1,518 @@
+{
+ "games": 1211,
+ "fights": 36470,
+ "queues": {
+  "2400": 1210,
+  "2450": 1
+ },
+ "gap_s": 12.0,
+ "radius": 2500.0,
+ "timing": {
+  "first_kill_s": {
+   "n": 1211,
+   "mean": 89.08,
+   "p25": 68.58,
+   "p50": 84.0,
+   "p75": 103.29
+  },
+  "fight_span_first_to_last_kill_s": {
+   "n": 36470,
+   "mean": 9.14,
+   "p25": 0.0,
+   "p50": 6.51,
+   "p75": 14.29
+  },
+  "kills_per_fight": {
+   "1": 0.2725,
+   "2": 0.1679,
+   "3": 0.1355,
+   "4": 0.1133,
+   "5": 0.102,
+   "6": 0.2088
+  },
+  "lull_between_fights_s": {
+   "n": 35259,
+   "mean": 24.77,
+   "p25": 14.23,
+   "p50": 20.53,
+   "p75": 31.22
+  },
+  "lull_by_game_minute": {
+   "0": {
+    "n": 6416,
+    "mean": 25.13,
+    "p25": 15.33,
+    "p50": 21.28,
+    "p75": 30.84
+   },
+   "5": {
+    "n": 10526,
+    "mean": 24.5,
+    "p25": 14.4,
+    "p50": 20.31,
+    "p75": 30.42
+   },
+   "10": {
+    "n": 10448,
+    "mean": 24.16,
+    "p25": 13.63,
+    "p50": 20.12,
+    "p75": 31.04
+   },
+   "15": {
+    "n": 5912,
+    "mean": 25.32,
+    "p25": 13.8,
+    "p50": 20.89,
+    "p75": 32.35
+   },
+   "20": {
+    "n": 1610,
+    "mean": 26.67,
+    "p25": 13.7,
+    "p50": 20.78,
+    "p75": 33.91
+   },
+   "25": {
+    "n": 294,
+    "mean": 26.23,
+    "p25": 14.43,
+    "p50": 21.32,
+    "p75": 32.62
+   },
+   "30": {
+    "n": 53,
+    "mean": 28.49,
+    "p25": 15.44,
+    "p50": 21.64,
+    "p75": 35.29
+   }
+  },
+  "all_ten_alive_before_next_first_kill_s": {
+   "n": 36470,
+   "mean": 26.91,
+   "p25": 14.4,
+   "p50": 21.08,
+   "p75": 32.81
+  },
+  "death_length_s": {},
+  "death_length_by_game_length_min": {}
+ },
+ "targeting": {
+  "first_death_ratio_by_role": {
+   "tank": 1.023,
+   "fighter": 1.075,
+   "assassin": 1.027,
+   "mage": 1.044,
+   "marksman": 0.966,
+   "support": 0.774
+  },
+  "first_death_damage_rank": {
+   "1": 0.2019,
+   "2": 0.198,
+   "3": 0.1999,
+   "4": 0.1952,
+   "5": 0.205
+  },
+  "any_death_damage_rank": {
+   "1": 0.1997,
+   "2": 0.2002,
+   "3": 0.2008,
+   "4": 0.197,
+   "5": 0.2023
+  },
+  "assassin_kill_victim_damage_rank": {
+   "1": 0.199,
+   "2": 0.205,
+   "3": 0.2042,
+   "4": 0.195,
+   "5": 0.1968
+  },
+  "first_killer_role": {
+   "assassin": 0.13,
+   "fighter": 0.2488,
+   "mage": 0.1954,
+   "marksman": 0.2646,
+   "support": 0.0591,
+   "tank": 0.1021
+  },
+  "death_order_by_role_mean": {
+   "mage": 0.433,
+   "marksman": 0.468,
+   "assassin": 0.48,
+   "fighter": 0.467,
+   "tank": 0.467,
+   "support": 0.453
+  },
+  "kill_order_by_role_mean": {
+   "assassin": 0.443,
+   "mage": 0.475,
+   "marksman": 0.466,
+   "fighter": 0.447,
+   "tank": 0.461,
+   "support": 0.485
+  },
+  "killer_victim_share": {
+   "assassin": {
+    "assassin": 0.0949,
+    "fighter": 0.231,
+    "mage": 0.2139,
+    "marksman": 0.2508,
+    "support": 0.0894,
+    "tank": 0.12
+   },
+   "mage": {
+    "assassin": 0.1012,
+    "fighter": 0.2554,
+    "mage": 0.1969,
+    "marksman": 0.2248,
+    "support": 0.0783,
+    "tank": 0.1434
+   },
+   "marksman": {
+    "assassin": 0.1087,
+    "fighter": 0.2681,
+    "mage": 0.1884,
+    "marksman": 0.2,
+    "support": 0.0789,
+    "tank": 0.1559
+   },
+   "fighter": {
+    "assassin": 0.1039,
+    "fighter": 0.2439,
+    "mage": 0.2044,
+    "marksman": 0.2286,
+    "support": 0.0843,
+    "tank": 0.1348
+   },
+   "tank": {
+    "assassin": 0.1035,
+    "fighter": 0.246,
+    "mage": 0.204,
+    "marksman": 0.2239,
+    "support": 0.0821,
+    "tank": 0.1405
+   },
+   "support": {
+    "assassin": 0.1186,
+    "fighter": 0.2689,
+    "mage": 0.1843,
+    "marksman": 0.224,
+    "support": 0.069,
+    "tank": 0.1352
+   }
+  },
+  "damage_on_victims_lift": {
+   "tank": {
+    "tank": 1.321,
+    "fighter": 1.203,
+    "assassin": 0.877,
+    "mage": 0.853,
+    "marksman": 0.862,
+    "support": 0.747,
+    "_damage_share": {
+     "tank": 0.197,
+     "fighter": 0.288,
+     "assassin": 0.087,
+     "mage": 0.177,
+     "marksman": 0.176,
+     "support": 0.076
+    }
+   },
+   "fighter": {
+    "tank": 1.405,
+    "fighter": 1.223,
+    "assassin": 0.896,
+    "mage": 0.818,
+    "marksman": 0.822,
+    "support": 0.752,
+    "_damage_share": {
+     "tank": 0.209,
+     "fighter": 0.281,
+     "assassin": 0.088,
+     "mage": 0.17,
+     "marksman": 0.176,
+     "support": 0.077
+    }
+   },
+   "assassin": {
+    "tank": 1.227,
+    "fighter": 1.119,
+    "assassin": 0.916,
+    "mage": 0.924,
+    "marksman": 0.914,
+    "support": 0.845,
+    "_damage_share": {
+     "tank": 0.172,
+     "fighter": 0.256,
+     "assassin": 0.086,
+     "mage": 0.194,
+     "marksman": 0.206,
+     "support": 0.087
+    }
+   },
+   "mage": {
+    "tank": 1.443,
+    "fighter": 1.204,
+    "assassin": 0.898,
+    "mage": 0.846,
+    "marksman": 0.799,
+    "support": 0.732,
+    "_damage_share": {
+     "tank": 0.209,
+     "fighter": 0.284,
+     "assassin": 0.082,
+     "mage": 0.176,
+     "marksman": 0.176,
+     "support": 0.074
+    }
+   },
+   "marksman": {
+    "tank": 1.595,
+    "fighter": 1.247,
+    "assassin": 0.937,
+    "mage": 0.762,
+    "marksman": 0.73,
+    "support": 0.714,
+    "_damage_share": {
+     "tank": 0.23,
+     "fighter": 0.289,
+     "assassin": 0.092,
+     "mage": 0.163,
+     "marksman": 0.152,
+     "support": 0.074
+    }
+   },
+   "support": {
+    "tank": 1.487,
+    "fighter": 1.228,
+    "assassin": 0.946,
+    "mage": 0.807,
+    "marksman": 0.764,
+    "support": 0.724,
+    "_damage_share": {
+     "tank": 0.213,
+     "fighter": 0.29,
+     "assassin": 0.093,
+     "mage": 0.167,
+     "marksman": 0.167,
+     "support": 0.07
+    }
+   }
+  },
+  "damage_by_victims_lift": {
+   "tank": {
+    "tank": 1.325,
+    "fighter": 1.195,
+    "assassin": 0.84,
+    "mage": 0.816,
+    "marksman": 0.894,
+    "support": 0.818,
+    "_damage_share": {
+     "tank": 0.196,
+     "fighter": 0.284,
+     "assassin": 0.08,
+     "mage": 0.17,
+     "marksman": 0.186,
+     "support": 0.084
+    }
+   },
+   "fighter": {
+    "tank": 1.395,
+    "fighter": 1.215,
+    "assassin": 0.88,
+    "mage": 0.829,
+    "marksman": 0.819,
+    "support": 0.806,
+    "_damage_share": {
+     "tank": 0.205,
+     "fighter": 0.276,
+     "assassin": 0.083,
+     "mage": 0.175,
+     "marksman": 0.176,
+     "support": 0.085
+    }
+   },
+   "assassin": {
+    "tank": 1.198,
+    "fighter": 1.1,
+    "assassin": 0.89,
+    "mage": 0.931,
+    "marksman": 0.934,
+    "support": 0.895,
+    "_damage_share": {
+     "tank": 0.168,
+     "fighter": 0.25,
+     "assassin": 0.083,
+     "mage": 0.192,
+     "marksman": 0.212,
+     "support": 0.095
+    }
+   },
+   "mage": {
+    "tank": 1.437,
+    "fighter": 1.167,
+    "assassin": 0.864,
+    "mage": 0.876,
+    "marksman": 0.811,
+    "support": 0.825,
+    "_damage_share": {
+     "tank": 0.202,
+     "fighter": 0.265,
+     "assassin": 0.08,
+     "mage": 0.184,
+     "marksman": 0.182,
+     "support": 0.087
+    }
+   },
+   "marksman": {
+    "tank": 1.562,
+    "fighter": 1.232,
+    "assassin": 0.909,
+    "mage": 0.776,
+    "marksman": 0.767,
+    "support": 0.769,
+    "_damage_share": {
+     "tank": 0.219,
+     "fighter": 0.279,
+     "assassin": 0.09,
+     "mage": 0.168,
+     "marksman": 0.161,
+     "support": 0.083
+    }
+   },
+   "support": {
+    "tank": 1.46,
+    "fighter": 1.207,
+    "assassin": 0.894,
+    "mage": 0.834,
+    "marksman": 0.783,
+    "support": 0.783,
+    "_damage_share": {
+     "tank": 0.214,
+     "fighter": 0.273,
+     "assassin": 0.089,
+     "mage": 0.171,
+     "marksman": 0.174,
+     "support": 0.078
+    }
+   }
+  },
+  "attackers_per_death": {
+   "n": 126302,
+   "mean": 3.31,
+   "p25": 2,
+   "p50": 3,
+   "p75": 4
+  },
+  "top_attacker_share_of_death": {
+   "n": 126302,
+   "mean": 0.58,
+   "p25": 0.42,
+   "p50": 0.53,
+   "p75": 0.7
+  }
+ },
+ "snowball": {
+  "first_kill_side_wins_fight": {
+   "rate": 0.8383,
+   "n": 31044
+  },
+  "next_kill_by_numbers_advantage": {
+   "-3": {
+    "rate": 0.3496,
+    "n": 16386
+   },
+   "-2": {
+    "rate": 0.4627,
+    "n": 20780
+   },
+   "-1": {
+    "rate": 0.5086,
+    "n": 35472
+   },
+   "0": {
+    "rate": 0.5,
+    "n": 35634
+   },
+   "1": {
+    "rate": 0.4914,
+    "n": 35472
+   },
+   "2": {
+    "rate": 0.5373,
+    "n": 20780
+   },
+   "3": {
+    "rate": 0.6504,
+    "n": 16386
+   }
+  },
+  "win_next_fight_after_winning": {
+   "rate": 0.4649,
+   "n": 25594
+  },
+  "win_next_fight_after_winning_within_30s": {
+   "rate": 0.4867,
+   "n": 18594
+  },
+  "first_fight_winner_wins_game": {
+   "rate": 0.0,
+   "n": 988
+  },
+  "building_within_45s_after_fight_won_by_2plus": {
+   "rate": 0.3828,
+   "n": 14335
+  },
+  "building_delay_s": {
+   "n": 5487,
+   "mean": 19.47,
+   "p25": 11.78,
+   "p50": 18.84,
+   "p75": 26.41
+  },
+  "ace_share_of_fights": {
+   "rate": 0.1272,
+   "n": 36470
+  }
+ },
+ "kill_value": {
+  "all": {
+   "rate": 0.8383,
+   "n": 31044
+  },
+  "first_victim_not_top2_damage": {
+   "rate": 0.8385,
+   "n": 18585
+  },
+  "first_victim_role:assassin": {
+   "rate": 0.8366,
+   "n": 3078
+  },
+  "first_victim_role:fighter": {
+   "rate": 0.8419,
+   "n": 7632
+  },
+  "first_victim_role:mage": {
+   "rate": 0.8203,
+   "n": 6860
+  },
+  "first_victim_role:marksman": {
+   "rate": 0.8438,
+   "n": 6407
+  },
+  "first_victim_role:support": {
+   "rate": 0.8423,
+   "n": 2663
+  },
+  "first_victim_role:tank": {
+   "rate": 0.851,
+   "n": 4404
+  },
+  "first_victim_top2_damage": {
+   "rate": 0.8379,
+   "n": 12459
+  }
+ },
+ "note": "Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. Lifts compare where a role's damage landed with an even spread over its enemy team's roles (1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Death lengths use each player's average death that game. Correlations in real games, not causes."
+}
