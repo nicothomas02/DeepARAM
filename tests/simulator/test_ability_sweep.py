@@ -39,3 +39,18 @@ def test_crowd_control_and_missing_slots():
     assert kinds(stun, {"geometry": {}, "cc": {"type": "stun"}}) == []
     assert kinds("Knocks Back enemies hit.", {"geometry": {}, "cc": {"type": "knockup"}}) == []
     assert kinds(stun, None) == ["missing"]
+
+
+def test_reviewed_leads_name_real_champions_and_slots():
+    """Every reviewed lead must point at a champion and slot the Simulator has, with a reason, so a renamed or
+    removed one is noticed instead of silently hiding nothing."""
+    import json
+    reviewed = json.loads((SIM_DIR / "data" / "ability_sweep_reviewed.json").read_text())["reviewed"]
+    champs = {c["id"] for c in json.loads((SIM_DIR / "data" / "champions.json").read_text())["champions"]}
+    kinds_ok = {"steroid", "stealth", "cc", "heal", "move", "terrain", "missing", "ally", "cooldown"}
+    for key, why in reviewed.items():
+        champ, slot, kind = key.split(":")
+        assert champ in champs, key
+        assert slot in ("P", "Q", "W", "E", "R"), key
+        assert kind in kinds_ok, key
+        assert len(why) > 15, key

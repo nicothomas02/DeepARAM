@@ -1620,7 +1620,10 @@
    "no_haste": true,
    "attack_reset": true,
    "applies_onhit": true,
-   "why": "Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target"
+   "why": "Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target. Void Surge: Bel'Veth dashes, hitting enemies she passes through (tooltip; ability sweep 2026-11-30)",
+   "geometry": {
+    "move": "dash"
+   }
   }
  },
  "Briar": {
@@ -3154,6 +3157,12 @@
    "revive_delay": 4,
    "chance": 0.8,
    "why": "Determination: at 12 stacks, lethal damage puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight); at max stacks most of the time"
+  },
+  "E": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Zaahen dashes, then slices around himself (tooltip; ability sweep 2026-11-30)"
   }
  },
  "Azir": {
@@ -3413,6 +3422,14 @@
    "can_crit": true,
    "crits": true,
    "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
+  }
+ },
+ "Skarner": {
+  "E": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Ixtal's Impact: Skarner charges forward, dragging a champion he runs into; the stun needs a wall (tooltip; ability sweep 2026-11-30)"
   }
  }
 }
