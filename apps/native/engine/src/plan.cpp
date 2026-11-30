@@ -375,11 +375,24 @@ struct PlanRun {
     }
     return false;
   }
-  bool aug_pulled(double i) const {
+  // `but`: augments left out (swapKeepsPulled asks whether another augment calls for the item)
+  bool aug_pulled(double i, const Ids& but = {}) const {
     const double id = owned_id(i);
-    if (opens(id)) return true;
-    if (rule("destinyFirst") && taken_has(WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
-    for (double a : taken) {
+    Ids kept;
+    if (!but.empty())
+      for (double a : taken) if (!includes(but, a) && !includes(but, a + 1000) && !includes(but, a - 1000)) kept.push_back(a);
+    const Ids& held = but.empty() ? taken : kept;
+    if (rule("augmentOpens"))
+      for (double a : held) {
+        const Val o = AUGMENT_OPENS().get(a).get(gkey);
+        if (!o.truthy()) continue;
+        // [o.item, ...o.alts].includes(id)
+        Arr c{o.get("item")};
+        append(c, o.get("alts"));
+        if (val_includes(Val(std::move(c)), id)) return true;
+      }
+    if (rule("destinyFirst") && includes(held, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
+    for (double a : held) {
       const Ids* q = quest_items(a);
       if (q && includes(*q, id)) return true;
       const auto qr = quest_reward(a);
@@ -396,7 +409,7 @@ struct PlanRun {
         for (const Val& x : each(AUGMENT_ITEMS()))
           if (num_eq(x.get("augment"), a) && owned_id(x.get("item").num()) == id) return true;
     }
-    return rule("augmentShift") && !taken.empty() && shift_of(taken, id).build >= SHIFT_SWAP_MIN;
+    return rule("augmentShift") && !held.empty() && shift_of(held, id).build >= SHIFT_SWAP_MIN;
   }
   bool needs_mana(double i) const {
     // (k?.recipes[ownedId(i)]?.[2] ?? []).includes(TEAR_OF_THE_GODDESS)
@@ -541,7 +554,7 @@ struct PlanRun {
   void first_buys();
   void tear_and_bought();
   void situ();
-  Val target(double id, const RefSet& taken0, bool aug = false);
+  Val target(double id, const RefSet& taken0, bool aug = false, const Ids& by = {});
   void swap_list();
   void swaps_in_path();
   std::string why_of(const Val& it, size_t i);
@@ -2056,7 +2069,7 @@ void PlanRun::situ() {
   for (const Val& it : rest) if (!is_owned(it) && !same(it, next.empty() ? Val() : next[0])) open.push_back(it);
 }
 
-Val PlanRun::target(double id, const RefSet& taken0, bool aug) {
+Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
   Arr unbought;
   for (const Val& p : path) if (!is_owned(p) && !taken0.has(p)) unbought.push_back(p);
   Val clashP;
@@ -2090,8 +2103,27 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug) {
   for (size_t i = open.size(); i-- > 0;) if (!taken0.has(open[i])) free.push_back(open[i]);
   // the last open slot is a display rule, so an augment's swap doesn't push out an item another augment calls for
   if (rule("swapKeepsPulled") && aug) {
+    // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
+    // confirmed pair of the augment followed more than the swap (swapOwnAugment)
+    const Ids own = rule("swapOwnAugment") && rule("augmentItems") ? by : Ids{};
+    auto pair_of = [&](double i) {
+      double m = 0;
+      for (const Val& x : each(AUGMENT_ITEMS())) {
+        const double xa = x.get("augment").num();
+        bool mine = false;
+        for (double a : own) if (xa == a || xa == a + 1000 || xa == a - 1000) { mine = true; break; }
+        if (mine && owned_id(x.get("item").num()) == owned_id(i)) { const double r = x.get("rate").num(); if (r > m) m = r; }
+      }
+      return m;
+    };
+    auto kept = [&](const Val& p) { return aug_pulled(iid(p), own) || pair_of(iid(p)) > pair_of(id); };
     Val keep;
-    for (const Val& p : free) if (!aug_pulled(iid(p))) { keep = p; break; }
+    for (const Val& p : free) if (!kept(p)) { keep = p; break; }
+    if (!own.empty()) {
+      Val plain;
+      for (const Val& p : free) if (!aug_pulled(iid(p))) { plain = p; break; }
+      if (!same(keep, plain)) applied("swapOwnAugment");
+    }
     if (!same(keep, free.empty() ? Val() : free[0])) applied("swapKeepsPulled");
     return js::coalesce(keep, Val(nullptr));
   }
@@ -2161,7 +2193,9 @@ void PlanRun::swap_list() {
       continue;
     }
     if ((isAug || proven || kit) && swaps.size() < 2) {
-      const Val r = target(id, claimed, isAug && !proven && !kit);
+      Ids by;
+      for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
+      const Val r = target(id, claimed, isAug && !proven && !kit, by);
       if (r.truthy()) claimed.add(r);
       swaps.push_back(Val::obj({{"item", it},
                                 {"replaces", r},
