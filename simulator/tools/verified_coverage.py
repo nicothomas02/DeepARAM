@@ -73,6 +73,8 @@ def main():
     ap.add_argument("--json", action="store_true", help="print the numbers as JSON")
     ap.add_argument("--stat-check", help="a stat_check.py --all report: objects whose whole stat line matched real "
                     "games (every compared stat's median within 3%%, 30+ readings) are counted")
+    ap.add_argument("--sweep", help="a tools/object_sweep.py --json report: how many modeled items and augments matched "
+                    "the game files and the wiki, and which didn't, by picks")
     args = ap.parse_args()
 
     augs = load(os.path.join(DATA, "augments.json"))["augments"]
@@ -83,9 +85,13 @@ def main():
 
     best = {}  # (kind, key) -> (level, evidence)
     locked = collections.Counter()
+    rules = collections.Counter()
     for r in registry_entries():
         for kind, plural in (("augment", "augments"), ("item", "items")):
             for k in r["objects"].get(plural, []):
+                if r.get("scope"):  # a rule around the object (an inventory limit), not its effects
+                    rules[(kind, k)] += 1
+                    continue
                 if r["source"] == "sim":
                     locked[(kind, k)] += 1
                     continue
@@ -163,6 +169,16 @@ def main():
     if picks:
         r, t = rows["augment"]["pick_weighted"], sum(picks.values())
         lines += ["", "Augments by share of picks: " + ", ".join(f"{l} {100 * r[l] / t:.1f}%" for l in LEVELS)]
+    if args.sweep:
+        sw = load(args.sweep)
+        lines += ["", f"Swept against the game files ({sw['patch']}) and the wiki (tools/object_sweep.py): " + ", ".join(
+            f"{kind}s {r['clean']} of {r['modeled']} modeled clean ({r['picks_clean_pct']}% of picks)"
+            for kind, r in sw["summary"].items())]
+        open_rows = sorted((r for r in sw["objects"] if r["modeled"] and not r["clean"]), key=lambda r: -r["picks"])
+        if open_rows:
+            lines.append("Open sweep findings, most picked first: " + ", ".join(
+                f"{r['kind']} {r['key']} ({', '.join(sorted({f['check'] for f in r['findings'] if f['severity'] in ('high', 'medium')}))})"
+                for r in open_rows[:15]))
     lines += ["", "Verified in game: " + ", ".join(sorted(k for (kind, k), (l, _) in best.items() if l == "game"))]
     for kind in rows:
         if rows[kind]["recheck"]:

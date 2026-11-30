@@ -34,7 +34,7 @@ SEED = "20261017"
 CASES = {
     # Marksman crit/on-hit, the README's example build.
     "mayhem_jinx_crit": ("mayhem_sim", [
-        "--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+        "--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
         "--augs", "deft,its_critical,mystic_punch,dual_wield", "--trials", "1000", "--seed", SEED, "--json"]),
     # Hwei: one subspell per ability (#113).
     "mayhem_hwei_ap": ("mayhem_sim", [
@@ -68,7 +68,7 @@ CASES = {
         "--trials", "1000", "--seed", SEED, "--json"]),
     # A picked enemy team with changed stats and gear.
     "mayhem_jinx_vs_team": ("mayhem_sim", [
-        "--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+        "--champ", "Jinx", "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
         "--augs", "deft,its_critical,mystic_punch,dual_wield",
         "--team", "Malphite:hp=6000:armor=300,Brand,Sivir:items=infinity_edge+runaans,Nami,Trundle",
         "--set", "team_size=5", "--trials", "500", "--seed", SEED, "--json"]),

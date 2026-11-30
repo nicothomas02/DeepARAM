@@ -25,8 +25,9 @@ PHYS, MAGIC, TRUE, ADAPTIVE = 0, 1, 2, 3
 
 
 class dv:
-    def __init__(self, name, scale=1.0):
-        self.name, self.scale = name, scale
+    """A DataValue, times `scale`, and times another DataValue when `times` names one."""
+    def __init__(self, name, scale=1.0, times=None):
+        self.name, self.scale, self.times = name, scale, times
 
 
 class calc:
@@ -35,8 +36,9 @@ class calc:
 
 
 class lvl:
-    def __init__(self, name, scale=1.0):
-        self.name, self.scale = name, scale
+    """A by-level calculation, times `scale`, and divided by a DataValue when `per` names one (per stack)."""
+    def __init__(self, name, scale=1.0, per=None):
+        self.name, self.scale, self.per = name, scale, per
 
 
 class rmult:
@@ -51,10 +53,11 @@ MOUNTAIN_SOUL = {"start_shield_flat": 180, "start_shield_bonus_ad": 0.16, "start
                  "start_shield_bonus_hp": 0.15}
 
 SPEC = {
-    1001: {"note": "Juggernauting stacks from dealing damage, 10 per level (2 levels): Adaptive Force builds up "
-                   "during the fight; its Armor and Magic Resist at the full 2 levels",
-           "effects": {"stack_on": HIT, "stack_max": 20, "stack_duration": dv("Stack_Duration"),
-                       "stack_af": lvl("Calc_AF", 0.1)},
+    1001: {"note": "Juggernauting stacks from dealing damage, Stacks_Max (7) per level up to MaxLevel (2): Adaptive "
+                   "Force builds up during the fight, one level's share per stack; its Armor and Magic Resist at the "
+                   "full 2 levels",
+           "effects": {"stack_on": HIT, "stack_max": dv("Stacks_Max", times="MaxLevel"),
+                       "stack_duration": dv("Stack_Duration"), "stack_af": lvl("Calc_AF", per="Stacks_Max")},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
     1002: {"effects": {"item_haste": dv("ItemHaste")}},
     1004: {"effects": {"ability_amp": dv("DamageAmp"), "heal_shield_amp": dv("HealingAmp"), "no_ult": 1},
@@ -74,7 +77,10 @@ SPEC = {
     1027: {"effects": {"trig_on": DASH, "trig_cd": dv("PerwaveDamageCD"), "trig_type": PHYS,
                        "trig_around_me": dv("ExplosionRadius"), "trig_": calc("Damage")},
            "note": "the trail is taken to hit enemies near where the dash ends"},
-    1029: {"effects": {"trig_on": ABILITY, "trig_cd": dv("Cooldown"), "trig_per_target": 1, "trig_onhit": 1}},
+    # Kept at the Mayhem wiki's 1 s (a hand edit of augments.json in #913, now written here so patch day keeps it):
+    # kiwi.bin's Cooldown is 1.5, which that edit calls Arena's. Unsettled: client and wiki disagree.
+    1029: {"effects": {"trig_on": ABILITY, "trig_cd": 1, "trig_per_target": 1, "trig_onhit": 1},
+           "note": "1 s per target (Mayhem wiki text); the 1.5 s in the game files is Arena's"},
     1036: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds"),
                        "trig_burn_ticks": dv("BleedDuration")},
            "note": "each attack's 5 s burn is dealt at once (its 5 ticks, one a second assumed, count for Infernal "
@@ -520,6 +526,12 @@ SPEC = {
     2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
            "note": "lets Tiamat, Profane, Ravenous and Titanic Hydra be held together, each Cleave and active its own "
                    "(wiki); the free Tiamat and the quest's Ultra Hydra item are items in the build"},
+    # Icathia's Fall: Hollow Radiance and Sunfire Aegis "in spite of the item limit imposed by Immolate" (wiki). The
+    # item bin puts both in ImmolateItems (one per inventory); in Nico's archive 90 players bought both, 84 of the 88
+    # holders of this augment. Its gold, free Bami's Cinder and quest reward are items, not an effect.
+    1361: {"lifts_limit": ["hollow_radiance", "sunfire"],
+           "note": "lets Hollow Radiance and Sunfire Aegis be held together (wiki); the free Bami's Cinder and the "
+                   "quest's Void Immolation are items in the build"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.
@@ -527,7 +539,7 @@ NOT_MODELED = {
     "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
-    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
+    "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],

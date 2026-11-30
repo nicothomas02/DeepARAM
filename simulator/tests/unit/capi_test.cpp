@@ -54,7 +54,7 @@ TEST(Capi, ListJson) {
 
 TEST(Capi, SameSeedSameBytesAnyThreadCount) {
     std::vector<const char*> args = {"--rules", kRules, "--champ", "Jinx",
-                                     "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+                                     "--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
                                      "--augs", "deft,its_critical,mystic_punch,dual_wield",
                                      "--trials", "300", "--seed", "20261017", "--json", "--threads", "1"};
     const SimRun one = run(args);

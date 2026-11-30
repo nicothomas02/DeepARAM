@@ -245,7 +245,9 @@ struct ChampionKit {
 
 struct Effect {
     std::string key, name, slot, rarity, confidence;
-    std::string group;      // items of one group (Last Whisper, Blight, Hydra, Lifeline) can't be bought together
+    // The item bin's one-per-inventory groups it belongs to (LastWhisper, VoidPen, CleaveItems, LifelineItems,
+    // Spellblade...): two items sharing one can't be held together.
+    std::vector<std::string> groups;
     std::string needsItem;  // augments that only work with an item (Upgrade Infinity Edge): its key
     std::string bind;      // augments on one of your abilities: which kind it picks (any, aoe, missile, cc, buff)
     // Not a regular augment (data/headliners.json): a headliner's piece (pentakill, heartsteel) or a stat

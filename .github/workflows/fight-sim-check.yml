@@ -17,7 +17,8 @@ name: Fight simulator check
 # PC, so it can't touch a game. A mismatch fails that job and shows on the findings issue.
 #
 # The builds job sweeps build interactions (simulator/tools/build_sweep.py): every champion's most-played real build
-# with each modeled augment and legendary item added, flagging crashes, impossible numbers and odd interactions.
+# with each modeled augment and legendary item added, flagging crashes, impossible numbers and odd interactions. It
+# also sweeps every modeled item and augment against the game files and the wiki (simulator/tools/object_sweep.py).
 #
 # Reports instead of failing: the run summary has the list, the artifact has the full report and every fight's
 # trace, and the open issue "Fight simulator check: findings" is updated with the latest list (one issue, kept current).
@@ -117,12 +118,30 @@ jobs:
         run: |
           python3 simulator/tools/build_sweep.py --sweep --trials 100 --out "$RUNNER_TEMP/build-sweep.json" --md "$RUNNER_TEMP/build-sweep.md"
           cat "$RUNNER_TEMP/build-sweep.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Sweep items and augments against the game files and the wiki
+        # simulator/tools/object_sweep.py: every modeled item and augment's stats, passive values, Mayhem overrides,
+        # one-per-inventory groups and tooltip values against the item bin, kiwi.bin, the client's text and the
+        # wiki, ranked by how often each is bought or picked. Then the data builders run on the same game files: a
+        # data file that differs from what they write was edited by hand and would be undone on patch day.
+        continue-on-error: true
+        run: |
+          cd simulator
+          python3 tools/object_sweep.py --min-severity medium --json "$RUNNER_TEMP/object-sweep.json" --out "$RUNNER_TEMP/object-sweep.md"
+          if [ "$(cat data/data_patch.txt)" = "$(python3 -c "import json;print(json.load(open('$RUNNER_TEMP/object-sweep.json'))['patch'])")" ]; then
+            python3 tools/build_items.py >/dev/null 2>&1 && python3 tools/build_augments.py >/dev/null 2>&1
+            drift=$(git diff --stat -- data/items.json data/augments.json)
+            { echo; echo "Data the builders would write differently (hand edits patch day would undo): ${drift:-none}"; } >> "$RUNNER_TEMP/object-sweep.md"
+            git checkout -- data/items.json data/augments.json
+          fi
+          cat "$RUNNER_TEMP/object-sweep.md" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: build-sweep-report
           path: |
             ${{ runner.temp }}/build-sweep.json
             ${{ runner.temp }}/build-sweep.md
+            ${{ runner.temp }}/object-sweep.json
+            ${{ runner.temp }}/object-sweep.md
           retention-days: 30
 
   check:
@@ -167,6 +186,8 @@ jobs:
             head -c 45000 "$RUNNER_TEMP/fight-check.md"
             echo
             if [ -f "$RUNNER_TEMP/builds/build-sweep.md" ]; then head -c 15000 "$RUNNER_TEMP/builds/build-sweep.md"; else echo "Build interactions: no report (${{ needs.builds.result }})"; fi
+            echo
+            if [ -f "$RUNNER_TEMP/builds/object-sweep.md" ]; then head -c 12000 "$RUNNER_TEMP/builds/object-sweep.md"; else echo "Item and augment sweep: no report"; fi
           } > "$RUNNER_TEMP/body.md"
           num=$(gh issue list --repo "${{ github.repository }}" --state open --search "\"$title\" in:title" --json number,title \
                 --jq ".[] | select(.title == \"$title\") | .number" | head -1)

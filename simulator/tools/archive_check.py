@@ -65,21 +65,22 @@ def replay(players_path, damage_path, trials="60", extra=(), patches=(), sim=Non
         # Newest first: an earlier item of the same limit group (two hydras, two last-whispers) or
         # beyond the sixth was sold, since the archive lists buys, not the final inventory.
         items, groups = [], set()
+
+        def limits(k):
+            return set(items_data[k].get("groups") or []) | {k}
         if upto is not None:
             for i in p["items_in_order"]:
                 k = by_id.get(i)
-                g = k and (items_data[k].get("group") or k)
-                if k and g not in groups and len(items) < upto:
+                if k and not (limits(k) & groups) and len(items) < upto:
                     items.append(k)
-                    groups.add(g)
+                    groups |= limits(k)
             augs = [aug_by_id[a] for a in p["augments"][:augs_upto] if a in aug_by_id]
             return champs.get(p["champion_id"]), items, augs
         for i in reversed(p["items_in_order"]):
             k = by_id.get(i)
-            g = k and (items_data[k].get("group") or k)
-            if k and g not in groups and len(items) < 6:
+            if k and not (limits(k) & groups) and len(items) < 6:
                 items.insert(0, k)
-                groups.add(g)
+                groups |= limits(k)
         augs = [aug_by_id[a] for a in p["augments"] if a in aug_by_id]
         return champs.get(p["champion_id"]), items, augs
 
