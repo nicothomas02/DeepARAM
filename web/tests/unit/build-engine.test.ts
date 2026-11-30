@@ -504,6 +504,23 @@ describe("build engine", () => {
     expect(p.tips.some((t) => t.kind === "sell" && t.item === 6617)).toBe(false);
   }, 60_000);
 
+  it("two finished items of one damage type keep the rest of the path that type (stickToType: AP Miss Fortune)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "MissFortune")!;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
+    // replay 2026-11-30 (engine 1.4.58): Liandry's and Luden's owned, then Lord Dominik's > Bloodthirster > Infinity Edge
+    const game = { champ: "MissFortune", items: [6653, 6655, 1001], gold: 1500, level: 11, t: 480 };
+    const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [] });
+    const open = p.path.map((x) => ownedId(itemId(x.icon))).filter((i) => ![6653, 6655].includes(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2000);
+    expect(open.filter((i) => pure(i) === "ad")).toEqual([]);
+    // the exceptions: ADAPt or escAPADe convert one type into the other, and Pandora's Box items are random
+    for (const aug of [1206, 12317]) {
+      const q = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [aug] });
+      expect(q.rules).not.toContain("stickToType");
+    }
+  }, 60_000);
+
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;

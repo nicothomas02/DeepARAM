@@ -417,6 +417,8 @@ bool ally_fit(double aug, const Val& allies, const Val& fit) {
 
 }  // namespace
 
+bool is_transmute(double id) { return transmute_of(id) != nullptr; }
+
 // ---------------------------------------------------------------------------------------------------------------
 
 bool locked(double id, const Ids& taken, const Ids& items) {
