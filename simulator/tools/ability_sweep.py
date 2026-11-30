@@ -14,6 +14,10 @@ Simulator's model (data/champions.json, with its hand overrides and kit passives
   cooldown   the model's cooldown differs from the game's at the level-18 rank by more than 5%
   missing    a slot with damage, crowd control or a buff in the tooltip that the model drops entirely
 
+A lead the champion's hand fixes already answer (champion_overrides.json sets that part of the slot, with its
+reason) or that data/ability_sweep_reviewed.json marks as checked (a conditional effect, an effect on others...) is
+counted but not listed, so the report holds only open leads.
+
 Champions are ranked by how often they're played in Mayhem (the champion pool's CN weight), so fixes can go to
 the most played first. Each finding is a lead to check against the wiki before fixing, not a verdict: tooltips
 also describe conditional effects (empowered versions, recasts, other forms).
@@ -63,6 +67,12 @@ def sentences(body):
 
 def plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+# Which hand-fix keys answer which kind of lead.
+ANSWERED_BY = {"cooldown": ("cooldown", "cooldown_calc"), "missing": ("skip", "onhit_every"), "move": ("geometry",),
+               "cc": ("cc", "cast_for_cc"), "heal": ("heal", "shield", "ally_only", "grit", "cast_for_heal"),
+               "steroid": ("buff",), "terrain": ("to_terrain",), "ally": ("ally_buff",)}
 
 
 def sim_kit():
@@ -165,14 +175,30 @@ def main():
                                      "detail": f"model {sab['cooldown']} s, game {game} s",
                                      "weight": (c.get("cn") or {}).get("weight", 0)})
 
+    with open(os.path.join(DATA, "champion_overrides.json"), encoding="utf-8") as fh:
+        overrides = json.load(fh)
+    with open(os.path.join(DATA, "ability_sweep_reviewed.json"), encoding="utf-8") as fh:
+        reviewed = json.load(fh)["reviewed"]
+    open_, fixed, checked = [], 0, 0
+    for f in findings:
+        fix = (overrides.get(f["champion"]) or {}).get(f["slot"]) or {}
+        if any(k in fix for k in ANSWERED_BY.get(f["kind"], ())):
+            fixed += 1
+        elif f"{f['champion']}:{f['slot']}:{f['kind']}" in reviewed:
+            checked += 1
+        else:
+            open_.append(f)
+    total = len(findings)
+    findings = open_
     findings.sort(key=lambda f: (-f["weight"], f["champion"], f["slot"], f["kind"]))
     by_kind = {}
     for f in findings:
         by_kind[f["kind"]] = by_kind.get(f["kind"], 0) + 1
     champs = sorted({f["champion"] for f in findings}, key=lambda k: -(sim[k].get("cn") or {}).get("weight", 0))
     lines = [f"# Ability sweep (patch {version})", "",
-             f"{len(findings)} leads on {len(champs)} of {len(todo)} champions: "
-             + ", ".join(f"{k} {n}" for k, n in sorted(by_kind.items(), key=lambda x: -x[1])), "",
+             f"{len(findings)} open leads on {len(champs)} of {len(todo)} champions: "
+             + ", ".join(f"{k} {n}" for k, n in sorted(by_kind.items(), key=lambda x: -x[1]))
+             + f" ({total} in all: {fixed} answered by hand fixes, {checked} reviewed)", "",
              "Most played first. A lead is something the tooltip says that the model leaves out; check it against the "
              "wiki before fixing.", "", "| Champion | Slot | Kind | Detail |", "|---|---|---|---|"]
     for f in findings:

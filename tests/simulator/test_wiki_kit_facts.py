@@ -86,7 +86,7 @@ FACTS = [
     # Attack Speed while inside the Mist" for 8 s; the spectre haunts the first terrain hit, never a champion.
     ("Viego", "E", "buff.as", 0.5, "Harrowed Path: Attack Speed 30 to 50% (rank 5 50%)"),
     ("Viego", "E", "buff.ms_pct", 0.35, "Harrowed Path: Move Speed 25 to 35% (+4% per 100 AP)"),
-    ("Viego", "E", "buff.ms_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
+    ("Viego", "E", "buff.ms_pct_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
     ("Viego", "E", "buff.duration", 8.0, "Harrowed Path: surrounding it with Mist for 8 seconds"),
     ("Viego", "E", "to_terrain", True, "Harrowed Path: sends forth a spectre to haunt the first terrain hit"),
 ]
@@ -177,3 +177,40 @@ def test_katarina_shunpos_onto_her_daggers(run_sim, tmp_path):
     picks = [e for e in ev if e["k"] == "proc" and e.get("s") == "P"]
     shunpos = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
     assert len(picks) >= 2 and len(shunpos) >= 3
+
+
+def test_tooltip_stat_buffs_are_read_for_every_champion():
+    """Stats an ability grants its caster come from its own tooltip and values (build_champion_pool.parse_buffs,
+    2026-11-30 ability sweep): a timed buff with its duration (a decaying one at half), a passive stat into the kit."""
+    assert ability("Draven", "W")["buff"] == {"duration": 3.0, "ms_pct": 0.175, "as": 0.4}  # 70% decaying over 1.5 s
+    assert ability("Ahri", "W")["buff"]["ms_pct"] == pytest.approx(0.2)  # 40% decaying over 2 s
+    assert ability("Vayne", "R")["buff"]["duration"] == 12.0 and ability("Vayne", "R")["buff"]["ad"] > 0
+    assert CHAMPS["KogMaw"]["kit"]["stats"]["as"] > 0 and CHAMPS["TwistedFate"]["kit"]["stats"]["as"] > 0
+    assert CHAMPS["Darius"]["kit"]["stats"]["armor_pen"] > 0
+    # A hand override still wins (Viego E), and a stat the kit passives already carry isn't added twice (Nocturne).
+    assert ability("Viego", "E")["buff"]["ms_pct_ap"] == pytest.approx(0.0004)
+    assert "as" not in (ability("Nocturne", "W").get("buff") or {})
+
+
+def test_buff_parser_reads_tooltip_sentences():
+    import importlib.util
+    from sim_paths import SIM_DIR
+    spec = importlib.util.spec_from_file_location("bcp", SIM_DIR / "tools" / "build_champion_pool.py")
+    bcp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bcp)
+
+    class Ev:
+        vals = {"MS": 0.6, "Dur": 2.0, "AS": 40.0, "ASDur": 4.0, "Armor": 30.0}
+
+        def calc(self, name):
+            return (bcp.Lin({"const": self.vals[name]}), False) if name in self.vals else (None, False)
+
+        def dv(self, name):
+            return self.vals.get(name, 0.0)
+
+    buff, passive = bcp.parse_buffs("She gains @MS*100@% Move Speed decaying over @Dur@ seconds and @AS@% Attack Speed "
+                                    "for @ASDur@ seconds.", Ev())
+    assert buff == {"duration": 4.0, "ms_pct": 0.15, "as": 0.4} and passive == {}
+    buff, passive = bcp.parse_buffs("Passive: He gains @Armor@ Armor. Active: Enemies hit lose @Armor@ Armor for @Dur@ "
+                                    "seconds.", Ev())
+    assert buff == {} and passive == {"armor": 30.0}

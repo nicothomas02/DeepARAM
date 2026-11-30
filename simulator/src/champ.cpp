@@ -365,8 +365,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             ab.buffAttackMult = b["attack_mult"].asNumber(1);
             ab.buffVamp = b["omnivamp"].asNumber(0);
             ab.buffHealAmp = b["heal_amp"].asNumber(0);
-            ab.buffMsPct = b["ms_pct"].asNumber(0);
-            ab.buffMsAp = b["ms_ap"].asNumber(0);
+            for (const auto& [k, v] : b.obj)
+                if (v.isNumber()) ab.buffStats[k] = v.asNumber();
         }
         ab.toTerrain = a["to_terrain"].asBool(false);
 
@@ -4456,9 +4456,19 @@ private:
             buffs_.push_back({t_ + a.buffDuration, &a});
             buffGain_[&a] = buffAdOf(a);
             // Bonus move speed as a share adds to the other shares, so it scales the speed before them.
-            buffMsGain_[&a] = (a.buffMsPct + a.buffMsAp * ap_) * msFlat_;
+            BuffGain& g = buffGains_[&a];
+            g.ms = buffStat(a, "ms") + buffStat(a, "ms_pct") * msFlat_;
+            g.armor = buffStat(a, "armor"); g.mr = buffStat(a, "mr"); g.ap = buffStat(a, "ap");
+            g.as = buffStat(a, "as") - a.buffAs;  // the ratio part; the flat part is buffAs
         }
-        moveSpeed_ += sign * buffMsGain_[&a];
+        const BuffGain& g = buffGains_[&a];
+        moveSpeed_ += sign * g.ms;
+        tempAs_ += sign * g.as;
+        ap_ += sign * g.ap;
+        if (g.armor != 0 || g.mr != 0) {
+            armor_ += sign * g.armor; bonusArmor_ += sign * g.armor; mr_ += sign * g.mr; bonusMr_ += sign * g.mr;
+            refreshMitigation();
+        }
         const double ad = sign * buffGain_[&a];
         ad_ += ad; bonusAd_ += ad;
         tempAs_ += sign * a.buffAs;
@@ -4473,7 +4483,18 @@ private:
         buffEffect(a, 1);
         updateAs();
     }
-    std::map<const Ability*, double> buffGain_, buffMsGain_;
+    std::map<const Ability*, double> buffGain_;
+    struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0; };
+    std::map<const Ability*, BuffGain> buffGains_;
+    // A buff's stat: its own number plus its shares of your stats (ms_pct_ap: move speed share per AP).
+    double buffStat(const Ability& a, const std::string& k) const {
+        double v = get(a.buffStats, k);
+        const std::pair<const char*, double> by[] = {{"_ap", ap_}, {"_ad", ad_}, {"_bonus_ad", bonusAd_}, {"_hp", maxHp_},
+                                                     {"_bonus_hp", bonusHp_}, {"_bonus_armor", bonusArmor_},
+                                                     {"_bonus_mr", bonusMr_}, {"_lethality", lethality_}};
+        for (const auto& [suffix, stat] : by) v += get(a.buffStats, k + suffix) * stat;
+        return v;
+    }
     double fullStackVamp() const {  // Conqueror: heals at full stacks
         double v = 0;
         for (const auto& s : stacks_)
