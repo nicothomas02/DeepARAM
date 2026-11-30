@@ -175,7 +175,6 @@ export default function AccountPanel({ children }: { children?: React.ReactNode 
 function Perks() {
   const t = useT("account");
   const perks: [string, string, string][] = [
-    ["tier", t("Your own Mayhem stats"), t("Connect Mayhem Stats on the computer where you play to see your win rate, champions, augments and recent games here.")],
     ["lab", t("Builds in The Kitchen"), t("Send builds from the Simulator. Approved ones show in The Kitchen with your display name.")],
     ["info", t("Settings on every device"), t("Your settings, like motion, sound and page detail, follow you to every browser you sign in on.")],
     ["gold", t("Your name and icon"), t("Pick a display name and a champion icon for your account.")],
