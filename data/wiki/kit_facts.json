@@ -1,6 +1,6 @@
 {
  "source": "wiki.leagueoflegends.com Template:Data pages on each champion's page",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-30",
  "spin_to_win": {
   "eligible": {
    "Ahri": [
@@ -4368,7 +4368,7 @@
      "crit_notes": [],
      "onhit": {
       "effectiveness": [
-       100.0
+       35.0
       ]
      },
      "items": [
@@ -4909,6 +4909,7 @@
       }
      ],
      "bugs": [
+      "Spell shield will not negate any pellets when damaging an enemy within the area check. [bug]",
       "Pocket Pistol will have no charges if Kled Dismounted Skaarl the Cowardly Lizard and triggers Transcendence at the same time. [bug]",
       "Pocket Pistol will falsely visually appear to have another charge ready if the end of its cast time coincides with a charge being stocked. [bug]"
      ]
@@ -11850,11 +11851,15 @@
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
+       "item": "Randuin's Omen",
+       "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
+      },
+      {
        "item": "Ravenous Hydra",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
-       "item": "Randuin's Omen",
+       "item": "Stridebreaker",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       },
       {
@@ -11863,10 +11868,6 @@
       },
       {
        "item": "Titanic Hydra",
-       "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
-      },
-      {
-       "item": "Stridebreaker",
        "note": "Applicable item actives: Hextech Rocketbelt, Locket of the Iron Solari, Profane Hydra, Randuin's Omen, Ravenous Hydra, Shurelya's Battlesong, Stridebreaker, Titanic Hydra, and Youmuu's Ghostblade."
       }
      ],
