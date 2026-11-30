@@ -12,7 +12,7 @@ const DATA = "replay-data/models/";
 const BUST = "?v=" + (window.REPLAY_VERSION || "0");
 // The arena's world is in game units (x along the lane, z across it toward the camera, y up), seen through the
 // game's own camera (game-camera.js), so the map, the models and the effects keep their in-game sizes.
-// Models are in hundredths of game units; the game draws each champion at its skin's scale (models.json "scale").
+// The game draws each champion at its skin's scale (models.json "scale") of its model's own units (game units).
 const GAME_UNITS = 100;
 const GCAM = /** @type {SimGameCamera} */ (window.GameCamera);
 /** @type {Record<string, string[]>} */
@@ -196,8 +196,7 @@ class Actor {
     /** @param {import("three").Object3D} b */
     const size = (b) => { let n = 0; b.traverse((o) => { if (/** @type {import("three").Bone} */ (o).isBone) n++; }); return n; };
     this.rootBone = tops.find((b) => /^root$/i.test(b.name)) || tops.reduce((a, b) => (size(b) > size(a) ? b : a), tops[0]) || null;
-    // In game units at the champion's in-game size, feet on the ground, measured on the
-    // visible parts in the idle pose.
+    // In game units at the champion's in-game size, measured on the visible parts in the idle pose.
     this.pose("idle", 0, true);
     // Some clips carry root motion (Teemo's Q runs forward, Garen's Q starts in the air);
     // the arena places each fighter itself, so the root bone stays where idle has it.
@@ -215,13 +214,21 @@ class Actor {
     const box = new THREE.Box3();
     for (const m of this.meshes) if (m.shown) box.union(new THREE.Box3().setFromObject(m.mesh, true));
     if (box.isEmpty()) box.setFromObject(this.root, true);
-    const h = Math.max(1e-6, box.max.y - box.min.y);
-    const s = GAME_UNITS * (entry.scale || 1);
+    // The model's own units are game units, as the game's files have them; the exporter scaled them by its top
+    // nodes' scale (0.0085 for every champion), which is undone here. Files without one are in hundredths.
+    let exported = 0;
+    for (const c of gltf.scene.children) { const k = Math.abs(c.scale.y); if (k > 0 && k < 1) exported = exported ? Math.min(exported, k) : k; }
+    const s = (exported ? 1 / exported : GAME_UNITS) * (entry.scale || 1);
     this.root.scale.multiplyScalar(s);
-    this.root.position.y = -box.min.y * s;
-    this.root.position.x = -((box.max.x + box.min.x) / 2) * s;
-    this.root.position.z = -((box.max.z + box.min.z) / 2) * s;
-    this.height = h * s;
+    if (exported) {
+      // As in the game, the model's origin stands on the unit's spot: floating champions (Nocturne, Vel'Koz,
+      // Syndra) stay off the floor, and parts below it (Lissandra's ice) stay under it (the arena clips them).
+      this.height = Math.max(1, box.max.y * s);
+    } else {
+      // Summons and props: feet on the floor, centred.
+      this.root.position.set(-((box.max.x + box.min.x) / 2) * s, -box.min.y * s, -((box.max.z + box.min.z) / 2) * s);
+      this.height = Math.max(1e-6, box.max.y - box.min.y) * s;
+    }
   }
   /** @param {string} role @returns {Clip | null} */
   clip(role) {
@@ -379,12 +386,22 @@ class Actor {
   }
 }
 
+const FLOOR_CLIP = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1);
 /** @param {HTMLCanvasElement} canvas @param {boolean} antialias */
 function makeRenderer(canvas, antialias) {
   // high-performance: on laptops with two GPUs (the XPS's GTX 1650 Ti) the browser draws on the stronger one.
   const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: "high-performance" });
   r.setClearColor(0x000000, 0);
   r.outputColorSpace = THREE.SRGBColorSpace;
+  return r;
+}
+
+// The fighters' renderer: nothing under the floor shows (the map is drawn on its own canvas below, so it can't
+// hide it; Lissandra's ice goes down into the ground).
+/** @param {HTMLCanvasElement} canvas @param {boolean} antialias */
+function arenaRenderer(canvas, antialias) {
+  const r = makeRenderer(canvas, antialias);
+  r.clippingPlanes = [FLOOR_CLIP];
   return r;
 }
 
@@ -490,7 +507,7 @@ const api = {
     this.aa = !noAA;
     this.mapCanvas = mapCanvas || null;
     try {
-      this.arena = { renderer: makeRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
+      this.arena = { renderer: arenaRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
         camera: new THREE.PerspectiveCamera(GCAM.fov, 16 / 9, GCAM.near, GCAM.far) };
       this.setView({ x: 0, y: 0, d: GCAM.zoomDefault, W: 16, H: 9 });
       this.ok = true;
@@ -522,7 +539,7 @@ const api = {
     const old = this.arena.renderer, canvas = old.domElement;
     const fresh = /** @type {HTMLCanvasElement} */ (canvas.cloneNode(false));
     try {
-      const r = makeRenderer(fresh, aa);
+      const r = arenaRenderer(fresh, aa);
       canvas.replaceWith(fresh);
       old.dispose();
       this.arena.renderer = r;
