@@ -36,7 +36,6 @@ constexpr const char* kPrelude = R"JS((() => {
   const enc = (args) => {
     let n = args.length;
     while (n > 0 && args[n - 1] === undefined) n--;
-    for (let i = 0; i < n; i++) if (args[i] === undefined) return null;  // JSON can't say undefined: run in JS
     const loaded = Object.keys(globalThis.__deeparam_feeds);
     const feeds = new Map();
     for (const g of loaded) {
@@ -54,7 +53,9 @@ constexpr const char* kPrelude = R"JS((() => {
       }
       for (const c of ov?.champions ?? []) if (count.get(String(c.id).toLowerCase()) === 1) champs.set(c, String(c.id));
     }
-    return JSON.stringify(args.slice(0, n), (k, v) => {
+    // JSON can't say undefined: an undefined argument before a later one goes as {"$undefined": true}
+    const sent = args.slice(0, n).map((a) => (a === undefined ? { $undefined: true } : a));
+    return JSON.stringify(sent, (k, v) => {
       if (v !== null && typeof v === "object") {
         const f = feeds.get(v);
         if (f !== undefined) return { $feed: f };

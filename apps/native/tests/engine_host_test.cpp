@@ -111,11 +111,11 @@ int main() {
     auto same = nh.native_same("enemyMagic", "[damage_types, [{champ:'Ahri',items:[]}]]", &detail, &err);
     CHECK(same && *same);
     CHECK(detail.find("\"bytes\"") != std::string::npos);
-    // an undefined argument in the middle can't be sent as JSON: engine.js answers
-    auto u = nh.eval_json("(DeepEngine.enemyMagic(undefined, []), globalThis.__deeparam_native_calls)", &err);
-    CHECK(!u);  // engine.js throws on undefined data, as before
+    // an undefined argument in the middle goes as {"$undefined": true}; the C++ engine answers
+    auto u = nh.eval_json("DeepEngine.enemyMagic(damage_types, undefined === 1 ? [] : [{champ:'Ahri',items:[]}], undefined, 1)", &err);
+    CHECK(u && *u != "null");
     auto n0 = nh.eval_json("globalThis.__deeparam_native_calls", &err);
-    CHECK(n0 && *n0 == "1");
+    CHECK(n0 && *n0 == "2");
     // glue loaded later keeps the route; a new engine.js is routed again
     std::ifstream g(LIVE_GAME_JS, std::ios::binary);
     std::stringstream gs;
@@ -125,11 +125,11 @@ int main() {
     auto again = nh.eval_json("[typeof DeepEngine.__js.plan, typeof liveGame, DeepEngine.ENGINE_VERSION]", &err);
     CHECK(again && again->find(R"(["function","function","1.)") == 0);
     auto nat2 = nh.eval_json(call, &err);
-    CHECK(nat2 && nat2->find(",2]") != std::string::npos);
+    CHECK(nat2 && nat2->find(",3]") != std::string::npos);
     // off again: engine.js
     CHECK(nh.set_native(false) && !nh.native_on());
     auto js2 = nh.eval_json(call, &err);
-    CHECK(js2 && js2->find(",2]") != std::string::npos && *js2 == *nat2);
+    CHECK(js2 && js2->find(",3]") != std::string::npos && *js2 == *nat2);
     CHECK(nh.take_native_error().empty());
   }
 
