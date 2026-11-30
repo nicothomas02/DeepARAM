@@ -1,11 +1,11 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.654,
+  "rho": 0.655,
   "n": 173,
   "ci95": [
-   0.54,
-   0.742
+   0.543,
+   0.743
   ]
  },
  "taken_vs_tank_share": {
@@ -21,54 +21,54 @@
    "rho": 0.668,
    "n": 173,
    "ci95": [
-    0.559,
-    0.754
+    0.558,
+    0.755
    ]
   },
-  "r2_log": 0.736,
-  "calibration_slope": 0.983,
-  "mae_points": 1.67,
-  "dps_coefficient": 0.254,
+  "r2_log": 0.74,
+  "calibration_slope": 0.985,
+  "mae_points": 1.66,
+  "dps_coefficient": 0.26,
   "bins": [
    {
     "n": 34,
     "predicted": 13.43,
-    "real": 14.0,
+    "real": 14.03,
     "real_ci95": [
-     12.64,
-     15.36
+     12.67,
+     15.4
     ]
    },
    {
     "n": 35,
-    "predicted": 18.42,
-    "real": 18.77,
+    "predicted": 18.4,
+    "real": 18.88,
     "real_ci95": [
-     17.99,
-     19.56
+     18.04,
+     19.72
     ]
    },
    {
     "n": 34,
-    "predicted": 20.01,
-    "real": 20.4,
+    "predicted": 19.99,
+    "real": 20.2,
     "real_ci95": [
-     19.82,
-     20.98
+     19.64,
+     20.76
     ]
    },
    {
     "n": 35,
-    "predicted": 21.16,
-    "real": 21.57,
+    "predicted": 21.17,
+    "real": 21.63,
     "real_ci95": [
-     21.09,
-     22.05
+     21.2,
+     22.07
     ]
    },
    {
     "n": 35,
-    "predicted": 22.53,
+    "predicted": 22.57,
     "real": 21.34,
     "real_ci95": [
      20.69,
@@ -94,29 +94,29 @@
    "role": "assassin",
    "n": 17,
    "within": {
-    "rho": 0.316,
+    "rho": 0.284,
     "n": 17,
     "ci95": [
-     -0.216,
-     0.754
+     -0.239,
+     0.731
     ]
    },
-   "raw_bias": 0.137,
+   "raw_bias": 0.139,
    "raw_bias_se": 0.049,
-   "resid_sd": 0.076
+   "resid_sd": 0.077
   },
   {
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.349,
+    "rho": 0.358,
     "n": 50,
     "ci95": [
-     0.041,
-     0.599
+     0.049,
+     0.61
     ]
    },
-   "raw_bias": 0.111,
+   "raw_bias": 0.112,
    "raw_bias_se": 0.036,
    "resid_sd": 0.1
   },
@@ -124,16 +124,16 @@
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.4,
+    "rho": 0.402,
     "n": 35,
     "ci95": [
-     0.067,
-     0.688
+     0.061,
+     0.694
     ]
    },
-   "raw_bias": -0.09,
-   "raw_bias_se": 0.046,
-   "resid_sd": 0.12
+   "raw_bias": -0.085,
+   "raw_bias_se": 0.045,
+   "resid_sd": 0.119
   },
   {
    "role": "marksman",
@@ -146,38 +146,38 @@
      0.443
     ]
    },
-   "raw_bias": 0.169,
+   "raw_bias": 0.17,
    "raw_bias_se": 0.063,
-   "resid_sd": 0.095
+   "resid_sd": 0.096
   },
   {
    "role": "support",
    "n": 18,
    "within": {
-    "rho": 0.792,
+    "rho": 0.818,
     "n": 18,
     "ci95": [
-     0.474,
-     0.912
+     0.522,
+     0.921
     ]
    },
-   "raw_bias": -0.341,
-   "raw_bias_se": 0.104,
-   "resid_sd": 0.245
+   "raw_bias": -0.332,
+   "raw_bias_se": 0.099,
+   "resid_sd": 0.239
   },
   {
    "role": "tank",
    "n": 24,
    "within": {
-    "rho": 0.588,
+    "rho": 0.596,
     "n": 24,
     "ci95": [
-     0.22,
-     0.842
+     0.229,
+     0.844
     ]
    },
-   "raw_bias": -0.432,
-   "raw_bias_se": 0.058,
+   "raw_bias": -0.436,
+   "raw_bias_se": 0.057,
    "resid_sd": 0.12
   }
  ],
@@ -188,12 +188,12 @@
    "residual": 0.42,
    "factor": 1.52,
    "real_share": 17.9,
-   "sim_dps": 267
+   "sim_dps": 268
   },
   {
    "champion": "Thresh",
    "role": "support",
-   "residual": 0.38,
+   "residual": 0.39,
    "factor": 1.47,
    "real_share": 15.5,
    "sim_dps": 174
@@ -204,23 +204,15 @@
    "residual": 0.27,
    "factor": 1.31,
    "real_share": 18.1,
-   "sim_dps": 501
+   "sim_dps": 490
   },
   {
    "champion": "Swain",
    "role": "mage",
-   "residual": 0.26,
-   "factor": 1.3,
+   "residual": 0.24,
+   "factor": 1.28,
    "real_share": 21.2,
-   "sim_dps": 229
-  },
-  {
-   "champion": "Sona",
-   "role": "support",
-   "residual": 0.26,
-   "factor": 1.29,
-   "real_share": 11.0,
-   "sim_dps": 75
+   "sim_dps": 246
   },
   {
    "champion": "Lillia",
@@ -228,7 +220,7 @@
    "residual": 0.23,
    "factor": 1.26,
    "real_share": 23.3,
-   "sim_dps": 392
+   "sim_dps": 391
   },
   {
    "champion": "Hecarim",
@@ -236,15 +228,15 @@
    "residual": 0.22,
    "factor": 1.25,
    "real_share": 23.2,
-   "sim_dps": 392
+   "sim_dps": 393
   },
   {
    "champion": "Rumble",
    "role": "fighter",
    "residual": 0.22,
-   "factor": 1.24,
+   "factor": 1.25,
    "real_share": 24.1,
-   "sim_dps": 459
+   "sim_dps": 456
   },
   {
    "champion": "Sion",
@@ -252,12 +244,20 @@
    "residual": 0.22,
    "factor": 1.24,
    "real_share": 20.6,
-   "sim_dps": 263
+   "sim_dps": 262
+  },
+  {
+   "champion": "Sona",
+   "role": "support",
+   "residual": 0.22,
+   "factor": 1.24,
+   "real_share": 11.0,
+   "sim_dps": 88
   },
   {
    "champion": "Mel",
    "role": "mage",
-   "residual": 0.16,
+   "residual": 0.17,
    "factor": 1.18,
    "real_share": 20.5,
    "sim_dps": 286
@@ -268,17 +268,17 @@
    "champion": "Karma",
    "role": "mage",
    "residual": -0.38,
-   "factor": 0.68,
+   "factor": 0.69,
    "real_share": 12.8,
-   "sim_dps": 351
+   "sim_dps": 350
   },
   {
    "champion": "Soraka",
    "role": "support",
-   "residual": -0.38,
-   "factor": 0.68,
+   "residual": -0.36,
+   "factor": 0.7,
    "real_share": 6.7,
-   "sim_dps": 106
+   "sim_dps": 101
   },
   {
    "champion": "Ivern",
@@ -291,7 +291,7 @@
   {
    "champion": "Lulu",
    "role": "support",
-   "residual": -0.32,
+   "residual": -0.31,
    "factor": 0.73,
    "real_share": 6.9,
    "sim_dps": 94
@@ -299,7 +299,7 @@
   {
    "champion": "Janna",
    "role": "support",
-   "residual": -0.29,
+   "residual": -0.28,
    "factor": 0.75,
    "real_share": 8.1,
    "sim_dps": 159
@@ -310,7 +310,7 @@
    "residual": -0.27,
    "factor": 0.76,
    "real_share": 13.2,
-   "sim_dps": 293
+   "sim_dps": 292
   },
   {
    "champion": "Braum",
@@ -324,17 +324,9 @@
    "champion": "Kayle",
    "role": "marksman",
    "residual": -0.23,
-   "factor": 0.8,
+   "factor": 0.79,
    "real_share": 18.8,
    "sim_dps": 919
-  },
-  {
-   "champion": "Yuumi",
-   "role": "support",
-   "residual": -0.21,
-   "factor": 0.81,
-   "real_share": 7.2,
-   "sim_dps": 74
   },
   {
    "champion": "MonkeyKing",
@@ -343,6 +335,14 @@
    "factor": 0.81,
    "real_share": 18.3,
    "sim_dps": 805
+  },
+  {
+   "champion": "Yuumi",
+   "role": "support",
+   "residual": -0.2,
+   "factor": 0.82,
+   "real_share": 7.2,
+   "sim_dps": 74
   }
  ],
  "patch": "16.23",
@@ -576,10 +576,10 @@
   }
  ],
  "history_current": {
-  "spearman": 0.654,
+  "spearman": 0.655,
   "ci95": [
-   0.54,
-   0.742
+   0.543,
+   0.743
   ],
   "role_adjusted": 0.668,
   "taken": 0.843,
