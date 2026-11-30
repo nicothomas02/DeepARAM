@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
       },
       // The shared build engine, for apps that fetch it rather than load it with a script tag.
       { source: "/engine/build-engine.js", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+      // Its C++ engine (WebAssembly), which the engine loads next to itself.
+      { source: "/engine/cpp/:file*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     ];
   },
   // Old addresses of moved tabs. A #hash (like /tools/champions#Yasuo) carries over.
