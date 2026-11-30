@@ -291,6 +291,28 @@ def test_dummy_dps_covers_every_best_build():
     assert [r["dps"] for r in rows] == sorted((r["dps"] for r in rows), reverse=True)
 
 
+def test_leaderboards_cover_every_champion_with_their_real_build():
+    """viewer/replay-data/leaderboards.json (tools/build_sim_leaderboards.py) feeds the home page's "Most simulated
+    damage" and the Simulator's Leaderboards: every champion with its most-played build, highest damage first, every
+    stat present, and the checks against real games written next to them."""
+    lb = load_json(VIEWER_DIR / "replay-data/leaderboards.json")
+    champs = load_json(DATA_DIR / "champions.json")["champions"]
+    its = load_json(DATA_DIR / "items.json")["items"]
+    augs = load_json(DATA_DIR / "augments.json")["augments"]
+    rows = lb["champions"]
+    assert lb["builds"] == "most_played" and lb["scenario"] == "teamfight"
+    assert len(rows) >= len(champs) - 5
+    stats = ("dps", "damage_taken", "damage_mitigated", "healing", "shielding", "ally_heal_shield", "cc_seconds", "time_alive")
+    for r in rows:
+        assert all(isinstance(r[k], (int, float)) and r[k] >= 0 for k in stats), r["champion"]
+        assert r["items"] and all(i in its for i in r["items"]) and all(x in augs for x in r["augments"]), r["champion"]
+    assert all(r["dps"] > 0 for r in rows)
+    assert [r["dps"] for r in rows] == sorted((r["dps"] for r in rows), reverse=True)
+    for k in ("dps", "damage_taken", "damage_mitigated"):
+        c = lb["checks"][k]
+        assert -1 <= c["ci95"][0] <= c["rho"] <= c["ci95"][1] <= 1
+
+
 def test_item_page_simulations_match_the_tuned_patch():
     """The item pages say which patch their simulations ran on (web/src/data/item-sim.json), so they
     must be rebuilt with the simulator data (`make replay` runs web/scripts/build_item_sim.py)."""

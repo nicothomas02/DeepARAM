@@ -5206,6 +5206,16 @@ th > button[data-tip] {
 /* Home: best duos (two icons per row), the Chef Special's head as a link, and the next-patch strip */
 .rank.home-duos a { grid-template-columns: auto minmax(0, 1fr) auto; }
 .rank.home-dps a { grid-template-columns: 1.4rem 24px minmax(0, 1fr) auto; }
+.home-dps .rank-name { display: grid; gap: 2px; }
+.home-dps-build { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.home-dps-build img { width: 16px; height: 16px; border-radius: 3px; }
+.home-dps-build img.aug { border-radius: 50%; }
+.home-dps-sep { width: 4px; }
+.home-dps-build img.aug { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.sim-boards-note p { margin: 0 0 0.5rem; }
+.sim-boards-note details { margin: 0 0 0.5rem; }
+.sim-boards-note summary { cursor: pointer; color: var(--fg); }
+.sim-boards-note ul { margin: 0.25rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
 .home-duo-icons { display: flex; }
 .home-duo-icons .icon + .icon { margin-inline-start: -6px; box-shadow: 0 0 0 2px var(--surface); }
 .chef-special a.kitchen-head { color: inherit; text-decoration: none; }
