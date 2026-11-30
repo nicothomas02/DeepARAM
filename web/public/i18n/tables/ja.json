@@ -192,5 +192,11 @@
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "勝率ブースト順に並べた各チャンピオンの相性の良い味方トップ3。2体が一緒にいると、それぞれの勝率からの予測よりどれだけ多く勝つかを示します。試合の0.8%以上で味方になる相手のみ（チャンピオンページと同じ）。",
  "Tech": "テック",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "このビルドを使うプレイヤーは少ないが、最も多く使われるビルドより DeepScore が高い。",
- "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "このビルドの試合数は 10,000 未満のため、勝率は前後に約 1 ポイントずれる可能性があり、このチャンピオンのビルド内での順位は確実ではない。"
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "このビルドの試合数は 10,000 未満のため、勝率は前後に約 1 ポイントずれる可能性があり、このチャンピオンのビルド内での順位は確実ではない。",
+ "Simulator leaderboards": "シミュレーターランキング",
+ "Full leaderboard →": "ランキング全体 →",
+ "Damage": "ダメージ",
+ "Healing": "回復",
+ "Shields": "シールド",
+ "Heals and shields for allies": "味方への回復とシールド"
 }

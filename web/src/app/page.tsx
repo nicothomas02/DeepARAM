@@ -325,8 +325,8 @@ export default function Home() {
               <h2>
                 <T>Most simulated damage</T>
               </h2>
-              <Link href="/simulator">
-                <T>Simulator →</T>
+              <Link href="/simulator/leaderboards">
+                <T ns="tables">Full leaderboard →</T>
               </Link>
             </div>
             <div className="rank home-dps">
