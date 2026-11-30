@@ -196,3 +196,4 @@ The simulator moved to League's 30 Hz server tick (#930), so both fits were reru
 - With those two: share error 5.85 → 5.84, champion error 2.45 → 2.42, champion rank 0.711 → 0.714, damage-type
   error 11.1 unchanged. 101 check (not used in the fit): rank 0.660 → 0.663, role-adjusted 0.676 → 0.679.
 - Still not applied: Garen (0.31) and the casters' kit cases, for the same reasons as above.
+- After Riven's Broken Wings became three casts with attacks between (#942), her gap at 0.53 is +0.9 points (58 players, inside the noise), so 0.53 stays.

@@ -85,6 +85,10 @@ struct Ability {
     double linger = 0;   // > 0: an aura's damage keeps ticking this long after a target leaves it (poison)
     int onhitEvery = 0; // > 0: a passive that procs on every Nth attack instead of a cast
     int casts = 1;      // casts per cooldown, each granting after-ability passive charges (Riven Q: 3)
+    // A chain: with recastGap set, the casts are separate (Riven Q: League wiki, 0.3125 s apart within 4 s of
+    // the one before), each dealing its share of the hits; crowd control comes on the last; the cooldown starts
+    // after the last cast or when the window runs out.
+    double recastGap = 0, recastWindow = 0;
     int afterAttacks = 0; // > 0: cast only once this many attacks have hit the target since its last cast (stacks to build: Twitch E)
     double ramp = 0;    // on-hit passives: each proc on the same target adds a stack that multiplies the damage,
                         // lost after this many seconds without a hit (Bel'Veth R)
