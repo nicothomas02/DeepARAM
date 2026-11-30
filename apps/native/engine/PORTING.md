@@ -68,13 +68,3 @@ DEEPARAM_GOLDEN=/tmp/golden DEEPARAM_FEEDS=/tmp/feeds /tmp/eb/deeparam_engine_un
 Each TS engine bump (engine/merge-queue.md in the project files) is mirrored here: diff build-engine.ts between the
 two versions, port the change, regenerate `data/rules.json` (`node tools/gen-rules.mjs`), bump `ENGINE_VERSION` in
 `src/core.cpp`, rerun the golden harness.
-
-## In the apps (the native route)
-
-The overlay keeps running the site's engine.js in QuickJS (`core/engine_host.cpp`) and routes `DeepEngine.plan`,
-`rankAugments`, `rerollAdvice` and `enemyMagic` to this engine (`EngineHost::attach_native`, `set_native`). It uses
-native only while `ENGINE_VERSION` here equals the site's live `/engine/build-engine.js` and both engines answer a
-plan call the same (once at load on a fixed game, once on the first plan of each game). Any difference, or a native
-error, puts it back on JavaScript for the session and writes a `read_conflict` flag (what `engine_native_vs_js`).
-`app.jsonl` says which one runs (`engine_impl` native|js, with both versions). `tests/parity.mjs` checks both routes
-against node on the site's data (`engine_eval --native`).
