@@ -58,13 +58,13 @@
 </div>
 <small>You can change this any time from DeepARAM's tray icon: Share match data.</small>
 <script>
-  const answer = (enabled) => {
+  const answer = (/** @type {boolean} */ enabled) => {
     const ipc = window.__TAURI_INTERNALS__;
     if (ipc) ipc.invoke("share_choice", { enabled, offers: enabled }).catch(() => window.close());
     else window.close();
   };
-  document.getElementById("yes").addEventListener("click", () => answer(true));
-  document.getElementById("no").addEventListener("click", () => answer(false));
+  /** @type {HTMLButtonElement} */ (document.getElementById("yes")).addEventListener("click", () => answer(true));
+  /** @type {HTMLButtonElement} */ (document.getElementById("no")).addEventListener("click", () => answer(false));
 </script>
 </body>
 </html>
