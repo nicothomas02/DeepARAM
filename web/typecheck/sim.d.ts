@@ -205,15 +205,32 @@ interface SimFighter {
   base?: boolean;
   visible?: boolean;
   alpha?: number;
-  /** Px per game unit. */
-  unit?: number | null;
   scale?: number;
   /** Game units off the floor. */
   up?: number;
 }
 
+/** Where the replay's camera looks (game units) from how far, and the canvas it draws on (device px). */
+interface SimCamView { x: number; y: number; d: number; W: number; H: number }
+
+/** The game's camera (game-camera.js), shared by the 2D layer, the 3D arena and the native renderer. */
+interface SimGameCamera {
+  fov: number;
+  pitch: number;
+  zoomMin: number;
+  zoomDefault: number;
+  zoomMax: number;
+  near: number;
+  far: number;
+  sinPitch: number;
+  eye(v: SimCamView): { x: number; y: number; h: number };
+  project(v: SimCamView, x: number, y: number, h?: number, out?: SimPoint): SimPoint;
+  unproject(v: SimCamView, px: number, py: number, out?: SimPoint): SimPoint;
+}
+
 interface Window {
   Models3D?: typeof import("../../simulator/viewer/models3d.js").default;
+  GameCamera?: SimGameCamera;
 }
 
 // ---------------------------------------------------------------- the engine's answers (simulator/src/champ_main.cpp)
