@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import rankUps from "@/data/rank-ups.json";
 import wikiRows from "@/data/kit-interactions-wiki.json";
-import { CRIT_CONVERTERS } from "@/lib/engine/build-engine";
+import { CRIT_CONVERTERS, R_PASSIVE } from "@/lib/engine/build-engine";
 import { allKitInteractions } from "@/lib/kit-interactions";
 import { rankUpLabels } from "@/lib/rank-ups";
 
@@ -41,6 +41,13 @@ describe("wiki kit facts", () => {
     expect(toAd).toEqual([...CRIT_CONVERTERS].sort());
     // Senna's excess crit becomes life steal, not damage: crit cap still applies to her.
     expect(FACTS.Senna.conversions?.some((s) => /in excess of 100% is converted into % life steal/.test(s))).toBe(true);
+  });
+
+  it("reads which ultimates have a passive from Riot's R text, not a hand list (data/wiki/kit_lists.py)", () => {
+    // a "Passive:" heading (Kayn, Jax) or an R that works "passively" (Rek'Sai's marks)
+    for (const c of ["kayn", "jax", "reksai", "masteryi"]) expect(R_PASSIVE.has(c), c).toBe(true);
+    // a mention of another ability's passive isn't the R's own: Lux's R triggers her innate, Galio's grants his W shield
+    for (const c of ["lux", "galio", "draven", "varus"]) expect(R_PASSIVE.has(c), c).toBe(false);
   });
 
   it("adds Jeweled Gauntlet and Bracelet rows only on abilities the wiki says can already crit", () => {

@@ -33,6 +33,9 @@ export type DamageTypes = {
   manaless: string[];
   /** Melee champions (Data Dragon base attack range 325 or less; form-swappers like Jayce and Gnar count by base form). */
   melee: string[];
+  /** alias -> the champion's average share of its team's damage to champions, 0 to 1 (101.qq.com Mayhem stats,
+   *  data/cn/champions.json avg_damage_ratio): the engine pledges Knight's Vow to the ally who deals the most. */
+  dealt: Record<string, number>;
 };
 
 type DdChampion = { partype?: string; info: { attack: number; magic: number }; stats?: { attackrange?: number } };
@@ -108,7 +111,10 @@ export function damageTypes(): DamageTypes {
     substitutes: substitutes.pairs,
     manaless: [],
     melee: [],
+    dealt: {},
   };
+  const cn = readRepoJson<{ champions: { champion_id: number; avg_damage_ratio?: number }[] }>("data/cn/champions.json")?.champions ?? [];
+  const dealtById = new Map(cn.filter((c) => typeof c.avg_damage_ratio === "number").map((c) => [c.champion_id, c.avg_damage_ratio as number]));
   // The measured split (data/estimates/damage_types.json: physical and magic damage to champions in archived Mayhem
   // games, all ten players, the site's own "Damage type" numbers) where a champion has MEASURED_GAMES games; else Data
   // Dragon's 1-10 attack and magic ratings. Those ratings misread 20 of 163 measured champions: Qiyana rated all
@@ -122,6 +128,8 @@ export function damageTypes(): DamageTypes {
     const dd = byLower.get(alias.toLowerCase());
     if (dd?.partype !== undefined && dd.partype !== "Mana") out.manaless.push(alias);
     if (dd?.stats?.attackrange !== undefined && dd.stats.attackrange <= 325) out.melee.push(alias);
+    const share = dealtById.get(cid);
+    if (share !== undefined) out.dealt[alias] = Math.round(share * 1000) / 1000;
     const m = measured[String(cid)];
     if (m && m.games >= MEASURED_GAMES && m.physical + m.magic > 0) {
       out.champions[alias] = Math.round((m.magic / (m.physical + m.magic)) * 100) / 100;

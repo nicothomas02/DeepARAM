@@ -3997,6 +3997,24 @@ html[data-motion="reduce"] .btn:hover {
 }
 
 /* Public player pages (/profile/...) */
+.intro.compact.profile-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius, 12px);
+  padding: 1.25rem;
+}
+/* The owner's splash, faint behind the header text (src/data/profile-banner.json). */
+.intro.compact.profile-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--banner) center 20% / cover no-repeat;
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
 .profile-tag {
   margin-left: 0.25em;
   color: var(--muted);
@@ -5206,6 +5224,16 @@ th > button[data-tip] {
 /* Home: best duos (two icons per row), the Chef Special's head as a link, and the next-patch strip */
 .rank.home-duos a { grid-template-columns: auto minmax(0, 1fr) auto; }
 .rank.home-dps a { grid-template-columns: 1.4rem 24px minmax(0, 1fr) auto; }
+.home-dps .rank-name { display: grid; gap: 2px; }
+.home-dps-build { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.home-dps-build img { width: 16px; height: 16px; border-radius: 3px; }
+.home-dps-build img.aug { border-radius: 50%; }
+.home-dps-sep { width: 4px; }
+.home-dps-build img.aug { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+.sim-boards-note p { margin: 0 0 0.5rem; }
+.sim-boards-note details { margin: 0 0 0.5rem; }
+.sim-boards-note summary { cursor: pointer; color: var(--fg); }
+.sim-boards-note ul { margin: 0.25rem 0 0; padding-inline-start: 1.25rem; list-style: disc; }
 .home-duo-icons { display: flex; }
 .home-duo-icons .icon + .icon { margin-inline-start: -6px; box-shadow: 0 0 0 2px var(--surface); }
 .chef-special a.kitchen-head { color: inherit; text-decoration: none; }
@@ -7193,3 +7221,18 @@ html[data-view="detailed"] .wr-ci {
   display: block;
   border-radius: 0.3rem;
 }
+
+/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+.build-badge {
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+  cursor: help;
+}
+.build-badge-tech { color: var(--accent, #c8a24a); }
+.build-badge-low { color: var(--muted, #8a8f98); font-weight: 500; border-style: dashed; }

@@ -189,5 +189,8 @@
  "Used for": "Wofür",
  "What it's for, in the Mayhem shop's own words.": "Wofür es gedacht ist, in den Worten des Mayhem-Shops.",
  "Best with": "Am besten mit",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Die drei besten Mitspieler jedes Champions nach Siegquoten-Bonus: wie viel öfter die beiden zusammen gewinnen, als ihre eigenen Siegquoten erwarten lassen. Nur Mitspieler, die er in mindestens 0,8 % seiner Spiele hat (wie auf den Champion-Seiten)."
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Die drei besten Mitspieler jedes Champions nach Siegquoten-Bonus: wie viel öfter die beiden zusammen gewinnen, als ihre eigenen Siegquoten erwarten lassen. Nur Mitspieler, die er in mindestens 0,8 % seiner Spiele hat (wie auf den Champion-Seiten).",
+ "Tech": "Tech",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Weniger Spieler bauen das, aber es erzielt einen höheren DeepScore als der meistgespielte Build.",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Weniger als 10.000 Spiele hinter diesem Build, daher kann seine Siegquote um etwa 1 Punkt in beide Richtungen abweichen und sein Rang unter den Builds dieses Champions ist weniger sicher."
 }

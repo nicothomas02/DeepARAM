@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { OwnerRecapWinRate } from "@/components/OwnerWinRate";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
@@ -85,6 +86,7 @@ function Aug({ a, info }: { a: AugRef; info?: { tier: string; winRate: number } 
           {pct(info.winRate)}
         </span>
       )}
+      {info && !SHOW_AUGMENT_WIN_RATES && <OwnerRecapWinRate id={a.id} />}
     </>
   );
   return a.href ? (
