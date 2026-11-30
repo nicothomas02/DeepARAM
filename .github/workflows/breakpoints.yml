@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 50
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Did patch day move the site to a new patch?
@@ -61,7 +61,7 @@ jobs:
           python3 research/item-timing/pen_breakpoints.py
           python3 research/item-timing/make_pen_data.py
           git checkout -- simulator/data
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.fresh.outputs.run == 'true'
         with:
           node-version: 22

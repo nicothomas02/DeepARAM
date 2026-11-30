@@ -47,7 +47,7 @@ jobs:
       matrix:
         slice: ["0:44", "44:88", "88:132", "132:999"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the simulator
         run: make -C simulator mayhem_sim
       - name: One traced fight per champion
@@ -62,7 +62,7 @@ jobs:
       - name: Slice name
         id: name
         run: echo "n=$(echo '${{ matrix.slice }}' | tr ':' '-')" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: traces-${{ steps.name.outputs.n }}
           path: ${{ runner.temp }}/traces
@@ -73,11 +73,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: pip install pytest
@@ -88,7 +88,7 @@ jobs:
           ctest --test-dir simulator/build --output-on-failure -j 4
       - name: Native vs the site's WebAssembly bundle
         run: python3 simulator/tools/wasm_parity.py --native simulator/build/mayhem_sim --seed "${{ inputs.seed || github.run_number }}"
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
         with:
           version: 4.0.12
           actions-cache-folder: emsdk-cache
@@ -105,8 +105,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: traces-*
           merge-multiple: true
@@ -115,7 +115,7 @@ jobs:
         run: |
           python3 simulator/tools/fight_check.py "$RUNNER_TEMP/traces" --json "$RUNNER_TEMP/fight-check.json" --md "$RUNNER_TEMP/fight-check.md"
           cat "$RUNNER_TEMP/fight-check.md" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fight-check-report
           path: |

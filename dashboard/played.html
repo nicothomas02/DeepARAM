@@ -13,9 +13,13 @@
 //   "deeparam-banner": {champion, num: 0}, the champion whose splash art the player chose
 // Older links carry just the list of games.
 (function () {
+  /** @param {unknown} c */
   var alias = function (c) { return typeof c === "string" && /^[A-Za-z]{2,30}$/.test(c); };
+  /** @param {string} k @param {unknown} v */
   var save = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
   try {
+    // Checked field by field below.
+    /** @type {PlayedLink | PlayedGame[]} */
     var data = JSON.parse(decodeURIComponent(location.hash.slice(1)));
     if (Array.isArray(data)) data = { played: data };
     var played = (Array.isArray(data.played) ? data.played : []).slice(0, 12).filter(function (g) {
