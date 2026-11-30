@@ -300,7 +300,7 @@
       if (!r.ok) { status(T("The simulation failed:") + " " + (r.stderr || T("unknown error")).replace(/^error:\s*/, ""), "err"); return; }
       show(/** @type {SimTeamResult} */ (JSON.parse(r.stdout)));
       status((patch === "pbe" ? T("Done, on the PBE patch's numbers.") : T("Done. Change anyone and simulate again.")) +
-        (isSimple ? " " + T("Simple fight: every realism factor is off.") : ""));
+        (isSimple ? " " + T("Perfect-play fight: every hit lands and items are timed perfectly.") : ""));
     });
   }
   const pct = (/** @type {number} */ x) => Math.round(x * 100) + "%";
