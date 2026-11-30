@@ -5,9 +5,9 @@ name: Native app
 on:
   push:
     branches: [main]
-    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "cmake/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   pull_request:
-    paths: ["apps/native/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
+    paths: ["apps/native/**", "cmake/**", "crates/augtrack/**", "apps/desktop/src-tauri/src/hud_*.json", "apps/desktop/ui/engine.js", "web/src/lib/engine/**", "web/src/data/**", "web/scripts/build-engine.mjs", "web/scripts/dump-feeds.ts", ".github/workflows/native-app.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,9 +21,16 @@ jobs:
   core:
     name: Core and engine parity
     runs-on: ubuntu-latest
+    env:
+      DEEPARAM_DEPS_CACHE: ${{ github.workspace }}/.deps-cache
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - name: GoogleTest download cache (cmake/googletest.cmake)
+        uses: actions/cache@v6
+        with:
+          path: .deps-cache
+          key: googletest-1.15.2-${{ runner.os }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -61,9 +68,16 @@ jobs:
   windows:
     name: Windows overlay
     runs-on: windows-latest
+    env:
+      DEEPARAM_DEPS_CACHE: ${{ github.workspace }}/.deps-cache
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: GoogleTest download cache (cmake/googletest.cmake)
+        uses: actions/cache@v6
+        with:
+          path: .deps-cache
+          key: googletest-1.15.2-${{ runner.os }}
       - name: Build
         run: |
           cmake -S apps/native -B build
