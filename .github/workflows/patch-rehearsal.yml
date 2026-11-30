@@ -53,6 +53,9 @@ jobs:
         run: |
           pip install xxhash pytest pillow
           bash tools/patch-rehearsal/run.sh "$RUNNER_TEMP/rehearsal"
+      - name: Simulator models whose in-game text changes on the test server (preview of patch day's flags)
+        if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
+        run: python3 simulator/tools/text_watch.py --pbe || echo "::warning::Text watch preview failed"
       - name: Step table
         if: always() && (github.event_name != 'schedule' || steps.due.outputs.run == 'true')
         run: cat "$RUNNER_TEMP/rehearsal/summary.md" >> "$GITHUB_STEP_SUMMARY" || true

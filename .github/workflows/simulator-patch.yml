@@ -48,6 +48,14 @@ jobs:
         run: |
           python3 champions/build_modifiers.py || { echo "::warning::Wiki not read; keeping the saved modifiers"; git checkout -- data/wiki champions/modifiers.js; }
           python3 champions/apply_mayhem_notes.py "${{ steps.fresh.outputs.live }}"
+      - name: Flag the Simulator's items, augments and abilities whose in-game text changed
+        if: steps.fresh.outputs.run == 'true'
+        working-directory: simulator
+        run: |
+          pip install xxhash
+          # Before the builders: compares the new client text with data/text_watch.json and adds changed entries
+          # to data/text_watch_flags.json (status recheck), listed in this run's summary.
+          python3 tools/text_watch.py --update || echo "::warning::Text watch failed; recheck flags not refreshed"
       - name: Simulator game data for the new patch
         if: steps.fresh.outputs.run == 'true'
         working-directory: simulator

@@ -221,6 +221,29 @@ in `analysis/`:
   checked out into scratch work trees, built and scored with today's real builds and real shares, so every point
   uses one yardstick. Add a commit to it with `python3 tools/validation.py history analysis/validation-history.json <commit>`.
 
+## Checking the Simulator against the game
+
+- **Stat sheet** (`mayhem_sim --champ X --items a,b --augs c --set level=N --sheet`, or `--sheets FILE` for one JSON
+  request per line, `-` for standard input): the champion's stats at the start of a fight, named as Live Client
+  Data's `activePlayer.championStats` names them (`armorPenetrationPercent` and `magicPenetrationPercent` are the
+  share of resist left, as the game reports them; `critDamage` includes the base 200%). Every stat conversion and
+  multiplier shows up here, so the game's own readings check them one to one.
+- **In-game stat check** (`tools/stat_check.py READINGS.jsonl`): readings as the overlay's `stats.jsonl` writes them
+  (`{champ, level, items, augments, stats}`, ids or Simulator keys), or match-timeline minutes in the same shape,
+  against the sheets: the median miss per stat and the items and augments the misses gather on. Aggregates only.
+- **Text watch** (`tools/text_watch.py`): the client's own text for every item (description), augment (tooltip) and
+  ability (passive and spell tooltips) the Simulator models, in `data/text_watch.json`. Patch day
+  (`simulator-patch.yml`) compares the new client text with it and adds every changed entry to
+  `data/text_watch_flags.json` as `recheck`; the patch rehearsal previews the PBE's changes. Value placeholders stay
+  in augment and ability text, so number changes (which the builders move by themselves) don't flag; item
+  descriptions carry their numbers. `--ack item:rageblade "note"` marks a flag checked.
+- **Verified interactions** (`tests/simulator/verified_interactions.json`): every interaction checked against a
+  source, with the test that locks it. Sources: `game` (real games or the Practice Tool), `wiki`, `client`, and
+  `sim` (a Simulator conclusion locked against regressions, not ground truth). An entry may point at a `cases_file`
+  of many cases run as `test[<case id>]`. `tools/verified_coverage.py [--picks archive-players.json]` reports each
+  item's and augment's best check (game, wiki, client values, modeled but unchecked, no effect) and the ones whose
+  text changed since.
+
 ## Fight replays
 
 `viewer/` animates one simulated fight per champion: you, the enemy you are hitting and the rest of their team, with every cast, attack, damage number, kill and stun drawn as it happens. Everyone stands where the simulation put them, and each ability is drawn at its real size and shape (line, circle or cone); a faint red line marks each enemy whose reach you are inside. The floor is the Howling Abyss itself (the game's minimap art, turned so the bridge is the lane), and Poro Charge waves run down it as rows of Poros. Both are served from the site's own copies of the game files (`/assets/cd/`), with `viewer/replay-data/art/` (`floor.png`, `poro.png`) as a fallback. (Champion pick quotes are no longer kept, so choosing a champion plays nothing.) Every fighter is the champion's animated 3D model (three.js), posed from the simulated timeline: each cast plays that ability's animation, attacks and crits play theirs, champions play their run while they walk, and stuns and deaths show too. Models are drawn at the champion's in-game size on the same scale as the floor and ability shapes (the model's own units times its base skin's scale, so Malphite stands taller than Teemo). Enemies fight from the first second, as you do. Clicking an ability, or pressing Q/W/E/R, makes your champion cast it. Enemies open with their recommended combo when they engage and then keep casting their Q, W and E in that order (R once), with the ability's icon above them; each stun on you is shown as an enemy's ability landing. The simulator models enemy damage as a steady rate, so enemy casts are for show and don't change the numbers. A missing animation falls back to the basic attack (Garen has no separate W, for example). Champions without a model fall back to Riot's ability preview clips.

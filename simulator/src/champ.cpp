@@ -1084,6 +1084,30 @@ public:
 
     Result run();
 
+    StatSheet sheet() const {
+        StatSheet o;
+        o.level = sc_.level;
+        o.attackDamage = ad_;
+        o.bonusAttackDamage = bonusAd_;
+        o.abilityPower = ap_;
+        o.attackSpeed = attackSpeed_;
+        o.critChance = crit_;
+        o.critDamage = (rules_.critMult + critDamage_) * 100.0;
+        o.maxHealth = maxHp_;
+        o.armor = armor_;
+        o.magicResist = mr_;
+        o.abilityHaste = ah_;
+        o.physicalLethality = lethality_;
+        o.armorPenetrationPercent = 1.0 - armorPen_;  // as Live Client Data reports it: the share of resist left
+        o.magicPenetrationFlat = magicPen_;
+        o.magicPenetrationPercent = 1.0 - magicPenPct_;
+        o.lifeSteal = lifesteal_;
+        o.omnivamp = omnivamp_;
+        o.moveSpeed = moveSpeed_;
+        o.resourceMax = maxMana_;
+        return o;
+    }
+
 private:
     const Library& lib_;
     const ChampionKit& base_;           // the champion as loaded
@@ -4962,6 +4986,11 @@ FightTrace traceFight(const Library& lib, const ChampionKit& champ, const Build&
     FightTrace trace;
     trace.result = Fight(lib, champ, build, sc, trial, &trace).run();
     return trace;
+}
+
+StatSheet statSheet(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc) {
+    lib.validate(build);
+    return Fight(lib, champ, build, sc, 0).sheet();
 }
 
 Summary summarize(const std::vector<Result>& results) {

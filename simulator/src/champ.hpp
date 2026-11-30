@@ -455,6 +455,18 @@ struct FightTrace {
 FightTrace traceFight(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc,
                       uint64_t trial);
 
+// The champion's stat sheet with a build at the scenario's level, at the start of a fight (full Health, no stacks
+// gained in the fight; stacks the model assumes, like Gluttonous Greaves' 10, are in). Named as Live Client Data's
+// activePlayer.championStats names them, so in-game stat readings compare one to one: tools/stat_check.py.
+struct StatSheet {
+    int level = 18;
+    double attackDamage = 0, bonusAttackDamage = 0, abilityPower = 0, attackSpeed = 0, critChance = 0, critDamage = 0;
+    double maxHealth = 0, armor = 0, magicResist = 0, abilityHaste = 0, physicalLethality = 0;
+    double armorPenetrationPercent = 0, magicPenetrationFlat = 0, magicPenetrationPercent = 0;
+    double lifeSteal = 0, omnivamp = 0, moveSpeed = 0, resourceMax = 0;
+};
+StatSheet statSheet(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc);
+
 std::vector<Result> runTrials(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc,
                               uint64_t firstTrial, int count);
 
