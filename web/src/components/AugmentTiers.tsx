@@ -78,7 +78,7 @@ export default function AugmentTiers({
   const allRows = owner
     ? rows.map((r) => {
         const o = owner[String(r.id)];
-        return o ? { ...r, lift: o.lift, edge: o.edge, spread: o.spread, best: o.best } : r;
+        return o ? { ...r, lift: o.lift, edge: o.edge, spread: o.spread, best: o.best, win_rate: o.wr } : r;
       })
     : rows;
   const shown = allRows.filter(

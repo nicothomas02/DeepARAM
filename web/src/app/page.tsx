@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { OwnerChefWinRate } from "@/components/OwnerWinRate";
 import RowLink from "@/components/RowLink";
 import { text } from "@/lib/content";
 import { chefsSpecial, detailDate, statsDate, counts, kitchenBuilds, livePatch, liveTiers, topAugments, topDps, topItems } from "@/lib/highlights";
@@ -28,6 +29,9 @@ import { signedPts } from "@/components/champion/Ranked";
 
 // eslint-disable-next-line @next/next/no-img-element
 const Icon = ({ src }: { src: string }) => <img className="icon" src={src} alt="" width={24} height={24} loading="lazy" />;
+// A small named icon (an item or augment in a build); the name shows on hover.
+// eslint-disable-next-line @next/next/no-img-element
+const Mini = ({ src, name, round }: { src: string; name: string; round?: boolean }) => <img className={round ? "aug" : undefined} src={src} alt={name} title={name} width={16} height={16} loading="lazy" />;
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
@@ -333,6 +337,14 @@ export default function Home() {
                     <Name kind="champions" id={c.id}>
                       {c.name}
                     </Name>
+                    {/* The build it fought with: its players' most-played items, then their most-picked augments. */}
+                    <span className="home-dps-build">
+                      {c.items.map((p, j) => (p.icon ? <Mini key={`i${j}`} src={p.icon} name={p.name} /> : null))}
+                      {c.augments.length > 0 && <span className="home-dps-sep" aria-hidden="true" />}
+                      {c.augments.map((p, j) => (
+                        <Mini key={`a${j}`} src={p.icon} name={p.name} round />
+                      ))}
+                    </span>
                   </span>
                   <span className="rank-v">
                     <T v={{ n: Math.round(c.dps).toLocaleString("en-US") }}>{"{n} DPS"}</T>
@@ -341,7 +353,7 @@ export default function Home() {
               ))}
             </div>
             <p className="card-note home-dps-note">
-              <T>Training dummy, full Health to zero</T>
+              <T>Mayhem teamfights with each champion&apos;s most-played build</T>
             </p>
           </section>
         )}
@@ -399,6 +411,7 @@ export default function Home() {
                 <T v={{ wr: pct(special.winRate) }}>{"Won {wr} of games with this core."}</T>
               </p>
             )}
+            {!SHOW_AUGMENT_WIN_RATES && <OwnerChefWinRate />}
           </section>
         )}
         {Object.values(fun).some((l) => l.length) && (

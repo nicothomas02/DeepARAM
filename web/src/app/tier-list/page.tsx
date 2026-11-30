@@ -169,7 +169,8 @@ export default function TierListPage() {
       hint: "Win rate minus what the champions who take it win anyway. Above zero means it helps them.",
     };
     const shownAugCols = augCols.filter((c) => SHOW_AUGMENT_WIN_RATES || c.key !== "win_rate");
-    const ownerAugCols = shownAugCols.flatMap((c) => (c.key === "deepScore" ? [c, liftCol] : [c]));
+    // The signed-in owner keeps the win rate column (lib/owner-view.ts fills it in after load).
+    const ownerAugCols = augCols.flatMap((c) => (c.key === "deepScore" ? [c, liftCol] : [c]));
     const topPickerCol = {
       key: "best",
       label: "Top picker",
@@ -191,7 +192,7 @@ export default function TierListPage() {
             ownerColumns={[...ownerAugCols, pickCol]}
             ownerAdvancedColumns={[
               ...augCols.slice(0, 3),
-              ...(SHOW_AUGMENT_WIN_RATES ? [augCols[4]] : []),
+              augCols[4],
               liftCol,
               {
                 key: "spread",

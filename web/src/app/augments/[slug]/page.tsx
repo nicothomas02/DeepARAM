@@ -22,6 +22,7 @@ import { whatItDoes } from "@/lib/mechanisms";
 import { augmentTiers } from "@/lib/augment-tiers";
 import { AUGMENT_DEEPSCORE_HELP } from "@/lib/deepscore";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { OwnerAugmentWinRate } from "@/components/OwnerWinRate";
 import { KING_ME, TRANSMUTE, WEAPON_OF_DESTINY } from "@/lib/engine/build-engine";
 
 // One page per augment, so each can be found in search (lib/augments.ts).
@@ -154,16 +155,19 @@ export default async function AugmentPage({ params }: { params: Promise<{ slug: 
                       </span>
                     </div>
                   ) : (
-                    score && (
-                      <div>
-                        <b>
-                          <AugmentDeepScore id={a.id} value={score.deepScore} help={AUGMENT_DEEPSCORE_HELP} effects={whatItDoes("augments", a.id, { shield: /shield/i.test(DESC.augments[String(a.id)] ?? "") })} />
-                        </b>
-                        <span>
-                          <T ns="augments">DeepScore</T>
-                        </span>
-                      </div>
-                    )
+                    <>
+                      {score && (
+                        <div>
+                          <b>
+                            <AugmentDeepScore id={a.id} value={score.deepScore} help={AUGMENT_DEEPSCORE_HELP} effects={whatItDoes("augments", a.id, { shield: /shield/i.test(DESC.augments[String(a.id)] ?? "") })} />
+                          </b>
+                          <span>
+                            <T ns="augments">DeepScore</T>
+                          </span>
+                        </div>
+                      )}
+                      <OwnerAugmentWinRate id={a.id} of={a.of} />
+                    </>
                   )}
                   <div>
                     <b>{pct(a.pickRate)}</b>

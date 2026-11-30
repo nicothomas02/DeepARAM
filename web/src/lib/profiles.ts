@@ -12,7 +12,7 @@ export type ProfileData = {
   damage: number; duration: number; first: number; last: number;
   champions: ProfileChamp[]; badges: string[];
 };
-export type StoredProfile = { platform: Platform; name: string; tag: string; data: ProfileData; updated: string };
+export type StoredProfile = { platform: Platform; name: string; tag: string; data: ProfileData; updated: string; owner?: boolean };
 
 const int = (v: unknown, max = 1e9) => (Number.isFinite(Number(v)) ? Math.max(0, Math.min(max, Math.round(Number(v)))) : 0);
 
@@ -107,5 +107,15 @@ export async function profileByRiotId(platform: string, riotId: string) {
   const i = riotId.lastIndexOf("-");
   if (!db || !isPlatform(platform) || i < 1) return null;
   const key = nameKey(riotId.slice(0, i), riotId.slice(i + 1));
-  return toProfile(await db.prepare("SELECT region, name, tag, data, updated_at FROM profiles WHERE region = ? AND name_key = ?").bind(platform, key).first<Row>());
+  // owner: the page belongs to the Riot account linked to the site owner's account (for its splash banner).
+  const r = await db
+    .prepare(
+      `SELECT p.region, p.name, p.tag, p.data, p.updated_at,
+        EXISTS (SELECT 1 FROM accounts a WHERE a.owner = 1 AND a.riot_puuid = p.puuid) AS owner
+       FROM profiles p WHERE p.region = ? AND p.name_key = ?`,
+    )
+    .bind(platform, key)
+    .first<Row & { owner: number }>();
+  const p = toProfile(r);
+  return p && r ? { ...p, owner: !!r.owner } : p;
 }
