@@ -131,6 +131,7 @@ jobs:
           make wasm-mayhem && cp dist/mayhem_sim.js dist/mayhem_sim.wasm viewer/replay-data/
           python3 tools/build_team_pairs.py
           python3 tools/build_dummy_dps.py
+          python3 tools/build_sim_leaderboards.py   # home and Simulator leaderboards: most-played builds in teamfights
           python3 tools/common_builds.py   # top real builds, Realistic and Simple, for the apps
           python3 tools/build_fight_length.py
           python3 tools/build_item_icons.py
