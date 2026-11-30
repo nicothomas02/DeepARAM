@@ -1,0 +1,472 @@
+{
+ "champion": "Amumu",
+ "role": "tank",
+ "anvils": 2,
+ "teams": 60,
+ "sizes": [
+  1,
+  5
+ ],
+ "trials": 200,
+ "screen": [],
+ "builds": {
+  "usual": {
+   "items": [
+    "mercurys",
+    "heartsteel",
+    "warmogs",
+    "unending_despair",
+    "thornmail",
+    "malignance"
+   ],
+   "augments": [
+    "goliath",
+    "celestial_body",
+    "ethereal_weapon",
+    "ultimate_recursion"
+   ],
+   "anvils": [],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Heartsteel",
+     "Warmog's Armor",
+     "Unending Despair",
+     "Thornmail",
+     "Malignance"
+    ],
+    "augments": [
+     "Goliath",
+     "Celestial Body",
+     "Ethereal Weapon",
+     "Ultimate Recursion"
+    ],
+    "anvils": []
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "mercurys": 0,
+    "heartsteel": 0.6697,
+    "warmogs": 0.4157,
+    "unending_despair": 0.3648,
+    "thornmail": 0.2783,
+    "malignance": 0.2607
+   },
+   "aug_pick": {
+    "goliath": 0.1056,
+    "celestial_body": 0.0878,
+    "ethereal_weapon": 0.0674,
+    "ultimate_recursion": 0.0657
+   },
+   "vs_usual_best": {
+    "mean": -55.55759189807538,
+    "p95": -51.52071316203462,
+    "p95_lo": -52.553059230974156,
+    "p95_hi": -51.16962368629223,
+    "p50": -55.117035793009336,
+    "p5": -60.502530730296456,
+    "win_share": 0.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 3405.33,
+     "armor": 129.17,
+     "mr": 81.73,
+     "phys": 0.43,
+     "cc": 1.6,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4437.24,
+     "armor": 140.52,
+     "mr": 84.33,
+     "phys": 0.52,
+     "cc": 1.81,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 484.82666666666665,
+    "damage": 5452.716666666666,
+    "alive": 11.261166666666666,
+    "healing": 0.0,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 14850.283333333333
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": 4.9
+  },
+  "usual_best": {
+   "items": [
+    "mercurys",
+    "heartsteel",
+    "warmogs",
+    "unending_despair",
+    "thornmail",
+    "malignance"
+   ],
+   "augments": [
+    "goliath",
+    "lich_brain",
+    "ultimate_awakening",
+    "dive_bomber"
+   ],
+   "anvils": [
+    "shard_g_mpen",
+    "shard_g_mpen"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Heartsteel",
+     "Warmog's Armor",
+     "Unending Despair",
+     "Thornmail",
+     "Malignance"
+    ],
+    "augments": [
+     "Goliath",
+     "Lich Brain",
+     "Ultimate Awakening",
+     "Dive Bomber"
+    ],
+    "anvils": [
+     "Magic Penetration shard (Gold)",
+     "Magic Penetration shard (Gold)"
+    ]
+   },
+   "off_meta_items": [],
+   "item_share": {
+    "mercurys": 0,
+    "heartsteel": 0.6697,
+    "warmogs": 0.4157,
+    "unending_despair": 0.3648,
+    "thornmail": 0.2783,
+    "malignance": 0.2607
+   },
+   "aug_pick": {
+    "goliath": 0.1056,
+    "lich_brain": 0.0452,
+    "ultimate_awakening": 0.0238,
+    "dive_bomber": 0.0622
+   },
+   "vs_usual_best": null,
+   "raw": {
+    "dps": 1094.6716666666666,
+    "damage": 11761.533333333333,
+    "alive": 10.743500000000001,
+    "healing": 0.0,
+    "shielding": 0.0,
+    "heal_shield_out": 0.0,
+    "mitigated": 12516.8
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": null
+  },
+  "fun:heavy_hitter": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "dusk_and_dawn",
+    "jaksho",
+    "botrk",
+    "liandrys"
+   ],
+   "augments": [
+    "heavy_hitter",
+    "forged_by_the_master",
+    "dive_bomber",
+    "master_of_duality"
+   ],
+   "anvils": [
+    "shard_g_as",
+    "shard_g_as"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Dusk and Dawn",
+     "Jak'Sho, The Protean",
+     "Blade of The Ruined King",
+     "Liandry's Torment"
+    ],
+    "augments": [
+     "Heavy Hitter",
+     "Forged By The Master",
+     "Dive Bomber",
+     "Master of Duality"
+    ],
+    "anvils": [
+     "Attack Speed shard (Gold)",
+     "Attack Speed shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "dusk_and_dawn",
+    "botrk"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0006,
+    "dusk_and_dawn": 0.0028,
+    "jaksho": 0.1907,
+    "botrk": 0.0008,
+    "liandrys": 0.1401
+   },
+   "aug_pick": {
+    "heavy_hitter": 0.0509,
+    "forged_by_the_master": 0.0232,
+    "dive_bomber": 0.0622,
+    "master_of_duality": 0.007
+   },
+   "vs_usual_best": {
+    "mean": 14.074755061840916,
+    "p95": 38.63575628006413,
+    "p95_lo": 32.95603367633302,
+    "p95_hi": 39.86126385246595,
+    "p50": 14.558493174356313,
+    "p5": -6.46006505240333,
+    "win_share": 0.8166666666666667,
+    "n": 120,
+    "top_situations": {
+     "hp": 6488.61,
+     "armor": 156.61,
+     "mr": 100.23,
+     "phys": 0.47,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4437.24,
+     "armor": 140.52,
+     "mr": 84.33,
+     "phys": 0.52,
+     "cc": 1.81,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1252.9816666666666,
+    "damage": 12481.133333333333,
+    "alive": 9.930333333333333,
+    "healing": 603.4833333333333,
+    "shielding": 0.0,
+    "heal_shield_out": 293.31666666666666,
+    "mitigated": 11810.966666666667
+   },
+   "theme": {
+    "without": [
+     "forged_by_the_master",
+     "dive_bomber",
+     "master_of_duality",
+     "marksmage"
+    ],
+    "adds": -16.0
+   },
+   "approx_augments": [],
+   "job_loss": -9.8,
+   "verdict": "tech, theme unused"
+  },
+  "style:tank": {
+   "items": [
+    "mercurys",
+    "deaths_dance",
+    "abyssal_mask",
+    "riftmaker",
+    "liandrys",
+    "bloodletters"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "dive_bomber",
+    "lich_brain",
+    "cruelty"
+   ],
+   "anvils": [
+    "shard_g_ap",
+    "shard_g_hp"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Death's Dance",
+     "Abyssal Mask",
+     "Riftmaker",
+     "Liandry's Torment",
+     "Bloodletter's Curse"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "Dive Bomber",
+     "Lich Brain",
+     "Cruelty"
+    ],
+    "anvils": [
+     "Ability Power shard (Gold)",
+     "Health shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "bloodletters"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "deaths_dance": 0.0006,
+    "abyssal_mask": 0.1472,
+    "riftmaker": 0.0831,
+    "liandrys": 0.1401,
+    "bloodletters": 0.0091
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0238,
+    "dive_bomber": 0.0622,
+    "lich_brain": 0.0452,
+    "cruelty": 0.0553
+   },
+   "vs_usual_best": {
+    "mean": 26.996773766083354,
+    "p95": 37.234333667791674,
+    "p95_lo": 35.69811320754719,
+    "p95_hi": 39.37997107736801,
+    "p50": 27.063793831854667,
+    "p5": 14.525432616675404,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 6432.09,
+     "armor": 181.53,
+     "mr": 103.06,
+     "phys": 0.57,
+     "cc": 1.8,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4437.24,
+     "armor": 140.52,
+     "mr": 84.33,
+     "phys": 0.52,
+     "cc": 1.81,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1392.29,
+    "damage": 14112.566666666668,
+    "alive": 10.113166666666666,
+    "healing": 663.9,
+    "shielding": 0.0,
+    "heal_shield_out": 133.55,
+    "mitigated": 11694.5
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -9.6,
+   "verdict": "tech"
+  },
+  "style:fighter": {
+   "items": [
+    "mercurys",
+    "rabadons",
+    "deaths_dance",
+    "titanic",
+    "maw",
+    "black_cleaver"
+   ],
+   "augments": [
+    "ultimate_awakening",
+    "adapt",
+    "dive_bomber",
+    "marksmage"
+   ],
+   "anvils": [
+    "shard_g_resist",
+    "shard_g_as"
+   ],
+   "names": {
+    "items": [
+     "Mercury's Treads",
+     "Rabadon's Deathcap",
+     "Death's Dance",
+     "Titanic Hydra",
+     "Maw of Malmortius",
+     "Black Cleaver"
+    ],
+    "augments": [
+     "Ultimate Awakening",
+     "ADAPt",
+     "Dive Bomber",
+     "Marksmage"
+    ],
+    "anvils": [
+     "Unbreakable shard (Gold)",
+     "Attack Speed shard (Gold)"
+    ]
+   },
+   "off_meta_items": [
+    "deaths_dance",
+    "titanic",
+    "maw",
+    "black_cleaver"
+   ],
+   "item_share": {
+    "mercurys": 0,
+    "rabadons": 0.147,
+    "deaths_dance": 0.0006,
+    "titanic": 0.0007,
+    "maw": 0,
+    "black_cleaver": 0
+   },
+   "aug_pick": {
+    "ultimate_awakening": 0.0238,
+    "adapt": 0.029,
+    "dive_bomber": 0.0622,
+    "marksmage": 0.0054
+   },
+   "vs_usual_best": {
+    "mean": 21.397070573916917,
+    "p95": 28.714066271669946,
+    "p95_lo": 27.842450765864335,
+    "p95_hi": 28.758812920150834,
+    "p50": 21.00840336134453,
+    "p5": 12.034694615106623,
+    "win_share": 1.0,
+    "n": 120,
+    "top_situations": {
+     "hp": 5782.33,
+     "armor": 166.29,
+     "mr": 99.69,
+     "phys": 0.8,
+     "cc": 1.87,
+     "size": 3.0
+    },
+    "all_situations": {
+     "hp": 4437.24,
+     "armor": 140.52,
+     "mr": 84.33,
+     "phys": 0.52,
+     "cc": 1.81,
+     "size": 3.0
+    }
+   },
+   "raw": {
+    "dps": 1328.0466666666666,
+    "damage": 12138.95,
+    "alive": 9.131666666666666,
+    "healing": 0.0,
+    "shielding": 74.9,
+    "heal_shield_out": 0.0,
+    "mitigated": 10546.25
+   },
+   "theme": null,
+   "approx_augments": [],
+   "job_loss": -18.6,
+   "verdict": "tech, gives up its role job"
+  }
+ },
+ "noise_floor_p95": 5.962002729085758
+}
