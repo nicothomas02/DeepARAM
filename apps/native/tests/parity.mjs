@@ -1,5 +1,6 @@
 // Parity: the native engine host (QuickJS, tests/engine_eval.cpp) answers exactly like node for the companion's
-// calls (E.plan, E.rankAugments, E.enemyMagic) on the site's live data, for several champions and game states.
+// calls (E.plan, E.rankAugments, E.enemyMagic) on the site's live data, for several champions and game states; so does
+// the same host with those calls routed to the C++ engine (engine_eval --native, the overlay's native route).
 // Usage: node tests/parity.mjs <engine_eval binary> [data dir]  (downloads the data files when no dir is given)
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
@@ -44,11 +45,14 @@ cases.forEach((expr, i) => {
   const want = JSON.stringify(vm.runInContext(`(${expr})`, ctx)) ?? "null";
   const f = join(dir, `${i}.js`);
   writeFileSync(f, expr);
-  const got = execFileSync(bin, [ENGINE, data, f], { maxBuffer: 64 << 20 }).toString().trim();
-  if (got !== want) {
-    bad++;
-    console.error(`DIFF case ${i}: ${expr.slice(0, 120)}\n  node:   ${want.slice(0, 300)}\n  native: ${got.slice(0, 300)}`);
+  // QuickJS running engine.js, then the same host routing the engine calls to the C++ engine (the overlay's route)
+  for (const mode of ["quickjs", "c++"]) {
+    const got = execFileSync(bin, [ENGINE, data, f, ...(mode === "c++" ? ["--native"] : [])], { maxBuffer: 64 << 20 }).toString().trim();
+    if (got !== want) {
+      bad++;
+      console.error(`DIFF case ${i} (${mode}): ${expr.slice(0, 120)}\n  node:   ${want.slice(0, 300)}\n  ${mode}: ${got.slice(0, 300)}`);
+    }
   }
 });
-console.log(`${cases.length - bad}/${cases.length} identical`);
+console.log(`${2 * cases.length - bad}/${2 * cases.length} identical (QuickJS and the C++ route)`);
 process.exit(bad ? 1 : 0);
