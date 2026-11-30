@@ -18,9 +18,10 @@ thread_local Arr g_scratch;
 }  // namespace
 
 Val Val::obj(std::initializer_list<std::pair<std::string, Val>> kv) {
-  auto o = std::make_shared<Obj>();
-  for (const auto& [k, v] : kv) o->set(k, v);
-  return Val(std::move(o));
+  Val out = new_obj();
+  Obj& o = out.ov();
+  for (const auto& [k, v] : kv) o.set(k, v);
+  return out;
 }
 
 bool Val::truthy() const {
@@ -29,7 +30,7 @@ bool Val::truthy() const {
     case T::Null: return false;
     case T::Bool: return b;
     case T::Num: return !(n == 0 || std::isnan(n));
-    case T::Str: return !s->empty();
+    case T::Str: return !sv().empty();
     default: return true;
   }
 }
@@ -41,7 +42,7 @@ double Val::num_coerce() const {
     case T::Null: return 0;
     case T::Str: {
       // Number(" 12 ") etc.: the engine only converts plain decimal keys and ids.
-      const std::string& x = *s;
+      const std::string& x = sv();
       size_t i = 0, j = x.size();
       while (i < j && std::isspace(static_cast<unsigned char>(x[i]))) ++i;
       while (j > i && std::isspace(static_cast<unsigned char>(x[j - 1]))) --j;
@@ -53,79 +54,79 @@ double Val::num_coerce() const {
       return d;
     }
     case T::Arr: {
-      if (a->empty()) return 0;
-      if (a->size() == 1) return (*a)[0].num_coerce();
+      if (av().empty()) return 0;
+      if (av().size() == 1) return av()[0].num_coerce();
       return std::numeric_limits<double>::quiet_NaN();
     }
     default: return std::numeric_limits<double>::quiet_NaN();
   }
 }
 
-const std::string& Val::str() const { return t == T::Str ? *s : kEmpty; }
+const std::string& Val::str() const { return t == T::Str ? sv() : kEmpty; }
 
 Val Val::get(std::string_view key) const {
   if (t == T::Obj) {
-    const Val* p = o->find(key);
+    const Val* p = ov().find(key);
     return p ? *p : Val();
   }
   if (t == T::Arr) {
-    if (key == "length") return Val(static_cast<double>(a->size()));
+    if (key == "length") return Val(static_cast<double>(av().size()));
     if (is_index_key(key)) {
       size_t i = std::strtoul(std::string(key).c_str(), nullptr, 10);
-      return i < a->size() ? (*a)[i] : Val();
+      return i < av().size() ? av()[i] : Val();
     }
   }
-  if (t == T::Str && key == "length") return Val(static_cast<double>(s->size()));
+  if (t == T::Str && key == "length") return Val(static_cast<double>(sv().size()));
   return Val();
 }
 
 Val Val::get(double key) const {
   if (t == T::Arr) {
-    if (key >= 0 && key == std::floor(key) && key < static_cast<double>(a->size())) return (*a)[static_cast<size_t>(key)];
+    if (key >= 0 && key == std::floor(key) && key < static_cast<double>(av().size())) return av()[static_cast<size_t>(key)];
     return Val();
   }
   if (t == T::Obj) return get(std::string_view(num_str(key)));
   return Val();
 }
 
-bool Val::has(std::string_view key) const { return t == T::Obj && o->find(key) != nullptr; }
+bool Val::has(std::string_view key) const { return t == T::Obj && ov().find(key) != nullptr; }
 
 void Val::set(std::string_view key, Val v) const {
-  if (t == T::Obj) o->set(key, std::move(v));
+  if (t == T::Obj) ov().set(key, std::move(v));
   else if (t == T::Arr && is_index_key(key)) {
     size_t i = std::strtoul(std::string(key).c_str(), nullptr, 10);
-    if (i >= a->size()) a->resize(i + 1);
-    (*a)[i] = std::move(v);
+    if (i >= av().size()) av().resize(i + 1);
+    av()[i] = std::move(v);
   }
 }
 
 void Val::set(double key, Val v) const {
   if (t == T::Arr && key >= 0 && key == std::floor(key)) {
     size_t i = static_cast<size_t>(key);
-    if (i >= a->size()) a->resize(i + 1);
-    (*a)[i] = std::move(v);
+    if (i >= av().size()) av().resize(i + 1);
+    av()[i] = std::move(v);
   } else if (t == T::Obj) {
-    o->set(num_str(key), std::move(v));
+    ov().set(num_str(key), std::move(v));
   }
 }
 
-size_t Val::size() const { return t == T::Arr ? a->size() : 0; }
-const Arr& Val::items() const { return t == T::Arr ? *a : kEmptyArr; }
+size_t Val::size() const { return t == T::Arr ? av().size() : 0; }
+const Arr& Val::items() const { return t == T::Arr ? av() : kEmptyArr; }
 Arr& Val::items_mut() const {
-  if (t == T::Arr) return *a;
+  if (t == T::Arr) return av();
   g_scratch.clear();
   return g_scratch;
 }
 void Val::push(Val v) const {
-  if (t == T::Arr) a->push_back(std::move(v));
+  if (t == T::Arr) av().push_back(std::move(v));
 }
 
 std::vector<std::string> Val::keys() const {
   std::vector<std::string> out;
   if (t == T::Obj) {
-    for (uint32_t i : o->order()) out.push_back(o->props[i].first);
+    ov().each_in_order([&](const auto& kv) { out.push_back(kv.first); });
   } else if (t == T::Arr) {
-    for (size_t i = 0; i < a->size(); ++i) out.push_back(std::to_string(i));
+    for (size_t i = 0; i < av().size(); ++i) out.push_back(std::to_string(i));
   }
   return out;
 }
@@ -133,23 +134,41 @@ std::vector<std::string> Val::keys() const {
 std::vector<std::pair<std::string, Val>> Val::entries() const {
   std::vector<std::pair<std::string, Val>> out;
   if (t == T::Obj) {
-    for (uint32_t i : o->order()) out.push_back(o->props[i]);
+    ov().each_in_order([&](const auto& kv) { out.push_back(kv); });
   } else if (t == T::Arr) {
-    for (size_t i = 0; i < a->size(); ++i) out.emplace_back(std::to_string(i), (*a)[i]);
+    for (size_t i = 0; i < av().size(); ++i) out.emplace_back(std::to_string(i), av()[i]);
   }
   return out;
+}
+
+Val Val::new_obj() {
+  Val v;
+  v.t = T::Obj;
+  v.p = new ObjBox();
+  return v;
+}
+
+Val Val::new_arr() { return Val(Arr()); }
+
+void destroy_box(T t, Box* b) noexcept {
+  switch (t) {
+    case T::Str: delete static_cast<StrBox*>(b); break;
+    case T::Arr: delete static_cast<ArrBox*>(b); break;
+    case T::Obj: delete static_cast<ObjBox*>(b); break;
+    default: break;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Obj
 
 const Val* Obj::find(std::string_view k) const {
-  if (props.size() <= 8 && index.empty()) {
+  if (!index) {
     for (const auto& p : props) if (p.first == k) return &p.second;
     return nullptr;
   }
-  auto it = index.find(k);
-  return it == index.end() ? nullptr : &props[it->second].second;
+  auto it = index->find(k);
+  return it == index->end() ? nullptr : &props[it->second].second;
 }
 
 Val* Obj::find(std::string_view k) {
@@ -164,10 +183,11 @@ void Obj::set(std::string_view k, Val v) {
   props.emplace_back(std::string(k), std::move(v));
   if (is_index_key(k)) int_keys = true;
   if (props.size() > 8) {
-    if (index.empty()) {
-      for (uint32_t i = 0; i < props.size(); ++i) index.emplace(props[i].first, i);
+    if (!index) {
+      index = std::make_unique<std::unordered_map<std::string, uint32_t, StrHash, std::equal_to<>>>();
+      for (uint32_t i = 0; i < props.size(); ++i) index->emplace(props[i].first, i);
     } else {
-      index.emplace(props.back().first, static_cast<uint32_t>(props.size() - 1));
+      index->emplace(props.back().first, static_cast<uint32_t>(props.size() - 1));
     }
   }
   order_ok = false;
@@ -366,12 +386,13 @@ std::string to_string(const Val& v) {
     case T::Null: return "null";
     case T::Bool: return v.b ? "true" : "false";
     case T::Num: return num_str(v.n);
-    case T::Str: return *v.s;
+    case T::Str: return v.sv();
     case T::Arr: {
       std::string out;
-      for (size_t i = 0; i < v.a->size(); ++i) {
+      const Arr& xs = v.av();
+      for (size_t i = 0; i < xs.size(); ++i) {
         if (i) out += ",";
-        const Val& x = (*v.a)[i];
+        const Val& x = xs[i];
         if (!x.nullish()) out += to_string(x);
       }
       return out;
@@ -387,9 +408,9 @@ bool strict_eq(const Val& x, const Val& y) {
     case T::Null: return true;
     case T::Bool: return x.b == y.b;
     case T::Num: return x.n == y.n;
-    case T::Str: return *x.s == *y.s;
-    case T::Arr: return x.a == y.a;
-    case T::Obj: return x.o == y.o;
+    case T::Str: return x.p == y.p || x.sv() == y.sv();
+    case T::Arr:
+    case T::Obj: return x.p == y.p;
   }
   return false;
 }
@@ -400,14 +421,18 @@ bool same_value_zero(const Val& x, const Val& y) {
 }
 
 Val spread(const Val& a) {
-  auto o = std::make_shared<Obj>();
-  if (a.t == T::Obj) for (uint32_t i : a.o->order()) o->set(a.o->props[i].first, a.o->props[i].second);
-  return Val(std::move(o));
+  Val out = Val::new_obj();
+  Obj& o = out.ov();
+  if (a.t == T::Obj) a.ov().each_in_order([&](const auto& kv) { o.set(kv.first, kv.second); });
+  return out;
 }
 
 Val merge(const Val& a, const Val& b) {
   Val out = spread(a);
-  if (b.t == T::Obj) for (uint32_t i : b.o->order()) out.o->set(b.o->props[i].first, b.o->props[i].second);
+  if (b.t == T::Obj) {
+    Obj& o = out.ov();
+    b.ov().each_in_order([&](const auto& kv) { o.set(kv.first, kv.second); });
+  }
   return out;
 }
 
@@ -538,35 +563,38 @@ struct Parser {
     char c = s[i];
     if (c == '{') {
       ++i;
-      auto o = std::make_shared<Obj>();
+      Val out = Val::new_obj();
+      Obj& o = out.ov();
       ws();
-      if (i < s.size() && s[i] == '}') { ++i; return Val(std::move(o)); }
+      if (i < s.size() && s[i] == '}') { ++i; return out; }
       while (true) {
         ws();
         std::string k = str();
         ws();
         if (i >= s.size() || s[i] != ':') fail("expected :");
         ++i;
-        o->set(k, value());
+        o.set(k, value());
         ws();
         if (i < s.size() && s[i] == ',') { ++i; continue; }
         if (i < s.size() && s[i] == '}') { ++i; break; }
         fail("expected , or }");
       }
-      return Val(std::move(o));
+      o.shrink();
+      return out;
     }
     if (c == '[') {
       ++i;
-      auto a = std::make_shared<Arr>();
+      Arr a;
       ws();
       if (i < s.size() && s[i] == ']') { ++i; return Val(std::move(a)); }
       while (true) {
-        a->push_back(value());
+        a.push_back(value());
         ws();
         if (i < s.size() && s[i] == ',') { ++i; continue; }
         if (i < s.size() && s[i] == ']') { ++i; break; }
         fail("expected , or ]");
       }
+      a.shrink_to_fit();
       return Val(std::move(a));
     }
     if (c == '"') return Val(str());
@@ -616,12 +644,13 @@ void write(std::string& out, const Val& v) {
     case T::Null: out += "null"; return;
     case T::Bool: out += v.b ? "true" : "false"; return;
     case T::Num: out += std::isfinite(v.n) ? num_str(v.n) : "null"; return;
-    case T::Str: quote(out, *v.s); return;
+    case T::Str: quote(out, v.sv()); return;
     case T::Arr: {
       out += '[';
-      for (size_t i = 0; i < v.a->size(); ++i) {
+      const Arr& xs = v.av();
+      for (size_t i = 0; i < xs.size(); ++i) {
         if (i) out += ',';
-        write(out, (*v.a)[i]);
+        write(out, xs[i]);
       }
       out += ']';
       return;
@@ -629,15 +658,15 @@ void write(std::string& out, const Val& v) {
     case T::Obj: {
       out += '{';
       bool first = true;
-      for (uint32_t i : v.o->order()) {
-        const auto& [k, x] = v.o->props[i];
-        if (x.t == T::Undef) continue;
+      v.ov().each_in_order([&](const auto& kv) {
+        const auto& [k, x] = kv;
+        if (x.t == T::Undef) return;
         if (!first) out += ',';
         first = false;
         quote(out, k);
         out += ':';
         write(out, x);
-      }
+      });
       out += '}';
       return;
     }

@@ -282,11 +282,12 @@ void worker() {
   std::unique_ptr<readers::Readers> screen;
   std::string picks_json;
   // Which engine runs (rebuild thread 2026-11-30): native only when its ENGINE_VERSION equals the site's live
-  // /engine/build-engine.js and both answer one plan call the same; JavaScript otherwise. A difference (at load or on
-  // the first plan of a game) or a native error turns native off for the rest of the session and is a read_conflict
-  // flag, what "engine_native_vs_js", for the test-case miner.
+  // /engine/build-engine.js and both answer one plan call the same; JavaScript otherwise. A difference at load or a
+  // native error turns native off for the rest of the session (a difference is a read_conflict flag, what
+  // "engine_native_vs_js", for the test-case miner). While native runs the JavaScript copies of the feeds are dropped
+  // (idle memory), so there is no per-game comparison; the engines' parity is CI's (golden calls, archive replays).
   std::string js_ver = bundled_ver;
-  bool js_live = false, native_bad = false, checked_game = false;
+  bool js_live = false, native_bad = false;
   std::string pending_flag;
   const std::string native_ver = deeparam::Engine::version();
   auto log_impl = [&](const std::string& extra) {
@@ -359,6 +360,8 @@ void worker() {
                                      jstr(bundled_ver) + (ok ? ",\"version\":" + jstr(ver) : ",\"err\":" + jstr(e2)));
         if (ok) js_ver = ver, js_live = true;
         choose_impl();
+        // the data just loaded twice (the engines' check) and one copy went: give the freed pages back
+        HeapCompact(GetProcessHeap(), 0);
         ready = true, refresh = false, wait_s = 5;
         for (size_t i = 0; i < got.size(); ++i)
           if (std::string(kData[i][0]) == "augment_picks") picks_json = got[i];
@@ -402,7 +405,6 @@ void worker() {
         last_next.clear();
         last_key.clear();
         host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
-        checked_game = false;
 #ifdef DEEPARAM_OWNER
         if (!pending_flag.empty()) g_logs.raw("flags.jsonl", pending_flag), pending_flag.clear();
 #endif
@@ -431,7 +433,7 @@ void worker() {
       const double t = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
       const auto e0 = std::chrono::steady_clock::now();
       // E.plan as the companion calls it (apps/desktop/ui/companion.html renderItems), on the same game state.
-      auto who = host.eval_json(
+      host.eval_json(
           "(globalThis.__opts = null, globalThis.__opts = (() => { const g = liveGame(live, " + std::to_string(t) +
               ", [], null); if (!g) return null;"
               " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());"
@@ -439,13 +441,6 @@ void worker() {
               " return { champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
               " taken: [], why: why_best, profiles: mechanism_profiles }; })()) && __opts.champ.id",
           &err);
-      // The first plan of each game runs in both engines once (the load check's game is a fixed one).
-      if (host.native_on() && !checked_game && who && who->size() > 2 && (*who)[0] == '"') {
-        checked_game = true;
-        std::string detail, e3;
-        auto same = host.native_same("plan", "[__opts]", &detail, &e3);
-        if (!same || !*same) conflict(same ? detail : e3, "game", who->substr(1, who->size() - 2), t);
-      }
       auto out = host.eval_json(
           "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
           " globalThis.__plan = p; return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
