@@ -65,6 +65,52 @@ constexpr const char* kPrelude = R"JS((() => {
       return v;
     });
   };
+  // While native runs, the JavaScript copies of the feeds the glue doesn't read are dropped (EngineHost::set_native):
+  // stand-ins keep their identity, so a call still sends them by reference; damage_types stays (liveFlags reads it).
+  const KEEP = new Set(["damage_types"]);
+  globalThis.__deeparam_stubbed = {};
+  globalThis.__deeparam_drop = () => {
+    for (const g of Object.keys(globalThis.__deeparam_feeds)) {
+      const v = globalThis[g];
+      if (KEEP.has(g) || globalThis.__deeparam_stubbed[g] || v === null || typeof v !== "object") continue;
+      let stub = {};
+      if (g === "overlay") {
+        // the glue finds the champion by id; a champion whose id isn't unique goes inline, so it stays whole
+        const count = new Map();
+        for (const c of v.champions ?? []) count.set(String(c.id).toLowerCase(), (count.get(String(c.id).toLowerCase()) ?? 0) + 1);
+        stub = { champions: (v.champions ?? []).map((c) => (count.get(String(c.id).toLowerCase()) === 1 ? { id: c.id } : c)) };
+      }
+      globalThis[g] = stub;
+      globalThis.__deeparam_stubbed[g] = true;
+    }
+  };
+  // The dropped feeds back (from the native engine's copy), and `args` with their stand-ins swapped for them.
+  globalThis.__deeparam_full = (args) => {
+    const names = Object.keys(globalThis.__deeparam_stubbed);
+    if (!names.length) return args;
+    const was = new Map(), champ = new Map();
+    for (const g of names) was.set(globalThis[g], g);
+    if (globalThis.__deeparam_stubbed.overlay) for (const c of globalThis.overlay.champions ?? []) champ.set(c, c.id);
+    __deeparam_restore();
+    const full = (x) => {
+      if (x === null || typeof x !== "object") return x;
+      const g = was.get(x);
+      if (g !== undefined) return globalThis[g];
+      const id = champ.get(x);
+      return id === undefined ? x : (globalThis.overlay.champions ?? []).find((c) => c.id === id) ?? x;
+    };
+    return args.map((a) => {
+      const f = full(a);
+      if (f !== a || a === null || typeof a !== "object" || Array.isArray(a)) return f;
+      let changed = false;
+      const o = {};
+      for (const k of Object.keys(a)) {
+        o[k] = full(a[k]);
+        if (o[k] !== a[k]) changed = true;
+      }
+      return changed ? o : a;
+    });
+  };
   globalThis.__deeparam_native = false;
   globalThis.__deeparam_native_err = null;
   globalThis.__deeparam_native_calls = 0;
@@ -91,7 +137,7 @@ constexpr const char* kPrelude = R"JS((() => {
             }
           }
         }
-        return orig.apply(E, args);
+        return orig.apply(E, globalThis.__deeparam_full(args));
       };
     }
     Object.defineProperty(N, "__js", { value: js });
@@ -116,6 +162,13 @@ constexpr const char* kPrelude = R"JS((() => {
     return { same: false, at: i, js: want.slice(from, i + 80), native: got.slice(from, i + 80) };
   };
 })())JS";
+
+// __deeparam_restore() puts the dropped feeds back (EngineHost::restore_feeds).
+JSValue js_deeparam_restore(JSContext* ctx, JSValueConst, int, JSValueConst*) {
+  auto* host = static_cast<EngineHost*>(JS_GetContextOpaque(ctx));
+  if (host) host->restore_feeds();
+  return JS_UNDEFINED;
+}
 
 // __deeparam_call(fn, argsJson) -> the native engine's JSON answer; throws (an InternalError) on an engine error.
 JSValue js_deeparam_call(JSContext* ctx, JSValueConst, int argc, JSValueConst* argv) {
@@ -208,6 +261,7 @@ void EngineHost::attach_native(Engine* native) {
   JS_SetContextOpaque(ctx_, this);
   JSValue global = JS_GetGlobalObject(ctx_);
   JS_SetPropertyStr(ctx_, global, "__deeparam_call", JS_NewCFunction(ctx_, js_deeparam_call, "__deeparam_call", 2));
+  JS_SetPropertyStr(ctx_, global, "__deeparam_restore", JS_NewCFunction(ctx_, js_deeparam_restore, "__deeparam_restore", 0));
   JS_FreeValue(ctx_, global);
   eval_void(kPrelude, nullptr);
   eval_void("globalThis.__deeparam_route()", nullptr);
@@ -222,13 +276,50 @@ bool EngineHost::set_native(bool on) {
   }
   native_on_ = on && routed;
   eval_void(native_on_ ? "globalThis.__deeparam_native = true" : "globalThis.__deeparam_native = false", nullptr);
+  // Native answers: the JavaScript copies of the big feeds go (the overlay's idle memory, rebuild thread 2026-11-30);
+  // JavaScript answers: they come back first.
+  if (native_on_) {
+    eval_void("globalThis.__deeparam_drop()", nullptr);
+    JS_RunGC(rt_);
+  } else {
+    restore_feeds();
+  }
   return routed;
+}
+
+bool EngineHost::feeds_dropped() {
+  auto r = eval_json("Object.keys(globalThis.__deeparam_stubbed ?? {}).length > 0", nullptr);
+  return r && *r == "true";
+}
+
+void EngineHost::restore_feeds() {
+  if (!native_) return;
+  auto names = eval_json("Object.keys(globalThis.__deeparam_stubbed ?? {})", nullptr);
+  if (!names || *names == "[]") return;
+  for (const auto& f : kFeeds) {
+    if (names->find(std::string("\"") + f.global + "\"") == std::string::npos) continue;
+    const std::string json = native_->feed_json(f.feed);
+    if (json.empty()) continue;
+    JSValue v = JS_ParseJSON(ctx_, json.c_str(), json.size(), f.global);
+    if (JS_IsException(v)) {
+      exception_text();  // clears it; the stand-in stays and that feed's calls fail in JavaScript
+      continue;
+    }
+    JSValue global = JS_GetGlobalObject(ctx_);
+    JS_SetPropertyStr(ctx_, global, f.global, v);  // takes v
+    JS_FreeValue(ctx_, global);
+    eval_void((std::string("delete globalThis.__deeparam_stubbed[\"") + f.global + "\"]").c_str(), nullptr);
+  }
 }
 
 std::optional<bool> EngineHost::native_same(const std::string& fn, const std::string& args_expr, std::string* detail,
                                             std::string* err) {
   if (!native_) {
     if (err) *err = "native engine not attached";
+    return std::nullopt;
+  }
+  if (feeds_dropped()) {
+    if (err) *err = "the JavaScript copies of the feeds are dropped while native runs: set_native(false) first";
     return std::nullopt;
   }
   std::string fn_lit = "\"";
@@ -266,9 +357,14 @@ bool EngineHost::set_global_json(const std::string& name, const std::string& jso
       if (name != f.global) continue;
       const bool ok = native_->load(f.feed, json, nullptr);
       eval_void((std::string(ok ? "globalThis.__deeparam_feeds[\"" : "delete globalThis.__deeparam_feeds[\"") + f.global +
-                 (ok ? "\"] = true" : "\"]"))
+                 (ok ? "\"] = true" : "\"]") + "; delete globalThis.__deeparam_stubbed[\"" + f.global + "\"]")
                     .c_str(),
                 nullptr);
+      // a new feed while native runs: its JavaScript copy goes too
+      if (ok && native_on_) {
+        eval_void("globalThis.__deeparam_drop()", nullptr);
+        JS_RunGC(rt_);
+      }
     }
   }
   return true;

@@ -42,7 +42,14 @@ class EngineHost {
   void attach_native(Engine* native);
   Engine* native() const { return native_; }
   // Turns the route on or off. False when there is nothing to route (no native engine or no DeepEngine loaded).
+  // On drops the JavaScript copies of the feeds the glue doesn't read (all but damage_types; overlay keeps its
+  // champions' ids), so the feeds are held once; off, or a call that has to run in JavaScript, puts them back from
+  // the native engine's copy first (restore_feeds).
   bool set_native(bool on);
+  // Whether the JavaScript copies are dropped now (native_same can't compare then).
+  bool feeds_dropped();
+  // Puts the dropped feeds back. Nothing to do when none are dropped.
+  void restore_feeds();
   bool native_on() const { return native_on_; }
   // Runs one call through both engines (`args_expr` is a JavaScript expression giving the argument array) and compares
   // JSON.stringify of the engine.js answer with the native answer, byte for byte. nullopt when it can't compare (no

@@ -35,7 +35,9 @@ for (const c of champs) {
   const champ = `overlay.champions.find((x) => x.id.toLowerCase() === ${JSON.stringify(c.toLowerCase())})`;
   for (const [t, items, level] of [[60, [], 3], [600, [3006, 3031], 11]])
     cases.push(`DeepEngine.plan({ champ: ${champ}, kinds: damage_types, picks: augment_picks, fit: team_fit, game: ${game(t, items, level)}, taken: [], why: why_best, profiles: mechanism_profiles })`);
-  cases.push(`(() => { const ck = Object.keys(augment_picks.champions).find((k) => k.toLowerCase() === ${JSON.stringify(c.toLowerCase())}); return ck ? DeepEngine.rankAugments(augment_picks, ck, [], { seen: [], items: [] }).slice(0, 12) : null; })()`);
+  // the champion's key found here, not in the expression: with --native the host drops its copy of augment_picks
+  const ck = Object.keys(globals.augment_picks.champions).find((k) => k.toLowerCase() === c.toLowerCase());
+  cases.push(ck ? `DeepEngine.rankAugments(augment_picks, ${JSON.stringify(ck)}, [], { seen: [], items: [] }).slice(0, 12)` : "null");
 }
 cases.push(`DeepEngine.enemyMagic(damage_types, [{champ:"Ahri",items:[]},{champ:"Garen",items:[3068]},{champ:"Lux",items:[]}])`);
 

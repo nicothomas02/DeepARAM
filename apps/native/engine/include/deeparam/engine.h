@@ -30,6 +30,9 @@ class Engine {
 
   /** Loads (or replaces) a site feed. False with `err` set on malformed JSON. */
   bool load(std::string_view name, std::string_view json, std::string* err = nullptr);
+  /** JSON.stringify of a loaded feed ("" if it isn't loaded): the same data, for a host that dropped its own copy
+   *  while this engine answered and needs it back. */
+  std::string feed_json(std::string_view name) const;
   /** Calls an engine function; returns JSON.stringify of its result ("null" for undefined). Throws std::runtime_error
    *  for an unknown function, malformed arguments or an engine error. Calls on one Engine are serialized. */
   std::string call(std::string_view fn, std::string_view args_json);
