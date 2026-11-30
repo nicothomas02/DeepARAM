@@ -100,6 +100,22 @@ EFFECT = re.compile(r"on-hit(?: and on-attack)?(?: damage| effects)? (?:reduced|
 CONVERT = re.compile(r"cannot increase except|instead (he|she|it|they) gains?|converted (in)?to|convert(s|ing)? .{0,40}(into|to) "
                      r"|per 1% (bonus )?(critical strike chance|attack speed)|per \d+ bonus (health|armor|magic resistance|attack speed)"
                      r"|cannot (gain|improve)|attack speed (does not|cannot) increase", re.I)
+LEVEL_EFFECT = re.compile(r"effectiveness: (\d+(?:\.\d+)?)(?: to (\d+(?:\.\d+)?))?%", re.I)
+
+
+def st_rows(text):
+    """The {{st|label|value}} rows of a leveling table as "label: value" lines (plain() drops them)."""
+    out = []
+    for _ in range(12):  # innermost templates first, so a row's value is plain text when its {{st}} is read
+        s2 = re.sub(r"\{\{st\|([^{}|]+)\|([^{}|]+)(?:\|[^{}]*)?\}\}", lambda m: (out.append(m.group(1) + ": " + m.group(2)), "")[1],
+                    text)
+        s3 = re.sub(r"\{\{(?!st\|)[^{}]*\}\}", lambda m: plain(m.group(0)) or " ", s2)
+        if s3 == text:
+            break
+        text = s3
+    return "\n".join(re.sub(r"\s+", " ", o).strip() for o in out)
+
+
 ULT = re.compile(r"ultimate (damage|cast)|considered (an )?ultimate", re.I)
 
 
@@ -128,6 +144,10 @@ def ability(champ, page, text, items):
            "crit": crit, "crit_notes": [n for n in pn if CAN_CRIT.search(n) or NO_CRIT.search(n)][:4]}
     on = bool(ONHIT.search(pd)) or plain(f.get("onhiteffects", "")).lower() in ("true", "yes")
     eff = sorted({float(a or b) for a, b in EFFECT.findall(pd)})
+    # The leveling table's own row ("On-Hit/On-Attack Damage Effectiveness | 25 to 35%", Death Lotus): plain() drops
+    # {{st|...}} rows, so read them here; the last rank's number is the one that counts at level 18.
+    for lo, hi in LEVEL_EFFECT.findall(st_rows(f.get("leveling", ""))):
+        eff = sorted(set(eff) | {float(hi or lo)})
     if on:
         rec["onhit"] = {"effectiveness": eff or [100.0]}
     seen = set()

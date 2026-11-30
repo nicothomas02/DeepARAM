@@ -6,6 +6,7 @@ import { browserSupportsWebAuthn, startAuthentication, startRegistration } from 
 import { ACCOUNT_EVENT, forgetAccount, syncAccount } from "@/lib/account-sync";
 import { useBotCheck } from "@/lib/bot-check-client";
 import championNames from "@/data/champion-names.json";
+import banner from "@/data/profile-banner.json";
 import { LocalDate, useNames, useT } from "./I18n";
 
 // The account page (/account): sign in or create an account, then manage it. Settings
@@ -319,9 +320,7 @@ const SECTIONS = [
   { id: "my-stats", label: "My Stats" },
   { id: "kitchen", label: "Kitchen builds" },
   { id: "messages", label: "Messages" },
-  { id: "profile", label: "Profile" },
-  { id: "security", label: "Sign-in and security" },
-  { id: "delete", label: "Delete account" },
+  { id: "settings", label: "Profile, sign-in and security" },
 ];
 
 function SectionNav() {
@@ -341,7 +340,7 @@ function SectionNav() {
   return (
     <nav className="acct-nav" aria-label={t("Jump to")}>
       {SECTIONS.filter((x) => present.includes(x.id)).map((x) => (
-        <a key={x.id} href={`#${x.id}`} className={x.id === "delete" ? "danger" : undefined}>
+        <a key={x.id} href={`#${x.id}`}>
           {t(x.label)}
         </a>
       ))}
@@ -358,10 +357,28 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
   };
   const name = greetName(account);
   const showSignIns = account.providers.length > 0 || account.logins.length > 0;
+  // Folded settings open when the address points into them (#profile, #security, #delete) or a todo link is followed.
+  const [openSettings, setOpenSettings] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      if (["#settings", "#profile", "#security", "#delete"].includes(location.hash)) {
+        setOpenSettings(true);
+        requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+      }
+    };
+    check();
+    addEventListener("hashchange", check);
+    return () => removeEventListener("hashchange", check);
+  }, []);
 
   return (
     <div className="acct-page">
-      <section className="card acct-welcome" data-accent="gold">
+      {/* The owner's splash (src/data/profile-banner.json, Nico 2026-11-30: T1 Yunara) behind the welcome. */}
+      <section
+        className={`card acct-welcome${account.owner && BANNER ? " acct-banner" : ""}`}
+        data-accent="gold"
+        style={account.owner && BANNER ? ({ "--banner": `url("${BANNER}")` } as React.CSSProperties) : undefined}
+      >
         {account.icon ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`/icons/champions/${account.icon}.webp`} alt="" width={72} height={72} />
@@ -386,7 +403,6 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
                 <a href="#profile">{t("Add a display name and icon")}</a>
               </li>
             )}
-            <li className="ok">{t("Settings sync to every browser you sign in on")}</li>
           </ul>
         </div>
         <button type="button" className="btn ghost" onClick={signOut}>
@@ -405,29 +421,42 @@ function Manage({ account, refresh, children }: { account: Account; refresh: () 
 
       {children}
 
-      <section id="profile" className="acct-group">
-        <h2>{t("Profile")}</h2>
-        <div className="acct-grid">
-          <ProfileCard account={account} refresh={refresh} />
-        </div>
-      </section>
+      {/* Profile, sign-in and deleting the account are set once and rarely changed, so they sit folded under one
+          heading (Nico 2026-11-30: less clutter). Opens on its own when a link points into it. */}
+      <details id="settings" className="acct-group acct-settings" open={openSettings} onToggle={(e) => setOpenSettings((e.target as HTMLDetailsElement).open)}>
+        <summary>
+          <h2>{t("Profile, sign-in and security")}</h2>
+        </summary>
+        <section id="profile" className="acct-group">
+          <h3 className="acct-sub">{t("Profile")}</h3>
+          <div className="acct-grid">
+            <ProfileCard account={account} refresh={refresh} />
+          </div>
+        </section>
 
-      <section id="security" className="acct-group">
-        <h2>{t("Sign-in and security")}</h2>
-        <div className="acct-grid">
-          <PasskeyCard account={account} refresh={refresh} />
-          {showSignIns && <ProvidersCard account={account} refresh={refresh} />}
-          <EmailCard account={account} refresh={refresh} />
-          <PasswordCard account={account} />
-        </div>
-      </section>
+        <section id="security" className="acct-group">
+          <h3 className="acct-sub">{t("Sign-in and security")}</h3>
+          <div className="acct-grid">
+            <PasskeyCard account={account} refresh={refresh} />
+            {showSignIns && <ProvidersCard account={account} refresh={refresh} />}
+            <EmailCard account={account} refresh={refresh} />
+            <PasswordCard account={account} />
+          </div>
+        </section>
 
-      <section id="delete" className="acct-group">
-        <DeleteCard account={account} refresh={refresh} />
-      </section>
+        <section id="delete" className="acct-group">
+          <DeleteCard account={account} refresh={refresh} />
+        </section>
+      </details>
     </div>
   );
 }
+
+// The owner's splash art (src/data/profile-banner.json), self-hosted in public/assets/profile/.
+const BANNER = (() => {
+  const b = banner as { champion: string | null; skin: number };
+  return b.champion && b.skin ? `/assets/profile/${b.champion}_${b.skin}.webp` : null;
+})();
 
 const CHAMPIONS = Object.entries(championNames as Record<string, string>);
 

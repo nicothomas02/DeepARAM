@@ -84,13 +84,15 @@ def dps(champ, items, st, aug=None):
     except Exception: return None
 
 
-def rel2(champ, base, x, y, st, aug=None):
-    """(mean lead of base + x over base + y in %, its standard error) over SEEDS; (None, None) if a run failed."""
+def rel2(champ, base, x, y, st, aug=None, both=False):
+    """(mean lead of base + x over base + y in %, its standard error) over SEEDS; (None, None) if a run failed. both: count a
+    role metric only where both builds produce it (for items of different kinds, where one side's small side effect, such
+    as Cryptbloom's 33 healing against none, would otherwise count as a -100% change)."""
     global SEED
     v = []
     for s in SEEDS:
         SEED = s
-        r = rel1(champ, base, x, y, st, aug)
+        r = rel1(champ, base, x, y, st, aug, both)
         if r is None: return None, None
         v.append(r)
     SEED = SEEDS[0]
@@ -107,14 +109,15 @@ def rel(champ, base, x, y, st, aug=None):
     return rel2(champ, base, x, y, st, aug)[0]
 
 
-def rel1(champ, base, x, y, st, aug=None):
+def rel1(champ, base, x, y, st, aug=None, both=False):
     if SCORE == "role":
         w = WEIGHTS.get(CROLE.get(champ.lower()) or "", {"damage": 1.0})
         a, p = summary(champ, base + [y], st, aug), summary(champ, base + [x], st, aug)
         if not a or not p: return None
         # relative change of each weighted metric (a metric the planned build doesn't produce adds nothing)
-        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0)
-                     / max(sum(abs(wt) for m, wt in w.items() if wt and a.get(METRIC[m], 0) > 0), 1e-9), 1)
+        on = lambda m: a.get(METRIC[m], 0) > 0 and (not both or p.get(METRIC[m], 0) > 0)
+        return round(100 * sum(wt * (p[METRIC[m]] / a[METRIC[m]] - 1) for m, wt in w.items() if wt and on(m))
+                     / max(sum(abs(wt) for m, wt in w.items() if wt and on(m)), 1e-9), 1)
     a, p = dps(champ, base + [y], st, aug), dps(champ, base + [x], st, aug)
     return round(100 * (p / a - 1), 1) if a and p else None
 

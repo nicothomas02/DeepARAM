@@ -1457,6 +1457,29 @@ void PlanRun::converters() {
       for (const Val& iv : cands) if (includes(idl, iv.num()) || owned.has(iv.num())) { any = true; break; }
       if (any) continue;
     }
+    // the simulator's flip is against the item it was compared with (o.vs) on the champion's usual path: a build that
+    // neither plans nor owns that item is a different build (Nico 2026-11-30 flag 38: a tank Rengar with Heartsteel,
+    // Unending Despair and Bloodmail got escAPADe's Nashor's Tooth, found vs The Collector)
+    {
+      const double ovs0 = o.get("vs").num();
+      const double ovs0Owned = owned_id(ovs0);
+      bool planned = false;
+      for (double i : idl) if (owned_id(i) == ovs0Owned) { planned = true; break; }
+      if (!planned && !owned.has(ovs0) && !owned.has(ovs0Owned)) continue;
+    }
+    // ...and on the items bought before it: when most finished items you own are off that path, it's a different build
+    {
+      NumSet usual;
+      for (const char* key : {"items", "rest"})
+        for (const Val& x : each(champ.get(key))) usual.add(owned_id(iid(x)));
+      size_t legs = 0, off = 0;
+      for (double i : owned.list()) {
+        if (!bp_finished(i) || bootIds.has(i)) continue;
+        ++legs;
+        if (!usual.has(i)) ++off;
+      }
+      if (off > legs - off) continue;
+    }
     Ids with = owned.list();
     with.insert(with.end(), idl.begin(), idl.end());
     // simKitShort: the item must be one the champion's own builds list, or one another held augment converts
