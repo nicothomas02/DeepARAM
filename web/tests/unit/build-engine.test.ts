@@ -618,13 +618,16 @@ describe("build engine", () => {
     expect(capped.rules).toContain("critOvercapWorth");
     expect(crit(ids)).toBe(crit(base));
     expect(ids).toContain(3036);
-    // Sivir: Navori past 100% gains mean DPS as Kraken Slayer (+12%) but loses burst or time alive, so it stays
-    // (Nico 2026-11-29: items count for more than damage per second)
+    // Sivir: Navori past 100% gives way to Kraken Slayer only where the swap keeps burst and time alive (Nico 2026-11-29:
+    // items count for more than damage per second). On the 30 Hz tick with the casters' own attack rates (2026-11-30
+    // rerun) Kraken Slayer gains 13.1% and now keeps both within 1%, so the swap is made; before, it lost burst and
+    // Navori stayed.
     const sivir = champs.find((x) => x.id === "Sivir")!;
     const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
     const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
     expect(sBase).toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6675);
+    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
+    expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer
     // (+11.5%) while Infinity Edge and Lord Dominik's after it stay
