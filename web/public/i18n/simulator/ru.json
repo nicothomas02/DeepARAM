@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: реалистичные бои (частота атак по реальным играм, увороты от умений-снарядов, промахи вражеских умений); 0: простой расчёт, каждое окно атаки использовано и каждый удар попадает",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "реалистичный Жонья: нажимается, как только видно, что здоровье ниже этой доли максимума",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "реалистичный Жонья: секунды от момента, когда видно такое низкое здоровье, до нажатия (в среднем)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: непрерывное время; 30: серверные тики League (действия начинаются на тике, а действие, закончившееся между тиками, завершается на следующем)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: непрерывное время; 30: серверные тики League (действия начинаются на тике, а действие, закончившееся между тиками, завершается на следующем)",
+ "STASIS": "СТАЗИС",
+ "INVULNERABLE": "НЕУЯЗВИМ",
+ "UNTARGETABLE": "НЕВОЗМОЖНО ВЫБРАТЬ ЦЕЛЬЮ",
+ "INVISIBLE": "НЕВИДИМ",
+ "CAMOUFLAGED": "ЗАМАСКИРОВАН"
 }

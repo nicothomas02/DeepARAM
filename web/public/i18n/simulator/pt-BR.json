@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: lutas realistas (ritmo de ataque de partidas reais, habilidades desviadas, habilidades inimigas que erram); 0: cálculo simples, toda janela de ataque usada e todo golpe acerta",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya realista: usada assim que você vê sua Vida abaixo desta fração do máximo",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realista: segundos entre ver sua Vida tão baixa e apertar (em média)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: tempo contínuo; 30: ticks do servidor do League (as ações começam em um tick, e uma que termina entre ticks é concluída no próximo)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: tempo contínuo; 30: ticks do servidor do League (as ações começam em um tick, e uma que termina entre ticks é concluída no próximo)",
+ "STASIS": "STASE",
+ "INVULNERABLE": "INVULNERÁVEL",
+ "UNTARGETABLE": "IMPOSSÍVEL DE ALVEJAR",
+ "INVISIBLE": "INVISÍVEL",
+ "CAMOUFLAGED": "CAMUFLADO"
 }

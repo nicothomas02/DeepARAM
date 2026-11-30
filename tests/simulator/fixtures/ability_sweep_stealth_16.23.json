@@ -1,0 +1,210 @@
+{
+ "_note": "The stealth leads of tools/ability_sweep.py on patch 16.23 (research/ability-sweep/sweep-16.23.json): every one is modeled in data/targetability.json or listed there as not modeled, with why.",
+ "rows": [
+  {
+   "champion": "Vayne",
+   "slot": "R",
+   "detail": "Invisibility"
+  },
+  {
+   "champion": "Kaisa",
+   "slot": "E",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Shaco",
+   "slot": "Q",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Shaco",
+   "slot": "Q",
+   "detail": "Invisibility"
+  },
+  {
+   "champion": "Shaco",
+   "slot": "Q",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "MasterYi",
+   "slot": "Q",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Twitch",
+   "slot": "Q",
+   "detail": "Camouflage"
+  },
+  {
+   "champion": "Zed",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Maokai",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Kayn",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Fizz",
+   "slot": "E",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Fizz",
+   "slot": "E",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Ekko",
+   "slot": "R",
+   "detail": "Stasis"
+  },
+  {
+   "champion": "Kayle",
+   "slot": "R",
+   "detail": "Invulnerable"
+  },
+  {
+   "champion": "Khazix",
+   "slot": "R",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Khazix",
+   "slot": "R",
+   "detail": "Invisibility"
+  },
+  {
+   "champion": "Vladimir",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Aurora",
+   "slot": "W",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Pyke",
+   "slot": "W",
+   "detail": "Camouflage"
+  },
+  {
+   "champion": "MonkeyKing",
+   "slot": "W",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Zilean",
+   "slot": "R",
+   "detail": "Stasis"
+  },
+  {
+   "champion": "Viego",
+   "slot": "E",
+   "detail": "Camouflage"
+  },
+  {
+   "champion": "Xayah",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Talon",
+   "slot": "R",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Talon",
+   "slot": "R",
+   "detail": "Invisibility"
+  },
+  {
+   "champion": "Talon",
+   "slot": "R",
+   "detail": "Invisibility"
+  },
+  {
+   "champion": "Poppy",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Gwen",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Qiyana",
+   "slot": "Q",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Naafiri",
+   "slot": "E",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Naafiri",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Naafiri",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Naafiri",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Yuumi",
+   "slot": "W",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Lissandra",
+   "slot": "R",
+   "detail": "Stasis"
+  },
+  {
+   "champion": "Akali",
+   "slot": "W",
+   "detail": "Invisible"
+  },
+  {
+   "champion": "Kalista",
+   "slot": "R",
+   "detail": "Stasis"
+  },
+  {
+   "champion": "Camille",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "Bard",
+   "slot": "R",
+   "detail": "Stasis"
+  },
+  {
+   "champion": "Evelynn",
+   "slot": "R",
+   "detail": "Untargetable"
+  },
+  {
+   "champion": "RekSai",
+   "slot": "R",
+   "detail": "Untargetable"
+  }
+ ]
+}

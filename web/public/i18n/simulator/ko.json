@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: 현실적인 전투(실제 게임 기반 공격 빈도, 회피되는 논타겟 스킬, 빗나가는 적 스킬), 0: 단순 계산(모든 공격 기회 사용, 모든 공격 적중)",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "현실적인 존야: 체력이 최대치의 이 비율 아래로 보이면 누름",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "현실적인 존야: 체력이 그만큼 낮은 것을 보고 누르기까지의 초 (평균)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: 연속 시간, 30: League 서버 틱 (행동은 틱에서 시작하고, 틱 사이에 끝나는 행동은 다음 틱에 완료)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: 연속 시간, 30: League 서버 틱 (행동은 틱에서 시작하고, 틱 사이에 끝나는 행동은 다음 틱에 완료)",
+ "STASIS": "경직",
+ "INVULNERABLE": "무적",
+ "UNTARGETABLE": "대상 지정 불가",
+ "INVISIBLE": "투명",
+ "CAMOUFLAGED": "위장"
 }

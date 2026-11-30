@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: valósághű harcok (támadási arány valódi meccsekből, kitérés a célzott képességek elől, mellé menő ellenséges képességek); 0: egyszerű számítás, minden támadási lehetőség kihasználva és minden találat betalál",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "valósághű Zhonya: akkor nyomod meg, amikor látod, hogy az Életerőd a maximum e része alá esett",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "valósághű Zhonya: másodpercek attól, hogy ilyen alacsonynak látod az Életerőd, a megnyomásig (átlagosan)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: folyamatos idő; 30: a League szerver tickjei (a műveletek egy tickkel indulnak, és ami két tick között ér véget, az a következőn fejeződik be)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: folyamatos idő; 30: a League szerver tickjei (a műveletek egy tickkel indulnak, és ami két tick között ér véget, az a következőn fejeződik be)",
+ "STASIS": "SZTÁZIS",
+ "INVULNERABLE": "SEBEZHETETLEN",
+ "UNTARGETABLE": "NEM CÉLOZHATÓ",
+ "INVISIBLE": "LÁTHATATLAN",
+ "CAMOUFLAGED": "ÁLCÁZVA"
 }

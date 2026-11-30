@@ -70,7 +70,7 @@ target_link_libraries(mayhem_sim PRIVATE mayhem_core)
 # The site's browser build (emcmake cmake -S simulator -B simulator/build-wasm): mayhem_sim.js + .wasm with the
 # data files embedded (their maintainer notes left out), the same as `make wasm-mayhem`.
 if(EMSCRIPTEN)
-  set(MAYHEM_EMBED mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects)
+  set(MAYHEM_EMBED mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects targetability)
   set(EMBED_DIR ${CMAKE_CURRENT_BINARY_DIR}/embed)
   set(EMBED_IN "")
   set(EMBED_OUT "")

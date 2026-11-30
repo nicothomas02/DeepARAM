@@ -15725,10 +15725,6 @@
     "stats": {
      "as": 0.3
     }
-   },
-   "death": {
-    "act": 2.5,
-    "needs_r": true
    }
   },
   {
@@ -33408,11 +33404,7 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": [],
-   "death": {
-    "act": 2.5,
-    "needs_r": true
-   }
+   "notes": []
   },
   {
    "id": "Teemo",

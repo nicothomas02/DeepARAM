@@ -58,6 +58,38 @@ struct Geometry {
     Move move = Move::None;
 };
 
+// Who can target or hit a unit while an ability's state lasts (data/targetability.json, built by
+// tools/build_targetability.py from the League wiki's rules and the champion bins). Untargetable: nothing new can
+// target or hit it, damage over time goes on, and targeted missiles already flying at it are destroyed unless
+// keepsMissiles. Stasis: untargetable and invulnerable, and it can't act. Invulnerable: no damage, but still a target.
+// Invisible: attacks and targeted spells can't be started on it, skillshots and areas still hit it. Camouflage: as
+// invisible, except to enemy champions within detect.
+enum class VeilKind { None, Untargetable, Stasis, Invulnerable, Invisible, Camouflage };
+struct Veil {
+    VeilKind kind = VeilKind::None;
+    double duration = 0;
+    bool fromCc = false;        // lasts as long as the ability's crowd control (Poppy R's knockback)
+    double delay = 0;           // seconds from its start point until it's on (Taric R's star, Rengar R's fade)
+    bool castStart = false;     // counts from the start of the cast time, else from when the cast is done
+    bool acts = true;           // false: no attacks or casts while it lasts
+    bool onHit = false;         // on the enemies the ability hits, not the caster
+    bool keepsMissiles = false; // targeted missiles already flying at it still land
+    enum class Use { Cast, Low, LowSelf } use = Use::Cast;  // Low: held for the low-Health press (like Zhonya's);
+                                                            // LowSelf: also self-cast for it at that press if ready
+    double detect = 0;          // camouflage: seen by enemy champions this close
+    bool breaksAtStart = true;  // stealth: an attack breaks it at the start of its wind-up (else at the end)
+    std::string keep;           // stealth: slots whose casts don't break it
+    double regain = 0;          // stealth that comes back this long after the last attack or cast...
+    double window = 0;          // ...while this window from the cast lasts (or, with during, the window it needs)
+    char during = 0;            // only when cast within window seconds of this slot's cast (Vayne: Tumble in Final Hour)
+    bool zone = false;          // only while standing in the line the cast drew (Viego's Mist)
+    double inside = 0;          // untargetable only to enemies farther than this from you (Gwen's Mist)
+    bool on() const { return kind != VeilKind::None; }
+    bool stealth() const { return kind == VeilKind::Invisible || kind == VeilKind::Camouflage; }
+    bool untargetable() const { return kind == VeilKind::Untargetable || kind == VeilKind::Stasis; }
+    bool invulnerable() const { return kind == VeilKind::Invulnerable || kind == VeilKind::Stasis; }
+};
+
 struct Ability {
     char slot = 'Q';
     std::string name;
@@ -183,6 +215,7 @@ struct Ability {
     double petAround = 0, petSustain = 0;
     Bag petHeal;
     std::vector<Hit> hits;
+    Veil veil;  // its untargetability, stasis, invulnerability or stealth (data/targetability.json)
     // Versions of this ability the kit swaps in mid-fight: Hwei's three spells per slot, Aphelios' weapons.
     std::vector<Ability> variants;
 };
@@ -227,6 +260,7 @@ struct ChampionKit {
     // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
     bool deathNeedsR = false;
+    bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the
     // target's max Health, and whether abilities can still be cast.
     double deathAs = 0, deathOnhitMaxHp = 0;

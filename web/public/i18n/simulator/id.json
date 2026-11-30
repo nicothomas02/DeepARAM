@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: pertarungan realistis (laju serangan dari game nyata, skillshot yang dihindari, kemampuan musuh yang meleset); 0: perhitungan sederhana, setiap peluang serangan dipakai dan setiap serangan kena",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya realistis: ditekan begitu Health-mu terlihat di bawah bagian maksimum ini",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya realistis: detik dari melihat Health serendah itu hingga menekan (rata-rata)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: waktu kontinu; 30: tick server League (aksi dimulai pada tick, dan aksi yang berakhir di antara tick selesai pada tick berikutnya)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: waktu kontinu; 30: tick server League (aksi dimulai pada tick, dan aksi yang berakhir di antara tick selesai pada tick berikutnya)",
+ "STASIS": "STASIS",
+ "INVULNERABLE": "KEBAL",
+ "UNTARGETABLE": "TAK BISA DITARGET",
+ "INVISIBLE": "TAK TERLIHAT",
+ "CAMOUFLAGED": "KAMUFLASE"
 }

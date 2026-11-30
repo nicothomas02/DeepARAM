@@ -298,5 +298,10 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1 : combats réalistes (cadence d'attaque issue de vraies parties, skillshots esquivés, compétences ennemies qui ratent) ; 0 : calcul simple, chaque fenêtre d'attaque utilisée et chaque coup touche",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "Zhonya réaliste : activé dès que vos PV apparaissent sous cette part de leur maximum",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "Zhonya réaliste : secondes entre le moment où vous voyez vos PV si bas et l'activation (en moyenne)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0 : temps continu ; 30 : ticks serveur de League (les actions commencent sur un tick, et une action qui finit entre deux ticks se termine au suivant)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0 : temps continu ; 30 : ticks serveur de League (les actions commencent sur un tick, et une action qui finit entre deux ticks se termine au suivant)",
+ "STASIS": "STASE",
+ "INVULNERABLE": "INVULNÉRABLE",
+ "UNTARGETABLE": "INCIBLABLE",
+ "INVISIBLE": "INVISIBLE",
+ "CAMOUFLAGED": "CAMOUFLÉ"
 }

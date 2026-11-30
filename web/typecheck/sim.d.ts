@@ -498,10 +498,14 @@ interface SimEvUnsummon { k: "unsummon"; t: number; u: number }
 interface SimEvSattack { k: "sattack"; t: number; u: number; by: number }
 interface SimEvDamage { k: "damage"; t: number; u: number; x: string; src?: number; a?: number; hp: number; max: number }
 interface SimEvEnd { k: "end"; t: number }
+/** Untargetable, stasis, invulnerable, invisible or camouflaged from t until a (u: an enemy; none: you); unveil ends a
+ * stealth early (an attack or cast broke it). */
+interface SimEvVeil { k: "veil"; t: number; u?: number; x: string; a: number }
+interface SimEvUnveil { k: "unveil"; t: number; u?: number }
 
 type SimEvent = SimEvAttack | SimEvCast | SimEvToggle | SimEvProc | SimEvCc | SimEvKill | SimEvEcc | SimEvHeal | SimEvShield |
   SimEvSelf | SimEvMark | SimEvSpawn | SimEvPos | SimEvFocus | SimEvPoro | SimEvSummon | SimEvUnsummon | SimEvSattack |
-  SimEvDamage | SimEvEnd;
+  SimEvDamage | SimEvEnd | SimEvVeil | SimEvUnveil;
 
 /** A traced fight (replay-data/traces/<id>.json, or the engine's --trace for a fight simulated on the page). */
 interface SimTrace {
@@ -574,6 +578,8 @@ interface SimFight {
   summons: SimSummonSpan[];
   sattacks: SimEvSattack[];
   enemyCasts: Map<number, SimEnemyCast[]>;
+  /** prepare(): each state's span, an unveil already applied (u -1: you). */
+  veils: { u: number; x: string; t: number; a: number }[];
   positional: boolean;
   /** The announcer's lines, worked out the first time sound plays. */
   announcer?: { t: number; line: string }[];
