@@ -25591,8 +25591,8 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
 // engine-parity CI), so the swap changes nothing a caller can see. It swaps only when the C++ engine's version equals
 // this bundle's ENGINE_VERSION, so a TS engine change that the port hasn't followed yet keeps running TS.
 // DeepEngine.NATIVE_ENGINE is the C++ version once it answers (null before); DeepEngineReady resolves to "cpp" or "ts".
-// Feeds (the big data objects) are copied into the engine once per object, so a caller must not change one in place
-// after passing it (the apps load each feed once; a fresh object is copied again).
+// Data objects (the feeds, a champion's entry) are copied into the engine once per object, so a caller must not change
+// one in place after passing it (the apps load each feed once; a fresh object is copied again).
 ;(function () {
   var g = typeof globalThis !== "undefined" ? globalThis : this;
   var TS = g.DeepEngine;
@@ -25611,25 +25611,29 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
     M.stringToUTF8(s, p, n);
     return [p, n - 1];
   }
-  var feeds = new WeakMap(), nFeeds = 0, BIG = 50000;
-  // always: a plan() input's data objects (feeds, the champion's entry), loaded once each; others only when big
-  function ref(o, always) {
-    if (!o || typeof o !== "object" || Array.isArray(o)) return o;
-    var f = feeds.get(o);
-    if (f === undefined) {
-      var j = JSON.stringify(o);
-      f = false;
-      if (always || j.length > BIG) {
-        f = "feed" + nFeeds++;
-        var a = cstr(f), b = cstr(j);
-        var rc = M._deeparam_engine_load(e, a[0], b[0], b[1]);
-        M._free(a[0]);
-        M._free(b[0]);
-        if (rc !== 0) throw new Error(M.UTF8ToString(M._deeparam_engine_error(e)));
-      }
-      feeds.set(o, f);
+  // A data object (a feed, the champion's entry, any big argument) goes into the engine once, under its slot's name
+  // (plan.picks, champ:Ahri, rankAugments.0), and is passed by reference after that. A new object for the same slot
+  // replaces the old one there, so the engine's memory stays bounded however often a caller reloads its data. Small
+  // objects travel inline.
+  var seen = new WeakMap(), owner = {}, BIG = 50000;
+  function ref(o, slot, always) {
+    if (!o || typeof o !== "object" || Array.isArray(o) || o.$undefined === true) return o;
+    var s = seen.get(o);
+    if (s === false) return o;
+    if (s !== undefined && owner[s] === o) return { $feed: s };
+    var j = JSON.stringify(o);
+    if (!always && j.length <= BIG) {
+      seen.set(o, false);
+      return o;
     }
-    return f ? { $feed: f } : o;
+    var a = cstr(slot), b = cstr(j);
+    var rc = M._deeparam_engine_load(e, a[0], b[0], b[1]);
+    M._free(a[0]);
+    M._free(b[0]);
+    if (rc !== 0) throw new Error(M.UTF8ToString(M._deeparam_engine_error(e)));
+    owner[slot] = o;
+    seen.set(o, slot);
+    return { $feed: slot };
   }
   function call(fn, args) {
     var a = cstr(fn), b = cstr(JSON.stringify(args));
@@ -25641,12 +25645,13 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
     M._deeparam_engine_free_string(r);
     return JSON.parse(s);
   }
-  // JSON can't carry undefined: a call with one before a later argument stays TS.
+  // JSON can't carry undefined: trailing ones are dropped, one before a later argument goes as {"$undefined": true}.
   function sendable(args) {
     var n = args.length;
     while (n > 0 && args[n - 1] === undefined) n--;
-    for (var i = 0; i < n; i++) if (args[i] === undefined) return null;
-    return Array.prototype.slice.call(args, 0, n);
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(args[i] === undefined ? { $undefined: true } : args[i]);
+    return out;
   }
 
   // Replaced now, not when the wasm is ready, so callers that keep a reference to DeepEngine get the swap too.
@@ -25660,13 +25665,10 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
     Object.defineProperty(E, name, {
       value: function () {
         if (native) {
-          var args = sendable(arguments);
-          if (args) {
-            try {
-              return cpp(args);
-            } catch (err) {
-              if (typeof console !== "undefined") console.warn("DeepEngine: C++ " + name + " failed, using TS", err);
-            }
+          try {
+            return cpp(sendable(arguments));
+          } catch (err) {
+            if (typeof console !== "undefined") console.warn("DeepEngine: C++ " + name + " failed, using TS", err);
           }
         }
         return ts.apply(TS, arguments);
@@ -25677,11 +25679,14 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   }
   over("plan", function (args) {
     var input = args[0] || {}, x = {};
-    Object.keys(input).forEach(function (k) { x[k] = k === "game" || k === "taken" ? input[k] : ref(input[k], true); });
+    Object.keys(input).forEach(function (k) {
+      var v = input[k];
+      x[k] = k === "game" || k === "taken" ? v : ref(v, k === "champ" ? "champ:" + (v && v.id) : "plan." + k, true);
+    });
     return call("plan", [x].concat(args.slice(1)));
   });
   ["rankAugments", "rerollAdvice", "tieBreak", "nearTies", "enemyMagic", "startFor", "rerolledBetween", "stickerValue", "skillUp"].forEach(function (fn) {
-    over(fn, function (args) { return call(fn, args.map(ref)); });
+    over(fn, function (args) { return call(fn, args.map(function (x, i) { return ref(x, fn + "." + i, false); })); });
   });
   Object.defineProperty(E, "NATIVE_ENGINE", { get: function () { return native; }, enumerable: true, configurable: true });
   g.DeepEngine = E;

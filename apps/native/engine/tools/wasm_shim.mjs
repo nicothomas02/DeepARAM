@@ -62,7 +62,11 @@ const shim = `
     return call("plan", [x]);
   });
   ["rankAugments", "rerollAdvice", "tieBreak", "nearTies", "enemyMagic", "startFor", "rerolledBetween", "stickerValue", "skillUp"].forEach(function (fn) {
-    over(fn, function () { return call(fn, Array.prototype.slice.call(arguments).map(ref)); });
+    over(fn, function () {
+      var a = Array.prototype.slice.call(arguments);
+      while (a.length && a[a.length - 1] === undefined) a.pop();
+      return call(fn, a.map(function (x) { return x === undefined ? { $undefined: true } : ref(x); }));
+    });
   });
   over("NATIVE_ENGINE", M.UTF8ToString(M._deeparam_engine_version()));
   DeepEngine = E;

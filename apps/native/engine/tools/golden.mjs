@@ -59,6 +59,7 @@ const byId = new Map(champs.map((c) => [c.id.toLowerCase(), c]));
 const resolve = (v) => {
   if (Array.isArray(v)) return v.map(resolve);
   if (v && typeof v === "object") {
+    if (v.$undefined === true) return undefined;
     if (typeof v.$feed === "string") return feeds[v.$feed] ?? null;
     if (typeof v.$champ === "string") return byId.get(v.$champ.toLowerCase());
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolve(x)]));
@@ -69,7 +70,8 @@ const resolve = (v) => {
 mkdirSync(OUT, { recursive: true });
 const calls = [], outs = [];
 const call = (fn, args) => {
-  const line = JSON.stringify({ fn, args });
+  // an undefined argument is written {"$undefined": true}, so both engines get undefined, as the apps pass it
+  const line = JSON.stringify({ fn, args: args.map((a) => (a === undefined ? { $undefined: true } : a)) });
   const out = JSON.stringify(FNS[fn](...resolve(JSON.parse(line).args))) ?? "null";
   calls.push(line);
   outs.push(out);
