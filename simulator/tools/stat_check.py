@@ -96,6 +96,7 @@ def main():
     ap.add_argument("--out", help="also write the report here (Markdown)")
     ap.add_argument("--min-readings", type=int, default=3, help="readings an item or augment needs to be judged")
     ap.add_argument("--tol", type=float, default=0.03, help="relative miss that counts as a mismatch (abs: x100)")
+    ap.add_argument("--all", action="store_true", help="also list every item and augment's medians, misses or not")
     args = ap.parse_args()
 
     maps = key_maps()
@@ -157,6 +158,20 @@ def main():
                      f"{'%' if STATS[stat] == 'rel' else ''} |")
     if not flagged:
         lines.append("| (none) | | | |")
+    if args.all:
+        lines += ["", "## Every item and augment", "", "| Item or augment | Readings | " + " | ".join(STATS) + " |",
+                  "|---|---|" + "---|" * len(STATS)]
+        for obj in sorted(per_object):
+            by = per_object[obj]
+            n = max(len(v) for v in by.values())
+            if n < args.min_readings:
+                continue
+            cells = []
+            for stat in STATS:
+                ms = by.get(stat) or []
+                cells.append("" if len(ms) < args.min_readings else
+                             f"{statistics.median(ms) * (100 if STATS[stat] == 'rel' else 1):+.1f}")
+            lines.append(f"| {obj} | {n} | " + " | ".join(cells) + " |")
     report = "\n".join(lines) + "\n"
     print(report)
     if args.out:
