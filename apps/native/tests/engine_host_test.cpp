@@ -196,6 +196,16 @@ int main() {
     CHECK(c("pivotLine(null)") == "null");
   }
 
+  {
+    // the stat sheet: the game's own championStats with level, items and augments, and a signature of those three
+    std::string e5;
+    auto sh = host.eval_json("(() => { const s = statSheet(live, [1001]); return [s.level, s.augments, typeof s.stats, s.sig]; })()", &e5);
+    CHECK(sh && sh->find("[1001]") != std::string::npos && sh->find("\"object\"") != std::string::npos);
+    if (sh) std::fprintf(stderr, "%s\n", sh->c_str());
+    auto none = host.eval_json("statSheet({}, [])", &e5);
+    CHECK(none && *none == "null");
+  }
+
   CHECK(host.memory_used() > 0);
   std::printf("%s (%zu KB in the engine)\n", fails ? "FAILED" : "ok", host.memory_used() / 1024);
   return fails ? 1 : 0;

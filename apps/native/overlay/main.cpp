@@ -279,6 +279,7 @@ void worker() {
   std::string pivot;  // the current switch's line ("AP build: escAPADe"), empty while the usual build holds
   auto pivot_until = std::chrono::steady_clock::now();
   bool dead = false;
+  std::string last_sheet;  // level, items and augments of the last stat sheet logged
   const auto start = std::chrono::steady_clock::now();
   // The screen readers (apps/native/readers): augment offers, rerolls and picks, HUD icons, headliner, Tab (owner),
   // death recap and anvil text. Shadow mode only for now: they read and log, nothing is shown. They capture only
@@ -410,6 +411,7 @@ void worker() {
         last_next.clear();
         last_key.clear();
         pivot.clear();
+        last_sheet.clear();
         host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
 #ifdef DEEPARAM_OWNER
         if (!pending_flag.empty()) g_logs.raw("flags.jsonl", pending_flag), pending_flag.clear();
@@ -494,6 +496,19 @@ void worker() {
                                      (next != last_next ? ",\"next\":" + next : ""));
       last_next = next;
 #ifdef DEEPARAM_OWNER
+      // Owner build: the game's own stat sheet each time level, items or augments change, so the simulator's stats
+      // can be checked against the game's (interactions thread, 2026-11-30). One line per change, append only.
+      if (auto sh = host.eval_json("statSheet(live, " + taken + ")", &err); sh && *sh != "null") {
+        auto j = nlohmann::json::parse(*sh, nullptr, false);
+        if (j.is_object()) {
+          const std::string sig = j.value("sig", "");
+          if (sig != last_sheet) {
+            last_sheet = sig;
+            j.erase("sig");
+            g_logs.line("stats.jsonl", j.dump().substr(1, j.dump().size() - 2));
+          }
+        }
+      }
       // Owner build: situations the test set hasn't seen, one JSON line each, for the test-case miner (DeepARAM-PC
       // tools/replay/mine.py overlay_flags). Same tick as the plan, append only.
       auto fl = host.eval_json("liveFlags(liveGame(live, " + std::to_string(t) +

@@ -124,3 +124,23 @@ function pivotLine(plan) {
   const line = (/build|route|loop/i.test(style) ? style : style + " build") + (because ? ": " + because : "");
   return line.length > 60 ? line.slice(0, 59) + "…" : line;
 }
+
+// The game's own stat sheet (Live Client Data activePlayer.championStats, every field as the game reports it), with
+// what it depends on: level, items, augments taken. The overlay logs it when `sig` changes (owner build), so the
+// simulator's stats can be checked against the game's at each level, buy and augment.
+function statSheet(data, taken) {
+  const g = liveGame(data, 0, [], null);
+  const stats = data?.activePlayer?.championStats;
+  if (!g || !stats || typeof stats !== "object") return null;
+  const augments = Array.isArray(taken) ? taken : [];
+  return {
+    t: data?.gameData?.gameTime ?? null,
+    champ: g.champ,
+    level: g.level,
+    items: g.items,
+    augments,
+    skills: g.skills,
+    stats,
+    sig: JSON.stringify([g.level, g.items, augments]),
+  };
+}
