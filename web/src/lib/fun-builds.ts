@@ -1,0 +1,81 @@
+import "server-only";
+import data from "@/data/fun-builds.json";
+import championIds from "@/data/champion-ids.json";
+import augmentNames from "@/data/augment-names.json";
+import { item } from "./items";
+import { champName } from "./highlights";
+
+// Fun builds and rare playstyles (Nico 2026-11-30): every playstyle of a champion (AP, on-hit, crit, lethality, bruiser,
+// tank) with its best simulated build, judged by its average and by its best 5% of matchups against the champion's usual
+// build at its own best (both get their best augments and 2 Gold stat anvils). research/fun-builds/README.md builds the
+// data (web/src/data/fun-builds.json). Everything here is Projected: simulator only, no real games behind it.
+
+export type Verdict = "high-ceiling" | "close" | "behind" | "tech";
+type RawStyle = {
+  style: string;
+  items: number[];
+  augments: number[];
+  anvils: string[];
+  mean: number;
+  best: number;
+  bestLow: number;
+  wins: number;
+  verdict: string;
+  flags: string[];
+  cues: string[];
+  usual: boolean;
+  rare: number[];
+};
+type RawChamp = { id: number; role: string; noise: number; usual: { items: number[]; augments: number[]; anvils: string[] }; styles: RawStyle[] };
+
+export type Icon = { id: number; name: string; icon: string | null };
+export type FunStyle = Omit<RawStyle, "items" | "augments" | "verdict"> & { verdict: Verdict; items: Icon[]; augments: Icon[]; label: string };
+export type FunChampion = { alias: string; name: string; role: string; styles: FunStyle[] };
+
+export const STYLE_LABEL: Record<string, string> = { ap: "AP", onhit: "On-hit", crit: "Crit", lethality: "Lethality", fighter: "Bruiser", tank: "Tank" };
+export const CUE_LABEL: Record<string, string> = {
+  tanky: "tanky teams",
+  squishy: "squishy teams",
+  "low-mr": "teams low on magic resist",
+  "low-armor": "teams low on armor",
+  "ad-heavy": "AD-heavy teams",
+  "ap-heavy": "AP-heavy teams",
+};
+
+const ALIAS: Record<number, string> = Object.fromEntries(Object.entries(championIds as Record<string, number>).map(([a, id]) => [id, a]));
+const NAMES = augmentNames as Record<string, string>;
+const itemIcon = (id: number): Icon => ({ id, name: item(id)?.name ?? "", icon: item(id)?.icon ?? null });
+const augIcon = (id: number): Icon => ({ id, name: NAMES[String(id)] ?? "", icon: NAMES[String(id)] ? `/icons/augments/${id}.webp` : null });
+
+function shape(s: RawStyle): FunStyle {
+  return { ...s, verdict: s.verdict as Verdict, label: STYLE_LABEL[s.style] ?? s.style, items: s.items.map(itemIcon), augments: s.augments.map(augIcon) };
+}
+
+let cache: FunChampion[] | null = null;
+function all(): FunChampion[] {
+  if (cache) return cache;
+  cache = Object.values((data as { champions: Record<string, RawChamp> }).champions)
+    .filter((c) => ALIAS[c.id])
+    .map((c) => ({
+      alias: ALIAS[c.id],
+      name: champName(ALIAS[c.id]),
+      role: c.role,
+      // A style whose best build is the champion's usual one isn't a new playstyle; a tank or support search that
+      // gave up its job isn't shown either.
+      styles: c.styles.filter((s) => !s.usual && !s.flags.includes("gives up its role job")).map(shape),
+    }));
+  return cache;
+}
+
+/** A champion's other playstyles for its page, highest ceiling first (empty when none were simulated). */
+export const championPlaystyles = (alias: string): FunStyle[] => all().find((c) => c.alias === alias)?.styles ?? [];
+
+/** The Tier List's Fun builds: playstyles behind on average whose best matchups reach or beat the usual build. */
+export function funBuilds(): (FunStyle & { alias: string; name: string })[] {
+  return all()
+    .flatMap((c) => c.styles.filter((s) => s.verdict === "high-ceiling" || (s.verdict === "close" && s.best >= 0)).map((s) => ({ ...s, alias: c.alias, name: c.name })))
+    .sort((a, b) => b.best - a.best);
+}
+
+/** "+4.9%" / "−15.6%" with a real minus sign. */
+export const signedPct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;

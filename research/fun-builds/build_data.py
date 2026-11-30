@@ -48,7 +48,7 @@ def main():
                          "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": same >= 4,
                          "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01]})
         rows.sort(key=lambda r: -r["best"])
-        champs[d["champion"]] = {"role": d["role"], "noise": round(d["noise_floor_p95"], 1),
+        champs[d["champion"]] = {"id": C.CID[d["champion"]], "role": d["role"], "noise": round(d["noise_floor_p95"], 1),
                                  "usual": {"items": [item_id(x) for x in usual], "augments": [aug_id(x) for x in ub["augments"]], "anvils": [STAT[x] for x in ub["anvils"]]},
                                  "styles": rows}
     out = {"_note": "Estimated (simulator, Realistic, level 18). research/fun-builds/README.md. Each style's best build vs the usual build at its own best (both with their best augments and 2 Gold stat anvils), over 120 matchups: mean = average gain %, best = 95th percentile (the 5% of matchups that suit it best), bestLow = its 95% lower bound.",

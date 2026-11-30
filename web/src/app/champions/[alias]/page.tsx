@@ -68,6 +68,8 @@ import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
+import MorePlaystyles from "@/components/champion/MorePlaystyles";
+import { championPlaystyles } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
 import SectionRail from "@/components/champion/SectionRail";
@@ -1270,6 +1272,7 @@ export default async function ChampionPage({
               </ShowMore>
             </Panel>
           )}
+          <MorePlaystyles styles={championPlaystyles(alias)} />
           {p.items.length > 0 && (
             <Fold titles={["All items"]}>
               <Panel

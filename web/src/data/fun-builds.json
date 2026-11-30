@@ -4,6 +4,7 @@
  "teams": 60,
  "champions": {
   "Akshan": {
+   "id": 166,
    "role": "marksman",
    "noise": 5.4,
    "usual": {
@@ -137,6 +138,7 @@
    ]
   },
   "Amumu": {
+   "id": 32,
    "role": "tank",
    "noise": 6.0,
    "usual": {
@@ -238,6 +240,7 @@
    ]
   },
   "Sylas": {
+   "id": 517,
    "role": "mage",
    "noise": 16.1,
    "usual": {
@@ -373,6 +376,7 @@
    ]
   },
   "Yunara": {
+   "id": 804,
    "role": "marksman",
    "noise": 1.2,
    "usual": {
