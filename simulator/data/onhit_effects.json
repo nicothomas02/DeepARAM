@@ -1,5 +1,5 @@
 {
- "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they apply on-hit effects, with the on-hit effectiveness the text gives (page variables resolved). repeats: [count, effectiveness] of later strikes of the cast on the same target that apply them again (Master Yi Q). skips: what the cast's own applications don't set off. again: champion effects the wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record of which champion effects are on-hit effects); not_again: the ones it records as not interacting. unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities that make each attack apply on-hit again for a while (left out, not modeled). Slots Q/W/E/R, I = innate passive.",
+ "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they apply on-hit effects, with the on-hit effectiveness the text gives (page variables resolved). repeats: [count, effectiveness] of later strikes of the cast on the same target that apply them again (Master Yi Q; a channel's strikes: Katarina R). each_target: abilities whose strikes go to several targets, each one getting them (not only the first). skips: what the cast's own applications don't set off. again: champion effects the wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record of which champion effects are on-hit effects); not_again: the ones it records as not interacting. unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities that make each attack apply on-hit again for a while (left out, not modeled). Slots Q/W/E/R, I = innate passive.",
  "fetched": "2026-11-30",
  "applies": {
   "Akshan": {
@@ -42,7 +42,7 @@
   },
   "Katarina": {
    "E": 1.0,
-   "R": 1.0
+   "R": 0.35
   },
   "MasterYi": {
    "Q": 0.75
@@ -96,6 +96,12 @@
   }
  },
  "repeats": {
+  "Katarina": {
+   "R": [
+    14,
+    0.35
+   ]
+  },
   "MasterYi": {
    "Q": [
     3,
@@ -110,6 +116,11 @@
     "Q"
    ]
   }
+ },
+ "each_target": {
+  "Katarina": [
+   "R"
+  ]
  },
  "again": {
   "Braum": [

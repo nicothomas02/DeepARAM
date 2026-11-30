@@ -123,6 +123,13 @@ def applies(text):
         if ATTACKS_EMPOWERED.search(desc):
             return "attack", sent.strip()
         m = EFF.search(sent)
+        if not m and REDUCED.search(sent):
+            # "with on-hit and on-attack damage reduced in effectiveness" + a leveling row "On-Hit/On-Attack Damage
+            # Effectiveness | 25 to 35%" (Katarina R): the highest rank's value, as the simulator's ranks are maxed
+            row = LEVEL_EFF.search(resolve(text))
+            if row:
+                return max(float(v) for v in re.findall(r"\d+(?:\.\d+)?", row.group(1))) / 100, sent.strip()
+            return None, sent.strip()
         if not m:
             return 1.0, sent.strip()
         num = re.sub(r"\{\{[^}]*\}\}", "", m.group(1)).strip()
@@ -130,15 +137,29 @@ def applies(text):
     return None
 
 
+REDUCED = re.compile(r"on-hit(?: and on-attack)? damage reduced in effectiveness", re.I)
+LEVEL_EFF = re.compile(r"On-Hit(?:/On-Attack)? Damage Effectiveness\|([^%]*)%", re.I)
+# A channel that strikes on a rhythm ("channels for up to 2.5 seconds, rapidly throwing a dagger every 0.166 seconds"):
+# each strike applies them again (Katarina R: 15 daggers on each target)
+CHANNEL = re.compile(r"for up to (\d+(?:\.\d+)?) seconds,[^.]*?\bevery (\d+(?:\.\d+)?) seconds", re.I)
+# "to up to 3 of the closest nearby enemy champions" with each strike applying them: every target hit gets them
+EACH_TARGET = re.compile(r"\bto up to \d+ of the (?:closest|nearest)\b", re.I)
 REPEAT = re.compile(r"after the first on the same target", re.I)
 TIMES = re.compile(r"\bup to (\d+) times\b", re.I)
 
 
 def repeats(text):
-    """(count, effectiveness) when later strikes of the cast on the same target apply on-hit effects again at a lower
+    """(count, effectiveness) when later strikes of the cast on the same target apply on-hit effects again: a channel's
+    rhythm (Katarina R: 15 daggers, so 14 more at the first's effectiveness), or at a lower
     effectiveness ("Marks after the first on the same target ... apply on-hit effects, with on-hit damage reduced to
     18.75% effectiveness", "up to 3 times": Master Yi Q against a lone target); None otherwise."""
     desc = clean(descriptions(resolve(text)))
+    ch = CHANNEL.search(desc)
+    first = applies(text)
+    if ch and first and isinstance(first[0], float):
+        strikes = round(float(ch.group(1)) / float(ch.group(2)))
+        if strikes > 1:
+            return strikes - 1, first[0]
     times = TIMES.search(desc)
     for sent in re.split(r"(?<=[.!])\s", desc):
         m = EFF.search(sent)
@@ -193,7 +214,7 @@ def main():
             titles += [(champ, slot, f"Template:Data {WIKI_NAME.get(champ, champ)}/{f}") for f in ab.get("forms", [])]
     text = pages([t for _, _, t in titles])
 
-    out_applies, unknown, per_attack, out_repeats, out_skips = {}, {}, {}, {}, {}
+    out_applies, unknown, per_attack, out_repeats, out_skips, out_each = {}, {}, {}, {}, {}, {}
     for champ, slot, title in titles:
         res = applies(text.get(title, ""))
         if res is None or champ not in sim:
@@ -210,6 +231,8 @@ def main():
         rep = repeats(text.get(title, ""))
         if rep:
             out_repeats.setdefault(sim[champ], {})[slot] = list(rep)
+        if EACH_TARGET.search(clean(descriptions(resolve(text.get(title, ""))))):
+            out_each.setdefault(sim[champ], []).append(slot)
         names, own = skips(text.get(title, ""))
         sk = sorted({slot_of[(champ, n)] for n in names if (champ, n) in slot_of} | ({slot} if own else set()))
         if sk:
@@ -237,7 +260,8 @@ def main():
         "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they "
                  "apply on-hit effects, with the on-hit effectiveness the text gives (page variables resolved). "
                  "repeats: [count, effectiveness] of later strikes of the cast on the same target that apply them again "
-                 "(Master Yi Q). skips: what the cast's own applications don't set off. again: champion effects the "
+                 "(Master Yi Q; a channel's strikes: Katarina R). each_target: abilities whose strikes go to several "
+                 "targets, each one getting them (not only the first). skips: what the cast's own applications don't set off. again: champion effects the "
                  "wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record "
                  "of which champion effects are on-hit effects); not_again: the ones it records as not interacting. "
                  "unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities "
@@ -247,6 +271,7 @@ def main():
         "applies": dict(sorted(out_applies.items())),
         "repeats": dict(sorted(out_repeats.items())),
         "skips": dict(sorted(out_skips.items())),
+        "each_target": dict(sorted(out_each.items())),
         "again": {c: [s for s in v if s not in not_slots.get(c, [])] for c, v in sorted(again_slots.items())
                   if [s for s in v if s not in not_slots.get(c, [])]},
         "not_again": dict(sorted(not_slots.items())),

@@ -620,6 +620,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
                     const json::Value& rep = oh["repeats"][c.id][slot];
                     if (rep.arr.size() == 2) { a.onHitRepeat = static_cast<int>(rep.arr[0].asNumber(0)); a.onHitRepeatEff = rep.arr[1].asNumber(0); }
                     for (const auto& k : oh["skips"][c.id][slot].arr) a.onHitSkip += k.asString();
+                    for (const auto& k : oh["each_target"][c.id].arr) a.onHitEachTarget |= k.asString() == slot;
                 }
                 for (const auto& s : oh["again"][c.id].arr)
                     if (s.asString() == slot) a.onHitEffect = true;
@@ -3227,7 +3228,7 @@ private:
                 for (size_t i = 0; i < ch_.passives.size(); ++i)
                     if (ch_.passives[i].abilityCdr > 0 && !ch_.passives[i].perTarget)
                         passiveState_[i].readyAt -= ch_.passives[i].abilityCdr;
-            if (first && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: on-hit effects on the first target
+            if ((first || a.onHitEachTarget) && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: the first target
                 onHitSkip_ = &a.onHitSkip;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks

@@ -232,6 +232,9 @@ def test_onhit_effects_data():
     # 3 more marks on a lone target at 75% x 25% = 18.75%; they don't grant Double Strike stacks nor Q's own cooldown cut
     assert oh["applies"]["MasterYi"]["Q"] == 0.75 and oh["repeats"]["MasterYi"]["Q"] == [3, 0.1875]
     assert oh["skips"]["MasterYi"]["Q"] == ["I", "Q"] and not oh["unknown"]
+    # Katarina R: a dagger every 0.166 s for 2.5 s (15) to up to 3 champions, each applying on-hit at 25-35% by rank
+    assert oh["applies"]["Katarina"]["R"] == 0.35 and oh["repeats"]["Katarina"]["R"] == [14, 0.35]
+    assert oh["each_target"]["Katarina"] == ["R"]
 
 
 def _dps_with(run_sim, tmp_path, champ, items, aug, changes):
@@ -279,3 +282,13 @@ def test_stackosaurus_rex_adds_stacks_gained_after_the_pick(run_sim):
     assert _dps(run_sim, "Nasus", "rabadons", "stackosaurus_rex") > _dps(run_sim, "Nasus", "rabadons", "")
     lv = ["--set", "level=6"]
     assert _dps(run_sim, "Veigar", "rabadons", "stackosaurus_rex", *lv) == _dps(run_sim, "Veigar", "rabadons", "", *lv)
+
+
+def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
+    """Death Lotus: each dagger applies on-hit at 35% (rank 3) on each of up to 3 targets (wiki), the main reason
+    players build on-hit on her. On-hit items deal more of her damage than when R applied them once."""
+    def items_share(items):
+        s = json.loads(run_sim("mayhem_sim", ["--champ", "Katarina", "--items", items, "--trials", 200, "--seed", 7,
+                                              "--set", "team_size=5", "--json"], check=True).stdout)["builds"][0]["summary"]
+        return s["share_by_source"]["Items and augments"]
+    assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5
