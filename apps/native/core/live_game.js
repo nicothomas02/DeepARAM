@@ -112,3 +112,15 @@ function skillCue(plan, g, taken) {
   const noR = (taken ?? []).some((id) => id === 1004 || id === 4);
   return changed || owed || noR ? String(tip.text) : null;
 }
+
+// One line on why the overlay's build switched (Nico 2026-11-30, the pivot explainer): the engine's own switch and
+// its reason (plan.switched: the style and the augments or items behind it), e.g. "AP build: escAPADe". Null while
+// the champion's usual build holds. Words only from the engine, no numbers of our own.
+function pivotLine(plan) {
+  const s = plan?.switched;
+  if (!s || !s.style) return null;
+  const style = String(s.style);
+  const because = String(s.because ?? "").trim();
+  const line = (/build|route|loop/i.test(style) ? style : style + " build") + (because ? ": " + because : "");
+  return line.length > 60 ? line.slice(0, 59) + "…" : line;
+}

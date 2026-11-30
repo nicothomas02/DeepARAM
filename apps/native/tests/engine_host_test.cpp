@@ -185,6 +185,17 @@ int main() {
     CHECK(c("skillCue({tips:[], rules:['styleSkills']}, {level:6, skills:[1,1,1,0]}, [])") == "null");
   }
 
+  {
+    // the pivot explainer: the engine's switch and its reason, one short line, null when the usual build holds
+    std::string e4;
+    auto c = [&](const char* expr) { auto r = host.eval_json(expr, &e4); return r ? *r : std::string("ERR ") + e4; };
+    CHECK(c("pivotLine({switched:{style:'AP', because:'escAPADe'}})") == "\"AP build: escAPADe\"");
+    CHECK(c("pivotLine({switched:{style:'Haste (haste for the loop)', because:'Archmage'}})") == "\"Haste (haste for the loop): Archmage\"");
+    CHECK(c("pivotLine({switched:{style:'On-hit', because:''}})") == "\"On-hit build\"");
+    CHECK(c("pivotLine({switched:null})") == "null");
+    CHECK(c("pivotLine(null)") == "null");
+  }
+
   CHECK(host.memory_used() > 0);
   std::printf("%s (%zu KB in the engine)\n", fails ? "FAILED" : "ok", host.memory_used() / 1024);
   return fails ? 1 : 0;
