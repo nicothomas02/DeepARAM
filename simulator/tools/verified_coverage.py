@@ -71,6 +71,8 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--no-run", action="store_true")
     ap.add_argument("--json", action="store_true", help="print the numbers as JSON")
+    ap.add_argument("--stat-check", help="a stat_check.py --all report: objects whose whole stat line matched real "
+                    "games (every compared stat's median within 3%%, 30+ readings) are counted")
     args = ap.parse_args()
 
     augs = load(os.path.join(DATA, "augments.json"))["augments"]
@@ -111,6 +113,26 @@ def main():
                 if a in by_id:
                     picks[by_id[a]] += 1
 
+    stat_ok, stat_seen = set(), set()
+    if args.stat_check:
+        # The --all table: | item rabadons | 8679 | +0.3 | +0.0 | ... | (percent for relative stats); abilityPower is
+        # left out (AD builds' small real AP from runes reads -100%), as are absolute stats.
+        head = None
+        for line in open(args.stat_check, encoding="utf-8"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if cells and cells[0] == "Item or augment" and len(cells) > 3 and cells[1] == "Readings":
+                head = cells
+                continue
+            if head and len(cells) == len(head) and re.match(r"(item|augment) \S+$", cells[0]):
+                kind, key = cells[0].split()
+                if not cells[1].isdigit() or int(cells[1]) < 30:
+                    continue
+                stat_seen.add((kind, key))
+                rel = [float(c) for h, c in zip(head[2:], cells[2:])
+                       if c and h in ("attackDamage", "maxHealth", "armor", "magicResist", "moveSpeed")]
+                if rel and all(abs(v) <= 3.0 for v in rel):
+                    stat_ok.add((kind, key))
+
     rows = {}
     for kind, objs in (("augment", augs), ("item", items)):
         c = collections.Counter(level(kind, k, v) for k, v in objs.items())
@@ -120,7 +142,9 @@ def main():
                 w[level(kind, k, v)] += picks[k]
         rows[kind] = {"total": len(objs), "levels": {l: c[l] for l in LEVELS}, "pick_weighted": {l: w[l] for l in LEVELS},
                       "recheck": sorted(k for kk, k in recheck if kk == kind),
-                      "locked_by_sim": sum(1 for kk, _ in locked if kk == kind)}
+                      "locked_by_sim": sum(1 for kk, _ in locked if kk == kind),
+                      "stat_line_checked": sum(1 for kk, k in stat_seen if kk == kind and k in objs),
+                      "stat_line_matches": sum(1 for kk, k in stat_ok if kk == kind and k in objs)}
 
     if args.json:
         print(json.dumps(rows, indent=1))
@@ -132,6 +156,10 @@ def main():
         n = r["total"]
         cells = " | ".join(f"{r['levels'][l]} ({100 * r['levels'][l] / n:.0f}%)" for l in LEVELS)
         lines.append(f"| {kind.capitalize()}s | {n} | {cells} | {len(r['recheck'])} |")
+    if args.stat_check:
+        lines += ["", "Stat lines against real games (Live Client / timeline stats, 30+ readings): " + ", ".join(
+            f"{kind}s {r['stat_line_matches']} of {r['stat_line_checked']} checked match within 3%"
+            for kind, r in rows.items())]
     if picks:
         r, t = rows["augment"]["pick_weighted"], sum(picks.values())
         lines += ["", "Augments by share of picks: " + ", ".join(f"{l} {100 * r[l] / t:.1f}%" for l in LEVELS)]
