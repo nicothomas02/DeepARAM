@@ -1,11 +1,11 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.665,
+  "rho": 0.663,
   "n": 173,
   "ci95": [
-   0.554,
-   0.752
+   0.552,
+   0.75
   ]
  },
  "taken_vs_tank_share": {
@@ -18,11 +18,11 @@
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.677,
+   "rho": 0.676,
    "n": 173,
    "ci95": [
     0.566,
-    0.763
+    0.762
    ]
   },
   "r2_log": 0.739,
@@ -32,7 +32,7 @@
   "bins": [
    {
     "n": 34,
-    "predicted": 13.41,
+    "predicted": 13.42,
     "real": 14.03,
     "real_ci95": [
      12.67,
@@ -101,7 +101,7 @@
      0.754
     ]
    },
-   "raw_bias": 0.136,
+   "raw_bias": 0.131,
    "raw_bias_se": 0.049,
    "resid_sd": 0.076
   },
@@ -109,14 +109,14 @@
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.391,
+    "rho": 0.385,
     "n": 50,
     "ci95": [
-     0.086,
-     0.636
+     0.079,
+     0.627
     ]
    },
-   "raw_bias": 0.112,
+   "raw_bias": 0.107,
    "raw_bias_se": 0.036,
    "resid_sd": 0.098
   },
@@ -131,7 +131,7 @@
      0.69
     ]
    },
-   "raw_bias": -0.09,
+   "raw_bias": -0.095,
    "raw_bias_se": 0.044,
    "resid_sd": 0.119
   },
@@ -146,7 +146,7 @@
      0.432
     ]
    },
-   "raw_bias": 0.162,
+   "raw_bias": 0.157,
    "raw_bias_se": 0.062,
    "resid_sd": 0.095
   },
@@ -161,7 +161,7 @@
      0.915
     ]
    },
-   "raw_bias": -0.322,
+   "raw_bias": -0.327,
    "raw_bias_se": 0.098,
    "resid_sd": 0.245
   },
@@ -176,7 +176,7 @@
      0.84
     ]
    },
-   "raw_bias": -0.428,
+   "raw_bias": -0.434,
    "raw_bias_se": 0.059,
    "resid_sd": 0.119
   }
@@ -576,12 +576,12 @@
   }
  ],
  "history_current": {
-  "spearman": 0.665,
+  "spearman": 0.663,
   "ci95": [
-   0.554,
-   0.752
+   0.552,
+   0.75
   ],
-  "role_adjusted": 0.677,
+  "role_adjusted": 0.676,
   "taken": 0.851,
   "n": 173
  }

@@ -192,15 +192,6 @@
    "edge": 0.139
   },
   {
-   "champion": "Riven",
-   "name": "Riven",
-   "role": "fighter",
-   "dps_short": 1611.8,
-   "dps_long": 1157.6,
-   "ratio": 0.718,
-   "edge": 0.138
-  },
-  {
    "champion": "Hwei",
    "name": "Hwei",
    "role": "mage",
@@ -352,6 +343,15 @@
    "dps_long": 850.4,
    "ratio": 0.698,
    "edge": 0.106
+  },
+  {
+   "champion": "Riven",
+   "name": "Riven",
+   "role": "fighter",
+   "dps_short": 1080.6,
+   "dps_long": 751.8,
+   "ratio": 0.696,
+   "edge": 0.103
   },
   {
    "champion": "Corki",
@@ -727,7 +727,7 @@
    "name": "Viego",
    "role": "fighter",
    "dps_short": 1091.8,
-   "dps_long": 696.7,
+   "dps_long": 696.3,
    "ratio": 0.638,
    "edge": 0.011
   },
