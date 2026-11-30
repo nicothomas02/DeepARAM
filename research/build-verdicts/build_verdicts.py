@@ -28,6 +28,7 @@ OUT = os.path.join(ROOT, "tests", "simulator", "build_verdicts.json")
 PATCHES = ["16.22", "16.23"]
 CONVERTERS = [1205, 1206, 3058, 2018, 3059, 3018, 1048, 1029, 2010, 2016, 3063]
 STYLE_ROLE = {"enchanter": "support", "tank": "tank"}
+FLOOR = 0.10
 STATE = ut.STATE[6]
 KEEP = ("damage_per_fight", "time_alive", "damage_taken", "damage_mitigated", "healing", "shielding", "heal_shield_out", "cc_seconds")
 
@@ -62,7 +63,11 @@ def summ(champ, items, aug, seed):
 
 def score(a, p, role):
     w = ut.WEIGHTS.get(role, {"damage": 1.0})
-    use = [(m, wt) for m, wt in w.items() if wt and a.get(ut.METRIC[m], 0) > 0]
+    # a health-unit result counts only where it is at least FLOOR of the main build's damage: a near-zero base turns a
+    # tiny gap into a huge % (Swain with Back to Basics healed 130 vs 210, "+61% healing", and flipped AP to AD)
+    hp_units = {"taken", "mitigated", "healing", "shielding", "heal_shield_out"}
+    big = lambda m: m not in hp_units or max(a[ut.METRIC[m]], p[ut.METRIC[m]]) >= FLOOR * a["damage_per_fight"]
+    use = [(m, wt) for m, wt in w.items() if wt and a.get(ut.METRIC[m], 0) > 0 and big(m)]
     return 100 * sum(wt * (p[ut.METRIC[m]] / a[ut.METRIC[m]] - 1) for m, wt in use) / max(sum(abs(wt) for _, wt in use), 1e-9)
 
 
