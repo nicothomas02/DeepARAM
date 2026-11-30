@@ -103,55 +103,70 @@
   const T = window.__TAURI_INTERNALS__;
   // In the app window, the app's commands; on the phone (the PC app serves this page over Wi-Fi), the same answers
   // over HTTP.
+  /** @template [R=unknown] @param {string} cmd @param {Record<string, string>} [args] @returns {Promise<R>} */
   const call = (cmd, args = {}) => {
     if (T) return T.invoke(cmd, args);
     const q = new URLSearchParams(args).toString();
     return fetch(`invoke/${cmd}${q ? "?" + q : ""}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   };
+  /** @template {keyof HTMLElementTagNameMap} K @param {K} t @param {string | null} [cls] @param {string | null} [txt] @returns {HTMLElementTagNameMap[K]} */
   const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  /** @param {string} src @param {string | null} [cls] */
   const img = (src, cls, alt = "") => { const i = el("img", cls); i.src = src; i.alt = alt; i.loading = "lazy"; i.addEventListener("error", () => i.remove()); return i; };
-  const status = document.getElementById("status");
-  const big = document.getElementById("big"), bigimg = document.getElementById("bigimg");
+  /** @template {keyof AppReplayElements} K @param {K} id @returns {AppReplayElements[K]} */
+  const $ = (id) => /** @type {AppReplayElements[K]} */ (/** @type {unknown} */ (document.getElementById(id)));
+  const statusEl = $("status");  // not "status": that name is the window's own status line
+  const big = $("big"), bigimg = $("bigimg");
   big.addEventListener("click", () => big.close());
 
   // Names and icons from the site (the same feeds the companion reads).
-  let champs = {}, augNames = {}, itemNames = {}, itemPrefix = SITE + "/assets/dd/16.23.1/img/item/";
-  const feeds = Promise.all(["team-fit", "overlay", "augment-picks", "damage-types"].map((f) => fetch(`${SITE}/data/${f}.json`).then((r) => r.json()).catch(() => null)))
+  /** @type {Record<string, {alias: string, name: string}>} */
+  let champs = {};
+  /** @type {Record<string, string>} */
+  let augNames = {};
+  /** @type {Record<string, string>} */
+  let itemNames = {};
+  let itemPrefix = SITE + "/assets/dd/16.23.1/img/item/";
+  const feeds = /** @type {Promise<[AppTeamFitFeed | null, AppOverlayFeed | null, AppAugmentPicksFeed | null, AppDamageTypesFeed | null]>} */ (
+    Promise.all(["team-fit", "overlay", "augment-picks", "damage-types"].map((f) => fetch(`${SITE}/data/${f}.json`).then((r) => r.json()).catch(() => null))))
     .then(([fit, ov, picks, kinds]) => {
       const names = Object.fromEntries((ov?.champions ?? []).map((c) => [c.id, c.name]));
       champs = Object.fromEntries(Object.entries(fit?.ids ?? {}).map(([alias, id]) => [id, { alias, name: names[alias] ?? alias.replace(/([a-z])([A-Z])/g, "$1 $2") }]));
       augNames = Object.fromEntries(Object.entries(picks?.augments ?? {}).map(([id, a]) => [id, a[0]]));
       itemNames = Object.fromEntries(Object.entries(kinds?.recipes ?? {}).map(([id, r]) => [id, r[0]]));
-      const icon = ov?.champions?.find((c) => c.items?.[0]?.icon)?.items[0].icon;
+      const icon = ov?.champions?.find((c) => c.items?.[0]?.icon)?.items?.[0].icon;  // found by its first item's icon, so items[0] is there
       if (icon) itemPrefix = SITE + icon.replace(/\d+\.png$/, "");
     });
-  const champ = (id) => champs[id] ?? { alias: "", name: id ? `Champion ${id}` : "Unknown champion" };
-  const champImg = (id, cls) => (champ(id).alias ? img(`${SITE}/icons/champions/${encodeURIComponent(champ(id).alias)}.webp`, cls) : el("span", cls));
-  const augName = (id) => augNames[id] ?? `#${id}`;
-  const aug = (id, cls = "aug") => { const b = el("span", cls); b.append(img(`${SITE}/icons/augments/${id}.webp`), el("span", null, augName(id))); return b; };
-  const itemImg = (id) => {
+  const champ = (/** @type {number | string | undefined} */ id) => champs[String(id)] ?? { alias: "", name: id ? `Champion ${id}` : "Unknown champion" };
+  const champImg = (/** @type {number | undefined} */ id, /** @type {string} */ cls = "") => (champ(id).alias ? img(`${SITE}/icons/champions/${encodeURIComponent(champ(id).alias)}.webp`, cls) : el("span", cls));
+  const augName = (/** @type {number} */ id) => augNames[id] ?? `#${id}`;
+  const aug = (/** @type {number} */ id, cls = "aug") => { const b = el("span", cls); b.append(img(`${SITE}/icons/augments/${id}.webp`), el("span", null, augName(id))); return b; };
+  const itemImg = (/** @type {number} */ id) => {
     const base = Math.abs(id) % 10000, i = img(itemPrefix + (base < 10000 ? 220000 + base : base) + ".png", Math.sign(id) < 0 ? "swap" : "", itemNames[base] ?? `#${base}`);
     i.title = (itemNames[base] ?? `#${base}`) + (id < 0 ? " (swap)" : "");
     i.onerror = () => { i.onerror = () => i.remove(); i.src = itemPrefix + base + ".png"; };
     return i;
   };
-  const day = (ms) => new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-  const hm = (ms) => new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  const hms = (ms) => new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
-  const mins = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+  const day = (/** @type {number} */ ms) => new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const hm = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const hms = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+  const mins = (/** @type {number} */ s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
   // What a game has: post-game stats, offer screens read, the companion's screens, what the app picked.
+  /** @type {[string, string, (f: string[]) => boolean][]} */
   const KINDS = [["stats", "Post-game stats", (f) => f.includes("match.json") || f.includes("eog.json")],
     ["reads", "Augment screens read", (f) => f.includes("offers.jsonl")],
     ["pics", "Screenshots", (f) => f.some((n) => n.endsWith(".png"))],
     ["app", "App view recording", (f) => f.includes("screens.jsonl")],
     ["calls", "What the app told you", (f) => f.includes("shown.jsonl")]];
-  const has = (g) => Object.fromEntries(KINDS.map(([k, , t]) => [k, t(g.files ?? [])]));
+  const has = (/** @type {AppReplayGame} */ g) => Object.fromEntries(KINDS.map(([k, , t]) => [k, t(g.files ?? [])]));
 
-  let games = [], current = -1;
+  /** @type {AppReplayGame[]} */
+  let games = [];
+  let current = -1;
   async function loadList() {
     const was = games[current]?.id;
-    status.textContent = "Reading your games…";
+    statusEl.textContent = "Reading your games…";
     try { all = await call("replay_games"); } catch (e) { all = []; }
     await feeds;
     // Every archived game (the old app's archive, replayed through today's app) joins the same list (Nico 2026-11-28:
@@ -159,22 +174,27 @@
     const arch = await archiveGames();
     const mine = new Set(all.map((g) => String(g.id)));
     all = all.concat(arch.filter((g) => !mine.has(String(g.arch))));
-    const who = document.getElementById("who"), pickedChamp = who.value;
-    const seen = [...new Set(all.map((g) => g.champ).filter(Boolean))].map((c) => [c, champ(c).name]).sort((a, b) => a[1].localeCompare(b[1]));
-    who.replaceChildren(new Option("All champions", ""), ...seen.map(([c, n]) => new Option(`${n} (${all.filter((g) => g.champ === c).length})`, c)));
+    const who = $("who"), pickedChamp = who.value;
+    const seen = [...new Set(/** @type {number[]} */ (all.map((g) => g.champ).filter(Boolean)))].map((c) => /** @type {[number, string]} */ ([c, champ(c).name])).sort((a, b) => a[1].localeCompare(b[1]));
+    who.replaceChildren(new Option("All champions", ""), ...seen.map(([c, n]) => new Option(`${n} (${all.filter((g) => g.champ === c).length})`, String(c))));
     who.value = seen.some(([c]) => String(c) === pickedChamp) ? pickedChamp : "";
     renderList(was);
   }
 
   // The archive's game list (main.txt of the older games' page), kept to what the list shows.
+  /** @type {AppReplayGame[] | null} */
   let archCache = null;
+  /** @returns {Promise<AppReplayGame[]>} */
   async function archiveGames() {
     if (archCache) return archCache;
     try {
+      /** @type {string | null} */
       const b64 = await call("replay_history_part", { name: "main.txt" });
       if (!b64) return [];
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      /** @type {{games?: AppArchiveGame[]}} */
       const d = JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+      /** @type {Record<string, number>} */
       const byName = {}; for (const [id, c] of Object.entries(champs)) { byName[c.name.toLowerCase()] = +id; byName[c.alias.toLowerCase()] = +id; }
       const augId = Object.fromEntries(Object.entries(augNames).map(([id, n]) => [n.toLowerCase(), +id]));
       archCache = (d.games ?? []).map((g) => ({ id: "arch-" + g.id, arch: g.id, champ: byName[String(g.champ).toLowerCase()] ?? 0, champName: g.champ,
@@ -183,26 +203,30 @@
     return archCache;
   }
   // Game ids grow with time on a server, so they order games exactly (the archive only knows each game's day).
-  const gid = (g) => Number(g.arch ?? g.id);
-  const byTime = (a, b) => { const x = gid(a), y = gid(b); return Number.isFinite(x) && Number.isFinite(y) ? x - y : (a.at ?? 0) - (b.at ?? 0); };
+  const gid = (/** @type {AppReplayGame} */ g) => Number(g.arch ?? g.id);
+  const byTime = (/** @type {AppReplayGame} */ a, /** @type {AppReplayGame} */ b) => { const x = gid(a), y = gid(b); return Number.isFinite(x) && Number.isFinite(y) ? x - y : (a.at ?? 0) - (b.at ?? 0); };
 
   // Sorting and filters (Nico 2026-11-28), remembered on this PC.
-  const dataCount = (g) => Object.values(has(g)).filter(Boolean).length;
-  const ORDER = { new: (a, b) => (b.id === "current") - (a.id === "current") || byTime(b, a), old: (a, b) => (a.id === "current") - (b.id === "current") || byTime(a, b),
+  const dataCount = (/** @type {AppReplayGame} */ g) => Object.values(has(g)).filter(Boolean).length;
+  /** @type {Record<string, (a: AppReplayGame, b: AppReplayGame) => number>} */
+  const ORDER = { new: (a, b) => Number(b.id === "current") - Number(a.id === "current") || byTime(b, a), old: (a, b) => Number(a.id === "current") - Number(b.id === "current") || byTime(a, b),
     champ: (a, b) => champ(a.champ).name.localeCompare(champ(b.champ).name) || (b.at ?? 0) - (a.at ?? 0),
     data: (a, b) => dataCount(b) - dataCount(a) || (b.at ?? 0) - (a.at ?? 0), long: (a, b) => (b.secs ?? 0) - (a.secs ?? 0), short: (a, b) => (a.secs ?? 1e9) - (b.secs ?? 1e9) };
+  /** @type {Record<string, (g: AppReplayGame) => boolean>} */
   const ONLY = { "": () => true, w: (g) => g.win === true, l: (g) => g.win === false, rec: (g) => !g.arch && (has(g).reads || has(g).app), arch: (g) => !!g.arch, gap: (g) => !g.arch && dataCount(g) < KINDS.length };
-  const sortEl = document.getElementById("sort"), onlyEl = document.getElementById("only"), whoEl = document.getElementById("who");
+  const sortEl = $("sort"), onlyEl = $("only"), whoEl = $("who");
   try { const [a, b] = JSON.parse(localStorage.getItem("replay-sort") || "[]"); if (a in ORDER) sortEl.value = a; if (b in ONLY) onlyEl.value = b; } catch (e) {}
   [sortEl, onlyEl, whoEl].forEach((e) => e.addEventListener("change", () => {
     try { localStorage.setItem("replay-sort", JSON.stringify([sortEl.value, onlyEl.value])); } catch (x) {}
     renderList(games[current]?.id);
   }));
+  /** @type {AppReplayGame[]} */
   let all = [];
+  /** @param {string | undefined} was */
   function renderList(was) {
     games = all.filter((g) => ONLY[onlyEl.value](g) && (!whoEl.value || String(g.champ) === whoEl.value)).sort(ORDER[sortEl.value]);
-    const list = document.getElementById("list"); list.replaceChildren();
-    if (!all.length) { document.getElementById("game").replaceChildren(el("p", "empty", "No games here yet. Each Mayhem game shows up after it ends.")); status.textContent = ""; return; }
+    const list = $("list"); list.replaceChildren();
+    if (!all.length) { $("game").replaceChildren(el("p", "empty", "No games here yet. Each Mayhem game shows up after it ends.")); statusEl.textContent = ""; return; }
     games.forEach((g, i) => {
       const b = el("button", "g"); b.type = "button";
       const mid = el("div"), nm = el("div", "nm");
@@ -217,7 +241,7 @@
       b.addEventListener("click", () => show(i));
       list.append(b);
     });
-    status.textContent = games.length === all.length ? `${all.length} games` : `${games.length} of ${all.length} games`;
+    statusEl.textContent = games.length === all.length ? `${all.length} games` : `${games.length} of ${all.length} games`;
     if (!games.length) { list.append(el("p", "empty", "No games match.")); return; }
     // A refresh keeps the game being watched (and the player's place in it).
     const still = games.findIndex((g) => g.id === was);
@@ -228,8 +252,12 @@
   }
 
   // Rounds from the tracker's lines: each offer screen until it closed, with the app's marks and the true pick.
+  /** @param {AppReplayData} d @param {number[]} truth */
   function rounds(d, truth) {
-    const out = []; let cur = null;
+    /** @type {AppRound[]} */
+    const out = [];
+    /** @type {AppRound | null} */
+    let cur = null;
     for (const e of d.offers) {
       if (!cur) cur = { start: e.t, screens: [], closed: null, marks: [] };
       if (e.offer) cur.screens.push({ t: e.t, cards: e.offer, png: e.png });
@@ -237,11 +265,12 @@
       else if (e.late || e.hud) (cur ?? out[out.length - 1])?.marks.push(e);
     }
     if (cur) out.push(cur);
-    const partials = d.files.filter((n) => n.endsWith("-partial.png")).map((n) => [parseInt(n), n]).sort((a, b) => a[0] - b[0]);
+    const partials = d.files.filter((n) => n.endsWith("-partial.png")).map((n) => /** @type {[number, string]} */ ([parseInt(n), n])).sort((a, b) => a[0] - b[0]);
     let prevEnd = 0;
     return out.map((r) => {
       const end = r.closed ? r.closed.t : r.start;
       const cards = [...new Set([...r.screens.flatMap((s) => s.cards), ...(r.closed?.closed ?? [])])];
+      /** @type {number | null} */
       let marked = r.closed?.pick ?? null;
       for (const m of r.marks) marked = m.hud || m.late || marked;
       const pics = partials.filter(([t]) => prevEnd < t && t <= end + 20000).map(([, n]) => n);
@@ -249,7 +278,9 @@
       return { ...r, end, cards, marked, truth: truth.find((a) => cards.includes(a)) ?? null, partials: pics };
     });
   }
+  /** @param {AppReplayData} d @param {string} kind @param {number} t @param {number} after @param {(v: AppShown) => boolean} [match] @returns {AppShown | null} */
   const shownNear = (d, kind, t, after, match) => {
+    /** @type {AppShown | null} */
     let before = null;
     for (const s of d.shown) {
       const v = s.shown; if (v.kind !== kind || (match && !match(v))) continue;
@@ -260,41 +291,47 @@
   };
 
   // A saved picture, read from this PC only when it scrolls into view.
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target.load(); } }), { rootMargin: "400px" });
+  /** @typedef {HTMLButtonElement & {load: () => Promise<unknown>}} AppShot */
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); /** @type {AppShot} */ (e.target).load(); } }), { rootMargin: "400px" });
+  /** @param {string} id @param {string} name @param {string} alt */
   function shot(id, name, alt) {
-    const b = el("button", "shot"); b.type = "button"; b.setAttribute("aria-label", "Open " + alt + " full size");
+    const b = /** @type {AppShot} */ (el("button", "shot")); b.type = "button"; b.setAttribute("aria-label", "Open " + alt + " full size");
     b.append(el("span", null, "Loading picture…"));
-    b.load = () => (T ? call("replay_png", { id, name }) : Promise.resolve(`png/${encodeURIComponent(id)}/${encodeURIComponent(name)}`)).then((src) => { if (!src) { b.firstChild.textContent = "Picture not saved"; return; } const i = el("img"); i.src = src; i.alt = alt; b.replaceChildren(i); b.onclick = () => { bigimg.src = src; big.showModal(); }; }).catch(() => (b.firstChild.textContent = "Picture not saved"));
+    b.load = () => (T ? /** @type {Promise<string | null>} */ (call("replay_png", { id, name })) : Promise.resolve(`png/${encodeURIComponent(id)}/${encodeURIComponent(name)}`)).then((/** @type {string | null} */ src) => { if (!src) { /** @type {ChildNode} */ (b.firstChild).textContent = "Picture not saved"; return; } const i = el("img"); i.src = src; i.alt = alt; b.replaceChildren(i); b.onclick = () => { bigimg.src = src; big.showModal(); }; }).catch(() => (/** @type {ChildNode} */ (b.firstChild).textContent = "Picture not saved"));
     seen.observe(b);
     return b;
   }
 
   // The companion as it looked: its recorded screens played into the real page, which runs cut off from the app.
+  /** @param {AppScreenLine[]} lines */
   function player(lines) {
     const box = el("details", "player"); box.append(el("summary", null, "What the app showed (play the game back)"));
     const frame = el("iframe"); frame.title = "The companion as it looked at this moment";
     const ctl = el("div", "controls"), prev = el("button", null, "◀"), next = el("button", null, "▶"), range = el("input"), time = el("time");
     prev.type = next.type = "button"; prev.setAttribute("aria-label", "Previous screen"); next.setAttribute("aria-label", "Next screen");
-    range.type = "range"; range.min = 0; range.max = lines.length - 1; range.setAttribute("aria-label", "Moment in the game");
+    range.type = "range"; range.min = "0"; range.max = String(lines.length - 1); range.setAttribute("aria-label", "Moment in the game");
     const jump = el("select"); jump.setAttribute("aria-label", "Jump to");
     jump.append(new Option("Jump to…", ""));
     lines.forEach((l, i) => {
       const f = l.js.match(/^window\.(\w+)/)?.[1];
-      if (f === "showPick" && !(lines[i - 1]?.js ?? "").startsWith("window.showPick")) jump.append(new Option(`Champion select ${hms(l.t)}`, i));
-      if (l.js.includes("showOffer(")) jump.append(new Option(`Augment offer ${hms(l.t)}`, i));
-      if (f === "showReview") jump.append(new Option(`Post-game review ${hms(l.t)}`, i));
+      if (f === "showPick" && !(lines[i - 1]?.js ?? "").startsWith("window.showPick")) jump.append(new Option(`Champion select ${hms(l.t)}`, String(i)));
+      if (l.js.includes("showOffer(")) jump.append(new Option(`Augment offer ${hms(l.t)}`, String(i)));
+      if (f === "showReview") jump.append(new Option(`Post-game review ${hms(l.t)}`, String(i)));
     });
     ctl.append(prev, range, next, time, jump);
     box.append(ctl, frame);
-    let applied = -1, target = 0, ready = null;
+    let applied = -1, target = 0;
+    /** @type {Promise<unknown> | null} */
+    let ready = null;
     const start = () => { applied = -1; ready = new Promise((ok) => { frame.onload = ok; }); frame.src = "companion.html?replay"; };
-    const gameClock = (js) => { const m = js.match(/"t":(\d+(?:\.\d+)?)/); return m && js.startsWith("window.showGame") ? ` · game ${mins(+m[1])}` : ""; };
+    const gameClock = (/** @type {string} */ js) => { const m = js.match(/"t":(\d+(?:\.\d+)?)/); return m && js.startsWith("window.showGame") ? ` · game ${mins(+m[1])}` : ""; };
+    /** @param {number} i */
     async function go(i) {
-      target = Math.max(0, Math.min(lines.length - 1, i)); range.value = target;
+      target = Math.max(0, Math.min(lines.length - 1, i)); range.value = String(target);
       time.textContent = hms(lines[target].t) + gameClock(lines[target].js);
       if (target < applied) start();
       await ready; if (target !== +range.value) return;
-      const w = frame.contentWindow;
+      const w = /** @type {Window & typeof globalThis} */ (frame.contentWindow);
       for (let k = applied + 1; k <= target; k++) { try { w.eval(lines[k].js); } catch (e) {} }
       applied = target;
     }
@@ -307,14 +344,16 @@
     return box;
   }
 
+  /** @param {number} i */
   async function show(i) {
     current = i;
-    const g = games[i], root = document.getElementById("game");
+    const g = games[i], root = $("game");
     [...document.querySelectorAll(".g")].forEach((c, k) => c.setAttribute("aria-pressed", String(k === i)));
     try { localStorage.setItem("replay-game", g.id); } catch (e) {}
-    root.hidden = !!g.arch; document.getElementById("older").hidden = !g.arch;
+    root.hidden = !!g.arch; $("older").hidden = !g.arch;
     if (g.arch) { showArchived(g.arch); return; }
     root.replaceChildren(el("p", "empty", "Loading…"));
+    /** @type {AppReplayData | null} */
     let d; try { d = await call("replay_game", { id: g.id }); } catch (e) { d = null; }
     if (current !== i) return;
     if (!d) { root.replaceChildren(el("p", "empty", "This game's files couldn't be read.")); return; }
@@ -394,11 +433,14 @@
   }
 
   // An archived game: the archive replay page (loaded once, its own list hidden) opened at that game.
+  /** @type {HTMLIFrameElement | null} */
   let olderFrame = null;
+  /** @param {number | string} id */
   async function showArchived(id) {
-    const box = document.getElementById("older");
+    const box = $("older");
     if (!olderFrame) {
       box.replaceChildren(el("p", "empty", "Loading the archive (the first time downloads it)…"));
+      /** @type {string | null} */
       let html = null; try { html = await call("replay_history"); } catch (e) {}
       if (!html) { box.replaceChildren(el("p", "empty", "The archive isn't downloaded yet. It comes from your private feed; try again in a minute.")); return; }
       // The page asks for its data files (main.txt, then v<n>.txt as games open); here they come from the app.
@@ -409,9 +451,11 @@
     }
     // Its list is ready once the data is in: then open the game through its own picker.
     for (let k = 0; k < 120; k++) {
-      const d = olderFrame.contentDocument, pick = d?.getElementById("pick");
-      if (pick && pick.options.length > 1) {
-        const res = d.getElementById("res"), who = d.getElementById("who"), sort = d.getElementById("sort");
+      // The archive page's own pickers; their change handlers are called with no event, as before.
+      /** @typedef {HTMLSelectElement & {onchange: (() => void) | null}} AppArchivePicker */
+      const d = /** @type {HTMLIFrameElement} */ (olderFrame).contentDocument, pick = /** @type {AppArchivePicker | null | undefined} */ (d?.getElementById("pick"));
+      if (d && pick && pick.options.length > 1) {
+        const res = /** @type {AppArchivePicker} */ (d.getElementById("res")), who = /** @type {AppArchivePicker} */ (d.getElementById("who")), sort = /** @type {AppArchivePicker} */ (d.getElementById("sort"));
         if (![...pick.options].some((o) => o.value === String(id))) { res.value = ""; who.value = ""; sort.onchange?.(); }
         pick.value = String(id); pick.onchange?.();
         return;
@@ -419,8 +463,8 @@
       await new Promise((r) => setTimeout(r, 250));
     }
   }
-  document.getElementById("rand").addEventListener("click", () => { const others = games.map((_, i) => i).filter((i) => i !== current); if (others.length) show(others[Math.floor(Math.random() * others.length)]); });
-  document.getElementById("reload").addEventListener("click", () => loadList());
+  $("rand").addEventListener("click", () => { const others = games.map((_, i) => i).filter((i) => i !== current); if (others.length) show(others[Math.floor(Math.random() * others.length)]); });
+  $("reload").addEventListener("click", () => loadList());
   window.addEventListener("focus", () => { if (Date.now() - (window._lastList ?? 0) > 60000) { window._lastList = Date.now(); loadList(); } });
   window._lastList = Date.now();
   loadList();
