@@ -16,7 +16,11 @@
 
 #include <chrono>
 #include <filesystem>
+#include <functional>
 #include <future>
+#include <memory>
+#include <mutex>
+#include <thread>
 #include <optional>
 #include <string>
 
@@ -24,6 +28,7 @@
 #include "WebView2EnvironmentOptions.h"
 #include "bridge.h"
 #include "engine_host.h"
+#include "sim_review.h"
 
 using Microsoft::WRL::Callback;
 using Microsoft::WRL::ComPtr;
@@ -106,6 +111,26 @@ std::string fetch_live_engine() {
   return deeparam::engine_ok(body, &ver, &err) ? body : std::string();
 }
 std::shared_future<std::string> g_live_engine;
+
+// The post-game review's simulator (owner): loaded on first use from simdata\ next to the exe, runs off the UI thread.
+constexpr UINT WM_POST_SCRIPT = WM_APP + 1;  // lParam: a heap std::string, a script for the companion page
+std::mutex g_sim_mu;
+deeparam::SimReview g_sim;
+
+void sim_compare(const std::string& request, std::function<void(const std::string&)> done) {
+  std::thread([request, done] {
+    std::string answer;
+    {
+      std::lock_guard<std::mutex> lk(g_sim_mu);
+      std::string err;
+      if (!g_sim.ready() && !g_sim.load((exe_dir() / L"simdata").string(), &err))
+        answer = R"({"ok":false,"err":"simulator data missing"})";
+      else
+        answer = g_sim.compare(request);
+    }
+    done(answer);
+  }).detach();
+}
 
 // One window with one WebView2.
 struct Pane {
@@ -244,6 +269,12 @@ void companion_ready(Pane& p) {
             host.owner_pc = owner_pc;
             host.open_site = open_site;
             host.fullscreen = [&p](std::optional<bool> on) { set_full(p, on); };
+            host.sim_compare = sim_compare;
+            // answers that come later run on the UI thread (WebView2 calls only from there)
+            host.post = [hwnd = p.hwnd](const std::string& script) {
+              auto* heap = new std::string(script);
+              if (!PostMessageW(hwnd, WM_POST_SCRIPT, 0, reinterpret_cast<LPARAM>(heap))) delete heap;
+            };
             const std::string reply = deeparam::bridge_handle(narrow(msg), host);
             CoTaskMemFree(msg);
             if (!reply.empty()) sender->ExecuteScript(widen(reply).c_str(), nullptr);
@@ -260,6 +291,11 @@ LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_SIZE:
       if (p) fit(*p);
       return 0;
+    case WM_POST_SCRIPT: {
+      std::unique_ptr<std::string> script(reinterpret_cast<std::string*>(l));
+      if (p && p->view) p->view->ExecuteScript(widen(*script).c_str(), nullptr);
+      return 0;
+    }
     case WM_KEYDOWN:
       // F11/Esc also when only the frame has focus (the page's accelerator handler sees keys only with page focus)
       if (p && w == VK_F11) return set_full(*p, std::nullopt), 0;

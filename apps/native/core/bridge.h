@@ -14,7 +14,14 @@ struct BridgeHost {
   std::function<void(const std::string&)> open_site;    // a site path, already checked by site_path_ok
   std::function<void(std::optional<bool>)> fullscreen;  // companion full screen: on, off, or toggle
   std::function<void(const std::string&)> shown_log;    // one JSON line of what the companion showed (owner)
+  // The post-game review's simulator comparison (owner): runs `request` off the UI thread and calls `done` with the
+  // answer (JSON) when it finishes. Answers that come later reach the page through `post` (a script to run).
+  std::function<void(const std::string& request, std::function<void(const std::string&)> done)> sim_compare;
+  std::function<void(const std::string& script)> post;
 };
+
+// The answer script for call `id`, for answers that come after bridge_handle returned (sim_compare).
+std::string bridge_reply(long long id, bool ok, const std::string& value_json);
 
 // The script every companion page starts with: the invoke stand-in, and the owner switch the page reads.
 std::string bridge_init_script(bool owner);

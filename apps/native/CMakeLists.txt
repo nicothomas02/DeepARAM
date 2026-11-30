@@ -46,9 +46,28 @@ FetchContent_MakeAvailable(json)
 # The engine host can route the engine calls to it (EngineHost::attach_native), so the core links it.
 add_subdirectory(engine)
 
-add_library(deeparam_core STATIC core/engine_host.cpp core/bridge.cpp)
+# The simulator (simulator/src, CMake target mayhem_core, C interface mayhem_capi.h): the post-game review runs it.
+add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../simulator ${CMAKE_CURRENT_BINARY_DIR}/simulator EXCLUDE_FROM_ALL)
+# Its data, note-stripped as the site's WebAssembly build embeds it (MAYHEM_EMBED), next to the programs.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(SIM_DATA_NAMES mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners)
+set(SIM_DATA_DIR ${CMAKE_CURRENT_BINARY_DIR}/simdata)
+set(SIM_DATA_IN "")
+set(SIM_DATA_OUT "")
+foreach(f ${SIM_DATA_NAMES})
+  list(APPEND SIM_DATA_IN ${CMAKE_CURRENT_SOURCE_DIR}/../../simulator/data/${f}.json)
+  list(APPEND SIM_DATA_OUT ${SIM_DATA_DIR}/${f}.json)
+endforeach()
+add_custom_command(OUTPUT ${SIM_DATA_OUT}
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${SIM_DATA_DIR}
+  COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/../../simulator/tools/strip_notes.py ${SIM_DATA_DIR} ${SIM_DATA_IN}
+  DEPENDS ${SIM_DATA_IN})
+add_custom_target(deeparam_simdata DEPENDS ${SIM_DATA_OUT})
+
+add_library(deeparam_core STATIC core/engine_host.cpp core/bridge.cpp core/sim_review.cpp)
 target_include_directories(deeparam_core PUBLIC core)
-target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json deeparam_engine)
+target_link_libraries(deeparam_core PUBLIC qjs nlohmann_json::nlohmann_json deeparam_engine mayhem_core)
+add_dependencies(deeparam_core deeparam_simdata)
 if(DEEPARAM_OWNER)
   target_compile_definitions(deeparam_core PUBLIC DEEPARAM_OWNER=1)
 endif()
@@ -67,6 +86,10 @@ add_test(NAME engine_host COMMAND engine_host_test)
 add_executable(bridge_test tests/bridge_test.cpp)
 target_link_libraries(bridge_test PRIVATE deeparam_core)
 add_test(NAME bridge COMMAND bridge_test)
+add_executable(sim_review_test tests/sim_review_test.cpp)
+target_link_libraries(sim_review_test PRIVATE deeparam_core)
+target_compile_definitions(sim_review_test PRIVATE SIM_DATA="${SIM_DATA_DIR}")
+add_test(NAME sim_review COMMAND sim_review_test)
 
 # The screen readers (stage B): rules and tests build everywhere; capture and OCR on Windows.
 add_subdirectory(readers)
