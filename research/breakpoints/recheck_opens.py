@@ -5,7 +5,10 @@ conv_breakpoints.py --augs opens found the items a held augment opens with damag
 (100 trials). Each entry it kept (opens_rule.py) is replayed here at its own decision with upgrade_timing.py's scoring
 (UT_SCORE=role: five-enemy fights, 4 seeds x 300 trials, the role's fitted weights over damage per fight, time alive, damage
 taken, healing, shielding, heals on allies and CC). An entry stays only if the item still clearly loses without the
-augment and clearly wins with it (mean of 4 seeds past both 1% and twice its seed noise, upgrade_timing.need); alternatives are dropped (not rechecked). Pairs (aug + a second augment) are tested with --pairs.
+augment and clearly wins with it (mean of 4 seeds past both 1% and twice its seed noise, upgrade_timing.need), and, with the
+augment, no item the path buys later anyway clearly beats it at that decision (Nico 2026-11-30: weigh the opportunity cost;
+Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to Blade of the Ruined King, her 6th item). Where
+one does, that item is bought first and the opened item is tried at the next decision. Alternatives are dropped (not rechecked). Pairs (aug + a second augment) are tested with --pairs.
     UT_SCORE=role python3 research/breakpoints/recheck_opens.py [--procs 4] [--reuse]
         -> research/breakpoints/recheck_opens.jsonl, then web/src/data/augment-opens.json rewritten with the survivors
 Estimated (simulator).
@@ -32,15 +35,68 @@ def path_of(cid):
     return boots, core + [x for x in others if x not in core and x in ut.KEY and ut.ROLE.get(x, set()) & want and x not in boots][:3]
 
 
+# The champion's own build items (AramHex: 1,000+ games and 0.5%+ of its games, OWN_ITEM_MIN / OWN_ITEM_SHARE), tear
+# items in their finished form (Nico 2026-11-30: "consider finished seraph's embrace as proper comparison").
+OWN_MIN, OWN_SHARE = 1000, 0.005
+FINISHED = {3003: 3040, 3004: 3042, 3119: 3121}
+LIMITS = [set(g["items"]) for g in json.load(open(os.path.join(ut.ROOT, "web/src/data/item-limits.json"))) if g.get("max") == 1]
+clash = lambda y, items: any(y in g and any(x in g for x in items) for g in LIMITS)
+
+
+def own_items(cid):
+    b = json.load(open(os.path.join(ut.ROOT, "data/cn/builds", f"{cid}.json")))
+    it = b.get("items") or {}
+    boots = {i for r in it.get("boots") or [] for i in r["items"]} | LIMITS[0]
+    rows = sorted(it.get("other") or [], key=lambda r: -r.get("games", 0))
+    out = []
+    for r in rows:
+        i = FINISHED.get(r["items"][0], r["items"][0])
+        if r.get("games", 0) >= OWN_MIN and r.get("pick_rate", 0) >= OWN_SHARE and i in ut.KEY and i not in boots and i not in out: out.append(i)
+    return out
+
+
+def clear(none, ns, with_, ws):
+    return none is not None and with_ is not None and none <= -ut.need(ns) and with_ >= ut.need(ws)
+
+
 def job(e):
+    """The flip at the entry's own decision, then (Nico 2026-11-30 flag review: "weigh opportunity cost of taking item over
+    other options") the opened item, with the augment, against each item the path still buys later. When one of them
+    clearly beats it, that item is bought first and the opened item is tried at the next decision (its planned item then
+    the next one on the path), up to the 5th item. The champion's other own build items are compared too, for review."""
     a, c, o = e
     cid, name = CHAMP[c]
     boots, path = path_of(cid)
-    s = o["slot"]
+    s, aug = o["slot"], AKEY[int(a)]
     if s - 1 >= len(path) or path[s - 1] != o["vs"] or o["item"] not in ut.KEY: return {"aug": a, "champ": c, **o, "skip": "path differs"}
-    base, st = boots + path[: s - 1], ut.STATE[s]
-    (none, ns), (with_, ws) = ut.rel2(name, base, o["item"], o["vs"], st), ut.rel2(name, base, o["item"], o["vs"], st, AKEY[int(a)])
-    return {"aug": a, "champ": c, **o, "none": none, "none_se": ns, "with": with_, "with_se": ws}
+    own = own_items(cid)
+    row, base, vs, tried = {"aug": a, "champ": c, **o}, boots + path[: s - 1], o["vs"], []
+    while s <= 5:
+        st = ut.STATE[s]
+        (none, ns), (with_, ws) = ut.rel2(name, base, o["item"], vs, st), ut.rel2(name, base, o["item"], vs, st, aug)
+        step = {"slot": s, "vs": vs, "none": none, "none_se": ns, "with": with_, "with_se": ws, "own": []}
+        tried.append(step)
+        if not clear(none, ns, with_, ws): break
+        best = None
+        # only items the path buys later anyway decide: dropping the opened item for an item the card never shows would
+        # leave the planned item there, which the opened item beats. Other own items are recorded for review.
+        later = [FINISHED.get(y, y) for y in path if y not in base]
+        for y in later + [y for y in own if y not in later]:
+            if y in base or y in (o["item"], vs) or clash(y, base) or y not in ut.KEY: continue
+            d, se = ut.rel2(name, base, o["item"], y, st, aug, both=True)
+            step["own"].append([y, d, se, y in later])
+            if y in later and d is not None and d <= -ut.need(se) and (best is None or d < best[1]): best = (y, d)
+        if best is None:
+            row.update({"keep_slot": s, "keep_vs": vs, "none": none, "none_se": ns, "with": with_, "with_se": ws}); break
+        step["beaten_by"] = best[0]
+        # the better own item is bought here; the opened item is tried at the next decision against the next planned item
+        base = base + [best[0]]
+        rest = [x for x in path if x not in base and x != o["item"]]
+        if not rest: break
+        vs, s = rest[0], s + 1
+    row["steps"] = tried
+    if "keep_slot" not in row: row.update({k: tried[0][k] for k in ("none", "none_se", "with", "with_se")} if tried else {})
+    return row
 
 
 # Nico 2026-11-29: "Drop essence reaver but reconsider with jg/vuln/ethereal". Essence Reaver stays out of mages'
@@ -64,14 +120,15 @@ if __name__ == "__main__":
                 if i % 25 == 0: print(f"{i + 1}/{len(entries)}", file=sys.stderr, flush=True)
     keep = {}
     for r in rows:
-        if r.get("skip") or r.get("none") is None or r.get("with") is None: continue
+        if r.get("skip"): continue
         if r["item"] % 10000 == ESSENCE_REAVER and r["champ"] in MAGES: continue
-        if r["none"] <= -ut.need(r.get("none_se")) and r["with"] >= ut.need(r.get("with_se")):
-            keep.setdefault(r["aug"], {})[r["champ"]] = {k: r[k] for k in ("slot", "item", "vs")} | {"alts": [], "gain": r["with"]}
+        if r.get("keep_slot"):
+            keep.setdefault(r["aug"], {})[r["champ"]] = {"slot": r["keep_slot"], "item": r["item"], "vs": r["keep_vs"], "alts": [], "gain": r["with"]}
     data["augments"] = keep
     data["about"] = ("Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win "
                      "with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only "
-                     "where five-enemy fights scored by the role's fitted weights agree (recheck_opens.py; simulator, estimated). Pairs "
-                     "real holders contradict are left out.")
+                     "where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there "
+                     "(else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real "
+                     "holders contradict are left out.")
     json.dump(data, open(OPENS, "w"), indent=0, sort_keys=True)
     print(f"kept {sum(len(v) for v in keep.values())} of {len(entries)}", file=sys.stderr)

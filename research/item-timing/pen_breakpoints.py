@@ -6,7 +6,9 @@ core (data/cn/builds core[0]) and boots. At each decision (choosing the 1st to 4
 damage per second of
   base + pen item   vs   base + the core's planned item at that slot
 on a dummy with the enemy team's typical level, health, armor and MR at that moment (archive medians, all players:
-STATE), then sweep the dummy's resist (20 to 250) to find the resist from which the pen item wins at that slot.
+STATE), then sweep the dummy's resist (20 to 250) to find the resist from which the pen item wins at that slot. Items
+whose damage scales with the target's health (Liandry's, Blade of the Ruined King, Voltaic Cyclosword, Eclipse) sweep the
+dummy's max health instead (400 to 8,000).
 Needs the native simulator: make -C simulator mayhem_sim.
     python3 research/item-timing/pen_breakpoints.py [--out research/item-timing/pen_breakpoints.json] [--procs 4]
 Resumes from a partial run (pen_breakpoints.partial.jsonl next to the output) unless --fresh.
@@ -20,7 +22,14 @@ GAME_DATA = ["--game-data", os.environ["SIM_GAME_DATA"]] if os.environ.get("SIM_
 # Archive medians at each legendary decision (owner archive, all ten players, 12k player rows per slot; 2026-11-28):
 # decision for the Nth legendary -> (your level, enemy health, armor, MR)
 STATE = {1: (1, 621, 29.6, 36.4), 2: (6, 1321, 53.0, 44.0), 3: (10, 2068, 75.8, 54.0), 4: (13, 2758, 98.4, 64.0), 5: (16, 3331, 118.4, 73.4), 6: (17, 3725, 132.6, 81.8)}
-PEN = {3135: "mr", 3137: "mr", 8010: "mr", 3036: "armor", 3033: "armor", 6694: "armor", 3302: "armor", 3071: "armor"}  # % pen, plus resist shred (Bloodletter's, Black Cleaver; Nico 2026-11-28)
+PEN = {3135: "mr", 3137: "mr", 8010: "mr", 3036: "armor", 3033: "armor", 6694: "armor", 3302: "armor", 3071: "armor",  # % pen, plus resist shred (Bloodletter's, Black Cleaver; Nico 2026-11-28)
+       # damage from the enemy's max or current health (Nico 2026-11-30: "Liandry should be treated like pen items by looking
+       # for breakpoints based on enemy champs' max health. See if any other items aren't doing this that should"): the
+       # simulator's items whose damage scales with the target's health (Liandry's burn, Blade of the Ruined King's and
+       # Voltaic Cyclosword's current-health hits, Eclipse's max-health proc). Kraken Slayer (missing health) and The
+       # Collector (execute) grow with damage already dealt, not with a tankier target, so they stay out.
+       6653: "hp", 3153: "hp", 6699: "hp", 6692: "hp"}
+HP_SWEEP = range(400, 8001, 200)  # enemy max health swept for "hp" items (the slots' typical health runs 621 to 3,725)
 lst = json.loads(subprocess.run([SIM, "--list", "--json"], capture_output=True, text=True, cwd=os.path.dirname(SIM)).stdout)
 KEY = {i["id"]: i["key"] for i in lst["items"] if i.get("modeled")}
 ROLE = {i["id"]: set(i.get("roles") or [i.get("role")]) for i in lst["items"]}
@@ -49,7 +58,7 @@ def pairs():
         # other items of the pen item's damage type (data/cn/builds 'other', by games; Nico 2026-11-28: "What about
         # 5th and 6th?")
         def later(pen, base):
-            want = AP if PEN[pen] == "mr" else AD
+            want = AP if ROLE.get(pen, set()) & AP else AD
             out = []
             for r in sorted(it.get("other") or [], key=lambda r: -r.get("games", 0)):
                 x = r["items"][0]
@@ -75,9 +84,9 @@ def job(args):
         a, p = dps(champ, base + [core[s - 1]], lvl, hp, ar, mr), dps(champ, base + [pen], lvl, hp, ar, mr)
         if a and p: r["slots"][s] = round(100 * (p / a - 1), 1)
         win = None
-        for x in range(20, 260, 10):
-            ar2, mr2 = (x, mr) if stat == "armor" else (ar, x)
-            a, p = dps(champ, base + [core[s - 1]], lvl, hp, ar2, mr2), dps(champ, base + [pen], lvl, hp, ar2, mr2)
+        for x in (HP_SWEEP if stat == "hp" else range(20, 260, 10)):
+            hp2, ar2, mr2 = (x, ar, mr) if stat == "hp" else ((hp, x, mr) if stat == "armor" else (hp, ar, x))
+            a, p = dps(champ, base + [core[s - 1]], lvl, hp2, ar2, mr2), dps(champ, base + [pen], lvl, hp2, ar2, mr2)
             if a and p and p >= a: win = x; break
         r["wins_from"][s] = win
     r["wins_2nd_from_resist"] = r["wins_from"].get(2)

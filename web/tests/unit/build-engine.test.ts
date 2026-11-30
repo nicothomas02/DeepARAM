@@ -769,9 +769,10 @@ describe("build engine", () => {
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const tanks = ["Galio", "Malphite", "Ornn", "Sion", "Braum"].map((c) => ({ champ: c, items: [2504, 3065, 3075, 3143], level: 9 }));
     const squishy = ["Lux", "Ezreal", "Jinx", "Ahri", "Sona"].map((c) => ({ champ: c, items: [], level: 9 }));
-    const PENS = [3135, 3137, 8010, 3036, 3033, 6694, 3302, 3071];
+    // pen and shred, plus damage from the target's health (Liandry's, BotRK, Voltaic, Eclipse; Nico 2026-11-30)
+    const PENS = [3135, 3137, 8010, 3036, 3033, 6694, 3302, 3071, 6653, 3153, 6699, 6692];
     const ORD = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
-    const seen = { earlier: 0, later: 0, mr: 0, armor: 0 };
+    const seen = { earlier: 0, later: 0, mr: 0, armor: 0, health: 0 };
     for (const c of champs) {
       const at = (enemies: typeof tanks, items: number[] = []) => plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: c.id, items, enemies, level: 9 }, taken: [] });
       const legs = (p: ReturnType<typeof at>) => p.path.map((x) => ownedId(itemId(x.icon))).filter((i) => !k.boots.includes(i));
@@ -786,10 +787,11 @@ describe("build engine", () => {
         const named = [...why.matchAll(/(1st|2nd|3rd|4th|5th|6th)/g)].map((m) => m[1]).at(-1)!;
         expect(legs(p).indexOf(ownedId(itemId(p.path[i].icon))) + 1, `${c.id}: ${why}`).toBe(ORD.indexOf(named) + 1);
         seen[/only about/.test(why) ? "later" : "earlier"]++;
-        seen[/armor/.test(why) ? "armor" : "mr"]++;
+        seen[/armor/.test(why) ? "armor" : /health/.test(why) ? "health" : "mr"]++;
       }
     }
     expect(seen.earlier).toBeGreaterThan(0);
+    expect(seen.health).toBeGreaterThan(0);
     expect(seen.mr).toBeGreaterThan(0);
     expect(seen.armor).toBeGreaterThan(0);
   }, 60_000);
