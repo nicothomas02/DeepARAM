@@ -39,7 +39,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.56";
+export const ENGINE_VERSION = "1.4.57";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -148,6 +148,7 @@ export const RULES: Record<string, Rule> = {
   offerWeights: { source: "data", on: true, why: "Estimated. Captures 2026-11-28 (232 cards read on 60 screens, 20 games): offered cards sit above the champion's average augment (+0.76 +- 0.20 pts, pick-rate percentile 0.57 +- 0.02 where an even draw gives 0.50; augments under 0.2% of the champion's picks came up 7 times vs 13 expected, over 3% 99 vs 80), so the game draws from a smaller or weighted pool than the full champion list (no Riot source gives weights; a secondhand report says ability augments are filtered per champion). Each augment's chance in a reroll draw, and as a combo partner still to come (partnerOdds), is 1 + 0.84 x (its pick-rate percentile at that tier - 0.5), the line that matches the 0.57 mean. Needs the caller to pass champ. Nico chose 2026-11-28 (card: 'Turn it on, marked estimated')." },
   rerollAll: { source: "game data", on: true, why: "Every card you won't take gets Reroll: each card can be rerolled once (wiki) and you keep the best card either way, so a reroll of any other card can only help (expected best of the screen never drops). The best card gets Reroll only when the average reroll at its rarity beats it by the minimum gain, else Take. Nico 2026-11-27: use all rerolls possible unless rerolling a good augment is estimated to be worse." },
   swapsInPath: { source: "data", on: true, why: "A swap goes into the path itself, so Next and the parts to buy follow it: the item it clashes or substitutes with (or the last open one) drops out, and the swap takes the legendary slot its buyers usually buy it in (median slot, all champions, 30+ buyers in the archive's purchase timelines, all ten players), the items between it and the dropped one shifting a place. Already past that slot, it is the next buy. Nico asked for it 2026-11-28 (replace in the path, or push the rest back, whichever the reason supports)." },
+  swapOwnAugment: { source: "data", on: true, why: "swapKeepsPulled keeps an open item another augment you took calls for; the swap's own augment calling for it counts only when that item is a confirmed pair of the augment (data/augment-items.json) that more holders follow than the swap, or an augment's weaker item blocks its strongest one. Practice game self-play 2026-11-30: Leona, Shen and Rell with Armored Impact kept Jak'Sho (one of Armored Impact's lean-in items) and Thornmail (its confirmed pair, 64% of holders vs 30%) stayed an option in 129 of 319 moments; Nico 2026-11-29: \"Armored impact makes sense with thornmail\"." },
   swapKeepsPulled: { source: "data", on: true, why: "An augment's swap that clashes or substitutes with nothing takes the last open slot whose item no other augment you took calls for (augment pairs, quests, converters, archive pulls); with none, it stays an option. Real replay 2026-11-28: Shen with Armored Impact lost Thornmail to an estimated Jak'Sho swap." },
   swapLastSlot: { source: "assumption", on: true, why: "A swap that clashes or substitutes with nothing replaces the last open slot. Display rule, Nico approved 2026-11-23." },
   shopTips: { source: "assumption", on: true, why: "Sell tip at 6 full slots (Stat Bonus takes none; not when you hold a part of the next item): a starter or stray part first, then a finished item off the path; buy-now names the priciest affordable part. Nico approved 2026-11-23." },
@@ -2073,14 +2074,16 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // Zhonya's it rushed).
   // an item a held augment opens on this champion (augmentOpens)
   const opens = (i: number) => RULES.augmentOpens.on && taken.some((a) => { const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)]; return !!o && [o.item, ...o.alts].includes(ownedId(i)); });
-  const augPulled = (i: number) => {
+  // `but`: augments left out (swapKeepsPulled asks whether another augment calls for the item)
+  const augPulled = (i: number, but: number[] = []) => {
     const id = ownedId(i);
-    if (opens(id)) return true;
-    if (RULES.destinyFirst.on && taken.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
-    if (taken.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || (RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id))
+    const held = but.length ? taken.filter((a) => !but.includes(a) && !but.includes(a + 1000) && !but.includes(a - 1000)) : taken;
+    if (RULES.augmentOpens.on && held.some((a) => { const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)]; return !!o && [o.item, ...o.alts].includes(id); })) return true;
+    if (RULES.destinyFirst.on && held.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
+    if (held.some((a) => QUEST_ITEMS[a]?.includes(id) || QUEST_REWARDS[a] === id || (RULES.converterItems.on && !!CONVERTERS[String(a)]?.on && CONVERTERS[String(a)].items.includes(id))
       || (RULES.leanIn.on && !!LEAN_IN[String(a)]?.scaling && LEAN_IN[String(a)].items.includes(id))
       || (RULES.augmentItems.on && AUGMENT_ITEMS.some((x) => x.augment === a && ownedId(x.item) === id)))) return true;
-    return RULES.augmentShift.on && taken.length > 0 && shiftOf(taken, id).build >= SHIFT_SWAP_MIN;
+    return RULES.augmentShift.on && held.length > 0 && shiftOf(held, id).build >= SHIFT_SWAP_MIN;
   };
   let forced: { style: string; because: string; magic: boolean; type?: "ap" | "ad" } | null = null;
   if (RULES.ownedReplan.on && k && picks) {
@@ -2835,7 +2838,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   const isPen = (it: Named) => !!penWhy && ownedId(itemId(it.icon)) === penNow?.id;
   const lit = path.map((it) => ({ item: it, why: isPen(it) ? penWhy : reason(it)?.why ?? "" })).filter((x) => x.why);
   const open = rest.filter((it) => !isOwned(it) && it !== next[0]);
-  const target = (id: number, taken0: Set<Named>, aug = false): Named | null => {
+  const target = (id: number, taken0: Set<Named>, aug = false, by: number[] = []): Named | null => {
     const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
     const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
     if (clash) return clash;
@@ -2852,7 +2855,13 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // calls for (swapKeepsPulled): Shen with Armored Impact (Thornmail, 64% of holders) and Tank Engine lost Thornmail
     // to an estimated Jak'Sho swap while holding Bramble Vest (real replay 2026-11-28); that swap stays an option
     if (RULES.swapKeepsPulled.on && aug) {
-      const keep = free.find((p) => !augPulled(itemId(p.icon)));
+      // ...another augment: the swap's own augment calling for an open item keeps it only when that item is a
+      // confirmed pair of the augment followed more than the swap (swapOwnAugment)
+      const own = RULES.swapOwnAugment.on && RULES.augmentItems.on ? by : [];
+      const pairOf = (i: number) => Math.max(0, ...AUGMENT_ITEMS.filter((x) => own.some((a) => x.augment === a || x.augment === a + 1000 || x.augment === a - 1000) && ownedId(x.item) === ownedId(i)).map((x) => x.rate));
+      const kept = (p: Named) => augPulled(itemId(p.icon), own) || pairOf(itemId(p.icon)) > pairOf(id);
+      const keep = free.find((p) => !kept(p));
+      if (own.length && keep !== free.find((p) => !augPulled(itemId(p.icon)))) applied("swapOwnAugment");
       if (keep !== free[0]) applied("swapKeepsPulled");
       return keep ?? null;
     }
@@ -2886,7 +2895,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     // an augment's swap must fit the kit too (kitFit: Manamune with ADAPt on Katarina, who has no mana)
     if (it.aug && !it.proven && !it.kit && !kitFit(id)) { applied("kitFit"); continue; }
     if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
-      const r = target(id, claimed, !!it.aug && !it.proven && !it.kit);
+      const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, (it as Situational).augments ?? []);
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
       if (it.proven) applied("provenCounters");

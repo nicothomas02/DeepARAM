@@ -507,6 +507,25 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
   it("Leona, Gnar, Shen and Braum build Thornmail with it", { timeout: 60000 }, async () => {
     for (const c of ["Leona", "Gnar", "Shen", "Braum"]) expect(await ids(c), c).toContain(THORNMAIL);
   });
+  it("Armored Impact's own lean-in item (Jak'Sho) doesn't keep its confirmed pair out (swapOwnAugment)", { timeout: 60000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Leona")!;
+    const game = { champ: "Leona", items: [3084, 3047, 3083, 2502], level: 12, t: 600 };
+    const run = () => E.plan({ champ: c, kinds: k, picks, fit, game, taken: [ARMORED, 1404, 1375] }).path.map((x) => E.itemId(x.icon));
+    expect(run()).toContain(THORNMAIL);
+    E.RULES.swapOwnAugment.on = false;
+    try {
+      expect(run()).not.toContain(THORNMAIL);
+    } finally {
+      E.RULES.swapOwnAugment.on = true;
+    }
+  });
+  it("...but the augment's confirmed pair still isn't swapped out for its estimated pull (Taric keeps Thornmail)", { timeout: 60000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Taric")!;
+    const ids = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Taric", items: [], level: 10, t: 600 }, taken: [ARMORED] }).path.map((x) => E.itemId(x.icon));
+    expect(ids).toContain(THORNMAIL);
+  });
   it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
     const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;
     expect(E.pairFits(p, { ap: 0.67, ad: 0.33 })).toBeNull();
