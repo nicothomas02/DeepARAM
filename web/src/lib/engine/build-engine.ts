@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.63";
+export const ENGINE_VERSION = "1.4.64";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -160,6 +160,7 @@ export const RULES: Record<string, Rule> = {
   augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
   augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
   shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
+  counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
   countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
   firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
   lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
@@ -276,7 +277,9 @@ export type GameState = {
   /** Augments on offer right now (the cards on screen). */
   offer?: number[];
   /** Your teammates: champion and level (for Ornn's Masterwork upgrades). */
-  allies?: { champ: string; level: number }[];
+  /** items: what each ally holds, when the app reads it (Live Client Data lists every player's items); counterInCore
+   *  uses it to skip anti-heal an ally already brings. */
+  allies?: { champ: string; level: number; items?: number[] }[];
   enemies?: Enemy[];
   level?: number;
   /** Skill points in Q, W, E, R. */
@@ -1059,6 +1062,8 @@ const TANKY = new Set(["Vanguard", "Warden", "Juggernaut"]);
 const BURSTY = new Set(["Burst", "Assassin"]);
 const CATCH = new Set(["Catcher", "Vanguard"]);
 // Life steal / omnivamp / big self-heal items, and shield or heal-and-shield-power items (PC 1.22.0).
+/** Grievous Wounds items: Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon, Oblivion Orb, Chempunk Chainsword. */
+export const ANTI_HEAL = new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
 export const SUSTAIN_ITEMS = new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
 /** Enemy augments with a shield big enough to light Shield Reaver items (shieldAugments): Big Brain (300% AP, lasts
  *  until broken, back every 70 s) and Don't Change the Channel (a shield every second of channelling). */
@@ -2978,6 +2983,18 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
   // replacement when that is the dropped item's slot, else the rest of the build moves back or forward. Past that
   // slot already, it's the next buy. Items without enough buyers take the dropped item's place.
   const swapAt = new Map<Named, string>();
+  // counterInCore: what an augment's item answers in this game, "" when nothing (rule text above)
+  const counterNow = (id: number): string => {
+    if (!RULES.counterInCore.on || !k) return "";
+    const foes = (game.enemies ?? []).filter((e) => e.champ);
+    const arch = (c: string) => fit?.champions?.[keyIn(fit.champions, c) ?? ""]?.[1] ?? [];
+    const marksmen = foes.filter((e) => arch(e.champ).includes("Marksman")).length;
+    if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
+    const healers = foes.filter((e) => e.items.some((i) => SUSTAIN_ITEMS.has(base(i)))).length;
+    const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base(i))));
+    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally has anti-heal yet.`;
+    return "";
+  };
   if (RULES.swapsInPath.on) {
     const core0 = new Set(coreItems);
     for (const s of swaps) {
@@ -2996,12 +3013,20 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
       at = Math.max(at, ...path.map((p, j) => (isOwned(p) ? j + 1 : 0)));
       // augmentItemsEarly: an augment's swap takes a core place only when the augment's holders build it earlier
       // (the rush's early bar); otherwise it waits until the core is done, like any item without that evidence
-      if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size) {
+      // counterInCore: an augment's item that also answers this game takes a core place (rule text above)
+      const answers = s.kind === "augment" ? counterNow(ownedId(id)) : "";
+      if (s.kind === "augment" && RULES.augmentItemsEarly.on && at < core0.size && !answers) {
         const early = ((s.item as Situational).augments ?? []).some((a) => { const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(Number(a) + 1000)] ?? {})[String(ownedId(id))]; return !!v && rushPass(Number(a), ownedId(id), v); });
         if (!early) { at = Math.min(core0.size, path.length); applied("augmentItemsEarly"); }
       }
+      if (answers) {
+        // past the core: it takes the core's last place you haven't bought, that item moving just past it
+        const last = [...path.keys()].slice(0, Math.min(core0.size, path.length)).reverse().find((j) => !isOwned(path[j]) && !bootIds.has(itemId(path[j].icon)));
+        if (at >= core0.size && last !== undefined && last >= Math.max(0, ...path.map((p, j) => (isOwned(p) ? j + 1 : 0)))) at = last;
+        if (at < core0.size) applied("counterInCore");
+      }
       path.splice(at, 0, item);
-      swapAt.set(item, `${s.why} Instead of ${s.replaces.name}.`);
+      swapAt.set(item, `${s.why}${answers ? ` ${answers}` : ""} Instead of ${s.replaces.name}.`);
       s.at = at;
       applied("swapsInPath");
     }

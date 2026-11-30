@@ -102,6 +102,9 @@ const char* measured_switch(double id) { return id == 1029 ? "onhit" : nullptr; 
 
 }  // namespace
 
+/** SUSTAIN_ITEMS.has(id) (counterInCore's healer count, plan.cpp). */
+bool is_sustain_item(double id) { return SUSTAIN_ITEMS.has(id); }
+
 // ---------------------------------------------------------------------------------------------------------------
 // Enemy team
 
