@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% всевампиризма",
  "+1 level and +1 level cap": "+1 уровень и +1 к макс. уровню",
  "+30 health per level": "+30 здоровья за уровень",
- "+40% attack speed and +20 ability haste": "+40% скорости атаки и +20 ускорения умений"
+ "+40% attack speed and +20 ability haste": "+40% скорости атаки и +20 ускорения умений",
+ "Champions it helps most": "Чемпионы, которым он помогает больше всего",
+ "Best sticker for this champion": "Лучшая наклейка для этого чемпиона",
+ "Best": "Лучшая",
+ "Show fewer": "Свернуть",
+ "Show all {n}": "Показать все {n}",
+ "Worth the same on every champion: {pts}": "Одинаково ценна для всех чемпионов: {pts}"
 }

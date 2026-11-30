@@ -26,7 +26,10 @@ def pct(vals):
 champ = {str(v["champion_id"]): dict(v, id=k) for k, v in s.items()}
 keys = [cid for cid, x in r.items() if x["games"] >= MIN_GAMES and cid in champ]
 low = sorted(champ[cid]["name"] for cid in champ if cid not in keys)
-fac = {cid: (0.7 if champ[cid]["ranged"] else 1.0) for cid in keys}  # Shield Reaver 35% ranged vs 50% melee (item bin)
+# Shield Reaver 35% ranged vs 50% melee (item bin). fang_apply.py counts the form each hit was dealt in (Gnar,
+# Jayce, Nidalee, Elise forms, Kayle ranged from 6, Draw Your Sword); without it, the base attack type is used.
+FA = json.load(open("fang_apply.json")) if os.path.exists("fang_apply.json") else {}
+fac = {cid: FA[cid]["factor"] if cid in FA else (0.7 if champ[cid]["ranged"] else 1.0) for cid in keys}
 reach = {cid: r[cid]["reach"] for cid in keys}
 ah = pct(reach); fg = pct({cid: reach[cid] * fac[cid] for cid in keys})
 sd_ah = collections.defaultdict(list); sd_fg = collections.defaultdict(list)
@@ -46,7 +49,8 @@ for cid in keys:
         reach=round(x["reach"], 3), hits_per_death=round(x["entries_per_hit"], 1),
         phys_share=round(x["phys_share"], 2), magic_share=round(x["magic_share"], 2),
         antiheal=round(ah[cid]), antiheal_sd=round(statistics.pstdev(sd_ah[cid]), 1),
-        fang=round(fg[cid]), fang_sd=round(statistics.pstdev(sd_fg[cid]), 1),
+        fang=round(fg[cid]), fang_sd=round(statistics.pstdev(sd_fg[cid]), 1), fang_factor=round(fac[cid], 3),
+        melee_share=FA[cid]["melee_share"] if cid in FA else None, ability_only=round(FA[cid]["ability_only"], 2) if cid in FA else None,
         item=item, item_buy=round(gwb.get(item, 0), 3) if item else 0, fang_buy=round(c.get(6695, 0) / n, 3) if n else 0,
         sim_uptime=round(v["any"]["team"], 2) if v["parse_quality"] == "good" else None, sim_touched=round(v["any"]["touched"], 1),
         hit_distance=round(v["dist"]) if v["dist"] else None))

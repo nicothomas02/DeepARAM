@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% wszechwampiryzmu",
  "+1 level and +1 level cap": "+1 poziom i +1 maks. poziom",
  "+30 health per level": "+30 zdrowia na poziom",
- "+40% attack speed and +20 ability haste": "+40% prędkości ataku i +20 przyspieszenia umiejętności"
+ "+40% attack speed and +20 ability haste": "+40% prędkości ataku i +20 przyspieszenia umiejętności",
+ "Champions it helps most": "Bohaterowie, którym pomaga najbardziej",
+ "Best sticker for this champion": "Najlepsza naklejka dla tego bohatera",
+ "Best": "Najlepsza",
+ "Show fewer": "Pokaż mniej",
+ "Show all {n}": "Pokaż wszystkie {n}",
+ "Worth the same on every champion: {pts}": "Tyle samo wart na każdym bohaterze: {pts}"
 }

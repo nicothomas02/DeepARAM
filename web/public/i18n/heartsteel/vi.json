@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% hút máu toàn phần",
  "+1 level and +1 level cap": "+1 cấp và +1 giới hạn cấp",
  "+30 health per level": "+30 máu mỗi cấp",
- "+40% attack speed and +20 ability haste": "+40% tốc độ đánh và +20 điểm hồi kỹ năng"
+ "+40% attack speed and +20 ability haste": "+40% tốc độ đánh và +20 điểm hồi kỹ năng",
+ "Champions it helps most": "Tướng được lợi nhiều nhất",
+ "Best sticker for this champion": "Nhãn dán tốt nhất cho tướng này",
+ "Best": "Tốt nhất",
+ "Show fewer": "Thu gọn",
+ "Show all {n}": "Hiện tất cả {n}",
+ "Worth the same on every champion: {pts}": "Giá trị như nhau với mọi tướng: {pts}"
 }

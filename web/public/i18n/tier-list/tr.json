@@ -118,5 +118,6 @@
  "Top 10": "İlk 10",
  "Bottom 10": "Son 10",
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Gerçek maçlarda her şampiyonun hasarının rakiplere ölmeden önce ne sıklıkla ulaştığına göre sıralandı. Yılan Dişi yalnızca fiziksel hasar veren şampiyonları sayar ve yakın dövüş şampiyonları kalkanları daha çok azaltır (%35'e karşı %50).",
- "Add your teammates above to see who should build them.": "Kimin alması gerektiğini görmek için yukarıya takım arkadaşlarını ekle."
+ "Add your teammates above to see who should build them.": "Kimin alması gerektiğini görmek için yukarıya takım arkadaşlarını ekle.",
+ "Draw Your Sword makes a ranged champion count as melee.": "Çek Kılıcını!, menzilli bir şampiyonu yakın dövüşçü sayar."
 }

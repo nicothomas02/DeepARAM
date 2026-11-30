@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.58";
+export const ENGINE_VERSION = "1.4.59";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -112,6 +112,7 @@ export const RULES: Record<string, Rule> = {
   slotFirst: { source: "game data", on: true, why: "Weapon of Destiny (when you take it), King Me (when you first enter the enemy gate) and Ornn's Masterwork (his own item at level 13; an ally's when he forges for them at levels 14-17) each upgrade the first eligible Legendary in slots 1-6 (wiki). The cue says which item to move to slot 1: for Weapon of Destiny the champion's best Weapon item (AramHex); for King Me and Ornn, estimated, the earliest item of your build path you own (+1,000 gold of stats goes on your most important item). Weapon of Destiny is only offered on the first two regular screens (archive: 136 of 136 picks outside random draws; never seen on K/DA's or Superfans' extra picks, estimated), so its cue only shows while it is on offer. Nico chose 2026-11-24." },
   hasteMath: { source: "game data", on: true, why: "Cooldowns shorten by haste / (100 + haste): a note, not advice." },
   ownedOffPath: { source: "game data", on: true, why: "A finished item you bought that isn't in the path takes the first open later slot (else the place of an unbought item it can't be owned with, else the last unbought one), so the path shows what you own and never more than six items (2026-11-27 replay: 12% of moments listed too many)." },
+  stickToType: { source: "data", on: true, why: "Once two or more finished items you own are of one damage type and none of the other, the path's unbought items of the other type give way to the champion's own items of that type (its players' buys, at least TYPE_MIN of them; never a pooled build). Nico 2026-11-30 (flag review 24-31): \"should stick to one path\", with exceptions for ADAPt and escAPADe (they convert one type into the other) and for random items (Pandora's Box, Transmutes). Replay 2026-11-30, every 4th minute of 1,268 archived games: 319 moments in 189 games mixed types this way (AP Miss Fortune told to finish Infinity Edge, AP Graves The Collector, AP Kog'Maw Blade of the Ruined King)." },
   ownedReplan: { source: "data", on: true, why: "Buying off the path re-plans what's left, like a build-changing augment (Nico approved 2026-11-24, replay QA: 'Next' stuck on Malignance for 19 minutes). Owning n finished items means the path's first n should be bought: one of those you skipped (for an item later in the path or off it) moves behind the rest, so Next moves on after the first buy that skips it (replay audit: Next stuck 8+ min with 3,500+ gold in 103 moments); boots too once bought past without starting them; two off-path items of the other damage type (one gets the sellMismatch tip: doubling down after one off-type buy lowers team damage share, archive) switch the rest of the build to the class-wide style build (AramHex, all champions) holding most of what you own. Generic evidence, no item or champion rules (Nico 2026-11-28): each off-path finished item of the other type and each augment after which players build that type (augmentTypeSwitch) counts; once they outnumber the path items you own, the build switches (archive: 64% of off-type first legendaries are followed by another of that type)." },
   upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
   simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
@@ -2280,6 +2281,47 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     }
     if (over > done) applied("critOvercapWorth");
   }
+  // stickToType (Nico 2026-11-30, flag review 24-31: "should stick to one path"): once two or more finished items you own
+  // are of one damage type and none of the other, the path's unbought items of the other type give way to the
+  // champion's own items of the owned type (ownBuild: its players' buys of that type, at least TYPE_MIN of them, never
+  // a pooled build). Replay 2026-11-30, every 4th minute of 1,268 archived games: AP Miss Fortune (Liandry's, Luden's)
+  // was told to finish Lord Dominik's, Bloodthirster and Infinity Edge, AP Graves Collector and Infinity Edge, AP
+  // Kog'Maw Blade of the Ruined King (319 moments in 189 games). Exceptions (Nico): ADAPt and escAPADe convert one type
+  // into the other, and items from Pandora's Box or a Transmute are random, not a choice.
+  const typeWhy = new Map<Named, string>();
+  if (RULES.stickToType.on && k && picks && !picked.style && !taken.some((a) => TO_AP.has(a) || TO_AD.has(a) || TRANSMUTE[a])) {
+    const tg = (i: number) => k.items[String(i)] ?? [];
+    const pureOf = (i: number) => (tg(i).includes("ap") && !tg(i).includes("ad") ? "ap" : tg(i).includes("ad") && !tg(i).includes("ap") ? "ad" : "");
+    const legend = (i: number) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i);
+    const types = [...owned].filter(legend).map(pureOf).filter(Boolean);
+    const commit = types.length >= 2 && types.every((x) => x === types[0]) ? (types[0] as "ap" | "ad") : null;
+    const wrong = commit ? [...build.keys()].filter((j) => { const id = ownedId(itemId(build[j].icon)); return !owned.has(id) && legend(id) && !!pureOf(id) && pureOf(id) !== commit; }) : [];
+    const ob = wrong.length ? ownBuild(champ0?.bought, picks, k, rules, { type: commit! }) : null;
+    if (ob) {
+      // only items of the champion's own build styles that hold what you own, the ones holding most of it first (on-hit
+      // Udyr's Blade of the Ruined King and Trinity Force lead to his on-hit list, not his most bought AD items; ownBuild
+      // above only checks that its players build the type at all); a crit item only when you own crit (else no crit
+      // source). Nothing fits: the item stays.
+      const ck = keyIn(picks.builds, game.champ);
+      const lists = (ck ? picks.builds![ck] : []).map((x) => [...x[3], ...x[4]].map(base))
+        .map((l) => ({ l, hit: l.filter((i) => owned.has(i)).length })).filter((x) => x.hit > 0).sort((x, y) => y.hit - x.hit).flatMap((x) => x.l);
+      const critOwned = [...owned].some((i) => tg(i).includes("crit"));
+      const cands = lists.filter((c) => legend(c) && pureOf(c) === commit && (critOwned || !tg(c).includes("crit")));
+      const prefix = (build.find((it) => it.icon)?.icon ?? "").replace(/\d+\.png$/, "");
+      const name = commit === "ap" ? "AP" : "AD";
+      for (const j of wrong) {
+        const ids = build.map((it) => ownedId(itemId(it.icon)));
+        const id = cands.find((c) => !ids.includes(c) && !owned.has(c) && ![...owned, ...ids].some((o) => rules.clash(o, c)));
+        if (!id) continue;
+        const was = build[j], it: Named = { name: k.recipes[id][0], icon: `${prefix}${220000 + id}.png` };
+        const row = slotRows?.find((r) => r.it === was || itemId(r.it.icon) === itemId(was.icon));
+        if (row) { row.alts = [was, ...row.alts.filter((x) => itemId(x.icon) !== id)].slice(0, 2); row.it = it; }
+        build[j] = it;
+        typeWhy.set(it, `Your finished items are ${name}: the rest stays ${name} (its own players' ${name} items).`);
+        applied("stickToType");
+      }
+    }
+  }
   const coreLen = picked.core ?? (champ?.items ?? []).length;
   // Rush (augmentRush): an augment whose holders build one item far more AND earlier (augment-item-shift.json, real
   // lobbies: build z >= 3, early z >= 2, +15 pts build share, e.g. Upgrade Stormsurge -> Stormsurge +52 pts, Wooglet's
@@ -2960,7 +3002,7 @@ export function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, 
     if (isPen(it)) return penWhy;
     const r = reason(it);
     const tm = timing.find((t) => t.item === it);
-    const b = convWhy.has(it) ? convWhy.get(it)! : route && !picked.style
+    const b = convWhy.has(it) ? convWhy.get(it)! : typeWhy.has(it) ? typeWhy.get(it)! : route && !picked.style
       ? i < coreLen
         ? route.need !== null
           ? `${augName(arch!.augment)}: ${route.reach ? "reaches" : "heads for"} ${route.need} Ability Haste, so Hawkshot and R refresh each other (keep Hawkshot at rank ${route.eRank}).`

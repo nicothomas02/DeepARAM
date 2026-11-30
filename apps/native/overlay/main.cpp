@@ -216,6 +216,7 @@ LONG WINAPI on_crash(EXCEPTION_POINTERS* ep) {
 struct View {
   bool in_game = false;
   std::vector<std::string> next;  // the plan's next items, by name
+  std::string skill;              // the ability to level now, only when the usual order changed (skillCue)
 };
 std::mutex g_view_mu;
 View g_view;
@@ -273,7 +274,7 @@ void worker() {
   auto next_health = std::chrono::steady_clock::now();
   bool was_in_game = false;
   auto last_seen = std::chrono::steady_clock::now();
-  std::string last_next, last_key;
+  std::string last_next, last_key, taken = "[]";
   const auto start = std::chrono::steady_clock::now();
   // The screen readers (apps/native/readers): augment offers, rerolls and picks, HUD icons, headliner, Tab (owner),
   // death recap and anvil text. Shadow mode only for now: they read and log, nothing is shown. They capture only
@@ -425,7 +426,13 @@ void worker() {
     bool replan = false;
     if (!data.empty() && host.set_global_json("live", data, &err)) {
       auto key = host.eval_json("liveKey(live)", &err);
-      const std::string k = key ? *key : "";
+      std::string k = key ? *key : "";
+      // the augments taken so far (screen readers) change the plan too: an augment's own skill order, its items
+      taken = "[";
+      if (screen)
+        for (auto id : screen->picked()) taken += (taken.size() > 1 ? "," : "") + std::to_string(id);
+      taken += "]";
+      k += taken;
       replan = k != last_key || k.find("\"dead\":true") != std::string::npos;
       last_key = k;
     }
@@ -439,11 +446,12 @@ void worker() {
               " const champ = overlay.champions.find((c) => c.id.toLowerCase() === g.champ.toLowerCase());"
               " if (!champ) return null;"
               " return { champ, kinds: damage_types, picks: augment_picks, fit: team_fit, game: g,"
-              " taken: [], why: why_best, profiles: mechanism_profiles }; })()) && __opts.champ.id",
+              " taken: " + taken + ", why: why_best, profiles: mechanism_profiles }; })()) && __opts.champ.id",
           &err);
       auto out = host.eval_json(
           "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
-          " globalThis.__plan = p; return (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''); })()",
+          " globalThis.__plan = p; return { next: (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''),"
+          " skill: skillCue(p, o.game, o.taken) }; })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
       const bool ran_native = host.native_on();
@@ -458,13 +466,11 @@ void worker() {
       }
       v.in_game = true;
       if (out && *out != "null") {
-        // A JSON array of plain names: split on the quotes.
-        std::string s = *out;
-        for (size_t i = s.find('"'); i != std::string::npos;) {
-          size_t j = s.find('"', i + 1);
-          if (j == std::string::npos) break;
-          v.next.push_back(s.substr(i + 1, j - i - 1));
-          i = s.find('"', j + 1);
+        auto o = nlohmann::json::parse(*out, nullptr, false);
+        if (o.is_object()) {
+          for (const auto& n : o.value("next", nlohmann::json::array()))
+            if (n.is_string()) v.next.push_back(n.get<std::string>());
+          if (o.contains("skill") && o["skill"].is_string()) v.skill = o["skill"].get<std::string>();
         }
       }
       char ms[96];
@@ -501,7 +507,7 @@ void worker() {
     }
     {
       std::lock_guard<std::mutex> lk(g_view_mu);
-      if (v.in_game != g_view.in_game || v.next != g_view.next) {
+      if (v.in_game != g_view.in_game || v.next != g_view.next || v.skill != g_view.skill) {
         g_view = v;
         g_changed = true;
       }
@@ -661,14 +667,17 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
       ImGui_ImplDX11_NewFrame();
       ImGui_ImplWin32_NewFrame();
       ImGui::NewFrame();
-      if (!v.next.empty()) {
+      if (!v.next.empty() || !v.skill.empty()) {
         const float w = static_cast<float>(r.right - r.left);
         ImGui::SetNextWindowPos(ImVec2(w - 16.0f, 16.0f), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
         ImGui::SetNextWindowBgAlpha(0.6f);
         ImGui::Begin("next", nullptr,
                      ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs |
                          ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
-        ImGui::TextUnformatted("Next");
+        // the ability to level, only when the build, an augment, a split or the Archmage route changed the usual order
+        // (Nico 2026-11-30); a highlight, never an input
+        if (!v.skill.empty()) ImGui::TextColored(ImVec4(0.35f, 0.7f, 1.0f, 1.0f), "Level %s", v.skill.c_str());
+        if (!v.next.empty()) ImGui::TextUnformatted("Next");
         for (const auto& n : v.next) ImGui::TextUnformatted(n.c_str());
         ImGui::End();
       }

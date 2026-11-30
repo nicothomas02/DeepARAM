@@ -1,5 +1,6 @@
 // The one build engine (lib/engine/build-engine.ts) the site and both apps share (Nico 2026-11-23). Small made-up data
 // pins each rule; the last tests run the engine over every champion's real data.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
@@ -68,7 +69,7 @@ import {
   AUGMENT_ITEMS,
   TYPE_MIN,
 } from "@/lib/engine/build-engine";
-import { engineOutputs } from "../../scripts/build-engine.mjs";
+import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -114,6 +115,11 @@ const ids = (list: { icon: string | null }[]) => list.map((x) => itemId(x.icon))
 describe("build engine", () => {
   it("ships the same code to both apps", () => {
     for (const [f, js] of engineOutputs() as Map<string, string>) expect(readFileSync(f, "utf8"), `${f} is stale: run node scripts/build-engine.mjs`).toBe(js);
+  });
+
+  it("asks for the served wasm by its own hash, so a republish at the same version isn't paired with a cached one", () => {
+    const hash = createHash("sha256").update(readFileSync(`${CPP_DIR}/deeparam_engine.wasm`)).digest("hex").slice(0, 12);
+    expect(readFileSync(SERVED_ENGINE, "utf8")).toContain(`var hash = "${hash}";`);
   });
 
   it("keeps assumption rules off (Nico 2026-11-23: apply defaults, then test)", () => {
@@ -496,6 +502,23 @@ describe("build engine", () => {
     // replay 2026-11-29 (engine 1.4.51): "Sell Moonstone Renewer for Whispering Circlet: it doesn't fit this build"
     const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game: { champ: "Senna", items: [6617, 4011, 3158], gold: 1500, level: 13, t: 720 }, taken: [] });
     expect(p.tips.some((t) => t.kind === "sell" && t.item === 6617)).toBe(false);
+  }, 60_000);
+
+  it("two finished items of one damage type keep the rest of the path that type (stickToType: AP Miss Fortune)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "MissFortune")!;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
+    // replay 2026-11-30 (engine 1.4.58): Liandry's and Luden's owned, then Lord Dominik's > Bloodthirster > Infinity Edge
+    const game = { champ: "MissFortune", items: [6653, 6655, 1001], gold: 1500, level: 11, t: 480 };
+    const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [] });
+    const open = p.path.map((x) => ownedId(itemId(x.icon))).filter((i) => ![6653, 6655].includes(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2000);
+    expect(open.filter((i) => pure(i) === "ad")).toEqual([]);
+    // the exceptions: ADAPt or escAPADe convert one type into the other, and Pandora's Box items are random
+    for (const aug of [1206, 12317]) {
+      const q = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [aug] });
+      expect(q.rules).not.toContain("stickToType");
+    }
   }, 60_000);
 
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
