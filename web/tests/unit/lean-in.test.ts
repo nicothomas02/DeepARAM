@@ -1,0 +1,27 @@
+import { describe, expect, it } from "vitest";
+import { GET as overlayGET } from "@/app/data/overlay.json/route";
+import { GET as kindsGET } from "@/app/data/damage-types.json/route";
+import { GET as picksGET } from "@/app/data/augment-picks.json/route";
+import { GET as fitGET } from "@/app/data/team-fit.json/route";
+import { plan, itemId, type Kinds, type OverlayChamp, type Picks, type Fit } from "@/lib/engine/build-engine";
+
+// Nico 2026-11-30: lean into an augment's build unless it is clearly worse (4+ win-rate points below the champion's
+// best-winning usual build, or a simulator loss over 30% where the real games can't tell), and an augment's item must
+// be one the champion's own players build or one of its own builds holds.
+describe("lean-in builds and augment items", () => {
+  it("switches where the lean-in holds, not where it is clearly worse", async () => {
+    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+    const run = (id: string, taken: number[]) => plan({ champ: champs.find((c) => c.id === id)!, kinds: k, picks, fit,
+      game: { champ: id, items: [], gold: 1500, t: 540, level: 9, dead: true, allies: [], enemies: [] } as never, taken });
+    const path = (id: string, taken: number[]) => run(id, taken).path.map((x) => itemId(x.icon) % 10000);
+    expect(run("Amumu", [1181]).switched).toBeTruthy(); // Heavy Hitter: 1.5 points below, simulator +2%
+    expect(run("Ashe", [1205]).switched).toBeNull(); // ADAPt: simulator -65%
+    expect(run("Senna", [1047]).switched).toBeNull(); // It's Critical: 8.6 points below enchanter
+    expect(run("Qiyana", [1206]).switched).toBeTruthy(); // escAPADe: clearly wins more in real games (+7.8)
+    // First-Aid Kit's Ardent Censer and Moonstone: not on Diana (her players don't build them), still on Annie (her own
+    // enchanter build holds them)
+    expect(path("Diana", [1037])).not.toContain(3504);
+    expect(path("Annie", [1037])).toContain(6617);
+  }, 60_000);
+});

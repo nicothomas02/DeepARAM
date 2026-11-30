@@ -364,6 +364,11 @@ describe("build engine", () => {
     expect(byAug.switched?.style).toBeTruthy();
     expect(byAug.rules).toContain("augmentTypeSwitch");
     expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    // alone, only an augment most of whose holders switched (Nico 2026-11-30): From Downtown (23 of 47) doesn't flip the
+    // build by itself, but still counts next to an off-type item you bought
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [2103] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [2103] }).switched?.style).toBeTruthy();
     // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
