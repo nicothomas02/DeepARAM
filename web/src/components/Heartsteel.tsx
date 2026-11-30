@@ -1,6 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
+import championNames from "@/data/champion-names.json";
 import DataTable, { type Column, type Row } from "@/components/DataTable";
 import type { HeartsteelRow, StickerSummary } from "@/lib/heartsteel";
 import { useNames, useT } from "./I18n";
@@ -18,6 +21,8 @@ export default function Heartsteel({ champions, stickers }: { champions: Heartst
   const bonus = (s: string) => t(s);
   const icon = (m: string) => `/icons/champions/${MEMBER_ID[m] ?? m}.webp`;
   const pts = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1)}`;
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const TOP = 10;
 
   const columns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
@@ -70,6 +75,32 @@ export default function Heartsteel({ champions, stickers }: { champions: Heartst
               </span>
               <small>{t("Best for {n} champions", { n: s.bestFor })}</small>
             </span>
+            {s.champions.length > 0 && s.champions.every((c) => c.points === s.champions[0].points) ? (
+              <p className="hs-list hs-flat">{t("Worth the same on every champion: {pts}", { pts: pts(s.champions[0].points) })}</p>
+            ) : s.champions.length > 0 && (
+              <details className="hs-list">
+                <summary>{t("Champions it helps most")}</summary>
+                <ol>
+                  {(open[s.member] ? s.champions : s.champions.slice(0, TOP)).map((c) => (
+                    <li key={c.champion}>
+                      <img src={`/icons/champions/${c.champion}.webp`} alt="" width={24} height={24} loading="lazy" />
+                      <Link href={`/champions/${c.champion}`}>{names("champions", c.champion, (championNames as Record<string, string>)[c.champion] ?? c.champion)}</Link>
+                      {c.best && (
+                        <span className="hs-top" title={t("Best sticker for this champion")}>
+                          {t("Best")}
+                        </span>
+                      )}
+                      <b>{pts(c.points)}</b>
+                    </li>
+                  ))}
+                </ol>
+                {s.champions.length > TOP && (
+                  <button type="button" className="hs-more" aria-expanded={!!open[s.member]} onClick={() => setOpen((o) => ({ ...o, [s.member]: !o[s.member] }))}>
+                    {open[s.member] ? t("Show fewer") : t("Show all {n}", { n: s.champions.length })}
+                  </button>
+                )}
+              </details>
+            )}
           </li>
         ))}
       </ol>

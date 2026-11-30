@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% omnivampirism",
  "+1 level and +1 level cap": "+1 nivel și +1 nivel maxim",
  "+30 health per level": "+30 viață pe nivel",
- "+40% attack speed and +20 ability haste": "+40% viteză de atac și +20 grabă a abilităților"
+ "+40% attack speed and +20 ability haste": "+40% viteză de atac și +20 grabă a abilităților",
+ "Champions it helps most": "Campionii pe care îi ajută cel mai mult",
+ "Best sticker for this champion": "Cel mai bun autocolant pentru acest campion",
+ "Best": "Cel mai bun",
+ "Show fewer": "Arată mai puțin",
+ "Show all {n}": "Arată toți cei {n}",
+ "Worth the same on every champion: {pts}": "Valorează la fel pe fiecare campion: {pts}"
 }

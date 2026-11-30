@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% omnivamp",
  "+1 level and +1 level cap": "+1 επίπεδο και +1 μέγιστο επίπεδο",
  "+30 health per level": "+30 ζωή ανά επίπεδο",
- "+40% attack speed and +20 ability haste": "+40% ταχύτητα επίθεσης και +20 επιτάχυνση ικανοτήτων"
+ "+40% attack speed and +20 ability haste": "+40% ταχύτητα επίθεσης και +20 επιτάχυνση ικανοτήτων",
+ "Champions it helps most": "Champions που βοηθά περισσότερο",
+ "Best sticker for this champion": "Καλύτερο αυτοκόλλητο για αυτόν τον champion",
+ "Best": "Καλύτερο",
+ "Show fewer": "Λιγότερα",
+ "Show all {n}": "Εμφάνιση και των {n}",
+ "Worth the same on every champion: {pts}": "Αξίζει το ίδιο σε κάθε champion: {pts}"
 }
