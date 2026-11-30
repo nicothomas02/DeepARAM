@@ -89,186 +89,186 @@
    }
   },
   "all_ten_alive_before_next_first_kill_s": {
-   "n": 46019,
-   "mean": 21.2,
-   "p25": 8.69,
-   "p50": 14.9,
-   "p75": 26.48
+   "n": 7324,
+   "mean": 27.6,
+   "p25": 5.59,
+   "p50": 13.88,
+   "p75": 35.43
   },
   "back_in_a_fight_after_death_by_level_s": {
    "1": {
     "n": 301,
-    "mean": 29.45,
-    "p5": 1.87,
-    "p10": 3.01,
-    "p25": 7.72,
-    "p50": 24.84
+    "mean": 60.53,
+    "p5": 22.73,
+    "p10": 26.92,
+    "p25": 33.91,
+    "p50": 47.1
    },
    "3": {
     "n": 5003,
-    "mean": 21.01,
-    "p5": 1.57,
-    "p10": 2.2,
-    "p25": 4.54,
-    "p50": 12.67
+    "mean": 60.5,
+    "p5": 22.18,
+    "p10": 24.92,
+    "p25": 33.47,
+    "p50": 50.04
    },
    "4": {
     "n": 6727,
-    "mean": 23.36,
-    "p5": 1.6,
-    "p10": 2.2,
-    "p25": 4.68,
-    "p50": 14.43
+    "mean": 62.56,
+    "p5": 24.32,
+    "p10": 27.76,
+    "p25": 36.75,
+    "p50": 53.62
    },
    "5": {
     "n": 7991,
-    "mean": 21.85,
-    "p5": 1.57,
-    "p10": 2.14,
-    "p25": 4.48,
-    "p50": 13.56
+    "mean": 62.48,
+    "p5": 25.01,
+    "p10": 28.06,
+    "p25": 36.38,
+    "p50": 52.34
    },
    "6": {
     "n": 7641,
-    "mean": 25.15,
-    "p5": 1.5,
-    "p10": 2.21,
-    "p25": 4.94,
-    "p50": 15.73
+    "mean": 68.38,
+    "p5": 27.77,
+    "p10": 31.37,
+    "p25": 40.85,
+    "p50": 58.66
    },
    "7": {
     "n": 7333,
-    "mean": 24.38,
-    "p5": 1.64,
-    "p10": 2.31,
-    "p25": 4.94,
-    "p50": 15.2
+    "mean": 65.23,
+    "p5": 29.06,
+    "p10": 31.9,
+    "p25": 40.08,
+    "p50": 55.52
    },
    "8": {
-    "n": 8132,
-    "mean": 25.18,
-    "p5": 1.57,
-    "p10": 2.24,
-    "p25": 4.72,
-    "p50": 15.7
+    "n": 8131,
+    "mean": 66.81,
+    "p5": 30.12,
+    "p10": 32.88,
+    "p25": 41.03,
+    "p50": 56.93
    },
    "9": {
-    "n": 8519,
-    "mean": 25.29,
-    "p5": 1.64,
-    "p10": 2.27,
-    "p25": 5.02,
-    "p50": 15.93
+    "n": 8515,
+    "mean": 66.47,
+    "p5": 31.21,
+    "p10": 33.94,
+    "p25": 41.68,
+    "p50": 57.08
    },
    "10": {
-    "n": 8683,
-    "mean": 27.39,
-    "p5": 1.61,
-    "p10": 2.3,
-    "p25": 5.14,
-    "p50": 18.64
+    "n": 8668,
+    "mean": 68.55,
+    "p5": 33.4,
+    "p10": 36.29,
+    "p25": 44.36,
+    "p50": 59.51
    },
    "11": {
-    "n": 8671,
-    "mean": 27.57,
-    "p5": 1.62,
-    "p10": 2.33,
-    "p25": 5.08,
-    "p50": 18.78
+    "n": 8615,
+    "mean": 69.36,
+    "p5": 34.9,
+    "p10": 37.69,
+    "p25": 45.2,
+    "p50": 59.75
    },
    "12": {
-    "n": 8613,
-    "mean": 29.02,
-    "p5": 1.64,
-    "p10": 2.37,
-    "p25": 5.36,
-    "p50": 20.78
+    "n": 8497,
+    "mean": 71.35,
+    "p5": 36.55,
+    "p10": 39.26,
+    "p25": 46.52,
+    "p50": 61.21
    },
    "13": {
-    "n": 7515,
-    "mean": 29.95,
-    "p5": 1.61,
-    "p10": 2.4,
-    "p25": 5.35,
-    "p50": 20.92
+    "n": 7360,
+    "mean": 73.45,
+    "p5": 38.47,
+    "p10": 41.18,
+    "p25": 48.94,
+    "p50": 63.97
    },
    "14": {
-    "n": 7595,
-    "mean": 31.55,
-    "p5": 1.64,
-    "p10": 2.38,
-    "p25": 5.28,
-    "p50": 22.25
+    "n": 7298,
+    "mean": 74.91,
+    "p5": 40.05,
+    "p10": 42.9,
+    "p25": 50.66,
+    "p50": 65.87
    },
    "15": {
-    "n": 7259,
-    "mean": 31.63,
-    "p5": 1.58,
-    "p10": 2.34,
-    "p25": 5.45,
-    "p50": 22.15
+    "n": 6802,
+    "mean": 74.5,
+    "p5": 41.34,
+    "p10": 43.88,
+    "p25": 51.2,
+    "p50": 66.02
    },
    "16": {
-    "n": 6264,
-    "mean": 32.62,
-    "p5": 1.6,
-    "p10": 2.3,
-    "p25": 5.48,
-    "p50": 22.31
+    "n": 5678,
+    "mean": 75.16,
+    "p5": 42.87,
+    "p10": 45.3,
+    "p25": 52.85,
+    "p50": 66.68
    },
    "17": {
-    "n": 5287,
-    "mean": 32.5,
-    "p5": 1.63,
-    "p10": 2.34,
-    "p25": 5.18,
-    "p50": 18.47
+    "n": 4556,
+    "mean": 78.2,
+    "p5": 44.07,
+    "p10": 46.66,
+    "p25": 54.58,
+    "p50": 69.4
    },
    "18": {
-    "n": 10614,
-    "mean": 31.79,
-    "p5": 1.57,
-    "p10": 2.24,
-    "p25": 4.68,
-    "p50": 15.28
+    "n": 8715,
+    "mean": 79.58,
+    "p5": 45.44,
+    "p10": 48.17,
+    "p25": 56.52,
+    "p50": 71.85
    },
    "19": {
-    "n": 102,
-    "mean": 31.24,
-    "p5": 2.71,
-    "p10": 3.31,
-    "p25": 5.73,
-    "p50": 14.18
+    "n": 87,
+    "mean": 87.63,
+    "p5": 48.29,
+    "p10": 50.7,
+    "p25": 58.22,
+    "p50": 79.71
    },
    "21": {
-    "n": 118,
-    "mean": 32.01,
-    "p5": 2.06,
-    "p10": 2.87,
-    "p25": 4.79,
-    "p50": 13.79
+    "n": 101,
+    "mean": 81.2,
+    "p5": 48.89,
+    "p10": 50.65,
+    "p25": 58.17,
+    "p50": 69.15
    }
   },
   "back_in_a_fight_used_p10_by_level_s": {
-   "1": 3.0,
-   "3": 2.2,
-   "4": 2.2,
-   "5": 2.1,
-   "6": 2.2,
-   "7": 2.3,
-   "8": 2.2,
-   "9": 2.3,
-   "10": 2.3,
-   "11": 2.3,
-   "12": 2.4,
-   "13": 2.4,
-   "14": 2.4,
-   "15": 2.3,
-   "16": 2.3,
-   "17": 2.3,
-   "18": 2.2,
-   "19": 3.3,
-   "21": 2.6
+   "1": 26.9,
+   "3": 24.9,
+   "4": 27.8,
+   "5": 28.1,
+   "6": 31.4,
+   "7": 31.9,
+   "8": 32.9,
+   "9": 33.9,
+   "10": 36.3,
+   "11": 37.7,
+   "12": 39.3,
+   "13": 41.2,
+   "14": 42.9,
+   "15": 43.9,
+   "16": 45.3,
+   "17": 46.6,
+   "18": 48.2,
+   "19": 50.2,
+   "21": 50.7
   }
  },
  "targeting": {
@@ -660,14 +660,6 @@
    "rate": 0.7943,
    "n": 22065
   },
-  "first_killer:?|victim:back": {
-   "rate": 0.9836,
-   "n": 61
-  },
-  "first_killer:?|victim:front": {
-   "rate": 0.9286,
-   "n": 14
-  },
   "first_killer:assassin|victim:back": {
    "rate": 0.7836,
    "n": 1941
@@ -715,6 +707,14 @@
   "first_killer:tank|victim:front": {
    "rate": 0.7963,
    "n": 800
+  },
+  "first_killer:unknown|victim:back": {
+   "rate": 0.9836,
+   "n": 61
+  },
+  "first_killer:unknown|victim:front": {
+   "rate": 0.9286,
+   "n": 14
   },
   "first_victim_damage_rank:1": {
    "rate": 0.8261,
@@ -932,5 +932,5 @@
    }
   }
  },
- "note": "Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. Lifts compare where a role's damage landed with an even spread over its enemy team's roles (1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Death lengths use each player's average death that game. Correlations in real games, not causes."
+ "note": "Aggregates only. Fights are groups of champion kills (gap/radius); fights with no kill are not seen. Lifts compare where a role's damage landed with an even spread over its enemy team's roles (1 = even, above 1 = favoured). damage_on_victims uses victimDamageReceived (only champions who died); damage_by_victims uses victimDamageDealt (what the dying champion hit, alive or not). Time back in a fight after a death is the 10th percentile, by level, of the time until the champion next kills or dies. Correlations in real games, not causes."
 }
