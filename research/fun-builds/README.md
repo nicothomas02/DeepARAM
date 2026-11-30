@@ -20,10 +20,15 @@ writes `out/CHAMP.json` and prints one line per build. Estimated (simulator, Rea
    augment theme (with at most 2 of the champion's common items, >= 5% of its games), or given explicitly.
 4. **Situations**: 60 enemy teams drawn like the simulator's enemy pool, each as a skirmish (team_size 1) and a
    teamfight (team_size 5), 200 fights each, the same fights for every build.
-5. **Ceiling** = 95th percentile over those 120 matchups of the build's gain over the usual build at its best, with a
-   bootstrap interval; noise floor = the same for the usual build against itself at another seed.
+5. **Reference, like for like on items too**: the champion's own playstyle (the style build sharing 3+ legendaries
+   with the usual build, else the style most usual legendaries carry) with its items searched the same way, when that
+   beats the usual items; else the usual build at its best. The first all-champion run (2026-11-30) compared every
+   searched style with the fixed usual items, and 517 of 1,038 styles came out "ahead" (tech) mostly because their
+   items were tuned and the usual ones weren't. Enchanters keep the usual build (their style isn't searched).
+6. **Ceiling** = 95th percentile over those 120 matchups of the build's gain over the reference, with a
+   bootstrap interval; noise floor = the same for the reference against itself at another seed.
    Top 5% of matchups, not of single fights: a single fight swings with crit luck and fight length (burst builds win).
-6. **Measure**: damage per second over all time fought (the simulator's objective) for every role. Damage per fight
+7. **Measure**: damage per second over all time fought (the simulator's objective) for every role. Damage per fight
    doubles with a revive in fights that last until you die; the fitted role score (item-purpose.json) has negative
    weights and ranked an Amumu build first for dealing less and mitigating less. Tanks, supports and fighters must keep
    their job (time alive, damage mitigated; heal and shield out): each point past -15% costs 2 points in the search.
@@ -32,7 +37,7 @@ Verdicts: `tech` (ahead on average in 80%+ of matchups: a Tier List Tech questio
 (behind on average, the ceiling's lower bound clears the noise floor), `close` (its best reaches the usual best within
 noise), `behind`. `theme unused`: the theme augments add less than the noise floor.
 
-## First results (out/)
+## First results (prototype, against the usual items)
 
 | Champion | Build | Average | Best 5% | Verdict |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """research/fun-builds/out/*.json -> web/src/data/fun-builds.json (Tier List Fun builds tab, champion pages' More
-playstyles card). Estimated (simulator); every number is relative to the champion's usual build at its own best.
+playstyles card). Estimated (simulator); every number is relative to the champion's usual playstyle at its own best.
 
     python3 research/fun-builds/build_data.py [OUT_DIR] [web/src/data/fun-builds.json]
 """
@@ -35,7 +35,8 @@ def main():
         d = json.load(open(f))
         if "builds" not in d: continue
         usual = d["builds"]["usual"]["items"]
-        ub = d["builds"]["usual_best"]
+        ref = d.get("reference", "usual_best")
+        ub = d["builds"][ref]
         rows = []
         for k, b in d["builds"].items():
             st = b.get("vs_usual_best")
@@ -45,13 +46,13 @@ def main():
             rows.append({"style": k.split(":", 1)[1], "items": [item_id(x) for x in b["items"]], "augments": [aug_id(x) for x in b["augments"]],
                          "anvils": [STAT[x] for x in b["anvils"]], "mean": round(st["mean"], 1), "best": round(st["p95"], 1),
                          "bestLow": round(st["p95_lo"], 1), "wins": round(st["win_share"], 3), "verdict": b.get("verdict", "").split(", ")[0],
-                         "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": same >= 4,
+                         "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": same >= 4 or k == d.get("own_style"),
                          "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01]})
         rows.sort(key=lambda r: -r["best"])
         champs[d["champion"]] = {"id": C.CID[d["champion"]], "role": d["role"], "noise": round(d["noise_floor_p95"], 1),
-                                 "usual": {"items": [item_id(x) for x in usual], "augments": [aug_id(x) for x in ub["augments"]], "anvils": [STAT[x] for x in ub["anvils"]]},
+                                 "usual": {"items": [item_id(x) for x in ub["items"]], "augments": [aug_id(x) for x in ub["augments"]], "anvils": [STAT[x] for x in ub["anvils"]]},
                                  "styles": rows}
-    out = {"_note": "Estimated (simulator, Realistic, level 18). research/fun-builds/README.md. Each style's best build vs the usual build at its own best (both with their best augments and 2 Gold stat anvils), over 120 matchups: mean = average gain %, best = 95th percentile (the 5% of matchups that suit it best), bestLow = its 95% lower bound.",
+    out = {"_note": "Estimated (simulator, Realistic, level 18). research/fun-builds/README.md. Each style's best build vs the champion's usual playstyle at its own best (both with searched items, their best augments and 2 Gold stat anvils), over 120 matchups: mean = average gain %, best = 95th percentile (the 5% of matchups that suit it best), bestLow = its 95% lower bound.",
            "anvils": C.ANVILS, "teams": C.K_TEAMS, "champions": champs}
     json.dump(out, open(DST, "w"), indent=1, ensure_ascii=False)
     print(f"{len(champs)} champions -> {DST}")

@@ -304,6 +304,21 @@ def ceiling_stats(C, res, base, name, sits, boot=1000):
             "all_situations": {k: round(avg(feat_all, k), 2) for k in ("hp", "armor", "mr", "phys", "cc", "size")}}
 
 
+def own_style(C, builds):
+    """The champion's own playstyle among the searched ones: the style build sharing 3+ legendaries with the usual build,
+    else the style most of the usual legendaries carry (3+), else None (e.g. enchanters, whose style isn't searched)."""
+    usual = set(C.usual_items[1:])
+    styles = {k: b for k, b in builds.items() if k.startswith("style:")}
+    ov = sorted(((len(set(b[0][1:]) & usual), k) for k, b in styles.items()), reverse=True)
+    if ov and ov[0][0] >= 3: return ov[0][1]
+    n = {}
+    for x in usual:
+        for st in item_styles(ITEMS[x].get("roles") or [ITEMS[x].get("role")]) if x in ITEMS else []:
+            if f"style:{st}" in styles: n[f"style:{st}"] = n.get(f"style:{st}", 0) + 1
+    best = max(n.items(), key=lambda kv: kv[1], default=(None, 0))
+    return best[0] if best[1] >= 3 else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("champ")
@@ -355,6 +370,14 @@ def main():
         augs, anv = C.perfect(items, th, ref)
         builds[f"fun:{label}"] = (items, augs, anv)
         print(f"  {label}: {items} {augs} {anv}", file=sys.stderr, flush=True)
+    # Like for like on items too: each style's items are searched, so the comparison line is the usual playstyle with
+    # its items searched the same way (when that beats the usual items). Against the fixed usual items, half of all
+    # styles came out "ahead" in the first all-champion run only because their items were tuned and the usual ones weren't.
+    base, own = "usual_best", own_style(C, builds)
+    if own:
+        sb, so = C.search_score([builds["usual_best"], builds[own]], ref)
+        if sb is not None and so is not None and so > sb: base = own
+    print(f"  reference: {base} (own style {own})", file=sys.stderr, flush=True)
     # what each fun build's theme augments add: the same items with them swapped for the usual build's best fill
     theme_adds = {}
     for name, (items, augs, anv) in builds.items():
@@ -366,12 +389,12 @@ def main():
         theme_adds[name] = {"without": base_augs, "adds": None if w is None or wo is None else round(w - wo, 1)}
     sits = situations(C.name)
     res = evaluate(C, builds, sits)
-    null = evaluate(C, {"usual_best@seed2": builds["usual_best"]}, sits, seed=99)
+    null = evaluate(C, {"reference@seed2": builds[base]}, sits, seed=99)
     res.update(null)
     report = {"champion": C.name, "role": C.role, "anvils": ANVILS, "teams": K_TEAMS, "sizes": SIZES, "trials": T_EVAL,
-              "screen": screen, "builds": {}}
+              "screen": screen, "reference": base, "own_style": own, "builds": {}}
     for name, (items, augs, extra) in builds.items():
-        st = ceiling_stats(C, res, "usual_best", name, sits) if name != "usual_best" else None
+        st = ceiling_stats(C, res, base, name, sits) if name != base else None
         mean_raw = {"dps": sum(s["mean_dps"] for s in res[name] if s) / len([s for s in res[name] if s])} | {k: sum(s[METRIC[k]] for s in res[name] if s) / len([s for s in res[name] if s]) for k in ("damage", "alive", "healing", "shielding", "heal_shield_out", "mitigated")}
         report["builds"][name] = {"items": items, "augments": augs, "anvils": extra,
                                   "names": {"items": [NAME[x] for x in items], "augments": [NAME[x] for x in augs], "anvils": [NAME[x] for x in extra]},
@@ -379,11 +402,11 @@ def main():
                                   "item_share": {x: round(C.share.get(x, 0), 4) for x in items},
                                   "aug_pick": {x: round(C.pick.get(x, 0), 4) for x in augs},
                                   "vs_usual_best": st, "raw": mean_raw, "theme": theme_adds.get(name), "approx_augments": [x for x in augs if AUGS.get(x, {}).get("confidence") != "verified"],
-                                  "job_loss": None if name == "usual_best" else mean_job(C.role, res[name], res["usual_best"])}
-    report["noise_floor_p95"] = nf = ceiling_stats(C, res, "usual_best", "usual_best@seed2", sits)["p95"]
+                                  "job_loss": None if name == base else mean_job(C.role, res[name], res[base])}
+    report["noise_floor_p95"] = nf = ceiling_stats(C, res, base, "reference@seed2", sits)["p95"]
     for name, b in report["builds"].items():
         st = b["vs_usual_best"]
-        if not st or not name.startswith(("fun:", "style:")): continue
+        if not st or name == base or not name.startswith(("fun:", "style:")): continue
         if st["mean"] > nf and st["win_share"] >= 0.8: v = "tech"           # ahead on average: a Tier List Tech question, needs real games
         elif st["p95_lo"] > nf: v = "high-ceiling"                          # behind on average, ahead in its best 5% of matchups
         elif st["p95"] > -nf: v = "close"                                   # its best matchups reach the usual build, within noise

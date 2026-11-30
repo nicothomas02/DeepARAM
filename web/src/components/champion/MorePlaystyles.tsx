@@ -24,7 +24,7 @@ export default function MorePlaystyles({ styles }: { styles: FunStyle[] }) {
       </header>
       <p className="fb-intro">
         <T ns={NS}>
-          Each playstyle&apos;s best build in the Simulator, compared with the usual build. Both get their best augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.
+          Each playstyle&apos;s best build in the Simulator, compared with the champion&apos;s usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.
         </T>
       </p>
       {styles.map((s) => (

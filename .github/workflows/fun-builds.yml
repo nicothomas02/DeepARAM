@@ -7,7 +7,7 @@ name: Fun builds
 # Start it from the Actions tab or the API on a work branch (never main); it commits the data to that branch, then
 # starts Tests on the new commit. Re-run after simulator changes that move the numbers.
 # A workflow that isn't on main yet can't be started from the Actions tab: on a work branch, change
-# research/fun-builds/RUN (champion list, or "all") and push.
+# research/fun-builds/RUN (champion list, or "all"; lines starting with # are notes) and push.
 on:
   push:
     branches-ignore: [main]
@@ -46,7 +46,7 @@ jobs:
       - name: Champions to run
         if: github.event_name == 'push'
         run: |
-          c=$(tr -d ' \n' < research/fun-builds/RUN)
+          c=$(grep -v '^#' research/fun-builds/RUN | tr -d ' \n')
           [ "$c" = "all" ] && c=""
           echo "CHAMPS_PUSH=$c" >> "$GITHUB_ENV"
       - name: Playstyles for this shard
