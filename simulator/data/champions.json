@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-30T22:03:00+00:00",
+  "built_at": "2026-12-01T08:26:24+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -242,7 +242,10 @@
    "notes": [],
    "kit": {
     "stats": {
-     "omnivamp": 0.2
+     "omnivamp": 0.16
+    },
+    "effects": {
+     "omnivamp_per_bonus_hp": 0.00013
     }
    }
   },
@@ -351,6 +354,10 @@
      "rank": 5,
      "cooldown": 5.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.2
+     },
      "cost": 30.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -1514,7 +1521,13 @@
     }
    ],
    "parse_quality": "partial",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "ability_vamp": 0.2,
+     "ability_vamp_per_lifesteal": 0.5
+    }
+   }
   },
   {
    "id": "Amumu",
@@ -3655,7 +3668,18 @@
       "ARAM:SlowDuration",
       "ARAM:StunDuration"
      ],
-     "notes": []
+     "notes": [
+      "hand override: Cosmic Binding stuns only if the bolt goes on to hit a second enemy or a wall within about 300 units behind the first (wiki); otherwise the first target is slowed 60% for 2 s (game files SlowAmountPercentage, SlowDuration)"
+     ],
+     "wall_stun": {
+      "reach": 300,
+      "or_second_hit": true,
+      "else": {
+       "type": "slow",
+       "duration": 2.0,
+       "amount": 0.6
+      }
+     }
     },
     {
      "slot": "W",
@@ -3836,7 +3860,8 @@
       "width": 100.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "move": "dash"
      },
      "hits": [
       {
@@ -3853,7 +3878,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target"
+      "hand override: Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target. Void Surge: Bel'Veth dashes, hitting enemies she passes through (tooltip; ability sweep 2026-11-30)"
      ],
      "attack_reset": true,
      "no_haste": true,
@@ -4623,7 +4648,16 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Stand Behind Me: Braum gains 40 (+36% bonus armor) armor and 40 (+36% bonus MR) magic resist for 3 s (game files GrantedBraumArmor, GrantedBraumMR, Duration)"
+     ],
+     "buff": {
+      "duration": 3,
+      "armor": 40,
+      "armor_bonus_armor": 0.36,
+      "mr": 40,
+      "mr_bonus_mr": 0.36
+     }
     },
     {
      "slot": "E",
@@ -4821,6 +4855,15 @@
      "rank": 5,
      "cooldown": 10.0,
      "cast_time": 0.0,
+     "heal": {
+      "scaling": {
+       "const": 112.0,
+       "bonus_hp": 0.05
+      }
+     },
+     "heal_dealt": {
+      "const": 0.4
+     },
      "targeting": "Direction",
      "area": "line",
      "duration": 5.0,
@@ -4871,9 +4914,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully"
+      "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 5,
+      "as": 0.95,
+      "ms_pct": 0.6
+     }
     },
     {
      "slot": "E",
@@ -4934,8 +4982,18 @@
       "ARAM:DRPercent"
      ],
      "notes": [
-      "hand override: Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one"
-     ]
+      "hand override: Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s)"
+     ],
+     "wall_stun": {
+      "reach": 575,
+      "hits": [
+       "WallHitDamage"
+      ],
+      "else": {
+       "type": "knockup",
+       "duration": 0.32
+      }
+     }
     },
     {
      "slot": "R",
@@ -4975,7 +5033,17 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Certain Death: until her marked target dies (up to 25 s) Briar gains 20% bonus AD as armor and magic resist, 20% life steal and 30% move speed (game files ResistADRatio, LifestealPercent, ExtraMoveSpeedPercent, HuntDuration); a takedown ends it"
+     ],
+     "buff": {
+      "duration": 25,
+      "until_kill": 1,
+      "lifesteal": 0.2,
+      "armor_bonus_ad": 0.2,
+      "mr_bonus_ad": 0.2,
+      "ms_pct": 0.3
+     }
     }
    ],
    "passives": [
@@ -5418,14 +5486,11 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false,
-       "heal_share": 1.0
+       "alt": false
       }
      ],
      "mode_overrides": [],
-     "notes": [
-      "hand override: Tactical Sweep's outer-cone bonus damage heals Camille for 100% of it against champions (spell value OuterConeHealingRatio; League wiki)"
-     ]
+     "notes": []
     },
     {
      "slot": "E",
@@ -5436,6 +5501,10 @@
      "cc": {
       "type": "stun",
       "duration": 0.75
+     },
+     "buff": {
+      "duration": 5.0,
+      "as": 0.6
      },
      "cost": 70.0,
      "targeting": "Direction",
@@ -6285,6 +6354,10 @@
      "rank": 5,
      "cooldown": 5.0,
      "cast_time": 0.75,
+     "heal_missing": {
+      "share": 0.17,
+      "max_hits": 3
+     },
      "cost": 45.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -6326,9 +6399,7 @@
      "notes": [
       "hand override: Decimate spins 0.75s before it hits; blade and handle damage are alternatives by distance, not both; Decimate's blade heals 17% of missing Health per champion hit, 51% at most (spell values MissingHealthHeal, MissingHealPercent; League wiki)"
      ],
-     "spinning": true,
-     "heal_missing": 0.17,
-     "heal_missing_max": 0.51
+     "spinning": true
     },
     {
      "slot": "W",
@@ -6399,7 +6470,9 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_pen 0.4 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "R",
@@ -6476,7 +6549,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "stats": {
+     "armor_pen": 0.4
+    }
+   }
   },
   {
    "id": "Diana",
@@ -6938,6 +7016,15 @@
      "rank": 3,
      "cooldown": 120.0,
      "cast_time": 0.0,
+     "heal_missing": {
+      "share": 0.25
+     },
+     "heal_over": {
+      "scaling": {
+       "max_hp": 0.6
+      },
+      "duration": 10.0
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 10.0,
@@ -7064,6 +7151,11 @@
      "rank": 5,
      "cooldown": 12.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.175,
+      "as": 0.4
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -7772,6 +7864,10 @@
      "rank": 5,
      "cooldown": 8.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.5
+     },
      "cost": 60.0,
      "targeting": "",
      "area": "single",
@@ -8211,6 +8307,9 @@
      "cooldown": 8.0,
      "cast_time": 0.25,
      "lock": 2.0,
+     "heal_dealt": {
+      "const": 0.55
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -8234,9 +8333,7 @@
        },
        "target": "flat",
        "per_second": true,
-       "alt": false,
-       "heal_share": 0.55,
-       "heal_pre": true
+       "alt": false
       },
       {
        "type": "magic",
@@ -8252,8 +8349,9 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)",
-      "hand override: Bountiful Harvest heals for 55% of its pre-mitigation damage to champions at rank 5 (spell value VampPercentage; League wiki)"
-     ]
+      "hand override: Bountiful Harvest heals from the pre-mitigation damage (wiki), not the damage dealt"
+     ],
+     "heal_of_listed": true
     },
     {
      "slot": "E",
@@ -8496,9 +8594,14 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Bladework: 90% attack speed for her next two attacks within 3 s (game files ASPercent, BuffDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 3,
+      "as": 0.9,
+      "attacks": 2
+     }
     },
     {
      "slot": "R",
@@ -9217,6 +9320,15 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0.25,
+     "heal": {
+      "scaling": {
+       "const": 145,
+       "ap": 0.9
+      }
+     },
+     "heal_missing": {
+      "share": 0.13
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -9237,14 +9349,7 @@
       "cast time from the League wiki (the game record has none)",
       "hand override: Remove Scurvy heals 45 to 145 (+90% AP) (+13% missing Health) (League wiki; spell values BaseHeal, PercentHeal); cast for its heal"
      ],
-     "heal": {
-      "scaling": {
-       "const": 145,
-       "ap": 0.9
-      }
-     },
-     "cast_for_heal": true,
-     "heal_missing": 0.13
+     "cast_for_heal": true
     },
     {
      "slot": "E",
@@ -9822,7 +9927,22 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: GNAR! knocks enemies up to 590 units in the direction Gnar picks; into a wall they are stunned and take 50% more (WallDamage replaces Damage, so a third of it on top), otherwise slowed 45% for 1.75 s (wiki, game files RSlowPercent, RCCDuration)"
+     ],
+     "wall_stun": {
+      "reach": 590,
+      "aim": "free",
+      "hits": [
+       "WallDamage"
+      ],
+      "weight": 0.3333,
+      "else": {
+       "type": "slow",
+       "duration": 1.75,
+       "amount": 0.45
+      }
+     }
     }
    ],
    "parse_quality": "good",
@@ -10449,8 +10569,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [],
-     "attack_reset": true
+     "notes": [
+      "hand override: Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
+     ],
+     "attack_reset": true,
+     "buff": {
+      "duration": 4,
+      "as": 0.8
+     }
     },
     {
      "slot": "R",
@@ -10644,6 +10770,7 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0,
+     "heal_dealt": null,
      "cost": 70.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -10672,7 +10799,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s"
+      "hand override: Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s; the tooltip's heal share is that same buff, so the parsed heal_dealt is dropped"
      ],
      "buff": {
       "duration": 4,
@@ -10688,6 +10815,10 @@
      "cc": {
       "type": "knockup",
       "duration": 0.75
+     },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.25
      },
      "cost": 60.0,
      "targeting": "Self",
@@ -12844,7 +12975,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive as 0.3 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "R",
@@ -12913,7 +13046,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "as": 0.3
+    }
+   }
   },
   {
    "id": "Jax",
@@ -13158,7 +13296,16 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
+     ],
+     "buff": {
+      "duration": 8,
+      "armor": 75,
+      "armor_bonus_ad": 0.4,
+      "mr": 45,
+      "mr_bonus_ad": 0.24
+     }
     }
    ],
    "parse_quality": "good",
@@ -15332,6 +15479,10 @@
      "rank": 5,
      "cooldown": 11.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 1.25,
+      "ms_pct": 0.45
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 1.25,
@@ -15347,7 +15498,9 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Preparation: tosses a dagger (it lands at her feet after 1.25 s: kit_passives dagger_w) and gains 90% move speed (rank 5, the spell's MovespeedAmount) decaying over 1.25 s, 45% on average"
+     ]
     },
     {
      "slot": "E",
@@ -15452,21 +15605,22 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Death Lotus channels for 2.5 seconds; the totals are the whole channel; per-dagger numbers are part of them"
+      "hand override: Death Lotus channels for 2.5 seconds; the totals are the whole channel; per-dagger numbers are part of them; live League bug (wiki, 26.23): the daggers' on-attack modifier (35% at rank 3) also cuts the item effects they set off (Luden's, Liandry's, Blackfire, Alternator), so those are scaled the same; drop when the text watch shows a fix"
      ],
      "lock": 2.5,
-     "spinning": true
+     "spinning": true,
+     "on_attack_modifier_bug": true
     }
    ],
    "passives": [
     {
-     "trigger": "ability",
-     "every": 2,
+     "trigger": "pickup",
+     "every": 1,
      "cooldown": 0.0,
      "per_target": false,
      "charges": 1,
      "max_charges": 1,
-     "aoe": true,
+     "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
      "hits": [
@@ -15486,7 +15640,22 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "takedown_cdr": 15,
+     "dagger_q": 1,
+     "dagger_q_behind": 350,
+     "dagger_q_delay": 1.0,
+     "dagger_w": 1,
+     "dagger_w_delay": 1.25,
+     "dagger_life": 4,
+     "dagger_radius": 340,
+     "dagger_e_cut": 0.96,
+     "dagger_walk": 150,
+     "dagger_hold": 1.5
+    }
+   }
   },
   {
    "id": "Kayle",
@@ -16152,6 +16321,10 @@
      "rank": 5,
      "cooldown": 6.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4,
+      "as": 0.9
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -16182,11 +16355,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Lightning Rush: +90% attack speed for 4s after the ball (rank 5)"
-     ],
-     "buff": {
-      "duration": 4,
-      "as": 0.9
-     }
+     ]
     },
     {
      "slot": "R",
@@ -17050,7 +17219,8 @@
       "ARAM:ShredAmount"
      ],
      "notes": [
-      "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)"
+      "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)",
+      "passive as 0.25 from the tooltip (kit stats)"
      ],
      "debuff": {
       "duration": 4.0,
@@ -17202,6 +17372,9 @@
    "kit": {
     "effects": {
      "attack_rate": 0.6
+    },
+    "stats": {
+     "as": 0.25
     }
    },
    "death": {
@@ -17615,7 +17788,13 @@
      "mode_overrides": [
       "Kiwi:ShieldValue"
      ],
-     "notes": []
+     "notes": [
+      "hand override: Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
+     ],
+     "buff": {
+      "duration": 4,
+      "omnivamp": 0.26
+     }
     },
     {
      "slot": "E",
@@ -19516,7 +19695,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [],
+     "notes": [
+      "passive armor_total_pct 0.3 from the tooltip (kit effects)"
+     ],
      "attack_reset": true
     },
     {
@@ -19601,7 +19782,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.3
+    }
+   }
   },
   {
    "id": "Malzahar",
@@ -20889,6 +21075,10 @@
      "rank": 5,
      "cooldown": 12.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4,
+      "as": 1.0
+     },
      "cost": 45.0,
      "targeting": "Self",
      "area": "aoe",
@@ -20906,11 +21096,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Strut active: +100% attack speed for 4s (rank 5)"
-     ],
-     "buff": {
-      "duration": 4,
-      "as": 1.0
-     }
+     ]
     },
     {
      "slot": "E",
@@ -22162,7 +22348,10 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false
+       "alt": false,
+       "stack_adds": {
+        "const": 350
+       }
       }
      ],
      "mode_overrides": [
@@ -23115,8 +23304,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 9"
-     ]
+      "unsupported stat 9",
+      "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
+     ],
+     "buff": {
+      "duration": 4,
+      "as": 0.6
+     }
     },
     {
      "slot": "W",
@@ -23190,6 +23384,10 @@
       "type": "knockup",
       "duration": 0.75
      },
+     "heal_dealt": {
+      "const": 0.2,
+      "crit": 0.1
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23214,8 +23412,7 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false,
-       "heal_share": 0.2
+       "alt": false
       },
       {
        "type": "physical",
@@ -23226,20 +23423,23 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false,
-       "heal_share": 0.2
+       "alt": false
       }
      ],
      "mode_overrides": [],
-     "notes": [
-      "hand override: Apotheosis heals Nilah for 20% (+10% per 100% crit chance, left out) of its post-mitigation damage to champions (ChampHealingPercent; League wiki)"
-     ]
+     "notes": []
     }
    ],
    "parse_quality": "partial",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "lifesteal_per_crit": 0.2,
+     "armor_pen_per_crit": 0.3
+    }
+   }
   },
   {
    "id": "Nocturne",
@@ -23849,6 +24049,10 @@
       },
       "duration": 2.5
      },
+     "buff": {
+      "duration": 5,
+      "as": 0.8
+     },
      "cost": 50.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23868,11 +24072,7 @@
      "notes": [
       "hand override: Tough It Out: +80% attack speed for 5s (rank 5) and resets the attack timer"
      ],
-     "attack_reset": true,
-     "buff": {
-      "duration": 5,
-      "as": 0.8
-     }
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -23917,6 +24117,11 @@
      "cooldown": 80.0,
      "cast_time": 0,
      "cc": null,
+     "buff": {
+      "duration": 20,
+      "ad": 67,
+      "bonus_ad_pct": 0.25
+     },
      "cost": 100.0,
      "targeting": "Self",
      "area": "aoe",
@@ -23935,12 +24140,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Ragnarok makes Olaf immune to crowd control; it puts none on enemies; Ragnarok: +30 (+25% AD) attack damage (about 67 + 25% bonus AD at 18) for 3s, extended 2.5s by every attack on a champion, so for the rest of a fight"
-     ],
-     "buff": {
-      "duration": 20,
-      "ad": 67,
-      "bonus_ad_pct": 0.25
-     }
+     ]
     }
    ],
    "parse_quality": "good",
@@ -24727,13 +24927,20 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_pen 0.3 from the tooltip (kit stats)"
+     ]
     }
    ],
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "armor_pen": 0.3
+    }
+   }
   },
   {
    "id": "Poppy",
@@ -24870,6 +25077,10 @@
       "duration": 2.0,
       "amount": 0.25
      },
+     "buff": {
+      "duration": 2.0,
+      "ms_pct": 0.4
+     },
      "cost": 50.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -24898,7 +25109,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_total_pct 0.16 from the tooltip (kit effects)",
+      "passive mr_total_pct 0.16 from the tooltip (kit effects)"
+     ]
     },
     {
      "slot": "E",
@@ -24949,7 +25163,15 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Heroic Charge carries the target up to 400 units; the stun and the second tackle damage only on hitting a wall (wiki); the carry's own airborne time is not in the files, so none is counted"
+     ],
+     "wall_stun": {
+      "reach": 400,
+      "hits": [
+       "TackleDamage"
+      ]
+     }
     },
     {
      "slot": "R",
@@ -25033,7 +25255,13 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.16,
+     "mr_total_pct": 0.16
+    }
+   }
   },
   {
    "id": "Pyke",
@@ -25390,7 +25618,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive as 0.35 from the tooltip (kit stats)"
+     ]
     },
     {
      "slot": "E",
@@ -25506,7 +25736,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "stats": {
+     "as": 0.35
+    }
+   }
   },
   {
    "id": "Quinn",
@@ -25840,6 +26075,10 @@
      "cc": {
       "type": "charm",
       "duration": 1.5
+     },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.75
      },
      "cost": 100.0,
      "targeting": "Self",
@@ -26175,10 +26414,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
-     "spinning": true
+     "spinning": true,
+     "buff": {
+      "duration": 3,
+      "as": 0.35,
+      "attacks": 3
+     }
     },
     {
      "slot": "W",
@@ -26435,7 +26679,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown from the champion's ability list",
-      "cast time from the League wiki (the game record has none)"
+      "cast time from the League wiki (the game record has none)",
+      "passive ms 40.0 from the tooltip (kit effects)"
      ],
      "attack_reset": true
     },
@@ -26509,7 +26754,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "ms": 40.0
+    }
+   }
   },
   {
    "id": "Renata",
@@ -27120,9 +27370,14 @@
      ],
      "notes": [
       "cooldown is the ammo recharge time",
-      "hand override: resets the basic attack timer; empowered (Ferocity) version replaces the normal one"
+      "hand override: resets the basic attack timer; empowered (Ferocity) version replaces the normal one; Savagery: 40% attack speed for the next 2 attacks (game files ASBonus); the max-Ferocity 101% for 5 s comes only every few casts, so it is not counted (the archive check overshot Rengar by 7 points with it)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 3,
+      "as": 0.4,
+      "attacks": 2
+     }
     },
     {
      "slot": "W",
@@ -29702,8 +29957,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks"
-     ]
+      "hand override: Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks; Twilight Assault: if the blade hit an enemy champion, those 3 attacks get 50% attack speed within 8 s (game files SteroidAS, NumEnhancedAttacks, AttackBuffDuration; assumed the blade hits a champion in a fight)"
+     ],
+     "buff": {
+      "duration": 8,
+      "as": 0.5,
+      "attacks": 3
+     }
     },
     {
      "slot": "W",
@@ -30682,9 +30942,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 4,
+      "as": 0.4
+     }
     },
     {
      "slot": "E",
@@ -30935,7 +31199,8 @@
       "width": 130.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "move": "dash"
      },
      "hits": [
       {
@@ -30954,7 +31219,8 @@
      "mode_overrides": [],
      "notes": [
       "Kiwi cooldown",
-      "cast time from the League wiki (the game record has none)"
+      "cast time from the League wiki (the game record has none)",
+      "hand override: Ixtal's Impact: Skarner charges forward, dragging a champion he runs into; the stun needs a wall (tooltip; ability sweep 2026-11-30)"
      ]
     },
     {
@@ -30966,6 +31232,10 @@
      "cc": {
       "type": "suppress",
       "duration": 1.5
+     },
+     "buff": {
+      "duration": 1.5,
+      "ms_pct": 0.4
      },
      "cost": 100.0,
      "targeting": "Direction",
@@ -31471,6 +31741,11 @@
       "type": "slow",
       "duration": 2.0,
       "amount": 0.5
+     },
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.2,
+      "ms_pct_ap": 0.0002
      },
      "cost": 65.0,
      "targeting": "SelfAoe",
@@ -32630,6 +32905,15 @@
       "duration": 2.0,
       "amount": 0.4
      },
+     "heal": {
+      "scaling": {
+       "const": 50
+      }
+     },
+     "heal_missing": {
+      "share": 0.07,
+      "max_hits": 1
+     },
      "cost": 34.0,
      "targeting": "LocationClamped",
      "area": "aoe",
@@ -32659,13 +32943,7 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Tongue Lash only stuns at 3 An Acquired Taste stacks; otherwise slows; Tongue Lash heals 10 to 50 (+5 to 7% missing Health) when it hits a champion (spell values BaseHeal, PercentHealthHealing; League wiki)"
-     ],
-     "heal": {
-      "scaling": {
-       "const": 50
-      }
-     },
-     "heal_missing": 0.07
+     ]
     },
     {
      "slot": "W",
@@ -33417,7 +33695,8 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Bastion shields Taric (self-cast) for 11% of max health at rank 5 (256 = 11% of base Health at 18); the parser missed the percent-health shield, so W was never cast and never charged Bravado"
+      "hand override: Bastion shields Taric (self-cast) for 11% of max health at rank 5 (256 = 11% of base Health at 18); the parser missed the percent-health shield, so W was never cast and never charged Bravado",
+      "passive armor_total_pct 0.1 from the tooltip (kit effects)"
      ],
      "shield": {
       "scaling": {
@@ -33520,6 +33799,11 @@
    ],
    "parse_quality": "partial",
    "notes": [],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.1
+    }
+   },
    "death": {
     "act": 2.5,
     "needs_r": true
@@ -34367,7 +34651,15 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Frozen Domain (game files ASBonus, MSBonus, HealingBonus; wiki): 110% attack speed, 52% move speed and 25% more healing while Trundle stands in the 8-second area; he fights inside it, so the whole duration counts (as Viego's Mist)"
+     ],
+     "buff": {
+      "duration": 8,
+      "as": 1.1,
+      "ms_pct": 0.52,
+      "heal_amp": 0.25
+     }
     },
     {
      "slot": "E",
@@ -34425,13 +34717,12 @@
        },
        "target": "target_max_hp",
        "per_second": false,
-       "alt": false,
-       "heal_share": 1.0
+       "alt": false
       }
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for the damage it drains (League wiki)"
+      "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for all the damage it drains (League wiki), which the tooltip's <healing> text doesn't state as a share"
      ],
      "debuff": {
       "duration": 8.0,
@@ -34439,6 +34730,9 @@
       "mr_shred": 0.4,
       "upfront": 0.5,
       "ramp": 4.0
+     },
+     "heal_dealt": {
+      "const": 1.0
      }
     }
    ],
@@ -34826,7 +35120,8 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
-      "hand override: Stacked Deck procs on every 4th attack"
+      "hand override: Stacked Deck procs on every 4th attack",
+      "passive as 0.55 from the tooltip (kit stats)"
      ],
      "onhit_every": 4
     },
@@ -34857,7 +35152,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "stats": {
+     "as": 0.55
+    }
+   }
   },
   {
    "id": "Twitch",
@@ -35159,6 +35459,10 @@
      "rank": 5,
      "cooldown": 6.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 4.0,
+      "as": 0.68
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -35252,7 +35556,14 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Iron Mantle: 19% life steal on the next two attacks (game files LifeSteal); its per-hit heal is not counted"
+     ],
+     "buff": {
+      "duration": 4,
+      "lifesteal": 0.19,
+      "attacks": 2
+     }
     },
     {
      "slot": "E",
@@ -35263,6 +35574,11 @@
      "cc": {
       "type": "stun",
       "duration": 0.75
+     },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.245,
+      "ms_pct_bonus_ad": 0.00025
      },
      "cost": 40.0,
      "targeting": "Self",
@@ -36055,8 +36371,18 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Condemn wall-collision damage is the alternative (bonus) value, not an extra hit"
-     ]
+      "hand override: Condemn wall-collision damage is the alternative (bonus) value, not an extra hit; Condemn knocks back 475 units and stuns (with bonus damage) only if the target hits a wall (wiki); otherwise the knockback's flight (475 at 2000 speed, 0.24 s)"
+     ],
+     "wall_stun": {
+      "reach": 475,
+      "hits": [
+       "EmpoweredDamageTT"
+      ],
+      "else": {
+       "type": "knockup",
+       "duration": 0.24
+      }
+     }
     },
     {
      "slot": "R",
@@ -36064,6 +36390,10 @@
      "rank": 3,
      "cooldown": 70.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 12.0,
+      "ad": 65.0
+     },
      "cost": 80.0,
      "targeting": "Self",
      "area": "aoe",
@@ -37167,12 +37497,15 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Harrowed Path: 50% attack speed while in the Mist it spreads along a wall for 8 s (ARAM's lane is lined with walls)"
+      "hand override: Harrowed Path: the spectre haunts the first wall it reaches; inside the Mist around it Viego gains attack speed, move speed (more with AP) and Camouflage for 8 s (the spell's own values). Assumed to fight inside it throughout, since ARAM's lane is lined with walls. Camouflage is not modeled"
      ],
      "buff": {
-      "duration": 8,
-      "as": 0.5
-     }
+      "duration": 8.0,
+      "as": 0.5,
+      "ms_pct": 0.35,
+      "ms_pct_ap": 0.0004
+     },
+     "to_terrain": true
     },
     {
      "slot": "R",
@@ -37844,6 +38177,10 @@
       "type": "stun",
       "duration": 1.0
      },
+     "buff": {
+      "duration": 4.0,
+      "ms_pct": 0.26
+     },
      "cost": 50.0,
      "targeting": "Self",
      "area": "aoe",
@@ -38127,6 +38464,9 @@
      "cooldown": 6.0,
      "cast_time": 0.0,
      "lock": 0.25,
+     "heal_dealt": {
+      "const": 0.75
+     },
      "cost": 100.0,
      "targeting": "TargetOrLocation",
      "area": "aoe",
@@ -38152,8 +38492,7 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false,
-       "heal_share": 0.75
+       "alt": false
       },
       {
        "type": "magic",
@@ -38234,6 +38573,9 @@
       "type": "suppress",
       "duration": 1.5
      },
+     "heal_dealt": {
+      "const": 1.0
+     },
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -38259,14 +38601,11 @@
        },
        "target": "flat",
        "per_second": false,
-       "alt": false,
-       "heal_share": 1.0
+       "alt": false
       }
      ],
      "mode_overrides": [],
-     "notes": [
-      "hand override: Infinite Duress heals for 100% of the post-mitigation damage it deals (League wiki)"
-     ]
+     "notes": []
     }
    ],
    "passives": [
@@ -38454,7 +38793,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Nimbus Strike: Wukong gains 60% attack speed for 5 s at rank 5 (game files AttackSpeed, AttackSpeedDuration); the clone's share is not modeled"
+     ],
+     "buff": {
+      "duration": 5,
+      "as": 0.6
+     }
     },
     {
      "slot": "R",
@@ -38465,6 +38810,10 @@
      "cc": {
       "type": "knockup",
       "duration": 0.6
+     },
+     "buff": {
+      "duration": 0.6,
+      "ms_pct": 0.2
      },
      "cost": 100.0,
      "targeting": "SelfAoe",
@@ -38623,6 +38972,11 @@
      "rank": 5,
      "cooldown": 14.0,
      "cast_time": 0.25,
+     "buff": {
+      "duration": 4,
+      "as": 0.55,
+      "attack_mult": 1.25
+     },
      "cost": 40.0,
      "targeting": "SelfAoe",
      "area": "aoe",
@@ -38641,12 +38995,7 @@
      "notes": [
       "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
      ],
-     "attack_reset": true,
-     "buff": {
-      "duration": 4,
-      "as": 0.55,
-      "attack_mult": 1.25
-     }
+     "attack_reset": true
     },
     {
      "slot": "E",
@@ -39823,6 +40172,14 @@
      "rank": 5,
      "cooldown": 4.0,
      "cast_time": 0.0,
+     "heal": {
+      "scaling": {
+       "const": 68.0
+      }
+     },
+     "heal_missing": {
+      "share": 0.08
+     },
      "cost": 20.0,
      "targeting": "Self",
      "area": "aoe",
@@ -39857,8 +40214,7 @@
      "notes": [
       "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
      ],
-     "attack_reset": true,
-     "heal_missing": 0.08
+     "attack_reset": true
     },
     {
      "slot": "W",
@@ -40207,6 +40563,10 @@
      "rank": 5,
      "cooldown": 9.0,
      "cast_time": 0.0,
+     "buff": {
+      "duration": 1.5,
+      "ms_pct": 0.6
+     },
      "cost": 40.0,
      "targeting": "Self",
      "area": "aoe",
@@ -40399,6 +40759,11 @@
        "ap": 0.4
       },
       "duration": 3.0
+     },
+     "buff": {
+      "duration": 3.0,
+      "as": 0.35,
+      "as_ap": 0.0008
      },
      "ally": true,
      "cost": 120.0,
@@ -40664,7 +41029,8 @@
       "width": 0.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "move": "dash"
      },
      "hits": [
       {
@@ -40701,7 +41067,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Zaahen dashes, then slices around himself (tooltip; ability sweep 2026-11-30)"
+     ]
     },
     {
      "slot": "R",
@@ -40709,6 +41077,7 @@
      "rank": 3,
      "cooldown": 80.0,
      "cast_time": 0.5,
+     "heal_dealt": null,
      "cost": 100.0,
      "targeting": "Location",
      "area": "aoe",
@@ -40738,7 +41107,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Grim Deliverance heals 33% of its damage per champion hit"
+      "hand override: Grim Deliverance heals 33% of its damage per champion hit; the parsed heal_dealt is dropped since this flat heal already is the game's (bugged, wiki) 33% of listed damage"
      ],
      "heal": {
       "scaling": {
@@ -41497,8 +41866,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "cast time from the League wiki (the game record has none)"
-     ]
+      "cast time from the League wiki (the game record has none)",
+      "hand override: Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
+     ],
+     "buff": {
+      "duration": 5,
+      "as": 0.3,
+      "ms_pct": 0.15
+     }
     }
    ],
    "parse_quality": "partial",
@@ -42040,6 +42415,10 @@
      "cooldown": 8.0,
      "cast_time": 0.0,
      "lock": 1.0,
+     "buff": {
+      "duration": 3.0,
+      "ms_pct": 0.7
+     },
      "targeting": "Self",
      "area": "aoe",
      "duration": 3.0,

@@ -87,7 +87,7 @@ SPEC = {
     1046: {"effects": INFERNAL_SOUL, "note": "the augment carries no numbers; Infernal Soul's usual 80 + 22.5% bonus AD "
                                              "+ 13.5% AP + 2.75% bonus Health area hit every 3 s assumed"},
     1051: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 4, "trig_count": 4, "trig_type": MAGIC, "trig_": calc("Damage")}},
-    1054: {"effects": {"stack_on": ATTACK, "stack_max": 999, "stack_duration": dv("StackDuration"), "stack_ap": lvl("APGained"),
+    1054: {"effects": {"stack_on": ATTACK, "stack_onhit_aug": 1, "stack_max": 999, "stack_duration": dv("StackDuration"), "stack_ap": lvl("APGained"),
                        "stack2_on": ABILITY, "stack2_max": 999, "stack2_duration": dv("StackDuration"),
                        "stack2_ad": lvl("ADGained")}},
     1057: {"effects": MOUNTAIN_SOUL, "note": "the augment carries no numbers; Mountain Soul's usual shield "
@@ -118,11 +118,18 @@ SPEC = {
                    "(8-12% a stack) and Conqueror's ranged heal (8%)"},
     1080: {"stats": {"crit": dv("CritChance")},
            "effects": {"crit_defend": dv("DamageReduction"), "crit_defend_cap": dv("MaxChance")}},
-    1081: {"effects": {"stack_on": ATTACK, "stack_max": dv("MaxStack"), "stack_duration": dv("StackDuration"),
+    1081: {"effects": {"stack_on": ATTACK, "stack_onhit_aug": 1, "stack_max": dv("MaxStack"), "stack_duration": dv("StackDuration"),
                        "stack_ms": dv("MSPerHit"), "ms_to_as": dv("MSToASConversion")}},
     1084: {"stats": {"armor_pen": dv("PercentPen"), "magic_pen_pct": dv("PercentPen")}},
     1087: {"effects": {"typhoon_ad": dv("ADRatio")}},
     1088: {"effects": {"r_refresh_cd": dv("Cooldown")}},
+    1204: {"effects": {"permanent_stack_amp": 1.0, "permanent_stack_from_level": 6},
+           "note": "the description's +100% permanent stacks from abilities, for stacks gained after it is taken: the "
+                   "champion's assumed level-18 stacks (kit stats that grow from 0, one level's worth a level, and "
+                   "stack_adds hits such as Nasus Q) grow by (level - 6) / 17 of themselves. Level 6 is the average pick "
+                   "level in the archive (augment screens at 1, 7, 11, 15; 8 of 42 holders took it on the first, 33 on "
+                   "the second, 1 on the third, reading the archive's augment order as pick order). Offered only to "
+                   "champions with such stacks (its pool); not augment or item stacks (patch 26.14)"},
     1092: {"stats": {"crit": dv("CritChance")}, "effects": {"item_crit_damage": dv("CritDamage"), "item_crit_cd": dv("SpellIDCD")}},
     1098: {"effects": {"ms_per_ah": dv("AbilityHasteToMSConversion")}},
     1103: {"effects": {"ah_q": dv("QAbilityHaste")}},
@@ -145,7 +152,10 @@ SPEC = {
            "note": "Aftershock's burst only; its resists and Glacial Augment's slows aren't modeled"},
     1150: {"effects": {"ah_w": dv("WAbilityHaste")}},
     1151: {"effects": {"ah_e": dv("EAbilityHaste")}},
-    1156: {"stats": {"ap": 60}, "note": "the Needlessly Large Rod it gives at once; the quest reward isn't counted"},
+    # Wooglet's Witchcap: the Rod it gives is an item in the build (and is built into Rabadon's), so no stats of its
+    # own (real games: +60 AP read +22-25% too high with Rabadon's or Zhonya's); a finished quest is the wooglets item.
+    1156: {"note": "no stats of its own: the Needlessly Large Rod it gives is an item in the build, and a finished "
+                   "quest is the Wooglet's Witchcap item (wooglets) in place of Rabadon's and Zhonya's"},
     1170: {"effects": {"range_melee": dv("MeleeRangeIncrease"), "range_ranged": dv("RangedRangeIncrease")}},
     1180: {"effects": {"start_shield_ap": dv("APRatio")}},
     1194: {"effects": {"r_cc": dv("PolyDuration"), "r_cc_cd": dv("PolyCooldown")}},
@@ -169,7 +179,7 @@ SPEC = {
     1308: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_range": dv("AcquisitionRange"),
                        "trig_type": ADAPTIVE, "trig_scale": 1.6, "trig_": calc("SingleFireDamage")},
            "note": "three flames, the second and third at 30%"},
-    1310: {"effects": {"trig_on": ATTACK, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage")},
+    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage")},
            "note": "Backstab only, on about 30% of attacks; Deceive and Hallucinate aren't modeled"},
     1314: {"effects": {"stack_on": SHIELD, "stack_max": 1, "stack_cd": dv("Cooldown"),
                        "stack_duration": dv("ShieldDuration"), "stack_af": lvl("AdaptiveAmp")}},
@@ -326,8 +336,8 @@ SPEC = {
            "note": "the bounce after each ability cast (about every 5 s) lands on a second enemy; 2 quest levels "
                    "(+60 AD) assumed"},
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
-                       "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage")},
-           "note": "the hive's damage lands at once; its slow and on-hit effects aren't modeled"},
+                       "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
+           "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
     3049: {"effects": {"trig_on": ATTACK, "trig_cd": dv("Cooldown"), "trig_type": PHYS,
                        "trig_radius": dv("AOEStartSize"), "trig_": calc("ArmorDamage")},
            "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area's growth "
@@ -365,14 +375,14 @@ SPEC = {
            "note": "20 s cooldown less 3 s per ability cast: about every 12 s assumed"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
-    3116: {"effects": {"trig_on": HIT, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
+    3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
            "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
-    3078: {"effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_onhit": 1,
+    3078: {"effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC,
                        "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
            "note": "the empowered attack after each ability cast (about every 5 s); its attack speed and move speed "
                    "aren't modeled"},
-    3016: {"effects": {"trig_on": ATTACK, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
+    3016: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
                        "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 200},
            "note": "20 stacks from earlier fights assumed (+200 true damage)"},
     3058: {"effects": {"ad_to_as": dv("CalcASVal"), "trig_on": ATTACK, "trig_onhit_aug": 1, "trig_type": MAGIC, "trig_flat": lvl("{8577d32c}")}},
@@ -505,6 +515,11 @@ SPEC = {
                        "trig_": calc("{0a242b94}"), "trig_burn_ticks": dv("BleedDuration")},
            "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
                    "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
+    # Ultra Hydra: Tiamat, Profane, Ravenous and Titanic Hydra together, each Cleave and active its own (wiki notes).
+    # The free Tiamat shows in the inventory as an item; the quest's Ultra Hydra item is its own item.
+    2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
+           "note": "lets Tiamat, Profane, Ravenous and Titanic Hydra be held together, each Cleave and active its own "
+                   "(wiki); the free Tiamat and the quest's Ultra Hydra item are items in the build"},
 }
 
 # Listed with the reason they have no effect in a simulated fight.
@@ -513,9 +528,8 @@ NOT_MODELED = {
     "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
-                                       2095, 2128, 2141, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
+                                       2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
     "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
-    "doubles permanent stacks, which the simulator assumes at a fixed count": [1204],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
 }

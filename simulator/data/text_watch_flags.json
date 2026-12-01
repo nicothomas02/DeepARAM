@@ -1,0 +1,5 @@
+{
+ "_note": "Items, augments and abilities whose in-game text changed since the Simulator's model was written (tools/text_watch.py). status recheck: check the model (item_effects.json, augment_effects.py, champion_overrides.json, onhit_effects.json) against the new text, then --ack it as checked.",
+ "flags": [
+ ]
+}

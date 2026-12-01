@@ -6,6 +6,7 @@ and the numbers can't: what triggers an effect, and the melee/ranged split.
 """
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
@@ -170,3 +171,124 @@ def test_jeweled_skips_abilities_that_already_crit():
     for (cid, slot), words in SIM_ONLY_CRITS.items():
         spell = next(s for s in text[cid]["spells"] if s["spellKey"].upper() == slot)
         assert words in re.sub(r"<[^>]+>", "", f"{spell.get('dynamicDescription')} {spell.get('description')}"), (cid, slot)
+
+
+# On-hit wording (Nico 2026-11-25, interaction sweep): "basic attacks on-hit" and "deal ... on-hit" are on-hit effects,
+# so they apply again with every extra on-hit application (Guinsoo's Phantom Hit, Double Tap, Dual Wield, Typhoon,
+# Runaan's bolts, abilities that apply on-hit, Ethereal Weapon: champ.cpp onHitAgain). "Your next basic attack"
+# (empowered once) and "basic attacks launch" (on-attack) are not.
+ONHIT_WORDING = re.compile(r"[Bb]asic attacks on-hit|basic attacks deal [^.]*on-hit|basic attacks on-hit against")
+NOT_ONHIT = re.compile(r"next basic attack")
+
+
+def onhit_augments():
+    out = []
+    for k, a in SIM.items():
+        fx = a.get("effects") or {}
+        text = wiki(a)
+        if not ONHIT_WORDING.search(text) or NOT_ONHIT.search(text.split(".")[0]):
+            continue
+        if fx.get("trig_on") in (ATTACK, HIT) or fx.get("stack_on") in (ATTACK, HIT):
+            out.append(k)
+    return out
+
+
+@pytest.mark.parametrize("key", onhit_augments())
+def test_onhit_augments_apply_again(key):
+    fx = SIM[key]["effects"]
+    flagged = (fx.get("trig_on") in (ATTACK, HIT) and fx.get("trig_onhit_aug")) or \
+              (fx.get("stack_on") in (ATTACK, HIT) and fx.get("stack_onhit_aug"))
+    assert flagged, f"{SIM[key]['name']}: the wiki calls it an on-hit effect: '{wiki(SIM[key])[:90]}...'"
+
+
+def test_onhit_wording_finds_the_known_ones():
+    keys = set(onhit_augments())
+    assert {"firebrand", "third_times_the_harm", "light_em_up", "master_of_duality", "tap_dancer"} <= keys, keys
+
+
+def test_boom_and_bass_does_not_apply_onhit_twice():
+    # Its empowered attack deals bonus damage; the wiki doesn't say it applies on-hit effects again.
+    assert "trig_onhit" not in SIM["the_boom_and_the_bass"]["effects"]
+
+
+def test_bees_applies_onhit_four_times_at_40():
+    text = wiki(SIM["bees"])
+    assert "on-hit effects at 40% effectiveness every 0.5 seconds (4 times total)" in text
+    fx = SIM["bees"]["effects"]
+    assert (fx["trig_onhit"], fx["trig_onhit_times"]) == (0.4, 4)
+
+
+def test_onhit_effects_data():
+    """data/onhit_effects.json (tools/build_onhit_effects.py, League wiki): a few anchors from the wiki texts."""
+    oh = load_json(DATA_DIR / "onhit_effects.json")
+    assert oh["applies"]["Ezreal"]["Q"] == 1.0 and oh["applies"]["Urgot"]["W"] == 0.5 and oh["applies"]["Akshan"]["E"] == 0.25
+    assert "Kayle" not in oh["applies"] and "Locke" not in oh["applies"]  # their empowered attack applies them itself
+    assert "W" in oh["again"]["Vayne"] and "W" in oh["again"]["KogMaw"] and "E" in oh["again"]["Teemo"]
+    assert "I" not in oh["again"].get("Jax", [])  # Relentless Assault doesn't interact with Phantom Hit
+    assert oh["applies"]["MissFortune"]["Q"] == 1.0  # "applying on-attack effects to the primary ... and on-hit effects to both"
+    assert "Zac" not in oh["applies"]  # Stretching Strikes "cannot critically strike nor apply on-hit effects"
+    assert "Yunara" not in oh["applies"] and "Q" in oh["per_attack"]["Yunara"]  # per spread attack, not per cast
+    # Master Yi Q (Nico 2026-11-30: model it from the wiki): the page's own variables give 75% on the first mark, then
+    # 3 more marks on a lone target at 75% x 25% = 18.75%; they don't grant Double Strike stacks nor Q's own cooldown cut
+    assert oh["applies"]["MasterYi"]["Q"] == 0.75 and oh["repeats"]["MasterYi"]["Q"] == [3, 0.1875]
+    assert oh["skips"]["MasterYi"]["Q"] == ["I", "Q"] and not oh["unknown"]
+    # Katarina R: a dagger every 0.166 s for 2.5 s (15) to up to 3 champions, each applying on-hit at 25-35% by rank
+    assert oh["applies"]["Katarina"]["R"] == 0.35 and oh["repeats"]["Katarina"]["R"] == [14, 0.35]
+    assert oh["each_target"]["Katarina"] == ["R"]
+
+
+def _dps_with(run_sim, tmp_path, champ, items, aug, changes):
+    """Mean DPS with one augment whose effect keys are changed in a --game-data copy of augments.json."""
+    data = load_json(DATA_DIR / "augments.json")
+    data["augments"][aug]["effects"].update(changes)
+    d = tmp_path / ("-".join(f"{k}{v}" for k, v in changes.items()) or "base")
+    d.mkdir()
+    (d / "augments.json").write_text(json.dumps(data))
+    out = run_sim("mayhem_sim", ["--game-data", d, "--champ", champ, "--items", items, "--augs", aug,
+                                 "--trials", 300, "--seed", 7, "--json"], check=True).stdout
+    return json.loads(out)["builds"][0]["summary"]["mean_dps"]
+
+
+def test_conduit_counts_champion_damage_over_time(run_sim, tmp_path):
+    """Infernal Conduit: 'Damage over time effects from all sources except items (bug) count as Burn sources' (wiki
+    notes). With Conduit's own burn off, Viktor's R (damage per second) alone still cuts his cooldowns."""
+    off = {"conduit_duration": 0, "conduit_flat_l1": 0, "conduit_flat_l18": 0, "conduit_ap": 0, "conduit_ad": 0}
+    cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", off)
+    no_cut = _dps_with(run_sim, tmp_path, "Viktor", "rabadons", "infernal_conduit", {**off, "conduit_cdr_per_tick": 0})
+    assert cut > no_cut
+
+
+def test_vulnerability_crits_champion_damage_over_time(run_sim, tmp_path):
+    """Vulnerability: 'damage over time effects can now critically strike' (wiki). Rabadon's has no item damage, so
+    only Rumble's R (damage per second) can crit."""
+    crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {})
+    no_crit = _dps_with(run_sim, tmp_path, "Rumble", "rabadons", "vulnerability", {"item_crit_damage": 1.0})
+    assert crit > no_crit
+
+
+def _dps(run_sim, champ, items, augs, *extra):
+    args = ["--champ", champ, "--items", items, "--trials", 300, "--seed", 7, "--json", *extra]
+    if augs:
+        args += ["--augs", augs]
+    return json.loads(run_sim("mayhem_sim", args, check=True).stdout)["builds"][0]["summary"]["mean_dps"]
+
+
+def test_stackosaurus_rex_adds_stacks_gained_after_the_pick(run_sim):
+    """Stackosaurus Rex: 'Increase the number of permanent stacks you gain from abilities by 100%' (wiki), for the
+    stacks gained after it is taken (level 6 on average in the archive). Veigar's Phenomenal Evil AP (kit stats that
+    grow from 0) and Nasus' Siphoning Strike stacks (stack_adds) grow; at the pick level nothing has doubled yet."""
+    assert "Increase the number of permanent stacks you gain from abilities by 100%" in wiki(SIM["stackosaurus_rex"])
+    assert _dps(run_sim, "Veigar", "rabadons", "stackosaurus_rex") > _dps(run_sim, "Veigar", "rabadons", "")
+    assert _dps(run_sim, "Nasus", "rabadons", "stackosaurus_rex") > _dps(run_sim, "Nasus", "rabadons", "")
+    lv = ["--set", "level=6"]
+    assert _dps(run_sim, "Veigar", "rabadons", "stackosaurus_rex", *lv) == _dps(run_sim, "Veigar", "rabadons", "", *lv)
+
+
+def test_katarina_death_lotus_daggers_apply_on_hit(run_sim):
+    """Death Lotus: each dagger applies on-hit at 35% (rank 3) on each of up to 3 targets (wiki), the main reason
+    players build on-hit on her. On-hit items deal more of her damage than when R applied them once."""
+    def items_share(items):
+        s = json.loads(run_sim("mayhem_sim", ["--champ", "Katarina", "--items", items, "--trials", 200, "--seed", 7,
+                                              "--set", "team_size=5", "--json"], check=True).stdout)["builds"][0]["summary"]
+        return s["share_by_source"]["Items and augments"]
+    assert items_share("berserkers,nashors,rageblade,wits_end,riftmaker,botrk") > 0.5

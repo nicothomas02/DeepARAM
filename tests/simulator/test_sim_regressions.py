@@ -601,7 +601,9 @@ def test_casters_attack_at_their_own_measured_rate(run_json):
     kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
     assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
     more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
-    assert min(more["Velkoz"], more["Ahri"]) > 1.3 * more["Swain"]
+    # 1.2: Ahri's Fox-Fire move speed (read from its tooltip since 2026-11-30) keeps her in range
+    # for more of her attack windows, so Simple mode adds a little less for her than before (1.23x Swain's).
+    assert min(more["Velkoz"], more["Ahri"]) > 1.2 * more["Swain"]
 
 
 def test_a_ready_ultimate_is_not_starved_by_high_haste(run_json):

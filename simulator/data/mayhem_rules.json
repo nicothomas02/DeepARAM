@@ -4,6 +4,7 @@
   "base_crit_multiplier": {"value": 2.0, "confidence": "likely", "note": "Mayhem raised base crit damage 175% -> 200% in 26.1"},
   "crit_overflow_ad_per_percent": {"value": 0.45, "confidence": "approx"},
   "crit_overflow_adaptive_per_percent": {"value": 0.75, "confidence": "verified", "note": "Adaptive Force per 1% crit chance over 100% (0.75 AP or 0.45 bonus AD); crit_overflow_ad_per_percent is the Yunara simulator's AD-only version"},
+  "ap_amp_before_conversion": {"value": 1, "confidence": "likely", "note": "Rabadon's % AP applies before escAPADe turns AP into AD: in real games the sheet's AD moves from -13.5% to +0.0% on the clean minutes (16 readings, 5 players, all closer; 2026-11-30 stat check)"},
   "attack_speed_cap": {"value": 5.0, "confidence": "verified"},
   "mayhem_health_melee": {"value": 600, "confidence": "verified", "note": "bonus base health at level 18 for melee champions, growing from 20 at level 1"},
   "mayhem_health_ranged": {"value": 400, "confidence": "verified", "note": "the same for ranged champions"},
