@@ -1,12 +1,46 @@
 [
  {
+  "champion": "Trundle",
+  "main": "ap",
+  "alt": "crit best",
+  "lead": 290.5,
+  "lead_btb": 474.5,
+  "shift": 184.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3074,
+   3153,
+   3031,
+   3032,
+   3036
+  ]
+ },
+ {
+  "champion": "Trundle",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 263.9,
+  "lead_btb": 437.1,
+  "shift": 173.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3153,
+   6676,
+   3074,
+   3036,
+   6333
+  ]
+ },
+ {
   "champion": "Udyr",
   "main": "ap",
   "alt": "own ad",
-  "lead": -7.9,
-  "lead_btb": 132.8,
-  "shift": 140.7,
-  "flip": true,
+  "lead": 13.2,
+  "lead_btb": 169.6,
+  "shift": 156.4,
+  "flip": false,
   "alt_items": [
    3020,
    6676,
@@ -17,80 +51,46 @@
   ]
  },
  {
-  "champion": "Trundle",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": 200.7,
-  "lead_btb": 340.7,
-  "shift": 140.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3153,
-   3078,
-   3074,
-   3036,
-   6333
-  ]
- },
- {
-  "champion": "Trundle",
-  "main": "ap",
-  "alt": "crit best",
-  "lead": 225.4,
-  "lead_btb": 363.2,
-  "shift": 137.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3074,
-   3153,
-   6333,
-   3032,
-   3036
-  ]
- },
- {
-  "champion": "Udyr",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": 1.5,
-  "lead_btb": 139.0,
-  "shift": 137.5,
-  "flip": true,
-  "alt_items": [
-   3020,
-   2517,
-   3031,
-   3036,
-   3153,
-   6333
-  ]
- },
- {
   "champion": "Udyr",
   "main": "ap",
   "alt": "fighter best",
-  "lead": 1.9,
-  "lead_btb": 123.4,
-  "shift": 121.5,
+  "lead": 26.4,
+  "lead_btb": 172.9,
+  "shift": 146.5,
   "flip": false,
   "alt_items": [
    3020,
-   6333,
+   3031,
+   2517,
+   3036,
+   3153,
+   6676
+  ]
+ },
+ {
+  "champion": "Udyr",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 26.4,
+  "lead_btb": 172.9,
+  "shift": 146.5,
+  "flip": false,
+  "alt_items": [
+   3020,
+   6676,
    3031,
    3036,
    3153,
-   3073
+   2517
   ]
  },
  {
   "champion": "Trundle",
   "main": "ap",
   "alt": "own ad",
-  "lead": 131.6,
-  "lead_btb": 233.2,
-  "shift": 101.6,
+  "lead": 152.5,
+  "lead_btb": 268.1,
+  "shift": 115.6,
   "flip": false,
   "alt_items": [
    3111,
@@ -105,9 +105,9 @@
   "champion": "Trundle",
   "main": "ap",
   "alt": "crit",
-  "lead": 122.3,
-  "lead_btb": 213.9,
-  "shift": 91.6,
+  "lead": 151.1,
+  "lead_btb": 247.6,
+  "shift": 96.5,
   "flip": false,
   "alt_items": [
    3111,
@@ -122,9 +122,9 @@
   "champion": "Udyr",
   "main": "ap",
   "alt": "fighter",
-  "lead": -28.3,
-  "lead_btb": 57.7,
-  "shift": 86.0,
+  "lead": -21.1,
+  "lead_btb": 68.4,
+  "shift": 89.5,
   "flip": true,
   "alt_items": [
    3020,
@@ -139,9 +139,9 @@
   "champion": "Nidalee",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 30.9,
-  "lead_btb": 115.4,
-  "shift": 84.5,
+  "lead": 31.3,
+  "lead_btb": 114.5,
+  "shift": 83.2,
   "flip": false,
   "alt_items": [
    3020,
@@ -157,8 +157,8 @@
   "main": "crit",
   "alt": "ap",
   "lead": -11.6,
-  "lead_btb": 39.9,
-  "shift": 51.5,
+  "lead_btb": 39.6,
+  "shift": 51.2,
   "flip": true,
   "alt_items": [
    3111,
@@ -174,8 +174,8 @@
   "main": "crit",
   "alt": "own ap",
   "lead": -11.6,
-  "lead_btb": 39.9,
-  "shift": 51.5,
+  "lead_btb": 39.6,
+  "shift": 51.2,
   "flip": true,
   "alt_items": [
    3111,
@@ -190,9 +190,9 @@
   "champion": "Amumu",
   "main": "tank",
   "alt": "ap best",
-  "lead": 94.7,
-  "lead_btb": 143.8,
-  "shift": 49.1,
+  "lead": 94.2,
+  "lead_btb": 143.5,
+  "shift": 49.3,
   "flip": false,
   "alt_items": [
    3111,
@@ -207,9 +207,9 @@
   "champion": "Amumu",
   "main": "tank",
   "alt": "own ap best",
-  "lead": 94.7,
-  "lead_btb": 143.8,
-  "shift": 49.1,
+  "lead": 94.2,
+  "lead_btb": 143.5,
+  "shift": 49.3,
   "flip": false,
   "alt_items": [
    3111,
@@ -224,9 +224,9 @@
   "champion": "Trundle",
   "main": "ap",
   "alt": "tank",
-  "lead": 69.5,
-  "lead_btb": 109.7,
-  "shift": 40.2,
+  "lead": 84.7,
+  "lead_btb": 133.4,
+  "shift": 48.7,
   "flip": false,
   "alt_items": [
    3111,
@@ -241,9 +241,9 @@
   "champion": "Trundle",
   "main": "ap",
   "alt": "lethality best",
-  "lead": 34.3,
-  "lead_btb": 65.0,
-  "shift": 30.7,
+  "lead": 39.7,
+  "lead_btb": 71.5,
+  "shift": 31.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -258,9 +258,9 @@
   "champion": "Trundle",
   "main": "ap",
   "alt": "lethality",
-  "lead": 19.2,
-  "lead_btb": 48.1,
-  "shift": 28.9,
+  "lead": 24.9,
+  "lead_btb": 53.9,
+  "shift": 29.0,
   "flip": false,
   "alt_items": [
    3111,
@@ -275,9 +275,9 @@
   "champion": "Lulu",
   "main": "enchanter",
   "alt": "own ad best",
-  "lead": -59.6,
-  "lead_btb": -38.4,
-  "shift": 21.2,
+  "lead": -59.3,
+  "lead_btb": -38.3,
+  "shift": 21.0,
   "flip": false,
   "alt_items": [
    3158,
@@ -292,9 +292,9 @@
   "champion": "Renata",
   "main": "enchanter",
   "alt": "own ad",
-  "lead": -40.3,
+  "lead": -40.4,
   "lead_btb": -20.2,
-  "shift": 20.1,
+  "shift": 20.2,
   "flip": false,
   "alt_items": [
    3158,
@@ -309,9 +309,9 @@
   "champion": "Lulu",
   "main": "enchanter",
   "alt": "own ad",
-  "lead": -145.2,
+  "lead": -145.1,
   "lead_btb": -126.8,
-  "shift": 18.4,
+  "shift": 18.3,
   "flip": false,
   "alt_items": [
    3158,
@@ -343,9 +343,9 @@
   "champion": "Diana",
   "main": "tank",
   "alt": "ap",
-  "lead": 34.8,
-  "lead_btb": 50.5,
-  "shift": 15.7,
+  "lead": 48.3,
+  "lead_btb": 65.3,
+  "shift": 17.0,
   "flip": false,
   "alt_items": [
    3020,
@@ -360,9 +360,9 @@
   "champion": "Tryndamere",
   "main": "crit",
   "alt": "own ap best",
-  "lead": -40.3,
+  "lead": -40.4,
   "lead_btb": -24.7,
-  "shift": 15.6,
+  "shift": 15.7,
   "flip": false,
   "alt_items": [
    3006,
@@ -377,9 +377,9 @@
   "champion": "Corki",
   "main": "crit",
   "alt": "own ap",
-  "lead": -45.3,
-  "lead_btb": -30.1,
-  "shift": 15.2,
+  "lead": -45.4,
+  "lead_btb": -29.9,
+  "shift": 15.5,
   "flip": false,
   "alt_items": [
    3006,
@@ -391,29 +391,12 @@
   ]
  },
  {
-  "champion": "MonkeyKing",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -53.5,
-  "lead_btb": -38.8,
-  "shift": 14.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4645,
-   3089,
-   3100,
-   4646,
-   3135
-  ]
- },
- {
   "champion": "Tryndamere",
   "main": "crit",
   "alt": "own ap",
-  "lead": -43.0,
-  "lead_btb": -28.6,
-  "shift": 14.4,
+  "lead": -43.2,
+  "lead_btb": -28.7,
+  "shift": 14.5,
   "flip": false,
   "alt_items": [
    3006,
@@ -425,46 +408,29 @@
   ]
  },
  {
-  "champion": "MonkeyKing",
-  "main": "crit",
-  "alt": "own ap best",
-  "lead": -45.0,
-  "lead_btb": -31.4,
-  "shift": 13.6,
+  "champion": "Yorick",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": 17.0,
+  "lead_btb": 30.5,
+  "shift": 13.5,
   "flip": false,
   "alt_items": [
    3111,
-   3115,
+   6653,
+   2503,
+   4645,
    3089,
-   3100,
-   4646,
-   3135
-  ]
- },
- {
-  "champion": "Senna",
-  "main": "enchanter",
-  "alt": "ap best",
-  "lead": 44.7,
-  "lead_btb": 58.0,
-  "shift": 13.3,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6621,
-   3107,
-   3003,
-   6620,
-   6617
+   3116
   ]
  },
  {
   "champion": "Varus",
   "main": "onhit",
   "alt": "lethality",
-  "lead": -57.5,
-  "lead_btb": -44.4,
-  "shift": 13.1,
+  "lead": -57.4,
+  "lead_btb": -44.5,
+  "shift": 12.9,
   "flip": false,
   "alt_items": [
    3006,
@@ -476,12 +442,63 @@
   ]
  },
  {
+  "champion": "Yorick",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 47.4,
+  "lead_btb": 59.9,
+  "shift": 12.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6653,
+   2503,
+   3135,
+   4633,
+   2510
+  ]
+ },
+ {
+  "champion": "Jax",
+  "main": "onhit",
+  "alt": "own ap",
+  "lead": -25.3,
+  "lead_btb": -13.1,
+  "shift": 12.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2510,
+   3157,
+   4633,
+   3089,
+   4645
+  ]
+ },
+ {
+  "champion": "Tryndamere",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 61.1,
+  "lead_btb": 73.2,
+  "shift": 12.1,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3153,
+   6698,
+   3032,
+   3031,
+   3036
+  ]
+ },
+ {
   "champion": "Nidalee",
   "main": "ap",
   "alt": "own ad",
-  "lead": -26.0,
-  "lead_btb": -13.6,
-  "shift": 12.4,
+  "lead": -25.9,
+  "lead_btb": -13.8,
+  "shift": 12.1,
   "flip": false,
   "alt_items": [
    3020,
@@ -490,23 +507,6 @@
    3153,
    6676,
    3161
-  ]
- },
- {
-  "champion": "Yorick",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": 18.4,
-  "lead_btb": 30.4,
-  "shift": 12.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6653,
-   2503,
-   4645,
-   3089,
-   3116
   ]
  },
  {
@@ -527,46 +527,12 @@
   ]
  },
  {
-  "champion": "Tryndamere",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": 2.0,
-  "lead_btb": 13.6,
-  "shift": 11.6,
-  "flip": true,
-  "alt_items": [
-   3006,
-   3142,
-   6698,
-   6699,
-   6696,
-   6694
-  ]
- },
- {
-  "champion": "Tryndamere",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 61.5,
-  "lead_btb": 73.1,
-  "shift": 11.6,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3153,
-   6698,
-   3032,
-   3031,
-   3036
-  ]
- },
- {
   "champion": "Nasus",
   "main": "tank",
   "alt": "lethality best",
-  "lead": 40.9,
-  "lead_btb": 52.5,
-  "shift": 11.6,
+  "lead": 41.0,
+  "lead_btb": 52.8,
+  "shift": 11.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -578,45 +544,62 @@
   ]
  },
  {
-  "champion": "Jax",
-  "main": "onhit",
-  "alt": "own ap",
-  "lead": -24.5,
-  "lead_btb": -13.2,
-  "shift": 11.3,
-  "flip": false,
+  "champion": "Tryndamere",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": 2.0,
+  "lead_btb": 13.4,
+  "shift": 11.4,
+  "flip": true,
   "alt_items": [
-   3111,
-   2510,
-   3157,
-   4633,
-   3089,
-   4645
+   3006,
+   3142,
+   6698,
+   6699,
+   6696,
+   6694
   ]
  },
  {
-  "champion": "Yorick",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 49.2,
-  "lead_btb": 60.5,
+  "champion": "MonkeyKing",
+  "main": "crit",
+  "alt": "own ap",
+  "lead": -59.1,
+  "lead_btb": -47.8,
   "shift": 11.3,
   "flip": false,
   "alt_items": [
    3111,
-   6653,
-   2503,
-   3135,
+   4645,
    3089,
-   2510
+   3100,
+   4646,
+   3135
+  ]
+ },
+ {
+  "champion": "Senna",
+  "main": "enchanter",
+  "alt": "ap best",
+  "lead": 48.6,
+  "lead_btb": 59.9,
+  "shift": 11.3,
+  "flip": false,
+  "alt_items": [
+   3006,
+   6621,
+   3107,
+   3003,
+   6620,
+   6617
   ]
  },
  {
   "champion": "Jinx",
   "main": "crit",
   "alt": "own ap",
-  "lead": -63.8,
-  "lead_btb": -53.0,
+  "lead": -63.7,
+  "lead_btb": -52.9,
   "shift": 10.8,
   "flip": false,
   "alt_items": [
@@ -632,9 +615,9 @@
   "champion": "Kassadin",
   "main": "ap",
   "alt": "own ad",
-  "lead": -45.2,
+  "lead": -45.1,
   "lead_btb": -34.8,
-  "shift": 10.4,
+  "shift": 10.3,
   "flip": false,
   "alt_items": [
    3020,
@@ -646,19 +629,53 @@
   ]
  },
  {
+  "champion": "MonkeyKing",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -49.6,
+  "lead_btb": -39.7,
+  "shift": 9.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3115,
+   3089,
+   3100,
+   4646,
+   3135
+  ]
+ },
+ {
+  "champion": "DrMundo",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -14.4,
+  "lead_btb": -4.7,
+  "shift": 9.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   4645,
+   3135,
+   6653,
+   4633,
+   4646
+  ]
+ },
+ {
   "champion": "Diana",
   "main": "tank",
   "alt": "ap best",
-  "lead": 72.6,
-  "lead_btb": 82.0,
-  "shift": 9.4,
+  "lead": 88.2,
+  "lead_btb": 97.2,
+  "shift": 9.0,
   "flip": false,
   "alt_items": [
    3020,
    3089,
    4645,
-   3135,
    3115,
+   3135,
    2510
   ]
  },
@@ -666,61 +683,27 @@
   "champion": "Diana",
   "main": "tank",
   "alt": "fighter best",
-  "lead": 72.6,
-  "lead_btb": 82.0,
-  "shift": 9.4,
+  "lead": 88.2,
+  "lead_btb": 97.2,
+  "shift": 9.0,
   "flip": false,
   "alt_items": [
    3020,
-   3115,
+   2510,
    3135,
    3089,
    4645,
-   2510
-  ]
- },
- {
-  "champion": "Belveth",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -54.6,
-  "lead_btb": -45.2,
-  "shift": 9.4,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4645,
-   3089,
-   4646,
-   3115,
-   3135
-  ]
- },
- {
-  "champion": "MonkeyKing",
-  "main": "crit",
-  "alt": "fighter",
-  "lead": -26.0,
-  "lead_btb": -17.2,
-  "shift": 8.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6610,
-   3078,
-   6333,
-   2517,
-   3071
+   3115
   ]
  },
  {
   "champion": "Ekko",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -7.8,
-  "lead_btb": 1.0,
-  "shift": 8.8,
-  "flip": true,
+  "lead": -9.1,
+  "lead_btb": -0.2,
+  "shift": 8.9,
+  "flip": false,
   "alt_items": [
    3020,
    3153,
@@ -731,20 +714,37 @@
   ]
  },
  {
-  "champion": "XinZhao",
+  "champion": "Vayne",
   "main": "onhit",
-  "alt": "own ap",
-  "lead": -28.4,
-  "lead_btb": -20.2,
-  "shift": 8.2,
+  "alt": "ap",
+  "lead": -12.2,
+  "lead_btb": -3.8,
+  "shift": 8.4,
   "flip": false,
   "alt_items": [
-   3111,
+   3006,
    2510,
-   4633,
    3115,
-   3089,
-   4645
+   3146,
+   3153,
+   3124
+  ]
+ },
+ {
+  "champion": "Hecarim",
+  "main": "lethality",
+  "alt": "fighter",
+  "lead": -2.4,
+  "lead_btb": 5.9,
+  "shift": 8.3,
+  "flip": false,
+  "alt_items": [
+   3008,
+   3161,
+   2517,
+   3004,
+   6333,
+   6692
   ]
  },
  {
@@ -752,8 +752,8 @@
   "main": "crit",
   "alt": "fighter",
   "lead": -67.1,
-  "lead_btb": -59.2,
-  "shift": 7.9,
+  "lead_btb": -59.1,
+  "shift": 8.0,
   "flip": false,
   "alt_items": [
    3158,
@@ -765,33 +765,33 @@
   ]
  },
  {
-  "champion": "XinZhao",
-  "main": "onhit",
-  "alt": "own ap best",
-  "lead": -26.4,
-  "lead_btb": -18.6,
-  "shift": 7.8,
+  "champion": "Aatrox",
+  "main": "lethality",
+  "alt": "fighter best",
+  "lead": 25.9,
+  "lead_btb": 33.9,
+  "shift": 8.0,
   "flip": false,
   "alt_items": [
    3111,
-   2510,
-   4633,
-   3115,
-   3089,
-   3135
+   126697,
+   3036,
+   6333,
+   2517,
+   3161
   ]
  },
  {
   "champion": "Belveth",
   "main": "crit",
-  "alt": "own ap best",
-  "lead": -53.3,
-  "lead_btb": -45.6,
-  "shift": 7.7,
+  "alt": "own ap",
+  "lead": -57.3,
+  "lead_btb": -49.5,
+  "shift": 7.8,
   "flip": false,
   "alt_items": [
    3111,
-   3100,
+   4645,
    3089,
    4646,
    3115,
@@ -802,8 +802,8 @@
   "champion": "Zilean",
   "main": "ap",
   "alt": "own ad",
-  "lead": 14.7,
-  "lead_btb": 22.2,
+  "lead": 14.8,
+  "lead_btb": 22.3,
   "shift": 7.5,
   "flip": false,
   "alt_items": [
@@ -819,10 +819,10 @@
   "champion": "MonkeyKing",
   "main": "crit",
   "alt": "fighter best",
-  "lead": 1.3,
-  "lead_btb": 8.8,
+  "lead": 3.5,
+  "lead_btb": 11.0,
   "shift": 7.5,
-  "flip": true,
+  "flip": false,
   "alt_items": [
    3111,
    3031,
@@ -830,23 +830,6 @@
    6333,
    6676,
    3036
-  ]
- },
- {
-  "champion": "Bard",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -26.5,
-  "lead_btb": -19.0,
-  "shift": 7.5,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3153,
-   3094,
-   6672,
-   3085,
-   3302
   ]
  },
  {
@@ -867,46 +850,80 @@
   ]
  },
  {
-  "champion": "Vayne",
+  "champion": "XinZhao",
   "main": "onhit",
-  "alt": "lethality",
-  "lead": -52.9,
-  "lead_btb": -45.7,
-  "shift": 7.2,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6696,
-   6699,
-   3179,
-   3142,
-   3814
-  ]
- },
- {
-  "champion": "Aatrox",
-  "main": "lethality",
-  "alt": "fighter best",
-  "lead": 24.8,
-  "lead_btb": 31.9,
+  "alt": "own ap",
+  "lead": -27.8,
+  "lead_btb": -20.7,
   "shift": 7.1,
   "flip": false,
   "alt_items": [
    3111,
-   126697,
-   3036,
+   2510,
+   4633,
+   3115,
+   3089,
+   4645
+  ]
+ },
+ {
+  "champion": "MonkeyKing",
+  "main": "crit",
+  "alt": "fighter",
+  "lead": -29.0,
+  "lead_btb": -22.1,
+  "shift": 6.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6610,
+   3078,
    6333,
    2517,
-   3161
+   3071
+  ]
+ },
+ {
+  "champion": "Belveth",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -55.2,
+  "lead_btb": -48.3,
+  "shift": 6.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   4633,
+   3089,
+   2510,
+   3115,
+   3135
+  ]
+ },
+ {
+  "champion": "Garen",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 14.4,
+  "lead_btb": 21.1,
+  "shift": 6.7,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3032,
+   3036,
+   6333,
+   3031,
+   6631
   ]
  },
  {
   "champion": "Shyvana",
   "main": "tank",
   "alt": "own ad",
-  "lead": 39.3,
-  "lead_btb": 46.3,
-  "shift": 7.0,
+  "lead": 41.8,
+  "lead_btb": 48.4,
+  "shift": 6.6,
   "flip": false,
   "alt_items": [
    3111,
@@ -918,97 +935,29 @@
   ]
  },
  {
-  "champion": "Nilah",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -6.2,
-  "lead_btb": 0.8,
-  "shift": 7.0,
+  "champion": "Bard",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -25.9,
+  "lead_btb": -19.4,
+  "shift": 6.5,
   "flip": false,
   "alt_items": [
-   3006,
-   6696,
-   6694,
-   6676,
-   3031,
-   3036
-  ]
- },
- {
-  "champion": "Garen",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 14.5,
-  "lead_btb": 21.3,
-  "shift": 6.8,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3032,
-   3036,
-   3031,
-   6333,
-   6631
-  ]
- },
- {
-  "champion": "Renata",
-  "main": "enchanter",
-  "alt": "own ad best",
-  "lead": -16.8,
-  "lead_btb": -10.6,
-  "shift": 6.2,
-  "flip": false,
-  "alt_items": [
-   3158,
-   6696,
-   3073,
-   3039,
-   6695,
-   3004
-  ]
- },
- {
-  "champion": "Hecarim",
-  "main": "lethality",
-  "alt": "fighter",
-  "lead": -1.4,
-  "lead_btb": 4.7,
-  "shift": 6.1,
-  "flip": true,
-  "alt_items": [
-   3008,
-   3161,
-   2517,
-   3004,
-   6333,
-   6692
-  ]
- },
- {
-  "champion": "Kindred",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -54.1,
-  "lead_btb": -48.0,
-  "shift": 6.1,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3814,
-   6699,
-   6694,
-   3031,
-   6676
+   3020,
+   3153,
+   3094,
+   6672,
+   3085,
+   3302
   ]
  },
  {
   "champion": "Jax",
   "main": "onhit",
   "alt": "own ap best",
-  "lead": -3.9,
-  "lead_btb": 2.1,
-  "shift": 6.0,
+  "lead": -4.5,
+  "lead_btb": 1.9,
+  "shift": 6.4,
   "flip": true,
   "alt_items": [
    3111,
@@ -1020,62 +969,113 @@
   ]
  },
  {
-  "champion": "Ashe",
-  "main": "crit",
+  "champion": "Zaahen",
+  "main": "lethality",
   "alt": "fighter best",
-  "lead": 17.3,
-  "lead_btb": 23.1,
-  "shift": 5.8,
+  "lead": 41.3,
+  "lead_btb": 47.7,
+  "shift": 6.4,
   "flip": false,
   "alt_items": [
-   3158,
-   3032,
-   3085,
-   3072,
-   3153,
-   3036
+   3111,
+   2517,
+   6333,
+   3036,
+   3074,
+   6676
   ]
  },
  {
-  "champion": "Nilah",
+  "champion": "Renata",
+  "main": "enchanter",
+  "alt": "own ad best",
+  "lead": -16.9,
+  "lead_btb": -10.6,
+  "shift": 6.3,
+  "flip": false,
+  "alt_items": [
+   3158,
+   6696,
+   3073,
+   3039,
+   6695,
+   3004
+  ]
+ },
+ {
+  "champion": "Urgot",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 45.8,
+  "lead_btb": 51.8,
+  "shift": 6.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3084,
+   3748,
+   2501,
+   3071,
+   6333
+  ]
+ },
+ {
+  "champion": "Kindred",
   "main": "crit",
-  "alt": "lethality best",
-  "lead": 55.9,
-  "lead_btb": 61.7,
+  "alt": "lethality",
+  "lead": -54.0,
+  "lead_btb": -48.0,
+  "shift": 6.0,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3814,
+   6699,
+   6694,
+   3031,
+   6676
+  ]
+ },
+ {
+  "champion": "Garen",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -13.2,
+  "lead_btb": -7.4,
   "shift": 5.8,
   "flip": false,
   "alt_items": [
    3006,
-   3074,
-   3153,
-   3032,
-   3031,
-   3036
+   3142,
+   6694,
+   6699,
+   3814,
+   6631
   ]
  },
  {
-  "champion": "Jax",
-  "main": "onhit",
-  "alt": "fighter",
-  "lead": -23.1,
-  "lead_btb": -17.5,
+  "champion": "MasterYi",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -33.7,
+  "lead_btb": -28.1,
   "shift": 5.6,
   "flip": false,
   "alt_items": [
-   3111,
-   3078,
-   6610,
-   6333,
-   3161,
-   2517
+   3006,
+   6698,
+   3142,
+   6699,
+   6696,
+   6694
   ]
  },
  {
   "champion": "Gragas",
   "main": "ap",
   "alt": "enchanter",
-  "lead": -30.8,
-  "lead_btb": -25.2,
+  "lead": -30.9,
+  "lead_btb": -25.3,
   "shift": 5.6,
   "flip": false,
   "alt_items": [
@@ -1088,45 +1088,28 @@
   ]
  },
  {
-  "champion": "Garen",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -13.0,
-  "lead_btb": -7.4,
+  "champion": "Vi",
+  "main": "lethality",
+  "alt": "ap",
+  "lead": -5.3,
+  "lead_btb": 0.3,
   "shift": 5.6,
   "flip": false,
   "alt_items": [
-   3006,
-   3142,
-   6694,
-   6699,
-   3814,
-   6631
-  ]
- },
- {
-  "champion": "MonkeyKing",
-  "main": "crit",
-  "alt": "tank",
-  "lead": -32.8,
-  "lead_btb": -27.3,
-  "shift": 5.5,
-  "flip": false,
-  "alt_items": [
    3111,
-   3084,
-   3083,
-   2501,
-   2502,
-   3053
+   2510,
+   3146,
+   126697,
+   6676,
+   6333
   ]
  },
  {
   "champion": "Gragas",
   "main": "ap",
   "alt": "enchanter best",
-  "lead": -19.2,
-  "lead_btb": -13.7,
+  "lead": -19.3,
+  "lead_btb": -13.8,
   "shift": 5.5,
   "flip": false,
   "alt_items": [
@@ -1139,20 +1122,37 @@
   ]
  },
  {
-  "champion": "Urgot",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 44.6,
-  "lead_btb": 49.8,
+  "champion": "Hecarim",
+  "main": "lethality",
+  "alt": "ap",
+  "lead": -21.5,
+  "lead_btb": -16.1,
+  "shift": 5.4,
+  "flip": false,
+  "alt_items": [
+   3008,
+   6657,
+   3003,
+   3161,
+   2517,
+   3004
+  ]
+ },
+ {
+  "champion": "Vladimir",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": -28.3,
+  "lead_btb": -23.1,
   "shift": 5.2,
   "flip": false,
   "alt_items": [
-   3111,
-   3084,
-   3748,
+   3020,
    2501,
-   3071,
-   6333
+   3161,
+   3031,
+   6333,
+   2517
   ]
  },
  {
@@ -1173,80 +1173,46 @@
   ]
  },
  {
-  "champion": "Vladimir",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": -28.1,
-  "lead_btb": -23.0,
-  "shift": 5.1,
+  "champion": "Ashe",
+  "main": "crit",
+  "alt": "fighter best",
+  "lead": 18.1,
+  "lead_btb": 23.1,
+  "shift": 5.0,
   "flip": false,
   "alt_items": [
-   3020,
-   2501,
-   3161,
-   3031,
-   6333,
-   2517
+   3158,
+   3032,
+   3085,
+   3072,
+   3153,
+   3036
   ]
  },
  {
-  "champion": "Fiora",
-  "main": "fighter",
-  "alt": "ap",
-  "lead": -13.3,
-  "lead_btb": -8.4,
-  "shift": 4.9,
+  "champion": "MonkeyKing",
+  "main": "crit",
+  "alt": "tank",
+  "lead": -37.4,
+  "lead_btb": -32.4,
+  "shift": 5.0,
   "flip": false,
   "alt_items": [
    3111,
-   3146,
-   4633,
-   3074,
-   6333,
-   3078
-  ]
- },
- {
-  "champion": "Vayne",
-  "main": "onhit",
-  "alt": "ap",
-  "lead": -17.1,
-  "lead_btb": -12.3,
-  "shift": 4.8,
-  "flip": false,
-  "alt_items": [
-   3006,
-   2510,
-   3115,
-   3146,
-   3153,
-   3124
-  ]
- },
- {
-  "champion": "Vayne",
-  "main": "onhit",
-  "alt": "crit best",
-  "lead": 14.2,
-  "lead_btb": 18.8,
-  "shift": 4.6,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3153,
-   3032,
-   3031,
-   6676,
-   3036
+   3084,
+   3083,
+   2501,
+   2502,
+   3053
   ]
  },
  {
   "champion": "Varus",
   "main": "onhit",
   "alt": "crit",
-  "lead": 30.4,
-  "lead_btb": 35.0,
-  "shift": 4.6,
+  "lead": 30.6,
+  "lead_btb": 35.6,
+  "shift": 5.0,
   "flip": false,
   "alt_items": [
    3006,
@@ -1261,9 +1227,9 @@
   "champion": "Varus",
   "main": "onhit",
   "alt": "lethality best",
-  "lead": 30.4,
-  "lead_btb": 35.0,
-  "shift": 4.6,
+  "lead": 30.6,
+  "lead_btb": 35.6,
+  "shift": 5.0,
   "flip": false,
   "alt_items": [
    3006,
@@ -1278,9 +1244,9 @@
   "champion": "Varus",
   "main": "onhit",
   "alt": "fighter best",
-  "lead": 30.4,
-  "lead_btb": 35.0,
-  "shift": 4.6,
+  "lead": 30.6,
+  "lead_btb": 35.6,
+  "shift": 5.0,
   "flip": false,
   "alt_items": [
    3006,
@@ -1292,45 +1258,96 @@
   ]
  },
  {
-  "champion": "Aatrox",
-  "main": "lethality",
-  "alt": "fighter",
-  "lead": -1.4,
-  "lead_btb": 3.0,
-  "shift": 4.4,
+  "champion": "Vayne",
+  "main": "onhit",
+  "alt": "lethality",
+  "lead": -55.3,
+  "lead_btb": -50.4,
+  "shift": 4.9,
   "flip": false,
   "alt_items": [
-   3111,
-   126697,
-   6610,
-   6333,
-   2517,
-   3161
+   3006,
+   6696,
+   6699,
+   3179,
+   3142,
+   3814
   ]
  },
  {
-  "champion": "Hecarim",
+  "champion": "DrMundo",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": -2.3,
+  "lead_btb": 2.4,
+  "shift": 4.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3137,
+   2510,
+   6653,
+   4633,
+   4628
+  ]
+ },
+ {
+  "champion": "Zaahen",
+  "main": "lethality",
+  "alt": "fighter",
+  "lead": -9.2,
+  "lead_btb": -4.7,
+  "shift": 4.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2517,
+   6333,
+   6610,
+   3161,
+   3078
+  ]
+ },
+ {
+  "champion": "Qiyana",
   "main": "lethality",
   "alt": "ap",
-  "lead": -21.2,
-  "lead_btb": -16.9,
-  "shift": 4.3,
+  "lead": -45.5,
+  "lead_btb": -41.1,
+  "shift": 4.4,
   "flip": false,
   "alt_items": [
    3008,
    6657,
    3003,
+   3146,
+   126697,
+   6699
+  ]
+ },
+ {
+  "champion": "Jax",
+  "main": "onhit",
+  "alt": "fighter",
+  "lead": -22.0,
+  "lead_btb": -17.7,
+  "shift": 4.3,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3078,
+   6610,
+   6333,
    3161,
-   2517,
-   3004
+   2517
   ]
  },
  {
   "champion": "Kayle",
   "main": "ap",
   "alt": "own ad",
-  "lead": 59.4,
-  "lead_btb": 63.5,
+  "lead": 59.7,
+  "lead_btb": 63.8,
   "shift": 4.1,
   "flip": false,
   "alt_items": [
@@ -1346,9 +1363,9 @@
   "champion": "MonkeyKing",
   "main": "crit",
   "alt": "tank best",
-  "lead": -24.6,
-  "lead_btb": -20.6,
-  "shift": 4.0,
+  "lead": -28.5,
+  "lead_btb": -24.6,
+  "shift": 3.9,
   "flip": false,
   "alt_items": [
    3111,
@@ -1357,23 +1374,6 @@
    2501,
    2502,
    3036
-  ]
- },
- {
-  "champion": "MasterYi",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -31.5,
-  "lead_btb": -27.6,
-  "shift": 3.9,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6698,
-   3142,
-   6699,
-   6696,
-   6694
   ]
  },
  {
@@ -1394,23 +1394,6 @@
   ]
  },
  {
-  "champion": "Bard",
-  "main": "ap",
-  "alt": "enchanter",
-  "lead": 29.6,
-  "lead_btb": 33.5,
-  "shift": 3.9,
-  "flip": false,
-  "alt_items": [
-   3020,
-   6621,
-   6616,
-   3504,
-   2526,
-   6620
-  ]
- },
- {
   "champion": "Blitzcrank",
   "main": "tank",
   "alt": "ap",
@@ -1445,28 +1428,45 @@
   ]
  },
  {
-  "champion": "Shaco",
+  "champion": "Aatrox",
+  "main": "lethality",
+  "alt": "fighter",
+  "lead": 0.7,
+  "lead_btb": 4.5,
+  "shift": 3.8,
+  "flip": true,
+  "alt_items": [
+   3111,
+   126697,
+   6610,
+   6333,
+   2517,
+   3161
+  ]
+ },
+ {
+  "champion": "Bard",
   "main": "ap",
-  "alt": "own ad",
-  "lead": 39.5,
-  "lead_btb": 43.2,
-  "shift": 3.7,
+  "alt": "enchanter",
+  "lead": 29.7,
+  "lead_btb": 33.5,
+  "shift": 3.8,
   "flip": false,
   "alt_items": [
-   3158,
-   6676,
-   3031,
-   6699,
-   3036,
-   3508
+   3020,
+   6621,
+   6616,
+   3504,
+   2526,
+   6620
   ]
  },
  {
   "champion": "Renekton",
   "main": "lethality",
   "alt": "fighter",
-  "lead": -4.1,
-  "lead_btb": -0.4,
+  "lead": -4.2,
+  "lead_btb": -0.5,
   "shift": 3.7,
   "flip": false,
   "alt_items": [
@@ -1479,79 +1479,79 @@
   ]
  },
  {
-  "champion": "Volibear",
-  "main": "onhit",
-  "alt": "tank",
-  "lead": -22.5,
-  "lead_btb": -18.8,
-  "shift": 3.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2502,
-   3065,
-   3075,
-   3084,
-   4633
-  ]
- },
- {
-  "champion": "Zaahen",
-  "main": "lethality",
-  "alt": "fighter",
-  "lead": -9.5,
-  "lead_btb": -5.8,
-  "shift": 3.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2517,
-   6333,
-   6610,
-   3161,
-   3078
-  ]
- },
- {
-  "champion": "TahmKench",
-  "main": "tank",
-  "alt": "own ad best",
-  "lead": 1.2,
-  "lead_btb": 4.7,
+  "champion": "Shaco",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": 39.5,
+  "lead_btb": 43.0,
   "shift": 3.5,
   "flip": false,
   "alt_items": [
-   3111,
-   2501,
-   3748,
-   3039,
-   3004,
-   2517
+   3158,
+   6676,
+   3031,
+   6699,
+   3036,
+   3508
   ]
  },
  {
-  "champion": "Kayle",
+  "champion": "Bard",
   "main": "ap",
-  "alt": "onhit",
-  "lead": -0.3,
-  "lead_btb": 3.0,
-  "shift": 3.3,
-  "flip": true,
+  "alt": "enchanter best",
+  "lead": 42.1,
+  "lead_btb": 45.6,
+  "shift": 3.5,
+  "flip": false,
+  "alt_items": [
+   3020,
+   6621,
+   6617,
+   3089,
+   2526,
+   6620
+  ]
+ },
+ {
+  "champion": "DrMundo",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": -2.1,
+  "lead_btb": 1.3,
+  "shift": 3.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3109,
+   3050,
+   2524,
+   2502,
+   3065
+  ]
+ },
+ {
+  "champion": "Nilah",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -9.3,
+  "lead_btb": -5.9,
+  "shift": 3.4,
+  "flip": false,
   "alt_items": [
    3006,
-   3115,
-   2510,
-   3124,
-   3153,
-   3302
+   6696,
+   6694,
+   6676,
+   3031,
+   3036
   ]
  },
  {
   "champion": "Irelia",
   "main": "fighter",
   "alt": "own ap best",
-  "lead": -4.9,
-  "lead_btb": -1.6,
+  "lead": -7.1,
+  "lead_btb": -3.8,
   "shift": 3.3,
   "flip": false,
   "alt_items": [
@@ -1564,12 +1564,46 @@
   ]
  },
  {
+  "champion": "Volibear",
+  "main": "onhit",
+  "alt": "tank",
+  "lead": -32.2,
+  "lead_btb": -28.9,
+  "shift": 3.3,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2502,
+   3065,
+   3075,
+   3084,
+   4633
+  ]
+ },
+ {
+  "champion": "Kayle",
+  "main": "ap",
+  "alt": "onhit",
+  "lead": -0.0,
+  "lead_btb": 3.2,
+  "shift": 3.2,
+  "flip": true,
+  "alt_items": [
+   3006,
+   3115,
+   2510,
+   3124,
+   3153,
+   3302
+  ]
+ },
+ {
   "champion": "Janna",
   "main": "enchanter",
   "alt": "ap",
-  "lead": -42.3,
-  "lead_btb": -39.0,
-  "shift": 3.3,
+  "lead": -42.4,
+  "lead_btb": -39.2,
+  "shift": 3.2,
   "flip": false,
   "alt_items": [
    3158,
@@ -1598,29 +1632,29 @@
   ]
  },
  {
-  "champion": "Yunara",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -54.0,
-  "lead_btb": -50.8,
-  "shift": 3.2,
+  "champion": "Sona",
+  "main": "enchanter",
+  "alt": "ap",
+  "lead": -53.2,
+  "lead_btb": -50.2,
+  "shift": 3.0,
   "flip": false,
   "alt_items": [
-   3006,
-   3115,
-   4645,
+   3158,
    3089,
-   3157,
-   2503
+   3100,
+   3135,
+   3003,
+   6655
   ]
  },
  {
   "champion": "Irelia",
   "main": "fighter",
   "alt": "own ap",
-  "lead": -24.6,
-  "lead_btb": -21.6,
-  "shift": 3.0,
+  "lead": -29.8,
+  "lead_btb": -26.9,
+  "shift": 2.9,
   "flip": false,
   "alt_items": [
    3111,
@@ -1632,114 +1666,12 @@
   ]
  },
  {
-  "champion": "Darius",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 28.7,
-  "lead_btb": 31.7,
-  "shift": 3.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3065,
-   3053,
-   6333,
-   6631,
-   6610
-  ]
- },
- {
-  "champion": "Darius",
-  "main": "tank",
-  "alt": "fighter best",
-  "lead": 51.3,
-  "lead_btb": 54.2,
-  "shift": 2.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3065,
-   3053,
-   6333,
-   6631,
-   3036
-  ]
- },
- {
-  "champion": "Qiyana",
-  "main": "lethality",
-  "alt": "ap",
-  "lead": -43.1,
-  "lead_btb": -40.2,
-  "shift": 2.9,
-  "flip": false,
-  "alt_items": [
-   3008,
-   6657,
-   3003,
-   3146,
-   126697,
-   6699
-  ]
- },
- {
-  "champion": "Bard",
-  "main": "ap",
-  "alt": "enchanter best",
-  "lead": 42.3,
-  "lead_btb": 45.2,
-  "shift": 2.9,
-  "flip": false,
-  "alt_items": [
-   3020,
-   6621,
-   6617,
-   3089,
-   2526,
-   6620
-  ]
- },
- {
-  "champion": "Bard",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": -8.7,
-  "lead_btb": -5.8,
-  "shift": 2.9,
-  "flip": false,
-  "alt_items": [
-   3020,
-   6676,
-   3094,
-   3072,
-   3004,
-   3302
-  ]
- },
- {
-  "champion": "Vi",
-  "main": "lethality",
-  "alt": "ap",
-  "lead": -11.6,
-  "lead_btb": -8.8,
-  "shift": 2.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2510,
-   3146,
-   126697,
-   6676,
-   6333
-  ]
- },
- {
   "champion": "Corki",
   "main": "crit",
   "alt": "lethality",
-  "lead": -13.6,
-  "lead_btb": -11.0,
-  "shift": 2.6,
+  "lead": -13.7,
+  "lead_btb": -10.8,
+  "shift": 2.9,
   "flip": false,
   "alt_items": [
    3006,
@@ -1751,11 +1683,79 @@
   ]
  },
  {
+  "champion": "Briar",
+  "main": "fighter",
+  "alt": "lethality",
+  "lead": 6.5,
+  "lead_btb": 9.4,
+  "shift": 2.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   126697,
+   6333,
+   2517,
+   6676,
+   6692
+  ]
+ },
+ {
+  "champion": "Katarina",
+  "main": "onhit",
+  "alt": "own ap",
+  "lead": -7.7,
+  "lead_btb": -5.0,
+  "shift": 2.7,
+  "flip": false,
+  "alt_items": [
+   3008,
+   4645,
+   3089,
+   3115,
+   4646,
+   3100
+  ]
+ },
+ {
+  "champion": "Milio",
+  "main": "enchanter",
+  "alt": "ap",
+  "lead": -71.0,
+  "lead_btb": -68.3,
+  "shift": 2.7,
+  "flip": false,
+  "alt_items": [
+   3158,
+   3089,
+   3135,
+   4645,
+   6655,
+   4646
+  ]
+ },
+ {
+  "champion": "MasterYi",
+  "main": "crit",
+  "alt": "own ap",
+  "lead": -75.5,
+  "lead_btb": -73.0,
+  "shift": 2.5,
+  "flip": false,
+  "alt_items": [
+   3006,
+   6657,
+   2510,
+   3115,
+   3089,
+   4633
+  ]
+ },
+ {
   "champion": "Singed",
   "main": "ap",
   "alt": "enchanter",
-  "lead": -17.3,
-  "lead_btb": -14.8,
+  "lead": -17.2,
+  "lead_btb": -14.7,
   "shift": 2.5,
   "flip": false,
   "alt_items": [
@@ -1772,8 +1772,8 @@
   "main": "onhit",
   "alt": "ap",
   "lead": -56.5,
-  "lead_btb": -54.0,
-  "shift": 2.5,
+  "lead_btb": -54.1,
+  "shift": 2.4,
   "flip": false,
   "alt_items": [
    3008,
@@ -1785,97 +1785,29 @@
   ]
  },
  {
-  "champion": "Katarina",
-  "main": "onhit",
-  "alt": "lethality best",
-  "lead": 14.5,
-  "lead_btb": 16.9,
-  "shift": 2.4,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3074,
-   3302,
-   6333,
-   6672,
-   3153
-  ]
- },
- {
-  "champion": "Vayne",
-  "main": "onhit",
-  "alt": "lethality best",
-  "lead": 6.7,
-  "lead_btb": 9.0,
-  "shift": 2.3,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3153,
-   3036,
-   3031,
-   3032,
-   3814
-  ]
- },
- {
-  "champion": "TahmKench",
+  "champion": "Gnar",
   "main": "tank",
-  "alt": "own ad",
-  "lead": -2.6,
-  "lead_btb": -0.3,
+  "alt": "ap",
+  "lead": 14.7,
+  "lead_btb": 17.0,
   "shift": 2.3,
   "flip": false,
   "alt_items": [
    3111,
-   2501,
-   3748,
-   3039,
-   3004,
-   3153
-  ]
- },
- {
-  "champion": "Milio",
-  "main": "enchanter",
-  "alt": "ap",
-  "lead": -70.7,
-  "lead_btb": -68.4,
-  "shift": 2.3,
-  "flip": false,
-  "alt_items": [
-   3158,
+   2510,
    3089,
    3135,
-   4645,
-   6655,
-   4646
-  ]
- },
- {
-  "champion": "Seraphine",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": 34.0,
-  "lead_btb": 36.2,
-  "shift": 2.2,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   6695,
-   3031,
-   3161,
-   6696
+   3091,
+   4645
   ]
  },
  {
   "champion": "Orianna",
   "main": "ap",
   "alt": "enchanter",
-  "lead": -25.1,
-  "lead_btb": -23.0,
-  "shift": 2.1,
+  "lead": -25.3,
+  "lead_btb": -23.1,
+  "shift": 2.2,
   "flip": false,
   "alt_items": [
    3020,
@@ -1887,29 +1819,29 @@
   ]
  },
  {
-  "champion": "Diana",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 15.8,
-  "lead_btb": 17.9,
-  "shift": 2.1,
-  "flip": false,
+  "champion": "Pantheon",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 0.7,
+  "lead_btb": 2.9,
+  "shift": 2.2,
+  "flip": true,
   "alt_items": [
-   3020,
-   2501,
-   3748,
-   3089,
-   4645,
-   4646
+   3111,
+   6333,
+   126697,
+   3036,
+   2517,
+   6692
   ]
  },
  {
   "champion": "Volibear",
   "main": "onhit",
   "alt": "tank best",
-  "lead": -21.1,
-  "lead_btb": -19.1,
-  "shift": 2.0,
+  "lead": -31.8,
+  "lead_btb": -29.6,
+  "shift": 2.2,
   "flip": false,
   "alt_items": [
    3111,
@@ -1921,12 +1853,46 @@
   ]
  },
  {
+  "champion": "Vi",
+  "main": "lethality",
+  "alt": "ap best",
+  "lead": 19.2,
+  "lead_btb": 21.4,
+  "shift": 2.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2510,
+   3146,
+   126697,
+   3036,
+   6696
+  ]
+ },
+ {
+  "champion": "Seraphine",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": 34.0,
+  "lead_btb": 36.1,
+  "shift": 2.1,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   6695,
+   3031,
+   3161,
+   6696
+  ]
+ },
+ {
   "champion": "Aurora",
   "main": "ap",
   "alt": "own ad",
   "lead": -29.6,
-  "lead_btb": -27.6,
-  "shift": 2.0,
+  "lead_btb": -27.5,
+  "shift": 2.1,
   "flip": false,
   "alt_items": [
    3020,
@@ -1941,9 +1907,9 @@
   "champion": "Twitch",
   "main": "crit",
   "alt": "lethality best",
-  "lead": 0.5,
+  "lead": 0.4,
   "lead_btb": 2.4,
-  "shift": 1.9,
+  "shift": 2.0,
   "flip": false,
   "alt_items": [
    3006,
@@ -1955,13 +1921,47 @@
   ]
  },
  {
+  "champion": "Diana",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 15.9,
+  "lead_btb": 17.9,
+  "shift": 2.0,
+  "flip": false,
+  "alt_items": [
+   3020,
+   2501,
+   3748,
+   3089,
+   4645,
+   4646
+  ]
+ },
+ {
+  "champion": "Yunara",
+  "main": "crit",
+  "alt": "own ap",
+  "lead": -56.3,
+  "lead_btb": -54.4,
+  "shift": 1.9,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3115,
+   4645,
+   3089,
+   3157,
+   2503
+  ]
+ },
+ {
   "champion": "Maokai",
   "main": "ap",
   "alt": "tank",
-  "lead": 0.0,
-  "lead_btb": 1.9,
-  "shift": 1.9,
-  "flip": true,
+  "lead": -0.0,
+  "lead_btb": 1.8,
+  "shift": 1.8,
+  "flip": false,
   "alt_items": [
    3111,
    3084,
@@ -1972,20 +1972,37 @@
   ]
  },
  {
-  "champion": "MasterYi",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -75.5,
-  "lead_btb": -73.7,
-  "shift": 1.8,
+  "champion": "Ekko",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -52.3,
+  "lead_btb": -50.7,
+  "shift": 1.6,
   "flip": false,
   "alt_items": [
-   3006,
-   6657,
-   2510,
-   3115,
-   3089,
-   4633
+   3020,
+   3004,
+   3031,
+   6695,
+   6696,
+   3161
+  ]
+ },
+ {
+  "champion": "Bard",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": -9.4,
+  "lead_btb": -7.8,
+  "shift": 1.6,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3072,
+   3094,
+   6672,
+   3004,
+   3302
   ]
  },
  {
@@ -2006,20 +2023,37 @@
   ]
  },
  {
-  "champion": "Ekko",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -51.5,
-  "lead_btb": -50.0,
+  "champion": "Gnar",
+  "main": "tank",
+  "alt": "ap best",
+  "lead": 40.2,
+  "lead_btb": 41.7,
   "shift": 1.5,
   "flip": false,
   "alt_items": [
-   3020,
-   3004,
-   3031,
-   6695,
-   6696,
-   3161
+   3111,
+   2510,
+   4633,
+   3135,
+   3091,
+   3115
+  ]
+ },
+ {
+  "champion": "Pantheon",
+  "main": "crit",
+  "alt": "tank",
+  "lead": -26.8,
+  "lead_btb": -25.4,
+  "shift": 1.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3084,
+   3083,
+   2501,
+   2502,
+   6665
   ]
  },
  {
@@ -2040,20 +2074,37 @@
   ]
  },
  {
-  "champion": "Blitzcrank",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": -2.3,
-  "lead_btb": -1.0,
+  "champion": "Garen",
+  "main": "crit",
+  "alt": "onhit best",
+  "lead": -6.6,
+  "lead_btb": -5.3,
   "shift": 1.3,
   "flip": false,
   "alt_items": [
-   3111,
-   2524,
-   3109,
-   2065,
-   3190,
-   3050
+   3006,
+   3087,
+   3091,
+   6631,
+   3031,
+   3036
+  ]
+ },
+ {
+  "champion": "Twitch",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -72.2,
+  "lead_btb": -71.0,
+  "shift": 1.2,
+  "flip": false,
+  "alt_items": [
+   3006,
+   6696,
+   3814,
+   3142,
+   6699,
+   6694
   ]
  },
  {
@@ -2074,46 +2125,29 @@
   ]
  },
  {
-  "champion": "Sylas",
-  "main": "crit",
-  "alt": "fighter",
-  "lead": -13.6,
-  "lead_btb": -12.4,
-  "shift": 1.2,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6333,
-   2501,
-   3100,
-   4645,
-   3089
-  ]
- },
- {
-  "champion": "Fiora",
-  "main": "fighter",
-  "alt": "ap best",
-  "lead": 9.6,
-  "lead_btb": 10.7,
+  "champion": "Blitzcrank",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": -2.3,
+  "lead_btb": -1.2,
   "shift": 1.1,
   "flip": false,
   "alt_items": [
    3111,
-   3146,
-   3153,
-   3074,
-   6333,
-   3078
+   2524,
+   3109,
+   2065,
+   3190,
+   3050
   ]
  },
  {
   "champion": "LeeSin",
   "main": "lethality",
   "alt": "own ap",
-  "lead": -49.3,
-  "lead_btb": -48.3,
-  "shift": 1.0,
+  "lead": -49.7,
+  "lead_btb": -48.6,
+  "shift": 1.1,
   "flip": false,
   "alt_items": [
    3111,
@@ -2125,29 +2159,63 @@
   ]
  },
  {
-  "champion": "Garen",
+  "champion": "Sylas",
   "main": "crit",
-  "alt": "onhit best",
-  "lead": -9.9,
-  "lead_btb": -8.9,
-  "shift": 1.0,
+  "alt": "fighter",
+  "lead": -13.5,
+  "lead_btb": -12.4,
+  "shift": 1.1,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6333,
+   2501,
+   3100,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champion": "Tristana",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -35.9,
+  "lead_btb": -35.0,
+  "shift": 0.9,
   "flip": false,
   "alt_items": [
    3006,
-   3087,
-   3091,
-   6631,
-   3031,
-   3036
+   6699,
+   3814,
+   6694,
+   6676,
+   3031
+  ]
+ },
+ {
+  "champion": "Nasus",
+  "main": "tank",
+  "alt": "lethality",
+  "lead": 16.4,
+  "lead_btb": 17.3,
+  "shift": 0.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6696,
+   6694,
+   3142,
+   6699,
+   3078
   ]
  },
  {
   "champion": "Riven",
   "main": "lethality",
   "alt": "fighter",
-  "lead": -2.2,
+  "lead": -2.1,
   "lead_btb": -1.2,
-  "shift": 1.0,
+  "shift": 0.9,
   "flip": false,
   "alt_items": [
    3111,
@@ -2163,8 +2231,8 @@
   "main": "ap",
   "alt": "own ad",
   "lead": 10.8,
-  "lead_btb": 11.7,
-  "shift": 0.9,
+  "lead_btb": 11.6,
+  "shift": 0.8,
   "flip": false,
   "alt_items": [
    3020,
@@ -2176,96 +2244,45 @@
   ]
  },
  {
-  "champion": "Zaahen",
-  "main": "lethality",
-  "alt": "fighter best",
-  "lead": 39.8,
-  "lead_btb": 40.7,
-  "shift": 0.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3031,
-   6333,
-   3036,
-   3074,
-   3078
-  ]
- },
- {
-  "champion": "Kayle",
+  "champion": "Maokai",
   "main": "ap",
-  "alt": "own ad best",
-  "lead": 110.4,
-  "lead_btb": 111.2,
-  "shift": 0.8,
-  "flip": false,
-  "alt_items": [
-   3008,
-   3153,
-   3036,
-   3085,
-   3032,
-   3031
-  ]
- },
- {
-  "champion": "Tristana",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -35.9,
-  "lead_btb": -35.2,
-  "shift": 0.7,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6699,
-   3814,
-   6694,
-   6676,
-   3031
-  ]
- },
- {
-  "champion": "Twitch",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -71.7,
-  "lead_btb": -71.0,
-  "shift": 0.7,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6696,
-   3814,
-   3142,
-   6699,
-   6694
-  ]
- },
- {
-  "champion": "Nasus",
-  "main": "tank",
-  "alt": "lethality",
-  "lead": 16.5,
-  "lead_btb": 17.2,
+  "alt": "tank best",
+  "lead": 2.3,
+  "lead_btb": 3.0,
   "shift": 0.7,
   "flip": false,
   "alt_items": [
    3111,
-   6696,
-   6694,
-   3142,
-   6699,
-   3078
+   3084,
+   2502,
+   3083,
+   2503,
+   3065
+  ]
+ },
+ {
+  "champion": "Shyvana",
+  "main": "tank",
+  "alt": "ap",
+  "lead": 13.9,
+  "lead_btb": 14.6,
+  "shift": 0.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2510,
+   6653,
+   4633,
+   4645,
+   3089
   ]
  },
  {
   "champion": "Zac",
   "main": "tank",
   "alt": "enchanter",
-  "lead": -0.2,
-  "lead_btb": 0.5,
+  "lead": -0.1,
+  "lead_btb": 0.6,
   "shift": 0.7,
   "flip": false,
   "alt_items": [
@@ -2278,114 +2295,12 @@
   ]
  },
  {
-  "champion": "DrMundo",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -5.4,
-  "lead_btb": -4.8,
-  "shift": 0.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4645,
-   3135,
-   6653,
-   4633,
-   4646
-  ]
- },
- {
-  "champion": "Blitzcrank",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": -9.0,
-  "lead_btb": -8.4,
-  "shift": 0.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4629,
-   4005,
-   3003,
-   3118,
-   6655
-  ]
- },
- {
-  "champion": "Blitzcrank",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": -9.0,
-  "lead_btb": -8.4,
-  "shift": 0.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3118,
-   4005,
-   4629,
-   3003,
-   6655
-  ]
- },
- {
-  "champion": "Maokai",
-  "main": "ap",
-  "alt": "tank best",
-  "lead": 2.4,
-  "lead_btb": 3.0,
-  "shift": 0.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3084,
-   2502,
-   3083,
-   2503,
-   3065
-  ]
- },
- {
-  "champion": "Nasus",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": 10.7,
-  "lead_btb": 11.2,
-  "shift": 0.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2503,
-   6653,
-   3137,
-   4645,
-   4633
-  ]
- },
- {
-  "champion": "Nasus",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 10.7,
-  "lead_btb": 11.2,
-  "shift": 0.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2503,
-   6653,
-   3137,
-   4645,
-   4633
-  ]
- },
- {
   "champion": "Akshan",
   "main": "crit",
   "alt": "ap",
-  "lead": -15.6,
+  "lead": -15.8,
   "lead_btb": -15.1,
-  "shift": 0.5,
+  "shift": 0.7,
   "flip": false,
   "alt_items": [
    3006,
@@ -2397,20 +2312,88 @@
   ]
  },
  {
-  "champion": "Sett",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 1.8,
-  "lead_btb": 2.3,
-  "shift": 0.5,
+  "champion": "Katarina",
+  "main": "onhit",
+  "alt": "own ap best",
+  "lead": 5.2,
+  "lead_btb": 5.8,
+  "shift": 0.6,
   "flip": true,
   "alt_items": [
+   3008,
+   4645,
+   3089,
+   3115,
+   4646,
+   3135
+  ]
+ },
+ {
+  "champion": "Volibear",
+  "main": "onhit",
+  "alt": "fighter",
+  "lead": -9.6,
+  "lead_btb": -9.0,
+  "shift": 0.6,
+  "flip": false,
+  "alt_items": [
+   3006,
+   6333,
+   3004,
+   3087,
+   2510,
+   4633
+  ]
+ },
+ {
+  "champion": "Blitzcrank",
+  "main": "tank",
+  "alt": "ap best",
+  "lead": -8.9,
+  "lead_btb": -8.4,
+  "shift": 0.5,
+  "flip": false,
+  "alt_items": [
    3111,
-   3084,
-   2501,
-   3053,
-   2517,
-   3748
+   4629,
+   4005,
+   3003,
+   3118,
+   6655
+  ]
+ },
+ {
+  "champion": "Blitzcrank",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": -8.9,
+  "lead_btb": -8.4,
+  "shift": 0.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3118,
+   4005,
+   4629,
+   3003,
+   6655
+  ]
+ },
+ {
+  "champion": "Belveth",
+  "main": "crit",
+  "alt": "onhit",
+  "lead": -24.7,
+  "lead_btb": -24.2,
+  "shift": 0.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6672,
+   3153,
+   6333,
+   3091,
+   3302
   ]
  },
  {
@@ -2431,46 +2414,97 @@
   ]
  },
  {
-  "champion": "Sett",
+  "champion": "Nasus",
   "main": "tank",
-  "alt": "fighter best",
-  "lead": 17.7,
-  "lead_btb": 18.1,
+  "alt": "ap best",
+  "lead": 10.8,
+  "lead_btb": 11.2,
   "shift": 0.4,
   "flip": false,
+  "alt_items": [
+   3111,
+   2503,
+   6653,
+   3137,
+   4645,
+   4633
+  ]
+ },
+ {
+  "champion": "Nasus",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 10.8,
+  "lead_btb": 11.2,
+  "shift": 0.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2503,
+   6653,
+   3137,
+   4645,
+   4633
+  ]
+ },
+ {
+  "champion": "Yunara",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -40.7,
+  "lead_btb": -40.3,
+  "shift": 0.4,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3115,
+   2510,
+   3135,
+   6653,
+   2503
+  ]
+ },
+ {
+  "champion": "Sett",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 1.8,
+  "lead_btb": 2.2,
+  "shift": 0.4,
+  "flip": true,
   "alt_items": [
    3111,
    3084,
    2501,
    3053,
-   3036,
+   2517,
    3748
   ]
  },
  {
-  "champion": "Shyvana",
-  "main": "tank",
-  "alt": "ap",
-  "lead": 13.9,
-  "lead_btb": 14.2,
-  "shift": 0.3,
+  "champion": "Gwen",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -30.4,
+  "lead_btb": -30.2,
+  "shift": 0.2,
   "flip": false,
   "alt_items": [
-   3111,
-   2510,
-   6653,
-   4633,
-   4645,
-   3089
+   3008,
+   6333,
+   3153,
+   3004,
+   2501,
+   3031
   ]
  },
  {
   "champion": "Smolder",
   "main": "crit",
   "alt": "lethality",
-  "lead": 2.3,
-  "lead_btb": 2.6,
-  "shift": 0.3,
+  "lead": 2.2,
+  "lead_btb": 2.4,
+  "shift": 0.2,
   "flip": false,
   "alt_items": [
    3006,
@@ -2479,91 +2513,6 @@
    6699,
    6694,
    3508
-  ]
- },
- {
-  "champion": "Smolder",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 20.9,
-  "lead_btb": 21.2,
-  "shift": 0.3,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3031,
-   3161,
-   2517,
-   3036,
-   3508
-  ]
- },
- {
-  "champion": "Sona",
-  "main": "enchanter",
-  "alt": "ap best",
-  "lead": 5.1,
-  "lead_btb": 5.3,
-  "shift": 0.2,
-  "flip": false,
-  "alt_items": [
-   3158,
-   3089,
-   6617,
-   6620,
-   3504,
-   6621
-  ]
- },
- {
-  "champion": "Zac",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": -5.7,
-  "lead_btb": -5.5,
-  "shift": 0.2,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   3152,
-   3102,
-   3157,
-   3165
-  ]
- },
- {
-  "champion": "Yasuo",
-  "main": "crit",
-  "alt": "own ap best",
-  "lead": -57.0,
-  "lead_btb": -56.8,
-  "shift": 0.2,
-  "flip": false,
-  "alt_items": [
-   3006,
-   4645,
-   3089,
-   3115,
-   2510,
-   4633
-  ]
- },
- {
-  "champion": "Viktor",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -24.9,
-  "lead_btb": -24.8,
-  "shift": 0.1,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3031,
-   3161,
-   6695,
-   6676
   ]
  },
  {
@@ -2584,37 +2533,156 @@
   ]
  },
  {
-  "champion": "Volibear",
-  "main": "onhit",
-  "alt": "fighter",
-  "lead": -4.9,
-  "lead_btb": -4.9,
+  "champion": "Viktor",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -24.9,
+  "lead_btb": -24.9,
   "shift": 0.0,
   "flip": false,
   "alt_items": [
-   3006,
-   6333,
+   3020,
    3004,
-   3087,
+   3031,
+   3161,
+   6695,
+   6676
+  ]
+ },
+ {
+  "champion": "Fiora",
+  "main": "fighter",
+  "alt": "ap",
+  "lead": -14.0,
+  "lead_btb": -14.0,
+  "shift": 0.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3146,
+   4633,
+   3074,
+   6333,
+   3078
+  ]
+ },
+ {
+  "champion": "Zac",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": -5.6,
+  "lead_btb": -5.6,
+  "shift": 0.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   4633,
+   3152,
+   3102,
+   3157,
+   3165
+  ]
+ },
+ {
+  "champion": "Yasuo",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -56.9,
+  "lead_btb": -57.0,
+  "shift": -0.1,
+  "flip": false,
+  "alt_items": [
+   3006,
+   4645,
+   3089,
+   3115,
    2510,
    4633
   ]
  },
  {
-  "champion": "Sona",
-  "main": "enchanter",
-  "alt": "ap",
-  "lead": -52.4,
-  "lead_btb": -52.5,
+  "champion": "Sett",
+  "main": "tank",
+  "alt": "fighter best",
+  "lead": 17.5,
+  "lead_btb": 17.4,
   "shift": -0.1,
   "flip": false,
   "alt_items": [
-   3158,
-   3089,
-   3100,
-   3135,
-   3003,
-   6655
+   3111,
+   3084,
+   2501,
+   3053,
+   3036,
+   3748
+  ]
+ },
+ {
+  "champion": "Amumu",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": -0.1,
+  "lead_btb": -0.3,
+  "shift": -0.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3109,
+   3050,
+   2524,
+   3190,
+   3084
+  ]
+ },
+ {
+  "champion": "Veigar",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -19.4,
+  "lead_btb": -19.6,
+  "shift": -0.2,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   2501,
+   3161,
+   6696
+  ]
+ },
+ {
+  "champion": "Xerath",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -29.6,
+  "lead_btb": -29.8,
+  "shift": -0.2,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   6696,
+   6695,
+   3161
+  ]
+ },
+ {
+  "champion": "Neeko",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 7.7,
+  "lead_btb": 7.5,
+  "shift": -0.2,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3153,
+   6672,
+   3031,
+   3085,
+   3036
   ]
  },
  {
@@ -2635,63 +2703,29 @@
   ]
  },
  {
-  "champion": "Amumu",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": -0.2,
-  "lead_btb": -0.5,
-  "shift": -0.3,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3109,
-   3050,
-   2524,
-   3190,
-   3084
-  ]
- },
- {
-  "champion": "Amumu",
-  "main": "tank",
-  "alt": "fighter best",
-  "lead": 6.1,
-  "lead_btb": 5.8,
-  "shift": -0.3,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6696,
-   2501,
-   3084,
-   2502,
-   3083
-  ]
- },
- {
-  "champion": "Xerath",
+  "champion": "Fizz",
   "main": "ap",
   "alt": "own ad",
-  "lead": -29.5,
-  "lead_btb": -29.8,
-  "shift": -0.3,
+  "lead": -24.0,
+  "lead_btb": -24.4,
+  "shift": -0.4,
   "flip": false,
   "alt_items": [
    3020,
    3004,
+   2501,
    3031,
-   6696,
-   6695,
-   3161
+   3161,
+   3153
   ]
  },
  {
   "champion": "Amumu",
   "main": "tank",
   "alt": "fighter",
-  "lead": 3.2,
-  "lead_btb": 2.8,
-  "shift": -0.4,
+  "lead": 3.4,
+  "lead_btb": 2.9,
+  "shift": -0.5,
   "flip": false,
   "alt_items": [
    3111,
@@ -2706,9 +2740,9 @@
   "champion": "Taric",
   "main": "tank",
   "alt": "own ap",
-  "lead": 16.5,
-  "lead_btb": 16.1,
-  "shift": -0.4,
+  "lead": 16.8,
+  "lead_btb": 16.3,
+  "shift": -0.5,
   "flip": false,
   "alt_items": [
    3111,
@@ -2720,181 +2754,45 @@
   ]
  },
  {
-  "champion": "Veigar",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -19.1,
-  "lead_btb": -19.5,
-  "shift": -0.4,
+  "champion": "Amumu",
+  "main": "tank",
+  "alt": "fighter best",
+  "lead": 6.2,
+  "lead_btb": 5.6,
+  "shift": -0.6,
   "flip": false,
   "alt_items": [
-   3020,
-   3004,
-   3031,
+   3111,
+   6696,
    2501,
-   3161,
-   6696
+   3084,
+   2502,
+   3083
   ]
  },
  {
   "champion": "Neeko",
   "main": "ap",
-  "alt": "own ad best",
-  "lead": 7.6,
-  "lead_btb": 7.2,
-  "shift": -0.4,
+  "alt": "own ad",
+  "lead": -2.3,
+  "lead_btb": -3.0,
+  "shift": -0.7,
   "flip": false,
   "alt_items": [
    3020,
    3153,
-   6672,
+   3004,
    3031,
    3085,
-   3036
-  ]
- },
- {
-  "champion": "Yasuo",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -59.5,
-  "lead_btb": -60.1,
-  "shift": -0.6,
-  "flip": false,
-  "alt_items": [
-   3006,
-   4645,
-   3089,
-   3115,
-   2510,
-   3157
-  ]
- },
- {
-  "champion": "Briar",
-  "main": "fighter",
-  "alt": "lethality",
-  "lead": 5.6,
-  "lead_btb": 5.0,
-  "shift": -0.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   126697,
-   6333,
-   2517,
-   6676,
-   6692
-  ]
- },
- {
-  "champion": "Yunara",
-  "main": "crit",
-  "alt": "own ap best",
-  "lead": -40.2,
-  "lead_btb": -40.8,
-  "shift": -0.6,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3115,
-   3135,
-   2510,
-   6653,
-   2503
-  ]
- },
- {
-  "champion": "Skarner",
-  "main": "tank",
-  "alt": "own ad",
-  "lead": -8.3,
-  "lead_btb": -9.0,
-  "shift": -0.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2501,
-   3004,
-   3161,
-   3748,
-   6695
-  ]
- },
- {
-  "champion": "Skarner",
-  "main": "tank",
-  "alt": "own ad best",
-  "lead": -5.0,
-  "lead_btb": -5.7,
-  "shift": -0.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2501,
-   3004,
-   3161,
-   3748,
-   2517
-  ]
- },
- {
-  "champion": "Fizz",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -27.4,
-  "lead_btb": -28.1,
-  "shift": -0.7,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   2501,
-   3031,
-   3161,
-   3153
-  ]
- },
- {
-  "champion": "Braum",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -3.5,
-  "lead_btb": -4.2,
-  "shift": -0.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   4645,
-   2510,
-   6653,
-   3089
-  ]
- },
- {
-  "champion": "Brand",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -33.8,
-  "lead_btb": -34.6,
-  "shift": -0.8,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3153,
-   6676,
-   6695,
-   3031
+   3302
   ]
  },
  {
   "champion": "Pantheon",
   "main": "crit",
   "alt": "lethality",
-  "lead": -16.8,
-  "lead_btb": -17.6,
+  "lead": -13.5,
+  "lead_btb": -14.3,
   "shift": -0.8,
   "flip": false,
   "alt_items": [
@@ -2941,37 +2839,37 @@
   ]
  },
  {
-  "champion": "Pantheon",
-  "main": "crit",
-  "alt": "tank",
-  "lead": -24.8,
-  "lead_btb": -25.7,
-  "shift": -0.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3084,
-   3083,
-   2501,
-   2502,
-   6665
-  ]
- },
- {
-  "champion": "Neeko",
+  "champion": "Brand",
   "main": "ap",
   "alt": "own ad",
-  "lead": -2.3,
-  "lead_btb": -3.2,
+  "lead": -33.7,
+  "lead_btb": -34.6,
   "shift": -0.9,
   "flip": false,
   "alt_items": [
    3020,
-   3153,
    3004,
-   3031,
-   3085,
-   3302
+   3153,
+   6676,
+   6695,
+   3031
+  ]
+ },
+ {
+  "champion": "Galio",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": -2.6,
+  "lead_btb": -3.6,
+  "shift": -1.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3109,
+   2524,
+   3190,
+   4005,
+   3050
   ]
  },
  {
@@ -2992,28 +2890,11 @@
   ]
  },
  {
-  "champion": "Taric",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 21.5,
-  "lead_btb": 20.5,
-  "shift": -1.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6617,
-   6621,
-   3504,
-   6657,
-   6616
-  ]
- },
- {
   "champion": "Malphite",
   "main": "tank",
   "alt": "enchanter",
-  "lead": -7.6,
-  "lead_btb": -8.6,
+  "lead": -7.7,
+  "lead_btb": -8.7,
   "shift": -1.0,
   "flip": false,
   "alt_items": [
@@ -3026,71 +2907,20 @@
   ]
  },
  {
-  "champion": "Galio",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": -2.5,
-  "lead_btb": -3.6,
-  "shift": -1.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3109,
-   2524,
-   3190,
-   4005,
-   3050
-  ]
- },
- {
-  "champion": "Nasus",
-  "main": "tank",
-  "alt": "ap",
-  "lead": -8.7,
-  "lead_btb": -9.8,
-  "shift": -1.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2503,
-   6653,
-   3116,
-   4645,
-   3089
-  ]
- },
- {
-  "champion": "Nasus",
-  "main": "tank",
+  "champion": "Yasuo",
+  "main": "crit",
   "alt": "own ap",
-  "lead": -8.7,
-  "lead_btb": -9.8,
-  "shift": -1.1,
+  "lead": -59.3,
+  "lead_btb": -60.3,
+  "shift": -1.0,
   "flip": false,
   "alt_items": [
-   3111,
-   2503,
-   6653,
-   3116,
-   4645,
-   3089
-  ]
- },
- {
-  "champion": "Sejuani",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -5.3,
-  "lead_btb": -6.4,
-  "shift": -1.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   3118,
+   3006,
    4645,
    3089,
-   4646
+   3115,
+   2510,
+   3157
   ]
  },
  {
@@ -3098,8 +2928,8 @@
   "main": "ap",
   "alt": "own ad best",
   "lead": -23.1,
-  "lead_btb": -24.2,
-  "shift": -1.1,
+  "lead_btb": -24.1,
+  "shift": -1.0,
   "flip": false,
   "alt_items": [
    3020,
@@ -3111,20 +2941,20 @@
   ]
  },
  {
-  "champion": "Belveth",
-  "main": "crit",
-  "alt": "onhit",
-  "lead": -22.9,
-  "lead_btb": -24.0,
+  "champion": "Malphite",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": -4.8,
+  "lead_btb": -5.9,
   "shift": -1.1,
   "flip": false,
   "alt_items": [
    3111,
-   6672,
-   3153,
-   6333,
-   3091,
-   3302
+   3118,
+   3003,
+   4633,
+   4005,
+   6655
   ]
  },
  {
@@ -3145,20 +2975,71 @@
   ]
  },
  {
-  "champion": "Malphite",
+  "champion": "Taric",
   "main": "tank",
   "alt": "own ap best",
-  "lead": -5.1,
-  "lead_btb": -6.3,
+  "lead": 21.5,
+  "lead_btb": 20.3,
   "shift": -1.2,
   "flip": false,
   "alt_items": [
    3111,
-   3118,
-   3003,
+   6617,
+   6621,
+   3504,
+   6657,
+   6616
+  ]
+ },
+ {
+  "champion": "Skarner",
+  "main": "tank",
+  "alt": "own ad",
+  "lead": -8.1,
+  "lead_btb": -9.3,
+  "shift": -1.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2501,
+   3004,
+   3161,
+   3748,
+   6695
+  ]
+ },
+ {
+  "champion": "Garen",
+  "main": "crit",
+  "alt": "onhit",
+  "lead": -22.8,
+  "lead_btb": -24.0,
+  "shift": -1.2,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3087,
+   3091,
+   6631,
+   3031,
+   3046
+  ]
+ },
+ {
+  "champion": "Sejuani",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -5.3,
+  "lead_btb": -6.5,
+  "shift": -1.2,
+  "flip": false,
+  "alt_items": [
+   3111,
    4633,
-   4005,
-   6655
+   3118,
+   4645,
+   3089,
+   4646
   ]
  },
  {
@@ -3196,37 +3077,105 @@
   ]
  },
  {
-  "champion": "Garen",
-  "main": "crit",
-  "alt": "onhit",
-  "lead": -25.8,
-  "lead_btb": -27.1,
+  "champion": "Braum",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -3.8,
+  "lead_btb": -5.1,
   "shift": -1.3,
   "flip": false,
   "alt_items": [
-   3006,
-   3087,
-   3091,
-   6631,
-   3031,
-   3046
+   3111,
+   4633,
+   4645,
+   2510,
+   6653,
+   3089
   ]
  },
  {
-  "champion": "Maokai",
+  "champion": "Kayle",
   "main": "ap",
+  "alt": "own ad best",
+  "lead": 112.4,
+  "lead_btb": 111.0,
+  "shift": -1.4,
+  "flip": false,
+  "alt_items": [
+   3008,
+   3153,
+   3036,
+   3085,
+   3032,
+   3031
+  ]
+ },
+ {
+  "champion": "Nasus",
+  "main": "tank",
+  "alt": "ap",
+  "lead": -8.6,
+  "lead_btb": -10.0,
+  "shift": -1.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2503,
+   6653,
+   3116,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champion": "Nasus",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -8.6,
+  "lead_btb": -10.0,
+  "shift": -1.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2503,
+   6653,
+   3116,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champion": "Belveth",
+  "main": "crit",
+  "alt": "onhit best",
+  "lead": -3.6,
+  "lead_btb": -5.0,
+  "shift": -1.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6672,
+   3153,
+   3036,
+   3091,
+   3748
+  ]
+ },
+ {
+  "champion": "TahmKench",
+  "main": "tank",
   "alt": "own ad",
-  "lead": 8.9,
-  "lead_btb": 7.5,
+  "lead": -8.9,
+  "lead_btb": -10.3,
   "shift": -1.4,
   "flip": false,
   "alt_items": [
    3111,
    2501,
+   3748,
+   3039,
    3004,
-   6696,
-   6695,
-   3161
+   3153
   ]
  },
  {
@@ -3234,8 +3183,8 @@
   "main": "tank",
   "alt": "own ap best",
   "lead": 2.5,
-  "lead_btb": 1.1,
-  "shift": -1.4,
+  "lead_btb": 1.0,
+  "shift": -1.5,
   "flip": false,
   "alt_items": [
    3111,
@@ -3247,37 +3196,20 @@
   ]
  },
  {
-  "champion": "Alistar",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -10.5,
-  "lead_btb": -12.0,
-  "shift": -1.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4645,
-   3089,
-   4646,
-   6655,
-   4633
-  ]
- },
- {
-  "champion": "Akali",
+  "champion": "Lux",
   "main": "ap",
-  "alt": "own ad",
-  "lead": -32.7,
-  "lead_btb": -34.2,
+  "alt": "enchanter",
+  "lead": -21.2,
+  "lead_btb": -22.7,
   "shift": -1.5,
   "flip": false,
   "alt_items": [
    3020,
-   3031,
-   2501,
-   6695,
-   6333,
-   6696
+   3504,
+   6616,
+   6621,
+   6617,
+   2065
   ]
  },
  {
@@ -3298,71 +3230,105 @@
   ]
  },
  {
-  "champion": "DrMundo",
+  "champion": "KSante",
   "main": "tank",
   "alt": "enchanter",
-  "lead": 2.6,
-  "lead_btb": 1.0,
-  "shift": -1.6,
+  "lead": 2.3,
+  "lead_btb": 0.8,
+  "shift": -1.5,
   "flip": false,
   "alt_items": [
    3111,
    3109,
    3050,
    2524,
-   2502,
-   3065
-  ]
- },
- {
-  "champion": "Lux",
-  "main": "ap",
-  "alt": "enchanter",
-  "lead": -21.0,
-  "lead_btb": -22.6,
-  "shift": -1.6,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3504,
-   6616,
-   6621,
    6617,
-   2065
+   6662
   ]
  },
  {
-  "champion": "Vi",
-  "main": "lethality",
-  "alt": "ap best",
-  "lead": 18.2,
-  "lead_btb": 16.6,
+  "champion": "Alistar",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -10.5,
+  "lead_btb": -12.1,
   "shift": -1.6,
   "flip": false,
   "alt_items": [
    3111,
-   3036,
-   3146,
-   126697,
-   6676,
-   6692
+   4645,
+   3089,
+   4646,
+   6655,
+   4633
   ]
  },
  {
-  "champion": "Xayah",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": -9.8,
-  "lead_btb": -11.4,
+  "champion": "Malphite",
+  "main": "tank",
+  "alt": "ap best",
+  "lead": -4.5,
+  "lead_btb": -6.1,
   "shift": -1.6,
   "flip": false,
   "alt_items": [
-   3006,
+   3020,
+   4633,
+   3003,
+   4005,
+   3118,
+   6655
+  ]
+ },
+ {
+  "champion": "Maokai",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": 8.9,
+  "lead_btb": 7.3,
+  "shift": -1.6,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2501,
+   3004,
    6696,
-   3814,
-   6694,
+   6695,
+   3161
+  ]
+ },
+ {
+  "champion": "Akali",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -32.7,
+  "lead_btb": -34.3,
+  "shift": -1.6,
+  "flip": false,
+  "alt_items": [
+   3020,
    3031,
-   3036
+   2501,
+   6695,
+   6333,
+   6696
+  ]
+ },
+ {
+  "champion": "Ornn",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 8.2,
+  "lead_btb": 6.6,
+  "shift": -1.6,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2501,
+   3748,
+   2517,
+   3084,
+   3083
   ]
  },
  {
@@ -3383,37 +3349,37 @@
   ]
  },
  {
-  "champion": "Ornn",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 8.4,
-  "lead_btb": 6.7,
+  "champion": "Xayah",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": -9.7,
+  "lead_btb": -11.4,
   "shift": -1.7,
   "flip": false,
   "alt_items": [
-   3111,
-   2501,
-   3748,
-   2517,
-   3084,
-   3083
+   3006,
+   6696,
+   3814,
+   6694,
+   3031,
+   3036
   ]
  },
  {
-  "champion": "KSante",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": 2.4,
-  "lead_btb": 0.7,
+  "champion": "Hwei",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -23.3,
+  "lead_btb": -25.0,
   "shift": -1.7,
   "flip": false,
   "alt_items": [
-   3111,
-   3109,
-   3050,
-   2524,
-   6617,
-   6662
+   3020,
+   3004,
+   3031,
+   6695,
+   3161,
+   6676
   ]
  },
  {
@@ -3434,45 +3400,11 @@
   ]
  },
  {
-  "champion": "Malphite",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": -4.9,
-  "lead_btb": -6.7,
-  "shift": -1.8,
-  "flip": false,
-  "alt_items": [
-   3020,
-   4633,
-   3003,
-   4005,
-   3118,
-   6655
-  ]
- },
- {
-  "champion": "Poppy",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": 6.4,
-  "lead_btb": 4.6,
-  "shift": -1.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3109,
-   2524,
-   3084,
-   2502,
-   3083
-  ]
- },
- {
   "champion": "Gragas",
   "main": "ap",
   "alt": "own ad",
-  "lead": -44.1,
-  "lead_btb": -45.9,
+  "lead": -44.2,
+  "lead_btb": -46.0,
   "shift": -1.8,
   "flip": false,
   "alt_items": [
@@ -3485,28 +3417,28 @@
   ]
  },
  {
-  "champion": "Leona",
+  "champion": "Nautilus",
   "main": "tank",
-  "alt": "enchanter",
-  "lead": 5.2,
-  "lead_btb": 3.4,
+  "alt": "own ap best",
+  "lead": -7.1,
+  "lead_btb": -8.9,
   "shift": -1.8,
   "flip": false,
   "alt_items": [
    3111,
-   3109,
-   2524,
-   3050,
-   3084,
-   2502
+   4633,
+   4005,
+   6657,
+   3118,
+   6655
   ]
  },
  {
   "champion": "Locke",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -32.0,
-  "lead_btb": -33.8,
+  "lead": -32.1,
+  "lead_btb": -33.9,
   "shift": -1.8,
   "flip": false,
   "alt_items": [
@@ -3516,23 +3448,6 @@
    6696,
    3161,
    6333
-  ]
- },
- {
-  "champion": "Hwei",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -23.2,
-  "lead_btb": -25.0,
-  "shift": -1.8,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3031,
-   6695,
-   3161,
-   6676
   ]
  },
  {
@@ -3570,54 +3485,71 @@
   ]
  },
  {
-  "champion": "Pantheon",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 0.7,
-  "lead_btb": -1.2,
-  "shift": -1.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6333,
-   3031,
-   3036,
-   2517,
-   6692
-  ]
- },
- {
-  "champion": "Nautilus",
-  "main": "tank",
+  "champion": "LeeSin",
+  "main": "lethality",
   "alt": "own ap best",
-  "lead": -7.0,
-  "lead_btb": -8.9,
+  "lead": -38.8,
+  "lead_btb": -40.7,
   "shift": -1.9,
   "flip": false,
   "alt_items": [
    3111,
+   6617,
+   3504,
+   2510,
    4633,
-   4005,
-   6657,
-   3118,
-   6655
+   3107
   ]
  },
  {
-  "champion": "Zilean",
-  "main": "ap",
-  "alt": "enchanter",
-  "lead": 10.6,
-  "lead_btb": 8.5,
-  "shift": -2.1,
+  "champion": "Skarner",
+  "main": "tank",
+  "alt": "own ad best",
+  "lead": -4.3,
+  "lead_btb": -6.2,
+  "shift": -1.9,
   "flip": false,
   "alt_items": [
-   3158,
-   2526,
-   4005,
-   6655,
-   4645,
-   3089
+   3111,
+   2501,
+   3004,
+   3161,
+   3748,
+   2517
+  ]
+ },
+ {
+  "champion": "Poppy",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": 7.4,
+  "lead_btb": 5.5,
+  "shift": -1.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3109,
+   2524,
+   3084,
+   2502,
+   3083
+  ]
+ },
+ {
+  "champion": "Leona",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": 5.3,
+  "lead_btb": 3.4,
+  "shift": -1.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3109,
+   2524,
+   3050,
+   3084,
+   2502
   ]
  },
  {
@@ -3625,8 +3557,8 @@
   "main": "enchanter",
   "alt": "ap best",
   "lead": 0.9,
-  "lead_btb": -1.2,
-  "shift": -2.1,
+  "lead_btb": -1.1,
+  "shift": -2.0,
   "flip": false,
   "alt_items": [
    3158,
@@ -3638,28 +3570,28 @@
   ]
  },
  {
-  "champion": "Orianna",
-  "main": "ap",
-  "alt": "enchanter best",
-  "lead": 0.1,
-  "lead_btb": -2.0,
-  "shift": -2.1,
+  "champion": "TahmKench",
+  "main": "tank",
+  "alt": "own ad best",
+  "lead": -2.4,
+  "lead_btb": -4.4,
+  "shift": -2.0,
   "flip": false,
   "alt_items": [
-   3020,
-   3089,
-   2503,
-   3137,
-   6653,
-   2526
+   3111,
+   2501,
+   2517,
+   3039,
+   3004,
+   3153
   ]
  },
  {
   "champion": "Shen",
   "main": "tank",
   "alt": "enchanter",
-  "lead": 2.8,
-  "lead_btb": 0.7,
+  "lead": 3.3,
+  "lead_btb": 1.2,
   "shift": -2.1,
   "flip": false,
   "alt_items": [
@@ -3672,28 +3604,28 @@
   ]
  },
  {
-  "champion": "Milio",
-  "main": "enchanter",
-  "alt": "ap best",
-  "lead": -6.4,
-  "lead_btb": -8.5,
+  "champion": "Rell",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -6.9,
+  "lead_btb": -9.0,
   "shift": -2.1,
   "flip": false,
   "alt_items": [
-   3158,
-   3504,
-   6616,
+   3111,
+   4633,
+   4005,
    4645,
-   6617,
-   6621
+   3118,
+   3089
   ]
  },
  {
   "champion": "Tristana",
   "main": "crit",
   "alt": "own ap best",
-  "lead": -49.8,
-  "lead_btb": -52.0,
+  "lead": -49.7,
+  "lead_btb": -51.9,
   "shift": -2.2,
   "flip": false,
   "alt_items": [
@@ -3706,28 +3638,45 @@
   ]
  },
  {
-  "champion": "LeeSin",
-  "main": "lethality",
+  "champion": "Karthus",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -30.4,
+  "lead_btb": -32.6,
+  "shift": -2.2,
+  "flip": false,
+  "alt_items": [
+   3020,
+   6696,
+   3004,
+   3031,
+   6695,
+   2512
+  ]
+ },
+ {
+  "champion": "Gnar",
+  "main": "tank",
   "alt": "own ap best",
-  "lead": -38.3,
-  "lead_btb": -40.5,
+  "lead": 34.6,
+  "lead_btb": 32.4,
   "shift": -2.2,
   "flip": false,
   "alt_items": [
    3111,
-   6617,
-   3504,
    2510,
    4633,
-   3107
+   3115,
+   3089,
+   3135
   ]
  },
  {
   "champion": "Locke",
   "main": "ap",
   "alt": "own ad",
-  "lead": -40.8,
-  "lead_btb": -43.0,
+  "lead": -40.9,
+  "lead_btb": -43.1,
   "shift": -2.2,
   "flip": false,
   "alt_items": [
@@ -3740,11 +3689,28 @@
   ]
  },
  {
+  "champion": "Smolder",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 25.5,
+  "lead_btb": 23.3,
+  "shift": -2.2,
+  "flip": false,
+  "alt_items": [
+   3006,
+   2517,
+   3031,
+   3153,
+   3036,
+   3508
+  ]
+ },
+ {
   "champion": "Galio",
   "main": "tank",
   "alt": "own ap",
-  "lead": -18.3,
-  "lead_btb": -20.6,
+  "lead": -18.4,
+  "lead_btb": -20.7,
   "shift": -2.3,
   "flip": false,
   "alt_items": [
@@ -3757,62 +3723,45 @@
   ]
  },
  {
-  "champion": "Karthus",
+  "champion": "Orianna",
   "main": "ap",
-  "alt": "own ad",
-  "lead": -30.3,
-  "lead_btb": -32.6,
-  "shift": -2.3,
-  "flip": false,
-  "alt_items": [
-   3020,
-   6696,
-   3004,
-   3031,
-   6695,
-   2512
-  ]
- },
- {
-  "champion": "Malphite",
-  "main": "tank",
   "alt": "enchanter best",
-  "lead": -1.9,
-  "lead_btb": -4.2,
+  "lead": 0.2,
+  "lead_btb": -2.1,
   "shift": -2.3,
   "flip": false,
   "alt_items": [
    3020,
-   3109,
-   3050,
-   2524,
-   3003,
-   4633
+   3089,
+   2503,
+   3137,
+   6653,
+   2526
   ]
  },
  {
-  "champion": "Gnar",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 22.2,
-  "lead_btb": 19.9,
+  "champion": "Milio",
+  "main": "enchanter",
+  "alt": "ap best",
+  "lead": -6.4,
+  "lead_btb": -8.7,
   "shift": -2.3,
   "flip": false,
   "alt_items": [
-   3111,
-   2510,
-   4633,
-   3115,
-   6653,
-   3135
+   3158,
+   3504,
+   6616,
+   4645,
+   6621,
+   6617
   ]
  },
  {
   "champion": "Sion",
   "main": "tank",
   "alt": "enchanter",
-  "lead": 3.8,
-  "lead_btb": 1.4,
+  "lead": 3.7,
+  "lead_btb": 1.3,
   "shift": -2.4,
   "flip": false,
   "alt_items": [
@@ -3825,37 +3774,105 @@
   ]
  },
  {
-  "champion": "Mordekaiser",
+  "champion": "Zilean",
+  "main": "ap",
+  "alt": "enchanter",
+  "lead": 10.8,
+  "lead_btb": 8.4,
+  "shift": -2.4,
+  "flip": false,
+  "alt_items": [
+   3158,
+   2526,
+   4005,
+   6655,
+   4645,
+   3089
+  ]
+ },
+ {
+  "champion": "Sona",
+  "main": "enchanter",
+  "alt": "ap best",
+  "lead": 5.7,
+  "lead_btb": 3.3,
+  "shift": -2.4,
+  "flip": false,
+  "alt_items": [
+   3158,
+   3089,
+   6620,
+   6617,
+   6616,
+   6621
+  ]
+ },
+ {
+  "champion": "Malphite",
   "main": "tank",
-  "alt": "ap",
-  "lead": 20.5,
-  "lead_btb": 18.1,
+  "alt": "enchanter best",
+  "lead": -2.1,
+  "lead_btb": -4.5,
+  "shift": -2.4,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3109,
+   3050,
+   2524,
+   3003,
+   4633
+  ]
+ },
+ {
+  "champion": "Sejuani",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 3.0,
+  "lead_btb": 0.6,
   "shift": -2.4,
   "flip": false,
   "alt_items": [
    3111,
    4633,
-   3116,
-   6653,
+   3118,
+   3137,
    2510,
-   3115
+   4628
   ]
  },
  {
-  "champion": "Kennen",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": 8.0,
-  "lead_btb": 5.6,
-  "shift": -2.4,
+  "champion": "Alistar",
+  "main": "tank",
+  "alt": "ap",
+  "lead": -14.7,
+  "lead_btb": -17.2,
+  "shift": -2.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3089,
+   3135,
+   4645,
+   4646,
+   6655
+  ]
+ },
+ {
+  "champion": "Malphite",
+  "main": "tank",
+  "alt": "ap",
+  "lead": -11.4,
+  "lead_btb": -13.9,
+  "shift": -2.5,
   "flip": false,
   "alt_items": [
    3020,
-   3153,
-   3032,
-   3031,
-   3085,
-   3036
+   3089,
+   4645,
+   4646,
+   3118,
+   6655
   ]
  },
  {
@@ -3876,45 +3893,11 @@
   ]
  },
  {
-  "champion": "Jhin",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -27.6,
-  "lead_btb": -30.1,
-  "shift": -2.5,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3157,
-   3089,
-   4645,
-   6653,
-   3115
-  ]
- },
- {
-  "champion": "Rell",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -6.6,
-  "lead_btb": -9.1,
-  "shift": -2.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   4005,
-   4645,
-   3118,
-   3089
-  ]
- },
- {
   "champion": "Galio",
   "main": "tank",
   "alt": "own ap best",
-  "lead": -6.1,
-  "lead_btb": -8.7,
+  "lead": -6.2,
+  "lead_btb": -8.8,
   "shift": -2.6,
   "flip": false,
   "alt_items": [
@@ -3924,40 +3907,6 @@
    6657,
    6653,
    4005
-  ]
- },
- {
-  "champion": "DrMundo",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 5.0,
-  "lead_btb": 2.4,
-  "shift": -2.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3137,
-   2510,
-   6653,
-   4633,
-   4628
-  ]
- },
- {
-  "champion": "Malphite",
-  "main": "tank",
-  "alt": "ap",
-  "lead": -11.8,
-  "lead_btb": -14.4,
-  "shift": -2.6,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3089,
-   4645,
-   4646,
-   3118,
-   6655
   ]
  },
  {
@@ -3981,8 +3930,8 @@
   "champion": "Zyra",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -27.6,
-  "lead_btb": -30.2,
+  "lead": -27.5,
+  "lead_btb": -30.1,
   "shift": -2.6,
   "flip": false,
   "alt_items": [
@@ -3995,37 +3944,20 @@
   ]
  },
  {
-  "champion": "Alistar",
-  "main": "tank",
-  "alt": "ap",
-  "lead": -14.7,
-  "lead_btb": -17.4,
+  "champion": "Kennen",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 8.1,
+  "lead_btb": 5.4,
   "shift": -2.7,
   "flip": false,
   "alt_items": [
-   3111,
-   3089,
-   3135,
-   4645,
-   4646,
-   6655
-  ]
- },
- {
-  "champion": "Skarner",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": -3.8,
-  "lead_btb": -6.5,
-  "shift": -2.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3109,
-   2524,
-   3190,
-   3084,
-   2502
+   3020,
+   3153,
+   3032,
+   3031,
+   3085,
+   3036
   ]
  },
  {
@@ -4046,12 +3978,46 @@
   ]
  },
  {
+  "champion": "Darius",
+  "main": "tank",
+  "alt": "fighter best",
+  "lead": 53.5,
+  "lead_btb": 50.7,
+  "shift": -2.8,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3065,
+   3053,
+   6333,
+   6631,
+   3036
+  ]
+ },
+ {
+  "champion": "Syndra",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -22.3,
+  "lead_btb": -25.1,
+  "shift": -2.8,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   3161,
+   6695,
+   6696
+  ]
+ },
+ {
   "champion": "AurelionSol",
   "main": "ap",
   "alt": "own ad",
-  "lead": -43.5,
-  "lead_btb": -46.2,
-  "shift": -2.7,
+  "lead": -43.3,
+  "lead_btb": -46.1,
+  "shift": -2.8,
   "flip": false,
   "alt_items": [
    3020,
@@ -4063,46 +4029,97 @@
   ]
  },
  {
-  "champion": "Belveth",
+  "champion": "Jhin",
   "main": "crit",
-  "alt": "onhit best",
-  "lead": 0.3,
-  "lead_btb": -2.4,
-  "shift": -2.7,
+  "alt": "own ap",
+  "lead": -27.5,
+  "lead_btb": -30.3,
+  "shift": -2.8,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3157,
+   3089,
+   4645,
+   6653,
+   3115
+  ]
+ },
+ {
+  "champion": "Briar",
+  "main": "fighter",
+  "alt": "crit best",
+  "lead": 63.5,
+  "lead_btb": 60.7,
+  "shift": -2.8,
   "flip": false,
   "alt_items": [
    3111,
-   6672,
+   6333,
+   6676,
    3153,
-   3748,
-   3091,
+   3036,
+   3074
+  ]
+ },
+ {
+  "champion": "Briar",
+  "main": "fighter",
+  "alt": "lethality best",
+  "lead": 63.5,
+  "lead_btb": 60.7,
+  "shift": -2.8,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3074,
+   6333,
+   3153,
+   6676,
    3036
   ]
  },
  {
-  "champion": "Ashe",
-  "main": "crit",
-  "alt": "ap best",
-  "lead": -54.7,
-  "lead_btb": -57.5,
-  "shift": -2.8,
+  "champion": "Amumu",
+  "main": "tank",
+  "alt": "ap",
+  "lead": -7.9,
+  "lead_btb": -10.8,
+  "shift": -2.9,
   "flip": false,
   "alt_items": [
-   3158,
+   3111,
+   3118,
+   4645,
+   3089,
    6653,
-   3115,
-   4628,
-   3137,
-   2503
+   4646
+  ]
+ },
+ {
+  "champion": "Amumu",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -7.9,
+  "lead_btb": -10.8,
+  "shift": -2.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3118,
+   4645,
+   3089,
+   6653,
+   4646
   ]
  },
  {
   "champion": "Malphite",
   "main": "tank",
   "alt": "own ap",
-  "lead": -11.3,
-  "lead_btb": -14.1,
-  "shift": -2.8,
+  "lead": -10.9,
+  "lead_btb": -13.8,
+  "shift": -2.9,
   "flip": false,
   "alt_items": [
    3111,
@@ -4117,9 +4134,9 @@
   "champion": "Kennen",
   "main": "ap",
   "alt": "own ad",
-  "lead": -6.0,
+  "lead": -5.9,
   "lead_btb": -8.8,
-  "shift": -2.8,
+  "shift": -2.9,
   "flip": false,
   "alt_items": [
    3020,
@@ -4131,11 +4148,11 @@
   ]
  },
  {
-  "champion": "Orianna",
+  "champion": "Lux",
   "main": "ap",
   "alt": "own ad",
-  "lead": -23.5,
-  "lead_btb": -26.4,
+  "lead": -23.9,
+  "lead_btb": -26.8,
   "shift": -2.9,
   "flip": false,
   "alt_items": [
@@ -4148,88 +4165,20 @@
   ]
  },
  {
-  "champion": "Ornn",
+  "champion": "Sejuani",
   "main": "tank",
-  "alt": "fighter best",
-  "lead": 11.2,
-  "lead_btb": 8.3,
+  "alt": "enchanter",
+  "lead": 7.0,
+  "lead_btb": 4.1,
   "shift": -2.9,
   "flip": false,
   "alt_items": [
    3111,
-   2501,
-   6696,
-   2517,
+   2524,
+   3109,
    3084,
+   2502,
    3083
-  ]
- },
- {
-  "champion": "Amumu",
-  "main": "tank",
-  "alt": "ap",
-  "lead": -7.8,
-  "lead_btb": -10.8,
-  "shift": -3.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3118,
-   4645,
-   3089,
-   6653,
-   4646
-  ]
- },
- {
-  "champion": "Amumu",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -7.8,
-  "lead_btb": -10.8,
-  "shift": -3.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3118,
-   4645,
-   3089,
-   6653,
-   4646
-  ]
- },
- {
-  "champion": "Karma",
-  "main": "enchanter",
-  "alt": "ap best",
-  "lead": 114.8,
-  "lead_btb": 111.8,
-  "shift": -3.0,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3089,
-   3135,
-   4646,
-   6653,
-   6655
-  ]
- },
- {
-  "champion": "Syndra",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -22.2,
-  "lead_btb": -25.2,
-  "shift": -3.0,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3031,
-   3161,
-   6695,
-   6696
   ]
  },
  {
@@ -4237,8 +4186,8 @@
   "main": "ap",
   "alt": "own ad best",
   "lead": -21.3,
-  "lead_btb": -24.3,
-  "shift": -3.0,
+  "lead_btb": -24.2,
+  "shift": -2.9,
   "flip": false,
   "alt_items": [
    3020,
@@ -4253,9 +4202,9 @@
   "champion": "Rell",
   "main": "tank",
   "alt": "own ap best",
-  "lead": -4.5,
-  "lead_btb": -7.5,
-  "shift": -3.0,
+  "lead": -4.7,
+  "lead_btb": -7.6,
+  "shift": -2.9,
   "flip": false,
   "alt_items": [
    3111,
@@ -4270,9 +4219,9 @@
   "champion": "Tristana",
   "main": "crit",
   "alt": "own ap",
-  "lead": -54.8,
-  "lead_btb": -57.9,
-  "shift": -3.1,
+  "lead": -54.7,
+  "lead_btb": -57.7,
+  "shift": -3.0,
   "flip": false,
   "alt_items": [
    3006,
@@ -4281,6 +4230,91 @@
    3089,
    3157,
    3118
+  ]
+ },
+ {
+  "champion": "Ashe",
+  "main": "crit",
+  "alt": "ap best",
+  "lead": -54.6,
+  "lead_btb": -57.6,
+  "shift": -3.0,
+  "flip": false,
+  "alt_items": [
+   3158,
+   6653,
+   3115,
+   4628,
+   3137,
+   2503
+  ]
+ },
+ {
+  "champion": "Karma",
+  "main": "enchanter",
+  "alt": "ap best",
+  "lead": 114.6,
+  "lead_btb": 111.6,
+  "shift": -3.0,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3089,
+   3135,
+   4646,
+   6653,
+   6655
+  ]
+ },
+ {
+  "champion": "Orianna",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -23.5,
+  "lead_btb": -26.5,
+  "shift": -3.0,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   6696,
+   3161,
+   6695
+  ]
+ },
+ {
+  "champion": "Nautilus",
+  "main": "tank",
+  "alt": "enchanter",
+  "lead": 5.4,
+  "lead_btb": 2.4,
+  "shift": -3.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2524,
+   3109,
+   3190,
+   3050,
+   3084
+  ]
+ },
+ {
+  "champion": "Ornn",
+  "main": "tank",
+  "alt": "fighter best",
+  "lead": 11.1,
+  "lead_btb": 8.1,
+  "shift": -3.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2501,
+   6696,
+   2517,
+   3084,
+   3083
   ]
  },
  {
@@ -4301,96 +4335,28 @@
   ]
  },
  {
-  "champion": "Lux",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -23.7,
-  "lead_btb": -26.8,
+  "champion": "Nilah",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 34.9,
+  "lead_btb": 31.8,
   "shift": -3.1,
   "flip": false,
   "alt_items": [
-   3020,
-   3004,
+   3006,
+   3032,
+   3153,
+   6676,
    3031,
-   6696,
-   3161,
-   6695
-  ]
- },
- {
-  "champion": "Nautilus",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": 5.5,
-  "lead_btb": 2.4,
-  "shift": -3.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2524,
-   3109,
-   3190,
-   3050,
-   3084
-  ]
- },
- {
-  "champion": "Sejuani",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": 7.2,
-  "lead_btb": 4.1,
-  "shift": -3.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2524,
-   3109,
-   3084,
-   2502,
-   3083
-  ]
- },
- {
-  "champion": "Sejuani",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 2.8,
-  "lead_btb": -0.3,
-  "shift": -3.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   3118,
-   6655,
-   2510,
-   4628
-  ]
- },
- {
-  "champion": "Alistar",
-  "main": "tank",
-  "alt": "enchanter best",
-  "lead": 2.5,
-  "lead_btb": -0.7,
-  "shift": -3.2,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2524,
-   3050,
-   3109,
-   3190,
-   4005
+   3036
   ]
  },
  {
   "champion": "Brand",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -29.1,
-  "lead_btb": -32.3,
+  "lead": -29.0,
+  "lead_btb": -32.2,
   "shift": -3.2,
   "flip": false,
   "alt_items": [
@@ -4403,20 +4369,20 @@
   ]
  },
  {
-  "champion": "Ahri",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -24.8,
-  "lead_btb": -28.0,
+  "champion": "Mordekaiser",
+  "main": "tank",
+  "alt": "ap",
+  "lead": 20.7,
+  "lead_btb": 17.5,
   "shift": -3.2,
   "flip": false,
   "alt_items": [
-   3020,
-   3004,
-   3031,
-   3161,
-   6695,
-   6676
+   3111,
+   4633,
+   3116,
+   6653,
+   2510,
+   3115
   ]
  },
  {
@@ -4424,8 +4390,8 @@
   "main": "tank",
   "alt": "fighter",
   "lead": 10.0,
-  "lead_btb": 6.7,
-  "shift": -3.3,
+  "lead_btb": 6.8,
+  "shift": -3.2,
   "flip": false,
   "alt_items": [
    3111,
@@ -4437,37 +4403,20 @@
   ]
  },
  {
-  "champion": "Lillia",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": -64.0,
-  "lead_btb": -67.3,
+  "champion": "Alistar",
+  "main": "tank",
+  "alt": "enchanter best",
+  "lead": 2.4,
+  "lead_btb": -0.9,
   "shift": -3.3,
   "flip": false,
   "alt_items": [
-   3008,
-   3004,
-   3153,
-   3161,
-   3031,
-   6333
-  ]
- },
- {
-  "champion": "Gwen",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -30.7,
-  "lead_btb": -34.0,
-  "shift": -3.3,
-  "flip": false,
-  "alt_items": [
-   3008,
-   6333,
-   3153,
-   3004,
-   2501,
-   3031
+   3111,
+   2524,
+   3050,
+   3109,
+   3190,
+   4005
   ]
  },
  {
@@ -4475,8 +4424,8 @@
   "main": "tank",
   "alt": "own ap",
   "lead": -7.9,
-  "lead_btb": -11.3,
-  "shift": -3.4,
+  "lead_btb": -11.2,
+  "shift": -3.3,
   "flip": false,
   "alt_items": [
    3111,
@@ -4491,9 +4440,9 @@
   "champion": "Mordekaiser",
   "main": "tank",
   "alt": "ap best",
-  "lead": 47.9,
-  "lead_btb": 44.5,
-  "shift": -3.4,
+  "lead": 47.7,
+  "lead_btb": 44.4,
+  "shift": -3.3,
   "flip": false,
   "alt_items": [
    3111,
@@ -4505,28 +4454,45 @@
   ]
  },
  {
-  "champion": "Hecarim",
-  "main": "lethality",
-  "alt": "own ap best",
-  "lead": -30.8,
-  "lead_btb": -34.2,
+  "champion": "Fiora",
+  "main": "fighter",
+  "alt": "ap best",
+  "lead": 13.7,
+  "lead_btb": 10.3,
+  "shift": -3.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3146,
+   3153,
+   3074,
+   6333,
+   3078
+  ]
+ },
+ {
+  "champion": "Lillia",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": -64.1,
+  "lead_btb": -67.5,
   "shift": -3.4,
   "flip": false,
   "alt_items": [
    3008,
-   3089,
-   3100,
-   3003,
-   4633,
-   4645
+   3004,
+   3153,
+   3161,
+   3031,
+   6333
   ]
  },
  {
   "champion": "Leblanc",
   "main": "ap",
   "alt": "own ad",
-  "lead": -61.3,
-  "lead_btb": -64.8,
+  "lead": -61.4,
+  "lead_btb": -64.9,
   "shift": -3.5,
   "flip": false,
   "alt_items": [
@@ -4539,11 +4505,28 @@
   ]
  },
  {
+  "champion": "Kayle",
+  "main": "ap",
+  "alt": "enchanter best",
+  "lead": -11.6,
+  "lead_btb": -15.1,
+  "shift": -3.5,
+  "flip": false,
+  "alt_items": [
+   3008,
+   3115,
+   4645,
+   2526,
+   3135,
+   3089
+  ]
+ },
+ {
   "champion": "Alistar",
   "main": "tank",
   "alt": "enchanter",
-  "lead": 1.1,
-  "lead_btb": -2.4,
+  "lead": 1.0,
+  "lead_btb": -2.5,
   "shift": -3.5,
   "flip": false,
   "alt_items": [
@@ -4556,54 +4539,54 @@
   ]
  },
  {
-  "champion": "Khazix",
-  "main": "lethality",
-  "alt": "crit best",
-  "lead": 28.6,
-  "lead_btb": 25.1,
-  "shift": -3.5,
-  "flip": false,
-  "alt_items": [
-   3008,
-   126697,
-   6676,
-   3031,
-   3036,
-   6333
-  ]
- },
- {
-  "champion": "Gnar",
+  "champion": "Skarner",
   "main": "tank",
-  "alt": "ap",
-  "lead": 3.6,
-  "lead_btb": 0.1,
+  "alt": "enchanter",
+  "lead": -2.5,
+  "lead_btb": -6.0,
   "shift": -3.5,
   "flip": false,
   "alt_items": [
    3111,
-   2510,
-   3089,
-   3135,
-   3091,
-   4645
+   3109,
+   2524,
+   3190,
+   3084,
+   2502
   ]
  },
  {
-  "champion": "Gwen",
+  "champion": "Lux",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -12.1,
-  "lead_btb": -15.6,
+  "lead": -21.9,
+  "lead_btb": -25.4,
+  "shift": -3.5,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   6696,
+   3161,
+   6676
+  ]
+ },
+ {
+  "champion": "Lillia",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -66.3,
+  "lead_btb": -69.8,
   "shift": -3.5,
   "flip": false,
   "alt_items": [
    3008,
-   6333,
+   3004,
    3153,
-   3302,
    3161,
-   3031
+   3031,
+   6695
   ]
  },
  {
@@ -4624,29 +4607,63 @@
   ]
  },
  {
-  "champion": "Kayle",
-  "main": "ap",
-  "alt": "enchanter best",
-  "lead": -11.5,
-  "lead_btb": -15.1,
+  "champion": "Vayne",
+  "main": "onhit",
+  "alt": "lethality best",
+  "lead": -1.6,
+  "lead_btb": -5.2,
+  "shift": -3.6,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3031,
+   3036,
+   3179,
+   3032,
+   3153
+  ]
+ },
+ {
+  "champion": "Hecarim",
+  "main": "lethality",
+  "alt": "own ap best",
+  "lead": -31.0,
+  "lead_btb": -34.6,
   "shift": -3.6,
   "flip": false,
   "alt_items": [
    3008,
-   3115,
-   4645,
-   2526,
-   3135,
-   3089
+   3089,
+   3100,
+   3003,
+   4633,
+   4645
+  ]
+ },
+ {
+  "champion": "Gwen",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": -10.2,
+  "lead_btb": -13.8,
+  "shift": -3.6,
+  "flip": false,
+  "alt_items": [
+   3008,
+   6333,
+   3153,
+   3302,
+   2517,
+   3031
   ]
  },
  {
   "champion": "Alistar",
   "main": "tank",
   "alt": "ap best",
-  "lead": 1.9,
-  "lead_btb": -1.7,
-  "shift": -3.6,
+  "lead": 1.8,
+  "lead_btb": -1.9,
+  "shift": -3.7,
   "flip": false,
   "alt_items": [
    3111,
@@ -4661,9 +4678,9 @@
   "champion": "Alistar",
   "main": "tank",
   "alt": "own ap best",
-  "lead": 1.9,
-  "lead_btb": -1.7,
-  "shift": -3.6,
+  "lead": 1.8,
+  "lead_btb": -1.9,
+  "shift": -3.7,
   "flip": false,
   "alt_items": [
    3111,
@@ -4675,54 +4692,88 @@
   ]
  },
  {
-  "champion": "Lillia",
+  "champion": "Zyra",
   "main": "ap",
   "alt": "own ad",
-  "lead": -66.2,
-  "lead_btb": -69.8,
-  "shift": -3.6,
-  "flip": false,
-  "alt_items": [
-   3008,
-   3004,
-   3153,
-   3161,
-   3031,
-   6695
-  ]
- },
- {
-  "champion": "Katarina",
-  "main": "onhit",
-  "alt": "lethality",
-  "lead": 3.5,
-  "lead_btb": -0.2,
-  "shift": -3.7,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6698,
-   6696,
-   6699,
-   6672,
-   3153
-  ]
- },
- {
-  "champion": "Lux",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": -21.7,
-  "lead_btb": -25.4,
+  "lead": -30.3,
+  "lead_btb": -34.0,
   "shift": -3.7,
   "flip": false,
   "alt_items": [
    3020,
    3004,
+   3153,
+   6695,
    3031,
-   6696,
-   3161,
    6676
+  ]
+ },
+ {
+  "champion": "Chogath",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 3.8,
+  "lead_btb": -0.1,
+  "shift": -3.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2503,
+   3152,
+   4633,
+   6657,
+   3003
+  ]
+ },
+ {
+  "champion": "Corki",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 29.6,
+  "lead_btb": 25.7,
+  "shift": -3.9,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3078,
+   3031,
+   3153,
+   3036,
+   6676
+  ]
+ },
+ {
+  "champion": "Gnar",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 18.9,
+  "lead_btb": 15.0,
+  "shift": -3.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3071,
+   3078,
+   3091,
+   6333,
+   2501
+  ]
+ },
+ {
+  "champion": "Zac",
+  "main": "tank",
+  "alt": "own ap",
+  "lead": -18.0,
+  "lead_btb": -21.9,
+  "shift": -3.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   4633,
+   4645,
+   6653,
+   3089,
+   4646
   ]
  },
  {
@@ -4730,8 +4781,8 @@
   "main": "lethality",
   "alt": "own ap",
   "lead": -40.8,
-  "lead_btb": -44.5,
-  "shift": -3.7,
+  "lead_btb": -44.8,
+  "shift": -4.0,
   "flip": false,
   "alt_items": [
    3008,
@@ -4747,8 +4798,8 @@
   "main": "crit",
   "alt": "lethality best",
   "lead": 44.0,
-  "lead_btb": 40.3,
-  "shift": -3.7,
+  "lead_btb": 39.9,
+  "shift": -4.1,
   "flip": false,
   "alt_items": [
    3006,
@@ -4757,108 +4808,6 @@
    3032,
    3031,
    3036
-  ]
- },
- {
-  "champion": "Chogath",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 3.7,
-  "lead_btb": -0.1,
-  "shift": -3.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2503,
-   3152,
-   4633,
-   6657,
-   3003
-  ]
- },
- {
-  "champion": "Zyra",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -30.3,
-  "lead_btb": -34.1,
-  "shift": -3.8,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3153,
-   6695,
-   3031,
-   6676
-  ]
- },
- {
-  "champion": "Corki",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 29.5,
-  "lead_btb": 25.6,
-  "shift": -3.9,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3078,
-   3031,
-   3153,
-   3036,
-   6676
-  ]
- },
- {
-  "champion": "Zac",
-  "main": "tank",
-  "alt": "own ap",
-  "lead": -18.1,
-  "lead_btb": -22.0,
-  "shift": -3.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   4645,
-   6653,
-   3089,
-   4646
-  ]
- },
- {
-  "champion": "Ahri",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": -22.1,
-  "lead_btb": -26.1,
-  "shift": -4.0,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   3031,
-   3161,
-   3153,
-   6676
-  ]
- },
- {
-  "champion": "Gnar",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": 30.0,
-  "lead_btb": 25.9,
-  "shift": -4.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2510,
-   4633,
-   3135,
-   3091,
-   3115
   ]
  },
  {
@@ -4879,12 +4828,29 @@
   ]
  },
  {
+  "champion": "Irelia",
+  "main": "fighter",
+  "alt": "onhit",
+  "lead": 21.1,
+  "lead_btb": 16.8,
+  "shift": -4.3,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3091,
+   3153,
+   6333,
+   3302,
+   6672
+  ]
+ },
+ {
   "champion": "Mel",
   "main": "ap",
   "alt": "own ad",
   "lead": -21.1,
-  "lead_btb": -25.4,
-  "shift": -4.3,
+  "lead_btb": -25.5,
+  "shift": -4.4,
   "flip": false,
   "alt_items": [
    3020,
@@ -4896,29 +4862,12 @@
   ]
  },
  {
-  "champion": "Gnar",
-  "main": "tank",
-  "alt": "fighter",
-  "lead": 19.2,
-  "lead_btb": 14.8,
-  "shift": -4.4,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3071,
-   3078,
-   3091,
-   6333,
-   2501
-  ]
- },
- {
   "champion": "Mel",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -15.5,
-  "lead_btb": -19.9,
-  "shift": -4.4,
+  "lead": -15.7,
+  "lead_btb": -20.2,
+  "shift": -4.5,
   "flip": false,
   "alt_items": [
    3020,
@@ -4930,63 +4879,63 @@
   ]
  },
  {
-  "champion": "Illaoi",
-  "main": "tank",
-  "alt": "lethality",
-  "lead": 48.6,
-  "lead_btb": 44.1,
-  "shift": -4.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6694,
-   6696,
-   3084,
-   2501,
-   3083
-  ]
- },
- {
-  "champion": "Ashe",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -82.5,
-  "lead_btb": -87.3,
-  "shift": -4.8,
+  "champion": "Vayne",
+  "main": "onhit",
+  "alt": "crit best",
+  "lead": 8.3,
+  "lead_btb": 3.7,
+  "shift": -4.6,
   "flip": false,
   "alt_items": [
    3006,
-   3118,
-   4005,
-   4628,
-   3137,
-   3089
+   3153,
+   3032,
+   3031,
+   3046,
+   3036
   ]
  },
  {
-  "champion": "Shaco",
+  "champion": "Ahri",
   "main": "ap",
-  "alt": "own ad best",
-  "lead": 92.6,
-  "lead_btb": 87.7,
-  "shift": -4.9,
+  "alt": "own ad",
+  "lead": -23.9,
+  "lead_btb": -28.5,
+  "shift": -4.6,
   "flip": false,
   "alt_items": [
-   3158,
-   6676,
+   3020,
+   3004,
    3031,
-   6698,
-   3036,
-   3046
+   3161,
+   6695,
+   6676
+  ]
+ },
+ {
+  "champion": "Ahri",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": -21.6,
+  "lead_btb": -26.2,
+  "shift": -4.6,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   3031,
+   3161,
+   3153,
+   6676
   ]
  },
  {
   "champion": "Ornn",
   "main": "tank",
   "alt": "own ap best",
-  "lead": 15.4,
+  "lead": 15.3,
   "lead_btb": 10.5,
-  "shift": -4.9,
+  "shift": -4.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -5000,18 +4949,35 @@
  {
   "champion": "Ashe",
   "main": "crit",
-  "alt": "ap",
-  "lead": -82.6,
-  "lead_btb": -87.6,
-  "shift": -5.0,
+  "alt": "own ap",
+  "lead": -82.4,
+  "lead_btb": -87.3,
+  "shift": -4.9,
   "flip": false,
   "alt_items": [
-   3158,
-   4005,
+   3006,
    3118,
+   4005,
    4628,
    3137,
    3089
+  ]
+ },
+ {
+  "champion": "Volibear",
+  "main": "onhit",
+  "alt": "own ad",
+  "lead": 7.2,
+  "lead_btb": 2.2,
+  "shift": -5.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6675,
+   6333,
+   2501,
+   3153,
+   3302
   ]
  },
  {
@@ -5032,46 +4998,12 @@
   ]
  },
  {
-  "champion": "Viego",
-  "main": "crit",
-  "alt": "lethality",
-  "lead": 3.3,
-  "lead_btb": -2.1,
-  "shift": -5.4,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6699,
-   6698,
-   3142,
-   6694,
-   3814
-  ]
- },
- {
-  "champion": "Irelia",
-  "main": "fighter",
-  "alt": "onhit",
-  "lead": 20.9,
-  "lead_btb": 15.4,
-  "shift": -5.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3091,
-   3153,
-   6333,
-   3302,
-   6672
-  ]
- },
- {
   "champion": "RekSai",
   "main": "tank",
   "alt": "own ap",
-  "lead": -62.1,
-  "lead_btb": -67.6,
-  "shift": -5.5,
+  "lead": -63.5,
+  "lead_btb": -68.5,
+  "shift": -5.0,
   "flip": false,
   "alt_items": [
    3111,
@@ -5083,28 +5015,96 @@
   ]
  },
  {
-  "champion": "Akali",
+  "champion": "Ashe",
+  "main": "crit",
+  "alt": "ap",
+  "lead": -82.5,
+  "lead_btb": -87.6,
+  "shift": -5.1,
+  "flip": false,
+  "alt_items": [
+   3158,
+   4005,
+   3118,
+   4628,
+   3137,
+   3089
+  ]
+ },
+ {
+  "champion": "Fizz",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 14.8,
-  "lead_btb": 9.2,
-  "shift": -5.6,
+  "lead": 10.2,
+  "lead_btb": 5.0,
+  "shift": -5.2,
   "flip": false,
   "alt_items": [
    3020,
-   3031,
-   3153,
    3748,
+   6333,
+   3302,
    6676,
-   3036
+   3153
+  ]
+ },
+ {
+  "champion": "Shaco",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 92.7,
+  "lead_btb": 87.4,
+  "shift": -5.3,
+  "flip": false,
+  "alt_items": [
+   3158,
+   6676,
+   3031,
+   6698,
+   3036,
+   3046
+  ]
+ },
+ {
+  "champion": "Illaoi",
+  "main": "tank",
+  "alt": "lethality",
+  "lead": 49.2,
+  "lead_btb": 43.8,
+  "shift": -5.4,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6694,
+   6696,
+   3084,
+   2501,
+   3083
+  ]
+ },
+ {
+  "champion": "Darius",
+  "main": "tank",
+  "alt": "fighter",
+  "lead": 33.6,
+  "lead_btb": 27.9,
+  "shift": -5.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3065,
+   3053,
+   6333,
+   6631,
+   6610
   ]
  },
  {
   "champion": "Leblanc",
   "main": "ap",
   "alt": "own ad best",
-  "lead": -53.3,
-  "lead_btb": -59.1,
+  "lead": -53.4,
+  "lead_btb": -59.2,
   "shift": -5.8,
   "flip": false,
   "alt_items": [
@@ -5117,12 +5117,80 @@
   ]
  },
  {
+  "champion": "Akali",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 14.8,
+  "lead_btb": 9.0,
+  "shift": -5.8,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3031,
+   3153,
+   3748,
+   6676,
+   3036
+  ]
+ },
+ {
+  "champion": "Hecarim",
+  "main": "lethality",
+  "alt": "ap best",
+  "lead": 15.5,
+  "lead_btb": 9.7,
+  "shift": -5.8,
+  "flip": false,
+  "alt_items": [
+   3008,
+   3071,
+   6696,
+   3161,
+   3078,
+   6333
+  ]
+ },
+ {
+  "champion": "Irelia",
+  "main": "fighter",
+  "alt": "onhit best",
+  "lead": 63.4,
+  "lead_btb": 57.5,
+  "shift": -5.9,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3091,
+   3153,
+   6333,
+   3036,
+   3074
+  ]
+ },
+ {
+  "champion": "Swain",
+  "main": "ap",
+  "alt": "tank",
+  "lead": 5.4,
+  "lead_btb": -0.7,
+  "shift": -6.1,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3084,
+   3065,
+   2502,
+   4633,
+   3116
+  ]
+ },
+ {
   "champion": "Kled",
   "main": "tank",
   "alt": "fighter best",
-  "lead": 38.2,
-  "lead_btb": 32.2,
-  "shift": -6.0,
+  "lead": 38.5,
+  "lead_btb": 32.3,
+  "shift": -6.2,
   "flip": false,
   "alt_items": [
    3111,
@@ -5137,9 +5205,9 @@
   "champion": "Kindred",
   "main": "crit",
   "alt": "lethality best",
-  "lead": 14.6,
-  "lead_btb": 8.5,
-  "shift": -6.1,
+  "lead": 14.8,
+  "lead_btb": 8.3,
+  "shift": -6.5,
   "flip": false,
   "alt_items": [
    3006,
@@ -5151,80 +5219,12 @@
   ]
  },
  {
-  "champion": "Swain",
-  "main": "ap",
-  "alt": "tank",
-  "lead": 5.6,
-  "lead_btb": -0.6,
-  "shift": -6.2,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3084,
-   3065,
-   2502,
-   4633,
-   3116
-  ]
- },
- {
-  "champion": "Briar",
-  "main": "fighter",
-  "alt": "crit best",
-  "lead": 61.6,
-  "lead_btb": 55.3,
-  "shift": -6.3,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6333,
-   3153,
-   2517,
-   3036,
-   3074
-  ]
- },
- {
-  "champion": "TwistedFate",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": -5.1,
-  "lead_btb": -11.5,
-  "shift": -6.4,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3094,
-   3153,
-   3004,
-   6672,
-   3031
-  ]
- },
- {
-  "champion": "Fizz",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": 2.6,
-  "lead_btb": -3.8,
-  "shift": -6.4,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3748,
-   3302,
-   6333,
-   6676,
-   3153
-  ]
- },
- {
   "champion": "Azir",
   "main": "ap",
   "alt": "own ad best",
   "lead": -13.5,
-  "lead_btb": -19.9,
-  "shift": -6.4,
+  "lead_btb": -20.0,
+  "shift": -6.5,
   "flip": false,
   "alt_items": [
    3020,
@@ -5236,28 +5236,45 @@
   ]
  },
  {
-  "champion": "Nasus",
-  "main": "tank",
-  "alt": "enchanter",
-  "lead": -13.1,
-  "lead_btb": -19.8,
-  "shift": -6.7,
+  "champion": "Renekton",
+  "main": "lethality",
+  "alt": "onhit",
+  "lead": -5.9,
+  "lead_btb": -12.5,
+  "shift": -6.6,
   "flip": false,
   "alt_items": [
    3111,
-   2524,
-   3050,
-   3078,
-   3110,
-   3065
+   3302,
+   3091,
+   6610,
+   6692,
+   6333
+  ]
+ },
+ {
+  "champion": "Viego",
+  "main": "crit",
+  "alt": "lethality",
+  "lead": 11.0,
+  "lead_btb": 4.4,
+  "shift": -6.6,
+  "flip": false,
+  "alt_items": [
+   3006,
+   6699,
+   6698,
+   3142,
+   6694,
+   3814
   ]
  },
  {
   "champion": "Lux",
   "main": "ap",
   "alt": "enchanter best",
-  "lead": 16.2,
-  "lead_btb": 9.5,
+  "lead": 16.0,
+  "lead_btb": 9.3,
   "shift": -6.7,
   "flip": false,
   "alt_items": [
@@ -5270,97 +5287,12 @@
   ]
  },
  {
-  "champion": "Volibear",
-  "main": "onhit",
-  "alt": "own ad",
-  "lead": 17.4,
-  "lead_btb": 10.6,
-  "shift": -6.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6675,
-   6333,
-   2501,
-   3153,
-   3302
-  ]
- },
- {
-  "champion": "Hecarim",
-  "main": "lethality",
-  "alt": "ap best",
-  "lead": 15.0,
-  "lead_btb": 8.2,
-  "shift": -6.8,
-  "flip": false,
-  "alt_items": [
-   3008,
-   3071,
-   6696,
-   3161,
-   2517,
-   6333
-  ]
- },
- {
-  "champion": "Irelia",
-  "main": "fighter",
-  "alt": "onhit best",
-  "lead": 61.0,
-  "lead_btb": 54.0,
-  "shift": -7.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3091,
-   3153,
-   6333,
-   3036,
-   3074
-  ]
- },
- {
-  "champion": "Renekton",
-  "main": "lethality",
-  "alt": "onhit",
-  "lead": -7.4,
-  "lead_btb": -14.5,
-  "shift": -7.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3302,
-   3091,
-   6610,
-   6692,
-   6333
-  ]
- },
- {
-  "champion": "Shaco",
-  "main": "ap",
-  "alt": "crit best",
-  "lead": 110.4,
-  "lead_btb": 103.1,
-  "shift": -7.3,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3031,
-   3036,
-   6676,
-   3046,
-   6698
-  ]
- },
- {
   "champion": "Senna",
   "main": "enchanter",
   "alt": "ap",
   "lead": -7.2,
-  "lead_btb": -14.5,
-  "shift": -7.3,
+  "lead_btb": -14.0,
+  "shift": -6.8,
   "flip": false,
   "alt_items": [
    3006,
@@ -5372,63 +5304,29 @@
   ]
  },
  {
-  "champion": "Vayne",
-  "main": "onhit",
-  "alt": "crit",
-  "lead": 1.1,
-  "lead_btb": -6.3,
-  "shift": -7.4,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3153,
-   2512,
-   3031,
-   6676,
-   3036
-  ]
- },
- {
-  "champion": "Jax",
-  "main": "onhit",
-  "alt": "fighter best",
-  "lead": 29.0,
-  "lead_btb": 21.4,
-  "shift": -7.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3078,
-   3153,
-   3302,
-   3748,
-   6675
-  ]
- },
- {
-  "champion": "Shyvana",
+  "champion": "Nasus",
   "main": "tank",
-  "alt": "own ad best",
-  "lead": 63.4,
-  "lead_btb": 55.8,
-  "shift": -7.6,
+  "alt": "enchanter",
+  "lead": -13.1,
+  "lead_btb": -20.0,
+  "shift": -6.9,
   "flip": false,
   "alt_items": [
    3111,
-   6333,
+   2524,
+   3050,
    3078,
-   3161,
-   2517,
-   3153
+   3110,
+   3065
   ]
  },
  {
   "champion": "Hecarim",
   "main": "lethality",
   "alt": "fighter best",
-  "lead": 19.2,
-  "lead_btb": 11.6,
-  "shift": -7.6,
+  "lead": 19.8,
+  "lead_btb": 12.7,
+  "shift": -7.1,
   "flip": false,
   "alt_items": [
    3008,
@@ -5440,12 +5338,46 @@
   ]
  },
  {
+  "champion": "Shaco",
+  "main": "ap",
+  "alt": "crit best",
+  "lead": 110.2,
+  "lead_btb": 103.0,
+  "shift": -7.2,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3031,
+   3036,
+   6676,
+   3046,
+   6698
+  ]
+ },
+ {
+  "champion": "TwistedFate",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": -3.5,
+  "lead_btb": -10.9,
+  "shift": -7.4,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3094,
+   3153,
+   3004,
+   6672,
+   3031
+  ]
+ },
+ {
   "champion": "Gnar",
   "main": "tank",
   "alt": "own ap",
-  "lead": 17.8,
-  "lead_btb": 9.7,
-  "shift": -8.1,
+  "lead": 31.0,
+  "lead_btb": 23.2,
+  "shift": -7.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -5457,46 +5389,29 @@
   ]
  },
  {
-  "champion": "Viego",
+  "champion": "MasterYi",
   "main": "crit",
   "alt": "lethality best",
-  "lead": 39.4,
-  "lead_btb": 31.0,
-  "shift": -8.4,
+  "lead": 9.6,
+  "lead_btb": 1.5,
+  "shift": -8.1,
   "flip": false,
   "alt_items": [
    3006,
-   3153,
    6698,
-   6676,
-   3036,
-   3031
-  ]
- },
- {
-  "champion": "Shyvana",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": 28.5,
-  "lead_btb": 19.9,
-  "shift": -8.6,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2510,
-   6653,
-   4633,
-   2503,
-   3115
+   6672,
+   3153,
+   3073,
+   3036
   ]
  },
  {
   "champion": "Sylas",
   "main": "crit",
   "alt": "ap best",
-  "lead": 92.9,
-  "lead_btb": 84.2,
-  "shift": -8.7,
+  "lead": 92.0,
+  "lead_btb": 83.9,
+  "shift": -8.1,
   "flip": false,
   "alt_items": [
    3111,
@@ -5511,9 +5426,9 @@
   "champion": "Sylas",
   "main": "crit",
   "alt": "own ap best",
-  "lead": 92.9,
-  "lead_btb": 84.2,
-  "shift": -8.7,
+  "lead": 92.0,
+  "lead_btb": 83.9,
+  "shift": -8.1,
   "flip": false,
   "alt_items": [
    3111,
@@ -5525,28 +5440,11 @@
   ]
  },
  {
-  "champion": "Lucian",
-  "main": "crit",
-  "alt": "own ap best",
-  "lead": -15.9,
-  "lead_btb": -24.9,
-  "shift": -9.0,
-  "flip": false,
-  "alt_items": [
-   3006,
-   3115,
-   3137,
-   3089,
-   2503,
-   6653
-  ]
- },
- {
   "champion": "Rakan",
   "main": "tank",
   "alt": "ap",
-  "lead": 44.3,
-  "lead_btb": 35.3,
+  "lead": 44.1,
+  "lead_btb": 35.1,
   "shift": -9.0,
   "flip": false,
   "alt_items": [
@@ -5559,29 +5457,29 @@
   ]
  },
  {
-  "champion": "Urgot",
-  "main": "tank",
-  "alt": "fighter best",
-  "lead": 96.0,
-  "lead_btb": 86.9,
+  "champion": "Lucian",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -15.8,
+  "lead_btb": -24.9,
   "shift": -9.1,
   "flip": false,
   "alt_items": [
-   3111,
-   3084,
-   3074,
-   3153,
-   3036,
-   3085
+   3006,
+   3115,
+   3137,
+   3089,
+   2503,
+   6653
   ]
  },
  {
   "champion": "Ezreal",
   "main": "ap",
   "alt": "own ad",
-  "lead": 27.8,
+  "lead": 27.9,
   "lead_btb": 18.7,
-  "shift": -9.1,
+  "shift": -9.2,
   "flip": false,
   "alt_items": [
    3158,
@@ -5589,6 +5487,74 @@
    3078,
    6676,
    3161,
+   3031
+  ]
+ },
+ {
+  "champion": "Shyvana",
+  "main": "tank",
+  "alt": "own ad best",
+  "lead": 67.8,
+  "lead_btb": 58.5,
+  "shift": -9.3,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6333,
+   3078,
+   3161,
+   2517,
+   3153
+  ]
+ },
+ {
+  "champion": "Ezreal",
+  "main": "ap",
+  "alt": "fighter",
+  "lead": 28.9,
+  "lead_btb": 19.5,
+  "shift": -9.4,
+  "flip": false,
+  "alt_items": [
+   3158,
+   3078,
+   3004,
+   3161,
+   3508,
+   6694
+  ]
+ },
+ {
+  "champion": "Khazix",
+  "main": "lethality",
+  "alt": "crit best",
+  "lead": 32.2,
+  "lead_btb": 22.8,
+  "shift": -9.4,
+  "flip": false,
+  "alt_items": [
+   3008,
+   126697,
+   6676,
+   3031,
+   3036,
+   6692
+  ]
+ },
+ {
+  "champion": "Viego",
+  "main": "crit",
+  "alt": "lethality best",
+  "lead": 53.5,
+  "lead_btb": 44.1,
+  "shift": -9.4,
+  "flip": false,
+  "alt_items": [
+   3006,
+   3153,
+   6698,
+   6676,
+   3036,
    3031
   ]
  },
@@ -5610,37 +5576,71 @@
   ]
  },
  {
-  "champion": "Ezreal",
-  "main": "ap",
-  "alt": "fighter",
-  "lead": 29.2,
-  "lead_btb": 19.7,
-  "shift": -9.5,
+  "champion": "Katarina",
+  "main": "onhit",
+  "alt": "lethality",
+  "lead": 7.4,
+  "lead_btb": -2.2,
+  "shift": -9.6,
   "flip": false,
   "alt_items": [
-   3158,
-   3078,
-   3004,
-   3161,
-   3508,
-   6694
+   3006,
+   6698,
+   6696,
+   6699,
+   6672,
+   3153
   ]
  },
  {
-  "champion": "Warwick",
-  "main": "ap",
-  "alt": "onhit",
-  "lead": 28.8,
-  "lead_btb": 18.8,
+  "champion": "Urgot",
+  "main": "tank",
+  "alt": "fighter best",
+  "lead": 104.0,
+  "lead_btb": 94.3,
+  "shift": -9.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3084,
+   3074,
+   3153,
+   3036,
+   3085
+  ]
+ },
+ {
+  "champion": "Shyvana",
+  "main": "tank",
+  "alt": "ap best",
+  "lead": 31.4,
+  "lead_btb": 21.4,
   "shift": -10.0,
   "flip": false,
   "alt_items": [
    3111,
-   3065,
+   2510,
+   6653,
+   4633,
+   2503,
+   3115
+  ]
+ },
+ {
+  "champion": "Vayne",
+  "main": "onhit",
+  "alt": "crit",
+  "lead": -4.2,
+  "lead_btb": -14.4,
+  "shift": -10.2,
+  "flip": false,
+  "alt_items": [
+   3006,
    3153,
-   6333,
-   3091,
-   2510
+   2512,
+   3031,
+   6676,
+   3036
   ]
  },
  {
@@ -5648,8 +5648,8 @@
   "main": "tank",
   "alt": "own ad",
   "lead": 14.1,
-  "lead_btb": 3.4,
-  "shift": -10.7,
+  "lead_btb": 3.3,
+  "shift": -10.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -5661,12 +5661,29 @@
   ]
  },
  {
+  "champion": "Jax",
+  "main": "onhit",
+  "alt": "fighter best",
+  "lead": 32.7,
+  "lead_btb": 21.2,
+  "shift": -11.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3078,
+   3153,
+   3302,
+   6675,
+   3748
+  ]
+ },
+ {
   "champion": "Tristana",
   "main": "crit",
   "alt": "lethality best",
-  "lead": 97.8,
-  "lead_btb": 86.8,
-  "shift": -11.0,
+  "lead": 98.5,
+  "lead_btb": 86.9,
+  "shift": -11.6,
   "flip": false,
   "alt_items": [
    3006,
@@ -5678,63 +5695,12 @@
   ]
  },
  {
-  "champion": "Vi",
-  "main": "lethality",
-  "alt": "crit best",
-  "lead": 29.1,
-  "lead_btb": 18.0,
-  "shift": -11.1,
-  "flip": false,
-  "alt_items": [
-   3111,
-   126697,
-   6676,
-   3031,
-   3036,
-   6692
-  ]
- },
- {
-  "champion": "MasterYi",
-  "main": "crit",
-  "alt": "lethality best",
-  "lead": 12.2,
-  "lead_btb": 1.0,
-  "shift": -11.2,
-  "flip": false,
-  "alt_items": [
-   3006,
-   6698,
-   6672,
-   3153,
-   3073,
-   3036
-  ]
- },
- {
-  "champion": "Diana",
-  "main": "tank",
-  "alt": "own ad best",
-  "lead": 41.0,
-  "lead_btb": 29.7,
-  "shift": -11.3,
-  "flip": false,
-  "alt_items": [
-   3111,
-   2501,
-   3153,
-   3302,
-   3031,
-   3748
-  ]
- },
- {
   "champion": "Karma",
   "main": "enchanter",
   "alt": "ap",
-  "lead": 91.5,
-  "lead_btb": 80.0,
-  "shift": -11.5,
+  "lead": 91.7,
+  "lead_btb": 80.1,
+  "shift": -11.6,
   "flip": false,
   "alt_items": [
    3020,
@@ -5746,12 +5712,29 @@
   ]
  },
  {
+  "champion": "Diana",
+  "main": "tank",
+  "alt": "own ad best",
+  "lead": 41.1,
+  "lead_btb": 29.4,
+  "shift": -11.7,
+  "flip": false,
+  "alt_items": [
+   3111,
+   2501,
+   3153,
+   3302,
+   3031,
+   3748
+  ]
+ },
+ {
   "champion": "Sylas",
   "main": "crit",
   "alt": "fighter best",
-  "lead": 90.0,
-  "lead_btb": 78.1,
-  "shift": -11.9,
+  "lead": 89.5,
+  "lead_btb": 77.8,
+  "shift": -11.7,
   "flip": false,
   "alt_items": [
    3111,
@@ -5763,12 +5746,29 @@
   ]
  },
  {
+  "champion": "Vi",
+  "main": "lethality",
+  "alt": "crit best",
+  "lead": 29.4,
+  "lead_btb": 17.6,
+  "shift": -11.8,
+  "flip": false,
+  "alt_items": [
+   3111,
+   126697,
+   6676,
+   3031,
+   3036,
+   6692
+  ]
+ },
+ {
   "champion": "Rumble",
   "main": "ap",
   "alt": "own ad",
-  "lead": -26.7,
+  "lead": -26.8,
   "lead_btb": -38.8,
-  "shift": -12.1,
+  "shift": -12.0,
   "flip": false,
   "alt_items": [
    3020,
@@ -5784,8 +5784,8 @@
   "main": "tank",
   "alt": "own ad",
   "lead": -6.8,
-  "lead_btb": -18.9,
-  "shift": -12.1,
+  "lead_btb": -19.3,
+  "shift": -12.5,
   "flip": false,
   "alt_items": [
    3111,
@@ -5817,9 +5817,9 @@
   "champion": "Lucian",
   "main": "crit",
   "alt": "own ap",
-  "lead": -34.8,
-  "lead_btb": -48.1,
-  "shift": -13.3,
+  "lead": -34.6,
+  "lead_btb": -48.0,
+  "shift": -13.4,
   "flip": false,
   "alt_items": [
    3006,
@@ -5834,9 +5834,9 @@
   "champion": "Smolder",
   "main": "crit",
   "alt": "own ap",
-  "lead": -46.4,
-  "lead_btb": -59.7,
-  "shift": -13.3,
+  "lead": -46.3,
+  "lead_btb": -59.8,
+  "shift": -13.5,
   "flip": false,
   "alt_items": [
    3008,
@@ -5848,29 +5848,29 @@
   ]
  },
  {
-  "champion": "Zeri",
-  "main": "crit",
-  "alt": "own ap best",
-  "lead": -51.4,
-  "lead_btb": -65.1,
-  "shift": -13.7,
+  "champion": "Riven",
+  "main": "lethality",
+  "alt": "fighter best",
+  "lead": 55.0,
+  "lead_btb": 41.4,
+  "shift": -13.6,
   "flip": false,
   "alt_items": [
-   3006,
-   4645,
-   3089,
-   3115,
-   3100,
-   3135
+   3111,
+   3036,
+   126697,
+   3074,
+   6696,
+   6333
   ]
  },
  {
   "champion": "Rakan",
   "main": "tank",
   "alt": "own ap",
-  "lead": 53.6,
-  "lead_btb": 39.9,
-  "shift": -13.7,
+  "lead": 53.4,
+  "lead_btb": 39.6,
+  "shift": -13.8,
   "flip": false,
   "alt_items": [
    3111,
@@ -5882,80 +5882,29 @@
   ]
  },
  {
-  "champion": "Renekton",
-  "main": "lethality",
-  "alt": "fighter best",
-  "lead": 40.0,
-  "lead_btb": 26.2,
-  "shift": -13.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3074,
-   3071,
-   6333,
-   3153,
-   6676
-  ]
- },
- {
-  "champion": "Riven",
-  "main": "lethality",
-  "alt": "fighter best",
-  "lead": 54.9,
-  "lead_btb": 41.1,
-  "shift": -13.8,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3036,
-   126697,
-   3074,
-   6333,
-   6696
-  ]
- },
- {
-  "champion": "Warwick",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": 43.4,
-  "lead_btb": 29.1,
+  "champion": "Senna",
+  "main": "enchanter",
+  "alt": "lethality best",
+  "lead": -16.4,
+  "lead_btb": -30.7,
   "shift": -14.3,
   "flip": false,
   "alt_items": [
-   3111,
-   3153,
-   6333,
-   6610,
-   3748,
-   2517
-  ]
- },
- {
-  "champion": "Illaoi",
-  "main": "tank",
-  "alt": "lethality best",
-  "lead": 66.5,
-  "lead_btb": 52.1,
-  "shift": -14.4,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3036,
-   3748,
-   3084,
-   2501,
-   3083
+   3006,
+   3004,
+   6699,
+   3142,
+   3094,
+   3072
   ]
  },
  {
   "champion": "Akshan",
   "main": "crit",
   "alt": "ap best",
-  "lead": 70.5,
-  "lead_btb": 55.6,
-  "shift": -14.9,
+  "lead": 71.6,
+  "lead_btb": 56.8,
+  "shift": -14.8,
   "flip": false,
   "alt_items": [
    3006,
@@ -5967,37 +5916,88 @@
   ]
  },
  {
+  "champion": "Renekton",
+  "main": "lethality",
+  "alt": "fighter best",
+  "lead": 51.0,
+  "lead_btb": 36.0,
+  "shift": -15.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3074,
+   3071,
+   6333,
+   3153,
+   2517
+  ]
+ },
+ {
+  "champion": "Illaoi",
+  "main": "tank",
+  "alt": "lethality best",
+  "lead": 67.1,
+  "lead_btb": 51.9,
+  "shift": -15.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3036,
+   3748,
+   3084,
+   2501,
+   3083
+  ]
+ },
+ {
+  "champion": "Volibear",
+  "main": "onhit",
+  "alt": "own ad best",
+  "lead": 27.3,
+  "lead_btb": 11.7,
+  "shift": -15.6,
+  "flip": false,
+  "alt_items": [
+   3111,
+   6675,
+   3073,
+   3748,
+   3153,
+   3053
+  ]
+ },
+ {
   "champion": "Vi",
   "main": "lethality",
-  "alt": "onhit",
-  "lead": 27.4,
-  "lead_btb": 12.2,
-  "shift": -15.2,
+  "alt": "onhit best",
+  "lead": 62.4,
+  "lead_btb": 46.8,
+  "shift": -15.6,
   "flip": false,
   "alt_items": [
    3111,
    3087,
    3153,
    6672,
-   126697,
-   6676
+   3036,
+   6333
   ]
  },
  {
   "champion": "Senna",
   "main": "enchanter",
-  "alt": "lethality best",
-  "lead": -17.0,
-  "lead_btb": -32.4,
-  "shift": -15.4,
+  "alt": "own ad best",
+  "lead": -15.9,
+  "lead_btb": -31.8,
+  "shift": -15.9,
   "flip": false,
   "alt_items": [
-   3006,
-   3004,
-   6699,
-   3142,
+   3009,
+   3072,
+   6676,
+   2523,
    3094,
-   3072
+   3004
   ]
  },
  {
@@ -6018,29 +6018,12 @@
   ]
  },
  {
-  "champion": "Vi",
-  "main": "lethality",
-  "alt": "onhit best",
-  "lead": 62.7,
-  "lead_btb": 46.5,
-  "shift": -16.2,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3087,
-   3153,
-   6672,
-   3036,
-   6333
-  ]
- },
- {
   "champion": "Thresh",
   "main": "tank",
   "alt": "enchanter",
-  "lead": 120.2,
-  "lead_btb": 103.8,
-  "shift": -16.4,
+  "lead": 120.1,
+  "lead_btb": 104.0,
+  "shift": -16.1,
   "flip": false,
   "alt_items": [
    3111,
@@ -6055,9 +6038,9 @@
   "champion": "Smolder",
   "main": "crit",
   "alt": "own ap best",
-  "lead": -33.6,
-  "lead_btb": -50.3,
-  "shift": -16.7,
+  "lead": -30.8,
+  "lead_btb": -46.9,
+  "shift": -16.1,
   "flip": false,
   "alt_items": [
    3008,
@@ -6069,114 +6052,12 @@
   ]
  },
  {
-  "champion": "Senna",
-  "main": "enchanter",
-  "alt": "own ad best",
-  "lead": -16.6,
-  "lead_btb": -33.4,
-  "shift": -16.8,
-  "flip": false,
-  "alt_items": [
-   3009,
-   3072,
-   6676,
-   2523,
-   3094,
-   3004
-  ]
- },
- {
-  "champion": "Warwick",
-  "main": "ap",
-  "alt": "tank",
-  "lead": 30.8,
-  "lead_btb": 13.9,
-  "shift": -16.9,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3084,
-   3153,
-   3065,
-   3075,
-   3748
-  ]
- },
- {
-  "champion": "Thresh",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 35.1,
-  "lead_btb": 17.7,
-  "shift": -17.4,
-  "flip": false,
-  "alt_items": [
-   3111,
-   4633,
-   3003,
-   4645,
-   6657,
-   4005
-  ]
- },
- {
-  "champion": "Volibear",
-  "main": "onhit",
-  "alt": "own ad best",
-  "lead": 39.0,
-  "lead_btb": 21.5,
-  "shift": -17.5,
-  "flip": false,
-  "alt_items": [
-   3111,
-   6675,
-   3073,
-   3748,
-   3153,
-   3053
-  ]
- },
- {
-  "champion": "Rakan",
-  "main": "tank",
-  "alt": "ap best",
-  "lead": 111.2,
-  "lead_btb": 93.2,
-  "shift": -18.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3107,
-   6621,
-   3089,
-   6617,
-   6616
-  ]
- },
- {
-  "champion": "Rakan",
-  "main": "tank",
-  "alt": "own ap best",
-  "lead": 111.2,
-  "lead_btb": 93.2,
-  "shift": -18.0,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3089,
-   6617,
-   3107,
-   6621,
-   6616
-  ]
- },
- {
   "champion": "Gnar",
   "main": "tank",
   "alt": "fighter best",
-  "lead": 80.9,
-  "lead_btb": 62.7,
-  "shift": -18.2,
+  "lead": 79.0,
+  "lead_btb": 62.8,
+  "shift": -16.2,
   "flip": false,
   "alt_items": [
    3111,
@@ -6188,29 +6069,63 @@
   ]
  },
  {
-  "champion": "Briar",
-  "main": "fighter",
-  "alt": "lethality best",
-  "lead": 65.1,
-  "lead_btb": 46.8,
-  "shift": -18.3,
+  "champion": "Vi",
+  "main": "lethality",
+  "alt": "onhit",
+  "lead": 27.8,
+  "lead_btb": 11.6,
+  "shift": -16.2,
   "flip": false,
   "alt_items": [
    3111,
+   3087,
    3153,
-   6333,
-   3036,
-   3074,
-   6692
+   6672,
+   126697,
+   6676
+  ]
+ },
+ {
+  "champion": "Thresh",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 35.0,
+  "lead_btb": 17.8,
+  "shift": -17.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   4633,
+   3003,
+   4645,
+   6657,
+   4005
+  ]
+ },
+ {
+  "champion": "Zeri",
+  "main": "crit",
+  "alt": "own ap best",
+  "lead": -54.1,
+  "lead_btb": -71.5,
+  "shift": -17.4,
+  "flip": false,
+  "alt_items": [
+   3006,
+   4645,
+   3089,
+   3115,
+   4646,
+   3135
   ]
  },
  {
   "champion": "Senna",
   "main": "enchanter",
   "alt": "crit best",
-  "lead": -18.5,
-  "lead_btb": -37.5,
-  "shift": -19.0,
+  "lead": -17.8,
+  "lead_btb": -35.3,
+  "shift": -17.5,
   "flip": false,
   "alt_items": [
    3006,
@@ -6222,12 +6137,29 @@
   ]
  },
  {
+  "champion": "Rakan",
+  "main": "tank",
+  "alt": "own ap best",
+  "lead": 111.0,
+  "lead_btb": 93.0,
+  "shift": -18.0,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3089,
+   6617,
+   3107,
+   6621,
+   6616
+  ]
+ },
+ {
   "champion": "Senna",
   "main": "enchanter",
   "alt": "lethality",
-  "lead": -30.9,
-  "lead_btb": -50.5,
-  "shift": -19.6,
+  "lead": -30.1,
+  "lead_btb": -48.5,
+  "shift": -18.4,
   "flip": false,
   "alt_items": [
    3006,
@@ -6239,97 +6171,63 @@
   ]
  },
  {
-  "champion": "Teemo",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": 25.7,
-  "lead_btb": 4.5,
-  "shift": -21.2,
+  "champion": "Rakan",
+  "main": "tank",
+  "alt": "ap best",
+  "lead": 109.4,
+  "lead_btb": 91.0,
+  "shift": -18.4,
   "flip": false,
   "alt_items": [
-   3020,
-   3153,
-   3004,
-   3085,
-   3302,
-   6696
+   3111,
+   3107,
+   6621,
+   3089,
+   6617,
+   4629
   ]
  },
  {
   "champion": "Warwick",
   "main": "ap",
-  "alt": "onhit best",
-  "lead": 52.9,
-  "lead_btb": 31.4,
-  "shift": -21.5,
+  "alt": "onhit",
+  "lead": 34.5,
+  "lead_btb": 14.9,
+  "shift": -19.6,
   "flip": false,
   "alt_items": [
    3111,
    3065,
    3153,
-   3748,
+   6333,
    3091,
-   3302
+   2510
   ]
  },
  {
-  "champion": "Kaisa",
-  "main": "ap",
-  "alt": "own ad",
-  "lead": 86.9,
-  "lead_btb": 65.4,
-  "shift": -21.5,
-  "flip": false,
-  "alt_items": [
-   3020,
-   3004,
-   6672,
-   3153,
-   3302,
-   6676
-  ]
- },
- {
-  "champion": "Renekton",
-  "main": "lethality",
-  "alt": "onhit best",
-  "lead": 38.2,
-  "lead_btb": 15.5,
-  "shift": -22.7,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3071,
-   3091,
-   3074,
-   3153,
-   6676
-  ]
- },
- {
-  "champion": "Zeri",
-  "main": "crit",
-  "alt": "own ap",
-  "lead": -58.7,
-  "lead_btb": -83.8,
-  "shift": -25.1,
+  "champion": "Katarina",
+  "main": "onhit",
+  "alt": "lethality best",
+  "lead": 33.6,
+  "lead_btb": 12.7,
+  "shift": -20.9,
   "flip": false,
   "alt_items": [
    3006,
-   4645,
-   3089,
-   3118,
-   4646,
-   3135
+   6698,
+   6696,
+   6333,
+   2517,
+   3153
   ]
  },
  {
   "champion": "TwistedFate",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 49.1,
-  "lead_btb": 21.6,
-  "shift": -27.5,
+  "lead": 50.8,
+  "lead_btb": 29.2,
+  "shift": -21.6,
   "flip": false,
   "alt_items": [
    3020,
@@ -6341,29 +6239,131 @@
   ]
  },
  {
-  "champion": "Ezreal",
+  "champion": "Teemo",
   "main": "ap",
-  "alt": "fighter best",
-  "lead": 87.6,
-  "lead_btb": 58.8,
-  "shift": -28.8,
+  "alt": "own ad",
+  "lead": 36.1,
+  "lead_btb": 14.1,
+  "shift": -22.0,
   "flip": false,
   "alt_items": [
-   3158,
-   3078,
+   3020,
    3153,
-   3031,
-   6676,
-   3036
+   3004,
+   3085,
+   3302,
+   6696
+  ]
+ },
+ {
+  "champion": "Zeri",
+  "main": "crit",
+  "alt": "own ap",
+  "lead": -60.4,
+  "lead_btb": -83.8,
+  "shift": -23.4,
+  "flip": false,
+  "alt_items": [
+   3006,
+   4645,
+   3089,
+   3118,
+   4646,
+   3135
+  ]
+ },
+ {
+  "champion": "Renekton",
+  "main": "lethality",
+  "alt": "onhit best",
+  "lead": 47.2,
+  "lead_btb": 23.1,
+  "shift": -24.1,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3071,
+   3091,
+   3153,
+   3074,
+   6676
+  ]
+ },
+ {
+  "champion": "Warwick",
+  "main": "ap",
+  "alt": "onhit best",
+  "lead": 55.8,
+  "lead_btb": 31.3,
+  "shift": -24.5,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3065,
+   3153,
+   3748,
+   3091,
+   2510
+  ]
+ },
+ {
+  "champion": "Kaisa",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": 69.7,
+  "lead_btb": 45.1,
+  "shift": -24.6,
+  "flip": false,
+  "alt_items": [
+   3020,
+   3004,
+   6672,
+   3153,
+   3302,
+   6676
+  ]
+ },
+ {
+  "champion": "Warwick",
+  "main": "ap",
+  "alt": "tank",
+  "lead": 33.3,
+  "lead_btb": 7.1,
+  "shift": -26.2,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3084,
+   3153,
+   3065,
+   3075,
+   3748
+  ]
+ },
+ {
+  "champion": "Warwick",
+  "main": "ap",
+  "alt": "own ad",
+  "lead": 48.3,
+  "lead_btb": 21.7,
+  "shift": -26.6,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3153,
+   6333,
+   6610,
+   3748,
+   2517
   ]
  },
  {
   "champion": "Ezreal",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 87.6,
-  "lead_btb": 58.8,
-  "shift": -28.8,
+  "lead": 92.5,
+  "lead_btb": 64.0,
+  "shift": -28.5,
   "flip": false,
   "alt_items": [
    3158,
@@ -6375,12 +6375,29 @@
   ]
  },
  {
+  "champion": "Ezreal",
+  "main": "ap",
+  "alt": "fighter best",
+  "lead": 89.6,
+  "lead_btb": 59.0,
+  "shift": -30.6,
+  "flip": false,
+  "alt_items": [
+   3158,
+   6676,
+   3153,
+   3031,
+   3508,
+   3036
+  ]
+ },
+ {
   "champion": "Senna",
   "main": "enchanter",
   "alt": "own ad",
-  "lead": -40.0,
-  "lead_btb": -71.2,
-  "shift": -31.2,
+  "lead": -41.7,
+  "lead_btb": -72.3,
+  "shift": -30.6,
   "flip": false,
   "alt_items": [
    3009,
@@ -6392,12 +6409,29 @@
   ]
  },
  {
+  "champion": "Warwick",
+  "main": "ap",
+  "alt": "own ad best",
+  "lead": 81.6,
+  "lead_btb": 49.3,
+  "shift": -32.3,
+  "flip": false,
+  "alt_items": [
+   3111,
+   3153,
+   6333,
+   3302,
+   6631,
+   6672
+  ]
+ },
+ {
   "champion": "Senna",
   "main": "enchanter",
   "alt": "crit",
-  "lead": -44.8,
-  "lead_btb": -77.8,
-  "shift": -33.0,
+  "lead": -46.2,
+  "lead_btb": -79.0,
+  "shift": -32.8,
   "flip": false,
   "alt_items": [
    3006,
@@ -6409,46 +6443,29 @@
   ]
  },
  {
-  "champion": "Katarina",
-  "main": "onhit",
-  "alt": "own ap",
-  "lead": 20.8,
-  "lead_btb": -13.0,
-  "shift": -33.8,
-  "flip": false,
-  "alt_items": [
-   3008,
-   4645,
-   3089,
-   3115,
-   4646,
-   3100
-  ]
- },
- {
-  "champion": "Katarina",
+  "champion": "KogMaw",
   "main": "onhit",
   "alt": "own ap best",
-  "lead": 31.8,
-  "lead_btb": -4.7,
-  "shift": -36.5,
+  "lead": 48.7,
+  "lead_btb": 15.5,
+  "shift": -33.2,
   "flip": false,
   "alt_items": [
-   3008,
-   4645,
-   3089,
+   3006,
    3115,
+   3089,
    3135,
-   3100
+   3118,
+   2510
   ]
  },
  {
   "champion": "Teemo",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 62.4,
-  "lead_btb": 23.8,
-  "shift": -38.6,
+  "lead": 71.2,
+  "lead_btb": 33.9,
+  "shift": -37.3,
   "flip": false,
   "alt_items": [
    3020,
@@ -6460,29 +6477,12 @@
   ]
  },
  {
-  "champion": "Warwick",
-  "main": "ap",
-  "alt": "own ad best",
-  "lead": 87.3,
-  "lead_btb": 44.0,
-  "shift": -43.3,
-  "flip": false,
-  "alt_items": [
-   3111,
-   3153,
-   6672,
-   3073,
-   6631,
-   3302
-  ]
- },
- {
   "champion": "KogMaw",
   "main": "onhit",
   "alt": "own ap",
-  "lead": 30.2,
-  "lead_btb": -22.4,
-  "shift": -52.6,
+  "lead": 24.2,
+  "lead_btb": -23.7,
+  "shift": -47.9,
   "flip": false,
   "alt_items": [
    3006,
@@ -6494,37 +6494,20 @@
   ]
  },
  {
-  "champion": "KogMaw",
-  "main": "onhit",
-  "alt": "own ap best",
-  "lead": 49.9,
-  "lead_btb": -11.4,
-  "shift": -61.3,
-  "flip": false,
-  "alt_items": [
-   3006,
-   4645,
-   3089,
-   3135,
-   3118,
-   6653
-  ]
- },
- {
   "champion": "Kaisa",
   "main": "ap",
   "alt": "own ad best",
-  "lead": 336.1,
-  "lead_btb": 248.8,
-  "shift": -87.3,
+  "lead": 303.3,
+  "lead_btb": 213.6,
+  "shift": -89.7,
   "flip": false,
   "alt_items": [
    3020,
    3085,
-   3031,
+   3032,
    3153,
    3036,
-   3032
+   3031
   ]
  }
 ]

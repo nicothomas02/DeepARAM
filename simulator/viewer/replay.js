@@ -1668,7 +1668,10 @@
     let hitAt = c.land + fl;
     if (roles.missile) {
       let to = target || aim, dur = fl || 0.25;
-      if (c.x === "line" && geo.speed > 0) {
+      if (c.x === "terrain") {  // sent at a wall (Viego's E): it flies there and lands
+        dur = geo.speed > 0 ? dl / geo.speed : dur;
+        hitAt = c.land + dur;
+      } else if (c.x === "line" && geo.speed > 0) {
         const range = geo.range || dl;
         to = along(from, aim, range);
         dur = range / geo.speed;
@@ -1678,7 +1681,9 @@
       }
       out.push({ champ: id, slot: s, role: "missile", t: lead ?? time - c.land, from, to, dur, kill: dur + (roles.early || 0), dir, h: 100, early: lead !== null });
     }
-    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - c.land - fl, at: aim, src: from, dir, dur: c.l || 1, kill: c.l || undefined, h: 0 });
+    if (roles.area) out.push({ champ: id, slot: s, role: "area", t: time - (c.x === "terrain" ? hitAt : c.land + fl), at: aim, src: from, dir, dur: c.l || 1, kill: c.l || undefined, h: 0 });
+    // One sent at a wall hits the wall, never a champion.
+    if (c.x === "terrain" && roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: aim, src: from, dir, dur: 0.5, h: 0 });
     if (c.f && target) {
       if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.6, h: 0, on: c.u });
       if (roles.buff) {
@@ -1814,6 +1819,16 @@
         g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, rad * (0.6 + 0.4 * p), a0 - half, a0 + half); g.closePath(); g.fill();
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.globalAlpha = 1 - p; g.lineWidth = 3 * u; g.stroke();
+      }
+    } else if (c.x === "terrain") {
+      // Sent at a wall (Viego's E): the spectre flies there, then the Mist hangs over that stretch of wall.
+      const fly = geo.speed > 0 ? Math.hypot(c.ax - cf.x, c.ay - cf.y) / geo.speed : 0.3, rad = Math.max(20 * u, 450 * k);
+      if (since < fly) {
+        const p = since / fly;
+        g.globalAlpha = 1; g.beginPath(); g.arc(from.x + dx * p, from.y + dy * p, 9 * u, 0, Math.PI * 2); g.fill();
+      } else if (since - fly < 1) {
+        const p = ease((since - fly) / 1);
+        g.globalAlpha = 0.22 * (1 - p); g.beginPath(); g.ellipse(aim.x, aim.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.fill();
       }
     } else if (c.x === "self") {
       if (since < 0.5) {

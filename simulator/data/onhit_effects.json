@@ -1,0 +1,291 @@
+{
+ "_note": "Built by tools/build_onhit_effects.py from the League wiki. applies: abilities whose text says they apply on-hit effects, with the on-hit effectiveness the text gives (page variables resolved). repeats: [count, effectiveness] of later strikes of the cast on the same target that apply them again (Master Yi Q; a channel's strikes: Katarina R). each_target: abilities whose strikes go to several targets, each one getting them (not only the first). skips: what the cast's own applications don't set off. again: champion effects the wiki's Guinsoo's Rageblade page records as applying an additional time from Phantom Hit (its record of which champion effects are on-hit effects); not_again: the ones it records as not interacting. unknown: texts whose effectiveness is a variable the page doesn't define (left out). per_attack: abilities that make each attack apply on-hit again for a while (left out, not modeled). Slots Q/W/E/R, I = innate passive.",
+ "fetched": "2026-11-30",
+ "applies": {
+  "Akshan": {
+   "E": 0.25
+  },
+  "Aphelios": {
+   "Q": 1.0,
+   "R": 1.0
+  },
+  "Azir": {
+   "W": 1.0
+  },
+  "Belveth": {
+   "Q": 1.0,
+   "E": 1.0
+  },
+  "Briar": {
+   "Q": 1.0
+  },
+  "Elise": {
+   "Q": 1.0
+  },
+  "Evelynn": {
+   "E": 1.0
+  },
+  "Ezreal": {
+   "Q": 1.0
+  },
+  "Fiora": {
+   "Q": 1.0
+  },
+  "Fizz": {
+   "Q": 1.0
+  },
+  "Gangplank": {
+   "Q": 1.0
+  },
+  "Irelia": {
+   "Q": 1.0
+  },
+  "Katarina": {
+   "E": 1.0,
+   "R": 0.35
+  },
+  "MasterYi": {
+   "Q": 0.75
+  },
+  "MissFortune": {
+   "Q": 1.0
+  },
+  "Pantheon": {
+   "W": 1.0
+  },
+  "Renekton": {
+   "W": 1.0
+  },
+  "Senna": {
+   "Q": 1.0
+  },
+  "Shyvana": {
+   "Q": 1.0
+  },
+  "Smolder": {
+   "Q": 1.0
+  },
+  "Twitch": {
+   "R": 1.0
+  },
+  "Urgot": {
+   "W": 0.5
+  },
+  "Viego": {
+   "Q": 1.0,
+   "R": 1.0
+  },
+  "Volibear": {
+   "W": 1.0
+  },
+  "Warwick": {
+   "Q": 1.0,
+   "R": 1.0
+  },
+  "Yasuo": {
+   "Q": 1.0
+  },
+  "Yone": {
+   "Q": 1.0
+  },
+  "Zaahen": {
+   "Q": 1.0
+  },
+  "Zeri": {
+   "Q": 1.0
+  }
+ },
+ "repeats": {
+  "Katarina": {
+   "R": [
+    14,
+    0.35
+   ]
+  },
+  "MasterYi": {
+   "Q": [
+    3,
+    0.1875
+   ]
+  }
+ },
+ "skips": {
+  "MasterYi": {
+   "Q": [
+    "I",
+    "Q"
+   ]
+  }
+ },
+ "each_target": {
+  "Katarina": [
+   "R"
+  ]
+ },
+ "again": {
+  "Braum": [
+   "I"
+  ],
+  "Diana": [
+   "I"
+  ],
+  "Ekko": [
+   "I"
+  ],
+  "Elise": [
+   "R"
+  ],
+  "Fizz": [
+   "W"
+  ],
+  "Gnar": [
+   "W",
+   "I"
+  ],
+  "Gwen": [
+   "I",
+   "Q"
+  ],
+  "Illaoi": [
+   "W"
+  ],
+  "Jax": [
+   "R"
+  ],
+  "Kaisa": [
+   "I"
+  ],
+  "Kalista": [
+   "E"
+  ],
+  "Kassadin": [
+   "W"
+  ],
+  "Kayle": [
+   "E"
+  ],
+  "KogMaw": [
+   "W"
+  ],
+  "LeeSin": [
+   "I"
+  ],
+  "Malphite": [
+   "W"
+  ],
+  "MasterYi": [
+   "Q",
+   "I",
+   "E"
+  ],
+  "Neeko": [
+   "W"
+  ],
+  "Nocturne": [
+   "I"
+  ],
+  "Olaf": [
+   "E"
+  ],
+  "Orianna": [
+   "I"
+  ],
+  "Qiyana": [
+   "W"
+  ],
+  "RekSai": [
+   "I"
+  ],
+  "Renekton": [
+   "I"
+  ],
+  "Rumble": [
+   "I"
+  ],
+  "Senna": [
+   "I",
+   "Q"
+  ],
+  "Shaco": [
+   "R"
+  ],
+  "Shen": [
+   "Q"
+  ],
+  "Shyvana": [
+   "R",
+   "Q"
+  ],
+  "Sion": [
+   "I"
+  ],
+  "TahmKench": [
+   "I"
+  ],
+  "Teemo": [
+   "E"
+  ],
+  "Thresh": [
+   "E"
+  ],
+  "Tristana": [
+   "E"
+  ],
+  "Tryndamere": [
+   "I"
+  ],
+  "TwistedFate": [
+   "E"
+  ],
+  "Varus": [
+   "W"
+  ],
+  "Vayne": [
+   "W"
+  ],
+  "Vi": [
+   "W"
+  ],
+  "Viego": [
+   "Q"
+  ],
+  "Volibear": [
+   "I"
+  ],
+  "Warwick": [
+   "I"
+  ],
+  "XinZhao": [
+   "I"
+  ],
+  "Yunara": [
+   "Q"
+  ]
+ },
+ "not_again": {
+  "Akshan": [
+   "I"
+  ],
+  "Aurora": [
+   "I"
+  ],
+  "Jax": [
+   "I"
+  ],
+  "Mordekaiser": [
+   "I"
+  ],
+  "Tryndamere": [
+   "E"
+  ]
+ },
+ "unknown": {},
+ "per_attack": {
+  "Yunara": {
+   "Q": "Her basic attacks are also empowered to spread to each enemy near the target, dealing 30% AD physical damage.<br>Each spread attack applies lifesteal {{sti}} and on-hit effects, with on-hit damage red"
+  }
+ },
+ "unmatched": [
+  "Jinx: Pow-Pow"
+ ]
+}

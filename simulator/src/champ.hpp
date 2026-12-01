@@ -38,6 +38,7 @@ struct Hit {
     double trueShare = 0, trueSharePerLevel = 0;
     std::string calc;
     Bag scaling;          // const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, as, crit, lethality
+    Bag stackAdds;        // the part of scaling that is permanent stacks assumed at level 18 (Nasus Q): Stackosaurus Rex
 };
 
 // Where an ability reaches and what it covers on the ground, in game units
@@ -71,6 +72,17 @@ struct Ability {
     double shieldDuration = 0;
     double cost = 0;           // mana or energy per cast
     Bag heal;                  // Health restored to yourself when cast (its scaling)
+    // Heals read from the tooltip's <healing> text: a share of the damage this cast deals (Fiddlesticks W,
+    // Warwick Q), a share of your missing Health (Darius Q, Gangplank W), once per cast or per champion hit up to
+    // healMissingMax hits (healOnHit: the flat heal too needs a hit), and a heal over time (Dr. Mundo R).
+    Bag healDealt;
+    bool healOfListed = false;  // the share is of the damage before resists, not what was dealt
+    double healMissing = 0;
+    int healMissingMax = 0;
+    bool healOnHit = false;
+    Bag healOver;
+    double healOverDuration = 0;
+    bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
@@ -97,6 +109,13 @@ struct Ability {
     bool crits = false;       // can already critically strike (League wiki): Jeweled Gauntlet/Bracelet add nothing (wiki notes)
     bool spinning = false;    // a spinning ability (Spin To Win: more damage and haste)  // no effect of its own; cast only to feed Archmage refunds (Ashe E)
     bool appliesOnHit = false;
+    double onHitEff = 1.0;     // the on-hit effectiveness it applies them at (Urgot W: 50%; data/onhit_effects.json)
+    int onHitRepeat = 0;       // later strikes on the same target that apply them again (Master Yi Q: 3 more marks)
+    double onHitRepeatEff = 0; // at this effectiveness (Master Yi Q: 18.75%)
+    bool onHitEachTarget = false;  // every target the cast hits gets them, not only the first (Katarina R's daggers)
+    std::string onHitSkip;     // what its own applications don't set off: slots, I = innate (Master Yi Q: Double Strike, its own cooldown cut)
+    bool onHitEffect = false;  // an on-hit effect of the champion's own: applies again whenever on-hit effects are
+                               // applied again (League wiki's Phantom Hit record, data/onhit_effects.json `again`)
     // Steel Tempest / Mortal Steel: cooldown shortened by bonus attack speed (as_cd_per of it, up to as_cd_max).
     double asCdPer = 0, asCdMax = 0;
     // Xayah: Feathers this cast plants (Double Daggers 2, Featherstorm 5); feather_recall: Bladecaller hits once per
@@ -142,8 +161,21 @@ struct Ability {
     // gritRatio (+ gritPer100BonusAd per 100 bonus AD) of it as true damage on each target hit.
     double gritCap = 0, gritRatio = 0, gritPer100BonusAd = 0, gritHold = 4, gritDecay = 0.3, gritShieldDuration = 3;
     // A buff on yourself when cast, for buffDuration seconds: bonus attack speed, attack damage
-    // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp and healing received.
+    // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
+    // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
+    Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
+    bool toTerrain = false;
+    bool procModifierBug = false;  // its on-hit effectiveness also cuts the item effects it sets off (a League bug)
+    // A knockback that stuns only into a wall (Vayne E, Poppy E, Gnar R, Bard Q): the stun, and wallHits (bonus
+    // damage on impact), land only when a lane wall lies within wallReach behind the target, pushed away from
+    // where the cast started (wallFree: in the direction the caster picks, so the nearest wall); wallOrSecond also
+    // when the cast hits a second enemy (Bard Q). Otherwise elseCc, if any (the knockback's airborne, a slow).
+    double wallReach = 0;
+    bool wallFree = false, wallOrSecond = false;
+    std::string elseCc;
+    double elseCcDuration = 0, elseCcSlow = 0;
+    std::vector<Hit> wallHits;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
     bool missingIsolated = false;  // the missing-Health bonus only on an immobilized target or a lone hit (Hwei's Severing Bolt)
     bool placeholder = false;     // a slot kept empty until the kit fills it mid-fight (Viego's possessions, Aphelios' off-hand)
     // A summon that fights on its own for petDuration seconds: an attack every 1/petAs seconds on your
@@ -178,7 +210,7 @@ struct Ability {
 
 // A champion passive's damage and when it lands (data/passives.json via data/champions.json).
 struct Passive {
-    enum class Trigger { Attack, Ability, Hit, AfterAbility } trigger = Trigger::Attack;
+    enum class Trigger { Attack, Ability, Hit, AfterAbility, Pickup } trigger = Trigger::Attack;  // Pickup: on picking up a dagger (Katarina)
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;
@@ -190,6 +222,7 @@ struct Passive {
     double restore = 0;     // mana or energy it gives back when it procs (Ambessa)
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
+    bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
     std::vector<Hit> hits;
 };
 
@@ -239,6 +272,9 @@ struct Effect {
     // Not a regular augment (data/headliners.json): a headliner's piece (pentakill, heartsteel) or a stat
     // shard (anvil). Never offered in augment slots or searched; added with --extra-augs.
     std::string headliner;
+    // Augments that lift a group's limit for some of its items (Ultra Hydra: Tiamat, Profane, Ravenous and Titanic
+    // Hydra together); each item keeps its own passives and actives, as the wiki notes.
+    std::vector<std::string> liftsItems;
     int id = 0;
     double cost = 0;
     std::vector<std::string> roles;
@@ -247,6 +283,9 @@ struct Effect {
 
 struct Rules {
     double critMult = 2.0, critOverflowAf = 0.75, asCap = 5.0;
+    // 1: % Ability Power boosts (Rabadon's) apply before escAPADe turns AP into AD (rule ap_amp_before_conversion,
+    // 1 in mayhem_rules.json from real games' stats; 0 converts first).
+    double ampBeforeConvert = 0;
     double grievous = 0.4;  // healing cut by Grievous Wounds
     double abyssManaRegen = 0.001;  // Howling Abyss aura: share of maximum mana restored per second
     // Mayhem stats every champion gets: base health growing from 20 at level 1 to these at 18, and bonus
@@ -447,6 +486,18 @@ struct FightTrace {
 // Plays one fight (same draws as runTrials for that trial) and records every event.
 FightTrace traceFight(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc,
                       uint64_t trial);
+
+// The champion's stat sheet with a build at the scenario's level, at the start of a fight (full Health, no stacks
+// gained in the fight; stacks the model assumes, like Gluttonous Greaves' 10, are in). Named as Live Client Data's
+// activePlayer.championStats names them, so in-game stat readings compare one to one: tools/stat_check.py.
+struct StatSheet {
+    int level = 18;
+    double attackDamage = 0, bonusAttackDamage = 0, abilityPower = 0, attackSpeed = 0, critChance = 0, critDamage = 0;
+    double maxHealth = 0, armor = 0, magicResist = 0, abilityHaste = 0, physicalLethality = 0;
+    double armorPenetrationPercent = 0, magicPenetrationFlat = 0, magicPenetrationPercent = 0;
+    double lifeSteal = 0, omnivamp = 0, moveSpeed = 0, resourceMax = 0;
+};
+StatSheet statSheet(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc);
 
 std::vector<Result> runTrials(const Library& lib, const ChampionKit& champ, const Build& build, const Scenario& sc,
                               uint64_t firstTrial, int count);

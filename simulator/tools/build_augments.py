@@ -179,7 +179,7 @@ MAPPING = {
         "effects.missile_cd": dv("Cooldown"),
     },
     "mystic_punch": {"effects.attack_cdr_flat": dv("CooldownRefund"), "effects.attack_cdr_min": dv("MinCDR")},  # seconds per attack; no lower than MinCDR of the full cooldown
-    "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp": dv("AFAmp")},
+    "goliath": {"effects.hp_pct": dv("HealthAmp"), "effects.adaptive_amp_total": dv("AFAmp")},
     "jeweled_gauntlet": {
         "stats.crit": dv("CritChance"),                  # the flat part of CritGranted
         "effects.ability_crit_damage": dv("CritDamage"),  # ability crits deal this share of damage
@@ -352,7 +352,7 @@ def other_augment(aid, entry, kiwi, names):
         a.pop("effects", None)
         a["note"] = "No effect in the simulator: its values couldn't be read"
         return a
-    for k in ("spell_bind", "requires_item"):
+    for k in ("spell_bind", "requires_item", "lifts_limit"):
         if k in spec:
             a[k] = spec[k]
     a["confidence"] = "approx" if spec.get("note") else "verified"
