@@ -56,3 +56,20 @@ of the same damage type. Clear slot breakpoints (1st to 6th): Void Staff 43/36/2
 Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0,
 Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. Not shipped: dropping a pen item out of the build when it loses at
 every slot, since what replaces it would be a different build call, not a timing one.
+
+## %-health items by enemy health (2026-11-30): not shipped
+
+Nico: "Bork is another item to look at health breakpoints"; he chose "Liandry's now, BotRK later" (the simulator
+over-rates BotRK holders by about 2.5 points of team damage in real games, simulator/tools/archive_check.py).
+The same method was run for Liandry's Torment against the dummy's health (400 to 7,000) at each decision, also when it
+is in the core (compared with the core's other items in order). 91 champions, clear slot breakpoints per slot
+(1st to 6th): 34/44/41/47/30/20. Typical health at those decisions is 621/1,321/2,068/2,758/3,331/3,725.
+
+It isn't shipped. Moving Liandry's earlier than the data's slot needs the enemy team at 1.5x the usual health or
+more on every champion checked (Heimerdinger and Morgana 1.51x; most 2x to 10x). The tanky-team cut is 1.10x (about
+the top 16% of games), so it would almost never fire. The other direction (later against a team that isn't tanky)
+moved Rumble's and Udyr's first-item Liandry's to 5th or 6th, even against five tanks. The cause is that the
+1st-decision dummy is level 1 with 621 health, where %-health damage is weakest. That contradicts what the
+champions' own players buy, so it was dropped too. The existing breakpoints rule still lights Liandry's and BotRK as
+options against a team with 10%+ more health than usual. Sweep log (private project files):
+research/item-timing/liandry_health_sweep_2026-11-30.log.

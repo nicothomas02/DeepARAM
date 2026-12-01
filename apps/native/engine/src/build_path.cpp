@@ -76,9 +76,6 @@ const char* shield_augment(const Val& a) {
   return nullptr;
 }
 const NumSet SHIELD_ITEMS{6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156};
-const StrSet HEALERS{"aatrox", "akshan", "alistar", "belveth", "briar", "drmundo", "fiddlesticks", "illaoi", "ivern", "kayn", "kled", "maokai",
-                     "milio", "nami", "nidalee", "olaf", "renataglasc", "senna", "sona", "soraka", "swain", "sylas", "taric", "trundle", "vladimir",
-                     "warwick", "yuumi", "zac", "seraphine", "darius", "fiora", "irelia", "masteryi", "udyr", "volibear", "yone"};
 struct Proven {
   const char* when;
   Ids items;
@@ -90,8 +87,6 @@ const std::vector<Proven>& PROVEN() {
   return p;
 }
 const NumSet CC_ITEMS{3111, 3140, 3139, 6035};
-const StrSet R_PASSIVE{"ambessa", "annie", "belveth", "blitzcrank", "fiora", "galio", "gnar", "jax", "kayn", "khazix", "lux", "masteryi", "mel",
-                       "nidalee", "olaf", "pantheon", "reksai", "rengar", "ryze", "shyvana", "sona", "syndra", "teemo", "xinzhao", "zaahen"};
 /** BUILD_CHANGERS[id] (nullptr when none). */
 const std::vector<std::string>* build_changers(double id) {
   static const NumMap<std::vector<std::string>> m = [] {
@@ -106,6 +101,9 @@ const std::vector<std::string>* build_changers(double id) {
 const char* measured_switch(double id) { return id == 1029 ? "onhit" : nullptr; }
 
 }  // namespace
+
+/** SUSTAIN_ITEMS.has(id) (counterInCore's healer count, plan.cpp). */
+bool is_sustain_item(double id) { return SUSTAIN_ITEMS.has(id); }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Enemy team
@@ -175,7 +173,8 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
     for (const auto& x : tags(e)) if (x.is_str() && x.str() == "crit") n += 1;
     if (n >= 2) crit += 1;
   }
-  for (const auto& e : list) if (HEALERS.has(champ_key(js::to_string(e.get("champ")))) || owns(e, SUSTAIN_ITEMS)) healers += 1;
+  // "Vs healing" (dormant) counts sustain items only (the hand list of healing champions is gone, Nico 2026-11-30)
+  for (const auto& e : list) if (owns(e, SUSTAIN_ITEMS)) healers += 1;
   for (const auto& e : list) if (arch_has(e, "Enchanter") || owns(e, SHIELD_ITEMS)) shielders += 1;
   for (const auto& e : list) if (arch_has(e, "Marksman")) marksmen += 1;
   const Val magic_v = enemy_magic(k, Val(list));
@@ -212,7 +211,7 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
 }
 
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name0) {
+                const AugName& aug_name0, const NumSet* style_items) {
   const AugName aug_name = or_default_name(aug_name0);
   const Val own = arr_or_empty(champ.get("situational"));
   const Val c_items = arr_or_empty(champ.get("items")), c_rest = arr_or_empty(champ.get("rest")), c_full = arr_or_empty(champ.get("full"));
@@ -238,6 +237,15 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   };
   const Val recipes = k.get("recipes");
   const Val boots = k.get("boots");
+  // augmentItemsOwn: only an item the champion's own players build (no list: as before)
+  const Val bought = champ.get("bought");
+  auto own_built = [&](double id) {
+    if (!rule("augmentItemsOwn") || !(bought.is_arr() && bought.size() > 0)) return true;
+    const double o = owned_id(id);
+    if (has_num(boots, o) || js::coalesce(recipes.get(o).get(1), Val(0.0)).num() < 2000) return true;
+    for (const auto& b : bought.items()) if (owned_id(b.get(0).num()) == o) return true;
+    return style_items != nullptr && style_items->has(o);
+  };
   js::Arr extra;
   if (rule("augmentItems")) {
     js::Arr all = AUGMENT_ITEMS().items();
@@ -291,7 +299,7 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
     for (double a : taken)
       for (const auto& [i, v] : AUGMENT_SHIFT().get(key(a)).entries()) {
         const double id = Val(i).num_coerce();
-        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id)) continue;
+        if (known.has(id) || skip.has(id) || !recipes.get(id).truthy() || has_num(boots, id) || !fits(id) || !own_built(id)) continue;
         const Shift sh = shift_of(taken, id);
         if (sh.build >= SHIFT_SWAP_MIN && !cand.has(id)) cand.set(id, Cand{sh.build, a, shift_sure(v, 0)});
       }
@@ -477,6 +485,11 @@ const std::vector<std::string>* resist_augments(double augment) {
 const Val& TYPE_SWITCH() {
   static const Val v = data("augment-type-switch").get("augments");
   return v;
+}
+
+bool type_switch_alone(double a) {
+  const Val t = TYPE_SWITCH().get(a);
+  return t.truthy() && t.get("flipped").num() / t.get("holders").num() > 0.5;
 }
 
 const Val& AUGMENT_ITEMS() {
@@ -723,9 +736,18 @@ bool rush_pass(double a, double i, const Val& v) {
   return v.get(4).num_coerce() >= b.build && v.get(5).num_coerce() >= b.early;
 }
 
-const Val& OWNER_AUGMENT_ITEMS() {
-  static const Val v = Val::obj({{"aurora", Val::obj({{"1029", Val::arr({3115})}})}});
-  return v;
+static StrSet kit_list(const char* name) {
+  StrSet x;
+  for (const Val& v : data("kit-lists").get(name).items()) x.add(v.str());
+  return x;
+}
+const StrSet& CRIT_CONVERTERS() {
+  static const StrSet s = kit_list("critToAd");
+  return s;
+}
+const StrSet& R_PASSIVE() {
+  static const StrSet s = kit_list("rPassive");
+  return s;
 }
 const Val& CONVERTERS() {
   static const Val v = data("augment-converters").get("pairs");
@@ -863,11 +885,32 @@ Val pick_build(const Val& base0, const Val& picks, const Val& k, const std::stri
   const Val styles = ck && !ck->empty() ? picks.get("builds").get(*ck) : Val::arr();
   Val votes = Val::obj(), because = Val::obj();
   auto add_vote = [&](const std::string& st, double n) { votes.set(st, js::coalesce(votes.get(st), Val(0)).num() + n); };
+  // nicheIntent (TS pickBuild): a trigger switches alone only as a type converter or when most holders switch type;
+  // otherwise a second trigger of that style, or an owned item of its core the main build doesn't list.
+  NumSet mainItems;
+  if (styles.size() > 0) {
+    const Val s0 = styles.get(0);
+    for (const auto& i : s0.get(3).items()) mainItems.add(owned_id(i.num()));
+    for (const auto& i : s0.get(4).items()) mainItems.add(owned_id(i.num()));
+  }
+  auto intent = [&](const std::string& st, const Val& trig) {
+    if (!rule("nicheIntent")) return true;
+    for (double a : taken)
+      if (has_val(trig, Val(a)) && (TO_AP.has(a) || TO_AD.has(a) || type_switch_alone(a))) return true;
+    int n = 0;
+    for (double a : taken) if (has_val(trig, Val(a))) ++n;
+    if (n >= 2) return true;
+    Val found;
+    for (const auto& row : styles.items()) if (js::to_string(row.get(0)) == st) { found = row; break; }
+    for (const auto& i : found.get(3).items())
+      if (!mainItems.has(owned_id(i.num())) && owned.has(owned_id(i.num()))) return true;
+    return false;
+  };
   for (double id : taken) {
     // Niche builds (nicheBuilds): the champion's own niche style that this augment unlocks.
     if (rule("nicheBuilds"))
       for (const auto& row : styles.items())
-        if (has_val(row.get(5), Val(id))) {
+        if (has_val(row.get(5), Val(id)) && intent(js::to_string(row.get(0)), row.get(5))) {
           const std::string st = js::to_string(row.get(0));
           add_vote(st, 3);
           because.set(st, id);
@@ -1082,7 +1125,7 @@ std::string skill_up(const Val& order, const Val& pts, double level, const Ids& 
   const bool r_basic = max.get(3).num() >= max.get(0).num();
   bool b2b = false;
   for (double id : taken) if (BACK_TO_BASICS.has(id)) { b2b = true; break; }
-  const bool no_r = !R_PASSIVE.has(champ_key(champ)) && b2b;
+  const bool no_r = !R_PASSIVE().has(champ_key(champ)) && b2b;
   if (!r_basic) {
     const double m3 = max.get(3).num();
     std::vector<double> opens = m3 >= 4 ? std::vector<double>{1, 6, 11, 16} : js::strict_eq(max.get(3), Val(1)) ? std::vector<double>{1} : std::vector<double>{6, 11, 16};
@@ -1233,7 +1276,7 @@ struct BpItem {
 // TS: Lord Dominik's (3036) is listed twice (armor, then hp); breakpoints() keeps one row and moves it to hp only when
 // the armor check failed and the hp one passed (Object.assign keeps the row's key order).
 const std::vector<BpItem> BP_ITEMS{{3036, "armor", "ad"}, {3033, "armor", "ad"}, {6694, "armor", "ad"}, {3071, "armor", "ad"}, {3135, "mr", "ap"},
-                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"},    {4637, "hp", "ap"}};
+                                   {3137, "mr", "ap"},    {3153, "hp", "ad"},    {3036, "hp", "ad"},    {6653, "hp", "ap"}};
 double grow_stat(double base_, double per, double lvl) { return base_ + per * (lvl - 1) * (0.7025 + 0.0175 * (lvl - 1)); }
 const Val& PEN_DATA() {
   static const Val v = data("pen-breakpoints");
@@ -1250,6 +1293,9 @@ const Val& ORD() {
   return v;
 }
 }  // namespace
+
+/** BP_FINISHED.has(id): a finished item in breakpoints.json (augmentOpens' usual-path check, plan.cpp). */
+bool bp_finished(double id) { return BP_FINISHED().has(id); }
 
 std::optional<EnemyStats> enemy_stats(const Val& enemies, double level) {
   const Val champs = BP().get("champions");

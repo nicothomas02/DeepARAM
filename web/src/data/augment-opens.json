@@ -1,5 +1,5 @@
 {
-"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree (recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
+"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
 "augments": {
 "1048": {
 "annie": {
@@ -9,50 +9,15 @@
 "slot": 2,
 "vs": 6653
 },
-"cassiopeia": {
-"alts": [],
-"gain": 3.25,
-"item": 3039,
-"slot": 4,
-"vs": 3116
-},
 "hecarim": {
 "alts": [],
 "gain": 5.5,
 "item": 123430,
 "slot": 4,
 "vs": 6333
-},
-"lissandra": {
-"alts": [],
-"gain": 1.35,
-"item": 6675,
-"slot": 4,
-"vs": 3157
-},
-"yasuo": {
-"alts": [],
-"gain": 3.58,
-"item": 3039,
-"slot": 2,
-"vs": 123430
-},
-"yorick": {
-"alts": [],
-"gain": 2.4,
-"item": 123430,
-"slot": 3,
-"vs": 6662
 }
 },
 "1205": {
-"kassadin": {
-"alts": [],
-"gain": 10.53,
-"item": 6692,
-"slot": 2,
-"vs": 3003
-},
 "kennen": {
 "alts": [],
 "gain": 2.67,
@@ -62,53 +27,39 @@
 },
 "leblanc": {
 "alts": [],
-"gain": 2.23,
+"gain": 6.2,
 "item": 3161,
-"slot": 4,
+"slot": 5,
 "vs": 4646
 },
 "tryndamere": {
 "alts": [],
-"gain": 8.1,
+"gain": 6.72,
 "item": 3508,
-"slot": 3,
+"slot": 4,
 "vs": 3031
 },
 "veigar": {
 "alts": [],
-"gain": 3.25,
+"gain": 2.12,
 "item": 3161,
-"slot": 2,
+"slot": 3,
 "vs": 3003
 },
 "zeri": {
 "alts": [],
-"gain": 15.35,
+"gain": 14.57,
 "item": 3302,
 "slot": 3,
 "vs": 3031
 }
 },
 "1206": {
-"briar": {
-"alts": [],
-"gain": 2.33,
-"item": 3087,
-"slot": 2,
-"vs": 6676
-},
-"jhin": {
-"alts": [],
-"gain": 3.18,
-"item": 3100,
-"slot": 4,
-"vs": 3094
-},
 "khazix": {
 "alts": [],
-"gain": 5.05,
+"gain": 6.2,
 "item": 3115,
-"slot": 2,
+"slot": 5,
 "vs": 6699
 },
 "lucian": {
@@ -118,18 +69,11 @@
 "slot": 4,
 "vs": 6696
 },
-"pantheon": {
-"alts": [],
-"gain": 7.12,
-"item": 3102,
-"slot": 2,
-"vs": 3083
-},
 "rengar": {
 "alts": [],
-"gain": 3.48,
+"gain": 3.67,
 "item": 3115,
-"slot": 2,
+"slot": 4,
 "vs": 6676
 },
 "smolder": {
@@ -139,18 +83,11 @@
 "slot": 4,
 "vs": 3161
 },
-"tristana": {
-"alts": [],
-"gain": 2.77,
-"item": 3115,
-"slot": 4,
-"vs": 6675
-},
 "twistedfate": {
 "alts": [],
-"gain": 3.6,
+"gain": 4.38,
 "item": 4005,
-"slot": 3,
+"slot": 4,
 "vs": 3089
 }
 },
@@ -161,27 +98,6 @@
 "item": 2503,
 "slot": 3,
 "vs": 4633
-},
-"gwen": {
-"alts": [],
-"gain": 2.7,
-"item": 3118,
-"slot": 4,
-"vs": 4633
-},
-"volibear": {
-"alts": [],
-"gain": 1.6,
-"item": 3118,
-"slot": 3,
-"vs": 4633
-},
-"yorick": {
-"alts": [],
-"gain": 2.27,
-"item": 2503,
-"slot": 2,
-"vs": 6610
 }
 },
 "2018": {
@@ -201,47 +117,10 @@
 },
 "rumble": {
 "alts": [],
-"gain": 2.52,
+"gain": 4.62,
 "item": 3046,
-"slot": 4,
+"slot": 5,
 "vs": 3118
-},
-"yorick": {
-"alts": [],
-"gain": 2.85,
-"item": 2510,
-"slot": 2,
-"vs": 6610
-}
-},
-"3018": {
-"kindred": {
-"alts": [],
-"gain": 3.88,
-"item": 6673,
-"slot": 4,
-"vs": 3153
-},
-"tristana": {
-"alts": [],
-"gain": 8.4,
-"item": 6673,
-"slot": 4,
-"vs": 6675
-},
-"tryndamere": {
-"alts": [],
-"gain": 8.88,
-"item": 2523,
-"slot": 2,
-"vs": 3046
-},
-"varus": {
-"alts": [],
-"gain": 4.33,
-"item": 6673,
-"slot": 4,
-"vs": 3153
 }
 },
 "3058": {
@@ -254,16 +133,16 @@
 },
 "garen": {
 "alts": [],
-"gain": 8.0,
+"gain": 5.38,
 "item": 6672,
-"slot": 3,
+"slot": 4,
 "vs": 3031
 },
 "gnar": {
 "alts": [],
-"gain": 3.8,
+"gain": 2.67,
 "item": 3181,
-"slot": 4,
+"slot": 5,
 "vs": 3078
 },
 "gwen": {
@@ -272,13 +151,6 @@
 "item": 3087,
 "slot": 3,
 "vs": 4645
-},
-"tristana": {
-"alts": [],
-"gain": 3.88,
-"item": 3508,
-"slot": 4,
-"vs": 6675
 }
 },
 "3059": {
@@ -291,31 +163,17 @@
 },
 "gwen": {
 "alts": [],
-"gain": 4.25,
+"gain": 2.05,
 "item": 3118,
-"slot": 4,
+"slot": 5,
 "vs": 4633
-},
-"kassadin": {
-"alts": [],
-"gain": 2.23,
-"item": 2503,
-"slot": 3,
-"vs": 3089
 },
 "kayle": {
 "alts": [],
-"gain": 4.92,
+"gain": 3.97,
 "item": 2503,
-"slot": 2,
+"slot": 3,
 "vs": 2510
-},
-"lillia": {
-"alts": [],
-"gain": 3.5,
-"item": 3110,
-"slot": 4,
-"vs": 3116
 },
 "volibear": {
 "alts": [],
@@ -330,22 +188,16 @@
 "alts": [],
 "gain": 2.3,
 "item": 3073,
+"nico": true,
 "slot": 4,
 "vs": 6676
 },
 "illaoi": {
 "alts": [],
-"gain": 8.57,
+"gain": 11.5,
 "item": 3078,
-"slot": 3,
+"slot": 4,
 "vs": 2501
-},
-"nocturne": {
-"alts": [],
-"gain": 1.0,
-"item": 3078,
-"slot": 2,
-"vs": 6696
 },
 "skarner": {
 "alts": [],
@@ -353,13 +205,6 @@
 "item": 124011,
 "slot": 2,
 "vs": 3083
-},
-"urgot": {
-"alts": [],
-"gain": 4.88,
-"item": 3078,
-"slot": 3,
-"vs": 2501
 }
 }
 },

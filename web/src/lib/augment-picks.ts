@@ -16,6 +16,12 @@ import { patchName } from "./patch-name";
 // The panel shows the ranking and each augment's DeepScore on this champion (Nico 2026-11-20), never raw win
 // rates. Public data only.
 
+/** Nico 2026-11-30: a lean-in niche build may be up to 4 win-rate points below the main build (taking the augment shows
+ *  intent; the mode is for fun and variety) ... */
+export const NICHE_WR_GAP = 0.04;
+/** ... and the simulator may project at most this % loss against it (data/estimates/niche_sim.json). */
+export const NICHE_SIM_LOSS = 30;
+
 export type AugmentPicks = {
   /** id -> [name, rarity] */
   augments: Record<string, [string, string]>;
@@ -45,6 +51,8 @@ type Archetype = {
   boots?: number[];
   core?: number[];
   later?: number[];
+  win_rate?: number;
+  games?: number;
 };
 
 const r4 = (n: number) => Math.round(n * 10000) / 10000;
@@ -70,6 +78,7 @@ export function augmentPicks(): AugmentPicks {
     )?.champions ?? {};
   const niche =
     readRepoJson<{ champions: Record<string, (Archetype & { triggers?: number[] })[]> }>("data/estimates/niche_builds.json")?.champions ?? {};
+  const nicheSim = readRepoJson<{ champions: Record<string, Record<string, { sim: number }>> }>("data/estimates/niche_sim.json")?.champions ?? {};
   for (const { id: alias } of champList()) {
     const p = championPage(alias);
     if (!p?.augments.length) continue;
@@ -117,7 +126,19 @@ export function augmentPicks(): AugmentPicks {
     }
     out.champions[alias] = rows.sort((x, y) => y[1] - x[1]);
     const usual = arch[String(ids0[alias])] ?? [];
-    const rare = usual.length ? (niche[String(ids0[alias])] ?? []).filter((n) => !usual.some((a) => a.style === n.style)) : [];
+    // An augment switches to a niche build only when it isn't clearly worse than the main build (Nico 2026-11-30, lean
+    // into builds: at most NICHE_WR_GAP win-rate points below the best-winning usual build (the default card's, not the most played), and the simulator projects no loss
+    // over NICHE_SIM_LOSS%, data/estimates/niche_sim.json): Amumu's Heavy Hitter build (1.5 points below) stays; Ashe's
+    // ADAPt build (simulator -65%) and Senna's It's Critical lethality build (8.6 points below) don't.
+    const sims = nicheSim[String(ids0[alias])] ?? {};
+    const main = usual.reduce<Archetype | undefined>((m, b) => (!m || (b.win_rate ?? 0) > (m.win_rate ?? 0) ? b : m), undefined);
+    // the simulator decides only where the real games can't: a niche that clearly wins more (1.96 standard errors over
+    // the main build, Qiyana's escAPADe build +7.8 points) stays whatever the simulator says (Nico 2026-11-30: use the
+    // simulator to fill low samples)
+    const se = (b: Archetype) => ((b.win_rate ?? 0.5) * (1 - (b.win_rate ?? 0.5))) / Math.max(1, b.games ?? 0);
+    const clearlyBetter = (n: Archetype) => !!main && (n.win_rate ?? 0) - (main.win_rate ?? 0) > 1.96 * Math.sqrt(se(n) + se(main));
+    const leans = (n: Archetype) => !main || ((n.win_rate ?? 0) >= (main.win_rate ?? 0) - NICHE_WR_GAP && (clearlyBetter(n) || (sims[n.style]?.sim ?? 0) >= -NICHE_SIM_LOSS));
+    const rare = usual.length ? (niche[String(ids0[alias])] ?? []).filter((n) => !usual.some((a) => a.style === n.style)).map((n) => (leans(n) ? n : { ...n, triggers: [] })) : [];
     if (usual.length + rare.length > 1)
       out.builds[alias] = [
         ...usual.map((b): [string, number, number[], number[], number[]] => [b.style, r4(b.share), b.boots ?? [], b.core ?? [], b.later ?? []]),

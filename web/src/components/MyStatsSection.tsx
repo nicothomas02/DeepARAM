@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ACCOUNT_EVENT, signedIn } from "@/lib/account-sync";
 import Link from "next/link";
 import { useT } from "./I18n";
+import AppStats from "./AppStats";
 
 // My Stats on the account page (/account#my-stats), under the account cards. Signed in, it shows the stats
 // dashboard; signed out, a line pointing at the sign-in card above. The games themselves stay on the
@@ -160,10 +161,14 @@ export default function MyStatsSection() {
       {pair && !inside ? (
         <p className="lede">{t("Sign in above to connect Mayhem Stats. You'll be asked to confirm right after.")}</p>
       ) : (
-        <p className="lede">
-          {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
-          <Link href="/download">{t("Get the app →")}</Link>
-        </p>
+        <>
+          {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
+          {inside && <AppStats />}
+          <p className="lede">
+            {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
+            <Link href="/download">{t("Get the app →")}</Link>
+          </p>
+        </>
       )}
     </section>
   );
