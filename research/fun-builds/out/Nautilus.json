@@ -194,12 +194,12 @@
   },
   "style:ap": {
    "items": [
-    "sorcerers",
-    "blackfire",
+    "mercurys",
+    "malignance",
     "void_staff",
-    "liandrys",
-    "shadowflame",
-    "rabadons"
+    "ludens",
+    "rabadons",
+    "nashors"
    ],
    "augments": [
     "cant_touch_this",
@@ -213,12 +213,12 @@
    ],
    "names": {
     "items": [
-     "Sorcerer's Shoes",
-     "Blackfire Torch",
+     "Mercury's Treads",
+     "Malignance",
      "Void Staff",
-     "Liandry's Torment",
-     "Shadowflame",
-     "Rabadon's Deathcap"
+     "Luden's Echo",
+     "Rabadon's Deathcap",
+     "Nashor's Tooth"
     ],
     "augments": [
      "Can't Touch This",
@@ -232,19 +232,19 @@
     ]
    },
    "off_meta_items": [
-    "blackfire",
+    "malignance",
     "void_staff",
-    "liandrys",
-    "shadowflame",
-    "rabadons"
+    "ludens",
+    "rabadons",
+    "nashors"
    ],
    "item_share": {
-    "sorcerers": 0,
-    "blackfire": 0.005,
+    "mercurys": 0,
+    "malignance": 0.0135,
     "void_staff": 0.0108,
-    "liandrys": 0.013,
-    "shadowflame": 0.0332,
-    "rabadons": 0.03
+    "ludens": 0.0173,
+    "rabadons": 0.03,
+    "nashors": 0.0016
    },
    "aug_pick": {
     "cant_touch_this": 0.0048,
@@ -253,20 +253,20 @@
     "master_of_duality": 0.0056
    },
    "vs_usual_best": {
-    "mean": 72.52760171545962,
-    "p95": 89.48824343015214,
-    "p95_lo": 86.4469128678592,
-    "p95_hi": 93.73848987108657,
-    "p50": 72.83176593521421,
-    "p5": 47.256595844034564,
+    "mean": 52.36647920680947,
+    "p95": 63.29875518672201,
+    "p95_lo": 61.50346954510406,
+    "p95_hi": 64.31541431541432,
+    "p50": 52.3889863679309,
+    "p5": 40.150724637681144,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 5944.53,
-     "armor": 157.45,
-     "mr": 88.91,
-     "phys": 0.33,
-     "cc": 1.8,
+     "hp": 3261.93,
+     "armor": 140.47,
+     "mr": 95.73,
+     "phys": 0.73,
+     "cc": 1.53,
      "size": 3.0
     },
     "all_situations": {
@@ -279,17 +279,17 @@
     }
    },
    "raw": {
-    "dps": 2614.7183333333332,
-    "damage": 26697.5,
-    "alive": 10.218166666666667,
+    "dps": 2311.6033333333335,
+    "damage": 23832.083333333332,
+    "alive": 10.326500000000001,
     "healing": 0.0,
-    "shielding": 1735.0,
-    "heal_shield_out": 1813.9333333333334,
-    "mitigated": 13326.616666666667
+    "shielding": 1713.9333333333334,
+    "heal_shield_out": 1797.3333333333333,
+    "mitigated": 13564.516666666666
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -45.6,
+   "job_loss": -44.6,
    "verdict": "tech, gives up its role job"
   },
   "style:onhit": {
@@ -697,9 +697,9 @@
     "berserkers",
     "blackfire",
     "liandrys",
-    "winters_approach",
     "riftmaker",
-    "titanic"
+    "titanic",
+    "winters_approach"
    ],
    "augments": [
     "cant_touch_this",
@@ -716,9 +716,9 @@
      "Berserker's Greaves",
      "Blackfire Torch",
      "Liandry's Torment",
-     "Winter's Approach",
      "Riftmaker",
-     "Titanic Hydra"
+     "Titanic Hydra",
+     "Winter's Approach"
     ],
     "augments": [
      "Can't Touch This",
@@ -741,9 +741,9 @@
     "berserkers": 0,
     "blackfire": 0.005,
     "liandrys": 0.013,
-    "winters_approach": 0.1789,
     "riftmaker": 0.0416,
-    "titanic": 0.0024
+    "titanic": 0.0024,
+    "winters_approach": 0.1789
    },
    "aug_pick": {
     "cant_touch_this": 0.0048,

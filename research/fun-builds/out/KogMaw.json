@@ -171,71 +171,71 @@
    "items": [
     "sorcerers",
     "malignance",
-    "void_staff",
     "rabadons",
-    "nashors",
-    "shadowflame"
+    "void_staff",
+    "shadowflame",
+    "nashors"
    ],
    "augments": [
     "overloaded",
     "jeweled_gauntlet",
     "hand_of_baron",
-    "master_of_duality"
+    "witchful_thinking"
    ],
    "anvils": [
     "shard_g_mpen",
-    "shard_g_as"
+    "shard_g_swift"
    ],
    "names": {
     "items": [
      "Sorcerer's Shoes",
      "Malignance",
-     "Void Staff",
      "Rabadon's Deathcap",
-     "Nashor's Tooth",
-     "Shadowflame"
+     "Void Staff",
+     "Shadowflame",
+     "Nashor's Tooth"
     ],
     "augments": [
      "Overloaded",
      "Jeweled Gauntlet",
      "Hand of Baron",
-     "Master of Duality"
+     "Witchful Thinking"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
-     "Attack Speed shard (Gold)"
+     "Swiftness shard (Gold)"
     ]
    },
    "off_meta_items": [],
    "item_share": {
     "sorcerers": 0,
     "malignance": 0.2174,
-    "void_staff": 0.0776,
     "rabadons": 0.2436,
-    "nashors": 0.1278,
-    "shadowflame": 0.2818
+    "void_staff": 0.0776,
+    "shadowflame": 0.2818,
+    "nashors": 0.1278
    },
    "aug_pick": {
     "overloaded": 0.0186,
     "jeweled_gauntlet": 0.0602,
     "hand_of_baron": 0.0039,
-    "master_of_duality": 0.0534
+    "witchful_thinking": 0.0343
    },
    "vs_usual_best": {
-    "mean": 1.3243694397709596,
-    "p95": 13.903281519861842,
-    "p95_lo": 12.67981610559099,
-    "p95_hi": 17.746576701726546,
-    "p50": 1.0743462528444159,
-    "p5": -12.54325870471079,
-    "win_share": 0.5333333333333333,
+    "mean": 2.8214045047725818,
+    "p95": 16.84871510738222,
+    "p95_lo": 14.935720240445804,
+    "p95_hi": 18.163326056757278,
+    "p50": 2.845115946931265,
+    "p5": -12.289969450101845,
+    "win_share": 0.5666666666666667,
     "n": 120,
     "top_situations": {
-     "hp": 3360.4,
-     "armor": 127.66,
-     "mr": 77.93,
-     "phys": 0.4,
-     "cc": 2.07,
+     "hp": 3410.87,
+     "armor": 130.56,
+     "mr": 74.71,
+     "phys": 0.47,
+     "cc": 2.2,
      "size": 3.0
     },
     "all_situations": {
@@ -248,13 +248,13 @@
     }
    },
    "raw": {
-    "dps": 2493.6533333333336,
-    "damage": 30380.783333333333,
-    "alive": 12.164166666666667,
+    "dps": 2529.8866666666668,
+    "damage": 30813.183333333334,
+    "alive": 12.166,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 25229.033333333333
+    "mitigated": 25299.4
    },
    "theme": null,
    "approx_augments": [],
@@ -462,10 +462,10 @@
     "collector"
    ],
    "augments": [
-    "dual_wield",
     "master_of_duality",
     "tickle_monster",
-    "marksmage"
+    "marksmage",
+    "dual_wield"
    ],
    "anvils": [
     "shard_g_lethality",
@@ -481,10 +481,10 @@
      "The Collector"
     ],
     "augments": [
-     "Dual Wield",
      "Master of Duality",
      "Tickle Monster",
-     "Marksmage"
+     "Marksmage",
+     "Dual Wield"
     ],
     "anvils": [
      "Lethality shard (Gold)",
@@ -506,10 +506,10 @@
     "collector": 0.0291
    },
    "aug_pick": {
-    "dual_wield": 0.096,
     "master_of_duality": 0.0534,
     "tickle_monster": 0.0923,
-    "marksmage": 0.0882
+    "marksmage": 0.0882,
+    "dual_wield": 0.096
    },
    "vs_usual_best": {
     "mean": -0.5831545752743125,
@@ -653,17 +653,17 @@
   "style:tank": {
    "items": [
     "berserkers",
-    "gunblade",
+    "malignance",
+    "liandrys",
     "riftmaker",
     "bloodletters",
-    "liandrys",
-    "titanic"
+    "abyssal_mask"
    ],
    "augments": [
     "master_of_duality",
-    "tickle_monster",
-    "escapade",
-    "marksmage"
+    "deft",
+    "marksmage",
+    "tap_dancer"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -672,17 +672,17 @@
    "names": {
     "items": [
      "Berserker's Greaves",
-     "Hextech Gunblade",
+     "Malignance",
+     "Liandry's Torment",
      "Riftmaker",
      "Bloodletter's Curse",
-     "Liandry's Torment",
-     "Titanic Hydra"
+     "Abyssal Mask"
     ],
     "augments": [
      "Master of Duality",
-     "Tickle Monster",
-     "escAPADe",
-     "Marksmage"
+     "Deft",
+     "Marksmage",
+     "Tap Dancer"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -690,40 +690,39 @@
     ]
    },
    "off_meta_items": [
-    "gunblade",
     "riftmaker",
     "bloodletters",
-    "titanic"
+    "abyssal_mask"
    ],
    "item_share": {
     "berserkers": 0,
-    "gunblade": 0.013,
+    "malignance": 0.2174,
+    "liandrys": 0.2007,
     "riftmaker": 0.0042,
     "bloodletters": 0.0036,
-    "liandrys": 0.2007,
-    "titanic": 0.0053
+    "abyssal_mask": 0
    },
    "aug_pick": {
     "master_of_duality": 0.0534,
-    "tickle_monster": 0.0923,
-    "escapade": 0.0141,
-    "marksmage": 0.0882
+    "deft": 0.0827,
+    "marksmage": 0.0882,
+    "tap_dancer": 0.0431
    },
    "vs_usual_best": {
-    "mean": -19.8653414248904,
-    "p95": -10.188742274929009,
-    "p95_lo": -12.429137221402497,
-    "p95_hi": -9.760653316537072,
-    "p50": -20.631117455138657,
-    "p5": -27.485531020754227,
+    "mean": -35.379471689455194,
+    "p95": -26.251562890722692,
+    "p95_lo": -26.975042221805225,
+    "p95_hi": -23.34472784643703,
+    "p50": -36.19103542767665,
+    "p5": -44.829874294982865,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3751.11,
-     "armor": 120.92,
-     "mr": 64.17,
-     "phys": 0.47,
-     "cc": 1.8,
+     "hp": 3138.87,
+     "armor": 104.5,
+     "mr": 56.22,
+     "phys": 0.4,
+     "cc": 2.27,
      "size": 3.0
     },
     "all_situations": {
@@ -736,13 +735,13 @@
     }
    },
    "raw": {
-    "dps": 1988.5600000000002,
-    "damage": 30480.55,
-    "alive": 15.262,
-    "healing": 2753.85,
+    "dps": 1592.82,
+    "damage": 23068.283333333333,
+    "alive": 14.448833333333333,
+    "healing": 827.6833333333333,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 32224.233333333334
+    "mitigated": 31389.816666666666
    },
    "theme": null,
    "approx_augments": [],
