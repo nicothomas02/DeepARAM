@@ -10,11 +10,11 @@ import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 
 const DATA = "replay-data/models/";
 const BUST = "?v=" + (window.REPLAY_VERSION || "0");
-// Models are in hundredths of game units; the game draws each champion at its skin's scale
-// (models.json "scale"). The page passes how many px a game unit takes on screen (f.unit);
-// without it, a champion 200 game units tall (about average) stands this many world units.
+// The arena's world is in game units (x along the lane, z across it toward the camera, y up), seen through the
+// game's own camera (game-camera.js), so the map, the models and the effects keep their in-game sizes.
+// The game draws each champion at its skin's scale (models.json "scale") of its model's own units (game units).
 const GAME_UNITS = 100;
-const HEIGHT = 2.6;
+const GCAM = /** @type {SimGameCamera} */ (window.GameCamera);
 /** @type {Record<string, string[]>} */
 const FALLBACK = { Q: ["attack"], W: ["attack"], E: ["attack"], R: ["attack"], crit: ["attack"],
   stunned: ["idle"], death: ["idle"], attack: ["idle"], run: ["idle"], dance: ["idle"],
@@ -48,7 +48,7 @@ const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 // Ability effects (effects3d.js), loaded with this page's version so a new release isn't cached.
 /** @type {typeof import("./effects3d.js").default | null} */
 let effects = null;
-import("./effects3d.js" + BUST).then((m) => { effects = m.default; api.effects = effects; }).catch(() => {});
+import("./effects3d.js" + BUST).then((m) => { effects = m.default; m.default.detail = api.fxDetail; api.effects = effects; }).catch(() => {});
 
 /** @typedef {import("three/addons/loaders/GLTFLoader.js").GLTF} GLTF */
 /** @typedef {{ gltf: GLTF; entry: SimModelEntry; anim: SimAnimEntry | null | undefined }} LoadedModel */
@@ -196,8 +196,7 @@ class Actor {
     /** @param {import("three").Object3D} b */
     const size = (b) => { let n = 0; b.traverse((o) => { if (/** @type {import("three").Bone} */ (o).isBone) n++; }); return n; };
     this.rootBone = tops.find((b) => /^root$/i.test(b.name)) || tops.reduce((a, b) => (size(b) > size(a) ? b : a), tops[0]) || null;
-    // In game units at the champion's in-game size, feet on the ground, measured on the
-    // visible parts in the idle pose.
+    // In game units at the champion's in-game size, measured on the visible parts in the idle pose.
     this.pose("idle", 0, true);
     // Some clips carry root motion (Teemo's Q runs forward, Garen's Q starts in the air);
     // the arena places each fighter itself, so the root bone stays where idle has it.
@@ -215,13 +214,21 @@ class Actor {
     const box = new THREE.Box3();
     for (const m of this.meshes) if (m.shown) box.union(new THREE.Box3().setFromObject(m.mesh, true));
     if (box.isEmpty()) box.setFromObject(this.root, true);
-    const h = Math.max(1e-6, box.max.y - box.min.y);
-    const s = GAME_UNITS * (entry.scale || 1);
+    // The model's own units are game units; the exporter scaled them by its top
+    // nodes' scale (0.0085 for every champion), which is undone here. Files without one are in hundredths.
+    let exported = 0;
+    for (const c of gltf.scene.children) { const k = Math.abs(c.scale.y); if (k > 0 && k < 1) exported = exported ? Math.min(exported, k) : k; }
+    const s = (exported ? 1 / exported : GAME_UNITS) * (entry.scale || 1);
     this.root.scale.multiplyScalar(s);
-    this.root.position.y = -box.min.y * s;
-    this.root.position.x = -((box.max.x + box.min.x) / 2) * s;
-    this.root.position.z = -((box.max.z + box.min.z) / 2) * s;
-    this.height = h * s;
+    if (exported) {
+      // As in the game, the model's origin stands on the unit's spot: floating champions (Nocturne, Vel'Koz,
+      // Syndra) stay off the floor, and parts below it (Lissandra's ice) stay under it (the arena clips them).
+      this.height = Math.max(1, box.max.y * s);
+    } else {
+      // Summons and props: feet on the floor, centred.
+      this.root.position.set(-((box.max.x + box.min.x) / 2) * s, -box.min.y * s, -((box.max.z + box.min.z) / 2) * s);
+      this.height = Math.max(1e-6, box.max.y - box.min.y) * s;
+    }
   }
   /** @param {string} role @returns {Clip | null} */
   clip(role) {
@@ -379,12 +386,22 @@ class Actor {
   }
 }
 
+const FLOOR_CLIP = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1);
 /** @param {HTMLCanvasElement} canvas @param {boolean} antialias */
 function makeRenderer(canvas, antialias) {
   // high-performance: on laptops with two GPUs (the XPS's GTX 1650 Ti) the browser draws on the stronger one.
   const r = new THREE.WebGLRenderer({ canvas, antialias, alpha: true, powerPreference: "high-performance" });
   r.setClearColor(0x000000, 0);
   r.outputColorSpace = THREE.SRGBColorSpace;
+  return r;
+}
+
+// The fighters' renderer: nothing under the floor shows (the map is drawn on its own canvas below, so it can't
+// hide it; Lissandra's ice goes down into the ground).
+/** @param {HTMLCanvasElement} canvas @param {boolean} antialias */
+function arenaRenderer(canvas, antialias) {
+  const r = makeRenderer(canvas, antialias);
+  r.clippingPlanes = [FLOOR_CLIP];
   return r;
 }
 
@@ -462,12 +479,12 @@ function loadProps() {
 
 // Scratch objects reused every frame instead of made anew.
 const TMP = { drift: new THREE.Vector3(), ndc: new THREE.Vector2(), ray: new THREE.Raycaster(), floor: new THREE.Plane(new THREE.Vector3(0, 1, 0), 0),
-  head: new THREE.Vector3(), seen: new Set(), o: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), dir: new THREE.Vector3() };
+  head: new THREE.Vector3(), seen: new Set(), dir: new THREE.Vector3(), scr: new THREE.Vector3() };
 
 const api = {
   ok: false,
   // Made by attach(); the other methods run only once it has (ok is true).
-  arena: /** @type {{ renderer: import("three").WebGLRenderer; scene: import("three").Scene; camera: import("three").OrthographicCamera }} */ (/** @type {unknown} */ (null)),
+  arena: /** @type {{ renderer: import("three").WebGLRenderer; scene: import("three").Scene; camera: import("three").PerspectiveCamera }} */ (/** @type {unknown} */ (null)),
   /** @type {Map<string, { actor: Actor; champ: string }>} */
   actors: new Map(),             // key -> {actor, champ}
   /** @type {Set<string>} */
@@ -476,62 +493,83 @@ const api = {
   preview: null,
   /** @type {{ role: string; start: number; n: number } | null} */
   lastPreview: null,
+  aa: true,
+  // Share of effect particles drawn (effects3d.js detail).
+  fxDetail: 1,
+  /** Where the 3D map is drawn once wanted. @type {HTMLCanvasElement | null} */
+  mapCanvas: null,
 
   // noAA: no antialiasing (a WebGL canvas keeps the choice it was made with). noMap: no 3D map
   // (low graphics). mapCanvas: where the map is drawn, under the page's 2D layer.
   /** @param {HTMLCanvasElement} arenaCanvas @param {boolean} noAA @param {HTMLCanvasElement | null} [mapCanvas] @param {boolean} [noMap] */
   attach(arenaCanvas, noAA, mapCanvas, noMap = noAA) {
     const low = noMap;
+    this.aa = !noAA;
+    this.mapCanvas = mapCanvas || null;
     try {
-      this.arena = { renderer: makeRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
-        camera: new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 100) };
-      this.arena.camera.position.set(0, 11, 11);
-      this.arena.camera.lookAt(0, 0, 0);
+      this.arena = { renderer: arenaRenderer(arenaCanvas, !noAA), scene: new THREE.Scene(),
+        camera: new THREE.PerspectiveCamera(GCAM.fov, 16 / 9, GCAM.near, GCAM.far) };
+      this.setView({ x: 0, y: 0, d: GCAM.zoomDefault, W: 16, H: 9 });
       this.ok = true;
     } catch (e) {
       this.ok = false;
     }
-    if (this.ok && mapCanvas && !low) {
-      try {
-        ground.renderer = makeRenderer(mapCanvas, false);
-        ground.scene = new THREE.Scene();
-        loadGround();
-      } catch (e) {
-        ground.renderer = null;
-      }
-    }
+    if (this.ok && !low) this.startMap();
     return this.ok;
   },
-  // Keeps the floor 16 units wide whatever the canvas shape.
-  /** @param {number} W @param {number} H */
-  fit(W, H) {
-    const camera = this.arena.camera, aspect = H / W;
-    if (camera.top === 8 * aspect) return;
-    camera.left = -8; camera.right = 8; camera.top = 8 * aspect; camera.bottom = -8 * aspect;
-    camera.updateProjectionMatrix();
+  // Starts loading the 3D map (attach leaves it out on the lowest graphics; drawGround starts it when wanted).
+  startMap() {
+    if (ground.renderer || !this.mapCanvas) return;
+    try {
+      ground.renderer = makeRenderer(this.mapCanvas, false);
+      ground.scene = new THREE.Scene();
+      loadGround();
+    } catch (e) {
+      ground.renderer = null;
+      this.mapCanvas = null;
+    }
   },
-  // Draws the map under the fight: (ox, oy) is where the lane's x = 0, y = 0 is on the canvas (device px)
-  // and k is px per game unit along the lane, as the page draws it. Returns false until the map is loaded
-  // (or when there is none), so the page draws its own plain lane instead.
-  /** @param {number} ox @param {number} oy @param {number} k @param {number} W @param {number} H */
-  drawGround(ox, oy, k, W, H, scale = 1) {
+  // The graphics step's 3D detail: antialiasing (fixed when a WebGL canvas is made, so a change swaps in a
+  // fresh canvas; the scene's models stay) and the share of effect particles drawn.
+  /** @param {boolean} aa @param {number} fx */
+  setDetail(aa, fx) {
+    this.fxDetail = fx;
+    if (effects) effects.detail = fx;
+    if (!this.ok || aa === this.aa) return;
+    const old = this.arena.renderer, canvas = old.domElement;
+    const fresh = /** @type {HTMLCanvasElement} */ (canvas.cloneNode(false));
+    try {
+      const r = arenaRenderer(fresh, aa);
+      canvas.replaceWith(fresh);
+      old.dispose();
+      this.arena.renderer = r;
+      this.aa = aa;
+    } catch (e) { /* keep the canvas there is */ }
+  },
+  // Points the camera: the game's camera looking at floor point (v.x, v.y) from v.d game units away, for a
+  // v.W x v.H canvas (the page's view, so its 2D layer and these 3D layers line up exactly).
+  /** @param {SimCamView} v */
+  setView(v) {
+    const camera = this.arena.camera, aspect = v.W / v.H, eye = GCAM.eye(v);
+    if (camera.aspect !== aspect) { camera.aspect = aspect; camera.updateProjectionMatrix(); }
+    camera.position.set(eye.x, eye.h, eye.y);
+    camera.lookAt(v.x, 0, v.y);
+    camera.updateMatrixWorld();
+  },
+  // Draws the map under the fight, through the camera setView pointed. Returns false until the map is loaded
+  // (or when there is none), so the page draws its own plain lane instead. scale < 1 draws fewer pixels.
+  /** @param {number} W @param {number} H */
+  drawGround(W, H, scale = 1) {
+    if (this.ok && !ground.renderer) this.startMap();
     if (!this.ok || !ground.root || !ground.renderer || !ground.scene || !(W > 0 && H > 0)) return false;
     const r = ground.renderer, rw = Math.round(W * scale), rh = Math.round(H * scale);
     if (r.domElement.width !== rw || r.domElement.height !== rh) r.setSize(rw, rh, false);
-    this.fit(W, H);
-    // The page's lane is a top-down drawing; the floor under it is seen at 45 degrees, so a game unit
-    // across the lane is longer on the floor than one along it, as for the fighters.
-    const o = this.toWorld(ox, oy, W, H, TMP.o), a = this.toWorld(ox + 1000 * k, oy, W, H, TMP.a), b = this.toWorld(ox, oy + 1000 * k, W, H, TMP.b);
-    const along = (a.x - o.x) / 1000;
-    const across = (b.z - o.z) / 1000;
-    ground.root.position.copy(o);
-    ground.root.scale.set(along, along, across);
-    // Props keep their own shape (the map is stretched across, as the page's lane is).
+    // The map file is in game units with the lane's x = 0, y = 0 where the fight's is: it stays put.
     const now = performance.now() / 1000, dt = ground.clock ? Math.min(0.1, now - ground.clock) : 0;
     ground.clock = now;
     for (const p of ground.props) {
-      p.obj.position.set(o.x + p.at.x * along, o.y, o.z + p.at.z * across);
-      p.obj.scale.setScalar(along * p.size);
+      p.obj.position.set(p.at.x, 0, p.at.z);
+      p.obj.scale.setScalar(p.size);
       p.mixer.update(dt);
     }
     r.render(ground.scene, this.arena.camera);
@@ -579,12 +617,13 @@ const api = {
     TMP.ndc.set((px / W) * 2 - 1, -(py / H) * 2 + 1);
     TMP.ray.setFromCamera(TMP.ndc, this.arena.camera);
     const p = out || new THREE.Vector3();
-    TMP.ray.ray.intersectPlane(TMP.floor, p);
+    // Above the horizon there is no floor: the point stays far out along the ray instead.
+    if (!TMP.ray.ray.intersectPlane(TMP.floor, p)) TMP.ray.ray.at(1e5, p).setY(0);
     return p;
   },
   /** @param {import("three").Vector3} v @param {number} W @param {number} H */
   toScreen(v, W, H) {
-    const p = v.clone().project(this.arena.camera);
+    const p = TMP.scr.copy(v).project(this.arena.camera);
     return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H };
   },
 
@@ -595,9 +634,9 @@ const api = {
   // fighters: [{key, champ, x, y, face: 1 | -1, dir?: {x, y}, role, t, loop, visible}] in device px.
   // Returns {key: {x, y}}, the point above each loaded model's head, so the 2D overlay can place HP bars.
   // scale < 1 renders the models smaller and lets the page stretch them (cheaper on slow devices).
-  // fx: this frame's ability effects (effects3d.js draw), unit: px per game unit.
-  /** @param {SimFighter[]} fighters @param {number} W @param {number} H @param {SimVfxPart[] | null} [fx] @param {number | null} [unit] */
-  frame(fighters, W, H, scale = 1, fx = null, unit = null) {
+  // fx: this frame's ability effects (effects3d.js draw).
+  /** @param {SimFighter[]} fighters @param {number} W @param {number} H @param {SimVfxPart[] | null} [fx] */
+  frame(fighters, W, H, scale = 1, fx = null) {
     /** @type {Record<string, SimPoint>} */
     const out = {};
     // A hidden page (another Simulator tab is open) has no size: every position would divide by 0.
@@ -606,7 +645,6 @@ const api = {
     const cw = renderer.domElement.width, ch = renderer.domElement.height;
     const rw = Math.round(W * scale), rh = Math.round(H * scale);
     if (cw !== rw || ch !== rh) renderer.setSize(rw, rh, false);
-    this.fit(W, H);
     const seen = TMP.seen;
     seen.clear();
     for (const f of fighters) {
@@ -632,11 +670,12 @@ const api = {
       // Facing: toward a screen direction when given (screen down is toward the camera), else left or right.
       // The screen direction is taken onto the floor, so a direction across the lane is as long as on the map.
       if (f.dir && (f.dir.x || f.dir.y)) {
-        const b = this.toWorld(f.x + f.dir.x, f.y + f.dir.y, W, H, TMP.dir);
+        const k = 8 / Math.hypot(f.dir.x, f.dir.y);  // a short step (a long one could pass the horizon)
+        const b = this.toWorld(f.x + f.dir.x * k, f.y + f.dir.y * k, W, H, TMP.dir);
         a.group.rotation.y = Math.atan2(b.x - a.group.position.x, b.z - a.group.position.z);
       } else a.group.rotation.y = f.face > 0 ? Math.PI / 2 : -Math.PI / 2;
-      // World units per game unit: the camera spans 16 world units across W px.
-      const g = (f.unit ? (f.unit * 16) / W : HEIGHT / 200) * (f.scale || 1);
+      // The world is in game units: a model stands at its in-game size wherever it is on screen.
+      const g = f.scale || 1;
       a.group.scale.setScalar(g);
       if (f.up) a.group.position.y += f.up * g;  // game units off the floor (knock-ups)
       let { role, t, loop, n } = f;
@@ -656,7 +695,7 @@ const api = {
     for (const [key, entry] of this.actors) if (!seen.has(key)) { scene.remove(entry.actor.group); this.actors.delete(key); }
     if (effects) {
       effects.scene = scene;
-      effects.draw(fx, scene, camera, (x, y, w, h, out) => this.toWorld(x, y, w, h, out), W, H, unit ? (unit * 16) / W : HEIGHT / 200);
+      effects.draw(fx, scene, camera, (x, y, w, h, out) => this.toWorld(x, y, w, h, out), W, H, 1);
     }
     renderer.render(scene, camera);
 

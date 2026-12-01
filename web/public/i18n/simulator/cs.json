@@ -298,5 +298,8 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistické souboje (rychlost útoků podle skutečných her, uhýbání dovednostem, nepřátelské schopnosti, které minou); 0: jednoduchý výpočet, využitá každá příležitost k útoku a každý zásah trefí",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "realistické Zhonya's: použito, jakmile je vidět, že Zdraví kleslo pod tento podíl maxima",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "realistické Zhonya's: sekundy od chvíle, kdy vidíte tak nízké Zdraví, do stisku (průměrně)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: plynulý čas; 30: serverové ticky League (akce začínají na ticku a ta, která skončí mezi ticky, se dokončí na dalším)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: plynulý čas; 30: serverové ticky League (akce začínají na ticku a ta, která skončí mezi ticky, se dokončí na dalším)",
+ "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "3D záznam běží na tomto zařízení pomalu. Režim výkonu vykreslí stejný souboj ve 2D.",
+ "Use Performance mode": "Použít režim výkonu",
+ "Close": "Zavřít"
 }
