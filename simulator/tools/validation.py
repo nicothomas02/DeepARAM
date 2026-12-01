@@ -13,6 +13,10 @@
 #
 #   python3 tools/validation.py report ./mayhem_sim analysis/validation.json [trials]
 #   python3 tools/validation.py history analysis/validation-history.json [commit ...]
+#   python3 tools/validation.py weekly ./mayhem_sim analysis/validation.json analysis/accuracy-weekly.json [trials]
+# weekly (.github/workflows/simulator-accuracy.yml, Nico 2026-11-30: watch drift as fixes land) writes the report and
+# adds one point per run to the weekly file: today's simulator against today's real data, so a move can come from
+# either side (a simulator change, or a new patch or new real builds); the point says which commit and patch it scored.
 # history checks out each commit into a scratch work tree, builds its simulator and scores it; with no commits it
 # replays the milestones listed in MILESTONES. Results are merged into the history file by commit.
 import json, math, os, random, statistics as st, subprocess, sys, tempfile, concurrent.futures as cf, datetime
@@ -147,6 +151,8 @@ def report(rows):
     # + the simulator underrates them (real share above the fit), - overrates them.
     out["underrated"] = [pick(d, r) for d, r in resid[::-1][:10] if d > 0]
     out["overrated"] = [pick(d, r) for d, r in resid[:10] if d < 0]
+    # Every champion's factor (real damage share over the role-adjusted fit's), for the owner's disagreement list.
+    out["factors"] = {r["champ"]: round(math.exp(d), 2) for d, r in sorted(resid, key=lambda dr: dr[1]["champ"])}
     return out
 
 
@@ -186,11 +192,92 @@ def history(out, commits):
     json.dump(hist, open(out, "w"), indent=1)
 
 
+def weekly_point(rep):
+    """The numbers the owner page tracks week to week (web/src/components/SimAccuracy.tsx)."""
+    commit = subprocess.run(["git", "-C", R, "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True).stdout.strip()
+    ra = rep["role_adjusted"]
+    return {"date": rep["date"], "commit": commit or None, "patch": rep["patch"], "n": rep["n"],
+            "spearman": rep["dps_vs_damage_share"]["rho"], "ci95": rep["dps_vs_damage_share"].get("ci95"),
+            "role_adjusted": ra["spearman"]["rho"], "mae_points": ra["mae_points"], "r2_log": ra["r2_log"],
+            "calibration_slope": ra["calibration_slope"],
+            "taken": rep["taken_vs_tank_share"]["rho"] if rep.get("taken_vs_tank_share") else None,
+            "win_gap": calibration_point(rep["date"])}
+
+
+def calibration_point(date):
+    """Held-out grade of the shared calibration (tools/calibration.py, run first by the weekly workflow): how often the
+    simulator, through the calibration, orders a champion's options the way real win rates do, on champions it was not
+    fitted on. None unless calibration.json was written today."""
+    p = os.path.join(R, "simulator", "analysis", "calibration.json")
+    if not os.path.exists(p):
+        return None
+    cal = json.load(open(p))
+    if cal.get("date") != date:
+        return None
+    h, s = cal["held_out"]["calibration"], cal["held_out"]["site_score"]
+    a = (cal["held_out"].get("augment") or {}).get("calibration") or {}
+    return {"direction_agreement": h["direction_agreement"], "direction_ci95": h.get("direction_ci95"),
+            "clear_pairs": h["clear_pairs"], "rank_agreement": h["rank_agreement"],
+            "calibration_slope": h["calibration_slope"], "error_points": h["error_points"],
+            "site_score_direction_agreement": s["direction_agreement"],
+            "augment": {k: a.get(k) for k in ("direction_agreement", "direction_ci95", "clear_pairs", "calibration_slope")}}
+
+
+# When the simulator is ready to lean on for build choices it makes alone (the overlay's augment advisor first;
+# Nico 2026-11-30). Proposed thresholds, pending Nico's OK: on augment pairs of champions the calibration was not
+# fitted on, the lower end of the 95% interval of right calls is at least READY_CALLS (clearly better than a coin
+# flip, by a margin), on at least READY_PAIRS clear pairs, with the gap sizes about right (calibration slope within
+# READY_SLOPE), in each of the last READY_WEEKS weekly points.
+READY_CALLS, READY_PAIRS, READY_SLOPE, READY_WEEKS = 0.60, 30, (0.5, 1.5), 2
+
+
+def readiness(points):
+    """Ready or not, with each check on the latest point, for the owner page and the overlay's advisor gate."""
+    def checks(p):
+        a = ((p.get("win_gap") or {}).get("augment")) or {}
+        ci, n, sl = a.get("direction_ci95"), a.get("clear_pairs") or 0, a.get("calibration_slope")
+        return {"calls": ci is not None and ci[0] >= READY_CALLS, "pairs": n >= READY_PAIRS,
+                "slope": sl is not None and READY_SLOPE[0] <= sl <= READY_SLOPE[1]}
+    last = points[-READY_WEEKS:]
+    ready = len(last) == READY_WEEKS and all(all(checks(p).values()) for p in last)
+    a = ((points[-1].get("win_gap") or {}).get("augment")) or {} if points else {}
+    return {"ready": ready, "checks": checks(points[-1]) if points else None, "latest": a,
+            "rule": {"calls_low_ci": READY_CALLS, "clear_pairs": READY_PAIRS, "slope": list(READY_SLOPE), "weeks": READY_WEEKS},
+            "status": "proposed"}
+
+
+FACTOR_OFF = 1.25  # damage share off by a quarter or more either way (the middle 50% of champions sit inside it)
+LIST_LEN = 20
+
+
+def disagreement_list(rep):
+    """Owner's disagreement list (Nico 2026-11-30): champions where the simulator and real games disagree, most
+    played first. Two kinds: damage share (the role-adjusted fit misses the real share by FACTOR_OFF or more) and build
+    calls (the shared calibration, held out, calls most of the champion's clear option pairs the wrong way). Games and
+    build calls come from calibration.json (public AramHex data, written the same day), damage share from this report."""
+    p = os.path.join(R, "simulator", "analysis", "calibration.json")
+    cal = json.load(open(p)) if os.path.exists(p) else {}
+    dis = cal.get("disagreements", {}) if cal.get("date") == rep["date"] else {}
+    rows = []
+    for c in sorted(set(rep.get("factors", {})) | set(dis)):
+        f, d = rep.get("factors", {}).get(c), dis.get(c) or {}
+        share_off = f is not None and (f >= FACTOR_OFF or f <= 1 / FACTOR_OFF)
+        calls_off = d.get("clear_pairs", 0) >= 3 and d["wrong_calls"] * 2 > d["clear_pairs"]
+        if share_off or calls_off:
+            rows.append({"champion": c, "games": d.get("games"), "damage_factor": f, "share_off": share_off,
+                         "clear_pairs": d.get("clear_pairs"), "wrong_calls": d.get("wrong_calls"), "calls_off": calls_off,
+                         "worst": d.get("worst")})
+    rows.sort(key=lambda r: (-(r["games"] or 0), r["champion"]))
+    return rows[:LIST_LEN]
+
+
 def main():
     mode = sys.argv[1]
     if mode == "history":
         history(sys.argv[2], sys.argv[3:] or MILESTONES); return
+    weekly = mode == "weekly"
     sim, out = os.path.abspath(sys.argv[2]), sys.argv[3]
+    wk = sys.argv.pop(4) if weekly else None
     trials = sys.argv[4] if len(sys.argv) > 4 else "300"
     rows = evaluate(sim, f"{R}/simulator/data", trials)
     rep = report(rows)
@@ -202,6 +289,23 @@ def main():
     rep["history_current"] = summary_row(rep)
     json.dump(rep, open(out, "w"), indent=1)
     print(json.dumps(summary_row(rep)), file=sys.stderr)
+    if weekly:
+        wh = json.load(open(wk)) if os.path.exists(wk) else {"points": []}
+        pt = weekly_point(rep)
+        wh["points"] = [p for p in wh["points"] if p["date"] != pt["date"]] + [pt]  # a rerun the same day replaces it
+        wh["points"].sort(key=lambda p: p["date"])
+        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep)}
+        wh["ready"] = readiness(wh["points"])
+        wh["note"] = ("Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores "
+                      "that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can "
+                      "come from a simulator change or from new real data. spearman: rank agreement of simulated damage "
+                      "per second with real damage share (1 = same order); role_adjusted: the same after a role term, "
+                      "scored leave-one-out; mae_points: that fit's average error in points of team damage share; "
+                      "taken: rank agreement of damage taken with real share of damage taken; win_gap: the shared calibration "
+                      "(tools/calibration.py) graded on champions it was not fitted on: direction_agreement on pairs of a "
+                      "champion's options whose real win-rate gap is clear, error_points its average miss in win-rate points, "
+                      "site_score_direction_agreement the current site score on the same pairs.")
+        json.dump(wh, open(wk, "w"), indent=1)
 
 
 if __name__ == "__main__":

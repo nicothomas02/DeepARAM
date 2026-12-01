@@ -257,7 +257,6 @@
  "Your simulated setup": "Tu configuración simulada",
  "Your simulated setup (PBE patch)": "Tu configuración simulada (parche del PBE)",
  "Your team": "Tu equipo",
- "Your team wins": "Gana tu equipo",
  "Your team's DPS": "DPS de tu equipo",
  "change": "cambiar",
  "unknown error": "error desconocido",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: tiempo continuo; 30: ticks del servidor de League (las acciones empiezan en un tick, y una que termina entre ticks se completa en el siguiente)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "La repetición en 3D va lenta en este dispositivo. El modo rendimiento muestra la misma pelea en 2D.",
  "Use Performance mode": "Usar modo rendimiento",
- "Close": "Cerrar"
+ "Close": "Cerrar",
+ "Wins this simulated fight": "Gana esta pelea simulada",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Una pelea de equipo simulada entre estas builds, no una predicción de la partida: las partidas reales dependen de mucho más."
 }

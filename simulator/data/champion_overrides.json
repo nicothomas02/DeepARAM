@@ -59,7 +59,13 @@
     "duration": 2.0,
     "amount": 0.4
    },
-   "why": "Tongue Lash only stuns at 3 An Acquired Taste stacks; otherwise slows"
+   "why": "Tongue Lash only stuns at 3 An Acquired Taste stacks; otherwise slows; Tongue Lash heals 10 to 50 (+5 to 7% missing Health) when it hits a champion (spell values BaseHeal, PercentHealthHealing; League wiki)",
+   "heal": {
+    "scaling": {
+     "const": 50
+    }
+   },
+   "heal_missing": "PercentHealthHealing"
   }
  },
  "Shyvana": {
@@ -178,8 +184,7 @@
    "hit_mults": {
     "BonusPoisonedDamage": 2
    },
-   "why": "Twin Fang is spammable (0.75s) and the target is always poisoned, so the bonus always applies; no self-heal: E heals only when it kills",
-   "heal": null
+   "why": "Twin Fang is spammable (0.75s) and the target is always poisoned, so the bonus always applies; Twin Fang heals Cassiopeia against poisoned targets (16% AP at rank 5, HealCalc; League wiki), so the parsed heal stays"
   }
  },
  "Vayne": {
@@ -672,6 +677,12 @@
     }
    },
    "why": "Precision Protocol resets the attack; Q1 and Q2 both land each cooldown. Q2 recast after 1.5s (QRampUpTime) deals the doubled bonus (QEmpoweredAmp 2, x2 more to offset the 0.5 second-number weight) and converts 36% + 4% per level (100% from 16) of it to true damage (wiki). The Q2 attack's own AD part stays a physical attack here, so true damage is slightly under-counted"
+  },
+  "W": {
+   "hit_heal": {
+    "OuterEdgeTooltip": "OuterConeHealingRatio"
+   },
+   "why": "Tactical Sweep's outer-cone bonus damage heals Camille for 100% of it against champions (spell value OuterConeHealingRatio; League wiki)"
   }
  },
  "Darius": {
@@ -685,8 +696,10 @@
    "hit_mults": {
     "HandleDamage": 0
    },
-   "why": "Decimate spins 0.75s before it hits; blade and handle damage are alternatives by distance, not both",
-   "spinning": true
+   "why": "Decimate spins 0.75s before it hits; blade and handle damage are alternatives by distance, not both; Decimate's blade heals 17% of missing Health per champion hit, 51% at most (spell values MissingHealthHeal, MissingHealPercent; League wiki)",
+   "spinning": true,
+   "heal_missing": "MissingHealthHeal",
+   "heal_missing_max": "MissingHealPercent"
   },
   "R": {
    "hit_mults": {
@@ -1047,7 +1060,10 @@
     "upfront": "PercentOfDamageAndShredUpfront",
     "ramp": "DurationOfDrainForTooltip"
    },
-   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
+   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for the damage it drains (League wiki)",
+   "hit_heal": {
+    "TotalPercentHPDamage": 1.0
+   }
   }
  },
  "MonkeyKing": {
@@ -1067,7 +1083,8 @@
  "Yorick": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)",
+   "heal_missing": "MissingHealthRatio"
   },
   "W": {
    "heal": null,
@@ -1176,6 +1193,15 @@
    "lock": 0,
    "why": "Crowstorm channels 1.5 seconds before the blink; the damage starts after the channel, not with it",
    "cast_time": 1.5
+  },
+  "W": {
+   "hit_heal": {
+    "DrainDamageCalc": "VampPercentage"
+   },
+   "hit_heal_pre": [
+    "DrainDamageCalc"
+   ],
+   "why": "Bountiful Harvest heals for 55% of its pre-mitigation damage to champions at rank 5 (spell value VampPercentage; League wiki)"
   }
  },
  "Xerath": {
@@ -1933,6 +1959,16 @@
    },
    "shield": null,
    "why": "Mantra cast modelled as Soulflare (RQ): a Q-style missile plus field; the root (RW) and shield (RE) belong to other mantra casts"
+  },
+  "E": {
+   "shield": {
+    "scaling": {
+     "const": 280.0,
+     "ap": 0.6
+    },
+    "duration": 2.5
+   },
+   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
   }
  },
  "Kennen": {
@@ -2432,8 +2468,7 @@
    "why": "Flap fires ~6 shots at the lowest-health nearby enemy"
   },
   "R": {
-   "heal": null,
-   "why": "no self-heal: R heals Smolder only if it lands on himself"
+   "why": "MMOOOMMMM!'s wave starts 600 units behind Smolder (MomDistBehindOffset) and heals him as it passes (League wiki), so the parsed heal stays"
   }
  },
  "Sona": {
@@ -2441,7 +2476,15 @@
    "hit_mults": {
     "TotalStaccatoDamage": 0
    },
-   "why": "Staccato is a Power Chord variant already covered by the passive"
+   "why": "Staccato is a Power Chord variant already covered by the passive; Hymn of Valor: allies in the 400 aura also deal 30 (+10% AP) magic damage on their next attack within 5 s (spell values BaseOnHitDamage 30, OnHitRatio 0.1, OnHitProcs 1; League wiki), counted in ally gain for the allies next to Sona",
+   "ally_buff": {
+    "onhit": {
+     "const": 30.0,
+     "ap": 0.1
+    },
+    "attacks": 1,
+    "allies": 0
+   }
   }
  },
  "Swain": {
@@ -2920,6 +2963,17 @@
     "duration": 0.5
    },
    "why": "Monsoon knocks enemies back briefly; the 3 s is its channel"
+  },
+  "E": {
+   "ally_buff": {
+    "ad": {
+     "const": 30.0,
+     "ap": 0.1
+    },
+    "duration": 5.0,
+    "allies": 1
+   },
+   "why": "Eye of the Storm: the shielded ally also gains 30 (+10% AP) Attack Damage for 5 s (spell values BonusAD 30, ADAPRatio 0.1, EmpowerDuration 5; League wiki), counted in ally gain"
   }
  },
  "Khazix": {
@@ -2969,7 +3023,16 @@
    "geometry": {
     "move": "dash"
    },
-   "why": "Jaws of the Beast held down makes Warwick leap with his target"
+   "why": "Jaws of the Beast held down makes Warwick leap with his target; Jaws of the Beast heals for 75% of its post-mitigation damage at rank 5 (spell value LifestealPercent; League wiki)",
+   "hit_heal": {
+    "BaseBiteDamage": "LifestealPercent"
+   }
+  },
+  "R": {
+   "hit_heal": {
+    "DamageCumulative": 1.0
+   },
+   "why": "Infinite Duress heals for 100% of the post-mitigation damage it deals (League wiki)"
   }
  },
  "Amumu": {
@@ -3403,6 +3466,26 @@
    "can_crit": true,
    "crits": true,
    "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
+  },
+  "W": {
+   "heal": {
+    "scaling": {
+     "const": 145,
+     "ap": 0.9
+    }
+   },
+   "heal_missing": "PercentHeal",
+   "cast_for_heal": true,
+   "why": "Remove Scurvy heals 45 to 145 (+90% AP) (+13% missing Health) (League wiki; spell values BaseHeal, PercentHeal); cast for its heal"
+  }
+ },
+ "Nilah": {
+  "R": {
+   "hit_heal": {
+    "DamagePerTickCalcTooltip": 0.2,
+    "DamageCalc": 0.2
+   },
+   "why": "Apotheosis heals Nilah for 20% (+10% per 100% crit chance, left out) of its post-mitigation damage to champions (ChampHealingPercent; League wiki)"
   }
  }
 }
