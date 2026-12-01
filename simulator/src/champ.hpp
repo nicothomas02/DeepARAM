@@ -381,6 +381,10 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
+    // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
+    double teamPeel = 0;
+    std::vector<std::string> teamPeelIds;
 };
 
 struct OptimizerSettings {

@@ -620,6 +620,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamFightScale = std::clamp(m["team_fight_scale"].asNumber(1.0), 0.05, 5.0);
     lib.rules.teamStagger = std::clamp(m["team_stagger"].asNumber(0.0), 0.0, 30.0);
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
+    lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
+    if (const auto& pc = m["team_peel_champions"]; pc.isArray())
+        for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
     if (const auto& tp = m["target_preference"]; tp.isObject())
         for (const auto& [att, row] : tp.obj)
             if (row.isObject())
@@ -6023,6 +6026,13 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
     std::vector<double> soak[2];
     for (int s = 0; s < 2; ++s)
         for (const auto& m : *sides[s].members) soak[s].push_back(m.kit->hasCn ? std::max(0.02, m.kit->cnTakenShare) : 0.2);
+    std::vector<bool> peelOf[2], carryOf[2];
+    for (int s = 0; s < 2; ++s)
+        for (const auto& m : *sides[s].members) {
+            const auto& ids = lib.rules.teamPeelIds;
+            peelOf[s].push_back(std::find(ids.begin(), ids.end(), m.kit->id) != ids.end());
+            carryOf[s].push_back(m.kit->role == "marksman" || m.kit->role == "mage");
+        }
     const double cap = 120;
     std::vector<double> lengths;
     std::vector<std::vector<TeamEvent>> timelines;
@@ -6076,6 +6086,19 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
                 for (size_t i = 0; i < up[s].size(); ++i)
                     if (in_(s, i))
                         pull[i] = fo > 0 ? std::pow(soak[s][i], 1 - fo) * std::pow(std::max(1e-9, dps[s][i] / std::max(1.0, hp[s][i])), fo) : soak[s][i];
+                if (lib.rules.teamPeel > 0) {
+                    // Peel: hits aimed at the carries land on a peel champion still up instead (split evenly).
+                    std::vector<size_t> peelers;
+                    for (size_t i = 0; i < up[s].size(); ++i)
+                        if (in_(s, i) && peelOf[s][i]) peelers.push_back(i);
+                    if (!peelers.empty())
+                        for (size_t i = 0; i < up[s].size(); ++i)
+                            if (in_(s, i) && carryOf[s][i] && !peelOf[s][i]) {
+                                const double moved = lib.rules.teamPeel * pull[i];
+                                pull[i] -= moved;
+                                for (size_t j : peelers) pull[j] += moved / static_cast<double>(peelers.size());
+                            }
+                }
                 for (size_t i = 0; i < up[s].size(); ++i) w += pull[i];
                 in[s].assign(up[s].size(), 0.0);
                 for (size_t i = 0; i < up[s].size(); ++i) {
