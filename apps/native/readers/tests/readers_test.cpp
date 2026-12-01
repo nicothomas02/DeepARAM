@@ -172,8 +172,17 @@ int main() {
       for (auto& e : got)
         if (e.kind == ReaderEvent::Kind::Chat && e.line.find("\"augments\":[1101]") != std::string::npos) chat = true;
     }
+    // the host ends the game while the reader threads run: the end event comes at once, in this call
+    rc.on_live("");
+    bool ended = false;
+    {
+      std::lock_guard<std::mutex> g(mu);
+      for (auto& e : got)
+        if (e.kind == ReaderEvent::Kind::Game && e.line.find("\"end\"") != std::string::npos) ended = true;
+    }
     rc.stop();
     CHECK(chat);
+    CHECK(ended);
   }
   return done("readers");
 }
