@@ -61,12 +61,12 @@
     "magic_missile": 0.1124
    },
    "vs_usual_best": {
-    "mean": -52.69852907458573,
-    "p95": -46.95963429360014,
-    "p95_lo": -48.37305804362126,
-    "p95_hi": -44.43401979640662,
-    "p50": -52.886582505862975,
-    "p5": -59.006984302607016,
+    "mean": -52.005005501934576,
+    "p95": -45.20345979948889,
+    "p95_lo": -46.76382774151106,
+    "p95_hi": -44.48562180419383,
+    "p50": -51.78896300788356,
+    "p5": -58.84088631555506,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 952.98,
-    "damage": 8803.566666666668,
-    "alive": 9.203166666666668,
+    "dps": 967.8433333333334,
+    "damage": 8870.466666666667,
+    "alive": 9.132666666666667,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3011.2
+    "mitigated": 2983.35
    },
    "theme": null,
    "approx_augments": [],
@@ -154,12 +154,12 @@
     "marksmage": 0.0183
    },
    "vs_usual_best": {
-    "mean": -21.6424536654107,
-    "p95": -13.351182056981203,
-    "p95_lo": -15.529495380241642,
-    "p95_hi": -11.113632495603342,
-    "p50": -21.943065545537433,
-    "p5": -29.308061201187485,
+    "mean": -21.511082247770297,
+    "p95": -11.91618278212574,
+    "p95_lo": -16.396780762144857,
+    "p95_hi": -11.408634481193635,
+    "p50": -21.583426197953603,
+    "p5": -28.688485313143897,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 1565.2083333333333,
-    "damage": 14680.333333333334,
-    "alive": 9.364166666666668,
+    "dps": 1568.0233333333333,
+    "damage": 14505.433333333332,
+    "alive": 9.2425,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3087.95
+    "mitigated": 3096.016666666667
    },
    "theme": null,
    "approx_augments": [],
@@ -668,9 +668,9 @@
    ],
    "augments": [
     "cruelty",
-    "ultimate_awakening",
+    "ultimate_revolution",
     "forged_by_the_master",
-    "ultimate_revolution"
+    "marksmage"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -687,9 +687,9 @@
     ],
     "augments": [
      "Cruelty",
-     "Ultimate Awakening",
+     "Ultimate Revolution",
      "Forged By The Master",
-     "Ultimate Revolution"
+     "Marksmage"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -711,25 +711,25 @@
    },
    "aug_pick": {
     "cruelty": 0.0061,
-    "ultimate_awakening": 0.0279,
+    "ultimate_revolution": 0.0351,
     "forged_by_the_master": 0.0477,
-    "ultimate_revolution": 0.0351
+    "marksmage": 0.0183
    },
    "vs_usual_best": {
-    "mean": -28.83693441631237,
-    "p95": -23.100759696121553,
-    "p95_lo": -25.062189054726357,
-    "p95_hi": -22.015292958671473,
-    "p50": -28.77041914651134,
-    "p5": -34.59247733004239,
+    "mean": -37.594585531235865,
+    "p95": -33.0400030742036,
+    "p95_lo": -33.124386022360476,
+    "p95_hi": -31.300996350813893,
+    "p50": -37.31240296705193,
+    "p5": -44.95377991642396,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3015.07,
-     "armor": 101.9,
-     "mr": 54.42,
-     "phys": 0.6,
-     "cc": 1.73,
+     "hp": 4837.32,
+     "armor": 153.43,
+     "mr": 81.38,
+     "phys": 0.43,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -742,13 +742,13 @@
     }
    },
    "raw": {
-    "dps": 1423.3183333333334,
-    "damage": 15402.066666666668,
-    "alive": 10.799833333333334,
-    "healing": 339.68333333333334,
+    "dps": 1254.35,
+    "damage": 13478.933333333332,
+    "alive": 10.693999999999999,
+    "healing": 333.45,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 4497.433333333333
+    "mitigated": 4451.866666666667
    },
    "theme": null,
    "approx_augments": [],

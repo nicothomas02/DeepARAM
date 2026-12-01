@@ -398,8 +398,8 @@
     "rite_of_ruin",
     "yuntal",
     "ludens",
-    "lord_dominiks",
-    "infinity_edge"
+    "infinity_edge",
+    "lord_dominiks"
    ],
    "augments": [
     "ultimate_awakening",
@@ -417,8 +417,8 @@
      "Rite of Ruin",
      "Yun Tal Wildarrows",
      "Luden's Echo",
-     "Lord Dominik's Regards",
-     "Infinity Edge"
+     "Infinity Edge",
+     "Lord Dominik's Regards"
     ],
     "augments": [
      "Ultimate Awakening",
@@ -435,16 +435,16 @@
     "rite_of_ruin",
     "yuntal",
     "ludens",
-    "lord_dominiks",
-    "infinity_edge"
+    "infinity_edge",
+    "lord_dominiks"
    ],
    "item_share": {
     "berserkers": 0,
     "rite_of_ruin": 0.0024,
     "yuntal": 0,
     "ludens": 0.0125,
-    "lord_dominiks": 0,
-    "infinity_edge": 0
+    "infinity_edge": 0,
+    "lord_dominiks": 0
    },
    "aug_pick": {
     "ultimate_awakening": 0.0275,

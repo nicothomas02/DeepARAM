@@ -666,17 +666,17 @@
     "botrk",
     "titanic",
     "heartsteel",
-    "riftmaker",
-    "liandrys"
+    "liandrys",
+    "steraks"
    ],
    "augments": [
     "gift_of_the_drowned",
     "goliath",
-    "escapade",
-    "zealot"
+    "forged_by_the_master",
+    "dive_bomber"
    ],
    "anvils": [
-    "shard_g_might",
+    "shard_g_swift",
     "shard_g_as"
    ],
    "names": {
@@ -685,17 +685,17 @@
      "Blade of The Ruined King",
      "Titanic Hydra",
      "Heartsteel",
-     "Riftmaker",
-     "Liandry's Torment"
+     "Liandry's Torment",
+     "Sterak's Gage"
     ],
     "augments": [
      "Gift of the Drowned",
      "Goliath",
-     "escAPADe",
-     "Zealot"
+     "Forged By The Master",
+     "Dive Bomber"
     ],
     "anvils": [
-     "Might shard (Gold)",
+     "Swiftness shard (Gold)",
      "Attack Speed shard (Gold)"
     ]
    },
@@ -703,37 +703,37 @@
     "botrk",
     "titanic",
     "heartsteel",
-    "riftmaker"
+    "steraks"
    ],
    "item_share": {
     "berserkers": 0,
     "botrk": 0.0084,
     "titanic": 0.0009,
     "heartsteel": 0.0037,
-    "riftmaker": 0.0032,
-    "liandrys": 0.3907
+    "liandrys": 0.3907,
+    "steraks": 0
    },
    "aug_pick": {
     "gift_of_the_drowned": 0.0184,
     "goliath": 0.0138,
-    "escapade": 0.0361,
-    "zealot": 0.0342
+    "forged_by_the_master": 0.035,
+    "dive_bomber": 0.0464
    },
    "vs_usual_best": {
-    "mean": 41.02886769244852,
-    "p95": 60.29860079731102,
-    "p95_lo": 55.06277011730811,
-    "p95_hi": 64.09051757888969,
-    "p50": 41.01105506064182,
-    "p5": 17.47667185069983,
+    "mean": 46.28045420853794,
+    "p95": 73.60838803171086,
+    "p95_lo": 66.34967719420695,
+    "p95_hi": 79.34382585545379,
+    "p50": 47.15037029086615,
+    "p5": 15.00048202063049,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 6272.57,
-     "armor": 161.48,
-     "mr": 98.73,
-     "phys": 0.77,
-     "cc": 1.73,
+     "hp": 6752.11,
+     "armor": 184.13,
+     "mr": 114.44,
+     "phys": 0.73,
+     "cc": 1.67,
      "size": 3.0
     },
     "all_situations": {
@@ -746,13 +746,13 @@
     }
    },
    "raw": {
-    "dps": 1517.5033333333333,
-    "damage": 16325.433333333332,
-    "alive": 10.713,
-    "healing": 1222.6,
+    "dps": 1579.01,
+    "damage": 15379.65,
+    "alive": 9.670333333333334,
+    "healing": 488.53333333333336,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 4364.1
+    "mitigated": 3623.9333333333334
    },
    "theme": null,
    "approx_augments": [],

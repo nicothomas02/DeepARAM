@@ -660,17 +660,17 @@
   "style:tank": {
    "items": [
     "sorcerers",
-    "rabadons",
+    "blackfire",
     "liandrys",
-    "riftmaker",
-    "bloodletters",
-    "winters_approach"
+    "abyssal_mask",
+    "winters_approach",
+    "riftmaker"
    ],
    "augments": [
     "cruelty",
     "forged_by_the_master",
-    "marksmage",
-    "ethereal_weapon"
+    "ultimate_awakening",
+    "thread_the_needle"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -679,17 +679,17 @@
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Rabadon's Deathcap",
+     "Blackfire Torch",
      "Liandry's Torment",
-     "Riftmaker",
-     "Bloodletter's Curse",
-     "Winter's Approach"
+     "Abyssal Mask",
+     "Winter's Approach",
+     "Riftmaker"
     ],
     "augments": [
      "Cruelty",
      "Forged By The Master",
-     "Marksmage",
-     "Ethereal Weapon"
+     "Ultimate Awakening",
+     "Thread the Needle"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -697,39 +697,39 @@
     ]
    },
    "off_meta_items": [
-    "riftmaker",
-    "bloodletters",
-    "winters_approach"
+    "abyssal_mask",
+    "winters_approach",
+    "riftmaker"
    ],
    "item_share": {
     "sorcerers": 0,
-    "rabadons": 0.7349,
+    "blackfire": 0.0523,
     "liandrys": 0.052,
-    "riftmaker": 0.0168,
-    "bloodletters": 0.0021,
-    "winters_approach": 0.0284
+    "abyssal_mask": 0.0028,
+    "winters_approach": 0.0284,
+    "riftmaker": 0.0168
    },
    "aug_pick": {
     "cruelty": 0.008,
     "forged_by_the_master": 0.0262,
-    "marksmage": 0.0223,
-    "ethereal_weapon": 0.0138
+    "ultimate_awakening": 0.0214,
+    "thread_the_needle": 0.0359
    },
    "vs_usual_best": {
-    "mean": -53.95306357733544,
-    "p95": -50.59397539244803,
-    "p95_lo": -51.23857154020474,
-    "p95_hi": -50.40317526634636,
-    "p50": -54.03813146541727,
-    "p5": -58.083248370938435,
+    "mean": -31.005403346617925,
+    "p95": -25.558201845787444,
+    "p95_lo": -26.36159103451202,
+    "p95_hi": -23.91153579409725,
+    "p50": -30.99102366488349,
+    "p5": -36.4869432941773,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 6153.58,
-     "armor": 178.21,
-     "mr": 99.66,
-     "phys": 0.3,
-     "cc": 2.13,
+     "hp": 3417.07,
+     "armor": 108.65,
+     "mr": 61.43,
+     "phys": 0.33,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -742,13 +742,13 @@
     }
    },
    "raw": {
-    "dps": 1068.7949999999998,
-    "damage": 11343.6,
-    "alive": 10.6,
-    "healing": 235.45,
+    "dps": 1601.0433333333335,
+    "damage": 19308.166666666668,
+    "alive": 12.086666666666668,
+    "healing": 481.8666666666667,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 4239.616666666667
+    "mitigated": 5626.233333333334
    },
    "theme": null,
    "approx_augments": [],

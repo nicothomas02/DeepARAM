@@ -61,12 +61,12 @@
     "recursion": 0.1118
    },
    "vs_usual_best": {
-    "mean": -50.13134095248627,
-    "p95": -46.47502018118217,
-    "p95_lo": -46.95207456900107,
-    "p95_hi": -44.69716775599129,
-    "p50": -50.17154569353474,
-    "p5": -54.44130571249215,
+    "mean": -50.23895996049585,
+    "p95": -46.57957636198796,
+    "p95_lo": -47.32867132867133,
+    "p95_hi": -44.60130718954248,
+    "p50": -50.37844772289929,
+    "p5": -54.37893010115737,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 1106.655,
-    "damage": 10379.1,
-    "alive": 9.398333333333333,
+    "dps": 1104.0483333333332,
+    "damage": 10346.483333333334,
+    "alive": 9.392166666666666,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3021.383333333333
+    "mitigated": 2987.5333333333333
    },
    "theme": null,
    "approx_augments": [],
@@ -154,18 +154,18 @@
     "jeweled_gauntlet": 0.0663
    },
    "vs_usual_best": {
-    "mean": -9.654418057758717,
-    "p95": -1.7063803788077148,
-    "p95_lo": -3.5900504316608295,
-    "p95_hi": 1.8069709685706759,
-    "p50": -10.931468531468536,
-    "p5": -16.62879294212005,
-    "win_share": 0.03333333333333333,
+    "mean": -9.649798161036273,
+    "p95": -2.017429193899789,
+    "p95_lo": -3.1437797111848798,
+    "p95_hi": 2.243726984670724,
+    "p50": -10.237762237762238,
+    "p5": -16.46771981510642,
+    "win_share": 0.05,
     "n": 120,
     "top_situations": {
-     "hp": 2999.53,
-     "armor": 109.1,
-     "mr": 58.21,
+     "hp": 3137.4,
+     "armor": 105.8,
+     "mr": 55.75,
      "phys": 0.6,
      "cc": 1.6,
      "size": 3.0
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 2006.1183333333333,
-    "damage": 19496.4,
-    "alive": 9.742166666666666,
+    "dps": 2006.0849999999998,
+    "damage": 19507.333333333332,
+    "alive": 9.749500000000001,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3099.2166666666667
+    "mitigated": 3071.5333333333333
    },
    "theme": null,
    "approx_augments": [],
@@ -197,8 +197,8 @@
     "sorcerers",
     "ludens",
     "void_staff",
-    "shadowflame",
     "rabadons",
+    "shadowflame",
     "lich_bane"
    ],
    "augments": [
@@ -216,8 +216,8 @@
      "Sorcerer's Shoes",
      "Luden's Echo",
      "Void Staff",
-     "Shadowflame",
      "Rabadon's Deathcap",
+     "Shadowflame",
      "Lich Bane"
     ],
     "augments": [
@@ -239,8 +239,8 @@
     "sorcerers": 0,
     "ludens": 0.0406,
     "void_staff": 0.1011,
-    "shadowflame": 0.3531,
     "rabadons": 0.3131,
+    "shadowflame": 0.3531,
     "lich_bane": 0.0117
    },
    "aug_pick": {
@@ -266,8 +266,8 @@
   "style:onhit": {
    "items": [
     "sorcerers",
-    "malignance",
-    "gunblade",
+    "ludens",
+    "rageblade",
     "nashors",
     "statikk",
     "botrk"
@@ -285,8 +285,8 @@
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Malignance",
-     "Hextech Gunblade",
+     "Luden's Echo",
+     "Guinsoo's Rageblade",
      "Nashor's Tooth",
      "Statikk Shiv",
      "Blade of The Ruined King"
@@ -303,15 +303,16 @@
     ]
    },
    "off_meta_items": [
-    "gunblade",
+    "ludens",
+    "rageblade",
     "nashors",
     "statikk",
     "botrk"
    ],
    "item_share": {
     "sorcerers": 0,
-    "malignance": 0.1655,
-    "gunblade": 0.0015,
+    "ludens": 0.0406,
+    "rageblade": 0.0003,
     "nashors": 0.0225,
     "statikk": 0.0031,
     "botrk": 0.0056
@@ -323,20 +324,20 @@
     "adapt": 0.0596
    },
    "vs_usual_best": {
-    "mean": -33.738384950554064,
-    "p95": -27.395735205960435,
-    "p95_lo": -28.9037269791394,
-    "p95_hi": -24.96732026143791,
-    "p50": -34.26075562349858,
-    "p5": -38.69050642556001,
+    "mean": -33.53084248893311,
+    "p95": -25.513498968517357,
+    "p95_lo": -28.510983844773065,
+    "p95_hi": -25.250492420998548,
+    "p50": -34.25986102084687,
+    "p5": -38.710824401889575,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3699.5,
-     "armor": 115.77,
-     "mr": 60.76,
-     "phys": 0.53,
-     "cc": 2.0,
+     "hp": 3015.07,
+     "armor": 101.9,
+     "mr": 54.42,
+     "phys": 0.6,
+     "cc": 1.73,
      "size": 3.0
     },
     "all_situations": {
@@ -349,13 +350,13 @@
     }
    },
    "raw": {
-    "dps": 1470.0483333333332,
-    "damage": 15179.483333333334,
-    "alive": 10.336666666666668,
-    "healing": 798.6333333333333,
+    "dps": 1474.3866666666665,
+    "damage": 13173.35,
+    "alive": 8.964333333333334,
+    "healing": 61.81666666666667,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3229.616666666667
+    "mitigated": 2564.4166666666665
    },
    "theme": null,
    "approx_augments": [],

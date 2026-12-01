@@ -61,20 +61,20 @@
     "recursion": 0.117
    },
    "vs_usual_best": {
-    "mean": -42.89730910236251,
-    "p95": -37.11376404494381,
-    "p95_lo": -38.05983235717042,
-    "p95_hi": -36.879593847086454,
-    "p50": -43.696507890650395,
-    "p5": -47.28010727358388,
+    "mean": -44.38762788361423,
+    "p95": -40.47817424379642,
+    "p95_lo": -41.91481711502632,
+    "p95_hi": -39.992789958378395,
+    "p50": -44.72540900142556,
+    "p5": -47.644668935983304,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3422.33,
-     "armor": 146.34,
-     "mr": 87.3,
-     "phys": 0.6,
-     "cc": 1.67,
+     "hp": 4759.17,
+     "armor": 149.25,
+     "mr": 88.53,
+     "phys": 0.47,
+     "cc": 2.0,
      "size": 3.0
     },
     "all_situations": {
@@ -154,20 +154,20 @@
     "hand_of_baron": 0.0055
    },
    "vs_usual_best": {
-    "mean": -2.2362695325949793,
-    "p95": 4.250518577823059,
-    "p95_lo": 3.305219968087525,
-    "p95_hi": 5.0543107940197896,
-    "p50": -2.556629528517662,
-    "p5": -9.489099028106118,
-    "win_share": 0.23333333333333334,
+    "mean": -4.727190903222502,
+    "p95": 1.114951499609762,
+    "p95_lo": -0.8298181315261721,
+    "p95_hi": 1.8140853824340608,
+    "p50": -5.228957254543609,
+    "p5": -9.625544074160208,
+    "win_share": 0.08333333333333333,
     "n": 120,
     "top_situations": {
-     "hp": 3771.74,
-     "armor": 129.59,
-     "mr": 84.61,
-     "phys": 0.37,
-     "cc": 1.8,
+     "hp": 4688.67,
+     "armor": 142.23,
+     "mr": 93.94,
+     "phys": 0.27,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -199,7 +199,7 @@
     "rabadons",
     "void_staff",
     "shadowflame",
-    "malignance"
+    "blackfire"
    ],
    "augments": [
     "ultimate_awakening",
@@ -208,7 +208,7 @@
     "eureka"
    ],
    "anvils": [
-    "shard_g_mpen",
+    "shard_g_crit",
     "shard_g_mpen"
    ],
    "names": {
@@ -218,7 +218,7 @@
      "Rabadon's Deathcap",
      "Void Staff",
      "Shadowflame",
-     "Malignance"
+     "Blackfire Torch"
     ],
     "augments": [
      "Ultimate Awakening",
@@ -227,18 +227,20 @@
      "Eureka"
     ],
     "anvils": [
-     "Magic Penetration shard (Gold)",
+     "Critical shard (Gold)",
      "Magic Penetration shard (Gold)"
     ]
    },
-   "off_meta_items": [],
+   "off_meta_items": [
+    "blackfire"
+   ],
    "item_share": {
     "sorcerers": 0,
     "ludens": 0.7741,
     "rabadons": 0.7134,
     "void_staff": 0.4218,
     "shadowflame": 0.8723,
-    "malignance": 0.1225
+    "blackfire": 0.0374
    },
    "aug_pick": {
     "ultimate_awakening": 0.032,
@@ -248,13 +250,13 @@
    },
    "vs_usual_best": null,
    "raw": {
-    "dps": 2812.258333333333,
-    "damage": 24788.116666666665,
-    "alive": 8.8195,
+    "dps": 2886.4866666666667,
+    "damage": 25571.966666666667,
+    "alive": 8.874166666666667,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 2714.883333333333
+    "mitigated": 2776.2833333333333
    },
    "theme": null,
    "approx_augments": [],
@@ -320,20 +322,20 @@
     "marksmage": 0.0222
    },
    "vs_usual_best": {
-    "mean": -44.82716797006272,
-    "p95": -38.21065122801971,
-    "p95_lo": -39.568749298094566,
-    "p95_hi": -36.784015898928246,
-    "p50": -45.37747862470438,
-    "p5": -50.9846895644823,
+    "mean": -46.27858669142488,
+    "p95": -41.8347343589062,
+    "p95_lo": -43.199518774140444,
+    "p95_hi": -39.81225261830538,
+    "p50": -46.76404227526422,
+    "p5": -50.65700376999378,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3029.2,
-     "armor": 102.72,
-     "mr": 54.05,
+     "hp": 3471.1,
+     "armor": 115.45,
+     "mr": 60.16,
      "phys": 0.47,
-     "cc": 1.8,
+     "cc": 1.93,
      "size": 3.0
     },
     "all_situations": {
@@ -362,11 +364,11 @@
   "style:crit": {
    "items": [
     "sorcerers",
-    "malignance",
+    "ludens",
     "infinity_edge",
     "lord_dominiks",
     "essence_reaver",
-    "stormrazor"
+    "collector"
    ],
    "augments": [
     "jeweled_gauntlet",
@@ -381,11 +383,11 @@
    "names": {
     "items": [
      "Sorcerer's Shoes",
-     "Malignance",
+     "Luden's Echo",
      "Infinity Edge",
      "Lord Dominik's Regards",
      "Essence Reaver",
-     "Stormrazor"
+     "The Collector"
     ],
     "augments": [
      "Jeweled Gauntlet",
@@ -402,15 +404,15 @@
     "infinity_edge",
     "lord_dominiks",
     "essence_reaver",
-    "stormrazor"
+    "collector"
    ],
    "item_share": {
     "sorcerers": 0,
-    "malignance": 0.1225,
+    "ludens": 0.7741,
     "infinity_edge": 0.0129,
     "lord_dominiks": 0.0015,
     "essence_reaver": 0.0022,
-    "stormrazor": 0.002
+    "collector": 0.0025
    },
    "aug_pick": {
     "jeweled_gauntlet": 0.1354,
@@ -419,20 +421,20 @@
     "archmage": 0.0528
    },
    "vs_usual_best": {
-    "mean": -31.590171589085724,
-    "p95": -23.441938764773962,
-    "p95_lo": -24.797128589263416,
-    "p95_hi": -19.894249834765375,
-    "p50": -33.46119469685684,
-    "p5": -37.77393527045822,
+    "mean": -32.41424232373973,
+    "p95": -26.288715812352837,
+    "p95_lo": -27.218644788023415,
+    "p95_hi": -24.466535807003098,
+    "p50": -32.692994641794,
+    "p5": -37.849721525583824,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3055.67,
-     "armor": 108.24,
-     "mr": 59.51,
-     "phys": 0.6,
-     "cc": 1.67,
+     "hp": 3071.67,
+     "armor": 106.24,
+     "mr": 54.99,
+     "phys": 0.4,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -445,13 +447,13 @@
     }
    },
    "raw": {
-    "dps": 1923.7316666666666,
-    "damage": 16601.6,
-    "alive": 8.660333333333334,
+    "dps": 1952.5816666666665,
+    "damage": 16894.083333333332,
+    "alive": 8.681166666666666,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 2639.7
+    "mitigated": 2662.25
    },
    "theme": null,
    "approx_augments": [],
@@ -519,12 +521,12 @@
     "back_to_basics": 0.011
    },
    "vs_usual_best": {
-    "mean": -34.955214190004305,
-    "p95": -24.788866857604464,
-    "p95_lo": -25.682740324594246,
-    "p95_hi": -19.74590105756264,
-    "p50": -35.90349000221352,
-    "p5": -44.40174558718165,
+    "mean": -36.73468620672521,
+    "p95": -28.38253939503713,
+    "p95_lo": -32.3520050922979,
+    "p95_hi": -22.71888456018043,
+    "p50": -37.31398126033437,
+    "p5": -43.00054897655086,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -618,20 +620,20 @@
     "jeweled_gauntlet": 0.1354
    },
    "vs_usual_best": {
-    "mean": -32.13767176329536,
-    "p95": -19.052503609148243,
-    "p95_lo": -21.920960840015812,
-    "p95_hi": -17.224792538738342,
-    "p50": -33.49843587069864,
-    "p5": -41.54418674585574,
+    "mean": -34.01350270353338,
+    "p95": -23.944796665382317,
+    "p95_lo": -25.860493451111786,
+    "p95_hi": -22.55264185515604,
+    "p50": -34.69361104763148,
+    "p5": -41.71521955378713,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3029.2,
-     "armor": 102.72,
-     "mr": 54.05,
+     "hp": 3013.47,
+     "armor": 106.12,
+     "mr": 56.99,
      "phys": 0.47,
-     "cc": 1.8,
+     "cc": 1.67,
      "size": 3.0
     },
     "all_situations": {
@@ -718,20 +720,20 @@
     "twin_fire": 0.04
    },
    "vs_usual_best": {
-    "mean": -35.18725091710585,
-    "p95": -26.958898198424976,
-    "p95_lo": -28.436151930698284,
-    "p95_hi": -25.95130388504524,
-    "p50": -35.94562794154075,
-    "p5": -42.324214334162335,
+    "mean": -36.89840483526957,
+    "p95": -30.8153111991065,
+    "p95_lo": -33.12907392388333,
+    "p95_hi": -29.017155355068002,
+    "p50": -37.522674267945064,
+    "p5": -42.04029082096336,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3029.2,
-     "armor": 102.72,
-     "mr": 54.05,
-     "phys": 0.47,
-     "cc": 1.8,
+     "hp": 2933.6,
+     "armor": 105.74,
+     "mr": 56.6,
+     "phys": 0.4,
+     "cc": 1.87,
      "size": 3.0
     },
     "all_situations": {
@@ -758,5 +760,5 @@
    "verdict": "behind"
   }
  },
- "noise_floor_p95": 11.824827879906309
+ "noise_floor_p95": 11.421082194345633
 }

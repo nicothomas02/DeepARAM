@@ -1350,25 +1350,25 @@
   "Amumu": {
    "id": 32,
    "role": "tank",
-   "noise": 7.4,
+   "noise": 4.9,
    "usual": {
     "items": [
      3111,
      3157,
+     3084,
      6653,
      3748,
-     4633,
-     8010
+     2502
     ],
     "augments": [
-     1025,
      1349,
-     1323,
-     1041
+     1045,
+     1025,
+     2127
     ],
     "anvils": [
      "Armor",
-     "Critical"
+     "Magic Penetration"
     ]
    },
    "styles": [
@@ -1377,85 +1377,82 @@
      "items": [
       3111,
       3157,
-      6333,
+      4633,
       3135,
       6653,
-      123430
+      8010
      ],
      "augments": [
+      1045,
       1025,
-      1004,
-      1058,
-      1054
+      2127,
+      1004
      ],
      "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
+      "Ability Haste",
+      "Unbreakable"
      ],
-     "mean": 4.1,
-     "best": 13.5,
-     "bestLow": 12.1,
-     "wins": 0.717,
-     "verdict": "high-ceiling",
+     "mean": 12.9,
+     "best": 28.3,
+     "bestLow": 23.9,
+     "wins": 0.917,
+     "verdict": "tech",
      "flags": [],
      "cues": [
-      "tanky",
-      "ap-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      6333,
-      123430
+      8010
      ]
     },
     {
      "style": "onhit",
      "items": [
       3111,
-      3748,
+      6333,
       3115,
-      3091,
       3153,
-      2510
+      3124,
+      3302
      ],
      "augments": [
       1344,
-      1054,
-      1129,
-      2127
+      1025,
+      2127,
+      1054
      ],
      "anvils": [
-      "Health",
+      "Lethality",
       "Critical"
      ],
-     "mean": 4.1,
-     "best": 13.3,
-     "bestLow": 10.3,
-     "wins": 0.683,
+     "mean": 7.3,
+     "best": 26.5,
+     "bestLow": 20.2,
+     "wins": 0.75,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "low-armor",
-      "ap-heavy"
+      "tanky"
      ],
      "usual": false,
      "rare": [
-      3748,
+      6333,
       3115,
-      3091,
       3153,
-      2510
+      3124,
+      3302
      ]
     },
     {
      "style": "fighter",
      "items": [
-      3111,
+      3006,
       3153,
       6333,
+      3078,
       3748,
-      3071,
-      3078
+      3073
      ],
      "augments": [
       1041,
@@ -1464,72 +1461,71 @@
       1181
      ],
      "anvils": [
-      "Lethality",
-      "Lethality"
+      "Swiftness",
+      "Attack Speed"
      ],
-     "mean": -3.6,
-     "best": 4.2,
-     "bestLow": 2.5,
-     "wins": 0.267,
-     "verdict": "close",
+     "mean": 4.6,
+     "best": 13.8,
+     "bestLow": 13.6,
+     "wins": 0.717,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "tanky"
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
       3153,
       6333,
+      3078,
       3748,
-      3071,
-      3078
+      3073
      ]
     },
     {
      "style": "crit",
      "items": [
-      3006,
+      3020,
       6333,
       123430,
       3036,
-      3031,
+      3046,
       3032
      ],
      "augments": [
-      1054,
       1004,
-      1025,
-      1019
+      1054,
+      1019,
+      1129
      ],
      "anvils": [
-      "Attack Speed",
-      "Magic Resist"
+      "Ability Power",
+      "Swiftness"
      ],
-     "mean": -4.9,
-     "best": 4.0,
-     "bestLow": 0.9,
-     "wins": 0.133,
-     "verdict": "close",
+     "mean": 2.2,
+     "best": 13.3,
+     "bestLow": 11.3,
+     "wins": 0.517,
+     "verdict": "high-ceiling",
      "flags": [],
      "cues": [
-      "tanky",
-      "ap-heavy"
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
       6333,
       123430,
       3036,
-      3031,
+      3046,
       3032
      ]
     },
     {
      "style": "lethality",
      "items": [
-      3111,
-      6653,
-      6692,
+      3006,
+      3153,
+      126697,
       6694,
       6676,
       6698
@@ -1542,20 +1538,19 @@
      ],
      "anvils": [
       "Lethality",
-      "Critical"
+      "Lethality"
      ],
-     "mean": -17.5,
-     "best": -12.3,
-     "bestLow": -14.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [
-      "gives up its role job"
-     ],
+     "mean": -3.2,
+     "best": 4.2,
+     "bestLow": 3.5,
+     "wins": 0.267,
+     "verdict": "close",
+     "flags": [],
      "cues": [],
      "usual": false,
      "rare": [
-      6692,
+      3153,
+      126697,
       6694,
       6676,
       6698
@@ -1958,26 +1953,26 @@
     {
      "style": "lethality",
      "items": [
-      3006,
+      3020,
       3089,
-      6698,
-      126697,
-      6694,
-      3179
+      3179,
+      6696,
+      6676,
+      6694
      ],
      "augments": [
       1205,
+      1048,
       1129,
-      1029,
-      2127
+      1029
      ],
      "anvils": [
       "Might",
       "Might"
      ],
-     "mean": -40.4,
-     "best": -28.2,
-     "bestLow": -32.2,
+     "mean": -39.8,
+     "best": -26.1,
+     "bestLow": -29.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -1988,10 +1983,10 @@
      ],
      "usual": false,
      "rare": [
-      6698,
-      126697,
-      6694,
-      3179
+      3179,
+      6696,
+      6676,
+      6694
      ]
     }
    ]
@@ -2636,17 +2631,17 @@
      ],
      "augments": [
       1048,
-      1004,
       1389,
+      1004,
       1097
      ],
      "anvils": [
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -31.7,
-     "best": -27.3,
-     "bestLow": -27.9,
+     "mean": -32.3,
+     "best": -27.4,
+     "bestLow": -29.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2662,13 +2657,13 @@
   "Aurora": {
    "id": 893,
    "role": "mage",
-   "noise": 16.1,
+   "noise": 15.7,
    "usual": {
     "items": [
      3020,
      3135,
      3089,
-     3118,
+     6655,
      4645,
      3100
     ],
@@ -2704,14 +2699,15 @@
       "Attack Speed",
       "Lethality"
      ],
-     "mean": -24.7,
-     "best": -12.3,
-     "bestLow": -14.5,
+     "mean": -24.1,
+     "best": -12.8,
+     "bestLow": -13.5,
      "wins": 0.0,
      "verdict": "close",
      "flags": [],
      "cues": [
-      "tanky"
+      "tanky",
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
@@ -2742,9 +2738,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -28.9,
-     "best": -23.1,
-     "bestLow": -25.5,
+     "mean": -28.3,
+     "best": -22.6,
+     "bestLow": -24.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2780,9 +2776,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -31.3,
-     "best": -23.9,
-     "bestLow": -26.8,
+     "mean": -30.7,
+     "best": -23.5,
+     "bestLow": -26.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2818,9 +2814,9 @@
       "Might",
       "Magic Penetration"
      ],
-     "mean": -34.2,
-     "best": -29.0,
-     "bestLow": -30.4,
+     "mean": -33.6,
+     "best": -27.7,
+     "bestLow": -29.7,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -2858,9 +2854,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -40.9,
-     "best": -31.0,
-     "bestLow": -34.6,
+     "mean": -40.3,
+     "best": -30.6,
+     "bestLow": -34.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -3549,25 +3545,25 @@
   "Blitzcrank": {
    "id": 53,
    "role": "tank",
-   "noise": 4.3,
+   "noise": 8.2,
    "usual": {
     "items": [
-     3006,
+     3111,
+     3107,
      3748,
-     3084,
-     3153,
      6653,
-     2502
+     3119,
+     4633
     ],
     "augments": [
      1025,
      2127,
-     1181,
-     1041
+     1349,
+     1323
     ],
     "anvils": [
-     "Attack Speed",
-     "Lethality"
+     "Magic Penetration",
+     "Magic Penetration"
     ]
    },
    "styles": [
@@ -3578,8 +3574,8 @@
       3091,
       3153,
       3124,
-      2510,
-      3115
+      3115,
+      2510
      ],
      "augments": [
       1025,
@@ -3591,14 +3587,12 @@
       "Swiftness",
       "Swiftness"
      ],
-     "mean": 19.5,
-     "best": 33.6,
-     "bestLow": 30.1,
-     "wins": 1.0,
+     "mean": 18.6,
+     "best": 40.1,
+     "bestLow": 34.2,
+     "wins": 0.933,
      "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
       "tanky",
       "ad-heavy"
@@ -3611,54 +3605,14 @@
      ]
     },
     {
-     "style": "crit",
-     "items": [
-      3006,
-      3031,
-      3036,
-      6333,
-      3032,
-      3046
-     ],
-     "augments": [
-      1025,
-      1349,
-      1054,
-      1129
-     ],
-     "anvils": [
-      "Lethality",
-      "Lethality"
-     ],
-     "mean": 12.6,
-     "best": 25.9,
-     "bestLow": 22.6,
-     "wins": 0.933,
-     "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3031,
-      3036,
-      6333,
-      3032,
-      3046
-     ]
-    },
-    {
      "style": "lethality",
      "items": [
       3111,
       6673,
+      6692,
       6698,
       6694,
-      3814,
-      3142
+      126697
      ],
      "augments": [
       1349,
@@ -3667,67 +3621,62 @@
       1389
      ],
      "anvils": [
-      "Attack Damage",
+      "Lethality",
       "Lethality"
      ],
-     "mean": 11.1,
-     "best": 20.7,
-     "bestLow": 20.0,
-     "wins": 0.883,
+     "mean": 12.3,
+     "best": 25.5,
+     "bestLow": 25.2,
+     "wins": 0.933,
      "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
+     "flags": [],
+     "cues": [],
      "usual": false,
      "rare": [
       6673,
+      6692,
       6698,
       6694,
-      3814,
-      3142
+      126697
      ]
     },
     {
-     "style": "fighter",
+     "style": "crit",
      "items": [
-      3006,
+      3111,
       3153,
-      6631,
-      3071,
-      3078,
-      3181
+      3036,
+      6673,
+      3046,
+      3032
      ],
      "augments": [
-      2127,
       1025,
       1349,
-      1181
+      2127,
+      1054
      ],
      "anvils": [
-      "Swiftness",
+      "Lethality",
       "Lethality"
      ],
-     "mean": 2.3,
-     "best": 9.1,
-     "bestLow": 7.9,
-     "wins": 0.717,
+     "mean": 5.4,
+     "best": 21.8,
+     "bestLow": 15.5,
+     "wins": 0.733,
      "verdict": "high-ceiling",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
+      "tanky",
       "ad-heavy"
      ],
      "usual": false,
      "rare": [
       3153,
-      6631,
-      3071,
-      3078,
-      3181
+      3036,
+      6673,
+      3046,
+      3032
      ]
     },
     {
@@ -3741,8 +3690,8 @@
       3302
      ],
      "augments": [
-      1025,
       2127,
+      1025,
       1181,
       2009
      ],
@@ -3750,14 +3699,12 @@
       "Attack Speed",
       "Lethality"
      ],
-     "mean": -6.0,
-     "best": 5.7,
-     "bestLow": 3.0,
-     "wins": 0.183,
+     "mean": -6.8,
+     "best": 8.1,
+     "bestLow": 5.6,
+     "wins": 0.167,
      "verdict": "close",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
       "tanky",
       "ap-heavy"
@@ -3769,6 +3716,45 @@
       6672,
       3124,
       3302
+     ]
+    },
+    {
+     "style": "fighter",
+     "items": [
+      3020,
+      3181,
+      3153,
+      6631,
+      3071,
+      3078
+     ],
+     "augments": [
+      1025,
+      2127,
+      1349,
+      1181
+     ],
+     "anvils": [
+      "Swiftness",
+      "Swiftness"
+     ],
+     "mean": -8.9,
+     "best": -0.1,
+     "bestLow": -2.8,
+     "wins": 0.05,
+     "verdict": "close",
+     "flags": [],
+     "cues": [
+      "tanky",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3181,
+      3153,
+      6631,
+      3071,
+      3078
      ]
     }
    ]
@@ -8791,9 +8777,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -17.5,
-     "best": -13.6,
-     "bestLow": -14.3,
+     "mean": -17.4,
+     "best": -13.5,
+     "bestLow": -14.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -9665,43 +9651,6 @@
    },
    "styles": [
     {
-     "style": "tank",
-     "items": [
-      3020,
-      2503,
-      6653,
-      8010,
-      4633,
-      8020
-     ],
-     "augments": [
-      1323,
-      1349,
-      2127,
-      1088
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -28.8,
-     "best": -23.1,
-     "bestLow": -25.1,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      8020
-     ]
-    },
-    {
      "style": "onhit",
      "items": [
       3006,
@@ -9776,6 +9725,39 @@
       3072,
       3074,
       6333
+     ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3020,
+      2503,
+      6653,
+      8010,
+      4633,
+      8020
+     ],
+     "augments": [
+      1323,
+      1088,
+      2127,
+      1129
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -37.6,
+     "best": -33.0,
+     "bestLow": -33.1,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [],
+     "usual": false,
+     "rare": [
+      4633,
+      8020
      ]
     },
     {
@@ -13141,7 +13123,7 @@
   "Kassadin": {
    "id": 38,
    "role": "assassin",
-   "noise": 8.3,
+   "noise": 8.9,
    "usual": {
     "items": [
      3020,
@@ -13159,7 +13141,7 @@
     ],
     "anvils": [
      "Ability Power",
-     "Ability Power"
+     "Magic Penetration"
     ]
    },
    "styles": [
@@ -13183,16 +13165,13 @@
       "Lethality",
       "Attack Speed"
      ],
-     "mean": -20.7,
-     "best": -9.8,
-     "bestLow": -12.0,
+     "mean": -19.5,
+     "best": -9.0,
+     "bestLow": -11.1,
      "wins": 0.017,
      "verdict": "behind",
      "flags": [],
-     "cues": [
-      "tanky",
-      "ad-heavy"
-     ],
+     "cues": [],
      "usual": false,
      "rare": [
       3153,
@@ -13221,15 +13200,13 @@
       "Lethality",
       "Lethality"
      ],
-     "mean": -30.1,
-     "best": -22.5,
-     "bestLow": -24.5,
+     "mean": -29.0,
+     "best": -21.8,
+     "bestLow": -23.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
-     "cues": [
-      "ap-heavy"
-     ],
+     "cues": [],
      "usual": false,
      "rare": [
       3036,
@@ -13259,9 +13236,9 @@
       "Attack Speed",
       "Lethality"
      ],
-     "mean": -34.3,
-     "best": -23.9,
-     "bestLow": -25.7,
+     "mean": -33.3,
+     "best": -23.4,
+     "bestLow": -25.0,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -13282,10 +13259,10 @@
      "style": "tank",
      "items": [
       3020,
-      3135,
       6653,
-      8010,
+      3135,
       4633,
+      8010,
       3116
      ],
      "augments": [
@@ -13298,9 +13275,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -40.4,
+     "mean": -39.9,
      "best": -33.8,
-     "bestLow": -35.3,
+     "bestLow": -35.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -13334,9 +13311,9 @@
       "Lethality",
       "Magic Resist"
      ],
-     "mean": -44.8,
-     "best": -36.6,
-     "bestLow": -39.3,
+     "mean": -44.0,
+     "best": -37.0,
+     "bestLow": -38.9,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -14892,30 +14869,31 @@
      "items": [
       3020,
       3118,
-      3089,
       3135,
-      4645,
-      3115
+      3089,
+      3115,
+      4645
      ],
      "augments": [
       2123,
       1048,
       1389,
-      1097
+      1054
      ],
      "anvils": [
       "Magic Penetration",
-      "Swiftness"
+      "Attack Speed"
      ],
-     "mean": 2.8,
-     "best": 16.8,
-     "bestLow": 14.9,
-     "wins": 0.567,
+     "mean": 1.3,
+     "best": 13.9,
+     "bestLow": 12.7,
+     "wins": 0.533,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
       "squishy",
-      "low-mr"
+      "low-armor",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": []
@@ -14931,10 +14909,10 @@
       6676
      ],
      "augments": [
+      1225,
       1054,
       3058,
-      1129,
-      1225
+      1129
      ],
      "anvils": [
       "Lethality",
@@ -14993,6 +14971,44 @@
      "rare": []
     },
     {
+     "style": "tank",
+     "items": [
+      3006,
+      3146,
+      4633,
+      8010,
+      6653,
+      3748
+     ],
+     "augments": [
+      1054,
+      3058,
+      1206,
+      1129
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -19.9,
+     "best": -10.2,
+     "bestLow": -12.4,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      4633,
+      8010,
+      3748
+     ]
+    },
+    {
      "style": "fighter",
      "items": [
       3006,
@@ -15029,52 +15045,13 @@
       3071,
       6333
      ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3006,
-      3118,
-      6653,
-      4633,
-      8010,
-      8020
-     ],
-     "augments": [
-      1054,
-      1022,
-      1129,
-      1081
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -35.4,
-     "best": -26.3,
-     "bestLow": -27.0,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      4633,
-      8010,
-      8020
-     ]
     }
    ]
   },
   "Leblanc": {
    "id": 7,
    "role": "assassin",
-   "noise": 11.8,
+   "noise": 11.4,
    "usual": {
     "items": [
      3020,
@@ -15082,7 +15059,7 @@
      3089,
      3135,
      4645,
-     3118
+     2503
     ],
     "augments": [
      1349,
@@ -15091,7 +15068,7 @@
      1030
     ],
     "anvils": [
-     "Magic Penetration",
+     "Critical",
      "Magic Penetration"
     ]
    },
@@ -15116,9 +15093,9 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -32.1,
-     "best": -19.1,
-     "bestLow": -21.9,
+     "mean": -34.0,
+     "best": -23.9,
+     "bestLow": -25.9,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -15138,11 +15115,11 @@
      "style": "crit",
      "items": [
       3020,
-      3118,
+      6655,
       3031,
       3036,
       3508,
-      3095
+      6676
      ],
      "augments": [
       1048,
@@ -15154,22 +15131,23 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -31.6,
-     "best": -23.4,
-     "bestLow": -24.8,
+     "mean": -32.4,
+     "best": -26.3,
+     "bestLow": -27.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
       "squishy",
       "low-mr",
-      "low-armor"
+      "low-armor",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
       3036,
       3508,
-      3095
+      6676
      ]
     },
     {
@@ -15192,9 +15170,9 @@
       "Might",
       "Magic Penetration"
      ],
-     "mean": -35.0,
-     "best": -24.8,
-     "bestLow": -25.7,
+     "mean": -36.7,
+     "best": -28.4,
+     "bestLow": -32.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -15232,16 +15210,17 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -35.2,
-     "best": -27.0,
-     "bestLow": -28.4,
+     "mean": -36.9,
+     "best": -30.8,
+     "bestLow": -33.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
       "squishy",
       "low-mr",
-      "low-armor"
+      "low-armor",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
@@ -15270,9 +15249,9 @@
       "Might",
       "Might"
      ],
-     "mean": -44.8,
-     "best": -38.2,
-     "bestLow": -39.6,
+     "mean": -46.3,
+     "best": -41.8,
+     "bestLow": -43.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -15734,15 +15713,15 @@
   "Lillia": {
    "id": 876,
    "role": "fighter",
-   "noise": 12.4,
+   "noise": 10.0,
    "usual": {
     "items": [
      3008,
-     3135,
-     3089,
-     3100,
+     6653,
      4645,
-     6655
+     2503,
+     3089,
+     3135
     ],
     "augments": [
      1349,
@@ -15757,29 +15736,29 @@
    },
    "styles": [
     {
-     "style": "lethality",
+     "style": "fighter",
      "items": [
       3020,
       3089,
-      6676,
-      6692,
-      3179,
-      6698
+      3074,
+      3161,
+      6333,
+      3156
      ],
      "augments": [
-      1041,
-      1349,
       1205,
-      1048
+      1004,
+      1025,
+      1030
      ],
      "anvils": [
       "Might",
-      "Attack Damage"
+      "Might"
      ],
-     "mean": -5.7,
-     "best": 4.2,
-     "bestLow": 3.7,
-     "wins": 0.183,
+     "mean": -17.4,
+     "best": -9.5,
+     "bestLow": -11.7,
+     "wins": 0.0,
      "verdict": "close",
      "flags": [],
      "cues": [
@@ -15789,10 +15768,47 @@
      ],
      "usual": false,
      "rare": [
-      6676,
-      6692,
-      3179,
-      6698
+      3074,
+      3161,
+      6333,
+      3156
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3020,
+      3089,
+      3146,
+      2510,
+      3115,
+      3087
+     ],
+     "augments": [
+      1349,
+      1205,
+      1025,
+      2127
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -26.7,
+     "best": -22.7,
+     "bestLow": -23.1,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3146,
+      3087
      ]
     },
     {
@@ -15800,14 +15816,14 @@
      "items": [
       3020,
       6653,
-      3119,
       3107,
+      8010,
       4633,
-      8010
+      3084
      ],
      "augments": [
-      1025,
       1349,
+      1025,
       2127,
       3094
      ],
@@ -15815,57 +15831,59 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -16.0,
-     "best": -9.2,
-     "bestLow": -10.1,
+     "mean": -27.7,
+     "best": -23.7,
+     "bestLow": -24.6,
      "wins": 0.0,
-     "verdict": "close",
+     "verdict": "behind",
      "flags": [],
      "cues": [
-      "tanky"
+      "tanky",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
-      3119,
       3107
      ]
     },
     {
-     "style": "fighter",
+     "style": "lethality",
      "items": [
-      3020,
-      6653,
-      3161,
-      6333,
-      3004,
-      3074
+      3008,
+      3146,
+      6676,
+      3814,
+      6692,
+      3179
      ],
      "augments": [
-      1349,
       1205,
-      1025,
-      3094
+      1349,
+      1048,
+      1025
      ],
      "anvils": [
       "Might",
       "Might"
      ],
-     "mean": -20.8,
-     "best": -16.5,
-     "bestLow": -17.1,
+     "mean": -33.8,
+     "best": -28.4,
+     "bestLow": -29.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
+      "squishy",
       "low-mr",
-      "low-armor",
-      "ad-heavy"
+      "low-armor"
      ],
      "usual": false,
      "rare": [
-      3161,
-      6333,
-      3074
+      3146,
+      6676,
+      3814,
+      6692,
+      3179
      ]
     },
     {
@@ -15888,9 +15906,9 @@
       "Might",
       "Magic Penetration"
      ],
-     "mean": -22.3,
-     "best": -17.9,
-     "bestLow": -18.3,
+     "mean": -32.8,
+     "best": -28.9,
+     "bestLow": -29.2,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
@@ -15906,43 +15924,6 @@
       3031,
       3036,
       6676
-     ]
-    },
-    {
-     "style": "onhit",
-     "items": [
-      3020,
-      4633,
-      3146,
-      2510,
-      3087,
-      3115
-     ],
-     "augments": [
-      1349,
-      1205,
-      3094,
-      1025
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -28.1,
-     "best": -22.4,
-     "bestLow": -23.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3146,
-      3087
      ]
     }
    ]
@@ -16028,8 +16009,8 @@
       1349
      ],
      "anvils": [
-      "Attack Speed",
-      "Magic Penetration"
+      "Magic Penetration",
+      "Attack Speed"
      ],
      "mean": -34.2,
      "best": -23.4,
@@ -17075,25 +17056,25 @@
   "Malphite": {
    "id": 54,
    "role": "tank",
-   "noise": 6.1,
+   "noise": 7.5,
    "usual": {
     "items": [
      3006,
      4633,
      3153,
-     3748,
      6653,
+     3748,
      3084
     ],
     "augments": [
      1025,
      2127,
-     1181,
-     2009
+     1349,
+     1181
     ],
     "anvils": [
-     "Swiftness",
-     "Lethality"
+     "Attack Speed",
+     "Attack Speed"
     ]
    },
    "styles": [
@@ -17117,14 +17098,15 @@
       "Swiftness",
       "Attack Speed"
      ],
-     "mean": 30.5,
-     "best": 45.3,
-     "bestLow": 44.0,
+     "mean": 31.6,
+     "best": 46.3,
+     "bestLow": 45.2,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [],
      "cues": [
-      "tanky"
+      "tanky",
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
@@ -17146,18 +17128,18 @@
       3089
      ],
      "augments": [
-      1025,
       1129,
       1054,
-      2127
+      2127,
+      1025
      ],
      "anvils": [
       "Attack Speed",
       "Attack Speed"
      ],
-     "mean": 17.8,
-     "best": 29.3,
-     "bestLow": 26.5,
+     "mean": 18.7,
+     "best": 29.9,
+     "bestLow": 28.2,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [],
@@ -17192,17 +17174,13 @@
       "Lethality",
       "Lethality"
      ],
-     "mean": 9.0,
-     "best": 13.4,
-     "bestLow": 12.8,
+     "mean": 9.9,
+     "best": 15.3,
+     "bestLow": 14.0,
      "wins": 1.0,
      "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "ad-heavy"
-     ],
+     "flags": [],
+     "cues": [],
      "usual": false,
      "rare": [
       3153,
@@ -17232,16 +17210,16 @@
       "Lethality",
       "Critical"
      ],
-     "mean": 3.1,
-     "best": 12.6,
-     "bestLow": 11.5,
-     "wins": 0.633,
+     "mean": 4.0,
+     "best": 13.8,
+     "bestLow": 13.2,
+     "wins": 0.683,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
       "squishy",
-      "low-armor",
-      "ap-heavy"
+      "low-mr",
+      "low-armor"
      ],
      "usual": false,
      "rare": [
@@ -17271,10 +17249,10 @@
       "Lethality",
       "Lethality"
      ],
-     "mean": 0.9,
-     "best": 9.6,
-     "bestLow": 7.9,
-     "wins": 0.583,
+     "mean": 1.8,
+     "best": 11.4,
+     "bestLow": 10.0,
+     "wins": 0.6,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
@@ -17355,43 +17333,6 @@
      ]
     },
     {
-     "style": "crit",
-     "items": [
-      3020,
-      3135,
-      3031,
-      3036,
-      3508,
-      3032
-     ],
-     "augments": [
-      1048,
-      1205,
-      1088,
-      1129
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -24.5,
-     "best": -18.3,
-     "bestLow": -19.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      3031,
-      3036,
-      3508,
-      3032
-     ]
-    },
-    {
      "style": "lethality",
      "items": [
       3020,
@@ -17466,14 +17407,53 @@
      ]
     },
     {
+     "style": "crit",
+     "items": [
+      3006,
+      3107,
+      3036,
+      3031,
+      3032,
+      3085
+     ],
+     "augments": [
+      1048,
+      2127,
+      1061,
+      1084
+     ],
+     "anvils": [
+      "Might",
+      "Lethality"
+     ],
+     "mean": -37.1,
+     "best": -29.9,
+     "bestLow": -31.4,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "low-armor",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      3107,
+      3036,
+      3031,
+      3032,
+      3085
+     ]
+    },
+    {
      "style": "tank",
      "items": [
       3020,
-      2503,
+      3135,
       6653,
       8010,
       4633,
-      8020
+      3039
      ],
      "augments": [
       2127,
@@ -17485,19 +17465,19 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -37.2,
-     "best": -31.8,
-     "bestLow": -33.4,
+     "mean": -35.8,
+     "best": -30.0,
+     "bestLow": -31.1,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "low-mr",
-      "low-armor"
+      "tanky",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
-      8020
+      3039
      ]
     }
    ]
@@ -18883,8 +18863,8 @@
     ],
     "augments": [
      1004,
-     2087,
      1054,
+     2087,
      1115
     ],
     "anvils": [
@@ -18894,51 +18874,13 @@
    },
    "styles": [
     {
-     "style": "onhit",
-     "items": [
-      3020,
-      6333,
-      3153,
-      3302,
-      3087,
-      6672
-     ],
-     "augments": [
-      1004,
-      1115,
-      1054,
-      3058
-     ],
-     "anvils": [
-      "Attack Damage",
-      "Unbreakable"
-     ],
-     "mean": -1.4,
-     "best": 7.3,
-     "bestLow": 3.1,
-     "wins": 0.383,
-     "verdict": "close",
-     "flags": [],
-     "cues": [
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6333,
-      3153,
-      3302,
-      3087,
-      6672
-     ]
-    },
-    {
      "style": "ap",
      "items": [
       3020,
       8020,
+      3115,
       4633,
-      6653,
-      3135,
+      3137,
       4645
      ],
      "augments": [
@@ -18948,19 +18890,22 @@
       1115
      ],
      "anvils": [
-      "Swiftness",
+      "Ability Haste",
       "Magic Penetration"
      ],
-     "mean": 3.9,
-     "best": 6.5,
-     "bestLow": 5.8,
-     "wins": 0.983,
+     "mean": 0.7,
+     "best": 5.3,
+     "bestLow": 5.1,
+     "wins": 0.617,
      "verdict": "high-ceiling",
      "flags": [],
-     "cues": [],
+     "cues": [
+      "squishy"
+     ],
      "usual": false,
      "rare": [
-      8020
+      8020,
+      3137
      ]
     },
     {
@@ -18968,36 +18913,77 @@
      "items": [
       3111,
       6333,
-      3031,
-      2501,
-      3748,
+      3153,
+      6631,
+      3072,
       3181
      ],
      "augments": [
-      1041,
       1004,
       1054,
-      3058
+      3058,
+      1115
      ],
      "anvils": [
-      "Attack Damage",
-      "Magic Penetration"
+      "Unbreakable",
+      "Unbreakable"
      ],
-     "mean": -27.7,
-     "best": -12.5,
-     "bestLow": -15.7,
+     "mean": -22.2,
+     "best": -13.8,
+     "bestLow": -14.7,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "ad-heavy"
+      "squishy",
+      "low-mr",
+      "low-armor"
      ],
      "usual": false,
      "rare": [
       6333,
-      3031,
-      3748,
+      3153,
+      6631,
+      3072,
       3181
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3020,
+      4633,
+      3302,
+      3115,
+      3153,
+      3124
+     ],
+     "augments": [
+      1004,
+      1333,
+      1054,
+      1115
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -23.1,
+     "best": -15.3,
+     "bestLow": -17.2,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3302,
+      3153,
+      3124
      ]
     },
     {
@@ -19007,8 +18993,8 @@
       123430,
       4633,
       6675,
-      3036,
-      3032
+      3032,
+      3036
      ],
      "augments": [
       1004,
@@ -19018,24 +19004,23 @@
      ],
      "anvils": [
       "Swiftness",
-      "Ability Power"
+      "Magic Penetration"
      ],
-     "mean": -33.5,
-     "best": -24.0,
-     "bestLow": -25.1,
+     "mean": -31.9,
+     "best": -23.7,
+     "bestLow": -23.8,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "squishy",
       "ad-heavy"
      ],
      "usual": false,
      "rare": [
       123430,
       6675,
-      3036,
-      3032
+      3032,
+      3036
      ]
     },
     {
@@ -19081,25 +19066,25 @@
   "Morgana": {
    "id": 25,
    "role": "support",
-   "noise": 14.0,
+   "noise": 11.5,
    "usual": {
     "items": [
      3020,
-     3089,
-     4628,
+     123430,
      6655,
-     3003,
-     2503
+     3135,
+     3089,
+     4645
     ],
     "augments": [
      1113,
      1048,
-     2087,
-     1004
+     1088,
+     1323
     ],
     "anvils": [
-     "Attack Damage",
-     "Lethality"
+     "Ability Haste",
+     "Magic Penetration"
     ]
    },
    "styles": [
@@ -19123,14 +19108,12 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -20.0,
-     "best": -8.8,
-     "bestLow": -9.6,
+     "mean": -15.9,
+     "best": -9.8,
+     "bestLow": -10.8,
      "wins": 0.0,
      "verdict": "close",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
       "tanky"
      ],
@@ -19140,41 +19123,6 @@
       3508,
       3031,
       3036
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      123430,
-      4633,
-      6653,
-      8010,
-      3119
-     ],
-     "augments": [
-      1113,
-      1048,
-      1323,
-      2087
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Ability Haste"
-     ],
-     "mean": -33.1,
-     "best": -23.4,
-     "bestLow": -25.8,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "tanky"
-     ],
-     "usual": false,
-     "rare": [
-      123430,
-      3119
      ]
     },
     {
@@ -19197,14 +19145,16 @@
       "Might",
       "Magic Penetration"
      ],
-     "mean": -35.9,
-     "best": -29.2,
-     "bestLow": -31.3,
+     "mean": -32.3,
+     "best": -25.0,
+     "bestLow": -25.9,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "ap-heavy"
+      "squishy",
+      "low-mr",
+      "low-armor"
      ],
      "usual": false,
      "rare": [
@@ -19216,41 +19166,80 @@
      ]
     },
     {
-     "style": "onhit",
+     "style": "tank",
      "items": [
-      3006,
+      3020,
       123430,
-      3087,
-      3115,
-      3124,
-      3153
+      4633,
+      6653,
+      8010,
+      3119
      ],
      "augments": [
       1048,
       1113,
-      1129,
+      1323,
+      2087
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Ability Haste"
+     ],
+     "mean": -29.6,
+     "best": -25.4,
+     "bestLow": -26.3,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "low-mr",
+      "low-armor",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      123430,
+      3119
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3020,
+      3089,
+      3146,
+      3115,
+      2510,
+      3153
+     ],
+     "augments": [
+      2087,
+      1048,
+      1088,
       1205
      ],
      "anvils": [
-      "Attack Damage",
+      "Magic Penetration",
       "Might"
      ],
-     "mean": -39.7,
-     "best": -32.0,
-     "bestLow": -33.3,
+     "mean": -32.1,
+     "best": -27.4,
+     "bestLow": -28.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [
       "gives up its role job"
      ],
      "cues": [
-      "tanky"
+      "squishy",
+      "low-mr",
+      "low-armor",
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
-      123430,
-      3087,
-      3124,
+      3146,
+      2510,
       3153
      ]
     },
@@ -19274,14 +19263,16 @@
       "Swiftness",
       "Swiftness"
      ],
-     "mean": -45.3,
-     "best": -37.8,
-     "bestLow": -40.2,
+     "mean": -42.2,
+     "best": -35.8,
+     "bestLow": -37.4,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [],
      "cues": [
-      "ap-heavy"
+      "squishy",
+      "low-mr",
+      "low-armor"
      ],
      "usual": false,
      "rare": [
@@ -19754,25 +19745,25 @@
   "Nasus": {
    "id": 75,
    "role": "fighter",
-   "noise": 5.0,
+   "noise": 6.8,
    "usual": {
     "items": [
      3006,
      3153,
+     6653,
      2510,
-     4629,
-     4633,
-     6653
+     3124,
+     4629
     ],
     "augments": [
      1349,
      3063,
-     1041,
-     1129
+     1025,
+     2127
     ],
     "anvils": [
-     "Attack Speed",
-     "Might"
+     "Ability Haste",
+     "Lethality"
     ]
    },
    "styles": [
@@ -19796,14 +19787,12 @@
       "Lethality",
       "Attack Speed"
      ],
-     "mean": 43.9,
-     "best": 73.4,
-     "bestLow": 70.4,
-     "wins": 0.983,
+     "mean": 50.7,
+     "best": 76.1,
+     "bestLow": 74.9,
+     "wins": 1.0,
      "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
       "squishy",
       "low-mr",
@@ -19816,6 +19805,43 @@
      ]
     },
     {
+     "style": "lethality",
+     "items": [
+      3009,
+      3036,
+      6676,
+      6698,
+      6696,
+      6694
+     ],
+     "augments": [
+      1349,
+      1048,
+      1054,
+      1025
+     ],
+     "anvils": [
+      "Critical",
+      "Lethality"
+     ],
+     "mean": 33.7,
+     "best": 49.1,
+     "bestLow": 44.3,
+     "wins": 1.0,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6698,
+      6696,
+      6694
+     ]
+    },
+    {
      "style": "onhit",
      "items": [
       3006,
@@ -19823,7 +19849,7 @@
       3036,
       3124,
       3302,
-      6672
+      3087
      ],
      "augments": [
       1058,
@@ -19835,94 +19861,57 @@
       "Lethality",
       "Lethality"
      ],
-     "mean": 23.8,
-     "best": 36.0,
-     "bestLow": 34.6,
+     "mean": 30.6,
+     "best": 37.3,
+     "bestLow": 36.3,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [],
      "cues": [
-      "low-armor"
+      "tanky"
      ],
      "usual": false,
      "rare": [
       3153,
       3124,
       3302,
-      6672
-     ]
-    },
-    {
-     "style": "lethality",
-     "items": [
-      3006,
-      3036,
-      6696,
-      126697,
-      6698,
-      4004
-     ],
-     "augments": [
-      1349,
-      1048,
-      1225,
-      1025
-     ],
-     "anvils": [
-      "Critical",
-      "Critical"
-     ],
-     "mean": 24.4,
-     "best": 32.7,
-     "bestLow": 30.9,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [
-      "gives up its role job"
-     ],
-     "cues": [
-      "squishy",
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      6696,
-      6698,
-      4004
+      3087
      ]
     },
     {
      "style": "fighter",
      "items": [
-      3111,
-      3036,
-      3161,
+      3006,
+      3153,
+      6631,
+      3071,
       3078,
-      3074,
-      3053
+      6610
      ],
      "augments": [
       3063,
-      1058,
-      1048,
-      1054
+      1349,
+      1225,
+      1115
      ],
      "anvils": [
       "Swiftness",
-      "Attack Speed"
+      "Critical"
      ],
-     "mean": 13.8,
-     "best": 23.9,
-     "bestLow": 21.4,
+     "mean": 23.9,
+     "best": 30.2,
+     "bestLow": 29.3,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [],
      "cues": [
-      "ad-heavy"
+      "squishy"
      ],
      "usual": false,
      "rare": [
-      3074
+      3153,
+      6631,
+      3071
      ]
     },
     {
@@ -19945,14 +19934,14 @@
       "Swiftness",
       "Swiftness"
      ],
-     "mean": 12.7,
-     "best": 18.3,
-     "bestLow": 16.7,
+     "mean": 18.2,
+     "best": 24.8,
+     "bestLow": 23.3,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [],
      "cues": [
-      "tanky"
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
@@ -19971,9 +19960,9 @@
      3006,
      2503,
      6653,
+     3119,
      4633,
-     3748,
-     3119
+     3748
     ],
     "augments": [
      1011,
@@ -19990,12 +19979,12 @@
     {
      "style": "ap",
      "items": [
-      3111,
-      3118,
+      3020,
+      2503,
       3135,
-      6655,
-      3089,
-      3115
+      6653,
+      4645,
+      3089
      ],
      "augments": [
       1011,
@@ -20007,21 +19996,21 @@
       "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": 52.4,
-     "best": 63.3,
-     "bestLow": 61.5,
+     "mean": 72.5,
+     "best": 89.5,
+     "bestLow": 86.4,
      "wins": 1.0,
      "verdict": "tech",
      "flags": [
       "gives up its role job"
      ],
      "cues": [
-      "squishy",
-      "ad-heavy"
+      "tanky",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
-      3115
+      2503
      ]
     },
     {
@@ -23226,8 +23215,8 @@
       123430,
       3032,
       6655,
-      3036,
-      3031
+      3031,
+      3036
      ],
      "augments": [
       1349,
@@ -23250,8 +23239,8 @@
      "rare": [
       123430,
       3032,
-      3036,
-      3031
+      3031,
+      3036
      ]
     },
     {
@@ -25977,10 +25966,10 @@
     "items": [
      3020,
      4645,
-     6655,
+     2503,
      3135,
      3089,
-     2503
+     6655
     ],
     "augments": [
      1113,
@@ -26033,14 +26022,56 @@
      ]
     },
     {
+     "style": "crit",
+     "items": [
+      3020,
+      6676,
+      6655,
+      3031,
+      3036,
+      2523
+     ],
+     "augments": [
+      1004,
+      1113,
+      1048,
+      1205
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -26.5,
+     "best": -19.6,
+     "bestLow": -20.6,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [
+      "gives up its role job"
+     ],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor",
+      "ad-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      6676,
+      3031,
+      3036,
+      2523
+     ]
+    },
+    {
      "style": "tank",
      "items": [
       3020,
       2503,
       6653,
       3119,
-      4633,
-      8010
+      8010,
+      4633
      ],
      "augments": [
       1113,
@@ -26071,82 +26102,45 @@
      ]
     },
     {
-     "style": "crit",
+     "style": "lethality",
      "items": [
       3020,
+      3118,
       6676,
-      6655,
-      3031,
-      3036,
-      3032
+      6692,
+      3179,
+      2517
      ],
      "augments": [
-      1004,
       1113,
-      1048,
-      1205
+      1004,
+      1205,
+      1048
      ],
      "anvils": [
-      "Might",
+      "Magic Penetration",
       "Magic Penetration"
      ],
-     "mean": -28.3,
-     "best": -22.8,
-     "bestLow": -23.8,
+     "mean": -36.0,
+     "best": -28.2,
+     "bestLow": -29.8,
      "wins": 0.0,
      "verdict": "behind",
      "flags": [
       "gives up its role job"
      ],
      "cues": [
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      6676,
-      3031,
-      3036,
-      3032
-     ]
-    },
-    {
-     "style": "lethality",
-     "items": [
-      3020,
-      3089,
-      6676,
-      6692,
-      3179,
-      3142
-     ],
-     "augments": [
-      1004,
-      1113,
-      1205,
-      1048
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Might"
-     ],
-     "mean": -37.1,
-     "best": -26.4,
-     "bestLow": -27.7,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
       "squishy",
       "low-mr",
-      "low-armor"
+      "low-armor",
+      "ad-heavy"
      ],
      "usual": false,
      "rare": [
       6676,
       6692,
       3179,
-      3142
+      2517
      ]
     },
     {
@@ -26603,22 +26597,22 @@
       3153,
       3748,
       3084,
-      4633,
-      6653
+      6653,
+      3053
      ],
      "augments": [
       3063,
       1041,
-      1206,
-      2009
+      2127,
+      1025
      ],
      "anvils": [
-      "Might",
+      "Swiftness",
       "Attack Speed"
      ],
-     "mean": 41.0,
-     "best": 60.3,
-     "bestLow": 55.1,
+     "mean": 46.3,
+     "best": 73.6,
+     "bestLow": 66.3,
      "wins": 1.0,
      "verdict": "unrated",
      "flags": [],
@@ -26631,7 +26625,7 @@
       3153,
       3748,
       3084,
-      4633
+      3053
      ]
     }
    ]
@@ -27092,56 +27086,19 @@
    },
    "styles": [
     {
-     "style": "onhit",
-     "items": [
-      3008,
-      3153,
-      3115,
-      4633,
-      3124,
-      3091
-     ],
-     "augments": [
-      1054,
-      1129,
-      2127,
-      1025
-     ],
-     "anvils": [
-      "Ability Power",
-      "Lethality"
-     ],
-     "mean": 19.2,
-     "best": 31.2,
-     "bestLow": 29.4,
-     "wins": 1.0,
-     "verdict": "tech",
-     "flags": [],
-     "cues": [
-      "ad-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3153,
-      3115,
-      3124,
-      3091
-     ]
-    },
-    {
      "style": "ap",
      "items": [
       3111,
       3153,
       3115,
       4633,
-      3124,
-      6653
+      6653,
+      3124
      ],
      "augments": [
       1025,
-      2127,
       1129,
+      2127,
       1054
      ],
      "anvils": [
@@ -27162,6 +27119,41 @@
       3153,
       3115,
       3124
+     ]
+    },
+    {
+     "style": "onhit",
+     "items": [
+      3006,
+      3153,
+      6665,
+      3115,
+      3124,
+      2510
+     ],
+     "augments": [
+      1054,
+      1129,
+      2127,
+      1025
+     ],
+     "anvils": [
+      "Attack Speed",
+      "Critical"
+     ],
+     "mean": 12.2,
+     "best": 24.6,
+     "bestLow": 20.6,
+     "wins": 0.983,
+     "verdict": "tech",
+     "flags": [],
+     "cues": [],
+     "usual": false,
+     "rare": [
+      3153,
+      3115,
+      3124,
+      2510
      ]
     },
     {
@@ -27216,20 +27208,23 @@
       1025,
       2127,
       1181,
-      1041
+      1026
      ],
      "anvils": [
       "Attack Speed",
       "Lethality"
      ],
-     "mean": -4.9,
-     "best": 0.4,
-     "bestLow": -1.8,
-     "wins": 0.067,
+     "mean": -5.8,
+     "best": -1.0,
+     "bestLow": -2.0,
+     "wins": 0.033,
      "verdict": "close",
-     "flags": [],
+     "flags": [
+      "gives up its role job"
+     ],
      "cues": [
-      "ad-heavy"
+      "tanky",
+      "ap-heavy"
      ],
      "usual": false,
      "rare": [
@@ -27243,41 +27238,39 @@
     {
      "style": "crit",
      "items": [
-      3008,
+      3006,
       3153,
+      6673,
       3032,
       3036,
-      123430,
-      3046
+      123430
      ],
      "augments": [
       1025,
       1026,
       2127,
-      1181
+      1389
      ],
      "anvils": [
-      "Health",
-      "Critical"
+      "Attack Speed",
+      "Swiftness"
      ],
-     "mean": -16.5,
-     "best": -6.9,
-     "bestLow": -9.5,
+     "mean": -13.9,
+     "best": -4.3,
+     "bestLow": -5.9,
      "wins": 0.017,
      "verdict": "behind",
-     "flags": [
-      "gives up its role job"
-     ],
+     "flags": [],
      "cues": [
       "tanky"
      ],
      "usual": false,
      "rare": [
       3153,
+      6673,
       3032,
       3036,
-      123430,
-      3046
+      123430
      ]
     }
    ]
@@ -31641,7 +31634,7 @@
   "Udyr": {
    "id": 77,
    "role": "fighter",
-   "noise": 10.2,
+   "noise": 10.0,
    "usual": {
     "items": [
      3020,
@@ -31658,8 +31651,8 @@
      2009
     ],
     "anvils": [
-     "Ability Power",
-     "Magic Penetration"
+     "Might",
+     "Might"
     ]
    },
    "styles": [
@@ -31667,26 +31660,26 @@
      "style": "crit",
      "items": [
       3006,
-      6694,
+      3153,
+      6676,
       3036,
       3032,
-      3031,
-      6676
+      3031
      ],
      "augments": [
-      1349,
       1225,
       1115,
-      3085
+      3085,
+      1081
      ],
      "anvils": [
-      "Lethality",
+      "Swiftness",
       "Lethality"
      ],
-     "mean": 3.7,
-     "best": 25.4,
-     "bestLow": 23.6,
-     "wins": 0.617,
+     "mean": 0.8,
+     "best": 29.0,
+     "bestLow": 23.4,
+     "wins": 0.467,
      "verdict": "high-ceiling",
      "flags": [],
      "cues": [
@@ -31697,7 +31690,6 @@
      ],
      "usual": false,
      "rare": [
-      6694,
       3032
      ]
     },
@@ -31705,26 +31697,26 @@
      "style": "lethality",
      "items": [
       3006,
-      126697,
       3036,
       6694,
       6698,
+      126697,
       6676
      ],
      "augments": [
       1349,
       3063,
-      1041,
-      1115
+      1115,
+      3085
      ],
      "anvils": [
-      "Attack Speed",
-      "Attack Speed"
+      "Attack Damage",
+      "Attack Damage"
      ],
-     "mean": -15.2,
-     "best": -5.4,
-     "bestLow": -7.6,
-     "wins": 0.0,
+     "mean": -5.7,
+     "best": 6.5,
+     "bestLow": 6.0,
+     "wins": 0.3,
      "verdict": "close",
      "flags": [],
      "cues": [
@@ -31739,6 +31731,41 @@
      ]
     },
     {
+     "style": "fighter",
+     "items": [
+      3006,
+      3036,
+      3071,
+      3074,
+      3078,
+      3004
+     ],
+     "augments": [
+      3063,
+      1041,
+      1349,
+      1115
+     ],
+     "anvils": [
+      "Attack Damage",
+      "Attack Damage"
+     ],
+     "mean": -11.9,
+     "best": -4.7,
+     "bestLow": -5.0,
+     "wins": 0.0,
+     "verdict": "close",
+     "flags": [],
+     "cues": [],
+     "usual": false,
+     "rare": [
+      3071,
+      3074,
+      3078,
+      3004
+     ]
+    },
+    {
      "style": "onhit",
      "items": [
       3006,
@@ -31749,18 +31776,18 @@
       3302
      ],
      "augments": [
-      1058,
-      1115,
+      1349,
       3063,
-      1041
+      1041,
+      1115
      ],
      "anvils": [
-      "Swiftness",
+      "Lethality",
       "Attack Damage"
      ],
-     "mean": -25.9,
-     "best": -7.5,
-     "bestLow": -11.3,
+     "mean": -20.7,
+     "best": -8.9,
+     "bestLow": -11.1,
      "wins": 0.0,
      "verdict": "close",
      "flags": [],
@@ -31778,30 +31805,63 @@
      ]
     },
     {
-     "style": "fighter",
+     "style": "ap",
      "items": [
       3006,
-      6694,
-      6631,
-      3161,
-      3071,
-      3078
+      2510,
+      3115,
+      3118,
+      3137,
+      4633
      ],
      "augments": [
       1054,
+      1129,
       3085,
-      3063,
-      1115
+      1081
+     ],
+     "anvils": [
+      "Ability Power",
+      "Attack Speed"
+     ],
+     "mean": -28.4,
+     "best": -16.0,
+     "bestLow": -16.9,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [],
+     "usual": true,
+     "rare": [
+      3115,
+      3137
+     ]
+    },
+    {
+     "style": "tank",
+     "items": [
+      3006,
+      4633,
+      3115,
+      2525,
+      3748,
+      8010
+     ],
+     "augments": [
+      1054,
+      1129,
+      3085,
+      3063
      ],
      "anvils": [
       "Critical",
-      "Ability Haste"
+      "Might"
      ],
-     "mean": -23.0,
-     "best": -8.4,
-     "bestLow": -12.7,
+     "mean": -40.1,
+     "best": -28.0,
+     "bestLow": -30.0,
      "wins": 0.0,
-     "verdict": "close",
+     "verdict": "behind",
      "flags": [],
      "cues": [
       "squishy",
@@ -31810,89 +31870,9 @@
      ],
      "usual": false,
      "rare": [
-      6694,
-      6631,
-      3161,
-      3071,
-      3078
-     ]
-    },
-    {
-     "style": "ap",
-     "items": [
-      3006,
-      2510,
       3115,
-      4633,
-      3153,
-      3091
-     ],
-     "augments": [
-      1054,
-      1129,
-      1081,
-      3085
-     ],
-     "anvils": [
-      "Swiftness",
-      "Swiftness"
-     ],
-     "mean": -27.8,
-     "best": -13.6,
-     "bestLow": -15.5,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": true,
-     "rare": [
-      3115,
-      3091
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3006,
-      3036,
-      3053,
-      3119,
-      3748,
-      3039
-     ],
-     "augments": [
-      1349,
-      1054,
-      3063,
-      1115
-     ],
-     "anvils": [
-      "Swiftness",
-      "Attack Speed"
-     ],
-     "mean": -33.2,
-     "best": -23.6,
-     "bestLow": -25.1,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      3053,
-      3119,
-      3748,
-      3039
+      2525,
+      3748
      ]
     }
    ]
@@ -32582,6 +32562,43 @@
    },
    "styles": [
     {
+     "style": "tank",
+     "items": [
+      3020,
+      2503,
+      6653,
+      8020,
+      3119,
+      4633
+     ],
+     "augments": [
+      1323,
+      2127,
+      1349,
+      1084
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -31.0,
+     "best": -25.6,
+     "bestLow": -26.4,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor",
+      "ap-heavy"
+     ],
+     "usual": false,
+     "rare": [
+      8020
+     ]
+    },
+    {
      "style": "fighter",
      "items": [
       3020,
@@ -32727,41 +32744,6 @@
       3036,
       3031,
       6676
-     ]
-    },
-    {
-     "style": "tank",
-     "items": [
-      3020,
-      3089,
-      6653,
-      4633,
-      8010,
-      3119
-     ],
-     "augments": [
-      1323,
-      2127,
-      1129,
-      1029
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -54.0,
-     "best": -50.6,
-     "bestLow": -51.2,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "tanky",
-      "ap-heavy"
-     ],
-     "usual": false,
-     "rare": [
-      8010
      ]
     }
    ]
@@ -37791,8 +37773,8 @@
      3020,
      6655,
      3135,
-     4645,
      3089,
+     4645,
      3100
     ],
     "augments": [
@@ -37921,6 +37903,44 @@
      ]
     },
     {
+     "style": "onhit",
+     "items": [
+      3020,
+      6655,
+      3124,
+      3115,
+      3087,
+      3153
+     ],
+     "augments": [
+      1349,
+      2127,
+      1323,
+      1205
+     ],
+     "anvils": [
+      "Magic Penetration",
+      "Magic Penetration"
+     ],
+     "mean": -33.5,
+     "best": -25.5,
+     "bestLow": -28.5,
+     "wins": 0.0,
+     "verdict": "behind",
+     "flags": [],
+     "cues": [
+      "squishy",
+      "low-mr",
+      "low-armor"
+     ],
+     "usual": false,
+     "rare": [
+      3124,
+      3087,
+      3153
+     ]
+    },
+    {
      "style": "crit",
      "items": [
       3006,
@@ -37958,44 +37978,6 @@
       3036,
       3085,
       3032
-     ]
-    },
-    {
-     "style": "onhit",
-     "items": [
-      3020,
-      3118,
-      3146,
-      3115,
-      3087,
-      3153
-     ],
-     "augments": [
-      1349,
-      2127,
-      1323,
-      1205
-     ],
-     "anvils": [
-      "Magic Penetration",
-      "Magic Penetration"
-     ],
-     "mean": -33.7,
-     "best": -27.4,
-     "bestLow": -28.9,
-     "wins": 0.0,
-     "verdict": "behind",
-     "flags": [],
-     "cues": [
-      "squishy",
-      "low-mr",
-      "low-armor"
-     ],
-     "usual": false,
-     "rare": [
-      3146,
-      3087,
-      3153
      ]
     }
    ]
