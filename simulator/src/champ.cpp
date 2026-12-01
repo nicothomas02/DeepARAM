@@ -1277,6 +1277,9 @@ private:
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
+    // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
+    std::vector<std::array<double, 2>> conduitCuts_;
     Vec castFrom_{};  // where the current cast started
     double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
@@ -2402,6 +2405,7 @@ private:
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
             if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
+            tickConduitCuts(now);
             // Damage taken: each enemy hits you only while you're within its reach.
             double dps = 0, rawTick = 0;  // rawTick: this tick's damage before your resists and reductions
             if (now > engageAt_) {
@@ -3251,7 +3255,7 @@ private:
         if (conduitDur > 0 && e->alive && t_ >= e->conduitAt) {
             e->conduitAt = t_ + 1.0;
             deal(e, get(fx_, "conduit_flat") + get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
-            reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * conduitDur, 0.0, false);
+            queueConduitCut(conduitDur);
         }
         if (!first) return;
         for (auto& p : abilityProcs_) {
@@ -3438,8 +3442,7 @@ private:
             }
             // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
             // counts (items' burns don't: wiki notes, a bug), at one tick a second like Firebrand.
-            if (dotTicks > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
-                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * dotTicks, 0.0, false);
+            queueConduitCut(dotTicks);
             if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
@@ -3613,6 +3616,28 @@ private:
     // Navori and Mystic Punch: attacks shorten ability cooldowns. Mystic Punch's MinCDR (attack_cdr_min, 0.5) is a
     // floor in seconds: its cut never leaves less than that on a cooldown (Nico 2026-11-20: Hecarim with Ethereal
     // Weapon + Mystic Punch casts Q almost nonstop, so it isn't a share of the cooldown).
+    // A Burn of `ticks` one-second ticks starting now: Infernal Conduit cuts basic ability cooldowns on each tick.
+    void queueConduitCut(double ticks) {
+        if (ticks > 0 && get(fx_, "conduit_cdr_per_tick") > 0) conduitCuts_.push_back({t_ + 1.0, ticks});
+    }
+    void tickConduitCuts(double now) {
+        if (conduitCuts_.empty()) return;
+        const double per = get(fx_, "conduit_cdr_per_tick");
+        for (size_t i = 0; i < conduitCuts_.size();) {
+            auto& c = conduitCuts_[i];
+            while (c[1] > 1e-9 && now + 1e-9 >= c[0]) {
+                const double n = std::min(1.0, c[1]);  // a last part-tick for a Burn that isn't whole seconds
+                const double saved = t_;
+                t_ = std::max(saved, c[0]);  // cooldowns left as of the tick
+                reduceCooldowns(per * n, 0.0, false);
+                t_ = saved;
+                c[1] -= n;
+                c[0] += 1.0;
+            }
+            if (c[1] <= 1e-9) conduitCuts_.erase(conduitCuts_.begin() + static_cast<long>(i));
+            else ++i;
+        }
+    }
     void reduceCooldowns(double flat, double pct, bool includeR, double minLeft = 0.0) {
         for (size_t i = 0; i < readyAt_.size(); ++i) {
             if (ch_.abilities[i].slot == 'R' && !includeR) continue;
@@ -4362,8 +4387,7 @@ private:
             if (dmg > 0) dealt += deal(h, dmg, type, SrcItems);
             // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
             // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
-            if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
-                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * get(f, "trig_burn_ticks"), 0.0, false);
+            if (dmg > 0) queueConduitCut(get(f, "trig_burn_ticks"));
             // A proc that applies on-hit effects (Ethereal Weapon: an ability's on-hit also triggers Mystic Punch
             // and on-hit augments, Nico 2026-11-20, data/cook-builds/MECHANICS.md), unless the ability applied them
             // to this target itself (abilities that apply on-hit effects don't apply them twice).
