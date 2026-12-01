@@ -1323,8 +1323,10 @@ private:
     // level ("x_l1"/"x_l18" pairs become "x"); a deque so pointers into it stay valid.
     std::deque<Bag> bags_;
     // Damage, heals, shields and crowd control set off by an event (trig_on, see TrigOn).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
+    // charges: when each stored charge runs out (trig_charges_max: casts store charges, each firing spends one).
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; std::vector<double> charges; };
     std::vector<Trig> trigs_;
+    std::vector<std::array<double, 2>> msBursts_;  // {ends at, move speed}: short move speed from spent charges
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
@@ -1335,6 +1337,7 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    double killVampUntil_ = -1;  // Endless Hunger's Feast: omnivamp for a while after a takedown
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
     // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
@@ -3174,6 +3177,8 @@ private:
         for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
         kitOnKill(*target);
+        // Feast (Endless Hunger): omnivamp for kill_omnivamp_duration seconds. Kills only, so it undercounts takedowns.
+        if (get(fx_, "kill_omnivamp") > 0) killVampUntil_ = t_ + get(fx_, "kill_omnivamp_duration", 8);
         // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
         // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
         if (get(ch_.kitEffects, "takedown_cdr") > 0)
@@ -3298,7 +3303,8 @@ private:
         // Yone E stores damage after resists and pops it as true damage: raw * mult, undone by deal's true mult below.
         const double marked = t_ < target->markUntil && type != DamageType::True && !inMark_
                                   ? raw * target->markShare * (target->markPost ? mult : 1.0) : 0.0;
-        double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0);
+        double vamp = omnivamp_ + buffVamp_ + (physicalAttack ? lifesteal_ + get(fx_, "lifesteal_missing") * missingFrac() : 0.0) + (t_ < rVampUntil_ ? get(fx_, "r_omnivamp") : 0.0) +
+                      (t_ < killVampUntil_ ? get(fx_, "kill_omnivamp") : 0.0);
         if (!stacks_.empty()) vamp += fullStackVamp();
         for (const Bag* b : rampBags_)  // Riftmaker: omnivamp once Void Corruption is fully stacked
             if (firstHitAt_ >= 0 && get(*b, "ramp_amp_per_s") * std::floor(t_ - firstHitAt_) >= get(*b, "ramp_amp_max") - 1e-9)
@@ -4625,6 +4631,13 @@ private:
     }
 
     void trigger(int kind, Enemy* e) {
+        if (kind == OnCast)  // each ability cast stores a charge (The Boom and the Bass: 2 at most, 6 s each)
+            for (auto& tr : trigs_) {
+                const int cap = static_cast<int>(get(*tr.fx, "trig_charges_max"));
+                if (cap <= 0) continue;
+                tr.charges.push_back(t_ + get(*tr.fx, "trig_charge_duration", 6));
+                if (static_cast<int>(tr.charges.size()) > cap) tr.charges.erase(tr.charges.begin());
+            }
         for (auto& tr : trigs_) {
             const int on = static_cast<int>(get(*tr.fx, "trig_on"));
             if (on == kind || (on == OnHit && (kind == OnAttack || kind == OnAbility))) fireTrig(tr, e, 1.0);
@@ -4638,12 +4651,26 @@ private:
         const bool perTarget = e && get(f, "trig_per_target") > 0;
         double& ready = perTarget ? tr.perTarget[e->uid] : tr.readyAt;
         if (t_ < ready) return false;
+        if (get(f, "trig_charges_max") > 0) {  // needs a stored charge, the oldest one still running
+            while (!tr.charges.empty() && tr.charges.front() < t_) tr.charges.erase(tr.charges.begin());
+            if (tr.charges.empty()) return false;
+        }
         if (get(f, "trig_below") > 0 && (!e || e->hp > get(f, "trig_below") * e->maxHp)) return false;
         if (get(f, "trig_self_below") > 0 && myHp_ > get(f, "trig_self_below") * maxHp_) return false;
         if (get(f, "trig_min_range") > 0 && (!e || distTo(*e) < get(f, "trig_min_range"))) return false;
         if (get(f, "trig_ult") > 0 && curSlot_ != 'R') return false;  // Malignance's Hatefog: ultimate damage only
         if (++tr.counter < static_cast<int>(get(f, "trig_every", 1))) return false;
         tr.counter = 0;
+        if (!tr.charges.empty()) {
+            tr.charges.erase(tr.charges.begin());
+            // The spent charge's move speed (Boom and the Bass: 75-150% decaying over 2 s), counted as half of it for
+            // the whole time, the same total.
+            if (const double ms = get(f, "trig_charge_ms") * msFlat_ * 0.5; ms > 0) {
+                msBursts_.push_back({t_ + get(f, "trig_charge_ms_duration", 2), ms});
+                moveSpeed_ += ms;
+                if (msToAs_ > 0) updateAs();
+            }
+        }
         ready = t_ + get(f, "trig_cd");
         scale *= get(f, "trig_scale", 1.0) * get(f, "trig_chance", 1.0) * (ranged_ ? get(f, "trig_ranged", 1.0) : 1.0);
         if (get(f, "trig_chance_crit") > 0) scale *= std::min(1.0, crit_);  // Salvage the Wreckage: crit chance odds
@@ -4652,8 +4679,10 @@ private:
             hit = near(me_, get(f, "trig_around_me"));
         } else if (e) {
             hit.push_back(e);
-            if (get(f, "trig_radius") > 0)
-                for (Enemy* o : near(e->pos, get(f, "trig_radius"), e)) hit.push_back(o);
+            // trig_radius_per_armor: the area grows with your armor (Armored Impact: +0.5% size per armor, game files)
+            const double radius = get(f, "trig_radius") * (1.0 + get(f, "trig_radius_per_armor") * armor_);
+            if (radius > 0)
+                for (Enemy* o : near(e->pos, radius, e)) hit.push_back(o);
         }
         const double count = get(f, "trig_count", 1) + get(f, "trig_count_per_crit") * crit_;
         const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
@@ -4752,6 +4781,12 @@ private:
     }
     void tickStacks() {
         expireItemBuffs();
+        for (size_t i = 0; i < msBursts_.size();) {
+            if (t_ < msBursts_[i][0]) { ++i; continue; }
+            moveSpeed_ -= msBursts_[i][1];
+            msBursts_.erase(msBursts_.begin() + static_cast<long>(i));
+            if (msToAs_ > 0) updateAs();
+        }
         expireCenser();
         for (auto& s : stacks_) expireStack(s);
         bool changed = false;
@@ -5722,12 +5757,18 @@ Result Fight::run() {
         // An attack winds up before it lands and can't be mixed with a cast; once it fires,
         // the rest of the attack timer is free for casting (or walking).
         if (get(fx_, "as_missing") > 0) updateAs();  // attack speed that grows as Health drops
+        // An attack that spends a stored charge is faster (Boom and the Bass: +200% attack speed on it).
+        double chargeAs = 0;
+        for (const auto& tr : trigs_)
+            if (!tr.charges.empty() && tr.charges.back() >= t_) chargeAs += get(*tr.fx, "trig_charge_as");
+        if (chargeAs > 0) { tempAs_ += chargeAs; updateAs(); }
         const double start = t_, wu = ticked(t_, windupTime());
         if (stealthVeil_ && stealthVeil_->breaksAtStart) breakStealth(t_);  // attacking breaks stealth (wiki: at the
         busyUntil_ = t_ + wu;                                                // wind-up's start or end, per ability)
         t_ += wu;
         if (t_ >= duration_ || advance(t_)) break;
         nextAttack_ = start + 1.0 / attackSpeed_;
+        if (chargeAs > 0) { tempAs_ -= chargeAs; updateAs(); }
         // The attack windows a ranged champion spends repositioning, and a caster at spell range, instead.
         if (attackRate_ < 1.0) nextAttack_ += (1.0 / attackRate_ - 1.0) / attackSpeed_;
         if (!hasPrimary() || !canTarget(P(), t_)) continue;  // the target fell, or went untargetable, during the wind-up

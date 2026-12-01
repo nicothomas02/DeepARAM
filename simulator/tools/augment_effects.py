@@ -342,9 +342,10 @@ SPEC = {
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
            "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
     3049: {"effects": {"trig_on": ATTACK, "trig_cd": dv("Cooldown"), "trig_type": PHYS,
-                       "trig_radius": dv("AOEStartSize"), "trig_": calc("ArmorDamage")},
-           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area's growth "
-                   "with armor isn't modeled"},
+                       "trig_radius": dv("AOEStartSize"), "trig_radius_per_armor": dv("AOEScalePercentPerArmor"),
+                       "trig_": calc("ArmorDamage")},
+           "note": "the empowered attack comes on its 10 s cooldown (you cast an ability by then); the area grows "
+                   "0.5% per armor (game files AOEScalePercentPerArmor, read as its radius)"},
     3088: {"spell_bind": "any", "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC, "trig_": calc("Calc_Damage")},
            "note": "a marked enemy attacked about every 5 s; the cooldown refund isn't modeled"},
     3036: {"stats": {"mana": 250},
@@ -381,10 +382,12 @@ SPEC = {
     3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
            "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
-    3078: {"effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC,
-                       "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
-           "note": "the empowered attack after each ability cast (about every 5 s); its attack speed and move speed "
-                   "aren't modeled"},
+    3078: {"effects": {"trig_on": ATTACK, "trig_charges_max": dv("Max_Counters"), "trig_charge_duration": dv("Charge_Duration"),
+                       "trig_charge_as": lvl("Calc_Attack_Speed"), "trig_charge_ms": lvl("Calc_Move_Speed"),
+                       "trig_charge_ms_duration": dv("Move_Speed_Duration"), "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
+           "note": "each ability cast stores an empowered attack (2 at most, 6 s each; game files Max_Counters, "
+                   "Charge_Duration); the empowered attack gets +200% attack speed (Calc_Attack_Speed) and gives move speed "
+                   "(Calc_Move_Speed, decaying over Move_Speed_Duration: counted as half of it for the whole time)"},
     3016: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
                        "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 200},
            "note": "20 stacks from earlier fights assumed (+200 true damage)"},
