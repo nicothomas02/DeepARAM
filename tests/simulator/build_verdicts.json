@@ -45,8 +45,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 18.8,
-  "se": 0.37,
+  "margin": 16.4,
+  "se": 0.65,
   "seeds": [
    7,
    8,
@@ -1590,8 +1590,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 36.2,
-  "se": 0.36,
+  "margin": 28.0,
+  "se": 0.33,
   "seeds": [
    7,
    8,
@@ -1758,8 +1758,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -7.4,
-  "se": 0.41,
+  "margin": -7.6,
+  "se": 0.45,
   "seeds": [
    7,
    8,
@@ -2258,8 +2258,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -107.8,
-  "se": 1.34,
+  "margin": -110.1,
+  "se": 1.47,
   "seeds": [
    7,
    8,
@@ -2314,8 +2314,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -22.8,
-  "se": 3.0,
+  "margin": -22.7,
+  "se": 3.04,
   "seeds": [
    7,
    8,
@@ -2368,8 +2368,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 26.0,
-  "se": 1.23,
+  "margin": 25.3,
+  "se": 1.24,
   "seeds": [
    7,
    8,
@@ -2424,8 +2424,8 @@
   "role": "fighter",
   "augment": "escapade",
   "winner": "main",
-  "margin": -4.6,
-  "se": 0.39,
+  "margin": -4.9,
+  "se": 0.41,
   "seeds": [
    7,
    8,
@@ -2481,8 +2481,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 150.9,
-  "se": 5.6,
+  "margin": 149.5,
+  "se": 5.61,
   "seeds": [
    7,
    8,
@@ -2535,8 +2535,8 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 3.3,
-  "se": 1.4,
+  "margin": 4.8,
+  "se": 0.7,
   "seeds": [
    7,
    8,
@@ -2707,8 +2707,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -11.8,
-  "se": 0.31,
+  "margin": -11.5,
+  "se": 0.35,
   "seeds": [
    7,
    8,
@@ -2765,7 +2765,7 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 43.4,
+  "margin": 44.8,
   "se": 0.56,
   "seeds": [
    7,
@@ -3332,8 +3332,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -26.3,
-  "se": 0.68,
+  "margin": -29.0,
+  "se": 1.1,
   "seeds": [
    7,
    8,
@@ -3389,8 +3389,8 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -23.9,
-  "se": 1.43,
+  "margin": -24.8,
+  "se": 2.34,
   "seeds": [
    7,
    8,
@@ -4018,7 +4018,7 @@
   "augment": null,
   "winner": "alt",
   "margin": 4.1,
-  "se": 0.24,
+  "se": 0.32,
   "seeds": [
    7,
    8,
@@ -4244,8 +4244,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -20.6,
-  "se": 0.61,
+  "margin": -20.8,
+  "se": 0.71,
   "seeds": [
    7,
    8,
@@ -4303,8 +4303,8 @@
   "role": "fighter",
   "augment": "escapade",
   "winner": "alt",
-  "margin": 11.6,
-  "se": 0.98,
+  "margin": 11.1,
+  "se": 1.01,
   "seeds": [
    7,
    8,
@@ -4357,8 +4357,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 11.8,
-  "se": 0.34,
+  "margin": 13.0,
+  "se": 0.65,
   "seeds": [
    7,
    8,
@@ -4580,8 +4580,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 29.5,
-  "se": 0.92,
+  "margin": 29.4,
+  "se": 1.0,
   "seeds": [
    7,
    8,
@@ -4634,8 +4634,64 @@
   "role": "tank",
   "augment": null,
   "winner": "main",
-  "margin": -6.1,
-  "se": 0.34,
+  "margin": -2.6,
+  "se": 0.26,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Mordekaiser:tank-vs-ap:purist_caster",
+  "objects": {
+   "champions": [
+    "Mordekaiser"
+   ],
+   "items": [
+    "dusk_and_dawn",
+    "heartsteel",
+    "liandrys",
+    "mercurys",
+    "nashors",
+    "riftmaker",
+    "rylais",
+    "spirit_visage"
+   ],
+   "augments": [
+    "purist_caster"
+   ]
+  },
+  "builds": {
+   "main": [
+    "tank",
+    [
+     3111,
+     3084,
+     4633,
+     3065,
+     3116,
+     6653
+    ]
+   ],
+   "alt": [
+    "ap",
+    [
+     3111,
+     4633,
+     3116,
+     6653,
+     2510,
+     3115
+    ]
+   ]
+  },
+  "role": "tank",
+  "augment": "purist_caster",
+  "winner": "alt",
+  "margin": 3.2,
+  "se": 0.58,
   "seeds": [
    7,
    8,
@@ -4961,8 +5017,8 @@
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 24.2,
-  "se": 0.14,
+  "margin": 25.5,
+  "se": 0.32,
   "seeds": [
    7,
    8,
@@ -5019,7 +5075,7 @@
   "augment": null,
   "winner": "alt",
   "margin": 19.8,
-  "se": 0.04,
+  "se": 0.05,
   "seeds": [
    7,
    8,
@@ -6688,8 +6744,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 7.7,
-  "se": 1.6,
+  "margin": 7.9,
+  "se": 1.55,
   "seeds": [
    7,
    8,
@@ -6748,8 +6804,8 @@
   "role": "fighter",
   "augment": "big_shot",
   "winner": "main",
-  "margin": -6.4,
-  "se": 0.08,
+  "margin": -6.5,
+  "se": 0.33,
   "seeds": [
    7,
    8,
@@ -6808,8 +6864,8 @@
   "role": "fighter",
   "augment": "jeweled_gauntlet",
   "winner": "main",
-  "margin": -2.6,
-  "se": 1.03,
+  "margin": -2.2,
+  "se": 1.01,
   "seeds": [
    7,
    8,
@@ -6868,8 +6924,8 @@
   "role": "fighter",
   "augment": "tickle_monster",
   "winner": "main",
-  "margin": -8.3,
-  "se": 0.75,
+  "margin": -8.4,
+  "se": 0.79,
   "seeds": [
    7,
    8,
@@ -7939,7 +7995,7 @@
   "role": "tank",
   "augment": null,
   "winner": "alt",
-  "margin": 24.2,
+  "margin": 24.1,
   "se": 0.75,
   "seeds": [
    7,

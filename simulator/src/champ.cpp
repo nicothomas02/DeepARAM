@@ -380,6 +380,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
                 if (v.isNumber()) ab.buffStats[k] = v.asNumber();
         }
         ab.toTerrain = a["to_terrain"].asBool(false);
+        ab.procModifierBug = a["on_attack_modifier_bug"].asBool(false);
 
         // Which tooltip numbers count: the first main number fully, repeats of the
         // same formula fully (e.g. Ahri Q out and back), other numbers at
@@ -1278,6 +1279,7 @@ private:
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     Vec castFrom_{};  // where the current cast started
+    double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
     std::vector<std::pair<double, const Ability*>> buffs_;
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
@@ -1731,6 +1733,10 @@ private:
         bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct") + get(fx_, "bonus_resist_pct");
         armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
+        // An ability passive that adds a share of total Armor / Magic Resist as bonus (Malphite W, Poppy W, Taric W).
+        const double armorTotalPct = get(fx_, "armor_total_pct"), mrTotalPct = get(fx_, "mr_total_pct");
+        bonusArmor_ += armorTotalPct * armor_; armor_ *= 1.0 + armorTotalPct;
+        bonusMr_ += mrTotalPct * mr_; mr_ *= 1.0 + mrTotalPct;
         // Below a Health share (Steadfaster Presence: 40%) the percent becomes low_resist_pct: damage taken there is
         // scaled by the ratio of what gets through with and without it (average enemy damage split).
         lowResistAt_ = get(fx_, "low_resist_threshold");
@@ -1738,8 +1744,8 @@ private:
         if (lowResistAt_ > 0) {
             const double pct = get(fx_, "low_resist_pct"), ps = sc_.enemyPhysShare;
             const double a0 = ch_.armor + ch_.armorG * g, m0 = ch_.mr + ch_.mrG * g;
-            const double aLow = a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct);
-            const double mLow = m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct);
+            const double aLow = (a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct)) * (1.0 + armorTotalPct);
+            const double mLow = (m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct)) * (1.0 + mrTotalPct);
             const double now = ps * 100.0 / (100.0 + armor_) + (1.0 - ps) * 100.0 / (100.0 + mr_);
             const double low = ps * 100.0 / (100.0 + aLow) + (1.0 - ps) * 100.0 / (100.0 + mLow);
             lowResistMult_ = now > 0 ? low / now : 1.0;
@@ -3421,7 +3427,7 @@ private:
         if (burnDur > 0 && e->alive && t_ >= e->burnUntil) {
             const double perSec = get(fx_, "burn_max_hp") * e->maxHp + get(fx_, "burn_flat") + get(fx_, "burn_ap") * ap_;
             e->burnUntil = t_ + burnDur;
-            deal(e, perSec * burnDur, DamageType::Magic, SrcItems, false, FxBurn);
+            deal(e, perSec * burnDur * itemProcScale_, DamageType::Magic, SrcItems, false, FxBurn);
         }
         // Infernal Conduit: a stacking burn that also shortens basic ability cooldowns.
         const double conduitDur = get(fx_, "conduit_duration");
@@ -3434,7 +3440,7 @@ private:
         for (auto& p : abilityProcs_) {
             if (t_ < p.readyAt || !e->alive) continue;
             p.readyAt = t_ + get(*p.fx, "proc_cd");
-            const double dmg = get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_;
+            const double dmg = (get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_) * itemProcScale_;
             const int extra = static_cast<int>(get(*p.fx, "proc_targets", 1)) - 1;
             std::vector<Enemy*> others;
             for (Enemy* s : near(e->pos, 600, e))
@@ -3457,10 +3463,10 @@ private:
         tickStacks();
         const int instance = ++castId_;
         curSlot_ = a.slot;
-        castFrom_ = me_;  // where a knockback pushes away from (before a dash moves you onto the target), and where
-                          // a state tied to the cast's line starts (Viego's Mist trail from him to the wall it's sent at)
+        castFrom_ = me_;  // where a knockback pushes away from (before a dash moves you onto the target)
         dashFor(a.geo);
         const Shot shot = shoot(a);
+        // Where the cast drew its line, for a state tied to it (Viego's Mist trail from him to the wall it's sent at).
         castAim_ = a.toTerrain ? Vec{me_.x + 0.5 * std::clamp(shot.aim.x - me_.x, -300.0, 300.0), me_.y >= 0 ? rules_.laneHalfWidth : -rules_.laneHalfWidth}
                              : shot.aim;
         // Augments on this ability (spell_bind): more damage, more targets, a second cast, healing, fear.
@@ -3657,7 +3663,11 @@ private:
                     }
                 }
             }
+            // Death Lotus (live bug, League wiki): its on-attack modifier also cuts the item effects its damage sets
+            // off (Luden's, Liandry's, Blackfire, Alternator), to the daggers' on-hit effectiveness.
+            itemProcScale_ = a.procModifierBug && a.appliesOnHit ? a.onHitEff : 1.0;
             onAbilityDamage(e, first);
+            itemProcScale_ = 1.0;
             if (!a.hits.empty() && e->alive) {
                 eclipseHit(e, instance);
                 if (energize_ >= 100)  // Voltaic Cyclosword's Galvanize: ability damage sets off Energized effects

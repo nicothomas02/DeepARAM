@@ -1876,8 +1876,8 @@
       // Sent at a wall (Viego's E): the spectre flies there, then the Mist hangs over that stretch of wall.
       const fly = geo.speed > 0 ? Math.hypot(c.ax - cf.x, c.ay - cf.y) / geo.speed : 0.3, rad = Math.max(20 * u, 450 * k);
       if (since < fly) {
-        const m = at(since / fly);
-        g.globalAlpha = 1; g.beginPath(); g.arc(m.x, m.y, 9 * u, 0, Math.PI * 2); g.fill();
+        const p = since / fly;
+        g.globalAlpha = 1; g.beginPath(); g.arc(from.x + dx * p, from.y + dy * p, 9 * u, 0, Math.PI * 2); g.fill();
       } else if (since - fly < 1) {
         const p = ease((since - fly) / 1);
         g.globalAlpha = 0.22 * (1 - p); g.beginPath(); g.ellipse(aim.x, aim.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.fill();
