@@ -13,7 +13,7 @@
   7,
   8
  ],
- "kept": 82,
+ "kept": 83,
  "champions": {
   "Aatrox": {
    "build": {
@@ -32,10 +32,10 @@
      "sap_magic"
     ]
    },
-   "best": "QERW",
-   "gain": 0.72,
-   "se": 0.27,
-   "spread": 8.12,
+   "best": "QWRE",
+   "gain": 0.43,
+   "se": 0.18,
+   "spread": 5.77,
    "kept": false
   },
   "Ahri": {
@@ -55,12 +55,12 @@
      "upgrade_stormsurge"
     ]
    },
-   "best": "RWEQ",
-   "gain": 5.98,
-   "se": 0.78,
-   "spread": 7.64,
-   "check_gain": 7.23,
-   "check_se": 0.75,
+   "best": "WREQ",
+   "gain": 6.6,
+   "se": 0.85,
+   "spread": 8.6,
+   "check_gain": 4.7,
+   "check_se": 0.57,
    "kept": true
   },
   "Akali": {
@@ -81,12 +81,10 @@
     ]
    },
    "best": "WEQR",
-   "gain": 1.98,
-   "se": 0.31,
-   "spread": 5.67,
-   "check_gain": 2.19,
-   "check_se": 0.42,
-   "kept": true
+   "gain": 0.51,
+   "se": 0.21,
+   "spread": 2.85,
+   "kept": false
   },
   "Akshan": {
    "build": {
@@ -106,9 +104,9 @@
     ]
    },
    "best": "WEQR",
-   "gain": 0.69,
-   "se": 0.32,
-   "spread": 0.89,
+   "gain": 0.68,
+   "se": 0.34,
+   "spread": 0.87,
    "kept": false
   },
   "Alistar": {
@@ -128,12 +126,12 @@
      "celestial_body"
     ]
    },
-   "best": "EWRQ",
-   "gain": 4.0,
-   "se": 0.5,
-   "spread": 7.35,
-   "check_gain": 4.16,
-   "check_se": 0.43,
+   "best": "EWQR",
+   "gain": 4.67,
+   "se": 0.26,
+   "spread": 8.33,
+   "check_gain": 4.99,
+   "check_se": 0.15,
    "kept": true
   },
   "Ambessa": {
@@ -154,11 +152,11 @@
     ]
    },
    "best": "RQWE",
-   "gain": 2.36,
-   "se": 0.45,
+   "gain": 2.31,
+   "se": 0.47,
    "spread": 6.63,
-   "check_gain": 1.63,
-   "check_se": 0.19,
+   "check_gain": 1.67,
+   "check_se": 0.17,
    "kept": true
   },
   "Amumu": {
@@ -178,10 +176,10 @@
      "goliath"
     ]
    },
-   "best": "WQER",
-   "gain": 0.73,
-   "se": 0.31,
-   "spread": 1.59,
+   "best": "WQRE",
+   "gain": 0.38,
+   "se": 0.24,
+   "spread": 1.73,
    "kept": false
   },
   "Anivia": {
@@ -201,10 +199,10 @@
      "magic_missile"
     ]
    },
-   "best": "WRQE",
-   "gain": 0.27,
-   "se": 0.51,
-   "spread": 0.27,
+   "best": "WREQ",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 0.26,
    "kept": false
   },
   "Annie": {
@@ -250,9 +248,9 @@
     ]
    },
    "best": "WRQE",
-   "gain": 0.18,
+   "gain": 0.25,
    "se": 0.09,
-   "spread": 2.58,
+   "spread": 2.65,
    "kept": false
   },
   "Ashe": {
@@ -273,11 +271,11 @@
     ]
    },
    "best": "ERQW",
-   "gain": 10.83,
-   "se": 1.47,
-   "spread": 12.05,
-   "check_gain": 10.84,
-   "check_se": 0.52,
+   "gain": 21.03,
+   "se": 1.48,
+   "spread": 22.68,
+   "check_gain": 20.72,
+   "check_se": 0.47,
    "kept": true
   },
   "AurelionSol": {
@@ -298,11 +296,11 @@
     ]
    },
    "best": "WRQE",
-   "gain": 4.96,
-   "se": 0.79,
-   "spread": 5.46,
-   "check_gain": 3.43,
-   "check_se": 0.61,
+   "gain": 4.12,
+   "se": 0.97,
+   "spread": 5.15,
+   "check_gain": 3.15,
+   "check_se": 0.78,
    "kept": true
   },
   "Aurora": {
@@ -322,10 +320,10 @@
      "eureka"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 7.66,
+   "best": "QREW",
+   "gain": 0.65,
+   "se": 0.18,
+   "spread": 9.54,
    "kept": false
   },
   "Azir": {
@@ -346,12 +344,12 @@
     ]
    },
    "best": "WEQR",
-   "gain": 1.18,
-   "se": 0.32,
-   "spread": 1.18,
-   "check_gain": 1.03,
-   "check_se": 0.32,
-   "kept": true
+   "gain": 1.3,
+   "se": 0.2,
+   "spread": 1.3,
+   "check_gain": 0.61,
+   "check_se": 0.27,
+   "kept": false
   },
   "Bard": {
    "build": {
@@ -371,11 +369,11 @@
     ]
    },
    "best": "QRWE",
-   "gain": 2.03,
+   "gain": 2.02,
    "se": 0.18,
-   "spread": 3.14,
-   "check_gain": 2.16,
-   "check_se": 0.12,
+   "spread": 3.04,
+   "check_gain": 2.1,
+   "check_se": 0.1,
    "kept": true
   },
   "Belveth": {
@@ -396,11 +394,11 @@
     ]
    },
    "best": "RQWE",
-   "gain": 4.46,
-   "se": 0.43,
-   "spread": 4.46,
-   "check_gain": 4.19,
-   "check_se": 0.73,
+   "gain": 4.42,
+   "se": 0.24,
+   "spread": 4.42,
+   "check_gain": 3.47,
+   "check_se": 0.59,
    "kept": true
   },
   "Blitzcrank": {
@@ -420,13 +418,11 @@
      "spell_split"
     ]
    },
-   "best": "REWQ",
-   "gain": 6.89,
-   "se": 0.38,
-   "spread": 15.05,
-   "check_gain": 6.26,
-   "check_se": 1.03,
-   "kept": true
+   "best": "RQWE",
+   "gain": 0.06,
+   "se": 0.2,
+   "spread": 8.19,
+   "kept": false
   },
   "Brand": {
    "build": {
@@ -445,13 +441,13 @@
      "recursion"
     ]
    },
-   "best": "EWRQ",
-   "gain": 2.92,
-   "se": 1.39,
-   "spread": 5.07,
-   "check_gain": 1.15,
-   "check_se": 0.82,
-   "kept": false
+   "best": "WQRE",
+   "gain": 4.33,
+   "se": 1.08,
+   "spread": 6.12,
+   "check_gain": 1.53,
+   "check_se": 0.34,
+   "kept": true
   },
   "Braum": {
    "build": {
@@ -470,12 +466,12 @@
      "celestial_body"
     ]
    },
-   "best": "WRQE",
-   "gain": 4.6,
-   "se": 0.41,
-   "spread": 4.6,
-   "check_gain": 4.56,
-   "check_se": 0.31,
+   "best": "WQRE",
+   "gain": 9.19,
+   "se": 0.48,
+   "spread": 9.19,
+   "check_gain": 9.62,
+   "check_se": 0.48,
    "kept": true
   },
   "Briar": {
@@ -496,12 +492,12 @@
     ]
    },
    "best": "RWQE",
-   "gain": 1.24,
-   "se": 0.04,
-   "spread": 3.81,
-   "check_gain": 1.25,
-   "check_se": 0.25,
-   "kept": true
+   "gain": 1.39,
+   "se": 0.26,
+   "spread": 3.92,
+   "check_gain": 0.71,
+   "check_se": 0.21,
+   "kept": false
   },
   "Caitlyn": {
    "build": {
@@ -521,11 +517,11 @@
     ]
    },
    "best": "EQRW",
-   "gain": 2.51,
-   "se": 0.14,
-   "spread": 3.9,
+   "gain": 2.08,
+   "se": 0.29,
+   "spread": 3.22,
    "check_gain": 1.88,
-   "check_se": 0.31,
+   "check_se": 0.21,
    "kept": true
   },
   "Camille": {
@@ -546,11 +542,11 @@
     ]
    },
    "best": "ERQW",
-   "gain": 2.67,
-   "se": 0.29,
-   "spread": 5.36,
-   "check_gain": 3.02,
-   "check_se": 0.58,
+   "gain": 3.03,
+   "se": 0.16,
+   "spread": 5.77,
+   "check_gain": 2.65,
+   "check_se": 0.21,
    "kept": true
   },
   "Cassiopeia": {
@@ -570,13 +566,13 @@
      "infernal_conduit"
     ]
    },
-   "best": "EWRQ",
-   "gain": 2.03,
-   "se": 0.59,
-   "spread": 3.56,
-   "check_gain": 0.29,
-   "check_se": 0.21,
-   "kept": false
+   "best": "ERWQ",
+   "gain": 5.28,
+   "se": 1.05,
+   "spread": 6.41,
+   "check_gain": 4.27,
+   "check_se": 1.64,
+   "kept": true
   },
   "Chogath": {
    "build": {
@@ -596,12 +592,12 @@
     ]
    },
    "best": "EWQR",
-   "gain": 1.4,
-   "se": 0.13,
-   "spread": 1.48,
-   "check_gain": 1.05,
-   "check_se": 0.06,
-   "kept": true
+   "gain": 1.11,
+   "se": 0.23,
+   "spread": 2.29,
+   "check_gain": 0.87,
+   "check_se": 0.05,
+   "kept": false
   },
   "Corki": {
    "build": {
@@ -620,11 +616,11 @@
      "draw_your_sword"
     ]
    },
-   "best": "WREQ",
-   "gain": 3.9,
-   "se": 0.46,
-   "spread": 3.9,
-   "check_gain": 3.44,
+   "best": "WQER",
+   "gain": 2.14,
+   "se": 0.33,
+   "spread": 2.47,
+   "check_gain": 1.9,
    "check_se": 0.21,
    "kept": true
   },
@@ -646,9 +642,9 @@
     ]
    },
    "best": "REWQ",
-   "gain": 0.55,
-   "se": 0.08,
-   "spread": 1.69,
+   "gain": 0.41,
+   "se": 0.2,
+   "spread": 1.74,
    "kept": false
   },
   "Diana": {
@@ -668,13 +664,11 @@
      "upgrade_stormsurge"
     ]
    },
-   "best": "WEQR",
-   "gain": 3.78,
-   "se": 0.14,
-   "spread": 4.35,
-   "check_gain": 4.13,
-   "check_se": 0.25,
-   "kept": true
+   "best": "WRQE",
+   "gain": 0.96,
+   "se": 0.27,
+   "spread": 3.7,
+   "kept": false
   },
   "DrMundo": {
    "build": {
@@ -693,10 +687,10 @@
      "steel_your_heart"
     ]
    },
-   "best": "WRQE",
-   "gain": 0.04,
-   "se": 0.01,
-   "spread": 0.48,
+   "best": "QWRE",
+   "gain": 0.27,
+   "se": 0.09,
+   "spread": 1.03,
    "kept": false
   },
   "Draven": {
@@ -717,9 +711,9 @@
     ]
    },
    "best": "RWQE",
-   "gain": 0.05,
-   "se": 0.2,
-   "spread": 2.03,
+   "gain": 0.29,
+   "se": 0.22,
+   "spread": 1.24,
    "kept": false
   },
   "Ekko": {
@@ -739,10 +733,10 @@
      "bees"
     ]
    },
-   "best": "RWEQ",
-   "gain": 0.01,
-   "se": 0.09,
-   "spread": 0.82,
+   "best": "QWER",
+   "gain": 0.81,
+   "se": 0.08,
+   "spread": 0.99,
    "kept": false
   },
   "Elise": {
@@ -762,10 +756,12 @@
      "marksmage"
     ]
    },
-   "best": "QRWE",
-   "gain": 0.44,
-   "se": 0.2,
-   "spread": 2.26,
+   "best": "QERW",
+   "gain": 1.24,
+   "se": 0.28,
+   "spread": 2.94,
+   "check_gain": 0.81,
+   "check_se": 0.64,
    "kept": false
   },
   "Evelynn": {
@@ -786,9 +782,9 @@
     ]
    },
    "best": "WREQ",
-   "gain": 0.69,
-   "se": 0.36,
-   "spread": 3.7,
+   "gain": 0.46,
+   "se": 0.43,
+   "spread": 3.55,
    "kept": false
   },
   "Ezreal": {
@@ -808,13 +804,13 @@
      "shrink_engine"
     ]
    },
-   "best": "EWQR",
-   "gain": 2.38,
-   "se": 0.77,
-   "spread": 5.64,
-   "check_gain": -1.0,
-   "check_se": 0.61,
-   "kept": false
+   "best": "QEWR",
+   "gain": 4.11,
+   "se": 0.86,
+   "spread": 4.5,
+   "check_gain": 3.22,
+   "check_se": 0.3,
+   "kept": true
   },
   "Fiddlesticks": {
    "build": {
@@ -833,13 +829,13 @@
      "recursion"
     ]
    },
-   "best": "RQEW",
-   "gain": 2.15,
-   "se": 0.58,
-   "spread": 9.55,
-   "check_gain": 1.75,
-   "check_se": 0.98,
-   "kept": false
+   "best": "REQW",
+   "gain": 10.62,
+   "se": 0.77,
+   "spread": 14.92,
+   "check_gain": 9.35,
+   "check_se": 0.39,
+   "kept": true
   },
   "Fiora": {
    "build": {
@@ -859,11 +855,11 @@
     ]
    },
    "best": "QWRE",
-   "gain": 5.63,
-   "se": 0.22,
-   "spread": 13.19,
-   "check_gain": 4.7,
-   "check_se": 0.49,
+   "gain": 5.68,
+   "se": 0.18,
+   "spread": 12.83,
+   "check_gain": 4.9,
+   "check_se": 0.4,
    "kept": true
   },
   "Fizz": {
@@ -883,12 +879,12 @@
      "upgrade_stormsurge"
     ]
    },
-   "best": "QRWE",
-   "gain": 1.29,
-   "se": 0.43,
-   "spread": 11.82,
-   "check_gain": 0.02,
-   "check_se": 0.8,
+   "best": "RQWE",
+   "gain": 1.24,
+   "se": 0.37,
+   "spread": 11.88,
+   "check_gain": 0.11,
+   "check_se": 0.78,
    "kept": false
   },
   "Galio": {
@@ -909,10 +905,12 @@
     ]
    },
    "best": "QREW",
-   "gain": 0.73,
-   "se": 0.21,
-   "spread": 4.67,
-   "kept": false
+   "gain": 2.58,
+   "se": 0.18,
+   "spread": 6.99,
+   "check_gain": 2.35,
+   "check_se": 0.15,
+   "kept": true
   },
   "Gangplank": {
    "build": {
@@ -932,9 +930,9 @@
     ]
    },
    "best": "RQWE",
-   "gain": 0.03,
-   "se": 0.02,
-   "spread": 1.81,
+   "gain": 0.01,
+   "se": 0.04,
+   "spread": 1.96,
    "kept": false
   },
   "Garen": {
@@ -980,11 +978,11 @@
     ]
    },
    "best": "WREQ",
-   "gain": 1.15,
-   "se": 0.14,
-   "spread": 2.37,
-   "check_gain": 0.9,
-   "check_se": 0.3,
+   "gain": 1.31,
+   "se": 0.22,
+   "spread": 2.54,
+   "check_gain": 0.81,
+   "check_se": 0.09,
    "kept": false
   },
   "Gragas": {
@@ -1004,12 +1002,12 @@
      "bees"
     ]
    },
-   "best": "EQWR",
-   "gain": 15.35,
-   "se": 0.97,
-   "spread": 18.48,
-   "check_gain": 14.84,
-   "check_se": 0.38,
+   "best": "QREW",
+   "gain": 13.41,
+   "se": 0.42,
+   "spread": 16.5,
+   "check_gain": 13.85,
+   "check_se": 0.41,
    "kept": true
   },
   "Graves": {
@@ -1031,10 +1029,10 @@
    },
    "best": "REQW",
    "gain": 4.51,
-   "se": 0.18,
-   "spread": 5.0,
-   "check_gain": 4.54,
-   "check_se": 0.39,
+   "se": 0.21,
+   "spread": 4.72,
+   "check_gain": 4.45,
+   "check_se": 0.26,
    "kept": true
   },
   "Gwen": {
@@ -1055,9 +1053,9 @@
     ]
    },
    "best": "WREQ",
-   "gain": 0.34,
-   "se": 0.1,
-   "spread": 0.62,
+   "gain": 0.68,
+   "se": 0.35,
+   "spread": 0.95,
    "kept": false
   },
   "Hecarim": {
@@ -1077,10 +1075,10 @@
      "the_boom_and_the_bass"
     ]
    },
-   "best": "RWQE",
-   "gain": 0.14,
-   "se": 0.36,
-   "spread": 3.38,
+   "best": "QRWE",
+   "gain": 0.37,
+   "se": 0.29,
+   "spread": 3.42,
    "kept": false
   },
   "Heimerdinger": {
@@ -1100,10 +1098,12 @@
      "bees"
     ]
    },
-   "best": "RQEW",
-   "gain": 1.09,
-   "se": 0.69,
-   "spread": 3.61,
+   "best": "QEWR",
+   "gain": 3.46,
+   "se": 0.7,
+   "spread": 3.46,
+   "check_gain": 2.16,
+   "check_se": 1.23,
    "kept": false
   },
   "Hwei": {
@@ -1124,11 +1124,11 @@
     ]
    },
    "best": "EQWR",
-   "gain": 2.7,
-   "se": 0.87,
-   "spread": 5.23,
-   "check_gain": 1.91,
-   "check_se": 0.21,
+   "gain": 3.42,
+   "se": 0.78,
+   "spread": 6.43,
+   "check_gain": 2.42,
+   "check_se": 0.87,
    "kept": true
   },
   "Illaoi": {
@@ -1148,10 +1148,10 @@
      "steel_your_heart"
     ]
    },
-   "best": "REWQ",
-   "gain": 0.07,
-   "se": 0.2,
-   "spread": 2.41,
+   "best": "ERWQ",
+   "gain": 0.18,
+   "se": 0.19,
+   "spread": 1.74,
    "kept": false
   },
   "Irelia": {
@@ -1172,9 +1172,9 @@
     ]
    },
    "best": "WEQR",
-   "gain": 0.52,
-   "se": 0.2,
-   "spread": 2.06,
+   "gain": 0.43,
+   "se": 0.24,
+   "spread": 2.05,
    "kept": false
   },
   "Ivern": {
@@ -1195,9 +1195,9 @@
     ]
    },
    "best": "WERQ",
-   "gain": 0.86,
-   "se": 0.24,
-   "spread": 2.72,
+   "gain": 0.84,
+   "se": 0.33,
+   "spread": 2.9,
    "kept": false
   },
   "Janna": {
@@ -1217,12 +1217,12 @@
      "bolstered"
     ]
    },
-   "best": "WQRE",
-   "gain": 2.63,
-   "se": 0.16,
-   "spread": 5.53,
-   "check_gain": 2.2,
-   "check_se": 0.48,
+   "best": "WQER",
+   "gain": 1.71,
+   "se": 0.19,
+   "spread": 4.26,
+   "check_gain": 1.67,
+   "check_se": 0.64,
    "kept": true
   },
   "JarvanIV": {
@@ -1242,10 +1242,10 @@
      "tank_engine"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 5.08,
+   "best": "REQW",
+   "gain": 0.28,
+   "se": 0.09,
+   "spread": 5.47,
    "kept": false
   },
   "Jax": {
@@ -1266,11 +1266,11 @@
     ]
    },
    "best": "QWRE",
-   "gain": 2.88,
-   "se": 0.54,
-   "spread": 6.82,
-   "check_gain": 2.86,
-   "check_se": 0.26,
+   "gain": 2.71,
+   "se": 0.51,
+   "spread": 6.5,
+   "check_gain": 2.9,
+   "check_se": 0.23,
    "kept": true
   },
   "Jayce": {
@@ -1315,12 +1315,12 @@
      "blunt_force"
     ]
    },
-   "best": "QERW",
-   "gain": 1.9,
-   "se": 0.22,
-   "spread": 3.24,
-   "check_gain": 2.49,
-   "check_se": 0.23,
+   "best": "WQRE",
+   "gain": 4.06,
+   "se": 0.44,
+   "spread": 4.75,
+   "check_gain": 3.31,
+   "check_se": 0.6,
    "kept": true
   },
   "Jinx": {
@@ -1340,10 +1340,10 @@
      "dual_wield"
     ]
    },
-   "best": "QERW",
-   "gain": 0.37,
-   "se": 0.35,
-   "spread": 1.54,
+   "best": "QEWR",
+   "gain": 0.43,
+   "se": 0.42,
+   "spread": 1.36,
    "kept": false
   },
   "KSante": {
@@ -1364,11 +1364,11 @@
     ]
    },
    "best": "ERQW",
-   "gain": 4.12,
-   "se": 0.3,
-   "spread": 4.55,
-   "check_gain": 4.23,
-   "check_se": 0.1,
+   "gain": 4.06,
+   "se": 0.32,
+   "spread": 4.6,
+   "check_gain": 3.93,
+   "check_se": 0.15,
    "kept": true
   },
   "Kaisa": {
@@ -1388,11 +1388,13 @@
      "jeweled_gauntlet"
     ]
    },
-   "best": "RQWE",
-   "gain": 0.78,
-   "se": 0.45,
-   "spread": 1.75,
-   "kept": false
+   "best": "QRWE",
+   "gain": 1.55,
+   "se": 0.57,
+   "spread": 4.03,
+   "check_gain": 1.79,
+   "check_se": 0.46,
+   "kept": true
   },
   "Kalista": {
    "build": {
@@ -1411,10 +1413,10 @@
      "tap_dancer"
     ]
    },
-   "best": "WQRE",
-   "gain": 0.25,
-   "se": 0.25,
-   "spread": 0.25,
+   "best": "WEQR",
+   "gain": 0.07,
+   "se": 0.31,
+   "spread": 0.07,
    "kept": false
   },
   "Karma": {
@@ -1434,12 +1436,12 @@
      "bees"
     ]
    },
-   "best": "RWQE",
-   "gain": 3.43,
-   "se": 0.48,
-   "spread": 4.84,
-   "check_gain": 6.4,
-   "check_se": 1.28,
+   "best": "ERWQ",
+   "gain": 12.36,
+   "se": 0.59,
+   "spread": 12.84,
+   "check_gain": 15.13,
+   "check_se": 1.07,
    "kept": true
   },
   "Karthus": {
@@ -1462,7 +1464,7 @@
    "best": "RQWE",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 3.11,
+   "spread": 3.46,
    "kept": false
   },
   "Kassadin": {
@@ -1483,9 +1485,9 @@
     ]
    },
    "best": "RWQE",
-   "gain": 0.17,
-   "se": 0.1,
-   "spread": 5.67,
+   "gain": 0.16,
+   "se": 0.12,
+   "spread": 5.64,
    "kept": false
   },
   "Katarina": {
@@ -1506,11 +1508,11 @@
     ]
    },
    "best": "EWQR",
-   "gain": 26.11,
-   "se": 0.74,
-   "spread": 30.5,
-   "check_gain": 25.61,
-   "check_se": 0.48,
+   "gain": 20.89,
+   "se": 0.39,
+   "spread": 25.15,
+   "check_gain": 20.87,
+   "check_se": 0.71,
    "kept": true
   },
   "Kayle": {
@@ -1530,10 +1532,10 @@
      "warlock_juicebox"
     ]
    },
-   "best": "QERW",
-   "gain": 0.48,
-   "se": 0.14,
-   "spread": 2.02,
+   "best": "QREW",
+   "gain": 0.36,
+   "se": 0.08,
+   "spread": 1.78,
    "kept": false
   },
   "Kayn": {
@@ -1556,7 +1558,7 @@
    "best": "RQWE",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 17.26,
+   "spread": 16.9,
    "kept": false
   },
   "Kennen": {
@@ -1576,13 +1578,11 @@
      "fey_magic"
     ]
    },
-   "best": "RWQE",
-   "gain": 5.88,
-   "se": 0.41,
-   "spread": 13.95,
-   "check_gain": 3.62,
-   "check_se": 0.66,
-   "kept": true
+   "best": "RQWE",
+   "gain": 0.15,
+   "se": 0.43,
+   "spread": 10.19,
+   "kept": false
   },
   "Khazix": {
    "build": {
@@ -1601,12 +1601,12 @@
      "recursion"
     ]
    },
-   "best": "ERQW",
-   "gain": 16.19,
-   "se": 0.65,
-   "spread": 16.19,
-   "check_gain": 17.18,
-   "check_se": 0.14,
+   "best": "EQWR",
+   "gain": 15.41,
+   "se": 0.73,
+   "spread": 16.14,
+   "check_gain": 15.42,
+   "check_se": 0.22,
    "kept": true
   },
   "Kindred": {
@@ -1627,11 +1627,11 @@
     ]
    },
    "best": "ERWQ",
-   "gain": 2.02,
-   "se": 0.41,
-   "spread": 3.04,
-   "check_gain": 2.53,
-   "check_se": 0.11,
+   "gain": 1.92,
+   "se": 0.32,
+   "spread": 2.89,
+   "check_gain": 2.08,
+   "check_se": 0.29,
    "kept": true
   },
   "Kled": {
@@ -1652,8 +1652,8 @@
     ]
    },
    "best": "REWQ",
-   "gain": 0.47,
-   "se": 0.16,
+   "gain": 0.42,
+   "se": 0.15,
    "spread": 1.09,
    "kept": false
   },
@@ -1674,10 +1674,10 @@
      "dual_wield"
     ]
    },
-   "best": "WREQ",
-   "gain": 0.63,
-   "se": 0.25,
-   "spread": 1.8,
+   "best": "WRQE",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 1.18,
    "kept": false
   },
   "Leblanc": {
@@ -1698,11 +1698,11 @@
     ]
    },
    "best": "QERW",
-   "gain": 2.18,
-   "se": 0.83,
-   "spread": 3.39,
-   "check_gain": 1.33,
-   "check_se": 0.92,
+   "gain": 2.51,
+   "se": 1.03,
+   "spread": 3.56,
+   "check_gain": 1.07,
+   "check_se": 0.94,
    "kept": false
   },
   "LeeSin": {
@@ -1723,11 +1723,9 @@
     ]
    },
    "best": "QEWR",
-   "gain": 1.12,
-   "se": 0.23,
-   "spread": 14.96,
-   "check_gain": 0.71,
-   "check_se": 0.13,
+   "gain": 0.58,
+   "se": 0.21,
+   "spread": 13.57,
    "kept": false
   },
   "Leona": {
@@ -1747,13 +1745,13 @@
      "goliath"
     ]
    },
-   "best": "EQWR",
-   "gain": 1.23,
-   "se": 0.25,
-   "spread": 7.58,
-   "check_gain": 0.99,
-   "check_se": 0.41,
-   "kept": false
+   "best": "EQRW",
+   "gain": 1.36,
+   "se": 0.26,
+   "spread": 7.42,
+   "check_gain": 1.32,
+   "check_se": 0.35,
+   "kept": true
   },
   "Lillia": {
    "build": {
@@ -1772,12 +1770,12 @@
      "bees"
     ]
    },
-   "best": "QEWR",
-   "gain": 8.22,
-   "se": 0.45,
-   "spread": 10.42,
-   "check_gain": 7.4,
-   "check_se": 0.52,
+   "best": "EQWR",
+   "gain": 2.5,
+   "se": 0.23,
+   "spread": 12.48,
+   "check_gain": 2.33,
+   "check_se": 0.41,
    "kept": true
   },
   "Lissandra": {
@@ -1797,12 +1795,12 @@
      "warlock_juicebox"
     ]
    },
-   "best": "QERW",
-   "gain": 15.96,
-   "se": 1.61,
-   "spread": 18.11,
-   "check_gain": 13.75,
-   "check_se": 1.38,
+   "best": "EQRW",
+   "gain": 8.18,
+   "se": 1.35,
+   "spread": 18.74,
+   "check_gain": 6.67,
+   "check_se": 0.97,
    "kept": true
   },
   "Locke": {
@@ -1822,10 +1820,10 @@
      "jeweled_gauntlet"
     ]
    },
-   "best": "ERQW",
-   "gain": 0.05,
-   "se": 0.14,
-   "spread": 3.99,
+   "best": "REQW",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 4.02,
    "kept": false
   },
   "Lucian": {
@@ -1845,10 +1843,10 @@
      "big_shot"
     ]
    },
-   "best": "QWRE",
-   "gain": 0.5,
-   "se": 0.2,
-   "spread": 2.62,
+   "best": "QRWE",
+   "gain": 0.51,
+   "se": 0.15,
+   "spread": 2.5,
    "kept": false
   },
   "Lulu": {
@@ -1869,11 +1867,11 @@
     ]
    },
    "best": "EWQR",
-   "gain": 5.32,
-   "se": 1.21,
-   "spread": 6.89,
-   "check_gain": 3.15,
-   "check_se": 0.49,
+   "gain": 2.15,
+   "se": 0.68,
+   "spread": 5.39,
+   "check_gain": 3.0,
+   "check_se": 0.86,
    "kept": true
   },
   "Lux": {
@@ -1893,10 +1891,10 @@
      "recursion"
     ]
    },
-   "best": "QERW",
-   "gain": 0.25,
-   "se": 0.82,
-   "spread": 9.59,
+   "best": "EQWR",
+   "gain": 0.54,
+   "se": 1.04,
+   "spread": 10.29,
    "kept": false
   },
   "Malphite": {
@@ -1916,10 +1914,10 @@
      "ultimate_revolution"
     ]
    },
-   "best": "REWQ",
-   "gain": 0.78,
-   "se": 0.08,
-   "spread": 3.27,
+   "best": "RQWE",
+   "gain": 0.85,
+   "se": 0.23,
+   "spread": 4.06,
    "kept": false
   },
   "Malzahar": {
@@ -1940,10 +1938,12 @@
     ]
    },
    "best": "EQRW",
-   "gain": 3.49,
-   "se": 2.08,
-   "spread": 13.32,
-   "kept": false
+   "gain": 3.47,
+   "se": 1.55,
+   "spread": 13.47,
+   "check_gain": 5.45,
+   "check_se": 1.36,
+   "kept": true
   },
   "Maokai": {
    "build": {
@@ -1962,12 +1962,12 @@
      "shrink_engine"
     ]
    },
-   "best": "EWRQ",
-   "gain": 6.67,
-   "se": 0.36,
-   "spread": 6.67,
-   "check_gain": 6.75,
-   "check_se": 0.6,
+   "best": "WQER",
+   "gain": 1.84,
+   "se": 0.57,
+   "spread": 1.84,
+   "check_gain": 2.56,
+   "check_se": 0.57,
    "kept": true
   },
   "MasterYi": {
@@ -1988,9 +1988,9 @@
     ]
    },
    "best": "WQRE",
-   "gain": 0.23,
-   "se": 0.05,
-   "spread": 0.23,
+   "gain": 0.16,
+   "se": 0.03,
+   "spread": 0.16,
    "kept": false
   },
   "Mel": {
@@ -2010,11 +2010,13 @@
      "bees"
     ]
    },
-   "best": "QRWE",
-   "gain": 2.36,
-   "se": 1.55,
-   "spread": 7.27,
-   "kept": false
+   "best": "WQRE",
+   "gain": 5.69,
+   "se": 0.39,
+   "spread": 8.22,
+   "check_gain": 3.08,
+   "check_se": 1.05,
+   "kept": true
   },
   "Milio": {
    "build": {
@@ -2033,11 +2035,13 @@
      "purist_caster"
     ]
    },
-   "best": "QERW",
-   "gain": 2.02,
-   "se": 1.09,
-   "spread": 3.95,
-   "kept": false
+   "best": "EQRW",
+   "gain": 2.9,
+   "se": 0.63,
+   "spread": 4.85,
+   "check_gain": 3.36,
+   "check_se": 1.34,
+   "kept": true
   },
   "MissFortune": {
    "build": {
@@ -2056,12 +2060,12 @@
      "archmage"
     ]
    },
-   "best": "EWQR",
-   "gain": 20.29,
-   "se": 0.85,
-   "spread": 28.13,
-   "check_gain": 20.29,
-   "check_se": 0.85,
+   "best": "EWRQ",
+   "gain": 21.4,
+   "se": 0.82,
+   "spread": 29.42,
+   "check_gain": 20.02,
+   "check_se": 1.09,
    "kept": true
   },
   "Mordekaiser": {
@@ -2081,12 +2085,12 @@
      "goliath"
     ]
    },
-   "best": "EQRW",
-   "gain": 2.68,
-   "se": 0.14,
-   "spread": 5.59,
-   "check_gain": 2.45,
-   "check_se": 0.31,
+   "best": "QREW",
+   "gain": 2.47,
+   "se": 0.04,
+   "spread": 5.69,
+   "check_gain": 2.22,
+   "check_se": 0.33,
    "kept": true
   },
   "Morgana": {
@@ -2106,12 +2110,12 @@
      "bees"
     ]
    },
-   "best": "RWEQ",
-   "gain": 4.9,
-   "se": 0.86,
-   "spread": 12.53,
-   "check_gain": 3.56,
-   "check_se": 1.19,
+   "best": "RWQE",
+   "gain": 4.78,
+   "se": 0.57,
+   "spread": 13.25,
+   "check_gain": 5.46,
+   "check_se": 0.96,
    "kept": true
   },
   "Naafiri": {
@@ -2131,13 +2135,11 @@
      "upgrade_collector"
     ]
    },
-   "best": "REWQ",
-   "gain": 2.78,
-   "se": 0.45,
-   "spread": 13.34,
-   "check_gain": 3.45,
-   "check_se": 0.44,
-   "kept": true
+   "best": "REQW",
+   "gain": 0.21,
+   "se": 0.3,
+   "spread": 8.5,
+   "kept": false
   },
   "Nami": {
    "build": {
@@ -2156,12 +2158,12 @@
      "critical_healing"
     ]
    },
-   "best": "QEWR",
-   "gain": 3.66,
-   "se": 0.67,
-   "spread": 6.02,
-   "check_gain": 5.05,
-   "check_se": 0.43,
+   "best": "EQWR",
+   "gain": 4.82,
+   "se": 0.76,
+   "spread": 6.32,
+   "check_gain": 2.95,
+   "check_se": 0.54,
    "kept": true
   },
   "Nasus": {
@@ -2181,11 +2183,13 @@
      "recursion"
     ]
    },
-   "best": "WERQ",
-   "gain": 0.04,
-   "se": 0.06,
-   "spread": 1.88,
-   "kept": false
+   "best": "WEQR",
+   "gain": 5.66,
+   "se": 0.45,
+   "spread": 6.12,
+   "check_gain": 4.97,
+   "check_se": 0.29,
+   "kept": true
   },
   "Nautilus": {
    "build": {
@@ -2204,12 +2208,12 @@
      "goliath"
     ]
    },
-   "best": "EQWR",
-   "gain": 4.24,
-   "se": 0.39,
-   "spread": 7.75,
-   "check_gain": 4.22,
-   "check_se": 0.28,
+   "best": "QEWR",
+   "gain": 3.08,
+   "se": 0.36,
+   "spread": 6.47,
+   "check_gain": 3.13,
+   "check_se": 0.57,
    "kept": true
   },
   "Neeko": {
@@ -2230,11 +2234,11 @@
     ]
    },
    "best": "WQRE",
-   "gain": 5.28,
-   "se": 0.75,
-   "spread": 8.57,
-   "check_gain": 5.37,
-   "check_se": 0.35,
+   "gain": 6.22,
+   "se": 0.65,
+   "spread": 8.36,
+   "check_gain": 5.35,
+   "check_se": 0.6,
    "kept": true
   },
   "Nidalee": {
@@ -2255,11 +2259,11 @@
     ]
    },
    "best": "RWQE",
-   "gain": 1.6,
-   "se": 0.53,
-   "spread": 3.02,
-   "check_gain": 0.53,
-   "check_se": 0.88,
+   "gain": 1.38,
+   "se": 0.44,
+   "spread": 2.3,
+   "check_gain": 0.72,
+   "check_se": 1.04,
    "kept": false
   },
   "Nilah": {
@@ -2280,11 +2284,11 @@
     ]
    },
    "best": "WERQ",
-   "gain": 2.74,
-   "se": 0.42,
-   "spread": 2.74,
-   "check_gain": 2.99,
-   "check_se": 0.35,
+   "gain": 2.73,
+   "se": 0.3,
+   "spread": 2.87,
+   "check_gain": 3.28,
+   "check_se": 0.23,
    "kept": true
   },
   "Nocturne": {
@@ -2305,9 +2309,9 @@
     ]
    },
    "best": "WQRE",
-   "gain": 0.27,
-   "se": 0.24,
-   "spread": 0.39,
+   "gain": 0.18,
+   "se": 0.18,
+   "spread": 0.63,
    "kept": false
   },
   "Nunu": {
@@ -2327,10 +2331,10 @@
      "jeweled_gauntlet"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.31,
-   "se": 0.24,
-   "spread": 3.75,
+   "best": "RWQE",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 2.8,
    "kept": false
   },
   "Olaf": {
@@ -2351,11 +2355,9 @@
     ]
    },
    "best": "WREQ",
-   "gain": 1.31,
-   "se": 0.27,
-   "spread": 1.86,
-   "check_gain": 0.92,
-   "check_se": 0.43,
+   "gain": 0.81,
+   "se": 0.22,
+   "spread": 1.0,
    "kept": false
   },
   "Orianna": {
@@ -2375,12 +2377,12 @@
      "jeweled_gauntlet"
     ]
    },
-   "best": "QRWE",
-   "gain": 5.08,
-   "se": 0.86,
-   "spread": 10.82,
-   "check_gain": 4.58,
-   "check_se": 0.79,
+   "best": "QWRE",
+   "gain": 8.66,
+   "se": 0.32,
+   "spread": 10.93,
+   "check_gain": 5.14,
+   "check_se": 0.52,
    "kept": true
   },
   "Ornn": {
@@ -2401,9 +2403,9 @@
     ]
    },
    "best": "REWQ",
-   "gain": 0.32,
-   "se": 0.17,
-   "spread": 2.18,
+   "gain": 0.17,
+   "se": 0.13,
+   "spread": 1.3,
    "kept": false
   },
   "Pantheon": {
@@ -2424,11 +2426,11 @@
     ]
    },
    "best": "WRQE",
-   "gain": 6.53,
-   "se": 0.38,
-   "spread": 6.53,
-   "check_gain": 7.42,
-   "check_se": 0.39,
+   "gain": 6.52,
+   "se": 0.37,
+   "spread": 6.52,
+   "check_gain": 7.45,
+   "check_se": 0.38,
    "kept": true
   },
   "Poppy": {
@@ -2449,11 +2451,11 @@
     ]
    },
    "best": "QEWR",
-   "gain": 2.79,
-   "se": 0.24,
-   "spread": 3.26,
-   "check_gain": 2.7,
-   "check_se": 0.34,
+   "gain": 3.03,
+   "se": 0.31,
+   "spread": 3.41,
+   "check_gain": 2.68,
+   "check_se": 0.21,
    "kept": true
   },
   "Pyke": {
@@ -2476,7 +2478,7 @@
    "best": "WREQ",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 9.24,
+   "spread": 8.79,
    "kept": false
   },
   "Qiyana": {
@@ -2497,11 +2499,11 @@
     ]
    },
    "best": "WQER",
-   "gain": 5.08,
-   "se": 0.36,
-   "spread": 8.03,
-   "check_gain": 5.8,
-   "check_se": 0.21,
+   "gain": 5.18,
+   "se": 0.68,
+   "spread": 8.06,
+   "check_gain": 5.47,
+   "check_se": 0.24,
    "kept": true
   },
   "Quinn": {
@@ -2522,9 +2524,9 @@
     ]
    },
    "best": "WREQ",
-   "gain": 0.47,
-   "se": 0.13,
-   "spread": 0.47,
+   "gain": 0.44,
+   "se": 0.23,
+   "spread": 0.44,
    "kept": false
   },
   "Rakan": {
@@ -2544,10 +2546,10 @@
      "celestial_body"
     ]
    },
-   "best": "RWQE",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 0.5,
+   "best": "WRQE",
+   "gain": 0.14,
+   "se": 0.06,
+   "spread": 3.72,
    "kept": false
   },
   "Rammus": {
@@ -2616,11 +2618,11 @@
     ]
    },
    "best": "WRQE",
-   "gain": 2.48,
-   "se": 0.51,
-   "spread": 2.48,
-   "check_gain": 2.27,
-   "check_se": 0.16,
+   "gain": 3.95,
+   "se": 0.43,
+   "spread": 3.95,
+   "check_gain": 4.68,
+   "check_se": 0.34,
    "kept": true
   },
   "Renata": {
@@ -2641,11 +2643,11 @@
     ]
    },
    "best": "WEQR",
-   "gain": 11.62,
-   "se": 0.57,
-   "spread": 11.85,
-   "check_gain": 9.21,
-   "check_se": 0.25,
+   "gain": 5.95,
+   "se": 0.54,
+   "spread": 8.24,
+   "check_gain": 5.25,
+   "check_se": 1.0,
    "kept": true
   },
   "Renekton": {
@@ -2665,12 +2667,12 @@
      "stay_resolute"
     ]
    },
-   "best": "ERWQ",
-   "gain": 3.3,
-   "se": 0.34,
-   "spread": 9.83,
-   "check_gain": 3.9,
-   "check_se": 0.34,
+   "best": "EWQR",
+   "gain": 5.48,
+   "se": 0.37,
+   "spread": 11.98,
+   "check_gain": 5.9,
+   "check_se": 0.43,
    "kept": true
   },
   "Rengar": {
@@ -2690,12 +2692,12 @@
      "blunt_force"
     ]
    },
-   "best": "QWRE",
-   "gain": 1.48,
-   "se": 0.11,
-   "spread": 1.83,
-   "check_gain": 1.91,
-   "check_se": 0.08,
+   "best": "WEQR",
+   "gain": 2.32,
+   "se": 0.09,
+   "spread": 2.32,
+   "check_gain": 2.69,
+   "check_se": 0.35,
    "kept": true
   },
   "Riven": {
@@ -2716,11 +2718,11 @@
     ]
    },
    "best": "EQRW",
-   "gain": 2.97,
-   "se": 0.1,
-   "spread": 5.45,
-   "check_gain": 3.32,
-   "check_se": 0.15,
+   "gain": 4.82,
+   "se": 0.16,
+   "spread": 7.25,
+   "check_gain": 4.32,
+   "check_se": 0.14,
    "kept": true
   },
   "Rumble": {
@@ -2740,12 +2742,12 @@
      "jeweled_gauntlet"
     ]
    },
-   "best": "QWRE",
-   "gain": 9.33,
-   "se": 0.69,
-   "spread": 13.11,
-   "check_gain": 9.2,
-   "check_se": 0.56,
+   "best": "QREW",
+   "gain": 6.29,
+   "se": 0.3,
+   "spread": 12.05,
+   "check_gain": 6.01,
+   "check_se": 0.67,
    "kept": true
   },
   "Ryze": {
@@ -2766,9 +2768,9 @@
     ]
    },
    "best": "RQEW",
-   "gain": 1.0,
-   "se": 0.66,
-   "spread": 10.03,
+   "gain": 0.32,
+   "se": 0.61,
+   "spread": 9.22,
    "kept": false
   },
   "Samira": {
@@ -2789,11 +2791,11 @@
     ]
    },
    "best": "EQWR",
-   "gain": 5.93,
-   "se": 0.45,
-   "spread": 7.63,
-   "check_gain": 6.08,
-   "check_se": 0.15,
+   "gain": 6.0,
+   "se": 0.5,
+   "spread": 7.69,
+   "check_gain": 6.13,
+   "check_se": 0.12,
    "kept": true
   },
   "Sejuani": {
@@ -2813,12 +2815,12 @@
      "heavy_hitter"
     ]
    },
-   "best": "EQWR",
-   "gain": 2.07,
-   "se": 0.33,
-   "spread": 2.1,
-   "check_gain": 1.86,
-   "check_se": 0.17,
+   "best": "QRWE",
+   "gain": 1.94,
+   "se": 0.29,
+   "spread": 2.17,
+   "check_gain": 2.41,
+   "check_se": 0.4,
    "kept": true
   },
   "Senna": {
@@ -2841,7 +2843,7 @@
    "best": "RWQE",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 1.43,
+   "spread": 1.23,
    "kept": false
   },
   "Seraphine": {
@@ -2861,10 +2863,10 @@
      "bees"
     ]
    },
-   "best": "EQWR",
-   "gain": 0.35,
-   "se": 0.48,
-   "spread": 10.96,
+   "best": "ERQW",
+   "gain": 0.32,
+   "se": 0.82,
+   "spread": 11.62,
    "kept": false
   },
   "Sett": {
@@ -2884,13 +2886,11 @@
      "blunt_force"
     ]
    },
-   "best": "EWRQ",
-   "gain": 2.03,
-   "se": 0.13,
-   "spread": 2.67,
-   "check_gain": 2.77,
-   "check_se": 0.21,
-   "kept": true
+   "best": "RQWE",
+   "gain": 0.14,
+   "se": 0.2,
+   "spread": 1.59,
+   "kept": false
   },
   "Shaco": {
    "build": {
@@ -2910,11 +2910,11 @@
     ]
    },
    "best": "EWQR",
-   "gain": 2.21,
-   "se": 0.16,
-   "spread": 6.27,
-   "check_gain": 2.54,
-   "check_se": 0.27,
+   "gain": 2.35,
+   "se": 0.19,
+   "spread": 6.39,
+   "check_gain": 2.77,
+   "check_se": 0.43,
    "kept": true
   },
   "Shen": {
@@ -2957,10 +2957,12 @@
      "the_boom_and_the_bass"
     ]
    },
-   "best": "REQW",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 3.94,
+   "best": "QEWR",
+   "gain": 1.05,
+   "se": 0.06,
+   "spread": 4.76,
+   "check_gain": 0.92,
+   "check_se": 0.32,
    "kept": false
   },
   "Singed": {
@@ -2980,10 +2982,10 @@
      "warlock_juicebox"
     ]
    },
-   "best": "QERW",
+   "best": "QEWR",
    "gain": 0.01,
    "se": 0.01,
-   "spread": 0.29,
+   "spread": 0.28,
    "kept": false
   },
   "Sion": {
@@ -3003,12 +3005,12 @@
      "heavy_hitter"
     ]
    },
-   "best": "WEQR",
-   "gain": 1.58,
-   "se": 0.43,
-   "spread": 2.58,
-   "check_gain": 1.8,
-   "check_se": 0.32,
+   "best": "EWQR",
+   "gain": 2.36,
+   "se": 0.33,
+   "spread": 2.73,
+   "check_gain": 2.02,
+   "check_se": 0.08,
    "kept": true
   },
   "Sivir": {
@@ -3030,8 +3032,8 @@
    },
    "best": "RWQE",
    "gain": 0.24,
-   "se": 0.18,
-   "spread": 0.58,
+   "se": 0.05,
+   "spread": 0.7,
    "kept": false
   },
   "Skarner": {
@@ -3051,12 +3053,12 @@
      "heavy_hitter"
     ]
    },
-   "best": "EQRW",
-   "gain": 1.11,
-   "se": 0.2,
-   "spread": 2.68,
-   "check_gain": 0.87,
-   "check_se": 0.09,
+   "best": "EQWR",
+   "gain": 1.21,
+   "se": 0.02,
+   "spread": 2.99,
+   "check_gain": 0.94,
+   "check_se": 0.23,
    "kept": false
   },
   "Smolder": {
@@ -3076,13 +3078,11 @@
      "big_shot"
     ]
    },
-   "best": "QEWR",
-   "gain": 1.19,
-   "se": 0.36,
-   "spread": 1.76,
-   "check_gain": 1.39,
-   "check_se": 0.19,
-   "kept": true
+   "best": "QERW",
+   "gain": 0.82,
+   "se": 0.26,
+   "spread": 1.5,
+   "kept": false
   },
   "Sona": {
    "build": {
@@ -3101,12 +3101,12 @@
      "critical_healing"
     ]
    },
-   "best": "QERW",
-   "gain": 2.5,
+   "best": "QREW",
+   "gain": 2.49,
    "se": 0.29,
-   "spread": 4.26,
-   "check_gain": 2.1,
-   "check_se": 0.26,
+   "spread": 4.24,
+   "check_gain": 1.45,
+   "check_se": 0.38,
    "kept": true
   },
   "Soraka": {
@@ -3127,11 +3127,11 @@
     ]
    },
    "best": "QERW",
-   "gain": 6.5,
-   "se": 0.82,
-   "spread": 9.46,
-   "check_gain": 6.58,
-   "check_se": 0.56,
+   "gain": 5.76,
+   "se": 0.79,
+   "spread": 8.5,
+   "check_gain": 5.51,
+   "check_se": 0.5,
    "kept": true
   },
   "Swain": {
@@ -3151,10 +3151,10 @@
      "steel_your_heart"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 4.64,
+   "best": "QREW",
+   "gain": 0.01,
+   "se": 0.59,
+   "spread": 3.31,
    "kept": false
   },
   "Sylas": {
@@ -3174,12 +3174,12 @@
      "dashing"
     ]
    },
-   "best": "EQRW",
-   "gain": 3.4,
-   "se": 0.73,
-   "spread": 5.73,
-   "check_gain": 3.62,
-   "check_se": 0.66,
+   "best": "EQWR",
+   "gain": 2.88,
+   "se": 0.55,
+   "spread": 5.26,
+   "check_gain": 3.22,
+   "check_se": 1.06,
    "kept": true
   },
   "Syndra": {
@@ -3199,13 +3199,13 @@
      "shrink_engine"
     ]
    },
-   "best": "WRQE",
-   "gain": 2.95,
-   "se": 0.73,
-   "spread": 6.57,
-   "check_gain": 4.28,
-   "check_se": 1.0,
-   "kept": true
+   "best": "QWER",
+   "gain": 1.98,
+   "se": 0.95,
+   "spread": 5.16,
+   "check_gain": 0.79,
+   "check_se": 0.92,
+   "kept": false
   },
   "TahmKench": {
    "build": {
@@ -3224,12 +3224,12 @@
      "heavy_hitter"
     ]
    },
-   "best": "WRQE",
-   "gain": 1.14,
-   "se": 0.07,
-   "spread": 1.14,
-   "check_gain": 1.21,
-   "check_se": 0.16,
+   "best": "WQRE",
+   "gain": 1.28,
+   "se": 0.16,
+   "spread": 1.28,
+   "check_gain": 1.02,
+   "check_se": 0.05,
    "kept": true
   },
   "Taliyah": {
@@ -3252,7 +3252,7 @@
    "best": "RQEW",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 4.66,
+   "spread": 4.75,
    "kept": false
   },
   "Talon": {
@@ -3275,7 +3275,7 @@
    "best": "RQWE",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 11.33,
+   "spread": 9.73,
    "kept": false
   },
   "Taric": {
@@ -3295,11 +3295,13 @@
      "heavy_hitter"
     ]
    },
-   "best": "WERQ",
-   "gain": 0.82,
-   "se": 0.29,
-   "spread": 2.48,
-   "kept": false
+   "best": "ERWQ",
+   "gain": 1.75,
+   "se": 0.35,
+   "spread": 4.23,
+   "check_gain": 1.81,
+   "check_se": 0.4,
+   "kept": true
   },
   "Teemo": {
    "build": {
@@ -3319,11 +3321,11 @@
     ]
    },
    "best": "WQRE",
-   "gain": 1.62,
-   "se": 0.1,
-   "spread": 1.62,
-   "check_gain": 1.95,
-   "check_se": 0.32,
+   "gain": 6.52,
+   "se": 0.73,
+   "spread": 6.52,
+   "check_gain": 6.45,
+   "check_se": 0.72,
    "kept": true
   },
   "Thresh": {
@@ -3344,9 +3346,9 @@
     ]
    },
    "best": "RQWE",
-   "gain": 0.08,
-   "se": 0.06,
-   "spread": 0.71,
+   "gain": 0.09,
+   "se": 0.04,
+   "spread": 0.69,
    "kept": false
   },
   "Tristana": {
@@ -3366,10 +3368,10 @@
      "scopier_weapons"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 0.02,
+   "best": "QEWR",
+   "gain": 0.03,
+   "se": 0.36,
+   "spread": 0.04,
    "kept": false
   },
   "Trundle": {
@@ -3389,10 +3391,10 @@
      "the_boom_and_the_bass"
     ]
    },
-   "best": "REQW",
-   "gain": 0.01,
-   "se": 0.05,
-   "spread": 3.12,
+   "best": "RQEW",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 3.02,
    "kept": false
   },
   "Tryndamere": {
@@ -3413,11 +3415,11 @@
     ]
    },
    "best": "WQER",
-   "gain": 1.91,
-   "se": 0.31,
-   "spread": 1.91,
-   "check_gain": 1.48,
-   "check_se": 0.2,
+   "gain": 1.9,
+   "se": 0.39,
+   "spread": 1.9,
+   "check_gain": 1.38,
+   "check_se": 0.18,
    "kept": true
   },
   "TwistedFate": {
@@ -3438,10 +3440,12 @@
     ]
    },
    "best": "WRQE",
-   "gain": 1.65,
-   "se": 1.03,
-   "spread": 1.65,
-   "kept": false
+   "gain": 11.07,
+   "se": 1.51,
+   "spread": 11.07,
+   "check_gain": 9.22,
+   "check_se": 0.95,
+   "kept": true
   },
   "Twitch": {
    "build": {
@@ -3484,9 +3488,9 @@
     ]
    },
    "best": "REQW",
-   "gain": 0.02,
-   "se": 0.22,
-   "spread": 5.85,
+   "gain": 0.12,
+   "se": 0.23,
+   "spread": 6.0,
    "kept": false
   },
   "Urgot": {
@@ -3506,10 +3510,10 @@
      "still_here"
     ]
    },
-   "best": "WEQR",
-   "gain": 0.5,
-   "se": 0.32,
-   "spread": 0.79,
+   "best": "QEWR",
+   "gain": 0.42,
+   "se": 0.31,
+   "spread": 0.75,
    "kept": false
   },
   "Varus": {
@@ -3529,12 +3533,12 @@
      "blunt_force"
     ]
    },
-   "best": "QERW",
-   "gain": 1.84,
-   "se": 0.18,
-   "spread": 2.21,
-   "check_gain": 1.4,
-   "check_se": 0.15,
+   "best": "QEWR",
+   "gain": 3.12,
+   "se": 0.34,
+   "spread": 3.26,
+   "check_gain": 4.21,
+   "check_se": 0.17,
    "kept": true
   },
   "Vayne": {
@@ -3554,10 +3558,10 @@
      "still_here"
     ]
    },
-   "best": "WERQ",
-   "gain": 0.63,
-   "se": 0.59,
-   "spread": 0.98,
+   "best": "WREQ",
+   "gain": 0.65,
+   "se": 0.28,
+   "spread": 0.85,
    "kept": false
   },
   "Veigar": {
@@ -3577,10 +3581,10 @@
      "phenomenal_evil"
     ]
    },
-   "best": "WRQE",
-   "gain": 0.69,
-   "se": 1.81,
-   "spread": 6.97,
+   "best": "RWQE",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 7.73,
    "kept": false
   },
   "Velkoz": {
@@ -3600,12 +3604,12 @@
      "bees"
     ]
    },
-   "best": "EWQR",
-   "gain": 13.44,
-   "se": 1.68,
-   "spread": 13.96,
-   "check_gain": 16.7,
-   "check_se": 2.25,
+   "best": "ERQW",
+   "gain": 11.6,
+   "se": 1.17,
+   "spread": 14.56,
+   "check_gain": 13.02,
+   "check_se": 1.29,
    "kept": true
   },
   "Vex": {
@@ -3626,11 +3630,11 @@
     ]
    },
    "best": "RWEQ",
-   "gain": 3.33,
-   "se": 0.8,
-   "spread": 4.28,
-   "check_gain": 1.85,
-   "check_se": 1.04,
+   "gain": 5.98,
+   "se": 1.44,
+   "spread": 6.98,
+   "check_gain": 3.18,
+   "check_se": 1.6,
    "kept": false
   },
   "Vi": {
@@ -3653,7 +3657,7 @@
    "best": "WREQ",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 1.01,
+   "spread": 1.14,
    "kept": false
   },
   "Viego": {
@@ -3673,10 +3677,12 @@
      "the_boom_and_the_bass"
     ]
    },
-   "best": "WEQR",
-   "gain": 0.88,
-   "se": 0.14,
-   "spread": 3.31,
+   "best": "QWER",
+   "gain": 1.26,
+   "se": 0.11,
+   "spread": 4.88,
+   "check_gain": 0.78,
+   "check_se": 0.6,
    "kept": false
   },
   "Viktor": {
@@ -3696,10 +3702,10 @@
      "bees"
     ]
    },
-   "best": "RQWE",
-   "gain": 0.35,
-   "se": 0.53,
-   "spread": 9.72,
+   "best": "RQEW",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 7.05,
    "kept": false
   },
   "Vladimir": {
@@ -3720,11 +3726,11 @@
     ]
    },
    "best": "RQEW",
-   "gain": 9.74,
-   "se": 0.17,
-   "spread": 11.28,
-   "check_gain": 9.66,
-   "check_se": 0.41,
+   "gain": 9.61,
+   "se": 0.22,
+   "spread": 11.01,
+   "check_gain": 9.35,
+   "check_se": 0.25,
    "kept": true
   },
   "Volibear": {
@@ -3745,11 +3751,11 @@
     ]
    },
    "best": "EQWR",
-   "gain": 3.22,
-   "se": 0.32,
-   "spread": 4.29,
-   "check_gain": 3.25,
-   "check_se": 0.25,
+   "gain": 3.02,
+   "se": 0.35,
+   "spread": 3.89,
+   "check_gain": 3.57,
+   "check_se": 0.16,
    "kept": true
   },
   "Warwick": {
@@ -3793,11 +3799,11 @@
     ]
    },
    "best": "EQRW",
-   "gain": 10.11,
-   "se": 0.29,
-   "spread": 10.93,
-   "check_gain": 8.96,
-   "check_se": 0.44,
+   "gain": 10.12,
+   "se": 0.26,
+   "spread": 10.87,
+   "check_gain": 8.84,
+   "check_se": 0.57,
    "kept": true
   },
   "Xayah": {
@@ -3817,10 +3823,10 @@
      "dual_wield"
     ]
    },
-   "best": "QWRE",
-   "gain": 0.23,
-   "se": 0.24,
-   "spread": 3.14,
+   "best": "RQEW",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 2.67,
    "kept": false
   },
   "Xerath": {
@@ -3841,11 +3847,11 @@
     ]
    },
    "best": "RWQE",
-   "gain": 1.8,
-   "se": 0.86,
-   "spread": 14.07,
-   "check_gain": 4.45,
-   "check_se": 1.22,
+   "gain": 2.24,
+   "se": 0.88,
+   "spread": 7.93,
+   "check_gain": 4.5,
+   "check_se": 1.21,
    "kept": true
   },
   "XinZhao": {
@@ -3866,11 +3872,11 @@
     ]
    },
    "best": "EQRW",
-   "gain": 3.67,
-   "se": 0.21,
-   "spread": 3.86,
-   "check_gain": 3.2,
-   "check_se": 0.22,
+   "gain": 3.64,
+   "se": 0.13,
+   "spread": 3.93,
+   "check_gain": 2.69,
+   "check_se": 0.13,
    "kept": true
   },
   "Yasuo": {
@@ -3891,10 +3897,10 @@
     ]
    },
    "best": "WREQ",
-   "gain": 1.46,
-   "se": 0.37,
-   "spread": 1.86,
-   "check_gain": 1.03,
+   "gain": 1.31,
+   "se": 0.17,
+   "spread": 1.71,
+   "check_gain": 1.28,
    "check_se": 0.27,
    "kept": true
   },
@@ -3915,10 +3921,10 @@
      "upgrade_infinity_edge"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.38,
-   "se": 0.23,
-   "spread": 2.67,
+   "best": "QREW",
+   "gain": 0.11,
+   "se": 0.13,
+   "spread": 2.8,
    "kept": false
   },
   "Yorick": {
@@ -3941,7 +3947,7 @@
    "best": "WREQ",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 0.8,
+   "spread": 1.79,
    "kept": false
   },
   "Yunara": {
@@ -3962,9 +3968,9 @@
     ]
    },
    "best": "QEWR",
-   "gain": 0.19,
-   "se": 0.11,
-   "spread": 0.27,
+   "gain": 0.14,
+   "se": 0.12,
+   "spread": 0.14,
    "kept": false
   },
   "Yuumi": {
@@ -4012,7 +4018,7 @@
    "best": "REQW",
    "gain": 0.0,
    "se": 0.0,
-   "spread": 5.2,
+   "spread": 4.68,
    "kept": false
   },
   "Zac": {
@@ -4032,12 +4038,12 @@
      "goliath"
     ]
    },
-   "best": "WEQR",
-   "gain": 1.67,
-   "se": 0.27,
-   "spread": 2.73,
-   "check_gain": 1.93,
-   "check_se": 0.21,
+   "best": "QEWR",
+   "gain": 1.75,
+   "se": 0.32,
+   "spread": 2.6,
+   "check_gain": 1.37,
+   "check_se": 0.3,
    "kept": true
   },
   "Zed": {
@@ -4057,12 +4063,12 @@
      "recursion"
     ]
    },
-   "best": "WREQ",
-   "gain": 10.52,
-   "se": 0.58,
-   "spread": 19.3,
-   "check_gain": 9.72,
-   "check_se": 0.4,
+   "best": "RQWE",
+   "gain": 4.5,
+   "se": 0.38,
+   "spread": 13.34,
+   "check_gain": 4.3,
+   "check_se": 0.11,
    "kept": true
   },
   "Zeri": {
@@ -4082,10 +4088,10 @@
      "vulnerability"
     ]
    },
-   "best": "RWQE",
-   "gain": 0.0,
-   "se": 0.0,
-   "spread": 0.42,
+   "best": "RQEW",
+   "gain": 0.21,
+   "se": 0.29,
+   "spread": 0.3,
    "kept": false
   },
   "Ziggs": {
@@ -4105,10 +4111,10 @@
      "bees"
     ]
    },
-   "best": "RQEW",
-   "gain": 0.98,
-   "se": 0.74,
-   "spread": 8.87,
+   "best": "QRWE",
+   "gain": 1.05,
+   "se": 0.76,
+   "spread": 11.17,
    "kept": false
   },
   "Zilean": {
@@ -4153,13 +4159,11 @@
      "eureka"
     ]
    },
-   "best": "ERQW",
-   "gain": 2.96,
-   "se": 0.19,
-   "spread": 6.31,
-   "check_gain": 2.15,
-   "check_se": 0.7,
-   "kept": true
+   "best": "RQEW",
+   "gain": 0.0,
+   "se": 0.0,
+   "spread": 10.02,
+   "kept": false
   },
   "Zyra": {
    "build": {
@@ -4179,11 +4183,11 @@
     ]
    },
    "best": "WQRE",
-   "gain": 4.09,
-   "se": 0.71,
-   "spread": 4.09,
-   "check_gain": 2.75,
-   "check_se": 0.23,
+   "gain": 3.63,
+   "se": 0.64,
+   "spread": 5.9,
+   "check_gain": 3.59,
+   "check_se": 0.54,
    "kept": true
   }
  }
