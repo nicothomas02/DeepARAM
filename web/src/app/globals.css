@@ -7266,3 +7266,10 @@ html[data-view="detailed"] .wr-ci {
 }
 .build-badge-tech { color: var(--accent, #c8a24a); }
 .build-badge-low { color: var(--muted, #8a8f98); font-weight: 500; border-style: dashed; }
+
+/* Owner-only simulator accuracy on /account (SimAccuracy.tsx): change from the week before. */
+.sim-acc-delta { color: var(--muted); }
+.sim-acc-delta.up { color: var(--good); }
+.sim-acc-delta.down { color: var(--bad); }
+
+.sim-acc-off { color: var(--bad); font-weight: 600; }

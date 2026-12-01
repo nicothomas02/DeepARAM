@@ -1877,7 +1877,7 @@
     "stack_ad": 2,
     "stack_max": 30,
     "stack_duration": 90,
-    "stack_first_ad~ranged": 10.005,
+    "stack_first_ad~ranged": 10,
     "stack_ad~ranged": 1,
     "stack_duration~ranged": 45
    },
@@ -2186,7 +2186,10 @@
     "mana_regen": 1.25
    },
    "effects": {
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "rapids_ap": 40,
+    "rapids_ah": 15,
+    "rapids_duration": 6
    },
    "confidence": "verified"
   },

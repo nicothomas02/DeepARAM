@@ -292,6 +292,17 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.ally = a["ally"].asBool(false);
         if (a["ally_heal"].isObject()) ab.allyHeal = bagOf(a["ally_heal"]["scaling"]);
         if (a["ally_shield"].isObject()) ab.allyShield = bagOf(a["ally_shield"]["scaling"]);
+        if (const auto& b = a["ally_buff"]; b.isObject()) {
+            if (b["ad"].isObject()) ab.allyBuffAd = bagOf(b["ad"]);
+            if (b["ap"].isObject()) ab.allyBuffAp = bagOf(b["ap"]);
+            if (b["as"].isObject()) ab.allyBuffAs = bagOf(b["as"]);
+            if (b["ah"].isObject()) ab.allyBuffAh = bagOf(b["ah"]);
+            if (b["onhit"].isObject()) ab.allyBuffOnhit = bagOf(b["onhit"]);
+            if (b["amp"].isObject()) ab.allyBuffAmp = bagOf(b["amp"]);
+            ab.allyBuffDuration = std::max(0.0, b["duration"].asNumber(0));
+            ab.allyBuffAllies = std::clamp(b["allies"].asNumber(1), 0.0, 4.0);
+            ab.allyBuffAttacks = std::max(0.0, b["attacks"].asNumber(0));
+        }
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
         ab.soloMult = a["solo_mult"].asNumber(1);
@@ -516,6 +527,13 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"enemy_spread", "how spread out the enemy team stands, game units"},
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"retarget_delay", "seconds to reach the next target after a kill"},
+        {"bonus_ad", "extra bonus Attack Damage on your champion (to measure what a stat is worth)"},
+        {"bonus_ap", "extra Ability Power on your champion (to measure what a stat is worth)"},
+        {"bonus_as", "extra bonus attack speed on your champion, 0.1 = 10% (to measure what a stat is worth)"},
+        {"bonus_ah", "extra ability haste on your champion (to measure what a stat is worth)"},
+        {"bonus_onhit", "extra magic damage on your champion's attacks (to measure what on-hit is worth)"},
+        {"start_mana", "share of max mana the champion starts a fight with (1: full; earlier fights leave less)"},
+        {"enemy_items", "the enemies' boots plus this many of their other items, in build order (-1: their whole build), for earlier game stages"},
         {"fixed_target", "1: fight dummies with the HP and resists below instead of real champions"},
         {"target_hp", "dummy HP (default: the average enemy's)"},
         {"target_armor", "dummy armor"},
@@ -594,7 +612,26 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.surgeGap = std::max(0.1, m["surge_gap"].asNumber(lib.rules.surgeGap));
     lib.rules.surgeSpread = std::clamp(m["surge_spread"].asNumber(lib.rules.surgeSpread), 0.0, 1.0);
     lib.rules.teamAntiHeal = m["team_anti_heal"].asNumber(lib.rules.teamAntiHeal);
+    lib.rules.antiHealFinished = std::clamp(m["anti_heal_finished"].asNumber(lib.rules.antiHealFinished), 0.0, 1.0);
     lib.rules.castMin = m["cast_time_min"].asNumber(lib.rules.castMin);
+    lib.rules.allyHealMult = std::clamp(m["ally_heal_mult"].asNumber(lib.rules.allyHealMult), 0.0, 1.0);
+    lib.rules.teamCare = std::clamp(m["team_care"].asNumber(lib.rules.teamCare), 0.0, 1.0);
+    lib.rules.teamCareCc = std::clamp(m["team_care_cc"].asNumber(lib.rules.teamCare), 0.0, 1.0);
+    lib.rules.teamFightScale = std::clamp(m["team_fight_scale"].asNumber(1.0), 0.05, 5.0);
+    lib.rules.teamStagger = std::clamp(m["team_stagger"].asNumber(0.0), 0.0, 30.0);
+    lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
+    if (const auto& tp = m["target_preference"]; tp.isObject())
+        for (const auto& [att, row] : tp.obj)
+            if (row.isObject())
+                for (const auto& [vic, w] : row.obj)
+                    if (w.isNumber()) lib.rules.targetPref[att][vic] = std::max(0.0, w.asNumber(1));
+    if (const auto& a = m["ally_reference"]; a.isObject()) {
+        auto& r = lib.rules.ally;
+        r.dps = a["dps"].asNumber(0); r.perAd = a["per_ad"].asNumber(0); r.perAp = a["per_ap"].asNumber(0);
+        r.perAs = a["per_as"].asNumber(0); r.perAh = a["per_ah"].asNumber(0);
+        r.perOnhit = a["per_onhit"].asNumber(0); r.magicThrough = a["magic_through"].asNumber(0);
+        r.nearby = std::clamp(a["nearby"].asNumber(0), 0.0, 4.0);
+    }
     lib.rules.castMax = m["cast_time_max"].asNumber(lib.rules.castMax);
     lib.rules.minCooldown = m["min_cooldown"].asNumber(lib.rules.minCooldown);
     lib.rules.dotDuration = m["default_dot_duration"].asNumber(lib.rules.dotDuration);
@@ -797,9 +834,19 @@ static double offense(const ChampionKit& k, int level, const std::vector<const E
     return (physShare * phys / (k.ad + k.adG * 12) + (1.0 - physShare) * magic / 170.0) * (1.0 + amp);
 }
 
-void Library::equipEnemy(EnemyProfile& p, int level, bool listed) const {
+void Library::equipEnemy(EnemyProfile& p, int level, bool listed, int maxItems) const {
     const ChampionKit* k = find(std::to_string(p.championId));
     if (!k) return;
+    // An earlier point of the game (enemy_items): only the boots and the first maxItems other items of its build.
+    if (maxItems >= 0) {
+        int kept = 0;
+        p.items.erase(std::remove_if(p.items.begin(), p.items.end(), [&](const std::string& n) {
+                          const auto it = items.find(n);
+                          if (it != items.end() && it->second.slot == "boots") return false;
+                          return kept++ >= maxItems;
+                      }),
+                      p.items.end());
+    }
     std::vector<const Effect*> gear;
     for (int pass = 0; pass < 2; ++pass) {
         auto& names = pass ? p.augments : p.items;
@@ -873,6 +920,7 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
             if (const ChampionKit* k = find(std::to_string(e.championId))) {
                 e.moveSpeed = k->moveSpeed;
                 e.reach = k->reach;
+                e.role = k->role;
             }
         }
     }
@@ -900,7 +948,9 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     };
     set("enemy_level", sc.enemyLevel);
     sc.enemyLevel = std::clamp(sc.enemyLevel, 1, 21);  // 21: Superfans
-    auto equip = [&](EnemyProfile& p, bool listed = false) { equipEnemy(p, sc.enemyLevel, listed); };
+    set("enemy_items", sc.enemyItems);
+    set("start_mana", sc.startMana);
+    auto equip = [&](EnemyProfile& p, bool listed = false) { equipEnemy(p, sc.enemyLevel, listed, sc.enemyItems); };
     for (auto& e : sc.enemies) equip(e);
 
     if (!enemyTeam.empty() && enemyPool.isObject()) {
@@ -979,6 +1029,11 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("enemy_spread", sc.enemySpread);
     set("r_ready_chance", sc.rReadyChance);
     set("retarget_delay", sc.retargetDelay);
+    set("bonus_ad", sc.bonusAd);
+    set("bonus_ap", sc.bonusAp);
+    set("bonus_as", sc.bonusAs);
+    set("bonus_ah", sc.bonusAh);
+    set("bonus_onhit", sc.bonusOnhit);
     if (auto it = fight.find("enemy_damage_scale"); it != fight.end()) sc.damageTakenFactor *= std::max(0.0, it->second);
     if (auto it = fight.find("cc_scale"); it != fight.end()) {
         const double k = std::max(0.0, it->second);
@@ -1323,6 +1378,7 @@ private:
     double moveSpeed_ = 335, posClock_ = 0, nextPosAt_ = 0, busyUntil_ = 0, wantRange_ = 0;
     Rng moveRng_{1, 2};
     double exposureSum_ = 0, exposureTime_ = 0, allyAmpSum_ = 0;
+    std::map<std::string, double, std::less<>> allyBuffUntil_;
     static constexpr double kStep = 0.05;     // movement and damage-taken step, seconds
     // Server ticks (Scenario::tickHz): 0 for continuous time; else the step is one tick.
     double tickHz_ = 0, step_ = kStep;
@@ -1530,6 +1586,7 @@ private:
             stats["ap"] += get(fx_, "awe_ap_bonus_mana") * itemMana;
             stats["hp"] += get(fx_, "awe_hp_bonus_mana") * itemMana;
         }
+        stats["ad"] += sc_.bonusAd; stats["ap"] += sc_.bonusAp; stats["as"] += sc_.bonusAs; stats["ah"] += sc_.bonusAh;
         bonusAd_ = get(stats, "ad");
         ap_ = get(stats, "ap");
         // AP that grows with level (Witchful Thinking: ap_min at level 1 up to ap_max at 18).
@@ -1621,7 +1678,7 @@ private:
             maxMana_ = ch_.mana;
             manaRegen_ = ch_.manaRegen;
         }
-        mana_ = maxMana_;
+        mana_ = maxMana_ * std::clamp(sc_.startMana, 0.0, 1.0);
         manaT_ = 0;
         costMult_ = 1.0 + get(fx_, "cost_mult");
         // Vladimir's Crimson Pact: 160% of his ability power as bonus Health and 3.33% of his bonus
@@ -1843,25 +1900,34 @@ private:
         return v;
     }
 
+    // How likely an enemy is to be the one you fight: how often it's played, times how much your class leans toward
+    // its class (Rules::targetPref; 1 when either is unknown).
+    double drawWeight(const EnemyProfile& p) const {
+        const auto row = rules_.targetPref.find(ch_.role);
+        if (row == rules_.targetPref.end()) return p.weight;
+        const auto it = row->second.find(p.role);
+        return it == row->second.end() ? p.weight : p.weight * it->second;
+    }
     void drawTeam() {
         const auto& pool = sc_.enemies;
         const size_t size = static_cast<size_t>(std::max(1, sc_.teamSize));
         const bool distinct = pool.size() >= size;
         std::vector<bool> taken(pool.size(), false);
-        double remaining = totalWeight_;
+        double remaining = 0;
+        for (const auto& p : pool) remaining += drawWeight(p);
         for (size_t k = 0; k < size; ++k) {
             double r = rng_.uniform() * remaining;
             size_t pick = pool.size();
             for (size_t i = 0; i < pool.size(); ++i) {
                 if (taken[i]) continue;
-                if (r < pool[i].weight) { pick = i; break; }
-                r -= pool[i].weight;
+                if (r < drawWeight(pool[i])) { pick = i; break; }
+                r -= drawWeight(pool[i]);
             }
             if (pick == pool.size())
                 for (size_t i = pool.size(); i-- > 0;)
                     if (!taken[i]) { pick = i; break; }
             team_.push_back(&pool[pick]);
-            if (distinct) { taken[pick] = true; remaining -= pool[pick].weight; }
+            if (distinct) { taken[pick] = true; remaining -= drawWeight(pool[pick]); }
         }
     }
 
@@ -1951,7 +2017,7 @@ private:
         teamAntiHeal_ = false;
         if (rules_.teamAntiHeal > 0 && sc_.antiHealShare > 0 && !sc_.fixedTarget) {
             Rng r(targetSeed_, 6);
-            for (size_t k = team_.size(); k < 5; ++k) teamAntiHeal_ = r.chance(sc_.antiHealShare) || teamAntiHeal_;
+            for (size_t k = team_.size(); k < 5; ++k) teamAntiHeal_ = r.chance(sc_.antiHealShare * rules_.antiHealFinished) || teamAntiHeal_;
         }
         double teamDamage = 1.0, share = 0;
         if (sc_.teamDrivenDamage && !team_.empty()) {
@@ -2233,6 +2299,8 @@ private:
         e.reach = p.reach;
         for (const auto& it : p.items)
             if (const auto f = lib_.items.find(it); f != lib_.items.end() && get(f->second.effects, "grievous") > 0) e.antiHeal = true;
+        // Builds are end-of-game; at a fight only some of those anti-heal items are finished yet.
+        if (e.antiHeal && rules_.antiHealFinished < 1) e.antiHeal = Rng(targetSeed_ + 7919u * static_cast<uint64_t>(e.uid), 8).chance(rules_.antiHealFinished);
         if (trace_) {
             TraceEvent ev;
             ev.t = t_; ev.kind = "spawn"; ev.target = e.uid; ev.text = p.id; ev.hp = e.hp; ev.maxHp = e.maxHp;
@@ -2412,8 +2480,11 @@ private:
                     enterStasis(myHp_);
                     continue;
                 }
-                // Everything the enemies threw at you that didn't come off your Health.
-                res_.mitigated += std::max(0.0, rawTick - std::min(lost, myHp_));
+                // Everything the enemies threw at you that didn't come off your Health. On the killing tick only the
+                // part of it that the Health you had used counts (the rest is overkill: it read 50,607 mitigated on
+                // 2,795 Health in one Jinx fight; research/deep-review/sim-vs-real).
+                const double used = lost > myHp_ ? myHp_ / lost : 1.0;
+                res_.mitigated += std::max(0.0, rawTick * used - std::min(lost, myHp_));
                 if (lost >= myHp_) {
                     const double at = burst > 0 || dps <= 0 ? now : now - dt + myHp_ / (incoming / dt);
                     res_.damageTaken += myHp_;
@@ -2470,13 +2541,13 @@ private:
         };
         double total = 0;
         for (const auto& p : pool)
-            if (!fighting(p)) total += p.weight;
+            if (!fighting(p)) total += drawWeight(p);
         if (total <= 0) return fallen;
         double r = respawnRng_.uniform() * total;
         for (const auto& p : pool) {
             if (fighting(p)) continue;
-            if (r < p.weight) return &p;
-            r -= p.weight;
+            if (r < drawWeight(p)) return &p;
+            r -= drawWeight(p);
         }
         return fallen;
     }
@@ -2678,15 +2749,33 @@ private:
     void allyCare(double amount, bool shield) {
         if (dead_ || amount <= 0) return;
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
-        if (chain > 0) produced(amount * chain, shield);
+        if (chain > 0) produced(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
         if (get(fx_, "soul_rate") > 0 && soul_ >= get(fx_, "soul_min")) {
-            produced(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_, false);
+            produced(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_ * rules_.allyHealMult, false);
             soul_ = 0;
         }
         if (get(fx_, "censer_duration") > 0) {
             if (t_ >= censerUntil_) { tempAs_ += get(fx_, "censer_as"); updateAs(); }
             censerUntil_ = t_ + get(fx_, "censer_duration");
+            allyBuff("censer", 1, get(fx_, "censer_duration"), 0, 0, get(fx_, "censer_as"), 0, get(fx_, "censer_onhit"), 0);
         }
+        // Staff of Flowing Water's Rapids: that ally (and you, not counted here) gain AP and ability haste.
+        if (get(fx_, "rapids_duration") > 0)
+            allyBuff("rapids", 1, get(fx_, "rapids_duration"), 0, get(fx_, "rapids_ap"), 0, get(fx_, "rapids_ah"), 0, 0);
+    }
+    // Damage your allies gain from a buff you give them: `allies` of them (0: those next to you) get these stats for
+    // dur seconds (Result::allyGain, sized by Rules::ally). Repeats under one key don't overlap: a refresh adds only
+    // the time past the buff already running (Ardent's Sanctify, Flowing Water's Rapids).
+    void allyBuff(const char* key, double allies, double dur, double ad, double ap, double as, double ah, double onhit, double amp) {
+        const auto& r = rules_.ally;
+        if (dead_ || dur <= 0 || r.nearby <= 0) return;
+        const double n = allies > 0 ? std::min(allies, r.nearby) : r.nearby;
+        double& until = allyBuffUntil_[key];
+        const double added = t_ + dur - std::max(t_, until);
+        until = std::max(until, t_ + dur);
+        if (added <= 0) return;
+        const double perSec = ad * r.perAd + ap * r.perAp + as * r.perAs + ah * r.perAh + onhit * r.perOnhit + amp * r.dps;
+        res_.allyGain += n * added * perSec;
     }
     void expireCenser() {
         if (censerUntil_ < 0 || t_ < censerUntil_) return;
@@ -3277,8 +3366,17 @@ private:
             produced(scaled(a.healOver) * slotHsp, false);
         }
         if (a.ally && !a.heal.empty()) allyCare(scaled(a.heal) * slotHsp, false);
-        if (!a.allyHeal.empty()) produced(scaled(a.allyHeal) * slotHsp, false), allyCare(scaled(a.allyHeal) * slotHsp, false);
+        if (!a.allyHeal.empty()) produced(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult, false), allyCare(scaled(a.allyHeal) * slotHsp, false);
         if (!a.allyShield.empty()) produced(scaled(a.allyShield) * slotHsp, true), allyCare(scaled(a.allyShield) * slotHsp, true);
+        if (a.allyBuffAttacks > 0 && !a.allyBuffOnhit.empty() && !dead_) {
+            // Empowered attacks (Nami E): that many of the allies' next attacks deal the bonus magic damage.
+            const double n = a.allyBuffAllies > 0 ? std::min(a.allyBuffAllies, rules_.ally.nearby) : rules_.ally.nearby;
+            res_.allyGain += n * a.allyBuffAttacks * scaled(a.allyBuffOnhit) * rules_.ally.magicThrough;
+        } else if (a.allyBuffDuration > 0) {
+            auto v = [&](const Bag& b) { return b.empty() ? 0.0 : scaled(b); };
+            allyBuff(a.name.c_str(), a.allyBuffAllies, a.allyBuffDuration, v(a.allyBuffAd), v(a.allyBuffAp), v(a.allyBuffAs),
+                     v(a.allyBuffAh), v(a.allyBuffOnhit), v(a.allyBuffAmp));
+        }
         // Tripleshot, Spell Split: the ability also hits a few more enemies near the target, for less.
         std::vector<std::pair<Enemy*, double>> targets;
         // Abilities whose projectiles share themselves out (Ahri's fires, Brand's bounces) deal the same
@@ -3382,7 +3480,14 @@ private:
                 if (immobilizes(a)) {
                     trigger(OnImmobilize, e);
                     if (get(fx_, "immob_vuln") > 0) {  // Imperial Mandate's Command: 7% Vulnerable for 4 s
-                        e->vulnUntil = t_ + get(fx_, "immob_vuln_duration");
+                        const double dur = get(fx_, "immob_vuln_duration");
+                        // Your allies' damage on it too, spread over the enemies standing like your resist cuts.
+                        int standing = 0;
+                        for (const auto& o : enemies_) standing += o.alive ? 1 : 0;
+                        const double was = std::max(t_, e->vulnUntil), added = t_ + dur - was;
+                        if (added > 0 && standing > 0)
+                            res_.allyGain += rules_.ally.nearby * rules_.ally.dps * get(fx_, "immob_vuln") * added / standing;
+                        e->vulnUntil = t_ + dur;
                         e->vulnAmp = get(fx_, "immob_vuln");
                     }
                 }
@@ -3523,6 +3628,7 @@ private:
         if (!e || !e->alive) return;
         double magic = get(fx_, "onhit_magic") + get(fx_, "onhit_magic_ap") * ap_ + get(fx_, "onhit_magic_bonus_ad") * bonusAd_;
         if (t_ < censerUntil_) magic += get(fx_, "censer_onhit");  // Ardent Censer's Sanctify
+        magic += sc_.bonusOnhit;
         if (ch_.resource == 1 && get(fx_, "onhit_mana") > 0)  // Juiced: a share of max mana (less when ranged)
             magic += get(fx_, "onhit_mana") * maxMana_ * (ranged_ ? get(fx_, "onhit_mana_ranged", 1.0) : 1.0);
         if (get(fx_, "onhit_magic_at_as") > 0 && attackSpeed_ >= get(fx_, "onhit_at_as"))  // Lightning Strikes: at 1.75 attacks/s
@@ -5298,6 +5404,7 @@ Result Fight::run() {
     if (sc_.untilDeath && dead_) res_.duration = std::max(res_.timeAlive, 0.5);
     res_.exposure = exposureTime_ > 0 ? exposureSum_ / exposureTime_ : 0.0;
     res_.allyAmp = exposureTime_ > 0 ? allyAmpSum_ / exposureTime_ : 0.0;
+    res_.allyGain += allyAmpSum_ * rules_.ally.nearby * rules_.ally.dps;  // your resist cuts, for the allies next to you
     if (trace_) {
         lastSelfAt_ = -1;
         recordSelf(dead_ ? res_.timeAlive : duration_);
@@ -5373,6 +5480,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
         s.allyAmp += r.allyAmp;
+        s.allyGain += r.allyGain;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -5406,6 +5514,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.shielding /= n;
     s.healShieldOut /= n;
     s.allyAmp /= n;
+    s.allyGain /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;
@@ -5884,7 +5993,7 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
     double taken = 0, dealt = out.teamDps + out.enemyDps;
     for (const auto* list : {&out.members, &out.foes})
         for (const auto& m : *list) taken += m.summary.damageTakenPerSec;
-    out.damageScale = dealt > 0 ? std::min(1.0, taken / dealt) : 1.0;
+    out.damageScale = (dealt > 0 ? std::min(1.0, taken / dealt) : 1.0) * lib.rules.teamFightScale;
     // Each side's damage spreads over the other side's champions who are still up, in the
     // shares each takes of its team's damage in real games (front-liners soak the most).
     std::vector<double> soak[2];
@@ -5896,18 +6005,39 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
     std::vector<double> alive[2] = {std::vector<double>(out.members.size(), 0), std::vector<double>(out.foes.size(), 0)};
     std::vector<int> survived[2] = {std::vector<int>(out.members.size(), 0), std::vector<int>(out.foes.size(), 0)};
     double wins = 0;
+    const double care = lib.rules.teamCare;
     for (int t = 0; t < trials; ++t) {
-        std::vector<double> hp[2], dps[2];
+        std::vector<double> hp[2], hp0[2], dps[2], mend[2];
         std::vector<bool> up[2];
+        double ccRate[2] = {0, 0};
         for (int s = 0; s < 2; ++s)
             for (const auto& r : sides[s].res) {
                 const Result& x = r[static_cast<size_t>(t)];
                 dps[s].push_back(x.timeAlive > 0 ? out.damageScale * x.totalDamage / x.timeAlive : 0.0);
                 hp[s].push_back(std::max(1.0, x.damageTaken + x.shielded));
+                hp0[s].push_back(hp[s].back());
+                // Heals and shields it puts on others per second (what it produces beyond its own).
+                mend[s].push_back(x.timeAlive > 0 ? care * std::max(0.0, x.healShieldOut - x.healed - x.shielded) / x.timeAlive : 0.0);
+                ccRate[s] += x.timeAlive > 0 ? x.ccHard / x.timeAlive : 0.0;
                 up[s].push_back(true);
             }
+        // Each champion's own fight already has enemies that crowd-control it as often as average enemies do,
+        // so a team's crowd control counts against the two teams' average: enemy-seconds disabled per second over
+        // five enemies, the share of the other team's damage it stops.
+        const double ccAvg = (ccRate[0] + ccRate[1]) / 2;
+        double ccKeep[2] = {1, 1};
+        const double careCc = lib.rules.teamCareCc;
+        if (careCc > 0)
+            for (int s = 0; s < 2; ++s)
+                ccKeep[1 - s] = (1 - std::min(0.8, careCc * ccRate[s] / 5)) / (1 - std::min(0.8, careCc * ccAvg / 5));
         std::vector<TeamEvent> events;
         double now = 0;
+        // When each champion joins the fight (all at 0 unless team_stagger is set).
+        std::vector<double> enter[2];
+        mcrng::Rng er(7919u * static_cast<uint64_t>(t) + 17u, 11);
+        for (int s = 0; s < 2; ++s)
+            for (size_t i = 0; i < up[s].size(); ++i) enter[s].push_back(lib.rules.teamStagger > 0 ? er.uniform(0, lib.rules.teamStagger) : 0.0);
+        auto in_ = [&](int s, size_t i) { return up[s][i] && now >= enter[s][i]; };
         auto standing = [&](int s) { return std::count(up[s].begin(), up[s].end(), true) > 0; };
         while (standing(0) && standing(1) && now < cap) {
             // Damage each champion still up takes per second right now.
@@ -5915,15 +6045,25 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
             double dt = cap - now;
             for (int s = 0; s < 2; ++s) {
                 double rate = 0, w = 0;
-                for (size_t i = 0; i < up[1 - s].size(); ++i) if (up[1 - s][i]) rate += dps[1 - s][i];
-                for (size_t i = 0; i < up[s].size(); ++i) if (up[s][i]) w += soak[s][i];
-                in[s].assign(up[s].size(), 0.0);
+                for (size_t i = 0; i < up[1 - s].size(); ++i) if (in_(1 - s, i)) rate += dps[1 - s][i];
+                rate *= ccKeep[1 - s];
+                const double fo = lib.rules.teamFocus;
+                std::vector<double> pull(up[s].size(), 0.0);
                 for (size_t i = 0; i < up[s].size(); ++i)
-                    if (up[s][i] && w > 0) {
-                        in[s][i] = rate * soak[s][i] / w;
+                    if (in_(s, i))
+                        pull[i] = fo > 0 ? std::pow(soak[s][i], 1 - fo) * std::pow(std::max(1e-9, dps[s][i] / std::max(1.0, hp[s][i])), fo) : soak[s][i];
+                for (size_t i = 0; i < up[s].size(); ++i) w += pull[i];
+                in[s].assign(up[s].size(), 0.0);
+                for (size_t i = 0; i < up[s].size(); ++i) {
+                    if (up[s][i] && now < enter[s][i]) dt = std::min(dt, enter[s][i] - now);  // stop at the next arrival
+                }
+                for (size_t i = 0; i < up[s].size(); ++i)
+                    if (in_(s, i) && w > 0) {
+                        in[s][i] = rate * pull[i] / w;
                         if (in[s][i] > 0) dt = std::min(dt, hp[s][i] / in[s][i]);
                     }
             }
+            if (care > 0) dt = std::min(dt, 0.25);  // heals move Health between deaths
             now += dt;
             for (int s = 0; s < 2; ++s)
                 for (size_t i = 0; i < up[s].size(); ++i) {
@@ -5935,6 +6075,17 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
                         events.push_back({now, s, i});
                     }
                 }
+            // Each support's heals and shields land on its lowest-Health teammate still up (as a share of its
+            // Health), up to what it is missing.
+            if (care > 0)
+                for (int s = 0; s < 2; ++s)
+                    for (size_t i = 0; i < up[s].size(); ++i) {
+                        if (!up[s][i] || mend[s][i] <= 0) continue;
+                        size_t low = up[s].size();
+                        for (size_t j = 0; j < up[s].size(); ++j)
+                            if (j != i && up[s][j] && (low == up[s].size() || hp[s][j] / hp0[s][j] < hp[s][low] / hp0[s][low])) low = j;
+                        if (low < up[s].size()) hp[s][low] = std::min(hp0[s][low], hp[s][low] + mend[s][i] * dt);
+                    }
         }
         for (int s = 0; s < 2; ++s)
             for (size_t i = 0; i < up[s].size(); ++i)

@@ -257,7 +257,6 @@
  "Your simulated setup": "Η προσομοιωμένη διάταξή σου",
  "Your simulated setup (PBE patch)": "Η προσομοιωμένη διάταξή σου (ενημέρωση PBE)",
  "Your team": "Η ομάδα σου",
- "Your team wins": "Η ομάδα σου κερδίζει",
  "Your team's DPS": "DPS της ομάδας σου",
  "change": "αλλαγή",
  "unknown error": "άγνωστο σφάλμα",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: συνεχής χρόνος· 30: τα server ticks του League (οι ενέργειες ξεκινούν σε tick, και όποια τελειώνει ανάμεσα σε ticks ολοκληρώνεται στο επόμενο)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "Η τρισδιάστατη επανάληψη τρέχει αργά σε αυτή τη συσκευή. Η Λειτουργία απόδοσης δείχνει την ίδια μάχη σε 2D.",
  "Use Performance mode": "Χρήση λειτουργίας απόδοσης",
- "Close": "Κλείσιμο"
+ "Close": "Κλείσιμο",
+ "Wins this simulated fight": "Κερδίζει αυτή την προσομοιωμένη μάχη",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Μία προσομοιωμένη ομαδική μάχη ανάμεσα σε αυτά τα builds, όχι πρόβλεψη του παιχνιδιού: τα πραγματικά παιχνίδια κρίνονται από πολλά περισσότερα."
 }

@@ -257,7 +257,6 @@
  "Your simulated setup": "A szimulált beállításod",
  "Your simulated setup (PBE patch)": "A szimulált beállításod (PBE frissítés)",
  "Your team": "A csapatod",
- "Your team wins": "A csapatod nyer",
  "Your team's DPS": "A csapatod DPS-e",
  "change": "módosítás",
  "unknown error": "ismeretlen hiba",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: folyamatos idő; 30: a League szerver tickjei (a műveletek egy tickkel indulnak, és ami két tick között ér véget, az a következőn fejeződik be)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "A 3D visszajátszás lassan fut ezen az eszközön. A teljesítmény mód ugyanazt a harcot 2D-ben mutatja.",
  "Use Performance mode": "Teljesítmény mód használata",
- "Close": "Bezárás"
+ "Close": "Bezárás",
+ "Wins this simulated fight": "Megnyeri ezt a szimulált harcot",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Egy szimulált csapatharc ezekkel a buildekkel, nem a meccs előrejelzése: a valódi meccseken sokkal több múlik."
 }

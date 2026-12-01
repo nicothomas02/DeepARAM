@@ -257,7 +257,6 @@
  "Your simulated setup": "การตั้งค่าที่คุณจำลอง",
  "Your simulated setup (PBE patch)": "การตั้งค่าที่คุณจำลอง (แพตช์ PBE)",
  "Your team": "ทีมของคุณ",
- "Your team wins": "ทีมของคุณชนะ",
  "Your team's DPS": "DPS ของทีมคุณ",
  "change": "เปลี่ยน",
  "unknown error": "ข้อผิดพลาดที่ไม่รู้จัก",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: เวลาต่อเนื่อง; 30: เซิร์ฟเวอร์ติกของ League (การกระทำเริ่มบนติก และการกระทำที่จบระหว่างติกจะเสร็จในติกถัดไป)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "รีเพลย์ 3D ทำงานช้าบนอุปกรณ์นี้ โหมดประสิทธิภาพจะแสดงการต่อสู้เดียวกันแบบ 2D",
  "Use Performance mode": "ใช้โหมดประสิทธิภาพ",
- "Close": "ปิด"
+ "Close": "ปิด",
+ "Wins this simulated fight": "ชนะการต่อสู้จำลองครั้งนี้",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "การต่อสู้แบบทีมจำลองหนึ่งครั้งระหว่างบิลด์เหล่านี้ ไม่ใช่การทำนายผลเกม เกมจริงขึ้นอยู่กับปัจจัยอีกมาก"
 }

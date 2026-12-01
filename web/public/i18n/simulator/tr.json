@@ -257,7 +257,6 @@
  "Your simulated setup": "Simüle edilen kurulumun",
  "Your simulated setup (PBE patch)": "Simüle edilen kurulumun (PBE yaması)",
  "Your team": "Takımın",
- "Your team wins": "Takımın kazanır",
  "Your team's DPS": "Takımının DPS'i",
  "change": "değiştir",
  "unknown error": "bilinmeyen hata",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: kesintisiz zaman; 30: League sunucu tikleri (eylemler bir tikte başlar, iki tik arasında biten eylem bir sonrakinde tamamlanır)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "3B tekrar bu cihazda yavaş çalışıyor. Performans modu aynı dövüşü 2B olarak gösterir.",
  "Use Performance mode": "Performans modunu kullan",
- "Close": "Kapat"
+ "Close": "Kapat",
+ "Wins this simulated fight": "Bu simüle edilmiş dövüşü kazanır",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Bu buildler arasında simüle edilmiş tek bir takım dövüşü, oyunun tahmini değil: gerçek oyunlar çok daha fazlasına bağlıdır."
 }
