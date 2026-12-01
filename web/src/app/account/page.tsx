@@ -5,7 +5,9 @@ import KitchenSubmissions from "@/components/KitchenSubmissions";
 import { T } from "@/components/I18n";
 import Intro from "@/components/Intro";
 import MyStatsSection from "@/components/MyStatsSection";
+import SimAccuracy, { type AccuracyFile } from "@/components/SimAccuracy";
 import { pageMeta } from "@/lib/meta";
+import { readRepoJson } from "@/lib/repo-data";
 
 export const metadata: Metadata = {
   ...pageMeta("/account", "Your account", "Sign in or create a DeepARAM account so your settings follow you to every device."),
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function AccountPage() {
+  const accuracy = readRepoJson<AccuracyFile>("simulator/analysis/accuracy-weekly.json");
   return (
     <>
       <Intro eyebrow={<T ns="account">Account</T>} title={<T ns="account">Your account.</T>}>
@@ -26,6 +29,7 @@ export default function AccountPage() {
         </SignedInOnly>
         <SignedInOnly owner>
           <ContactMessages />
+          <SimAccuracy points={accuracy?.points ?? []} disagreements={accuracy?.disagreements} ready={accuracy?.ready} />
         </SignedInOnly>
       </AccountPanel>
     </>

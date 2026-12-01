@@ -1,0 +1,70 @@
+name: Simulator accuracy
+
+# Weekly check of the simulator against real games (Nico 2026-11-30: watch drift as fixes land). Runs every
+# champion's most-played real build and compares it with real damage shares (simulator/tools/validation.py weekly):
+# rank agreement, the role-adjusted fit and its error in points of team damage share, and damage taken. Writes
+# simulator/analysis/validation.json (the Simulator page's Accuracy tab) and adds a point to
+# simulator/analysis/accuracy-weekly.json (the owner's section on /account). Public data only (101.qq.com builds and
+# shares in data/cn); the private match archive check stays off GitHub's machines. Before that, refits the shared
+# calibration from simulator gaps to real win-rate gaps (simulator/tools/calibration.py, public AramHex data) and records
+# its held-out grade: how often it orders a champion's options the way real win rates do, on champions it was not
+# fitted on (Nico 2026-11-30).
+on:
+  schedule:
+    - cron: "41 11 * * 1"
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: "Fights per champion"
+        default: "300"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulator-accuracy
+  cancel-in-progress: false
+
+jobs:
+  accuracy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Build the simulator
+        run: make -C simulator -j 4 mayhem_sim
+      - name: Refit and grade the win-rate calibration
+        run: python3 simulator/tools/calibration.py --trials 400
+      - name: Score the simulator against real games
+        run: |
+          python3 simulator/tools/validation.py weekly simulator/mayhem_sim simulator/analysis/validation.json \
+            simulator/analysis/accuracy-weekly.json "${{ inputs.trials || '300' }}"
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json
+          pts = json.load(open("simulator/analysis/accuracy-weekly.json"))["points"]
+          print("| Date | Commit | Patch | Rank agreement | Role-adjusted | Share error (pts) | Damage taken | Win-gap direction (held out) | Site score |")
+          print("|---|---|---|---|---|---|---|---|---|")
+          for p in pts[-8:][::-1]:
+              w = p.get("win_gap") or {}
+              print(f"| {p['date']} | {p['commit']} | {p['patch']} | {p['spearman']} | {p['role_adjusted']} | {p['mae_points']} | {p['taken']} "
+                    f"| {w.get('direction_agreement', '–')} | {w.get('site_score_direction_agreement', '–')} |")
+          EOF
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add simulator/analysis/validation.json simulator/analysis/accuracy-weekly.json simulator/analysis/calibration.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git commit -m "Simulator accuracy, week of $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

@@ -44,6 +44,7 @@ struct Build {
 // these by weight, with health varied per enemy.
 struct EnemyProfile {
     std::string id, name;
+    std::string role;  // all-champion sim: its class (assassin, fighter, mage, marksman, support, tank)
     int championId = 0;
     double weight = 1, hp = 3800, hpSd = 0, armor = 120, mr = 80;
     double baseHp = 0;         // all-champion sim: its Health without items (bonus Health = hp - baseHp)
@@ -110,6 +111,11 @@ struct Scenario {
     // All-champion sim: share of the pool's enemies (by how often they're played) whose build applies
     // Grievous Wounds; 0 when the enemies are chosen by hand or a training dummy.
     double antiHealShare = 0;
+    // Extra stats on your champion (--set bonus_ad=10): what a stat is worth, for the ally reference
+    // (tools/ally_reference.py) and breakpoint checks. Zero in every normal fight.
+    double bonusAd = 0, bonusAp = 0, bonusAs = 0, bonusAh = 0, bonusOnhit = 0;
+    double startMana = 1;  // share of max mana at the fight's start
+    int enemyItems = -1;  // the enemies' boots plus this many of their other items (-1: all), for earlier game stages
 
     static Scenario fromJson(const json::Value& s);
     // Replaces the enemy team with a champion pool built by tools/build_enemy_pool.py

@@ -257,7 +257,6 @@
  "Your simulated setup": "Tvoje simulované nastavení",
  "Your simulated setup (PBE patch)": "Tvoje simulované nastavení (patch PBE)",
  "Your team": "Tvůj tým",
- "Your team wins": "Tvůj tým vyhrává",
  "Your team's DPS": "DPS tvého týmu",
  "change": "změnit",
  "unknown error": "neznámá chyba",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: plynulý čas; 30: serverové ticky League (akce začínají na ticku a ta, která skončí mezi ticky, se dokončí na dalším)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "3D záznam běží na tomto zařízení pomalu. Režim výkonu vykreslí stejný souboj ve 2D.",
  "Use Performance mode": "Použít režim výkonu",
- "Close": "Zavřít"
+ "Close": "Zavřít",
+ "Wins this simulated fight": "Vyhrává tento simulovaný boj",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Jeden simulovaný týmový boj mezi těmito buildy, ne předpověď hry: skutečné hry rozhoduje mnohem víc."
 }
