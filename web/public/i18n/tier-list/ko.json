@@ -119,5 +119,6 @@
  "Bottom 10": "하위 10",
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "실제 게임에서 각 챔피언의 피해가 죽기 전의 적에게 얼마나 자주 닿는지로 순위를 매겼습니다. 독사의 송곳니는 물리 피해 챔피언만 포함하며, 근접 챔피언이 보호막을 더 많이 줄입니다(35% 대비 50%).",
  "Add your teammates above to see who should build them.": "위에 팀원을 추가하면 누가 사야 하는지 볼 수 있습니다.",
- "Draw Your Sword makes a ranged champion count as melee.": "검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다."
+ "Draw Your Sword makes a ranged champion count as melee.": "검을 뽑아라를 고른 원거리 챔피언은 근접으로 취급됩니다.",
+ "Fun builds": "재미 빌드"
 }

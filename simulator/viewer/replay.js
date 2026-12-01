@@ -494,35 +494,112 @@
     return w;
   }
   const scratch = [0, 1, 2].map(() => /** @type {SimWorld} */ ({ m: new Map() }));
-  // The lane on screen: the view follows the fight.
+  // The view: the game's own camera (game-camera.js: its pitch, field of view and zoom), following the fight.
+  // The 2D layer and the 3D models both go through it, so shapes, rings and bars sit on the models and the map.
+  const GCAM = /** @type {SimGameCamera} */ (window.GameCamera);
   const LANE = 550;
-  // The camera looks down at 45 degrees, so a circle on the floor shows this much as tall as it is wide, and a game
-  // unit across the lane takes this much of a game unit along it on screen (the 3D map and models then keep their
-  // real proportions: one game unit is the same length on the floor in every direction).
-  const FLOOR_TILT = Math.SQRT1_2;
-  // Game units between two screen points on the floor (screen y is squeezed by the tilt).
-  /** @param {number} dx @param {number} dy */
-  const floorDist = (dx, dy) => Math.hypot(dx, dy / FLOOR_TILT);
+  // A circle on the floor shows about this much as tall as it is wide (the camera's pitch; exact in the
+  // middle of the screen).
+  const FLOOR_TILT = GCAM.sinPitch;
   // Health relics on the 3D map, in game units along and across the lane (as worldAt's positions).
   const RELICS = [{ x: -250, y: -420 }, { x: 2650, y: 380 }, { x: -2900, y: 380 }, { x: 5400, y: -420 }];
-  /** @type {{x: number | null}} */
-  const cam = { x: null };
+  /** @type {{x: number | null, y: number, d: number}} */
+  const cam = { x: null, y: 0, d: GCAM.zoomDefault };
+  // Game units above the feet that stay on screen: the head, with its Health bar over it.
+  const HEAD = 320;
+  // Whether every fighter (feet on the floor, head above) is on screen, clear of the HUD.
+  /** @param {SimCamView} v @param {SimXY[]} pts */
+  function fits(v, pts) {
+    const lx = v.W * 0.05, rx = v.W * 0.95, ty = v.H * 0.14, by = v.H * 0.9, o = { x: 0, y: 0 };
+    for (const p of pts) {
+      GCAM.project(v, p.x, p.y, 0, o);
+      if (o.x < lx || o.x > rx || o.y > by) return false;
+      GCAM.project(v, p.x, p.y, HEAD, o);
+      if (o.y < ty || o.x < lx || o.x > rx) return false;
+    }
+    return true;
+  }
+  // How often the whole fight fits on screen at the game's zoom (window.replayCamFit, for tests): frames that fit, all.
+  const camFit = { fit: 0, all: 0 };
+  window.replayCamFit = camFit;
   // rate: playback speed, so the view keeps up with the fight at 2x and doesn't race it at 0.25x.
   /** @param {number} W @param {number} H @param {SimWorld} world @param {number} focus @param {number} dt @param {number} rate */
   function camera(W, H, world, focus, dt, rate) {
-    // About as much of the lane as the game's own camera shows (2000 game units across), and
-    // never less than the lane's whole width top to bottom.
-    const k = Math.max((H * 0.74) / (2 * LANE * FLOOR_TILT), W / 2000);
+    // At the game's own zoom (its default, the widest it allows): everyone on the field when they fit, else
+    // you and the enemy you're on, as a player keeps their own fight in view.
     const f = focus >= 0 && world.m.get(focus);
-    let want = f ? (world.me.x * 0.55 + f.x * 0.45) : world.me.x + 300;
-    const half = W / 2 / k;
-    // Keep you on screen with a margin.
-    const lo = world.me.x - half + 160, hi = world.me.x + half - 160;
-    want = Math.min(Math.max(want, lo), hi);
-    if (cam.x === null || dt <= 0 || dt > 0.5) cam.x = want;
-    else cam.x += (want - cam.x) * (1 - Math.exp(-dt * (rate || 1) * 3));
-    cam.x = Math.min(Math.max(cam.x, lo), hi);  // a dash never carries you off screen while the view catches up
-    return { k, cx: /** @type {number} */ (cam.x), sx: (/** @type {{x: number}} */ p) => W / 2 + (p.x - /** @type {number} */ (cam.x)) * k, sy: (/** @type {{y: number}} */ p) => H * 0.55 + p.y * k * FLOOR_TILT };
+    /** @param {SimXY[]} pts */
+    const middle = (pts) => {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const p of pts) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+      // With one enemy, between you and it (a little toward you); with more, the middle of the group.
+      // Across the lane: the middle, kept near the lane's middle so its edges stay in view.
+      return { x: pts.length > 2 ? (x0 + x1) / 2 : f ? world.me.x * 0.55 + f.x * 0.45 : world.me.x + 300,
+        y: Math.max(-LANE / 2, Math.min(LANE / 2, (y0 + y1) / 2)) };
+    };
+    const all = [world.me, ...world.m.values()];
+    /** @type {SimCamView} */
+    const v = { x: 0, y: 0, d: GCAM.zoomDefault, W, H };
+    let want = middle(all);
+    v.x = want.x; v.y = want.y;
+    const whole = fits(v, all);
+    if (!whole) want = middle(f ? [world.me, f] : [world.me]);
+    camFit.all++; if (whole) camFit.fit++;
+    if (cam.x === null || dt <= 0 || dt > 0.5) { cam.x = want.x; cam.y = want.y; }
+    else {
+      const k = 1 - Math.exp(-dt * (rate || 1) * 3);
+      cam.x += (want.x - cam.x) * k; cam.y += (want.y - cam.y) * k;
+    }
+    v.x = cam.x; v.y = cam.y;
+    // A dash never carries you off screen while the view catches up.
+    if (!fits(v, [world.me])) { cam.x = v.x = want.x; cam.y = v.y = want.y; }
+    cam.d = v.d;
+    return makeView(v);
+  }
+  // Floor points (game units) to screen px and back, for one camera view.
+  /** @param {SimCamView} v */
+  function makeView(v) {
+    const o = { x: 0, y: 0 };
+    return {
+      cam: v, cx: v.x,
+      // Px per game unit across the screen where the camera looks (kAt: at a given floor point).
+      k: v.H / 2 / Math.tan((GCAM.fov * Math.PI) / 360) / v.d,
+      /** @param {SimXY} p @param {number} [h] @returns {SimXY} */
+      proj: (p, h) => GCAM.project(v, p.x, p.y, h || 0, { x: 0, y: 0 }),
+      /** @param {number} px @param {number} py @returns {SimXY} */
+      unproj: (px, py) => GCAM.unproject(v, px, py, { x: 0, y: 0 }),
+      /** @param {SimXY} p */
+      kAt(p) { const a = GCAM.project(v, p.x, p.y, 0, o).x; return (GCAM.project(v, p.x + 100, p.y, 0, o).x - a) / 100; },
+    };
+  }
+  /** @typedef {ReturnType<typeof makeView>} SimView */
+  // This frame's view, for the helpers that work on screen points (null without positions).
+  /** @type {SimView | null} */
+  let curView = null;
+  // Game units between two screen points on the floor.
+  /** @param {SimXY} a @param {SimXY} b */
+  function floorDist(a, b) {
+    if (!curView) return Math.hypot(b.x - a.x, b.y - a.y);
+    const p = curView.unproj(a.x, a.y), q = curView.unproj(b.x, b.y);
+    return Math.hypot(q.x - p.x, q.y - p.y);
+  }
+  // The screen point `dist` game units from screen point a toward b, along the floor.
+  /** @param {SimXY} a @param {SimXY} b @param {number} dist @returns {SimXY} */
+  function along(a, b, dist) {
+    if (!curView) { const l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: a.x + (b.x - a.x) / l * dist, y: a.y + (b.y - a.y) / l * dist }; }
+    const p = curView.unproj(a.x, a.y), q = curView.unproj(b.x, b.y), l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    return curView.proj({ x: p.x + (q.x - p.x) / l * dist, y: p.y + (q.y - p.y) / l * dist });
+  }
+  // Px per game unit across the screen at screen point p on the floor (sizes drawn there: rings, areas).
+  /** @param {SimXY} p */
+  function kAt(p) { return curView ? curView.kAt(curView.unproj(p.x, p.y)) : 1; }
+  // A floor direction (game units, such as a velocity) at screen point p, as a screen offset.
+  /** @param {SimXY} p @param {SimXY} v @returns {SimXY} */
+  function screenDir(p, v) {
+    if (!curView) return v;
+    const l = Math.hypot(v.x, v.y) || 1, w = curView.unproj(p.x, p.y);
+    const q = curView.proj({ x: w.x + (v.x / l) * 100, y: w.y + (v.y / l) * 100 });
+    return { x: q.x - p.x, y: q.y - p.y };
   }
 
   // ---------- state at time t ----------
@@ -659,39 +736,122 @@
   }
 
   // ---------- graphics quality ----------
-  // The site setting graphics: auto (default), low or high. Auto picks a tier from the device (below) and
-  // drops one tier for the rest of the visit when frames run slow anyway. Tiers:
-  //   high:   up to 2x pixel ratio, antialiased 3D, the 3D map, every effect.
-  //   medium: up to 1.5x pixel ratio, antialiasing only on screens under 2x, otherwise as high.
-  //   low:    1x pixel ratio, 3D models drawn smaller without antialiasing, no 3D map, a few effects
-  //           skipped, about 30 frames a second.
-  // High (the setting) always draws high; Low always draws low.
+  // The site setting graphics: auto (default), low or high. High always draws the top step below and Low the
+  // bottom one. Auto starts where the device's GPU says (detectDevice), then follows the frame times it measures:
+  // a step down when frames run slow, a step back up (more slowly, and less readily after each fall) when they
+  // have room again. The steps, lightest last, in the order they give up quality:
+  //   pixel ratio (2, 1.5, 1.25, 1), then fewer effect particles and no antialiasing or 2D extras (shadows,
+  //   shield rings, grey fallen), then models drawn at 3/4 size and stretched, no 3D map, about 30 frames a second.
+  // tier(): "high" (the top step), "low" (the bottom one) or "medium".
+  /** @typedef {{dpr: number, aa: boolean, fx: number, extras: boolean, s3d: number, low: boolean}} QualityStep */
+  /** @type {QualityStep[]} */
+  const STEPS = [
+    { dpr: 2, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1.5, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1.25, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1, aa: true, fx: 1, extras: true, s3d: 1, low: false },
+    { dpr: 1, aa: false, fx: 0.5, extras: false, s3d: 1, low: false },
+    { dpr: 1, aa: false, fx: 0.5, extras: false, s3d: 0.75, low: true },
+  ];
+  const LOWEST = STEPS.length - 1;
+  /** @type {Record<string, number>} */
+  const TIER_STEP = { high: 0, medium: 1, low: LOWEST };
+  // At most this many pixels in each of the arena's layers (a full-screen Retina laptop would draw 5 million).
+  const PIXEL_BUDGET = 2.4e6;
   const DEVICE = detectDevice();
   window.replayDevice = DEVICE;
   window.replayClassifyDevice = classifyDevice;
   const readQuality = () => { const v = siteSettings().graphics; return v === "low" || v === "high" ? v : "auto"; };
-  let qualitySetting = readQuality(), autoTier = DEVICE.tier;
-  const tier = () => (qualitySetting === "auto" ? autoTier : qualitySetting);
-  const lowQuality = () => tier() === "low";
-  const pixelRatio = () => Math.min(tier() === "high" ? 2 : tier() === "medium" ? 1.5 : 1, window.devicePixelRatio || 1);
-  // Antialiasing is fixed when a WebGL canvas is made, so it is chosen once from the tier at that point.
-  const antialias = () => tier() === "high" || (tier() === "medium" && (window.devicePixelRatio || 1) < 2);
-  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: " + DEVICE.gpu + ")" : "");
-  // Auto: frame times of the last couple of seconds of playback.
-  let slowSince = 0, slowFrames = 0, slowTime = 0;
-  /** @param {number} now @param {number} ms */
-  function watchSpeed(now, ms) {
-    if (qualitySetting !== "auto" || autoTier === "low" || ms > 250) return;  // a hidden tab or a load stall isn't slowness
-    if (!slowSince) slowSince = now;
-    slowFrames++; slowTime += ms;
-    if (now - slowSince < 2500) return;
-    if (now - loadedAt > 1500 && slowTime / slowFrames > 1000 / 40) { autoTier = autoTier === "high" ? "medium" : "low"; qualityChanged(); }
-    slowSince = 0; slowFrames = 0; slowTime = 0;
+  let qualitySetting = readQuality(), autoStep = TIER_STEP[DEVICE.tier] ?? 1;
+  const step = () => (qualitySetting === "auto" ? autoStep : TIER_STEP[qualitySetting]);
+  const quality = () => STEPS[step()];
+  const tier = () => (step() === 0 ? "high" : step() === LOWEST ? "low" : "medium");
+  const lowQuality = () => quality().low;
+  // Shadows under fighters, shield rings and the like (the 2D layer's extras).
+  const extras = () => quality().extras;
+  const pixelRatio = () => {
+    const r = arena.getBoundingClientRect(), css = Math.max(1, r.width * (r.height || r.width * 9 / 16));
+    return Math.max(1, Math.min(quality().dpr, window.devicePixelRatio || 1, Math.sqrt(PIXEL_BUDGET / css)));
+  };
+  const antialias = () => quality().aa;
+  window.replayQuality = () => tier() + (qualitySetting === "auto" ? " (auto: step " + step() + ", " + DEVICE.gpu + ")" : "");
+  // Auto: frame times over windows of about 1.5 s of playback. A step down when frames average slower than
+  // about 45 a second; a step up after 6 s averaging faster than about 57 (on the lowest step, which draws
+  // about 30, as fast as that allows) with the page's own work under 6 ms a frame. A fall straight after a
+  // rise doubles the wait before the next rise, so a device on the edge settles instead of flickering.
+  const SLOW_MS = 1000 / 45, FAST_MS = 1000 / 57, WORK_MS = 6;
+  const fps = { since: 0, frames: 0, time: 0, work: 0, settle: 0, fastFor: 0, upWait: 6000, roseAt: -Infinity };
+  /** @type {{fps: number, step: number}[]} */
+  const speedLog = [];
+  window.replaySpeed = () => ({ step: step(), log: speedLog.slice(-20), device: DEVICE });
+  /** @param {number} now @param {number} ms @param {number} work */
+  function watchSpeed(now, ms, work) {
+    // A hidden tab, a seek or a change of step isn't slowness: those frames aren't counted. A very slow frame
+    // counts as 250 ms (a device that draws a few frames a second is the one that most needs a lighter step).
+    if (qualitySetting !== "auto" || now < fps.settle || now - loadedAt < 1500) return;
+    // Models still loading (and their first draw) stall frames too.
+    const M = window.Models3D;
+    if (M && M.ok && M.pendingKeys.size) { fps.settle = now + 1000; fps.since = 0; fps.frames = 0; fps.time = 0; fps.work = 0; return; }
+    if (!fps.since) fps.since = now;
+    fps.frames++; fps.time += Math.min(ms, 250); fps.work += work;
+    if (now - fps.since < 1500) return;
+    const avg = fps.time / fps.frames, avgWork = fps.work / fps.frames;
+    fps.since = 0; fps.frames = 0; fps.time = 0; fps.work = 0;
+    speedLog.push({ fps: Math.round(1000 / avg), step: autoStep });
+    if (avg > SLOW_MS) {
+      fps.fastFor = 0;
+      // A fall within 15 s of a rise: that step was too much, so wait twice as long before trying it again.
+      if (autoStep < LOWEST) { autoStep++; if (now - fps.roseAt < 15000) fps.upWait = Math.min(120000, fps.upWait * 2); qualityChanged(now); }
+      // Even the lightest step can't keep up: suggest the 2D replay (Performance mode).
+      else if (avg > 1000 / 28) suggestLite();
+    } else if (avg < (lowQuality() ? 1000 / 28 : FAST_MS) && avgWork < WORK_MS && autoStep > 0) {
+      fps.fastFor += 1500;
+      if (fps.fastFor >= fps.upWait) { autoStep--; fps.fastFor = 0; fps.roseAt = now; qualityChanged(now); }
+    } else fps.fastFor = 0;
   }
   let loadedAt = 0;
-  function qualityChanged() {
+  /** @param {number} [now] */
+  function qualityChanged(now) {
     trackKey = "";
+    // The first frames after a change (new canvas sizes) are slow for their own reasons.
+    fps.settle = (now || performance.now()) + 700;
+    const M = window.Models3D;
+    if (M && M.ok) M.setDetail(antialias(), quality().fx);
   }
+  // A small note over the arena, once a visit: this device can't draw the 3D replay smoothly.
+  let liteHinted = false;
+  function suggestLite() {
+    // Only the 3D page (the 2D one is Performance mode already).
+    if (liteHinted || !window.Models3D) return;
+    liteHinted = true;
+    const box = document.createElement("div");
+    box.className = "lite-hint";
+    box.setAttribute("role", "status");
+    const p = document.createElement("span");
+    p.textContent = T("The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.");
+    const use = document.createElement("button");
+    use.type = "button";
+    use.textContent = T("Use Performance mode");
+    use.addEventListener("click", () => {
+      // On the site, the page around this one switches (and remembers it); on its own, open the 2D page.
+      try { if (window.parent !== window) { window.parent.postMessage({ type: "deeparam-sim-lite" }, location.origin); return; } } catch (e) { /* not same-origin */ }
+      location.href = "index.html" + location.search + location.hash;
+    });
+    const close = document.createElement("button");
+    close.type = "button"; close.className = "lite-hint-x"; close.textContent = "\u00d7";
+    close.setAttribute("aria-label", T("Close"));
+    close.addEventListener("click", () => box.remove());
+    box.append(p, use, close);
+    const host = document.querySelector(".arena");
+    if (host) host.append(box);
+  }
+  // Battery: on a laptop or phone running on a low battery (where the browser says), start a step lighter.
+  try {
+    const nav = /** @type {Navigator & {getBattery?: () => Promise<{charging: boolean, level: number}>}} */ (navigator);
+    if (nav.getBattery) nav.getBattery().then((b) => {
+      if (!b.charging && b.level <= 0.2 && autoStep < LOWEST - 1) { autoStep++; qualityChanged(); }
+    }).catch(() => {});
+  } catch (e) { /* no battery API */ }
 
   // What the device can draw, from the GPU's name where the browser shares it (Chrome and Edge give the
   // real one, Firefox a rounded one, Safari only "Apple GPU"), the CPU core count, memory (Chrome) and
@@ -736,7 +896,11 @@
     if (/adreno|mali|immortalis|xclipse|apple gpu/.test(g) && (ios || touch)) return set("medium", "phone or tablet");
     // Desktop GPUs: a discrete card or Apple silicon draws everything at full size.
     if (/nvidia|geforce|rtx|gtx|quadro|radeon (rx|pro)|radeon\(tm\) rx|arc\(tm\) a|intel\(r\) arc/.test(g)) return set("high", "dedicated GPU");
-    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("high", "Apple silicon");
+    // Apple silicon: the Pro, Max and Ultra chips draw everything at full size. The base chips (most MacBooks)
+    // share a laptop GPU with a 2x screen, four times the pixels, so they start a step lower, as does Safari,
+    // which names none of them ("Apple GPU"); the frame-time check steps up a Mac that keeps up.
+    if (/apple m\d+ (pro|max|ultra)/.test(g)) return set("high", "Apple silicon (Pro, Max or Ultra)");
+    if (/apple m\d/.test(g) || (mac && /apple/.test(g) && astc)) return set("medium", "Apple silicon");
     // Intel HD Graphics 2000-5000 and GMA (2011-2014 laptops); HD 5xx/6xx and later are medium.
     if (/\bhd graphics( [2-5]\d{3})?\b(?! \d)|\bgma\b/.test(g) && /intel/.test(g)) return set("low", "older integrated GPU");
     if (/intel|radeon|amd|apple|mali|adreno/.test(g)) return set("medium", "integrated GPU");
@@ -923,6 +1087,7 @@
   // A soft pool of light in the team's colour under a model, so it stands out from the floor.
   /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} rx @param {string} rgb */
   function footShadow(g, x, y, rx, rgb) {
+    if (!extras()) return;
     g.save();
     g.translate(x, y); g.scale(1, FLOOR_TILT);
     const grd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
@@ -940,14 +1105,17 @@
     const world = fight.positional ? worldAt(fight, time, scratch[0]) : null;
     // view is null exactly when world is (a trace without positions), and only read with it.
     const view = world ? camera(W, H, world, s.focus, dt, playing ? speed : 1) : /** @type {ReturnType<typeof camera>} */ (/** @type {unknown} */ (null));
-    const scr = (/** @type {SimXY} */ p) => ({ x: view.sx(p), y: view.sy(p) });
+    curView = view;
+    const scr = (/** @type {SimXY} */ p) => view.proj(p);
     // Ground: with the 3D models, the Howling Abyss itself (drawn under this layer, which stays clear);
     // otherwise a plain, dark lane, kept quiet so champions and ability effects stand out.
     const g = ctx;
     g.setTransform(1, 0, 0, 1, 0, 0);
     const M3 = window.Models3D && window.Models3D.ok ? window.Models3D : null;
+    // The 3D layers look through the same camera (a trace without positions: the default view).
+    if (M3) M3.setView(view ? view.cam : { x: 0, y: 0, d: GCAM.zoomDefault, W, H });
     // Low graphics (set, or picked automatically on a slow device) keeps the plain lane.
-    const onMap = !!(view && M3 && !lowQuality() && M3.drawGround(view.sx({ x: 0 }), view.sy({ y: 0 }), view.k, W, H));
+    const onMap = !!(view && M3 && !lowQuality() && !mapOff && M3.drawGround(W, H));
     if (onMap) {
       g.clearRect(0, 0, W, H);
       // A dark band along the top keeps the HUD readable over the snow.
@@ -957,15 +1125,22 @@
     } else {
       if (M3) M3.clearGround();
       g.fillStyle = "#091017"; g.fillRect(0, 0, W, H);
-      const top = world ? view.sy({ y: -LANE }) : H * 0.18, bottom = world ? view.sy({ y: LANE }) : H * 0.92;
+      // The lane's edges run straight across the screen (the camera has no yaw).
+      const top = world ? view.proj({ x: view.cx, y: -LANE }).y : H * 0.18, bottom = world ? view.proj({ x: view.cx, y: LANE }).y : H * 0.92;
       const lane = g.createLinearGradient(0, top, 0, bottom);
       lane.addColorStop(0, "#111b25"); lane.addColorStop(0.5, "#15212c"); lane.addColorStop(1, "#111b25");
       g.fillStyle = lane; g.fillRect(0, top, W, bottom - top);
       // Faint marks across the lane every 250 units scroll with the view, so you can see the fight move.
       g.strokeStyle = "rgba(143,211,255,.045)"; g.lineWidth = 1.5 * u;
-      const step = world ? 250 * view.k : 80 * u, shift = world ? -(((view.cx * view.k) % step) + step) % step : 0;
       g.beginPath();
-      for (let x = shift; x < W + step; x += step) { g.moveTo(x, top); g.lineTo(x, bottom); }
+      if (world) {
+        // Each mark from the lane's far edge to its near edge, through the camera (they lean with the perspective).
+        const a = view.unproj(0, top).x, b = view.unproj(W, top).x;
+        for (let x = Math.floor(a / 250) * 250; x <= b; x += 250) {
+          const p = view.proj({ x, y: -LANE }), q = view.proj({ x, y: LANE });
+          g.moveTo(p.x, p.y); g.lineTo(q.x, q.y);
+        }
+      } else for (let x = 0; x < W + 80 * u; x += 80 * u) { g.moveTo(x, top); g.lineTo(x, bottom); }
       g.stroke();
       g.strokeStyle = "rgba(143,211,255,.16)"; g.lineWidth = 2 * u;
       g.beginPath(); g.moveTo(0, top); g.lineTo(W, top); g.moveTo(0, bottom); g.lineTo(W, bottom); g.stroke();
@@ -982,7 +1157,7 @@
         // Real positions: exactly where the simulation put them (a fallen enemy stays where it fell).
         const w = world.m.get(en.uid);
         if (w) { const p = scr(w); if (!d) { d = /** @type {{x: number, y: number}} */ ({}); shown.set(en.uid, d); } d.x = p.x; d.y = p.y; d.wx = w.x; d.wy = w.y; }
-        else if (d && d.wx !== undefined) { d.x = view.sx({ x: d.wx }); d.y = view.sy({ y: /** @type {number} */ (d.wy) }); }
+        else if (d && d.wx !== undefined) { const p = scr({ x: d.wx, y: /** @type {number} */ (d.wy) }); d.x = p.x; d.y = p.y; }
         continue;  // not drawn until it has a place on the map
       }
       const want = target(en);
@@ -1023,7 +1198,7 @@
       const since = time - w.t, travel = len / PORO_SPEED;
       if (poroFx) {
         if (since < 0 || since > travel + 2) continue;
-        const ux = dx / len, uy = dy / len, n = 5, dir = { x: view.sx({ x: w.from.x + ux }) - view.sx(w.from), y: view.sy({ y: w.from.y + uy }) - view.sy(w.from) };
+        const ux = dx / len, uy = dy / len, n = 5, dir = screenDir(scr(w.from), { x: ux, y: uy });
         for (let i = 0; i < n; i++) {
           const off = (i + 0.5 - n / 2) * (PORO_WIDTH / n);
           const a = { x: w.from.x - uy * off, y: w.from.y + ux * off }, b = { x: a.x + ux * len, y: a.y + uy * len };
@@ -1035,14 +1210,14 @@
       if (since < 0 || since > travel + 0.3) continue;
       const ux = dx / len, uy = dy / len, d = Math.min(len, since * PORO_SPEED);
       g.globalAlpha = since > travel ? 1 - (since - travel) / 0.3 : 1;
-      const rad = Math.max(10 * u, 70 * view.k), n = 5;
+      const rad = Math.max(10 * u, 70 * view.kAt(w.from)), n = 5;
       for (let i = 0; i < n; i++) {
         const off = (i + 0.5 - n / 2) * (PORO_WIDTH / n);
         const p = scr({ x: w.from.x + ux * d - uy * off, y: w.from.y + uy * d + ux * off });
         const hop = Math.abs(Math.sin(since * 12 + i * 1.9)) * 8 * u;
         g.save();
         g.beginPath(); g.arc(p.x, p.y - hop, rad, 0, Math.PI * 2); g.closePath();
-        if (poroImg && !lowQuality()) { g.clip(); g.drawImage(poroImg, p.x - rad, p.y - hop - rad, rad * 2, rad * 2); }
+        if (poroImg && extras()) { g.clip(); g.drawImage(poroImg, p.x - rad, p.y - hop - rad, rad * 2, rad * 2); }
         else { g.fillStyle = "#f2f6fb"; g.fill(); }
         g.restore();
         g.strokeStyle = "#fff"; g.lineWidth = 2 * u;
@@ -1060,8 +1235,8 @@
       const at = e.u !== undefined ? posOf(e.u) : st.me;
       const roles = FX && FX.has(champ.id, slot) && FX.roles(champ.id, slot);
       const part = roles && /** @type {SimVfxRole[]} */ (["buff", "area", "cast"]).find((k) => roles[k]);
-      if (part) { fx.push({ champ: champ.id, slot, role: part, t: time - e.t, at, dur: time - e.t + 1, h: 0 }); continue; }
-      const rad = world ? Math.max(20 * u, (e.a || 300) * view.k) : (e.u !== undefined ? 50 : 70) * u;
+      if (part) { fx.push({ champ: champ.id, slot, role: part, t: time - e.t, at, dur: time - e.t + 1, h: 0, on: e.u !== undefined ? e.u : -1 }); continue; }
+      const rad = world ? Math.max(20 * u, (e.a || 300) * kAt(at)) : (e.u !== undefined ? 50 : 70) * u;
       const col = SLOT_COLORS[slot] || "#fff";
       g.save();
       g.fillStyle = col; g.strokeStyle = col;
@@ -1074,7 +1249,7 @@
     // Ability casts (the wind-up and channel rings stay with effects).
     for (const c of fight.casts) {
       const fxOn = !!(FX && c.from && FX.has(champ.id, c.s));
-      if (fxOn) castEffects(fx, FX, c, time, scr, posOf, view.k);
+      if (fxOn) castEffects(fx, FX, c, time, scr, posOf);
       const age = time - c.land - (world ? c.fl || 0 : 0);  // since it landed
       const life = c.life || 0.6;
       if (time < c.t || (age > life && !(c.l && time < c.land + c.l))) continue;
@@ -1098,7 +1273,7 @@
       if (fxOn) {
         // drawn in 3D
       } else if (world && c.from && ["line", "circle", "cone", "self"].includes(c.x)) {
-        drawShape(g, c, time, col, scr, view.k, u);
+        drawShape(g, c, time, col, scr, u);
       } else if (c.x === "aoe") {
         if (age > -0.1) {
           const p = ease((age + 0.1) / 0.5);
@@ -1136,7 +1311,7 @@
     }
 
     // Who is hurting you: a faint line from each enemy whose reach you're inside.
-    if (world && time > fight.engage && !s.dead && !lowQuality()) {
+    if (world && time > fight.engage && !s.dead && extras()) {
       g.strokeStyle = "rgba(240,96,90,.22)"; g.lineWidth = 2 * u;
       for (const en of alive) {
         if (en.died !== null) continue;
@@ -1209,14 +1384,12 @@
       // After the engage, idle is the plain loop (no idle variations in the middle of a fight).
       /** @param {SimAnim} a @returns {SimAnim} */
       const calm = (a) => (a.role === "idle" ? { ...a, rate: 1, base: time >= fight.engage } : a);
-      // Models are drawn at their in-game size: px per game unit, as the floor is drawn.
-      const unit = view ? view.k : null;
       const mine = myAnim(time, s), myV = world && velocity(before.me, after.me);
       const myRun = !s.dead && runs(mine, myV);
       const myVeil = s.dead ? null : veilAt(-1, time);
       /** @type {(SimFighter & {lift?: number})[]} */
-      const fighters = [{ key: "me", champ: champ.id, x: meX, y: meY, face: 1, unit, alpha: myVeil ? VEIL_LOOK[myVeil][2] : 1,
-        dir: myRun ? myV : world && s.focus >= 0 ? look(st.me, posOf(s.focus)) : null,
+      const fighters = [{ key: "me", champ: champ.id, x: meX, y: meY, face: 1, alpha: myVeil ? VEIL_LOOK[myVeil][2] : 1,
+        dir: myRun && myV ? screenDir({ x: meX, y: meY }, myV) : world && s.focus >= 0 ? look(st.me, posOf(s.focus)) : null,
         ...(myRun ? runPose(myV) : calm(mine)) }];
       for (const en of alive) {
         let p = posOf(en.uid);
@@ -1230,22 +1403,23 @@
         // The fallen fade out over the last part of their stay.
         const gone = en.died === null ? 0 : time - en.died;
         const ev = en.died === null ? veilAt(en.uid, time) : null;
-        fighters.push({ key: "e" + en.uid, champ: en.champ, x: p.x, y: p.y, face: -1, unit,
-          dir: run ? v : world ? look(p, st.me) : null,
+        fighters.push({ key: "e" + en.uid, champ: en.champ, x: p.x, y: p.y, face: -1,
+          dir: run && v ? screenDir(p, v) : world ? look(p, st.me) : null,
           alpha: Math.max(0, Math.min(1, (DEAD_FOR - gone) / 0.6)) * (ev ? VEIL_LOOK[ev][2] : 1),
           ...(run ? runPose(v) : calm(anim)) });
       }
       for (const q of summonsNow) {
         const v = world && q.role === "idle" && velocity(before.m.get(q.s.u), after.m.get(q.s.u));
         const run = runs({ role: q.role }, v);
-        fighters.push({ key: "s" + q.s.u, champ: "summon:" + q.s.x, x: q.p.x, y: q.p.y, face: 1, unit, alpha: q.alpha,
-          dir: run ? v : world && s.focus >= 0 ? look(q.p, posOf(s.focus)) : null,
+        fighters.push({ key: "s" + q.s.u, champ: "summon:" + q.s.x, x: q.p.x, y: q.p.y, face: 1, alpha: q.alpha,
+          dir: run && v ? screenDir(q.p, v) : world && s.focus >= 0 ? look(q.p, posOf(s.focus)) : null,
           ...(run ? runPose(v) : { role: q.role, t: q.t, loop: q.role === "idle" }) });
       }
       // Knocked up into the air: raised off the floor (the model's spot on the floor stays where it was hit).
       for (const f of fighters) if (f.lift) f.up = f.lift * 100;
-      if (FX) moreEffects(fx, FX, time, s, posOf, { x: meX, y: meY }, view.k, alive);
-      heads = M.frame(fighters, W, H, lowQuality() ? 0.75 : 1, fx, unit);
+      if (FX) moreEffects(fx, FX, time, s, posOf, { x: meX, y: meY }, alive);
+      endWithDeaths(fx, time, s);
+      heads = M.frame(fighters, W, H, quality().s3d, fx);
       // Keep the bars and badges above heads clear of the HUD along the top.
       for (const k in heads) heads[k].y = Math.max(heads[k].y, 56 * dpr);
     }
@@ -1320,7 +1494,7 @@
         // Model: a ring at its feet, portrait and HP bar above its head.
         g.globalAlpha = Math.max(0, fade);
         // The ring is the champion's hitbox, at its in-game size.
-        const hb = view ? Math.max(6 * u, hitboxOf(en.champ) * view.k) : rr * 1.2;
+        const hb = view ? Math.max(6 * u, hitboxOf(en.champ) * kAt(p)) : rr * 1.2;
         footShadow(g, p.x, p.y, hb * 1.15, "240,96,90");
         g.strokeStyle = en.uid === s.focus ? "#f0605a" : "rgba(240,96,90,.55)"; g.lineWidth = 2.5 * u;
         g.beginPath(); g.ellipse(p.x, p.y, hb, hb * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
@@ -1338,7 +1512,7 @@
       g.globalAlpha = Math.max(0, fade) * born;
       g.fillStyle = "rgba(240,96,90,.25)";
       g.beginPath(); g.arc(p.x, p.y, rr + 5 * u, 0, Math.PI * 2); g.fill();
-      if (en.died !== null && !lowQuality()) g.filter = "grayscale(1)";
+      if (en.died !== null && extras()) g.filter = "grayscale(1)";
       const ev2 = en.died === null ? veilAt(en.uid, time) : null;
       if (ev2) g.globalAlpha *= VEIL_LOOK[ev2][2];
       drawIcon(g, iconRow(en.champ), 0, p.x - rr, p.y - rr, rr * 2, true);
@@ -1382,7 +1556,7 @@
     const myHead = heads.me;
     let labelY = meY + R + 30 * u;
     if (myHead) {
-      const hb = view ? Math.max(6 * u, hitboxOf(trace.champion) * view.k) : R * 1.2;
+      const hb = view ? Math.max(6 * u, hitboxOf(trace.champion) * kAt({ x: meX, y: meY })) : R * 1.2;
       footShadow(g, meX, meY, hb * 1.15, "143,211,255");
       g.strokeStyle = s.dead ? "rgba(120,120,120,.6)" : "#8fd3ff"; g.lineWidth = 2.5 * u;
       g.beginPath(); g.ellipse(meX, meY, hb, hb * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
@@ -1448,7 +1622,7 @@
     $("modeHud").hidden = !showMode;
     if (showMode) { $("modeName").textContent = MODES[mode].label; $("modeVal").textContent = modeValue(mode, MODES[mode].now(s)); }
     // Crits: a flash where the attack lands.
-    if (!lowQuality() && !(atkFx && atkFx.crit))
+    if (extras() && !(atkFx && atkFx.crit))
       for (const a of fight.attacks) {
         const age = time - a.t;
         if (!a.f || age < 0 || age > 0.25) continue;
@@ -1478,7 +1652,7 @@
       const top = myHead ? myHead.y - 30 * u : meY - R - 40 * u;
       if (age < 1) floatText(og, T("+{n} shield", { n: Math.round(sh.a) }), meX - 40 * u, top - age * 50 * u, 1 - age, "#eef3f8", 14 * u);
     }
-    if ((s.shield || 0) > 1 && !s.dead && !lowQuality()) {
+    if ((s.shield || 0) > 1 && !s.dead && extras()) {
       og.globalAlpha = 0.35 + 0.15 * Math.sin(time * 6);
       og.strokeStyle = "#dbe8ff"; og.lineWidth = 3 * u;
       og.beginPath(); og.ellipse(meX, myHead ? meY : meY, R * 1.35, myHead ? R * 0.6 : R * 1.35, 0, 0, Math.PI * 2); og.stroke();
@@ -1490,7 +1664,7 @@
       const age = time - k.t;
       if (age < 0 || age > 0.9) continue;
       const p = posOf(k.u), head = heads["e" + k.u], y = head ? head.y : p.y - r;
-      if (!lowQuality() && age < 0.5) {
+      if (extras() && age < 0.5) {
         og.globalAlpha = 1 - age / 0.5; og.strokeStyle = k.f ? "#ff5a4f" : "#ffd36b"; og.lineWidth = 4 * u;
         og.beginPath(); og.ellipse(p.x, p.y, (30 + age * 160) * u, (12 + age * 60) * u, 0, 0, Math.PI * 2); og.stroke();
         og.globalAlpha = 1;
@@ -1499,7 +1673,7 @@
     }
 
     // Dashes: a streak from where you set off.
-    if (world && !lowQuality())
+    if (world && extras())
       for (const c of fight.casts) {
         if (c.t > time) break;
         const age = time - c.land;
@@ -1524,8 +1698,8 @@
   // range, else to the target or the spot aimed at); hit: on the target when it lands; area: on the
   // spot aimed at; buff: on the target for as long as your crowd control holds it.
   /** @typedef {typeof import("./effects3d.js").default} Effects */
-  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimEvCast} c @param {number} time @param {(p: SimXY) => SimXY} scr @param {(uid: number) => SimXY} posOf @param {number} k */
-  function castEffects(out, FX, c, time, scr, posOf, k) {
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {SimEvCast} c @param {number} time @param {(p: SimXY) => SimXY} scr @param {(uid: number) => SimXY} posOf */
+  function castEffects(out, FX, c, time, scr, posOf) {
     const since = time - c.t;
     if (since < 0 || since > 10) return;
     const roles = FX.roles(champ.id, c.s);
@@ -1533,27 +1707,27 @@
     const geo = fight.geo[c.s] || {}, id = champ.id, s = c.s;
     const from = scr(/** @type {SimXY} */ (c.from)), target = c.u !== undefined && c.u >= 0 ? posOf(c.u) : null;
     const aim = c.ax !== undefined ? scr({ x: c.ax, y: c.ay }) : target || from;
-    const dir = { x: aim.x - from.x, y: aim.y - from.y }, dl = floorDist(dir.x, dir.y) || 1;
+    const dir = { x: aim.x - from.x, y: aim.y - from.y }, dl = floorDist(from, aim) || 1;
     const fl = c.fl || 0;
     // Where a beam from you ends: a line's full range, or the target of one aimed at a champion
     // (none for circles and self casts, whose beams join points the replay doesn't place).
-    const reach = c.x === "line" && geo.range > 0 ? geo.range * k : 0;
-    const end = reach ? { x: from.x + (dir.x / dl) * reach, y: from.y + (dir.y / dl) * reach } : c.x === "line" || c.x === "single" ? target || aim : null;
+    const reach = c.x === "line" && geo.range > 0 ? geo.range : 0;
+    const end = reach ? along(from, aim, reach) : c.x === "line" || c.x === "single" ? target || aim : null;
     // An effect with its charge-up built in (Lux's R: roles.early seconds) fires as the cast ends.
     const lead = roles.early ? time - c.land + roles.early : null;
-    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.3, h: 0 });
+    if (roles.cast) out.push({ champ: id, slot: s, role: "cast", t: lead ?? since, at: from, end, dir, dur: (c.a || 0) + (c.l || 0) + 0.5, h: 0, on: -1 });
     // When the missile reaches the target: a line at its speed, otherwise the flight the trace gives.
     let hitAt = c.land + fl;
     if (roles.missile) {
       let to = target || aim, dur = fl || 0.25;
       if (c.x === "terrain") {  // sent at a wall (Viego's E): it flies there and lands
-        dur = geo.speed > 0 ? dl / k / geo.speed : dur;
+        dur = geo.speed > 0 ? dl / geo.speed : dur;
         hitAt = c.land + dur;
       } else if (c.x === "line" && geo.speed > 0) {
-        const range = (geo.range || dl / k) * k;
-        to = { x: from.x + (dir.x / dl) * range, y: from.y + (dir.y / dl) * range };
-        dur = range / k / geo.speed;
-        if (target) hitAt = c.land + floorDist(target.x - from.x, target.y - from.y) / k / geo.speed;
+        const range = geo.range || dl;
+        to = along(from, aim, range);
+        dur = range / geo.speed;
+        if (target) hitAt = c.land + floorDist(from, target) / geo.speed;
         // One that stops on the first champion it hits (hooks, Ezreal's Q) ends there.
         if (target && c.f && roles.stop) { to = target; dur = hitAt - c.land; }
       }
@@ -1563,11 +1737,11 @@
     // One sent at a wall hits the wall, never a champion.
     if (c.x === "terrain" && roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: aim, src: from, dir, dur: 0.5, h: 0 });
     if (c.f && target) {
-      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.5, h: 0 });
+      if (roles.hit) out.push({ champ: id, slot: s, role: "hit", t: time - hitAt, at: target, src: from, dir, dur: 0.6, h: 0, on: c.u });
       if (roles.buff) {
         const held = fight.ecc.find((e) => e.u === c.u && Math.abs(e.t - hitAt) < 0.4);
         const hold = held ? held.a - held.t : 1.5;
-        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0 });
+        out.push({ champ: id, slot: s, role: "buff", t: time - hitAt, at: target, dir, dur: hold, kill: hold, h: 0, on: c.u });
       }
     }
   }
@@ -1575,8 +1749,8 @@
   // The rest of the fight as the game draws it (3D edition), where the champions have effects: your
   // attacks (missile, hit, crit), your on-hit passive, and each enemy's abilities (cast, a missile to
   // you, the hit, and the crowd control it holds you in).
-  /** @param {SimVfxPart[]} out @param {Effects} FX @param {number} time @param {SimFrameState} s @param {(uid: number) => SimXY} posOf @param {SimXY} me @param {number} k @param {SimEnemyState[]} alive */
-  function moreEffects(out, FX, time, s, posOf, me, k, alive) {
+  /** @param {SimVfxPart[]} out @param {Effects} FX @param {number} time @param {SimFrameState} s @param {(uid: number) => SimXY} posOf @param {SimXY} me @param {SimEnemyState[]} alive */
+  function moreEffects(out, FX, time, s, posOf, me, alive) {
     const id = champ.id, atk = FX.has(id, "attack") && FX.roles(id, "attack");
     if (atk && !s.dead) for (const a of fight.attacks) {
       if (a.t - a.fly > time) break;
@@ -1584,55 +1758,73 @@
       const to = posOf(a.u), dir = { x: to.x - me.x, y: to.y - me.y };
       if (atk.missile && a.fly > 0) out.push({ champ: id, slot: "attack", role: "missile", t: time - (a.t - a.fly), from: me, to, dur: a.fly, kill: a.fly, dir, h: 100 });
       const hit = a.f && atk.crit ? "crit" : "hit";
-      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0 });
+      if (atk[hit]) out.push({ champ: id, slot: "attack", role: hit, t: time - a.t, at: to, src: me, dir, dur: 0.4, h: 0, on: a.u });
     }
     // Crowd control's own look, the game's (a stun's swirl over the head), on whoever it holds: your crowd
     // control on enemies and the enemies' on you, from when it lands until it ends.
     if (FX.has("cc", "stun")) {
-      /** @param {SimEvCc | SimEvEcc} c @param {SimXY} at */
-      const held = (c, at) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190 }); };
-      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u)); }
-      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me); }
+      /** @param {SimEvCc | SimEvEcc} c @param {SimXY} at @param {number} on */
+      const held = (c, at, on) => { if (c.x === "stun" && at) out.push({ champ: "cc", slot: "stun", role: "buff", t: time - c.t, at, dur: c.a - c.t, kill: c.a - c.t, h: 190, on }); };
+      for (const c of fight.ecc) { if (c.t > time) break; if (time < c.a) held(c, posOf(c.u), c.u); }
+      if (!s.dead) for (const c of fight.cc) { if (c.t > time) break; if (time < c.a) held(c, me, -1); }
     }
     const pas = FX.has(id, "P") && FX.roles(id, "P");
     if (pas) for (const pr of fight.procs) {
       if (pr.t > time) break;
       if (time - pr.t > 1.5) continue;
       const role = pas.hit ? "hit" : "buff";
-      out.push({ champ: id, slot: "P", role, t: time - pr.t, at: posOf(pr.u), dur: 0.6, h: 0 });
+      out.push({ champ: id, slot: "P", role, t: time - pr.t, at: posOf(pr.u), dur: 0.6, h: 0, on: pr.u });
     }
     for (const en of alive) {
       if (!FX.has(en.champ, "Q") && !FX.has(en.champ, "R")) continue;
       const from = posOf(en.uid), dir = { x: me.x - from.x, y: me.y - from.y };
-      const dist = floorDist(dir.x, dir.y) / k;
+      const dist = floorDist(from, me);
       for (const c of fight.enemyCasts.get(en.uid) || []) {
         if (c.t > time) break;
         if (time - c.t > 4 || (en.died !== null && c.t > en.died)) continue;
         const roles = FX.has(en.champ, c.s) && FX.roles(en.champ, c.s);
         if (!roles) continue;
         const launch = c.t + 0.25, fly = Math.min(0.8, dist / 1400);
-        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0 });
+        if (roles.cast) out.push({ champ: en.champ, slot: c.s, role: "cast", t: time - c.t, at: from, end: me, dir, dur: 0.6, h: 0, on: en.uid });
         if (roles.missile) out.push({ champ: en.champ, slot: c.s, role: "missile", t: time - launch, from, to: me, dur: fly, kill: fly, dir, h: 100 });
         if (roles.area && !roles.missile) out.push({ champ: en.champ, slot: c.s, role: "area", t: time - launch, at: me, dir, dur: 1, h: 0 });
-        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.5, h: 0 });
+        if (roles.hit) out.push({ champ: en.champ, slot: c.s, role: "hit", t: time - launch - fly, at: me, src: from, dir, dur: 0.6, h: 0, on: -1 });
         if (roles.buff && c.cc) {
           const held = fight.cc.find((x) => Math.abs(x.t - c.t - 0.3) < 0.5);
           const hold = held ? held.a - held.t : 1.2;
-          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0 });
+          out.push({ champ: en.champ, slot: c.s, role: "buff", t: time - launch - fly, at: me, dir, dur: hold, kill: hold, h: 0, on: -1 });
         }
       }
     }
   }
 
+  // A part on a champion (its cast, a buff or crowd control on it, a hit on it) ends when that champion falls,
+  // as the game removes them with it; missiles and zones already out keep going.
+  /** @param {SimVfxPart[]} fx @param {number} time @param {SimFrameState} s */
+  function endWithDeaths(fx, time, s) {
+    for (const q of fx) {
+      if (q.on === undefined) continue;
+      const en = q.on >= 0 ? s.enemies.get(q.on) : null;
+      const died = q.on < 0 ? (fight.death && fight.death.t <= time ? fight.death.t : null) : en ? en.died : null;
+      if (died === null) continue;
+      const end = died - (time - q.t);
+      if (end < (q.kill !== undefined ? q.kill : q.dur)) q.kill = Math.max(0, end);
+    }
+  }
+
   // One of your abilities drawn to scale where it was aimed: a line's path and missile,
   // a circle landing after its missile flies, a cone, or a ring around you.
-  /** @param {CanvasRenderingContext2D} g @param {SimEvCast} c @param {number} time @param {string} col @param {(p: SimXY) => SimXY} scr @param {number} k @param {number} u */
-  function drawShape(g, c, time, col, scr, k, u) {
+  /** @param {CanvasRenderingContext2D} g @param {SimEvCast} c @param {number} time @param {string} col @param {(p: SimXY) => SimXY} scr @param {number} u */
+  function drawShape(g, c, time, col, scr, u) {
     const geo = fight.geo[c.s] || {};
     const cf = /** @type {SimXY} */ (c.from);  // drawn only on positional traces, where every cast has one
     const from = scr(cf), aim = scr({ x: c.ax, y: c.ay });
     const fl = c.fl || 0, since = time - c.land, hitAge = since - fl;
-    const dx = aim.x - from.x, dy = aim.y - from.y, dl = Math.hypot(dx, dy) || 1;
+    const dx = aim.x - from.x, dy = aim.y - from.y;
+    // Sizes on the floor at the caster (px per game unit there; the view's perspective shrinks far ones).
+    const k = kAt(from);
+    // The screen point a share f of the way from the caster to the spot aimed at (past it for f > 1), along the floor.
+    const at = (/** @type {number} */ f) => scr({ x: cf.x + (c.ax - cf.x) * f, y: cf.y + (c.ay - cf.y) * f });
     if (since < 0) return;
     g.save();
     g.strokeStyle = col; g.fillStyle = col;
@@ -1649,19 +1841,20 @@
       if (fade > 0) {
         const w = Math.max(3 * u, (geo.width || 80) * k);
         g.globalAlpha = 0.16 * fade; g.lineWidth = w;
-        g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(from.x + dx * reach, from.y + dy * reach); g.stroke();
-        const hx = from.x + dx * p, hy = from.y + dy * p;
+        const end = at(reach), head = at(p);
+        g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(end.x, end.y); g.stroke();
+        const ex = end.x - from.x, ey = end.y - from.y, el = Math.hypot(ex, ey) || 1, tail = 50 * u * Math.min(1, p * 4);
         g.globalAlpha = fade; g.lineWidth = Math.max(5 * u, w * 0.7); g.lineCap = "round";
-        g.beginPath(); g.moveTo(hx - (dx / dl) * 50 * u * Math.min(1, p * 4), hy - (dy / dl) * 50 * u * Math.min(1, p * 4)); g.lineTo(hx, hy); g.stroke();
+        g.beginPath(); g.moveTo(head.x - (ex / el) * tail, head.y - (ey / el) * tail); g.lineTo(head.x, head.y); g.stroke();
       }
     } else if (c.x === "circle") {
-      const rad = Math.max(8 * u, (geo.radius || 250) * k);
+      const rad = Math.max(8 * u, (geo.radius || 250) * kAt(aim));
       if (hitAge < 0) {
         // In flight: the landing spot outlined, the missile on its way.
         const p = since / Math.max(0.05, fl);
         g.globalAlpha = 0.5; g.lineWidth = 2 * u; g.setLineDash([6 * u, 6 * u]);
         g.beginPath(); g.ellipse(aim.x, aim.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
-        g.globalAlpha = 1; g.beginPath(); g.arc(from.x + dx * p, from.y + dy * p, 9 * u, 0, Math.PI * 2); g.fill();
+        g.globalAlpha = 1; g.beginPath(); const m = at(Math.min(1, p)); g.arc(m.x, m.y, 9 * u, 0, Math.PI * 2); g.fill();
       } else if (hitAge < 0.5) {
         const p = ease(hitAge / 0.5);
         g.globalAlpha = 0.28 * (1 - p); g.beginPath(); g.ellipse(aim.x, aim.y, rad, rad * FLOOR_TILT, 0, 0, Math.PI * 2); g.fill();
@@ -1670,10 +1863,13 @@
       }
     } else if (c.x === "cone") {
       if (since < 0.45) {
-        const p = ease(since / 0.45), a0 = Math.atan2(dy, dx), half = ((geo.angle || 45) * Math.PI) / 360;
+        // Drawn flat on the floor: squeezed top to bottom as the camera sees it.
+        const p = ease(since / 0.45), a0 = Math.atan2(dy / FLOOR_TILT, dx), half = ((geo.angle || 45) * Math.PI) / 360;
         const rad = Math.max(20 * u, (geo.range || 600) * k);
         g.globalAlpha = 0.3 * (1 - p);
-        g.beginPath(); g.moveTo(from.x, from.y); g.arc(from.x, from.y, rad * (0.6 + 0.4 * p), a0 - half, a0 + half); g.closePath(); g.fill();
+        g.translate(from.x, from.y); g.scale(1, FLOOR_TILT);
+        g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, rad * (0.6 + 0.4 * p), a0 - half, a0 + half); g.closePath(); g.fill();
+        g.setTransform(1, 0, 0, 1, 0, 0);
         g.globalAlpha = 1 - p; g.lineWidth = 3 * u; g.stroke();
       }
     } else if (c.x === "terrain") {
@@ -1796,14 +1992,15 @@
   track.addEventListener("pointerup", () => { dragging = false; });
 
   // ---------- 3D models ----------
+  // The 3D map (4.5 MB) is left out on auto for touch screens (phone data and battery).
+  const mapOff = qualitySetting === "auto" && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   let modelMode = false;
   function attachModels() {
     if (!FULL) return;
     const M = window.Models3D;
-    // Antialiasing is fixed when the 3D canvas is made (see antialias()). The 3D map (4.5 MB) is left out
-    // on low, and on auto for touch screens (phone data and battery).
-    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || (qualitySetting === "auto" && coarse))) return;
+    // The 3D map waits until a step above the lowest draws it (mapOff: never on auto on touch screens).
+    if (!M || M.arena || !M.attach($("arena3d"), !antialias(), $("arenaMap"), lowQuality() || mapOff)) return;
+    M.setDetail(antialias(), quality().fx);
     if (champ) setupModels();
   }
   window.addEventListener("models3d-ready", attachModels);
@@ -2272,10 +2469,12 @@
   // ---------- main loop ----------
   /** @param {number} now */
   function frame(now) {
-    // Low quality: about 30 frames a second (skip a screen refresh when the last frame was recent).
-    if (lowQuality() && lastFrame && now - lastFrame < 28) { requestAnimationFrame(frame); return; }
+    // Low quality, or a simulation running on a device with few cores (the engine's worker needs one of them):
+    // about 30 frames a second (skip a screen refresh when the last frame was recent).
+    const busy = simBusy();
+    if ((lowQuality() || (busy && FEW_CORES)) && lastFrame && now - lastFrame < 28) { requestAnimationFrame(frame); return; }
     const dt = lastFrame ? Math.min(0.1, (now - lastFrame) / 1000) : 0;
-    if (lastFrame && playing && !document.hidden) watchSpeed(now, now - lastFrame);
+    if (lastFrame && playing && !document.hidden && !busy) watchSpeed(now, now - lastFrame, lastWork);
     lastFrame = now;
     window.replayFrames = (window.replayFrames || 0) + 1;
     if (fight) {
@@ -2307,8 +2506,14 @@
       renderBars(s);
       $("now").textContent = t.toFixed(1);
     }
+    lastWork = performance.now() - now;
     requestAnimationFrame(frame);
   }
+  // The page's own work in the last frame (ms), for watchSpeed.
+  let lastWork = 0;
+  // A simulation running in the engine's worker (sim-panel.js marks the page while it runs).
+  const simBusy = () => document.documentElement.dataset.simBusy === "1";
+  const FEW_CORES = (navigator.hardwareConcurrency || 4) <= 4;
 
   // ---------- controls ----------
   $("champ").addEventListener("change", () => { load($("champ").value); });
