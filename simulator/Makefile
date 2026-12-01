@@ -21,11 +21,17 @@ test: champ_test mayhem_sim
 	./mayhem_sim --list --json | python3 -c "import json, sys; json.load(sys.stdin)" && echo "ok:   --list --json is valid JSON (the page reads it)"
 
 # Browser build of the all-champion simulator for the replay viewer's controls (data embedded in the .wasm).
-# The embedded data files leave out their maintainer notes (tools/strip_notes.py).
+# The embedded data files leave out their maintainer notes (tools/strip_notes.py). The same stripped files
+# are also published in viewer/replay-data/live/, so the native apps can load the data the site runs
+# (deeparam.com/embed/simulator/replay-data/live/<name>.json) instead of a copy bundled at install time;
+# live/files.json lists them, so an app learns about a newly embedded file without an update.
 EMBED_DATA = mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners onhit_effects
 wasm-mayhem: $(CHAMP_SRC) $(CHAMP_HDR)
 	mkdir -p dist dist/embed
 	python3 tools/strip_notes.py dist/embed $(EMBED_DATA:%=data/%.json)
+	mkdir -p viewer/replay-data/live
+	cp $(EMBED_DATA:%=dist/embed/%.json) viewer/replay-data/live/
+	python3 -c 'import json, sys; print(json.dumps({"files": [f + ".json" for f in sys.argv[1:]]}))' $(EMBED_DATA) > viewer/replay-data/live/files.json
 	$(EMCC) -std=c++17 -O2 -ffp-contract=off -fexceptions $(CHAMP_SRC) -o dist/mayhem_sim.js \
 		-sMODULARIZE -sEXPORT_NAME=MayhemSim -sALLOW_MEMORY_GROWTH -sENVIRONMENT=worker,web,node \
 		-sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sEXPORTED_RUNTIME_METHODS=callMain,FS \
