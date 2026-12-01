@@ -6467,6 +6467,34 @@ html[data-view="simple"] [data-detailed] {
 .pbe-scorecard {
   margin: 0 0 2rem;
 }
+/* Next patch's builds: the default build's items under the name, then one line per build that moves. */
+.pbe-builds {
+  margin: 0 0 1rem;
+}
+.pbe-builds .rank.plain.recap-movers a {
+  grid-template-columns: 24px minmax(0, 1fr) 4.5rem;
+  align-items: start;
+}
+.pbe-builds .rank-name {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.pbe-builds .rank-name .change {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: normal;
+}
+.pbe-build-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0.25rem 0;
+}
+.pbe-build-items img {
+  border-radius: 3px;
+}
 .pbe-scorecard .rank.plain.recap-movers a,
 .pbe-scorecard .rank-head {
   display: grid;

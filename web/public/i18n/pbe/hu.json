@@ -67,5 +67,17 @@
  "Patch {patch}": "{patch} frissítés",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} bajnok, eltérés {mae} pont ({base} helyett), {in95}% a tartományban",
  "All patches": "Minden frissítés",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} frissítés: 1 bajnok előrejelzése elmentve. Az eredmény egy hét játék után jön ({of} napból a {day}.)."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "{patch} frissítés: 1 bajnok előrejelzése elmentve. Az eredmény egy hét játék után jön ({of} napból a {day}.).",
+ "Niche:": "Rétegbuild:",
+ "Main": "Fő",
+ "Default build": "Alap build",
+ "projected to beat the default": "várhatóan megelőzi az alapot",
+ "gains on the default": "felzárkózik az alaphoz",
+ "loses ground to the default": "teret veszít az alappal szemben",
+ "Next patch's builds": "A következő patch buildjei",
+ "projected": "becslés",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Minden hős buildjei, ahogy az oldala mutatja őket, újrafuttatva a szimulátorban a tesztszerver számaival. A szám az alap build változása csapatharcokban; a sorok megmondják, mely buildek mozdulnak el egymáshoz képest.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Egyik hős buildje sem változik 1%-nál többet a tesztszerver számaival.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Egy változás még 1 hőst érint, de buildjei 1%-nál kevesebbet változnak.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Egy változás még {n} hőst érint, de buildjeik 1%-nál kevesebbet változnak."
 }

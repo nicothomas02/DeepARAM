@@ -67,5 +67,17 @@
  "Patch {patch}": "Parche {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} campeones, error de {mae} pts contra {base}, {in95} % dentro del rango",
  "All patches": "Todos los parches",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Parche {patch}: el pronóstico para 1 campeón está guardado. El resultado llega después de una semana de partidas (día {day} de {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Parche {patch}: el pronóstico para 1 campeón está guardado. El resultado llega después de una semana de partidas (día {day} de {of}).",
+ "Niche:": "Nicho:",
+ "Main": "Principal",
+ "Default build": "Build predeterminada",
+ "projected to beat the default": "se prevé que supere a la predeterminada",
+ "gains on the default": "le gana terreno a la predeterminada",
+ "loses ground to the default": "pierde terreno frente a la predeterminada",
+ "Next patch's builds": "Builds del próximo parche",
+ "projected": "pronóstico",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Las builds de cada campeón, como las muestra su página, simuladas otra vez con los números del servidor de pruebas. El número es el cambio de la build predeterminada en peleas de equipo; las líneas dicen qué builds se mueven entre sí.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Ninguna build de campeón se mueve más de 1 % con los números del servidor de pruebas.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Un cambio alcanza a 1 campeón más, pero sus builds se mueven menos de 1 %.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Un cambio alcanza a {n} campeones más, pero sus builds se mueven menos de 1 %."
 }

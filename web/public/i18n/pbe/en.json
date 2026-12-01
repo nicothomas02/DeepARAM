@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} champions, miss {mae} pts against {base}, {in95}% in range",
  "All patches": "All patches",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).",
+ "Niche:": "Niche:",
+ "Main": "Main",
+ "Default build": "Default build",
+ "projected to beat the default": "projected to beat the default",
+ "gains on the default": "gains on the default",
+ "loses ground to the default": "loses ground to the default",
+ "Next patch's builds": "Next patch's builds",
+ "projected": "projected",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "No champion's builds move by more than 1% on the test server's numbers.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "1 more champion is reached by a change, but its builds move by less than 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "{n} more champions are reached by a change, but their builds move by less than 1%."
 }
