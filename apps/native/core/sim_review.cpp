@@ -15,9 +15,6 @@ namespace {
 
 using json = nlohmann::json;
 
-const char* kNames[] = {"mayhem_rules", "champions", "items", "augments", "augment_pools", "cn_enemy_pool", "combos",
-                        "headliners"};
-
 std::string lower(std::string s) {
   std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
   return s;
@@ -48,11 +45,20 @@ Run run_sim(const std::vector<std::string>& args) {
 
 }  // namespace
 
+const std::vector<SimReview::DataFile>& SimReview::data_files() {
+  static const std::vector<DataFile> files = {
+      {"mayhem_rules", true},  {"champions", true},     {"items", true},  {"augments", true},
+      {"augment_pools", true}, {"cn_enemy_pool", true}, {"combos", true}, {"headliners", true},
+      {"onhit_effects", false}, {"targetability", false}};
+  return files;
+}
+
 bool SimReview::load(const std::string& dir, std::string* err) {
   std::map<std::string, std::string> files;
-  for (const char* n : kNames) {
+  for (const auto& [n, required] : data_files()) {
     std::ifstream f(dir + "/" + n + ".json", std::ios::binary);
     if (!f) {
+      if (!required) continue;
       if (err) *err = std::string("simulator data missing: ") + n;
       return false;
     }
@@ -63,13 +69,44 @@ bool SimReview::load(const std::string& dir, std::string* err) {
   return load_texts(files, err);
 }
 
+std::vector<SimReview::DataFile> SimReview::live_files(const std::string& manifest) {
+  // {"files":["mayhem_rules.json", ...]} from the site, kept equal to the simulator build's list; used only when it
+  // names every required file, and then every file it names is required (live and bundled copies never mix)
+  static std::vector<std::string> names;  // DataFile holds const char*: keep the strings alive
+  const json j = json::parse(manifest, nullptr, false);
+  std::vector<std::string> got;
+  if (j.is_object() && j.contains("files") && j["files"].is_array())
+    for (const auto& f : j["files"]) {
+      if (!f.is_string()) continue;
+      std::string n = f.get<std::string>();
+      if (n.size() > 5 && n.compare(n.size() - 5, 5, ".json") == 0) n.resize(n.size() - 5);
+      if (n.empty() || n.find_first_of("/\\.") != std::string::npos) continue;
+      got.push_back(n);
+    }
+  for (const auto& f : data_files())
+    if (f.required && std::find(got.begin(), got.end(), f.name) == got.end()) return data_files();
+  names = got;
+  std::vector<DataFile> out;
+  for (const auto& n : names) out.push_back({n.c_str(), true});
+  return out;
+}
+
 bool SimReview::load_texts(const std::map<std::string, std::string>& files, std::string* err) {
+  // all readable first, so a bad file leaves what was loaded before untouched
+  std::map<std::string, json> parsed;
   for (const auto& [name, text] : files) {
-    const json j = json::parse(text, nullptr, false);
-    if (j.is_discarded()) {
+    parsed[name] = json::parse(text, nullptr, false);
+    if (parsed[name].is_discarded()) {
       if (err) *err = "simulator data unreadable: " + name;
       return false;
     }
+  }
+  items_.clear();
+  augs_.clear();
+  champs_.clear();
+  mayhem_clear_files();
+  for (const auto& [name, text] : files) {
+    const json& j = parsed[name];
     if (name == "items" && j.contains("items"))
       for (const auto& [key, v] : j["items"].items())
         if (v.is_object() && v.contains("id") && v["id"].is_number_integer()) items_[v["id"].get<int>()] = key;

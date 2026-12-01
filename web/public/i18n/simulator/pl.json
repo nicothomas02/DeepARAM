@@ -298,5 +298,8 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1: realistyczne walki (tempo ataków z prawdziwych gier, unikane umiejętności kierunkowe, chybione umiejętności wrogów); 0: proste obliczenie, każde okno ataku wykorzystane i każde trafienie trafia",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "realistyczna Zhonya: wciśnięta, gdy tylko widzisz Zdrowie poniżej tej części maksimum",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "realistyczna Zhonya: sekundy od zobaczenia tak niskiego Zdrowia do wciśnięcia (średnio)",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: czas ciągły; 30: ticki serwera League (akcje zaczynają się na ticku, a ta, która kończy się między tickami, kończy się na następnym)"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: czas ciągły; 30: ticki serwera League (akcje zaczynają się na ticku, a ta, która kończy się między tickami, kończy się na następnym)",
+ "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "Powtórka 3D działa wolno na tym urządzeniu. Tryb wydajności pokazuje tę samą walkę w 2D.",
+ "Use Performance mode": "Użyj trybu wydajności",
+ "Close": "Zamknij"
 }

@@ -401,6 +401,7 @@ struct Result {
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
+    double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
@@ -460,6 +461,7 @@ struct Summary {
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
     double healShieldOut = 0;  // per fight, Result::healShieldOut
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
+    double allyAmp = 0;        // Result::allyAmp, averaged over fights
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

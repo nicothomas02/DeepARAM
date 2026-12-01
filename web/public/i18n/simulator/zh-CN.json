@@ -298,5 +298,8 @@
  "1: realistic fights (attack rates from real games, dodged skillshots, enemy abilities that miss); 0: simple calculation, every attack window used and every hit lands": "1：真实战斗（攻击频率来自真实对局，技能会被躲开，敌方技能会落空）；0：简单计算，利用每个攻击时机，每次攻击都命中",
  "Realistic Zhonya's: pressed once your Health is seen under this share of its maximum": "真实的中娅：一看到生命值低于最大值的这一比例就按下",
  "Realistic Zhonya's: seconds from seeing your Health that low to the press (on average)": "真实的中娅：从看到生命值这么低到按下的秒数（平均）",
- "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0：连续时间；30：League 服务器刻（动作在刻上开始，在两刻之间结束的动作在下一刻完成）"
+ "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0：连续时间；30：League 服务器刻（动作在刻上开始，在两刻之间结束的动作在下一刻完成）",
+ "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "3D 回放在此设备上运行缓慢。性能模式会以 2D 显示同一场战斗。",
+ "Use Performance mode": "使用性能模式",
+ "Close": "关闭"
 }

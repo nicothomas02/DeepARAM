@@ -1015,6 +1015,7 @@ struct Enemy {
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
     double vileUntil = -1, juxtaUntil = -1, hypershotUntil = -1, skyAt = 0, eclipseHitAt = -1;
+    double fogUntil = -1, fogMr = 0;  // Malignance's Hatefog: its Magic Resist cut by fogMr until then
     int eclipseCast = -1;        // the cast instance of its last Ever Rising Moon stack (one stack per cast)
     double markUntil = -1, markShare = 0;  // your mark on it (Zed R): a share of your damage is dealt again
     Source markSrc = SrcR;
@@ -1214,7 +1215,7 @@ private:
     }
     double moveSpeed_ = 335, posClock_ = 0, nextPosAt_ = 0, busyUntil_ = 0, wantRange_ = 0;
     Rng moveRng_{1, 2};
-    double exposureSum_ = 0, exposureTime_ = 0;
+    double exposureSum_ = 0, exposureTime_ = 0, allyAmpSum_ = 0;
     static constexpr double kStep = 0.05;     // movement and damage-taken step, seconds
     // Server ticks (Scenario::tickHz): 0 for continuous time; else the step is one tick.
     double tickHz_ = 0, step_ = kStep;
@@ -1564,6 +1565,7 @@ private:
             execute_ = std::max(execute_, get(fx_, "exec_flat") + get(fx_, "exec_bonus_hp") * bonusHp_ + get(fx_, "exec_base_ad") * baseAd_);
         itemAmp_ = 1.0 + get(fx_, "item_damage_amp");
         dynamicResists_ = get(fx_, "juxta_pen") > 0 || get(fx_, "vile_shred") > 0 || get(fx_, "energize_lethality") > 0;
+        slowFlat_ = get(fx_, "slow_flat");
         itemCrit_ = get(fx_, "item_crit_damage");
         vulnCd_ = get(fx_, "item_crit_cd");
         trueExtra_ = ranged_ && get(fx_, "true_extra_ranged") > 0 ? get(fx_, "true_extra_ranged") : get(fx_, "true_extra");
@@ -2003,7 +2005,8 @@ private:
     double magicMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
         const double vile = t_ <= e.vileUntil ? get(fx_, "vile_shred") * e.vile : 0.0;
         const double cut = (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - vile) * (1.0 - magicPenPct_) * (1.0 - juxtaPen(e));
-        return resistMult(e.mr - flat, cut, magicPen_) * e.amp * (1.0 + get(fx_, "magic_amp"));
+        const double fog = t_ < e.fogUntil ? e.fogMr : 0.0;
+        return resistMult(e.mr - flat - fog, cut, magicPen_) * e.amp * (1.0 + get(fx_, "magic_amp"));
     }
     // Damage taken per point while your ability's debuff is on it (shreds apply before penetration).
     // A shred that builds up has its on-cast share, plus an even step for each full second since.
@@ -2018,6 +2021,31 @@ private:
                             : type == DamageType::Magic  ? (e.debuffMr > 0 || e.debuffMrFlat > 0 ? magicMultOf(e, e.debuffMr * k, e.debuffMrFlat * k) : e.magicMult)
                                                          : e.trueMult;
         return type == DamageType::True && !e.debuffAmpTrue ? base : base * (1.0 + e.debuffAmp);
+    }
+
+    // How much more damage your allies deal to it because of your cuts (Nico 2026-11-30, team utility):
+    // Black Cleaver's Carve, Bloodletter's Vile Decay, Malignance's Hatefog, shred augments, your abilities'
+    // debuffs, and Abyssal Mask's Unmake (client tooltip 16.23: nearby enemy champions take 12% more magic
+    // damage, from anyone; nearby = within 550 of you) cut its Armor or Magic Resist for everyone. Your own
+    // penetration stays yours. Allies aren't simulated: they come from the same pool as the enemies, so
+    // enemy_phys_share of their damage is physical and the rest magic, with no penetration of their own.
+    double allyAmpOf(const Enemy& e) const {
+        double cutA = (1.0 - get(fx_, "armor_shred")) * (1.0 - get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0);
+        double cutM = (1.0 - get(fx_, "mr_shred")) * (t_ <= e.vileUntil ? 1.0 - get(fx_, "vile_shred") * e.vile : 1.0);
+        double flatA = 0, flatM = t_ < e.fogUntil ? e.fogMr : 0.0, amp = 1.0;
+        if (t_ < e.debuffUntil) {
+            const double k = debuffShare(e);
+            cutA *= 1.0 - e.debuffArmor * k;
+            cutM *= 1.0 - e.debuffMr * k;
+            flatA += e.debuffArmorFlat * k;
+            flatM += e.debuffMrFlat * k;
+            amp += e.debuffAmp;
+        }
+        const double unmake = distTo(e) <= 550 + rules_.hitbox ? get(fx_, "magic_amp") : 0.0;
+        const double phys = resistMult(e.armor - flatA, cutA, 0) / resistMult(e.armor, 1.0, 0);
+        const double magic = resistMult(e.mr - flatM, cutM, 0) / resistMult(e.mr, 1.0, 0) * (1.0 + unmake);
+        const double ps = sc_.enemyPhysShare;
+        return (ps * phys + (1.0 - ps) * magic) * amp - 1.0;
     }
 
     // Terminus' Juxtaposition: Dark hits (every second hit on it) give armor and magic penetration.
@@ -2162,6 +2190,12 @@ private:
                 if (now < reductionUntil_) dps *= 1.0 - get(fx_, "r_reduction");
                 exposureSum_ += share * dt;
                 exposureTime_ += dt;
+                // Your cuts' gain for your allies, averaged over the enemies standing.
+                double gain = 0;
+                int standing = 0;
+                for (const auto& e : enemies_)
+                    if (e.alive) gain += allyAmpOf(e), ++standing;
+                if (standing > 0) allyAmpSum_ += gain / standing * dt;
             }
             posClock_ = now;
             if (now >= nextInvuln_) {  // Divine Intervention: a star lands every so often
@@ -2313,7 +2347,17 @@ private:
                 const double sp = len(v);
                 if (sp > e.moveSpeed) v = v * (e.moveSpeed / sp);
             }
-            if (now < e.slowUntil) v = v * (1.0 - e.slow);
+            if (now < e.slowUntil) {
+                const double sp = len(v);
+                v = v * (1.0 - e.slow);
+                // Ice Cold: your slows take a flat amount more off (wiki: 75). Below 220 Move Speed only half of
+                // the rest counts (wiki, Movement speed soft cap: 110 + half).
+                if (slowFlat_ > 0 && sp > 0) {
+                    double to = std::max(0.0, sp * (1.0 - e.slow) - slowFlat_);
+                    if (to < 220) to = 110 + 0.5 * to;
+                    v = v * (to / std::max(1e-9, sp * (1.0 - e.slow)));
+                }
+            }
             e.vel = v;
             e.pos = e.pos + v * dt;
             clampLane(e.pos);
@@ -2532,7 +2576,7 @@ private:
         double& held = a.cc == "slow" ? e.slowUntil : a.cc == "root" ? e.rootUntil : a.cc == "silence" ? e.silenceUntil : e.ccUntil;
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
-        res_.ccHard += added * (a.cc == "slow" ? a.ccSlow : a.cc == "root" ? 0.75 : a.cc == "silence" ? 0.5 : 1.0);
+        res_.ccHard += added * (a.cc == "slow" ? slowStrength(e, a.ccSlow) : a.cc == "root" ? 0.75 : a.cc == "silence" ? 0.5 : 1.0);
         // Only the strongest slow counts while several overlap.
         if (a.cc == "slow") e.slow = t_ < held ? std::max(e.slow, a.ccSlow) : a.ccSlow;
         held = std::max(held, until);
@@ -2541,6 +2585,20 @@ private:
             ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = a.cc; ev.amount = until; ev.total = res_.ccDealt;
             record(ev);
         }
+    }
+    // A slow's strength for the weighted crowd control count: its share, plus Ice Cold's flat part of the enemy's speed.
+    double slowStrength(const Enemy& e, double amount) const {
+        return std::min(1.0, amount + slowFlat_ / std::max(1.0, e.moveSpeed));
+    }
+    // A slow from an item (Rylai's Crystal Scepter's Rimefrost: damaging abilities slow 30% for 1 s).
+    void slowEnemy(Enemy& e, double amount, double duration) {
+        if (!e.alive || duration <= 0 || amount <= 0) return;
+        const double until = t_ + duration;
+        const double added = std::max(0.0, until - std::max(t_, e.slowUntil));
+        res_.ccDealt += added;
+        res_.ccHard += added * slowStrength(e, amount);
+        e.slow = t_ < e.slowUntil ? std::max(e.slow, amount) : amount;
+        e.slowUntil = std::max(e.slowUntil, until);
     }
     // A root from an item or augment: the enemy can't move but still attacks and casts (counted as 0.75 hard CC,
     // like an ability's root).
@@ -2639,6 +2697,7 @@ private:
                         FxSpellblade, FxCleave, FxBurn, FxProc, FxDrain, FxAura, FxActive, FxCount };
     std::array<double, FxCount> vulnReady_{};
     bool dynamicResists_ = false;
+    double slowFlat_ = 0;  // Ice Cold: Move Speed your slows take off on top of their share
     // Item damage modifiers that depend on the target or the moment.
     double itemDamageMult(const Enemy& e, DamageType type, Source src, bool basic) const {
         double m = 1.0;
@@ -2718,6 +2777,8 @@ private:
         }
         // Bloodletter's Curse's Vile Decay: magic damage from your abilities stacks magic resist reduction on it
         // (the hit that adds a stack doesn't benefit from it).
+        if (src >= SrcQ && src <= SrcR && get(fx_, "ability_slow") > 0)  // Rylai's Rimefrost
+            slowEnemy(*target, get(fx_, "ability_slow"), get(fx_, "ability_slow_duration", 1));
         if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive)) {
             if (t_ > target->vileUntil) target->vile = 0;
             target->vile = std::min(target->vile + 1, static_cast<int>(get(fx_, "vile_max", 4)));
@@ -3909,6 +3970,11 @@ private:
                     if (&other != &tr && get(*other.fx, "trig_onhit_aug") > 0) fireTrig(other, h, 1.0);
             }
             if (cc > 0) ccEnemy(*h, cc, "stun");
+            if (get(f, "trig_mr_flat") > 0) {  // Malignance's Hatefog: Magic Resist cut while it burns
+                h->fogMr = get(f, "trig_mr_flat");
+                h->fogUntil = t_ + get(f, "trig_mr_duration", 3);
+                dynamicResists_ = true;
+            }
             if (get(f, "trig_root") > 0) rootEnemy(*h, get(f, "trig_root"));  // Frost Wraith: held in place, still acts
         }
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
@@ -4806,6 +4872,7 @@ Result Fight::run() {
     // A fight that lasts until you die ends when you do.
     if (sc_.untilDeath && dead_) res_.duration = std::max(res_.timeAlive, 0.5);
     res_.exposure = exposureTime_ > 0 ? exposureSum_ / exposureTime_ : 0.0;
+    res_.allyAmp = exposureTime_ > 0 ? allyAmpSum_ / exposureTime_ : 0.0;
     if (trace_) {
         lastSelfAt_ = -1;
         recordSelf(dead_ ? res_.timeAlive : duration_);
@@ -4875,6 +4942,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.ccHardSeconds += r.ccHard;
         s.shielding += r.shielded;
         s.healShieldOut += r.healShieldOut;
+        s.allyAmp += r.allyAmp;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -4907,6 +4975,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.healing /= n;
     s.shielding /= n;
     s.healShieldOut /= n;
+    s.allyAmp /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;
