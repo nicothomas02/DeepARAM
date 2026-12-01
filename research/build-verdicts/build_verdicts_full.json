@@ -33,27 +33,27 @@
     6653
    ],
    "augment": null,
-   "lead": 19.1,
-   "se": 0.3,
-   "bar": 1.0,
+   "lead": 16.4,
+   "se": 0.83,
+   "bar": 1.66,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4810.5,
+    "damage_per_fight": 4913.5,
     "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3516.0,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3431.8,
     "healing": 0.0,
-    "shielding": 499.8,
-    "heal_shield_out": 570.0,
-    "cc_seconds": 0.0
+    "shielding": 495.5,
+    "heal_shield_out": 567.2,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3288.2,
+    "damage_per_fight": 3330.8,
     "time_alive": 8.7,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3340.0,
+    "damage_taken": 3125.2,
+    "damage_mitigated": 3343.5,
     "healing": 0.0,
-    "shielding": 477.2,
+    "shielding": 477.8,
     "heal_shield_out": 700.2,
     "cc_seconds": 0.0
    }
@@ -82,28 +82,28 @@
     6653
    ],
    "augment": "adapt",
-   "lead": 19.7,
-   "se": 0.65,
-   "bar": 1.3,
+   "lead": 16.5,
+   "se": 0.8,
+   "bar": 1.6,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5116.2,
+    "damage_per_fight": 5181.5,
     "time_alive": 8.9,
     "damage_taken": 3125.8,
-    "damage_mitigated": 3563.8,
+    "damage_mitigated": 3542.2,
     "healing": 0.0,
-    "shielding": 526.5,
-    "heal_shield_out": 606.8,
-    "cc_seconds": 0.0
+    "shielding": 519.8,
+    "heal_shield_out": 601.2,
+    "cc_seconds": 6.1
    },
    "alt_summary": {
-    "damage_per_fight": 3430.0,
+    "damage_per_fight": 3464.8,
     "time_alive": 8.8,
     "damage_taken": 3125.0,
-    "damage_mitigated": 3375.5,
+    "damage_mitigated": 3383.0,
     "healing": 0.0,
     "shielding": 497.2,
-    "heal_shield_out": 732.5,
+    "heal_shield_out": 732.2,
     "cc_seconds": 0.0
    }
   },
@@ -131,27 +131,27 @@
     6653
    ],
    "augment": "ethereal_weapon",
-   "lead": 19.1,
-   "se": 0.3,
-   "bar": 1.0,
+   "lead": 16.4,
+   "se": 0.83,
+   "bar": 1.66,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4810.5,
+    "damage_per_fight": 4913.5,
     "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3516.0,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3431.8,
     "healing": 0.0,
-    "shielding": 499.8,
-    "heal_shield_out": 570.0,
-    "cc_seconds": 0.0
+    "shielding": 495.5,
+    "heal_shield_out": 567.2,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3288.2,
+    "damage_per_fight": 3330.8,
     "time_alive": 8.7,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3340.0,
+    "damage_taken": 3125.2,
+    "damage_mitigated": 3343.5,
     "healing": 0.0,
-    "shielding": 477.2,
+    "shielding": 477.8,
     "heal_shield_out": 700.2,
     "cc_seconds": 0.0
    }
@@ -180,28 +180,28 @@
     6653
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 23.0,
-   "se": 0.15,
+   "lead": 19.1,
+   "se": 0.32,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5650.2,
-    "time_alive": 8.9,
-    "damage_taken": 3125.2,
-    "damage_mitigated": 3477.0,
+    "damage_per_fight": 5727.2,
+    "time_alive": 8.8,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3561.5,
     "healing": 0.0,
-    "shielding": 498.0,
-    "heal_shield_out": 569.8,
-    "cc_seconds": 0.0
+    "shielding": 495.5,
+    "heal_shield_out": 567.0,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3650.0,
+    "damage_per_fight": 3703.0,
     "time_alive": 8.7,
     "damage_taken": 3125.2,
-    "damage_mitigated": 3367.5,
+    "damage_mitigated": 3349.0,
     "healing": 0.0,
-    "shielding": 477.2,
-    "heal_shield_out": 700.2,
+    "shielding": 477.8,
+    "heal_shield_out": 700.5,
     "cc_seconds": 0.0
    }
   },
@@ -229,28 +229,28 @@
     6653
    ],
    "augment": "juiced",
-   "lead": 20.3,
-   "se": 0.58,
-   "bar": 1.16,
+   "lead": 17.1,
+   "se": 0.9,
+   "bar": 1.8,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4992.0,
-    "time_alive": 8.9,
+    "damage_per_fight": 5071.5,
+    "time_alive": 8.8,
     "damage_taken": 3125.8,
-    "damage_mitigated": 3534.0,
+    "damage_mitigated": 3488.8,
     "healing": 0.0,
-    "shielding": 498.5,
-    "heal_shield_out": 569.8,
-    "cc_seconds": 0.0
+    "shielding": 494.0,
+    "heal_shield_out": 565.8,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3442.2,
+    "damage_per_fight": 3473.5,
     "time_alive": 8.7,
     "damage_taken": 3125.0,
-    "damage_mitigated": 3343.2,
+    "damage_mitigated": 3349.2,
     "healing": 0.0,
-    "shielding": 477.2,
-    "heal_shield_out": 699.8,
+    "shielding": 477.8,
+    "heal_shield_out": 700.5,
     "cc_seconds": 0.0
    }
   },
@@ -278,28 +278,28 @@
     6653
    ],
    "augment": "no_mana_no_problem",
-   "lead": 18.7,
-   "se": 0.15,
+   "lead": 15.1,
+   "se": 0.27,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5141.0,
+    "damage_per_fight": 5217.2,
     "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3585.8,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3540.5,
     "healing": 0.0,
-    "shielding": 527.5,
-    "heal_shield_out": 608.8,
-    "cc_seconds": 0.0
+    "shielding": 523.8,
+    "heal_shield_out": 604.5,
+    "cc_seconds": 5.7
    },
    "alt_summary": {
-    "damage_per_fight": 3637.2,
+    "damage_per_fight": 3687.5,
     "time_alive": 8.8,
     "damage_taken": 3125.8,
-    "damage_mitigated": 3435.5,
+    "damage_mitigated": 3449.2,
     "healing": 0.0,
-    "shielding": 529.8,
-    "heal_shield_out": 771.8,
+    "shielding": 531.5,
+    "heal_shield_out": 773.8,
     "cc_seconds": 0.0
    }
   },
@@ -327,28 +327,28 @@
     6653
    ],
    "augment": "purist_caster",
-   "lead": 20.2,
-   "se": 0.23,
+   "lead": 16.5,
+   "se": 0.38,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5397.0,
-    "time_alive": 8.9,
+    "damage_per_fight": 5500.8,
+    "time_alive": 9.0,
     "damage_taken": 3125.2,
-    "damage_mitigated": 3581.0,
+    "damage_mitigated": 3581.8,
     "healing": 0.0,
-    "shielding": 576.8,
-    "heal_shield_out": 641.5,
-    "cc_seconds": 0.0
+    "shielding": 573.8,
+    "heal_shield_out": 639.2,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 3500.0,
+    "damage_per_fight": 3538.0,
     "time_alive": 8.8,
     "damage_taken": 3125.0,
-    "damage_mitigated": 3496.5,
+    "damage_mitigated": 3525.8,
     "healing": 0.0,
-    "shielding": 542.0,
-    "heal_shield_out": 789.5,
+    "shielding": 541.0,
+    "heal_shield_out": 788.8,
     "cc_seconds": 0.0
    }
   },
@@ -373,32 +373,32 @@
     6616,
     2526,
     3118,
-    3089
+    3116
    ],
    "augment": null,
-   "lead": 26.6,
-   "se": 0.28,
-   "bar": 1.0,
+   "lead": 25.7,
+   "se": 1.23,
+   "bar": 2.47,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4810.5,
+    "damage_per_fight": 4913.5,
     "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3516.0,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3431.8,
     "healing": 0.0,
-    "shielding": 499.8,
-    "heal_shield_out": 570.0,
-    "cc_seconds": 0.0
+    "shielding": 495.5,
+    "heal_shield_out": 567.2,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3072.8,
-    "time_alive": 8.6,
-    "damage_taken": 2827.5,
-    "damage_mitigated": 3294.2,
+    "damage_per_fight": 2555.2,
+    "time_alive": 8.8,
+    "damage_taken": 3224.8,
+    "damage_mitigated": 3420.5,
     "healing": 0.0,
-    "shielding": 558.8,
-    "heal_shield_out": 837.8,
-    "cc_seconds": 0.0
+    "shielding": 482.0,
+    "heal_shield_out": 708.2,
+    "cc_seconds": 7.0
    }
   },
   {
@@ -422,32 +422,32 @@
     6616,
     2526,
     3118,
-    3089
+    3116
    ],
    "augment": "adapt",
-   "lead": 26.3,
-   "se": 0.12,
-   "bar": 1.0,
+   "lead": 25.3,
+   "se": 1.27,
+   "bar": 2.53,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5116.2,
+    "damage_per_fight": 5181.5,
     "time_alive": 8.9,
     "damage_taken": 3125.8,
-    "damage_mitigated": 3563.8,
+    "damage_mitigated": 3542.2,
     "healing": 0.0,
-    "shielding": 526.5,
-    "heal_shield_out": 606.8,
-    "cc_seconds": 0.0
+    "shielding": 519.8,
+    "heal_shield_out": 601.2,
+    "cc_seconds": 6.1
    },
    "alt_summary": {
-    "damage_per_fight": 3255.2,
-    "time_alive": 8.6,
-    "damage_taken": 2827.2,
-    "damage_mitigated": 3340.5,
+    "damage_per_fight": 2719.2,
+    "time_alive": 8.8,
+    "damage_taken": 3224.8,
+    "damage_mitigated": 3476.5,
     "healing": 0.0,
-    "shielding": 584.2,
-    "heal_shield_out": 882.0,
-    "cc_seconds": 0.0
+    "shielding": 502.5,
+    "heal_shield_out": 741.5,
+    "cc_seconds": 7.0
    }
   },
   {
@@ -471,130 +471,32 @@
     6616,
     2526,
     3118,
-    3089
+    3116
    ],
    "augment": "ethereal_weapon",
-   "lead": 26.6,
-   "se": 0.28,
-   "bar": 1.0,
+   "lead": 25.7,
+   "se": 1.23,
+   "bar": 2.47,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4810.5,
-    "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3516.0,
-    "healing": 0.0,
-    "shielding": 499.8,
-    "heal_shield_out": 570.0,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 3072.8,
-    "time_alive": 8.6,
-    "damage_taken": 2827.5,
-    "damage_mitigated": 3294.2,
-    "healing": 0.0,
-    "shielding": 558.8,
-    "heal_shield_out": 837.8,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Annie",
-   "id": 1,
-   "main": "ap",
-   "alt": "enchanter best",
-   "niche": true,
-   "role": "support",
-   "main_items": [
-    3020,
-    3118,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "alt_items": [
-    3020,
-    6617,
-    6616,
-    2526,
-    3118,
-    3089
-   ],
-   "augment": "jeweled_gauntlet",
-   "lead": 30.4,
-   "se": 2.29,
-   "bar": 4.58,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 5650.2,
-    "time_alive": 8.9,
-    "damage_taken": 3125.2,
-    "damage_mitigated": 3477.0,
-    "healing": 0.0,
-    "shielding": 498.0,
-    "heal_shield_out": 569.8,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 3613.8,
-    "time_alive": 8.6,
-    "damage_taken": 2827.5,
-    "damage_mitigated": 3291.0,
-    "healing": 0.0,
-    "shielding": 562.2,
-    "heal_shield_out": 842.5,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Annie",
-   "id": 1,
-   "main": "ap",
-   "alt": "enchanter best",
-   "niche": true,
-   "role": "support",
-   "main_items": [
-    3020,
-    3118,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "alt_items": [
-    3020,
-    6617,
-    6616,
-    2526,
-    3118,
-    3089
-   ],
-   "augment": "juiced",
-   "lead": 26.5,
-   "se": 0.26,
-   "bar": 1.0,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 4992.0,
+    "damage_per_fight": 4913.5,
     "time_alive": 8.9,
     "damage_taken": 3125.8,
-    "damage_mitigated": 3534.0,
+    "damage_mitigated": 3431.8,
     "healing": 0.0,
-    "shielding": 498.5,
-    "heal_shield_out": 569.8,
-    "cc_seconds": 0.0
+    "shielding": 495.5,
+    "heal_shield_out": 567.2,
+    "cc_seconds": 6.0
    },
    "alt_summary": {
-    "damage_per_fight": 3225.2,
-    "time_alive": 8.6,
-    "damage_taken": 2827.2,
-    "damage_mitigated": 3281.0,
+    "damage_per_fight": 2555.2,
+    "time_alive": 8.8,
+    "damage_taken": 3224.8,
+    "damage_mitigated": 3420.5,
     "healing": 0.0,
-    "shielding": 559.2,
-    "heal_shield_out": 838.8,
-    "cc_seconds": 0.0
+    "shielding": 482.0,
+    "heal_shield_out": 708.2,
+    "cc_seconds": 7.0
    }
   },
   {
@@ -618,32 +520,130 @@
     6616,
     2526,
     3118,
+    3116
+   ],
+   "augment": "jeweled_gauntlet",
+   "lead": 28.1,
+   "se": 0.45,
+   "bar": 1.0,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5727.2,
+    "time_alive": 8.8,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3561.5,
+    "healing": 0.0,
+    "shielding": 495.5,
+    "heal_shield_out": 567.0,
+    "cc_seconds": 6.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 2960.5,
+    "time_alive": 8.8,
+    "damage_taken": 3224.2,
+    "damage_mitigated": 3474.2,
+    "healing": 0.0,
+    "shielding": 484.0,
+    "heal_shield_out": 711.0,
+    "cc_seconds": 7.1
+   }
+  },
+  {
+   "champion": "Annie",
+   "id": 1,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3020,
+    3118,
+    6653,
+    3116,
+    4645,
     3089
+   ],
+   "alt_items": [
+    3020,
+    6617,
+    6616,
+    2526,
+    3118,
+    3116
+   ],
+   "augment": "juiced",
+   "lead": 26.4,
+   "se": 1.17,
+   "bar": 2.33,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5071.5,
+    "time_alive": 8.8,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3488.8,
+    "healing": 0.0,
+    "shielding": 494.0,
+    "heal_shield_out": 565.8,
+    "cc_seconds": 6.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 2727.8,
+    "time_alive": 8.8,
+    "damage_taken": 3224.5,
+    "damage_mitigated": 3467.2,
+    "healing": 0.0,
+    "shielding": 483.8,
+    "heal_shield_out": 711.5,
+    "cc_seconds": 7.0
+   }
+  },
+  {
+   "champion": "Annie",
+   "id": 1,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3020,
+    3118,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "alt_items": [
+    3020,
+    6617,
+    6616,
+    2526,
+    3118,
+    3116
    ],
    "augment": "no_mana_no_problem",
-   "lead": 25.6,
-   "se": 0.22,
+   "lead": 22.6,
+   "se": 0.24,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5141.0,
+    "damage_per_fight": 5217.2,
     "time_alive": 8.9,
-    "damage_taken": 3125.5,
-    "damage_mitigated": 3585.8,
+    "damage_taken": 3125.8,
+    "damage_mitigated": 3540.5,
     "healing": 0.0,
-    "shielding": 527.5,
-    "heal_shield_out": 608.8,
-    "cc_seconds": 0.0
+    "shielding": 523.8,
+    "heal_shield_out": 604.5,
+    "cc_seconds": 5.7
    },
    "alt_summary": {
-    "damage_per_fight": 3591.5,
-    "time_alive": 8.6,
-    "damage_taken": 2827.8,
-    "damage_mitigated": 3446.2,
+    "damage_per_fight": 2986.2,
+    "time_alive": 8.8,
+    "damage_taken": 3225.0,
+    "damage_mitigated": 3562.0,
     "healing": 0.0,
-    "shielding": 622.5,
-    "heal_shield_out": 934.8,
-    "cc_seconds": 0.0
+    "shielding": 536.0,
+    "heal_shield_out": 782.0,
+    "cc_seconds": 6.6
    }
   },
   {
@@ -667,32 +667,32 @@
     6616,
     2526,
     3118,
-    3089
+    3116
    ],
    "augment": "purist_caster",
-   "lead": 26.9,
-   "se": 0.13,
+   "lead": 24.1,
+   "se": 0.25,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5397.0,
-    "time_alive": 8.9,
+    "damage_per_fight": 5500.8,
+    "time_alive": 9.0,
     "damage_taken": 3125.2,
-    "damage_mitigated": 3581.0,
+    "damage_mitigated": 3581.8,
     "healing": 0.0,
-    "shielding": 576.8,
-    "heal_shield_out": 641.5,
-    "cc_seconds": 0.0
+    "shielding": 573.8,
+    "heal_shield_out": 639.2,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 3389.5,
-    "time_alive": 8.7,
-    "damage_taken": 2827.5,
-    "damage_mitigated": 3508.5,
+    "damage_per_fight": 2831.5,
+    "time_alive": 8.9,
+    "damage_taken": 3225.0,
+    "damage_mitigated": 3600.5,
     "healing": 0.0,
-    "shielding": 636.8,
-    "heal_shield_out": 947.0,
-    "cc_seconds": 0.0
+    "shielding": 548.2,
+    "heal_shield_out": 800.5,
+    "cc_seconds": 8.1
    }
   },
   {
@@ -3241,6 +3241,398 @@
     "shielding": 0.0,
     "heal_shield_out": 405.2,
     "cc_seconds": 4.2
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": null,
+   "lead": 41.6,
+   "se": 1.11,
+   "bar": 2.23,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 7793.5,
+    "time_alive": 8.1,
+    "damage_taken": 3561.2,
+    "damage_mitigated": 4470.0,
+    "healing": 623.0,
+    "shielding": 0.0,
+    "heal_shield_out": 338.8,
+    "cc_seconds": 4.3
+   },
+   "alt_summary": {
+    "damage_per_fight": 2470.8,
+    "time_alive": 7.8,
+    "damage_taken": 3682.8,
+    "damage_mitigated": 5146.5,
+    "healing": 235.5,
+    "shielding": 0.0,
+    "heal_shield_out": 393.2,
+    "cc_seconds": 7.8
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "adapt",
+   "lead": 42.9,
+   "se": 0.95,
+   "bar": 1.91,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8740.0,
+    "time_alive": 8.3,
+    "damage_taken": 3634.5,
+    "damage_mitigated": 4479.8,
+    "healing": 700.5,
+    "shielding": 0.0,
+    "heal_shield_out": 381.0,
+    "cc_seconds": 4.4
+   },
+   "alt_summary": {
+    "damage_per_fight": 2606.5,
+    "time_alive": 7.8,
+    "damage_taken": 3692.8,
+    "damage_mitigated": 5173.5,
+    "healing": 245.8,
+    "shielding": 0.0,
+    "heal_shield_out": 408.5,
+    "cc_seconds": 7.9
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "double_tap",
+   "lead": 41.9,
+   "se": 0.98,
+   "bar": 1.96,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8214.8,
+    "time_alive": 8.2,
+    "damage_taken": 3588.5,
+    "damage_mitigated": 4446.0,
+    "healing": 650.5,
+    "shielding": 0.0,
+    "heal_shield_out": 340.2,
+    "cc_seconds": 4.4
+   },
+   "alt_summary": {
+    "damage_per_fight": 2539.2,
+    "time_alive": 7.8,
+    "damage_taken": 3687.5,
+    "damage_mitigated": 5160.8,
+    "healing": 240.5,
+    "shielding": 0.0,
+    "heal_shield_out": 393.0,
+    "cc_seconds": 7.9
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "ethereal_weapon",
+   "lead": 42.3,
+   "se": 0.93,
+   "bar": 1.87,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8196.2,
+    "time_alive": 8.2,
+    "damage_taken": 3579.0,
+    "damage_mitigated": 4448.0,
+    "healing": 641.8,
+    "shielding": 0.0,
+    "heal_shield_out": 340.0,
+    "cc_seconds": 4.4
+   },
+   "alt_summary": {
+    "damage_per_fight": 2470.8,
+    "time_alive": 7.8,
+    "damage_taken": 3682.8,
+    "damage_mitigated": 5146.5,
+    "healing": 235.5,
+    "shielding": 0.0,
+    "heal_shield_out": 393.2,
+    "cc_seconds": 7.8
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "jeweled_gauntlet",
+   "lead": 41.0,
+   "se": 1.29,
+   "bar": 2.58,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8516.2,
+    "time_alive": 8.2,
+    "damage_taken": 3591.0,
+    "damage_mitigated": 4435.8,
+    "healing": 651.2,
+    "shielding": 0.0,
+    "heal_shield_out": 339.2,
+    "cc_seconds": 4.3
+   },
+   "alt_summary": {
+    "damage_per_fight": 2745.0,
+    "time_alive": 7.8,
+    "damage_taken": 3696.5,
+    "damage_mitigated": 5161.2,
+    "healing": 250.0,
+    "shielding": 0.0,
+    "heal_shield_out": 396.0,
+    "cc_seconds": 7.8
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "juiced",
+   "lead": 40.2,
+   "se": 1.09,
+   "bar": 2.18,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8275.8,
+    "time_alive": 8.1,
+    "damage_taken": 3589.5,
+    "damage_mitigated": 4434.2,
+    "healing": 650.0,
+    "shielding": 0.0,
+    "heal_shield_out": 337.0,
+    "cc_seconds": 4.3
+   },
+   "alt_summary": {
+    "damage_per_fight": 2767.8,
+    "time_alive": 7.8,
+    "damage_taken": 3704.8,
+    "damage_mitigated": 5210.0,
+    "healing": 257.8,
+    "shielding": 0.0,
+    "heal_shield_out": 396.5,
+    "cc_seconds": 7.8
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "no_mana_no_problem",
+   "lead": 40.2,
+   "se": 0.93,
+   "bar": 1.86,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 8330.0,
+    "time_alive": 8.2,
+    "damage_taken": 3604.5,
+    "damage_mitigated": 4422.8,
+    "healing": 664.5,
+    "shielding": 0.0,
+    "heal_shield_out": 356.2,
+    "cc_seconds": 4.4
+   },
+   "alt_summary": {
+    "damage_per_fight": 2768.8,
+    "time_alive": 7.8,
+    "damage_taken": 3703.5,
+    "damage_mitigated": 5203.2,
+    "healing": 257.0,
+    "shielding": 0.0,
+    "heal_shield_out": 421.5,
+    "cc_seconds": 7.9
+   }
+  },
+  {
+   "champion": "Kayle",
+   "id": 10,
+   "main": "ap",
+   "alt": "enchanter best",
+   "niche": true,
+   "role": "support",
+   "main_items": [
+    3008,
+    3115,
+    2510,
+    3089,
+    3124,
+    4645
+   ],
+   "alt_items": [
+    3008,
+    6616,
+    3116,
+    2526,
+    6621,
+    6617
+   ],
+   "augment": "tickle_monster",
+   "lead": 43.1,
+   "se": 0.84,
+   "bar": 1.68,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 9004.2,
+    "time_alive": 8.3,
+    "damage_taken": 3644.2,
+    "damage_mitigated": 4549.8,
+    "healing": 703.5,
+    "shielding": 0.0,
+    "heal_shield_out": 344.2,
+    "cc_seconds": 4.5
+   },
+   "alt_summary": {
+    "damage_per_fight": 2663.2,
+    "time_alive": 7.8,
+    "damage_taken": 3695.8,
+    "damage_mitigated": 5195.8,
+    "healing": 248.5,
+    "shielding": 0.0,
+    "heal_shield_out": 395.5,
+    "cc_seconds": 7.9
    }
   },
   {
@@ -8265,7 +8657,7 @@
     3089
    ],
    "augment": "juiced",
-   "lead": -81.1,
+   "lead": -81.0,
    "se": 0.35,
    "bar": 1.0,
    "verdict": "main",
@@ -8280,7 +8672,7 @@
     "cc_seconds": 0.7
    },
    "alt_summary": {
-    "damage_per_fight": 1288.8,
+    "damage_per_fight": 1292.0,
     "time_alive": 8.3,
     "damage_taken": 2560.0,
     "damage_mitigated": 2204.2,
@@ -8413,7 +8805,7 @@
    ],
    "augment": "tickle_monster",
    "lead": -72.8,
-   "se": 0.66,
+   "se": 0.67,
    "bar": 1.33,
    "verdict": "main",
    "main_summary": {
@@ -8427,7 +8819,7 @@
     "cc_seconds": 0.7
    },
    "alt_summary": {
-    "damage_per_fight": 1198.5,
+    "damage_per_fight": 1199.5,
     "time_alive": 8.3,
     "damage_taken": 2559.2,
     "damage_mitigated": 2202.8,
@@ -12920,19 +13312,19 @@
     3050
    ],
    "augment": null,
-   "lead": 35.9,
-   "se": 0.15,
+   "lead": 27.8,
+   "se": 0.41,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3507.5,
+    "damage_per_fight": 3239.0,
     "time_alive": 8.3,
-    "damage_taken": 4259.5,
-    "damage_mitigated": 8654.8,
-    "healing": 158.2,
+    "damage_taken": 4243.8,
+    "damage_mitigated": 8627.0,
+    "healing": 142.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.2
+    "cc_seconds": 13.3
    },
    "alt_summary": {
     "damage_per_fight": 1538.5,
@@ -12969,19 +13361,19 @@
     3050
    ],
    "augment": "adapt",
-   "lead": 36.5,
-   "se": 0.19,
+   "lead": 28.2,
+   "se": 0.33,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3727.2,
-    "time_alive": 8.4,
-    "damage_taken": 4271.2,
-    "damage_mitigated": 8718.5,
-    "healing": 169.5,
+    "damage_per_fight": 3426.5,
+    "time_alive": 8.3,
+    "damage_taken": 4252.2,
+    "damage_mitigated": 8658.2,
+    "healing": 151.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.2
+    "cc_seconds": 13.4
    },
    "alt_summary": {
     "damage_per_fight": 1609.0,
@@ -13018,19 +13410,19 @@
     3050
    ],
    "augment": "ethereal_weapon",
-   "lead": 35.9,
-   "se": 0.15,
+   "lead": 27.8,
+   "se": 0.41,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3507.5,
+    "damage_per_fight": 3239.0,
     "time_alive": 8.3,
-    "damage_taken": 4259.5,
-    "damage_mitigated": 8654.8,
-    "healing": 158.2,
+    "damage_taken": 4243.8,
+    "damage_mitigated": 8627.0,
+    "healing": 142.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.2
+    "cc_seconds": 13.3
    },
    "alt_summary": {
     "damage_per_fight": 1538.5,
@@ -13067,19 +13459,19 @@
     3050
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 35.7,
-   "se": 0.36,
+   "lead": 27.6,
+   "se": 0.28,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3761.8,
+    "damage_per_fight": 3497.8,
     "time_alive": 8.3,
-    "damage_taken": 4268.5,
-    "damage_mitigated": 8717.5,
-    "healing": 167.0,
+    "damage_taken": 4254.8,
+    "damage_mitigated": 8666.0,
+    "healing": 153.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.2
+    "cc_seconds": 13.4
    },
    "alt_summary": {
     "damage_per_fight": 1677.8,
@@ -13116,19 +13508,19 @@
     3050
    ],
    "augment": "juiced",
-   "lead": 35.1,
-   "se": 0.17,
+   "lead": 27.0,
+   "se": 0.28,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3853.0,
+    "damage_per_fight": 3599.8,
     "time_alive": 8.3,
-    "damage_taken": 4272.2,
-    "damage_mitigated": 8707.8,
-    "healing": 170.5,
+    "damage_taken": 4259.0,
+    "damage_mitigated": 8626.5,
+    "healing": 157.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.2
+    "cc_seconds": 13.4
    },
    "alt_summary": {
     "damage_per_fight": 1760.2,
@@ -13165,19 +13557,19 @@
     3050
    ],
    "augment": "no_mana_no_problem",
-   "lead": 38.3,
-   "se": 0.21,
+   "lead": 29.4,
+   "se": 0.25,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3968.5,
-    "time_alive": 8.4,
-    "damage_taken": 4280.0,
-    "damage_mitigated": 8718.8,
-    "healing": 180.5,
+    "damage_per_fight": 3597.0,
+    "time_alive": 8.3,
+    "damage_taken": 4259.2,
+    "damage_mitigated": 8606.5,
+    "healing": 158.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.1
+    "cc_seconds": 13.4
    },
    "alt_summary": {
     "damage_per_fight": 1609.0,
@@ -14635,8 +15027,8 @@
     4646
    ],
    "augment": null,
-   "lead": -7.5,
-   "se": 0.48,
+   "lead": -7.7,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14650,10 +15042,10 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 5980.8,
+    "damage_per_fight": 6028.0,
     "time_alive": 6.2,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3727.2,
+    "damage_mitigated": 3769.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14684,8 +15076,8 @@
     4646
    ],
    "augment": "adapt",
-   "lead": -9.5,
-   "se": 0.48,
+   "lead": -9.6,
+   "se": 0.39,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14699,10 +15091,10 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 6332.8,
+    "damage_per_fight": 6388.2,
     "time_alive": 6.2,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3924.8,
+    "damage_mitigated": 3919.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14733,8 +15125,8 @@
     4646
    ],
    "augment": "ethereal_weapon",
-   "lead": -7.5,
-   "se": 0.48,
+   "lead": -7.7,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14748,10 +15140,10 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 5980.8,
+    "damage_per_fight": 6028.0,
     "time_alive": 6.2,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3727.2,
+    "damage_mitigated": 3769.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14782,9 +15174,9 @@
     4646
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -9.9,
-   "se": 0.46,
-   "bar": 1.0,
+   "lead": -10.0,
+   "se": 0.53,
+   "bar": 1.05,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 4504.8,
@@ -14797,14 +15189,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 6682.0,
+    "damage_per_fight": 6724.2,
     "time_alive": 6.3,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3666.0,
+    "damage_mitigated": 3653.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.0
+    "cc_seconds": 3.1
    }
   },
   {
@@ -14831,8 +15223,8 @@
     4646
    ],
    "augment": "juiced",
-   "lead": -7.7,
-   "se": 0.33,
+   "lead": -7.8,
+   "se": 0.31,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14846,10 +15238,10 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 6361.0,
+    "damage_per_fight": 6385.5,
     "time_alive": 6.3,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3781.8,
+    "damage_mitigated": 3738.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14881,7 +15273,7 @@
    ],
    "augment": "no_mana_no_problem",
    "lead": -10.5,
-   "se": 0.42,
+   "se": 0.38,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14895,10 +15287,10 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 6654.8,
+    "damage_per_fight": 6689.8,
     "time_alive": 6.3,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3742.5,
+    "damage_mitigated": 3680.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14929,8 +15321,8 @@
     4646
    ],
    "augment": "purist_caster",
-   "lead": -8.5,
-   "se": 0.39,
+   "lead": -8.7,
+   "se": 0.4,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -14944,10 +15336,10 @@
     "cc_seconds": 4.0
    },
    "alt_summary": {
-    "damage_per_fight": 6224.5,
+    "damage_per_fight": 6279.8,
     "time_alive": 6.3,
     "damage_taken": 3013.2,
-    "damage_mitigated": 3748.8,
+    "damage_mitigated": 3775.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -14973,14 +15365,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": null,
-   "lead": 2.7,
-   "se": 0.2,
-   "bar": 1.0,
+   "lead": 94.5,
+   "se": 4.38,
+   "bar": 8.77,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4295.5,
@@ -14993,14 +15385,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 3829.0,
+    "damage_per_fight": 3888.8,
     "time_alive": 7.0,
-    "damage_taken": 3914.8,
-    "damage_mitigated": 4763.8,
-    "healing": 105.0,
+    "damage_taken": 3918.0,
+    "damage_mitigated": 4800.8,
+    "healing": 108.5,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.7
+    "cc_seconds": 17.7
    }
   },
   {
@@ -15022,14 +15414,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "adapt",
-   "lead": 2.3,
-   "se": 0.27,
-   "bar": 1.0,
+   "lead": 93.5,
+   "se": 4.35,
+   "bar": 8.71,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4295.5,
@@ -15042,14 +15434,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 4057.5,
-    "time_alive": 7.0,
-    "damage_taken": 3920.5,
-    "damage_mitigated": 4736.0,
-    "healing": 111.0,
+    "damage_per_fight": 4130.0,
+    "time_alive": 7.1,
+    "damage_taken": 3923.8,
+    "damage_mitigated": 4756.5,
+    "healing": 114.5,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.7
+    "cc_seconds": 17.6
    }
   },
   {
@@ -15071,14 +15463,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "ethereal_weapon",
-   "lead": 2.7,
-   "se": 0.2,
-   "bar": 1.0,
+   "lead": 94.5,
+   "se": 4.38,
+   "bar": 8.77,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4295.5,
@@ -15091,14 +15483,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 3829.0,
+    "damage_per_fight": 3888.8,
     "time_alive": 7.0,
-    "damage_taken": 3914.8,
-    "damage_mitigated": 4763.8,
-    "healing": 105.0,
+    "damage_taken": 3918.0,
+    "damage_mitigated": 4800.8,
+    "healing": 108.5,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.7
+    "cc_seconds": 17.7
    }
   },
   {
@@ -15120,14 +15512,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 2.1,
-   "se": 0.1,
-   "bar": 1.0,
+   "lead": 92.8,
+   "se": 4.28,
+   "bar": 8.55,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4504.8,
@@ -15140,14 +15532,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 4310.8,
-    "time_alive": 7.1,
-    "damage_taken": 3926.2,
-    "damage_mitigated": 4773.8,
-    "healing": 116.8,
+    "damage_per_fight": 4383.5,
+    "time_alive": 7.2,
+    "damage_taken": 3929.0,
+    "damage_mitigated": 4758.2,
+    "healing": 119.5,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.7
+    "cc_seconds": 17.6
    }
   },
   {
@@ -15169,14 +15561,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "juiced",
-   "lead": 2.3,
-   "se": 0.19,
-   "bar": 1.0,
+   "lead": 93.0,
+   "se": 4.22,
+   "bar": 8.44,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4586.8,
@@ -15189,14 +15581,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 4309.2,
-    "time_alive": 7.1,
-    "damage_taken": 3930.0,
-    "damage_mitigated": 4800.0,
-    "healing": 120.5,
+    "damage_per_fight": 4407.5,
+    "time_alive": 7.2,
+    "damage_taken": 3934.0,
+    "damage_mitigated": 4845.5,
+    "healing": 125.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.7
+    "cc_seconds": 17.6
    }
   },
   {
@@ -15218,15 +15610,15 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "no_mana_no_problem",
-   "lead": 0.6,
-   "se": 0.28,
-   "bar": 1.0,
-   "verdict": "close",
+   "lead": 92.1,
+   "se": 4.6,
+   "bar": 9.21,
+   "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4295.5,
     "time_alive": 9.2,
@@ -15238,14 +15630,14 @@
     "cc_seconds": 3.7
    },
    "alt_summary": {
-    "damage_per_fight": 4636.5,
-    "time_alive": 7.1,
-    "damage_taken": 3935.5,
-    "damage_mitigated": 4830.0,
-    "healing": 126.0,
+    "damage_per_fight": 4699.2,
+    "time_alive": 7.2,
+    "damage_taken": 3938.5,
+    "damage_mitigated": 4794.8,
+    "healing": 128.8,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.6
+    "cc_seconds": 17.6
    }
   },
   {
@@ -15267,14 +15659,14 @@
     3111,
     3118,
     4633,
-    6657,
     3116,
-    4005
+    4005,
+    6657
    ],
    "augment": "purist_caster",
-   "lead": 2.4,
-   "se": 0.11,
-   "bar": 1.0,
+   "lead": 89.2,
+   "se": 3.42,
+   "bar": 6.84,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4351.8,
@@ -15287,14 +15679,14 @@
     "cc_seconds": 4.0
    },
    "alt_summary": {
-    "damage_per_fight": 4050.0,
+    "damage_per_fight": 4147.5,
     "time_alive": 7.1,
-    "damage_taken": 3908.5,
-    "damage_mitigated": 4729.5,
-    "healing": 99.2,
+    "damage_taken": 3914.0,
+    "damage_mitigated": 4688.5,
+    "healing": 104.5,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 3.9
+    "cc_seconds": 18.2
    }
   },
   {
@@ -16792,14 +17184,14 @@
    ],
    "augment": null,
    "lead": 113.1,
-   "se": 2.98,
-   "bar": 5.96,
+   "se": 2.96,
+   "bar": 5.92,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3139.0,
+    "damage_per_fight": 3139.2,
     "time_alive": 7.7,
     "damage_taken": 3038.2,
-    "damage_mitigated": 3040.5,
+    "damage_mitigated": 3040.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -16841,14 +17233,14 @@
    ],
    "augment": "adapt",
    "lead": 0.4,
-   "se": 0.94,
-   "bar": 1.88,
+   "se": 0.95,
+   "bar": 1.9,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 3275.5,
+    "damage_per_fight": 3276.0,
     "time_alive": 7.7,
     "damage_taken": 3038.5,
-    "damage_mitigated": 3029.8,
+    "damage_mitigated": 3030.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -16889,12 +17281,12 @@
     6698
    ],
    "augment": "big_shot",
-   "lead": 107.7,
-   "se": 3.97,
-   "bar": 7.93,
+   "lead": 107.6,
+   "se": 3.95,
+   "bar": 7.9,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3092.5,
+    "damage_per_fight": 3094.0,
     "time_alive": 7.7,
     "damage_taken": 3038.5,
     "damage_mitigated": 3070.8,
@@ -16940,13 +17332,13 @@
    "augment": "double_tap",
    "lead": 113.8,
    "se": 3.24,
-   "bar": 6.49,
+   "bar": 6.47,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3206.5,
+    "damage_per_fight": 3207.0,
     "time_alive": 7.7,
     "damage_taken": 3038.2,
-    "damage_mitigated": 3031.0,
+    "damage_mitigated": 3031.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -16988,14 +17380,14 @@
    ],
    "augment": "escapade",
    "lead": 114.0,
-   "se": 1.33,
-   "bar": 2.66,
+   "se": 1.31,
+   "bar": 2.62,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3532.8,
+    "damage_per_fight": 3533.2,
     "time_alive": 7.7,
     "damage_taken": 3038.5,
-    "damage_mitigated": 3038.0,
+    "damage_mitigated": 3038.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -17037,14 +17429,14 @@
    ],
    "augment": "ethereal_weapon",
    "lead": 113.1,
-   "se": 2.98,
-   "bar": 5.96,
+   "se": 2.96,
+   "bar": 5.92,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3139.0,
+    "damage_per_fight": 3139.2,
     "time_alive": 7.7,
     "damage_taken": 3038.2,
-    "damage_mitigated": 3040.5,
+    "damage_mitigated": 3040.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -17086,11 +17478,11 @@
    ],
    "augment": "gift_of_the_drowned",
    "lead": 142.8,
-   "se": 4.32,
-   "bar": 8.63,
+   "se": 4.3,
+   "bar": 8.6,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3127.0,
+    "damage_per_fight": 3127.2,
     "time_alive": 7.4,
     "damage_taken": 2740.0,
     "damage_mitigated": 2864.0,
@@ -17135,14 +17527,14 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": 97.2,
-   "se": 3.42,
-   "bar": 6.84,
+   "se": 3.43,
+   "bar": 6.85,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3653.2,
+    "damage_per_fight": 3653.5,
     "time_alive": 7.7,
     "damage_taken": 3038.5,
-    "damage_mitigated": 3122.5,
+    "damage_mitigated": 3122.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -17183,19 +17575,19 @@
     6698
    ],
    "augment": "juiced",
-   "lead": 90.4,
-   "se": 2.01,
-   "bar": 4.02,
+   "lead": 90.0,
+   "se": 2.02,
+   "bar": 4.05,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3664.8,
+    "damage_per_fight": 3673.8,
     "time_alive": 7.7,
     "damage_taken": 3038.5,
-    "damage_mitigated": 3068.8,
+    "damage_mitigated": 3074.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 5.6
+    "cc_seconds": 5.7
    },
    "alt_summary": {
     "damage_per_fight": 6984.2,
@@ -17282,11 +17674,11 @@
    ],
    "augment": "purist_caster",
    "lead": 28.2,
-   "se": 1.59,
-   "bar": 3.18,
+   "se": 1.58,
+   "bar": 3.17,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3277.0,
+    "damage_per_fight": 3277.8,
     "time_alive": 7.7,
     "damage_taken": 3038.2,
     "damage_mitigated": 3116.0,
@@ -20564,9 +20956,9 @@
     6655
    ],
    "augment": null,
-   "lead": -108.4,
-   "se": 1.1,
-   "bar": 2.21,
+   "lead": -110.4,
+   "se": 1.14,
+   "bar": 2.29,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 679.8,
@@ -20579,10 +20971,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 1967.2,
+    "damage_per_fight": 1989.5,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2672.5,
+    "damage_mitigated": 2678.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20613,9 +21005,9 @@
     6655
    ],
    "augment": "adapt",
-   "lead": -112.2,
-   "se": 1.98,
-   "bar": 3.96,
+   "lead": -113.9,
+   "se": 1.87,
+   "bar": 3.74,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 701.0,
@@ -20628,10 +21020,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 2071.5,
+    "damage_per_fight": 2090.8,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2674.8,
+    "damage_mitigated": 2685.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20662,9 +21054,9 @@
     6655
    ],
    "augment": "ethereal_weapon",
-   "lead": -108.4,
-   "se": 1.1,
-   "bar": 2.21,
+   "lead": -110.4,
+   "se": 1.14,
+   "bar": 2.29,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 679.8,
@@ -20677,10 +21069,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 1967.2,
+    "damage_per_fight": 1989.5,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2672.5,
+    "damage_mitigated": 2678.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20711,9 +21103,9 @@
     6655
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -109.8,
-   "se": 1.52,
-   "bar": 3.03,
+   "lead": -111.0,
+   "se": 1.55,
+   "bar": 3.1,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 796.5,
@@ -20726,10 +21118,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 2321.0,
+    "damage_per_fight": 2336.5,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2683.8,
+    "damage_mitigated": 2678.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20760,9 +21152,9 @@
     6655
    ],
    "augment": "juiced",
-   "lead": -80.7,
-   "se": 0.94,
-   "bar": 1.87,
+   "lead": -82.4,
+   "se": 1.14,
+   "bar": 2.28,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 902.0,
@@ -20775,10 +21167,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 2188.2,
+    "damage_per_fight": 2213.8,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2674.2,
+    "damage_mitigated": 2676.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20809,9 +21201,9 @@
     6655
    ],
    "augment": "no_mana_no_problem",
-   "lead": -93.1,
-   "se": 2.22,
-   "bar": 4.43,
+   "lead": -94.3,
+   "se": 2.27,
+   "bar": 4.54,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 865.0,
@@ -20824,10 +21216,10 @@
     "cc_seconds": 4.7
    },
    "alt_summary": {
-    "damage_per_fight": 2275.2,
+    "damage_per_fight": 2292.8,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2683.5,
+    "damage_mitigated": 2677.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -20858,9 +21250,9 @@
     6655
    ],
    "augment": "purist_caster",
-   "lead": -109.6,
-   "se": 3.66,
-   "bar": 7.33,
+   "lead": -112.7,
+   "se": 3.54,
+   "bar": 7.08,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 767.8,
@@ -20873,10 +21265,10 @@
     "cc_seconds": 5.6
    },
    "alt_summary": {
-    "damage_per_fight": 2247.5,
+    "damage_per_fight": 2287.8,
     "time_alive": 7.6,
     "damage_taken": 2705.2,
-    "damage_mitigated": 2584.5,
+    "damage_mitigated": 2580.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21250,15 +21642,15 @@
     3748
    ],
    "augment": null,
-   "lead": -22.0,
-   "se": 3.42,
-   "bar": 6.84,
+   "lead": -21.8,
+   "se": 3.43,
+   "bar": 6.87,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21299,15 +21691,15 @@
     3748
    ],
    "augment": "adapt",
-   "lead": -19.8,
+   "lead": -19.7,
    "se": 2.99,
-   "bar": 5.99,
+   "bar": 5.98,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2504.2,
+    "damage_per_fight": 2518.5,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4097.0,
+    "damage_mitigated": 4095.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21349,14 +21741,14 @@
    ],
    "augment": "escapade",
    "lead": -17.3,
-   "se": 2.33,
-   "bar": 4.66,
+   "se": 2.36,
+   "bar": 4.72,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 3595.2,
+    "damage_per_fight": 3609.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4089.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21397,15 +21789,15 @@
     3748
    ],
    "augment": "ethereal_weapon",
-   "lead": -22.4,
-   "se": 3.53,
-   "bar": 7.06,
+   "lead": -22.3,
+   "se": 3.54,
+   "bar": 7.09,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21446,15 +21838,15 @@
     3748
    ],
    "augment": "gift_of_the_drowned",
-   "lead": -21.6,
+   "lead": -21.5,
    "se": 1.6,
-   "bar": 3.19,
+   "bar": 3.2,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2585.5,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.4,
-    "damage_taken": 2927.5,
-    "damage_mitigated": 3768.0,
+    "damage_taken": 2927.8,
+    "damage_mitigated": 3767.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21496,14 +21888,14 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": -20.6,
-   "se": 3.08,
-   "bar": 6.17,
+   "se": 3.07,
+   "bar": 6.14,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2927.2,
+    "damage_per_fight": 2943.2,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4105.8,
+    "damage_mitigated": 4101.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21544,15 +21936,15 @@
     3748
    ],
    "augment": "juiced",
-   "lead": -20.4,
-   "se": 2.91,
-   "bar": 5.82,
+   "lead": -20.1,
+   "se": 2.99,
+   "bar": 5.99,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 3031.8,
+    "damage_per_fight": 3052.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.8,
+    "damage_mitigated": 4100.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21594,14 +21986,14 @@
    ],
    "augment": "no_mana_no_problem",
    "lead": -21.2,
-   "se": 3.48,
-   "bar": 6.97,
+   "se": 3.53,
+   "bar": 7.05,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2597.2,
+    "damage_per_fight": 2614.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4090.0,
+    "damage_mitigated": 4090.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21642,15 +22034,15 @@
     3748
    ],
    "augment": "purist_caster",
-   "lead": -19.6,
-   "se": 2.89,
-   "bar": 5.77,
+   "lead": -19.5,
+   "se": 2.87,
+   "bar": 5.73,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2515.5,
+    "damage_per_fight": 2530.5,
     "time_alive": 6.7,
     "damage_taken": 3225.2,
-    "damage_mitigated": 4087.5,
+    "damage_mitigated": 4089.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21691,15 +22083,15 @@
     3748
    ],
    "augment": "tickle_monster",
-   "lead": -23.0,
-   "se": 3.42,
-   "bar": 6.85,
+   "lead": -22.9,
+   "se": 3.43,
+   "bar": 6.87,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 2644.8,
+    "damage_per_fight": 2662.0,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4096.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21740,15 +22132,15 @@
     2503
    ],
    "augment": null,
-   "lead": 20.8,
-   "se": 0.57,
-   "bar": 1.15,
+   "lead": 20.0,
+   "se": 0.6,
+   "bar": 1.19,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21789,15 +22181,15 @@
     2503
    ],
    "augment": "adapt",
-   "lead": 0.3,
-   "se": 0.06,
+   "lead": -0.3,
+   "se": 0.1,
    "bar": 1.0,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 2504.2,
+    "damage_per_fight": 2518.5,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4097.0,
+    "damage_mitigated": 4095.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21838,15 +22230,15 @@
     2503
    ],
    "augment": "escapade",
-   "lead": 4.9,
-   "se": 0.17,
+   "lead": 4.5,
+   "se": 0.2,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3595.2,
+    "damage_per_fight": 3609.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4089.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21887,15 +22279,15 @@
     2503
    ],
    "augment": "ethereal_weapon",
-   "lead": 20.8,
-   "se": 0.57,
-   "bar": 1.15,
+   "lead": 20.0,
+   "se": 0.6,
+   "bar": 1.19,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21936,15 +22328,15 @@
     2503
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 25.9,
+   "lead": 25.2,
    "se": 1.01,
-   "bar": 2.02,
+   "bar": 2.03,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2585.5,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.4,
-    "damage_taken": 2927.5,
-    "damage_mitigated": 3768.0,
+    "damage_taken": 2927.8,
+    "damage_mitigated": 3767.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -21985,15 +22377,15 @@
     2503
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 17.1,
-   "se": 0.98,
-   "bar": 1.95,
+   "lead": 16.5,
+   "se": 0.92,
+   "bar": 1.84,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2927.2,
+    "damage_per_fight": 2943.2,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4105.8,
+    "damage_mitigated": 4101.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22034,15 +22426,15 @@
     2503
    ],
    "augment": "juiced",
-   "lead": 10.8,
+   "lead": 10.1,
    "se": 0.66,
    "bar": 1.32,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3031.8,
+    "damage_per_fight": 3052.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.8,
+    "damage_mitigated": 4100.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22083,15 +22475,15 @@
     2503
    ],
    "augment": "no_mana_no_problem",
-   "lead": 16.6,
-   "se": 0.66,
-   "bar": 1.32,
+   "lead": 15.9,
+   "se": 0.71,
+   "bar": 1.42,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2597.2,
+    "damage_per_fight": 2614.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4090.0,
+    "damage_mitigated": 4090.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22132,15 +22524,15 @@
     2503
    ],
    "augment": "purist_caster",
-   "lead": 19.0,
-   "se": 1.19,
-   "bar": 2.37,
+   "lead": 18.3,
+   "se": 1.14,
+   "bar": 2.28,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2515.5,
+    "damage_per_fight": 2530.5,
     "time_alive": 6.7,
     "damage_taken": 3225.2,
-    "damage_mitigated": 4087.5,
+    "damage_mitigated": 4089.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22181,15 +22573,15 @@
     2503
    ],
    "augment": "tickle_monster",
-   "lead": 19.5,
-   "se": 0.59,
-   "bar": 1.18,
+   "lead": 18.8,
+   "se": 0.63,
+   "bar": 1.26,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2644.8,
+    "damage_per_fight": 2662.0,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4096.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22230,15 +22622,15 @@
     2503
    ],
    "augment": null,
-   "lead": 34.7,
-   "se": 1.14,
-   "bar": 2.28,
+   "lead": 33.8,
+   "se": 1.11,
+   "bar": 2.23,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22279,15 +22671,15 @@
     2503
    ],
    "augment": "adapt",
-   "lead": 18.5,
-   "se": 0.63,
-   "bar": 1.26,
+   "lead": 17.9,
+   "se": 0.68,
+   "bar": 1.37,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2504.2,
+    "damage_per_fight": 2518.5,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4097.0,
+    "damage_mitigated": 4095.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22328,15 +22720,15 @@
     2503
    ],
    "augment": "escapade",
-   "lead": 14.8,
-   "se": 0.24,
+   "lead": 14.3,
+   "se": 0.18,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3595.2,
+    "damage_per_fight": 3609.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4089.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22377,15 +22769,15 @@
     2503
    ],
    "augment": "ethereal_weapon",
-   "lead": 37.3,
-   "se": 0.7,
-   "bar": 1.41,
+   "lead": 36.4,
+   "se": 0.68,
+   "bar": 1.35,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22426,15 +22818,15 @@
     2503
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 38.5,
+   "lead": 37.8,
    "se": 1.73,
-   "bar": 3.45,
+   "bar": 3.46,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2585.5,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.4,
-    "damage_taken": 2927.5,
-    "damage_mitigated": 3768.0,
+    "damage_taken": 2927.8,
+    "damage_mitigated": 3767.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22475,15 +22867,15 @@
     2503
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 30.2,
-   "se": 1.87,
-   "bar": 3.74,
+   "lead": 29.4,
+   "se": 1.81,
+   "bar": 3.62,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2927.2,
+    "damage_per_fight": 2943.2,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4105.8,
+    "damage_mitigated": 4101.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22524,15 +22916,15 @@
     2503
    ],
    "augment": "juiced",
-   "lead": 24.7,
-   "se": 1.02,
+   "lead": 23.9,
+   "se": 1.01,
    "bar": 2.03,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3031.8,
+    "damage_per_fight": 3052.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.8,
+    "damage_mitigated": 4100.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22573,15 +22965,15 @@
     2503
    ],
    "augment": "no_mana_no_problem",
-   "lead": 31.7,
-   "se": 0.88,
-   "bar": 1.77,
+   "lead": 30.9,
+   "se": 0.98,
+   "bar": 1.95,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2597.2,
+    "damage_per_fight": 2614.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4090.0,
+    "damage_mitigated": 4090.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22622,15 +23014,15 @@
     2503
    ],
    "augment": "purist_caster",
-   "lead": 24.0,
-   "se": 1.57,
-   "bar": 3.13,
+   "lead": 23.2,
+   "se": 1.51,
+   "bar": 3.02,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2515.5,
+    "damage_per_fight": 2530.5,
     "time_alive": 6.7,
     "damage_taken": 3225.2,
-    "damage_mitigated": 4087.5,
+    "damage_mitigated": 4089.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22671,15 +23063,15 @@
     2503
    ],
    "augment": "tickle_monster",
-   "lead": 34.9,
-   "se": 1.05,
-   "bar": 2.11,
+   "lead": 34.0,
+   "se": 1.08,
+   "bar": 2.17,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2644.8,
+    "damage_per_fight": 2662.0,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4096.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22720,15 +23112,15 @@
     3036
    ],
    "augment": null,
-   "lead": 124.2,
-   "se": 4.01,
-   "bar": 8.01,
+   "lead": 122.8,
+   "se": 3.97,
+   "bar": 7.95,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22769,15 +23161,15 @@
     3036
    ],
    "augment": "adapt",
-   "lead": 17.2,
-   "se": 0.89,
-   "bar": 1.78,
+   "lead": 16.5,
+   "se": 0.93,
+   "bar": 1.86,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2504.2,
+    "damage_per_fight": 2518.5,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4097.0,
+    "damage_mitigated": 4095.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22818,19 +23210,19 @@
     3036
    ],
    "augment": "critical_rhythm",
-   "lead": 138.2,
-   "se": 4.92,
-   "bar": 9.84,
+   "lead": 136.7,
+   "se": 4.94,
+   "bar": 9.89,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2594.5,
+    "damage_per_fight": 2610.8,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4126.0,
+    "damage_mitigated": 4125.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 1.1
+    "cc_seconds": 1.2
    },
    "alt_summary": {
     "damage_per_fight": 6188.8,
@@ -22867,15 +23259,15 @@
     3036
    ],
    "augment": "escapade",
-   "lead": 72.4,
-   "se": 1.13,
-   "bar": 2.26,
+   "lead": 71.7,
+   "se": 1.08,
+   "bar": 2.17,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3595.2,
+    "damage_per_fight": 3609.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4089.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22916,15 +23308,15 @@
     3036
    ],
    "augment": "ethereal_weapon",
-   "lead": 124.2,
-   "se": 4.01,
-   "bar": 8.01,
+   "lead": 122.8,
+   "se": 3.97,
+   "bar": 7.95,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -22965,15 +23357,15 @@
     3036
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 141.6,
-   "se": 4.39,
-   "bar": 8.78,
+   "lead": 140.3,
+   "se": 4.38,
+   "bar": 8.77,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2585.5,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.4,
-    "damage_taken": 2927.5,
-    "damage_mitigated": 3768.0,
+    "damage_taken": 2927.8,
+    "damage_mitigated": 3767.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23014,15 +23406,15 @@
     3036
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 114.4,
-   "se": 3.8,
-   "bar": 7.61,
+   "lead": 113.2,
+   "se": 3.7,
+   "bar": 7.41,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2927.2,
+    "damage_per_fight": 2943.2,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4105.8,
+    "damage_mitigated": 4101.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23063,15 +23455,15 @@
     3036
    ],
    "augment": "juiced",
-   "lead": 92.0,
-   "se": 3.77,
-   "bar": 7.54,
+   "lead": 90.7,
+   "se": 3.75,
+   "bar": 7.5,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3031.8,
+    "damage_per_fight": 3052.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.8,
+    "damage_mitigated": 4100.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23112,15 +23504,15 @@
     3036
    ],
    "augment": "no_mana_no_problem",
-   "lead": 113.2,
-   "se": 4.13,
-   "bar": 8.26,
+   "lead": 111.9,
+   "se": 4.25,
+   "bar": 8.51,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2597.2,
+    "damage_per_fight": 2614.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4090.0,
+    "damage_mitigated": 4090.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23161,15 +23553,15 @@
     3036
    ],
    "augment": "purist_caster",
-   "lead": 95.2,
-   "se": 3.68,
-   "bar": 7.36,
+   "lead": 94.0,
+   "se": 3.61,
+   "bar": 7.21,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2515.5,
+    "damage_per_fight": 2530.5,
     "time_alive": 6.7,
     "damage_taken": 3225.2,
-    "damage_mitigated": 4087.5,
+    "damage_mitigated": 4089.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23210,15 +23602,15 @@
     3036
    ],
    "augment": "soul_siphon",
-   "lead": 140.3,
-   "se": 4.45,
-   "bar": 8.91,
+   "lead": 138.8,
+   "se": 4.42,
+   "bar": 8.85,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2583.0,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.7,
     "damage_taken": 3244.5,
-    "damage_mitigated": 4114.2,
+    "damage_mitigated": 4114.0,
     "healing": 19.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23259,15 +23651,15 @@
     3036
    ],
    "augment": "tickle_monster",
-   "lead": 93.1,
-   "se": 3.9,
-   "bar": 7.8,
+   "lead": 91.8,
+   "se": 3.95,
+   "bar": 7.89,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2644.8,
+    "damage_per_fight": 2662.0,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4096.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23308,15 +23700,15 @@
     3036
    ],
    "augment": null,
-   "lead": 237.7,
-   "se": 6.11,
-   "bar": 12.22,
+   "lead": 235.5,
+   "se": 6.17,
+   "bar": 12.35,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23357,15 +23749,15 @@
     3036
    ],
    "augment": "adapt",
-   "lead": 74.7,
-   "se": 1.06,
-   "bar": 2.13,
+   "lead": 73.7,
+   "se": 1.11,
+   "bar": 2.23,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2504.2,
+    "damage_per_fight": 2518.5,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4097.0,
+    "damage_mitigated": 4095.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23406,19 +23798,19 @@
     3036
    ],
    "augment": "critical_rhythm",
-   "lead": 283.9,
-   "se": 5.51,
-   "bar": 11.03,
+   "lead": 281.5,
+   "se": 5.29,
+   "bar": 10.58,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2594.5,
+    "damage_per_fight": 2610.8,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4126.0,
+    "damage_mitigated": 4125.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 1.1
+    "cc_seconds": 1.2
    },
    "alt_summary": {
     "damage_per_fight": 9956.8,
@@ -23455,15 +23847,15 @@
     3036
    ],
    "augment": "escapade",
-   "lead": 158.1,
-   "se": 4.83,
-   "bar": 9.66,
+   "lead": 157.1,
+   "se": 4.91,
+   "bar": 9.83,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3595.2,
+    "damage_per_fight": 3609.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4089.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23504,15 +23896,15 @@
     3036
    ],
    "augment": "ethereal_weapon",
-   "lead": 256.3,
-   "se": 7.28,
-   "bar": 14.56,
+   "lead": 253.9,
+   "se": 7.34,
+   "bar": 14.69,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2470.0,
+    "damage_per_fight": 2486.2,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4096.8,
+    "damage_mitigated": 4097.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23553,15 +23945,15 @@
     3036
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 265.5,
-   "se": 5.47,
-   "bar": 10.94,
+   "lead": 263.5,
+   "se": 5.44,
+   "bar": 10.88,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2585.5,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.4,
-    "damage_taken": 2927.5,
-    "damage_mitigated": 3768.0,
+    "damage_taken": 2927.8,
+    "damage_mitigated": 3767.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23602,15 +23994,15 @@
     3036
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 224.3,
-   "se": 5.52,
-   "bar": 11.05,
+   "lead": 222.5,
+   "se": 5.45,
+   "bar": 10.89,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2927.2,
+    "damage_per_fight": 2943.2,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4105.8,
+    "damage_mitigated": 4101.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23651,15 +24043,15 @@
     3036
    ],
    "augment": "juiced",
-   "lead": 187.2,
-   "se": 5.06,
-   "bar": 10.11,
+   "lead": 185.3,
+   "se": 5.03,
+   "bar": 10.06,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3031.8,
+    "damage_per_fight": 3052.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4095.8,
+    "damage_mitigated": 4100.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23700,15 +24092,15 @@
     3036
    ],
    "augment": "no_mana_no_problem",
-   "lead": 221.1,
-   "se": 6.09,
-   "bar": 12.18,
+   "lead": 219.0,
+   "se": 6.08,
+   "bar": 12.16,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2597.2,
+    "damage_per_fight": 2614.0,
     "time_alive": 6.7,
     "damage_taken": 3225.5,
-    "damage_mitigated": 4090.0,
+    "damage_mitigated": 4090.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23749,15 +24141,15 @@
     3036
    ],
    "augment": "purist_caster",
-   "lead": 165.5,
-   "se": 3.95,
-   "bar": 7.91,
+   "lead": 163.9,
+   "se": 3.96,
+   "bar": 7.93,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2515.5,
+    "damage_per_fight": 2530.5,
     "time_alive": 6.7,
     "damage_taken": 3225.2,
-    "damage_mitigated": 4087.5,
+    "damage_mitigated": 4089.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23798,15 +24190,15 @@
     3036
    ],
    "augment": "soul_siphon",
-   "lead": 256.5,
-   "se": 7.55,
-   "bar": 15.09,
+   "lead": 254.2,
+   "se": 7.39,
+   "bar": 14.78,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2583.0,
+    "damage_per_fight": 2599.5,
     "time_alive": 6.7,
     "damage_taken": 3244.5,
-    "damage_mitigated": 4114.2,
+    "damage_mitigated": 4114.0,
     "healing": 19.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23847,15 +24239,15 @@
     3036
    ],
    "augment": "tickle_monster",
-   "lead": 236.6,
-   "se": 4.12,
-   "bar": 8.24,
+   "lead": 234.4,
+   "se": 4.19,
+   "bar": 8.37,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2644.8,
+    "damage_per_fight": 2662.0,
     "time_alive": 6.7,
     "damage_taken": 3225.8,
-    "damage_mitigated": 4095.5,
+    "damage_mitigated": 4096.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -23896,29 +24288,29 @@
     3116
    ],
    "augment": null,
-   "lead": 2.9,
-   "se": 1.14,
-   "bar": 2.27,
+   "lead": 4.8,
+   "se": 0.56,
+   "bar": 1.13,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5415.8,
-    "time_alive": 8.9,
-    "damage_taken": 6620.2,
-    "damage_mitigated": 8424.0,
-    "healing": 2053.2,
+    "damage_per_fight": 5455.5,
+    "time_alive": 9.0,
+    "damage_taken": 6535.0,
+    "damage_mitigated": 8330.5,
+    "healing": 1969.0,
     "shielding": 0.0,
-    "heal_shield_out": 2471.8,
-    "cc_seconds": 4.2
+    "heal_shield_out": 2348.0,
+    "cc_seconds": 28.7
    },
    "alt_summary": {
-    "damage_per_fight": 5213.0,
-    "time_alive": 9.8,
-    "damage_taken": 8016.8,
-    "damage_mitigated": 11833.5,
-    "healing": 2421.2,
+    "damage_per_fight": 5207.5,
+    "time_alive": 9.9,
+    "damage_taken": 7944.0,
+    "damage_mitigated": 11443.2,
+    "healing": 2345.8,
     "shielding": 0.0,
-    "heal_shield_out": 3124.0,
-    "cc_seconds": 4.5
+    "heal_shield_out": 2981.5,
+    "cc_seconds": 31.8
    }
   },
   {
@@ -23945,29 +24337,29 @@
     3116
    ],
    "augment": "adapt",
-   "lead": 2.8,
-   "se": 1.05,
-   "bar": 2.1,
+   "lead": 3.9,
+   "se": 0.61,
+   "bar": 1.21,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5679.5,
+    "damage_per_fight": 5702.8,
     "time_alive": 9.0,
-    "damage_taken": 6665.0,
-    "damage_mitigated": 8504.5,
-    "healing": 2102.0,
+    "damage_taken": 6552.2,
+    "damage_mitigated": 8287.5,
+    "healing": 1990.0,
     "shielding": 0.0,
-    "heal_shield_out": 2547.8,
-    "cc_seconds": 4.2
+    "heal_shield_out": 2386.2,
+    "cc_seconds": 28.7
    },
    "alt_summary": {
-    "damage_per_fight": 5379.2,
+    "damage_per_fight": 5344.0,
     "time_alive": 9.8,
-    "damage_taken": 8041.2,
-    "damage_mitigated": 11789.5,
-    "healing": 2445.5,
+    "damage_taken": 7925.5,
+    "damage_mitigated": 11424.5,
+    "healing": 2328.8,
     "shielding": 0.0,
-    "heal_shield_out": 3169.0,
-    "cc_seconds": 4.5
+    "heal_shield_out": 2984.8,
+    "cc_seconds": 31.4
    }
   },
   {
@@ -23994,29 +24386,29 @@
     3116
    ],
    "augment": "ethereal_weapon",
-   "lead": 2.9,
-   "se": 1.14,
-   "bar": 2.27,
+   "lead": 4.8,
+   "se": 0.56,
+   "bar": 1.13,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5415.8,
-    "time_alive": 8.9,
-    "damage_taken": 6620.2,
-    "damage_mitigated": 8424.0,
-    "healing": 2053.2,
+    "damage_per_fight": 5455.5,
+    "time_alive": 9.0,
+    "damage_taken": 6535.0,
+    "damage_mitigated": 8330.5,
+    "healing": 1969.0,
     "shielding": 0.0,
-    "heal_shield_out": 2471.8,
-    "cc_seconds": 4.2
+    "heal_shield_out": 2348.0,
+    "cc_seconds": 28.7
    },
    "alt_summary": {
-    "damage_per_fight": 5213.0,
-    "time_alive": 9.8,
-    "damage_taken": 8016.8,
-    "damage_mitigated": 11833.5,
-    "healing": 2421.2,
+    "damage_per_fight": 5207.5,
+    "time_alive": 9.9,
+    "damage_taken": 7944.0,
+    "damage_mitigated": 11443.2,
+    "healing": 2345.8,
     "shielding": 0.0,
-    "heal_shield_out": 3124.0,
-    "cc_seconds": 4.5
+    "heal_shield_out": 2981.5,
+    "cc_seconds": 31.8
    }
   },
   {
@@ -24043,29 +24435,29 @@
     3116
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 2.7,
-   "se": 1.73,
-   "bar": 3.47,
-   "verdict": "close",
+   "lead": 4.4,
+   "se": 1.35,
+   "bar": 2.7,
+   "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5933.0,
-    "time_alive": 9.0,
-    "damage_taken": 6611.0,
-    "damage_mitigated": 8455.2,
-    "healing": 2049.0,
+    "damage_per_fight": 6024.8,
+    "time_alive": 9.1,
+    "damage_taken": 6541.5,
+    "damage_mitigated": 8286.2,
+    "healing": 1982.0,
     "shielding": 0.0,
-    "heal_shield_out": 2466.8,
-    "cc_seconds": 4.3
+    "heal_shield_out": 2360.0,
+    "cc_seconds": 29.0
    },
    "alt_summary": {
-    "damage_per_fight": 5611.5,
-    "time_alive": 9.8,
-    "damage_taken": 8002.0,
-    "damage_mitigated": 11843.0,
-    "healing": 2407.8,
+    "damage_per_fight": 5623.5,
+    "time_alive": 9.9,
+    "damage_taken": 7940.0,
+    "damage_mitigated": 11461.5,
+    "healing": 2346.0,
     "shielding": 0.0,
-    "heal_shield_out": 3118.5,
-    "cc_seconds": 4.4
+    "heal_shield_out": 2983.5,
+    "cc_seconds": 31.8
    }
   },
   {
@@ -24092,29 +24484,29 @@
     3116
    ],
    "augment": "juiced",
-   "lead": 3.6,
-   "se": 1.3,
-   "bar": 2.61,
+   "lead": 4.0,
+   "se": 0.97,
+   "bar": 1.94,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5686.5,
-    "time_alive": 9.0,
-    "damage_taken": 6605.8,
-    "damage_mitigated": 8482.0,
-    "healing": 2043.2,
+    "damage_per_fight": 5776.8,
+    "time_alive": 9.1,
+    "damage_taken": 6542.2,
+    "damage_mitigated": 8243.2,
+    "healing": 1976.2,
     "shielding": 0.0,
-    "heal_shield_out": 2455.8,
-    "cc_seconds": 4.3
+    "heal_shield_out": 2352.5,
+    "cc_seconds": 29.0
    },
    "alt_summary": {
-    "damage_per_fight": 5392.0,
+    "damage_per_fight": 5349.8,
     "time_alive": 9.8,
-    "damage_taken": 8015.8,
-    "damage_mitigated": 11744.0,
-    "healing": 2419.5,
+    "damage_taken": 7920.5,
+    "damage_mitigated": 11400.5,
+    "healing": 2321.5,
     "shielding": 0.0,
-    "heal_shield_out": 3136.0,
-    "cc_seconds": 4.5
+    "heal_shield_out": 2954.0,
+    "cc_seconds": 31.6
    }
   },
   {
@@ -24141,29 +24533,29 @@
     3116
    ],
    "augment": "no_mana_no_problem",
-   "lead": 2.6,
-   "se": 1.18,
-   "bar": 2.37,
+   "lead": 3.1,
+   "se": 1.02,
+   "bar": 2.03,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5870.0,
+    "damage_per_fight": 5901.0,
     "time_alive": 9.1,
-    "damage_taken": 6725.5,
-    "damage_mitigated": 8556.5,
-    "healing": 2165.0,
+    "damage_taken": 6623.2,
+    "damage_mitigated": 8332.5,
+    "healing": 2060.2,
     "shielding": 0.0,
-    "heal_shield_out": 2644.0,
-    "cc_seconds": 4.1
+    "heal_shield_out": 2497.2,
+    "cc_seconds": 28.6
    },
    "alt_summary": {
-    "damage_per_fight": 5379.2,
+    "damage_per_fight": 5344.0,
     "time_alive": 9.8,
-    "damage_taken": 8041.2,
-    "damage_mitigated": 11789.5,
-    "healing": 2445.5,
+    "damage_taken": 7925.5,
+    "damage_mitigated": 11424.5,
+    "healing": 2328.8,
     "shielding": 0.0,
-    "heal_shield_out": 3169.0,
-    "cc_seconds": 4.5
+    "heal_shield_out": 2984.8,
+    "cc_seconds": 31.4
    }
   },
   {
@@ -24190,29 +24582,29 @@
     3116
    ],
    "augment": "purist_caster",
-   "lead": 2.0,
-   "se": 0.74,
-   "bar": 1.49,
+   "lead": 3.1,
+   "se": 0.5,
+   "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5827.8,
+    "damage_per_fight": 5936.2,
     "time_alive": 9.0,
-    "damage_taken": 6628.5,
-    "damage_mitigated": 8368.5,
-    "healing": 2068.0,
+    "damage_taken": 6547.0,
+    "damage_mitigated": 8326.8,
+    "healing": 1984.8,
     "shielding": 0.0,
-    "heal_shield_out": 2479.8,
-    "cc_seconds": 4.7
+    "heal_shield_out": 2336.0,
+    "cc_seconds": 28.4
    },
    "alt_summary": {
-    "damage_per_fight": 5404.0,
+    "damage_per_fight": 5424.8,
     "time_alive": 9.8,
-    "damage_taken": 8022.5,
-    "damage_mitigated": 11987.5,
-    "healing": 2430.0,
+    "damage_taken": 7920.0,
+    "damage_mitigated": 11592.2,
+    "healing": 2324.0,
     "shielding": 0.0,
-    "heal_shield_out": 3127.2,
-    "cc_seconds": 4.9
+    "heal_shield_out": 2943.0,
+    "cc_seconds": 29.9
    }
   },
   {
@@ -24254,7 +24646,7 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3646.8,
+    "damage_per_fight": 3647.5,
     "time_alive": 6.9,
     "damage_taken": 2857.8,
     "damage_mitigated": 3623.5,
@@ -24303,7 +24695,7 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3824.5,
+    "damage_per_fight": 3825.2,
     "time_alive": 6.9,
     "damage_taken": 2858.0,
     "damage_mitigated": 3597.2,
@@ -24352,7 +24744,7 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 4313.8,
+    "damage_per_fight": 4314.5,
     "time_alive": 6.9,
     "damage_taken": 2857.8,
     "damage_mitigated": 3615.0,
@@ -24386,8 +24778,8 @@
     6655
    ],
    "augment": "juiced",
-   "lead": -18.6,
-   "se": 0.29,
+   "lead": -18.7,
+   "se": 0.3,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -24401,10 +24793,10 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 4128.5,
+    "damage_per_fight": 4150.8,
     "time_alive": 6.9,
     "damage_taken": 2857.8,
-    "damage_mitigated": 3646.0,
+    "damage_mitigated": 3637.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -24450,7 +24842,7 @@
     "cc_seconds": 4.8
    },
    "alt_summary": {
-    "damage_per_fight": 4116.0,
+    "damage_per_fight": 4116.8,
     "time_alive": 6.9,
     "damage_taken": 2857.8,
     "damage_mitigated": 3615.8,
@@ -24499,7 +24891,7 @@
     "cc_seconds": 5.7
    },
    "alt_summary": {
-    "damage_per_fight": 3789.8,
+    "damage_per_fight": 3790.5,
     "time_alive": 6.9,
     "damage_taken": 2857.5,
     "damage_mitigated": 3609.0,
@@ -24533,7 +24925,7 @@
     6655
    ],
    "augment": null,
-   "lead": -8.9,
+   "lead": -9.0,
    "se": 0.35,
    "bar": 1.0,
    "verdict": "main",
@@ -24548,7 +24940,7 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3139.2,
+    "damage_per_fight": 3139.0,
     "time_alive": 7.3,
     "damage_taken": 3204.2,
     "damage_mitigated": 4202.0,
@@ -24583,7 +24975,7 @@
    ],
    "augment": "adapt",
    "lead": -9.7,
-   "se": 0.39,
+   "se": 0.37,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -24597,10 +24989,10 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3318.5,
+    "damage_per_fight": 3319.0,
     "time_alive": 7.3,
     "damage_taken": 3204.2,
-    "damage_mitigated": 4197.5,
+    "damage_mitigated": 4197.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -24646,7 +25038,7 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3629.0,
+    "damage_per_fight": 3625.2,
     "time_alive": 7.3,
     "damage_taken": 3204.2,
     "damage_mitigated": 4163.0,
@@ -24681,7 +25073,7 @@
    ],
    "augment": "juiced",
    "lead": -9.0,
-   "se": 0.34,
+   "se": 0.36,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -24695,10 +25087,10 @@
     "cc_seconds": 4.9
    },
    "alt_summary": {
-    "damage_per_fight": 3788.5,
+    "damage_per_fight": 3812.5,
     "time_alive": 7.3,
-    "damage_taken": 3204.2,
-    "damage_mitigated": 4205.2,
+    "damage_taken": 3204.5,
+    "damage_mitigated": 4205.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -24731,7 +25123,7 @@
    "augment": "no_mana_no_problem",
    "lead": -10.8,
    "se": 0.52,
-   "bar": 1.05,
+   "bar": 1.04,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 2442.2,
@@ -24744,7 +25136,7 @@
     "cc_seconds": 4.8
    },
    "alt_summary": {
-    "damage_per_fight": 3653.0,
+    "damage_per_fight": 3653.5,
     "time_alive": 7.3,
     "damage_taken": 3204.5,
     "damage_mitigated": 4152.8,
@@ -24779,7 +25171,7 @@
    ],
    "augment": "purist_caster",
    "lead": -10.0,
-   "se": 0.47,
+   "se": 0.46,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -24793,10 +25185,10 @@
     "cc_seconds": 5.7
    },
    "alt_summary": {
-    "damage_per_fight": 3421.8,
+    "damage_per_fight": 3427.0,
     "time_alive": 7.4,
-    "damage_taken": 3204.2,
-    "damage_mitigated": 4158.2,
+    "damage_taken": 3204.5,
+    "damage_mitigated": 4158.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -25121,8 +25513,8 @@
     6655
    ],
    "augment": null,
-   "lead": -11.9,
-   "se": 0.3,
+   "lead": -12.1,
+   "se": 0.31,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25136,10 +25528,10 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 4009.5,
+    "damage_per_fight": 4058.5,
     "time_alive": 6.6,
     "damage_taken": 2849.0,
-    "damage_mitigated": 3287.5,
+    "damage_mitigated": 3289.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -25170,8 +25562,8 @@
     6655
    ],
    "augment": "adapt",
-   "lead": -12.7,
-   "se": 0.3,
+   "lead": -12.9,
+   "se": 0.31,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25185,10 +25577,10 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 4182.5,
+    "damage_per_fight": 4241.8,
     "time_alive": 6.6,
     "damage_taken": 2848.8,
-    "damage_mitigated": 3295.2,
+    "damage_mitigated": 3284.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -25219,8 +25611,8 @@
     6655
    ],
    "augment": "ethereal_weapon",
-   "lead": -11.9,
-   "se": 0.3,
+   "lead": -12.1,
+   "se": 0.31,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25234,10 +25626,10 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 4009.5,
+    "damage_per_fight": 4058.5,
     "time_alive": 6.6,
     "damage_taken": 2849.0,
-    "damage_mitigated": 3287.5,
+    "damage_mitigated": 3289.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -25268,7 +25660,7 @@
     6655
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -14.4,
+   "lead": -15.6,
    "se": 0.42,
    "bar": 1.0,
    "verdict": "main",
@@ -25283,14 +25675,14 @@
     "cc_seconds": 7.2
    },
    "alt_summary": {
-    "damage_per_fight": 4776.5,
+    "damage_per_fight": 4874.0,
     "time_alive": 6.6,
     "damage_taken": 2849.0,
-    "damage_mitigated": 3311.8,
+    "damage_mitigated": 3347.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 5.6
+    "cc_seconds": 5.3
    }
   },
   {
@@ -25317,8 +25709,8 @@
     6655
    ],
    "augment": "juiced",
-   "lead": -12.0,
-   "se": 0.31,
+   "lead": -12.2,
+   "se": 0.36,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25332,14 +25724,14 @@
     "cc_seconds": 7.2
    },
    "alt_summary": {
-    "damage_per_fight": 4668.5,
+    "damage_per_fight": 4729.2,
     "time_alive": 6.7,
-    "damage_taken": 2849.0,
-    "damage_mitigated": 3321.8,
+    "damage_taken": 2848.8,
+    "damage_mitigated": 3293.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 6.0
+    "cc_seconds": 5.9
    }
   },
   {
@@ -25366,8 +25758,8 @@
     6655
    ],
    "augment": "no_mana_no_problem",
-   "lead": -15.4,
-   "se": 0.34,
+   "lead": -16.4,
+   "se": 0.36,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25381,14 +25773,14 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 4542.0,
+    "damage_per_fight": 4627.5,
     "time_alive": 6.6,
-    "damage_taken": 2849.2,
-    "damage_mitigated": 3370.8,
+    "damage_taken": 2849.0,
+    "damage_mitigated": 3313.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 5.4
+    "cc_seconds": 5.2
    }
   },
   {
@@ -25415,8 +25807,8 @@
     6655
    ],
    "augment": "purist_caster",
-   "lead": -13.5,
-   "se": 0.31,
+   "lead": -13.7,
+   "se": 0.3,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25430,10 +25822,10 @@
     "cc_seconds": 8.6
    },
    "alt_summary": {
-    "damage_per_fight": 4409.8,
-    "time_alive": 6.7,
+    "damage_per_fight": 4462.2,
+    "time_alive": 6.6,
     "damage_taken": 2848.8,
-    "damage_mitigated": 3268.8,
+    "damage_mitigated": 3293.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -25464,9 +25856,9 @@
     6655
    ],
    "augment": null,
-   "lead": -5.2,
-   "se": 0.54,
-   "bar": 1.08,
+   "lead": -5.1,
+   "se": 0.59,
+   "bar": 1.19,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3418.8,
@@ -25479,11 +25871,11 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 3336.8,
+    "damage_per_fight": 3373.2,
     "time_alive": 7.1,
-    "damage_taken": 3295.8,
-    "damage_mitigated": 3818.8,
-    "healing": 100.8,
+    "damage_taken": 3294.8,
+    "damage_mitigated": 3781.5,
+    "healing": 100.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
     "cc_seconds": 7.1
@@ -25513,9 +25905,9 @@
     6655
    ],
    "augment": "adapt",
-   "lead": -5.3,
-   "se": 0.52,
-   "bar": 1.04,
+   "lead": -5.2,
+   "se": 0.51,
+   "bar": 1.03,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3418.8,
@@ -25528,14 +25920,14 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 3532.0,
+    "damage_per_fight": 3583.0,
     "time_alive": 7.2,
-    "damage_taken": 3301.8,
-    "damage_mitigated": 3756.8,
+    "damage_taken": 3301.2,
+    "damage_mitigated": 3760.5,
     "healing": 106.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 7.2
+    "cc_seconds": 7.3
    }
   },
   {
@@ -25562,9 +25954,9 @@
     6655
    ],
    "augment": "ethereal_weapon",
-   "lead": -5.2,
-   "se": 0.54,
-   "bar": 1.08,
+   "lead": -5.1,
+   "se": 0.59,
+   "bar": 1.19,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3418.8,
@@ -25577,11 +25969,11 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 3336.8,
+    "damage_per_fight": 3373.2,
     "time_alive": 7.1,
-    "damage_taken": 3295.8,
-    "damage_mitigated": 3818.8,
-    "healing": 100.8,
+    "damage_taken": 3294.8,
+    "damage_mitigated": 3781.5,
+    "healing": 100.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
     "cc_seconds": 7.1
@@ -25611,9 +26003,9 @@
     6655
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -5.1,
-   "se": 0.56,
-   "bar": 1.11,
+   "lead": -5.3,
+   "se": 0.57,
+   "bar": 1.14,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3704.5,
@@ -25626,11 +26018,11 @@
     "cc_seconds": 7.2
    },
    "alt_summary": {
-    "damage_per_fight": 3977.8,
+    "damage_per_fight": 4028.0,
     "time_alive": 7.2,
-    "damage_taken": 3315.2,
-    "damage_mitigated": 3768.8,
-    "healing": 120.2,
+    "damage_taken": 3314.8,
+    "damage_mitigated": 3753.0,
+    "healing": 119.8,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
     "cc_seconds": 7.3
@@ -25660,9 +26052,9 @@
     6655
    ],
    "augment": "juiced",
-   "lead": -5.1,
-   "se": 0.53,
-   "bar": 1.05,
+   "lead": -5.3,
+   "se": 0.49,
+   "bar": 1.0,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3891.8,
@@ -25675,11 +26067,11 @@
     "cc_seconds": 7.2
    },
    "alt_summary": {
-    "damage_per_fight": 4163.8,
+    "damage_per_fight": 4227.5,
     "time_alive": 7.2,
-    "damage_taken": 3321.5,
-    "damage_mitigated": 3789.0,
-    "healing": 127.2,
+    "damage_taken": 3321.2,
+    "damage_mitigated": 3764.2,
+    "healing": 127.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
     "cc_seconds": 7.2
@@ -25709,8 +26101,8 @@
     6655
    ],
    "augment": "no_mana_no_problem",
-   "lead": -7.2,
-   "se": 0.36,
+   "lead": -7.5,
+   "se": 0.38,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -25724,11 +26116,11 @@
     "cc_seconds": 7.3
    },
    "alt_summary": {
-    "damage_per_fight": 3994.2,
+    "damage_per_fight": 4043.8,
     "time_alive": 7.2,
-    "damage_taken": 3314.5,
-    "damage_mitigated": 3741.5,
-    "healing": 118.5,
+    "damage_taken": 3313.8,
+    "damage_mitigated": 3762.2,
+    "healing": 118.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
     "cc_seconds": 7.0
@@ -25758,9 +26150,9 @@
     6655
    ],
    "augment": "purist_caster",
-   "lead": -6.7,
-   "se": 0.62,
-   "bar": 1.24,
+   "lead": -6.8,
+   "se": 0.65,
+   "bar": 1.3,
    "verdict": "main",
    "main_summary": {
     "damage_per_fight": 3544.5,
@@ -25773,14 +26165,14 @@
     "cc_seconds": 8.6
    },
    "alt_summary": {
-    "damage_per_fight": 3637.8,
+    "damage_per_fight": 3678.8,
     "time_alive": 7.2,
-    "damage_taken": 3271.2,
+    "damage_taken": 3271.5,
     "damage_mitigated": 3730.2,
-    "healing": 75.8,
+    "healing": 76.2,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 8.0
+    "cc_seconds": 7.9
    }
   },
   {
@@ -27179,15 +27571,15 @@
     3065
    ],
    "augment": null,
-   "lead": -0.8,
-   "se": 0.72,
-   "bar": 1.44,
+   "lead": -0.7,
+   "se": 0.73,
+   "bar": 1.47,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 3888.5,
+    "damage_per_fight": 3916.5,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4556.2,
+    "damage_mitigated": 4555.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27228,15 +27620,15 @@
     3065
    ],
    "augment": "adapt",
-   "lead": -0.6,
-   "se": 0.76,
-   "bar": 1.52,
+   "lead": -0.4,
+   "se": 0.71,
+   "bar": 1.42,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 4030.5,
+    "damage_per_fight": 4066.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4548.5,
+    "damage_mitigated": 4556.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27277,15 +27669,15 @@
     3065
    ],
    "augment": "ethereal_weapon",
-   "lead": -0.8,
-   "se": 0.72,
-   "bar": 1.44,
+   "lead": -0.7,
+   "se": 0.73,
+   "bar": 1.47,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 3888.5,
+    "damage_per_fight": 3916.5,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4556.2,
+    "damage_mitigated": 4555.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27327,14 +27719,14 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": 0.8,
-   "se": 0.6,
-   "bar": 1.2,
+   "se": 0.55,
+   "bar": 1.1,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 4529.5,
+    "damage_per_fight": 4558.8,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4609.5,
+    "damage_mitigated": 4600.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27375,15 +27767,15 @@
     3065
    ],
    "augment": "juiced",
-   "lead": -0.2,
-   "se": 0.47,
-   "bar": 1.0,
+   "lead": 0.1,
+   "se": 0.72,
+   "bar": 1.45,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 4365.2,
+    "damage_per_fight": 4406.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4576.2,
+    "damage_mitigated": 4593.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27424,15 +27816,15 @@
     3065
    ],
    "augment": "no_mana_no_problem",
-   "lead": 0.5,
-   "se": 0.54,
-   "bar": 1.07,
+   "lead": 0.9,
+   "se": 0.72,
+   "bar": 1.45,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 4351.2,
+    "damage_per_fight": 4386.8,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4541.0,
+    "damage_mitigated": 4562.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27473,15 +27865,15 @@
     3065
    ],
    "augment": "purist_caster",
-   "lead": 1.5,
-   "se": 0.56,
-   "bar": 1.12,
+   "lead": 1.7,
+   "se": 0.65,
+   "bar": 1.29,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4162.2,
+    "damage_per_fight": 4197.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4695.0,
+    "damage_mitigated": 4706.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27523,14 +27915,14 @@
    ],
    "augment": null,
    "lead": 2.1,
-   "se": 0.43,
+   "se": 0.44,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3888.5,
+    "damage_per_fight": 3916.5,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4556.2,
+    "damage_mitigated": 4555.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27571,15 +27963,15 @@
     3065
    ],
    "augment": "adapt",
-   "lead": 2.2,
-   "se": 0.48,
+   "lead": 2.3,
+   "se": 0.41,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4030.5,
+    "damage_per_fight": 4066.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4548.5,
+    "damage_mitigated": 4556.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27621,14 +28013,14 @@
    ],
    "augment": "ethereal_weapon",
    "lead": 2.1,
-   "se": 0.43,
+   "se": 0.44,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3888.5,
+    "damage_per_fight": 3916.5,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4556.2,
+    "damage_mitigated": 4555.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27670,14 +28062,14 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": 3.2,
-   "se": 0.56,
-   "bar": 1.12,
+   "se": 0.54,
+   "bar": 1.08,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4529.5,
+    "damage_per_fight": 4558.8,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4609.5,
+    "damage_mitigated": 4600.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27718,15 +28110,15 @@
     3065
    ],
    "augment": "juiced",
-   "lead": 2.1,
-   "se": 0.35,
+   "lead": 2.4,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4365.2,
+    "damage_per_fight": 4406.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4576.2,
+    "damage_mitigated": 4593.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27767,15 +28159,15 @@
     3065
    ],
    "augment": "no_mana_no_problem",
-   "lead": 2.4,
-   "se": 0.21,
+   "lead": 2.8,
+   "se": 0.37,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4351.2,
+    "damage_per_fight": 4386.8,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4541.0,
+    "damage_mitigated": 4562.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -27816,15 +28208,15 @@
     3065
    ],
    "augment": "purist_caster",
-   "lead": 4.6,
-   "se": 0.92,
-   "bar": 1.84,
+   "lead": 4.8,
+   "se": 1.0,
+   "bar": 1.99,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4162.2,
+    "damage_per_fight": 4197.2,
     "time_alive": 6.7,
     "damage_taken": 3220.2,
-    "damage_mitigated": 4695.0,
+    "damage_mitigated": 4706.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -34039,8 +34431,8 @@
     3089
    ],
    "augment": null,
-   "lead": 4.0,
-   "se": 0.18,
+   "lead": 4.1,
+   "se": 0.13,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34054,14 +34446,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4873.5,
+    "damage_per_fight": 4933.0,
     "time_alive": 6.9,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4781.0,
-    "healing": 172.0,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4697.0,
+    "healing": 175.8,
     "shielding": 0.0,
-    "heal_shield_out": 442.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
    }
   },
   {
@@ -34088,8 +34480,8 @@
     3089
    ],
    "augment": "adapt",
-   "lead": 3.6,
-   "se": 0.21,
+   "lead": 3.9,
+   "se": 0.14,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34103,14 +34495,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4953.8,
+    "damage_per_fight": 5001.8,
     "time_alive": 6.9,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4795.5,
-    "healing": 172.0,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4675.0,
+    "healing": 175.8,
     "shielding": 0.0,
-    "heal_shield_out": 443.0,
-    "cc_seconds": 0.0
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
    }
   },
   {
@@ -34137,256 +34529,256 @@
     3089
    ],
    "augment": "escapade",
-   "lead": 2.9,
-   "se": 0.38,
-   "bar": 1.0,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 5726.2,
-    "time_alive": 8.7,
-    "damage_taken": 5329.5,
-    "damage_mitigated": 9169.2,
-    "healing": 176.5,
-    "shielding": 0.0,
-    "heal_shield_out": 458.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 5487.8,
-    "time_alive": 7.0,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4857.8,
-    "healing": 172.0,
-    "shielding": 0.0,
-    "heal_shield_out": 443.0,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Nasus",
-   "id": 75,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3078,
-    3110,
-    3065,
-    3084,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    2503,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "augment": "ethereal_weapon",
-   "lead": 4.0,
-   "se": 0.18,
-   "bar": 1.0,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 5456.8,
-    "time_alive": 8.7,
-    "damage_taken": 5329.8,
-    "damage_mitigated": 9094.5,
-    "healing": 176.5,
-    "shielding": 0.0,
-    "heal_shield_out": 458.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 4873.5,
-    "time_alive": 6.9,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4781.0,
-    "healing": 172.0,
-    "shielding": 0.0,
-    "heal_shield_out": 442.5,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Nasus",
-   "id": 75,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3078,
-    3110,
-    3065,
-    3084,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    2503,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "augment": "gift_of_the_drowned",
-   "lead": 10.8,
-   "se": 0.76,
-   "bar": 1.53,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 6260.0,
-    "time_alive": 7.1,
-    "damage_taken": 2995.8,
-    "damage_mitigated": 5813.8,
-    "healing": 161.5,
-    "shielding": 0.0,
-    "heal_shield_out": 444.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 5028.8,
-    "time_alive": 6.4,
-    "damage_taken": 3003.0,
-    "damage_mitigated": 3954.8,
-    "healing": 168.5,
-    "shielding": 0.0,
-    "heal_shield_out": 439.0,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Nasus",
-   "id": 75,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3078,
-    3110,
-    3065,
-    3084,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    2503,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "augment": "jeweled_gauntlet",
-   "lead": 3.6,
-   "se": 0.23,
-   "bar": 1.0,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 6026.5,
-    "time_alive": 8.7,
-    "damage_taken": 5330.0,
-    "damage_mitigated": 9141.0,
-    "healing": 176.5,
-    "shielding": 0.0,
-    "heal_shield_out": 458.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 5643.8,
-    "time_alive": 7.0,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4725.0,
-    "healing": 172.0,
-    "shielding": 0.0,
-    "heal_shield_out": 443.0,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Nasus",
-   "id": 75,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3078,
-    3110,
-    3065,
-    3084,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    2503,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "augment": "juiced",
-   "lead": 4.2,
-   "se": 0.29,
-   "bar": 1.0,
-   "verdict": "alt",
-   "main_summary": {
-    "damage_per_fight": 5953.0,
-    "time_alive": 8.8,
-    "damage_taken": 5330.2,
-    "damage_mitigated": 9225.2,
-    "healing": 177.0,
-    "shielding": 0.0,
-    "heal_shield_out": 459.0,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 5303.0,
-    "time_alive": 6.9,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4751.5,
-    "healing": 172.0,
-    "shielding": 0.0,
-    "heal_shield_out": 443.0,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Nasus",
-   "id": 75,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3078,
-    3110,
-    3065,
-    3084,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    2503,
-    6653,
-    3116,
-    4645,
-    3089
-   ],
-   "augment": "no_mana_no_problem",
-   "lead": 3.7,
+   "lead": 3.4,
    "se": 0.16,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
+    "damage_per_fight": 5726.2,
+    "time_alive": 8.7,
+    "damage_taken": 5329.5,
+    "damage_mitigated": 9169.2,
+    "healing": 176.5,
+    "shielding": 0.0,
+    "heal_shield_out": 458.5,
+    "cc_seconds": 0.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5501.8,
+    "time_alive": 7.0,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4727.8,
+    "healing": 175.8,
+    "shielding": 0.0,
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
+   }
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3078,
+    3110,
+    3065,
+    3084,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    2503,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "augment": "ethereal_weapon",
+   "lead": 4.1,
+   "se": 0.13,
+   "bar": 1.0,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5456.8,
+    "time_alive": 8.7,
+    "damage_taken": 5329.8,
+    "damage_mitigated": 9094.5,
+    "healing": 176.5,
+    "shielding": 0.0,
+    "heal_shield_out": 458.5,
+    "cc_seconds": 0.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 4933.0,
+    "time_alive": 6.9,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4697.0,
+    "healing": 175.8,
+    "shielding": 0.0,
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
+   }
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3078,
+    3110,
+    3065,
+    3084,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    2503,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "augment": "gift_of_the_drowned",
+   "lead": 10.9,
+   "se": 0.78,
+   "bar": 1.57,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 6260.0,
+    "time_alive": 7.1,
+    "damage_taken": 2995.8,
+    "damage_mitigated": 5813.8,
+    "healing": 161.5,
+    "shielding": 0.0,
+    "heal_shield_out": 444.5,
+    "cc_seconds": 0.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5073.0,
+    "time_alive": 6.4,
+    "damage_taken": 3007.8,
+    "damage_mitigated": 3930.5,
+    "healing": 173.8,
+    "shielding": 0.0,
+    "heal_shield_out": 437.0,
+    "cc_seconds": 4.5
+   }
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3078,
+    3110,
+    3065,
+    3084,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    2503,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "augment": "jeweled_gauntlet",
+   "lead": 3.6,
+   "se": 0.27,
+   "bar": 1.0,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 6026.5,
+    "time_alive": 8.7,
+    "damage_taken": 5330.0,
+    "damage_mitigated": 9141.0,
+    "healing": 176.5,
+    "shielding": 0.0,
+    "heal_shield_out": 458.5,
+    "cc_seconds": 0.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5670.2,
+    "time_alive": 6.9,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4690.5,
+    "healing": 175.8,
+    "shielding": 0.0,
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
+   }
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3078,
+    3110,
+    3065,
+    3084,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    2503,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "augment": "juiced",
+   "lead": 4.6,
+   "se": 0.16,
+   "bar": 1.0,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5953.0,
+    "time_alive": 8.8,
+    "damage_taken": 5330.2,
+    "damage_mitigated": 9225.2,
+    "healing": 177.0,
+    "shielding": 0.0,
+    "heal_shield_out": 459.0,
+    "cc_seconds": 0.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5331.2,
+    "time_alive": 6.9,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4646.0,
+    "healing": 175.8,
+    "shielding": 0.0,
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
+   }
+  },
+  {
+   "champion": "Nasus",
+   "id": 75,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3078,
+    3110,
+    3065,
+    3084,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    2503,
+    6653,
+    3116,
+    4645,
+    3089
+   ],
+   "augment": "no_mana_no_problem",
+   "lead": 3.9,
+   "se": 0.22,
+   "bar": 1.0,
+   "verdict": "alt",
+   "main_summary": {
     "damage_per_fight": 5500.8,
     "time_alive": 8.7,
     "damage_taken": 5329.8,
@@ -34397,14 +34789,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 5031.2,
+    "damage_per_fight": 5081.8,
     "time_alive": 6.9,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4758.0,
-    "healing": 172.0,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4682.0,
+    "healing": 175.8,
     "shielding": 0.0,
-    "heal_shield_out": 442.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 439.5,
+    "cc_seconds": 4.8
    }
   },
   {
@@ -34431,8 +34823,8 @@
     3089
    ],
    "augment": "purist_caster",
-   "lead": 4.0,
-   "se": 0.34,
+   "lead": 3.9,
+   "se": 0.17,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34446,14 +34838,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 5576.0,
-    "time_alive": 7.0,
-    "damage_taken": 3702.5,
-    "damage_mitigated": 4754.5,
-    "healing": 172.0,
+    "damage_per_fight": 5610.5,
+    "time_alive": 6.9,
+    "damage_taken": 3705.8,
+    "damage_mitigated": 4731.5,
+    "healing": 175.8,
     "shielding": 0.0,
-    "heal_shield_out": 443.0,
-    "cc_seconds": 0.0
+    "heal_shield_out": 439.5,
+    "cc_seconds": 6.0
    }
   },
   {
@@ -34473,14 +34865,14 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": null,
-   "lead": 7.8,
+   "lead": 7.6,
    "se": 0.34,
    "bar": 1.0,
    "verdict": "alt",
@@ -34495,14 +34887,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4503.2,
+    "damage_per_fight": 4512.8,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5391.2,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5416.5,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34522,15 +34914,15 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "adapt",
-   "lead": 7.6,
-   "se": 0.3,
+   "lead": 7.5,
+   "se": 0.27,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34544,14 +34936,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4534.5,
+    "damage_per_fight": 4554.8,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5382.5,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5388.0,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34571,15 +34963,15 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "escapade",
-   "lead": 6.5,
-   "se": 0.42,
+   "lead": 6.8,
+   "se": 0.41,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34593,14 +34985,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 5195.8,
+    "damage_per_fight": 5185.2,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5488.2,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5423.2,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34620,14 +35012,14 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "ethereal_weapon",
-   "lead": 7.8,
+   "lead": 7.6,
    "se": 0.34,
    "bar": 1.0,
    "verdict": "alt",
@@ -34642,14 +35034,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4503.2,
+    "damage_per_fight": 4512.8,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5391.2,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5416.5,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34669,16 +35061,16 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 11.4,
-   "se": 0.63,
-   "bar": 1.25,
+   "lead": 11.7,
+   "se": 0.7,
+   "bar": 1.39,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 6260.0,
@@ -34691,14 +35083,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4727.0,
+    "damage_per_fight": 4720.2,
     "time_alive": 6.4,
-    "damage_taken": 3003.0,
-    "damage_mitigated": 3970.5,
-    "healing": 168.5,
+    "damage_taken": 3007.8,
+    "damage_mitigated": 3930.5,
+    "healing": 173.8,
     "shielding": 0.0,
-    "heal_shield_out": 439.0,
-    "cc_seconds": 0.0
+    "heal_shield_out": 437.0,
+    "cc_seconds": 4.6
    }
   },
   {
@@ -34718,16 +35110,16 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "jeweled_gauntlet",
    "lead": 6.9,
-   "se": 0.74,
-   "bar": 1.49,
+   "se": 0.75,
+   "bar": 1.51,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 6026.5,
@@ -34740,14 +35132,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 5239.2,
+    "damage_per_fight": 5290.2,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5488.8,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5455.2,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34767,16 +35159,16 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "juiced",
-   "lead": 8.0,
-   "se": 0.65,
-   "bar": 1.31,
+   "lead": 7.8,
+   "se": 0.52,
+   "bar": 1.05,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 5953.0,
@@ -34789,14 +35181,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4744.5,
+    "damage_per_fight": 4787.0,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5488.5,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5506.0,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34816,15 +35208,15 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "no_mana_no_problem",
-   "lead": 7.8,
-   "se": 0.25,
+   "lead": 7.6,
+   "se": 0.22,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -34838,14 +35230,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4534.5,
+    "damage_per_fight": 4554.8,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5382.5,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5388.0,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 5.3
    }
   },
   {
@@ -34865,16 +35257,16 @@
    ],
    "alt_items": [
     3111,
-    8010,
+    3165,
     6653,
     3116,
-    3165,
+    8010,
     3089
    ],
    "augment": "purist_caster",
-   "lead": 7.8,
-   "se": 0.58,
-   "bar": 1.15,
+   "lead": 7.7,
+   "se": 0.51,
+   "bar": 1.02,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 6128.2,
@@ -34887,14 +35279,14 @@
     "cc_seconds": 0.0
    },
    "alt_summary": {
-    "damage_per_fight": 4997.2,
+    "damage_per_fight": 5073.8,
     "time_alive": 7.4,
-    "damage_taken": 4450.0,
-    "damage_mitigated": 5467.8,
-    "healing": 174.2,
+    "damage_taken": 4453.8,
+    "damage_mitigated": 5451.8,
+    "healing": 178.0,
     "shielding": 0.0,
-    "heal_shield_out": 445.5,
-    "cc_seconds": 0.0
+    "heal_shield_out": 442.5,
+    "cc_seconds": 6.7
    }
   },
   {
@@ -36685,17 +37077,17 @@
     3073
    ],
    "augment": null,
-   "lead": -28.9,
-   "se": 0.66,
-   "bar": 1.32,
+   "lead": -29.2,
+   "se": 0.71,
+   "bar": 1.41,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -36734,18 +37126,18 @@
     3073
    ],
    "augment": "adapt",
-   "lead": -24.7,
-   "se": 2.29,
-   "bar": 4.58,
+   "lead": -24.8,
+   "se": 2.33,
+   "bar": 4.65,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7348.2,
-    "time_alive": 8.0,
-    "damage_taken": 3051.8,
-    "damage_mitigated": 4840.8,
-    "healing": 94.0,
+    "damage_per_fight": 7365.8,
+    "time_alive": 8.1,
+    "damage_taken": 3052.5,
+    "damage_mitigated": 4846.5,
+    "healing": 94.2,
     "shielding": 738.0,
-    "heal_shield_out": 936.0,
+    "heal_shield_out": 935.5,
     "cc_seconds": 5.3
    },
    "alt_summary": {
@@ -36783,18 +37175,18 @@
     3073
    ],
    "augment": "blunt_force",
-   "lead": -19.0,
-   "se": 0.98,
-   "bar": 1.97,
+   "lead": -19.2,
+   "se": 0.99,
+   "bar": 1.98,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6982.5,
+    "damage_per_fight": 7002.5,
     "time_alive": 8.0,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4748.5,
+    "damage_mitigated": 4745.8,
     "healing": 87.2,
-    "shielding": 707.5,
-    "heal_shield_out": 890.2,
+    "shielding": 707.2,
+    "heal_shield_out": 889.2,
     "cc_seconds": 5.4
    },
    "alt_summary": {
@@ -36832,18 +37224,18 @@
     3073
    ],
    "augment": "double_tap",
-   "lead": -23.6,
-   "se": 1.0,
-   "bar": 2.01,
+   "lead": -23.8,
+   "se": 1.06,
+   "bar": 2.13,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6953.2,
+    "damage_per_fight": 6974.8,
     "time_alive": 7.9,
-    "damage_taken": 3046.0,
-    "damage_mitigated": 4723.2,
-    "healing": 87.5,
-    "shielding": 689.8,
-    "heal_shield_out": 870.0,
+    "damage_taken": 3045.8,
+    "damage_mitigated": 4717.5,
+    "healing": 87.0,
+    "shielding": 689.2,
+    "heal_shield_out": 869.0,
     "cc_seconds": 5.5
    },
    "alt_summary": {
@@ -36881,18 +37273,18 @@
     3073
    ],
    "augment": "escapade",
-   "lead": 19.2,
-   "se": 2.03,
-   "bar": 4.06,
+   "lead": 18.7,
+   "se": 2.18,
+   "bar": 4.36,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4599.2,
+    "damage_per_fight": 4619.0,
     "time_alive": 7.7,
     "damage_taken": 2992.8,
-    "damage_mitigated": 4445.0,
+    "damage_mitigated": 4452.2,
     "healing": 34.2,
-    "shielding": 567.0,
-    "heal_shield_out": 651.5,
+    "shielding": 567.2,
+    "heal_shield_out": 652.5,
     "cc_seconds": 6.3
    },
    "alt_summary": {
@@ -36930,17 +37322,17 @@
     3073
    ],
    "augment": "ethereal_weapon",
-   "lead": -28.9,
-   "se": 0.66,
-   "bar": 1.32,
+   "lead": -29.2,
+   "se": 0.71,
+   "bar": 1.41,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -36979,18 +37371,18 @@
     3073
    ],
    "augment": "gift_of_the_drowned",
-   "lead": -18.4,
-   "se": 0.5,
+   "lead": -18.8,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6822.8,
+    "damage_per_fight": 6852.8,
     "time_alive": 7.7,
     "damage_taken": 2741.2,
-    "damage_mitigated": 4462.2,
+    "damage_mitigated": 4468.2,
     "healing": 80.5,
-    "shielding": 651.8,
-    "heal_shield_out": 822.5,
+    "shielding": 652.0,
+    "heal_shield_out": 822.2,
     "cc_seconds": 5.3
    },
    "alt_summary": {
@@ -37028,16 +37420,16 @@
     3073
    ],
    "augment": "heavy_hitter",
-   "lead": -24.5,
-   "se": 0.93,
-   "bar": 1.85,
+   "lead": -24.7,
+   "se": 1.0,
+   "bar": 2.01,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7149.0,
+    "damage_per_fight": 7170.8,
     "time_alive": 8.0,
-    "damage_taken": 3045.5,
-    "damage_mitigated": 4735.8,
-    "healing": 87.2,
+    "damage_taken": 3046.0,
+    "damage_mitigated": 4745.5,
+    "healing": 87.5,
     "shielding": 690.5,
     "heal_shield_out": 872.5,
     "cc_seconds": 5.5
@@ -37077,18 +37469,18 @@
     3073
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -31.4,
-   "se": 1.12,
-   "bar": 2.23,
+   "lead": -31.6,
+   "se": 1.16,
+   "bar": 2.32,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 8235.8,
+    "damage_per_fight": 8267.0,
     "time_alive": 8.0,
     "damage_taken": 3046.5,
-    "damage_mitigated": 4689.5,
+    "damage_mitigated": 4684.2,
     "healing": 87.8,
-    "shielding": 690.0,
-    "heal_shield_out": 870.8,
+    "shielding": 690.5,
+    "heal_shield_out": 871.2,
     "cc_seconds": 5.1
    },
    "alt_summary": {
@@ -37126,17 +37518,17 @@
     3073
    ],
    "augment": "juiced",
-   "lead": -30.3,
-   "se": 0.88,
-   "bar": 1.76,
+   "lead": -30.6,
+   "se": 0.78,
+   "bar": 1.55,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7561.5,
+    "damage_per_fight": 7587.5,
     "time_alive": 8.0,
-    "damage_taken": 3045.5,
-    "damage_mitigated": 4788.5,
+    "damage_taken": 3045.2,
+    "damage_mitigated": 4811.8,
     "healing": 87.8,
-    "shielding": 690.2,
+    "shielding": 691.2,
     "heal_shield_out": 872.0,
     "cc_seconds": 5.6
    },
@@ -37175,18 +37567,18 @@
     3073
    ],
    "augment": "no_mana_no_problem",
-   "lead": -36.5,
-   "se": 0.94,
-   "bar": 1.88,
+   "lead": -36.6,
+   "se": 1.0,
+   "bar": 1.99,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7694.8,
+    "damage_per_fight": 7718.0,
     "time_alive": 8.1,
     "damage_taken": 3059.8,
-    "damage_mitigated": 4953.0,
-    "healing": 100.8,
-    "shielding": 787.5,
-    "heal_shield_out": 983.2,
+    "damage_mitigated": 4959.8,
+    "healing": 101.2,
+    "shielding": 789.0,
+    "heal_shield_out": 984.8,
     "cc_seconds": 5.1
    },
    "alt_summary": {
@@ -37224,18 +37616,18 @@
     3073
    ],
    "augment": "purist_caster",
-   "lead": -36.6,
-   "se": 0.54,
-   "bar": 1.08,
+   "lead": -36.7,
+   "se": 0.51,
+   "bar": 1.01,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7968.2,
+    "damage_per_fight": 7978.0,
     "time_alive": 8.3,
-    "damage_taken": 3067.8,
-    "damage_mitigated": 5261.8,
-    "healing": 109.2,
-    "shielding": 881.8,
-    "heal_shield_out": 1105.5,
+    "damage_taken": 3068.0,
+    "damage_mitigated": 5264.8,
+    "healing": 109.8,
+    "shielding": 881.5,
+    "heal_shield_out": 1105.0,
     "cc_seconds": 6.8
    },
    "alt_summary": {
@@ -37273,17 +37665,17 @@
     3073
    ],
    "augment": "upgrade_deaths_dance",
-   "lead": -27.7,
-   "se": 0.84,
-   "bar": 1.69,
+   "lead": -28.0,
+   "se": 0.89,
+   "bar": 1.78,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -37322,17 +37714,17 @@
     3073
    ],
    "augment": "upgrade_ravenous_hydra",
-   "lead": -28.9,
-   "se": 0.66,
-   "bar": 1.32,
+   "lead": -29.2,
+   "se": 0.71,
+   "bar": 1.41,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -37371,17 +37763,17 @@
     3073
    ],
    "augment": null,
-   "lead": 1.4,
-   "se": 0.48,
-   "bar": 1.0,
-   "verdict": "alt",
+   "lead": 1.0,
+   "se": 0.58,
+   "bar": 1.17,
+   "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -37420,18 +37812,18 @@
     3073
    ],
    "augment": "adapt",
-   "lead": -13.3,
-   "se": 1.04,
-   "bar": 2.07,
+   "lead": -13.5,
+   "se": 1.07,
+   "bar": 2.13,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7348.2,
-    "time_alive": 8.0,
-    "damage_taken": 3051.8,
-    "damage_mitigated": 4840.8,
-    "healing": 94.0,
+    "damage_per_fight": 7365.8,
+    "time_alive": 8.1,
+    "damage_taken": 3052.5,
+    "damage_mitigated": 4846.5,
+    "healing": 94.2,
     "shielding": 738.0,
-    "heal_shield_out": 936.0,
+    "heal_shield_out": 935.5,
     "cc_seconds": 5.3
    },
    "alt_summary": {
@@ -37469,18 +37861,18 @@
     3073
    ],
    "augment": "blunt_force",
-   "lead": 14.8,
-   "se": 0.68,
-   "bar": 1.36,
+   "lead": 14.5,
+   "se": 0.67,
+   "bar": 1.35,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 6982.5,
+    "damage_per_fight": 7002.5,
     "time_alive": 8.0,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4748.5,
+    "damage_mitigated": 4745.8,
     "healing": 87.2,
-    "shielding": 707.5,
-    "heal_shield_out": 890.2,
+    "shielding": 707.2,
+    "heal_shield_out": 889.2,
     "cc_seconds": 5.4
    },
    "alt_summary": {
@@ -37518,18 +37910,18 @@
     3073
    ],
    "augment": "double_tap",
-   "lead": 18.4,
-   "se": 0.67,
-   "bar": 1.35,
+   "lead": 18.1,
+   "se": 0.71,
+   "bar": 1.42,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 6953.2,
+    "damage_per_fight": 6974.8,
     "time_alive": 7.9,
-    "damage_taken": 3046.0,
-    "damage_mitigated": 4723.2,
-    "healing": 87.5,
-    "shielding": 689.8,
-    "heal_shield_out": 870.0,
+    "damage_taken": 3045.8,
+    "damage_mitigated": 4717.5,
+    "healing": 87.0,
+    "shielding": 689.2,
+    "heal_shield_out": 869.0,
     "cc_seconds": 5.5
    },
    "alt_summary": {
@@ -37567,18 +37959,18 @@
     3073
    ],
    "augment": "escapade",
-   "lead": 67.8,
-   "se": 1.15,
-   "bar": 2.31,
+   "lead": 67.1,
+   "se": 1.38,
+   "bar": 2.77,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4599.2,
+    "damage_per_fight": 4619.0,
     "time_alive": 7.7,
     "damage_taken": 2992.8,
-    "damage_mitigated": 4445.0,
+    "damage_mitigated": 4452.2,
     "healing": 34.2,
-    "shielding": 567.0,
-    "heal_shield_out": 651.5,
+    "shielding": 567.2,
+    "heal_shield_out": 652.5,
     "cc_seconds": 6.3
    },
    "alt_summary": {
@@ -37616,17 +38008,17 @@
     3073
    ],
    "augment": "ethereal_weapon",
-   "lead": 10.0,
-   "se": 0.68,
-   "bar": 1.36,
+   "lead": 9.5,
+   "se": 0.72,
+   "bar": 1.44,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -37665,18 +38057,18 @@
     3073
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 22.7,
-   "se": 0.38,
+   "lead": 22.1,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 6822.8,
+    "damage_per_fight": 6852.8,
     "time_alive": 7.7,
     "damage_taken": 2741.2,
-    "damage_mitigated": 4462.2,
+    "damage_mitigated": 4468.2,
     "healing": 80.5,
-    "shielding": 651.8,
-    "heal_shield_out": 822.5,
+    "shielding": 652.0,
+    "heal_shield_out": 822.2,
     "cc_seconds": 5.3
    },
    "alt_summary": {
@@ -37714,16 +38106,16 @@
     3073
    ],
    "augment": "heavy_hitter",
-   "lead": 5.1,
-   "se": 0.98,
-   "bar": 1.96,
+   "lead": 4.8,
+   "se": 1.15,
+   "bar": 2.3,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 7149.0,
+    "damage_per_fight": 7170.8,
     "time_alive": 8.0,
-    "damage_taken": 3045.5,
-    "damage_mitigated": 4735.8,
-    "healing": 87.2,
+    "damage_taken": 3046.0,
+    "damage_mitigated": 4745.5,
+    "healing": 87.5,
     "shielding": 690.5,
     "heal_shield_out": 872.5,
     "cc_seconds": 5.5
@@ -37763,18 +38155,18 @@
     3073
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 1.7,
-   "se": 1.16,
-   "bar": 2.32,
+   "lead": 1.3,
+   "se": 1.22,
+   "bar": 2.45,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 8235.8,
+    "damage_per_fight": 8267.0,
     "time_alive": 8.0,
     "damage_taken": 3046.5,
-    "damage_mitigated": 4689.5,
+    "damage_mitigated": 4684.2,
     "healing": 87.8,
-    "shielding": 690.0,
-    "heal_shield_out": 870.8,
+    "shielding": 690.5,
+    "heal_shield_out": 871.2,
     "cc_seconds": 5.1
    },
    "alt_summary": {
@@ -37812,17 +38204,17 @@
     3073
    ],
    "augment": "juiced",
-   "lead": -3.1,
-   "se": 0.52,
-   "bar": 1.04,
+   "lead": -3.4,
+   "se": 0.36,
+   "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7561.5,
+    "damage_per_fight": 7587.5,
     "time_alive": 8.0,
-    "damage_taken": 3045.5,
-    "damage_mitigated": 4788.5,
+    "damage_taken": 3045.2,
+    "damage_mitigated": 4811.8,
     "healing": 87.8,
-    "shielding": 690.2,
+    "shielding": 691.2,
     "heal_shield_out": 872.0,
     "cc_seconds": 5.6
    },
@@ -37861,18 +38253,18 @@
     3073
    ],
    "augment": "no_mana_no_problem",
-   "lead": -9.4,
-   "se": 0.88,
-   "bar": 1.77,
+   "lead": -9.6,
+   "se": 0.93,
+   "bar": 1.87,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7694.8,
+    "damage_per_fight": 7718.0,
     "time_alive": 8.1,
     "damage_taken": 3059.8,
-    "damage_mitigated": 4953.0,
-    "healing": 100.8,
-    "shielding": 787.5,
-    "heal_shield_out": 983.2,
+    "damage_mitigated": 4959.8,
+    "healing": 101.2,
+    "shielding": 789.0,
+    "heal_shield_out": 984.8,
     "cc_seconds": 5.1
    },
    "alt_summary": {
@@ -37910,18 +38302,18 @@
     3073
    ],
    "augment": "purist_caster",
-   "lead": -20.4,
-   "se": 1.23,
-   "bar": 2.47,
+   "lead": -20.5,
+   "se": 1.21,
+   "bar": 2.43,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 7968.2,
+    "damage_per_fight": 7978.0,
     "time_alive": 8.3,
-    "damage_taken": 3067.8,
-    "damage_mitigated": 5261.8,
-    "healing": 109.2,
-    "shielding": 881.8,
-    "heal_shield_out": 1105.5,
+    "damage_taken": 3068.0,
+    "damage_mitigated": 5264.8,
+    "healing": 109.8,
+    "shielding": 881.5,
+    "heal_shield_out": 1105.0,
     "cc_seconds": 6.8
    },
    "alt_summary": {
@@ -37959,17 +38351,17 @@
     3073
    ],
    "augment": "upgrade_deaths_dance",
-   "lead": 3.9,
-   "se": 0.26,
+   "lead": 3.4,
+   "se": 0.37,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -38008,17 +38400,17 @@
     3073
    ],
    "augment": "upgrade_ravenous_hydra",
-   "lead": 1.4,
-   "se": 0.48,
-   "bar": 1.0,
-   "verdict": "alt",
+   "lead": 1.0,
+   "se": 0.58,
+   "bar": 1.17,
+   "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 6875.5,
+    "damage_per_fight": 6907.2,
     "time_alive": 7.9,
     "damage_taken": 3045.8,
-    "damage_mitigated": 4707.0,
+    "damage_mitigated": 4715.5,
     "healing": 86.8,
-    "shielding": 689.2,
+    "shielding": 688.8,
     "heal_shield_out": 868.8,
     "cc_seconds": 5.5
    },
@@ -38743,9 +39135,9 @@
     6655
    ],
    "augment": null,
-   "lead": 12.3,
-   "se": 1.06,
-   "bar": 2.11,
+   "lead": 12.1,
+   "se": 1.02,
+   "bar": 2.04,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4748.8,
@@ -38758,10 +39150,10 @@
     "cc_seconds": 6.9
    },
    "alt_summary": {
-    "damage_per_fight": 3117.0,
+    "damage_per_fight": 3127.5,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5143.2,
+    "damage_mitigated": 5156.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -38793,8 +39185,8 @@
    ],
    "augment": "adapt",
    "lead": 12.5,
-   "se": 0.96,
-   "bar": 1.93,
+   "se": 0.92,
+   "bar": 1.84,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 5048.5,
@@ -38807,14 +39199,14 @@
     "cc_seconds": 6.8
    },
    "alt_summary": {
-    "damage_per_fight": 3247.0,
+    "damage_per_fight": 3253.2,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5158.8,
+    "damage_mitigated": 5154.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 9.7
+    "cc_seconds": 9.6
    }
   },
   {
@@ -38841,9 +39233,9 @@
     6655
    ],
    "augment": "ethereal_weapon",
-   "lead": 12.3,
-   "se": 1.06,
-   "bar": 2.11,
+   "lead": 12.1,
+   "se": 1.02,
+   "bar": 2.04,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 4748.8,
@@ -38856,10 +39248,10 @@
     "cc_seconds": 6.9
    },
    "alt_summary": {
-    "damage_per_fight": 3117.0,
+    "damage_per_fight": 3127.5,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5143.2,
+    "damage_mitigated": 5156.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -38890,7 +39282,7 @@
     6655
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 12.9,
+   "lead": 12.6,
    "se": 0.6,
    "bar": 1.2,
    "verdict": "alt",
@@ -38905,14 +39297,14 @@
     "cc_seconds": 6.7
    },
    "alt_summary": {
-    "damage_per_fight": 3581.2,
+    "damage_per_fight": 3594.5,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5222.0,
+    "damage_mitigated": 5244.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "cc_seconds": 9.5
+    "cc_seconds": 9.4
    }
   },
   {
@@ -38939,9 +39331,9 @@
     6655
    ],
    "augment": "juiced",
-   "lead": 9.4,
-   "se": 0.99,
-   "bar": 1.97,
+   "lead": 8.9,
+   "se": 1.13,
+   "bar": 2.26,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 5042.2,
@@ -38954,10 +39346,10 @@
     "cc_seconds": 6.8
    },
    "alt_summary": {
-    "damage_per_fight": 3530.5,
+    "damage_per_fight": 3553.2,
     "time_alive": 7.9,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5179.0,
+    "damage_mitigated": 5195.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -38988,9 +39380,9 @@
     6655
    ],
    "augment": "no_mana_no_problem",
-   "lead": 8.3,
-   "se": 0.87,
-   "bar": 1.75,
+   "lead": 8.1,
+   "se": 0.9,
+   "bar": 1.79,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 5296.8,
@@ -39003,10 +39395,10 @@
     "cc_seconds": 6.6
    },
    "alt_summary": {
-    "damage_per_fight": 3702.2,
+    "damage_per_fight": 3716.0,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5208.8,
+    "damage_mitigated": 5208.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -39037,8 +39429,8 @@
     6655
    ],
    "augment": "purist_caster",
-   "lead": 12.5,
-   "se": 0.23,
+   "lead": 12.3,
+   "se": 0.28,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -39052,10 +39444,10 @@
     "cc_seconds": 7.8
    },
    "alt_summary": {
-    "damage_per_fight": 3375.0,
+    "damage_per_fight": 3394.2,
     "time_alive": 8.0,
     "damage_taken": 3385.2,
-    "damage_mitigated": 5069.5,
+    "damage_mitigated": 5068.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40115,15 +40507,15 @@
     6694
    ],
    "augment": null,
-   "lead": 29.9,
-   "se": 0.74,
-   "bar": 1.47,
+   "lead": 29.8,
+   "se": 0.78,
+   "bar": 1.57,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3167.8,
+    "damage_per_fight": 3170.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2263.2,
+    "damage_mitigated": 2249.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40164,12 +40556,12 @@
     6694
    ],
    "augment": "adapt",
-   "lead": 0.9,
-   "se": 0.64,
-   "bar": 1.28,
+   "lead": 0.7,
+   "se": 0.66,
+   "bar": 1.32,
    "verdict": "close",
    "main_summary": {
-    "damage_per_fight": 3363.0,
+    "damage_per_fight": 3370.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
     "damage_mitigated": 2269.8,
@@ -40213,15 +40605,15 @@
     6694
    ],
    "augment": "big_shot",
-   "lead": 39.6,
+   "lead": 39.4,
    "se": 1.02,
    "bar": 2.04,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3144.2,
+    "damage_per_fight": 3147.5,
     "time_alive": 7.0,
     "damage_taken": 2567.2,
-    "damage_mitigated": 2271.2,
+    "damage_mitigated": 2263.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40262,15 +40654,15 @@
     6694
    ],
    "augment": "double_tap",
-   "lead": 37.6,
-   "se": 1.6,
-   "bar": 3.19,
+   "lead": 37.4,
+   "se": 1.67,
+   "bar": 3.34,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3211.5,
+    "damage_per_fight": 3215.2,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2251.8,
+    "damage_mitigated": 2252.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40311,15 +40703,15 @@
     6694
    ],
    "augment": "escapade",
-   "lead": 42.6,
-   "se": 0.4,
+   "lead": 42.4,
+   "se": 0.35,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3207.2,
+    "damage_per_fight": 3211.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2286.8,
+    "damage_mitigated": 2287.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40360,15 +40752,15 @@
     6694
    ],
    "augment": "ethereal_weapon",
-   "lead": 29.9,
-   "se": 0.74,
-   "bar": 1.47,
+   "lead": 29.8,
+   "se": 0.78,
+   "bar": 1.57,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3167.8,
+    "damage_per_fight": 3170.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2263.2,
+    "damage_mitigated": 2249.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40409,15 +40801,15 @@
     6694
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 49.3,
-   "se": 0.91,
-   "bar": 1.81,
+   "lead": 49.2,
+   "se": 0.96,
+   "bar": 1.91,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3246.8,
+    "damage_per_fight": 3250.0,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2241.2,
+    "damage_mitigated": 2248.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40458,15 +40850,15 @@
     6694
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 28.5,
-   "se": 0.89,
-   "bar": 1.78,
+   "lead": 28.4,
+   "se": 0.97,
+   "bar": 1.94,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3845.8,
+    "damage_per_fight": 3847.8,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2263.0,
+    "damage_mitigated": 2264.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40507,15 +40899,15 @@
     6694
    ],
    "augment": "juiced",
-   "lead": 25.1,
+   "lead": 24.9,
    "se": 0.99,
    "bar": 1.98,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3592.0,
+    "damage_per_fight": 3597.2,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2274.5,
+    "damage_mitigated": 2265.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40557,14 +40949,14 @@
    ],
    "augment": "no_mana_no_problem",
    "lead": 14.2,
-   "se": 1.21,
-   "bar": 2.42,
+   "se": 1.2,
+   "bar": 2.39,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3635.2,
+    "damage_per_fight": 3636.0,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2260.8,
+    "damage_mitigated": 2263.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40605,15 +40997,15 @@
     6694
    ],
    "augment": "purist_caster",
-   "lead": 14.8,
-   "se": 0.5,
-   "bar": 1.0,
+   "lead": 14.5,
+   "se": 0.6,
+   "bar": 1.2,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3564.5,
+    "damage_per_fight": 3575.2,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2242.5,
+    "damage_mitigated": 2246.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40654,15 +41046,15 @@
     3036
    ],
    "augment": null,
-   "lead": 88.2,
+   "lead": 88.0,
    "se": 2.16,
    "bar": 4.33,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3167.8,
+    "damage_per_fight": 3170.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2263.2,
+    "damage_mitigated": 2249.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40703,12 +41095,12 @@
     3036
    ],
    "augment": "adapt",
-   "lead": 20.2,
-   "se": 1.73,
-   "bar": 3.46,
+   "lead": 20.0,
+   "se": 1.71,
+   "bar": 3.41,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3363.0,
+    "damage_per_fight": 3370.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
     "damage_mitigated": 2269.8,
@@ -40752,15 +41144,15 @@
     3036
    ],
    "augment": "big_shot",
-   "lead": 92.6,
-   "se": 2.06,
-   "bar": 4.12,
+   "lead": 92.4,
+   "se": 2.04,
+   "bar": 4.08,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3144.2,
+    "damage_per_fight": 3147.5,
     "time_alive": 7.0,
     "damage_taken": 2567.2,
-    "damage_mitigated": 2271.2,
+    "damage_mitigated": 2263.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40801,15 +41193,15 @@
     3036
    ],
    "augment": "double_tap",
-   "lead": 126.0,
-   "se": 2.99,
-   "bar": 5.97,
+   "lead": 125.8,
+   "se": 3.0,
+   "bar": 6.01,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3211.5,
+    "damage_per_fight": 3215.2,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2251.8,
+    "damage_mitigated": 2252.8,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40850,15 +41242,15 @@
     3036
    ],
    "augment": "escapade",
-   "lead": 105.4,
-   "se": 1.77,
-   "bar": 3.54,
+   "lead": 105.2,
+   "se": 1.68,
+   "bar": 3.37,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3207.2,
+    "damage_per_fight": 3211.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2286.8,
+    "damage_mitigated": 2287.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40899,15 +41291,15 @@
     3036
    ],
    "augment": "ethereal_weapon",
-   "lead": 105.1,
-   "se": 2.0,
-   "bar": 3.99,
+   "lead": 104.9,
+   "se": 1.98,
+   "bar": 3.96,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3167.8,
+    "damage_per_fight": 3170.5,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2263.2,
+    "damage_mitigated": 2249.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40948,15 +41340,15 @@
     3036
    ],
    "augment": "gift_of_the_drowned",
-   "lead": 116.6,
-   "se": 3.54,
-   "bar": 7.08,
+   "lead": 116.4,
+   "se": 3.61,
+   "bar": 7.22,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3246.8,
+    "damage_per_fight": 3250.0,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2241.2,
+    "damage_mitigated": 2248.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -40997,15 +41389,15 @@
     3036
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 88.0,
-   "se": 1.78,
-   "bar": 3.57,
+   "lead": 87.9,
+   "se": 1.9,
+   "bar": 3.81,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3845.8,
+    "damage_per_fight": 3847.8,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2263.0,
+    "damage_mitigated": 2264.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -41046,15 +41438,15 @@
     3036
    ],
    "augment": "juiced",
-   "lead": 75.2,
+   "lead": 75.0,
    "se": 1.69,
    "bar": 3.39,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3592.0,
+    "damage_per_fight": 3597.2,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2274.5,
+    "damage_mitigated": 2265.5,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -41095,15 +41487,15 @@
     3036
    ],
    "augment": "no_mana_no_problem",
-   "lead": 64.0,
+   "lead": 63.9,
    "se": 2.95,
    "bar": 5.9,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3635.2,
+    "damage_per_fight": 3636.0,
     "time_alive": 7.0,
     "damage_taken": 2567.5,
-    "damage_mitigated": 2260.8,
+    "damage_mitigated": 2263.0,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -41144,15 +41536,15 @@
     3036
    ],
    "augment": "purist_caster",
-   "lead": 41.5,
-   "se": 0.97,
-   "bar": 1.94,
+   "lead": 41.0,
+   "se": 0.79,
+   "bar": 1.57,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3564.5,
+    "damage_per_fight": 3575.2,
     "time_alive": 7.0,
     "damage_taken": 2567.8,
-    "damage_mitigated": 2242.5,
+    "damage_mitigated": 2246.2,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
@@ -41193,29 +41585,29 @@
     3115
    ],
    "augment": null,
-   "lead": -6.3,
-   "se": 0.28,
+   "lead": -3.1,
+   "se": 0.47,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 4756.0,
+    "damage_per_fight": 4771.2,
     "time_alive": 9.5,
-    "damage_taken": 5811.8,
-    "damage_mitigated": 10672.0,
-    "healing": 260.5,
-    "shielding": 1459.5,
-    "heal_shield_out": 1709.2,
-    "cc_seconds": 0.0
+    "damage_taken": 5814.0,
+    "damage_mitigated": 10773.0,
+    "healing": 261.5,
+    "shielding": 1439.2,
+    "heal_shield_out": 1687.8,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 5773.8,
+    "damage_per_fight": 5853.2,
     "time_alive": 8.6,
-    "damage_taken": 4517.2,
-    "damage_mitigated": 7957.0,
-    "healing": 352.0,
-    "shielding": 1154.5,
-    "heal_shield_out": 1304.8,
-    "cc_seconds": 0.0
+    "damage_taken": 4520.0,
+    "damage_mitigated": 7806.2,
+    "healing": 357.5,
+    "shielding": 1151.8,
+    "heal_shield_out": 1303.5,
+    "cc_seconds": 7.4
    }
   },
   {
@@ -41242,29 +41634,29 @@
     3115
    ],
    "augment": "adapt",
-   "lead": -6.4,
-   "se": 0.24,
+   "lead": -2.8,
+   "se": 0.46,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 4971.5,
-    "time_alive": 9.5,
-    "damage_taken": 5824.5,
-    "damage_mitigated": 10670.2,
-    "healing": 271.8,
-    "shielding": 1457.2,
-    "heal_shield_out": 1708.5,
-    "cc_seconds": 0.0
+    "damage_per_fight": 4953.0,
+    "time_alive": 9.4,
+    "damage_taken": 5819.5,
+    "damage_mitigated": 10705.8,
+    "healing": 269.2,
+    "shielding": 1442.2,
+    "heal_shield_out": 1686.0,
+    "cc_seconds": 6.9
    },
    "alt_summary": {
-    "damage_per_fight": 6122.5,
-    "time_alive": 8.6,
-    "damage_taken": 4539.2,
-    "damage_mitigated": 7967.5,
-    "healing": 374.2,
-    "shielding": 1153.5,
-    "heal_shield_out": 1304.8,
-    "cc_seconds": 0.0
+    "damage_per_fight": 6221.5,
+    "time_alive": 8.7,
+    "damage_taken": 4545.2,
+    "damage_mitigated": 7783.8,
+    "healing": 381.5,
+    "shielding": 1159.2,
+    "heal_shield_out": 1316.0,
+    "cc_seconds": 7.5
    }
   },
   {
@@ -41291,29 +41683,29 @@
     3115
    ],
    "augment": "ethereal_weapon",
-   "lead": -7.1,
-   "se": 0.21,
+   "lead": -3.4,
+   "se": 0.46,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 4756.0,
+    "damage_per_fight": 4771.2,
     "time_alive": 9.5,
-    "damage_taken": 5811.8,
-    "damage_mitigated": 10672.0,
-    "healing": 260.5,
-    "shielding": 1459.5,
-    "heal_shield_out": 1709.2,
-    "cc_seconds": 0.0
+    "damage_taken": 5814.0,
+    "damage_mitigated": 10773.0,
+    "healing": 261.5,
+    "shielding": 1439.2,
+    "heal_shield_out": 1687.8,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 6060.0,
+    "damage_per_fight": 6140.5,
     "time_alive": 8.6,
-    "damage_taken": 4525.5,
-    "damage_mitigated": 7963.5,
-    "healing": 361.2,
-    "shielding": 1151.5,
-    "heal_shield_out": 1303.0,
-    "cc_seconds": 0.0
+    "damage_taken": 4532.5,
+    "damage_mitigated": 7736.0,
+    "healing": 367.8,
+    "shielding": 1150.0,
+    "heal_shield_out": 1306.2,
+    "cc_seconds": 7.4
    }
   },
   {
@@ -41340,183 +41732,36 @@
     3115
    ],
    "augment": "jeweled_gauntlet",
-   "lead": -6.3,
-   "se": 0.36,
-   "bar": 1.0,
-   "verdict": "main",
-   "main_summary": {
-    "damage_per_fight": 5157.0,
-    "time_alive": 9.5,
-    "damage_taken": 5834.0,
-    "damage_mitigated": 10717.8,
-    "healing": 283.0,
-    "shielding": 1455.5,
-    "heal_shield_out": 1710.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 6363.8,
-    "time_alive": 8.7,
-    "damage_taken": 4539.5,
-    "damage_mitigated": 7994.2,
-    "healing": 379.0,
-    "shielding": 1159.5,
-    "heal_shield_out": 1317.2,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    6653,
-    2510,
-    3115
-   ],
-   "augment": "no_mana_no_problem",
-   "lead": -6.4,
-   "se": 0.24,
-   "bar": 1.0,
-   "verdict": "main",
-   "main_summary": {
-    "damage_per_fight": 4971.5,
-    "time_alive": 9.5,
-    "damage_taken": 5824.5,
-    "damage_mitigated": 10670.2,
-    "healing": 271.8,
-    "shielding": 1457.2,
-    "heal_shield_out": 1708.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 6122.5,
-    "time_alive": 8.6,
-    "damage_taken": 4539.2,
-    "damage_mitigated": 7967.5,
-    "healing": 374.2,
-    "shielding": 1153.5,
-    "heal_shield_out": 1304.8,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    6653,
-    2510,
-    3115
-   ],
-   "augment": "purist_caster",
-   "lead": -5.5,
-   "se": 0.48,
-   "bar": 1.0,
-   "verdict": "main",
-   "main_summary": {
-    "damage_per_fight": 5161.2,
-    "time_alive": 9.8,
-    "damage_taken": 5832.8,
-    "damage_mitigated": 11226.5,
-    "healing": 287.2,
-    "shielding": 1671.5,
-    "heal_shield_out": 1971.8,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 6617.5,
-    "time_alive": 8.9,
-    "damage_taken": 4520.0,
-    "damage_mitigated": 8764.5,
-    "healing": 363.5,
-    "shielding": 1573.0,
-    "heal_shield_out": 1797.8,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    6653,
-    2510,
-    3115
-   ],
-   "augment": "tickle_monster",
-   "lead": -6.5,
+   "lead": -3.0,
    "se": 0.4,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 4897.0,
+    "damage_per_fight": 5135.5,
     "time_alive": 9.5,
-    "damage_taken": 5821.8,
-    "damage_mitigated": 10645.5,
-    "healing": 270.2,
-    "shielding": 1458.0,
-    "heal_shield_out": 1705.0,
-    "cc_seconds": 0.0
+    "damage_taken": 5828.2,
+    "damage_mitigated": 10785.5,
+    "healing": 280.8,
+    "shielding": 1445.5,
+    "heal_shield_out": 1697.5,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 5964.0,
-    "time_alive": 8.6,
-    "damage_taken": 4525.5,
-    "damage_mitigated": 8022.8,
-    "healing": 361.2,
-    "shielding": 1156.0,
-    "heal_shield_out": 1307.0,
-    "cc_seconds": 0.0
+    "damage_per_fight": 6356.2,
+    "time_alive": 8.7,
+    "damage_taken": 4540.2,
+    "damage_mitigated": 7825.5,
+    "healing": 378.8,
+    "shielding": 1155.0,
+    "heal_shield_out": 1312.0,
+    "cc_seconds": 7.4
    }
   },
   {
    "champion": "Mordekaiser",
    "id": 82,
    "main": "tank",
-   "alt": "ap best",
+   "alt": "ap",
    "niche": false,
    "role": "tank",
    "main_items": [
@@ -41531,237 +41776,41 @@
     3111,
     4633,
     3116,
-    3152,
+    6653,
     2510,
-    3165
-   ],
-   "augment": null,
-   "lead": -1.0,
-   "se": 0.18,
-   "bar": 1.0,
-   "verdict": "close",
-   "main_summary": {
-    "damage_per_fight": 4756.0,
-    "time_alive": 9.5,
-    "damage_taken": 5811.8,
-    "damage_mitigated": 10672.0,
-    "healing": 260.5,
-    "shielding": 1459.5,
-    "heal_shield_out": 1709.2,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 4665.8,
-    "time_alive": 8.9,
-    "damage_taken": 4884.8,
-    "damage_mitigated": 8693.2,
-    "healing": 323.0,
-    "shielding": 1355.5,
-    "heal_shield_out": 1546.5,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap best",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    3152,
-    2510,
-    3165
-   ],
-   "augment": "adapt",
-   "lead": -1.2,
-   "se": 0.25,
-   "bar": 1.0,
-   "verdict": "main",
-   "main_summary": {
-    "damage_per_fight": 4971.5,
-    "time_alive": 9.5,
-    "damage_taken": 5824.5,
-    "damage_mitigated": 10670.2,
-    "healing": 271.8,
-    "shielding": 1457.2,
-    "heal_shield_out": 1708.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 4993.5,
-    "time_alive": 8.9,
-    "damage_taken": 4904.8,
-    "damage_mitigated": 8736.5,
-    "healing": 343.2,
-    "shielding": 1362.2,
-    "heal_shield_out": 1553.2,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap best",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    3152,
-    2510,
-    3165
-   ],
-   "augment": "ethereal_weapon",
-   "lead": -1.0,
-   "se": 0.18,
-   "bar": 1.0,
-   "verdict": "close",
-   "main_summary": {
-    "damage_per_fight": 4756.0,
-    "time_alive": 9.5,
-    "damage_taken": 5811.8,
-    "damage_mitigated": 10672.0,
-    "healing": 260.5,
-    "shielding": 1459.5,
-    "heal_shield_out": 1709.2,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 4665.8,
-    "time_alive": 8.9,
-    "damage_taken": 4884.8,
-    "damage_mitigated": 8693.2,
-    "healing": 323.0,
-    "shielding": 1355.5,
-    "heal_shield_out": 1546.5,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap best",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    3152,
-    2510,
-    3165
-   ],
-   "augment": "jeweled_gauntlet",
-   "lead": -1.1,
-   "se": 0.27,
-   "bar": 1.0,
-   "verdict": "main",
-   "main_summary": {
-    "damage_per_fight": 5157.0,
-    "time_alive": 9.5,
-    "damage_taken": 5834.0,
-    "damage_mitigated": 10717.8,
-    "healing": 283.0,
-    "shielding": 1455.5,
-    "heal_shield_out": 1710.5,
-    "cc_seconds": 0.0
-   },
-   "alt_summary": {
-    "damage_per_fight": 5190.5,
-    "time_alive": 8.9,
-    "damage_taken": 4904.5,
-    "damage_mitigated": 8680.2,
-    "healing": 344.0,
-    "shielding": 1359.2,
-    "heal_shield_out": 1549.5,
-    "cc_seconds": 0.0
-   }
-  },
-  {
-   "champion": "Mordekaiser",
-   "id": 82,
-   "main": "tank",
-   "alt": "ap best",
-   "niche": false,
-   "role": "tank",
-   "main_items": [
-    3111,
-    3084,
-    4633,
-    3065,
-    3116,
-    6653
-   ],
-   "alt_items": [
-    3111,
-    4633,
-    3116,
-    3152,
-    2510,
-    3165
+    3115
    ],
    "augment": "no_mana_no_problem",
-   "lead": -1.2,
-   "se": 0.25,
+   "lead": -2.8,
+   "se": 0.46,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
-    "damage_per_fight": 4971.5,
-    "time_alive": 9.5,
-    "damage_taken": 5824.5,
-    "damage_mitigated": 10670.2,
-    "healing": 271.8,
-    "shielding": 1457.2,
-    "heal_shield_out": 1708.5,
-    "cc_seconds": 0.0
+    "damage_per_fight": 4953.0,
+    "time_alive": 9.4,
+    "damage_taken": 5819.5,
+    "damage_mitigated": 10705.8,
+    "healing": 269.2,
+    "shielding": 1442.2,
+    "heal_shield_out": 1686.0,
+    "cc_seconds": 6.9
    },
    "alt_summary": {
-    "damage_per_fight": 4993.5,
-    "time_alive": 8.9,
-    "damage_taken": 4904.8,
-    "damage_mitigated": 8736.5,
-    "healing": 343.2,
-    "shielding": 1362.2,
-    "heal_shield_out": 1553.2,
-    "cc_seconds": 0.0
+    "damage_per_fight": 6221.5,
+    "time_alive": 8.7,
+    "damage_taken": 4545.2,
+    "damage_mitigated": 7783.8,
+    "healing": 381.5,
+    "shielding": 1159.2,
+    "heal_shield_out": 1316.0,
+    "cc_seconds": 7.5
    }
   },
   {
    "champion": "Mordekaiser",
    "id": 82,
    "main": "tank",
-   "alt": "ap best",
+   "alt": "ap",
    "niche": false,
    "role": "tank",
    "main_items": [
@@ -41776,34 +41825,83 @@
     3111,
     4633,
     3116,
-    3152,
+    6653,
     2510,
-    3165
+    3115
    ],
    "augment": "purist_caster",
-   "lead": -0.8,
-   "se": 0.15,
+   "lead": 3.1,
+   "se": 0.32,
    "bar": 1.0,
-   "verdict": "close",
+   "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 5161.2,
-    "time_alive": 9.8,
-    "damage_taken": 5832.8,
-    "damage_mitigated": 11226.5,
-    "healing": 287.2,
-    "shielding": 1671.5,
-    "heal_shield_out": 1971.8,
-    "cc_seconds": 0.0
+    "damage_per_fight": 5173.8,
+    "time_alive": 9.7,
+    "damage_taken": 5839.5,
+    "damage_mitigated": 11246.8,
+    "healing": 291.5,
+    "shielding": 1663.8,
+    "heal_shield_out": 1963.2,
+    "cc_seconds": 8.3
    },
    "alt_summary": {
-    "damage_per_fight": 4867.0,
-    "time_alive": 8.9,
-    "damage_taken": 4867.2,
-    "damage_mitigated": 9155.8,
-    "healing": 307.0,
-    "shielding": 1599.5,
-    "heal_shield_out": 1823.0,
-    "cc_seconds": 0.0
+    "damage_per_fight": 6727.5,
+    "time_alive": 9.0,
+    "damage_taken": 4533.2,
+    "damage_mitigated": 8611.8,
+    "healing": 374.0,
+    "shielding": 1580.0,
+    "heal_shield_out": 1810.2,
+    "cc_seconds": 11.0
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    6653,
+    2510,
+    3115
+   ],
+   "augment": "tickle_monster",
+   "lead": -3.0,
+   "se": 0.44,
+   "bar": 1.0,
+   "verdict": "main",
+   "main_summary": {
+    "damage_per_fight": 4890.8,
+    "time_alive": 9.4,
+    "damage_taken": 5818.2,
+    "damage_mitigated": 10697.5,
+    "healing": 268.2,
+    "shielding": 1439.2,
+    "heal_shield_out": 1685.2,
+    "cc_seconds": 7.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 6014.5,
+    "time_alive": 8.6,
+    "damage_taken": 4529.8,
+    "damage_mitigated": 7783.0,
+    "healing": 366.8,
+    "shielding": 1152.5,
+    "heal_shield_out": 1305.5,
+    "cc_seconds": 7.4
    }
   },
   {
@@ -41825,34 +41923,328 @@
     3111,
     4633,
     3116,
-    3152,
+    3165,
     2510,
-    3165
+    8010
    ],
-   "augment": "tickle_monster",
-   "lead": -1.0,
-   "se": 0.38,
-   "bar": 1.0,
-   "verdict": "main",
+   "augment": null,
+   "lead": 3.5,
+   "se": 0.68,
+   "bar": 1.36,
+   "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4897.0,
+    "damage_per_fight": 4771.2,
     "time_alive": 9.5,
-    "damage_taken": 5821.8,
-    "damage_mitigated": 10645.5,
-    "healing": 270.2,
-    "shielding": 1458.0,
-    "heal_shield_out": 1705.0,
-    "cc_seconds": 0.0
+    "damage_taken": 5814.0,
+    "damage_mitigated": 10773.0,
+    "healing": 261.5,
+    "shielding": 1439.2,
+    "heal_shield_out": 1687.8,
+    "cc_seconds": 7.0
    },
    "alt_summary": {
-    "damage_per_fight": 4794.8,
+    "damage_per_fight": 5119.8,
     "time_alive": 8.9,
-    "damage_taken": 4886.2,
-    "damage_mitigated": 8685.8,
-    "healing": 327.5,
-    "shielding": 1351.8,
-    "heal_shield_out": 1547.2,
-    "cc_seconds": 0.0
+    "damage_taken": 4960.8,
+    "damage_mitigated": 8735.0,
+    "healing": 353.5,
+    "shielding": 1412.8,
+    "heal_shield_out": 1609.8,
+    "cc_seconds": 8.3
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "adapt",
+   "lead": 3.8,
+   "se": 0.61,
+   "bar": 1.21,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 4953.0,
+    "time_alive": 9.4,
+    "damage_taken": 5819.5,
+    "damage_mitigated": 10705.8,
+    "healing": 269.2,
+    "shielding": 1442.2,
+    "heal_shield_out": 1686.0,
+    "cc_seconds": 6.9
+   },
+   "alt_summary": {
+    "damage_per_fight": 5486.5,
+    "time_alive": 9.0,
+    "damage_taken": 4982.2,
+    "damage_mitigated": 8608.8,
+    "healing": 377.2,
+    "shielding": 1410.2,
+    "heal_shield_out": 1612.0,
+    "cc_seconds": 8.4
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "ethereal_weapon",
+   "lead": 3.5,
+   "se": 0.68,
+   "bar": 1.36,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 4771.2,
+    "time_alive": 9.5,
+    "damage_taken": 5814.0,
+    "damage_mitigated": 10773.0,
+    "healing": 261.5,
+    "shielding": 1439.2,
+    "heal_shield_out": 1687.8,
+    "cc_seconds": 7.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5119.8,
+    "time_alive": 8.9,
+    "damage_taken": 4960.8,
+    "damage_mitigated": 8735.0,
+    "healing": 353.5,
+    "shielding": 1412.8,
+    "heal_shield_out": 1609.8,
+    "cc_seconds": 8.3
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "jeweled_gauntlet",
+   "lead": 3.9,
+   "se": 0.51,
+   "bar": 1.01,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5135.5,
+    "time_alive": 9.5,
+    "damage_taken": 5828.2,
+    "damage_mitigated": 10785.5,
+    "healing": 280.8,
+    "shielding": 1445.5,
+    "heal_shield_out": 1697.5,
+    "cc_seconds": 7.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5732.0,
+    "time_alive": 9.0,
+    "damage_taken": 4986.2,
+    "damage_mitigated": 8593.8,
+    "healing": 380.5,
+    "shielding": 1420.0,
+    "heal_shield_out": 1624.2,
+    "cc_seconds": 8.4
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "no_mana_no_problem",
+   "lead": 3.8,
+   "se": 0.61,
+   "bar": 1.21,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 4953.0,
+    "time_alive": 9.4,
+    "damage_taken": 5819.5,
+    "damage_mitigated": 10705.8,
+    "healing": 269.2,
+    "shielding": 1442.2,
+    "heal_shield_out": 1686.0,
+    "cc_seconds": 6.9
+   },
+   "alt_summary": {
+    "damage_per_fight": 5486.5,
+    "time_alive": 9.0,
+    "damage_taken": 4982.2,
+    "damage_mitigated": 8608.8,
+    "healing": 377.2,
+    "shielding": 1410.2,
+    "heal_shield_out": 1612.0,
+    "cc_seconds": 8.4
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "purist_caster",
+   "lead": 5.2,
+   "se": 0.68,
+   "bar": 1.35,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 5173.8,
+    "time_alive": 9.7,
+    "damage_taken": 5839.5,
+    "damage_mitigated": 11246.8,
+    "healing": 291.5,
+    "shielding": 1663.8,
+    "heal_shield_out": 1963.2,
+    "cc_seconds": 8.3
+   },
+   "alt_summary": {
+    "damage_per_fight": 5447.2,
+    "time_alive": 9.1,
+    "damage_taken": 4942.5,
+    "damage_mitigated": 9149.0,
+    "healing": 342.2,
+    "shielding": 1669.2,
+    "heal_shield_out": 1912.2,
+    "cc_seconds": 10.5
+   }
+  },
+  {
+   "champion": "Mordekaiser",
+   "id": 82,
+   "main": "tank",
+   "alt": "ap best",
+   "niche": false,
+   "role": "tank",
+   "main_items": [
+    3111,
+    3084,
+    4633,
+    3065,
+    3116,
+    6653
+   ],
+   "alt_items": [
+    3111,
+    4633,
+    3116,
+    3165,
+    2510,
+    8010
+   ],
+   "augment": "tickle_monster",
+   "lead": 3.8,
+   "se": 0.53,
+   "bar": 1.06,
+   "verdict": "alt",
+   "main_summary": {
+    "damage_per_fight": 4890.8,
+    "time_alive": 9.4,
+    "damage_taken": 5818.2,
+    "damage_mitigated": 10697.5,
+    "healing": 268.2,
+    "shielding": 1439.2,
+    "heal_shield_out": 1685.2,
+    "cc_seconds": 7.0
+   },
+   "alt_summary": {
+    "damage_per_fight": 5276.5,
+    "time_alive": 8.9,
+    "damage_taken": 4962.2,
+    "damage_mitigated": 8623.8,
+    "healing": 360.2,
+    "shielding": 1411.5,
+    "heal_shield_out": 1609.8,
+    "cc_seconds": 8.4
    }
   },
   {
@@ -45065,17 +45457,17 @@
    ],
    "augment": null,
    "lead": 19.6,
-   "se": 0.1,
+   "se": 0.11,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2943.0,
+    "damage_per_fight": 2944.8,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2943.8,
+    "damage_mitigated": 2941.2,
     "healing": 0.0,
-    "shielding": 377.2,
-    "heal_shield_out": 455.0,
+    "shielding": 377.5,
+    "heal_shield_out": 455.2,
     "cc_seconds": 4.0
    },
    "alt_summary": {
@@ -45113,18 +45505,18 @@
     2065
    ],
    "augment": "adapt",
-   "lead": 19.4,
-   "se": 0.1,
+   "lead": 19.5,
+   "se": 0.09,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3147.0,
+    "damage_per_fight": 3149.2,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2983.5,
+    "damage_mitigated": 2987.0,
     "healing": 0.0,
-    "shielding": 401.5,
-    "heal_shield_out": 494.2,
+    "shielding": 402.0,
+    "heal_shield_out": 494.5,
     "cc_seconds": 4.0
    },
    "alt_summary": {
@@ -45212,16 +45604,16 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": 20.2,
-   "se": 0.08,
+   "se": 0.1,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3478.8,
+    "damage_per_fight": 3479.2,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2947.0,
+    "damage_mitigated": 2946.5,
     "healing": 0.0,
-    "shielding": 376.2,
+    "shielding": 376.0,
     "heal_shield_out": 454.8,
     "cc_seconds": 3.9
    },
@@ -45260,17 +45652,17 @@
     2065
    ],
    "augment": "juiced",
-   "lead": 19.8,
+   "lead": 19.9,
    "se": 0.05,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3153.8,
+    "damage_per_fight": 3160.8,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2938.5,
+    "damage_mitigated": 2939.0,
     "healing": 0.0,
-    "shielding": 377.8,
+    "shielding": 377.5,
     "heal_shield_out": 455.0,
     "cc_seconds": 4.0
    },
@@ -45310,14 +45702,14 @@
    ],
    "augment": "no_mana_no_problem",
    "lead": 19.1,
-   "se": 0.38,
+   "se": 0.39,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3441.8,
+    "damage_per_fight": 3443.8,
     "time_alive": 8.7,
     "damage_taken": 2499.2,
-    "damage_mitigated": 3086.5,
+    "damage_mitigated": 3087.5,
     "healing": 0.0,
     "shielding": 449.5,
     "heal_shield_out": 555.0,
@@ -45363,7 +45755,7 @@
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3509.2,
+    "damage_per_fight": 3511.5,
     "time_alive": 8.9,
     "damage_taken": 2499.0,
     "damage_mitigated": 3215.5,
@@ -45408,14 +45800,14 @@
    ],
    "augment": "stay_resolute",
    "lead": 19.5,
-   "se": 0.14,
+   "se": 0.15,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3095.5,
+    "damage_per_fight": 3097.2,
     "time_alive": 9.2,
     "damage_taken": 2498.8,
-    "damage_mitigated": 3900.8,
+    "damage_mitigated": 3896.8,
     "healing": 0.0,
     "shielding": 381.8,
     "heal_shield_out": 480.2,
@@ -45456,15 +45848,15 @@
     2065
    ],
    "augment": "triggered_inferno",
-   "lead": 23.9,
-   "se": 3.21,
-   "bar": 6.42,
+   "lead": 23.8,
+   "se": 3.16,
+   "bar": 6.32,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4706.2,
+    "damage_per_fight": 4704.8,
     "time_alive": 8.7,
     "damage_taken": 2499.0,
-    "damage_mitigated": 3022.5,
+    "damage_mitigated": 3010.5,
     "healing": 0.0,
     "shielding": 380.0,
     "heal_shield_out": 457.0,
@@ -45505,18 +45897,18 @@
     3089
    ],
    "augment": null,
-   "lead": 23.0,
-   "se": 0.14,
+   "lead": 22.9,
+   "se": 0.15,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 2943.0,
+    "damage_per_fight": 2944.8,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2943.8,
+    "damage_mitigated": 2941.2,
     "healing": 0.0,
-    "shielding": 377.2,
-    "heal_shield_out": 455.0,
+    "shielding": 377.5,
+    "heal_shield_out": 455.2,
     "cc_seconds": 4.0
    },
    "alt_summary": {
@@ -45559,13 +45951,13 @@
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3147.0,
+    "damage_per_fight": 3149.2,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2983.5,
+    "damage_mitigated": 2987.0,
     "healing": 0.0,
-    "shielding": 401.5,
-    "heal_shield_out": 494.2,
+    "shielding": 402.0,
+    "heal_shield_out": 494.5,
     "cc_seconds": 4.0
    },
    "alt_summary": {
@@ -45657,12 +46049,12 @@
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3478.8,
+    "damage_per_fight": 3479.2,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2947.0,
+    "damage_mitigated": 2946.5,
     "healing": 0.0,
-    "shielding": 376.2,
+    "shielding": 376.0,
     "heal_shield_out": 454.8,
     "cc_seconds": 3.9
    },
@@ -45702,16 +46094,16 @@
    ],
    "augment": "juiced",
    "lead": 23.4,
-   "se": 0.13,
+   "se": 0.14,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3153.8,
+    "damage_per_fight": 3160.8,
     "time_alive": 8.6,
     "damage_taken": 2499.0,
-    "damage_mitigated": 2938.5,
+    "damage_mitigated": 2939.0,
     "healing": 0.0,
-    "shielding": 377.8,
+    "shielding": 377.5,
     "heal_shield_out": 455.0,
     "cc_seconds": 4.0
    },
@@ -45751,14 +46143,14 @@
    ],
    "augment": "no_mana_no_problem",
    "lead": 21.8,
-   "se": 0.52,
-   "bar": 1.05,
+   "se": 0.53,
+   "bar": 1.06,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3441.8,
+    "damage_per_fight": 3443.8,
     "time_alive": 8.7,
     "damage_taken": 2499.2,
-    "damage_mitigated": 3086.5,
+    "damage_mitigated": 3087.5,
     "healing": 0.0,
     "shielding": 449.5,
     "heal_shield_out": 555.0,
@@ -45804,7 +46196,7 @@
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3509.2,
+    "damage_per_fight": 3511.5,
     "time_alive": 8.9,
     "damage_taken": 2499.0,
     "damage_mitigated": 3215.5,
@@ -45853,10 +46245,10 @@
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 3095.5,
+    "damage_per_fight": 3097.2,
     "time_alive": 9.2,
     "damage_taken": 2498.8,
-    "damage_mitigated": 3900.8,
+    "damage_mitigated": 3896.8,
     "healing": 0.0,
     "shielding": 381.8,
     "heal_shield_out": 480.2,
@@ -45898,14 +46290,14 @@
    ],
    "augment": "triggered_inferno",
    "lead": 25.0,
-   "se": 0.58,
-   "bar": 1.15,
+   "se": 0.59,
+   "bar": 1.18,
    "verdict": "alt",
    "main_summary": {
-    "damage_per_fight": 4706.2,
+    "damage_per_fight": 4704.8,
     "time_alive": 8.7,
     "damage_taken": 2499.0,
-    "damage_mitigated": 3022.5,
+    "damage_mitigated": 3010.5,
     "healing": 0.0,
     "shielding": 380.0,
     "heal_shield_out": 457.0,
@@ -55893,8 +56285,8 @@
     2510
    ],
    "augment": null,
-   "lead": -4.1,
-   "se": 0.25,
+   "lead": -4.3,
+   "se": 0.21,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -55908,13 +56300,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 3912.8,
+    "damage_per_fight": 3952.2,
     "time_alive": 7.9,
-    "damage_taken": 4119.5,
-    "damage_mitigated": 5635.2,
-    "healing": 226.5,
-    "shielding": 654.0,
-    "heal_shield_out": 706.2,
+    "damage_taken": 4119.2,
+    "damage_mitigated": 5630.8,
+    "healing": 226.0,
+    "shielding": 655.2,
+    "heal_shield_out": 707.5,
     "cc_seconds": 1.8
    }
   },
@@ -55943,7 +56335,7 @@
    ],
    "augment": "adapt",
    "lead": -4.2,
-   "se": 0.15,
+   "se": 0.11,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -55957,13 +56349,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 4154.5,
-    "time_alive": 8.0,
-    "damage_taken": 4134.8,
-    "damage_mitigated": 5774.8,
-    "healing": 241.5,
-    "shielding": 688.8,
-    "heal_shield_out": 746.5,
+    "damage_per_fight": 4181.2,
+    "time_alive": 7.9,
+    "damage_taken": 4133.8,
+    "damage_mitigated": 5687.2,
+    "healing": 240.5,
+    "shielding": 688.5,
+    "heal_shield_out": 745.8,
     "cc_seconds": 1.8
    }
   },
@@ -55991,8 +56383,8 @@
     2510
    ],
    "augment": "ethereal_weapon",
-   "lead": -4.1,
-   "se": 0.25,
+   "lead": -4.3,
+   "se": 0.21,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -56006,13 +56398,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 3912.8,
+    "damage_per_fight": 3952.2,
     "time_alive": 7.9,
-    "damage_taken": 4119.5,
-    "damage_mitigated": 5635.2,
-    "healing": 226.5,
-    "shielding": 654.0,
-    "heal_shield_out": 706.2,
+    "damage_taken": 4119.2,
+    "damage_mitigated": 5630.8,
+    "healing": 226.0,
+    "shielding": 655.2,
+    "heal_shield_out": 707.5,
     "cc_seconds": 1.8
    }
   },
@@ -56041,7 +56433,7 @@
    ],
    "augment": "jeweled_gauntlet",
    "lead": -4.8,
-   "se": 0.14,
+   "se": 0.17,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -56055,13 +56447,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 4493.8,
+    "damage_per_fight": 4540.2,
     "time_alive": 7.9,
-    "damage_taken": 4136.2,
-    "damage_mitigated": 5586.5,
-    "healing": 243.0,
-    "shielding": 658.5,
-    "heal_shield_out": 710.0,
+    "damage_taken": 4137.0,
+    "damage_mitigated": 5587.2,
+    "healing": 244.0,
+    "shielding": 660.5,
+    "heal_shield_out": 713.0,
     "cc_seconds": 1.8
    }
   },
@@ -56089,8 +56481,8 @@
     2510
    ],
    "augment": "juiced",
-   "lead": -4.5,
-   "se": 0.19,
+   "lead": -4.7,
+   "se": 0.27,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -56104,10 +56496,10 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 4373.8,
+    "damage_per_fight": 4398.2,
     "time_alive": 7.9,
-    "damage_taken": 4134.5,
-    "damage_mitigated": 5580.0,
+    "damage_taken": 4134.8,
+    "damage_mitigated": 5584.5,
     "healing": 241.5,
     "shielding": 658.5,
     "heal_shield_out": 710.2,
@@ -56138,8 +56530,8 @@
     2510
    ],
    "augment": "no_mana_no_problem",
-   "lead": -5.0,
-   "se": 0.17,
+   "lead": -5.1,
+   "se": 0.2,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -56153,13 +56545,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 4421.2,
+    "damage_per_fight": 4461.2,
     "time_alive": 7.9,
-    "damage_taken": 4152.5,
-    "damage_mitigated": 5742.8,
-    "healing": 259.2,
-    "shielding": 723.5,
-    "heal_shield_out": 775.5,
+    "damage_taken": 4151.8,
+    "damage_mitigated": 5713.5,
+    "healing": 258.5,
+    "shielding": 722.0,
+    "heal_shield_out": 774.0,
     "cc_seconds": 1.7
    }
   },
@@ -56187,7 +56579,7 @@
     2510
    ],
    "augment": "purist_caster",
-   "lead": -4.1,
+   "lead": -4.3,
    "se": 0.26,
    "bar": 1.0,
    "verdict": "main",
@@ -56202,13 +56594,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 3829.0,
+    "damage_per_fight": 3862.0,
     "time_alive": 8.0,
-    "damage_taken": 4138.0,
-    "damage_mitigated": 6030.8,
-    "healing": 245.0,
-    "shielding": 806.0,
-    "heal_shield_out": 862.5,
+    "damage_taken": 4137.5,
+    "damage_mitigated": 6072.0,
+    "healing": 244.2,
+    "shielding": 803.8,
+    "heal_shield_out": 860.5,
     "cc_seconds": 1.8
    }
   },
@@ -56236,8 +56628,8 @@
     2510
    ],
    "augment": "tickle_monster",
-   "lead": -4.0,
-   "se": 0.21,
+   "lead": -4.1,
+   "se": 0.13,
    "bar": 1.0,
    "verdict": "main",
    "main_summary": {
@@ -56251,13 +56643,13 @@
     "cc_seconds": 1.7
    },
    "alt_summary": {
-    "damage_per_fight": 4087.5,
+    "damage_per_fight": 4110.2,
     "time_alive": 7.9,
-    "damage_taken": 4124.5,
-    "damage_mitigated": 5670.2,
-    "healing": 231.2,
-    "shielding": 657.0,
-    "heal_shield_out": 708.8,
+    "damage_taken": 4122.8,
+    "damage_mitigated": 5681.0,
+    "healing": 229.5,
+    "shielding": 657.5,
+    "heal_shield_out": 707.5,
     "cc_seconds": 1.8
    }
   },
@@ -73974,9 +74366,9 @@
     4629
    ],
    "augment": null,
-   "lead": 24.1,
-   "se": 0.5,
-   "bar": 1.01,
+   "lead": 23.9,
+   "se": 0.48,
+   "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2479.5,
@@ -73989,11 +74381,11 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2655.0,
+    "damage_per_fight": 2668.5,
     "time_alive": 7.2,
-    "damage_taken": 3628.8,
-    "damage_mitigated": 3963.8,
-    "healing": 405.0,
+    "damage_taken": 3629.0,
+    "damage_mitigated": 3966.5,
+    "healing": 404.8,
     "shielding": 0.0,
     "heal_shield_out": 1020.0,
     "cc_seconds": 3.3
@@ -74023,9 +74415,9 @@
     4629
    ],
    "augment": "adapt",
-   "lead": 26.3,
-   "se": 0.54,
-   "bar": 1.08,
+   "lead": 26.0,
+   "se": 0.39,
+   "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2479.5,
@@ -74038,14 +74430,14 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2809.8,
+    "damage_per_fight": 2823.0,
     "time_alive": 7.2,
-    "damage_taken": 3657.5,
-    "damage_mitigated": 4018.5,
-    "healing": 432.5,
+    "damage_taken": 3655.2,
+    "damage_mitigated": 4023.5,
+    "healing": 430.8,
     "shielding": 0.0,
-    "heal_shield_out": 1094.8,
-    "cc_seconds": 3.3
+    "heal_shield_out": 1093.0,
+    "cc_seconds": 3.2
    }
   },
   {
@@ -74072,9 +74464,9 @@
     4629
    ],
    "augment": "ethereal_weapon",
-   "lead": 24.1,
-   "se": 0.5,
-   "bar": 1.01,
+   "lead": 23.9,
+   "se": 0.48,
+   "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2479.5,
@@ -74087,11 +74479,11 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2655.0,
+    "damage_per_fight": 2668.5,
     "time_alive": 7.2,
-    "damage_taken": 3628.8,
-    "damage_mitigated": 3963.8,
-    "healing": 405.0,
+    "damage_taken": 3629.0,
+    "damage_mitigated": 3966.5,
+    "healing": 404.8,
     "shielding": 0.0,
     "heal_shield_out": 1020.0,
     "cc_seconds": 3.3
@@ -74121,9 +74513,9 @@
     4629
    ],
    "augment": "eureka",
-   "lead": 87.8,
-   "se": 0.7,
-   "bar": 1.39,
+   "lead": 87.7,
+   "se": 0.77,
+   "bar": 1.55,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2479.5,
@@ -74136,14 +74528,14 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 4373.0,
+    "damage_per_fight": 4407.8,
     "time_alive": 8.1,
-    "damage_taken": 4160.2,
-    "damage_mitigated": 4792.5,
-    "healing": 934.8,
+    "damage_taken": 4161.2,
+    "damage_mitigated": 4770.2,
+    "healing": 936.0,
     "shielding": 0.0,
     "heal_shield_out": 1794.2,
-    "cc_seconds": 6.1
+    "cc_seconds": 6.0
    }
   },
   {
@@ -74171,8 +74563,8 @@
    ],
    "augment": "its_killing_time",
    "lead": 23.1,
-   "se": 0.89,
-   "bar": 1.78,
+   "se": 0.9,
+   "bar": 1.81,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2710.2,
@@ -74185,13 +74577,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2891.8,
+    "damage_per_fight": 2913.0,
     "time_alive": 7.2,
     "damage_taken": 3629.2,
-    "damage_mitigated": 3996.2,
-    "healing": 404.2,
+    "damage_mitigated": 4001.5,
+    "healing": 404.5,
     "shielding": 0.0,
-    "heal_shield_out": 1021.0,
+    "heal_shield_out": 1020.8,
     "cc_seconds": 3.2
    }
   },
@@ -74219,9 +74611,9 @@
     4629
    ],
    "augment": "jeweled_gauntlet",
-   "lead": 22.0,
-   "se": 1.06,
-   "bar": 2.12,
+   "lead": 22.2,
+   "se": 0.81,
+   "bar": 1.62,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2667.0,
@@ -74234,13 +74626,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 3220.8,
+    "damage_per_fight": 3254.5,
     "time_alive": 7.2,
-    "damage_taken": 3628.8,
-    "damage_mitigated": 4012.8,
-    "healing": 404.2,
+    "damage_taken": 3630.0,
+    "damage_mitigated": 4014.0,
+    "healing": 405.2,
     "shielding": 0.0,
-    "heal_shield_out": 1022.2,
+    "heal_shield_out": 1024.8,
     "cc_seconds": 3.2
    }
   },
@@ -74268,9 +74660,9 @@
     4629
    ],
    "augment": "juiced",
-   "lead": 23.4,
-   "se": 0.73,
-   "bar": 1.46,
+   "lead": 23.1,
+   "se": 0.76,
+   "bar": 1.53,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2766.2,
@@ -74283,13 +74675,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2994.8,
+    "damage_per_fight": 3011.5,
     "time_alive": 7.2,
-    "damage_taken": 3629.0,
-    "damage_mitigated": 3978.2,
-    "healing": 405.0,
+    "damage_taken": 3628.8,
+    "damage_mitigated": 3992.5,
+    "healing": 404.5,
     "shielding": 0.0,
-    "heal_shield_out": 1022.0,
+    "heal_shield_out": 1021.8,
     "cc_seconds": 3.2
    }
   },
@@ -74317,8 +74709,8 @@
     4629
    ],
    "augment": "marksmage",
-   "lead": 21.3,
-   "se": 0.42,
+   "lead": 21.1,
+   "se": 0.36,
    "bar": 1.0,
    "verdict": "alt",
    "main_summary": {
@@ -74332,13 +74724,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 3374.2,
+    "damage_per_fight": 3389.5,
     "time_alive": 7.2,
-    "damage_taken": 3628.8,
-    "damage_mitigated": 3978.2,
-    "healing": 404.2,
+    "damage_taken": 3628.5,
+    "damage_mitigated": 3979.2,
+    "healing": 404.0,
     "shielding": 0.0,
-    "heal_shield_out": 1023.2,
+    "heal_shield_out": 1022.8,
     "cc_seconds": 3.3
    }
   },
@@ -74366,9 +74758,9 @@
     4629
    ],
    "augment": "no_mana_no_problem",
-   "lead": 28.4,
-   "se": 0.85,
-   "bar": 1.7,
+   "lead": 28.7,
+   "se": 0.76,
+   "bar": 1.51,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2606.2,
@@ -74381,13 +74773,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 3316.5,
-    "time_alive": 7.3,
-    "damage_taken": 3747.8,
-    "damage_mitigated": 4101.5,
-    "healing": 523.0,
+    "damage_per_fight": 3346.8,
+    "time_alive": 7.4,
+    "damage_taken": 3749.5,
+    "damage_mitigated": 4109.2,
+    "healing": 525.0,
     "shielding": 0.0,
-    "heal_shield_out": 1329.2,
+    "heal_shield_out": 1331.2,
     "cc_seconds": 3.2
    }
   },
@@ -74415,9 +74807,9 @@
     4629
    ],
    "augment": "phenomenal_evil",
-   "lead": 19.0,
-   "se": 0.64,
-   "bar": 1.27,
+   "lead": 19.1,
+   "se": 0.8,
+   "bar": 1.6,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2768.2,
@@ -74430,14 +74822,14 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2987.0,
-    "time_alive": 7.2,
-    "damage_taken": 3683.8,
-    "damage_mitigated": 4041.5,
-    "healing": 458.8,
+    "damage_per_fight": 3008.0,
+    "time_alive": 7.3,
+    "damage_taken": 3686.0,
+    "damage_mitigated": 4052.2,
+    "healing": 461.5,
     "shielding": 0.0,
-    "heal_shield_out": 1174.2,
-    "cc_seconds": 3.3
+    "heal_shield_out": 1176.8,
+    "cc_seconds": 3.2
    }
   },
   {
@@ -74464,9 +74856,9 @@
     4629
    ],
    "augment": "purist_caster",
-   "lead": 23.0,
-   "se": 0.73,
-   "bar": 1.45,
+   "lead": 23.1,
+   "se": 0.74,
+   "bar": 1.48,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2649.5,
@@ -74479,13 +74871,13 @@
     "cc_seconds": 4.3
    },
    "alt_summary": {
-    "damage_per_fight": 3142.2,
+    "damage_per_fight": 3162.8,
     "time_alive": 7.5,
-    "damage_taken": 3811.0,
-    "damage_mitigated": 4207.0,
-    "healing": 587.0,
+    "damage_taken": 3811.2,
+    "damage_mitigated": 4201.5,
+    "healing": 588.0,
     "shielding": 0.0,
-    "heal_shield_out": 1264.8,
+    "heal_shield_out": 1265.8,
     "cc_seconds": 4.3
    }
   },
@@ -74514,8 +74906,8 @@
    ],
    "augment": "witchful_thinking",
    "lead": 19.9,
-   "se": 0.6,
-   "bar": 1.21,
+   "se": 0.62,
+   "bar": 1.25,
    "verdict": "alt",
    "main_summary": {
     "damage_per_fight": 2694.0,
@@ -74528,13 +74920,13 @@
     "cc_seconds": 3.3
    },
    "alt_summary": {
-    "damage_per_fight": 2896.2,
+    "damage_per_fight": 2916.8,
     "time_alive": 7.2,
-    "damage_taken": 3669.2,
+    "damage_taken": 3669.8,
     "damage_mitigated": 4029.5,
-    "healing": 444.5,
+    "healing": 445.2,
     "shielding": 0.0,
-    "heal_shield_out": 1134.8,
+    "heal_shield_out": 1135.8,
     "cc_seconds": 3.2
    }
   },
