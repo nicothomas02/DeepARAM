@@ -1,0 +1,59 @@
+{
+ "note": "Aggregates only. Within champion: real outcome ~ each augment's own pooled real effect + the simulator's summed single-augment gains (single) + its summed pair synergies (pair). pair_vs_single = how much of a simulated pair synergy shows up in real games, relative to a simulated single-augment gain. share = log team damage share, win = win; both z within champion.",
+ "value": {
+  "players": 12463,
+  "pairs_covered": 41897,
+  "augments_in_model": 224,
+  "lambda": 5.0,
+  "S1_sd": 0.1729,
+  "S2_sd": 0.0506,
+  "share_z": {
+   "single_slope": 0.526,
+   "single_lo": 0.364,
+   "single_hi": 0.681,
+   "pair_slope": 0.341,
+   "pair_lo": -0.005,
+   "pair_hi": 0.737,
+   "perm_p": 0.0647,
+   "pair_vs_single": 0.649
+  },
+  "win_z": {
+   "single_slope": 0.183,
+   "single_lo": 0.023,
+   "single_hi": 0.356,
+   "pair_slope": 0.313,
+   "pair_lo": -0.065,
+   "pair_hi": 0.72,
+   "perm_p": 0.0945,
+   "pair_vs_single": 1.709
+  }
+ },
+ "damage": {
+  "players": 12463,
+  "pairs_covered": 41897,
+  "augments_in_model": 224,
+  "lambda": 5.0,
+  "S1_sd": 0.146,
+  "S2_sd": 0.0411,
+  "share_z": {
+   "single_slope": 0.817,
+   "single_lo": 0.633,
+   "single_hi": 0.994,
+   "pair_slope": 0.303,
+   "pair_lo": -0.187,
+   "pair_hi": 0.753,
+   "perm_p": 0.1791,
+   "pair_vs_single": 0.371
+  },
+  "win_z": {
+   "single_slope": 0.197,
+   "single_lo": 0.011,
+   "single_hi": 0.427,
+   "pair_slope": 0.361,
+   "pair_lo": -0.13,
+   "pair_hi": 0.866,
+   "perm_p": 0.1144,
+   "pair_vs_single": 1.831
+  }
+ }
+}

@@ -32,6 +32,7 @@ type RawStyle = {
   combo?: number[];
   synergy?: number;
   synergyLow?: number;
+  synergySim?: number;
   ifOnly?: Record<string, number>;
   bothOffered?: number;
 };

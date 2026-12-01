@@ -9,12 +9,13 @@ augments alone don't?
 
   1. Score per player, within champion: damage share of the team (log, z within champion), and win (z within
      champion). Damage share is the sharper signal: it moves with the mechanism, wins carry the rest of the game.
-  2. Augments alone: y = champion mean + sum of each held augment's own effect (pooled over champions, ridge), fitted
-     by least squares. Residual = what the augments alone don't explain.
-  3. Predictor S = sum over the player's held pairs of the simulator's synergy for that champion (cells.json from
-     --sim; log units, champion_upgrades.gain for value and log damage per second for damage).
-  4. Slope of the residual on S, with a 95% interval from a bootstrap over games (players of one game share a fight),
-     and a permutation null (S shuffled among players of the same champion).
+  2. Model, within champion: y = each held augment's own real effect (pooled over champions, ridge)
+     + k1 x S1 (sum of the simulator's single-augment gains for that champion)
+     + k2 x S2 (sum over the player's held pairs of the simulator's pair synergy for that champion).
+     Log units: champion_upgrades.gain for value, log damage per second for damage.
+  3. k1 says how much of a simulated single-augment gain shows up in real games; k2 the same for pair synergy.
+     k2 / k1 is the calibration the site applies to simulated synergies. 95% intervals from a bootstrap over games
+     (players of one game share a fight); a permutation null for k2 (S2 shuffled among players of the same champion).
 A positive slope means pairs the simulator calls synergistic do better in real games than their augments alone
 predict. Correlational: players who hold both may differ in other ways (who picks it, game state at the pick).
 
@@ -80,18 +81,18 @@ def simulate(R, jobs):
 
     def one(c):
         e = ENEMY.get(c)
-        if not e or len(cu.legal(e["build"]["items"])) < 4 or str(c) in cells:
+        if not e or len(cu.legal(e["build"]["items"])) < 4 or "_singles" in cells.get(str(c), {}):
             return c, cells.get(str(c))
         champ, role, items = e["id"], e["role"], cu.legal(e["build"]["items"])
         try:
             base = cu.sim(champ, items, [], cu.LATE, trials=TRIALS)
             ks = sorted({k for p in want[c] for k in p})
             single = {k: cu.sim(champ, items, [k], cu.LATE, trials=TRIALS) for k in ks}
-            out = {}
+            ld = lambda s: math.log(max(s["mean_dps"], 1e-6))
+            out = {"_singles": {k: [round(cu.gain(base, single[k], role), 5), round(ld(single[k]) - ld(base), 5)] for k in ks}}
             for a, b in sorted(want[c]):
                 both = cu.sim(champ, items, [a, b], cu.LATE, trials=TRIALS)
                 v = cu.gain(base, both, role) - cu.gain(base, single[a], role) - cu.gain(base, single[b], role)
-                ld = lambda s: math.log(max(s["mean_dps"], 1e-6))
                 dps = ld(both) - ld(single[a]) - ld(single[b]) + ld(base)
                 out[f"{a}+{b}"] = [round(v, 5), round(dps, 5)]
             print(f"{champ}: {len(out)} pairs", file=sys.stderr, flush=True)
@@ -137,68 +138,67 @@ def design(R, min_aug=20):
     return X, keys
 
 
-def residual(X, y, lam=5.0):
-    beta = np.linalg.solve(X.T @ X + lam * np.eye(X.shape[1]), X.T @ y)
-    return y - X @ beta
+def fit(Z, y, free, lam):
+    """Ridge on the augment columns, no penalty on the last `free` columns (the simulator predictors)."""
+    P = lam * np.eye(Z.shape[1])
+    P[-free:, -free:] = 0
+    return np.linalg.solve(Z.T @ Z + P, Z.T @ y)
 
 
-def slope(x, y):
-    x = x - x.mean()
-    d = (x * x).sum()
-    return float((x * (y - y.mean())).sum() / d) if d > 0 else float("nan")
+def demean(x, by):
+    x = x.copy()
+    for ix in by.values():
+        x[ix] -= x[ix].mean()
+    return x
 
 
-def test(R, which):
-    """which: 0 value synergy, 1 damage synergy. Returns the slope report for both outcomes."""
+def test(R, which, lam=5.0, boot=400):
+    """which: 0 value, 1 damage. y (within champion) ~ each held augment's own real effect (pooled over champions,
+    ridge) + S1 (sum of the simulator's single-augment gains, champion-specific) + S2 (sum of its pair synergies).
+    S1 matters: without it, S2 also picks up how far the simulator's single-augment values are off (an augment the
+    simulator rates high tends to have more synergies), which pulled the first version's slope negative."""
     cells = load(CELLS)
-    R = [r for r in R if str(r["champ"]) in cells]  # champions simulated so far
-    S = np.zeros(len(R))
-    covered = 0
+    R = [r for r in R if "_singles" in cells.get(str(r["champ"]), {})]
+    S1, S2, covered = np.zeros(len(R)), np.zeros(len(R)), 0
     for i, r in enumerate(R):
-        c = cells.get(str(r["champ"])) or {}
+        c = cells[str(r["champ"])]
         ks = [k for k in r["augs"] if k in MODELED]
+        S1[i] = sum(c["_singles"][k][which] for k in ks if k in c["_singles"])
         for a, b in itertools.combinations(ks, 2):
             v = c.get(f"{a}+{b}")
             if v is not None:
-                S[i] += v[which]
+                S2[i] += v[which]
                 covered += 1
+    champ = np.array([r["champ"] for r in R])
+    by = {c: np.where(champ == c)[0] for c in np.unique(champ)}
     X, keys = design(R)
+    S1, S2 = demean(S1, by), demean(S2, by)
+    Z = np.column_stack([X, S1, S2])
     games = np.array([r["game"] for r in R])
     ug = np.unique(games)
     gidx = {g: np.where(games == g)[0] for g in ug}
-    champ = np.array([r["champ"] for r in R])
-    # S demeaned within champion too: the test is between players of the same champion
-    Sd = S.copy()
-    for c in np.unique(champ):
-        m = champ == c
-        Sd[m] -= Sd[m].mean()
-    rep = {"players": len(R), "pairs_covered": covered, "augments_in_model": len(keys), "S_sd": round(float(Sd.std()), 4)}
-    # Frisch-Waugh: the synergy predictor is cleaned of the augments' own effects as well, so the slope is S's effect
-    # given which augments were held (an augment with many synergies would otherwise lend S its own effect).
-    Sd = residual(X, Sd)
     rnd = np.random.default_rng(7)
-    by_champ = {c: np.where(champ == c)[0] for c in np.unique(champ)}
+    rep = {"players": len(R), "pairs_covered": covered, "augments_in_model": len(keys), "lambda": lam,
+           "S1_sd": round(float(S1.std()), 4), "S2_sd": round(float(S2.std()), 4)}
     for out in ("share_z", "win_z"):
-        y = np.array([r[out] for r in R])
-        res = residual(X, y)
-        b = slope(Sd, res)
-        boots = []
-        for _ in range(400):
-            pick = np.concatenate([gidx[g] for g in rnd.choice(ug, len(ug))])
-            boots.append(slope(Sd[pick], res[pick]))
+        y = demean(np.array([r[out] for r in R]), by)
+        b = fit(Z, y, 2, lam)
+        bs = []
+        for _ in range(boot):
+            p = np.concatenate([gidx[g] for g in rnd.choice(ug, len(ug))])
+            bs.append(fit(Z[p], y[p], 2, lam)[-2:])
+        bs = np.array(bs)
         perm = []
-        for _ in range(400):
-            Sp = Sd.copy()
-            for c, ix in by_champ.items():
-                Sp[ix] = Sd[rnd.permutation(ix)]
-            perm.append(slope(Sp, res))
-        lo, hi = np.percentile(boots, [2.5, 97.5])
-        p = float((np.sum(np.abs(perm) >= abs(b)) + 1) / (len(perm) + 1))
-        # top decile of predicted synergy vs the rest, in residual z
-        q = np.quantile(Sd, 0.9)
-        top = res[Sd >= q].mean() - res[Sd < q].mean()
-        rep[out] = {"slope": round(b, 3), "lo": round(float(lo), 3), "hi": round(float(hi), 3), "perm_p": round(p, 4),
-                    "top_decile_gap": round(float(top), 3)}
+        for _ in range(200):
+            S2p = S2.copy()
+            for ix in by.values():
+                S2p[ix] = S2[rnd.permutation(ix)]
+            perm.append(fit(np.column_stack([X, S1, S2p]), y, 2, lam)[-1])
+        p = float((np.sum(np.abs(perm) >= abs(b[-1])) + 1) / (len(perm) + 1))
+        lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
+        rep[out] = {"single_slope": round(float(b[-2]), 3), "single_lo": round(float(lo[0]), 3), "single_hi": round(float(hi[0]), 3),
+                    "pair_slope": round(float(b[-1]), 3), "pair_lo": round(float(lo[1]), 3), "pair_hi": round(float(hi[1]), 3),
+                    "perm_p": round(p, 4), "pair_vs_single": round(float(b[-1] / b[-2]), 3) if b[-2] else None}
     return rep
 
 
@@ -215,8 +215,10 @@ def main():
         return
     zscore_within(R, "share")
     zscore_within(R, "win")
-    out = {"note": "Aggregates only. Slope of what a player's augments alone don't explain on the simulator's summed pair synergy "
-                   "(within champion). share = log team damage share, win = win; both z within champion.",
+    out = {"note": "Aggregates only. Within champion: real outcome ~ each augment's own pooled real effect + the simulator's summed "
+                   "single-augment gains (single) + its summed pair synergies (pair). pair_vs_single = how much of a simulated "
+                   "pair synergy shows up in real games, relative to a simulated single-augment gain. share = log team damage share, "
+                   "win = win; both z within champion.",
            "value": test(R, 0), "damage": test(R, 1)}
     json.dump(out, open(OUT, "w"), indent=1)
     print(json.dumps(out, indent=1))

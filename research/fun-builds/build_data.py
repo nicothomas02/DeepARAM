@@ -33,6 +33,13 @@ PAIRS_FILE = os.path.join(C.ROOT, "research/augment-pairs/pairs.json")
 PAIRS = json.load(open(PAIRS_FILE))["champions"] if os.path.exists(PAIRS_FILE) else {}
 # The build engine's tier odds (web/src/lib/engine/build-engine.ts TIER_ODDS.later, archive since 16.21, Nico approved
 # 2026-11-24) and cards a screen can show (3 offered + one reroll each).
+# Real-game calibration of simulated pair synergy (research/augment-pairs/archive_check.py, archived games): the share of
+# a simulated synergy that shows up in real damage shares, relative to a simulated single-augment gain. 2026-12-01:
+# 0.37 (95% interval of the pair slope touches zero), so the site shows synergies at about a third of the simulator's.
+_CHECK = os.path.join(C.ROOT, "research/augment-pairs/archive_check.json")
+KAPPA = 0.37
+if os.path.exists(_CHECK):
+    KAPPA = max(0.0, min(1.0, json.load(open(_CHECK))["damage"]["share_z"]["pair_vs_single"] or 0.0))
 TIER_LATER = {"gold": 0.453, "prismatic": 0.25, "silver": 0.296}
 SCREENS, SCREEN_DRAWS = 4, 6
 
@@ -90,7 +97,9 @@ def main():
                          "verdict": b.get("verdict", "").split(", ")[0] if d.get("own_style") else "unrated",
                          "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": False,
                          "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01],
-                         "synergy": round(100 * (math.exp(pr["synergy"]) - 1)), "synergyLow": round(100 * (math.exp(pr["lo"]) - 1)),
+                         # value beyond the two alone, %, calibrated to real games (KAPPA); synergySim = the simulator's own
+                         "synergy": round(100 * (math.exp(KAPPA * pr["synergy"]) - 1)), "synergyLow": round(100 * (math.exp(KAPPA * pr["lo"]) - 1)),
+                         "synergySim": round(100 * (math.exp(pr["synergy"]) - 1)),
                          "ifOnly": {str(aug_id(x)): round(v["mean"], 1) for x, v in only.items() if v},
                          "bothOffered": both_offered(d["champion"], *th.split("+"))})
         rows.sort(key=lambda r: -r["best"])
