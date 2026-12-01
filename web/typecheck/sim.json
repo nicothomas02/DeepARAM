@@ -14,6 +14,7 @@
   "include": [
     "sim.d.ts",
     "../../simulator/viewer/i18n.js",
+    "../../simulator/viewer/game-camera.js",
     "../../simulator/viewer/clips.js",
     "../../simulator/viewer/effects3d.js",
     "../../simulator/viewer/models3d.js",

@@ -50,7 +50,13 @@ add_subdirectory(engine)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../simulator ${CMAKE_CURRENT_BINARY_DIR}/simulator EXCLUDE_FROM_ALL)
 # Its data, note-stripped as the site's WebAssembly build embeds it (MAYHEM_EMBED), next to the programs.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+# Required files, then the ones newer simulator builds read when present (SimReview::data_files, same order).
 set(SIM_DATA_NAMES mayhem_rules champions items augments augment_pools cn_enemy_pool combos headliners)
+foreach(f onhit_effects targetability)
+  if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../../simulator/data/${f}.json)
+    list(APPEND SIM_DATA_NAMES ${f})
+  endif()
+endforeach()
 set(SIM_DATA_DIR ${CMAKE_CURRENT_BINARY_DIR}/simdata)
 set(SIM_DATA_IN "")
 set(SIM_DATA_OUT "")
@@ -88,7 +94,11 @@ target_link_libraries(bridge_test PRIVATE deeparam_core)
 add_test(NAME bridge COMMAND bridge_test)
 add_executable(sim_review_test tests/sim_review_test.cpp)
 target_link_libraries(sim_review_test PRIVATE deeparam_core)
-target_compile_definitions(sim_review_test PRIVATE SIM_DATA="${SIM_DATA_DIR}")
+# The site's WebAssembly build's file list (MAYHEM_EMBED): the test fails when the simulator reads a file the app
+# doesn't know about.
+file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/../../simulator/CMakeLists.txt SIM_EMBED_LINE REGEX "set\\(MAYHEM_EMBED ")
+string(REGEX REPLACE ".*set\\(MAYHEM_EMBED ([^)]*)\\).*" "\\1" SIM_EMBED "${SIM_EMBED_LINE}")
+target_compile_definitions(sim_review_test PRIVATE SIM_DATA="${SIM_DATA_DIR}" SIM_EMBED="${SIM_EMBED}")
 add_test(NAME sim_review COMMAND sim_review_test)
 
 # The screen readers (stage B): rules and tests build everywhere; capture and OCR on Windows.
