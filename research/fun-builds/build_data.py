@@ -4,7 +4,7 @@ playstyles card). Estimated (simulator); every number is relative to the champio
 
     python3 research/fun-builds/build_data.py [OUT_DIR] [web/src/data/fun-builds.json]
 """
-import glob, json, os, sys
+import glob, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ceiling as C
 
@@ -29,6 +29,30 @@ def cues(st):
     return out
 
 
+PAIRS_FILE = os.path.join(C.ROOT, "research/augment-pairs/pairs.json")
+PAIRS = json.load(open(PAIRS_FILE))["champions"] if os.path.exists(PAIRS_FILE) else {}
+# The build engine's tier odds (web/src/lib/engine/build-engine.ts TIER_ODDS.later, archive since 16.21, Nico approved
+# 2026-11-24) and cards a screen can show (3 offered + one reroll each).
+TIER_LATER = {"gold": 0.453, "prismatic": 0.25, "silver": 0.296}
+SCREENS, SCREEN_DRAWS = 4, 6
+
+
+def both_offered(champ, a, b):
+    """Share of games (0-1) whose four augment screens show both augments of a pair at some point, with an even draw
+    from the champion's Mayhem pool at each tier (estimated; ignores offer weights and headliners)."""
+    pool = C.POOL.get(str(C.CID[champ])) or []
+    size = {}
+    for x in pool:
+        r = C.AUGS.get(x, {}).get("rarity")
+        if r: size[r] = size.get(r, 0) + 1
+    def seen(x):
+        r = C.AUGS.get(x, {}).get("rarity")
+        if not r or not size.get(r): return 0.0
+        p = TIER_LATER.get(r, 0) * min(1.0, SCREEN_DRAWS / size[r])
+        return 1 - (1 - p) ** SCREENS
+    return round(seen(a) * seen(b), 3)
+
+
 def main():
     champs, patch = {}, None
     for f in sorted(glob.glob(os.path.join(SRC, "*.json"))):
@@ -50,6 +74,25 @@ def main():
                          "bestLow": round(st["p95_lo"], 1), "wins": round(st["win_share"], 3), "verdict": b.get("verdict", "").split(", ")[0] if d.get("own_style") else "unrated",
                          "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": same >= 4 or k == d.get("own_style"),
                          "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01]})
+        # Combo playstyles (research/augment-pairs): a fun:a+b theme build, with what it's worth when only one of the
+        # pair shows up (the risk of building toward it) and how often a game offers both.
+        pairs = {f"{r['a']}+{r['b']}": r for r in (PAIRS.get(d["champion"]) or {}).get("pairs", [])}
+        for k, b in d["builds"].items():
+            st = b.get("vs_usual_best")
+            th = k.split(":", 1)[1] if k.startswith("fun:") else ""
+            if not st or th not in pairs: continue
+            pr = pairs[th]
+            only = {x: d["builds"].get(f"only:{x}|{th}", {}).get("vs_usual_best") for x in th.split("+")}
+            rows.append({"style": "combo", "combo": [aug_id(x) for x in th.split("+")],
+                         "items": [item_id(x) for x in b["items"]], "augments": [aug_id(x) for x in b["augments"]],
+                         "anvils": [STAT[x] for x in b["anvils"]], "mean": round(st["mean"], 1), "best": round(st["p95"], 1),
+                         "bestLow": round(st["p95_lo"], 1), "wins": round(st["win_share"], 3),
+                         "verdict": b.get("verdict", "").split(", ")[0] if d.get("own_style") else "unrated",
+                         "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": False,
+                         "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01],
+                         "synergy": round(100 * (math.exp(pr["synergy"]) - 1)), "synergyLow": round(100 * (math.exp(pr["lo"]) - 1)),
+                         "ifOnly": {str(aug_id(x)): round(v["mean"], 1) for x, v in only.items() if v},
+                         "bothOffered": both_offered(d["champion"], *th.split("+"))})
         rows.sort(key=lambda r: -r["best"])
         champs[d["champion"]] = {"id": C.CID[d["champion"]], "role": d["role"], "noise": round(d["noise_floor_p95"], 1),
                                  "usual": {"items": [item_id(x) for x in ub["items"]], "augments": [aug_id(x) for x in ub["augments"]], "anvils": [STAT[x] for x in ub["anvils"]]},

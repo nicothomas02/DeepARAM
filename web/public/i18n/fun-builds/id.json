@@ -37,5 +37,9 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "Build terbaik tiap gaya bermain di simulator, dibandingkan dengan gaya bermain biasa sang champion. Keduanya mendapat item terbaik, augment terbaik, dan dua anvil stat. Matchup terbaik: 5% tim lawan yang paling cocok untuk build itu.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Build di luar meta yang kalah secara rata-rata, tetapi dengan augment, anvil, dan lawan yang tepat bisa menyamai atau mengalahkan build biasa dalam kondisi terbaiknya. Matchup terbaik: 5% tim lawan yang paling cocok untuk build itu.",
  "Not compared": "Tidak dibandingkan",
- "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulator tidak bisa menyetel build biasa dengan cara yang sama, jadi tidak ada pembanding yang setara"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulator tidak bisa menyetel build biasa dengan cara yang sama, jadi tidak ada pembanding yang setara",
+ "Combo": "Kombo",
+ "Synergy": "Sinergi",
+ "Both offered": "Keduanya ditawarkan",
+ "Only": "Hanya"
 }

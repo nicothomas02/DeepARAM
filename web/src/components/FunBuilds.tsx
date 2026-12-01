@@ -21,7 +21,7 @@ export default function FunBuilds({ rows }: { rows: (FunStyle & { alias: string;
         </span>
       </p>
       {rows.map((r) => (
-        <div className="fb-champ" key={`${r.alias}-${r.style}`}>
+        <div className="fb-champ" key={`${r.alias}-${r.key}`}>
           <Link href={`/champions/${r.alias}#more-playstyles`} className="fb-who">
             <img src={`/icons/champions/${r.alias}.webp`} alt="" width={36} height={36} loading="lazy" />
             <Name kind="champions" id={r.alias}>

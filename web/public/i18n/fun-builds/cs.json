@@ -37,5 +37,9 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "Nejlepší build každého herního stylu v simulátoru ve srovnání s obvyklým herním stylem šampiona. Oba dostanou nejlepší předměty, augmenty a dvě kovadliny statistik. Nejlepší souboje: 5 % nepřátelských týmů, které buildu sedí nejvíc.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Buildy mimo metu, které v průměru prohrávají, ale se správnými augmenty, kovadlinami a soupeři vyrovnají nebo překonají obvyklý build v jeho nejlepší podobě. Nejlepší souboje: 5 % nepřátelských týmů, které buildu sedí nejvíc.",
  "Not compared": "Nesrovnáno",
- "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulátor nedokáže obvyklý build vyladit stejným způsobem, takže není s čím srovnatelným porovnat"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simulátor nedokáže obvyklý build vyladit stejným způsobem, takže není s čím srovnatelným porovnat",
+ "Combo": "Kombinace",
+ "Synergy": "Synergie",
+ "Both offered": "Nabídnuty obě",
+ "Only": "Jen"
 }

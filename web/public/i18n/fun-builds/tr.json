@@ -37,5 +37,9 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "Her oyun tarzının simülatördeki en iyi dizilimi, şampiyonun olağan oyun tarzıyla karşılaştırmalı. İkisi de en iyi eşyalarını, güçlendirmelerini ve iki istatistik örsünü alır. En iyi eşleşmeler: dizilime en çok uyan %5'lik rakip takımlar.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Ortalamada kaybeden ama doğru güçlendirmeler, örsler ve rakiplerle olağan dizilimin en iyi hâline yetişen ya da onu geçen meta dışı dizilimler. En iyi eşleşmeler: dizilime en çok uyan %5'lik rakip takımlar.",
  "Not compared": "Karşılaştırılmadı",
- "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simülatör olağan dizilimi aynı şekilde ayarlayamıyor, bu yüzden denk bir karşılaştırma yok"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Simülatör olağan dizilimi aynı şekilde ayarlayamıyor, bu yüzden denk bir karşılaştırma yok",
+ "Combo": "Kombo",
+ "Synergy": "Sinerji",
+ "Both offered": "İkisi de sunulur",
+ "Only": "Sadece"
 }

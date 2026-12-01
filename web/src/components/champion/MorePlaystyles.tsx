@@ -28,7 +28,7 @@ export default function MorePlaystyles({ styles }: { styles: FunStyle[] }) {
         </T>
       </p>
       {styles.map((s) => (
-        <FunStyleRow key={s.style} s={s} />
+        <FunStyleRow key={s.key} s={s} />
       ))}
     </section>
   );

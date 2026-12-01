@@ -37,5 +37,9 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "各プレイスタイルのシミュレーター上の最強ビルドをチャンピオンの通常のプレイスタイルと比較。どちらも最適なアイテム、オーグメントとステータスアンビル2つを持ちます。得意な対面：ビルドに最も合う上位5%の敵チーム。",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "平均では負けるものの、合うオーグメント・アンビル・敵チームがそろえば通常ビルドの最高時に並ぶか上回るメタ外ビルド。得意な対面：ビルドに最も合う上位5%の敵チーム。",
  "Not compared": "比較なし",
- "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "シミュレーターは通常ビルドを同じ方法で最適化できないため、同条件で比較できるものがありません"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "シミュレーターは通常ビルドを同じ方法で最適化できないため、同条件で比較できるものがありません",
+ "Combo": "コンボ",
+ "Synergy": "シナジー",
+ "Both offered": "両方提示",
+ "Only": "片方のみ"
 }

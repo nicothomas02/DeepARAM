@@ -100,12 +100,13 @@ def simulate(R, jobs):
             print("skipped", champ, err, file=sys.stderr)
             return c, None
 
+    os.makedirs(os.path.dirname(CELLS), exist_ok=True)
     with ThreadPoolExecutor(jobs) as ex:
         for c, out in ex.map(one, sorted(want)):
             if out is not None:
                 cells[str(c)] = out
-    os.makedirs(os.path.dirname(CELLS), exist_ok=True)
-    json.dump(cells, open(CELLS, "w"))
+                json.dump(cells, open(CELLS + ".tmp", "w"))  # saved as it goes, so the test can run on a part
+                os.replace(CELLS + ".tmp", CELLS)
     print(f"{len(cells)} champions -> {CELLS}", file=sys.stderr)
 
 
@@ -150,6 +151,7 @@ def slope(x, y):
 def test(R, which):
     """which: 0 value synergy, 1 damage synergy. Returns the slope report for both outcomes."""
     cells = load(CELLS)
+    R = [r for r in R if str(r["champ"]) in cells]  # champions simulated so far
     S = np.zeros(len(R))
     covered = 0
     for i, r in enumerate(R):
