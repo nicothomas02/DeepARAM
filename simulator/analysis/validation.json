@@ -1,38 +1,38 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.663,
+  "rho": 0.66,
   "n": 173,
   "ci95": [
-   0.553,
-   0.749
+   0.545,
+   0.746
   ]
  },
  "taken_vs_tank_share": {
-  "rho": 0.851,
+  "rho": 0.858,
   "n": 173,
   "ci95": [
-   0.791,
-   0.891
+   0.8,
+   0.896
   ]
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.676,
+   "rho": 0.674,
    "n": 173,
    "ci95": [
-    0.567,
-    0.761
+    0.562,
+    0.76
    ]
   },
-  "r2_log": 0.739,
+  "r2_log": 0.736,
   "calibration_slope": 0.984,
-  "mae_points": 1.64,
-  "dps_coefficient": 0.26,
+  "mae_points": 1.65,
+  "dps_coefficient": 0.255,
   "bins": [
    {
     "n": 34,
-    "predicted": 13.42,
+    "predicted": 13.41,
     "real": 14.03,
     "real_ci95": [
      12.67,
@@ -41,38 +41,38 @@
    },
    {
     "n": 35,
-    "predicted": 18.4,
-    "real": 18.83,
+    "predicted": 18.45,
+    "real": 18.84,
     "real_ci95": [
      17.99,
-     19.66
+     19.68
     ]
    },
    {
     "n": 34,
     "predicted": 19.99,
-    "real": 20.39,
+    "real": 20.44,
     "real_ci95": [
-     19.83,
-     20.95
+     19.91,
+     20.97
     ]
    },
    {
     "n": 35,
-    "predicted": 21.19,
-    "real": 21.47,
+    "predicted": 21.2,
+    "real": 21.39,
     "real_ci95": [
-     20.99,
-     21.94
+     20.86,
+     21.91
     ]
    },
    {
     "n": 35,
-    "predicted": 22.57,
-    "real": 21.37,
+    "predicted": 22.51,
+    "real": 21.39,
     "real_ci95": [
-     20.71,
-     22.02
+     20.75,
+     22.04
     ]
    }
   ]
@@ -94,44 +94,44 @@
    "role": "assassin",
    "n": 17,
    "within": {
-    "rho": 0.316,
+    "rho": 0.37,
     "n": 17,
     "ci95": [
-     -0.216,
-     0.754
+     -0.181,
+     0.741
     ]
    },
-   "raw_bias": 0.132,
-   "raw_bias_se": 0.049,
-   "resid_sd": 0.076
+   "raw_bias": 0.125,
+   "raw_bias_se": 0.048,
+   "resid_sd": 0.072
   },
   {
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.385,
+    "rho": 0.331,
     "n": 50,
     "ci95": [
-     0.079,
-     0.627
+     0.011,
+     0.586
     ]
    },
-   "raw_bias": 0.107,
-   "raw_bias_se": 0.036,
-   "resid_sd": 0.098
+   "raw_bias": 0.123,
+   "raw_bias_se": 0.037,
+   "resid_sd": 0.101
   },
   {
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.39,
+    "rho": 0.392,
     "n": 35,
     "ci95": [
-     0.058,
-     0.682
+     0.061,
+     0.685
     ]
    },
-   "raw_bias": -0.098,
+   "raw_bias": -0.117,
    "raw_bias_se": 0.044,
    "resid_sd": 0.119
   },
@@ -139,16 +139,16 @@
    "role": "marksman",
    "n": 29,
    "within": {
-    "rho": 0.014,
+    "rho": 0.026,
     "n": 29,
     "ci95": [
-     -0.414,
-     0.432
+     -0.377,
+     0.426
     ]
    },
-   "raw_bias": 0.157,
-   "raw_bias_se": 0.062,
-   "resid_sd": 0.095
+   "raw_bias": 0.169,
+   "raw_bias_se": 0.063,
+   "resid_sd": 0.096
   },
   {
    "role": "support",
@@ -161,24 +161,24 @@
      0.915
     ]
    },
-   "raw_bias": -0.328,
-   "raw_bias_se": 0.098,
-   "resid_sd": 0.245
+   "raw_bias": -0.344,
+   "raw_bias_se": 0.099,
+   "resid_sd": 0.246
   },
   {
    "role": "tank",
    "n": 24,
    "within": {
-    "rho": 0.594,
+    "rho": 0.611,
     "n": 24,
     "ci95": [
-     0.225,
-     0.848
+     0.24,
+     0.857
     ]
    },
-   "raw_bias": -0.431,
-   "raw_bias_se": 0.058,
-   "resid_sd": 0.119
+   "raw_bias": -0.438,
+   "raw_bias_se": 0.06,
+   "resid_sd": 0.118
   }
  ],
  "underrated": [
@@ -186,9 +186,9 @@
    "champion": "Morgana",
    "role": "support",
    "residual": 0.42,
-   "factor": 1.52,
+   "factor": 1.53,
    "real_share": 17.9,
-   "sim_dps": 267
+   "sim_dps": 266
   },
   {
    "champion": "Thresh",
@@ -201,10 +201,18 @@
   {
    "champion": "Seraphine",
    "role": "support",
-   "residual": 0.28,
-   "factor": 1.32,
+   "residual": 0.29,
+   "factor": 1.33,
    "real_share": 18.1,
    "sim_dps": 479
+  },
+  {
+   "champion": "Lillia",
+   "role": "fighter",
+   "residual": 0.24,
+   "factor": 1.27,
+   "real_share": 23.3,
+   "sim_dps": 388
   },
   {
    "champion": "Swain",
@@ -215,49 +223,41 @@
    "sim_dps": 245
   },
   {
-   "champion": "Lillia",
-   "role": "fighter",
-   "residual": 0.23,
-   "factor": 1.26,
-   "real_share": 23.3,
-   "sim_dps": 388
-  },
-  {
    "champion": "Sion",
    "role": "tank",
    "residual": 0.23,
-   "factor": 1.25,
+   "factor": 1.26,
    "real_share": 20.6,
    "sim_dps": 255
   },
   {
    "champion": "Rumble",
    "role": "fighter",
-   "residual": 0.22,
-   "factor": 1.25,
+   "residual": 0.23,
+   "factor": 1.26,
    "real_share": 24.1,
-   "sim_dps": 453
-  },
-  {
-   "champion": "Sona",
-   "role": "support",
-   "residual": 0.22,
-   "factor": 1.25,
-   "real_share": 11.0,
-   "sim_dps": 87
+   "sim_dps": 456
   },
   {
    "champion": "Hecarim",
    "role": "fighter",
    "residual": 0.22,
-   "factor": 1.24,
+   "factor": 1.25,
    "real_share": 23.2,
    "sim_dps": 399
   },
   {
+   "champion": "Sona",
+   "role": "support",
+   "residual": 0.22,
+   "factor": 1.24,
+   "real_share": 11.0,
+   "sim_dps": 87
+  },
+  {
    "champion": "Mel",
    "role": "mage",
-   "residual": 0.17,
+   "residual": 0.16,
    "factor": 1.18,
    "real_share": 20.5,
    "sim_dps": 284
@@ -315,26 +315,26 @@
   {
    "champion": "Braum",
    "role": "tank",
-   "residual": -0.26,
+   "residual": -0.27,
    "factor": 0.77,
    "real_share": 11.8,
-   "sim_dps": 176
-  },
-  {
-   "champion": "Kayle",
-   "role": "marksman",
-   "residual": -0.23,
-   "factor": 0.8,
-   "real_share": 18.8,
-   "sim_dps": 897
+   "sim_dps": 182
   },
   {
    "champion": "MonkeyKing",
    "role": "fighter",
-   "residual": -0.21,
-   "factor": 0.81,
+   "residual": -0.22,
+   "factor": 0.8,
    "real_share": 18.3,
-   "sim_dps": 790
+   "sim_dps": 880
+  },
+  {
+   "champion": "Kayle",
+   "role": "marksman",
+   "residual": -0.22,
+   "factor": 0.8,
+   "real_share": 18.8,
+   "sim_dps": 897
   },
   {
    "champion": "Yuumi",
@@ -346,7 +346,7 @@
   }
  ],
  "patch": "16.23",
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "trials": 300,
  "bootstrap": 2000,
  "history": [
@@ -576,13 +576,13 @@
   }
  ],
  "history_current": {
-  "spearman": 0.663,
+  "spearman": 0.66,
   "ci95": [
-   0.553,
-   0.749
+   0.545,
+   0.746
   ],
-  "role_adjusted": 0.676,
-  "taken": 0.851,
+  "role_adjusted": 0.674,
+  "taken": 0.858,
   "n": 173
  }
 }

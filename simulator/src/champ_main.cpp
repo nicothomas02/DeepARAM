@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <mutex>
 #include <sstream>
@@ -38,6 +39,10 @@ Usage: mayhem_sim [options]
   --all               find the best build for every champion and compare with
                       real-game damage shares
   --kit NAME          show what the simulator read from a champion's abilities
+  --sheet             with --champ, --items, --augs (and --set level=N): the stat sheet at the start of a
+                      fight as JSON, named as Live Client Data's championStats (tools/stat_check.py)
+  --sheets FILE       the same for many builds: one JSON object per line, {"champ", "level", "items",
+                      "augs"}, answered with one sheet per line ("-" reads standard input)
   --any-items         search every item, not just ones that fit the champion
   --search MODE       quick (the default) or smart: a wider search of items and
                       augments together that races the builds and keeps the best,
@@ -115,6 +120,22 @@ std::string buildJson(const Build& b) {
 }
 
 std::string summaryJson(const Summary& s);
+
+std::string sheetJson(const StatSheet& o) {
+    char buf[1024];
+    std::snprintf(buf, sizeof buf,
+                  "{\"level\": %d, \"attackDamage\": %.2f, \"bonusAttackDamage\": %.2f, \"abilityPower\": %.2f, "
+                  "\"attackSpeed\": %.4f, \"critChance\": %.4f, \"critDamage\": %.2f, \"maxHealth\": %.1f, "
+                  "\"armor\": %.2f, \"magicResist\": %.2f, \"abilityHaste\": %.2f, \"physicalLethality\": %.2f, "
+                  "\"armorPenetrationPercent\": %.4f, \"magicPenetrationFlat\": %.2f, "
+                  "\"magicPenetrationPercent\": %.4f, \"lifeSteal\": %.4f, \"omnivamp\": %.4f, "
+                  "\"moveSpeed\": %.1f, \"resourceMax\": %.1f}",
+                  o.level, o.attackDamage, o.bonusAttackDamage, o.abilityPower, o.attackSpeed, o.critChance,
+                  o.critDamage, o.maxHealth, o.armor, o.magicResist, o.abilityHaste, o.physicalLethality,
+                  o.armorPenetrationPercent, o.magicPenetrationFlat, o.magicPenetrationPercent, o.lifeSteal, o.omnivamp,
+                  o.moveSpeed, o.resourceMax);
+    return buf;
+}
 
 std::string num(double v) {
     char buf[32];
@@ -310,7 +331,8 @@ double spearman(std::vector<double> a, std::vector<double> b) {
 }  // namespace
 
 int mayhem::cliMain(int argc, char** argv) {
-    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName;
+    std::string rulesPath = MAYHEM_DEFAULT_RULES, gameDir, champName, kitName, sheetsPath;
+    bool sheet = false;
     std::vector<std::string> items, augs;
     bool all = false, asJson = false, list = false, customBuild = false, anyItems = false, smartSearch = false, teamMode = false;
     bool anyAugments = false;
@@ -338,6 +360,8 @@ int mayhem::cliMain(int argc, char** argv) {
         else if (a == "--game-data") gameDir = next();
         else if (a == "--champ") champName = next();
         else if (a == "--kit") kitName = next();
+        else if (a == "--sheet") sheet = true;
+        else if (a == "--sheets") sheetsPath = next();
         else if (a == "--items") { items = splitList(next()); customBuild = true; }
         else if (a == "--augs") augs = splitList(next());
         else if (a == "--all") all = true;
@@ -510,7 +534,41 @@ int mayhem::cliMain(int argc, char** argv) {
         return 0;
     }
 
+    if (!sheetsPath.empty()) {
+        // One stat sheet per request line; a bad line answers {"error": ...} so the lines stay aligned.
+        std::ifstream file;
+        if (sheetsPath != "-") {
+            file.open(sheetsPath);
+            if (!file) { simio::err() << "cannot read " << sheetsPath << "\n"; return 1; }
+        }
+        std::istream& in = sheetsPath == "-" ? std::cin : file;
+        for (std::string line; std::getline(in, line);) {
+            if (line.find_first_not_of(" \t\r") == std::string::npos) continue;
+            try {
+                const json::Value q = json::parse(line);
+                const ChampionKit* c = lib.find(q["champ"].asString());
+                if (!c) throw std::runtime_error("unknown champion " + q["champ"].asString());
+                Build b;
+                for (const auto& v : q["items"].arr) b.items.push_back(v.asString());
+                for (const auto& v : q["augs"].arr) b.augments.push_back(v.asString());
+                Scenario sc = lib.scenarioFor(*c);
+                if (q.has("level")) sc.level = std::clamp(static_cast<int>(q["level"].asNumber(18)), 1, 18);
+                simio::printf("%s\n", sheetJson(statSheet(lib, *c, b, sc)).c_str());
+            } catch (const std::exception& e) {
+                simio::printf("{\"error\": %s}\n", jsonStr(e.what()).c_str());
+            }
+        }
+        return 0;
+    }
+
     try {
+        if (sheet) {
+            const ChampionKit* c = lib.find(champName);
+            if (!c) { simio::err() << "--sheet needs --champ (a known champion)\n"; return 2; }
+            simio::printf("{\"champion\": %s, \"build\": %s, \"sheet\": %s}\n", jsonStr(c->id).c_str(),
+                          buildJson(Build{items, augs}).c_str(), sheetJson(statSheet(lib, *c, Build{items, augs}, lib.scenarioFor(*c))).c_str());
+            return 0;
+        }
         if (!champName.empty()) {
             const ChampionKit* c = lib.find(champName);
             if (!c) { simio::err() << "unknown champion " << champName << "\n"; return 2; }
