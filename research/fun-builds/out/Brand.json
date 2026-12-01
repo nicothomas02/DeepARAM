@@ -61,12 +61,12 @@
     "eureka": 0.1241
    },
    "vs_usual_best": {
-    "mean": -52.5162665739216,
-    "p95": -48.095898859081096,
-    "p95_lo": -48.88654007362321,
-    "p95_hi": -46.052470521033094,
-    "p50": -52.48210264511142,
-    "p5": -56.92445239159589,
+    "mean": -52.02328817797079,
+    "p95": -47.94172062904718,
+    "p95_lo": -48.9740131938623,
+    "p95_hi": -46.01633269283558,
+    "p50": -52.169529123113634,
+    "p5": -56.92200395210973,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 1409.8100000000002,
-    "damage": 15356.533333333333,
-    "alive": 10.904666666666666,
-    "healing": 1426.2833333333333,
+    "dps": 1424.5816666666665,
+    "damage": 15593.65,
+    "alive": 10.961166666666665,
+    "healing": 1430.15,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 4474.966666666666
+    "mitigated": 4493.116666666667
    },
    "theme": null,
    "approx_augments": [],
@@ -109,10 +109,10 @@
     "rabadons"
    ],
    "augments": [
-    "skilled_sniper",
-    "back_to_basics",
-    "hand_of_baron",
-    "jeweled_gauntlet"
+    "ultimate_awakening",
+    "cruelty",
+    "thread_the_needle",
+    "hand_of_baron"
    ],
    "anvils": [
     "shard_g_mpen",
@@ -128,10 +128,10 @@
      "Rabadon's Deathcap"
     ],
     "augments": [
-     "Skilled Sniper",
-     "Back To Basics",
-     "Hand of Baron",
-     "Jeweled Gauntlet"
+     "Ultimate Awakening",
+     "Cruelty",
+     "Thread the Needle",
+     "Hand of Baron"
     ],
     "anvils": [
      "Magic Penetration shard (Gold)",
@@ -148,26 +148,26 @@
     "rabadons": 0.3449
    },
    "aug_pick": {
-    "skilled_sniper": 0.0593,
-    "back_to_basics": 0.0089,
-    "hand_of_baron": 0.0043,
-    "jeweled_gauntlet": 0.0818
+    "ultimate_awakening": 0.0323,
+    "cruelty": 0.0047,
+    "thread_the_needle": 0.0387,
+    "hand_of_baron": 0.0043
    },
    "vs_usual_best": {
-    "mean": -22.76309187422103,
-    "p95": -9.812721857276918,
-    "p95_lo": -12.348090996390615,
-    "p95_hi": -8.423689267087564,
-    "p50": -25.48272521795285,
-    "p5": -32.761031927872175,
+    "mean": -19.965950141442093,
+    "p95": -12.92209831945973,
+    "p95_lo": -13.579358163149324,
+    "p95_hi": -11.705788164753184,
+    "p50": -20.322468391137928,
+    "p5": -25.136017410228504,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3267.13,
-     "armor": 111.17,
-     "mr": 61.7,
-     "phys": 0.47,
-     "cc": 1.67,
+     "hp": 3152.67,
+     "armor": 125.41,
+     "mr": 68.6,
+     "phys": 0.67,
+     "cc": 1.47,
      "size": 3.0
     },
     "all_situations": {
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 2292.65,
-    "damage": 21644.2,
-    "alive": 9.476333333333335,
+    "dps": 2374.3033333333337,
+    "damage": 22671.45,
+    "alive": 9.558166666666667,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 3474.6
+    "mitigated": 3516.25
    },
    "theme": null,
    "approx_augments": [],

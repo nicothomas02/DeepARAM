@@ -61,20 +61,20 @@
     "warlock_juicebox": 0.0863
    },
    "vs_usual_best": {
-    "mean": -70.37864895700226,
-    "p95": -64.72307264124687,
-    "p95_lo": -65.21811245646045,
-    "p95_hi": -64.01901901901901,
-    "p50": -70.5403834979663,
-    "p5": -76.77603589952795,
+    "mean": -70.12441777623145,
+    "p95": -64.44514468777899,
+    "p95_lo": -64.95846929694453,
+    "p95_hi": -63.943943943943935,
+    "p50": -70.16850668216154,
+    "p5": -76.60120053616178,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3245.8,
-     "armor": 134.38,
-     "mr": 75.5,
-     "phys": 0.67,
-     "cc": 1.6,
+     "hp": 3861.5,
+     "armor": 134.34,
+     "mr": 77.38,
+     "phys": 0.63,
+     "cc": 1.67,
      "size": 3.0
     },
     "all_situations": {
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 559.4783333333332,
-    "damage": 5573.716666666666,
-    "alive": 9.950833333333332,
-    "healing": 917.15,
+    "dps": 564.3183333333333,
+    "damage": 5617.85,
+    "alive": 9.943166666666666,
+    "healing": 923.05,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 5781.65
+    "mitigated": 5796.883333333333
    },
    "theme": null,
    "approx_augments": [],
@@ -154,12 +154,12 @@
     "ultimate_revolution": 0.0574
    },
    "vs_usual_best": {
-    "mean": -26.832040179438657,
-    "p95": -17.85095320623916,
-    "p95_lo": -20.56543774222398,
+    "mean": -26.101704863742558,
+    "p95": -17.429718875502008,
+    "p95_lo": -18.856637536412812,
     "p95_hi": -13.122232657990063,
-    "p50": -28.20394654153924,
-    "p5": -35.49898870307335,
+    "p50": -27.697012861871052,
+    "p5": -34.46795915347046,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 1374.74,
-    "damage": 12473.516666666666,
-    "alive": 9.100999999999999,
+    "dps": 1388.255,
+    "damage": 12597.35,
+    "alive": 9.099666666666668,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 5401.3
+    "mitigated": 5569.233333333334
    },
    "theme": null,
    "approx_augments": [],
@@ -278,8 +278,8 @@
     "ultimate_awakening"
    ],
    "anvils": [
-    "shard_g_mpen",
-    "shard_g_as"
+    "shard_g_as",
+    "shard_g_mpen"
    ],
    "names": {
     "items": [
@@ -297,8 +297,8 @@
      "Ultimate Awakening"
     ],
     "anvils": [
-     "Magic Penetration shard (Gold)",
-     "Attack Speed shard (Gold)"
+     "Attack Speed shard (Gold)",
+     "Magic Penetration shard (Gold)"
     ]
    },
    "off_meta_items": [
