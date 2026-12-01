@@ -3,12 +3,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { getParam } from "@/lib/url-state";
 import { T } from "@/components/I18n";
+import BuildBadges from "@/components/BuildBadges";
 
 // Build style tabs on the champion card (lib/build-plan.ts styleCores): one tab per real style, e.g. Tank and AP
 // for Alistar-like champions. The server renders every panel; this only picks which one shows.
 // `whole`: the tabs switch the whole card (every tile), so each panel lays its tiles out like the card itself.
 // `param`: a link's ?<param>=<tab key> opens that tab (the Tier List's build rows link ?build=ap).
-export default function StyleTabs({ tabs, whole = false, param }: { tabs: { key: string; label: string; share: string; panel: ReactNode }[]; whole?: boolean; param?: string }) {
+export default function StyleTabs({ tabs, whole = false, param }: { tabs: { key: string; label: string; share: string; badges?: string; panel: ReactNode }[]; whole?: boolean; param?: string }) {
   const [on, setOn] = useState(0);
   useEffect(() => {
     if (!param) return;
@@ -21,7 +22,8 @@ export default function StyleTabs({ tabs, whole = false, param }: { tabs: { key:
       <div className="cp-style-tablist" role="tablist">
         {tabs.map((t, i) => (
           <button key={t.key} type="button" role="tab" aria-selected={i === on} className={i === on ? "on" : undefined} onClick={() => setOn(i)}>
-            <T ns="champions">{t.label}</T> <small>{t.share}</small>
+            <T ns="champions">{t.label}</T>
+            {t.badges && <BuildBadges badges={t.badges} />} <small>{t.share}</small>
           </button>
         ))}
       </div>

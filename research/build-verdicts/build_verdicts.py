@@ -1,0 +1,133 @@
+"""Build verdicts: which of a champion's competing builds the simulator says wins, with and without the augments that
+can flip it, so a simulator change that quietly flips a conclusion fails a test (Nico 2026-11-30: "turn the math cases
+into tests... with all champs (and augments/items if needed)").
+
+For every champion with 2+ builds (its usual archetypes, data/estimates/build_archetypes.json, plus its niche builds,
+niche_builds.json), each other build is compared with the best-winning usual one at 6 items (5-enemy fights, level 17),
+with no augment and with each flip augment: the niche build's modeled triggers and the converter augments in the
+champion's Mayhem pool (ADAPt, escAPADe, Tickle Monster, Purist - Caster, No Mana No Problem, Big Shot, Jeweled
+Gauntlet, Ethereal Weapon, Double Tap, Juiced, Gift of the Drowned; AramHex pick counts >= 200).
+Score: the role-weighted relative change (web/src/data/item-purpose.json weights; enchanter builds as support, tank as
+tank), mean over UT_SEEDS, with its standard error. A verdict is "alt" / "main" when |lead| clears max(1%, 2 SE)
+(upgrade_timing.need), else "close". Full simulator summaries are kept for the calibration (simulator/tools/calibration.py).
+
+Writes research/build-verdicts/build_verdicts_full.json (every case, with summaries) and the locked cases to
+tests/simulator/build_verdicts.json (the verified-interaction registry's cases_file, source "sim"): every pair's
+no-augment verdict that clears the noise, and every augment case whose clear verdict differs from it (a flip).
+tests/simulator/test_sim_build_verdicts.py reruns them and fails only when a clear winner flips to the other side. Run: python3 research/build-verdicts/build_verdicts.py
+"""
+import json, os, sys
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, os.path.join(ROOT, "research", "breakpoints"))
+import upgrade_timing as ut  # noqa: E402
+
+FULL = os.path.join(ROOT, "research", "build-verdicts", "build_verdicts_full.json")
+OUT = os.path.join(ROOT, "tests", "simulator", "build_verdicts.json")
+PATCHES = ["16.22", "16.23"]
+CONVERTERS = [1205, 1206, 3058, 2018, 3059, 3018, 1048, 1029, 2010, 2016, 3063]
+STYLE_ROLE = {"enchanter": "support", "tank": "tank"}
+FLOOR = 0.10
+STATE = ut.STATE[6]
+KEEP = ("damage_per_fight", "time_alive", "damage_taken", "damage_mitigated", "healing", "shielding", "heal_shield_out", "cc_seconds")
+
+arch = json.load(open(os.path.join(ROOT, "data/estimates/build_archetypes.json")))["champions"]
+niche = json.load(open(os.path.join(ROOT, "data/estimates/niche_builds.json")))["champions"]
+by_id = {a["id"]: k for k, a in ut.AUGS.items() if isinstance(a, dict) and a.get("id") and (a.get("effects") or a.get("stats"))}
+key_of = lambda t: by_id.get(t) or by_id.get(t - 1000) or by_id.get(t + 1000)
+
+
+def pools():
+    out = {}
+    for p in PATCHES:
+        f = os.path.join(ROOT, "data", "aramhex", "patches", p, "augments.json")
+        if os.path.exists(f):
+            for ch, a in json.load(open(f)).items():
+                out.setdefault(ch, set()).update(int(x) for x, (g, _) in a.items() if g >= 200)
+    return out
+
+
+def items6(b):
+    out = []
+    for i in (b.get("boots") or [])[:1] + (b.get("core") or []) + (b.get("later") or []):
+        if ut.KEY.get(i) and i not in out: out.append(i)
+    return out[:6]
+
+
+def summ(champ, items, aug, seed):
+    ut.SEED = seed
+    s = ut.summary(champ, items, STATE, aug)
+    return {k: s[k] for k in KEEP} if s else None
+
+
+def score(a, p, role):
+    w = ut.WEIGHTS.get(role, {"damage": 1.0})
+    # a health-unit result counts only where it is at least FLOOR of the main build's damage: a near-zero base turns a
+    # tiny gap into a huge % (Swain with Back to Basics healed 130 vs 210, "+61% healing", and flipped AP to AD)
+    hp_units = {"taken", "mitigated", "healing", "shielding", "heal_shield_out"}
+    big = lambda m: m not in hp_units or max(a[ut.METRIC[m]], p[ut.METRIC[m]]) >= FLOOR * a["damage_per_fight"]
+    use = [(m, wt) for m, wt in w.items() if wt and a.get(ut.METRIC[m], 0) > 0 and big(m)]
+    return 100 * sum(wt * (p[ut.METRIC[m]] / a[ut.METRIC[m]] - 1) for m, wt in use) / max(sum(abs(wt) for _, wt in use), 1e-9)
+
+
+def cases():
+    pool = pools()
+    for cid, rows in sorted(arch.items(), key=lambda x: int(x[0])):
+        champ = ut.names.get(int(cid))
+        if not champ or champ.lower() not in ut.CROLE: continue
+        builds = list(rows) + [n for n in niche.get(cid, []) if n["style"] not in {r["style"] for r in rows}]
+        if len(builds) < 2: continue
+        main = max(rows, key=lambda b: b.get("win_rate") or 0)
+        m6 = items6(main)
+        for b in builds:
+            if b is main or len(m6) < 5: continue
+            b6 = items6(b)
+            if len(b6) < 5: continue
+            role = STYLE_ROLE.get(b["style"]) or STYLE_ROLE.get(main["style"]) or ut.CROLE.get(champ.lower()) or ""
+            augs = [None] + sorted({key_of(t) for t in (b.get("triggers") or []) + [c for c in CONVERTERS if c in pool.get(cid, set())]} - {None})
+            for aug in augs:
+                yield {"champion": champ, "id": int(cid), "main": main["style"], "alt": b["style"], "niche": bool(b.get("niche")),
+                       "role": role, "augment": aug, "main_items": m6, "alt_items": b6}
+
+
+def run(c):
+    runs = []
+    for s in ut.SEEDS:
+        a, p = summ(c["champion"], c["main_items"], c["augment"], s), summ(c["champion"], c["alt_items"], c["augment"], s)
+        if not a or not p: return None
+        runs.append((a, p))
+    v = [score(a, p, c["role"]) for a, p in runs]
+    mean = sum(v) / len(v)
+    se = (sum((x - mean) ** 2 for x in v) / (len(v) - 1)) ** 0.5 / len(v) ** 0.5 if len(v) > 1 else 0.0
+    bar = ut.need(se)
+    verdict = "alt" if mean > bar else "main" if mean < -bar else "close"
+    return {**c, "lead": round(mean, 1), "se": round(se, 2), "bar": round(bar, 2), "verdict": verdict,
+            "main_summary": {k: round(sum(r[0][k] for r in runs) / len(runs), 1) for k in KEEP},
+            "alt_summary": {k: round(sum(r[1][k] for r in runs) / len(runs), 1) for k in KEEP}}
+
+
+def lock(res):
+    base = {(r["champion"], r["alt"]): r for r in res if r["augment"] is None}
+    out = []
+    for r in res:
+        b = base.get((r["champion"], r["alt"]))
+        if r["verdict"] == "close" or not b or (r["augment"] and r["verdict"] == b["verdict"]): continue
+        cid = f'{r["champion"]}:{r["main"]}-vs-{r["alt"]}:{r["augment"] or "none"}'
+        out.append({"id": cid, "objects": {"champions": [r["champion"]], "items": sorted({ut.KEY[i] for i in r["main_items"] + r["alt_items"]}),
+                                           "augments": [r["augment"]] if r["augment"] else []},
+                    "builds": {"main": [r["main"], r["main_items"]], "alt": [r["alt"], r["alt_items"]]}, "role": r["role"],
+                    "augment": r["augment"], "winner": r["verdict"], "margin": r["lead"], "se": r["se"], "seeds": ut.SEEDS})
+    return out
+
+
+if __name__ == "__main__":
+    todo = list(cases())
+    with ThreadPoolExecutor(4) as ex:
+        res = [r for r in ex.map(run, todo) if r]
+    json.dump({"note": __doc__.strip().split("\n\n")[0], "seeds": ut.SEEDS, "trials": ut.TRIALS, "level": STATE[0], "cases": res},
+              open(FULL, "w"), indent=1)
+    locked = lock(res)
+    json.dump(locked, open(OUT, "w"), indent=1)
+    from collections import Counter
+    print(len(res), "cases,", len({r["champion"] for r in res}), "champions;", Counter(r["verdict"] for r in res), ";", len(locked), "locked")

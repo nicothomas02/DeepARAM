@@ -1,0 +1,55 @@
+{
+ "all_on_pp": 1.15,
+ "games": 1215,
+ "states": 37596,
+ "rules_off": {
+  "swapsInPath": {
+   "delta_pp": 0.31,
+   "ci95": [
+    -0.01,
+    0.65
+   ],
+   "clear": false
+  },
+  "augmentShift": {
+   "delta_pp": 0.33,
+   "ci95": [
+    -0.15,
+    0.81
+   ],
+   "clear": false
+  },
+  "pairFdr": {
+   "delta_pp": 0.35,
+   "ci95": [
+    -0.05,
+    0.74
+   ],
+   "clear": false
+  },
+  "swapLastSlot": {
+   "delta_pp": 0.28,
+   "ci95": [
+    -0.01,
+    0.58
+   ],
+   "clear": false
+  },
+  "augmentRush": {
+   "delta_pp": 0.28,
+   "ci95": [
+    -0.22,
+    0.77
+   ],
+   "clear": false
+  },
+  "augmentItemsEarly": {
+   "delta_pp": -0.06,
+   "ci95": [
+    -0.63,
+    0.52
+   ],
+   "clear": false
+  }
+ }
+}

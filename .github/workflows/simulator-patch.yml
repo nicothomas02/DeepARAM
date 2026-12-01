@@ -5,7 +5,9 @@ name: Simulator patch data
 # with the Mayhem patch notes filling in what the wiki hasn't been edited for yet (champions/apply_mayhem_notes.py;
 # from the pre-patch wiki the notes rebuilt 26.23's post-patch values exactly). Simulator: the game data builders,
 # make test, the browser WASM, the Simulator tests (fight snapshots re-pinned, as every patch does), then a push to
-# main. Tuning, accuracy checks, best builds, replays and simulator/data/tuned_patch.txt stay with the daily run's
+# main. Patch-change alerts (Nico 2026-11-30): every champion's page builds on the old and the new patch's numbers,
+# listing champions whose simulated best build flipped (research/patch-alerts/latest.md; the daily website run tells
+# Nico). Tuning, accuracy checks, best builds, replays and simulator/data/tuned_patch.txt stay with the daily run's
 # part B, which still sees tuned_patch.txt behind the live patch and finishes the job.
 on:
   workflow_run:
@@ -34,11 +36,17 @@ jobs:
           data=$(cat simulator/data/data_patch.txt 2>/dev/null || cat simulator/data/tuned_patch.txt)
           tuned=$(cat simulator/data/tuned_patch.txt)
           echo "live=$live" >> "$GITHUB_OUTPUT"
+          echo "data=$data" >> "$GITHUB_OUTPUT"
           if [ "$live" != "$data" ] && [ "$live" != "$tuned" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"; echo "Simulator data is on $data; live is $live"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"; echo "Simulator data already on $live"
           fi
+      - name: Keep the previous patch's game data (patch-change alerts compare both patches)
+        if: steps.fresh.outputs.run == 'true'
+        run: |
+          cp -r simulator/data "$RUNNER_TEMP/before-data"
+          echo "${{ steps.fresh.outputs.data }}" > "$RUNNER_TEMP/before-patch.txt"
       - uses: actions/setup-python@v7
         if: steps.fresh.outputs.run == 'true'
         with:
@@ -89,6 +97,18 @@ jobs:
           UPDATE_SNAPSHOTS=1 python3 -m pytest tests/simulator/test_sim_snapshots.py -q || true
           python3 -m pytest tests/simulator -q
           python3 -m pytest tests/data -q
+      - uses: actions/setup-node@v7
+        if: steps.fresh.outputs.run == 'true'
+        with:
+          node-version: 22
+      - name: Patch-change alerts (each champion's builds on the old and new patch's numbers, same simulator)
+        if: steps.fresh.outputs.run == 'true'
+        continue-on-error: true   # an alert run never holds up the new patch's simulator data
+        run: |
+          (cd web && npm ci --no-audit --no-fund && npx vite-node --config vitest.config.ts scripts/dump-feeds.ts "$RUNNER_TEMP/feeds")
+          python3 simulator/tools/patch_alerts.py "$RUNNER_TEMP/feeds" --patch "${{ steps.fresh.outputs.live }}" \
+            --before "$RUNNER_TEMP/before-data" --before-patch "$(cat "$RUNNER_TEMP/before-patch.txt")" --procs 4
+          cat research/patch-alerts/latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Push to main
         if: steps.fresh.outputs.run == 'true'
         run: |
@@ -96,6 +116,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add simulator/data data/wiki/mayhem_modifiers.json champions/modifiers.js simulator/viewer tests/simulator
+          git add research/patch-alerts 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing changed"
           else

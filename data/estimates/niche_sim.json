@@ -1,0 +1,503 @@
+{
+ "method": "A niche build (data/estimates/niche_builds.json) with trigger augments replaces the champion's main build once you take one of them. Nico's rule: keep that lean-in unless it is clearly worse, at most 2 win-rate points below the main build, and the simulator must not project a loss over 15%. This script projects each one: the niche build's first six items against the main build's (data/estimates/build_archetypes.json, the best-winning usual style: the one the card defaults to, not the most played; AP Ashe is 92% of her games at 42%), both at five completed items' state, with the niche's strongest trigger augment (highest trigger z) when the simulator models it, scored by the champion role's fitted weights (UT_SCORE=role, as upgrade_timing.rel1). Output: data/estimates/niche_sim.json, {champion id: {style: {sim: % change of the niche vs the main build, aug: simulator augment key or null, by: {trigger augment id: the same % with that augment alone (null: not modeled), \"0\": with no augment}}}}.",
+ "champions": {
+  "106": {
+   "fighter": {
+    "sim": -19.2,
+    "aug": "adapt",
+    "role": null,
+    "by": {
+     "1205": -19.2,
+     "2140": -10.5,
+     "2157": -8.6,
+     "1007": -2.6,
+     "1181": -8.0,
+     "0": -10.5
+    }
+   }
+  },
+  "11": {
+   "lethality": {
+    "sim": -21.4,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -21.4,
+     "0": -30.5
+    }
+   }
+  },
+  "114": {
+   "ap": {
+    "sim": 12.0,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": 12.0,
+     "1211": -10.4,
+     "1048": -6.8,
+     "2018": -9.6,
+     "2123": -10.9,
+     "0": -12.5
+    }
+   }
+  },
+  "12": {
+   "enchanter": {
+    "sim": 29.3,
+    "aug": "stay_resolute",
+    "role": "support",
+    "by": {
+     "1141": null,
+     "1095": null,
+     "1076": 29.3,
+     "1005": 23.2,
+     "2004": 23.1,
+     "2104": null,
+     "0": 29.2
+    }
+   }
+  },
+  "120": {
+   "ap": {
+    "sim": -12.2,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": -12.2,
+     "1211": -21.8,
+     "1048": -20.9,
+     "1311": -0.3,
+     "2018": -17.2,
+     "0": -21.8
+    }
+   }
+  },
+  "131": {
+   "fighter": {
+    "sim": -22.2,
+    "aug": "adapt",
+    "role": "tank",
+    "by": {
+     "1205": -22.2,
+     "1181": -20.6,
+     "0": -21.7
+    }
+   }
+  },
+  "166": {
+   "ap": {
+    "sim": 1.1,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": 1.1,
+     "1211": -14.6,
+     "1048": -11.9,
+     "1133": -16.2,
+     "2009": -14.0,
+     "1113": -16.2,
+     "0": -16.6
+    }
+   }
+  },
+  "18": {
+   "lethality": {
+    "sim": -25.1,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -25.1,
+     "0": -37.5
+    }
+   }
+  },
+  "203": {
+   "lethality": {
+    "sim": -46.8,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -46.8,
+     "0": -54.3
+    }
+   }
+  },
+  "22": {
+   "fighter": {
+    "sim": -64.9,
+    "aug": "adapt",
+    "role": null,
+    "by": {
+     "1205": -64.9,
+     "1007": -66.4,
+     "0": -65.8
+    }
+   }
+  },
+  "23": {
+   "lethality": {
+    "sim": 15.7,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": 15.7,
+     "0": 1.9
+    }
+   }
+  },
+  "234": {
+   "lethality": {
+    "sim": 9.0,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": 9.0,
+     "0": -2.0
+    }
+   }
+  },
+  "235": {
+   "ap": {
+    "sim": -7.7,
+    "aug": "eureka",
+    "role": "support",
+    "by": {
+     "1030": -7.7,
+     "1129": -8.0,
+     "1206": -9.6,
+     "1205": -1.2,
+     "1390": -9.0,
+     "1097": -8.7,
+     "0": -7.9
+    }
+   },
+   "lethality": {
+    "sim": -32.3,
+    "aug": "its_critical",
+    "role": "support",
+    "by": {
+     "1047": -32.3,
+     "0": -31.3
+    }
+   }
+  },
+  "246": {
+   "ap": {
+    "sim": -33.5,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": -33.5,
+     "1211": -43.4,
+     "1048": -44.1,
+     "1311": -39.4,
+     "2018": -40.3,
+     "2123": -43.5,
+     "0": -44.2
+    }
+   }
+  },
+  "254": {
+   "ap": {
+    "sim": -3.3,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": -3.3,
+     "1211": -10.8,
+     "1048": -10.1,
+     "2009": -13.1,
+     "1311": -8.4,
+     "2018": -13.0,
+     "0": -9.9
+    }
+   },
+   "onhit": {
+    "sim": 38.7,
+    "aug": "ethereal_weapon",
+    "role": null,
+    "by": {
+     "1029": 38.7,
+     "2010": 37.3,
+     "1225": 36.6,
+     "1087": 52.4,
+     "1036": 25.9,
+     "0": 28.1
+    }
+   }
+  },
+  "29": {
+   "lethality": {
+    "sim": -63.6,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -63.6,
+     "0": -71.7
+    }
+   }
+  },
+  "3": {
+   "fighter": {
+    "sim": -2.0,
+    "aug": "adapt",
+    "role": "tank",
+    "by": {
+     "1205": -2.0,
+     "1181": 3.1,
+     "0": 2.9
+    }
+   }
+  },
+  "32": {
+   "fighter": {
+    "sim": 1.9,
+    "aug": "adapt",
+    "role": "tank",
+    "by": {
+     "1205": 1.9,
+     "1181": 3.4,
+     "0": 3.7
+    }
+   }
+  },
+  "42": {
+   "lethality": {
+    "sim": -7.6,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -7.6,
+     "0": -16.2
+    }
+   }
+  },
+  "432": {
+   "enchanter": {
+    "sim": 27.8,
+    "aug": "stay_resolute",
+    "role": "support",
+    "by": {
+     "1141": null,
+     "1095": null,
+     "1076": 27.8,
+     "1005": 24.8,
+     "2004": 31.0,
+     "2104": null,
+     "0": 28.1
+    }
+   }
+  },
+  "48": {
+   "crit": {
+    "sim": 121.1,
+    "aug": "jeweled_gauntlet",
+    "role": null,
+    "by": {
+     "1048": 121.1,
+     "1077": 151.2,
+     "1328": 149.0,
+     "1205": 18.5,
+     "0": 137.8
+    }
+   }
+  },
+  "497": {
+   "ap": {
+    "sim": 85.6,
+    "aug": "eureka",
+    "role": "tank",
+    "by": {
+     "1030": 85.6,
+     "1129": 20.6,
+     "1205": 26.0,
+     "1390": 19.0,
+     "1097": 20.2,
+     "1211": 23.6,
+     "0": 23.0
+    }
+   }
+  },
+  "498": {
+   "lethality": {
+    "sim": 5.0,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": 5.0,
+     "0": -12.2
+    }
+   }
+  },
+  "516": {
+   "fighter": {
+    "sim": 8.1,
+    "aug": "heavy_hitter",
+    "role": "tank",
+    "by": {
+     "1181": 8.1,
+     "0": 9.0
+    }
+   }
+  },
+  "517": {
+   "fighter": {
+    "sim": 4.7,
+    "aug": "adapt",
+    "role": null,
+    "by": {
+     "1205": 4.7,
+     "1181": 17.1,
+     "0": 16.4
+    }
+   }
+  },
+  "58": {
+   "onhit": {
+    "sim": -5.4,
+    "aug": "ethereal_weapon",
+    "role": null,
+    "by": {
+     "1029": -5.4,
+     "1225": -2.3,
+     "1036": -4.1,
+     "0": -9.4
+    }
+   }
+  },
+  "61": {
+   "enchanter": {
+    "sim": 25.5,
+    "aug": "stay_resolute",
+    "role": "support",
+    "by": {
+     "1141": null,
+     "1095": null,
+     "1076": 25.5,
+     "1005": 23.4,
+     "2104": null,
+     "1420": null,
+     "0": 25.3
+    }
+   }
+  },
+  "67": {
+   "lethality": {
+    "sim": -47.1,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -47.1,
+     "0": -53.3
+    }
+   },
+   "ap": {
+    "sim": -11.9,
+    "aug": "escapade",
+    "role": null,
+    "by": {
+     "1206": -11.9,
+     "1211": -17.4,
+     "1048": -15.2,
+     "1133": -15.5,
+     "2009": -18.3,
+     "0": -16.4
+    }
+   }
+  },
+  "77": {
+   "fighter": {
+    "sim": -28.3,
+    "aug": "adapt",
+    "role": null,
+    "by": {
+     "1205": -28.3,
+     "2140": -28.9,
+     "2157": -28.2,
+     "1007": -18.3,
+     "1181": -22.9,
+     "0": -28.9
+    }
+   }
+  },
+  "86": {
+   "lethality": {
+    "sim": -8.1,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -8.1,
+     "0": -13.2
+    }
+   },
+   "onhit": {
+    "sim": -24.9,
+    "aug": "ethereal_weapon",
+    "role": null,
+    "by": {
+     "1029": -24.9,
+     "2010": -20.5,
+     "1225": -26.1,
+     "1087": -24.7,
+     "1036": -22.4,
+     "0": -25.7
+    }
+   }
+  },
+  "895": {
+   "lethality": {
+    "sim": -1.0,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": -1.0,
+     "0": -6.9
+    }
+   }
+  },
+  "901": {
+   "lethality": {
+    "sim": 5.8,
+    "aug": "its_critical",
+    "role": null,
+    "by": {
+     "1047": 5.8,
+     "0": 2.9
+    }
+   }
+  },
+  "98": {
+   "enchanter": {
+    "sim": 20.1,
+    "aug": "triggered_inferno",
+    "role": "support",
+    "by": {
+     "1141": null,
+     "1095": null,
+     "1005": 20.1,
+     "2004": 20.4,
+     "2104": null,
+     "1420": null,
+     "0": 24.9
+    }
+   }
+  },
+  "99": {
+   "enchanter": {
+    "sim": 19.9,
+    "aug": "stay_resolute",
+    "role": "support",
+    "by": {
+     "1141": null,
+     "1095": null,
+     "1076": 19.9,
+     "1005": 19.8,
+     "2004": 20.1,
+     "2104": null,
+     "0": 20.1
+    }
+   }
+  }
+ }
+}

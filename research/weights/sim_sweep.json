@@ -1,0 +1,399 @@
+{
+ "base": {
+  "mae": 5.84,
+  "champion_mae": 2.42,
+  "champion_spearman": 0.711,
+  "split_mae": 11.09
+ },
+ "params": {
+  "dodge_chance": {
+   "now": 0.75,
+   "tried": {
+    "0.375": {
+     "mae": 5.73,
+     "champion_mae": 2.41,
+     "champion_spearman": 0.729,
+     "split_mae": 10.94,
+     "candidate": true
+    },
+    "0.5625": {
+     "mae": 5.75,
+     "champion_mae": 2.38,
+     "champion_spearman": 0.723,
+     "split_mae": 11.0,
+     "candidate": true
+    },
+    "0.9375": {
+     "mae": 5.99,
+     "champion_mae": 2.61,
+     "champion_spearman": 0.687,
+     "split_mae": 11.27,
+     "candidate": false
+    },
+    "1.0": {
+     "mae": 6.06,
+     "champion_mae": 2.71,
+     "champion_spearman": 0.676,
+     "split_mae": 11.35,
+     "candidate": false
+    }
+   }
+  },
+  "reaction_time": {
+   "now": 0.25,
+   "tried": {
+    "0.125": {
+     "mae": 5.95,
+     "champion_mae": 2.63,
+     "champion_spearman": 0.682,
+     "split_mae": 11.14,
+     "candidate": false
+    },
+    "0.1875": {
+     "mae": 5.88,
+     "champion_mae": 2.5,
+     "champion_spearman": 0.699,
+     "split_mae": 11.11,
+     "candidate": false
+    },
+    "0.3125": {
+     "mae": 5.79,
+     "champion_mae": 2.38,
+     "champion_spearman": 0.723,
+     "split_mae": 11.08,
+     "candidate": true
+    },
+    "0.375": {
+     "mae": 5.76,
+     "champion_mae": 2.37,
+     "champion_spearman": 0.733,
+     "split_mae": 11.06,
+     "candidate": true
+    }
+   }
+  },
+  "aim_lead": {
+   "now": 0.5,
+   "tried": {
+    "0.25": {
+     "mae": 5.85,
+     "champion_mae": 2.45,
+     "champion_spearman": 0.706,
+     "split_mae": 11.12,
+     "candidate": false
+    },
+    "0.375": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.708,
+     "split_mae": 11.1,
+     "candidate": false
+    },
+    "0.625": {
+     "mae": 5.83,
+     "champion_mae": 2.41,
+     "champion_spearman": 0.714,
+     "split_mae": 11.09,
+     "candidate": true
+    },
+    "0.75": {
+     "mae": 5.83,
+     "champion_mae": 2.41,
+     "champion_spearman": 0.715,
+     "split_mae": 11.08,
+     "candidate": true
+    }
+   }
+  },
+  "focus_ramp": {
+   "now": 3,
+   "tried": {
+    "1.5": {
+     "mae": 5.83,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.71,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "2.25": {
+     "mae": 5.83,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "3.75": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.711,
+     "split_mae": 11.1,
+     "candidate": false
+    },
+    "4.5": {
+     "mae": 5.85,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.713,
+     "split_mae": 11.11,
+     "candidate": false
+    }
+   }
+  },
+  "surge_share": {
+   "now": 0.9,
+   "tried": {
+    "0.45": {
+     "mae": 5.94,
+     "champion_mae": 2.59,
+     "champion_spearman": 0.668,
+     "split_mae": 11.23,
+     "candidate": false
+    },
+    "0.675": {
+     "mae": 5.9,
+     "champion_mae": 2.52,
+     "champion_spearman": 0.684,
+     "split_mae": 11.14,
+     "candidate": false
+    },
+    "1.0": {
+     "mae": 5.82,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.716,
+     "split_mae": 11.14,
+     "candidate": false
+    }
+   }
+  },
+  "surge_gap": {
+   "now": 8,
+   "tried": {
+    "4.0": {
+     "mae": 5.83,
+     "champion_mae": 2.48,
+     "champion_spearman": 0.691,
+     "split_mae": 11.1,
+     "candidate": false
+    },
+    "6.0": {
+     "mae": 5.82,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.706,
+     "split_mae": 11.08,
+     "candidate": false
+    },
+    "10.0": {
+     "mae": 5.85,
+     "champion_mae": 2.45,
+     "champion_spearman": 0.716,
+     "split_mae": 11.12,
+     "candidate": false
+    },
+    "12.0": {
+     "mae": 5.88,
+     "champion_mae": 2.48,
+     "champion_spearman": 0.719,
+     "split_mae": 11.15,
+     "candidate": false
+    }
+   }
+  },
+  "enemy_hit_chance": {
+   "now": 0.7,
+   "tried": {
+    "0.35": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.713,
+     "split_mae": 11.1,
+     "candidate": false
+    },
+    "0.525": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.713,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.875": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "1.0": {
+     "mae": 5.83,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    }
+   }
+  },
+  "enemy_ability_share": {
+   "now": 0.65,
+   "tried": {
+    "0.325": {
+     "mae": 5.83,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.4875": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.8125": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.1,
+     "candidate": false
+    },
+    "0.975": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.712,
+     "split_mae": 11.1,
+     "candidate": false
+    }
+   }
+  },
+  "in_range_damage_boost": {
+   "now": 1.3,
+   "tried": {
+    "0.65": {
+     "mae": 5.9,
+     "champion_mae": 2.49,
+     "champion_spearman": 0.724,
+     "split_mae": 11.18,
+     "candidate": false
+    },
+    "0.975": {
+     "mae": 5.85,
+     "champion_mae": 2.44,
+     "champion_spearman": 0.717,
+     "split_mae": 11.12,
+     "candidate": false
+    },
+    "1.625": {
+     "mae": 5.83,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.705,
+     "split_mae": 11.08,
+     "candidate": false
+    },
+    "1.95": {
+     "mae": 5.83,
+     "champion_mae": 2.44,
+     "champion_spearman": 0.702,
+     "split_mae": 11.08,
+     "candidate": false
+    }
+   }
+  },
+  "extra_hit_weight": {
+   "now": 0.5,
+   "tried": {
+    "0.25": {
+     "mae": 5.87,
+     "champion_mae": 2.49,
+     "champion_spearman": 0.698,
+     "split_mae": 11.17,
+     "candidate": false
+    },
+    "0.375": {
+     "mae": 5.84,
+     "champion_mae": 2.44,
+     "champion_spearman": 0.703,
+     "split_mae": 11.11,
+     "candidate": false
+    },
+    "0.625": {
+     "mae": 5.84,
+     "champion_mae": 2.43,
+     "champion_spearman": 0.714,
+     "split_mae": 11.11,
+     "candidate": false
+    },
+    "0.75": {
+     "mae": 5.85,
+     "champion_mae": 2.48,
+     "champion_spearman": 0.715,
+     "split_mae": 11.14,
+     "candidate": false
+    }
+   }
+  },
+  "stasis_hp": {
+   "now": 0.3,
+   "tried": {
+    "0.15": {
+     "mae": 5.83,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.225": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.375": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.45": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    }
+   }
+  },
+  "min_cooldown": {
+   "now": 0.75,
+   "tried": {
+    "0.375": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.5625": {
+     "mae": 5.84,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.712,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "0.9375": {
+     "mae": 5.83,
+     "champion_mae": 2.42,
+     "champion_spearman": 0.711,
+     "split_mae": 11.09,
+     "candidate": false
+    },
+    "1.125": {
+     "mae": 5.83,
+     "champion_mae": 2.41,
+     "champion_spearman": 0.713,
+     "split_mae": 11.09,
+     "candidate": true
+    }
+   }
+  }
+ }
+}

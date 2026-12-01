@@ -189,5 +189,14 @@
  "Used for": "ใช้สำหรับ",
  "What it's for, in the Mayhem shop's own words.": "ใช้ทำอะไร ตามคำอธิบายของร้านค้าใน Mayhem เอง",
  "Best with": "เข้าคู่ดีที่สุดกับ",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "เพื่อนร่วมทีมที่ดีที่สุดสามคนของแชมเปียนแต่ละตัวตามอัตราชนะที่เพิ่มขึ้น: ทั้งคู่ชนะด้วยกันมากกว่าที่อัตราชนะของแต่ละตัวคาดไว้เท่าไร แสดงเฉพาะเพื่อนร่วมทีมที่อยู่ด้วยกันอย่างน้อย 0.8% ของเกม (เหมือนในหน้าแชมเปียน)"
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "เพื่อนร่วมทีมที่ดีที่สุดสามคนของแชมเปียนแต่ละตัวตามอัตราชนะที่เพิ่มขึ้น: ทั้งคู่ชนะด้วยกันมากกว่าที่อัตราชนะของแต่ละตัวคาดไว้เท่าไร แสดงเฉพาะเพื่อนร่วมทีมที่อยู่ด้วยกันอย่างน้อย 0.8% ของเกม (เหมือนในหน้าแชมเปียน)",
+ "Tech": "เทค",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "ผู้เล่นใช้บิลด์นี้น้อยกว่า แต่ได้ DeepScore สูงกว่าบิลด์ที่เล่นมากที่สุด",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "บิลด์นี้มีเกมน้อยกว่า 10,000 เกม อัตราชนะจึงอาจคลาดเคลื่อนราว 1 แต้มทั้งขึ้นและลง และอันดับในบรรดาบิลด์ของแชมเปี้ยนนี้จึงไม่แน่นอนนัก",
+ "Simulator leaderboards": "อันดับของตัวจำลอง",
+ "Full leaderboard →": "ดูอันดับทั้งหมด →",
+ "Damage": "ความเสียหาย",
+ "Healing": "การฮีล",
+ "Shields": "โล่",
+ "Heals and shields for allies": "ฮีลและโล่ให้เพื่อนร่วมทีม"
 }

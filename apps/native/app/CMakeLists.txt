@@ -21,3 +21,7 @@ target_compile_definitions(deeparam-app PRIVATE UNICODE _UNICODE NOMINMAX WIN32_
 # The companion page and its files next to the exe, served to WebView2 from a virtual host (never the network).
 add_custom_command(TARGET deeparam-app POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/../../desktop/ui $<TARGET_FILE_DIR:deeparam-app>/ui)
+# The simulator's data for the post-game review (note-stripped, built in ../CMakeLists.txt), next to the exe.
+add_dependencies(deeparam-app deeparam_simdata)
+add_custom_command(TARGET deeparam-app POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory ${SIM_DATA_DIR} $<TARGET_FILE_DIR:deeparam-app>/simdata)

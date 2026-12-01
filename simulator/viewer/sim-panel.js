@@ -205,7 +205,7 @@
     $("buildTitle").textContent = (custom
       ? (trace.patch === "pbe" ? T("Your simulated setup (PBE patch)") : T("Your simulated setup"))
       : (pbeBuild() ? T("Simulated best build (PBE patch)") : T("Simulated best build")))
-      + (custom && trace.simple ? " · " + T("Simple fight") : "");
+      + (custom && trace.simple ? " · " + T("Perfect-play fight") : "");
   }
   // The PBE best build for this champion when the PBE patch is chosen and nothing custom is shown.
   function pbeBuild() {
@@ -779,7 +779,7 @@
     const defSum = RV().defaultTrace().summary;
     const defVal = mode === "damage" ? def : defSum[M.key];
     const where = (patch === "pbe" ? T("Done in {s} s on the PBE patch.", { s: secs }) : T("Done in {s} s.", { s: secs })) + " " +
-      (isSimple ? T("Simple fight: every realism factor is off.") + " " : "");
+      (isSimple ? T("Perfect-play fight: every hit lands and items are timed perfectly.") + " " : "");
     // The default setup is always a Realistic fight, so in Simple the comparison says so.
     const defText = (/** @type {string} */ v) => (isSimple ? T("The default setup averaged {v} in a Realistic fight.", { v }) : T("The default setup averaged {v}.", { v }));
     const after = T("The replay above now shows a typical fight with these settings.");

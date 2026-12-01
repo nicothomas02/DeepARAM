@@ -4,6 +4,7 @@ import { livePatch } from "@/lib/highlights";
 import augmentNames from "@/data/augment-names.json";
 import { AdvancedProvider } from "@/components/Advanced";
 import ChampionTiers from "@/components/ChampionTiers";
+import { tierBadges } from "@/lib/build-badges";
 import { patchChanges } from "@/lib/patch-changes";
 import { readRepoJson } from "@/lib/repo-data";
 import type { PatchSchedule } from "@/lib/patch-schedule";
@@ -126,6 +127,7 @@ export default function TierListPage() {
               brackets={bracketData()}
               patchDay={patchDay}
               splits={tierSplits(latest.patch)}
+              badges={tierBadges()}
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}

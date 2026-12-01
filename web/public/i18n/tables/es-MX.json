@@ -189,5 +189,14 @@
  "Used for": "Para qué",
  "What it's for, in the Mayhem shop's own words.": "Para qué sirve, con las palabras de la propia tienda de Mayhem.",
  "Best with": "Mejor con",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Los tres mejores compañeros de cada campeón según el aumento de tasa de victoria: cuánto más ganan juntos de lo que predicen sus propias tasas. Solo compañeros con los que juega en al menos el 0.8 % de sus partidas (como en las páginas de campeones)."
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Los tres mejores compañeros de cada campeón según el aumento de tasa de victoria: cuánto más ganan juntos de lo que predicen sus propias tasas. Solo compañeros con los que juega en al menos el 0.8 % de sus partidas (como en las páginas de campeones).",
+ "Tech": "Tech",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Menos jugadores arman esto, pero obtiene un DeepScore más alto que la build más jugada.",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Menos de 10,000 partidas detrás de esta build, así que su tasa de victorias podría variar alrededor de 1 punto en cualquier dirección y su lugar entre las builds de este campeón es menos seguro.",
+ "Simulator leaderboards": "Clasificaciones del simulador",
+ "Full leaderboard →": "Clasificación completa →",
+ "Damage": "Daño",
+ "Healing": "Curación",
+ "Shields": "Escudos",
+ "Heals and shields for allies": "Curación y escudos para aliados"
 }
