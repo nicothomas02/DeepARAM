@@ -465,9 +465,10 @@
  },
  "Syndra": {
   "effects": {
-   "attack_rate": 0.27
+   "attack_rate": 0.27,
+   "ah_q": 30
   },
-  "why": "Attack rate 0.27 from Syndra's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (104 players) its basic attacks (physical damage) were 0.5% of its team's damage, 0.7% simulated at 0.4 (4.0 standard errors apart; its own physical share 2.4% real, 3.7% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games"
+  "why": "Attack rate 0.27 from Syndra's own real games, not the caster rate 0.4 (Nico 2026-11-29: casters who poke from range versus ones who weave attacks between abilities; research/deep-review/sim-vs-real/caster_range.py): in the 1,244 archived Mayhem games (104 players) its basic attacks (physical damage) were 0.5% of its team's damage, 0.7% simulated at 0.4 (4.0 standard errors apart; its own physical share 2.4% real, 3.7% simulated, the same direction). Range doesn't predict it across the 54 casters (correlation 0.0 with attack range, 0.1 with ability reach), so each rate comes from the champion's own games; Unleashed Power's passive: Dark Sphere (Q) gains 10 ability haste per rank of R, 30 at rank 3 (spell values QHastePerRank, TooltipOnlyTotalQHaste)"
  },
  "Seraphine": {
   "effects": {
@@ -554,5 +555,11 @@
    "ability_vamp_per_lifesteal": 0.5
   },
   "why": "Public Execution passive (game files Calc_Omnivamp, wiki): her active abilities heal her for 20% (+50% of her life steal) of their post-mitigation damage"
+ },
+ "Janna": {
+  "effects": {
+   "ms_pct": 0.1
+  },
+  "why": "Zephyr's passive: 10% move speed all fight (spell value MSPercent); its +0.02% per AP (MSAPRatio) is left out"
  }
 }

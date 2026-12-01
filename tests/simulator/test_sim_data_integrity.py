@@ -66,7 +66,8 @@ def test_file_parses_without_nan(path):
 
 
 # Negative numbers are legitimate only for these keys (penalties and reductions).
-NEGATIVE_OK = re.compile(r"\.(ability_haste|crit_damage|damage_amp|hp_mult|ms_pct)$")
+# K'Sante R All Out trades away max Health and bonus resists (buff penalties max_hp_pct, armor/mr_bonus_*).
+NEGATIVE_OK = re.compile(r"\.(ability_haste|crit_damage|damage_amp|hp_mult|ms_pct)$|\.buff\.(max_hp_pct|armor_bonus_armor|mr_bonus_mr)$")
 
 
 # Inputs only (outputs such as replay positions and fight-length edges are legitimately negative);

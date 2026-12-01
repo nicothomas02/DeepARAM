@@ -28,6 +28,13 @@
     "TotalDotDamage": 0.5
    },
    "why": "Toxic Shot is on-hit; the poison refreshes rather than stacks, so each attack adds only part of it"
+  },
+  "W": {
+   "buff": {
+    "duration": "ActiveMoveSpeedBuffDuration",
+    "ms_pct": "ActiveMoveSpeedBonus"
+   },
+   "why": "Move Quick: 56% move speed for 3 s on cast (ActiveMoveSpeedBonus, ActiveMoveSpeedBuffDuration). The passive 28% only holds while he hasn't been hit for 5 s, so it isn't counted in fights"
   }
  },
  "Veigar": {
@@ -361,12 +368,13 @@
   },
   "R": {
    "cc": null,
-   "why": "World Ender fears only minions; no crowd control on champions; World Ender: +40% AD (rank 3, about 58 + 40% bonus AD at 18) and +100% self-healing for 10s",
+   "why": "World Ender fears only minions; no crowd control on champions; World Ender: +40% AD (rank 3, about 58 + 40% bonus AD at 18) and +100% self-healing for 10s; 100% move speed decaying over 10 s (RMovementSpeedBonus, RDuration), counted as 50%",
    "buff": {
     "duration": 10,
     "ad": 58,
     "bonus_ad_pct": 0.4,
-    "heal_amp": 1.0
+    "heal_amp": 1.0,
+    "ms_pct": 0.5
    }
   }
  },
@@ -589,7 +597,11 @@
    "hit_mults": {
     "DamagePerSubsequentBounce": 6
    },
-   "why": "Let's Bounce: first bounce full, then about 3 more bounces at 50% on the same target"
+   "why": "Let's Bounce: first bounce full, then about 3 more bounces at 50% on the same target; Let's Bounce!: move speed rising from 20% to 50% over the 4 bounces 1 s apart (BeginningMS, EndingMS, Bounces, TimeBetweenBounces): 35% on average for 4 s",
+   "buff": {
+    "duration": 4,
+    "ms_pct": 0.35
+   }
   }
  },
  "Tryndamere": {
@@ -785,6 +797,14 @@
     "duration": "ShredDuration",
     "armor_shred": "ShredAmount"
    }
+  },
+  "W": {
+   "buff": {
+    "duration": "DRDuration",
+    "damage_reduction": "DRPercent",
+    "tenacity": 0.1125
+   },
+   "why": "Courage: 41% less damage taken for 4 s (spell values DRPercent, DRDuration) and 60% tenacity for its first 0.75 s (UpfrontTenacity, UpfrontDuration), counted as 0.1125 over the 4 s like other stats that last less than the buff"
   }
  },
  "Graves": {
@@ -863,8 +883,12 @@
    "why": "resets the basic attack timer"
   },
   "E": {
-   "why": "a spinning ability, so Spin To Win applies (League wiki list)",
-   "spinning": true
+   "why": "a spinning ability, so Spin To Win applies (League wiki list); Counter Strike: dodges attacks for 2 s (DodgeDuration); its 25% less damage from area abilities isn't modeled (the enemies' area share isn't known), nor the bonus damage per dodge",
+   "spinning": true,
+   "buff": {
+    "duration": "DodgeDuration",
+    "dodge_attacks": 1
+   }
   },
   "R": {
    "buff": {
@@ -897,6 +921,16 @@
   "Q": {
    "attack_reset": true,
    "why": "resets the basic attack timer"
+  },
+  "W": {
+   "buff": {
+    "duration": 6,
+    "armor": 50,
+    "armor_bonus_armor": 0.2,
+    "mr": 50,
+    "mr_bonus_mr": 0.2
+   },
+   "why": "Eclipse: 50 (+20% bonus) Armor and Magic Resist (spell calcs BonusArmorTooltip, BonusMRTooltip) for 3 s, kept 3 s more when the explosion hits someone (ArmorMRDuration): 6 s, since the model only casts it when enemies are near. The flat 24 per-hit damage reduction (FlatDamageReduction) isn't modeled"
   }
  },
  "Lucian": {
@@ -1155,7 +1189,11 @@
     "duration": "MarkDuration",
     "armor_shred": "ArmorShred"
    },
-   "why": "Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration)"
+   "why": "Mourning Mist: enemy champions hit are Cursed for 4 seconds, inflicted with 13 to 25% armor reduction (League wiki; spell values ArmorShred, MarkDuration); Mourning Mist: 30% move speed toward the marked enemy while the mark lasts, 4 s (HasteAmount, MarkDuration)",
+   "buff": {
+    "duration": "MarkDuration",
+    "ms_pct": "HasteAmount"
+   }
   }
  },
  "RekSai": {
@@ -1335,6 +1373,13 @@
    },
    "why": "Blade Whirl slashes twice",
    "spinning": true
+  },
+  "E": {
+   "buff": {
+    "duration": "AttackSpeedDuration",
+    "as": "BonusAttackSpeed"
+   },
+   "why": "Wild Rush: 40% attack speed for 5 s after the dash (BonusAttackSpeed, AttackSpeedDuration)"
   }
  },
  "Jhin": {
@@ -1664,7 +1709,11 @@
    "geometry": {
     "move": "dash"
    },
-   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger"
+   "why": "Across the Veil: Aurora hops 300 units (League wiki; spell value JumpDistance), so dash augments (Swift and Safe, Shadow Runner) trigger; Across the Veil: 40% move speed in Realm Hopper while invisible, 1.6 s (MoveSpeedBonus, InvisDuration). The invisibility is the stealth model's",
+   "buff": {
+    "duration": "InvisDuration",
+    "ms_pct": "MoveSpeedBonus"
+   }
   }
  },
  "Belveth": {
@@ -1674,9 +1723,13 @@
     "MaxDamagePerStrikeTooltip": 0
    },
    "lock": 1.5,
-   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health",
+   "why": "Royal Maelstrom is a 1.5s channel of about 8 strikes; the max-per-strike number is the low-health variant; each strike deals 1% more per 1% of the target's missing Health; Royal Maelstrom: 60% damage reduction (ARAM value of DRPercent) during the 1.5 s channel (TotalDuration); its 40% life steal is left as it was",
    "missing_amp": 1.0,
-   "crits": true
+   "crits": true,
+   "buff": {
+    "duration": "TotalDuration",
+    "damage_reduction": "DRPercent"
+   }
   },
   "R": {
    "cooldown": 60,
@@ -1725,7 +1778,7 @@
    "alt_calcs": [
     "WallHitDamage"
    ],
-   "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s)",
+   "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s); Chilling Scream: 55% damage reduction while charging (DRPercent); a full charge is 1 s",
    "wall_stun": {
     "reach": 575,
     "hits": [
@@ -1735,6 +1788,10 @@
      "type": "knockup",
      "duration": 0.32
     }
+   },
+   "buff": {
+    "duration": 1,
+    "damage_reduction": "DRPercent"
    }
   },
   "Q": {
@@ -1845,9 +1902,19 @@
    "alt_calcs": [
     "MaxTotalDamage"
    ],
-   "why": "Shield of Durand deals min to max damage by charge time, not both; recast after about half the charge: mid of min (x1) and max (x3) damage",
+   "why": "Shield of Durand deals min to max damage by charge time, not both; recast after about half the charge: mid of min (x1) and max (x3) damage; Shield of Durand: less magic damage (45% + 0.04% per AP + 0.08% per bonus MR + 0.01% per bonus Health) and half that less physical damage (spell calcs MagicDamageReduction, PhysicalDamageReduction) while charging, refreshed for 2 s on release (DRLingerDuration): about 1 s of charge (the hit is modeled at half charge) plus 2 s",
    "hit_mults": {
     "MinTotalDamage": 2
+   },
+   "buff": {
+    "duration": 3,
+    "magic_reduction": 0.45,
+    "magic_reduction_ap": 0.0004,
+    "magic_reduction_bonus_mr": 0.0008,
+    "magic_reduction_bonus_hp": 0.0001,
+    "phys_reduction": 0.225,
+    "phys_reduction_ap": 0.0002,
+    "phys_reduction_bonus_mr": 0.0004
    }
   },
   "E": {
@@ -1877,6 +1944,13 @@
     }
    },
    "why": "GNAR! knocks enemies up to 590 units in the direction Gnar picks; into a wall they are stunned and take 50% more (WallDamage replaces Damage, so a third of it on top), otherwise slowed 45% for 1.75 s (wiki, game files RSlowPercent, RCCDuration)"
+  },
+  "E": {
+   "buff": {
+    "duration": "MiniASDuration",
+    "as": "MinibAS"
+   },
+   "why": "Hop (Mini Gnar): 60% attack speed for 6 s (MinibAS, MiniASDuration); Mega Gnar's Crunch gives none, and forms aren't modeled, so it counts as Mini"
   }
  },
  "Gragas": {
@@ -1889,7 +1963,12 @@
   "W": {
    "cast_time": 0.75,
    "lock": 0,
-   "why": "Drunken Rage: Gragas drinks for 0.75 s first, then his next attack deals the damage"
+   "why": "Drunken Rage: Gragas drinks for 0.75 s first, then his next attack deals the damage; Drunken Rage: 26% (+0.04% per AP) less damage taken for 2.5 s (spell calc DamageReduction, DefenseDuration)",
+   "buff": {
+    "duration": "DefenseDuration",
+    "damage_reduction": 0.26,
+    "damage_reduction_ap": 0.0004
+   }
   }
  },
  "Heimerdinger": {
@@ -1998,7 +2077,11 @@
   },
   "E": {
    "attack_cdr": 0.5,
-   "why": "each attack takes 0.5 s off its cooldown"
+   "why": "each attack takes 0.5 s off its cooldown; Supercharge: 80% bonus attack speed for 4 s after the charge at rank 5 (League wiki 40 to 80%, 4 s; the game record keeps them in old effect slots the parser can't read). The charge's move speed isn't counted: it only lasts the 0.6-1.2 s cast",
+   "buff": {
+    "duration": 4,
+    "as": 0.8
+   }
   }
  },
  "Kalista": {
@@ -2085,9 +2168,14 @@
    "geometry": {
     "radius": 550
    },
-   "why": "Slicing Maelstrom storm radius is 550, not 210; Slicing Maelstrom hits every 0.5s for 3s (6 hits), each 10% stronger than the last: 1+1.1+...+1.5 = 7.5 times the per-hit number",
+   "why": "Slicing Maelstrom storm radius is 550, not 210; Slicing Maelstrom hits every 0.5s for 3s (6 hits), each 10% stronger than the last: 1+1.1+...+1.5 = 7.5 times the per-hit number; Slicing Maelstrom: 75 Armor and Magic Resist for 3 s at rank 3 (KennenRDefenses, KennenRDuration)",
    "hit_mults": {
     "PerTickDamageCalculated": 7.5
+   },
+   "buff": {
+    "duration": "KennenRDuration",
+    "armor": 75,
+    "mr": 75
    }
   },
   "W": {
@@ -2174,8 +2262,13 @@
    "hit_mults": {
     "HealthCost": 0
    },
-   "why": "HealthCost is Locke's own health cost, not damage to enemies; no self-heal: W's number is not a heal",
-   "heal": null
+   "why": "HealthCost is Locke's own health cost, not damage to enemies; no self-heal: W's number is not a heal; Soul Ignition: 70% attack speed for 5 s at rank 5 (spell calc AttackSpeed; League wiki 40 to 70%) and 40% move speed for 1.5 s that decays to 20% over 1 s and holds to the end (BaseMoveSpeed, MinMoveSpeed, DecayTime): 28% on average over 5 s. The grey-health heal on recast isn't modeled",
+   "heal": null,
+   "buff": {
+    "duration": "BaseDuration",
+    "as": 0.7,
+    "ms_pct": 0.28
+   }
   }
  },
  "Lulu": {
@@ -2207,6 +2300,21 @@
     "TotalDamage": 0.4
    },
    "why": "Wuju Style is on-hit true damage for 5s of a 14s cooldown, not a single hit"
+  },
+  "W": {
+   "buff": {
+    "duration": 4.5,
+    "damage_reduction": 0.567
+   },
+   "why": "Meditate: 70% damage reduction for the first 0.5 s (InitialDR), then 55% (DamageReduction) for the rest of the 4 s channel and 0.5 s after (DRLinger): 0.567 on average over 4.5 s"
+  },
+  "R": {
+   "buff": {
+    "duration": "RDuration",
+    "as": "RASBonus",
+    "ms_pct": "RMSBonus"
+   },
+   "why": "Highlander: 65% attack speed and 60% move speed for 7 s at rank 3 (RASBonus, RMSBonus, RDuration); the 7 s takedown extension and slow immunity aren't modeled"
   }
  },
  "Morgana": {
@@ -2215,7 +2323,11 @@
     "type": "stun",
     "duration": 2.0
    },
-   "why": "Soul Shackles stuns for 2 s at rank 3 (League wiki: Stun Duration 1.5 to 2 seconds; game data StunDuration rank 3 = 2.0). Was 1.5 s, the rank 1 value (champion deep review 2026-11-28)"
+   "why": "Soul Shackles stuns for 2 s at rank 3 (League wiki: Stun Duration 1.5 to 2 seconds; game data StunDuration rank 3 = 2.0). Was 1.5 s, the rank 1 value (champion deep review 2026-11-28); Soul Shackles: 60% move speed while the chains hold, 3 s (HastePercent, ChainDuration)",
+   "buff": {
+    "duration": "ChainDuration",
+    "ms_pct": "HastePercent"
+   }
   },
   "E": {
    "cc": null,
@@ -2235,7 +2347,12 @@
    "hit_mults": {
     "BonusAD": 0
    },
-   "why": "this slot holds the NaafiriR spell (The Call of the Hunt AD buff): ult cooldown, and bonus AD is a buff not a hit"
+   "why": "this slot holds the NaafiriR spell (The Call of the Hunt AD buff): ult cooldown, and bonus AD is a buff not a hit; The Call of the Hunt: 22% bonus AD (spell calc BonusAD) and 30% move speed (MoveSpeedAmount) for 5 s (Duration). The extra Packmates aren't modeled",
+   "buff": {
+    "duration": "Duration",
+    "ms_pct": "MoveSpeedAmount",
+    "bonus_ad_pct": 0.22
+   }
   },
   "R": {
    "cooldown": 18,
@@ -2392,6 +2509,13 @@
     "TotalDamage": 0.5
    },
    "why": "Bone Skewer is either a stab or a hook, one hit, but the calc is listed twice"
+  },
+  "W": {
+   "buff": {
+    "duration": "CamoDuration",
+    "ms_pct": 0.225
+   },
+   "why": "Ghostwater Dive: 45% move speed decaying over 5 s (MoveSpeed, CamoDuration), counted at half like other decaying bonuses"
   }
  },
  "Qiyana": {
@@ -2400,6 +2524,13 @@
     "TremorDamage": 0
    },
    "why": "rock (tremor bonus) and water (root) are different elements; one Q has one element, keeping water's root"
+  },
+  "R": {
+   "wall_stun": {
+    "reach": 950,
+    "aim": "free"
+   },
+   "why": "Supreme Display of Talent: the shockwave stuns only when it reaches terrain (wiki); its 950 range reaches the nearest lane wall for most targets. The knockback alone when it misses isn't counted (its flight time isn't in the files)"
   }
  },
  "Quinn": {
@@ -2498,7 +2629,11 @@
     "BaseDamage": 2,
     "MaxHealthDamageCalc": 2
    },
-   "why": "Knuckle Down empowers the next two attacks"
+   "why": "Knuckle Down empowers the next two attacks; Knuckle Down: 30% move speed toward enemy champions for 1.5 s (MSAmount, MSDuration)",
+   "buff": {
+    "duration": "MSDuration",
+    "ms_pct": "MSAmount"
+   }
   },
   "W": {
    "grit": {
@@ -2595,7 +2730,11 @@
    "geometry": {
     "radius": 500
    },
-   "why": "Flap fires ~6 shots at the lowest-health nearby enemy"
+   "why": "Flap fires ~6 shots at the lowest-health nearby enemy; Flap: 75% move speed while flying, 1.25 s (MoveSpeed, Duration)",
+   "buff": {
+    "duration": "Duration",
+    "ms_pct": "MoveSpeed"
+   }
   },
   "R": {
    "why": "MMOOOMMMM!'s wave starts 600 units behind Smolder (MomDistBehindOffset) and heals him as it passes (League wiki), so the parsed heal stays"
@@ -2713,6 +2852,13 @@
     "move": "dash"
    },
    "crits": true
+  },
+  "R": {
+   "buff": {
+    "duration": "Duration",
+    "ms_pct": "MoveSpeed"
+   },
+   "why": "Shadow Assault: 70% move speed while invisible, 2.5 s (MoveSpeed, Duration)"
   }
  },
  "Thresh": {
@@ -2732,6 +2878,13 @@
    ],
    "why": "passive is the on-kill explosion; charge usually detonates at full 4 stacks; the charge's full damage needs 4 stacks (attacks/abilities after it is placed): its damage lands about 3 attacks after the cast, and not at all if the target dies first",
    "after_attacks": 3
+  },
+  "Q": {
+   "buff": {
+    "duration": "BuffDuration",
+    "as": 1.2
+   },
+   "why": "Rapid Fire: 120% attack speed for 7 s at rank 5 (AttackSpeedMod, BuffDuration)"
   }
  },
  "Twitch": {
@@ -2751,6 +2904,20 @@
     "range": 1200,
     "on_self": false
    }
+  },
+  "Q": {
+   "buff": {
+    "duration": "AttackSpeedDuration",
+    "as": "AttackSpeedMod"
+   },
+   "why": "Ambush: 60% attack speed for 6 s once Camouflage ends (AttackSpeedMod, AttackSpeedDuration); in a fight his first attack ends it, so it counts from the cast. The Camouflage itself is the stealth model's"
+  },
+  "R": {
+   "buff": {
+    "duration": "Duration",
+    "ad": 60
+   },
+   "why": "Spray and Pray: 60 bonus AD for 6 s at rank 3 (BonusAD, Duration); its 300 bonus range and piercing bolts aren't modeled"
   }
  },
  "Udyr": {
@@ -3120,13 +3287,21 @@
  "Khazix": {
   "R": {
    "cc": null,
-   "why": "Void Assault turns Kha'Zix invisible; it slows no one"
+   "why": "Void Assault turns Kha'Zix invisible; it slows no one; Void Assault: 40% move speed while invisible, 1.25 s (BonusMovementSpeedPercent, StealthDuration)",
+   "buff": {
+    "duration": "StealthDuration",
+    "ms_pct": "BonusMovementSpeedPercent"
+   }
   }
  },
  "Kayn": {
   "E": {
    "cc": null,
-   "why": "Shadow Step lets Kayn walk through walls; it roots no one"
+   "why": "Shadow Step lets Kayn walk through walls; it roots no one; Shadow Step: 40% move speed (MS); in a fight it ends 1.5 s after he leaves terrain (MaxInCombatTime). Shadow Assassin's 70% isn't modeled (forms aren't)",
+   "buff": {
+    "duration": 1.5,
+    "ms_pct": "MS"
+   }
   },
   "Q": {
    "hit_mults": {
@@ -3165,6 +3340,13 @@
     "move": "dash"
    },
    "why": "Jaws of the Beast held down makes Warwick leap with his target; Jaws of the Beast heals for 75% of its post-mitigation damage at rank 5 (spell value LifestealPercent; League wiki)"
+  },
+  "E": {
+   "buff": {
+    "duration": "DRDuration",
+    "damage_reduction": "DRAmount"
+   },
+   "why": "Primal Howl: 55% damage reduction for 2.75 s (DRAmount, DRDuration), then the fear"
   }
  },
  "Amumu": {
@@ -3191,6 +3373,13 @@
     "AttackBonusDamage": 2
    },
    "why": "Trample's stun attack (20+15/level) always lands after 5 pulses in a melee duel: full weight, not the 0.5 extra-hit weight"
+  },
+  "R": {
+   "buff": {
+    "duration": "RDuration",
+    "damage_reduction": "RDamageReduction"
+   },
+   "why": "Unbreakable Will: 75% less damage taken for 7 s at rank 3 (RDamageReduction, RDuration); its cleanse isn't modeled"
   }
  },
  "Zyra": {
@@ -3332,8 +3521,12 @@
      "bonus_ad": 0.66
     }
    },
-   "why": "Grim Deliverance heals 33% of its damage per champion hit; the parsed heal_dealt is dropped since this flat heal already is the game's (bugged, wiki) 33% of listed damage",
-   "heal_dealt": null
+   "why": "Grim Deliverance heals 33% of its damage per champion hit; the parsed heal_dealt is dropped since this flat heal already is the game's (bugged, wiki) 33% of listed damage; Grim Deliverance: 50% damage reduction while casting (DamageReduction), its 0.5 s cast",
+   "heal_dealt": null,
+   "buff": {
+    "duration": 0.5,
+    "damage_reduction": "DamageReduction"
+   }
   },
   "death": {
    "revive_frac": 0.75,
@@ -3456,6 +3649,13 @@
     }
    ],
    "why": "Blunt Force Trauma: the empowered attack deals its bonus once; PassiveBonusAD is attack damage (kit_passives.json), and the second AdditionalDamage only hits units a killed enemy is knocked into"
+  },
+  "R": {
+   "buff": {
+    "duration": "Duration",
+    "ms_pct": "SpeedBoostAmount"
+   },
+   "why": "Maximum Dosage: 35% move speed for 10 s (SpeedBoostAmount, Duration). Its max Health from missing Health (MissingHealthHeal) isn't modeled"
   }
  },
  "Corki": {
@@ -3649,6 +3849,13 @@
     "mr_bonus_mr": 0.36
    },
    "why": "Stand Behind Me: Braum gains 40 (+36% bonus armor) armor and 40 (+36% bonus MR) magic resist for 3 s (game files GrantedBraumArmor, GrantedBraumMR, Duration)"
+  },
+  "E": {
+   "buff": {
+    "duration": "ShieldHoldDuration",
+    "ms_pct": "MoveSpeedPercent"
+   },
+   "why": "Unbreakable: 10% move speed while the shield is up, 4 s (MoveSpeedPercent, ShieldHoldDuration). Its block of projectiles from the front (first one, then 55% less) is still a lead: the share of enemy damage that comes as projectiles from in front isn't known"
   }
  },
  "Nilah": {
@@ -3658,6 +3865,65 @@
     "as": 0.6
    },
    "why": "Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
+  },
+  "W": {
+   "buff": {
+    "duration": "BaseDuration",
+    "magic_reduction": "MagicDamageReduction",
+    "dodge_attacks": 1,
+    "ms_pct": "MoveSpeedPercent"
+   },
+   "why": "Jubilant Veil: for 2.25 s she dodges attacks, takes 25% less magic damage and gains 25% move speed (BaseDuration, MagicDamageReduction, MoveSpeedPercent)"
+  }
+ },
+ "KSante": {
+  "W": {
+   "buff": {
+    "duration": "MaxDuration",
+    "damage_reduction": "DamageReduction"
+   },
+   "why": "Path Maker: 45% less damage taken while he braces, up to 1 s (DamageReduction, MaxDuration); the All Out 70% version needs All Out's upgraded abilities, not modeled"
+  },
+  "R": {
+   "buff": {
+    "duration": "AllOutDuration",
+    "as": "AttackSpeed",
+    "omnivamp": "Omnivamp",
+    "armor_bonus_armor": -0.85,
+    "mr_bonus_mr": -0.85,
+    "max_hp_pct": -0.35
+   },
+   "why": "All Out for 15 s: 80% attack speed and 20% omnivamp, but 35% less maximum Health and 85% less bonus Armor and Magic Resist (AttackSpeed, Omnivamp, HealthLost, DefensesLost). Its 50% bonus armor penetration and upgraded abilities aren't modeled"
+  }
+ },
+ "Irelia": {
+  "W": {
+   "buff": {
+    "duration": 0.75,
+    "phys_reduction": 0.7,
+    "phys_reduction_ap": 0.0008,
+    "magic_reduction": 0.35,
+    "magic_reduction_ap": 0.0004
+   },
+   "why": "Defiant Dance: 70% (+0.08% per AP) less physical and 35% (+0.04% per AP) less magic damage while charging (spell calcs FinalPhysicalDR, FinalMagicDR), for its modeled 0.75 s charge (ChargeTimeForMax)"
+  }
+ },
+ "Malphite": {
+  "E": {
+   "debuff": {
+    "duration": "Duration",
+    "attack_speed_cut": "ASReduction"
+   },
+   "why": "Ground Slam: enemies hit attack 50% slower for 3 s (ASReduction, Duration)"
+  }
+ },
+ "Rumble": {
+  "W": {
+   "buff": {
+    "duration": "MoveSpeedDuration",
+    "ms_pct": "MoveSpeed"
+   },
+   "why": "Scrap Shield: 30% move speed for 1 s (MoveSpeed, MoveSpeedDuration); the Danger Zone 45% needs heat, not modeled"
   }
  }
 }

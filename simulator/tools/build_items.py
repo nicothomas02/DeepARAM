@@ -280,6 +280,15 @@ BIN_EFFECTS = {
     "gunblade": {"active_cd": dv("Cooldown")},
     "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
+    "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
+                    "timed_mana": dv("ManaPerStack"), "timed_ap": dv("APPerStack"), "eternity_mana_taken": dv("EternityManaRestore"),
+                    "eternity_heal_spent": dv("EternityHealthRestore"), "eternity_heal_cap": dv("EternityMaxHealPerCast")},
+    "randuins": {"crit_taken_cut": dv("PercentCritDamageReduction"), "active_slow": dv("SlowAmount"),
+                 "active_slow_duration": dv("SlowDuration"), "active_radius": dv("Radius"), "active_cd": dv("Cooldown")},
+    "bloodthirster": {"overheal_shield_b1": calc_level_breakpoint("OvershieldCalc", 1),
+                      "overheal_shield_b18": calc_level_breakpoint("OvershieldCalc", 18)},
+    "seryldas": {"low_hp_slow": dv("SlowAmount"), "low_hp_slow_duration": dv("SlowDuration"), "low_hp_slow_below": dv("SlowThreshold")},
+    "frozen_heart": {"aura_as_slow": dv("ASPDSlow", -1.0), "aura_as_slow_radius": dv("AuraRadius")},
 }
 
 
