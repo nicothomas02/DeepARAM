@@ -214,7 +214,7 @@ class Actor {
     const box = new THREE.Box3();
     for (const m of this.meshes) if (m.shown) box.union(new THREE.Box3().setFromObject(m.mesh, true));
     if (box.isEmpty()) box.setFromObject(this.root, true);
-    // The model's own units are game units, as the game's files have them; the exporter scaled them by its top
+    // The model's own units are game units; the exporter scaled them by its top
     // nodes' scale (0.0085 for every champion), which is undone here. Files without one are in hundredths.
     let exported = 0;
     for (const c of gltf.scene.children) { const k = Math.abs(c.scale.y); if (k > 0 && k < 1) exported = exported ? Math.min(exported, k) : k; }
