@@ -413,3 +413,11 @@ def test_published_live_data_lists_every_file():
     assert listed == [f"{n}.json" for n in _embed_data()]
     on_disk = sorted(p.name for p in (VIEWER_DIR / "replay-data" / "live").glob("*.json") if p.name != "files.json")
     assert on_disk == sorted(listed), "replay-data/live/ has files the WASM doesn't embed (or misses some)"
+
+
+def test_cmake_and_make_embed_the_same_data():
+    """The CMake WebAssembly build (MAYHEM_EMBED) and `make wasm-mayhem` (EMBED_DATA) must embed the same
+    files, or the site, the apps and replay-data/live/ would run different data."""
+    m = re.search(r"set\(MAYHEM_EMBED\s+([^)]*)\)", (SIM_DIR / "CMakeLists.txt").read_text())
+    assert m, "MAYHEM_EMBED not found in simulator/CMakeLists.txt"
+    assert m.group(1).split() == _embed_data()
