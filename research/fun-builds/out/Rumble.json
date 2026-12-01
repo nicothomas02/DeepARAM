@@ -9,6 +9,8 @@
  ],
  "trials": 200,
  "screen": [],
+ "reference": "usual_best",
+ "own_style": "style:ap",
  "builds": {
   "usual": {
    "items": [
