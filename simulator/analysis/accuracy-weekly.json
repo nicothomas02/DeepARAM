@@ -1,0 +1,21 @@
+{
+ "points": [
+  {
+   "date": "2026-11-30",
+   "commit": "b94cd53f",
+   "patch": "16.23",
+   "n": 173,
+   "spearman": 0.663,
+   "ci95": [
+    0.552,
+    0.75
+   ],
+   "role_adjusted": 0.676,
+   "mae_points": 1.64,
+   "r2_log": 0.739,
+   "calibration_slope": 0.984,
+   "taken": 0.851
+  }
+ ],
+ "note": "Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can come from a simulator change or from new real data. spearman: rank agreement of simulated damage per second with real damage share (1 = same order); role_adjusted: the same after a role term, scored leave-one-out; mae_points: that fit's average error in points of team damage share; taken: rank agreement of damage taken with real share of damage taken."
+}

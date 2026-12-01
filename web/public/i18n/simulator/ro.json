@@ -257,7 +257,6 @@
  "Your simulated setup": "Configurația ta simulată",
  "Your simulated setup (PBE patch)": "Configurația ta simulată (patch PBE)",
  "Your team": "Echipa ta",
- "Your team wins": "Echipa ta câștigă",
  "Your team's DPS": "DPS-ul echipei tale",
  "change": "modifică",
  "unknown error": "eroare necunoscută",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: timp continuu; 30: tick-urile serverului League (acțiunile încep pe un tick, iar una care se termină între tick-uri se încheie la următorul)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "Reluarea 3D rulează încet pe acest dispozitiv. Modul performanță arată aceeași luptă în 2D.",
  "Use Performance mode": "Folosește modul performanță",
- "Close": "Închide"
+ "Close": "Închide",
+ "Wins this simulated fight": "Câștigă această luptă simulată",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "O luptă în echipă simulată între aceste build-uri, nu o predicție a meciului: meciurile reale depind de mult mai mult."
 }

@@ -257,7 +257,6 @@
  "Your simulated setup": "시뮬레이션한 구성",
  "Your simulated setup (PBE patch)": "시뮬레이션한 구성(PBE 패치)",
  "Your team": "우리 팀",
- "Your team wins": "우리 팀 승리",
  "Your team's DPS": "우리 팀 DPS",
  "change": "변경",
  "unknown error": "알 수 없는 오류",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: 연속 시간, 30: League 서버 틱 (행동은 틱에서 시작하고, 틱 사이에 끝나는 행동은 다음 틱에 완료)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "이 기기에서 3D 리플레이가 느리게 실행되고 있습니다. 성능 모드는 같은 전투를 2D로 보여 줍니다.",
  "Use Performance mode": "성능 모드 사용",
- "Close": "닫기"
+ "Close": "닫기",
+ "Wins this simulated fight": "이 시뮬레이션 전투 승리",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "이 빌드들 간의 시뮬레이션 한타 한 번이며, 게임 결과 예측이 아닙니다. 실제 게임은 훨씬 많은 요소로 결정됩니다."
 }

@@ -257,7 +257,6 @@
  "Your simulated setup": "Setup simulasimu",
  "Your simulated setup (PBE patch)": "Setup simulasimu (patch PBE)",
  "Your team": "Timmu",
- "Your team wins": "Timmu menang",
  "Your team's DPS": "DPS timmu",
  "change": "ubah",
  "unknown error": "kesalahan tidak diketahui",
@@ -301,5 +300,7 @@
  "0: continuous time; 30: League's server ticks (actions start on a tick, and one that ends between ticks finishes on the next)": "0: waktu kontinu; 30: tick server League (aksi dimulai pada tick, dan aksi yang berakhir di antara tick selesai pada tick berikutnya)",
  "The 3D replay is running slowly on this device. Performance mode draws the same fight in 2D.": "Tayangan ulang 3D berjalan lambat di perangkat ini. Mode performa menampilkan pertarungan yang sama dalam 2D.",
  "Use Performance mode": "Gunakan mode performa",
- "Close": "Tutup"
+ "Close": "Tutup",
+ "Wins this simulated fight": "Menang di pertarungan simulasi ini",
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Satu teamfight simulasi antara build ini, bukan prediksi pertandingan: pertandingan nyata ditentukan oleh jauh lebih banyak hal."
 }

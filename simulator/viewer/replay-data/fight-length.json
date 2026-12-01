@@ -6,370 +6,388 @@
    "champion": "MissFortune",
    "name": "Miss Fortune",
    "role": "marksman",
-   "dps_short": 733.3,
-   "dps_long": 757.3,
-   "ratio": 1.033,
-   "edge": 0.597
-  },
-  {
-   "champion": "Zaahen",
-   "name": "Zaahen",
-   "role": "fighter",
-   "dps_short": 1086.1,
-   "dps_long": 946.7,
-   "ratio": 0.872,
-   "edge": 0.348
+   "dps_short": 748.5,
+   "dps_long": 769.8,
+   "ratio": 1.028,
+   "edge": 0.577
   },
   {
    "champion": "Kaisa",
    "name": "Kai'Sa",
    "role": "marksman",
-   "dps_short": 1381.2,
-   "dps_long": 1203.5,
-   "ratio": 0.871,
-   "edge": 0.346
+   "dps_short": 1381.4,
+   "dps_long": 1209.1,
+   "ratio": 0.875,
+   "edge": 0.342
   },
   {
-   "champion": "Yunara",
-   "name": "Yunara",
-   "role": "marksman",
-   "dps_short": 913.1,
-   "dps_long": 773.5,
-   "ratio": 0.847,
-   "edge": 0.309
+   "champion": "Zaahen",
+   "name": "Zaahen",
+   "role": "fighter",
+   "dps_short": 1112.2,
+   "dps_long": 966.9,
+   "ratio": 0.869,
+   "edge": 0.333
   },
   {
    "champion": "KogMaw",
    "name": "Kog'Maw",
    "role": "marksman",
-   "dps_short": 937.5,
-   "dps_long": 792.0,
-   "ratio": 0.845,
-   "edge": 0.306
+   "dps_short": 922.4,
+   "dps_long": 798.7,
+   "ratio": 0.866,
+   "edge": 0.328
+  },
+  {
+   "champion": "Yunara",
+   "name": "Yunara",
+   "role": "marksman",
+   "dps_short": 915.1,
+   "dps_long": 774.6,
+   "ratio": 0.846,
+   "edge": 0.298
   },
   {
    "champion": "Kayle",
    "name": "Kayle",
    "role": "marksman",
-   "dps_short": 1003.9,
-   "dps_long": 834.8,
-   "ratio": 0.832,
-   "edge": 0.286
+   "dps_short": 1147.1,
+   "dps_long": 968.9,
+   "ratio": 0.845,
+   "edge": 0.296
   },
   {
    "champion": "Sona",
    "name": "Sona",
    "role": "support",
-   "dps_short": 578.5,
-   "dps_long": 474.7,
-   "ratio": 0.821,
-   "edge": 0.269
-  },
-  {
-   "champion": "Skarner",
-   "name": "Skarner",
-   "role": "tank",
-   "dps_short": 2346.4,
-   "dps_long": 1902.2,
-   "ratio": 0.811,
-   "edge": 0.253
-  },
-  {
-   "champion": "Teemo",
-   "name": "Teemo",
-   "role": "marksman",
-   "dps_short": 667.7,
-   "dps_long": 531.9,
-   "ratio": 0.797,
-   "edge": 0.232
-  },
-  {
-   "champion": "Ivern",
-   "name": "Ivern",
-   "role": "support",
-   "dps_short": 970.5,
-   "dps_long": 763.3,
-   "ratio": 0.787,
-   "edge": 0.216
-  },
-  {
-   "champion": "Corki",
-   "name": "Corki",
-   "role": "marksman",
-   "dps_short": 1107.7,
-   "dps_long": 870.7,
-   "ratio": 0.786,
-   "edge": 0.215
+   "dps_short": 577.6,
+   "dps_long": 476.8,
+   "ratio": 0.825,
+   "edge": 0.265
   },
   {
    "champion": "Jinx",
    "name": "Jinx",
    "role": "marksman",
-   "dps_short": 749.7,
-   "dps_long": 589.2,
-   "ratio": 0.786,
-   "edge": 0.215
+   "dps_short": 715.3,
+   "dps_long": 584.7,
+   "ratio": 0.817,
+   "edge": 0.253
   },
   {
-   "champion": "Locke",
-   "name": "Locke",
-   "role": "assassin",
-   "dps_short": 586.4,
-   "dps_long": 454.9,
-   "ratio": 0.776,
-   "edge": 0.199
-  },
-  {
-   "champion": "Sion",
-   "name": "Sion",
-   "role": "tank",
-   "dps_short": 926.3,
-   "dps_long": 716.8,
-   "ratio": 0.774,
-   "edge": 0.196
-  },
-  {
-   "champion": "Aatrox",
-   "name": "Aatrox",
-   "role": "fighter",
-   "dps_short": 1753.9,
-   "dps_long": 1355.0,
-   "ratio": 0.773,
-   "edge": 0.195
-  },
-  {
-   "champion": "Ezreal",
-   "name": "Ezreal",
+   "champion": "Draven",
+   "name": "Draven",
    "role": "marksman",
-   "dps_short": 1001.3,
-   "dps_long": 770.7,
-   "ratio": 0.77,
-   "edge": 0.19
+   "dps_short": 1116.3,
+   "dps_long": 892.9,
+   "ratio": 0.8,
+   "edge": 0.227
   },
   {
-   "champion": "Sivir",
-   "name": "Sivir",
+   "champion": "Teemo",
+   "name": "Teemo",
    "role": "marksman",
-   "dps_short": 1140.3,
-   "dps_long": 877.2,
-   "ratio": 0.769,
-   "edge": 0.189
-  },
-  {
-   "champion": "Lucian",
-   "name": "Lucian",
-   "role": "marksman",
-   "dps_short": 937.9,
-   "dps_long": 719.1,
-   "ratio": 0.767,
-   "edge": 0.185
-  },
-  {
-   "champion": "Renata",
-   "name": "Renata Glasc",
-   "role": "support",
-   "dps_short": 762.9,
-   "dps_long": 584.8,
-   "ratio": 0.767,
-   "edge": 0.185
+   "dps_short": 689.5,
+   "dps_long": 548.6,
+   "ratio": 0.796,
+   "edge": 0.221
   },
   {
    "champion": "Zac",
    "name": "Zac",
    "role": "tank",
-   "dps_short": 1485.1,
-   "dps_long": 1120.3,
-   "ratio": 0.754,
-   "edge": 0.165
+   "dps_short": 1441.7,
+   "dps_long": 1139.0,
+   "ratio": 0.79,
+   "edge": 0.212
+  },
+  {
+   "champion": "Corki",
+   "name": "Corki",
+   "role": "marksman",
+   "dps_short": 1209.4,
+   "dps_long": 950.6,
+   "ratio": 0.786,
+   "edge": 0.206
+  },
+  {
+   "champion": "Caitlyn",
+   "name": "Caitlyn",
+   "role": "marksman",
+   "dps_short": 1110.5,
+   "dps_long": 871.7,
+   "ratio": 0.785,
+   "edge": 0.204
+  },
+  {
+   "champion": "Skarner",
+   "name": "Skarner",
+   "role": "tank",
+   "dps_short": 2114.3,
+   "dps_long": 1656.0,
+   "ratio": 0.783,
+   "edge": 0.201
+  },
+  {
+   "champion": "Locke",
+   "name": "Locke",
+   "role": "assassin",
+   "dps_short": 587.1,
+   "dps_long": 455.9,
+   "ratio": 0.777,
+   "edge": 0.192
+  },
+  {
+   "champion": "Sivir",
+   "name": "Sivir",
+   "role": "marksman",
+   "dps_short": 1141.3,
+   "dps_long": 880.3,
+   "ratio": 0.771,
+   "edge": 0.183
+  },
+  {
+   "champion": "Ezreal",
+   "name": "Ezreal",
+   "role": "marksman",
+   "dps_short": 990.9,
+   "dps_long": 762.4,
+   "ratio": 0.769,
+   "edge": 0.179
+  },
+  {
+   "champion": "Ivern",
+   "name": "Ivern",
+   "role": "support",
+   "dps_short": 1003.8,
+   "dps_long": 765.4,
+   "ratio": 0.763,
+   "edge": 0.17
+  },
+  {
+   "champion": "Renata",
+   "name": "Renata Glasc",
+   "role": "support",
+   "dps_short": 799.2,
+   "dps_long": 606.5,
+   "ratio": 0.759,
+   "edge": 0.164
   },
   {
    "champion": "Jax",
    "name": "Jax",
    "role": "fighter",
    "dps_short": 1048.6,
-   "dps_long": 786.8,
-   "ratio": 0.75,
-   "edge": 0.159
+   "dps_long": 787.7,
+   "ratio": 0.751,
+   "edge": 0.152
+  },
+  {
+   "champion": "Nami",
+   "name": "Nami",
+   "role": "support",
+   "dps_short": 1493.4,
+   "dps_long": 1115.6,
+   "ratio": 0.747,
+   "edge": 0.146
   },
   {
    "champion": "Nocturne",
    "name": "Nocturne",
    "role": "fighter",
-   "dps_short": 1050.8,
-   "dps_long": 773.9,
-   "ratio": 0.736,
-   "edge": 0.138
-  },
-  {
-   "champion": "Anivia",
-   "name": "Anivia",
-   "role": "mage",
-   "dps_short": 1158.4,
-   "dps_long": 851.2,
-   "ratio": 0.735,
-   "edge": 0.136
-  },
-  {
-   "champion": "Draven",
-   "name": "Draven",
-   "role": "marksman",
-   "dps_short": 1310.2,
-   "dps_long": 960.8,
-   "ratio": 0.733,
-   "edge": 0.133
-  },
-  {
-   "champion": "Caitlyn",
-   "name": "Caitlyn",
-   "role": "marksman",
-   "dps_short": 1225.5,
-   "dps_long": 897.5,
-   "ratio": 0.732,
-   "edge": 0.131
+   "dps_short": 1040.1,
+   "dps_long": 774.2,
+   "ratio": 0.744,
+   "edge": 0.141
   },
   {
    "champion": "Karthus",
    "name": "Karthus",
    "role": "mage",
-   "dps_short": 1462.2,
-   "dps_long": 1065.3,
-   "ratio": 0.729,
-   "edge": 0.127
-  },
-  {
-   "champion": "Pantheon",
-   "name": "Pantheon",
-   "role": "fighter",
-   "dps_short": 1045.8,
-   "dps_long": 759.0,
-   "ratio": 0.726,
-   "edge": 0.122
-  },
-  {
-   "champion": "Varus",
-   "name": "Varus",
-   "role": "marksman",
-   "dps_short": 1105.9,
-   "dps_long": 798.9,
-   "ratio": 0.722,
-   "edge": 0.116
-  },
-  {
-   "champion": "Akshan",
-   "name": "Akshan",
-   "role": "marksman",
-   "dps_short": 908.2,
-   "dps_long": 656.0,
-   "ratio": 0.722,
-   "edge": 0.116
-  },
-  {
-   "champion": "Vayne",
-   "name": "Vayne",
-   "role": "marksman",
-   "dps_short": 1749.8,
-   "dps_long": 1254.1,
-   "ratio": 0.717,
-   "edge": 0.108
-  },
-  {
-   "champion": "Ryze",
-   "name": "Ryze",
-   "role": "mage",
-   "dps_short": 1687.4,
-   "dps_long": 1205.8,
-   "ratio": 0.715,
-   "edge": 0.105
+   "dps_short": 1471.7,
+   "dps_long": 1082.6,
+   "ratio": 0.736,
+   "edge": 0.129
   },
   {
    "champion": "Hwei",
    "name": "Hwei",
    "role": "mage",
-   "dps_short": 1563.9,
-   "dps_long": 1118.3,
-   "ratio": 0.715,
-   "edge": 0.105
+   "dps_short": 1277.2,
+   "dps_long": 938.4,
+   "ratio": 0.735,
+   "edge": 0.127
   },
   {
-   "champion": "Gwen",
-   "name": "Gwen",
-   "role": "fighter",
-   "dps_short": 812.3,
-   "dps_long": 579.4,
-   "ratio": 0.713,
-   "edge": 0.102
+   "champion": "Varus",
+   "name": "Varus",
+   "role": "marksman",
+   "dps_short": 1160.9,
+   "dps_long": 850.7,
+   "ratio": 0.733,
+   "edge": 0.124
   },
   {
-   "champion": "Chogath",
-   "name": "Cho'Gath",
+   "champion": "Akshan",
+   "name": "Akshan",
+   "role": "marksman",
+   "dps_short": 908.5,
+   "dps_long": 657.7,
+   "ratio": 0.724,
+   "edge": 0.11
+  },
+  {
+   "champion": "Sion",
+   "name": "Sion",
    "role": "tank",
-   "dps_short": 1558.9,
-   "dps_long": 1110.0,
-   "ratio": 0.712,
+   "dps_short": 963.2,
+   "dps_long": 694.9,
+   "ratio": 0.721,
+   "edge": 0.106
+  },
+  {
+   "champion": "Vayne",
+   "name": "Vayne",
+   "role": "marksman",
+   "dps_short": 1749.4,
+   "dps_long": 1257.6,
+   "ratio": 0.719,
+   "edge": 0.103
+  },
+  {
+   "champion": "Anivia",
+   "name": "Anivia",
+   "role": "mage",
+   "dps_short": 1118.2,
+   "dps_long": 802.7,
+   "ratio": 0.718,
+   "edge": 0.101
+  },
+  {
+   "champion": "Lucian",
+   "name": "Lucian",
+   "role": "marksman",
+   "dps_short": 947.5,
+   "dps_long": 679.4,
+   "ratio": 0.717,
    "edge": 0.1
   },
   {
-   "champion": "Tristana",
-   "name": "Tristana",
-   "role": "marksman",
-   "dps_short": 1367.5,
-   "dps_long": 972.7,
-   "ratio": 0.711,
-   "edge": 0.099
+   "champion": "Ryze",
+   "name": "Ryze",
+   "role": "mage",
+   "dps_short": 1657.7,
+   "dps_long": 1186.2,
+   "ratio": 0.716,
+   "edge": 0.098
   },
   {
-   "champion": "Diana",
-   "name": "Diana",
+   "champion": "Ambessa",
+   "name": "Ambessa",
    "role": "fighter",
-   "dps_short": 774.1,
-   "dps_long": 548.5,
-   "ratio": 0.709,
-   "edge": 0.096
-  },
-  {
-   "champion": "Udyr",
-   "name": "Udyr",
-   "role": "fighter",
-   "dps_short": 1305.7,
-   "dps_long": 921.6,
-   "ratio": 0.706,
-   "edge": 0.091
+   "dps_short": 1640.8,
+   "dps_long": 1173.4,
+   "ratio": 0.715,
+   "edge": 0.097
   },
   {
    "champion": "MasterYi",
    "name": "Master Yi",
    "role": "fighter",
-   "dps_short": 1488.1,
-   "dps_long": 1049.0,
-   "ratio": 0.705,
-   "edge": 0.09
+   "dps_short": 1472.9,
+   "dps_long": 1044.0,
+   "ratio": 0.709,
+   "edge": 0.087
+  },
+  {
+   "champion": "Jhin",
+   "name": "Jhin",
+   "role": "marksman",
+   "dps_short": 1027.4,
+   "dps_long": 728.5,
+   "ratio": 0.709,
+   "edge": 0.087
+  },
+  {
+   "champion": "Tristana",
+   "name": "Tristana",
+   "role": "marksman",
+   "dps_short": 1361.5,
+   "dps_long": 961.9,
+   "ratio": 0.707,
+   "edge": 0.084
+  },
+  {
+   "champion": "Udyr",
+   "name": "Udyr",
+   "role": "fighter",
+   "dps_short": 1221.4,
+   "dps_long": 863.7,
+   "ratio": 0.707,
+   "edge": 0.084
   },
   {
    "champion": "Senna",
    "name": "Senna",
    "role": "support",
-   "dps_short": 994.2,
-   "dps_long": 697.5,
-   "ratio": 0.702,
-   "edge": 0.085
+   "dps_short": 992.4,
+   "dps_long": 701.7,
+   "ratio": 0.707,
+   "edge": 0.084
+  },
+  {
+   "champion": "Camille",
+   "name": "Camille",
+   "role": "fighter",
+   "dps_short": 1188.7,
+   "dps_long": 838.6,
+   "ratio": 0.705,
+   "edge": 0.081
   },
   {
    "champion": "Vladimir",
    "name": "Vladimir",
    "role": "mage",
-   "dps_short": 1052.4,
-   "dps_long": 736.6,
-   "ratio": 0.7,
-   "edge": 0.082
+   "dps_short": 1052.8,
+   "dps_long": 740.4,
+   "ratio": 0.703,
+   "edge": 0.078
   },
   {
    "champion": "Fiora",
    "name": "Fiora",
    "role": "fighter",
-   "dps_short": 1225.2,
-   "dps_long": 856.2,
+   "dps_short": 1225.5,
+   "dps_long": 860.2,
+   "ratio": 0.702,
+   "edge": 0.077
+  },
+  {
+   "champion": "Olaf",
+   "name": "Olaf",
+   "role": "fighter",
+   "dps_short": 1097.3,
+   "dps_long": 769.0,
+   "ratio": 0.701,
+   "edge": 0.075
+  },
+  {
+   "champion": "Quinn",
+   "name": "Quinn",
+   "role": "marksman",
+   "dps_short": 1227.7,
+   "dps_long": 859.6,
+   "ratio": 0.7,
+   "edge": 0.074
+  },
+  {
+   "champion": "TwistedFate",
+   "name": "Twisted Fate",
+   "role": "mage",
+   "dps_short": 899.0,
+   "dps_long": 628.6,
    "ratio": 0.699,
-   "edge": 0.08
+   "edge": 0.072
   },
   {
    "champion": "Azir",
@@ -378,43 +396,52 @@
    "dps_short": 1218.3,
    "dps_long": 850.4,
    "ratio": 0.698,
-   "edge": 0.079
-  },
-  {
-   "champion": "Riven",
-   "name": "Riven",
-   "role": "fighter",
-   "dps_short": 1080.6,
-   "dps_long": 751.9,
-   "ratio": 0.696,
-   "edge": 0.076
-  },
-  {
-   "champion": "Smolder",
-   "name": "Smolder",
-   "role": "marksman",
-   "dps_short": 1560.9,
-   "dps_long": 1082.3,
-   "ratio": 0.693,
    "edge": 0.071
   },
   {
-   "champion": "Quinn",
-   "name": "Quinn",
-   "role": "marksman",
-   "dps_short": 1235.2,
-   "dps_long": 855.6,
-   "ratio": 0.693,
+   "champion": "Gwen",
+   "name": "Gwen",
+   "role": "fighter",
+   "dps_short": 869.7,
+   "dps_long": 607.0,
+   "ratio": 0.698,
    "edge": 0.071
   },
   {
-   "champion": "Yasuo",
-   "name": "Yasuo",
+   "champion": "Fizz",
+   "name": "Fizz",
+   "role": "assassin",
+   "dps_short": 911.5,
+   "dps_long": 632.3,
+   "ratio": 0.694,
+   "edge": 0.064
+  },
+  {
+   "champion": "Viktor",
+   "name": "Viktor",
+   "role": "mage",
+   "dps_short": 1145.1,
+   "dps_long": 794.7,
+   "ratio": 0.694,
+   "edge": 0.064
+  },
+  {
+   "champion": "Soraka",
+   "name": "Soraka",
+   "role": "support",
+   "dps_short": 1215.8,
+   "dps_long": 842.9,
+   "ratio": 0.693,
+   "edge": 0.063
+  },
+  {
+   "champion": "Shyvana",
+   "name": "Shyvana",
    "role": "fighter",
-   "dps_short": 1388.0,
-   "dps_long": 960.3,
+   "dps_short": 1265.0,
+   "dps_long": 876.0,
    "ratio": 0.692,
-   "edge": 0.07
+   "edge": 0.061
   },
   {
    "champion": "Zilean",
@@ -423,133 +450,169 @@
    "dps_short": 976.8,
    "dps_long": 676.3,
    "ratio": 0.692,
-   "edge": 0.07
-  },
-  {
-   "champion": "Soraka",
-   "name": "Soraka",
-   "role": "support",
-   "dps_short": 1214.3,
-   "dps_long": 840.0,
-   "ratio": 0.692,
-   "edge": 0.07
-  },
-  {
-   "champion": "Camille",
-   "name": "Camille",
-   "role": "fighter",
-   "dps_short": 1184.7,
-   "dps_long": 816.2,
-   "ratio": 0.689,
-   "edge": 0.065
+   "edge": 0.061
   },
   {
    "champion": "Nilah",
    "name": "Nilah",
    "role": "fighter",
-   "dps_short": 1211.7,
-   "dps_long": 833.9,
-   "ratio": 0.688,
-   "edge": 0.063
-  },
-  {
-   "champion": "Braum",
-   "name": "Braum",
-   "role": "tank",
-   "dps_short": 727.2,
-   "dps_long": 499.8,
-   "ratio": 0.687,
-   "edge": 0.062
-  },
-  {
-   "champion": "Nautilus",
-   "name": "Nautilus",
-   "role": "tank",
-   "dps_short": 1531.5,
-   "dps_long": 1051.2,
-   "ratio": 0.686,
+   "dps_short": 1212.8,
+   "dps_long": 838.0,
+   "ratio": 0.691,
    "edge": 0.06
   },
   {
-   "champion": "Olaf",
-   "name": "Olaf",
+   "champion": "Riven",
+   "name": "Riven",
    "role": "fighter",
-   "dps_short": 1100.7,
-   "dps_long": 754.1,
-   "ratio": 0.685,
-   "edge": 0.059
+   "dps_short": 1068.0,
+   "dps_long": 737.7,
+   "ratio": 0.691,
+   "edge": 0.06
+  },
+  {
+   "champion": "Zoe",
+   "name": "Zoe",
+   "role": "mage",
+   "dps_short": 941.1,
+   "dps_long": 650.3,
+   "ratio": 0.691,
+   "edge": 0.06
+  },
+  {
+   "champion": "Briar",
+   "name": "Briar",
+   "role": "fighter",
+   "dps_short": 1246.2,
+   "dps_long": 855.9,
+   "ratio": 0.687,
+   "edge": 0.054
+  },
+  {
+   "champion": "Yasuo",
+   "name": "Yasuo",
+   "role": "fighter",
+   "dps_short": 1405.8,
+   "dps_long": 961.7,
+   "ratio": 0.684,
+   "edge": 0.049
+  },
+  {
+   "champion": "Cassiopeia",
+   "name": "Cassiopeia",
+   "role": "mage",
+   "dps_short": 1456.7,
+   "dps_long": 995.0,
+   "ratio": 0.683,
+   "edge": 0.048
   },
   {
    "champion": "Khazix",
    "name": "Kha'Zix",
    "role": "assassin",
-   "dps_short": 1145.9,
-   "dps_long": 781.8,
-   "ratio": 0.682,
-   "edge": 0.054
+   "dps_short": 1196.2,
+   "dps_long": 817.2,
+   "ratio": 0.683,
+   "edge": 0.048
   },
   {
-   "champion": "Ashe",
-   "name": "Ashe",
-   "role": "marksman",
-   "dps_short": 1095.4,
-   "dps_long": 746.5,
-   "ratio": 0.681,
-   "edge": 0.053
+   "champion": "Rumble",
+   "name": "Rumble",
+   "role": "fighter",
+   "dps_short": 1316.5,
+   "dps_long": 898.3,
+   "ratio": 0.682,
+   "edge": 0.046
   },
   {
    "champion": "Garen",
    "name": "Garen",
    "role": "fighter",
-   "dps_short": 1216.7,
-   "dps_long": 827.1,
+   "dps_short": 1213.3,
+   "dps_long": 826.6,
+   "ratio": 0.681,
+   "edge": 0.044
+  },
+  {
+   "champion": "JarvanIV",
+   "name": "Jarvan IV",
+   "role": "fighter",
+   "dps_short": 1012.9,
+   "dps_long": 689.6,
+   "ratio": 0.681,
+   "edge": 0.044
+  },
+  {
+   "champion": "Ashe",
+   "name": "Ashe",
+   "role": "marksman",
+   "dps_short": 1115.4,
+   "dps_long": 759.6,
+   "ratio": 0.681,
+   "edge": 0.044
+  },
+  {
+   "champion": "Pantheon",
+   "name": "Pantheon",
+   "role": "fighter",
+   "dps_short": 1180.0,
+   "dps_long": 802.0,
    "ratio": 0.68,
-   "edge": 0.051
+   "edge": 0.043
+  },
+  {
+   "champion": "Smolder",
+   "name": "Smolder",
+   "role": "marksman",
+   "dps_short": 1493.6,
+   "dps_long": 1014.9,
+   "ratio": 0.679,
+   "edge": 0.041
   },
   {
    "champion": "XinZhao",
    "name": "Xin Zhao",
    "role": "fighter",
-   "dps_short": 1086.0,
-   "dps_long": 736.1,
+   "dps_short": 1089.0,
+   "dps_long": 739.6,
+   "ratio": 0.679,
+   "edge": 0.041
+  },
+  {
+   "champion": "Zyra",
+   "name": "Zyra",
+   "role": "mage",
+   "dps_short": 1210.2,
+   "dps_long": 820.5,
    "ratio": 0.678,
-   "edge": 0.048
+   "edge": 0.04
   },
   {
    "champion": "Twitch",
    "name": "Twitch",
    "role": "marksman",
-   "dps_short": 998.2,
-   "dps_long": 675.8,
+   "dps_short": 999.0,
+   "dps_long": 676.6,
    "ratio": 0.677,
-   "edge": 0.046
+   "edge": 0.038
   },
   {
-   "champion": "Viktor",
-   "name": "Viktor",
-   "role": "mage",
-   "dps_short": 961.1,
-   "dps_long": 650.2,
-   "ratio": 0.677,
-   "edge": 0.046
-  },
-  {
-   "champion": "Brand",
-   "name": "Brand",
-   "role": "mage",
-   "dps_short": 1343.8,
-   "dps_long": 908.1,
-   "ratio": 0.676,
-   "edge": 0.045
-  },
-  {
-   "champion": "Ambessa",
-   "name": "Ambessa",
+   "champion": "Yone",
+   "name": "Yone",
    "role": "fighter",
-   "dps_short": 1333.0,
-   "dps_long": 891.9,
+   "dps_short": 1241.8,
+   "dps_long": 838.6,
+   "ratio": 0.675,
+   "edge": 0.035
+  },
+  {
+   "champion": "Nautilus",
+   "name": "Nautilus",
+   "role": "tank",
+   "dps_short": 1453.9,
+   "dps_long": 972.6,
    "ratio": 0.669,
-   "edge": 0.034
+   "edge": 0.026
   },
   {
    "champion": "Taliyah",
@@ -558,349 +621,358 @@
    "dps_short": 1218.5,
    "dps_long": 813.2,
    "ratio": 0.667,
-   "edge": 0.031
-  },
-  {
-   "champion": "Qiyana",
-   "name": "Qiyana",
-   "role": "assassin",
-   "dps_short": 1446.8,
-   "dps_long": 963.7,
-   "ratio": 0.666,
-   "edge": 0.029
-  },
-  {
-   "champion": "Urgot",
-   "name": "Urgot",
-   "role": "fighter",
-   "dps_short": 1076.3,
-   "dps_long": 717.2,
-   "ratio": 0.666,
-   "edge": 0.029
-  },
-  {
-   "champion": "Shyvana",
-   "name": "Shyvana",
-   "role": "fighter",
-   "dps_short": 1422.8,
-   "dps_long": 946.0,
-   "ratio": 0.665,
-   "edge": 0.028
+   "edge": 0.023
   },
   {
    "champion": "MonkeyKing",
    "name": "Wukong",
    "role": "fighter",
-   "dps_short": 1269.8,
-   "dps_long": 843.9,
-   "ratio": 0.665,
-   "edge": 0.028
+   "dps_short": 1270.3,
+   "dps_long": 845.8,
+   "ratio": 0.666,
+   "edge": 0.021
   },
   {
-   "champion": "Mordekaiser",
-   "name": "Mordekaiser",
+   "champion": "Aatrox",
+   "name": "Aatrox",
    "role": "fighter",
-   "dps_short": 1209.8,
-   "dps_long": 805.1,
-   "ratio": 0.665,
-   "edge": 0.028
+   "dps_short": 1326.7,
+   "dps_long": 884.1,
+   "ratio": 0.666,
+   "edge": 0.021
   },
   {
-   "champion": "Rumble",
-   "name": "Rumble",
+   "champion": "Urgot",
+   "name": "Urgot",
    "role": "fighter",
-   "dps_short": 1258.0,
-   "dps_long": 836.8,
+   "dps_short": 1089.0,
+   "dps_long": 724.2,
    "ratio": 0.665,
-   "edge": 0.028
+   "edge": 0.02
   },
   {
-   "champion": "Gangplank",
-   "name": "Gangplank",
-   "role": "fighter",
-   "dps_short": 991.6,
-   "dps_long": 659.2,
-   "ratio": 0.665,
-   "edge": 0.028
+   "champion": "Qiyana",
+   "name": "Qiyana",
+   "role": "assassin",
+   "dps_short": 1452.0,
+   "dps_long": 964.4,
+   "ratio": 0.664,
+   "edge": 0.018
   },
   {
    "champion": "LeeSin",
    "name": "Lee Sin",
    "role": "fighter",
-   "dps_short": 1090.7,
-   "dps_long": 724.3,
+   "dps_short": 1091.6,
+   "dps_long": 725.2,
    "ratio": 0.664,
-   "edge": 0.026
+   "edge": 0.018
   },
   {
-   "champion": "Zoe",
-   "name": "Zoe",
+   "champion": "Veigar",
+   "name": "Veigar",
    "role": "mage",
-   "dps_short": 900.8,
-   "dps_long": 598.3,
-   "ratio": 0.664,
-   "edge": 0.026
-  },
-  {
-   "champion": "Trundle",
-   "name": "Trundle",
-   "role": "fighter",
-   "dps_short": 988.6,
-   "dps_long": 652.1,
-   "ratio": 0.66,
-   "edge": 0.02
-  },
-  {
-   "champion": "Fizz",
-   "name": "Fizz",
-   "role": "assassin",
-   "dps_short": 1044.4,
-   "dps_long": 688.3,
-   "ratio": 0.659,
-   "edge": 0.019
+   "dps_short": 1179.7,
+   "dps_long": 781.8,
+   "ratio": 0.663,
+   "edge": 0.017
   },
   {
    "champion": "Zeri",
    "name": "Zeri",
    "role": "marksman",
-   "dps_short": 1087.6,
-   "dps_long": 715.8,
-   "ratio": 0.658,
-   "edge": 0.017
-  },
-  {
-   "champion": "Kassadin",
-   "name": "Kassadin",
-   "role": "assassin",
-   "dps_short": 1205.1,
-   "dps_long": 793.1,
-   "ratio": 0.658,
-   "edge": 0.017
-  },
-  {
-   "champion": "Kindred",
-   "name": "Kindred",
-   "role": "marksman",
-   "dps_short": 1063.9,
-   "dps_long": 697.9,
-   "ratio": 0.656,
-   "edge": 0.014
-  },
-  {
-   "champion": "Evelynn",
-   "name": "Evelynn",
-   "role": "assassin",
-   "dps_short": 918.3,
-   "dps_long": 601.2,
-   "ratio": 0.655,
-   "edge": 0.012
-  },
-  {
-   "champion": "Yorick",
-   "name": "Yorick",
-   "role": "fighter",
-   "dps_short": 1101.7,
-   "dps_long": 720.9,
-   "ratio": 0.654,
-   "edge": 0.011
-  },
-  {
-   "champion": "JarvanIV",
-   "name": "Jarvan IV",
-   "role": "fighter",
-   "dps_short": 1050.5,
-   "dps_long": 687.2,
-   "ratio": 0.654,
-   "edge": 0.011
-  },
-  {
-   "champion": "Shaco",
-   "name": "Shaco",
-   "role": "assassin",
-   "dps_short": 988.9,
-   "dps_long": 646.7,
-   "ratio": 0.654,
-   "edge": 0.011
-  },
-  {
-   "champion": "Seraphine",
-   "name": "Seraphine",
-   "role": "support",
-   "dps_short": 1308.7,
-   "dps_long": 856.0,
-   "ratio": 0.654,
-   "edge": 0.011
-  },
-  {
-   "champion": "Yone",
-   "name": "Yone",
-   "role": "fighter",
-   "dps_short": 1255.4,
-   "dps_long": 818.2,
-   "ratio": 0.652,
-   "edge": 0.008
+   "dps_short": 1074.2,
+   "dps_long": 710.6,
+   "ratio": 0.662,
+   "edge": 0.015
   },
   {
    "champion": "Graves",
    "name": "Graves",
    "role": "marksman",
-   "dps_short": 975.6,
-   "dps_long": 636.1,
-   "ratio": 0.652,
-   "edge": 0.008
+   "dps_short": 991.7,
+   "dps_long": 654.2,
+   "ratio": 0.66,
+   "edge": 0.012
   },
   {
-   "champion": "Cassiopeia",
-   "name": "Cassiopeia",
-   "role": "mage",
-   "dps_short": 1435.9,
-   "dps_long": 934.9,
-   "ratio": 0.651,
-   "edge": 0.006
-  },
-  {
-   "champion": "Volibear",
-   "name": "Volibear",
-   "role": "fighter",
-   "dps_short": 1164.6,
-   "dps_long": 757.7,
-   "ratio": 0.651,
-   "edge": 0.006
-  },
-  {
-   "champion": "Kalista",
-   "name": "Kalista",
-   "role": "marksman",
-   "dps_short": 1064.3,
-   "dps_long": 691.5,
-   "ratio": 0.65,
-   "edge": 0.005
-  },
-  {
-   "champion": "Sylas",
-   "name": "Sylas",
-   "role": "mage",
-   "dps_short": 1064.4,
-   "dps_long": 688.7,
-   "ratio": 0.647,
-   "edge": 0.0
-  },
-  {
-   "champion": "Tryndamere",
-   "name": "Tryndamere",
-   "role": "fighter",
-   "dps_short": 1215.9,
-   "dps_long": 783.5,
-   "ratio": 0.644,
-   "edge": -0.005
-  },
-  {
-   "champion": "Nidalee",
-   "name": "Nidalee",
+   "champion": "Kassadin",
+   "name": "Kassadin",
    "role": "assassin",
-   "dps_short": 1019.3,
-   "dps_long": 656.3,
-   "ratio": 0.644,
-   "edge": -0.005
+   "dps_short": 1206.5,
+   "dps_long": 796.3,
+   "ratio": 0.66,
+   "edge": 0.012
   },
   {
-   "champion": "Briar",
-   "name": "Briar",
-   "role": "fighter",
-   "dps_short": 1125.7,
-   "dps_long": 723.6,
-   "ratio": 0.643,
-   "edge": -0.006
+   "champion": "Kindred",
+   "name": "Kindred",
+   "role": "marksman",
+   "dps_short": 1067.0,
+   "dps_long": 704.4,
+   "ratio": 0.66,
+   "edge": 0.012
   },
   {
    "champion": "Vi",
    "name": "Vi",
    "role": "fighter",
-   "dps_short": 1177.0,
-   "dps_long": 756.2,
-   "ratio": 0.642,
-   "edge": -0.008
+   "dps_short": 1018.0,
+   "dps_long": 671.1,
+   "ratio": 0.659,
+   "edge": 0.011
+  },
+  {
+   "champion": "Kalista",
+   "name": "Kalista",
+   "role": "marksman",
+   "dps_short": 1047.2,
+   "dps_long": 689.2,
+   "ratio": 0.658,
+   "edge": 0.009
+  },
+  {
+   "champion": "Ziggs",
+   "name": "Ziggs",
+   "role": "mage",
+   "dps_short": 891.1,
+   "dps_long": 585.4,
+   "ratio": 0.657,
+   "edge": 0.008
+  },
+  {
+   "champion": "Mordekaiser",
+   "name": "Mordekaiser",
+   "role": "fighter",
+   "dps_short": 1168.0,
+   "dps_long": 765.1,
+   "ratio": 0.655,
+   "edge": 0.005
+  },
+  {
+   "champion": "Shaco",
+   "name": "Shaco",
+   "role": "assassin",
+   "dps_short": 988.8,
+   "dps_long": 646.2,
+   "ratio": 0.654,
+   "edge": 0.003
+  },
+  {
+   "champion": "Volibear",
+   "name": "Volibear",
+   "role": "fighter",
+   "dps_short": 1165.3,
+   "dps_long": 760.9,
+   "ratio": 0.653,
+   "edge": 0.002
+  },
+  {
+   "champion": "Yorick",
+   "name": "Yorick",
+   "role": "fighter",
+   "dps_short": 973.1,
+   "dps_long": 635.7,
+   "ratio": 0.653,
+   "edge": 0.002
   },
   {
    "champion": "Sett",
    "name": "Sett",
    "role": "fighter",
-   "dps_short": 1109.7,
-   "dps_long": 709.0,
-   "ratio": 0.639,
-   "edge": -0.012
+   "dps_short": 1133.2,
+   "dps_long": 739.4,
+   "ratio": 0.652,
+   "edge": 0.0
   },
   {
-   "champion": "Katarina",
-   "name": "Katarina",
-   "role": "assassin",
-   "dps_short": 1149.5,
-   "dps_long": 734.1,
-   "ratio": 0.639,
-   "edge": -0.012
+   "champion": "Karma",
+   "name": "Karma",
+   "role": "mage",
+   "dps_short": 570.1,
+   "dps_long": 371.6,
+   "ratio": 0.652,
+   "edge": 0.0
+  },
+  {
+   "champion": "Jayce",
+   "name": "Jayce",
+   "role": "fighter",
+   "dps_short": 1221.6,
+   "dps_long": 794.4,
+   "ratio": 0.65,
+   "edge": -0.003
+  },
+  {
+   "champion": "Diana",
+   "name": "Diana",
+   "role": "fighter",
+   "dps_short": 946.9,
+   "dps_long": 613.8,
+   "ratio": 0.648,
+   "edge": -0.006
+  },
+  {
+   "champion": "Trundle",
+   "name": "Trundle",
+   "role": "fighter",
+   "dps_short": 1022.2,
+   "dps_long": 660.7,
+   "ratio": 0.646,
+   "edge": -0.009
+  },
+  {
+   "champion": "Tryndamere",
+   "name": "Tryndamere",
+   "role": "fighter",
+   "dps_short": 1216.5,
+   "dps_long": 786.0,
+   "ratio": 0.646,
+   "edge": -0.009
+  },
+  {
+   "champion": "Chogath",
+   "name": "Cho'Gath",
+   "role": "tank",
+   "dps_short": 1185.7,
+   "dps_long": 766.4,
+   "ratio": 0.646,
+   "edge": -0.009
   },
   {
    "champion": "Zed",
    "name": "Zed",
    "role": "assassin",
-   "dps_short": 1225.4,
-   "dps_long": 782.3,
-   "ratio": 0.638,
+   "dps_short": 1224.3,
+   "dps_long": 787.8,
+   "ratio": 0.643,
    "edge": -0.014
+  },
+  {
+   "champion": "Naafiri",
+   "name": "Naafiri",
+   "role": "assassin",
+   "dps_short": 901.9,
+   "dps_long": 579.5,
+   "ratio": 0.643,
+   "edge": -0.014
+  },
+  {
+   "champion": "Brand",
+   "name": "Brand",
+   "role": "mage",
+   "dps_short": 1562.0,
+   "dps_long": 997.6,
+   "ratio": 0.639,
+   "edge": -0.02
+  },
+  {
+   "champion": "Blitzcrank",
+   "name": "Blitzcrank",
+   "role": "tank",
+   "dps_short": 544.9,
+   "dps_long": 347.9,
+   "ratio": 0.638,
+   "edge": -0.021
+  },
+  {
+   "champion": "Nasus",
+   "name": "Nasus",
+   "role": "fighter",
+   "dps_short": 1036.8,
+   "dps_long": 660.8,
+   "ratio": 0.637,
+   "edge": -0.023
   },
   {
    "champion": "Irelia",
    "name": "Irelia",
    "role": "fighter",
    "dps_short": 887.9,
-   "dps_long": 565.6,
+   "dps_long": 565.8,
    "ratio": 0.637,
-   "edge": -0.015
+   "edge": -0.023
   },
   {
-   "champion": "Naafiri",
-   "name": "Naafiri",
+   "champion": "Braum",
+   "name": "Braum",
+   "role": "tank",
+   "dps_short": 848.0,
+   "dps_long": 539.3,
+   "ratio": 0.636,
+   "edge": -0.025
+  },
+  {
+   "champion": "Rengar",
+   "name": "Rengar",
    "role": "assassin",
-   "dps_short": 923.5,
-   "dps_long": 588.5,
-   "ratio": 0.637,
-   "edge": -0.015
+   "dps_short": 1190.4,
+   "dps_long": 755.4,
+   "ratio": 0.635,
+   "edge": -0.026
   },
   {
-   "champion": "Viego",
-   "name": "Viego",
-   "role": "fighter",
-   "dps_short": 1123.2,
-   "dps_long": 713.3,
+   "champion": "Evelynn",
+   "name": "Evelynn",
+   "role": "assassin",
+   "dps_short": 917.9,
+   "dps_long": 582.6,
    "ratio": 0.635,
-   "edge": -0.019
-  },
-  {
-   "champion": "Veigar",
-   "name": "Veigar",
-   "role": "mage",
-   "dps_short": 1177.4,
-   "dps_long": 748.0,
-   "ratio": 0.635,
-   "edge": -0.019
+   "edge": -0.026
   },
   {
    "champion": "Belveth",
    "name": "Bel'Veth",
    "role": "fighter",
-   "dps_short": 910.1,
-   "dps_long": 575.9,
-   "ratio": 0.633,
-   "edge": -0.022
+   "dps_short": 908.4,
+   "dps_long": 575.5,
+   "ratio": 0.634,
+   "edge": -0.028
   },
   {
-   "champion": "Jhin",
-   "name": "Jhin",
-   "role": "marksman",
-   "dps_short": 1089.4,
-   "dps_long": 689.4,
+   "champion": "Sylas",
+   "name": "Sylas",
+   "role": "mage",
+   "dps_short": 1439.5,
+   "dps_long": 911.0,
    "ratio": 0.633,
-   "edge": -0.022
+   "edge": -0.029
+  },
+  {
+   "champion": "Gangplank",
+   "name": "Gangplank",
+   "role": "fighter",
+   "dps_short": 818.7,
+   "dps_long": 518.3,
+   "ratio": 0.633,
+   "edge": -0.029
+  },
+  {
+   "champion": "Lux",
+   "name": "Lux",
+   "role": "mage",
+   "dps_short": 927.8,
+   "dps_long": 586.8,
+   "ratio": 0.632,
+   "edge": -0.031
+  },
+  {
+   "champion": "Viego",
+   "name": "Viego",
+   "role": "fighter",
+   "dps_short": 1067.1,
+   "dps_long": 673.6,
+   "ratio": 0.631,
+   "edge": -0.032
+  },
+  {
+   "champion": "Orianna",
+   "name": "Orianna",
+   "role": "mage",
+   "dps_short": 1024.0,
+   "dps_long": 646.3,
+   "ratio": 0.631,
+   "edge": -0.032
   },
   {
    "champion": "Leblanc",
@@ -909,106 +981,61 @@
    "dps_short": 1423.0,
    "dps_long": 897.1,
    "ratio": 0.63,
-   "edge": -0.026
-  },
-  {
-   "champion": "Nasus",
-   "name": "Nasus",
-   "role": "fighter",
-   "dps_short": 1026.3,
-   "dps_long": 645.4,
-   "ratio": 0.629,
-   "edge": -0.028
-  },
-  {
-   "champion": "Rengar",
-   "name": "Rengar",
-   "role": "assassin",
-   "dps_short": 1192.9,
-   "dps_long": 748.7,
-   "ratio": 0.628,
-   "edge": -0.029
-  },
-  {
-   "champion": "Taric",
-   "name": "Taric",
-   "role": "support",
-   "dps_short": 626.9,
-   "dps_long": 393.0,
-   "ratio": 0.627,
-   "edge": -0.031
-  },
-  {
-   "champion": "Gragas",
-   "name": "Gragas",
-   "role": "fighter",
-   "dps_short": 1047.1,
-   "dps_long": 654.0,
-   "ratio": 0.625,
    "edge": -0.034
-  },
-  {
-   "champion": "Warwick",
-   "name": "Warwick",
-   "role": "fighter",
-   "dps_short": 1286.3,
-   "dps_long": 801.4,
-   "ratio": 0.623,
-   "edge": -0.037
   },
   {
    "champion": "Galio",
    "name": "Galio",
    "role": "tank",
-   "dps_short": 1509.2,
-   "dps_long": 937.2,
-   "ratio": 0.621,
+   "dps_short": 1474.2,
+   "dps_long": 927.4,
+   "ratio": 0.629,
+   "edge": -0.035
+  },
+  {
+   "champion": "Katarina",
+   "name": "Katarina",
+   "role": "assassin",
+   "dps_short": 1108.4,
+   "dps_long": 694.1,
+   "ratio": 0.626,
    "edge": -0.04
+  },
+  {
+   "champion": "Syndra",
+   "name": "Syndra",
+   "role": "mage",
+   "dps_short": 1058.2,
+   "dps_long": 662.2,
+   "ratio": 0.626,
+   "edge": -0.04
+  },
+  {
+   "champion": "Warwick",
+   "name": "Warwick",
+   "role": "fighter",
+   "dps_short": 1194.1,
+   "dps_long": 744.8,
+   "ratio": 0.624,
+   "edge": -0.043
   },
   {
    "champion": "Bard",
    "name": "Bard",
    "role": "support",
-   "dps_short": 967.5,
-   "dps_long": 600.4,
-   "ratio": 0.621,
-   "edge": -0.04
-  },
-  {
-   "champion": "Zyra",
-   "name": "Zyra",
-   "role": "mage",
-   "dps_short": 1003.7,
-   "dps_long": 621.9,
-   "ratio": 0.62,
-   "edge": -0.042
-  },
-  {
-   "champion": "Talon",
-   "name": "Talon",
-   "role": "assassin",
-   "dps_short": 1011.5,
-   "dps_long": 625.7,
-   "ratio": 0.619,
-   "edge": -0.043
-  },
-  {
-   "champion": "Lux",
-   "name": "Lux",
-   "role": "mage",
-   "dps_short": 623.6,
-   "dps_long": 384.9,
-   "ratio": 0.617,
+   "dps_short": 967.9,
+   "dps_long": 601.6,
+   "ratio": 0.622,
    "edge": -0.046
   },
   {
-   "champion": "Jayce",
-   "name": "Jayce",
-   "role": "fighter",
-   "dps_short": 1432.9,
-   "dps_long": 883.0,
-   "ratio": 0.616,
-   "edge": -0.048
+   "champion": "Seraphine",
+   "name": "Seraphine",
+   "role": "support",
+   "dps_short": 1357.0,
+   "dps_long": 837.1,
+   "ratio": 0.617,
+   "edge": -0.054
   },
   {
    "champion": "Annie",
@@ -1017,349 +1044,331 @@
    "dps_short": 1133.5,
    "dps_long": 698.1,
    "ratio": 0.616,
-   "edge": -0.048
+   "edge": -0.055
   },
   {
-   "champion": "TwistedFate",
-   "name": "Twisted Fate",
-   "role": "mage",
-   "dps_short": 828.1,
-   "dps_long": 508.9,
+   "champion": "Ekko",
+   "name": "Ekko",
+   "role": "assassin",
+   "dps_short": 869.8,
+   "dps_long": 534.5,
    "ratio": 0.615,
-   "edge": -0.049
+   "edge": -0.057
   },
   {
-   "champion": "Nami",
-   "name": "Nami",
+   "champion": "Milio",
+   "name": "Milio",
    "role": "support",
-   "dps_short": 1517.3,
-   "dps_long": 930.7,
-   "ratio": 0.613,
-   "edge": -0.053
-  },
-  {
-   "champion": "Maokai",
-   "name": "Maokai",
-   "role": "tank",
-   "dps_short": 645.5,
-   "dps_long": 395.0,
-   "ratio": 0.612,
-   "edge": -0.054
+   "dps_short": 471.0,
+   "dps_long": 289.1,
+   "ratio": 0.614,
+   "edge": -0.058
   },
   {
    "champion": "Kayn",
    "name": "Kayn",
    "role": "fighter",
-   "dps_short": 984.2,
-   "dps_long": 599.8,
-   "ratio": 0.609,
-   "edge": -0.059
+   "dps_short": 1023.3,
+   "dps_long": 626.8,
+   "ratio": 0.613,
+   "edge": -0.06
+  },
+  {
+   "champion": "Gragas",
+   "name": "Gragas",
+   "role": "fighter",
+   "dps_short": 1160.2,
+   "dps_long": 709.5,
+   "ratio": 0.612,
+   "edge": -0.061
+  },
+  {
+   "champion": "Xayah",
+   "name": "Xayah",
+   "role": "marksman",
+   "dps_short": 1466.6,
+   "dps_long": 896.5,
+   "ratio": 0.611,
+   "edge": -0.063
+  },
+  {
+   "champion": "Akali",
+   "name": "Akali",
+   "role": "assassin",
+   "dps_short": 1226.4,
+   "dps_long": 748.2,
+   "ratio": 0.61,
+   "edge": -0.064
+  },
+  {
+   "champion": "Talon",
+   "name": "Talon",
+   "role": "assassin",
+   "dps_short": 1026.7,
+   "dps_long": 625.8,
+   "ratio": 0.61,
+   "edge": -0.064
   },
   {
    "champion": "RekSai",
    "name": "Rek'Sai",
    "role": "fighter",
    "dps_short": 940.7,
-   "dps_long": 571.4,
-   "ratio": 0.607,
-   "edge": -0.062
-  },
-  {
-   "champion": "Renekton",
-   "name": "Renekton",
-   "role": "fighter",
-   "dps_short": 1072.4,
-   "dps_long": 649.4,
-   "ratio": 0.606,
-   "edge": -0.063
-  },
-  {
-   "champion": "Orianna",
-   "name": "Orianna",
-   "role": "mage",
-   "dps_short": 1047.6,
-   "dps_long": 633.2,
-   "ratio": 0.604,
+   "dps_long": 572.7,
+   "ratio": 0.609,
    "edge": -0.066
-  },
-  {
-   "champion": "Xayah",
-   "name": "Xayah",
-   "role": "marksman",
-   "dps_short": 1442.1,
-   "dps_long": 868.3,
-   "ratio": 0.602,
-   "edge": -0.07
-  },
-  {
-   "champion": "Poppy",
-   "name": "Poppy",
-   "role": "tank",
-   "dps_short": 1249.0,
-   "dps_long": 751.8,
-   "ratio": 0.602,
-   "edge": -0.07
-  },
-  {
-   "champion": "Milio",
-   "name": "Milio",
-   "role": "support",
-   "dps_short": 466.1,
-   "dps_long": 280.8,
-   "ratio": 0.602,
-   "edge": -0.07
-  },
-  {
-   "champion": "Lulu",
-   "name": "Lulu",
-   "role": "support",
-   "dps_short": 796.6,
-   "dps_long": 479.1,
-   "ratio": 0.601,
-   "edge": -0.071
-  },
-  {
-   "champion": "Kled",
-   "name": "Kled",
-   "role": "fighter",
-   "dps_short": 1232.3,
-   "dps_long": 735.5,
-   "ratio": 0.597,
-   "edge": -0.077
-  },
-  {
-   "champion": "Singed",
-   "name": "Singed",
-   "role": "tank",
-   "dps_short": 847.8,
-   "dps_long": 505.8,
-   "ratio": 0.597,
-   "edge": -0.077
-  },
-  {
-   "champion": "Neeko",
-   "name": "Neeko",
-   "role": "mage",
-   "dps_short": 902.3,
-   "dps_long": 535.7,
-   "ratio": 0.594,
-   "edge": -0.082
-  },
-  {
-   "champion": "Akali",
-   "name": "Akali",
-   "role": "assassin",
-   "dps_short": 1074.3,
-   "dps_long": 637.4,
-   "ratio": 0.593,
-   "edge": -0.083
-  },
-  {
-   "champion": "Illaoi",
-   "name": "Illaoi",
-   "role": "fighter",
-   "dps_short": 1004.6,
-   "dps_long": 592.7,
-   "ratio": 0.59,
-   "edge": -0.088
-  },
-  {
-   "champion": "Blitzcrank",
-   "name": "Blitzcrank",
-   "role": "tank",
-   "dps_short": 617.6,
-   "dps_long": 363.2,
-   "ratio": 0.588,
-   "edge": -0.091
-  },
-  {
-   "champion": "Gnar",
-   "name": "Gnar",
-   "role": "fighter",
-   "dps_short": 1020.0,
-   "dps_long": 598.9,
-   "ratio": 0.587,
-   "edge": -0.093
-  },
-  {
-   "champion": "Malphite",
-   "name": "Malphite",
-   "role": "tank",
-   "dps_short": 990.7,
-   "dps_long": 581.9,
-   "ratio": 0.587,
-   "edge": -0.093
-  },
-  {
-   "champion": "Ekko",
-   "name": "Ekko",
-   "role": "assassin",
-   "dps_short": 929.6,
-   "dps_long": 546.1,
-   "ratio": 0.587,
-   "edge": -0.093
-  },
-  {
-   "champion": "Hecarim",
-   "name": "Hecarim",
-   "role": "fighter",
-   "dps_short": 1012.1,
-   "dps_long": 591.9,
-   "ratio": 0.585,
-   "edge": -0.096
-  },
-  {
-   "champion": "Ziggs",
-   "name": "Ziggs",
-   "role": "mage",
-   "dps_short": 758.8,
-   "dps_long": 443.0,
-   "ratio": 0.584,
-   "edge": -0.097
-  },
-  {
-   "champion": "Samira",
-   "name": "Samira",
-   "role": "marksman",
-   "dps_short": 973.3,
-   "dps_long": 565.4,
-   "ratio": 0.581,
-   "edge": -0.102
-  },
-  {
-   "champion": "Nunu",
-   "name": "Nunu & Willump",
-   "role": "tank",
-   "dps_short": 858.8,
-   "dps_long": 499.1,
-   "ratio": 0.581,
-   "edge": -0.102
-  },
-  {
-   "champion": "Rakan",
-   "name": "Rakan",
-   "role": "support",
-   "dps_short": 1064.7,
-   "dps_long": 618.0,
-   "ratio": 0.58,
-   "edge": -0.104
-  },
-  {
-   "champion": "Aphelios",
-   "name": "Aphelios",
-   "role": "marksman",
-   "dps_short": 828.0,
-   "dps_long": 478.3,
-   "ratio": 0.578,
-   "edge": -0.107
-  },
-  {
-   "champion": "Elise",
-   "name": "Elise",
-   "role": "assassin",
-   "dps_short": 1256.8,
-   "dps_long": 719.9,
-   "ratio": 0.573,
-   "edge": -0.114
-  },
-  {
-   "champion": "Vex",
-   "name": "Vex",
-   "role": "mage",
-   "dps_short": 757.0,
-   "dps_long": 432.8,
-   "ratio": 0.572,
-   "edge": -0.116
-  },
-  {
-   "champion": "Syndra",
-   "name": "Syndra",
-   "role": "mage",
-   "dps_short": 945.0,
-   "dps_long": 539.8,
-   "ratio": 0.571,
-   "edge": -0.117
   },
   {
    "champion": "Amumu",
    "name": "Amumu",
    "role": "tank",
-   "dps_short": 1298.1,
-   "dps_long": 740.2,
-   "ratio": 0.57,
-   "edge": -0.119
+   "dps_short": 1298.8,
+   "dps_long": 790.2,
+   "ratio": 0.608,
+   "edge": -0.067
   },
   {
-   "champion": "Darius",
-   "name": "Darius",
+   "champion": "Illaoi",
+   "name": "Illaoi",
    "role": "fighter",
-   "dps_short": 980.9,
-   "dps_long": 555.2,
-   "ratio": 0.566,
-   "edge": -0.125
+   "dps_short": 1074.4,
+   "dps_long": 649.0,
+   "ratio": 0.604,
+   "edge": -0.074
   },
   {
-   "champion": "Rell",
-   "name": "Rell",
+   "champion": "Neeko",
+   "name": "Neeko",
+   "role": "mage",
+   "dps_short": 903.2,
+   "dps_long": 545.5,
+   "ratio": 0.604,
+   "edge": -0.074
+  },
+  {
+   "champion": "Renekton",
+   "name": "Renekton",
+   "role": "fighter",
+   "dps_short": 1027.6,
+   "dps_long": 619.8,
+   "ratio": 0.603,
+   "edge": -0.075
+  },
+  {
+   "champion": "Poppy",
+   "name": "Poppy",
    "role": "tank",
-   "dps_short": 807.2,
-   "dps_long": 455.7,
-   "ratio": 0.565,
-   "edge": -0.127
+   "dps_short": 1244.0,
+   "dps_long": 744.8,
+   "ratio": 0.599,
+   "edge": -0.081
   },
   {
-   "champion": "Pyke",
-   "name": "Pyke",
+   "champion": "Singed",
+   "name": "Singed",
+   "role": "tank",
+   "dps_short": 843.4,
+   "dps_long": 505.6,
+   "ratio": 0.599,
+   "edge": -0.081
+  },
+  {
+   "champion": "Nidalee",
+   "name": "Nidalee",
+   "role": "assassin",
+   "dps_short": 964.9,
+   "dps_long": 576.9,
+   "ratio": 0.598,
+   "edge": -0.083
+  },
+  {
+   "champion": "Kled",
+   "name": "Kled",
+   "role": "fighter",
+   "dps_short": 1261.4,
+   "dps_long": 749.5,
+   "ratio": 0.594,
+   "edge": -0.089
+  },
+  {
+   "champion": "Malphite",
+   "name": "Malphite",
+   "role": "tank",
+   "dps_short": 927.2,
+   "dps_long": 547.6,
+   "ratio": 0.591,
+   "edge": -0.094
+  },
+  {
+   "champion": "Aphelios",
+   "name": "Aphelios",
+   "role": "marksman",
+   "dps_short": 825.4,
+   "dps_long": 486.1,
+   "ratio": 0.589,
+   "edge": -0.097
+  },
+  {
+   "champion": "Rakan",
+   "name": "Rakan",
    "role": "support",
-   "dps_short": 905.9,
-   "dps_long": 511.6,
-   "ratio": 0.565,
-   "edge": -0.127
+   "dps_short": 1105.5,
+   "dps_long": 650.5,
+   "ratio": 0.588,
+   "edge": -0.098
   },
   {
    "champion": "Lillia",
    "name": "Lillia",
    "role": "fighter",
-   "dps_short": 1030.1,
-   "dps_long": 579.7,
-   "ratio": 0.563,
+   "dps_short": 944.1,
+   "dps_long": 555.1,
+   "ratio": 0.588,
+   "edge": -0.098
+  },
+  {
+   "champion": "Hecarim",
+   "name": "Hecarim",
+   "role": "fighter",
+   "dps_short": 1013.8,
+   "dps_long": 595.1,
+   "ratio": 0.587,
+   "edge": -0.1
+  },
+  {
+   "champion": "Elise",
+   "name": "Elise",
+   "role": "assassin",
+   "dps_short": 1270.4,
+   "dps_long": 745.4,
+   "ratio": 0.587,
+   "edge": -0.1
+  },
+  {
+   "champion": "DrMundo",
+   "name": "Dr. Mundo",
+   "role": "tank",
+   "dps_short": 944.5,
+   "dps_long": 552.0,
+   "ratio": 0.584,
+   "edge": -0.104
+  },
+  {
+   "champion": "Darius",
+   "name": "Darius",
+   "role": "fighter",
+   "dps_short": 990.1,
+   "dps_long": 575.8,
+   "ratio": 0.582,
+   "edge": -0.107
+  },
+  {
+   "champion": "Vex",
+   "name": "Vex",
+   "role": "mage",
+   "dps_short": 792.7,
+   "dps_long": 460.4,
+   "ratio": 0.581,
+   "edge": -0.109
+  },
+  {
+   "champion": "Taric",
+   "name": "Taric",
+   "role": "support",
+   "dps_short": 599.1,
+   "dps_long": 347.2,
+   "ratio": 0.58,
+   "edge": -0.11
+  },
+  {
+   "champion": "Gnar",
+   "name": "Gnar",
+   "role": "fighter",
+   "dps_short": 1010.4,
+   "dps_long": 582.1,
+   "ratio": 0.576,
+   "edge": -0.117
+  },
+  {
+   "champion": "Sejuani",
+   "name": "Sejuani",
+   "role": "tank",
+   "dps_short": 1115.3,
+   "dps_long": 640.0,
+   "ratio": 0.574,
+   "edge": -0.12
+  },
+  {
+   "champion": "Ornn",
+   "name": "Ornn",
+   "role": "tank",
+   "dps_short": 1064.9,
+   "dps_long": 611.4,
+   "ratio": 0.574,
+   "edge": -0.12
+  },
+  {
+   "champion": "Pyke",
+   "name": "Pyke",
+   "role": "support",
+   "dps_short": 868.4,
+   "dps_long": 498.2,
+   "ratio": 0.574,
+   "edge": -0.12
+  },
+  {
+   "champion": "Aurora",
+   "name": "Aurora",
+   "role": "mage",
+   "dps_short": 1389.3,
+   "dps_long": 791.7,
+   "ratio": 0.57,
+   "edge": -0.126
+  },
+  {
+   "champion": "Morgana",
+   "name": "Morgana",
+   "role": "support",
+   "dps_short": 784.7,
+   "dps_long": 444.6,
+   "ratio": 0.567,
    "edge": -0.13
   },
   {
    "champion": "Shen",
    "name": "Shen",
    "role": "tank",
-   "dps_short": 1060.0,
-   "dps_long": 591.2,
-   "ratio": 0.558,
-   "edge": -0.138
+   "dps_short": 1060.1,
+   "dps_long": 592.3,
+   "ratio": 0.559,
+   "edge": -0.143
   },
   {
-   "champion": "Sejuani",
-   "name": "Sejuani",
-   "role": "tank",
-   "dps_short": 1229.5,
-   "dps_long": 683.1,
-   "ratio": 0.556,
-   "edge": -0.141
+   "champion": "Mel",
+   "name": "Mel",
+   "role": "mage",
+   "dps_short": 745.6,
+   "dps_long": 412.0,
+   "ratio": 0.553,
+   "edge": -0.152
   },
   {
-   "champion": "TahmKench",
-   "name": "Tahm Kench",
+   "champion": "Maokai",
+   "name": "Maokai",
    "role": "tank",
-   "dps_short": 1484.6,
-   "dps_long": 818.3,
+   "dps_short": 716.1,
+   "dps_long": 394.8,
    "ratio": 0.551,
-   "edge": -0.148
+   "edge": -0.155
   },
   {
-   "champion": "DrMundo",
-   "name": "Dr. Mundo",
+   "champion": "Alistar",
+   "name": "Alistar",
    "role": "tank",
-   "dps_short": 845.5,
-   "dps_long": 466.2,
-   "ratio": 0.551,
-   "edge": -0.148
+   "dps_short": 1111.9,
+   "dps_long": 611.3,
+   "ratio": 0.55,
+   "edge": -0.156
   },
   {
    "champion": "Yuumi",
@@ -1368,141 +1377,150 @@
    "dps_short": 629.4,
    "dps_long": 346.0,
    "ratio": 0.55,
-   "edge": -0.15
+   "edge": -0.156
   },
   {
-   "champion": "Morgana",
-   "name": "Morgana",
+   "champion": "Lulu",
+   "name": "Lulu",
    "role": "support",
-   "dps_short": 729.2,
-   "dps_long": 400.4,
-   "ratio": 0.549,
-   "edge": -0.151
+   "dps_short": 1017.5,
+   "dps_long": 555.8,
+   "ratio": 0.546,
+   "edge": -0.163
   },
   {
-   "champion": "Alistar",
-   "name": "Alistar",
+   "champion": "TahmKench",
+   "name": "Tahm Kench",
    "role": "tank",
-   "dps_short": 1041.2,
-   "dps_long": 569.7,
-   "ratio": 0.547,
-   "edge": -0.155
-  },
-  {
-   "champion": "Ahri",
-   "name": "Ahri",
-   "role": "mage",
-   "dps_short": 1026.8,
-   "dps_long": 554.2,
-   "ratio": 0.54,
-   "edge": -0.165
-  },
-  {
-   "champion": "Aurora",
-   "name": "Aurora",
-   "role": "mage",
-   "dps_short": 996.9,
-   "dps_long": 536.7,
-   "ratio": 0.538,
-   "edge": -0.168
-  },
-  {
-   "champion": "AurelionSol",
-   "name": "Aurelion Sol",
-   "role": "mage",
-   "dps_short": 1247.1,
-   "dps_long": 661.9,
-   "ratio": 0.531,
-   "edge": -0.179
-  },
-  {
-   "champion": "Karma",
-   "name": "Karma",
-   "role": "mage",
-   "dps_short": 700.3,
-   "dps_long": 371.9,
-   "ratio": 0.531,
-   "edge": -0.179
-  },
-  {
-   "champion": "Mel",
-   "name": "Mel",
-   "role": "mage",
-   "dps_short": 758.2,
-   "dps_long": 401.5,
-   "ratio": 0.53,
-   "edge": -0.181
+   "dps_short": 1506.7,
+   "dps_long": 819.6,
+   "ratio": 0.544,
+   "edge": -0.166
   },
   {
    "champion": "Velkoz",
    "name": "Vel'Koz",
    "role": "mage",
-   "dps_short": 573.9,
-   "dps_long": 304.2,
-   "ratio": 0.53,
-   "edge": -0.181
-  },
-  {
-   "champion": "KSante",
-   "name": "K'Sante",
-   "role": "tank",
-   "dps_short": 730.4,
-   "dps_long": 383.0,
-   "ratio": 0.524,
-   "edge": -0.19
-  },
-  {
-   "champion": "Swain",
-   "name": "Swain",
-   "role": "mage",
-   "dps_short": 879.6,
-   "dps_long": 459.1,
-   "ratio": 0.522,
-   "edge": -0.193
-  },
-  {
-   "champion": "Ornn",
-   "name": "Ornn",
-   "role": "tank",
-   "dps_short": 975.3,
-   "dps_long": 508.8,
-   "ratio": 0.522,
-   "edge": -0.193
-  },
-  {
-   "champion": "Xerath",
-   "name": "Xerath",
-   "role": "mage",
-   "dps_short": 898.3,
-   "dps_long": 468.1,
-   "ratio": 0.521,
-   "edge": -0.195
-  },
-  {
-   "champion": "Leona",
-   "name": "Leona",
-   "role": "tank",
-   "dps_short": 968.5,
-   "dps_long": 489.8,
-   "ratio": 0.506,
-   "edge": -0.218
+   "dps_short": 864.6,
+   "dps_long": 469.1,
+   "ratio": 0.543,
+   "edge": -0.167
   },
   {
    "champion": "Lissandra",
    "name": "Lissandra",
    "role": "mage",
-   "dps_short": 785.5,
-   "dps_long": 387.2,
-   "ratio": 0.493,
-   "edge": -0.238
+   "dps_short": 943.8,
+   "dps_long": 510.2,
+   "ratio": 0.541,
+   "edge": -0.17
   },
   {
-   "champion": "Fiddlesticks",
-   "name": "Fiddlesticks",
+   "champion": "Xerath",
+   "name": "Xerath",
    "role": "mage",
-   "dps_short": 1200.6,
-   "dps_long": 589.4,
-   "ratio": 0.491,
+   "dps_short": 930.8,
+   "dps_long": 500.3,
+   "ratio": 0.537,
+   "edge": -0.176
+  },
+  {
+   "champion": "Ahri",
+   "name": "Ahri",
+   "role": "mage",
+   "dps_short": 980.1,
+   "dps_long": 525.4,
+   "ratio": 0.536,
+   "edge": -0.178
+  },
+  {
+   "champion": "Thresh",
+   "name": "Thresh",
+   "role": "support",
+   "dps_short": 924.0,
+   "dps_long": 489.9,
+   "ratio": 0.53,
+   "edge": -0.187
+  },
+  {
+   "champion": "Heimerdinger",
+   "name": "Heimerdinger",
+   "role": "mage",
+   "dps_short": 983.8,
+   "dps_long": 521.3,
+   "ratio": 0.53,
+   "edge": -0.187
+  },
+  {
+   "champion": "AurelionSol",
+   "name": "Aurelion Sol",
+   "role": "mage",
+   "dps_short": 1275.6,
+   "dps_long": 675.2,
+   "ratio": 0.529,
+   "edge": -0.189
+  },
+  {
+   "champion": "KSante",
+   "name": "K'Sante",
+   "role": "tank",
+   "dps_short": 730.8,
+   "dps_long": 386.1,
+   "ratio": 0.528,
+   "edge": -0.19
+  },
+  {
+   "champion": "Samira",
+   "name": "Samira",
+   "role": "marksman",
+   "dps_short": 952.6,
+   "dps_long": 500.9,
+   "ratio": 0.526,
+   "edge": -0.193
+  },
+  {
+   "champion": "Swain",
+   "name": "Swain",
+   "role": "mage",
+   "dps_short": 890.5,
+   "dps_long": 467.8,
+   "ratio": 0.525,
+   "edge": -0.195
+  },
+  {
+   "champion": "Janna",
+   "name": "Janna",
+   "role": "support",
+   "dps_short": 1620.3,
+   "dps_long": 848.5,
+   "ratio": 0.524,
+   "edge": -0.196
+  },
+  {
+   "champion": "Nunu",
+   "name": "Nunu & Willump",
+   "role": "tank",
+   "dps_short": 846.2,
+   "dps_long": 439.8,
+   "ratio": 0.52,
+   "edge": -0.202
+  },
+  {
+   "champion": "Leona",
+   "name": "Leona",
+   "role": "tank",
+   "dps_short": 968.0,
+   "dps_long": 491.4,
+   "ratio": 0.508,
+   "edge": -0.221
+  },
+  {
+   "champion": "Kennen",
+   "name": "Kennen",
+   "role": "mage",
+   "dps_short": 1202.6,
+   "dps_long": 595.3,
+   "ratio": 0.495,
    "edge": -0.241
   },
   {
@@ -1512,52 +1530,34 @@
    "dps_short": 771.3,
    "dps_long": 376.7,
    "ratio": 0.488,
-   "edge": -0.246
+   "edge": -0.252
+  },
+  {
+   "champion": "Rell",
+   "name": "Rell",
+   "role": "tank",
+   "dps_short": 755.6,
+   "dps_long": 358.3,
+   "ratio": 0.474,
+   "edge": -0.273
   },
   {
    "champion": "Malzahar",
    "name": "Malzahar",
    "role": "mage",
-   "dps_short": 835.2,
-   "dps_long": 403.2,
-   "ratio": 0.483,
-   "edge": -0.253
+   "dps_short": 1031.3,
+   "dps_long": 475.3,
+   "ratio": 0.461,
+   "edge": -0.293
   },
   {
-   "champion": "Kennen",
-   "name": "Kennen",
+   "champion": "Fiddlesticks",
+   "name": "Fiddlesticks",
    "role": "mage",
-   "dps_short": 1130.6,
-   "dps_long": 539.1,
-   "ratio": 0.477,
-   "edge": -0.263
-  },
-  {
-   "champion": "Heimerdinger",
-   "name": "Heimerdinger",
-   "role": "mage",
-   "dps_short": 1007.0,
-   "dps_long": 471.5,
-   "ratio": 0.468,
-   "edge": -0.277
-  },
-  {
-   "champion": "Thresh",
-   "name": "Thresh",
-   "role": "support",
-   "dps_short": 810.1,
-   "dps_long": 378.6,
-   "ratio": 0.467,
-   "edge": -0.278
-  },
-  {
-   "champion": "Janna",
-   "name": "Janna",
-   "role": "support",
-   "dps_short": 2097.8,
-   "dps_long": 922.6,
-   "ratio": 0.44,
-   "edge": -0.32
+   "dps_short": 1115.1,
+   "dps_long": 506.6,
+   "ratio": 0.454,
+   "edge": -0.304
   }
  ]
 }
