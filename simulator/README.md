@@ -238,6 +238,13 @@ in `analysis/`:
   `data/text_watch_flags.json` as `recheck`; the patch rehearsal previews the PBE's changes. Value placeholders stay
   in augment and ability text, so number changes (which the builders move by themselves) don't flag; item
   descriptions carry their numbers. `--ack item:rageblade "note"` marks a flag checked.
+- **Known League bugs** (`data/known_bugs.json`, `tools/known_bugs.py`): documented game bugs that change a
+  fight's numbers are copied, because a bug shows how the game really computes something (Spirit Visage raising the
+  life steal stat, Black Cleaver's per-frame Carve, Sylas' 175% passive crit, ...). Live patch only: the weekly
+  accuracy run and patch day read each bug's wiki note and flag the ones that are gone (Riot may have fixed them;
+  drop the reproduction and its registry row), and list new wiki bug notes not yet reviewed
+  (`data/known_bugs_reviewed.json`; `--mark-reviewed` after a review). Each reproduced bug has a registry row and a
+  test in `tests/simulator/test_known_bugs.py`; the C++ hooks are ablation-checked in `tests/champ_sanity.cpp`.
 - **Verified interactions** (`tests/simulator/verified_interactions.json`): every interaction checked against a
   source, with the test that locks it. Sources: `game` (real games or the Practice Tool), `wiki`, `client`, and
   `sim` (a Simulator conclusion locked against regressions, not ground truth). An entry may point at a `cases_file`

@@ -9202,6 +9202,7 @@
      "aoe": true,
      "below_hp": 0.0,
      "ability_cdr": 3.0,
+     "onhit_extra": 1,
      "hits": [
       {
        "type": "magic",
@@ -9564,9 +9565,10 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; when the empowered attack crits, Decisive Strike's bonus damage (which can't crit) is ~6.5% higher (known League bug, wiki, live 26.23)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "crit_partial": 0.065
     },
     {
      "slot": "W",
@@ -25719,6 +25721,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "own_instance": true,
      "hits": [
       {
        "type": "physical",
@@ -28991,6 +28994,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "own_instance": true,
      "hits": [
       {
        "type": "physical",
@@ -32576,6 +32580,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "crit_mult": 1.75,
      "hits": [
       {
        "type": "magic",
@@ -42397,8 +42402,8 @@
        "type": "magic",
        "calc": "TotalDamageTooltip~MaxDamageTooltip",
        "scaling": {
-        "const": 385.0,
-        "ap": 1.05
+        "const": 381.2655,
+        "ap": 1.0398
        },
        "target": "flat",
        "per_second": false,
@@ -42406,7 +42411,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Paddle Star!: damage grows with distance to at most +146.6% rather than the +150% the tooltip says (known League bug, wiki, live 26.23); the hit is the middle of the range, so (1 + 2.466) / (1 + 2.5) = 0.9903 of the tooltip middle"
+     ]
     },
     {
      "slot": "W",

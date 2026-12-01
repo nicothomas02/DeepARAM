@@ -219,6 +219,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ps.restore = p["restore"].asNumber(0);
         ps.basicCdr = std::max(0.0, p["basic_cdr"].asNumber(0));
         ps.needsHit = p["needs_hit"].asBool(false);
+        ps.critMult = std::max(0.0, p["crit_mult"].asNumber(0));
+        ps.onHitExtra = std::max(0, static_cast<int>(p["onhit_extra"].asNumber(0)));
+        ps.ownInstance = p["own_instance"].asBool(false);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
     }
@@ -285,6 +288,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
         ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
         ab.canCrit = a["can_crit"].asBool(false);
+        ab.critPartial = std::max(0.0, a["crit_partial"].asNumber(0));
         ab.asCdPer = std::max(0.0, a["as_cd_per"].asNumber(0));
         ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
         ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
@@ -1143,6 +1147,7 @@ struct Enemy {
     double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
+    double carveAt = -1;        // when the last Carve stack went on (one per damage frame, wiki)
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
@@ -1210,8 +1215,8 @@ public:
         o.armorPenetrationPercent = 1.0 - armorPen_;  // as Live Client Data reports it: the share of resist left
         o.magicPenetrationFlat = magicPen_;
         o.magicPenetrationPercent = 1.0 - magicPenPct_;
-        o.lifeSteal = lifesteal_;
-        o.omnivamp = omnivamp_;
+        o.lifeSteal = lifesteal_ * vampStat();
+        o.omnivamp = omnivamp_ * vampStat();
         o.moveSpeed = moveSpeed_;
         o.resourceMax = maxMana_;
         return o;
@@ -1278,6 +1283,7 @@ private:
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     Vec castFrom_{};  // where the current cast started
+    bool carveSeparate_ = false;  // the damage being dealt is its own instance for Black Cleaver (Passive::ownInstance)
     double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
     std::vector<std::pair<double, const Ability*>> buffs_;
@@ -2783,9 +2789,14 @@ private:
         tempAs_ -= get(fx_, "censer_as");
         updateAs();
     }
-    void heal(double amount) {
+    // Spirit Visage's Boundless Vitality raises the life steal and omnivamp STATS instead of their healing (known
+    // League bug, wiki; real games: with it the timelines' lifesteal is the items' x1.25, 394 readings 16.1-16.23).
+    // Heals that scale with life steal (Ambessa R) so get it twice: 1.25 x 1.25.
+    double vampStat() const { return 1.0 + get(fx_, "healing_received"); }
+    // vampHeal: life steal / omnivamp healing, already raised through the stat (vampStat), so not by Spirit Visage again.
+    void heal(double amount, bool vampHeal = false) {
         if (dead_ || amount <= 0) return;
-        amount *= (1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
+        amount *= (vampHeal ? 1.0 : 1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
         if (sc_.onFire) amount *= 1.0 - rules_.fireHeal;
         // Grievous Wounds: an enemy whose build applies it and who can reach you cuts your healing by 40%.
         // The rest of their team (not in a small fight) applies it too, when one of them carries it.
@@ -3009,6 +3020,19 @@ private:
             target->physMult = physMultOf(*target);
             target->magicMult = magicMultOf(*target);
         }
+        // Black Cleaver's Carve (League wiki): one stack per damage frame on a target. An attack and the on-hit
+        // damage that comes with it add one, as do an ability cast's hits landing together; an attack after other
+        // damage in the same frame adds its own. An attack's stack counts from the next hit on; a stack from any
+        // other damage already cuts that hit's own Armor (known League bug, wiki, live 26.23).
+        bool carve = false;
+        if (type == DamageType::Physical && target->cleaver < 5 && get(fx_, "cleaver_shred") > 0 && (t_ != target->carveAt || physicalAttack || carveSeparate_)) {
+            carve = true;
+            target->carveAt = t_;
+            if (!physicalAttack) {
+                ++target->cleaver;
+                target->physMult = physMultOf(*target);
+            }
+        }
         const double mult = t_ < target->debuffUntil ? debuffedMult(*target, type)
                             : type == DamageType::Physical ? target->physMult
                             : type == DamageType::Magic    ? target->magicMult
@@ -3026,9 +3050,9 @@ private:
                 vamp += get(*b, "ramp_omnivamp");
         if (get(fx_, "vamp_missing") > 0)  // Ominous Pact: grows with missing Health, full at 30% Health
             vamp += get(fx_, "vamp_missing") * std::clamp((1.0 - myHp_ / maxHp_) / 0.7, 0.0, 1.0);
-        heal(dmg * vamp);
+        heal(dmg * vamp * vampStat(), true);
         target->hp -= dmg;
-        if (type == DamageType::Physical && target->cleaver < 5 && get(fx_, "cleaver_shred") > 0) {
+        if (carve && physicalAttack) {
             ++target->cleaver;
             target->physMult = physMultOf(*target);
         }
@@ -3307,7 +3331,8 @@ private:
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
         const bool alreadyCrits = a.crits || a.canCrit;
         if (alreadyCrits) spellCrit = 0;
-        const double ownCrit = a.canCrit ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        // critPartial: a hit that can't crit still gains a little on a crit (Garen Q's bonus damage, known League bug).
+        const double ownCrit = a.canCrit ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0 + crit_ * a.critPartial;
         // Spear of Shojin's Focused Will: each earlier cast that dealt damage adds a stack (the cast that adds
         // one doesn't benefit from it).
         const double focus = 1.0 + get(fx_, "focus_amp") * focusN_;
@@ -3543,7 +3568,7 @@ private:
         // damage numbers (Zaahen R: a bug the wiki lists, live 26.23).
         const double ownVamp = scaled(a.healDealt);
         if (ownVamp > 0) heal((a.healOfListed ? listed : dealt) * ownVamp * slotHsp);
-        spellVamp += get(fx_, "ability_vamp") + get(fx_, "ability_vamp_per_lifesteal") * lifesteal_;  // Ambessa R passive
+        spellVamp += get(fx_, "ability_vamp") + get(fx_, "ability_vamp_per_lifesteal") * lifesteal_ * vampStat();  // Ambessa R passive (Spirit Visage twice, bug)
         if (spellVamp > 0) heal(dealt * spellVamp * hsp_);  // Siphon
         if (a.healOnHit || a.healMissing > 0) {
             // Missing-Health heals: once per cast, or per champion hit up to healMissingMax (Darius Q 17% each, at
@@ -4117,9 +4142,15 @@ private:
                 }
             } else if (p.aoe)
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
+            // Petricite Burst crits on its own target only, at its own (bugged) multiplier: expected crit.
+            const double ownCrit = p.critMult > 0 ? 1.0 + crit_ * (p.critMult + critDamage_ - 1.0) : 1.0;
+            carveSeparate_ = attack && p.ownInstance;
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)
-                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff, h, SrcPassive);
+                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff * (t == e ? ownCrit : 1.0), h, SrcPassive);
+            carveSeparate_ = false;
+            if (attack && !again)
+                for (int r = 0; r < p.onHitExtra && e->alive; ++r) onHitAgain(e, 1.0);  // Colossal Smash (bug)
         }
     }
     // Abilities charge "after using an Ability" passives (Riven, Zoe, Lucian...).
