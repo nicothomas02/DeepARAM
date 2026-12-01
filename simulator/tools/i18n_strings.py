@@ -71,7 +71,9 @@ def js_strings(src):
 def settings():
     exe = os.path.join(SIM, "mayhem_sim")
     d = json.loads(subprocess.run([exe, "--list", "--json"], capture_output=True, text=True, check=True, cwd=SIM).stdout)
-    return {s["description"][:1].upper() + s["description"][1:] for s in d["settings"]}
+    # Settings for tools only (stat worth, game stages), never on the page.
+    tool_only = {"bonus_ad", "bonus_ap", "bonus_as", "bonus_ah", "bonus_onhit", "enemy_items", "start_mana"}
+    return {s["description"][:1].upper() + s["description"][1:] for s in d["settings"] if s["key"] not in tool_only}
 
 
 def collect():

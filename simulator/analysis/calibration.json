@@ -1,0 +1,4949 @@
+{
+ "version": 2,
+ "patch": "16.23",
+ "date": "2026-12-01",
+ "trials": 400,
+ "set": [],
+ "results": [
+  "damage",
+  "alive",
+  "taken",
+  "mitigated",
+  "healing",
+  "shielding",
+  "heal_shield_out",
+  "cc",
+  "ally_gain"
+ ],
+ "clip": 1.0,
+ "pairs": 3432,
+ "champions": 173,
+ "roles": {
+  "assassin": {
+   "beta": {
+    "damage": -1.4337,
+    "alive": 0.508,
+    "taken": -4.2252,
+    "mitigated": 2.5911,
+    "healing": 1.8028,
+    "shielding": 1.5217,
+    "heal_shield_out": 1.9329,
+    "cc": 1.8975,
+    "ally_gain": -0.9665
+   },
+   "ridge": 30.0,
+   "pairs": 339,
+   "champions": 17,
+   "held_out": {
+    "rank_agreement": 0.097,
+    "clear_pairs": 1260,
+    "direction_agreement": 0.547,
+    "direction_ci95": [
+     0.519,
+     0.574
+    ],
+    "calibration_slope": 0.219,
+    "error_points": 1.886,
+    "error_points_zero": 1.818
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.157,
+    "clear_pairs": 1260,
+    "direction_agreement": 0.576,
+    "direction_ci95": [
+     0.549,
+     0.603
+    ],
+    "calibration_slope": 0.749,
+    "error_points": 1.814,
+    "error_points_zero": 1.818
+   }
+  },
+  "fighter": {
+   "beta": {
+    "damage": 6.4124,
+    "alive": -1.5526,
+    "taken": -0.0832,
+    "mitigated": -0.0223,
+    "healing": -0.9258,
+    "shielding": 1.1918,
+    "heal_shield_out": 1.7677,
+    "cc": -0.5781,
+    "ally_gain": -1.4627
+   },
+   "ridge": 30.0,
+   "pairs": 997,
+   "champions": 50,
+   "held_out": {
+    "rank_agreement": 0.293,
+    "clear_pairs": 3671,
+    "direction_agreement": 0.63,
+    "direction_ci95": [
+     0.614,
+     0.645
+    ],
+    "calibration_slope": 0.834,
+    "error_points": 1.768,
+    "error_points_zero": 1.861
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.321,
+    "clear_pairs": 3670,
+    "direction_agreement": 0.642,
+    "direction_ci95": [
+     0.627,
+     0.658
+    ],
+    "calibration_slope": 6.571,
+    "error_points": 1.83,
+    "error_points_zero": 1.861
+   }
+  },
+  "mage": {
+   "beta": {
+    "damage": 4.6156,
+    "alive": -6.163,
+    "taken": 1.4859,
+    "mitigated": 1.3093,
+    "healing": 0.8251,
+    "shielding": 0.7229,
+    "heal_shield_out": 0.3646,
+    "cc": 0.6278,
+    "ally_gain": -0.7224
+   },
+   "ridge": 30.0,
+   "pairs": 696,
+   "champions": 35,
+   "held_out": {
+    "rank_agreement": 0.31,
+    "clear_pairs": 2397,
+    "direction_agreement": 0.631,
+    "direction_ci95": [
+     0.612,
+     0.65
+    ],
+    "calibration_slope": 0.543,
+    "error_points": 1.218,
+    "error_points_zero": 1.283
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.293,
+    "clear_pairs": 2397,
+    "direction_agreement": 0.622,
+    "direction_ci95": [
+     0.602,
+     0.641
+    ],
+    "calibration_slope": 9.044,
+    "error_points": 1.269,
+    "error_points_zero": 1.283
+   }
+  },
+  "marksman": {
+   "beta": {
+    "damage": 3.1732,
+    "alive": -2.0863,
+    "taken": 16.0208,
+    "mitigated": -0.8828,
+    "healing": -1.5565,
+    "shielding": -1.1704,
+    "heal_shield_out": 3.5553,
+    "cc": 1.5796,
+    "ally_gain": 1.957
+   },
+   "ridge": 10.0,
+   "pairs": 561,
+   "champions": 29,
+   "held_out": {
+    "rank_agreement": 0.251,
+    "clear_pairs": 2046,
+    "direction_agreement": 0.607,
+    "direction_ci95": [
+     0.585,
+     0.627
+    ],
+    "calibration_slope": 0.661,
+    "error_points": 1.566,
+    "error_points_zero": 1.626
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.249,
+    "clear_pairs": 2044,
+    "direction_agreement": 0.614,
+    "direction_ci95": [
+     0.593,
+     0.635
+    ],
+    "calibration_slope": 6.49,
+    "error_points": 1.598,
+    "error_points_zero": 1.626
+   }
+  },
+  "support": {
+   "beta": {
+    "damage": -3.0625,
+    "alive": -2.0196,
+    "taken": -2.1574,
+    "mitigated": -2.2999,
+    "healing": 0.444,
+    "shielding": -0.5369,
+    "heal_shield_out": 1.5164,
+    "cc": 3.629,
+    "ally_gain": 1.2441
+   },
+   "ridge": 30.0,
+   "pairs": 359,
+   "champions": 18,
+   "held_out": {
+    "rank_agreement": 0.152,
+    "clear_pairs": 1153,
+    "direction_agreement": 0.56,
+    "direction_ci95": [
+     0.531,
+     0.589
+    ],
+    "calibration_slope": 0.477,
+    "error_points": 1.812,
+    "error_points_zero": 1.783
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.128,
+    "clear_pairs": 1153,
+    "direction_agreement": 0.559,
+    "direction_ci95": [
+     0.531,
+     0.588
+    ],
+    "calibration_slope": 8.717,
+    "error_points": 1.779,
+    "error_points_zero": 1.783
+   }
+  },
+  "tank": {
+   "beta": {
+    "damage": 1.595,
+    "alive": 1.4006,
+    "taken": 4.4541,
+    "mitigated": -3.6234,
+    "healing": 3.1222,
+    "shielding": 0.6575,
+    "heal_shield_out": -0.002,
+    "cc": 0.3519,
+    "ally_gain": 0.6022
+   },
+   "ridge": 30.0,
+   "pairs": 480,
+   "champions": 24,
+   "held_out": {
+    "rank_agreement": 0.348,
+    "clear_pairs": 1624,
+    "direction_agreement": 0.67,
+    "direction_ci95": [
+     0.647,
+     0.692
+    ],
+    "calibration_slope": 0.747,
+    "error_points": 1.362,
+    "error_points_zero": 1.45
+   },
+   "site_score_held_out": {
+    "rank_agreement": 0.357,
+    "clear_pairs": 1624,
+    "direction_agreement": 0.672,
+    "direction_ci95": [
+     0.649,
+     0.695
+    ],
+    "calibration_slope": 18.362,
+    "error_points": 1.438,
+    "error_points_zero": 1.45
+   }
+  }
+ },
+ "held_out": {
+  "calibration": {
+   "rank_agreement": 0.263,
+   "clear_pairs": 12151,
+   "direction_agreement": 0.616,
+   "direction_ci95": [
+    0.608,
+    0.625
+   ],
+   "calibration_slope": 0.646,
+   "error_points": 1.583,
+   "error_points_zero": 1.636
+  },
+  "site_score": {
+   "rank_agreement": 0.272,
+   "clear_pairs": 12148,
+   "direction_agreement": 0.623,
+   "direction_ci95": [
+    0.614,
+    0.631
+   ],
+   "calibration_slope": 6.175,
+   "error_points": 1.617,
+   "error_points_zero": 1.636
+  },
+  "item": {
+   "calibration": {
+    "rank_agreement": 0.334,
+    "clear_pairs": 6036,
+    "direction_agreement": 0.648,
+    "direction_ci95": [
+     0.636,
+     0.66
+    ],
+    "calibration_slope": 0.782,
+    "error_points": 1.374,
+    "error_points_zero": 1.446
+   },
+   "site_score": {
+    "rank_agreement": 0.362,
+    "clear_pairs": 6034,
+    "direction_agreement": 0.662,
+    "direction_ci95": [
+     0.65,
+     0.674
+    ],
+    "calibration_slope": 7.016,
+    "error_points": 1.425,
+    "error_points_zero": 1.446
+   }
+  },
+  "augment": {
+   "calibration": {
+    "rank_agreement": 0.192,
+    "clear_pairs": 6115,
+    "direction_agreement": 0.585,
+    "direction_ci95": [
+     0.573,
+     0.597
+    ],
+    "calibration_slope": 0.561,
+    "error_points": 1.788,
+    "error_points_zero": 1.822
+   },
+   "site_score": {
+    "rank_agreement": 0.182,
+    "clear_pairs": 6114,
+    "direction_agreement": 0.584,
+    "direction_ci95": [
+     0.572,
+     0.597
+    ],
+    "calibration_slope": 5.619,
+    "error_points": 1.805,
+    "error_points_zero": 1.822
+   }
+  },
+  "multiplier_across_kinds": {
+   "with": {
+    "rank_agreement": 0.315,
+    "clear_pairs": 12151,
+    "direction_agreement": 0.639,
+    "direction_ci95": [
+     0.63,
+     0.647
+    ],
+    "calibration_slope": 0.95,
+    "error_points": 1.529,
+    "error_points_zero": 1.636
+   },
+   "without": {
+    "rank_agreement": 0.315,
+    "clear_pairs": 12151,
+    "direction_agreement": 0.639,
+    "direction_ci95": [
+     0.63,
+     0.647
+    ],
+    "calibration_slope": 1.049,
+    "error_points": 1.521,
+    "error_points_zero": 1.636
+   }
+  }
+ },
+ "champion_multiplier": {},
+ "scales": {
+  "Aatrox": {
+   "damage": 9692.5,
+   "alive": 20.812,
+   "taken": 6807.3,
+   "mitigated": 11620.85,
+   "healing": 3086.3,
+   "shielding": 0.0,
+   "heal_shield_out": 3408.1,
+   "cc": 3.303,
+   "ally_gain": 0.0
+  },
+  "Ahri": {
+   "damage": 8328.35,
+   "alive": 18.056,
+   "taken": 3771.65,
+   "mitigated": 1832.8,
+   "healing": 1081.85,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.172,
+   "ally_gain": 0.0
+  },
+  "Akali": {
+   "damage": 9270.7,
+   "alive": 18.3365,
+   "taken": 4553.55,
+   "mitigated": 3185.8,
+   "healing": 1462.8,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 1.5575,
+   "ally_gain": 0.0
+  },
+  "Akshan": {
+   "damage": 7810.5263,
+   "alive": 14.6974,
+   "taken": 3099.6316,
+   "mitigated": 1633.6842,
+   "healing": 340.4211,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Alistar": {
+   "damage": 2537.35,
+   "alive": 14.9,
+   "taken": 9601.25,
+   "mitigated": 16451.9,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.6025,
+   "ally_gain": 0.0
+  },
+  "Ambessa": {
+   "damage": 12616.6,
+   "alive": 20.837,
+   "taken": 4339.35,
+   "mitigated": 10021.9,
+   "healing": 1014.45,
+   "shielding": 1004.9,
+   "heal_shield_out": 4014.1,
+   "cc": 3.0385,
+   "ally_gain": 0.0
+  },
+  "Amumu": {
+   "damage": 6352.8,
+   "alive": 13.1115,
+   "taken": 4833.5,
+   "mitigated": 5030.0688,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.0565,
+   "ally_gain": 36.1
+  },
+  "Anivia": {
+   "damage": 6049.8,
+   "alive": 23.071,
+   "taken": 5175.0,
+   "mitigated": 14014.8,
+   "healing": 668.65,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 12.87,
+   "ally_gain": 0.0
+  },
+  "Annie": {
+   "damage": 6689.0,
+   "alive": 15.3515,
+   "taken": 2546.55,
+   "mitigated": 1954.65,
+   "healing": 84.35,
+   "shielding": 521.05,
+   "heal_shield_out": 877.45,
+   "cc": 1.6667,
+   "ally_gain": 33.4
+  },
+  "Aphelios": {
+   "damage": 7943.9474,
+   "alive": 17.5942,
+   "taken": 3988.7368,
+   "mitigated": 2026.1579,
+   "healing": 1380.6842,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Ashe": {
+   "damage": 2580.5625,
+   "alive": 10.1335,
+   "taken": 2685.95,
+   "mitigated": 1293.95,
+   "healing": 195.2368,
+   "shielding": 0.0,
+   "heal_shield_out": 6.75,
+   "cc": 0.9805,
+   "ally_gain": 335.1
+  },
+  "AurelionSol": {
+   "damage": 6671.7,
+   "alive": 16.965,
+   "taken": 3766.85,
+   "mitigated": 4190.0,
+   "healing": 725.55,
+   "shielding": 1836.55,
+   "heal_shield_out": 4352.0,
+   "cc": 7.7595,
+   "ally_gain": 0.0
+  },
+  "Aurora": {
+   "damage": 9254.2105,
+   "alive": 18.1363,
+   "taken": 3919.6842,
+   "mitigated": 2057.4211,
+   "healing": 1146.8947,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.2211,
+   "ally_gain": 0.0
+  },
+  "Azir": {
+   "damage": 11834.55,
+   "alive": 20.0645,
+   "taken": 3811.3,
+   "mitigated": 2853.15,
+   "healing": 922.3,
+   "shielding": 480.35,
+   "heal_shield_out": 1210.5,
+   "cc": 5.8875,
+   "ally_gain": 0.0
+  },
+  "Bard": {
+   "damage": 8387.25,
+   "alive": 17.3925,
+   "taken": 3145.8,
+   "mitigated": 1788.6,
+   "healing": 443.25,
+   "shielding": 48.2875,
+   "heal_shield_out": 959.45,
+   "cc": 5.898,
+   "ally_gain": 0.0
+  },
+  "Belveth": {
+   "damage": 10592.95,
+   "alive": 18.3065,
+   "taken": 4260.35,
+   "mitigated": 7081.6,
+   "healing": 1468.35,
+   "shielding": 0.0,
+   "heal_shield_out": 311.05,
+   "cc": 2.145,
+   "ally_gain": 0.0
+  },
+  "Blitzcrank": {
+   "damage": 3436.7,
+   "alive": 11.7515,
+   "taken": 4423.7,
+   "mitigated": 5030.0688,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.311,
+   "ally_gain": 79.75
+  },
+  "Brand": {
+   "damage": 8125.0,
+   "alive": 18.4365,
+   "taken": 4252.4,
+   "mitigated": 1955.75,
+   "healing": 973.45,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 12.2215,
+   "ally_gain": 0.0
+  },
+  "Braum": {
+   "damage": 3102.45,
+   "alive": 17.3715,
+   "taken": 10605.25,
+   "mitigated": 20103.2,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.785,
+   "ally_gain": 0.0
+  },
+  "Briar": {
+   "damage": 13743.25,
+   "alive": 18.933,
+   "taken": 4408.45,
+   "mitigated": 5604.1,
+   "healing": 1714.55,
+   "shielding": 0.0,
+   "heal_shield_out": 2146.3,
+   "cc": 5.9025,
+   "ally_gain": 1657.95
+  },
+  "Caitlyn": {
+   "damage": 10322.25,
+   "alive": 16.0105,
+   "taken": 3259.95,
+   "mitigated": 1639.9,
+   "healing": 529.8,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.7295,
+   "ally_gain": 0.0
+  },
+  "Camille": {
+   "damage": 10126.25,
+   "alive": 21.0735,
+   "taken": 5831.85,
+   "mitigated": 8269.75,
+   "healing": 2346.75,
+   "shielding": 0.0,
+   "heal_shield_out": 1775.3,
+   "cc": 8.298,
+   "ally_gain": 0.0
+  },
+  "Cassiopeia": {
+   "damage": 7658.4,
+   "alive": 19.7455,
+   "taken": 5374.55,
+   "mitigated": 2693.65,
+   "healing": 1544.75,
+   "shielding": 0.0,
+   "heal_shield_out": 1041.1,
+   "cc": 12.7145,
+   "ally_gain": 0.0
+  },
+  "Chogath": {
+   "damage": 5329.6,
+   "alive": 21.322,
+   "taken": 12476.85,
+   "mitigated": 20748.1,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 10.597,
+   "ally_gain": 0.0
+  },
+  "Corki": {
+   "damage": 16116.8947,
+   "alive": 22.8379,
+   "taken": 5549.5789,
+   "mitigated": 2982.8421,
+   "healing": 2273.7368,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 338.9474
+  },
+  "Darius": {
+   "damage": 11132.85,
+   "alive": 33.0585,
+   "taken": 16700.1,
+   "mitigated": 20735.1,
+   "healing": 6113.6,
+   "shielding": 0.0,
+   "heal_shield_out": 6053.85,
+   "cc": 8.8325,
+   "ally_gain": 0.0
+  },
+  "Diana": {
+   "damage": 7701.7,
+   "alive": 16.933,
+   "taken": 4112.6,
+   "mitigated": 4422.75,
+   "healing": 1114.6,
+   "shielding": 375.55,
+   "heal_shield_out": 562.1,
+   "cc": 1.43,
+   "ally_gain": 0.0
+  },
+  "DrMundo": {
+   "damage": 9344.1,
+   "alive": 19.557,
+   "taken": 11097.65,
+   "mitigated": 15426.9,
+   "healing": 383.6,
+   "shielding": 0.0,
+   "heal_shield_out": 432.95,
+   "cc": 10.6955,
+   "ally_gain": 0.0
+  },
+  "Draven": {
+   "damage": 9295.1579,
+   "alive": 16.3074,
+   "taken": 3381.5263,
+   "mitigated": 1797.6842,
+   "healing": 625.7895,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 1.2642,
+   "ally_gain": 0.0
+  },
+  "Ekko": {
+   "damage": 8690.0,
+   "alive": 15.8465,
+   "taken": 3418.15,
+   "mitigated": 3390.45,
+   "healing": 278.8,
+   "shielding": 683.05,
+   "heal_shield_out": 2171.05,
+   "cc": 6.2795,
+   "ally_gain": 0.0
+  },
+  "Elise": {
+   "damage": 6685.35,
+   "alive": 17.6525,
+   "taken": 3614.65,
+   "mitigated": 1968.95,
+   "healing": 810.75,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.009,
+   "ally_gain": 0.0
+  },
+  "Evelynn": {
+   "damage": 7921.7,
+   "alive": 18.606,
+   "taken": 3865.3,
+   "mitigated": 2990.3,
+   "healing": 1038.65,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.032,
+   "ally_gain": 875.9
+  },
+  "Ezreal": {
+   "damage": 7502.45,
+   "alive": 13.7595,
+   "taken": 2687.5,
+   "mitigated": 1248.5,
+   "healing": 195.2368,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 8.15
+  },
+  "Fiddlesticks": {
+   "damage": 5094.45,
+   "alive": 16.08,
+   "taken": 3728.75,
+   "mitigated": 2968.45,
+   "healing": 945.05,
+   "shielding": 0.0,
+   "heal_shield_out": 465.3,
+   "cc": 5.178,
+   "ally_gain": 19.2
+  },
+  "Fiora": {
+   "damage": 9643.95,
+   "alive": 17.0685,
+   "taken": 4673.2,
+   "mitigated": 6327.05,
+   "healing": 1068.25,
+   "shielding": 0.0,
+   "heal_shield_out": 578.5,
+   "cc": 5.447,
+   "ally_gain": 0.0
+  },
+  "Fizz": {
+   "damage": 8745.15,
+   "alive": 15.5605,
+   "taken": 2979.65,
+   "mitigated": 2681.45,
+   "healing": 126.125,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.5795,
+   "ally_gain": 0.0
+  },
+  "Galio": {
+   "damage": 4630.85,
+   "alive": 23.0145,
+   "taken": 11601.0,
+   "mitigated": 26270.3,
+   "healing": 0.0,
+   "shielding": 3372.8,
+   "heal_shield_out": 4434.6,
+   "cc": 3.696,
+   "ally_gain": 0.0
+  },
+  "Gangplank": {
+   "damage": 8627.65,
+   "alive": 14.647,
+   "taken": 3386.0,
+   "mitigated": 2412.9,
+   "healing": 294.75,
+   "shielding": 0.0,
+   "heal_shield_out": 374.1,
+   "cc": 4.0615,
+   "ally_gain": 0.0
+  },
+  "Garen": {
+   "damage": 10513.7368,
+   "alive": 15.0611,
+   "taken": 3322.0,
+   "mitigated": 3236.7368,
+   "healing": 291.775,
+   "shielding": 109.6316,
+   "heal_shield_out": 308.0526,
+   "cc": 2.7,
+   "ally_gain": 658.5789
+  },
+  "Gnar": {
+   "damage": 11451.0,
+   "alive": 21.411,
+   "taken": 6618.65,
+   "mitigated": 11359.25,
+   "healing": 301.2,
+   "shielding": 1427.7,
+   "heal_shield_out": 325.35,
+   "cc": 6.45,
+   "ally_gain": 2222.9
+  },
+  "Gragas": {
+   "damage": 8358.7,
+   "alive": 13.587,
+   "taken": 3147.0,
+   "mitigated": 2438.0,
+   "healing": 291.775,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 10.702,
+   "ally_gain": 0.0
+  },
+  "Graves": {
+   "damage": 9942.9474,
+   "alive": 17.8116,
+   "taken": 5178.2105,
+   "mitigated": 2844.0,
+   "healing": 1879.8947,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.6211,
+   "ally_gain": 0.0
+  },
+  "Gwen": {
+   "damage": 10365.15,
+   "alive": 17.771,
+   "taken": 5839.8,
+   "mitigated": 4638.5,
+   "healing": 2225.8,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 1.3415,
+   "ally_gain": 0.0
+  },
+  "Hecarim": {
+   "damage": 5908.3,
+   "alive": 15.953,
+   "taken": 5029.05,
+   "mitigated": 7770.3,
+   "healing": 1259.6,
+   "shielding": 0.0,
+   "heal_shield_out": 244.95,
+   "cc": 2.311,
+   "ally_gain": 0.0
+  },
+  "Heimerdinger": {
+   "damage": 5347.25,
+   "alive": 17.5015,
+   "taken": 3209.85,
+   "mitigated": 2151.75,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 13.2525,
+   "ally_gain": 0.0
+  },
+  "Hwei": {
+   "damage": 9927.9474,
+   "alive": 20.0453,
+   "taken": 3625.9474,
+   "mitigated": 1963.6842,
+   "healing": 636.3684,
+   "shielding": 42.1053,
+   "heal_shield_out": 94.1579,
+   "cc": 9.1121,
+   "ally_gain": 0.0
+  },
+  "Illaoi": {
+   "damage": 10094.9,
+   "alive": 22.627,
+   "taken": 11160.8,
+   "mitigated": 16076.5,
+   "healing": 291.775,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 3.5425,
+   "ally_gain": 0.0
+  },
+  "Irelia": {
+   "damage": 9334.9,
+   "alive": 19.612,
+   "taken": 5120.1,
+   "mitigated": 11022.7,
+   "healing": 1528.35,
+   "shielding": 0.0,
+   "heal_shield_out": 509.95,
+   "cc": 3.6265,
+   "ally_gain": 0.0
+  },
+  "Ivern": {
+   "damage": 2771.75,
+   "alive": 15.5445,
+   "taken": 3018.35,
+   "mitigated": 3461.55,
+   "healing": 34.6063,
+   "shielding": 1186.25,
+   "heal_shield_out": 3126.0,
+   "cc": 15.809,
+   "ally_gain": 628.45
+  },
+  "Janna": {
+   "damage": 1656.6,
+   "alive": 11.7455,
+   "taken": 2819.95,
+   "mitigated": 2748.8,
+   "healing": 176.95,
+   "shielding": 821.35,
+   "heal_shield_out": 2970.35,
+   "cc": 9.894,
+   "ally_gain": 1451.5
+  },
+  "JarvanIV": {
+   "damage": 8802.65,
+   "alive": 14.2665,
+   "taken": 3239.15,
+   "mitigated": 3192.75,
+   "healing": 292.8,
+   "shielding": 494.2,
+   "heal_shield_out": 950.25,
+   "cc": 4.4095,
+   "ally_gain": 892.65
+  },
+  "Jax": {
+   "damage": 10890.2,
+   "alive": 19.986,
+   "taken": 4866.45,
+   "mitigated": 8271.2,
+   "healing": 1430.85,
+   "shielding": 0.0,
+   "heal_shield_out": 312.85,
+   "cc": 2.868,
+   "ally_gain": 0.0
+  },
+  "Jayce": {
+   "damage": 12556.05,
+   "alive": 17.278,
+   "taken": 3377.25,
+   "mitigated": 2173.15,
+   "healing": 410.95,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 6.151,
+   "ally_gain": 0.0
+  },
+  "Jhin": {
+   "damage": 11664.8947,
+   "alive": 19.1821,
+   "taken": 3441.5789,
+   "mitigated": 1805.9474,
+   "healing": 672.6316,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.1926,
+   "ally_gain": 0.0
+  },
+  "Jinx": {
+   "damage": 8452.5789,
+   "alive": 16.11,
+   "taken": 3184.6316,
+   "mitigated": 1553.6316,
+   "healing": 483.8421,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.6674,
+   "ally_gain": 0.0
+  },
+  "KSante": {
+   "damage": 5070.25,
+   "alive": 21.655,
+   "taken": 9147.15,
+   "mitigated": 23243.9,
+   "healing": 0.0,
+   "shielding": 1076.0,
+   "heal_shield_out": 3087.3,
+   "cc": 6.008,
+   "ally_gain": 0.0
+  },
+  "Kaisa": {
+   "damage": 5941.75,
+   "alive": 13.486,
+   "taken": 2724.3,
+   "mitigated": 1511.05,
+   "healing": 195.2368,
+   "shielding": 196.35,
+   "heal_shield_out": 479.85,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Kalista": {
+   "damage": 8722.65,
+   "alive": 18.93,
+   "taken": 3954.9,
+   "mitigated": 3441.0,
+   "healing": 954.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.4345,
+   "ally_gain": 0.0
+  },
+  "Karma": {
+   "damage": 5329.85,
+   "alive": 17.536,
+   "taken": 2832.25,
+   "mitigated": 3331.7,
+   "healing": 84.35,
+   "shielding": 1138.6,
+   "heal_shield_out": 2418.1,
+   "cc": 11.707,
+   "ally_gain": 183.5
+  },
+  "Karthus": {
+   "damage": 15823.8947,
+   "alive": 21.9674,
+   "taken": 2996.1579,
+   "mitigated": 14615.2105,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 20.7063,
+   "ally_gain": 991.6842
+  },
+  "Kassadin": {
+   "damage": 11304.25,
+   "alive": 21.83,
+   "taken": 5891.1,
+   "mitigated": 7316.15,
+   "healing": 1586.2,
+   "shielding": 2503.1,
+   "heal_shield_out": 1466.4,
+   "cc": 1.8195,
+   "ally_gain": 370.3
+  },
+  "Katarina": {
+   "damage": 6471.75,
+   "alive": 14.727,
+   "taken": 4355.35,
+   "mitigated": 6055.4,
+   "healing": 800.85,
+   "shielding": 0.0,
+   "heal_shield_out": 198.3,
+   "cc": 1.163,
+   "ally_gain": 0.0
+  },
+  "Kayle": {
+   "damage": 15523.65,
+   "alive": 19.699,
+   "taken": 4422.2,
+   "mitigated": 2848.1,
+   "healing": 1470.5,
+   "shielding": 0.0,
+   "heal_shield_out": 560.55,
+   "cc": 5.825,
+   "ally_gain": 878.7
+  },
+  "Kayn": {
+   "damage": 11634.95,
+   "alive": 18.887,
+   "taken": 4260.55,
+   "mitigated": 6185.9,
+   "healing": 1357.15,
+   "shielding": 0.0,
+   "heal_shield_out": 1046.15,
+   "cc": 2.0875,
+   "ally_gain": 0.0
+  },
+  "Kennen": {
+   "damage": 6462.55,
+   "alive": 16.499,
+   "taken": 2599.1,
+   "mitigated": 1990.55,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 1.6667,
+   "ally_gain": 0.0
+  },
+  "Khazix": {
+   "damage": 8296.4,
+   "alive": 15.764,
+   "taken": 3348.7,
+   "mitigated": 2283.9,
+   "healing": 246.0,
+   "shielding": 0.0,
+   "heal_shield_out": 381.9,
+   "cc": 0.8268,
+   "ally_gain": 0.0
+  },
+  "Kindred": {
+   "damage": 11210.4737,
+   "alive": 18.1237,
+   "taken": 3694.5789,
+   "mitigated": 2734.0526,
+   "healing": 1055.3158,
+   "shielding": 0.0,
+   "heal_shield_out": 447.4737,
+   "cc": 3.1432,
+   "ally_gain": 0.0
+  },
+  "Kled": {
+   "damage": 15923.65,
+   "alive": 28.7785,
+   "taken": 10016.55,
+   "mitigated": 18221.25,
+   "healing": 1593.7,
+   "shielding": 2410.0,
+   "heal_shield_out": 1959.15,
+   "cc": 7.3335,
+   "ally_gain": 0.0
+  },
+  "KogMaw": {
+   "damage": 8961.3,
+   "alive": 17.6195,
+   "taken": 2880.8,
+   "mitigated": 18541.0,
+   "healing": 300.4,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 1614.65
+  },
+  "Leblanc": {
+   "damage": 14311.0526,
+   "alive": 23.4268,
+   "taken": 4265.4737,
+   "mitigated": 2038.0526,
+   "healing": 1540.3158,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.3074,
+   "ally_gain": 0.0
+  },
+  "LeeSin": {
+   "damage": 13044.5,
+   "alive": 19.424,
+   "taken": 3809.0,
+   "mitigated": 6074.55,
+   "healing": 853.1,
+   "shielding": 336.3,
+   "heal_shield_out": 1855.95,
+   "cc": 5.8825,
+   "ally_gain": 0.0
+  },
+  "Leona": {
+   "damage": 2916.95,
+   "alive": 17.2525,
+   "taken": 11064.25,
+   "mitigated": 20990.25,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.0655,
+   "ally_gain": 0.0
+  },
+  "Lillia": {
+   "damage": 3549.75,
+   "alive": 11.513,
+   "taken": 4567.9,
+   "mitigated": 2361.75,
+   "healing": 597.55,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 8.063,
+   "ally_gain": 0.0
+  },
+  "Lissandra": {
+   "damage": 4126.05,
+   "alive": 12.2875,
+   "taken": 2838.6,
+   "mitigated": 1937.0,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.853,
+   "ally_gain": 58.05
+  },
+  "Locke": {
+   "damage": 5382.45,
+   "alive": 13.9435,
+   "taken": 3779.95,
+   "mitigated": 2549.7,
+   "healing": 780.95,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.565,
+   "ally_gain": 0.0
+  },
+  "Lucian": {
+   "damage": 10374.1579,
+   "alive": 17.3926,
+   "taken": 3620.0526,
+   "mitigated": 1733.7895,
+   "healing": 963.9474,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Lulu": {
+   "damage": 1060.2,
+   "alive": 10.153,
+   "taken": 3023.1,
+   "mitigated": 1593.1,
+   "healing": 155.0,
+   "shielding": 48.2875,
+   "heal_shield_out": 948.25,
+   "cc": 5.733,
+   "ally_gain": 159.4
+  },
+  "Lux": {
+   "damage": 5661.2,
+   "alive": 17.863,
+   "taken": 2612.35,
+   "mitigated": 1923.85,
+   "healing": 84.35,
+   "shielding": 320.45,
+   "heal_shield_out": 682.45,
+   "cc": 8.076,
+   "ally_gain": 0.0
+  },
+  "Malphite": {
+   "damage": 3996.35,
+   "alive": 11.079,
+   "taken": 2982.55,
+   "mitigated": 5030.0688,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.486,
+   "ally_gain": 61.75
+  },
+  "Malzahar": {
+   "damage": 4292.05,
+   "alive": 12.389,
+   "taken": 3207.9,
+   "mitigated": 1587.65,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 11.733,
+   "ally_gain": 0.0
+  },
+  "Maokai": {
+   "damage": 3625.7,
+   "alive": 17.8215,
+   "taken": 10894.9,
+   "mitigated": 16671.65,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 10.9975,
+   "ally_gain": 0.0
+  },
+  "MasterYi": {
+   "damage": 12250.6,
+   "alive": 17.2415,
+   "taken": 4214.55,
+   "mitigated": 3135.35,
+   "healing": 1302.45,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 1.247,
+   "ally_gain": 0.0
+  },
+  "Mel": {
+   "damage": 3850.75,
+   "alive": 13.975,
+   "taken": 3094.5,
+   "mitigated": 2283.05,
+   "healing": 337.4,
+   "shielding": 372.2,
+   "heal_shield_out": 753.0,
+   "cc": 1.6667,
+   "ally_gain": 0.0
+  },
+  "Milio": {
+   "damage": 1857.95,
+   "alive": 11.5125,
+   "taken": 2623.15,
+   "mitigated": 2297.4,
+   "healing": 210.15,
+   "shielding": 600.35,
+   "heal_shield_out": 1809.8,
+   "cc": 1.4898,
+   "ally_gain": 0.0
+  },
+  "MissFortune": {
+   "damage": 4291.55,
+   "alive": 12.274,
+   "taken": 2877.75,
+   "mitigated": 1287.75,
+   "healing": 195.2368,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.289,
+   "ally_gain": 0.0
+  },
+  "Mordekaiser": {
+   "damage": 9749.75,
+   "alive": 26.2695,
+   "taken": 9501.15,
+   "mitigated": 18944.6,
+   "healing": 2028.3,
+   "shielding": 2789.75,
+   "heal_shield_out": 5935.2,
+   "cc": 8.879,
+   "ally_gain": 0.0
+  },
+  "Morgana": {
+   "damage": 4485.0,
+   "alive": 17.09,
+   "taken": 3665.0,
+   "mitigated": 3787.9,
+   "healing": 34.6063,
+   "shielding": 802.8,
+   "heal_shield_out": 1104.9,
+   "cc": 13.2165,
+   "ally_gain": 0.0
+  },
+  "Naafiri": {
+   "damage": 9573.15,
+   "alive": 18.1005,
+   "taken": 3751.85,
+   "mitigated": 6330.25,
+   "healing": 844.1,
+   "shielding": 590.65,
+   "heal_shield_out": 2664.35,
+   "cc": 0.8268,
+   "ally_gain": 0.0
+  },
+  "Nami": {
+   "damage": 2216.4,
+   "alive": 13.456,
+   "taken": 3272.25,
+   "mitigated": 1939.85,
+   "healing": 506.6,
+   "shielding": 48.2875,
+   "heal_shield_out": 1075.1,
+   "cc": 8.294,
+   "ally_gain": 1814.6
+  },
+  "Nasus": {
+   "damage": 5199.9,
+   "alive": 12.6975,
+   "taken": 4559.7,
+   "mitigated": 3254.45,
+   "healing": 291.775,
+   "shielding": 0.0,
+   "heal_shield_out": 417.8,
+   "cc": 6.1895,
+   "ally_gain": 2760.3
+  },
+  "Nautilus": {
+   "damage": 3491.1,
+   "alive": 19.804,
+   "taken": 9913.4,
+   "mitigated": 22140.1,
+   "healing": 0.0,
+   "shielding": 1978.9,
+   "heal_shield_out": 2438.4,
+   "cc": 8.0775,
+   "ally_gain": 0.0
+  },
+  "Neeko": {
+   "damage": 5569.05,
+   "alive": 14.053,
+   "taken": 2727.3,
+   "mitigated": 1474.05,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.1215,
+   "ally_gain": 0.0
+  },
+  "Nidalee": {
+   "damage": 5851.4,
+   "alive": 13.8875,
+   "taken": 2811.25,
+   "mitigated": 1636.65,
+   "healing": 126.125,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.8268,
+   "ally_gain": 0.0
+  },
+  "Nilah": {
+   "damage": 8636.2105,
+   "alive": 17.5879,
+   "taken": 4450.3684,
+   "mitigated": 3598.9474,
+   "healing": 1691.7368,
+   "shielding": 345.4211,
+   "heal_shield_out": 202.5125,
+   "cc": 1.1016,
+   "ally_gain": 0.0
+  },
+  "Nocturne": {
+   "damage": 13169.45,
+   "alive": 19.1215,
+   "taken": 4412.8,
+   "mitigated": 3005.65,
+   "healing": 1011.5,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 4.026,
+   "ally_gain": 0.0
+  },
+  "Nunu": {
+   "damage": 5428.7,
+   "alive": 16.766,
+   "taken": 4721.65,
+   "mitigated": 5030.0688,
+   "healing": 1198.35,
+   "shielding": 282.7,
+   "heal_shield_out": 3753.15,
+   "cc": 2.1575,
+   "ally_gain": 0.0
+  },
+  "Olaf": {
+   "damage": 11772.8,
+   "alive": 26.3745,
+   "taken": 6585.35,
+   "mitigated": 17586.8,
+   "healing": 2611.2,
+   "shielding": 1583.3,
+   "heal_shield_out": 922.15,
+   "cc": 9.351,
+   "ally_gain": 1571.35
+  },
+  "Orianna": {
+   "damage": 9880.85,
+   "alive": 17.3745,
+   "taken": 2782.0,
+   "mitigated": 2448.15,
+   "healing": 84.35,
+   "shielding": 847.75,
+   "heal_shield_out": 1586.8,
+   "cc": 3.5955,
+   "ally_gain": 0.0
+  },
+  "Ornn": {
+   "damage": 4451.0,
+   "alive": 18.2875,
+   "taken": 11320.05,
+   "mitigated": 22204.6,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 10.2835,
+   "ally_gain": 0.0
+  },
+  "Pantheon": {
+   "damage": 14790.1,
+   "alive": 22.5445,
+   "taken": 4166.2,
+   "mitigated": 11560.65,
+   "healing": 1166.75,
+   "shielding": 0.0,
+   "heal_shield_out": 1586.85,
+   "cc": 3.778,
+   "ally_gain": 0.0
+  },
+  "Poppy": {
+   "damage": 5370.5,
+   "alive": 20.8015,
+   "taken": 10518.3,
+   "mitigated": 20137.35,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 10.118,
+   "ally_gain": 0.0
+  },
+  "Pyke": {
+   "damage": 3848.7,
+   "alive": 12.84,
+   "taken": 3317.85,
+   "mitigated": 2478.1,
+   "healing": 34.6063,
+   "shielding": 48.2875,
+   "heal_shield_out": 271.8438,
+   "cc": 3.9145,
+   "ally_gain": 0.0
+  },
+  "Qiyana": {
+   "damage": 10279.5,
+   "alive": 15.3285,
+   "taken": 3089.55,
+   "mitigated": 2147.55,
+   "healing": 126.125,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.102,
+   "ally_gain": 0.0
+  },
+  "Quinn": {
+   "damage": 19763.4737,
+   "alive": 24.2163,
+   "taken": 4633.4737,
+   "mitigated": 2532.0526,
+   "healing": 2075.9474,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.95,
+   "ally_gain": 0.0
+  },
+  "Rakan": {
+   "damage": 3046.65,
+   "alive": 18.6815,
+   "taken": 10642.25,
+   "mitigated": 15004.65,
+   "healing": 1902.6,
+   "shielding": 351.05,
+   "heal_shield_out": 4922.85,
+   "cc": 3.6005,
+   "ally_gain": 0.0
+  },
+  "Rammus": {
+   "damage": 3088.35,
+   "alive": 18.276,
+   "taken": 10622.0,
+   "mitigated": 20485.4,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.712,
+   "ally_gain": 0.0
+  },
+  "RekSai": {
+   "damage": 4795.5,
+   "alive": 19.018,
+   "taken": 9593.55,
+   "mitigated": 16221.05,
+   "healing": 291.775,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 2.1255,
+   "ally_gain": 0.0
+  },
+  "Rell": {
+   "damage": 2184.6,
+   "alive": 15.8075,
+   "taken": 9102.85,
+   "mitigated": 19714.0,
+   "healing": 0.0,
+   "shielding": 1642.55,
+   "heal_shield_out": 1910.95,
+   "cc": 2.541,
+   "ally_gain": 0.0
+  },
+  "Renata": {
+   "damage": 2093.55,
+   "alive": 11.8785,
+   "taken": 2779.35,
+   "mitigated": 3364.0,
+   "healing": 94.4,
+   "shielding": 729.55,
+   "heal_shield_out": 1395.6,
+   "cc": 9.2555,
+   "ally_gain": 694.2
+  },
+  "Renekton": {
+   "damage": 4873.5,
+   "alive": 14.9135,
+   "taken": 4925.2,
+   "mitigated": 10280.0,
+   "healing": 712.4,
+   "shielding": 263.3,
+   "heal_shield_out": 827.5,
+   "cc": 2.1695,
+   "ally_gain": 0.0
+  },
+  "Rengar": {
+   "damage": 8366.65,
+   "alive": 13.2645,
+   "taken": 2905.5,
+   "mitigated": 2012.95,
+   "healing": 126.125,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.1,
+   "ally_gain": 87.45
+  },
+  "Riven": {
+   "damage": 11232.3,
+   "alive": 24.9485,
+   "taken": 3906.95,
+   "mitigated": 12895.8,
+   "healing": 502.3,
+   "shielding": 3236.2,
+   "heal_shield_out": 8025.45,
+   "cc": 6.755,
+   "ally_gain": 3150.7
+  },
+  "Rumble": {
+   "damage": 7290.75,
+   "alive": 17.8015,
+   "taken": 4218.35,
+   "mitigated": 4457.75,
+   "healing": 1102.85,
+   "shielding": 282.8,
+   "heal_shield_out": 1081.3,
+   "cc": 4.8755,
+   "ally_gain": 0.0
+  },
+  "Ryze": {
+   "damage": 8359.85,
+   "alive": 18.5685,
+   "taken": 5665.85,
+   "mitigated": 4561.5,
+   "healing": 1012.6,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.815,
+   "ally_gain": 0.0
+  },
+  "Samira": {
+   "damage": 9984.3684,
+   "alive": 20.6279,
+   "taken": 5279.1579,
+   "mitigated": 6737.0526,
+   "healing": 1959.4737,
+   "shielding": 294.0,
+   "heal_shield_out": 825.1053,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Sejuani": {
+   "damage": 6101.55,
+   "alive": 22.2275,
+   "taken": 11356.1,
+   "mitigated": 21423.3,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 8.381,
+   "ally_gain": 0.0
+  },
+  "Senna": {
+   "damage": 9202.3,
+   "alive": 15.761,
+   "taken": 2833.75,
+   "mitigated": 1551.85,
+   "healing": 461.6,
+   "shielding": 142.7,
+   "heal_shield_out": 392.95,
+   "cc": 6.0205,
+   "ally_gain": 0.0
+  },
+  "Seraphine": {
+   "damage": 7707.35,
+   "alive": 18.0595,
+   "taken": 3097.9,
+   "mitigated": 1604.65,
+   "healing": 34.6063,
+   "shielding": 69.3,
+   "heal_shield_out": 271.8438,
+   "cc": 10.0675,
+   "ally_gain": 0.0
+  },
+  "Sett": {
+   "damage": 13363.1,
+   "alive": 26.137,
+   "taken": 12517.8,
+   "mitigated": 14727.0,
+   "healing": 291.775,
+   "shielding": 3117.2,
+   "heal_shield_out": 202.5125,
+   "cc": 2.4055,
+   "ally_gain": 0.0
+  },
+  "Shaco": {
+   "damage": 6658.55,
+   "alive": 14.417,
+   "taken": 3312.75,
+   "mitigated": 2131.55,
+   "healing": 476.65,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.4085,
+   "ally_gain": 0.0
+  },
+  "Shen": {
+   "damage": 4826.35,
+   "alive": 17.019,
+   "taken": 8611.9,
+   "mitigated": 13571.25,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.78,
+   "ally_gain": 0.0
+  },
+  "Shyvana": {
+   "damage": 18806.75,
+   "alive": 28.1555,
+   "taken": 8074.85,
+   "mitigated": 14347.15,
+   "healing": 2008.45,
+   "shielding": 1089.15,
+   "heal_shield_out": 3003.45,
+   "cc": 8.8515,
+   "ally_gain": 0.0
+  },
+  "Singed": {
+   "damage": 3007.65,
+   "alive": 13.8835,
+   "taken": 5796.35,
+   "mitigated": 11791.65,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 13.697,
+   "ally_gain": 0.0
+  },
+  "Sion": {
+   "damage": 6072.95,
+   "alive": 25.0005,
+   "taken": 11689.75,
+   "mitigated": 100530.2,
+   "healing": 0.0,
+   "shielding": 967.45,
+   "heal_shield_out": 1818.95,
+   "cc": 10.1045,
+   "ally_gain": 1033.05
+  },
+  "Sivir": {
+   "damage": 17672.5789,
+   "alive": 22.3611,
+   "taken": 4172.9474,
+   "mitigated": 2137.2632,
+   "healing": 1568.3684,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Skarner": {
+   "damage": 10022.05,
+   "alive": 27.5285,
+   "taken": 10082.55,
+   "mitigated": 23288.95,
+   "healing": 0.0,
+   "shielding": 2072.5,
+   "heal_shield_out": 2697.6,
+   "cc": 12.1835,
+   "ally_gain": 0.0
+  },
+  "Smolder": {
+   "damage": 10453.0526,
+   "alive": 17.8979,
+   "taken": 3752.4737,
+   "mitigated": 1671.2105,
+   "healing": 738.1579,
+   "shielding": 0.0,
+   "heal_shield_out": 331.9474,
+   "cc": 4.4637,
+   "ally_gain": 0.0
+  },
+  "Sona": {
+   "damage": 775.8,
+   "alive": 9.3795,
+   "taken": 2958.5,
+   "mitigated": 1727.8,
+   "healing": 121.85,
+   "shielding": 192.5,
+   "heal_shield_out": 682.9,
+   "cc": 1.4898,
+   "ally_gain": 385.25
+  },
+  "Soraka": {
+   "damage": 1359.7,
+   "alive": 11.636,
+   "taken": 3991.2,
+   "mitigated": 2388.75,
+   "healing": 1213.85,
+   "shielding": 48.2875,
+   "heal_shield_out": 4889.25,
+   "cc": 8.262,
+   "ally_gain": 491.4
+  },
+  "Swain": {
+   "damage": 4404.95,
+   "alive": 19.3585,
+   "taken": 11768.3,
+   "mitigated": 14863.6,
+   "healing": 2300.3,
+   "shielding": 0.0,
+   "heal_shield_out": 1916.55,
+   "cc": 3.537,
+   "ally_gain": 0.0
+  },
+  "Sylas": {
+   "damage": 12506.5,
+   "alive": 18.8445,
+   "taken": 5224.45,
+   "mitigated": 5272.6,
+   "healing": 2056.55,
+   "shielding": 8.4,
+   "heal_shield_out": 1126.35,
+   "cc": 5.7975,
+   "ally_gain": 2.6
+  },
+  "Syndra": {
+   "damage": 9936.85,
+   "alive": 19.116,
+   "taken": 3363.4,
+   "mitigated": 1625.25,
+   "healing": 748.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 8.026,
+   "ally_gain": 0.0
+  },
+  "TahmKench": {
+   "damage": 8067.05,
+   "alive": 22.8605,
+   "taken": 12247.05,
+   "mitigated": 19175.2,
+   "healing": 1712.1,
+   "shielding": 525.8,
+   "heal_shield_out": 2396.1,
+   "cc": 13.87,
+   "ally_gain": 0.0
+  },
+  "Taliyah": {
+   "damage": 11668.85,
+   "alive": 20.963,
+   "taken": 3821.75,
+   "mitigated": 1894.55,
+   "healing": 1167.15,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.667,
+   "ally_gain": 0.0
+  },
+  "Talon": {
+   "damage": 10743.9,
+   "alive": 16.3685,
+   "taken": 3537.5,
+   "mitigated": 2596.3,
+   "healing": 504.5,
+   "shielding": 0.0,
+   "heal_shield_out": 199.7,
+   "cc": 2.6675,
+   "ally_gain": 0.0
+  },
+  "Taric": {
+   "damage": 2880.2,
+   "alive": 18.544,
+   "taken": 10296.9,
+   "mitigated": 25337.35,
+   "healing": 1198.4,
+   "shielding": 2042.6,
+   "heal_shield_out": 5319.7,
+   "cc": 4.618,
+   "ally_gain": 0.0
+  },
+  "Teemo": {
+   "damage": 4773.0526,
+   "alive": 11.3589,
+   "taken": 2905.2105,
+   "mitigated": 1397.4737,
+   "healing": 195.2368,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.0511,
+   "ally_gain": 117.0526
+  },
+  "Thresh": {
+   "damage": 3018.65,
+   "alive": 18.585,
+   "taken": 10484.9,
+   "mitigated": 18787.85,
+   "healing": 34.6063,
+   "shielding": 193.8,
+   "heal_shield_out": 271.8438,
+   "cc": 4.195,
+   "ally_gain": 0.0
+  },
+  "Tristana": {
+   "damage": 14181.0526,
+   "alive": 18.0495,
+   "taken": 3446.4737,
+   "mitigated": 1724.3158,
+   "healing": 780.9474,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.0247,
+   "ally_gain": 0.0
+  },
+  "Trundle": {
+   "damage": 5588.0,
+   "alive": 16.0915,
+   "taken": 6230.1,
+   "mitigated": 8091.1,
+   "healing": 1170.85,
+   "shielding": 0.0,
+   "heal_shield_out": 1397.25,
+   "cc": 1.4915,
+   "ally_gain": 1370.8
+  },
+  "Tryndamere": {
+   "damage": 7499.65,
+   "alive": 16.796,
+   "taken": 5619.45,
+   "mitigated": 5292.75,
+   "healing": 1478.3,
+   "shielding": 0.0,
+   "heal_shield_out": 202.5125,
+   "cc": 1.1016,
+   "ally_gain": 0.0
+  },
+  "TwistedFate": {
+   "damage": 5868.85,
+   "alive": 13.431,
+   "taken": 2806.45,
+   "mitigated": 1337.15,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.0985,
+   "ally_gain": 0.0
+  },
+  "Twitch": {
+   "damage": 9117.2105,
+   "alive": 15.4521,
+   "taken": 3191.0,
+   "mitigated": 1538.3684,
+   "healing": 573.8421,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 0.5567,
+   "ally_gain": 0.0
+  },
+  "Udyr": {
+   "damage": 9787.3,
+   "alive": 15.4655,
+   "taken": 3056.1,
+   "mitigated": 3329.3,
+   "healing": 291.775,
+   "shielding": 686.3,
+   "heal_shield_out": 1331.65,
+   "cc": 5.0795,
+   "ally_gain": 112.1
+  },
+  "Urgot": {
+   "damage": 11595.0,
+   "alive": 26.1435,
+   "taken": 10581.35,
+   "mitigated": 14897.55,
+   "healing": 291.775,
+   "shielding": 1850.6,
+   "heal_shield_out": 3449.0,
+   "cc": 10.1925,
+   "ally_gain": 0.0
+  },
+  "Varus": {
+   "damage": 10452.35,
+   "alive": 16.7205,
+   "taken": 3167.3,
+   "mitigated": 1468.65,
+   "healing": 455.65,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.861,
+   "ally_gain": 0.0
+  },
+  "Vayne": {
+   "damage": 16207.45,
+   "alive": 20.1935,
+   "taken": 3617.55,
+   "mitigated": 3558.35,
+   "healing": 873.2,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.252,
+   "ally_gain": 0.0
+  },
+  "Veigar": {
+   "damage": 8431.1,
+   "alive": 19.432,
+   "taken": 3662.45,
+   "mitigated": 2006.75,
+   "healing": 916.05,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.7165,
+   "ally_gain": 0.0
+  },
+  "Velkoz": {
+   "damage": 7025.25,
+   "alive": 16.611,
+   "taken": 2663.35,
+   "mitigated": 1364.9,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 9.236,
+   "ally_gain": 0.0
+  },
+  "Vex": {
+   "damage": 6128.9,
+   "alive": 17.776,
+   "taken": 3013.3,
+   "mitigated": 2486.5,
+   "healing": 307.7,
+   "shielding": 679.5,
+   "heal_shield_out": 1567.15,
+   "cc": 4.993,
+   "ally_gain": 0.0
+  },
+  "Vi": {
+   "damage": 12346.3,
+   "alive": 19.643,
+   "taken": 4322.85,
+   "mitigated": 5534.45,
+   "healing": 1429.8,
+   "shielding": 0.0,
+   "heal_shield_out": 844.05,
+   "cc": 3.254,
+   "ally_gain": 0.0
+  },
+  "Viego": {
+   "damage": 10315.7368,
+   "alive": 19.7342,
+   "taken": 4838.9474,
+   "mitigated": 7073.3158,
+   "healing": 1965.8947,
+   "shielding": 48.2105,
+   "heal_shield_out": 624.3158,
+   "cc": 4.4032,
+   "ally_gain": 84.0526
+  },
+  "Viktor": {
+   "damage": 10458.5,
+   "alive": 22.035,
+   "taken": 3776.3,
+   "mitigated": 3099.8,
+   "healing": 851.9,
+   "shielding": 769.75,
+   "heal_shield_out": 1437.45,
+   "cc": 5.567,
+   "ally_gain": 0.0
+  },
+  "Vladimir": {
+   "damage": 17632.5,
+   "alive": 31.937,
+   "taken": 14794.8,
+   "mitigated": 9870.6,
+   "healing": 6566.0,
+   "shielding": 0.0,
+   "heal_shield_out": 5345.75,
+   "cc": 22.772,
+   "ally_gain": 330.1
+  },
+  "Volibear": {
+   "damage": 9302.35,
+   "alive": 16.4595,
+   "taken": 4893.85,
+   "mitigated": 5280.5,
+   "healing": 613.75,
+   "shielding": 827.15,
+   "heal_shield_out": 2041.2,
+   "cc": 8.5745,
+   "ally_gain": 0.0
+  },
+  "Warwick": {
+   "damage": 6820.65,
+   "alive": 17.0575,
+   "taken": 5509.4,
+   "mitigated": 10131.35,
+   "healing": 981.05,
+   "shielding": 0.0,
+   "heal_shield_out": 754.75,
+   "cc": 3.554,
+   "ally_gain": 0.0
+  },
+  "MonkeyKing": {
+   "damage": 10714.9,
+   "alive": 15.733,
+   "taken": 3563.7,
+   "mitigated": 4792.75,
+   "healing": 761.15,
+   "shielding": 0.0,
+   "heal_shield_out": 792.6,
+   "cc": 1.1016,
+   "ally_gain": 1605.2
+  },
+  "Xayah": {
+   "damage": 16011.6316,
+   "alive": 21.5142,
+   "taken": 3970.0526,
+   "mitigated": 1980.6316,
+   "healing": 1262.1579,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.4511,
+   "ally_gain": 0.0
+  },
+  "Xerath": {
+   "damage": 6145.9,
+   "alive": 16.1155,
+   "taken": 2726.35,
+   "mitigated": 1379.75,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.429,
+   "ally_gain": 0.0
+  },
+  "XinZhao": {
+   "damage": 8724.0,
+   "alive": 15.9425,
+   "taken": 4709.5,
+   "mitigated": 7197.55,
+   "healing": 1167.45,
+   "shielding": 0.0,
+   "heal_shield_out": 206.3,
+   "cc": 7.804,
+   "ally_gain": 0.0
+  },
+  "Yasuo": {
+   "damage": 21101.95,
+   "alive": 28.7045,
+   "taken": 4231.9,
+   "mitigated": 9737.55,
+   "healing": 1544.5,
+   "shielding": 2130.6,
+   "heal_shield_out": 7877.45,
+   "cc": 15.669,
+   "ally_gain": 0.0
+  },
+  "Yone": {
+   "damage": 19771.95,
+   "alive": 27.0285,
+   "taken": 3892.0,
+   "mitigated": 9516.4,
+   "healing": 1197.2,
+   "shielding": 2194.8,
+   "heal_shield_out": 8785.95,
+   "cc": 9.4725,
+   "ally_gain": 0.0
+  },
+  "Yorick": {
+   "damage": 5422.1,
+   "alive": 22.215,
+   "taken": 11767.85,
+   "mitigated": 17417.4,
+   "healing": 2424.2,
+   "shielding": 0.0,
+   "heal_shield_out": 1723.8,
+   "cc": 4.929,
+   "ally_gain": 1619.25
+  },
+  "Yunara": {
+   "damage": 11180.0526,
+   "alive": 19.0653,
+   "taken": 4168.3684,
+   "mitigated": 2033.1579,
+   "healing": 1458.0526,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.1011,
+   "ally_gain": 0.0
+  },
+  "Yuumi": {
+   "damage": 760.8,
+   "alive": 11.1075,
+   "taken": 2594.15,
+   "mitigated": 1743.5,
+   "healing": 34.6063,
+   "shielding": 369.3,
+   "heal_shield_out": 1099.65,
+   "cc": 3.4435,
+   "ally_gain": 308.1
+  },
+  "Zaahen": {
+   "damage": 13675.3,
+   "alive": 36.554,
+   "taken": 11367.85,
+   "mitigated": 49949.9,
+   "healing": 5220.3,
+   "shielding": 0.0,
+   "heal_shield_out": 5123.85,
+   "cc": 8.9815,
+   "ally_gain": 0.0
+  },
+  "Zac": {
+   "damage": 6341.65,
+   "alive": 25.958,
+   "taken": 12013.95,
+   "mitigated": 40777.4,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.817,
+   "ally_gain": 0.0
+  },
+  "Zed": {
+   "damage": 11409.3,
+   "alive": 14.914,
+   "taken": 2879.7,
+   "mitigated": 2043.45,
+   "healing": 126.125,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.6065,
+   "ally_gain": 0.0
+  },
+  "Zeri": {
+   "damage": 10354.6842,
+   "alive": 19.5711,
+   "taken": 4618.3158,
+   "mitigated": 2283.2632,
+   "healing": 1917.2105,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.2268,
+   "ally_gain": 0.0
+  },
+  "Ziggs": {
+   "damage": 8316.2,
+   "alive": 17.3405,
+   "taken": 2963.15,
+   "mitigated": 1527.5,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 5.7535,
+   "ally_gain": 0.0
+  },
+  "Zilean": {
+   "damage": 4999.2632,
+   "alive": 15.3947,
+   "taken": 2733.1579,
+   "mitigated": 2931.8421,
+   "healing": 34.6063,
+   "shielding": 48.2875,
+   "heal_shield_out": 271.8438,
+   "cc": 6.3589,
+   "ally_gain": 0.0
+  },
+  "Zoe": {
+   "damage": 8146.3158,
+   "alive": 16.3947,
+   "taken": 2781.0,
+   "mitigated": 1415.9474,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 4.5063,
+   "ally_gain": 0.0
+  },
+  "Zyra": {
+   "damage": 5478.45,
+   "alive": 14.6775,
+   "taken": 3087.25,
+   "mitigated": 1540.25,
+   "healing": 84.35,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 10.63,
+   "ally_gain": 0.0
+  }
+ },
+ "role_scales": {
+  "fighter": {
+   "damage": 10340.4434,
+   "alive": 18.9755,
+   "taken": 4691.35,
+   "mitigated": 7483.925,
+   "healing": 1167.1,
+   "shielding": 0.0,
+   "heal_shield_out": 810.05,
+   "cc": 4.4063,
+   "ally_gain": 0.0
+  },
+  "tank": {
+   "damage": 4728.6,
+   "alive": 18.2818,
+   "taken": 10561.775,
+   "mitigated": 20120.275,
+   "healing": 0.0,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 7.133,
+   "ally_gain": 0.0
+  },
+  "mage": {
+   "damage": 7025.25,
+   "alive": 17.776,
+   "taken": 3209.85,
+   "mitigated": 2006.75,
+   "healing": 337.4,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 6.667,
+   "ally_gain": 0.0
+  },
+  "marksman": {
+   "damage": 10322.25,
+   "alive": 17.8116,
+   "taken": 3617.55,
+   "mitigated": 1805.9474,
+   "healing": 780.9474,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 2.2268,
+   "ally_gain": 0.0
+  },
+  "support": {
+   "damage": 2825.975,
+   "alive": 14.4254,
+   "taken": 3060.5,
+   "mitigated": 2433.425,
+   "healing": 138.425,
+   "shielding": 193.15,
+   "heal_shield_out": 1087.375,
+   "cc": 5.9592,
+   "ally_gain": 0.0
+  },
+  "assassin": {
+   "damage": 8690.0,
+   "alive": 15.764,
+   "taken": 3537.5,
+   "mitigated": 2549.7,
+   "healing": 504.5,
+   "shielding": 0.0,
+   "heal_shield_out": 0.0,
+   "cc": 3.3074,
+   "ally_gain": 0.0
+  }
+ },
+ "scale_floor": 0.25,
+ "clip_errors": {
+  "0.25": 1.5981,
+  "0.5": 1.5916,
+  "1.0": 1.5829,
+  "None": 1.6483
+ },
+ "disagreements": {
+  "Akali": {
+   "games": 189949,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 65,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "item",
+    "key": "rabadons",
+    "real_points": 1.38,
+    "predicted_points": -0.04,
+    "real_se": 0.14
+   }
+  },
+  "Ekko": {
+   "games": 506541,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 82,
+   "wrong_calls": 41,
+   "worst": {
+    "kind": "augment",
+    "key": "eureka",
+    "real_points": -0.46,
+    "predicted_points": 7.76,
+    "real_se": 0.17
+   }
+  },
+  "Elise": {
+   "games": 73500,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 42,
+   "wrong_calls": 21,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 2.59,
+    "predicted_points": -0.23,
+    "real_se": 0.46
+   }
+  },
+  "Evelynn": {
+   "games": 63413,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 65,
+   "wrong_calls": 32,
+   "worst": {
+    "kind": "item",
+    "key": "ludens",
+    "real_points": -3.76,
+    "predicted_points": 0.36,
+    "real_se": 0.4
+   }
+  },
+  "Fizz": {
+   "games": 446726,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 42,
+   "worst": {
+    "kind": "item",
+    "key": "rabadons",
+    "real_points": 2.14,
+    "predicted_points": -0.35,
+    "real_se": 0.1
+   }
+  },
+  "Kassadin": {
+   "games": 199985,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 51,
+   "worst": {
+    "kind": "augment",
+    "key": "blue_barrier",
+    "real_points": 8.9,
+    "predicted_points": -2.96,
+    "real_se": 0.29
+   }
+  },
+  "Katarina": {
+   "games": 515669,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 86,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "augment",
+    "key": "ethereal_weapon",
+    "real_points": 3.64,
+    "predicted_points": -0.73,
+    "real_se": 0.13
+   }
+  },
+  "Khazix": {
+   "games": 321289,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 4.11,
+    "predicted_points": 0.01,
+    "real_se": 0.19
+   }
+  },
+  "Leblanc": {
+   "games": 166316,
+   "role": "assassin",
+   "options": 19,
+   "clear_pairs": 57,
+   "wrong_calls": 21,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -5.53,
+    "predicted_points": -0.09,
+    "real_se": 0.56
+   }
+  },
+  "Locke": {
+   "games": 199919,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 3.61,
+    "predicted_points": -0.09,
+    "real_se": 0.23
+   }
+  },
+  "Naafiri": {
+   "games": 172294,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 44,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 4.85,
+    "predicted_points": -0.54,
+    "real_se": 0.3
+   }
+  },
+  "Nidalee": {
+   "games": 429925,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 37,
+   "worst": {
+    "kind": "augment",
+    "key": "spell_split",
+    "real_points": 8.15,
+    "predicted_points": 0.34,
+    "real_se": 0.18
+   }
+  },
+  "Qiyana": {
+   "games": 196019,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "augment",
+    "key": "overloaded",
+    "real_points": 9.22,
+    "predicted_points": 0.35,
+    "real_se": 0.21
+   }
+  },
+  "Rengar": {
+   "games": 273740,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 84,
+   "wrong_calls": 38,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 4.4,
+    "predicted_points": -0.15,
+    "real_se": 0.19
+   }
+  },
+  "Shaco": {
+   "games": 565167,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 47,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 7.01,
+    "predicted_points": -0.0,
+    "real_se": 0.11
+   }
+  },
+  "Talon": {
+   "games": 256550,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "arcane_axiom",
+    "real_points": -5.03,
+    "predicted_points": -0.03,
+    "real_se": 0.21
+   }
+  },
+  "Zed": {
+   "games": 477823,
+   "role": "assassin",
+   "options": 20,
+   "clear_pairs": 84,
+   "wrong_calls": 45,
+   "worst": {
+    "kind": "augment",
+    "key": "jeweled_bracelet",
+    "real_points": -3.86,
+    "predicted_points": -0.07,
+    "real_se": 0.14
+   }
+  },
+  "Aatrox": {
+   "games": 300552,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 33,
+   "worst": {
+    "kind": "item",
+    "key": "overlords_bloodmail",
+    "real_points": 4.66,
+    "predicted_points": -0.49,
+    "real_se": 0.27
+   }
+  },
+  "Ambessa": {
+   "games": 237396,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "recursion",
+    "real_points": -5.44,
+    "predicted_points": -0.13,
+    "real_se": 0.26
+   }
+  },
+  "Belveth": {
+   "games": 262090,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "tickle_monster",
+    "real_points": -10.42,
+    "predicted_points": -1.46,
+    "real_se": 0.27
+   }
+  },
+  "Briar": {
+   "games": 131089,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 15,
+   "worst": {
+    "kind": "augment",
+    "key": "bonk",
+    "real_points": -4.04,
+    "predicted_points": -0.14,
+    "real_se": 0.31
+   }
+  },
+  "Camille": {
+   "games": 100564,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 5.55,
+    "predicted_points": -0.05,
+    "real_se": 0.25
+   }
+  },
+  "Darius": {
+   "games": 340375,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 70,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 3.39,
+    "predicted_points": -0.79,
+    "real_se": 0.22
+   }
+  },
+  "Diana": {
+   "games": 191547,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 80,
+   "wrong_calls": 45,
+   "worst": {
+    "kind": "item",
+    "key": "stormsurge",
+    "real_points": -2.94,
+    "predicted_points": 0.75,
+    "real_se": 0.2
+   }
+  },
+  "Fiora": {
+   "games": 383068,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "augment",
+    "key": "mystic_punch",
+    "real_points": 8.31,
+    "predicted_points": 0.1,
+    "real_se": 0.14
+   }
+  },
+  "Gangplank": {
+   "games": 536449,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 80,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "item",
+    "key": "essence_reaver",
+    "real_points": 4.49,
+    "predicted_points": 0.32,
+    "real_se": 0.1
+   }
+  },
+  "Garen": {
+   "games": 328076,
+   "role": "fighter",
+   "options": 19,
+   "clear_pairs": 71,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "item",
+    "key": "heartsteel",
+    "real_points": -1.48,
+    "predicted_points": 2.48,
+    "real_se": 0.15
+   }
+  },
+  "Gnar": {
+   "games": 191901,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 72,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "item",
+    "key": "warmogs",
+    "real_points": 3.79,
+    "predicted_points": -0.96,
+    "real_se": 0.23
+   }
+  },
+  "Gragas": {
+   "games": 299484,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 68,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "augment",
+    "key": "rise",
+    "real_points": -4.88,
+    "predicted_points": -0.49,
+    "real_se": 0.26
+   }
+  },
+  "Gwen": {
+   "games": 295218,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 84,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "rabadons",
+    "real_points": 3.61,
+    "predicted_points": 0.77,
+    "real_se": 0.14
+   }
+  },
+  "Hecarim": {
+   "games": 553498,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 85,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 7.11,
+    "predicted_points": -0.09,
+    "real_se": 0.15
+   }
+  },
+  "Illaoi": {
+   "games": 167914,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 15,
+   "worst": {
+    "kind": "augment",
+    "key": "steel_your_heart",
+    "real_points": 3.13,
+    "predicted_points": -0.04,
+    "real_se": 0.26
+   }
+  },
+  "Irelia": {
+   "games": 195506,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 4.46,
+    "predicted_points": -0.14,
+    "real_se": 0.21
+   }
+  },
+  "JarvanIV": {
+   "games": 482251,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 33,
+   "worst": {
+    "kind": "item",
+    "key": "hubris",
+    "real_points": -1.9,
+    "predicted_points": 0.35,
+    "real_se": 0.09
+   }
+  },
+  "Jax": {
+   "games": 320072,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 4.99,
+    "predicted_points": 0.1,
+    "real_se": 0.21
+   }
+  },
+  "Jayce": {
+   "games": 628009,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 83,
+   "wrong_calls": 44,
+   "worst": {
+    "kind": "item",
+    "key": "endless_hunger",
+    "real_points": 3.94,
+    "predicted_points": -0.85,
+    "real_se": 0.15
+   }
+  },
+  "Kayn": {
+   "games": 435995,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 37,
+   "worst": {
+    "kind": "augment",
+    "key": "jeweled_bracelet",
+    "real_points": -5.03,
+    "predicted_points": 0.34,
+    "real_se": 0.17
+   }
+  },
+  "Kled": {
+   "games": 37772,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 59,
+   "wrong_calls": 13,
+   "worst": {
+    "kind": "augment",
+    "key": "upgrade_deaths_dance",
+    "real_points": -5.27,
+    "predicted_points": -0.62,
+    "real_se": 0.6
+   }
+  },
+  "LeeSin": {
+   "games": 353299,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 4.64,
+    "predicted_points": -0.13,
+    "real_se": 0.22
+   }
+  },
+  "Lillia": {
+   "games": 512417,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "augment",
+    "key": "phenomenal_evil",
+    "real_points": 5.34,
+    "predicted_points": 0.35,
+    "real_se": 0.18
+   }
+  },
+  "MasterYi": {
+   "games": 602300,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "mystic_punch",
+    "real_points": 4.58,
+    "predicted_points": -0.32,
+    "real_se": 0.13
+   }
+  },
+  "Mordekaiser": {
+   "games": 409909,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 64,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "item",
+    "key": "spirit_visage",
+    "real_points": 1.15,
+    "predicted_points": -0.5,
+    "real_se": 0.12
+   }
+  },
+  "Nasus": {
+   "games": 255680,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 70,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 7.16,
+    "predicted_points": -0.1,
+    "real_se": 0.23
+   }
+  },
+  "Nilah": {
+   "games": 65688,
+   "role": "fighter",
+   "options": 19,
+   "clear_pairs": 60,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "item",
+    "key": "shieldbow",
+    "real_points": -2.4,
+    "predicted_points": 1.08,
+    "real_se": 0.45
+   }
+  },
+  "Nocturne": {
+   "games": 199745,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 37,
+   "worst": {
+    "kind": "augment",
+    "key": "clown_college",
+    "real_points": 5.1,
+    "predicted_points": -0.22,
+    "real_se": 0.29
+   }
+  },
+  "Olaf": {
+   "games": 104951,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 59,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 3.97,
+    "predicted_points": 0.05,
+    "real_se": 0.4
+   }
+  },
+  "Pantheon": {
+   "games": 324445,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 75,
+   "wrong_calls": 39,
+   "worst": {
+    "kind": "item",
+    "key": "hubris",
+    "real_points": -1.26,
+    "predicted_points": 1.26,
+    "real_se": 0.11
+   }
+  },
+  "RekSai": {
+   "games": 32507,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 63,
+   "wrong_calls": 16,
+   "worst": {
+    "kind": "item",
+    "key": "hubris",
+    "real_points": -5.26,
+    "predicted_points": -0.29,
+    "real_se": 0.71
+   }
+  },
+  "Renekton": {
+   "games": 202313,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 62,
+   "wrong_calls": 29,
+   "worst": {
+    "kind": "item",
+    "key": "endless_hunger",
+    "real_points": 1.98,
+    "predicted_points": -0.66,
+    "real_se": 0.19
+   }
+  },
+  "Riven": {
+   "games": 163537,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "item",
+    "key": "endless_hunger",
+    "real_points": 3.06,
+    "predicted_points": -0.3,
+    "real_se": 0.17
+   }
+  },
+  "Rumble": {
+   "games": 327468,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "eureka",
+    "real_points": 2.59,
+    "predicted_points": 6.8,
+    "real_se": 0.23
+   }
+  },
+  "Sett": {
+   "games": 557011,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 82,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "rise",
+    "real_points": -7.83,
+    "predicted_points": -0.19,
+    "real_se": 0.2
+   }
+  },
+  "Shyvana": {
+   "games": 206734,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 63,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 7.82,
+    "predicted_points": -1.07,
+    "real_se": 0.3
+   }
+  },
+  "Trundle": {
+   "games": 585251,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "terraind",
+    "real_points": 3.45,
+    "predicted_points": -0.95,
+    "real_se": 0.12
+   }
+  },
+  "Tryndamere": {
+   "games": 442896,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "still_here",
+    "real_points": 6.65,
+    "predicted_points": 0.01,
+    "real_se": 0.15
+   }
+  },
+  "Udyr": {
+   "games": 263213,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 65,
+   "wrong_calls": 29,
+   "worst": {
+    "kind": "augment",
+    "key": "ethereal_weapon",
+    "real_points": 1.16,
+    "predicted_points": -0.98,
+    "real_se": 0.22
+   }
+  },
+  "Urgot": {
+   "games": 158100,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "augment",
+    "key": "still_here",
+    "real_points": -4.1,
+    "predicted_points": 0.11,
+    "real_se": 0.3
+   }
+  },
+  "Vi": {
+   "games": 188214,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 37,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 5.63,
+    "predicted_points": -0.59,
+    "real_se": 0.28
+   }
+  },
+  "Viego": {
+   "games": 273802,
+   "role": "fighter",
+   "options": 19,
+   "clear_pairs": 71,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 4.99,
+    "predicted_points": -0.46,
+    "real_se": 0.2
+   }
+  },
+  "Volibear": {
+   "games": 362974,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "mystic_punch",
+    "real_points": 10.23,
+    "predicted_points": 0.96,
+    "real_se": 0.21
+   }
+  },
+  "Warwick": {
+   "games": 117495,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 69,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -3.58,
+    "predicted_points": -0.78,
+    "real_se": 0.38
+   }
+  },
+  "MonkeyKing": {
+   "games": 302847,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 65,
+   "wrong_calls": 28,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 5.14,
+    "predicted_points": -0.29,
+    "real_se": 0.22
+   }
+  },
+  "XinZhao": {
+   "games": 531180,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "item",
+    "key": "botrk",
+    "real_points": -3.36,
+    "predicted_points": 2.9,
+    "real_se": 0.16
+   }
+  },
+  "Yasuo": {
+   "games": 609824,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 87,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 6.1,
+    "predicted_points": -0.31,
+    "real_se": 0.1
+   }
+  },
+  "Yone": {
+   "games": 482841,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 85,
+   "wrong_calls": 19,
+   "worst": {
+    "kind": "item",
+    "key": "rite_of_ruin",
+    "real_points": 6.12,
+    "predicted_points": 1.85,
+    "real_se": 0.1
+   }
+  },
+  "Yorick": {
+   "games": 35563,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 52,
+   "wrong_calls": 11,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -3.35,
+    "predicted_points": -0.9,
+    "real_se": 0.54
+   }
+  },
+  "Zaahen": {
+   "games": 192418,
+   "role": "fighter",
+   "options": 20,
+   "clear_pairs": 70,
+   "wrong_calls": 29,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 6.6,
+    "predicted_points": -0.09,
+    "real_se": 0.24
+   }
+  },
+  "Ahri": {
+   "games": 334692,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -5.05,
+    "predicted_points": -0.59,
+    "real_se": 0.29
+   }
+  },
+  "Anivia": {
+   "games": 145928,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 65,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "item",
+    "key": "rod_of_ages",
+    "real_points": 1.89,
+    "predicted_points": -0.4,
+    "real_se": 0.16
+   }
+  },
+  "Annie": {
+   "games": 139644,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "ludens",
+    "real_points": -2.67,
+    "predicted_points": 0.43,
+    "real_se": 0.28
+   }
+  },
+  "AurelionSol": {
+   "games": 722410,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 19,
+   "worst": {
+    "kind": "augment",
+    "key": "dont_change_the_channel",
+    "real_points": 3.67,
+    "predicted_points": 0.3,
+    "real_se": 0.12
+   }
+  },
+  "Aurora": {
+   "games": 337698,
+   "role": "mage",
+   "options": 19,
+   "clear_pairs": 65,
+   "wrong_calls": 23,
+   "worst": {
+    "kind": "augment",
+    "key": "ethereal_weapon",
+    "real_points": 2.27,
+    "predicted_points": -0.83,
+    "real_se": 0.17
+   }
+  },
+  "Azir": {
+   "games": 185195,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 72,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "augment",
+    "key": "marksmage",
+    "real_points": 3.27,
+    "predicted_points": -0.18,
+    "real_se": 0.25
+   }
+  },
+  "Brand": {
+   "games": 726591,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "infernal_conduit",
+    "real_points": 4.39,
+    "predicted_points": -0.23,
+    "real_se": 0.11
+   }
+  },
+  "Cassiopeia": {
+   "games": 145356,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 57,
+   "wrong_calls": 33,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -3.09,
+    "predicted_points": -0.36,
+    "real_se": 0.32
+   }
+  },
+  "Fiddlesticks": {
+   "games": 213825,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 45,
+   "wrong_calls": 15,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -4.82,
+    "predicted_points": -0.53,
+    "real_se": 0.36
+   }
+  },
+  "Heimerdinger": {
+   "games": 205471,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 67,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -3.67,
+    "predicted_points": -0.32,
+    "real_se": 0.25
+   }
+  },
+  "Hwei": {
+   "games": 258609,
+   "role": "mage",
+   "options": 19,
+   "clear_pairs": 66,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 3.62,
+    "predicted_points": 0.74,
+    "real_se": 0.11
+   }
+  },
+  "Karma": {
+   "games": 245261,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 56,
+   "worst": {
+    "kind": "item",
+    "key": "shadowflame",
+    "real_points": -4.14,
+    "predicted_points": 0.06,
+    "real_se": 0.15
+   }
+  },
+  "Karthus": {
+   "games": 684030,
+   "role": "mage",
+   "options": 19,
+   "clear_pairs": 75,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "shrink_engine",
+    "real_points": -3.51,
+    "predicted_points": -0.1,
+    "real_se": 0.13
+   }
+  },
+  "Kennen": {
+   "games": 120905,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 51,
+   "wrong_calls": 12,
+   "worst": {
+    "kind": "item",
+    "key": "rabadons",
+    "real_points": 1.66,
+    "predicted_points": 0.56,
+    "real_se": 0.18
+   }
+  },
+  "Lissandra": {
+   "games": 153153,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 46,
+   "wrong_calls": 13,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 1.87,
+    "predicted_points": -0.24,
+    "real_se": 0.35
+   }
+  },
+  "Lux": {
+   "games": 430533,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 16,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 3.04,
+    "predicted_points": 0.66,
+    "real_se": 0.19
+   }
+  },
+  "Malzahar": {
+   "games": 370728,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -3.66,
+    "predicted_points": -0.53,
+    "real_se": 0.17
+   }
+  },
+  "Mel": {
+   "games": 403263,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -5.73,
+    "predicted_points": -0.34,
+    "real_se": 0.24
+   }
+  },
+  "Neeko": {
+   "games": 159071,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 57,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 4.0,
+    "predicted_points": -0.05,
+    "real_se": 0.32
+   }
+  },
+  "Orianna": {
+   "games": 213178,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 3.89,
+    "predicted_points": -0.04,
+    "real_se": 0.27
+   }
+  },
+  "Ryze": {
+   "games": 679438,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 85,
+   "wrong_calls": 42,
+   "worst": {
+    "kind": "augment",
+    "key": "crimson_cobalt",
+    "real_points": -7.19,
+    "predicted_points": 0.35,
+    "real_se": 0.17
+   }
+  },
+  "Swain": {
+   "games": 599986,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 16,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -5.67,
+    "predicted_points": -0.65,
+    "real_se": 0.18
+   }
+  },
+  "Sylas": {
+   "games": 532002,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 68,
+   "wrong_calls": 43,
+   "worst": {
+    "kind": "augment",
+    "key": "back_to_basics",
+    "real_points": 6.05,
+    "predicted_points": -2.81,
+    "real_se": 0.21
+   }
+  },
+  "Syndra": {
+   "games": 328727,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 75,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "archmage",
+    "real_points": -3.17,
+    "predicted_points": -0.1,
+    "real_se": 0.23
+   }
+  },
+  "Taliyah": {
+   "games": 187090,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 61,
+   "wrong_calls": 21,
+   "worst": {
+    "kind": "augment",
+    "key": "back_to_basics",
+    "real_points": 5.25,
+    "predicted_points": 0.71,
+    "real_se": 0.21
+   }
+  },
+  "TwistedFate": {
+   "games": 774451,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 82,
+   "wrong_calls": 40,
+   "worst": {
+    "kind": "augment",
+    "key": "echo_cast",
+    "real_points": 9.21,
+    "predicted_points": -0.58,
+    "real_se": 0.11
+   }
+  },
+  "Veigar": {
+   "games": 415083,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 69,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "eureka",
+    "real_points": 3.07,
+    "predicted_points": -0.1,
+    "real_se": 0.16
+   }
+  },
+  "Velkoz": {
+   "games": 308307,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 21,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 2.35,
+    "predicted_points": 0.46,
+    "real_se": 0.14
+   }
+  },
+  "Vex": {
+   "games": 152460,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 2.34,
+    "predicted_points": -0.24,
+    "real_se": 0.31
+   }
+  },
+  "Viktor": {
+   "games": 299680,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 72,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 2.33,
+    "predicted_points": 0.54,
+    "real_se": 0.13
+   }
+  },
+  "Vladimir": {
+   "games": 416593,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 29,
+   "worst": {
+    "kind": "augment",
+    "key": "lich_brain",
+    "real_points": 4.56,
+    "predicted_points": -2.82,
+    "real_se": 0.19
+   }
+  },
+  "Xerath": {
+   "games": 401582,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 63,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 3.38,
+    "predicted_points": 0.46,
+    "real_se": 0.18
+   }
+  },
+  "Ziggs": {
+   "games": 382819,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 23,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -4.71,
+    "predicted_points": -0.39,
+    "real_se": 0.21
+   }
+  },
+  "Zoe": {
+   "games": 156827,
+   "role": "mage",
+   "options": 19,
+   "clear_pairs": 54,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "biggest_snowball_ever",
+    "real_points": 3.64,
+    "predicted_points": -0.47,
+    "real_se": 0.28
+   }
+  },
+  "Zyra": {
+   "games": 334992,
+   "role": "mage",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 1.94,
+    "predicted_points": 0.22,
+    "real_se": 0.1
+   }
+  },
+  "Akshan": {
+   "games": 137601,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 60,
+   "wrong_calls": 21,
+   "worst": {
+    "kind": "augment",
+    "key": "dual_wield",
+    "real_points": 3.29,
+    "predicted_points": 0.82,
+    "real_se": 0.29
+   }
+  },
+  "Aphelios": {
+   "games": 165538,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 60,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "augment",
+    "key": "dual_wield",
+    "real_points": 0.05,
+    "predicted_points": 2.99,
+    "real_se": 0.25
+   }
+  },
+  "Ashe": {
+   "games": 974295,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 55,
+   "worst": {
+    "kind": "augment",
+    "key": "archmage",
+    "real_points": 14.42,
+    "predicted_points": -0.6,
+    "real_se": 0.15
+   }
+  },
+  "Caitlyn": {
+   "games": 652777,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 28,
+   "worst": {
+    "kind": "item",
+    "key": "botrk",
+    "real_points": -1.28,
+    "predicted_points": 0.98,
+    "real_se": 0.14
+   }
+  },
+  "Corki": {
+   "games": 390368,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 67,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "draw_your_sword",
+    "real_points": 9.28,
+    "predicted_points": 4.69,
+    "real_se": 0.14
+   }
+  },
+  "Draven": {
+   "games": 407863,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 72,
+   "wrong_calls": 33,
+   "worst": {
+    "kind": "augment",
+    "key": "spin_to_win",
+    "real_points": 5.7,
+    "predicted_points": 0.21,
+    "real_se": 0.14
+   }
+  },
+  "Ezreal": {
+   "games": 767752,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 80,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "augment",
+    "key": "jeweled_bracelet",
+    "real_points": -4.14,
+    "predicted_points": -0.27,
+    "real_se": 0.11
+   }
+  },
+  "Graves": {
+   "games": 465985,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 75,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "draw_your_sword",
+    "real_points": 10.16,
+    "predicted_points": 3.04,
+    "real_se": 0.11
+   }
+  },
+  "Jhin": {
+   "games": 593880,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 67,
+   "wrong_calls": 40,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 3.49,
+    "predicted_points": -0.63,
+    "real_se": 0.16
+   }
+  },
+  "Jinx": {
+   "games": 480367,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 70,
+   "wrong_calls": 14,
+   "worst": {
+    "kind": "augment",
+    "key": "big_shot",
+    "real_points": -4.41,
+    "predicted_points": -0.73,
+    "real_se": 0.17
+   }
+  },
+  "Kaisa": {
+   "games": 828946,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 44,
+   "worst": {
+    "kind": "augment",
+    "key": "back_to_basics",
+    "real_points": 4.17,
+    "predicted_points": -8.38,
+    "real_se": 0.14
+   }
+  },
+  "Kalista": {
+   "games": 154150,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 58,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "item",
+    "key": "collector",
+    "real_points": -3.31,
+    "predicted_points": -0.07,
+    "real_se": 0.3
+   }
+  },
+  "Kayle": {
+   "games": 422917,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "augment",
+    "key": "warlock_juicebox",
+    "real_points": 0.28,
+    "predicted_points": 4.25,
+    "real_se": 0.18
+   }
+  },
+  "Kindred": {
+   "games": 190658,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 67,
+   "wrong_calls": 19,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 2.27,
+    "predicted_points": -1.42,
+    "real_se": 0.29
+   }
+  },
+  "KogMaw": {
+   "games": 286997,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 62,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 2.98,
+    "predicted_points": -0.13,
+    "real_se": 0.25
+   }
+  },
+  "Lucian": {
+   "games": 728112,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 79,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "item",
+    "key": "axiom_arc",
+    "real_points": 4.52,
+    "predicted_points": -0.4,
+    "real_se": 0.08
+   }
+  },
+  "MissFortune": {
+   "games": 899866,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 82,
+   "wrong_calls": 40,
+   "worst": {
+    "kind": "item",
+    "key": "blackfire",
+    "real_points": 3.83,
+    "predicted_points": -0.03,
+    "real_se": 0.06
+   }
+  },
+  "Quinn": {
+   "games": 99742,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 59,
+   "wrong_calls": 13,
+   "worst": {
+    "kind": "augment",
+    "key": "dual_wield",
+    "real_points": 2.98,
+    "predicted_points": 0.51,
+    "real_se": 0.36
+   }
+  },
+  "Samira": {
+   "games": 189351,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 73,
+   "wrong_calls": 26,
+   "worst": {
+    "kind": "augment",
+    "key": "draw_your_sword",
+    "real_points": 14.81,
+    "predicted_points": 3.6,
+    "real_se": 0.19
+   }
+  },
+  "Sivir": {
+   "games": 252066,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 69,
+   "wrong_calls": 13,
+   "worst": {
+    "kind": "item",
+    "key": "botrk",
+    "real_points": -0.75,
+    "predicted_points": 1.89,
+    "real_se": 0.17
+   }
+  },
+  "Smolder": {
+   "games": 638988,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 74,
+   "wrong_calls": 29,
+   "worst": {
+    "kind": "augment",
+    "key": "jeweled_gauntlet",
+    "real_points": 5.21,
+    "predicted_points": 0.72,
+    "real_se": 0.13
+   }
+  },
+  "Teemo": {
+   "games": 982139,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 72,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "ethereal_weapon",
+    "real_points": 4.98,
+    "predicted_points": -1.75,
+    "real_se": 0.11
+   }
+  },
+  "Tristana": {
+   "games": 333706,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 70,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 2.26,
+    "predicted_points": -1.14,
+    "real_se": 0.21
+   }
+  },
+  "Twitch": {
+   "games": 387225,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 67,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "augment",
+    "key": "weapon_of_destiny",
+    "real_points": 4.84,
+    "predicted_points": -0.9,
+    "real_se": 0.19
+   }
+  },
+  "Varus": {
+   "games": 545268,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 37,
+   "worst": {
+    "kind": "augment",
+    "key": "bees",
+    "real_points": 6.72,
+    "predicted_points": -0.2,
+    "real_se": 0.16
+   }
+  },
+  "Vayne": {
+   "games": 552859,
+   "role": "marksman",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "augment",
+    "key": "dual_wield",
+    "real_points": 4.2,
+    "predicted_points": 0.82,
+    "real_se": 0.13
+   }
+  },
+  "Xayah": {
+   "games": 222541,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 63,
+   "wrong_calls": 14,
+   "worst": {
+    "kind": "item",
+    "key": "lord_dominiks",
+    "real_points": 1.58,
+    "predicted_points": 0.04,
+    "real_se": 0.15
+   }
+  },
+  "Yunara": {
+   "games": 289516,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 71,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "runaans",
+    "real_points": 0.72,
+    "predicted_points": -1.27,
+    "real_se": 0.11
+   }
+  },
+  "Zeri": {
+   "games": 105748,
+   "role": "marksman",
+   "options": 19,
+   "clear_pairs": 58,
+   "wrong_calls": 23,
+   "worst": {
+    "kind": "augment",
+    "key": "the_boom_and_the_bass",
+    "real_points": 5.3,
+    "predicted_points": -0.75,
+    "real_se": 0.37
+   }
+  },
+  "Bard": {
+   "games": 65528,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 60,
+   "wrong_calls": 42,
+   "worst": {
+    "kind": "item",
+    "key": "rabadons",
+    "real_points": 3.26,
+    "predicted_points": -0.9,
+    "real_se": 0.39
+   }
+  },
+  "Ivern": {
+   "games": 56900,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 58,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "item",
+    "key": "malignance",
+    "real_points": -6.71,
+    "predicted_points": -0.46,
+    "real_se": 0.4
+   }
+  },
+  "Janna": {
+   "games": 158976,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "flowing_water",
+    "real_points": 5.49,
+    "predicted_points": 0.17,
+    "real_se": 0.32
+   }
+  },
+  "Lulu": {
+   "games": 124278,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 54,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "item",
+    "key": "redemption",
+    "real_points": -1.63,
+    "predicted_points": 0.47,
+    "real_se": 0.26
+   }
+  },
+  "Milio": {
+   "games": 140570,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 62,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "item",
+    "key": "shadowflame",
+    "real_points": -4.87,
+    "predicted_points": -0.29,
+    "real_se": 0.25
+   }
+  },
+  "Morgana": {
+   "games": 696769,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 79,
+   "wrong_calls": 42,
+   "worst": {
+    "kind": "item",
+    "key": "liandrys",
+    "real_points": 2.6,
+    "predicted_points": -0.82,
+    "real_se": 0.06
+   }
+  },
+  "Nami": {
+   "games": 129773,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 50,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "item",
+    "key": "imperial_mandate",
+    "real_points": -1.41,
+    "predicted_points": 1.17,
+    "real_se": 0.21
+   }
+  },
+  "Pyke": {
+   "games": 323408,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "item",
+    "key": "deaths_dance",
+    "real_points": 2.65,
+    "predicted_points": -3.39,
+    "real_se": 0.2
+   }
+  },
+  "Rakan": {
+   "games": 62231,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 36,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -2.83,
+    "predicted_points": -0.12,
+    "real_se": 0.38
+   }
+  },
+  "Renata": {
+   "games": 116675,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 55,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "item",
+    "key": "imperial_mandate",
+    "real_points": -0.51,
+    "predicted_points": 1.16,
+    "real_se": 0.17
+   }
+  },
+  "Senna": {
+   "games": 450324,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 82,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "item",
+    "key": "blossoming_dawn",
+    "real_points": 8.21,
+    "predicted_points": 0.96,
+    "real_se": 0.17
+   }
+  },
+  "Seraphine": {
+   "games": 459486,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 74,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "item",
+    "key": "morellonomicon",
+    "real_points": -4.7,
+    "predicted_points": -0.25,
+    "real_se": 0.18
+   }
+  },
+  "Sona": {
+   "games": 334283,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 72,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "item",
+    "key": "flowing_water",
+    "real_points": 4.35,
+    "predicted_points": 0.41,
+    "real_se": 0.14
+   }
+  },
+  "Soraka": {
+   "games": 269650,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 22,
+   "worst": {
+    "kind": "item",
+    "key": "flowing_water",
+    "real_points": 5.17,
+    "predicted_points": 0.54,
+    "real_se": 0.27
+   }
+  },
+  "Taric": {
+   "games": 55896,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 51,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 4.15,
+    "predicted_points": 0.22,
+    "real_se": 0.45
+   }
+  },
+  "Thresh": {
+   "games": 356188,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 35,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 5.23,
+    "predicted_points": 0.2,
+    "real_se": 0.14
+   }
+  },
+  "Yuumi": {
+   "games": 243430,
+   "role": "support",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "enchanting_butterflies",
+    "real_points": 5.29,
+    "predicted_points": -0.1,
+    "real_se": 0.18
+   }
+  },
+  "Zilean": {
+   "games": 306518,
+   "role": "support",
+   "options": 19,
+   "clear_pairs": 70,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "archmage",
+    "real_points": 5.89,
+    "predicted_points": 0.11,
+    "real_se": 0.16
+   }
+  },
+  "Alistar": {
+   "games": 303230,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "item",
+    "key": "shadowflame",
+    "real_points": -4.52,
+    "predicted_points": 0.13,
+    "real_se": 0.24
+   }
+  },
+  "Amumu": {
+   "games": 221503,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 70,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "item",
+    "key": "malignance",
+    "real_points": -3.03,
+    "predicted_points": 0.84,
+    "real_se": 0.21
+   }
+  },
+  "Blitzcrank": {
+   "games": 417507,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 73,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "archmage",
+    "real_points": -1.71,
+    "predicted_points": 0.97,
+    "real_se": 0.24
+   }
+  },
+  "Braum": {
+   "games": 102967,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 55,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 3.1,
+    "predicted_points": 0.07,
+    "real_se": 0.3
+   }
+  },
+  "Chogath": {
+   "games": 382401,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 81,
+   "wrong_calls": 25,
+   "worst": {
+    "kind": "augment",
+    "key": "rise",
+    "real_points": -4.34,
+    "predicted_points": -0.54,
+    "real_se": 0.19
+   }
+  },
+  "DrMundo": {
+   "games": 420051,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 23,
+   "worst": {
+    "kind": "augment",
+    "key": "circle_of_death",
+    "real_points": 9.04,
+    "predicted_points": -1.43,
+    "real_se": 0.14
+   }
+  },
+  "Galio": {
+   "games": 284293,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 17,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -3.31,
+    "predicted_points": -0.77,
+    "real_se": 0.18
+   }
+  },
+  "KSante": {
+   "games": 93426,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 53,
+   "wrong_calls": 30,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 6.09,
+    "predicted_points": -0.19,
+    "real_se": 0.26
+   }
+  },
+  "Leona": {
+   "games": 196368,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 63,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 4.95,
+    "predicted_points": 0.26,
+    "real_se": 0.18
+   }
+  },
+  "Malphite": {
+   "games": 525152,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 75,
+   "wrong_calls": 34,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 10.72,
+    "predicted_points": -0.67,
+    "real_se": 0.16
+   }
+  },
+  "Maokai": {
+   "games": 415790,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 69,
+   "wrong_calls": 14,
+   "worst": {
+    "kind": "item",
+    "key": "thornmail",
+    "real_points": -3.41,
+    "predicted_points": -0.47,
+    "real_se": 0.19
+   }
+  },
+  "Nautilus": {
+   "games": 263467,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 68,
+   "wrong_calls": 18,
+   "worst": {
+    "kind": "augment",
+    "key": "soul_eater",
+    "real_points": 4.05,
+    "predicted_points": -0.27,
+    "real_se": 0.26
+   }
+  },
+  "Nunu": {
+   "games": 138597,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 63,
+   "wrong_calls": 24,
+   "worst": {
+    "kind": "item",
+    "key": "shadowflame",
+    "real_points": -1.58,
+    "predicted_points": 0.08,
+    "real_se": 0.16
+   }
+  },
+  "Ornn": {
+   "games": 164847,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 76,
+   "wrong_calls": 36,
+   "worst": {
+    "kind": "item",
+    "key": "malignance",
+    "real_points": -9.95,
+    "predicted_points": 0.19,
+    "real_se": 0.41
+   }
+  },
+  "Poppy": {
+   "games": 149430,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 60,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 8.68,
+    "predicted_points": 0.09,
+    "real_se": 0.21
+   }
+  },
+  "Rammus": {
+   "games": 76318,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 37,
+   "wrong_calls": 20,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 3.63,
+    "predicted_points": 0.14,
+    "real_se": 0.28
+   }
+  },
+  "Rell": {
+   "games": 151441,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 66,
+   "wrong_calls": 19,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 3.67,
+    "predicted_points": -0.12,
+    "real_se": 0.22
+   }
+  },
+  "Sejuani": {
+   "games": 141415,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 60,
+   "wrong_calls": 8,
+   "worst": {
+    "kind": "augment",
+    "key": "armored_impact",
+    "real_points": 1.59,
+    "predicted_points": -0.22,
+    "real_se": 0.26
+   }
+  },
+  "Shen": {
+   "games": 210420,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 77,
+   "wrong_calls": 13,
+   "worst": {
+    "kind": "augment",
+    "key": "steel_your_heart",
+    "real_points": 3.83,
+    "predicted_points": 0.19,
+    "real_se": 0.22
+   }
+  },
+  "Singed": {
+   "games": 423973,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 78,
+   "wrong_calls": 31,
+   "worst": {
+    "kind": "item",
+    "key": "heartsteel",
+    "real_points": -3.18,
+    "predicted_points": 0.61,
+    "real_se": 0.15
+   }
+  },
+  "Sion": {
+   "games": 219626,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 71,
+   "wrong_calls": 15,
+   "worst": {
+    "kind": "augment",
+    "key": "steel_your_heart",
+    "real_points": 6.52,
+    "predicted_points": 0.07,
+    "real_se": 0.21
+   }
+  },
+  "Skarner": {
+   "games": 120046,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 64,
+   "wrong_calls": 15,
+   "worst": {
+    "kind": "item",
+    "key": "liandrys",
+    "real_points": 2.67,
+    "predicted_points": 0.34,
+    "real_se": 0.23
+   }
+  },
+  "TahmKench": {
+   "games": 759256,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 84,
+   "wrong_calls": 27,
+   "worst": {
+    "kind": "item",
+    "key": "dusk_and_dawn",
+    "real_points": 5.55,
+    "predicted_points": -0.51,
+    "real_se": 0.1
+   }
+  },
+  "Zac": {
+   "games": 88557,
+   "role": "tank",
+   "options": 20,
+   "clear_pairs": 56,
+   "wrong_calls": 19,
+   "worst": {
+    "kind": "augment",
+    "key": "circle_of_death",
+    "real_points": 5.83,
+    "predicted_points": -0.52,
+    "real_se": 0.37
+   }
+  }
+ },
+ "champion_multiplier_used": false,
+ "champion_multiplier_fitted": {
+  "Aatrox": 0.628,
+  "Ahri": 1.816,
+  "Akali": 0.871,
+  "Akshan": 1.404,
+  "Alistar": 1.041,
+  "Ambessa": 1.491,
+  "Amumu": 0.395,
+  "Anivia": 0.706,
+  "Annie": 1.411,
+  "Aphelios": 0.887,
+  "Ashe": 1.447,
+  "AurelionSol": 1.606,
+  "Aurora": 0.936,
+  "Azir": 1.949,
+  "Bard": 0.754,
+  "Belveth": 1.544,
+  "Blitzcrank": 0.641,
+  "Brand": 1.21,
+  "Braum": 0.744,
+  "Briar": 1.258,
+  "Caitlyn": 0.954,
+  "Camille": 1.033,
+  "Cassiopeia": 1.041,
+  "Chogath": 1.526,
+  "Corki": 1.388,
+  "Darius": 0.849,
+  "Diana": 0.786,
+  "DrMundo": 0.717,
+  "Draven": 0.82,
+  "Ekko": 0.284,
+  "Elise": 0.46,
+  "Evelynn": 1.315,
+  "Ezreal": 1.269,
+  "Fiddlesticks": 0.656,
+  "Fiora": 1.905,
+  "Fizz": 0.359,
+  "Galio": 1.421,
+  "Gangplank": 2.25,
+  "Garen": 0.687,
+  "Gnar": 1.067,
+  "Gragas": 0.893,
+  "Graves": 2.129,
+  "Gwen": 1.672,
+  "Hecarim": 1.233,
+  "Heimerdinger": 1.298,
+  "Hwei": 1.736,
+  "Illaoi": 1.204,
+  "Irelia": 0.992,
+  "Ivern": 0.032,
+  "Janna": 2.25,
+  "JarvanIV": 0.888,
+  "Jax": 0.792,
+  "Jayce": 0.152,
+  "Jhin": 0.033,
+  "Jinx": 0.985,
+  "KSante": 0.31,
+  "Kaisa": -0.25,
+  "Kalista": 0.754,
+  "Karma": -0.25,
+  "Karthus": 2.226,
+  "Kassadin": 1.013,
+  "Katarina": 1.382,
+  "Kayle": 0.752,
+  "Kayn": 0.945,
+  "Kennen": 1.314,
+  "Khazix": 1.181,
+  "Kindred": 0.928,
+  "Kled": 1.407,
+  "KogMaw": 0.345,
+  "Leblanc": 1.131,
+  "LeeSin": 0.979,
+  "Leona": 0.81,
+  "Lillia": 2.25,
+  "Lissandra": 0.939,
+  "Locke": 0.891,
+  "Lucian": 0.933,
+  "Lulu": 0.78,
+  "Lux": 1.046,
+  "Malphite": 0.42,
+  "Malzahar": 1.614,
+  "Maokai": 1.853,
+  "MasterYi": 0.909,
+  "Mel": 1.941,
+  "Milio": 2.25,
+  "MissFortune": 0.639,
+  "Mordekaiser": 0.824,
+  "Morgana": 0.867,
+  "Naafiri": 0.933,
+  "Nami": 0.893,
+  "Nasus": 1.16,
+  "Nautilus": 0.974,
+  "Neeko": 1.369,
+  "Nidalee": 0.63,
+  "Nilah": 1.549,
+  "Nocturne": 0.604,
+  "Nunu": 0.914,
+  "Olaf": 1.084,
+  "Orianna": 1.482,
+  "Ornn": 0.862,
+  "Pantheon": 0.383,
+  "Poppy": 0.614,
+  "Pyke": -0.25,
+  "Qiyana": 1.994,
+  "Quinn": 1.436,
+  "Rakan": 0.506,
+  "Rammus": 0.226,
+  "RekSai": 1.341,
+  "Rell": 1.094,
+  "Renata": 1.162,
+  "Renekton": 0.679,
+  "Rengar": 1.24,
+  "Riven": 0.622,
+  "Rumble": 0.65,
+  "Ryze": 0.714,
+  "Samira": 1.435,
+  "Sejuani": 1.45,
+  "Senna": 1.907,
+  "Seraphine": 0.712,
+  "Sett": 2.25,
+  "Shaco": 2.25,
+  "Shen": 1.71,
+  "Shyvana": 0.163,
+  "Singed": 0.77,
+  "Sion": 1.551,
+  "Sivir": 0.866,
+  "Skarner": 1.201,
+  "Smolder": 1.006,
+  "Sona": 1.118,
+  "Soraka": 2.25,
+  "Swain": 1.721,
+  "Sylas": 1.471,
+  "Syndra": 1.004,
+  "TahmKench": 1.72,
+  "Taliyah": 1.659,
+  "Talon": 1.755,
+  "Taric": 1.246,
+  "Teemo": 0.032,
+  "Thresh": 0.552,
+  "Tristana": 0.811,
+  "Trundle": 0.608,
+  "Tryndamere": 1.436,
+  "TwistedFate": 0.552,
+  "Twitch": 1.038,
+  "Udyr": 0.7,
+  "Urgot": 1.019,
+  "Varus": 0.13,
+  "Vayne": 0.525,
+  "Veigar": 0.559,
+  "Velkoz": 1.568,
+  "Vex": 0.67,
+  "Vi": 0.369,
+  "Viego": 1.042,
+  "Viktor": 1.297,
+  "Vladimir": 0.895,
+  "Volibear": 1.766,
+  "Warwick": 0.981,
+  "MonkeyKing": 0.616,
+  "Xayah": 1.242,
+  "Xerath": 0.796,
+  "XinZhao": 0.754,
+  "Yasuo": 1.794,
+  "Yone": 2.212,
+  "Yorick": 0.914,
+  "Yunara": 0.877,
+  "Yuumi": 1.777,
+  "Zaahen": 0.898,
+  "Zac": 0.72,
+  "Zed": 1.405,
+  "Zeri": 0.723,
+  "Ziggs": 2.167,
+  "Zilean": 1.648,
+  "Zoe": 0.122,
+  "Zyra": 1.097
+ },
+ "note": "Real gap in win-rate points of an option over the champion's other options = multiplier x sum(beta x change), change = the simulator result's change as a share of the champion's scale for it, capped at +-clip (none when clip is null). Correlated, not causal. held_out grades the fit on champions it was not fitted on; site_score is the current item-purpose weights on the same pairs; multiplier_across_kinds tests the per-champion multipliers on the other kind of option, and they are used (champion_multiplier) only when they lower its error; otherwise champion_multiplier is empty (1 for everyone) and the fitted ones are kept in champion_multiplier_fitted for reference."
+}

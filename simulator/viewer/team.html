@@ -162,12 +162,13 @@ td.who { font-family: var(--body); }
   <section class="card" id="result" hidden aria-labelledby="resTitle">
     <h2 id="resTitle">Result</h2>
     <div class="stats">
-      <div><small>Your team wins</small><b id="winRate">–</b></div>
+      <div><small>Wins this simulated fight</small><b id="winRate">–</b></div>
       <div><small>Teamfights simulated</small><b id="trials">–</b></div>
       <div><small>Fight length</small><b id="fightLen">–</b></div>
       <div><small>Your team's DPS</small><b id="teamDps">–</b></div>
       <div><small>Enemy team's DPS</small><b id="enemyDps">–</b></div>
     </div>
+    <p class="note">One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.</p>
     <h2 style="margin-top:22px">A typical fight</h2>
     <div class="track" id="track"><div class="line"></div></div>
     <div class="axis"><span>0 s</span><span id="axisEnd"></span></div>
@@ -177,7 +178,7 @@ td.who { font-family: var(--body); }
     </div>
   </section>
 </main>
-<script>window.REPLAY_VERSION = "100";</script>
+<script>window.REPLAY_VERSION = "101";</script>
 <script src="i18n.js?v=82"></script>
 <script src="team.js?v=83"></script>
 </body>

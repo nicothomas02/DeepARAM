@@ -60,6 +60,8 @@ STRINGTABLE = CDRAGON + "/game/en_us/data/menu/en_us/lol.stringtable.json"
 CHAMP_BIN = CDRAGON + "/game/data/characters/{c}/{c}.bin.json"
 # Per-champion Mayhem modifiers, read from the official wiki by the Info tools (shared with the guide).
 MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifiers.json")
+# The League wiki's ability data (data/wiki/ability_tags.py): its cast time per ability.
+WIKI_ABILITIES = os.path.join(HERE, "..", "..", "data", "wiki", "ability_tags.json")
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
@@ -784,6 +786,25 @@ def parse_heal(body, ev):
     return None
 
 
+def wiki_cast_time(field):
+    """The League wiki's cast time when it is one plain number or "none" (0); None for forms, formulas and notes."""
+    f = (field or "").strip()
+    if f.lower() == "none":
+        return 0.0
+    m = re.fullmatch(r"(?:\{\{fd\|)?(\d+(?:\.\d+)?)(?:\}\})?", f)
+    return float(m.group(1)) if m else None
+
+
+def wiki_cast_fix(a, wiki_ability):
+    """A cast time the game record leaves out: none in the record (and none read from it) but one on the wiki
+    (Aatrox Q, Cassiopeia R, Pyke R, self-cast ultimates). Hand overrides still win. Archive check 2026-11-30 (1,244
+    games): champion share rank 0.710 -> 0.718, error 5.84 -> 5.82. The other direction (the record's 0.25 template
+    where the wiki says none: 79 abilities, mostly dashes) is NOT applied: it made the archive worse (champion error
+    2.42 -> 2.44; Vayne, Orianna, Riven, already over-credited, got more), so revisit it after the attack over-credit."""
+    w = wiki_cast_time((wiki_ability or {}).get("cast time"))
+    if w is not None and a["cast_time"] == 0 and w > 0:
+        a["cast_time"] = round(min(w, 1.5), 3)
+        a["notes"].append("cast time from the League wiki (the game record has none)")
 REF_OR_NUM = r"(?:@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.{}]+?)(?:\*(-?[0-9.]+))?@|\b(\d+(?:\.\d+)?)(?=%))"
 HEAL_DEALT = re.compile(REF_OR_NUM + r"\s*%?\s*(?:\(\+[^)]*\)\s*)?of (?:all |the )?(?:post-mitigation )?damage(?! taken)", re.I)
 HEAL_MISSING = re.compile(REF_OR_NUM + r"\s*%\s*(?:of (?:his|her|its|their) )?missing Health", re.I)
@@ -1226,6 +1247,8 @@ def main():
         pool = json.load(f)
     with open(args.overrides, encoding="utf-8") as f:
         overrides = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    with open(WIKI_ABILITIES, encoding="utf-8") as f:
+        wiki_abilities = json.load(f)
     with open(os.path.join(DATA, "kit_passives.json"), encoding="utf-8") as f:
         kit_passives = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(args.passives, encoding="utf-8") as f:
@@ -1307,6 +1330,8 @@ def main():
                 # Passives, resource-gated and charge abilities keep no usable cooldown.
                 a["cooldown"] = DEFAULT_R_COOLDOWN if a["slot"] == "R" else DEFAULT_COOLDOWN
                 a["notes"].append(f"cooldown unknown; assumed {a['cooldown']:g}s")
+        for a in abilities:
+            wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
         for slot, fix in overrides.get(c["id"], {}).items():
             if slot == "death":
                 continue
