@@ -1659,6 +1659,10 @@ private:
         bonusMr_ *= 1.0 + get(fx_, "bonus_mr_pct") + get(fx_, "bonus_resist_pct");
         armor_ = ch_.armor + ch_.armorG * g + bonusArmor_;
         mr_ = ch_.mr + ch_.mrG * g + bonusMr_;
+        // An ability passive that adds a share of total Armor / Magic Resist as bonus (Malphite W, Poppy W, Taric W).
+        const double armorTotalPct = get(fx_, "armor_total_pct"), mrTotalPct = get(fx_, "mr_total_pct");
+        bonusArmor_ += armorTotalPct * armor_; armor_ *= 1.0 + armorTotalPct;
+        bonusMr_ += mrTotalPct * mr_; mr_ *= 1.0 + mrTotalPct;
         // Below a Health share (Steadfaster Presence: 40%) the percent becomes low_resist_pct: damage taken there is
         // scaled by the ratio of what gets through with and without it (average enemy damage split).
         lowResistAt_ = get(fx_, "low_resist_threshold");
@@ -1666,8 +1670,8 @@ private:
         if (lowResistAt_ > 0) {
             const double pct = get(fx_, "low_resist_pct"), ps = sc_.enemyPhysShare;
             const double a0 = ch_.armor + ch_.armorG * g, m0 = ch_.mr + ch_.mrG * g;
-            const double aLow = a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct);
-            const double mLow = m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct);
+            const double aLow = (a0 + rawBonusArmor * (1.0 + get(fx_, "bonus_armor_pct") + pct)) * (1.0 + armorTotalPct);
+            const double mLow = (m0 + rawBonusMr * (1.0 + get(fx_, "bonus_mr_pct") + pct)) * (1.0 + mrTotalPct);
             const double now = ps * 100.0 / (100.0 + armor_) + (1.0 - ps) * 100.0 / (100.0 + mr_);
             const double low = ps * 100.0 / (100.0 + aLow) + (1.0 - ps) * 100.0 / (100.0 + mLow);
             lowResistMult_ = now > 0 ? low / now : 1.0;

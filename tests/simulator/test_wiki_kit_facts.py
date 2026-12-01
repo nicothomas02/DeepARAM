@@ -120,7 +120,16 @@ FACTS = [
     ("DrMundo", "R", "heal_over.scaling.max_hp", 0.6, "Maximum Dosage: Total Health Regenerated 20 to 60% maximum health"),
     ("DrMundo", "R", "heal_over.duration", 10.0, "Maximum Dosage: enhanced for 10 seconds"),
     ("DrMundo", "R", "heal_missing.share", 0.25, "Maximum Dosage: Increased Base Health 15 to 25% missing health"),
+    ("Shen", "Q", "buff.as", 0.5, "Twilight Assault: 50% bonus attack speed for the empowered attacks after hitting a champion"),
+    ("Shen", "Q", "buff.attacks", 3, "Twilight Assault: Shen's next 3 basic attacks within 8 seconds"),
+    ("MonkeyKing", "E", "buff.as", 0.6, "Nimbus Strike: Bonus Attack Speed 40 to 60% for 5 seconds"),
 ]
+
+# Ability passives that add a share of total Armor / Magic Resist (game files at rank 5, checked against the wiki).
+RESIST_SHARES = [("Malphite", "armor_total_pct", 0.3, "Obduracy: Passive bonus armor 10 to 30% of total armor"),
+                 ("Poppy", "armor_total_pct", 0.16, "Steadfast Presence: bonus armor equal to 16% of total armor"),
+                 ("Poppy", "mr_total_pct", 0.16, "Steadfast Presence: bonus magic resistance equal to 16% of total MR"),
+                 ("Taric", "armor_total_pct", 0.1, "Bastion: Passive bonus armor 6 to 10% of total armor")]
 
 # Abilities whose only slow is on the caster: no crowd control on enemies.
 SELF_SLOWS = [("Varus", "Q", "Piercing Arrow: slowing himself while charging"),
@@ -181,9 +190,10 @@ def test_spell_sent_at_a_wall_lands_on_the_wall(run_sim, tmp_path):
     run_sim("mayhem_sim", ["--champ", "Viego", "--set", "team_size=5", "--trials", "50", "--trace", trace], check=True)
     ev = json.loads(trace.read_text())["events"]
     casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
-    # His own E before the first kill (after it, he may wear a possessed champion's E).
+    # His own E up to the first kill (after it, he may wear a possessed champion's E; a cast in the kill's own tick
+    # comes before the possession).
     first_kill = min([e["t"] for e in ev if e["k"] == "kill"] + [1e9])
-    own = [e for e in casts if e["t"] < first_kill]
+    own = [e for e in casts if e["t"] <= first_kill]
     assert own and all(e["x"] == "terrain" and e.get("u", -1) == -1 for e in own)
     assert all(abs(e["ay"]) == 550 for e in casts if e["x"] == "terrain")
 
@@ -316,3 +326,25 @@ def test_death_lotus_bug_cuts_item_procs(run_sim, tmp_path):
                                             "team_size=5", "--trials", "200", "--seed", "1", "--json"], check=True)
         share[label] = json.loads(out.stdout)["builds"][0]["summary"]["share_by_source"]["Items and augments"]
     assert share["bug"] < share["nobug"]
+
+
+@pytest.mark.parametrize("champ,key,expected,wiki", RESIST_SHARES, ids=[f"{c}-{k}" for c, k, *_ in RESIST_SHARES])
+def test_passive_resist_shares(champ, key, expected, wiki):
+    assert CHAMPS[champ]["kit"]["effects"][key] == pytest.approx(expected, abs=1e-3), wiki
+
+
+def test_passive_resist_share_scales_the_sheet(run_sim, tmp_path):
+    """Obduracy's passive multiplies Malphite's total Armor (items included) by 1.3 at rank 5."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    plain = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", plain)
+    champs = json.loads((plain / "champions.json").read_text())
+    next(c for c in champs["champions"] if c["id"] == "Malphite")["kit"]["effects"].pop("armor_total_pct")
+    (plain / "champions.json").write_text(json.dumps(champs))
+    armor = {}
+    for label, extra in (("with", []), ("without", ["--game-data", str(plain)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Malphite", "--items", "thornmail", "--set", "level=18", "--sheet"],
+                      check=True)
+        armor[label] = json.loads(out.stdout)["sheet"]["armor"]
+    assert armor["with"] == pytest.approx(1.3 * armor["without"], rel=1e-3)

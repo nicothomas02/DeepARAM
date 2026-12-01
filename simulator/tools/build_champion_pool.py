@@ -573,8 +573,15 @@ def parse_buffs(body, ev):
             is_pct = bool(m.group(2)) or "*100" in m.group(1) or (stat == "ms" and 0 < val < 3)
             if stat == "ms" and is_pct:
                 stat = "ms_pct"
-            if stat in ("armor", "mr") and is_pct:
-                continue  # a percent of Armor or Magic Resist (Malphite W): a hand fix
+            if stat in ("armor", "mr") and (is_pct or set(ratios) == {"bonus_" + stat}):
+                # A share of the caster's own total Armor or Magic Resist ("gains 30% Armor", Malphite W; "gains
+                # 16% of Armor as bonus Armor", Poppy W: base share as const plus the same share of bonus): held
+                # all fight when it is a passive part with no duration. A share of bonus only stays a lead.
+                share = val if is_pct and not ratios else ratios["bonus_" + stat] if val > 1e-9 else 0.0
+                if section == "passive" and share > 0 and not BUFF_DURATION.search(text[m.end():]):
+                    key = f"{stat}_total_pct"
+                    passive[key] = max(passive.get(key, 0.0), round(share, 4))
+                continue
             if stat == "armor_pen" and not is_pct:
                 continue  # flat penetration is lethality, scaled differently: a hand fix
             after = text[m.end():]
@@ -1376,7 +1383,7 @@ def main():
                 held = set(kit.get("stats", {})) | set(kit.get("effects", {}))
                 if any(stat == h or h.startswith(stat + "_") for h in held):
                     continue
-                part = "effects" if stat in ("ms", "ms_pct") else "stats"
+                part = "effects" if stat in ("ms", "ms_pct") or stat.endswith("_total_pct") else "stats"
                 kit.setdefault(part, {})[stat] = v
                 a.setdefault("notes", []).append(f"passive {stat} {v} from the tooltip (kit {part})")
         death = overrides.get(c["id"], {}).get("death")

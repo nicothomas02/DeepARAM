@@ -1121,6 +1121,13 @@
   "R": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
+  },
+  "E": {
+   "why": "Nimbus Strike: Wukong gains 60% attack speed for 5 s at rank 5 (game files AttackSpeed, AttackSpeedDuration); the clone's share is not modeled",
+   "buff": {
+    "duration": 5,
+    "as": 0.6
+   }
   }
  },
  "Yorick": {
@@ -2521,7 +2528,12 @@
     "BaseFlatDamage": 3,
     "BasePercentHealth": 3
    },
-   "why": "Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks"
+   "why": "Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks; Twilight Assault: if the blade hit an enemy champion, those 3 attacks get 50% attack speed within 8 s (game files SteroidAS, NumEnhancedAttacks, AttackBuffDuration; assumed the blade hits a champion in a fight)",
+   "buff": {
+    "duration": 8,
+    "as": 0.5,
+    "attacks": 3
+   }
   },
   "R": {
    "skip": true,

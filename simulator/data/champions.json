@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-01T00:03:46+00:00",
+  "built_at": "2026-12-01T00:35:56+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -19638,7 +19638,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [],
+     "notes": [
+      "passive armor_total_pct 0.3 from the tooltip (kit effects)"
+     ],
      "attack_reset": true
     },
     {
@@ -19721,7 +19723,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.3
+    }
+   }
   },
   {
    "id": "Malzahar",
@@ -25029,7 +25036,10 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "passive armor_total_pct 0.16 from the tooltip (kit effects)",
+      "passive mr_total_pct 0.16 from the tooltip (kit effects)"
+     ]
     },
     {
      "slot": "E",
@@ -25172,7 +25182,13 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.16,
+     "mr_total_pct": 0.16
+    }
+   }
   },
   {
    "id": "Pyke",
@@ -29851,8 +29867,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks"
-     ]
+      "hand override: Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks; Twilight Assault: if the blade hit an enemy champion, those 3 attacks get 50% attack speed within 8 s (game files SteroidAS, NumEnhancedAttacks, AttackBuffDuration; assumed the blade hits a champion in a fight)"
+     ],
+     "buff": {
+      "duration": 8,
+      "as": 0.5,
+      "attacks": 3
+     }
     },
     {
      "slot": "W",
@@ -33565,7 +33586,8 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: Bastion shields Taric (self-cast) for 11% of max health at rank 5 (256 = 11% of base Health at 18); the parser missed the percent-health shield, so W was never cast and never charged Bravado"
+      "hand override: Bastion shields Taric (self-cast) for 11% of max health at rank 5 (256 = 11% of base Health at 18); the parser missed the percent-health shield, so W was never cast and never charged Bravado",
+      "passive armor_total_pct 0.1 from the tooltip (kit effects)"
      ],
      "shield": {
       "scaling": {
@@ -33668,6 +33690,11 @@
    ],
    "parse_quality": "partial",
    "notes": [],
+   "kit": {
+    "effects": {
+     "armor_total_pct": 0.1
+    }
+   },
    "death": {
     "act": 2.5,
     "needs_r": true
@@ -38651,7 +38678,13 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Nimbus Strike: Wukong gains 60% attack speed for 5 s at rank 5 (game files AttackSpeed, AttackSpeedDuration); the clone's share is not modeled"
+     ],
+     "buff": {
+      "duration": 5,
+      "as": 0.6
+     }
     },
     {
      "slot": "R",
