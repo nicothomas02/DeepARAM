@@ -65,6 +65,9 @@ SIM_BIN = os.path.join(SIM, "mayhem_sim")
 # teams and looks 1.4 points worse than it is, Rabadon's is bought when ahead; shrunk, spread about 0.35 points).
 # Added to an item's real gap before fitting when the file is there; keyed by item id (Mayhem copies are 120000 +).
 OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
+# The clearest of them measured, not shrunk (Nico 2026-12-01: BotRK, Randuin's, Rabadon's and the three anti-heal
+# items); they replace the shrunk value for those items.
+CLEAR_OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-clear.json")
 
 
 def results_of(summary):
@@ -120,6 +123,8 @@ def pairs(trials, extra):
     real_items = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
     real_augs = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "augments.json")))
     offsets = json.load(open(OFFSETS)) if os.path.exists(OFFSETS) else {}
+    if os.path.exists(CLEAR_OFFSETS):
+        offsets.update({k: v["offset"] for k, v in json.load(open(CLEAR_OFFSETS))["offsets"].items()})
 
     def offset(k):
         i = items[k]["id"]
