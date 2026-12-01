@@ -1176,6 +1176,7 @@ struct Proc {
     const Bag* fx = nullptr;
     double readyAt = 0;
     int counter = 0;
+    bool item = false;  // an item's (Item Haste shortens its cooldown)
 };
 
 constexpr double kDanceTail = 4.0;  // seconds the replay keeps going after the fight-ending death
@@ -1264,8 +1265,11 @@ private:
     // level ("x_l1"/"x_l18" pairs become "x"); a deque so pointers into it stay valid.
     std::deque<Bag> bags_;
     // Damage, heals, shields and crowd control set off by an event (trig_on, see TrigOn).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; bool item = false; };
     std::vector<Trig> trigs_;
+    // Item Haste (Apex Inventor) shortens every item cooldown, passives as well as actives (wiki: Haste#Item haste and its
+    // item cooldown table: Spellblade, hydras, Eclipse, Unending Despair, Heartsteel, Luden's, spell shields...).
+    double itemCd(double cd) const { return cd * 100.0 / (100.0 + get(fx_, "item_haste")); }
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
@@ -1544,8 +1548,8 @@ private:
                 const double power = get(f, "spellblade_base_ad") * 3 + get(f, "spellblade_ap") * 3;
                 if (power > bestBlade) { bestBlade = power; spellblade_ = &f; }
             }
-            if (get(f, "proc_cd") > 0) abilityProcs_.push_back({&f});
-            if (get(f, "active_cd") > 0) actives_.push_back({&f});
+            if (get(f, "proc_cd") > 0) abilityProcs_.push_back({&f, 0, 0, isItem});
+            if (get(f, "active_cd") > 0) actives_.push_back({&f, 0, 0, isItem});
             if (get(f, "missile_cd") > 0) { hasMissile_ = true; missile_.fx = &f; }
             if (get(f, "kraken_every") > 0) { hasKraken_ = true; kraken_.fx = &f; }
             if (get(f, "storm_every") > 0) { hasStorm_ = true; storm_.fx = &f; }
@@ -1555,6 +1559,7 @@ private:
             if (get(f, "trig_on") > 0) {
                 Trig tr;
                 tr.fx = &f;
+                tr.item = isItem;
                 tr.readyAt = get(f, "trig_first");
                 trigs_.push_back(std::move(tr));
             }
@@ -2181,7 +2186,7 @@ private:
                 if (!abilityRng_.chance(c.land)) continue;
                 // Veil of Warding: a spell shield blocks one enemy ability every so often.
                 if (get(fx_, "spell_shield_cd") > 0 && now >= spellShieldAt_) {
-                    spellShieldAt_ = now + get(fx_, "spell_shield_cd");
+                    spellShieldAt_ = now + itemCd(get(fx_, "spell_shield_cd"));
                     continue;
                 }
                 double dmg = incomingDps_ * e.damageWeight * c.burst * acting * (now < e.shrinkUntil ? 1.0 - shrink_ : 1.0) * focus(now) * surge(now);
@@ -2438,7 +2443,7 @@ private:
             if (!resistBoosted_ && get(fx_, "resist_boost") > 0 && now >= engageAt_ + get(fx_, "resist_boost_after", 5)) boostResists();
             // Banshee's Veil / Edge of Night: champion damage restarts a used spell shield's timer.
             if ((dps > 0 || burst > 0) && get(fx_, "spell_shield_reset") > 0 && now < spellShieldAt_)
-                spellShieldAt_ = std::max(spellShieldAt_, now + get(fx_, "spell_shield_cd"));
+                spellShieldAt_ = std::max(spellShieldAt_, now + itemCd(get(fx_, "spell_shield_cd")));
             // Death's Dance: part of the damage taken is stored and comes in evenly over a few seconds.
             double bleed = 0;
             for (const auto& [end, rate] : delayed_) bleed += rate * std::clamp(end - (now - dt), 0.0, dt);
@@ -3256,7 +3261,7 @@ private:
         if (!first) return;
         for (auto& p : abilityProcs_) {
             if (t_ < p.readyAt || !e->alive) continue;
-            p.readyAt = t_ + get(*p.fx, "proc_cd");
+            p.readyAt = t_ + (p.item ? itemCd(get(*p.fx, "proc_cd")) : get(*p.fx, "proc_cd"));
             const double dmg = (get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_) * itemProcScale_;
             const int extra = static_cast<int>(get(*p.fx, "proc_targets", 1)) - 1;
             std::vector<Enemy*> others;
@@ -3739,7 +3744,7 @@ private:
         if (get(fx_, "sky_cd") > 0 && t_ >= e->skyAt) {
             sky = true;
             // Upgrade Sundered Sky shortens the per-target cooldown (sky_cd_cut: 10 s -> 5 s).
-            e->skyAt = t_ + std::max(0.5, get(fx_, "sky_cd") - get(fx_, "sky_cd_cut"));
+            e->skyAt = t_ + itemCd(std::max(0.5, get(fx_, "sky_cd") - get(fx_, "sky_cd_cut")));
             if (!crit) { crit = true; hitMult = 1.0 + get(fx_, "sky_crit") * (critMult - 1.0); }
         }
         if (barrageLeft_ > 0 && t_ <= barrageUntil_) {
@@ -3825,7 +3830,7 @@ private:
         }
         // Heartsteel: a charged attack per target, on its own per-target cooldown.
         if (get(fx_, "heartsteel_cd") > 0 && t_ >= e->heartsteelAt && e->alive) {
-            e->heartsteelAt = t_ + get(fx_, "heartsteel_cd");
+            e->heartsteelAt = t_ + itemCd(get(fx_, "heartsteel_cd"));
             deal(e, get(fx_, "heartsteel_flat") + get(fx_, "heartsteel_own_hp") * maxHp_, DamageType::Physical, SrcItems, false, FxHeartsteel);
         }
 
@@ -3843,7 +3848,7 @@ private:
             if (bladeHeal > 0) heal(bladeHeal * hsp_);
             if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
             spellbladeArmed_ = false;
-            spellbladeReady_ = t_ + get(f, "spellblade_cd");
+            spellbladeReady_ = t_ + itemCd(get(f, "spellblade_cd"));
         }
         // Mercy's Strike: the attack after the bound cast deals a share of the target's max Health (more with heal and
         // shield power) as magic damage. Its 300 range and 75% attack speed for that attack are not modeled.
@@ -3902,7 +3907,7 @@ private:
             if (t_ >= flurryReady_) {
                 if (flurryUntil_ < t_) tempAs_ += get(fx_, "flurry_as");
                 flurryUntil_ = t_ + get(fx_, "flurry_duration");
-                flurryReady_ = t_ + get(fx_, "flurry_cd");
+                flurryReady_ = t_ + itemCd(get(fx_, "flurry_cd"));
             } else {
                 flurryReady_ -= crit ? get(fx_, "flurry_cdr_crit") : get(fx_, "flurry_cdr_hit");
             }
@@ -3927,13 +3932,13 @@ private:
     // Item passives on casting your ultimate: Experimental Hexplate's Overdrive, Fiendhunter Bolts' Opening Barrage.
     void itemUltimate() {
         if (get(fx_, "overdrive_as") > 0 && t_ >= overdriveReady_) {
-            overdriveReady_ = t_ + get(fx_, "overdrive_cd");
+            overdriveReady_ = t_ + itemCd(get(fx_, "overdrive_cd"));
             if (overdriveUntil_ < t_) tempAs_ += get(fx_, "overdrive_as");
             overdriveUntil_ = t_ + get(fx_, "overdrive_duration");
             updateAs();
         }
         if (get(fx_, "barrage_attacks") > 0 && t_ >= barrageReady_) {
-            barrageReady_ = t_ + get(fx_, "barrage_cd");
+            barrageReady_ = t_ + itemCd(get(fx_, "barrage_cd"));
             if (barrageLeft_ > 0) endBarrage();
             barrageLeft_ = static_cast<int>(get(fx_, "barrage_attacks"));
             barrageUntil_ = t_ + get(fx_, "barrage_duration", 8);
@@ -3948,7 +3953,7 @@ private:
         if (!hasEclipse_ || !e->alive || t_ < eclipse_.readyAt) return;
         const Bag& f = *eclipse_.fx;
         if (e->eclipseHitAt >= 0 && t_ - e->eclipseHitAt <= get(f, "maxhp_proc_window", 2) && instance != e->eclipseCast) {
-            eclipse_.readyAt = t_ + get(f, "maxhp_proc_cd");
+            eclipse_.readyAt = t_ + itemCd(get(f, "maxhp_proc_cd"));
             e->eclipseHitAt = -1;
             deal(e, get(f, "maxhp_proc") * e->maxHp, DamageType::Physical, SrcItems, false, FxEclipse);
             addShield((get(f, "proc_shield_flat") + get(f, "proc_shield_bonus_ad") * bonusAd_) *
@@ -4138,10 +4143,14 @@ private:
         if (until <= auraClock_) return;
         const double dt = until - auraClock_;
         auraClock_ = until;
-        // Unending Despair: drains bonus Health from everyone in range on a short cooldown.
-        if (get(fx_, "drain_cd") > 0)
+        // Unending Despair: drains bonus Health from everyone in range on a short cooldown, and heals you for a
+        // multiple of what it drained (item bin HealMultiplier, 250%).
+        if (get(fx_, "drain_cd") > 0) {
+            double drained = 0;
             for (Enemy* e : near(me_, get(fx_, "drain_range")))
-                deal(e, get(fx_, "drain_bonus_hp") * bonusHp_ / get(fx_, "drain_cd") * dt, DamageType::Magic, SrcItems, false, FxDrain);
+                drained += deal(e, get(fx_, "drain_bonus_hp") * bonusHp_ / itemCd(get(fx_, "drain_cd")) * dt, DamageType::Magic, SrcItems, false, FxDrain);
+            if (drained > 0 && get(fx_, "drain_heal") > 0) heal(drained * get(fx_, "drain_heal"));
+        }
         tickPet(until);
         if (auraDps_ <= 0 && auraHits_.empty()) return;
         // Auras burn whoever stands close: item auras (Sunfire) reach 325, ability
@@ -4331,7 +4340,7 @@ private:
         if (get(f, "trig_ult") > 0 && curSlot_ != 'R') return false;  // Malignance's Hatefog: ultimate damage only
         if (++tr.counter < static_cast<int>(get(f, "trig_every", 1))) return false;
         tr.counter = 0;
-        ready = t_ + get(f, "trig_cd");
+        ready = t_ + (tr.item ? itemCd(get(f, "trig_cd")) : get(f, "trig_cd"));
         scale *= get(f, "trig_scale", 1.0) * get(f, "trig_chance", 1.0) * (ranged_ ? get(f, "trig_ranged", 1.0) : 1.0);
         if (get(f, "trig_chance_crit") > 0) scale *= std::min(1.0, crit_);  // Salvage the Wreckage: crit chance odds
         std::vector<Enemy*> hit;
@@ -4385,7 +4394,7 @@ private:
         if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
                                   get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
         if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
-            ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
+            ready = t_ + (tr.item ? itemCd(1.0) : 1.0) * std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
@@ -5327,7 +5336,7 @@ Result Fight::run() {
         for (auto& p : actives_) {
             if (t_ >= p.readyAt && hasPrimary() && distTo(P()) <= 700) {
                 const Bag& f = *p.fx;
-                p.readyAt = t_ + get(f, "active_cd") * 100.0 / (100.0 + get(fx_, "item_haste"));
+                p.readyAt = t_ + itemCd(get(f, "active_cd"));
                 deal(&P(), get(f, "active_flat") + get(f, "active_ap") * ap_, DamageType::Magic, SrcItems, false, FxActive);
                 // Redemption's Intervention: a share of max Health as true damage to enemy champions in the circle.
                 if (get(f, "active_max_hp_true") > 0) {

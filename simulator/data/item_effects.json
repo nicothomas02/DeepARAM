@@ -91,7 +91,7 @@
   "2504": {"key": "kaenic", "roles": ["tank"], "effects": {"magic_shield_own_hp": 0.15}, "note": "Rookern: a 15% max Health shield against magic damage at the start of the fight (counted as its magic share)"},
   "3065": {"key": "spirit_visage", "roles": ["tank"], "effects": {"healing_received": 0.25}, "confidence": "likely"},
   "4401": {"key": "force_of_nature", "roles": ["tank"]},
-  "2502": {"key": "unending_despair", "roles": ["tank"], "effects": {"drain_bonus_hp": 0.03, "drain_cd": 4, "drain_range": 650}},
+  "2502": {"key": "unending_despair", "roles": ["tank"], "effects": {"drain_bonus_hp": 0.03, "drain_cd": 4, "drain_range": 650, "drain_heal": 2.5}},
   "6662": {"key": "iceborn", "roles": ["tank"], "effects": {"spellblade_base_ad": 1.5, "spellblade_cd": 1.5}},
   "3110": {"key": "frozen_heart", "roles": ["tank"]},
   "8020": {"key": "abyssal_mask", "roles": ["tank"], "effects": {"magic_amp": 0.12}, "note": "Abyssal Mask's Unmake: enemies near you take 12% more magic damage (from anyone; your allies' share is ally_amp)"},

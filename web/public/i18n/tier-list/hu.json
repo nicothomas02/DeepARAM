@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Aszerint rangsorolva, hogy valódi meccseken milyen gyakran éri el egy hős sebzése az ellenfeleket, mielőtt meghalnak. A Kígyófog csak fizikai sebzésű hősöket számol, és a közelharci hősök jobban csökkentik a pajzsokat (50% a 35%-kal szemben).",
  "Add your teammates above to see who should build them.": "Add hozzá fent a csapattársaidat, hogy lásd, ki vegye meg őket.",
  "Draw Your Sword makes a ranged champion count as melee.": "A Ránts kardot a távolsági hőst közelharcivá teszi.",
- "Fun builds": "Szórakoztató buildek"
+ "Fun builds": "Szórakoztató buildek",
+ "Augment items": "Bővítés-tárgyak",
+ "More": "Továbbiak"
 }

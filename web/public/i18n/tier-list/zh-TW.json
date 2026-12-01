@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "依真實對戰中每位英雄的傷害在敵人陣亡前命中他們的頻率排序。巨蛇鋒牙只計算物理傷害英雄，近戰英雄削減護盾更多（50% 對 35%）。",
  "Add your teammates above to see who should build them.": "在上方加入你的隊友，即可看到誰該出。",
  "Draw Your Sword makes a ranged champion count as melee.": "拔劍吧會讓遠程英雄算作近戰。",
- "Fun builds": "娛樂出裝"
+ "Fun builds": "娛樂出裝",
+ "Augment items": "強化裝備",
+ "More": "更多"
 }

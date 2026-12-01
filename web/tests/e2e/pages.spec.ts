@@ -24,6 +24,10 @@ const PAGES = [
   "/tier-list?tab=items",
   "/tier-list?tab=items&itag=crit,as",
   "/tier-list?tag=Mage,Poke",
+  // Augment items (Apex Inventor first) and a tab from the row's More list.
+  "/tier-list?tab=augment-items",
+  "/tier-list?tab=headliners",
+  "/augments/apex-inventor",
   "/account",
   "/privacy",
   "/terms",
@@ -156,9 +160,9 @@ test("clicking a champion on the Tier List opens its page, with no favorites or 
 });
 
 test("a link to the Tier List's last tab shows that tab in the tab row", async ({ page }) => {
-  // Items is the last tab while the Simulator-made Weapon of Destiny and Pentakill tabs are off (lib/sim-policy.ts).
-  await page.goto("/tier-list?tab=items");
-  const tab = page.getByRole("tab", { name: "Items" });
+  // Augment items is the last tab in the row; the smaller tabs sit behind More after it (Nico 2026-11-30).
+  await page.goto("/tier-list?tab=augment-items");
+  const tab = page.getByRole("tab", { name: "Augment items", exact: true });
   await expect(tab).toHaveAttribute("aria-selected", "true");
   // On phones the row scrolls sideways: the open tab must be inside its visible part.
   await expect
@@ -167,6 +171,33 @@ test("a link to the Tier List's last tab shows that tab in the tab row", async (
       return !!t && !!row && t.x >= row.x - 1 && t.x + t.width <= row.x + row.width + 1;
     })
     .toBe(true);
+});
+
+test("the Tier List's smaller tabs open from its More list, which then names the open tab", async ({ page }) => {
+  // Nico 2026-11-30: small tabs under a More menu; Augment items stays in the row.
+  await page.goto("/tier-list");
+  await expect(page.getByRole("tab", { name: "Augment items" })).toBeVisible();
+  const more = page.locator("#tab-more");
+  await expect(more).toHaveText(/More/);
+  await more.click();
+  await page.locator(".subtab-menu").getByRole("button", { name: "Headliners" }).click();
+  await expect(page).toHaveURL(/tab=headliners/);
+  await expect(more).toHaveAttribute("aria-selected", "true");
+  await expect(more).toHaveText(/Headliners/);
+  await expect(page.locator("#panel-headliners")).toBeVisible();
+});
+
+test("Augment items opens on Apex Inventor and switches augment from its picker", async ({ page }) => {
+  await page.goto("/tier-list?tab=augment-items");
+  const panel = page.locator("#panel-augment-items");
+  const pick = panel.locator(".ai-pick select");
+  await expect(pick.locator("option:checked")).toHaveText("Apex Inventor");
+  await expect(panel.locator(".data-table tbody tr").first()).toBeVisible();
+  const other = (await pick.locator("option").count()) > 1 ? await pick.locator("option").nth(1).getAttribute("value") : null;
+  if (other) {
+    await pick.selectOption(other);
+    await expect(page).toHaveURL(new RegExp(`aug=${other}`));
+  }
 });
 
 test("the Tier List shows every stat in one table, extra columns folded behind More columns", async ({ page }) => {

@@ -2482,6 +2482,7 @@ html[data-device="mobile"] .site-header-inner {
 }
 
 /* The skill-bracket picker beside the patch range (components/ChampionTiers.tsx), styled like the patch dropdown. */
+.ai-pick select,
 .patch-bracket select {
   padding: 0.35rem 0.6rem;
   border: 1px solid var(--line);
@@ -2772,6 +2773,32 @@ html[data-motion="reduce"] *::after {
 .nav-menu b {
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* The in-page tabs' More list (components/SubTabs.tsx) reuses the header menu's card. */
+.subtab-list .subtab-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.subtab-list .subtab-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.subtab-menu button {
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: calc(var(--r) - 4px);
+  background: none;
+  color: var(--fg);
+  text-align: start;
+  cursor: pointer;
+}
+
+.subtab-menu button:hover,
+.subtab-menu button[aria-current="page"] {
+  background: var(--raised);
 }
 
 .nav-menu span {
@@ -5904,6 +5931,7 @@ html[dir="rtl"] .rank-v {
   .arch-filter .arch-tag,
   .patch-pick-presets button,
   .patch-pick summary,
+  .ai-pick select,
   .patch-bracket select,
   .data-table.fit > .table-tools > * {
     min-height: 44px;

@@ -657,3 +657,38 @@ def test_team_resist_cuts_are_reported_for_allies(run_json):
     assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
     assert amp("Gwen", "sorcerers,nashors,malignance") > 0
     assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.02
+
+
+# Item Haste (Apex Inventor, 100) shortens every item cooldown, passives as well as actives (wiki Haste#Item haste and
+# its item cooldown table); before, only actives used it. Unending Despair heals for 250% of what it drains (item bin
+# HealMultiplier), which wasn't modeled. Thread "Prepare Augment items tier list", 2026-12-01.
+MUNDO = ["--champ", "DrMundo", "--trials", "200", "--seed", "7", "--threads", "1", "--json"]
+
+
+def test_item_haste_shortens_unending_despairs_drain(run_json):
+    base = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair"]))
+    haste = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair", "--augs", "apex_inventor"]))
+    assert haste["healing"] > base["healing"], (base["healing"], haste["healing"])
+    assert haste["damage_per_fight"] > base["damage_per_fight"]
+
+
+def test_unending_despair_heals_from_its_drain(run_json):
+    with_ud = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,unending_despair"]))
+    without = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage"]))
+    # Spirit Visage raises healing received by 25%; the drain's own heal still puts Unending Despair close to it.
+    assert with_ud["healing"] > 0.85 * without["healing"]
+
+
+def test_item_haste_leaves_items_without_cooldowns_alone(run_json):
+    # Warmog's and Spirit Visage have no cooldown: Apex Inventor changes nothing for a build of only those.
+    base = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage"]))
+    haste = summary(run_json("mayhem_sim", MUNDO + ["--items", "plated,warmogs,spirit_visage", "--augs", "apex_inventor"]))
+    assert haste["damage_per_fight"] == base["damage_per_fight"] and haste["healing"] == base["healing"]
+
+
+def test_item_haste_shortens_spellblade(run_json):
+    args = ["--champ", "Ezreal", "--items", "lich_bane", "--trials", "200", "--seed", "7", "--threads", "1", "--json",
+            "--set", DUMMIES]
+    base = summary(run_json("mayhem_sim", args))
+    haste = summary(run_json("mayhem_sim", args + ["--augs", "apex_inventor"]))
+    assert haste["damage_per_fight"] > base["damage_per_fight"]

@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Κατάταξη με βάση πόσο συχνά η ζημιά κάθε πρωταθλητή φτάνει τους αντιπάλους πριν πεθάνουν, σε πραγματικά παιχνίδια. Το Δόντι του Ερπετού μετρά μόνο πρωταθλητές φυσικής ζημιάς, και οι πρωταθλητές μάχης σώμα με σώμα μειώνουν περισσότερο τις ασπίδες (50% έναντι 35%).",
  "Add your teammates above to see who should build them.": "Πρόσθεσε τους συμπαίκτες σου παραπάνω για να δεις ποιος πρέπει να τα αγοράσει.",
  "Draw Your Sword makes a ranged champion count as melee.": "Το «Τράβα Το Σπαθί Σου» κάνει έναν πρωταθλητή εξ αποστάσεως να μετράει ως πρωταθλητής εξ επαφής.",
- "Fun builds": "Builds για πλάκα"
+ "Fun builds": "Builds για πλάκα",
+ "Augment items": "Αντικείμενα βελτιώσεων",
+ "More": "Περισσότερα"
 }
