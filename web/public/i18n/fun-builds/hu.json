@@ -37,5 +37,5 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "Minden játékstílus legjobb buildje a szimulátorban, a hős megszokott játékstílusával összevetve. Mindkettő megkapja a legjobb tárgyait, augmentjeit és két statüllőt. Legjobb párharcok: az ellenfél csapatainak az az 5%-a, amely a legjobban fekszik a buildnek.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Metán kívüli buildek, amelyek átlagosan veszítenek, de a megfelelő augmentekkel, üllőkkel és ellenfelekkel elérik vagy legyőzik a megszokott build legjobb formáját. Legjobb párharcok: az ellenfél csapatainak az az 5%-a, amely a legjobban fekszik a buildnek.",
  "Not compared": "Nincs összevetve",
- "The usual build mixes playstyles, so there is nothing like for like to compare with": "A megszokott build több játékstílust kever, így nincs mivel egyenértékűen összevetni"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "A szimulátor nem tudja ugyanígy finomhangolni a megszokott buildet, így nincs mivel egyenértékűen összevetni"
 }

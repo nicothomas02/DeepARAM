@@ -56,7 +56,7 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
       <div className="fb-nums">
         {unrated ? (
           <small>
-            <T ns={NS}>The usual build mixes playstyles, so there is nothing like for like to compare with</T>
+            <T ns={NS}>The Simulator can&apos;t tune the usual build the same way, so there is nothing like for like to compare with</T>
           </small>
         ) : tech ? (
           <small>
@@ -78,7 +78,7 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
             </span>
           </>
         )}
-        {s.cues.length > 0 && (
+        {!unrated && s.cues.length > 0 && (
           <small className="fb-cue">
             <T ns={NS}>Best against</T>{" "}
             {s.cues.map((c, i) => (

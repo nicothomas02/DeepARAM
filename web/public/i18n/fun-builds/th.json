@@ -37,5 +37,5 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "บิลด์ที่ดีที่สุดของแต่ละสไตล์การเล่นในตัวจำลอง เทียบกับสไตล์การเล่นปกติของแชมเปี้ยน ทั้งสองได้ไอเท็มและออคเมนต์ที่ดีที่สุดและทั่งค่าสถานะสองอัน แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "บิลด์นอกเมตาที่โดยเฉลี่ยแพ้ แต่ถ้าได้ออคเมนต์ ทั่ง และทีมศัตรูที่ใช่ จะเท่าหรือชนะบิลด์ปกติในรูปแบบที่ดีที่สุด แมตช์อัพที่ดีที่สุด: 5% ของทีมศัตรูที่เข้าทางบิลด์มากที่สุด",
  "Not compared": "ไม่ได้เปรียบเทียบ",
- "The usual build mixes playstyles, so there is nothing like for like to compare with": "บิลด์ปกติผสมหลายสไตล์การเล่น จึงไม่มีสิ่งที่เทียบกันได้อย่างเท่าเทียม"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "ตัวจำลองปรับบิลด์ปกติแบบเดียวกันไม่ได้ จึงไม่มีสิ่งที่เทียบกันได้อย่างเท่าเทียม"
 }

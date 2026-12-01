@@ -37,5 +37,5 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "Лучшая сборка каждого стиля игры в симуляторе в сравнении с обычным стилем игры чемпиона. Обе получают лучшие предметы, аугменты и две наковальни характеристик. Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Сборки вне меты, которые в среднем проигрывают, но с нужными аугментами, наковальнями и противниками догоняют или обгоняют обычную сборку в её лучшем виде. Лучшие матчапы: 5% вражеских команд, против которых сборка сильнее всего.",
  "Not compared": "Без сравнения",
- "The usual build mixes playstyles, so there is nothing like for like to compare with": "Обычная сборка смешивает стили игры, поэтому сравнить не с чем на равных"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "Симулятор не может так же настроить обычную сборку, поэтому сравнить не с чем на равных"
 }
