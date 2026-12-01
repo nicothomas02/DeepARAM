@@ -378,6 +378,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules) {
                 if (v.isNumber()) ab.buffStats[k] = v.asNumber();
         }
         ab.toTerrain = a["to_terrain"].asBool(false);
+        ab.procModifierBug = a["on_attack_modifier_bug"].asBool(false);
 
         // Which tooltip numbers count: the first main number fully, repeats of the
         // same formula fully (e.g. Ahri Q out and back), other numbers at
@@ -1221,6 +1222,7 @@ private:
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
     Vec castFrom_{};  // where the current cast started
+    double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
     std::vector<std::pair<double, const Ability*>> buffs_;
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
@@ -3088,7 +3090,7 @@ private:
         if (burnDur > 0 && e->alive && t_ >= e->burnUntil) {
             const double perSec = get(fx_, "burn_max_hp") * e->maxHp + get(fx_, "burn_flat") + get(fx_, "burn_ap") * ap_;
             e->burnUntil = t_ + burnDur;
-            deal(e, perSec * burnDur, DamageType::Magic, SrcItems, false, FxBurn);
+            deal(e, perSec * burnDur * itemProcScale_, DamageType::Magic, SrcItems, false, FxBurn);
         }
         // Infernal Conduit: a stacking burn that also shortens basic ability cooldowns.
         const double conduitDur = get(fx_, "conduit_duration");
@@ -3101,7 +3103,7 @@ private:
         for (auto& p : abilityProcs_) {
             if (t_ < p.readyAt || !e->alive) continue;
             p.readyAt = t_ + get(*p.fx, "proc_cd");
-            const double dmg = get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_;
+            const double dmg = (get(*p.fx, "proc_flat") + get(*p.fx, "proc_ap") * ap_) * itemProcScale_;
             const int extra = static_cast<int>(get(*p.fx, "proc_targets", 1)) - 1;
             std::vector<Enemy*> others;
             for (Enemy* s : near(e->pos, 600, e))
@@ -3320,7 +3322,11 @@ private:
                     }
                 }
             }
+            // Death Lotus (live bug, League wiki): its on-attack modifier also cuts the item effects its damage sets
+            // off (Luden's, Liandry's, Blackfire, Alternator), to the daggers' on-hit effectiveness.
+            itemProcScale_ = a.procModifierBug && a.appliesOnHit ? a.onHitEff : 1.0;
             onAbilityDamage(e, first);
+            itemProcScale_ = 1.0;
             if (!a.hits.empty() && e->alive) {
                 eclipseHit(e, instance);
                 if (energize_ >= 100)  // Voltaic Cyclosword's Galvanize: ability damage sets off Energized effects

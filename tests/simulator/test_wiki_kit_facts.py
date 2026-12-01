@@ -295,3 +295,24 @@ def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
     a = [t for t in attacks if t >= e_cast][:4]
     gaps = [y - x for x, y in zip(a, a[1:])]
     assert len(gaps) == 3 and max(gaps[:2]) < 0.8 * gaps[2], gaps
+
+
+def test_death_lotus_bug_cuts_item_procs(run_sim, tmp_path):
+    """Live League bug (wiki Death Lotus notes): the daggers' on-attack modifier also cuts the item effects their
+    damage sets off (Luden's, Liandry's). With the bug modeled, Katarina's item damage is lower than without it."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    nobug = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", nobug)
+    champs = json.loads((nobug / "champions.json").read_text())
+    kat = next(c for c in champs["champions"] if c["id"] == "Katarina")
+    r = next(a for a in kat["abilities"] if a["slot"] == "R")
+    assert r["on_attack_modifier_bug"] is True
+    r["on_attack_modifier_bug"] = False
+    (nobug / "champions.json").write_text(json.dumps(champs))
+    share = {}
+    for label, extra in (("bug", []), ("nobug", ["--game-data", str(nobug)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Katarina", "--items", "ludens,liandrys,rabadons", "--set",
+                                            "team_size=5", "--trials", "200", "--seed", "1", "--json"], check=True)
+        share[label] = json.loads(out.stdout)["builds"][0]["summary"]["share_by_source"]["Items and augments"]
+    assert share["bug"] < share["nobug"]
