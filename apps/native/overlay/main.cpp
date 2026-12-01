@@ -326,6 +326,7 @@ void worker() {
     else pending_flag = f.dump();  // flags live in a game's folder: the next game's
 #endif
   };
+  std::string stale_said;  // the served engine version last reported as newer than the built-in one
   auto choose_impl = [&]() {
     bool use = js_live && js_ver == native_ver && !native_bad;
     std::string detail, e3;
@@ -337,8 +338,32 @@ void worker() {
         return;
       }
     }
+    const bool was_native = host.native_on();
     host.set_native(use);
     log_impl(detail.empty() ? "" : ",\"check\":" + detail);
+    // The site's engine moved past the one built in (every engine merge does): JavaScript runs, right but heavier,
+    // until the overlay is rebuilt. Said once per served version, and flagged in the owner build, so the after-game
+    // check sees it.
+    if (!use && !native_bad && js_live && js_ver != native_ver && stale_said != js_ver) {
+      stale_said = js_ver;
+      PROCESS_MEMORY_COUNTERS pm{};
+      GetProcessMemoryInfo(GetCurrentProcess(), &pm, sizeof(pm));
+      char mb[32];
+      snprintf(mb, sizeof(mb), "%.1f", pm.WorkingSetSize / 1048576.0);
+      g_logs.line("app.jsonl", "\"engine_impl_switch\":{\"from\":" + jstr(was_native ? "native" : "js") +
+                                   ",\"to\":\"js\",\"native\":" + jstr(native_ver) + ",\"served\":" + jstr(js_ver) +
+                                   ",\"mem_mb\":" + mb + "}");
+#ifdef DEEPARAM_OWNER
+      nlohmann::json f = {
+          {"at", std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()},
+          {"gameId", nullptr}, {"t", nullptr}, {"kind", "new_situation"}, {"what", "engine_stale"},
+          {"champ", ""}, {"augments", nlohmann::json::array()}, {"items", nlohmann::json::array()},
+          {"expected", native_ver}, {"seen", js_ver},
+          {"note", "the site's engine is newer than the overlay's built-in one; JavaScript runs until a rebuild"}};
+      if (was_in_game) g_logs.raw("flags.jsonl", f.dump());
+      else pending_flag = f.dump();
+#endif
+    }
   };
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
