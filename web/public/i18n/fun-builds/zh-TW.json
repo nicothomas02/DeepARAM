@@ -35,5 +35,7 @@
  "More playstyles": "更多玩法",
  "Projected": "預測",
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "每種玩法在模擬器中的最佳出裝，與該英雄的常規玩法比較。兩者都配上最佳裝備、強化與兩個屬性鐵砧。最佳對局：最適合該出裝的5%敵方陣容。",
- "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "平均會輸、但配上合適的強化、鐵砧與敵方陣容後能追平或超越常規出裝最佳狀態的非主流出裝。最佳對局：最適合該出裝的5%敵方陣容。"
+ "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "平均會輸、但配上合適的強化、鐵砧與敵方陣容後能追平或超越常規出裝最佳狀態的非主流出裝。最佳對局：最適合該出裝的5%敵方陣容。",
+ "Not compared": "未比較",
+ "The usual build mixes playstyles, so there is nothing like for like to compare with": "常規出裝混合了多種玩法，沒有同等條件的比較對象"
 }

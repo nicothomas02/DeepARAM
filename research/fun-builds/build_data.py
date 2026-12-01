@@ -37,6 +37,8 @@ def main():
         usual = d["builds"]["usual"]["items"]
         ref = d.get("reference", "usual_best")
         ub = d["builds"][ref]
+        # No searched style matches the usual build (enchanters, and usual builds that mix playstyles): the comparison
+        # would be searched items against untuned mixed ones, so those styles are shown without a verdict ("unrated").
         rows = []
         for k, b in d["builds"].items():
             st = b.get("vs_usual_best")
@@ -45,7 +47,7 @@ def main():
             same = len(set(b["items"][1:]) & set(usual[1:]))
             rows.append({"style": k.split(":", 1)[1], "items": [item_id(x) for x in b["items"]], "augments": [aug_id(x) for x in b["augments"]],
                          "anvils": [STAT[x] for x in b["anvils"]], "mean": round(st["mean"], 1), "best": round(st["p95"], 1),
-                         "bestLow": round(st["p95_lo"], 1), "wins": round(st["win_share"], 3), "verdict": b.get("verdict", "").split(", ")[0],
+                         "bestLow": round(st["p95_lo"], 1), "wins": round(st["win_share"], 3), "verdict": b.get("verdict", "").split(", ")[0] if d.get("own_style") else "unrated",
                          "flags": [x for x in b.get("verdict", "").split(", ")[1:]], "cues": cues(st), "usual": same >= 4 or k == d.get("own_style"),
                          "rare": [item_id(x) for x in b["items"][1:] if b["item_share"].get(x, 0) < 0.01]})
         rows.sort(key=lambda r: -r["best"])

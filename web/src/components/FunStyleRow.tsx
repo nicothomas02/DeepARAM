@@ -12,6 +12,7 @@ const VERDICT: Record<string, string> = {
   close: "Close at its best",
   behind: "Behind even at its best",
   tech: "Simulator rates it higher",
+  unrated: "Not compared",
 };
 
 function Icons({ list, kind }: { list: Icon[]; kind: "items" | "augments" }) {
@@ -26,6 +27,7 @@ function Icons({ list, kind }: { list: Icon[]; kind: "items" | "augments" }) {
 
 export default function FunStyleRow({ s }: { s: FunStyle }) {
   const tech = s.verdict === "tech";
+  const unrated = s.verdict === "unrated";
   return (
     <div className="fb-row" data-verdict={s.verdict}>
       <div className="fb-name">
@@ -52,7 +54,11 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
         )}
       </div>
       <div className="fb-nums">
-        {tech ? (
+        {unrated ? (
+          <small>
+            <T ns={NS}>The usual build mixes playstyles, so there is nothing like for like to compare with</T>
+          </small>
+        ) : tech ? (
           <small>
             <T ns={NS}>Above the usual build in the simulator, not yet in real games</T>
           </small>

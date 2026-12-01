@@ -35,7 +35,9 @@ writes `out/CHAMP.json` and prints one line per build. Estimated (simulator, Rea
 
 Verdicts: `tech` (ahead on average in 80%+ of matchups: a Tier List Tech question that needs real games), `high-ceiling`
 (behind on average, the ceiling's lower bound clears the noise floor), `close` (its best reaches the usual best within
-noise), `behind`. `theme unused`: the theme augments add less than the noise floor.
+noise), `behind`. `theme unused`: the theme augments add less than the noise floor. On the site (build_data.py),
+champions whose usual build matches no searched style (enchanters; usual builds that mix playstyles, 21 champions in the
+2026-11-30 run) get `unrated`: their styles are shown with no numbers.
 
 ## First results (prototype, against the usual items)
 

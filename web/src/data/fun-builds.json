@@ -52,7 +52,7 @@
      "best": 94.1,
      "bestLow": 87.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -84,7 +84,7 @@
      "best": 49.1,
      "bestLow": 44.2,
      "wins": 0.983,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -120,7 +120,7 @@
      "best": 42.5,
      "bestLow": 37.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -154,7 +154,7 @@
      "best": 13.6,
      "bestLow": 11.9,
      "wins": 0.367,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -190,7 +190,7 @@
      "best": 7.2,
      "bestLow": 4.7,
      "wins": 0.15,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -228,7 +228,7 @@
      "best": -1.2,
      "bestLow": -3.6,
      "wins": 0.033,
-     "verdict": "close",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -2252,7 +2252,7 @@
      "best": 241.4,
      "bestLow": 230.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -2284,7 +2284,7 @@
      "best": 143.6,
      "bestLow": 137.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -2320,7 +2320,7 @@
      "best": 133.7,
      "bestLow": 128.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -2356,7 +2356,7 @@
      "best": 130.3,
      "bestLow": 123.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -2388,7 +2388,7 @@
      "best": 95.6,
      "bestLow": 90.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -2424,7 +2424,7 @@
      "best": 44.7,
      "bestLow": 42.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8303,7 +8303,7 @@
      "best": 51.6,
      "bestLow": 42.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8339,7 +8339,7 @@
      "best": 42.7,
      "bestLow": 36.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8373,7 +8373,7 @@
      "best": 30.6,
      "bestLow": 28.1,
      "wins": 0.85,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr",
@@ -8406,7 +8406,7 @@
      "best": 30.6,
      "bestLow": 26.1,
      "wins": 0.883,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8441,7 +8441,7 @@
      "best": 24.0,
      "bestLow": 21.7,
      "wins": 0.8,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8477,7 +8477,7 @@
      "best": -15.4,
      "bestLow": -15.8,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -8543,7 +8543,7 @@
      "best": 39.7,
      "bestLow": 38.4,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -8579,7 +8579,7 @@
      "best": 28.9,
      "bestLow": 26.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8613,7 +8613,7 @@
      "best": 25.1,
      "bestLow": 22.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -8648,7 +8648,7 @@
      "best": 25.1,
      "bestLow": 23.2,
      "wins": 0.983,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -8684,7 +8684,7 @@
      "best": 16.1,
      "bestLow": 13.2,
      "wins": 0.783,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -8719,7 +8719,7 @@
      "best": 4.9,
      "bestLow": 3.6,
      "wins": 0.35,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -10318,7 +10318,7 @@
      "best": 52.5,
      "bestLow": 49.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -10353,7 +10353,7 @@
      "best": 47.7,
      "bestLow": 44.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -10385,7 +10385,7 @@
      "best": 46.3,
      "bestLow": 43.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -10422,7 +10422,7 @@
      "best": 34.7,
      "bestLow": 33.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr"
@@ -10457,7 +10457,7 @@
      "best": 7.1,
      "bestLow": 5.5,
      "wins": 0.4,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -10489,7 +10489,7 @@
      "best": -6.2,
      "bestLow": -7.1,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -10555,7 +10555,7 @@
      "best": 148.4,
      "bestLow": 146.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -10592,7 +10592,7 @@
      "best": 142.8,
      "bestLow": 135.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -10628,7 +10628,7 @@
      "best": 125.7,
      "bestLow": 124.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-armor"
@@ -10663,7 +10663,7 @@
      "best": 82.7,
      "bestLow": 81.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -10698,7 +10698,7 @@
      "best": 81.1,
      "bestLow": 78.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -10733,7 +10733,7 @@
      "best": 75.0,
      "bestLow": 73.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-armor"
@@ -10797,7 +10797,7 @@
      "best": 180.3,
      "bestLow": 179.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -10831,7 +10831,7 @@
      "best": 63.8,
      "bestLow": 57.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ap-heavy"
@@ -10868,7 +10868,7 @@
      "best": 62.5,
      "bestLow": 53.7,
      "wins": 0.933,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -10906,7 +10906,7 @@
      "best": 53.4,
      "bestLow": 47.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -10942,7 +10942,7 @@
      "best": 15.1,
      "bestLow": 13.4,
      "wins": 0.85,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -10980,7 +10980,7 @@
      "best": -11.0,
      "bestLow": -11.8,
      "wins": 0.0,
-     "verdict": "close",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -16629,7 +16629,7 @@
      "best": 164.3,
      "bestLow": 158.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -16667,7 +16667,7 @@
      "best": 110.6,
      "bestLow": 109.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -16705,7 +16705,7 @@
      "best": 61.2,
      "bestLow": 59.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -16743,7 +16743,7 @@
      "best": 59.3,
      "bestLow": 54.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -16779,7 +16779,7 @@
      "best": 46.6,
      "bestLow": 39.2,
      "wins": 0.967,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -16819,7 +16819,7 @@
      "best": 21.9,
      "bestLow": 18.7,
      "wins": 0.75,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -18204,7 +18204,7 @@
      "best": 171.2,
      "bestLow": 162.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18237,7 +18237,7 @@
      "best": 141.8,
      "bestLow": 132.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -18273,7 +18273,7 @@
      "best": 125.1,
      "bestLow": 111.0,
      "wins": 0.983,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -18312,7 +18312,7 @@
      "best": 72.8,
      "bestLow": 69.7,
      "wins": 0.983,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18348,7 +18348,7 @@
      "best": 71.8,
      "bestLow": 63.2,
      "wins": 0.95,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -18385,7 +18385,7 @@
      "best": 31.6,
      "bestLow": 27.9,
      "wins": 0.617,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18655,7 +18655,7 @@
      "best": 199.2,
      "bestLow": 182.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18691,7 +18691,7 @@
      "best": 175.1,
      "bestLow": 154.4,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18724,7 +18724,7 @@
      "best": 156.9,
      "bestLow": 134.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18761,7 +18761,7 @@
      "best": 151.5,
      "bestLow": 136.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18797,7 +18797,7 @@
      "best": 72.0,
      "bestLow": 71.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -18832,7 +18832,7 @@
      "best": 52.8,
      "bestLow": 48.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -19545,7 +19545,7 @@
      "best": 173.3,
      "bestLow": 171.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -19578,7 +19578,7 @@
      "best": 92.4,
      "bestLow": 91.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -19614,7 +19614,7 @@
      "best": 86.3,
      "bestLow": 82.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -19652,7 +19652,7 @@
      "best": 82.9,
      "bestLow": 81.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -19689,7 +19689,7 @@
      "best": 66.8,
      "bestLow": 65.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ap-heavy"
@@ -19726,7 +19726,7 @@
      "best": 25.3,
      "bestLow": 24.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -22038,7 +22038,7 @@
      "best": 160.8,
      "bestLow": 151.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -22072,7 +22072,7 @@
      "best": 119.6,
      "bestLow": 113.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -22107,7 +22107,7 @@
      "best": 87.3,
      "bestLow": 83.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -22139,7 +22139,7 @@
      "best": 78.7,
      "bestLow": 78.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -22175,7 +22175,7 @@
      "best": 74.0,
      "bestLow": 68.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -22209,7 +22209,7 @@
      "best": 25.9,
      "bestLow": 24.5,
      "wins": 0.933,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -23988,7 +23988,7 @@
      "best": 225.0,
      "bestLow": 208.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -24018,7 +24018,7 @@
      "best": 166.4,
      "bestLow": 154.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -24056,7 +24056,7 @@
      "best": 152.9,
      "bestLow": 146.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -24093,7 +24093,7 @@
      "best": 86.6,
      "bestLow": 80.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -24129,7 +24129,7 @@
      "best": 81.3,
      "bestLow": 78.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr"
@@ -24165,7 +24165,7 @@
      "best": 77.0,
      "bestLow": 76.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr",
@@ -26433,7 +26433,7 @@
      "best": 134.0,
      "bestLow": 122.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -26469,7 +26469,7 @@
      "best": 106.9,
      "bestLow": 102.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -26507,7 +26507,7 @@
      "best": 101.5,
      "bestLow": 95.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -26543,7 +26543,7 @@
      "best": 87.4,
      "bestLow": 76.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -26582,7 +26582,7 @@
      "best": 80.3,
      "bestLow": 79.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -26614,7 +26614,7 @@
      "best": 73.6,
      "bestLow": 66.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -28159,7 +28159,7 @@
      "best": 109.8,
      "bestLow": 105.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -28191,7 +28191,7 @@
      "best": 98.7,
      "bestLow": 93.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -28228,7 +28228,7 @@
      "best": 57.5,
      "bestLow": 50.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -28264,7 +28264,7 @@
      "best": 33.7,
      "bestLow": 32.2,
      "wins": 0.8,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -28302,7 +28302,7 @@
      "best": 21.3,
      "bestLow": 20.4,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -28341,7 +28341,7 @@
      "best": 0.8,
      "bestLow": 0.2,
      "wins": 0.133,
-     "verdict": "close",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -28403,7 +28403,7 @@
      "best": 253.4,
      "bestLow": 243.5,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -28441,7 +28441,7 @@
      "best": 119.6,
      "bestLow": 110.7,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -28478,7 +28478,7 @@
      "best": 72.0,
      "bestLow": 65.7,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -28515,7 +28515,7 @@
      "best": 71.3,
      "bestLow": 66.4,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -28553,7 +28553,7 @@
      "best": 43.3,
      "bestLow": 42.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -28590,7 +28590,7 @@
      "best": 38.5,
      "bestLow": 35.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -30817,7 +30817,7 @@
      "best": 148.5,
      "bestLow": 144.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -30855,7 +30855,7 @@
      "best": 119.3,
      "bestLow": 111.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -30891,7 +30891,7 @@
      "best": 93.0,
      "bestLow": 87.6,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -30924,7 +30924,7 @@
      "best": 74.3,
      "bestLow": 73.4,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -30959,7 +30959,7 @@
      "best": 67.8,
      "bestLow": 65.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -30995,7 +30995,7 @@
      "best": 64.6,
      "bestLow": 63.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -32137,7 +32137,7 @@
      "best": 31.6,
      "bestLow": 30.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -32169,7 +32169,7 @@
      "best": 30.0,
      "bestLow": 29.0,
      "wins": 0.933,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -32206,7 +32206,7 @@
      "best": 0.0,
      "bestLow": -1.1,
      "wins": 0.067,
-     "verdict": "close",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -32244,7 +32244,7 @@
      "best": -6.4,
      "bestLow": -11.0,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -32280,7 +32280,7 @@
      "best": -8.4,
      "bestLow": -10.8,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -32314,7 +32314,7 @@
      "best": -29.2,
      "bestLow": -33.2,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -34300,7 +34300,7 @@
      "best": 69.5,
      "bestLow": 62.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -34337,7 +34337,7 @@
      "best": 64.5,
      "bestLow": 62.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr",
@@ -34371,7 +34371,7 @@
      "best": 63.9,
      "bestLow": 62.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -34408,7 +34408,7 @@
      "best": 40.1,
      "bestLow": 37.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ad-heavy"
@@ -34442,7 +34442,7 @@
      "best": 21.6,
      "bestLow": 20.3,
      "wins": 0.883,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [],
      "usual": false,
@@ -34474,7 +34474,7 @@
      "best": -15.5,
      "bestLow": -17.8,
      "wins": 0.0,
-     "verdict": "behind",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "squishy",
@@ -34961,7 +34961,7 @@
      "best": 152.4,
      "bestLow": 137.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -34996,7 +34996,7 @@
      "best": 125.2,
      "bestLow": 114.1,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -35034,7 +35034,7 @@
      "best": 109.3,
      "bestLow": 95.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -35066,7 +35066,7 @@
      "best": 104.6,
      "bestLow": 100.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -35102,7 +35102,7 @@
      "best": 70.3,
      "bestLow": 61.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -35136,7 +35136,7 @@
      "best": 56.1,
      "bestLow": 52.8,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "ap-heavy"
@@ -36050,7 +36050,7 @@
      "best": 198.5,
      "bestLow": 190.2,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [
       "gives up its role job"
      ],
@@ -36086,7 +36086,7 @@
      "best": 114.9,
      "bestLow": 103.0,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"
@@ -36123,7 +36123,7 @@
      "best": 62.8,
      "bestLow": 57.9,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -36161,7 +36161,7 @@
      "best": 60.7,
      "bestLow": 54.3,
      "wins": 1.0,
-     "verdict": "tech",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "low-mr",
@@ -36199,7 +36199,7 @@
      "best": 25.8,
      "bestLow": 21.1,
      "wins": 0.567,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky",
@@ -36237,7 +36237,7 @@
      "best": 25.6,
      "bestLow": 22.8,
      "wins": 0.767,
-     "verdict": "high-ceiling",
+     "verdict": "unrated",
      "flags": [],
      "cues": [
       "tanky"

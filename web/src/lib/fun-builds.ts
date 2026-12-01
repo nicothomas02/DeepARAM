@@ -9,8 +9,10 @@ import { champName } from "./highlights";
 // tank) with its best simulated build, judged by its average and by its best 5% of matchups against the champion's usual
 // build at its own best (both get their best augments and 2 Gold stat anvils). research/fun-builds/README.md builds the
 // data (web/src/data/fun-builds.json). Everything here is Projected: simulator only, no real games behind it.
+// The comparison line is the champion's own playstyle with its items searched the same way; where no searched style
+// matches the usual build (enchanters, mixed usual builds) the styles are "unrated": shown, with no numbers.
 
-export type Verdict = "high-ceiling" | "close" | "behind" | "tech";
+export type Verdict = "high-ceiling" | "close" | "behind" | "tech" | "unrated";
 type RawStyle = {
   style: string;
   items: number[];
