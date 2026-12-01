@@ -83,6 +83,21 @@ int main() {
     s.clock = 1000.0 * (game + 1);
     r.on_live(live(5, 3, true));  // game start, on the platform: the first screen is owed
     CHECK(!events.empty() && events[0].kind == ReaderEvent::Kind::Game);
+    // an answer that isn't a game state (League's error body while it loads) neither ends nor restarts the game
+    s.clock += 1;
+    r.on_live(R"({"errorCode":"RESOURCE_NOT_FOUND","httpStatus":404,"message":"No active game"})");
+    s.clock += 1;
+    r.on_live(live(7, 3, true));
+    {
+      int starts = 0, ends = 0;
+      for (auto& e : events)
+        if (e.kind == ReaderEvent::Kind::Game) {
+          if (e.line.find("\"start\"") != std::string::npos) ++starts;
+          if (e.line.find("\"end\"") != std::string::npos) ++ends;
+        }
+      CHECK_EQ(starts, 1);
+      CHECK_EQ(ends, 0);
+    }
     // the cards come up
     s.lines = {{"Can't Touch This", 576, 400, 180, 24}, {"Ethereal Weapon", 960, 400, 180, 24},
                {"Mystic Punch", 1344, 400, 180, 24}};
