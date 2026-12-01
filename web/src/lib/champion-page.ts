@@ -642,6 +642,16 @@ export function championPage(alias: string): ChampionPage | null {
     if (!p0 || typeShare[p0] >= TYPE_MIN || (typeShare.ap === 0 && typeShare.ad === 0)) return true;
     return sw.augments.some((a) => TO_AP.has(a) || TO_AD.has(a));
   };
+  // An augment's style swap names an item this champion's own players build (OWN_ITEM_MIN games and OWN_ITEM_SHARE of
+  // its games, the ownStyleBuild bar): Nico 2026-11-30 ("the tag-only flips don't look right"): First-Aid Kit put
+  // Ardent Censer and Moonstone into Annie (130 and 210 games, 0.1%), Diana and Shyvana (none) from the all-champion
+  // pattern. Upgrade swaps name the augment's own item and stay.
+  const ownGames = new Map(single.map((r) => [r.items[0] >= 100000 ? r.items[0] % 10000 : r.items[0], r] as const));
+  const ownSwap = (sw: AugmentSwap) => {
+    if (sw.kind === "upgrade") return true;
+    const r = ownGames.get(sw.item >= 100000 ? sw.item % 10000 : sw.item);
+    return !!r && (r.games ?? 0) >= OWN_ITEM_MIN && r.pickRate >= OWN_ITEM_SHARE;
+  };
   const swapsFor = (c: ItemRow | undefined): AugmentSwap[] =>
     c
       ? augmentSwaps(
@@ -652,7 +662,7 @@ export function championPage(alias: string): ChampionPage | null {
           (i) => all.get(i)?.name,
           [...c.items, ...leading(sameStyle(legendaryPool, c.items, itemClasses), ITEM_FOLLOWING).map((r) => r.items[0])].filter((i, k, a) => a.indexOf(i) === k),
           typeShare,
-        ).filter(tipFits).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
+        ).filter((sw) => tipFits(sw) && ownSwap(sw)).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
   const core = withBootsCore.map((c) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));

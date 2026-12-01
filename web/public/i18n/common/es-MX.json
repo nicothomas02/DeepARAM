@@ -243,8 +243,8 @@
  "Male": "Masculino",
  "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.": "Hecho solo para Mayhem, con estadísticas que predicen en vez de solo contar, y un simulador de combate para jugar.",
  "A fight simulator to play with": "Un simulador de combate para jugar",
- "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.": "Enfrenta cualquier build a kits reales en una repetición 3D. Es un entorno para divertirse, así que ninguna clasificación del sitio se apoya en él.",
- "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.": "DeepARAM está hecho solo para ARAM Mayhem. Las clasificaciones salen de la ciencia de datos, y el simulador de combate está para divertirse.",
+ "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.": "Enfrenta cualquier build a kits reales en una repetición 3D. Las clasificaciones salen de partidas reales; el simulador solo ayuda a ordenar algunos pasos de la build.",
+ "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.": "DeepARAM está hecho solo para ARAM Mayhem. Las clasificaciones salen de la ciencia de datos, y el simulador de combate ayuda a revisar el orden de la build.",
  "Live": "En vivo",
  "{n} sets": "{n} sets",
  "Builds are saved from patch {patch} on, so the card shows rates only.": "Los builds se guardan desde el parche {patch}, así que la tarjeta solo muestra tasas.",
@@ -261,5 +261,8 @@
  "Top 5%": "Top 5 %",
  "Tier List skill bracket": "Nivel de la Tier List",
  "Builds and augments from games up to": "Builds y aumentos de partidas hasta el",
- "Support DeepARAM": "Apoya a DeepARAM"
+ "Support DeepARAM": "Apoya a DeepARAM",
+ "Get the app": "Descarga la app",
+ "Desktop app": "App de escritorio",
+ "Next patch's Mayhem changes.": "Cambios de ARAM: Caos del próximo parche."
 }

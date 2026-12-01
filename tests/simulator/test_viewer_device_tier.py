@@ -14,8 +14,14 @@ REPLAY = ROOT / "simulator" / "viewer" / "replay.js"
 CASES = [
     # Nico's XPS (Chrome/Edge on Windows) and MacBook (Chrome, then Safari, which only says "Apple GPU").
     ("ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Ti Direct3D11 vs_5_0 ps_5_0, D3D11)", {}, "high"),
-    ("ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)", {"mac": True}, "high"),
-    ("Apple GPU", {"mac": True, "astc": True}, "high"),
+    # A MacBook's base Apple chip drives a 2x screen: it starts on medium (the frame-time check steps it up when
+    # it keeps up); Safari doesn't say which chip it is. The Pro, Max and Ultra chips start on high.
+    ("ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)", {"mac": True}, "medium"),
+    ("ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)", {"mac": True, "cores": 8}, "medium"),
+    ("ANGLE (Apple, ANGLE Metal Renderer: Apple M3 Pro, Unspecified Version)", {"mac": True}, "high"),
+    ("ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Max, Unspecified Version)", {"mac": True}, "high"),
+    ("Apple GPU", {"mac": True, "astc": True}, "medium"),
+    ("ANGLE (Intel Inc., Intel(R) Iris(TM) Plus Graphics 655, OpenGL 4.1)", {"mac": True}, "medium"),
     ("Apple GPU", {"mac": True, "astc": False}, "medium"),  # an Intel Mac in Safari
     # iPhone (Safari rounds the core count down, so it doesn't count there).
     ("Apple GPU", {"ios": True, "touch": True, "cores": 2}, "medium"),

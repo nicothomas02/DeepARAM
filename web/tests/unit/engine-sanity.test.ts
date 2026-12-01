@@ -5,7 +5,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId, ownedId, BACK_TO_BASICS, type Fit, type Kinds, type OverlayChamp, type Picks, type GameState } from "@/lib/engine/build-engine";
+import { plan, itemId, ownedId, typeSwitchAlone, BACK_TO_BASICS, type Fit, type Kinds, type OverlayChamp, type Picks, type GameState } from "@/lib/engine/build-engine";
 import augmentItems from "@/data/augment-items.json";
 
 // Sanity flags on real archived games (Nico 2026-11-28: "test all past matches to find issues"). Each check is a
@@ -162,7 +162,10 @@ describe.skipIf(!FILE)("engine sanity on real archived games", () => {
       // 7. an augment after which players build the other damage type, and the path still has none of it
       //    (only to a type the champion's own players build, 3%+ of their legendaries: the switch data is pooled across
       //    champions, and Nico 2026-11-28 rules out borrowing; Diana builds AD in 1.4%, Caitlyn AP in 0.2%)
-      for (const to of switchTo) if (kind !== "mixed" && to !== kind && (champ.typeShare?.[to as "ap" | "ad"] ?? 1) >= 0.03 && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
+      // (only an augment that flips the build alone: most holders switched, typeSwitchAlone; the weaker ones need an
+      // off-type item you bought, Nico 2026-11-30)
+      const switchAlone = new Set(s.taken.filter(typeSwitchAlone).map((a) => sw[String(a)]?.to).filter(Boolean));
+      for (const to of switchAlone) if (kind !== "mixed" && to !== kind && (champ.typeShare?.[to as "ap" | "ad"] ?? 1) >= 0.03 && open.length >= 2 && !open.some((i) => dmg(i) === to) && !ownedTypes.has(kind)) flag("type-switch augment, path didn't switch", champ.id, at);
     }
     const summary = Object.fromEntries([...flags].sort((a, b) => b[1].n - a[1].n).map(([kd, f]) => [kd, { moments: f.n, champions: f.champs.size, top: [...f.champs].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, x]) => `${c} ${x}`), examples: f.ex }]));
     console.log(JSON.stringify({ plans: n, flags: summary }, null, 1));

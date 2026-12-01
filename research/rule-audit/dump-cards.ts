@@ -6,6 +6,10 @@ import { championPage } from "../../web/src/lib/champion-page";
 import { quickBuilds } from "../../web/src/lib/quick-build";
 import { buildOrder } from "../../web/src/lib/card-score";
 import championIds from "../../web/src/data/champion-ids.json";
+import { RULES } from "../../web/src/lib/engine/build-engine";
+
+// OFF=rule1,rule2 turns those engine rules off for the run (research/weights rule fits)
+for (const r of (process.env.OFF ?? "").split(",").filter(Boolean)) (RULES as Record<string, { on: boolean }>)[r].on = false;
 
 const out: Record<string, unknown> = {};
 const ids = (xs: { id?: number }[]) => xs.map((x) => x.id ?? -1);

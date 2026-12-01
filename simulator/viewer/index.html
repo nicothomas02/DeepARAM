@@ -57,7 +57,7 @@ h1 { font: 700 clamp(26px, 3.2vw, 32px)/1.1 var(--display); letter-spacing: -.02
    whole pairs instead of leaving "Patch" at the end of one line and its menu on the next. */
 .picker .pick-pair { display: inline-flex; gap: 8px; align-items: center; min-width: 0; }
 label.lbl, span.lbl { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-/* Realistic / Simple: two joined buttons, the picked one filled. */
+/* Realistic / Perfect play: two joined buttons, the picked one filled. */
 .seg { display: inline-flex; }
 .seg button { border-radius: 0; margin-left: -1px; }
 .seg button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
@@ -77,6 +77,13 @@ button:hover, select:hover { background: var(--accent-soft); border-color: var(-
 /* The 3D map lies under the page's own layer, which is see-through over it. */
 .arena canvas.layer.under { z-index: 0; }
 #arena { position: relative; z-index: 1; }
+/* A note over the arena when even the lightest 3D graphics can't keep up (replay.js suggestLite). */
+.lite-hint { position: absolute; z-index: 5; top: 48px; left: 12px; right: 12px; margin: 0 auto; max-width: 520px; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 6px 10px; padding: 8px 10px 8px 12px; border-radius: 10px; background: rgba(10, 12, 18, .9);
+  border: 1px solid rgba(255, 255, 255, .14); color: #e8ecf2; font-size: 13px; line-height: 1.35; }
+.lite-hint span { flex: 1 1 220px; }
+.lite-hint button { font-size: 13px; padding: 4px 10px; color: #e8ecf2; background: rgba(155, 123, 255, .22); border-color: rgba(155, 123, 255, .55); }
+.lite-hint .lite-hint-x { background: transparent; border: 0; padding: 0 4px; font-size: 18px; line-height: 1; }
 /* A 16:9 arena is a thin strip on a phone, so narrow screens get a taller one (the view fits any shape). */
 @media (max-width: 699px) { .arena canvas { aspect-ratio: 4 / 3; } }
 @media (max-width: 479px) { .arena canvas { aspect-ratio: 1 / 1; } }
@@ -257,7 +264,7 @@ fieldset.wide { grid-column: 1 / -1; }
       <span class="lbl" id="fightLbl">Fight</span>
       <span class="seg" id="fightSeg" role="radiogroup" aria-labelledby="fightLbl">
         <button type="button" role="radio" aria-checked="true" data-fight="realistic" title="Plays fights the way players do: reaction delays, imperfect timing and reads, and no knowing what comes next. The default.">Realistic</button>
-        <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Simple</button>
+        <button type="button" role="radio" aria-checked="false" data-fight="simple" title="Every hit lands, both ways, and items are timed perfectly (Zhonya's on the exact killing hit). Best for comparing raw numbers.">Perfect play</button>
       </span>
       </span>
     </div>
@@ -366,11 +373,12 @@ fieldset.wide { grid-column: 1 / -1; }
   <p class="note">The simulator is in beta: an experiment whose results can shift as the model changes. This is one typical fight (the median of 200) from the simulator, using the build it found best. Some champions' numbers are approximate, and passives that depend on allies, deaths or summons aren't counted.
   The champion sounds and icons belong to Riot Games. This project isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing League of Legends.</p>
 </div>
-<script>window.REPLAY_VERSION = "98";</script>
+<script>window.REPLAY_VERSION = "99";</script>
 <script src="i18n.js?v=82"></script>
-<script src="replay.js?v=94"></script>
+<script src="game-camera.js?v=1"></script>
+<script src="replay.js?v=95"></script>
 <!-- full-edition-scripts -->
-<script src="sim-panel.js?v=83"></script>
+<script src="sim-panel.js?v=85"></script>
 <!-- replay-page-end -->
 </body>
 </html>

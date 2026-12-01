@@ -625,3 +625,33 @@ def test_runaans_bolts_only_go_to_enemies_in_front(run_json):
                                             "--trials", "120", "--seed", "7", "--json"]))
         return s["share_by_source"]["Items and augments"] * s["mean_dps"]
     assert items_dps("berserkers,infinity_edge,yuntal,lord_dominiks,runaans") > 1.1 * items_dps("berserkers,infinity_edge,yuntal,lord_dominiks")
+
+
+def test_rylais_slow_and_ice_cold_count_as_crowd_control(run_json):
+    """Rylai's Crystal Scepter's Rimefrost (damaging abilities slow 30% for 1 s, client tooltip 16.23) and Ice Cold
+    (your slows take 75 more Move Speed off, wiki) were not modeled before 2026-11-30 (Nico's test-case verdict 22:
+    give slows a value). Rylai's adds slow seconds; Ice Cold makes them count stronger, not longer."""
+    def cc(items, augs=None):
+        args = ["--champ", "Lillia", "--items", items, "--set", "team_size=5", "--trials", "120", "--seed", "7", "--json"]
+        if augs:
+            args += ["--augs", augs]
+        s = summary(run_json("mayhem_sim", args))
+        return s["cc_seconds"], s["cc_hard_seconds"]
+    base, rylais = cc("ludens,sorcerers,liandrys,rabadons"), cc("ludens,sorcerers,liandrys,rylais")
+    assert rylais[0] > base[0] + 2
+    cold = cc("ludens,sorcerers,liandrys,rylais", "ice_cold")
+    assert abs(cold[0] - rylais[0]) < 0.5 and cold[1] > rylais[1] + 1
+
+
+def test_team_resist_cuts_are_reported_for_allies(run_json):
+    """Cuts on an enemy's resists help every ally (Nico 2026-11-30): ally_amp is how much more damage allies deal
+    because of yours, averaged over the fight. Abyssal Mask (nearby enemies take 12% more magic damage from anyone)
+    and Black Cleaver's Carve report it; an item without a cut reports none. Malignance's Hatefog now cuts 10 Magic
+    Resist, so it reports a little too."""
+    def amp(champ, items):
+        return summary(run_json("mayhem_sim", ["--champ", champ, "--items", items, "--set", "team_size=5",
+                                                "--trials", "60", "--seed", "7", "--json"]))["ally_amp"]
+    assert amp("Gwen", "sorcerers,nashors,riftmaker") == 0
+    assert amp("Gwen", "sorcerers,nashors,abyssal_mask") > 0.01
+    assert amp("Gwen", "sorcerers,nashors,malignance") > 0
+    assert amp("Darius", "plated,stridebreaker,black_cleaver") > 0.02

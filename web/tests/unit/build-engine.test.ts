@@ -281,8 +281,10 @@ describe("build engine", () => {
   });
 
   it("switches to a niche build when you take an augment that unlocks it", () => {
-    const niche: Picks = { ...picks, builds: { Ashe: [...picks.builds!.Ashe, ["enchanter", 0.003, [3006], [3065, 3075, 3003], [3302], [4242]]] } };
-    const on = plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242] });
+    const niche: Picks = { ...picks, builds: { Ashe: [...picks.builds!.Ashe, ["enchanter", 0.003, [3006], [3065, 3075, 3003], [3302], [4242, 4243]]] } };
+    // nicheIntent: one trigger that isn't a type converter waits for a second signal (Nico 2026-11-30)
+    expect(plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242] }).switched).toBeNull();
+    const on = plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242, 4243] });
     expect(on.switched?.style).toBe("Enchanter");
     expect(ids(on.path)).toContain(3065);
     expect(on.rules).toContain("nicheBuilds");
@@ -364,6 +366,11 @@ describe("build engine", () => {
     expect(byAug.switched?.style).toBeTruthy();
     expect(byAug.rules).toContain("augmentTypeSwitch");
     expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    // alone, only an augment most of whose holders switched (Nico 2026-11-30): From Downtown (23 of 47) doesn't flip the
+    // build by itself, but still counts next to an off-type item you bought
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [2103] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [2103] }).switched?.style).toBeTruthy();
     // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();

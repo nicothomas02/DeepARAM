@@ -16,7 +16,13 @@
 
 #include <chrono>
 #include <filesystem>
+#include <functional>
 #include <future>
+#include <iterator>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <thread>
 #include <optional>
 #include <string>
 
@@ -24,6 +30,7 @@
 #include "WebView2EnvironmentOptions.h"
 #include "bridge.h"
 #include "engine_host.h"
+#include "sim_review.h"
 
 using Microsoft::WRL::Callback;
 using Microsoft::WRL::ComPtr;
@@ -77,14 +84,15 @@ bool owner_pc() {
 // The site's live engine (deeparam.com/engine/build-engine.js, what Nico's PC app loads), fetched once at start and
 // checked in a scratch engine host. The companion's engine.js request gets it, so every engine merge and its tuning
 // reach the app without a new build; the copy bundled in ui/ answers when the site's can't be had or fails the check.
-std::string fetch_live_engine() {
+// One file from deeparam.com over HTTPS ("" on any failure or a status other than 200).
+std::string fetch_site(const wchar_t* path) {
   std::string body;
   HINTERNET s = WinHttpOpen(L"DeepARAM-app", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
                             WINHTTP_NO_PROXY_BYPASS, 0);
   if (!s) return body;
   WinHttpSetTimeouts(s, 2000, 2000, 3000, 8000);
   if (HINTERNET c = WinHttpConnect(s, L"deeparam.com", INTERNET_DEFAULT_HTTPS_PORT, 0)) {
-    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", L"/engine/build-engine.js", nullptr, WINHTTP_NO_REFERER,
+    if (HINTERNET r = WinHttpOpenRequest(c, L"GET", path, nullptr, WINHTTP_NO_REFERER,
                                          WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE)) {
       DWORD status = 0, len = sizeof(status), avail = 0;
       if (WinHttpSendRequest(r, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
@@ -102,10 +110,56 @@ std::string fetch_live_engine() {
     WinHttpCloseHandle(c);
   }
   WinHttpCloseHandle(s);
+  return body;
+}
+
+std::string fetch_live_engine() {
+  const std::string body = fetch_site(L"/engine/build-engine.js");
   std::string ver, err;
   return deeparam::engine_ok(body, &ver, &err) ? body : std::string();
 }
 std::shared_future<std::string> g_live_engine;
+
+// The post-game review's simulator (owner): loaded on first use from simdata\ next to the exe, runs off the UI thread.
+constexpr UINT WM_POST_SCRIPT = WM_APP + 1;  // lParam: a heap std::string, a script for the companion page
+std::mutex g_sim_mu;
+deeparam::SimReview g_sim;
+
+void sim_compare(const std::string& request, std::function<void(const std::string&)> done) {
+  std::thread([request, done] {
+    std::string answer;
+    {
+      std::lock_guard<std::mutex> lk(g_sim_mu);
+      std::string err;
+      if (!g_sim.ready()) {
+        // the site's live copies (kept equal to simulator/data by the replays workflow): the files its files.json
+        // lists, all or none; else the copies built with the app (load_texts replaces everything, never mixes)
+        std::map<std::string, std::string> live;
+        bool all = true;
+        const auto wanted = deeparam::SimReview::live_files(fetch_site(L"/embed/simulator/replay-data/live/files.json"));
+        for (const auto& [n, required] : wanted) {
+          const std::string path = std::string("/embed/simulator/replay-data/live/") + n + ".json";
+          std::string body = fetch_site(std::wstring(path.begin(), path.end()).c_str());
+          if (body.empty() || body[0] != '{') {
+            if (!required) continue;
+            all = false;
+            break;
+          }
+          live[n] = std::move(body);
+        }
+        if (!all || !g_sim.load_texts(live, &err)) {
+          g_sim = deeparam::SimReview();
+          g_sim.load((exe_dir() / L"simdata").string(), &err);
+        }
+      }
+      if (!g_sim.ready())
+        answer = R"({"ok":false,"err":"simulator data missing"})";
+      else
+        answer = g_sim.compare(request);
+    }
+    done(answer);
+  }).detach();
+}
 
 // One window with one WebView2.
 struct Pane {
@@ -244,6 +298,12 @@ void companion_ready(Pane& p) {
             host.owner_pc = owner_pc;
             host.open_site = open_site;
             host.fullscreen = [&p](std::optional<bool> on) { set_full(p, on); };
+            host.sim_compare = sim_compare;
+            // answers that come later run on the UI thread (WebView2 calls only from there)
+            host.post = [hwnd = p.hwnd](const std::string& script) {
+              auto* heap = new std::string(script);
+              if (!PostMessageW(hwnd, WM_POST_SCRIPT, 0, reinterpret_cast<LPARAM>(heap))) delete heap;
+            };
             const std::string reply = deeparam::bridge_handle(narrow(msg), host);
             CoTaskMemFree(msg);
             if (!reply.empty()) sender->ExecuteScript(widen(reply).c_str(), nullptr);
@@ -260,6 +320,11 @@ LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     case WM_SIZE:
       if (p) fit(*p);
       return 0;
+    case WM_POST_SCRIPT: {
+      std::unique_ptr<std::string> script(reinterpret_cast<std::string*>(l));
+      if (p && p->view) p->view->ExecuteScript(widen(*script).c_str(), nullptr);
+      return 0;
+    }
     case WM_KEYDOWN:
       // F11/Esc also when only the frame has focus (the page's accelerator handler sees keys only with page focus)
       if (p && w == VK_F11) return set_full(*p, std::nullopt), 0;

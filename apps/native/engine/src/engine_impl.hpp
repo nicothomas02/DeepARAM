@@ -68,6 +68,10 @@ double item_id(const Val& icon);
 double base(double id);
 /** TRANSFORMED_FROM[base(id)] ?? base(id). */
 double owned_id(double id);
+/** BP_FINISHED.has(id) (breakpoints.json "finished"). */
+bool bp_finished(double id);
+/** SUSTAIN_ITEMS.has(id). */
+bool is_sustain_item(double id);
 /** ICON_ID[n] or undefined. */
 std::optional<double> icon_id(double n);
 const NumMap<double>& TRANSFORMED_FROM();
@@ -136,7 +140,7 @@ Val enemy_magic(const Val& k, const Val& enemies);  // number or null
 Val triggers(const Val& k, const Val& fit, const Val& enemies);
 /** situational(): LitItem[]. `skip` is plan()'s OwnedItems. */
 Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemies, const Ids& taken, const ItemSet& skip,
-                const AugName& aug_name = nullptr);
+                const AugName& aug_name = nullptr, const NumSet* style_items = nullptr);
 /** deadKinds(): item kind -> rule, in JS Map order. */
 StrMap<std::string> dead_kinds(const Ids& taken);
 Val pair_fits(const Val& p, const Val& type_share);  // true, false or null
@@ -204,6 +208,8 @@ Val disables(double augment);
 
 // Data tables (embedded JSON, as the TS consts hold them). Each is the JS value (object or array).
 const Val& TYPE_SWITCH();        // augment-type-switch.json .augments
+/** typeSwitchAlone: most of the augment's holders switched (over 50%), so it flips the build on its own. */
+bool type_switch_alone(double a);
 const Val& AUGMENT_ITEMS();      // augment-items.json .pairs filtered to holders >= MIN_HOLDERS (array)
 const Val& LEAN_IN();            // augment-lean-in.json .pairs
 const Val& UPGRADE_TIMING();     // upgrade-timing.json .augments
