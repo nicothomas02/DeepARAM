@@ -57,6 +57,9 @@ SPEC = {
                        "stack_af": lvl("Calc_AF", 0.1)},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
     1002: {"effects": {"item_haste": dv("ItemHaste")}},
+    1044: {"effects": {"slow_flat": dv("ExtraSlowAmount")},
+           "note": "your slows take 75 more Move Speed off (wiki); counted for enemy movement and the weighted crowd "
+                   "control count"},
     1004: {"effects": {"ability_amp": dv("DamageAmp"), "heal_shield_amp": dv("HealingAmp"), "no_ult": 1},
            "stats": {"ah": dv("Haste")}},
     1007: {"effects": {"ad_pct": dv("ADAmp")}},
@@ -530,6 +533,6 @@ NOT_MODELED = {
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
-    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
+    "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
 }
