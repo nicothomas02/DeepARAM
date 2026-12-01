@@ -244,6 +244,17 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             if (!variant && ab.cc != "slow" && ab.cc != "silence" && ab.cc != "root") k.hardCc.push_back({ab.slot, ab.cc});
         }
         if (a["heal"].isObject()) ab.heal = bagOf(a["heal"]["scaling"]);
+        if (a["heal_dealt"].isObject()) ab.healDealt = bagOf(a["heal_dealt"]);
+        ab.healOfListed = a["heal_of_listed"].asBool(false);
+        if (a["heal_missing"].isObject()) {
+            ab.healMissing = a["heal_missing"]["share"].asNumber(0);
+            ab.healMissingMax = static_cast<int>(a["heal_missing"]["max_hits"].asNumber(0));
+            ab.healOnHit = ab.healMissingMax > 0;
+        }
+        if (a["heal_over"].isObject()) {
+            ab.healOver = bagOf(a["heal_over"]["scaling"]);
+            ab.healOverDuration = std::max(0.1, a["heal_over"]["duration"].asNumber(1));
+        }
         ab.cost = a["cost"].asNumber(0);
         if (a["shield"].isObject()) {
             ab.shield = bagOf(a["shield"]["scaling"]);
@@ -379,6 +390,30 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             Hit hit = hitOf(h);
             (h["alt"].asBool(false) ? alts : main).push_back(hit);
         }
+        const json::Value& ws = a["wall_stun"];
+        if (ws.isObject()) {
+            ab.wallReach = ws["reach"].asNumber(0);
+            ab.wallFree = ws["aim"].asString() == "free";
+            ab.wallOrSecond = ws["or_second_hit"].asBool(false);
+            if (ws["else"].isObject()) {
+                ab.elseCc = ws["else"]["type"].asString();
+                ab.elseCcDuration = ws["else"]["duration"].asNumber(0.25);
+                ab.elseCcSlow = ws["else"]["amount"].asNumber(0.3);
+            }
+            // The wall's bonus damage: the last number of that name (Poppy E lists the same tackle twice).
+            for (const auto& nm : ws["hits"].arr) {
+                const std::string name = nm.asString();
+                for (auto* list : {&main, &alts}) {
+                    auto it = std::find_if(list->rbegin(), list->rend(), [&](const Hit& h) { return h.calc == name; });
+                    if (it == list->rend()) continue;
+                    Hit wh = *it;
+                    wh.weight = ws["weight"].asNumber(1.0);  // Gnar R: wall damage replaces the main hit
+                    ab.wallHits.push_back(wh);
+                    list->erase(std::next(it).base());
+                    break;
+                }
+            }
+        }
         if (main.empty() && !alts.empty()) main.push_back(alts.front());
         std::set<std::string> seen;
         bool first = true;
@@ -404,6 +439,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             }
         // A heal-only ability kept when marked, so casting it charges after-ability passives (Taric Q).
         const bool healCast = ab.hits.empty() && !ab.heal.empty() && a["cast_for_heal"].asBool(false);
+        // A self-heal read from its missing-Health or over-time text (Gangplank W, Dr. Mundo R) is kept and cast
+        // once you are missing at least what it would restore, so it isn't wasted.
+        ab.healWhenHurt = ab.hits.empty() && !ab.ally && (ab.healMissing > 0 || ab.healOverDuration > 0);
         // An ultimate with no modeled effect is still cast (on yourself), so augments that act on
         // casting R work; a dash with no damage still carries you (and sets off dash augments).
         const bool bareUlt = ab.hits.empty() && ab.slot == 'R';
@@ -414,7 +452,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         // always has someone to heal, and supports' items react to it (Moonstone, Helia, Ardent).
         const bool allyCast = ab.hits.empty() && ab.ally && (!ab.heal.empty() || !ab.allyHeal.empty() || !ab.allyShield.empty());
         // Shield-only abilities (Lux W, Janna E) are cast on yourself.
-        if (ab.hits.empty() && (!ab.shield.empty() || ab.buffDuration > 0 || healCast || bareUlt || allyCast || bareVeil) && ab.geo.move == Move::None) {
+        if (ab.hits.empty() && (!ab.shield.empty() || ab.buffDuration > 0 || healCast || ab.healWhenHurt || bareUlt || allyCast || bareVeil) && ab.geo.move == Move::None) {
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
@@ -429,7 +467,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             ab.geo.selfBuff = true;
             ab.geo.range = k.attackRange;
         }
-        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || allyCast || ab.buffDuration > 0 || bareUlt || bareDash ||
+        keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || ab.healWhenHurt || allyCast || ab.buffDuration > 0 || bareUlt || bareDash ||
                ab.placeholder || ab.petDuration > 0 || ab.refundOnly || bareVeil;
         return ab;
     };
@@ -1237,6 +1275,8 @@ private:
     bool ranged_ = false, noUlt_ = false, ultOnlyHaste_ = false, hasDash_ = false, hasImmobilize_ = false;
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
+    double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    Vec castFrom_{};  // where the current cast started
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
     std::vector<std::pair<double, const Ability*>> buffs_;
     std::map<std::pair<int, const Ability*>, std::pair<int, double>> ramps_;  // on-hit ramp stacks per target
@@ -1257,7 +1297,7 @@ private:
     double untargetInside_ = 0;           // untargetable only to enemies farther than this (Gwen's Mist)
     double regainAt_ = -1, regainUntil_ = -1;  // stealth that comes back after a quiet spell, while its window lasts
     bool zoneOn_ = false;                 // the stealth holds only in the line the cast drew (Viego's Mist)
-    Vec zoneA_, zoneB_, castFrom_, castAim_;  // the zone's line; where the last cast started and was aimed
+    Vec zoneA_, zoneB_, castAim_;  // the zone's line; where the last cast was aimed (castFrom_: where it started)
     double zoneHalf_ = 0;
     double veilLockUntil_ = -1;           // a state you can't act in (Vladimir's pool, Master Yi mid-strike)
     std::vector<std::pair<double, Veil>> laterVeils_;  // delayed states (Taric's star): when, which state
@@ -1709,12 +1749,15 @@ private:
         ah_ = get(stats, "ah") + ch_.mayhemAh + get(fx_, "ah_per_ap") * ap_ + get(fx_, "ah_per_crit") * crit_ + ahFromAs +
               get(fx_, "ah_per_bonus_ad") * bonusAd_;  // Endless Hunger's Famine
         lethality_ = get(stats, "lethality") + hpLethality;
-        armorPen_ = get(stats, "armor_pen");
+        // A kit's own percent penetration (Nilah's Formless Blade, per crit) multiplies with items', as in League.
+        armorPen_ = 1.0 - (1.0 - get(stats, "armor_pen")) * (1.0 - get(fx_, "armor_pen_per_crit") * crit_);
         magicPen_ = get(stats, "magic_pen");
         // A kit's own percent penetration (Annie R's passive) multiplies with items', as in League.
         magicPenPct_ = 1.0 - (1.0 - get(stats, "magic_pen_pct")) * (1.0 - get(fx_, "magic_pen_pct_kit"));
-        lifesteal_ = get(stats, "lifesteal") + sword * get(fx_, "sword_lifesteal");
-        omnivamp_ = get(stats, "omnivamp") + get(fx_, "omnivamp_per_ap") * ap_ - (ranged_ ? get(fx_, "omnivamp_ranged_cut") : 0.0);
+        // Nilah's Formless Blade: her attacks on champions heal for a share of crit chance.
+        lifesteal_ = get(stats, "lifesteal") + sword * get(fx_, "sword_lifesteal") + get(fx_, "lifesteal_per_crit") * crit_;
+        omnivamp_ = get(stats, "omnivamp") + get(fx_, "omnivamp_per_ap") * ap_ + get(fx_, "omnivamp_per_bonus_hp") * bonusHp_ -
+                    (ranged_ ? get(fx_, "omnivamp_ranged_cut") : 0.0);  // Aatrox E passive: per bonus Health
         // Overflow: double mana costs for more effective damage, heals and shields (more with more mana).
         const double overflow = ch_.resource == 1 && get(fx_, "overflow_amp") > 0
                                     ? get(fx_, "overflow_amp") + get(fx_, "overflow_amp_per_mana") * maxMana_ : 0.0;
@@ -1832,6 +1875,21 @@ private:
         return best;
     }
 
+    // Is a lane wall within the knockback's reach behind e? Pushed straight away from where the cast started, or
+    // (wallFree) toward whichever wall is nearest. The lane runs along x between walls at y = +-laneHalfWidth.
+    bool wallBehind(const Enemy& e, const Ability& a) const {
+        const double half = rules_.laneHalfWidth;
+        if (a.wallFree) return half - std::abs(e.pos.y) <= a.wallReach;
+        const double dx = e.pos.x - castFrom_.x, dy = e.pos.y - castFrom_.y;
+        const double len = detmath::sqrt_(dx * dx + dy * dy);
+        if (len < 1.0) return false;
+        const double uy = dy / len;
+        if (std::abs(uy) < 1e-6) return false;
+        const double toWall = uy > 0 ? (half - e.pos.y) / uy : (half + e.pos.y) / -uy;
+        return toWall <= a.wallReach;
+    }
+    // What a heal-only cast restores beyond its missing-Health share: its flat heal and its heal over time.
+    double healOf(const Ability& a) const { return (scaled(a.heal) + scaled(a.healOver)) * hsp_; }
     double scaled(const Bag& s) const {
         double v = 0;
         for (const auto& [k, c] : s) {
@@ -2493,6 +2551,7 @@ private:
             moveEnemies(now, dt);
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
+            if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
             const bool hidden = meHidden(now);
             if (!meUntargetable(now) && !hidden) lastSeen_ = me_;
             // Damage taken: each enemy hits you only while you're within its reach. Its attacks and the rest of its
@@ -2890,20 +2949,21 @@ private:
         if (!chained) { ++stacks; until = t_ + rules_.comboDuration; }
         return duration;
     }
-    void applyCc(Enemy& e, const Ability& a) {
-        double dur = a.ccDuration;
-        if (immobilizes(a)) dur = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), dur, a.cc == "knockup");
+    void applyCc(Enemy& e, const Ability& a) { applyCc(e, a.cc, a.ccDuration, a.ccSlow); }
+    void applyCc(Enemy& e, const std::string& cc, double dur, double slow) {
+        if (!cc.empty() && cc != "slow" && cc != "silence")
+            dur = comboBreaker(e.combo, e.comboUntil, t_ < std::max(e.ccUntil, e.rootUntil), dur, cc == "knockup");
         const double until = t_ + dur;
-        double& held = a.cc == "slow" ? e.slowUntil : a.cc == "root" ? e.rootUntil : a.cc == "silence" ? e.silenceUntil : e.ccUntil;
+        double& held = cc == "slow" ? e.slowUntil : cc == "root" ? e.rootUntil : cc == "silence" ? e.silenceUntil : e.ccUntil;
         const double added = std::max(0.0, until - std::max(t_, held));
         res_.ccDealt += added;
-        res_.ccHard += added * (a.cc == "slow" ? a.ccSlow : a.cc == "root" ? 0.75 : a.cc == "silence" ? 0.5 : 1.0);
+        res_.ccHard += added * (cc == "slow" ? slow : cc == "root" ? 0.75 : cc == "silence" ? 0.5 : 1.0);
         // Only the strongest slow counts while several overlap.
-        if (a.cc == "slow") e.slow = t_ < held ? std::max(e.slow, a.ccSlow) : a.ccSlow;
+        if (cc == "slow") e.slow = t_ < held ? std::max(e.slow, slow) : slow;
         held = std::max(held, until);
         if (trace_) {
             TraceEvent ev;
-            ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = a.cc; ev.amount = until; ev.total = res_.ccDealt;
+            ev.t = t_; ev.kind = "ecc"; ev.target = e.uid; ev.text = cc; ev.amount = until; ev.total = res_.ccDealt;
             record(ev);
         }
     }
@@ -2951,6 +3011,8 @@ private:
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
+        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
+            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
         kitOnKill(*target);
         // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
         // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
@@ -3334,11 +3396,10 @@ private:
         tickStacks();
         const int instance = ++castId_;
         curSlot_ = a.slot;
-        const Vec castFrom = me_;
+        castFrom_ = me_;  // where a knockback pushes away from (before a dash moves you onto the target), and where
+                          // a state tied to the cast's line starts (Viego's Mist trail from him to the wall it's sent at)
         dashFor(a.geo);
         const Shot shot = shoot(a);
-        // Where the cast drew its line, for a state tied to it (Viego's Mist trail from him to the wall it's sent at).
-        castFrom_ = castFrom;
         castAim_ = a.toTerrain ? Vec{me_.x + 0.5 * std::clamp(shot.aim.x - me_.x, -300.0, 300.0), me_.y >= 0 ? rules_.laneHalfWidth : -rules_.laneHalfWidth}
                              : shot.aim;
         // Augments on this ability (spell_bind): more damage, more targets, a second cast, healing, fear.
@@ -3417,7 +3478,12 @@ private:
             if (g > 0) addShield(g * slotHsp, a.gritShieldDuration, a.slot);
             gritBonus = g * (a.gritRatio + a.gritPer100BonusAd * bonusAd_ / 100.0);
         }
-        if (!a.heal.empty()) produced(scaled(a.heal) * slotHsp, false), heal(scaled(a.heal) * slotHsp);
+        if (!a.heal.empty() && !a.healOnHit) produced(scaled(a.heal) * slotHsp, false), heal(scaled(a.heal) * slotHsp);
+        if (a.healOverDuration > 0) {  // Dr. Mundo R: restored a little each tick over its duration
+            hotPerSec_ = scaled(a.healOver) * slotHsp / a.healOverDuration;
+            hotUntil_ = t_ + a.healOverDuration;
+            produced(scaled(a.healOver) * slotHsp, false);
+        }
         if (a.ally && !a.heal.empty()) allyCare(scaled(a.heal) * slotHsp, false);
         if (!a.allyHeal.empty()) produced(scaled(a.allyHeal) * slotHsp, false), allyCare(scaled(a.allyHeal) * slotHsp, false);
         if (!a.allyShield.empty()) produced(scaled(a.allyShield) * slotHsp, true), allyCare(scaled(a.allyShield) * slotHsp, true);
@@ -3436,7 +3502,8 @@ private:
                 --left;
             }
         }
-        double dealt = 0;
+        double dealt = 0, listed = 0;  // listed: damage before resists, for heals the game reads from that
+        bool wallAny = false;  // a knockback put someone into a wall
         snipeHit_ = false;
         bool first = true;
         startBuff(a);
@@ -3476,6 +3543,7 @@ private:
                 }
                 executeHit_ = h.target == HitTarget::MissingHp;
                 dealt += dealHit(e, raw, h, src);
+                listed += raw;
                 executeHit_ = false;
             }
             // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
@@ -3505,8 +3573,20 @@ private:
                 e->markType = a.markType;
                 e->markPost = a.markPost;
             }
+            const bool walled = a.wallReach <= 0 || wallBehind(*e, a) || (a.wallOrSecond && targets.size() >= 2);
+            if (a.wallReach > 0 && walled) {
+                wallAny = true;
+                for (const auto& h : a.wallHits)
+                    if (e->alive) dealt += dealHit(e, hitRaw(h, *e) * amp * w * byMissing * solo, h, src);
+                if (trace_) {
+                    TraceEvent ev;
+                    ev.t = t_; ev.kind = "wall"; ev.target = e->uid; ev.slot = a.slot;  // the stun shows as ecc
+                    record(ev);
+                }
+            }
+            if (!walled && !a.elseCc.empty() && ccNow && e->alive) applyCc(*e, a.elseCc, a.elseCcDuration, a.elseCcSlow);
             if (a.veil.onHit && e->alive) veilEnemy(*e, a.veil, t_);  // Poppy R: untargetable while it flies
-            if (!a.cc.empty() && ccNow && e->alive) {
+            if (walled && !a.cc.empty() && ccNow && e->alive) {
                 applyCc(*e, a);
                 if (immobilizes(a)) {
                     trigger(OnImmobilize, e);
@@ -3551,13 +3631,28 @@ private:
             }
         }
         if (shot.primaryHit) restore(a.refund);
-        if (!targets.empty() && immobilizes(a) && ccNow) stackEvent(OnImmobilize);
+        if (!targets.empty() && immobilizes(a) && ccNow && (a.wallReach <= 0 || wallAny)) stackEvent(OnImmobilize);
         // Echo Cast: a copy of the ability goes off again.
         if (recast > 0)
             for (auto& [e, w] : targets)
                 for (const auto& h : a.hits)
                     if (e->alive && !h.perSecond) dealt += dealHit(e, hitRaw(h, *e) * amp * w * recast, h, src);
+        // The ability's own share of its damage as Health (Fiddlesticks W, Warwick Q), with Ambessa's R passive
+        // (ability_vamp) and Siphon's augment share.
+        // healOfListed: the game heals from the damage before resists (Fiddlesticks W, wiki), or from the listed
+        // damage numbers (Zaahen R: a bug the wiki lists, live 26.23).
+        const double ownVamp = scaled(a.healDealt);
+        if (ownVamp > 0) heal((a.healOfListed ? listed : dealt) * ownVamp * slotHsp);
+        spellVamp += get(fx_, "ability_vamp") + get(fx_, "ability_vamp_per_lifesteal") * lifesteal_;  // Ambessa R passive
         if (spellVamp > 0) heal(dealt * spellVamp * hsp_);  // Siphon
+        if (a.healOnHit || a.healMissing > 0) {
+            // Missing-Health heals: once per cast, or per champion hit up to healMissingMax (Darius Q 17% each, at
+            // most 3); healOnHit casts (Tahm Kench Q) restore their flat part only on a hit too.
+            const int hits = static_cast<int>(targets.size());
+            const int n = a.healMissingMax > 0 ? std::min(hits, a.healMissingMax) : 1;
+            const double amount = ((a.healOnHit && hits > 0 ? scaled(a.heal) : 0.0) + a.healMissing * n * (maxHp_ - myHp_)) * slotHsp;
+            if (n > 0 && amount > 0) produced(amount, false), heal(amount);
+        }
         if (fear > 0)  // Terror
             for (Enemy* e : near(me_, fearRadius)) ccEnemy(*e, fear, "fear");
         Enemy* hitOne = shot.primaryHit && hasPrimary() ? &P() : nullptr;
@@ -3797,6 +3892,16 @@ private:
             const double off = ch_.abilities[j].attackCdr + (crit ? ch_.abilities[j].critRefund : 0.0);
             if (off > 0 && readyAt_[j] > t_ && readyAt_[j] < 1e17) readyAt_[j] = std::max(t_, readyAt_[j] - off);
         }
+        // Buffs for the next few attacks (Fiora E, Rengar Q): one fewer; the last one ends it.
+        // This attack's own timer was set with the buff on (as in League); the next one's is not.
+        bool spent = false;
+        for (auto& [ab, left] : buffAttacksLeft_)
+            if (left > 0 && --left == 0) {
+                spent = true;
+                for (auto& b : buffs_)
+                    if (b.second == ab) b.first = std::min(b.first, t_);
+            }
+        if (spent) tickStacks();
         stackEvent(OnAttack);
         if (crit) stackEvent(OnCrit);
         // Guinsoo's Rageblade: at full Seething Strike stacks each attack adds a Phantom stack; the attack after two
@@ -4459,7 +4564,7 @@ private:
             BuffGain& g = buffGains_[&a];
             g.ms = buffStat(a, "ms") + buffStat(a, "ms_pct") * msFlat_;
             g.armor = buffStat(a, "armor"); g.mr = buffStat(a, "mr"); g.ap = buffStat(a, "ap");
-            g.as = buffStat(a, "as") - a.buffAs;  // the ratio part; the flat part is buffAs
+            g.as = buffStat(a, "as") - get(a.buffStats, "as");  // the ratio part; the flat part is buffAs
         }
         const BuffGain& g = buffGains_[&a];
         moveSpeed_ += sign * g.ms;
@@ -4473,17 +4578,24 @@ private:
         ad_ += ad; bonusAd_ += ad;
         tempAs_ += sign * a.buffAs;
         buffVamp_ += sign * a.buffVamp;
+        lifesteal_ += sign * get(a.buffStats, "lifesteal");
+        if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
         buffHealAmp_ += sign * a.buffHealAmp;
         attackMult_ *= sign > 0 ? a.buffAttackMult : 1.0 / a.buffAttackMult;
     }
     void startBuff(const Ability& a) {
         if (a.buffDuration <= 0) return;
         for (auto& b : buffs_)
-            if (b.second == &a) { b.first = t_ + a.buffDuration; return; }  // recast: refreshed
+            if (b.second == &a) {  // recast: refreshed
+                b.first = t_ + a.buffDuration;
+                if (get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
+                return;
+            }
         buffEffect(a, 1);
         updateAs();
     }
     std::map<const Ability*, double> buffGain_;
+    std::map<const Ability*, int> buffAttacksLeft_;  // attacks a "next N attacks" buff has left
     struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0; };
     std::map<const Ability*, BuffGain> buffGains_;
     // A buff's stat: its own number plus its shares of your stats (ms_pct_ap: move speed share per AP).
@@ -5275,6 +5387,7 @@ Result Fight::run() {
             if (a.afterAttacks > 0 && stacksFor(i) < a.afterAttacks) continue;  // its stacks aren't built yet
             if (a.featherRecall && liveFeathers() == 0) continue;  // Bladecaller needs a planted Feather
             if (a.refundOnly && !refundWanted(i)) continue;  // nothing on cooldown for Archmage to bring back
+            if (a.healWhenHurt && maxHp_ - myHp_ < healOf(a)) continue;  // not hurt enough to use all of it
             const double need = needRange(a);
             if (distTo(P()) > need) {
                 wantRange_ = std::min(wantRange_, need);

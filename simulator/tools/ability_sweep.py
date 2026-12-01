@@ -71,8 +71,8 @@ def plain(s):
 
 # Which hand-fix keys answer which kind of lead.
 ANSWERED_BY = {"cooldown": ("cooldown", "cooldown_calc"), "missing": ("skip", "onhit_every"), "move": ("geometry",),
-               "cc": ("cc", "cast_for_cc"), "heal": ("heal", "shield", "ally_only", "grit", "cast_for_heal"),
-               "steroid": ("buff",), "terrain": ("to_terrain",), "ally": ("ally_buff",)}
+               "cc": ("cc", "cast_for_cc"), "heal": ("heal", "shield", "ally_only", "grit", "cast_for_heal", "heal_dealt", "heal_of_listed"),
+               "steroid": ("buff",), "terrain": ("to_terrain", "wall_stun"), "ally": ("ally_buff",)}
 
 
 def sim_kit():
@@ -115,7 +115,8 @@ def check_ability(champ, slot, body, ev, sim_ab, kit):
         elif not hard and sim_cc is None and "slow" in seen_cc and "Slowing (him|her)self" not in text:
             out.append(("cc", f"tooltip slow, model none"))
     if HEAL_RX.search(text) and sim_ab is not None and not any(
-            (sim_ab.get(k) for k in ("heal", "shield", "ally_heal", "ally_shield"))):
+            (sim_ab.get(k) for k in ("heal", "shield", "ally_heal", "ally_shield", "heal_dealt", "heal_missing", "heal_over"))) \
+            and not ({"heal_amp", "omnivamp"} & modeled_buff):
         out.append(("heal", HEAL_RX.search(text).group(0)))
     if MOVE_RX.search(text) and sim_ab is not None and not (sim_ab.get("geometry") or {}).get("move"):
         out.append(("move", MOVE_RX.search(text).group(0)))
