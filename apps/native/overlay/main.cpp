@@ -274,6 +274,7 @@ void worker() {
   Health health;
   auto next_health = std::chrono::steady_clock::now();
   bool was_in_game = false;
+  bool played = false;  // this game had this player in it (not a replay or spectating)
   auto last_seen = std::chrono::steady_clock::now();
   std::string last_next, last_key, taken = "[]";
   std::string pivot;  // the current switch's line ("AP build: escAPADe"), empty while the usual build holds
@@ -408,6 +409,7 @@ void worker() {
         g_logs.line("game.jsonl", "\"game\":\"start\"");
         if (screen) screen->set_game_dir(g_logs.dir().wstring());
         was_in_game = true;
+        played = false;
         last_next.clear();
         last_key.clear();
         pivot.clear();
@@ -418,7 +420,9 @@ void worker() {
 #endif
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
-      g_logs.line("game.jsonl", "\"game\":\"end\"");
+      // played false: liveGame found this player in no tick all game (a replay or spectating: activePlayer matches no
+      // allPlayers row), so game checks and the test-case miner can leave it out
+      g_logs.line("game.jsonl", std::string("\"game\":\"end\",\"played\":") + (played ? "true" : "false"));
       if (screen) {
         screen->on_live("");  // the game is over: the readers end theirs and go idle
         screen->set_game_dir(L"");
@@ -473,6 +477,11 @@ void worker() {
         }
       }
       v.in_game = true;
+      if (!played) {
+        // this player is in the game (a known champion or not): a replay or spectating has no activePlayer row
+        auto me = host.eval_json("!!liveGame(live, 0, [], null)", &err);
+        played = me && *me == "true";
+      }
       if (out && *out != "null") {
         auto o = nlohmann::json::parse(*out, nullptr, false);
         if (o.is_object()) {
