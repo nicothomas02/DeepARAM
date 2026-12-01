@@ -268,6 +268,34 @@ def disagreements(ds, pred):
     return out
 
 
+OPTION_MIN_CHAMPS, OPTION_LIST = 4, 10
+
+
+def option_misses(ds, pred):
+    """The same option missed the same way on many champions (the owner's weekly questions read this, Nico
+    2026-12-01): per item or augment, the held-out miss (real minus predicted, win-rate points) averaged over the
+    champions that hold it, weighted like the fit (1 / (se^2 + 1)), and how many of them miss the same way. Ranked by
+    |miss| x sqrt(champions), so a consistent miss on many champions outranks one champion's noise. A pattern across
+    champions points to a general cause (a mechanic the simulator lacks, or who buys it), never a champion rule."""
+    by = defaultdict(list)
+    for d, p in zip(ds, pred):
+        by[(d["kind"], d["key"])].append((d, p))
+    rows = []
+    for (kind, key), g in by.items():
+        if len(g) < OPTION_MIN_CHAMPS:
+            continue
+        w = [1.0 / (d["se_pts"] ** 2 + 1.0) for d, _ in g]
+        miss = sum(wi * (d["y"] - p) for wi, (d, p) in zip(w, g)) / sum(w)
+        same = sum(1 for d, p in g if (d["y"] - p) * miss > 0)
+        rows.append({"kind": kind, "key": key, "champions": len(g), "same_way": same, "miss_points": round(miss, 2),
+                     "real_points": round(st.mean(d["y"] for d, _ in g), 2),
+                     "predicted_points": round(st.mean(p for _, p in g), 2),
+                     "holder_games": sum(d["games"] for d, _ in g),
+                     "score": round(abs(miss) * math.sqrt(len(g)), 2)})
+    rows.sort(key=lambda r: (-r["score"], r["key"]))
+    return rows[:OPTION_LIST]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=400)
@@ -338,6 +366,7 @@ def main():
         out["held_out"][kind] = {"calibration": grade([held_ds[i] for i in idx], [held_pred[i] for i in idx]),
                                  "site_score": grade([held_ds[i] for i in idx], [held_site[i] for i in idx])}
     out["disagreements"] = disagreements(held_ds, held_pred)
+    out["option_misses"] = option_misses(held_ds, held_pred)
 
     # Per-champion multipliers on the role prediction (in-sample beta: the multiplier corrects a kit, not the fit),
     # shrunk toward 1; checked across kinds (fitted on items, tested on augments, and the other way).

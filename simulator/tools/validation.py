@@ -271,6 +271,17 @@ def disagreement_list(rep):
     return rows[:LIST_LEN]
 
 
+def option_list(rep):
+    """Options (items, augments) the shared calibration misses the same way on many champions, worst first: the
+    weekly questions for the owner start from the top five (calibration.json option_misses, written the same day)."""
+    p = os.path.join(R, "simulator", "analysis", "calibration.json")
+    cal = json.load(open(p)) if os.path.exists(p) else {}
+    return cal.get("option_misses", [])[:OPTION_ROWS] if cal.get("date") == rep["date"] else []
+
+
+OPTION_ROWS = 5
+
+
 def main():
     mode = sys.argv[1]
     if mode == "history":
@@ -294,7 +305,7 @@ def main():
         pt = weekly_point(rep)
         wh["points"] = [p for p in wh["points"] if p["date"] != pt["date"]] + [pt]  # a rerun the same day replaces it
         wh["points"].sort(key=lambda p: p["date"])
-        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep)}
+        wh["disagreements"] = {"date": rep["date"], "rows": disagreement_list(rep), "options": option_list(rep)}
         wh["ready"] = readiness(wh["points"])
         wh["note"] = ("Weekly accuracy of the simulator against real games (tools/validation.py weekly): each point scores "
                       "that week's simulator with that week's real builds and damage shares (101.qq.com), so a move can "
