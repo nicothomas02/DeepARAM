@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-11-30T23:34:42+00:00",
+  "built_at": "2026-11-30T23:54:38+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -4643,7 +4643,16 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Stand Behind Me: Braum gains 40 (+36% bonus armor) armor and 40 (+36% bonus MR) magic resist for 3 s (game files GrantedBraumArmor, GrantedBraumMR, Duration)"
+     ],
+     "buff": {
+      "duration": 3,
+      "armor": 40,
+      "armor_bonus_armor": 0.36,
+      "mr": 40,
+      "mr_bonus_mr": 0.36
+     }
     },
     {
      "slot": "E",
@@ -4900,9 +4909,14 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully"
+      "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 5,
+      "as": 0.95,
+      "ms_pct": 0.6
+     }
     },
     {
      "slot": "E",
@@ -5014,7 +5028,17 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Certain Death: until her marked target dies (up to 25 s) Briar gains 20% bonus AD as armor and magic resist, 20% life steal and 30% move speed (game files ResistADRatio, LifestealPercent, ExtraMoveSpeedPercent, HuntDuration); a takedown ends it"
+     ],
+     "buff": {
+      "duration": 25,
+      "until_kill": 1,
+      "lifesteal": 0.2,
+      "armor_bonus_ad": 0.2,
+      "mr_bonus_ad": 0.2,
+      "ms_pct": 0.3
+     }
     }
    ],
    "passives": [
@@ -8551,9 +8575,14 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Bladework: 90% attack speed for her next two attacks within 3 s (game files ASPercent, BuffDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 3,
+      "as": 0.9,
+      "attacks": 2
+     }
     },
     {
      "slot": "R",
@@ -10515,8 +10544,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": [],
-     "attack_reset": true
+     "notes": [
+      "hand override: Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
+     ],
+     "attack_reset": true,
+     "buff": {
+      "duration": 4,
+      "as": 0.8
+     }
     },
     {
      "slot": "R",
@@ -13221,7 +13256,16 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
+     ],
+     "buff": {
+      "duration": 8,
+      "armor": 75,
+      "armor_bonus_ad": 0.4,
+      "mr": 45,
+      "mr_bonus_ad": 0.24
+     }
     }
    ],
    "parse_quality": "good",
@@ -17689,7 +17733,13 @@
      "mode_overrides": [
       "Kiwi:ShieldValue"
      ],
-     "notes": []
+     "notes": [
+      "hand override: Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
+     ],
+     "buff": {
+      "duration": 4,
+      "omnivamp": 0.26
+     }
     },
     {
      "slot": "E",
@@ -23177,8 +23227,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "unsupported stat 9"
-     ]
+      "unsupported stat 9",
+      "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
+     ],
+     "buff": {
+      "duration": 4,
+      "as": 0.6
+     }
     },
     {
      "slot": "W",
@@ -23304,7 +23359,8 @@
    ],
    "kit": {
     "effects": {
-     "lifesteal_per_crit": 0.2
+     "lifesteal_per_crit": 0.2,
+     "armor_pen_per_crit": 0.3
     }
    }
   },
@@ -26264,10 +26320,15 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
-     "spinning": true
+     "spinning": true,
+     "buff": {
+      "duration": 3,
+      "as": 0.35,
+      "attacks": 3
+     }
     },
     {
      "slot": "W",
@@ -27210,9 +27271,13 @@
      ],
      "notes": [
       "cooldown is the ammo recharge time",
-      "hand override: resets the basic attack timer; empowered (Ferocity) version replaces the normal one"
+      "hand override: resets the basic attack timer; empowered (Ferocity) version replaces the normal one; Savagery at max Ferocity (the version this ability already counts): 101% attack speed for 5 s (game files EmpoweredQAS, ASDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 5,
+      "as": 1.01
+     }
     },
     {
      "slot": "W",
@@ -30764,9 +30829,13 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "buff": {
+      "duration": 4,
+      "as": 0.4
+     }
     },
     {
      "slot": "E",
@@ -35346,7 +35415,14 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Iron Mantle: 19% life steal on the next two attacks (game files LifeSteal); its per-hit heal is not counted"
+     ],
+     "buff": {
+      "duration": 4,
+      "lifesteal": 0.19,
+      "attacks": 2
+     }
     },
     {
      "slot": "E",
@@ -41638,7 +41714,14 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
+     ],
+     "buff": {
+      "duration": 5,
+      "as": 0.3,
+      "ms_pct": 0.15
+     }
     }
    ],
    "parse_quality": "partial",

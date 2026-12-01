@@ -543,9 +543,10 @@
  },
  "Nilah": {
   "effects": {
-   "lifesteal_per_crit": 0.2
+   "lifesteal_per_crit": 0.2,
+   "armor_pen_per_crit": 0.3
   },
-  "why": "Formless Blade passive (game files CritLifesteal, wiki): her attacks and Q heal her for 0.2% per 1% crit chance; the overheal shield is not modeled"
+  "why": "Formless Blade passive (game files CritLifesteal, CritArmorPen; wiki): 0.3% armor penetration and 0.2% life steal per 1% crit chance; the overheal shield is not modeled"
  },
  "Ambessa": {
   "effects": {

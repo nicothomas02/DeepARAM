@@ -274,6 +274,14 @@
    "attack_cdr": 0.5,
    "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)",
    "crits": true
+  },
+  "R": {
+   "buff": {
+    "duration": 5,
+    "as": 0.3,
+    "ms_pct": 0.15
+   },
+   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
   }
  },
  "Yasuo": {
@@ -375,6 +383,13 @@
     "TotalDamage5": 2
    },
    "why": "Needlework's three casts (1, 3, 5 needles) all land in one use; offset the 0.5 secondary weight so 9 needles count"
+  },
+  "E": {
+   "buff": {
+    "duration": 4,
+    "as": 0.8
+   },
+   "why": "Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
   }
  },
  "Hecarim": {
@@ -715,7 +730,12 @@
  "Fiora": {
   "E": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Bladework: 90% attack speed for her next two attacks within 3 s (game files ASPercent, BuffDuration)",
+   "buff": {
+    "duration": 3,
+    "as": 0.9,
+    "attacks": 2
+   }
   },
   "W": {
    "cc": {
@@ -841,6 +861,16 @@
   "E": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
+  },
+  "R": {
+   "buff": {
+    "duration": 8,
+    "armor": 75,
+    "armor_bonus_ad": 0.4,
+    "mr": 45,
+    "mr_bonus_ad": 0.24
+   },
+   "why": "Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
   }
  },
  "Jayce": {
@@ -966,7 +996,11 @@
    "alt_calcs": [
     "EmpoweredQTotalDamage"
    ],
-   "why": "resets the basic attack timer; empowered (Ferocity) version replaces the normal one"
+   "why": "resets the basic attack timer; empowered (Ferocity) version replaces the normal one; Savagery at max Ferocity (the version this ability already counts): 101% attack speed for 5 s (game files EmpoweredQAS, ASDuration)",
+   "buff": {
+    "duration": 5,
+    "as": 1.01
+   }
   },
   "W": {
    "alt_calcs": [
@@ -1022,7 +1056,11 @@
  "Sivir": {
   "W": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)",
+   "buff": {
+    "duration": 4,
+    "as": 0.4
+   }
   },
   "Q": {
    "hit_mults": {
@@ -1108,8 +1146,13 @@
  "RekSai": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer",
-   "spinning": true
+   "why": "resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration)",
+   "spinning": true,
+   "buff": {
+    "duration": 3,
+    "as": 0.35,
+    "attacks": 3
+   }
   },
   "R": {
    "hit_mults": {
@@ -1655,7 +1698,12 @@
    "hit_mults": {
     "TotalAttackBonusDamage": 2
    },
-   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully"
+   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)",
+   "buff": {
+    "duration": 5,
+    "as": 0.95,
+    "ms_pct": 0.6
+   }
   },
   "E": {
    "alt_calcs": [
@@ -1680,6 +1728,17 @@
     "mr_shred": "ShredPercent"
    },
    "why": "Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
+  },
+  "R": {
+   "buff": {
+    "duration": 25,
+    "until_kill": 1,
+    "lifesteal": 0.2,
+    "armor_bonus_ad": 0.2,
+    "mr_bonus_ad": 0.2,
+    "ms_pct": 0.3
+   },
+   "why": "Certain Death: until her marked target dies (up to 25 s) Briar gains 20% bonus AD as armor and magic resist, 20% life steal and 30% move speed (game files ResistADRatio, LifestealPercent, ExtraMoveSpeedPercent, HuntDuration); a takedown ends it"
   }
  },
  "Caitlyn": {
@@ -2075,6 +2134,13 @@
     "PercentHPCarryThrough": 0
    },
    "why": "Damage is listed twice (target + collateral) so it counted double; the %HP part only hits enemies the kicked target collides with"
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "omnivamp": 0.26
+   },
+   "why": "Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
   }
  },
  "Locke": {
@@ -2663,6 +2729,14 @@
     "PercentHPBlast": 0.5
    },
    "why": "awakened %HP blast only every other cast"
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "lifesteal": 0.19,
+    "attacks": 2
+   },
+   "why": "Iron Mantle: 19% life steal on the next two attacks (game files LifeSteal); its per-hit heal is not counted"
   }
  },
  "Varus": {
@@ -3504,6 +3578,27 @@
     }
    },
    "why": "Cosmic Binding stuns only if the bolt goes on to hit a second enemy or a wall within about 300 units behind the first (wiki); otherwise the first target is slowed 60% for 2 s (game files SlowAmountPercentage, SlowDuration)"
+  }
+ },
+ "Braum": {
+  "W": {
+   "buff": {
+    "duration": 3,
+    "armor": 40,
+    "armor_bonus_armor": 0.36,
+    "mr": 40,
+    "mr_bonus_mr": 0.36
+   },
+   "why": "Stand Behind Me: Braum gains 40 (+36% bonus armor) armor and 40 (+36% bonus MR) magic resist for 3 s (game files GrantedBraumArmor, GrantedBraumMR, Duration)"
+  }
+ },
+ "Nilah": {
+  "Q": {
+   "buff": {
+    "duration": 4,
+    "as": 0.6
+   },
+   "why": "Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
   }
  }
 }

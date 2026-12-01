@@ -89,6 +89,13 @@ FACTS = [
     ("Viego", "E", "buff.ms_pct_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
     ("Viego", "E", "buff.duration", 8.0, "Harrowed Path: surrounding it with Mist for 8 seconds"),
     ("Viego", "E", "to_terrain", True, "Harrowed Path: sends forth a spectre to haunt the first terrain hit"),
+    # Self-buffs the tooltips give (game files at rank 5, checked against the wiki 2026-11-30).
+    ("Sivir", "W", "buff.as", 0.4, "Ricochet: Bonus Attack Speed 40%"),
+    ("Jax", "R", "buff.armor", 75, "Grandmaster's Might: 75 (+40% bonus AD) armor on hitting a champion"),
+    ("LeeSin", "W", "buff.omnivamp", 0.26, "Iron Will: 10 to 26% omnivamp for 4 seconds"),
+    ("Fiora", "E", "buff.attacks", 2, "Bladework: attack speed for her next two basic attacks"),
+    ("RekSai", "Q", "buff.attacks", 3, "Queen's Wrath: next 3 basic attacks"),
+    ("Briar", "R", "buff.until_kill", 1, "Certain Death: until the marked target dies"),
     # Knockbacks that stun only into a wall (wiki): how far they push.
     ("Vayne", "E", "wall_stun.reach", 475, "Condemn: knocks them back 475 units; stunned if they collide with terrain"),
     ("Poppy", "E", "wall_stun.reach", 400, "Heroic Charge: carries them along for up to 400 units; stuns on terrain"),
@@ -273,3 +280,18 @@ def test_wall_stuns_need_a_wall_behind(run_sim, tmp_path):
         casts += sum(1 for e in ev if e["k"] == "cast" and e.get("s") == "E")
         walls += sum(1 for e in ev if e["k"] == "wall")
     assert 0 < walls < casts
+
+
+def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
+    """Bladework's attack speed is for Fiora's next two attacks: those two attack timers are short, the third is back
+    to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
+    import json
+    trace = tmp_path / "fiora.json"
+    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
+                           "--seed", "2", "--trace", trace], check=True)
+    ev = json.loads(trace.read_text())["events"]
+    attacks = [e["t"] for e in ev if e["k"] == "attack"]
+    e_cast = next(e["t"] for e in ev if e["k"] == "cast" and e.get("s") == "E")
+    a = [t for t in attacks if t >= e_cast][:4]
+    gaps = [y - x for x, y in zip(a, a[1:])]
+    assert len(gaps) == 3 and max(gaps[:2]) < 0.8 * gaps[2], gaps

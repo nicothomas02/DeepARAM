@@ -1676,7 +1676,8 @@ private:
         ah_ = get(stats, "ah") + ch_.mayhemAh + get(fx_, "ah_per_ap") * ap_ + get(fx_, "ah_per_crit") * crit_ + ahFromAs +
               get(fx_, "ah_per_bonus_ad") * bonusAd_;  // Endless Hunger's Famine
         lethality_ = get(stats, "lethality") + hpLethality;
-        armorPen_ = get(stats, "armor_pen");
+        // A kit's own percent penetration (Nilah's Formless Blade, per crit) multiplies with items', as in League.
+        armorPen_ = 1.0 - (1.0 - get(stats, "armor_pen")) * (1.0 - get(fx_, "armor_pen_per_crit") * crit_);
         magicPen_ = get(stats, "magic_pen");
         // A kit's own percent penetration (Annie R's passive) multiplies with items', as in League.
         magicPenPct_ = 1.0 - (1.0 - get(stats, "magic_pen_pct")) * (1.0 - get(fx_, "magic_pen_pct_kit"));
@@ -2740,6 +2741,8 @@ private:
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
+        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
+            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
         kitOnKill(*target);
         // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
         // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
@@ -3604,6 +3607,16 @@ private:
             const double off = ch_.abilities[j].attackCdr + (crit ? ch_.abilities[j].critRefund : 0.0);
             if (off > 0 && readyAt_[j] > t_ && readyAt_[j] < 1e17) readyAt_[j] = std::max(t_, readyAt_[j] - off);
         }
+        // Buffs for the next few attacks (Fiora E, Rengar Q): one fewer; the last one ends it.
+        // This attack's own timer was set with the buff on (as in League); the next one's is not.
+        bool spent = false;
+        for (auto& [ab, left] : buffAttacksLeft_)
+            if (left > 0 && --left == 0) {
+                spent = true;
+                for (auto& b : buffs_)
+                    if (b.second == ab) b.first = std::min(b.first, t_);
+            }
+        if (spent) tickStacks();
         stackEvent(OnAttack);
         if (crit) stackEvent(OnCrit);
         // Guinsoo's Rageblade: at full Seething Strike stacks each attack adds a Phantom stack; the attack after two
@@ -4266,7 +4279,7 @@ private:
             BuffGain& g = buffGains_[&a];
             g.ms = buffStat(a, "ms") + buffStat(a, "ms_pct") * msFlat_;
             g.armor = buffStat(a, "armor"); g.mr = buffStat(a, "mr"); g.ap = buffStat(a, "ap");
-            g.as = buffStat(a, "as") - a.buffAs;  // the ratio part; the flat part is buffAs
+            g.as = buffStat(a, "as") - get(a.buffStats, "as");  // the ratio part; the flat part is buffAs
         }
         const BuffGain& g = buffGains_[&a];
         moveSpeed_ += sign * g.ms;
@@ -4280,17 +4293,24 @@ private:
         ad_ += ad; bonusAd_ += ad;
         tempAs_ += sign * a.buffAs;
         buffVamp_ += sign * a.buffVamp;
+        lifesteal_ += sign * get(a.buffStats, "lifesteal");
+        if (sign > 0 && get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
         buffHealAmp_ += sign * a.buffHealAmp;
         attackMult_ *= sign > 0 ? a.buffAttackMult : 1.0 / a.buffAttackMult;
     }
     void startBuff(const Ability& a) {
         if (a.buffDuration <= 0) return;
         for (auto& b : buffs_)
-            if (b.second == &a) { b.first = t_ + a.buffDuration; return; }  // recast: refreshed
+            if (b.second == &a) {  // recast: refreshed
+                b.first = t_ + a.buffDuration;
+                if (get(a.buffStats, "attacks") > 0) buffAttacksLeft_[&a] = static_cast<int>(get(a.buffStats, "attacks"));
+                return;
+            }
         buffEffect(a, 1);
         updateAs();
     }
     std::map<const Ability*, double> buffGain_;
+    std::map<const Ability*, int> buffAttacksLeft_;  // attacks a "next N attacks" buff has left
     struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0; };
     std::map<const Ability*, BuffGain> buffGains_;
     // A buff's stat: its own number plus its shares of your stats (ms_pct_ap: move speed share per AP).
