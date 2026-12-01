@@ -144,6 +144,8 @@ interface SimVfxPart {
   kill?: number;
   /** A missile fired after a charge-up: its beam spans the whole path at once. */
   early?: boolean;
+  /** The champion it's on (uid; -1 for you): it ends when they fall. */
+  on?: number;
 }
 
 /** A part with its ends already on the floor (world points). */
@@ -205,15 +207,32 @@ interface SimFighter {
   base?: boolean;
   visible?: boolean;
   alpha?: number;
-  /** Px per game unit. */
-  unit?: number | null;
   scale?: number;
   /** Game units off the floor. */
   up?: number;
 }
 
+/** Where the replay's camera looks (game units) from how far, and the canvas it draws on (device px). */
+interface SimCamView { x: number; y: number; d: number; W: number; H: number }
+
+/** The game's camera (game-camera.js), shared by the 2D layer, the 3D arena and the native renderer. */
+interface SimGameCamera {
+  fov: number;
+  pitch: number;
+  zoomMin: number;
+  zoomDefault: number;
+  zoomMax: number;
+  near: number;
+  far: number;
+  sinPitch: number;
+  eye(v: SimCamView): { x: number; y: number; h: number };
+  project(v: SimCamView, x: number, y: number, h?: number, out?: SimPoint): SimPoint;
+  unproject(v: SimCamView, px: number, py: number, out?: SimPoint): SimPoint;
+}
+
 interface Window {
   Models3D?: typeof import("../../simulator/viewer/models3d.js").default;
+  GameCamera?: SimGameCamera;
 }
 
 // ---------------------------------------------------------------- the engine's answers (simulator/src/champ_main.cpp)
@@ -658,6 +677,10 @@ interface Window {
   replayClassifyDevice?: (facts: { gpu?: string; software?: boolean; astc?: boolean; mac?: boolean; ios?: boolean; touch?: boolean; cores?: number; memory?: number }) => { tier: string; why: string };
   /** Frames drawn so far, for tests. */
   replayFrames?: number;
+  /** Frames where the whole fight fit on screen at the game's zoom, of all frames with positions, for tests. */
+  replayCamFit?: { fit: number; all: number };
+  /** The auto graphics step now and the frame rates it measured, for tests. */
+  replaySpeed?: () => { step: number; log: { fps: number; step: number }[]; device: { tier: string; gpu: string; why: string } };
   webkitAudioContext?: typeof AudioContext;
 }
 

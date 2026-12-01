@@ -1,0 +1,67 @@
+{
+ "states": 37596,
+ "all_on": {
+  "pp": 1.1,
+  "follow": 21.6
+ },
+ "kitFit": {
+  "pp": 1.1,
+  "follow": 21.6,
+  "states_whose_follow_changed": 131
+ },
+ "augmentItemsEarly": {
+  "pp": 1.1,
+  "follow": 21,
+  "states_whose_follow_changed": 1047
+ },
+ "swapsInPath": {
+  "pp": 1.5,
+  "follow": 22.1,
+  "states_whose_follow_changed": 369
+ },
+ "swapLastSlot": {
+  "pp": 1.4,
+  "follow": 22,
+  "states_whose_follow_changed": 282
+ },
+ "augmentShift": {
+  "pp": 1.5,
+  "follow": 22.3,
+  "states_whose_follow_changed": 884
+ },
+ "pairFdr": {
+  "pp": 1.5,
+  "follow": 21.8,
+  "states_whose_follow_changed": 514
+ },
+ "mustCore": {
+  "pp": 1.2,
+  "follow": 21.5,
+  "states_whose_follow_changed": 81
+ },
+ "measuredReplan": {
+  "pp": 1,
+  "follow": 21.7,
+  "states_whose_follow_changed": 91
+ },
+ "augmentRush": {
+  "pp": 1.4,
+  "follow": 20.9,
+  "states_whose_follow_changed": 740
+ },
+ "nicheBuilds": {
+  "pp": 1.1,
+  "follow": 21.7,
+  "states_whose_follow_changed": 79
+ },
+ "augmentOpens": {
+  "pp": 1.1,
+  "follow": 21.6,
+  "states_whose_follow_changed": 11
+ },
+ "converterTiming": {
+  "pp": 1.2,
+  "follow": 21.6,
+  "states_whose_follow_changed": 19
+ }
+}

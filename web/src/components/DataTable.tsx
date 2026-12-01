@@ -9,6 +9,7 @@ import { setParams } from "@/lib/url-state";
 import championIds from "@/data/champion-ids.json";
 import { hintFor } from "@/lib/glossary";
 import { T, useNames, useT } from "./I18n";
+import BuildBadges from "./BuildBadges";
 import { ARCH_LABEL } from "@/lib/build-labels";
 import { EmptyState } from "@/components/EmptyState";
 import DeepScore from "./DeepScore";
@@ -42,6 +43,8 @@ export type Column = {
   /** For "champion" columns: the row key holding a build style (the Tier List's build rows, "ap"): its name shows after
    *  the champion's, and the link opens the champion page on that build's tab (?build=). */
   buildKey?: string;
+  /** For "champion" columns: the row key holding its build badges, comma-separated ("tech", "low"; lib/build-badges.ts). */
+  badgeKey?: string;
   /** For "tags" columns: the colour and meaning of each tag (the cell holds them comma-separated). */
   tags?: TagInfo;
   /** Phones (globals.css): "hide" drops the column below 640px, "wide" only below 360px, so the main numbers fit
@@ -539,6 +542,7 @@ export default function DataTable({
                             <T ns="champions">{ARCH_LABEL[String(r[c.buildKey])] ?? String(r[c.buildKey])}</T>
                           </small>
                         )}
+                        {c.badgeKey && r[c.badgeKey] && <BuildBadges badges={String(r[c.badgeKey])} />}
                         {c.markKey && (r[c.markKey] === "buff" || r[c.markKey] === "nerf") && (
                           <small className={`patch-mark patch-mark-${r[c.markKey]}`} title={t(PATCH_MARK_WHY)}>
                             {t(r[c.markKey] === "buff" ? "Buffed" : "Nerfed")}

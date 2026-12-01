@@ -9,7 +9,7 @@ import { buzz, hapticsAvailable, type HapticKind } from "@/lib/haptics";
 // and this one is skipped as a repeat; data-haptic="off" opts an element out. Embedded tools on the
 // site (the Simulator) ask for one with postMessage({type: "deeparam-haptic", kind}).
 
-const TAP = 'button, [role="button"], [role="switch"], [role="menuitem"], summary, .chip-toggle, .nav a, .nav-menu a, .tabbar a, .sheet a, .recent-item';
+const TAP = 'button, [role="button"], [role="switch"], [role="menuitem"], summary, .chip-toggle, .nav a, .nav-menu a, .tabbar a, .sheet a';
 const STEP = '[role="tab"], [aria-pressed], input[type="checkbox"], input[type="radio"]';
 
 export default function HapticTaps() {

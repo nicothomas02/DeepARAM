@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% Omnivamp",
  "+1 level and +1 level cap": "+1 เลเวลและ +1 เลเวลสูงสุด",
  "+30 health per level": "+30 พลังชีวิตต่อเลเวล",
- "+40% attack speed and +20 ability haste": "+40% ความเร็วโจมตีและ +20 Ability Haste"
+ "+40% attack speed and +20 ability haste": "+40% ความเร็วโจมตีและ +20 Ability Haste",
+ "Champions it helps most": "แชมเปี้ยนที่ได้ประโยชน์มากที่สุด",
+ "Best sticker for this champion": "สติกเกอร์ที่ดีที่สุดสำหรับแชมเปี้ยนนี้",
+ "Best": "ดีที่สุด",
+ "Show fewer": "แสดงน้อยลง",
+ "Show all {n}": "แสดงทั้งหมด {n}",
+ "Worth the same on every champion: {pts}": "มีค่าเท่ากันกับทุกแชมเปี้ยน: {pts}"
 }

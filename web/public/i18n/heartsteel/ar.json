@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% امتصاص شامل",
  "+1 level and +1 level cap": "+1 مستوى و+1 للحد الأقصى للمستوى",
  "+30 health per level": "+30 صحة لكل مستوى",
- "+40% attack speed and +20 ability haste": "+40% سرعة هجوم و+20 تسريع قدرات"
+ "+40% attack speed and +20 ability haste": "+40% سرعة هجوم و+20 تسريع قدرات",
+ "Champions it helps most": "الأبطال الذين يفيدهم أكثر",
+ "Best sticker for this champion": "أفضل ملصق لهذا البطل",
+ "Best": "الأفضل",
+ "Show fewer": "عرض أقل",
+ "Show all {n}": "عرض الكل ({n})",
+ "Worth the same on every champion: {pts}": "القيمة نفسها لكل بطل: {pts}"
 }

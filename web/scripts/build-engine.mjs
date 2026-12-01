@@ -9,6 +9,7 @@
 // deeparam_engine.wasm has loaded and its version equals the bundle's. TS answers until then and wherever WebAssembly
 // can't run. The bundled app copy stays TS only. Rebuild the wasm with apps/native/engine/tools/publish-wasm.sh.
 import { buildSync } from "esbuild";
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,9 +36,12 @@ export function bundleEngine() {
 }
 
 // The served copy: the TS bundle, then the C++ engine's WebAssembly loader and the swap (see the top of this file).
+// The wasm's URL carries a hash of its bytes as well as the engine version, so a wasm republished at the same version
+// (an engine-side change with the same answers) is never served from a cache next to the new loader.
 export function servedEngine(js = bundleEngine()) {
   const wasmLoader = readFileSync(join(CPP_DIR, "deeparam_engine.js"), "utf8");
-  const swap = readFileSync(join(web, "scripts", "engine-cpp-loader.js"), "utf8");
+  const hash = createHash("sha256").update(readFileSync(join(CPP_DIR, "deeparam_engine.wasm"))).digest("hex").slice(0, 12);
+  const swap = readFileSync(join(web, "scripts", "engine-cpp-loader.js"), "utf8").replace("__DEEPENGINE_WASM_HASH__", hash);
   return js + "\n// The C++ engine's WebAssembly loader (public/engine/cpp/deeparam_engine.js).\n" + wasmLoader.trimEnd() + "\n" + swap;
 }
 

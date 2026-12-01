@@ -16,5 +16,11 @@
  "+5% omnivamp": "+5% mindenvámpírság",
  "+1 level and +1 level cap": "+1 szint és +1 maximális szint",
  "+30 health per level": "+30 életerő szintenként",
- "+40% attack speed and +20 ability haste": "+40% támadási sebesség és +20 képességgyorsítás"
+ "+40% attack speed and +20 ability haste": "+40% támadási sebesség és +20 képességgyorsítás",
+ "Champions it helps most": "Bajnokok, akiknek a legtöbbet segít",
+ "Best sticker for this champion": "A legjobb matrica ehhez a bajnokhoz",
+ "Best": "Legjobb",
+ "Show fewer": "Kevesebb",
+ "Show all {n}": "Mind a(z) {n} megjelenítése",
+ "Worth the same on every champion: {pts}": "Minden bajnokon ugyanannyit ér: {pts}"
 }

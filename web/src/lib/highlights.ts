@@ -7,6 +7,7 @@ import { augmentHref } from "./augments";
 import { foldName } from "./fold";
 import { augmentTiers } from "./augment-tiers";
 import { itemPages } from "./item-pages";
+import { items as allItems } from "./items";
 import { itemWords } from "./item-keywords";
 import { readRepoCsv, readRepoJson } from "./repo-data";
 import { navPages } from "./tabs";
@@ -63,14 +64,41 @@ export const livePatch = () => readRepoCsv("data/cn/history/patches.csv")?.at(-1
 
 type Builds = { builds: { champion: string; title: string; augments: string[]; why: string }[] };
 
-type DummyDps = { champions: { champion: string; dps: number }[] };
-/** Damage per second of each champion's simulated best build on a training dummy with the average enemy's
- *  max Health and resists: how fast it takes the dummy from full Health to zero (simulator/tools/build_dummy_dps.py),
- *  so Health thresholds and executes count for the share of a kill they really cover. */
+type Leaderboards = { champions: { champion: string; dps: number; items: string[]; augments: string[] }[] };
+type SimNamed = Record<string, { id: number; name: string }>;
+export type BuildPiece = { id: number; name: string; icon: string; href: string | null };
+
+/** The simulator's item and augment keys as the site's names, icons and pages (simulator/data). */
+export function simPieces() {
+  const items = readRepoJson<{ items: SimNamed }>("simulator/data/items.json")?.items ?? {};
+  const augs = readRepoJson<{ augments: SimNamed }>("simulator/data/augments.json")?.augments ?? {};
+  const pages = new Map(itemPages().map((p) => [p.id, p]));
+  const client = allItems();
+  const item = (k: string): BuildPiece => {
+    const id = items[k]?.id ?? 0;
+    const page = pages.get(id);
+    return {
+      id,
+      name: page?.name ?? client.get(id)?.name ?? items[k]?.name ?? k,
+      icon: page?.icon ?? client.get(id)?.icon ?? "",
+      href: page ? `/items/${page.slug}` : null,
+    };
+  };
+  const augment = (k: string): BuildPiece => {
+    const id = augs[k]?.id ?? 0;
+    return { id, name: AUGS[String(id)] ?? augs[k]?.name ?? k, icon: `/icons/augments/${id}.webp`, href: augmentHref(id) };
+  };
+  return { item, augment };
+}
+
+/** Simulated damage per second of each champion with the build its players use most (its most-played full build
+ *  and four most-picked augments), in Mayhem teamfights against enemy teams drawn by pick rate
+ *  (simulator/tools/build_sim_leaderboards.py), with that build. */
 export function topDps(n = 5) {
-  const dummy = readRepoJson<DummyDps>("simulator/viewer/replay-data/dummy-dps.json");
-  return (dummy?.champions ?? [])
-    .map((c) => ({ id: c.champion, name: champName(c.champion), dps: c.dps }))
+  const lb = readRepoJson<Leaderboards>("simulator/viewer/replay-data/leaderboards.json");
+  const { item, augment } = simPieces();
+  return (lb?.champions ?? [])
+    .map((c) => ({ id: c.champion, name: champName(c.champion), dps: c.dps, items: c.items.map(item), augments: c.augments.map(augment) }))
     .sort((a, b) => b.dps - a.dps)
     .slice(0, n);
 }
@@ -84,7 +112,7 @@ export function counts() {
 
 export const searchPages = (): SearchItem[] => [
   { group: "Pages", name: "Home", hint: "Page", href: "/" },
-  ...[...navPages(), { href: "/account#my-stats", label: "My Stats" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
+  ...[...navPages(), { href: "/download", label: "Desktop app" }, { href: "/simulator/leaderboards", label: "Simulator leaderboards" }].map((t) => ({ group: "Pages", name: t.label, hint: "Page", href: t.href })),
 ];
 
 // Every champion's name in each site language, folded, so search finds a champion typed in any language

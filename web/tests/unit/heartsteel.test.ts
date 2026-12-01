@@ -13,5 +13,11 @@ describe("heartsteel", () => {
       if (c.next) expect(c.best.points).toBeGreaterThanOrEqual(c.next.points);
     }
     expect(stickers.reduce((t, s) => t + s.bestFor, 0)).toBe(champions.length);
+    // each sticker's champion list (Nico 2026-11-30): most points first, and its "best" marks match the table
+    for (const s of stickers) {
+      expect(s.champions.length).toBeGreaterThan(0);
+      for (let i = 1; i < s.champions.length; i++) expect(s.champions[i - 1].points).toBeGreaterThanOrEqual(s.champions[i].points);
+      expect(s.champions.filter((c) => c.best).length).toBe(s.bestFor);
+    }
   }, 120_000);
 });

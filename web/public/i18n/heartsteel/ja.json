@@ -16,5 +16,11 @@
  "+5% omnivamp": "オムニヴァンプ+5%",
  "+1 level and +1 level cap": "レベル+1、レベル上限+1",
  "+30 health per level": "レベルごとに体力+30",
- "+40% attack speed and +20 ability haste": "攻撃速度+40%、スキルヘイスト+20"
+ "+40% attack speed and +20 ability haste": "攻撃速度+40%、スキルヘイスト+20",
+ "Champions it helps most": "特に恩恵が大きいチャンピオン",
+ "Best sticker for this champion": "このチャンピオンに最適なステッカー",
+ "Best": "最適",
+ "Show fewer": "表示を減らす",
+ "Show all {n}": "{n}体すべて表示",
+ "Worth the same on every champion: {pts}": "どのチャンピオンでも同じ価値: {pts}"
 }

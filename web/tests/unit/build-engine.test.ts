@@ -1,5 +1,6 @@
 // The one build engine (lib/engine/build-engine.ts) the site and both apps share (Nico 2026-11-23). Small made-up data
 // pins each rule; the last tests run the engine over every champion's real data.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GET as overlayGET } from "@/app/data/overlay.json/route";
@@ -68,7 +69,7 @@ import {
   AUGMENT_ITEMS,
   TYPE_MIN,
 } from "@/lib/engine/build-engine";
-import { engineOutputs } from "../../scripts/build-engine.mjs";
+import { CPP_DIR, SERVED_ENGINE, engineOutputs } from "../../scripts/build-engine.mjs";
 
 const icon = (id: number) => `/icons/items/${220000 + id}.png`;
 const item = (id: number, extra: object = {}) => ({ name: `#${id}`, icon: icon(id), ...extra });
@@ -114,6 +115,11 @@ const ids = (list: { icon: string | null }[]) => list.map((x) => itemId(x.icon))
 describe("build engine", () => {
   it("ships the same code to both apps", () => {
     for (const [f, js] of engineOutputs() as Map<string, string>) expect(readFileSync(f, "utf8"), `${f} is stale: run node scripts/build-engine.mjs`).toBe(js);
+  });
+
+  it("asks for the served wasm by its own hash, so a republish at the same version isn't paired with a cached one", () => {
+    const hash = createHash("sha256").update(readFileSync(`${CPP_DIR}/deeparam_engine.wasm`)).digest("hex").slice(0, 12);
+    expect(readFileSync(SERVED_ENGINE, "utf8")).toContain(`var hash = "${hash}";`);
   });
 
   it("keeps assumption rules off (Nico 2026-11-23: apply defaults, then test)", () => {
@@ -275,8 +281,10 @@ describe("build engine", () => {
   });
 
   it("switches to a niche build when you take an augment that unlocks it", () => {
-    const niche: Picks = { ...picks, builds: { Ashe: [...picks.builds!.Ashe, ["enchanter", 0.003, [3006], [3065, 3075, 3003], [3302], [4242]]] } };
-    const on = plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242] });
+    const niche: Picks = { ...picks, builds: { Ashe: [...picks.builds!.Ashe, ["enchanter", 0.003, [3006], [3065, 3075, 3003], [3302], [4242, 4243]]] } };
+    // nicheIntent: one trigger that isn't a type converter waits for a second signal (Nico 2026-11-30)
+    expect(plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242] }).switched).toBeNull();
+    const on = plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [4242, 4243] });
     expect(on.switched?.style).toBe("Enchanter");
     expect(ids(on.path)).toContain(3065);
     expect(on.rules).toContain("nicheBuilds");
@@ -358,6 +366,11 @@ describe("build engine", () => {
     expect(byAug.switched?.style).toBeTruthy();
     expect(byAug.rules).toContain("augmentTypeSwitch");
     expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031] }), taken: [1097] }).switched).toBeNull();
+    // alone, only an augment most of whose holders switched (Nico 2026-11-30): From Downtown (23 of 47) doesn't flip the
+    // build by itself, but still counts next to an off-type item you bought
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006] }), taken: [2103] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [] }).switched).toBeNull();
+    expect(plan({ champ: zeri, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3031, 3003] }), taken: [2103] }).switched?.style).toBeTruthy();
     // never to a type the champion's own players don't build (typeShare under TYPE_MIN: IE on Ahri, Rabadon's on Camille)
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.005, ad: 0.995 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched).toBeNull();
     expect(plan({ champ: { ...zeri, typeShare: { ap: 0.05, ad: 0.95 } }, kinds: k2, picks: p2, fit, game: game([], { items: [3006, 3003] }), taken: [] }).switched?.style).toBeTruthy();
@@ -498,6 +511,23 @@ describe("build engine", () => {
     expect(p.tips.some((t) => t.kind === "sell" && t.item === 6617)).toBe(false);
   }, 60_000);
 
+  it("two finished items of one damage type keep the rest of the path that type (stickToType: AP Miss Fortune)", async () => {
+    const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
+    const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
+    const c = champs.find((x) => x.id === "MissFortune")!;
+    const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
+    // replay 2026-11-30 (engine 1.4.58): Liandry's and Luden's owned, then Lord Dominik's > Bloodthirster > Infinity Edge
+    const game = { champ: "MissFortune", items: [6653, 6655, 1001], gold: 1500, level: 11, t: 480 };
+    const p = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [] });
+    const open = p.path.map((x) => ownedId(itemId(x.icon))).filter((i) => ![6653, 6655].includes(i) && (k.recipes[String(i)]?.[1] ?? 0) >= 2000);
+    expect(open.filter((i) => pure(i) === "ad")).toEqual([]);
+    // the exceptions: ADAPt or escAPADe convert one type into the other, and Pandora's Box items are random
+    for (const aug of [1206, 12317]) {
+      const q = plan({ champ: c, kinds: k, picks: p0, fit: null, game, taken: [aug] });
+      expect(q.rules).not.toContain("stickToType");
+    }
+  }, 60_000);
+
   it("an augment never adds a ranged-only item to a melee champion (kitFit: Double Tap -> Runaan's)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
@@ -594,14 +624,16 @@ describe("build engine", () => {
     expect(plan({ champ, kinds, picks, fit, game: game([]), taken: [] }).empower).toBeNull(); // usual build: data pick stands
   });
 
-  it("a frontliner pledges Knight's Vow to an ally who shreds 2+ enemy frontliners (vowPartner)", () => {
+  it("a frontliner pledges Knight's Vow to the ally who deals the most damage, with 2+ enemy frontliners (vowPartner)", () => {
     const f: Fit = { champions: { ...fit.champions, Braum: [0, ["Warden"]], Leona: [0, ["Vanguard"]], Ornn: [0, ["Vanguard"]], Vayne: [0, ["Marksman"]] } };
-    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] } } as Kinds;
+    // shares of team damage (real games): the pick is by damage dealt, not a list of champions
+    const k2 = { ...kinds, recipes: { ...kinds.recipes, "3109": ["Knight's Vow", 2300, []] }, dealt: { Lux: 0.24, Vayne: 0.27, Brand: 0.19, Janna: 0.08 } } as Kinds;
     const vow = (allies: string[], enemies: string[]) =>
       plan({ champ: { ...champ, id: "Braum" }, kinds: k2, picks, fit: f, game: { ...game(enemies), champ: "Braum", allies: allies.map((c) => ({ champ: c, level: 10 })) }, taken: [] }).swaps.filter((s) => itemId(s.item.icon) === 3109);
     expect(vow(["Lux", "Vayne"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ kind: "kit", why: expect.stringContaining("Vayne") })]);
+    expect(vow(["Janna", "Lux"], ["Leona", "Ornn"])).toEqual([expect.objectContaining({ why: expect.stringContaining("Lux") })]);
     expect(vow(["Lux", "Vayne"], ["Leona", "Lux"])).toEqual([]); // one frontliner
-    expect(vow(["Lux", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no one to pledge to
+    expect(vow(["Janna", "Brand"], ["Leona", "Ornn"])).toEqual([]); // no ally above an even fifth of the damage
   });
 
   it("a crit item past 100% gives way only where the swap gains, even beyond its own slot's options (critCapAhead + critOvercapWorth: Jinx, Sivir, Yunara)", async () => {
@@ -639,14 +671,19 @@ describe("build engine", () => {
     expect(yCap).toEqual(expect.arrayContaining([6672, 3031, 3036]));
   }, 30_000);
 
-  it("Aurora with Ethereal Weapon builds Nashor's Tooth (ownerAugmentItems, Nico 2026-11-28)", async () => {
+  it("Aurora with Ethereal Weapon follows the generic rules, no owner pick: Lich Bane, not Nashor's Tooth (Nico 2026-11-30)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
     const aurora = champs.find((x) => x.id === "Aurora")!;
-    const path = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken }).path.map((x) => itemId(x.icon));
-    expect(path([])).not.toContain(3115);
-    expect(path([1029]).slice(0, 4)).toContain(3115);
-    expect(path([1029])).not.toContain(2510); // Lich Bane, not Dusk and Dawn, beside it
+    const go = (taken: number[]) => plan({ champ: aurora, kinds: k, picks: p0, fit: null, game: { champ: "Aurora", items: [] }, taken });
+    const path = (taken: number[]) => go(taken).path.map((x) => itemId(x.icon));
+    // Ethereal Weapon's holders build Nashor's more but not earlier (augmentItemsEarly), and the simulator's gain for it on
+    // her (+5.0) would not count anyway: her simulated kit falls short of her real damage share, so it comes from too
+    // many basic attacks (simKitShort), and her players don't list it. The owner pick that placed it is gone.
+    expect(path([1029])).not.toContain(3115);
+    expect(path([1029])).toContain(3100);
+    expect(go([1029]).rules).toContain("augmentItemsEarly");
+    expect(path([1029])).not.toContain(2510); // not Dusk and Dawn
   }, 30_000);
 
   it("a style vote that can't make a plan doesn't block a niche build; owned boots and items stay in the new build", async () => {

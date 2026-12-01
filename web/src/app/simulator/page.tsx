@@ -8,6 +8,7 @@ import Pending from "@/components/Pending";
 import SimBuildsTable, { type SimBuild } from "@/components/SimBuildsTable";
 import SimReplayEmbed from "@/components/SimReplayEmbed";
 import SubTabs from "@/components/SubTabs";
+import Link from "next/link";
 import { AccuracyTab, TuningTab } from "@/components/SimAnalysisTabs";
 import { itemPages } from "@/lib/item-pages";
 import type { Tuning, Validation } from "@/lib/sim-analysis";
@@ -65,6 +66,20 @@ export default function SimulatorPage() {
       label: "Teamfight",
       lazy: true,
       content: <Embed src="/embed/simulator/team.html" title="Mayhem teamfight" minHeight={1100} />,
+    });
+  }
+  // The leaderboards have their own page now (/simulator/leaderboards, a tab per stat); this tab keeps old links working.
+  if (repoHas(`${VIEWER}/replay-data/leaderboards.json`)) {
+    tabs.push({
+      id: "leaderboards",
+      label: "Leaderboards",
+      content: (
+        <p className="subtab-note">
+          <Link href="/simulator/leaderboards">
+            <T ns="tables">Full leaderboard →</T>
+          </Link>
+        </p>
+      ),
     });
   }
   if (best) {

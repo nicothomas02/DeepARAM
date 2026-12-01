@@ -17,6 +17,10 @@ const readIndex = (dir) => fetch(dir + "index.json" + BUST).then((r) => (r.ok ? 
 const ready = readIndex(base).then((m) => m || (base = "replay-data/vfx/", readIndex(base))).then((m) => { index = (m && m.champions) || {}; });
 
 const MAX_V = 24000, MAX_I = 36000;  // vertices and indices per texture and blend, per frame
+// Every part ends with what it shows in the game: at its end (kill, else dur, both in the fight's time) its
+// emitters stop and its particles fade out over at most this many seconds, whatever lifetimes the effect's
+// files give them (many run seconds longer than the ability: a cast's glow, a zone's embers).
+const TAIL = 0.25;
 const loader = new THREE.TextureLoader();
 /** @typedef {{ mesh: import("three").Mesh<import("three").BufferGeometry, import("three").MeshBasicMaterial>; pos: Float32Array; uv: Float32Array; col: Float32Array; idx: Uint32Array; nv: number; ni: number }} VfxLayer */
 /** @typedef {{ data: SimVfxFile; tex: import("three").Texture; layers: Record<string, VfxLayer> }} VfxChamp */
@@ -95,6 +99,8 @@ const effects = {
   scene: null,
   /** The champion being drawn (for meshBeam). @type {VfxChamp | null} */
   current: null,
+  // Share of the particles drawn (1: all; 0.5 on lighter graphics: every other one of an emitter's many).
+  detail: 1,
   // Whether a champion has effects for an ability (starts loading it the first time it's asked).
   /** @param {string | number} id @param {string} slot */
   has(id, slot) {
@@ -111,7 +117,7 @@ const effects = {
   // Draws this frame's effects. list: [{champ, slot, role, t, at | from + to (device px), dur, dir, h}]
   //   t: seconds since this part started; dur: how long it lasts (a missile's flight, a buff's hold);
   //   dir: the screen direction it's aimed (px); h: height above the floor (game units);
-  //   kill: when the game ends it, in seconds after it started (left out: it plays out).
+  //   kill: when the game ends it, in seconds after it started (left out: at dur).
   // toWorld: px -> floor point; g: world units per game unit.
   /** @param {SimVfxPart[] | null | undefined} list @param {import("three").Scene} scene @param {import("three").Camera} camera
    * @param {SimToWorld} toWorld @param {number} W @param {number} H @param {number} g */
@@ -135,7 +141,8 @@ const effects = {
       const qq = q.src || q.end ? Object.assign({}, q, {
         src: q.src ? toWorld(q.src.x, q.src.y, W, H, new THREE.Vector3()) : null,
         end: q.end ? toWorld(q.end.x, q.end.y, W, H, new THREE.Vector3()) : null }) : /** @type {SimVfxPlaced} */ (q);
-      if (q.dir && (q.dir.x || q.dir.y)) { toWorld(at.x + q.dir.x, at.y + q.dir.y, W, H, V.b); V.f.subVectors(V.b, from); }
+      // A short step along the screen direction (a long one could reach past the horizon, where nothing is floor).
+      if (q.dir && (q.dir.x || q.dir.y)) { const k = 8 / Math.hypot(q.dir.x, q.dir.y); toWorld(at.x + q.dir.x * k, at.y + q.dir.y * k, W, H, V.b); V.f.subVectors(V.b, from); }
       else if (to) V.f.subVectors(to, from);
       else V.f.set(1, 0, 0);
       V.f.y = 0;
@@ -168,16 +175,13 @@ const effects = {
     // (or for as long as the part lasts, for one that runs until stopped).
     let active = e.dur < 0 ? Math.max(0.05, q.dur || 1) : e.dur || 0;
     const life = e.life < 0 ? Math.max(0.05, (q.dur || 1) - (e.delay || 0)) : Math.max(0.02, e.life);
-    // When the game ends this part (q.kill seconds after it started: the missile lands, the crowd control
-    // or channel ends), its emitters stop after their emitterLinger (el) and each particle goes at most
-    // particleLinger (lg) later, as the game does; with no lg it goes at once. Where the replay doesn't
-    // know the end, an emitter that runs for 30 s or more is one the game stops itself: it ends with the part.
-    const endless = life >= 30 || (e.delay || 0) + (e.rate > 0 ? active : 0) + life >= 30;
-    const kill = (q.kill !== undefined ? q.kill : endless ? Math.max(0.05, q.dur || 1) : Infinity) - (e.delay || 0);
-    // A particle built to live until killed (30 s or more) ends at the kill itself: lingering would
-    // leave it up for most of its life (Wukong's W clone stayed a minute; in game it pops at once).
-    const lg = life >= 30 ? 0 : e.lg || 0, el = life >= 30 ? 0 : e.el || 0;
-    const stopAt = kill + el, goneAt = stopAt + Math.min(lg, life);
+    // When the game ends this part (partEnd: the missile lands, the crowd control or channel ends, the caster
+    // or the one it's on dies), its emitters stop after their emitterLinger (el) and each particle goes at
+    // most particleLinger (lg) later, as the game does, all within TAIL. A particle built to live until
+    // killed (30 s or more) ends at the kill itself (Wukong's W clone stayed a minute; in game it pops at once).
+    const kill = partEnd(q) - (e.delay || 0);
+    const lg = life >= 30 ? 0 : Math.min(TAIL, e.lg || 0), el = life >= 30 ? 0 : Math.min(TAIL, e.el || 0);
+    const stopAt = kill + el, goneAt = Math.min(stopAt + Math.min(lg, life), kill + TAIL);
     if (t >= goneAt) return;
     if (e.rate > 0) active = Math.min(active, Math.max(0, stopAt));
     let first = 0, last = (e.count || 1) - 1, step = 0;
@@ -186,6 +190,8 @@ const effects = {
       first = Math.max(0, Math.ceil((t - life) / step));
       last = Math.floor(Math.min(t, active - 1e-6) / step);
     }
+    // Lighter graphics: every stride-th particle of an emitter with many.
+    const stride = this.detail < 1 && last > first ? Math.round(1 / Math.max(0.1, this.detail)) : 1;
     const key = e.b ? "a" : "add";
     const L = c.layers[key] || (c.layers[key] = makeLayer(c.tex, !e.b, /** @type {import("three").Scene} */ (this.scene)));
     const [fx, fy, fw, fh] = data.frames[e.f];
@@ -196,13 +202,14 @@ const effects = {
     if (e.k === "l") {
       for (let k = first; k <= last; k++) {
         const age = t - (step ? k * step : 0);
-        if (age >= 0 && age < life && t < Math.max(t - age, stopAt) + lg) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
+        if (age >= 0 && age < life && t < Math.min(Math.max(t - age, stopAt) + lg, goneAt)) this.beam(L, e, q, from, to, g, age, age / life, frames, cols, rows, fx, fy, fw, fh, AW, AH, seed, k);
       }
       return;
     }
     for (let k = first; k <= last; k++) {
+      if (stride > 1 && k % stride) continue;
       const birth = step ? k * step : 0, age = t - birth;
-      if (age < 0 || age >= life || t >= Math.max(birth, stopAt) + lg) continue;
+      if (age < 0 || age >= life || t >= Math.min(Math.max(birth, stopAt) + lg, goneAt)) continue;
       if (L.nv + (mesh ? mesh.p.length / 3 : 4) > MAX_V || L.ni + (mesh ? mesh.i.length : 6) > MAX_I) return;
       const u = age / life;
       // Where it was born: on a missile, its point along the flight then (a burst rides the head).
@@ -422,5 +429,10 @@ const effects = {
     L.nv += 4;
   },
 };
+
+// When a part ends, in seconds after it started: when the game ends it (kill), else its length (dur).
+/** @param {{ kill?: number; dur: number }} q */
+function partEnd(q) { return q.kill !== undefined ? q.kill : Math.max(0.05, q.dur || 0); }
+Object.assign(effects, { TAIL, partEnd });
 
 export default effects;

@@ -90,10 +90,12 @@ export default function AugmentTable({
   const givenRows = owner
     ? publicRows.map((r) => {
         const o = owner.rows[String(r.id)];
-        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined } : r;
+        return o ? { ...r, lift: o[0] ?? undefined, deepEdge: o[1] ?? undefined, winRate: o[3] ?? undefined } : r;
       })
     : publicRows;
   const synergy = owner ? ownerPairs(publicSynergy, owner.pairs) : publicSynergy;
+  // Win rates: hidden on the public site (lib/augment-policy.ts), back for the signed-in owner.
+  const showWr = SHOW_AUGMENT_WIN_RATES || full;
   const [rarity, setRarity] = useKept<(typeof RARITIES)[number]>(
     "all",
     box,
@@ -403,7 +405,7 @@ export default function AugmentTable({
             ? head("combo", "With combos")
             : taken.length
             ? head("fit", "With your picks")
-            : SHOW_AUGMENT_WIN_RATES
+            : showWr
               ? head("winRate", "Est. win rate")
               : head("lift", "Boost"))}
         {head("pickRate", "Pick rate")}
@@ -567,10 +569,7 @@ export default function AugmentTable({
                     <b className={tone(a.combo)}>{tt("{n} pts", { n: signedPts(a.combo) })}</b>
                   ) : taken.length && a.fit !== undefined ? (
                     <b className={tone(a.fit)}>{tt("{n} pts", { n: signedPts(a.fit) })}</b>
-                  ) : !SHOW_AUGMENT_WIN_RATES && a.lift !== undefined ? (
-                    // Riot's policy rules out augment win rates (lib/augment-policy.ts): just the boost, in points.
-                    <b className={tone(a.lift ?? 0)}>{tt("{n} pts", { n: signedPts(a.lift ?? 0) })}</b>
-                  ) : SHOW_AUGMENT_WIN_RATES && a.winRate !== undefined ? (
+                  ) : showWr && a.winRate !== undefined ? (
                     <>
                       <b className={tone(a.lift ?? 0)}>
                         {(a.winRate * 100).toFixed(1)}%
@@ -585,6 +584,9 @@ export default function AugmentTable({
                         {tt("{n} pts", { n: signedPts(a.lift ?? 0) })}
                       </small>
                     </>
+                  ) : a.lift !== undefined ? (
+                    // No win rate for this augment: just the boost, in points.
+                    <b className={tone(a.lift ?? 0)}>{tt("{n} pts", { n: signedPts(a.lift ?? 0) })}</b>
                   ) : (
                     <b>–</b>
                   )}

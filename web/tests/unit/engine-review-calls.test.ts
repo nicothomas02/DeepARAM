@@ -333,9 +333,10 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(out.path.map((x) => x.name)).toContain("Rite of Ruin");
   }, 120_000);
 
-  it("every entry is an item the champion's players don't build, at a 2nd-4th item decision", () => {
+  it("every entry is an item the champion's players don't build, at a 2nd-5th item decision", () => {
     for (const champs of Object.values(E.AUGMENT_OPENS)) for (const o of Object.values(champs)) {
-      expect([2, 3, 4]).toContain(o.slot);
+      // 2nd-4th from opens_rule.py; one slot later each time an item the path buys anyway beats it (recheck_opens.py)
+      expect([2, 3, 4, 5]).toContain(o.slot);
       // simNoise: past the 1% floor (and twice its seed noise, checked in recheck_opens.py)
       expect(o.gain).toBeGreaterThanOrEqual(E.SIM_GAIN_FLOOR);
     }
@@ -344,6 +345,26 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
   it("no mage gets Essence Reaver from a single augment (Nico 2026-11-29: drop it; no archive mage with ADAPt built it)", () => {
     for (const ck of ["annie", "lux", "veigar", "anivia", "karthus", "taliyah"])
       for (const champs of Object.values(E.AUGMENT_OPENS)) expect(champs[ck]?.item).not.toBe(3508);
+  });
+
+  it("an opened item needs the item it was compared with in the build (Nico 2026-11-30 flag 38: tank Rengar)", async () => {
+    const o = E.AUGMENT_OPENS[String(aug((await get()).picks, "escAPADe"))]?.rengar;
+    expect(o?.item).toBe(3115);
+    const tank = await path("Rengar", ["escAPADe"], ["Heartsteel", "Unending Despair", "Overlord's Bloodmail"], 14);
+    expect(tank.names).not.toContain("Nashor's Tooth");
+    const usual = await path("Rengar", ["escAPADe"], [], 9);
+    if (usual.out.path.some((x) => x.icon?.endsWith(`${220000 + o!.vs}.png`) || x.icon?.endsWith(`${o!.vs}.png`))) expect(usual.names).toContain("Nashor's Tooth");
+  }, 120_000);
+
+  it("an item the path buys later that beats the opened item goes first (Nico 2026-11-30: 'weigh opportunity cost')", async () => {
+    // Tristana with Tickle Monster: Essence Reaver beat Navori by +3.9 but lost to Blade of the Ruined King (-31.9), her 6th
+    // item; Lillia's Frozen Heart lost to Rabadon's, Kassadin's Eclipse to Malignance, Cassiopeia's Atma's to Blackfire
+    const { picks } = await get();
+    const at = (a: string, c: string) => E.AUGMENT_OPENS[String(aug(picks, a))]?.[c];
+    expect(at("Tickle Monster", "tristana")?.item).not.toBe(3508);
+    expect(at("No Mana, No Problem", "lillia")?.item).not.toBe(3110);
+    expect(at("ADAPt", "kassadin")?.item).not.toBe(6692);
+    expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
 
   it("is a switch", async () => {
@@ -525,6 +546,33 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const c = champs.find((x) => x.id === "Taric")!;
     const ids = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Taric", items: [], level: 10, t: 600 }, taken: [ARMORED] }).path.map((x) => E.itemId(x.icon));
     expect(ids).toContain(THORNMAIL);
+  });
+  it("Thornmail joins the core when it answers this game (counterInCore, Nico 2026-11-30 flag 34)", { timeout: 120000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Leona")!;
+    const foe = (champ: string, items: number[] = []) => ({ champ, items, level: 11 });
+    const quiet = [foe("Lux"), foe("Annie"), foe("Malphite"), foe("Zed"), foe("Ahri")];
+    const mk = Object.keys(fit!.champions).filter((x) => fit!.champions[x][1].includes("Marksman")).slice(0, 2);
+    const marks = [...mk.map((x) => foe(x)), foe("Lux"), foe("Malphite"), foe("Ahri")];
+    const heals = [foe("Soraka", [6673]), foe("Vladimir", [3153]), foe("Lux"), foe("Malphite"), foe("Zed")];  // two own a sustain item
+    const run = (enemies: ReturnType<typeof foe>[], allies?: { champ: string; level: number; items?: number[] }[]) => {
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ: "Leona", items: [], level: 11, t: 600, enemies, allies }, taken: [ARMORED] });
+      const legs = out.path.map((x) => E.itemId(x.icon)).filter((i) => !k.boots.includes(i));
+      return { at: legs.indexOf(THORNMAIL), out };
+    };
+    const after = run(quiet);
+    expect(after.at).toBeGreaterThanOrEqual(3);
+    for (const [name, team] of [["marksmen", marks], ["healers", heals]] as const) {
+      const r = run(team);
+      // before the core's last item moves past it (vs a magic-heavy team a proven Spirit Visage can take a place first)
+      expect(r.at, name).toBeGreaterThanOrEqual(0);
+      expect(r.at, name).toBeLessThan(after.at);
+      expect(r.out.rules, name).toContain("counterInCore");
+    }
+    // an ally's Morellonomicon already cuts the healing
+    expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+    E.RULES.counterInCore.on = false;
+    try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
   });
   it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
     const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;

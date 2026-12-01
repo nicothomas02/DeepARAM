@@ -39,6 +39,12 @@ static std::string reply(const json& id, bool ok, const json& value) {
          value.dump(-1, ' ', true) + ");";
 }
 
+std::string bridge_reply(long long id, bool ok, const std::string& value_json) {
+  json v = json::parse(value_json, nullptr, false);
+  if (v.is_discarded()) v = value_json;
+  return reply(json(id), ok, v);
+}
+
 std::string bridge_handle(const std::string& message, const BridgeHost& host) {
   json m = json::parse(message, nullptr, false);
   if (!m.is_object() || !m.contains("id") || !m["id"].is_number_integer() || !m.contains("cmd") ||
@@ -65,6 +71,15 @@ std::string bridge_handle(const std::string& message, const BridgeHost& host) {
       if (host.shown_log && args.contains("line") && host.owner_pc && host.owner_pc())
         host.shown_log(args["line"].dump());
       return reply(id, true, nullptr);
+    }
+    if (cmd == "sim_compare") {
+      // owner only, like the other owner-PC features; answered when the simulator finishes
+      if (!(host.owner_pc && host.owner_pc()) || !host.sim_compare || !host.post)
+        return reply(id, false, "unsupported: sim_compare");
+      const long long n = id.get<long long>();
+      auto post = host.post;
+      host.sim_compare(args.dump(), [n, post](const std::string& answer) { post(bridge_reply(n, true, answer)); });
+      return "";
     }
   } catch (const std::exception& e) {
     return reply(id, false, e.what());

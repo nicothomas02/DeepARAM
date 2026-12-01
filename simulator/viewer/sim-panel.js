@@ -113,6 +113,8 @@
     return new Promise((resolve) => {
       const id = nextId++;
       pending.set(id, resolve);
+      // The replay draws less while the engine runs (replay.js simBusy).
+      document.documentElement.dataset.simBusy = "1";
       /** @type {Worker} */ (worker).postMessage({ id, args });
     });
   }
@@ -124,7 +126,11 @@
   }
   try {
     worker = new Worker("sim-worker.js?v=" + (window.REPLAY_VERSION || "0"));
-    worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => { const r = pending.get(e.data.id); pending.delete(e.data.id); if (r) r(e.data); };
+    worker.onmessage = (/** @type {MessageEvent<SimWorkerResult>} */ e) => {
+      const r = pending.get(e.data.id); pending.delete(e.data.id);
+      if (!pending.size) delete document.documentElement.dataset.simBusy;
+      if (r) r(e.data);
+    };
     worker.onerror = () => status(T("The simulator couldn't start in this browser. The replays above still work."), "err");
     window.I18N.ready.then(loadMeta).then((ok) => { if (ok) status(T("Change anything below, then simulate. Changed values are marked with a dot.")); });
   } catch (e) {
@@ -205,7 +211,7 @@
     $("buildTitle").textContent = (custom
       ? (trace.patch === "pbe" ? T("Your simulated setup (PBE patch)") : T("Your simulated setup"))
       : (pbeBuild() ? T("Simulated best build (PBE patch)") : T("Simulated best build")))
-      + (custom && trace.simple ? " · " + T("Simple fight") : "");
+      + (custom && trace.simple ? " · " + T("Perfect-play fight") : "");
   }
   // The PBE best build for this champion when the PBE patch is chosen and nothing custom is shown.
   function pbeBuild() {
@@ -779,7 +785,7 @@
     const defSum = RV().defaultTrace().summary;
     const defVal = mode === "damage" ? def : defSum[M.key];
     const where = (patch === "pbe" ? T("Done in {s} s on the PBE patch.", { s: secs }) : T("Done in {s} s.", { s: secs })) + " " +
-      (isSimple ? T("Simple fight: every realism factor is off.") + " " : "");
+      (isSimple ? T("Perfect-play fight: every hit lands and items are timed perfectly.") + " " : "");
     // The default setup is always a Realistic fight, so in Simple the comparison says so.
     const defText = (/** @type {string} */ v) => (isSimple ? T("The default setup averaged {v} in a Realistic fight.", { v }) : T("The default setup averaged {v}.", { v }));
     const after = T("The replay above now shows a typical fight with these settings.");

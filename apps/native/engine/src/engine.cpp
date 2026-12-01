@@ -51,7 +51,7 @@ const std::unordered_map<std::string, Fn>& table() {
          return eng::sticker_value(str_arg(a, 0), arg(a, 1), arg(a, 2), arg(a, 3), or_default(arg(a, 4), Val(1)).num(),
                                    a.get(5).is_undef() ? Ids{} : ids_arg(a, 5));
        }},
-      {"whyBest", [](const Val& a) { return eng::why_best(arg(a, 0).num(), str_arg(a, 1), str_arg(a, 2), ids_arg(a, 3), arg(a, 4), arg(a, 5)); }},
+      {"whyBest", [](const Val& a) { return eng::why_best(arg(a, 0).num(), str_arg(a, 1), str_arg(a, 2), ids_arg(a, 3), arg(a, 4), arg(a, 5), arg(a, 6)); }},
       {"skillUp", [](const Val& a) {
          return Val(eng::skill_up(arg(a, 0), arg(a, 1), arg(a, 2).num(), ids_arg(a, 3), str_arg(a, 4), or_default(arg(a, 5), Val(5)).num(), arg(a, 6), arg(a, 7)));
        }},

@@ -134,6 +134,15 @@ export default function RootLayout({
                 <span>Ko-fi</span>
               </a>
             )}
+            {/* The desktop app, in the header so it's easy to find (Nico 2026-11-30). Windows only, so phones don't show it. */}
+            <Link className="app-btn" href="/download">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+              </svg>
+              <span>
+                <T>Get the app</T>
+              </span>
+            </Link>
             <HeaderLanguage />
             <SettingsMenu />
             <AccountButton />
@@ -169,7 +178,7 @@ export default function RootLayout({
             )}
           </nav>
           <p className="footer-pitch">
-            <T>DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.</T>
+            <T>DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.</T>
           </p>
           <p>
             <T>{text("footer")}</T>

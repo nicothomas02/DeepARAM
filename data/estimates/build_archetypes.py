@@ -76,6 +76,9 @@ def style_of(items, styles):
     return max(ORDER, key=lambda s: (votes.get(s, 0), -ORDER.index(s)))
 
 
+# A style's boots need at least this share of the most bought boots' buys (Nico 2026-11-30, decision card).
+BOOTS_FLOOR = 0.25
+
 # Starters and boots serve more than one build: Berserker's Greaves fit crit as well as on-hit.
 KIN = {"crit": {"crit", "onhit"}, "onhit": {"onhit", "crit"}, "lethality": {"lethality", "fighter"},
        "fighter": {"fighter", "lethality"}, "ap": {"ap"}, "tank": {"tank"}, "enchanter": {"enchanter", "ap"}}
@@ -193,14 +196,19 @@ def champion(b, stats, matches, styles, aug_tags, min_share=MIN_SHARE, max_half=
         if share < min_share or wilson_half(wr, n) > max_half:
             continue
         core = max(rows, key=lambda r: r["pick_rate"])["items"]
-        pick = lambda key: next((r["items"] for r in sorted(items.get(key) or [], key=lambda r: -r["pick_rate"])
-                                 if fits(r["items"], style, styles, kin=True)),
-                                (max(items.get(key) or [{"items": [], "pick_rate": 0}], key=lambda r: r["pick_rate"])["items"]))
+        def pick(key, floor=0.0):
+            rows = sorted(items.get(key) or [], key=lambda r: -r["pick_rate"])
+            top = rows[0]["pick_rate"] if rows else 0
+            # floor: the fitting pick must be bought at least this share as often as the most bought one, or the most
+            # bought one stands (Nico 2026-11-30 chose 25% for boots: Jarvan IV's crit style showed Berserker's
+            # Greaves at 0.5% of his boots).
+            return next((r["items"] for r in rows if fits(r["items"], style, styles, kin=True) and r["pick_rate"] >= floor * top),
+                        rows[0]["items"] if rows else [])
         later = [r["items"][0] for r in sorted(items.get("other") or [], key=lambda r: -r["pick_rate"])
                  if len(r["items"]) == 1 and r["items"][0] not in core and fits(r["items"], style, styles)][:LATER]
         out.append({"style": style, "share": round(share, 4), "games": n, "win_rate": round(wr, 4),
                      "lift": round(wr - champ_wr, 4), "starters": pick("starting"), "core": core,
-                     "boots": pick("boots"), "later": later, "augments_estimated": True})
+                     "boots": pick("boots", BOOTS_FLOOR), "later": later, "augments_estimated": True})
     if not out and groups:
         # Too few games for any archetype on its own: the most played one stands for the champion, marked.
         style = max(groups, key=lambda k: sum(r["pick_rate"] for r in groups[k]))

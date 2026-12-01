@@ -394,12 +394,6 @@ function HowItWorks() {
           find ideas, then test them in your own games.
         </T>
       </p>
-      <h2>
-        <T ns={NS}>More to come</T>
-      </h2>
-      <p>
-        <T ns={NS}>New methods are added here as they ship.</T>
-      </p>
     </article>
   );
 }

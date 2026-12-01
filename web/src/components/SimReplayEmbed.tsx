@@ -29,8 +29,7 @@ export default function SimReplayEmbed() {
     }
     setLite(saved);
   }, []);
-  const toggle = () => {
-    const next = !lite;
+  const pick = (next: boolean) => {
     setLite(next);
     try {
       localStorage.setItem(LITE_KEY, next ? "1" : "0");
@@ -38,6 +37,16 @@ export default function SimReplayEmbed() {
       // Storage blocked: the pick lasts until the page closes.
     }
   };
+  const toggle = () => pick(!lite);
+  // The 3D replay suggests Performance mode itself when even its lightest graphics can't keep up on this
+  // device, and its button asks this page to switch (replay.js suggestLite).
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin === location.origin && e.data && e.data.type === "deeparam-sim-lite") pick(true);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
   const src = lite ? LITE : FULL;
   const title = "Mayhem fight replay";
   return (
