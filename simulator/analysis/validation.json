@@ -4,8 +4,8 @@
   "rho": 0.663,
   "n": 173,
   "ci95": [
-   0.552,
-   0.75
+   0.553,
+   0.749
   ]
  },
  "taken_vs_tank_share": {
@@ -21,8 +21,8 @@
    "rho": 0.676,
    "n": 173,
    "ci95": [
-    0.566,
-    0.762
+    0.567,
+    0.761
    ]
   },
   "r2_log": 0.739,
@@ -41,7 +41,7 @@
    },
    {
     "n": 35,
-    "predicted": 18.41,
+    "predicted": 18.4,
     "real": 18.83,
     "real_ci95": [
      17.99,
@@ -59,7 +59,7 @@
    },
    {
     "n": 35,
-    "predicted": 21.18,
+    "predicted": 21.19,
     "real": 21.47,
     "real_ci95": [
      20.99,
@@ -101,7 +101,7 @@
      0.754
     ]
    },
-   "raw_bias": 0.131,
+   "raw_bias": 0.132,
    "raw_bias_se": 0.049,
    "resid_sd": 0.076
   },
@@ -124,14 +124,14 @@
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.397,
+    "rho": 0.39,
     "n": 35,
     "ci95": [
-     0.066,
-     0.69
+     0.058,
+     0.682
     ]
    },
-   "raw_bias": -0.095,
+   "raw_bias": -0.098,
    "raw_bias_se": 0.044,
    "resid_sd": 0.119
   },
@@ -161,7 +161,7 @@
      0.915
     ]
    },
-   "raw_bias": -0.327,
+   "raw_bias": -0.328,
    "raw_bias_se": 0.098,
    "resid_sd": 0.245
   },
@@ -169,15 +169,15 @@
    "role": "tank",
    "n": 24,
    "within": {
-    "rho": 0.584,
+    "rho": 0.594,
     "n": 24,
     "ci95": [
-     0.212,
-     0.84
+     0.225,
+     0.848
     ]
    },
-   "raw_bias": -0.434,
-   "raw_bias_se": 0.059,
+   "raw_bias": -0.431,
+   "raw_bias_se": 0.058,
    "resid_sd": 0.119
   }
  ],
@@ -188,7 +188,7 @@
    "residual": 0.42,
    "factor": 1.52,
    "real_share": 17.9,
-   "sim_dps": 270
+   "sim_dps": 267
   },
   {
    "champion": "Thresh",
@@ -204,7 +204,7 @@
    "residual": 0.28,
    "factor": 1.32,
    "real_share": 18.1,
-   "sim_dps": 480
+   "sim_dps": 479
   },
   {
    "champion": "Swain",
@@ -220,7 +220,7 @@
    "residual": 0.23,
    "factor": 1.26,
    "real_share": 23.3,
-   "sim_dps": 389
+   "sim_dps": 388
   },
   {
    "champion": "Sion",
@@ -307,7 +307,7 @@
   {
    "champion": "Blitzcrank",
    "role": "tank",
-   "residual": -0.28,
+   "residual": -0.27,
    "factor": 0.76,
    "real_share": 13.2,
    "sim_dps": 294
@@ -578,8 +578,8 @@
  "history_current": {
   "spearman": 0.663,
   "ci95": [
-   0.552,
-   0.75
+   0.553,
+   0.749
   ],
   "role_adjusted": 0.676,
   "taken": 0.851,
