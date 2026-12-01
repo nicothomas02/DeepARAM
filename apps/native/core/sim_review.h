@@ -36,6 +36,9 @@ class SimReview {
     bool required;
   };
   static const std::vector<DataFile>& data_files();
+  // The files to fetch from the site given its replay-data/live/files.json text: every file it names, all required,
+  // when it names every required one; else data_files(). Not thread-safe (one loader at a time).
+  static std::vector<DataFile> live_files(const std::string& manifest);
 
  private:
   std::map<int, std::string> items_, augs_;

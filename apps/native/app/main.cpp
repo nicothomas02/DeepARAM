@@ -132,11 +132,12 @@ void sim_compare(const std::string& request, std::function<void(const std::strin
       std::lock_guard<std::mutex> lk(g_sim_mu);
       std::string err;
       if (!g_sim.ready()) {
-        // the site's live copies (kept equal to simulator/data by the replays workflow), every required one or none
-        // (optional ones when the site has them); else the copies built with the app
+        // the site's live copies (kept equal to simulator/data by the replays workflow): the files its files.json
+        // lists, all or none; else the copies built with the app (load_texts replaces everything, never mixes)
         std::map<std::string, std::string> live;
         bool all = true;
-        for (const auto& [n, required] : deeparam::SimReview::data_files()) {
+        const auto wanted = deeparam::SimReview::live_files(fetch_site(L"/embed/simulator/replay-data/live/files.json"));
+        for (const auto& [n, required] : wanted) {
           const std::string path = std::string("/embed/simulator/replay-data/live/") + n + ".json";
           std::string body = fetch_site(std::wstring(path.begin(), path.end()).c_str());
           if (body.empty() || body[0] != '{') {
