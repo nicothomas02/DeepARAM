@@ -1,12 +1,12 @@
 {
  "patch": "16.23",
- "built": "2026-12-02",
+ "built": "2026-12-03",
  "checks": {
   "loops": 3,
-  "gap": 43,
-  "sim": 19,
+  "gap": 44,
+  "sim": 17,
   "wasted": 0,
-  "kitchen": 43
+  "kitchen": 41
  },
  "traps": [
   {
@@ -229,23 +229,6 @@
    "status": "trap"
   },
   {
-   "id": "sim-Milio-shadowflame",
-   "kind": "sim",
-   "title": "Shadowflame on Milio",
-   "champions": [
-    "Milio"
-   ],
-   "augments": [],
-   "items": [
-    4645
-   ],
-   "theory": "The Simulator puts Shadowflame in Milio's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Milio's builds with Shadowflame win 8.3 points less often than their builds without it.",
-   "gap": -0.0835,
-   "share": 0.0532,
-   "status": "trap"
-  },
-  {
    "id": "sim-AurelionSol-sorcerers",
    "kind": "sim",
    "title": "Sorcerer's Shoes on Aurelion Sol",
@@ -311,23 +294,6 @@
    "practice": "In real games, Lillia's builds with Sorcerer's Shoes win 9.9 points less often than their builds without it.",
    "gap": -0.0991,
    "share": 0.0494,
-   "status": "trap"
-  },
-  {
-   "id": "sim-Milio-sorcerers",
-   "kind": "sim",
-   "title": "Sorcerer's Shoes on Milio",
-   "champions": [
-    "Milio"
-   ],
-   "augments": [],
-   "items": [
-    3020
-   ],
-   "theory": "The Simulator puts Sorcerer's Shoes in Milio's best build: in a fight it adds more than the items it beats.",
-   "practice": "In real games, Milio's builds with Sorcerer's Shoes win 8.3 points less often than their builds without it.",
-   "gap": -0.0835,
-   "share": 0.0532,
    "status": "trap"
   },
   {
@@ -521,11 +487,11 @@
    "augments": [
     3078,
     1103,
-    1098,
-    3079
+    3079,
+    1098
    ],
    "items": [],
-   "theory": "At least 90% of champions get The Boom and the Bass, Bread And Butter, With Haste and Totentanz, but Aurelion Sol has never been seen taking them, even though Aurelion Sol is picked often.",
+   "theory": "At least 93% of champions get The Boom and the Bass, Bread And Butter, Totentanz and With Haste, but Aurelion Sol has never been seen taking them, even though Aurelion Sol is picked often.",
    "test": "Play Aurelion Sol and watch your augment choices. If they never show up, Riot has left them out for Aurelion Sol. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -768,14 +734,14 @@
    ],
    "augments": [
     1028,
+    3079,
     1058,
     2107,
     2099,
-    3116,
-    3079
+    3116
    ],
    "items": [],
-   "theory": "At least 90% of champions get Erosion, Mystic Punch, Hellbent, Rite of Ascension, Take'em Down Down Down and Totentanz, but Lux has never been seen taking them, even though Lux is picked often.",
+   "theory": "At least 91% of champions get Erosion, Totentanz, Mystic Punch, Hellbent, Rite of Ascension and Take'em Down Down Down, but Lux has never been seen taking them, even though Lux is picked often.",
    "test": "Play Lux and watch your augment choices. If they never show up, Riot has left them out for Lux. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -983,7 +949,7 @@
     3079
    ],
    "items": [],
-   "theory": "At least 90% of champions get Bread and Cheese and Totentanz, but Teemo has never been seen taking them, even though Teemo is picked often.",
+   "theory": "At least 93% of champions get Bread and Cheese and Totentanz, but Teemo has never been seen taking them, even though Teemo is picked often.",
    "test": "Play Teemo and watch your augment choices. If they never show up, Riot has left them out for Teemo. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1083,8 +1049,23 @@
     1150
    ],
    "items": [],
-   "theory": "At least 92% of champions get Back To Basics, Twin Fire, Erosion, With Haste and Bread And Jam, but Vayne has never been seen taking them, even though Vayne is picked often.",
+   "theory": "At least 93% of champions get Back To Basics, Twin Fire, Erosion, With Haste and Bread And Jam, but Vayne has never been seen taking them, even though Vayne is picked often.",
    "test": "Play Vayne and watch your augment choices. If they never show up, Riot has left them out for Vayne. If that doesn't look like it's on purpose, it's worth reporting.",
+   "status": "to_test"
+  },
+  {
+   "id": "gap-Velkoz",
+   "kind": "gap",
+   "title": "Vel'Koz never gets Brass Blast",
+   "champions": [
+    "Velkoz"
+   ],
+   "augments": [
+    3071
+   ],
+   "items": [],
+   "theory": "At least 98% of champions get Brass Blast, but Vel'Koz has never been seen taking it, even though Vel'Koz is picked often.",
+   "test": "Play Vel'Koz and watch your augment choices. If it never shows up, Riot has left it out for Vel'Koz. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
   {
@@ -1172,7 +1153,7 @@
     1150
    ],
    "items": [],
-   "theory": "At least 92% of champions get Twin Fire, Bread And Butter, With Haste and Bread And Jam, but Yone has never been seen taking them, even though Yone is picked often.",
+   "theory": "At least 93% of champions get Twin Fire, Bread And Butter, With Haste and Bread And Jam, but Yone has never been seen taking them, even though Yone is picked often.",
    "test": "Play Yone and watch your augment choices. If they never show up, Riot has left them out for Yone. If that doesn't look like it's on purpose, it's worth reporting.",
    "status": "to_test"
   },
@@ -1438,40 +1419,6 @@
    "build": "olaf-health-is-mana",
    "augment": "Skilled Sniper",
    "why": "range"
-  },
-  {
-   "id": "pool-nilah-whip-blade-nurse-spirit_bomb",
-   "kind": "pool",
-   "title": "Joy Unending (Unhinged): Spirit Bomb on Nilah",
-   "champions": [
-    "Nilah"
-   ],
-   "augments": [
-    2104
-   ],
-   "items": [],
-   "theory": "The build leans on Spirit Bomb.",
-   "test": "Nilah has never been seen taking Spirit Bomb, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
-   "build": "nilah-whip-blade-nurse",
-   "augment": "Spirit Bomb",
-   "why": "unseen"
-  },
-  {
-   "id": "pool-nilah-whip-blade-nurse-empowered_by_the_faithful",
-   "kind": "pool",
-   "title": "Joy Unending (Unhinged): Empowered By The Faithful on Nilah",
-   "champions": [
-    "Nilah"
-   ],
-   "augments": [
-    2004
-   ],
-   "items": [],
-   "theory": "The build leans on Empowered By The Faithful.",
-   "test": "Nilah has never been seen taking Empowered By The Faithful, so it may not be in their augment pool. Check whether it's ever offered on Nilah.",
-   "build": "nilah-whip-blade-nurse",
-   "augment": "Empowered By The Faithful",
-   "why": "unseen"
   },
   {
    "id": "pool-nilah-whip-blade-nurse-group_hug",
