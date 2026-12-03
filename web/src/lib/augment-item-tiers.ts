@@ -9,7 +9,8 @@ import { readRepoJson } from "./repo-data";
 // Apex Inventor first (Nico 2026-11-30). From data/estimates/augment_items.py: for the champions who take the augment,
 // the simulator compares their real build with and without each item, with and without the augment, and the shared
 // calibration turns the results into expected win-rate points. An item's "boost" is what the augment adds to it.
-// Simulated, so every surface says so. The points stay off the page (augment win-rate policy, lib/augment-policy.ts):
+// Simulated, so every surface says so. Only augments whose list passed the real-data check are shown (it reorders
+// items, and holders' real builds support it and don't contradict it). The points stay off the page (augment win-rate policy, lib/augment-policy.ts):
 // only the DeepScore made from them, and real build shares, are shown.
 
 type Raw = {
@@ -34,6 +35,8 @@ type Raw = {
         archive?: { holders: number; built: number; base: number };
       }[];
       by_champion: Record<string, { id: number; key: string; boost: number; with: number }[]>;
+      /** The real-data check (augment_items.py check()): listed only when holders' real builds don't contradict it. */
+      check?: { agreement: number | null; items_checked: number; pair_places: number[]; listed: boolean };
     }
   >;
 };
@@ -91,6 +94,7 @@ export function augmentItemLists(): AugmentItemList[] {
   for (const [aid, a] of Object.entries(raw.augments)) {
     const href = augmentHref(aid);
     if (!href) continue; // only augments in today's pool
+    if (!a.check?.listed) continue; // only lists that passed the real-data check
     const rows = a.items.flatMap((x) => {
       const it = item(x.id);
       return it ? [{ ...x, it }] : [];

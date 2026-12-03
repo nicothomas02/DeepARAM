@@ -57,6 +57,15 @@ OWN_SHARE = 0.005      # an item its players build: 0.5%+ of the champion's game
 TYPE_MIN = 0.2         # an extra item's damage type: at least this share of the champion's typed Legendary buys
 MIN_FITS = 0.1         # an item shows in an augment's list when it fits champions with this share of its games
 TOP_AUGS = 3           # the champion's other most-picked modeled augments in every run
+# The real-data check that decides which augments the site lists (Nico 2026-11-30: test every change against real
+# games before shipping). Holders' real builds are a weak, correlated signal, so the check only asks that they don't
+# contradict the simulation: across 16.23, boosts agree with holders' build lift on 61 of 101 augments.
+BY_CHAMP_TOP = 5       # each champion's best items kept for the "By champion" view (the site shows 3)
+MIN_SPREAD = 0.1       # the augment reorders items by at least this many points (else it doesn't change the build)
+CHECK_HOLDERS = 30     # an item's holder share counts once this many archived holders exist
+CHECK_ITEMS = 8        # ...and the agreement once this many items have it
+AGREE = 0.1            # rank agreement (Spearman) between boost and holders' build lift that counts as support
+PAIR_TOP = 3           # or a confirmed follow pattern (augment-items.json) ranking in the top 3 counts as support
 
 
 def sim(champ, items, augs, trials, seed):
@@ -120,14 +129,62 @@ def archive_rates(path, aug_ids, by_id):
     return out
 
 
+def _ranks(v):
+    order = sorted(range(len(v)), key=lambda i: v[i])
+    r = [0] * len(v)
+    for pos, i in enumerate(order):
+        r[i] = pos
+    return r
+
+
+def spearman(a, b):
+    ra, rb = _ranks(a), _ranks(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    den = (sum((x - ma) ** 2 for x in ra) * sum((y - mb) ** 2 for y in rb)) ** 0.5
+    return sum((x - ma) * (y - mb) for x, y in zip(ra, rb)) / den if den else 0.0
+
+
+def check(aug):
+    """The real-data check for one augment's list: listed when it reorders items (MIN_SPREAD), real builds don't
+    contradict it (agreement >= 0 where measurable, its best confirmed pair item in the top half), and something supports it (agreement >= AGREE, or a confirmed
+    follow pattern in its top PAIR_TOP)."""
+    xs, ys = [], []
+    for it in aug["items"]:
+        ar = it.get("archive")
+        if ar and ar["holders"] >= CHECK_HOLDERS:
+            xs.append(it["boost"])
+            ys.append(ar["built"] / ar["holders"] - ar["base"])
+    agree = round(spearman(xs, ys), 3) if len(xs) >= CHECK_ITEMS else None
+    order = [it["key"] for it in sorted(aug["items"], key=lambda x: -(x["boost"] - x["se"]))]
+    pairs = sorted(order.index(it["key"]) + 1 for it in aug["items"] if it.get("pair"))
+    support = (agree is not None and agree >= AGREE) or (bool(pairs) and pairs[0] <= PAIR_TOP)
+    # a confirmed follow pattern whose item lands in the bottom half contradicts it too
+    contradicted = (agree is not None and agree < 0) or (bool(pairs) and pairs[0] > len(order) / 2)
+    listed = aug["spread"] >= MIN_SPREAD and not contradicted and support
+    return {"agreement": agree, "items_checked": len(xs), "pair_places": pairs, "listed": listed}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--trials", type=int, default=120)
+    ap.add_argument("--recheck", help="only redo the real-data check on an existing output file (rewritten in place)")
     ap.add_argument("--seeds", default="7,8,9,10", help="each seed is a separate set of fights; their spread is the noise")
     ap.add_argument("--augments", default="", help="simulator augment keys (default: every augment with champions)")
     ap.add_argument("--archive", default=os.environ.get("DEEPARAM_ARCHIVE_PLAYERS", ""))
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
+    if args.recheck:
+        with open(args.recheck) as f:
+            doc = json.load(f)
+        for aug in doc["augments"].values():
+            aug["check"] = check(aug)
+            aug["by_champion"] = {c: v[:BY_CHAMP_TOP] for c, v in aug["by_champion"].items()}
+        with open(args.recheck, "w") as f:
+            json.dump(doc, f, indent=1)
+            f.write("\n")
+        n = sum(a["check"]["listed"] for a in doc["augments"].values())
+        print(f"rechecked {args.recheck}: {n} of {len(doc['augments'])} augments listed", file=sys.stderr)
+        return
 
     by_id, aug_by_id = load()
     items = read("simulator/data/items.json")["items"]
@@ -268,10 +325,11 @@ def main():
             "key": a, "name": augments[a]["name"], "games": total,
             "champions": [{"champion": c["champion"], "games": c["games"]} for c in cs],
             "items": [x for x in lst if x["fits"] >= MIN_FITS],
-            "by_champion": {c: sorted(v, key=lambda x: -x["boost"]) for c, v in by_champ.items()},
+            "by_champion": {c: sorted(v, key=lambda x: -x["boost"])[:BY_CHAMP_TOP] for c, v in by_champ.items()},
             # how much the augment reorders items: the spread of its item boosts (points)
             "spread": round((sum((x["boost"] - sum(y["boost"] for y in lst) / len(lst)) ** 2 for x in lst) / len(lst)) ** 0.5, 3) if lst else 0,
         }
+        out[str(augments[a]["id"])]["check"] = check(out[str(augments[a]["id"])])
     doc = {"patch": patch, "trials": args.trials, "seeds": seeds,
            "about": "Simulated: what each augment adds to each item, in expected win-rate points for the champions who take it "
                     "(shared calibration); see data/estimates/augment_items.py.",

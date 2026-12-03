@@ -13,6 +13,8 @@ describe("Augment items", () => {
     expect(lists.length).toBeGreaterThan(0);
     expect(lists[0].name).toBe("Apex Inventor");
     for (const l of lists) expect(augmentHref(l.id), l.name).toBe(`/augments/${l.slug}`);
+    // Every listed augment passed the real-data check; one that failed it (or doesn't reorder items) has no list.
+    expect(augmentItemList(1392), "Holy Snowball doesn't change what to build").toBeNull();
     // Apex Inventor's item haste: Unending Despair, the confirmed follow pattern with a measured heal payoff, ranks in
     // its top three (its drain heals for 250% and comes twice as often with 100 item haste).
     const apex = augmentItemList(1002)!;
