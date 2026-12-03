@@ -248,7 +248,7 @@ std::vector<std::pair<int64_t, double>> check_four(std::vector<std::pair<int64_t
 }
 
 Rect card_area(int left, int top, int width, int height) {
-  return {left + width / 10, top + height / 10, width * 8 / 10, height * 6 / 10};
+  return {left + width / 10, top + height * 33 / 100, width * 8 / 10, height * 19 / 100};
 }
 
 Rect hud_area(int left, int top, int width, int height) { return {left, top, width, height * 27 / 100}; }
