@@ -626,6 +626,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
     lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
+    if (const auto& tk = m["takedown_per_kill"]; tk.isObject())
+        for (const auto& [id, v] : tk.obj)
+            if (v.isNumber()) lib.rules.takedownPerKill[std::atoi(id.c_str())] = std::clamp(v.asNumber(1), 0.0, 20.0);
     if (const auto& pc = m["team_peel_champions"]; pc.isArray())
         for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
     if (const auto& tp = m["target_preference"]; tp.isObject())
@@ -3170,35 +3173,57 @@ private:
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
-    void onKill(Enemy* target) {
-        ++res_.kills;
-        target->alive = false;
-        target->respawnAt = t_ + sc_.retargetDelay;
+    // What a takedown (your kill or an assist) sets off, in three parts so a kill keeps its order: takedown stacks
+    // and triggers and Death's Dance's cleanse; Endless Hunger's Feast, Voracity and Axiom Arc's refund; Spiritual
+    // Purification's blast around the fallen enemy.
+    void takedownTriggers() {
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
-        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
-            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
-        kitOnKill(*target);
-        // Feast (Endless Hunger): omnivamp for kill_omnivamp_duration seconds. Kills only, so it undercounts takedowns.
+    }
+    void takedownCooldowns() {
+        // Feast (Endless Hunger): omnivamp for kill_omnivamp_duration seconds.
         if (get(fx_, "kill_omnivamp") > 0) killVampUntil_ = t_ + get(fx_, "kill_omnivamp_duration", 8);
         // Voracity: a takedown cuts the current cooldown of every ability by takedown_cdr seconds (League wiki:
-        // "Katarina's abilities"). Only your kills are seen, and you damaged each of them just before.
+        // "Katarina's abilities").
         if (get(ch_.kitEffects, "takedown_cdr") > 0)
             for (size_t i = 0; i < readyAt_.size(); ++i)
                 if (readyAt_[i] > t_ && readyAt_[i] < 1e17) readyAt_[i] = std::max(t_, readyAt_[i] - get(ch_.kitEffects, "takedown_cdr"));
-        // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
-        if (get(fx_, "kill_reset_basics") > 0)
-            for (size_t i = 0; i < readyAt_.size(); ++i)
-                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
-                    readyAt_[i] = std::min(readyAt_[i], t_ + get(fx_, "kill_reset_basics"));
         // Axiom Arc (Flux): a takedown refunds part of the ultimate's total cooldown (10% + 0.25% per Lethality, 26.9).
-        // Kills only: assists on enemies an ally finishes are not seen here, so this undercounts takedowns.
         if (get(fx_, "kill_refund_r") > 0)
             for (size_t i = 0; i < readyAt_.size(); ++i)
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] > t_ && readyAt_[i] < 1e17)
                     readyAt_[i] = std::max(t_, readyAt_[i] - (get(fx_, "kill_refund_r") + get(fx_, "kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
+    }
+    void takedownBlast(Vec at) {
+        // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
+        if (get(fx_, "kill_blast_cur_hp") > 0)
+            for (Enemy* o : near(at, get(fx_, "kill_blast_radius", 500)))
+                deal(o, get(fx_, "kill_blast_cur_hp") * o->hp, DamageType::Magic, SrcItems);
+    }
+
+    void onKill(Enemy* target) {
+        ++res_.kills;
+        target->alive = false;
+        target->respawnAt = t_ + sc_.retargetDelay;
+        // How many takedowns this kill counts as (Rules::takedownPerKill; 1 without it).
+        int takedowns = 1;
+        if (const auto it = rules_.takedownPerKill.find(ch_.championId); it != rules_.takedownPerKill.end()) {
+            const double r = it->second;
+            takedowns = static_cast<int>(r);
+            if (rng_.uniform() < r - takedowns) ++takedowns;
+        }
+        if (takedowns > 0) takedownTriggers();
+        for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
+            if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
+        kitOnKill(*target);
+        if (takedowns > 0) takedownCooldowns();
+        // Rite of Ascension: attacking the fallen enemy's Essence resets your basic abilities.
+        if (get(fx_, "kill_reset_basics") > 0)
+            for (size_t i = 0; i < readyAt_.size(); ++i)
+                if (ch_.abilities[i].slot != 'R' && readyAt_[i] < 1e17)
+                    readyAt_[i] = std::min(readyAt_[i], t_ + get(fx_, "kill_reset_basics"));
         // RISE: a kill within 3 s of your ultimate hitting the target gives the ultimate a recast for 5 s (up to 2 from
         // one cast), each recast 25% stronger than the cast before. The recast leaves the ultimate's cooldown as it was.
         if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") &&
@@ -3210,10 +3235,14 @@ private:
                     ++riseCount_;
                     break;
                 }
-        // Spiritual Purification: a takedown blasts nearby enemies for a share of their current Health.
-        if (get(fx_, "kill_blast_cur_hp") > 0)
-            for (Enemy* o : near(target->pos, get(fx_, "kill_blast_radius", 500)))
-                deal(o, get(fx_, "kill_blast_cur_hp") * o->hp, DamageType::Magic, SrcItems);
+        const Vec at = target->pos;
+        if (takedowns > 0) takedownBlast(at);
+        // The takedowns beyond the kill: enemies your allies finish after you hit them.
+        for (int k = 1; k < takedowns && !dead_; ++k) {
+            takedownTriggers();
+            takedownCooldowns();
+            takedownBlast(at);
+        }
         if (hasPrimary()) return;
         primary_ = nearestAlive(me_);
         recordFocus();

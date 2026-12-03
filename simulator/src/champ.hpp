@@ -421,6 +421,12 @@ struct Rules {
     // ultUse (0.05-1): how often the ultimate is cast, as a share of what its cooldown allows; each cast's cooldown is
     // stretched to cooldown / ultUse (players hold it for the right moment). Model key ult_use, 1 = on cooldown.
     double ultUse = 1;
+    // takedownPerKill (model key takedown_per_kill, {champion id: ratio}): how many times each of your kills sets off
+    // your takedown effects, so they come at the real rate: real takedowns per death (kills + assists, data/estimates
+    // profiles) over the simulator's kills per life for that champion. Above 1 adds assists, below 1 thins out the
+    // simulator's extra kills (the fraction by chance). Kill-only effects (RISE, kit passives) keep every kill.
+    // Missing champion = 1.
+    std::map<int, double> takedownPerKill;
     std::vector<std::string> teamPeelIds;
 };
 

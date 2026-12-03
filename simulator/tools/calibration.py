@@ -49,10 +49,17 @@ R = os.path.dirname(SIM)
 sys.path.insert(0, HERE)
 from real_builds import load, real_build, spearman  # noqa: E402
 
-RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain"]
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"]
 SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
            "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
-           "ally_gain": "ally_gain"}
+           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed"}
+# Results with ONE coefficient for every role (Nico 2026-12-01, "Yes all" to disagreement question 1: one move-speed
+# value learned from every option that grants it, same for all champions). Fitted on all roles' pairs together, each
+# role keeping its own coefficients for the rest (a weighted ridge of strength SHARED_RIDGE); written into every role's
+# beta, so predict() reads it like any other. Held out 2026-12-03 (3,432 pairs): error 1.566 -> 1.554, direction on
+# clear pairs 63.5% -> 63.9%, rank 0.311 -> 0.320 (research/calibration-tests).
+SHARED = ("move_speed",)
+SHARED_RIDGE = 30.0
 MIN_GAMES, PRIOR, PER_CHAMP, MIN_PAIRS = 300, 400, 10, 5
 FOLDS, RIDGE, SHRINK = 5, (0.0, 0.3, 1.0, 3.0, 10.0, 30.0), 12.0
 # A result's change is capped at this share of the champion's typical value: healing and shielding changes run to
@@ -78,7 +85,7 @@ def results_of(summary):
 def change(with_r, without_r, scale, clip=None):
     """Each result's change as a share of the champion's typical value of it (0 where the champion never has any),
     capped at +-clip."""
-    x = [(with_r[m] - without_r[m]) / scale[m] if scale.get(m, 0) > 0 else 0.0 for m in RESULTS]
+    x = [(with_r.get(m, 0.0) - without_r.get(m, 0.0)) / scale[m] if scale.get(m, 0) > 0 else 0.0 for m in RESULTS]
     return [max(-clip, min(clip, v)) for v in x] if clip else x
 
 
@@ -176,7 +183,7 @@ def design(rows, clip=None):
     for r in rows:
         by[r["champ"]].append(r)
     for c, rs in by.items():
-        scales[c] = {m: st.mean(abs(r["without"][m]) for r in rs) for m in RESULTS}
+        scales[c] = {m: st.mean(abs(r["without"].get(m, 0.0)) for r in rs) for m in RESULTS}
     role_scales = role_typical(scales, {c: rs[0]["role"] for c, rs in by.items()})
     for c, rs in by.items():
         # a result the champion barely has (Swain's healing on an AD build, 130 vs 210) is measured against the
@@ -203,16 +210,41 @@ def role_typical(scales, role_of):
     return out
 
 
-def fit(ds, alpha):
-    X = np.array([d["x"] for d in ds])
-    y = np.array([d["y"] for d in ds])
+def fit(ds, alpha, cols=None, y_off=None):
+    """Ridge beta on the result columns `cols` (default all), on y minus y_off (the shared results' part)."""
+    cols = list(range(len(RESULTS))) if cols is None else cols
+    X = np.array([[d["x"][i] for i in cols] for d in ds])
+    y = np.array([d["y"] for d in ds]) - (np.array(y_off) if y_off is not None else 0.0)
     w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])  # 1 point of real noise beyond sampling
     sd = X.std(axis=0)
     sd[sd == 0] = 1.0
     Z = X / sd
-    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(RESULTS))
+    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(cols))
     b = np.linalg.solve(A, Z.T @ (w * y))
     return b / sd
+
+
+def fit_shared(ds):
+    """The SHARED results' one coefficient each: a weighted ridge on all roles' pairs together, every role with its own
+    columns for the other results."""
+    if not SHARED:
+        return np.zeros(0)
+    own = [i for i, m in enumerate(RESULTS) if m not in SHARED]
+    sh = [RESULTS.index(m) for m in SHARED]
+    roles = sorted({d["role"] for d in ds})
+    ri = {r: i for i, r in enumerate(roles)}
+    k = len(own)
+    X = np.zeros((len(ds), len(roles) * k + len(sh)))
+    for j, d in enumerate(ds):
+        X[j, ri[d["role"]] * k:(ri[d["role"]] + 1) * k] = [d["x"][i] for i in own]
+        X[j, len(roles) * k:] = [d["x"][i] for i in sh]
+    y = np.array([d["y"] for d in ds])
+    w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])
+    sd = X.std(axis=0)
+    sd[sd == 0] = 1.0
+    Z = X / sd
+    A = Z.T @ (Z * w[:, None]) + SHARED_RIDGE * w.sum() / len(ds) * np.eye(X.shape[1])
+    return (np.linalg.solve(A, Z.T @ (w * y)) / sd)[len(roles) * k:]
 
 
 def wilson(k, n, z=1.96):
@@ -321,28 +353,43 @@ def main():
     site = {role: r["weights"] for role, r in json.load(open(os.path.join(R, "web", "src", "data", "item-purpose.json")))["roles"].items()}
 
     def fit_roles(ds):
-        """Per role: ridge strength by held-out error over champion folds, then beta on all its pairs."""
+        """Per role: ridge strength by held-out error over champion folds, then beta on all its pairs. The SHARED
+        results' coefficients come first, from all roles together (fitted without the held-out fold's champions)."""
         roles, held_pred, held_site, held_ds = {}, [], [], []
+        own = [i for i, m in enumerate(RESULTS) if m not in SHARED]
+        sh = [RESULTS.index(m) for m in SHARED]
+        fold = {}
+        for role in sorted({d["role"] for d in ds}):
+            fold.update({c: i % FOLDS for i, c in enumerate(sorted({d["champ"] for d in ds if d["role"] == role}))})
+        shared_f = [fit_shared([d for d in ds if fold[d["champ"]] != f]) for f in range(FOLDS)]
+        shared_all = fit_shared(ds)
+
+        def shared_part(d, b):
+            return float(sum(v * d["x"][i] for v, i in zip(b, sh)))
         for role in sorted({d["role"] for d in ds}):
             rd = [d for d in ds if d["role"] == role]
             champs = sorted({d["champ"] for d in rd})
-            fold = {c: i % FOLDS for i, c in enumerate(champs)}
             best = None
             for alpha in RIDGE:
                 pred = [0.0] * len(rd)
                 for f in range(FOLDS):
                     train = [d for d in rd if fold[d["champ"]] != f]
-                    if len(train) < 3 * len(RESULTS):
+                    if len(train) < 3 * len(own):
                         continue
-                    b = fit(train, alpha)
+                    b = fit(train, alpha, own, [shared_part(d, shared_f[f]) for d in train])
                     for i, d in enumerate(rd):
                         if fold[d["champ"]] == f:
-                            pred[i] = float(np.dot(b, d["x"]))
+                            pred[i] = float(np.dot(b, [d["x"][j] for j in own])) + shared_part(d, shared_f[f])
                 err = float(np.mean([abs(p - d["y"]) for p, d in zip(pred, rd)]))
                 if best is None or err < best[0]:
                     best = (err, alpha, pred)
             _, alpha, pred = best
-            b = fit(rd, alpha)
+            b_own = fit(rd, alpha, own, [shared_part(d, shared_all) for d in rd])
+            b = [0.0] * len(RESULTS)
+            for v, i in zip(b_own, own):
+                b[i] = v
+            for v, i in zip(shared_all, sh):
+                b[i] = v
             sw = site.get(role) or {}
             site_pred = [sum(sw.get(m, 0.0) * x for m, x in zip(RESULTS, d["x"])) for d in rd]
             roles[role] = {"beta": {m: round(float(v), 4) for m, v in zip(RESULTS, b)}, "ridge": alpha,
@@ -361,7 +408,7 @@ def main():
         fits.append((err, CLIPS.index(clip), clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales))
     _, _, clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales = min(fits, key=lambda f: (f[0], f[1]))
     out = {"version": 2, "patch": patch, "date": datetime.date.today().isoformat(), "trials": a.trials, "set": a.set, "results": RESULTS,
-           "clip": clip, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
+           "clip": clip, "shared": list(SHARED), "shared_ridge": SHARED_RIDGE, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
            "champion_multiplier": {}, "scales": {c: {m: round(v, 4) for m, v in s.items()} for c, s in scales.items()},
            "role_scales": {r: {m: round(v, 4) for m, v in s.items()} for r, s in role_scales.items()}, "scale_floor": SCALE_FLOOR,
            "clip_errors": {str(f[2]): round(f[0], 4) for f in fits}}
