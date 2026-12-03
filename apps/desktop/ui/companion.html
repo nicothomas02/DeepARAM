@@ -746,7 +746,12 @@
     if (a.cards) {
       const rr = Object.entries(a.cards).filter(([, c]) => c === "reroll").map(([id]) => Number(id));
       const best = d.augments[a.best]?.[0] ?? `#${a.best}`;
-      const html = rr.length
+      // The best card itself marked Reroll (its own reroll is worth it, engine rerollAll): it won't be there to take
+      // afterwards, so the line can't say "then take" it (caught by the pretend-player screen test, 2026-12-03).
+      const gamble = rr.includes(a.best);
+      const html = gamble
+        ? `<div class="cue blue" title="${esc(`${best} is the best card now, but a reroll of it is likely to beat it. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll ${rr.length > 1 ? `the ${rr.length} marked cards` : "the marked card"}, then take the best card on screen</div>`
+        : rr.length
         ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll ${rr.length > 1 ? `the ${rr.length} marked cards` : "the marked card"} first, then take ${esc(best)}</div>`
         : `<div class="cue green" title="${esc(`No reroll left that can help: take ${best}.`)}">${ico("check")} Take ${esc(best)}, no reroll</div>`;
       return { html, card: a.action === "reroll" ? a.card : null, cards: a.cards, best: a.best, why: `Free reroll: you keep ${best} either way, and the new card may beat it.` };
@@ -948,6 +953,10 @@
     /** @param {CompOffered} a @returns {[string, string, string]} */
     const reason = (a) => a.conflict ? [`${ico("warn")} Conflicts`, "red", `Conflicts: ${a.conflict}`] : a.mate !== null ? [`${ico("plus")}${augIco(a.mate)}${esc(name(a.mate))}`, "green", `Synergy with ${name(a.mate)}`]
       : a.combo !== null && a.potential >= 0.3 ? [`${ico("bolt")}${augIco(a.combo)}${esc(name(a.combo))}`, "gold", `Combo potential with ${name(a.combo)} (+${a.potential.toFixed(1)})`] : ["", "", ""];
+    // The cards that say Take: with the engine's per-card advice, the card it says to take (never one it says to
+    // reroll); without it, the top card and its near ties. Also what the recording logs, so it matches the screen.
+    /** @param {CompOffered} a @param {number} i */
+    const takes = (a, i) => { const per = advice.cards?.[a.id]; return advice.cards ? per === "take" || (per !== "reroll" && advice.best === a.id) : i === 0 || ties.includes(a.id); };
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
     /** @param {CompOffered} a @param {number} i */
     const card = (a, i) => {
@@ -957,7 +966,7 @@
       // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
       // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
       const per = advice.cards?.[a.id];
-      const take = advice.cards ? per === "take" || (per !== "reroll" && advice.best === a.id) : i === 0 || ties.includes(a.id);
+      const take = takes(a, i);
       const badge = per === "reroll" || (!advice.cards && advice.card === a.id) ? `<span class="badge blue" title="${esc(advice.why ?? "")}">${ico("reroll")} Reroll</span>`
         : take ? `<span class="badge green">${ico(ties.length && !advice.cards ? "approx" : "check")} Take</span>` : "";
       // The engine scores in points (row score × 100).
@@ -985,7 +994,7 @@
     };
     // What you took, learned from the card you clicked (no tap needed): shown, nothing to press.
     const took = taken.length ? `<div class="taken"><span class="tag">Taken</span>${taken.map((id) => `<span class="chip aug" data-r="${d.augments[id]?.[1] ?? ""}">${augIcon(id)}${esc(name(id))}</span>`).join("")}</div>` : "";
-    if (offered.length) logShown("augs", { offer: offered.map((a) => a.id), take: offered.filter((a, i) => i === 0 || ties.includes(a.id)).map((a) => a.id), reroll: advice.card ?? null, score: offered.map((a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : null)), taken });
+    if (offered.length) logShown("augs", { offer: offered.map((a) => a.id), take: offered.filter(takes).map((a) => a.id), reroll: advice.card ?? null, ...(advice.cards ? { rerolls: offered.filter((a) => advice.cards?.[a.id] === "reroll").map((a) => a.id) } : {}), score: offered.map((a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : null)), taken });
     // Narrow window: the cards go first while they're up (most important on top).
     document.querySelector(".cols")?.classList.toggle("offer-up", offered.length > 0);
     box.innerHTML = `${took}
@@ -1087,7 +1096,10 @@
     const src = (u) => (u.startsWith("http") ? u : SITE + u);
     const owned = new Set(game.items.map((i) => i % 10000));
     const bootIds = new Set(k?.boots ?? []);
-    const hasBoots = [...owned].some((i) => bootIds.has(i));
+    // Plain Boots (1001) don't count: with them the path's boots are still the next buy, and counting them faded the
+    // boots tile as owned while the dead-shop box said to buy it, with nothing ringed (Nico's Akali game 2026-12-03,
+    // caught by the after-game screen review).
+    const hasBoots = [...owned].some((i) => bootIds.has(i) && i !== 1001);
     const nextId = p.next[0] ? itemId(/** @type {string} */ (p.next[0].icon)) : -1;
     const seenIds = new Set();
     lastNext = nextId;

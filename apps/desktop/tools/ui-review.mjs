@@ -1,0 +1,211 @@
+#!/usr/bin/env node
+// After-game screen review (Nico 2026-12-03: catch small UI issues without him pointing them out). Plays each of the
+// owner's recorded games back into the real companion page (the recordings the replay window shows: screens.jsonl,
+// what the app drew, and shown.jsonl, what it meant), and at each moment that matters (an augment offer, a reroll, a
+// pick, a buy, a death, champion select, the review) it:
+//   - saves a picture of the screen (what a person reviewing later looks at),
+//   - runs ui-checks.js: parts of the screen that disagree, junk values, empty cards, readability (possible issues
+//     included, Nico: "even if it's false positive"),
+//   - lets a pretend player read only what's on screen and decide, then compares that with what the app meant.
+// Writes <out>/<game>/review.json, player.md (the pretend player's game, in words) and the pictures, plus one line
+// per finding in <out>/flags.jsonl, for the weekly review and the test-case miner.
+//
+// NEVER DURING A GAME (Nico 2026-12-03: "make sure in-game isn't impacted besides death timer and before/after
+// match"): it refuses to start while League runs, checks again before every game and every 10 moments, and stops the
+// moment League starts; it runs at below-normal priority with one headless browser tab. Nothing here talks to the app
+// or the game.
+//
+//   node apps/desktop/tools/ui-review.mjs [--offers <dir>] [--out <dir>] [--days 14] [--max 10] [--force] [--game <id>]
+//   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size
+//
+// Needs playwright-core (or playwright) resolvable from here or from DEEPARAM_PLAYWRIGHT (a node_modules folder). On
+// Windows it drives the installed Microsoft Edge, so nothing is downloaded.
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import os from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const UI = resolve(HERE, "../ui");
+const SITE = "https://deeparam.com";
+const APP = "http://app.test";
+const args = process.argv.slice(2);
+const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : dflt; };
+const flag = (name) => args.includes(`--${name}`);
+const WIN = process.platform === "win32";
+const offersDir = opt("offers", WIN ? join(process.env.APPDATA ?? "", "com.deeparam.app", "offers") : join(os.homedir(), ".local/share/com.deeparam.app/offers"));
+const outDir = resolve(opt("out", WIN ? join(process.env.LOCALAPPDATA ?? "", "DeepARAM", "ui-review") : join(os.homedir(), "deeparam-ui-review")));
+
+// ---- never in a game
+function leagueRunning() {
+  try {
+    if (WIN) {
+      const out = execFileSync("tasklist", ["/FI", "IMAGENAME eq League of Legends.exe", "/NH", "/FO", "CSV"], { encoding: "utf8", windowsHide: true });
+      return /League of Legends\.exe/i.test(out);
+    }
+    const out = execFileSync("ps", ["-A", "-o", "comm="], { encoding: "utf8" });
+    return /League of Legends/i.test(out);
+  } catch { return false; }
+}
+class InGame extends Error {}
+const guard = () => { if (leagueRunning()) throw new InGame("League is running: stopping, the review waits for the next run"); };
+
+function loadPlaywright() {
+  const roots = [process.env.DEEPARAM_PLAYWRIGHT, HERE, resolve(HERE, "../../../web/node_modules"), process.cwd()].filter(Boolean);
+  for (const root of roots) for (const name of ["playwright-core", "playwright"]) {
+    try { return createRequire(pathToFileURL(join(root, "x.js")).href)(name); } catch {}
+  }
+  throw new Error("playwright-core not found: npm i playwright-core in a folder and set DEEPARAM_PLAYWRIGHT to its node_modules");
+}
+
+const readLines = (p) => (existsSync(p) ? readFileSync(p, "utf8").split(/\r?\n/).filter(Boolean).flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }) : []);
+const hms = (ms) => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+async function openPage(browser, { owner, width, height }) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  // The app's own page files from this checkout (the version being reviewed); the site's data stays live.
+  await page.route(`${APP}/**`, (r) => {
+    const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\/+/, "");
+    const f = join(UI, p);
+    if (!f.startsWith(UI) || !existsSync(f)) return r.fulfill({ status: 404, body: "" });
+    const type = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".woff2") ? "font/woff2" : p.endsWith(".png") ? "image/png" : "application/octet-stream";
+    return r.fulfill({ status: 200, body: readFileSync(f), contentType: type });
+  });
+  if (owner) await page.addInitScript(() => { window.DEEPARAM_OWNER = true; });
+  return { page, errors };
+}
+const settle = async (page) => { await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(200); };
+const addChecks = (page) => page.addScriptTag({ path: join(UI, "ui-checks.js") });
+
+// ---- one recorded game
+async function reviewGame(browser, id, names) {
+  const dir = join(offersDir, id);
+  const lines = readLines(join(dir, "screens.jsonl"));
+  const shown = readLines(join(dir, "shown.jsonl"));
+  if (!lines.length) return null;
+  const out = join(outDir, id);
+  mkdirSync(out, { recursive: true });
+  const { page, errors } = await openPage(browser, { owner: true, width: 420, height: 680 }); // the companion's own window size
+  await page.goto(`${APP}/companion.html?replay`);
+  await addChecks(page);
+  const moments = [];
+  const story = [];
+  let prev = null, champ = "", n = 0;
+  // A moment worth a look: the call changes what a player would do or see.
+  const worth = (l, i) => {
+    const f = /^window\.(\w+)/.exec(l.js)?.[1] ?? (/showOffer\(\[(\d)/.test(l.js) ? "showOffer" : /autoTaken|hudTaken/.exec(l.js)?.[0]);
+    if (!f) return null;
+    if (f === "showOffer") return /showOffer\(\[\d/.test(l.js) ? "offer" : null;
+    if (f === "autoTaken" || f === "hudTaken") return "pick";
+    if (f === "showReview") return "review";
+    if (f === "showOver") return "game over";
+    if (f === "showPick") return /^window\.showPick/.test(lines[i + 1]?.js ?? "") ? null : "champion select";
+    if (f === "showGame") {
+      const g = JSON.parse(/showGame\((.*)\)\s*$/.exec(l.js)?.[1] ?? "null");
+      if (!g) return null;
+      champ = g.champ ?? champ;
+      const why = !prev ? "game start" : g.dead !== prev.dead ? (g.dead ? "dead" : "respawn") : JSON.stringify(g.items) !== JSON.stringify(prev.items) ? "bought" : g.level !== prev.level && [7, 11, 15].includes(g.level) ? `level ${g.level}` : null;
+      prev = g;
+      return why;
+    }
+    return null;
+  };
+  for (let i = 0; i < lines.length; i++) {
+    try { await page.evaluate((js) => { try { (0, eval)(js); } catch {} }, lines[i].js); } catch {}
+    const what = worth(lines[i], i);
+    if (!what) continue;
+    if (++n % 10 === 0) guard();
+    await settle(page);
+    const t = lines[i].t;
+    const gameT = (/"t":(\d+(?:\.\d+)?)/.exec(lines[i].js) ?? [])[1];
+    const label = `${String(moments.length + 1).padStart(2, "0")}-${what.replace(/\W+/g, "-")}`;
+    const res = await page.evaluate(() => ({ findings: window.DeepUiChecks.check(), read: window.DeepUiChecks.readAsPlayer() }));
+    // What the app meant then: its shown line closest after this call (it logs once it has drawn).
+    const kind = what === "offer" ? "augs" : "items";
+    const meant = [...shown].filter((s) => s.shown?.kind === kind && s.t >= t - 1500 && s.t <= t + 4000).at(-1)?.shown ?? null;
+    const mismatch = meant ? await page.evaluate(([r, m, nm]) => window.DeepUiChecks.compare(r, m, (id) => nm[id] ?? `#${id}`), [res.read, meant, names]) : [];
+    // Today's page and data replay an older game: a call that differs may be an engine change since, not a bug.
+    for (const m of mismatch) res.findings.push({ rule: "player-vs-app", level: "warn", text: `${m} (replayed with today's page and data)` });
+    await page.screenshot({ path: join(out, `${label}.png`) });
+    moments.push({ i, t, gameTime: gameT ? Number(gameT) : null, what, png: `${label}.png`, said: res.read.said, cards: res.read.cards, line: res.read.line, meant, findings: res.findings });
+    story.push(`- ${gameT ? clock(Number(gameT)) : hms(t)} ${what}: ${res.read.said.join("; ") || "(nothing to do)"}${res.findings.length ? `  \n  ⚑ ${res.findings.map((f) => `${f.level}: ${f.text}`).join("  \n  ⚑ ")}` : ""}`);
+    for (const f of res.findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, t, what, png: join(id, `${label}.png`), ...f }) + "\n");
+  }
+  await page.close();
+  const review = { game: id, champ, reviewedAt: new Date().toISOString(), moments, scriptErrors: errors };
+  writeFileSync(join(out, "review.json"), JSON.stringify(review, null, 1));
+  writeFileSync(join(out, "player.md"), `# ${champ} · game ${id}\n\nA pretend player reading only what the companion showed, moment by moment.\n\n${story.join("\n")}\n${errors.length ? `\nScript errors: ${errors.join("; ")}\n` : ""}`);
+  return review;
+}
+
+// ---- the live site, for the weekly fresh-eyes pass
+const SITE_PAGES = ["/", "/tier-list", "/tier-list?tab=augments", "/tier-list?tab=items", "/simulator", "/pbe", "/info", "/kitchen", "/calculators", "/champions/Ahri", "/champions/Yunara", "/champions/Braum", "/patches", "/methodology"];
+async function reviewSite(browser) {
+  const day = new Date().toISOString().slice(0, 10);
+  const out = join(outDir, `site-${day}`);
+  mkdirSync(out, { recursive: true });
+  const all = [];
+  for (const [size, w, h] of [["desktop", 1440, 900], ["phone", 390, 844]]) {
+    for (const path of SITE_PAGES) {
+      const { page, errors } = await openPage(browser, { owner: false, width: w, height: h });
+      await page.goto(SITE + path, { waitUntil: "load", timeout: 60000 }).catch(() => {});
+      await settle(page);
+      await page.waitForTimeout(1200);
+      await addChecks(page);
+      const findings = await page.evaluate(() => window.DeepUiChecks.check()).catch((e) => [{ rule: "check-failed", level: "warn", text: String(e) }]);
+      const name = `${size}-${path.replace(/\W+/g, "-").replace(/^-|-$/g, "") || "home"}.png`;
+      await page.screenshot({ path: join(out, name), fullPage: true }).catch(() => {});
+      for (const e of errors) findings.push({ rule: "script-error", level: "error", text: e });
+      all.push({ path, size, png: name, findings });
+      for (const f of findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ site: path, size, png: join(`site-${day}`, name), ...f }) + "\n");
+      await page.close();
+    }
+  }
+  writeFileSync(join(out, "review.json"), JSON.stringify(all, null, 1));
+  return all;
+}
+
+async function main() {
+  guard();
+  try { os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL); } catch {}
+  const { chromium } = loadPlaywright();
+  const browser = await chromium.launch(WIN ? { channel: "msedge", headless: true } : process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
+  mkdirSync(outDir, { recursive: true });
+  try {
+    if (flag("site")) {
+      const all = await reviewSite(browser);
+      console.log(`site: ${all.length} pages, ${all.reduce((t, p) => t + p.findings.length, 0)} findings -> ${outDir}`);
+      return;
+    }
+    const days = Number(opt("days", "14")), max = Number(opt("max", "10")), only = opt("game", null);
+    const ids = (only ? [only] : readdirSync(offersDir).filter((d) => /^\d+$/.test(d) || d === "current"))
+      .filter((d) => d !== "current" && existsSync(join(offersDir, d, "screens.jsonl")))
+      .map((d) => ({ d, at: statSync(join(offersDir, d, "screens.jsonl")).mtimeMs }))
+      .filter((g) => only || Date.now() - g.at < days * 864e5)
+      .filter((g) => flag("force") || only || !existsSync(join(outDir, g.d, "review.json")))
+      .sort((a, b) => b.at - a.at).slice(0, max);
+    if (!ids.length) { console.log("ui-review: no new games to review"); return; }
+    const picks = await (await fetch(`${SITE}/data/augment-picks.json`)).json().catch(() => ({ augments: {} }));
+    const names = Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]]));
+    for (const { d } of ids) {
+      guard();
+      const r = await reviewGame(browser, d, names);
+      if (!r) continue;
+      const f = r.moments.flatMap((m) => m.findings);
+      console.log(`ui-review: ${d} ${r.champ}: ${r.moments.length} moments, ${f.filter((x) => x.level === "error").length} errors, ${f.filter((x) => x.level === "warn").length} warnings, ${f.filter((x) => x.level === "flag").length} possible issues`);
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((e) => {
+  if (e instanceof InGame) { console.log(`ui-review: ${e.message}`); process.exit(0); }
+  console.error(e);
+  process.exit(1);
+});
