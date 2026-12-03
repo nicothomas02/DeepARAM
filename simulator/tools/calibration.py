@@ -49,17 +49,28 @@ R = os.path.dirname(SIM)
 sys.path.insert(0, HERE)
 from real_builds import load, real_build, spearman  # noqa: E402
 
-RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed"]
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain", "move_speed",
+           "style"]
 SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
            "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
-           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed"}
+           "ally_gain": "ally_gain", "move_speed": "bonus_move_speed", "style": "_build_style"}
 # Results with ONE coefficient for every role (Nico 2026-12-01, "Yes all" to disagreement question 1: one move-speed
 # value learned from every option that grants it, same for all champions). Fitted on all roles' pairs together, each
 # role keeping its own coefficients for the rest (a weighted ridge of strength SHARED_RIDGE); written into every role's
 # beta, so predict() reads it like any other. Held out 2026-12-03 (3,432 pairs): error 1.566 -> 1.554, direction on
 # clear pairs 63.5% -> 63.9%, rank 0.311 -> 0.320 (research/calibration-tests).
-SHARED = ("move_speed",)
+# "style" is not a simulator result: it is the part of a pair's real gap that comes from WHO takes the option (Nico
+# 2026-12-03 deviation review: "augment value depends on the build path you're on"; Spell Split's public lift mixes AP
+# and crit Ashe). Per pair, sum over build styles of (share of holders in the style - champion's share) x (style's win
+# rate - champion's), in points: style shares and win rates from AramHex item holders (an item's own holders left out
+# of the win rates it uses), holders' lean from STYLE_AFFINITY (tools/build_style_affinity.py, archive, pooled over
+# champions). One shared coefficient; simulator summaries never carry it, so predict() gives an option's value within
+# the build style it is played in. Held out 2026-12-03 (3,432 pairs): error 1.554 -> 1.490, direction on clear pairs
+# 63.8% -> 65.1%, rank 0.315 -> 0.346 (research/calibration-tests).
+SHARED = ("move_speed", "style")
 SHARED_RIDGE = 30.0
+STYLE_AFFINITY = os.path.join(R, "research", "selection-bias", "style-affinity.json")
+STYLES = ("crit", "onhit", "lethality", "ap", "fighter", "tank")
 MIN_GAMES, PRIOR, PER_CHAMP, MIN_PAIRS = 300, 400, 10, 5
 FOLDS, RIDGE, SHRINK = 5, (0.0, 0.3, 1.0, 3.0, 10.0, 30.0), 12.0
 # A result's change is capped at this share of the champion's typical value: healing and shielding changes run to
@@ -80,6 +91,86 @@ CLEAR_OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-of
 def results_of(summary):
     """The simulator results the calibration reads, from a --json build summary."""
     return {m: float(summary.get(SUMMARY[m], 0.0)) for m in RESULTS}
+
+
+def legendary_ids():
+    """Legendary item ids (base ids) the simulator models, with their roles."""
+    items = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
+    return {v["id"] % 10000: set(v.get("roles", [])) for v in items.values() if v.get("id") and v.get("slot") == "legendary"}
+
+
+def style_tags(roles):
+    """Build styles of an item from its roles (as research/type-switch/style_cutoff.py, plus tank)."""
+    s = set()
+    if "crit" in roles: s.add("crit")
+    if roles & {"onhit", "ap_onhit"}: s.add("onhit")
+    if "lethality" in roles: s.add("lethality")
+    if roles & {"ap", "ap_onhit", "ap_tank"}: s.add("ap")
+    if roles & {"ad", "ability_ad"} and not roles & {"crit", "lethality", "onhit"}: s.add("fighter")
+    if roles & {"tank", "ap_tank"} and not s - {"ap"}: s.add("tank")
+    return s
+
+
+def style_of(item_ids, legendary):
+    """A build's style as shares: each finished legendary's styles split evenly (None when it has none)."""
+    n = defaultdict(float)
+    for i in item_ids:
+        t = style_tags(legendary.get(i % 10000, set()))
+        for x in t:
+            n[x] += 1 / len(t)
+    z = sum(n.values())
+    return {x: v / z for x, v in n.items()} if z else None
+
+
+def champion_styles(patch, legendary=None):
+    """Per champion id: (style shares, style win rates), from AramHex legendary holders (games split over an item's
+    styles; styles under 2% dropped), plus each item's own (games, wins, styles) for leaving it out."""
+    legendary = legendary or legendary_ids()
+    hx = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
+    out = {}
+    for cid, row in hx.items():
+        g, w, own = defaultdict(float), defaultdict(float), {}
+        for i, (gi, wi) in row.get("items", {}).items():
+            t = style_tags(legendary.get(int(i) % 10000, set())) if int(i) % 10000 in legendary else set()
+            for x in t:
+                g[x] += gi / len(t)
+                w[x] += wi / len(t)
+            if t:
+                own[int(i)] = (gi, wi, t)
+        tot = sum(g.values())
+        if not tot:
+            continue
+        mix = {x: v / tot for x, v in g.items() if v / tot >= 0.02}
+        z = sum(mix.values())
+        out[int(cid)] = ({x: v / z for x, v in mix.items()}, ({x: (g[x], w[x]) for x in mix}, own))
+    return out
+
+
+def style_offsets(patch):
+    """{champion id: {(kind, key): build-style part of the real gap, in points}} (see SHARED); {} without the file."""
+    if not os.path.exists(STYLE_AFFINITY):
+        return {}
+    aff = json.load(open(STYLE_AFFINITY))["affinity"]
+    by_id, _ = load()
+    out = {}
+    for cid, (mix, (gw, own)) in champion_styles(patch).items():
+        rate = {x: w / g for x, (g, w) in gw.items()}
+        iid_of = {by_id[i]: i for i in own if i in by_id}
+        row = {}
+        for o, a in aff.items():
+            kind, key = o.split(":", 1)
+            q = {x: sh * a.get(x, 1.0) for x, sh in mix.items()}
+            z = sum(q.values())
+            r = rate
+            iid = iid_of.get(key) if kind == "item" else None
+            if iid is not None:  # the item's own holders left out of the style win rates it uses
+                gi, wi, t = own[iid]
+                r = {x: ((gw[x][1] - wi / len(t)) / (gw[x][0] - gi / len(t)) if x in t and gw[x][0] - gi / len(t) > 1
+                         else rate[x]) for x in mix}
+            base = sum(mix[x] * r[x] for x in mix)
+            row[(kind, key)] = 100 * sum((q[x] / z - mix[x]) * (r[x] - base) for x in mix)
+        out[cid] = row
+    return out
 
 
 def change(with_r, without_r, scale, clip=None):
@@ -176,9 +267,13 @@ def pairs(trials, extra):
     return patch, rows
 
 
-def design(rows, clip=None):
-    """Per champion: its result scales, and each pair's centred change and centred real lift (points)."""
+def design(rows, clip=None, patch=None):
+    """Per champion: its result scales, and each pair's centred change and centred real lift (points). With `patch`,
+    the "style" input is each pair's build-style part of the real gap (style_offsets); else 0."""
     scales, out = {}, []
+    si = RESULTS.index("style")
+    offs = style_offsets(patch) if patch else {}
+    cid = {c["id"]: c["champion_id"] for c in json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]}
     by = defaultdict(list)
     for r in rows:
         by[r["champ"]].append(r)
@@ -194,6 +289,8 @@ def design(rows, clip=None):
             if len(ks) < MIN_PAIRS:
                 continue
             xs = [change(r["with"], r["without"], scales[c], clip) for r in ks]
+            for r, x in zip(ks, xs):
+                x[si] = offs.get(cid.get(c), {}).get((kind, r["key"]), 0.0)
             mx = [st.mean(x[i] for x in xs) for i in range(len(RESULTS))]
             my = st.mean(r["lift"] for r in ks)
             for r, x in zip(ks, xs):
@@ -402,7 +499,7 @@ def main():
 
     fits = []
     for clip in CLIPS:  # the cap on changes, by held-out error
-        scales, ds, role_scales = design(rows, clip)
+        scales, ds, role_scales = design(rows, clip, patch)
         roles, held_pred, held_site, held_ds = fit_roles(ds)
         err = float(np.mean([abs(p - d["y"]) for p, d in zip(held_pred, held_ds)]))
         fits.append((err, CLIPS.index(clip), clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales))
