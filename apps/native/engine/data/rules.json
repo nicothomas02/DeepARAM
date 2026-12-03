@@ -77,7 +77,12 @@
  "destinyFirst": {
   "source": "data",
   "on": true,
-  "why": "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)."
+  "why": "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). Since 2026-12-01 (Nico: 'Use sim for weapon of destiny') the item is the simulator's: among the Legendaries the champion builds (300+ AramHex games), the one whose Destiny stats (10 takedowns) do most for its role outcome (research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py, estimated); champions without a simulator pick keep the real-games one."
+ },
+ "destinyEnemy": {
+  "source": "data",
+  "on": true,
+  "why": "Weapon of Destiny's item is picked against this game's enemy team (Nico 2026-12-01: 'consider how rankings may shift depending on enemy team like resistances'): each option's simulated gain plus its change at the enemy shifts the simulator tested (enemy armor +40%/-25%, MR +40%/-25%, Health +30%, damage 0.25 more physical or magic, anti-heal on every enemy), scaled by how far this team is from usual (live armor, MR and Health over usual at their levels and item counts, their damage mix, any anti-heal item) and never past the tested shift. Only shifts that are clear for the champion's class count (2+ standard errors across its champions, 0.5+ points; generic, no champion rules). Estimated."
  },
  "upgradeLabel": {
   "source": "game data",

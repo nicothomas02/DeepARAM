@@ -120,6 +120,8 @@ var DeepEngine = (() => {
     cardBuyOrder: () => cardBuyOrder,
     classBuild: () => classBuild,
     deadKinds: () => deadKinds,
+    destinyContext: () => destinyContext,
+    destinyFor: () => destinyFor,
     enemyMagic: () => enemyMagic,
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
@@ -23081,7 +23083,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
     nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's core you own that the main build doesn't list. Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
     measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
-    destinyFirst: { source: "data", on: true, why: "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)." },
+    destinyFirst: { source: "data", on: true, why: "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). Since 2026-12-01 (Nico: 'Use sim for weapon of destiny') the item is the simulator's: among the Legendaries the champion builds (300+ AramHex games), the one whose Destiny stats (10 takedowns) do most for its role outcome (research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py, estimated); champions without a simulator pick keep the real-games one." },
+    destinyEnemy: { source: "data", on: true, why: "Weapon of Destiny's item is picked against this game's enemy team (Nico 2026-12-01: 'consider how rankings may shift depending on enemy team like resistances'): each option's simulated gain plus its change at the enemy shifts the simulator tested (enemy armor +40%/-25%, MR +40%/-25%, Health +30%, damage 0.25 more physical or magic, anti-heal on every enemy), scaled by how far this team is from usual (live armor, MR and Health over usual at their levels and item counts, their damage mix, any anti-heal item) and never past the tested shift. Only shifts that are clear for the champion's class count (2+ standard errors across its champions, 0.5+ points; generic, no champion rules). Estimated." },
     upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
     archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
     critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated'). Stat Anvil crit shards (game.anvilCrit) look ahead the same way (Nico 2026-11-29: adjust the build for crit from augments and/or anvils)." },
@@ -23861,6 +23864,48 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var WEAPON_OF_DESTINY = 3081;
   var KING_ME = 1337;
   var ORNN = "ornn";
+  var DESTINY_SHIFTS = [["armor_up", 0.4], ["armor_down", 0.25], ["mr_up", 0.4], ["mr_down", 0.25], ["hp_up", 0.3], ["phys_up", 0.25], ["phys_down", 0.25], ["antiheal", 1]];
+  function destinyContext(game, magicUsual, k) {
+    const cap = (z) => Math.max(0, Math.min(1, z));
+    const enemies = game.enemies ?? [];
+    const at = {};
+    const size = new Map(DESTINY_SHIFTS);
+    const st = enemyStats(enemies, game.level ?? 18);
+    if (st) {
+      const q = [st.got[0] / st.usual[0], st.got[1] / st.usual[1], st.got[2] / st.usual[2]];
+      at.hp_up = cap((q[0] - 1) / size.get("hp_up"));
+      at.armor_up = cap((q[1] - 1) / size.get("armor_up"));
+      at.armor_down = cap((1 - q[1]) / size.get("armor_down"));
+      at.mr_up = cap((q[2] - 1) / size.get("mr_up"));
+      at.mr_down = cap((1 - q[2]) / size.get("mr_down"));
+    }
+    const magic = k ? enemyMagic(k, enemies) : null;
+    if (magic !== null) {
+      at.phys_up = cap((magicUsual - magic) / size.get("phys_up"));
+      at.phys_down = cap((magic - magicUsual) / size.get("phys_down"));
+    }
+    if (enemies.some((e) => e.items.some((i) => ANTI_HEAL.has(base2(i))))) at.antiheal = 1;
+    return at;
+  }
+  function destinyFor(champ, game, taken, k, applied) {
+    const sim = champ?.destinySim;
+    if (!champ || !sim?.options.length || !RULES.destinyFirst.on) return champ;
+    if (!taken.includes(WEAPON_OF_DESTINY) && !(game.offer ?? []).includes(WEAPON_OF_DESTINY)) return champ;
+    const at = RULES.destinyEnemy.on ? destinyContext(game, sim.magic, k) : {};
+    let best = sim.options[0];
+    let top = -Infinity;
+    for (const o of sim.options) {
+      let v = o.gain;
+      for (const [s] of DESTINY_SHIFTS) v += (at[s] ?? 0) * (o.shift?.[s] ?? 0);
+      if (v > top) {
+        top = v;
+        best = o;
+      }
+    }
+    if (best === sim.options[0]) return champ;
+    applied("destinyEnemy");
+    return { ...champ, destiny: best.item };
+  }
   function slotCue(game, taken, path, destiny, k, augName) {
     if (!RULES.slotFirst.on || !k) return null;
     const boots = new Set(k.boots ?? []);
@@ -24349,7 +24394,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       builds: champ.builds?.map((b) => withoutGated(b, gated, rules))
     };
   }
-  function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
+  function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
     const rules0 = itemRules(k, taken);
     const partsMemo = /* @__PURE__ */ new Map();
@@ -24372,6 +24417,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
+    const champ0 = destinyFor(champIn, game, taken, k, applied);
     shiftTableFor((game.enemies ?? []).filter((e) => (fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? []).some((a) => TANKY.has(a))).length);
     const alt = lucky && !game.items.some((i) => (k?.recipes[ownedId(i)]?.[1] ?? 0) >= 2e3) ? luckyBuild(champ0) : null;
     if (alt) applied("luckyTilt");

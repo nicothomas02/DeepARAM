@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
 import { itemPages } from "@/lib/item-pages";
-import { destinyByChampion, weaponOfDestiny } from "@/lib/weapon-of-destiny";
+import { destinyByChampion, destinyForOverlay, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 
 describe("Weapon of Destiny ranking", () => {
   const data = weaponOfDestiny()!;
@@ -77,24 +77,42 @@ describe("Weapon of Destiny by champion", () => {
   const rows = destinyByChampion();
   const pages = new Map(itemPages().map((i) => [i.id, i]));
 
-  it("gives most champions a Legendary item with a page, and a different next best", () => {
+  it("gives most champions a Legendary item with a page, the simulator's where it has one", () => {
     expect(rows.length).toBeGreaterThan(150);
     for (const r of rows) {
       expect(championIds, r.champion).toHaveProperty(r.champion);
       expect(pages.get(r.item.id)?.tier, r.champion).toBe("legendary");
-      if (r.next) expect(r.next.id, r.champion).not.toBe(r.item.id);
-      expect(r.score, r.champion).toBeGreaterThanOrEqual(0);
-      expect(r.score, r.champion).toBeLessThanOrEqual(100);
-      expect(r.games, r.champion).toBeGreaterThan(0);
+      if (r.real) {
+        expect(r.real.score, r.champion).toBeGreaterThanOrEqual(0);
+        expect(r.real.score, r.champion).toBeLessThanOrEqual(100);
+        expect(r.real.games, r.champion).toBeGreaterThan(0);
+      }
+      // a champion without a simulator pick keeps players' best from real games
+      if (r.gain === null) expect(r.item.id, r.champion).toBe(r.real?.item.id);
     }
+    // Nico 2026-12-01 "Use sim for weapon of destiny": the simulator picks for nearly everyone
+    expect(rows.filter((r) => r.gain !== null).length).toBeGreaterThan(140);
   });
 
-  it("adds the simulator's pick as its own column without changing the real best item (Nico chose 2026-11-29)", () => {
-    const withSim = rows.filter((r) => r.sim);
-    expect(withSim.length).toBeGreaterThan(140);
-    for (const r of withSim) expect(pages.get(r.sim!.id)?.tier, r.champion).toBe("legendary");
-    // Jinx: players' best is from real games; the simulator's Destiny-stat pick is Endless Hunger (AD and Omnivamp).
-    const jinx = rows.find((r) => r.champion === "Jinx");
-    expect(jinx?.sim?.name).toBe("Endless Hunger");
+  it("lists only enemy-team switches to another item, each a Legendary with a page", () => {
+    for (const r of rows)
+      for (const x of r.shifts) {
+        expect(x.item.id, `${r.champion} ${x.when}`).not.toBe(r.item.id);
+        expect(pages.get(x.item.id)?.tier, `${r.champion} ${x.when}`).toBe("legendary");
+      }
+    // the enemy team changes the pick for some champions, not for all (class shifts that are clear only)
+    const moved = rows.filter((r) => r.shifts.length).length;
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeLessThan(rows.length);
+  });
+
+  it("feeds the overlay the same pick, with the options the engine weighs", () => {
+    for (const r of rows.filter((x) => x.gain !== null).slice(0, 40)) {
+      const o = destinyForOverlay(r.champion);
+      expect(o.destiny?.name, r.champion).toBe(r.item.name);
+      expect(o.destinySim?.options[0].item.name, r.champion).toBe(r.item.name);
+      const gains = o.destinySim!.options.map((x) => x.gain);
+      expect(gains, r.champion).toEqual([...gains].sort((a, b) => b - a));
+    }
   });
 });
