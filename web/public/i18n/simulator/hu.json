@@ -302,5 +302,15 @@
  "Use Performance mode": "Teljesítmény mód használata",
  "Close": "Bezárás",
  "Wins this simulated fight": "Megnyeri ezt a szimulált harcot",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Egy szimulált csapatharc ezekkel a buildekkel, nem a meccs előrejelzése: a valódi meccseken sokkal több múlik."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Egy szimulált csapatharc ezekkel a buildekkel, nem a meccs előrejelzése: a valódi meccseken sokkal több múlik.",
+ "Your team wins": "A csapatod nyer",
+ "Simple": "Egyszerű",
+ "Simple fight": "Egyszerű harc",
+ "Simple fight: every realism factor is off.": "Egyszerű harc: minden realizmustényező ki van kapcsolva.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Egyszerű számítás minden realizmustényező nélkül, például tökéletes tárgyidőzítéssel (Zhonya pont a halálos találatra). A nyers számok összevetésére a legjobb.",
+ "STASIS": "SZTÁZIS",
+ "INVULNERABLE": "SEBEZHETETLEN",
+ "UNTARGETABLE": "NEM CÉLOZHATÓ",
+ "INVISIBLE": "LÁTHATATLAN",
+ "CAMOUFLAGED": "ÁLCÁZVA"
 }
