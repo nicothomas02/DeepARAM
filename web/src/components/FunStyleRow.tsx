@@ -102,6 +102,8 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
               </span>
             )}
             {s.ifOnly &&
+              !tech &&
+              !unrated &&
               s.combo.map((a) =>
                 s.ifOnly![String(a.id)] != null ? (
                   <span key={a.id}>
