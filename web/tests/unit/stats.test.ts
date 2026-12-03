@@ -87,7 +87,8 @@ describe("estimated games behind the stats", () => {
     // champion's games x pick rate), else the champion's games x pick rate.
     for (const r of rows) {
       expect(r.games!).toBeGreaterThan(0);
-      expect(r.games!).toBeLessThanOrEqual(live[0].sample! * r.pickRate * 1.05);
+      // pick rates are stored to four decimals, so a row with ~100 games can read 0
+      expect(r.games!).toBeLessThanOrEqual(live[0].sample! * (r.pickRate + 0.00005) * 1.05);
     }
     const pairs = duoRows();
     expect(pairs.every((d) => typeof d.games === "number" && d.games > 0)).toBe(true);

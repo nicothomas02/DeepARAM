@@ -73,36 +73,36 @@
   {
    "from": "16.22",
    "to": "16.23",
-   "to_matches": 8401866,
+   "to_matches": 35856464,
    "to_partial": true,
    "augments": {
     "deepscore": {
      "n": 865,
-     "hit": 0.998,
+     "hit": 0.999,
      "lead": 0.053
     },
     "popular": {
      "n": 865,
-     "hit": 0.743,
+     "hit": 0.749,
      "lead": 0.0163
     }
    },
    "items": {
     "deepscore": {
      "n": 519,
-     "hit": 0.954,
-     "lead": 0.0364
+     "hit": 0.965,
+     "lead": 0.0368
     },
     "popular": {
      "n": 519,
-     "hit": 0.674,
+     "hit": 0.68,
      "lead": 0.0042
     }
    },
    "champions": {
     "n": 20,
     "still_above_50": 0.95,
-    "avg_next": 0.5431
+    "avg_next": 0.5435
    }
   }
  ]

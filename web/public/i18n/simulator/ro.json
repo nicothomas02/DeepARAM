@@ -302,5 +302,15 @@
  "Use Performance mode": "Folosește modul performanță",
  "Close": "Închide",
  "Wins this simulated fight": "Câștigă această luptă simulată",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "O luptă în echipă simulată între aceste build-uri, nu o predicție a meciului: meciurile reale depind de mult mai mult."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "O luptă în echipă simulată între aceste build-uri, nu o predicție a meciului: meciurile reale depind de mult mai mult.",
+ "Your team wins": "Echipa ta câștigă",
+ "Simple": "Simplă",
+ "Simple fight": "Luptă simplă",
+ "Simple fight: every realism factor is off.": "Luptă simplă: toți factorii de realism sunt opriți.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul simplu cu toți factorii de realism opriți, de exemplu sincronizare perfectă a obiectelor (Zhonya exact la lovitura fatală). Cel mai bun pentru compararea cifrelor brute.",
+ "STASIS": "STAZĂ",
+ "INVULNERABLE": "INVULNERABIL",
+ "UNTARGETABLE": "NU POATE FI ȚINTIT",
+ "INVISIBLE": "INVIZIBIL",
+ "CAMOUFLAGED": "CAMUFLAT"
 }

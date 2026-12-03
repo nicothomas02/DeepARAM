@@ -111,8 +111,13 @@ ALT_WORDS = ("up to", "increased to", "instead", "empowered", "maximum of", "min
 # Formula names that are never champion damage.
 SKIP_CALC = re.compile(r"minion|monster|structure|turret|tower|heal(?!th)|shield", re.I)
 # Mode layers in Riot's DataValuesModeOverride, applied in order.
-MODE_LAYERS = ("ARAM", "Kiwi")
-# Per-mode cooldowns sit under this hashed key in each spell, with the same ARAM/Kiwi layers.
+# Riot's per-mode overrides that Mayhem plays (Kiwi). Regular ARAM's are NOT applied: the game looks overrides up
+# by the mode's own name, and Riot copies an ARAM value into Kiwi wherever Mayhem should have it too. Where only
+# ARAM is overridden, Mayhem plays the base value: the wiki's ARAM: Mayhem page lists Sona Q 8 s (ARAM 10),
+# Sona W 30% AP heal (ARAM 20%), Volibear E 14% shield (ARAM 11%) and Karma Q 40-220 (ARAM 40-190), exactly the
+# base values. Checked by tests/simulator/test_mode_values.py.
+MODE_LAYERS = ("Kiwi",)
+# Per-mode cooldowns sit under this hashed key in each spell, with the same mode layers.
 COOLDOWN_OVERRIDE = "{f9c2333e}"
 
 
@@ -188,7 +193,7 @@ class Evaluator:
                     self.values[name.lower()] = vals
 
         load(spell.get("DataValues"))
-        # Riot's own per-mode ability values: regular ARAM first, then Mayhem (Kiwi) on top.
+        # Riot's own per-mode ability values for Mayhem (Kiwi); regular ARAM's don't apply (MODE_LAYERS).
         overrides = spell.get("DataValuesModeOverride") or {}
         for mode in MODE_LAYERS:
             load((overrides.get(mode) or {}).get("SpellDataValues"), mode)
@@ -1443,7 +1448,7 @@ def main():
                 "target is flat or a fraction of the target's max/current/missing health. alt marks numbers that look like "
                 "alternatives (empowered, maximum, recast) rather than extra hits.",
                 "mayhem holds the server-side ARAM Mayhem modifiers (damage dealt/taken, healing, shielding, tenacity, "
-                "ability haste, attack speed) from the official League wiki; ability values and cooldowns use Riot's own ARAM/Kiwi overrides from each bin.",
+                "ability haste, attack speed) from the official League wiki; ability values and cooldowns use Riot's own Mayhem (Kiwi) overrides from each bin (regular ARAM's don't apply to Mayhem).",
                 "cn holds 101.qq.com China-server Mayhem stats: damage_share is the average share of the team's damage.",
             ],
         },

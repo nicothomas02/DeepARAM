@@ -81,6 +81,22 @@ pub struct State {
     result: Option<String>,
 }
 
+impl State {
+    /// Owner build only (the caller checks): the team's chance to win now and whether a surrender pays off, from
+    /// this game's samples (review.rs model). The surrender call needs the chance under the line for FF_HOLD seconds
+    /// straight, as the after-game review counts it. The owner's old app showed both during the game; the Tauri port
+    /// always sent none, so "Surrender: yes" never appeared (Nico 2026-12-03).
+    pub fn live_call(&self) -> Option<(f64, bool)> {
+        let last = self.samples.last()?;
+        let win = review::chance(last);
+        let under = |s: &Sample| review::ff_line(s.t / 60.0).is_some_and(|line| review::chance(s) < line);
+        let recent: Vec<&Sample> = self.samples.iter().filter(|s| last.t - s.t <= review::FF_HOLD).collect();
+        let held = recent.first().is_some_and(|f| last.t - f.t >= review::FF_HOLD - review::SAMPLE_EVERY)
+            && recent.iter().all(|s| under(s));
+        Some((win, held))
+    }
+}
+
 pub type Shared = Mutex<State>;
 
 /// `rawChampionName` is "game_character_displayname_<Alias>", whatever language the game runs in.
@@ -539,7 +555,16 @@ fn watch_clicks(app: AppHandle) {
                 s.in_game && (s.track.window || !s.track.offer.is_empty())
             };
             let Some((down, since, sx, sy)) = augscan::mouse() else {
-                return; // no mouse to read on this OS yet
+                // No mouse on this OS yet: stop. On Windows a failed read is passing (the lock screen, a UAC prompt or
+                // Ctrl+Alt+Del own the input desktop and GetCursorPos fails there): wait and try again. Ending the
+                // watcher there left every later game with no clicks and no picks marked until the app restarted
+                // (Qiyana, Ashe and Aurora 2026-12-03: 0 clicks in 3 games, every round closed unmarked, the build
+                // never re-planned for the augments taken).
+                if !cfg!(windows) {
+                    return;
+                }
+                thread::sleep(Duration::from_millis(250));
+                continue;
             };
             // Every sample goes through the button, so a press made while no screen could be up is used up here and
             // never counts once one can.

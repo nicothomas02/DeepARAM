@@ -37,8 +37,10 @@ PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
 OUT = os.path.join(HERE, "..", "data", "pbe" if PBE else "", "augments.json")
-# The PBE file starts from the live one (same augments and hand-written values) the first time.
-SOURCE = OUT if os.path.exists(OUT) else os.path.join(HERE, "..", "data", "augments.json")
+# Both builds start from the live file, so the PBE file shares every hand-written value with live and the two differ
+# only where the game data does. (The PBE build used to start from the previous PBE file, so a value fixed by hand on
+# live, such as Ethereal Weapon's cooldown, stayed stale on PBE and showed up as a fake patch change.)
+SOURCE = os.path.join(HERE, "..", "data", "augments.json")
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
 CDRAGON = "https://raw.communitydragon.org/" + ("pbe" if PBE else "latest")

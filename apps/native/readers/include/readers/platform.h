@@ -26,6 +26,7 @@ struct Picture {
   int w = 0, h = 0;
   Source source = Source::None;
   double age = 0;  // seconds since the frame was composed (WGC); 0 when unknown
+  double waited = 0;  // seconds spent idle waiting for a new capture session's first frame (not work)
 };
 
 struct Settings {
@@ -51,6 +52,8 @@ class Platform {
   virtual void capture_wanted(bool on) = 0;
   /// Throws away the capture session so the next capture makes a new one (window changed, stall).
   virtual void capture_reset() = 0;
+  /// Why the last capture() failed, in a few words (empty: no reason known).
+  virtual std::string capture_note() { return {}; }
   /// Text lines in a picture, in the picture's pixels.
   virtual bool ocr(const Picture& pic, std::vector<Line>* out) = 0;
   /// Left button (down now, pressed since last ask) and the pointer, screen pixels.

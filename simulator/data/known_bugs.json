@@ -41,7 +41,7 @@
   {"id": "dusk_dawn_type", "page": "Dusk and Dawn", "match": "transform the damage type of any {{tip|on-hit}} effect", "status": "not_modeled",
    "what": "Dusk and Dawn's repeat on-hit turns the on-hit effects it applies into one damage type", "reason": "the note doesn't say which type; needs a Practice Tool test"},
   {"id": "randuins_shadowflame", "page": "Randuin's Omen", "match": "also applies to the bonus part of {{as|true damage}}", "status": "not_modeled",
-   "what": "Randuin's crit reduction also cuts the bonus part of true damage Shadowflame crits", "reason": "the Simulator's enemies don't carry Randuin's crit reduction yet ('Fix remaining ability and item bugs' adds it)"},
+   "what": "Randuin's crit reduction also cuts the bonus part of true damage Shadowflame crits", "reason": "Randuin's crit reduction only cuts the crit part of the enemy damage stream; enemy Shadowflame crits aren't modeled, so this bug has nothing to act on yet"},
   {"id": "cassiopeia_w_ticks", "page": "Template:Data Cassiopeia/Miasma", "match": "only 18 ticks", "status": "no_effect",
    "what": "Miasma sometimes deals one tick fewer", "reason": "random and tiny"},
   {"id": "mundo_w_tick", "page": "Template:Data Dr. Mundo/Heart Zapper", "match": "additional tick of damage", "status": "no_effect",

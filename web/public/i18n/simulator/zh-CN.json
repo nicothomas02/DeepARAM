@@ -302,5 +302,15 @@
  "Use Performance mode": "使用性能模式",
  "Close": "关闭",
  "Wins this simulated fight": "赢下这场模拟团战",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "这是这些出装之间的一场模拟团战，并非对整局比赛的预测：真实对局取决于更多因素。"
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "这是这些出装之间的一场模拟团战，并非对整局比赛的预测：真实对局取决于更多因素。",
+ "Your team wins": "你的队伍获胜",
+ "Simple": "简单",
+ "Simple fight": "简单战斗",
+ "Simple fight: every realism factor is off.": "简单战斗：所有真实性因素均已关闭。",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "关闭所有真实性因素的纯计算，例如完美的装备时机（中娅恰好挡在致命一击上）。最适合比较原始数值。",
+ "STASIS": "凝滞",
+ "INVULNERABLE": "无敌",
+ "UNTARGETABLE": "不可被选取",
+ "INVISIBLE": "隐形",
+ "CAMOUFLAGED": "伪装"
 }

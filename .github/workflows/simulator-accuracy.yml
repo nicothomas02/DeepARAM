@@ -35,6 +35,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy
+      - name: Data files match a fresh build (no hand edits)
+        # Report only (audit 2026-12-03): a value typed into a data file instead of its builder is dropped by the next
+        # rebuild, or makes live and PBE disagree without a game change. Lists any such value in the run summary.
+        continue-on-error: true
+        run: |
+          sh simulator/tools/check_hand_edits.sh > hand-edits.txt 2>&1 || {
+            { echo "### Data files that differ from a fresh build"; echo '```'; cat hand-edits.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Simulator data differs from a fresh build (see summary)"
+          }
+          rm -f hand-edits.txt
       - name: Build the simulator
         run: make -C simulator -j 4 mayhem_sim
       - name: Refit and grade the win-rate calibration

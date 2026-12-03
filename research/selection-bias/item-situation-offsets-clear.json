@@ -1,0 +1,65 @@
+{
+ "note": "Measured (unshrunk) situation offsets in win-rate points for the items research/selection-bias (2026-11-30, 1,257 archive games) found clearest: BotRK, Randuin's, Rabadon's at 3+ SE; the three anti-heal items at z 2.0-2.8 with both halves agreeing. Offset = -(raw - adjusted): positive = the item looks worse than it is. Nico chose these over the shrunk ones on 2026-12-01 (weekly sim-vs-real review); every other item keeps item-situation-offsets-shrunk.json. Read by simulator/tools/calibration.py.",
+ "offsets": {
+  "3143": {
+   "name": "Randuin's Omen",
+   "offset": 3.27,
+   "shift_se": 1.05,
+   "z": -3.1,
+   "halves": [
+    -4.1,
+    -2.48
+   ]
+  },
+  "3033": {
+   "name": "Mortal Reminder",
+   "offset": 2.1,
+   "shift_se": 0.87,
+   "z": -2.4,
+   "halves": [
+    -1.92,
+    -2.3
+   ]
+  },
+  "3165": {
+   "name": "Morellonomicon",
+   "offset": 1.9,
+   "shift_se": 0.93,
+   "z": -2.0,
+   "halves": [
+    -1.76,
+    -2.07
+   ]
+  },
+  "3075": {
+   "name": "Thornmail",
+   "offset": 1.76,
+   "shift_se": 0.64,
+   "z": -2.8,
+   "halves": [
+    -1.77,
+    -1.75
+   ]
+  },
+  "3153": {
+   "name": "Blade of The Ruined King",
+   "offset": 1.38,
+   "shift_se": 0.4,
+   "z": -3.4,
+   "halves": [
+    -1.25,
+    -1.52
+   ]
+  },
+  "3089": {
+   "name": "Rabadon's Deathcap",
+   "offset": -0.96,
+   "shift_se": 0.31,
+   "z": 3.1,
+   "halves": [
+    0.81,
+    1.1
+   ]
+  }
+ }
+}

@@ -89,12 +89,6 @@ void shrink(std::vector<uint8_t>& px, int& w, int& h, int ow, int oh) {
   h = oh;
 }
 
-bool dark(const std::vector<uint8_t>& px) {
-  for (size_t i = 0; i + 3 < px.size(); i += 4 * 97)
-    if (px[i] >= 12 || px[i + 1] >= 12 || px[i + 2] >= 12) return false;
-  return true;
-}
-
 // ---- Windows Graphics Capture of League's window ----
 class WgcCapture {
  public:
@@ -193,9 +187,13 @@ class WgcCapture {
   HWND hwnd() const { return hwnd_; }
 
   // Copies the client-relative rectangle (x, y, w, h) of the newest frame. `age` is how old that frame is.
-  bool grab(HWND hwnd, int cx, int cy, int w, int h, std::vector<uint8_t>* out, double* age) {
+  bool grab(HWND hwnd, int cx, int cy, int w, int h, std::vector<uint8_t>* out, double* age, double* waited) {
+    *waited = 0;
     if (!session_ || hwnd_ != hwnd) {
-      if (!open(hwnd)) return false;
+      if (!open(hwnd)) {
+        why_ = "open failed";
+        return false;
+      }
     }
     try {
       // the newest frame: drain the pool, keep the last
@@ -206,8 +204,23 @@ class WgcCapture {
         last_new_ = qpc_seconds();
       }
       double now = qpc_seconds();
+      // a session just opened has no frame yet: wait for the first one (idle, at most 300 ms) instead of failing the
+      // read (2026-11-30: every first read failed this way and fell back to PrintWindow)
+      if (!frame_ && now - opened_at_ < 1.0) {
+        double until = now + 0.3;
+        while (!frame_ && qpc_seconds() < until) {
+          Sleep(10);
+          if (auto f = pool_.TryGetNextFrame()) {
+            frame_ = f;
+            last_new_ = qpc_seconds();
+          }
+        }
+        *waited = qpc_seconds() - now;
+        now = qpc_seconds();
+      }
       if (!frame_) {
-        // nothing yet: a new session needs a moment; a session with no frame for 3 s is re-made
+        // a session with no frame for 3 s is re-made
+        why_ = "no frame yet";
         if (now - opened_at_ > 3.0) close();
         return false;
       }
@@ -235,7 +248,10 @@ class WgcCapture {
       int y0 = std::clamp(cy + oy, 0, static_cast<int>(desc.Height));
       int x1 = std::clamp(cx + ox + w, 0, std::min<int>(desc.Width, cs.Width));
       int y1 = std::clamp(cy + oy + h, 0, std::min<int>(desc.Height, cs.Height));
-      if (x1 - x0 != w || y1 - y0 != h) return false;  // the window is smaller than the area asked for
+      if (x1 - x0 != w || y1 - y0 != h) {  // the window is smaller than the area asked for
+        why_ = "area outside the frame";
+        return false;
+      }
       // GPU-side crop: copy only the asked part into a small CPU-readable texture
       if (!staging_ || staging_w_ != w || staging_h_ != h) {
         D3D11_TEXTURE2D_DESC sd{};
@@ -248,14 +264,20 @@ class WgcCapture {
         sd.Usage = D3D11_USAGE_STAGING;
         sd.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
         staging_ = nullptr;
-        if (FAILED(device_->CreateTexture2D(&sd, nullptr, staging_.put()))) return false;
+        if (FAILED(device_->CreateTexture2D(&sd, nullptr, staging_.put()))) {
+          why_ = "staging texture failed";
+          return false;
+        }
         staging_w_ = w;
         staging_h_ = h;
       }
       D3D11_BOX box{static_cast<UINT>(x0), static_cast<UINT>(y0), 0, static_cast<UINT>(x1), static_cast<UINT>(y1), 1};
       ctx_->CopySubresourceRegion(staging_.get(), 0, 0, 0, 0, tex.get(), 0, &box);
       D3D11_MAPPED_SUBRESOURCE m{};
-      if (FAILED(ctx_->Map(staging_.get(), 0, D3D11_MAP_READ, 0, &m))) return false;
+      if (FAILED(ctx_->Map(staging_.get(), 0, D3D11_MAP_READ, 0, &m))) {
+        why_ = "map failed";
+        return false;
+      }
       out->resize(static_cast<size_t>(w) * h * 4);
       for (int y = 0; y < h; ++y)
         std::memcpy(out->data() + static_cast<size_t>(y) * w * 4, static_cast<uint8_t*>(m.pData) + y * m.RowPitch,
@@ -263,12 +285,16 @@ class WgcCapture {
       ctx_->Unmap(staging_.get(), 0);
       return true;
     } catch (...) {
+      why_ = "capture error";
       close();
       return false;
     }
   }
 
+  const char* why() const { return why_; }
+
  private:
+  const char* why_ = "";
   bool checked_ = false, usable_ = false, supported_ = false, border_api_ = false;
   int access_ = -1;
   winrt::com_ptr<ID3D11Device> device_;
@@ -284,39 +310,6 @@ class WgcCapture {
   HWND hwnd_ = nullptr;
   double opened_at_ = 0, last_new_ = 0;
 };
-
-// League's own window through PrintWindow (PW_CLIENTONLY | PW_RENDERFULLCONTENT): works covered, may be stale.
-bool print_window(HWND hwnd, int x, int y, int w, int h, std::vector<uint8_t>* out) {
-  RECT r{};
-  if (!GetClientRect(hwnd, &r) || r.right <= 0 || r.bottom <= 0) return false;
-  HDC screen = GetDC(nullptr);
-  if (!screen) return false;
-  HDC full = CreateCompatibleDC(screen);
-  HBITMAP fb = CreateCompatibleBitmap(screen, r.right, r.bottom);
-  HGDIOBJ fo = SelectObject(full, fb);
-  bool ok = PrintWindow(hwnd, full, 3) != 0;
-  HDC mem = CreateCompatibleDC(screen);
-  HBITMAP bmp = CreateCompatibleBitmap(screen, w, h);
-  HGDIOBJ old = SelectObject(mem, bmp);
-  if (ok) ok = BitBlt(mem, 0, 0, w, h, full, x, y, SRCCOPY) != 0;
-  BITMAPINFO info{};
-  info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-  info.bmiHeader.biWidth = w;
-  info.bmiHeader.biHeight = -h;
-  info.bmiHeader.biPlanes = 1;
-  info.bmiHeader.biBitCount = 32;
-  info.bmiHeader.biCompression = BI_RGB;
-  out->assign(static_cast<size_t>(w) * h * 4, 0);
-  SelectObject(mem, old);
-  int rows = ok ? GetDIBits(mem, bmp, 0, h, out->data(), &info, DIB_RGB_COLORS) : 0;
-  SelectObject(full, fo);
-  DeleteObject(bmp);
-  DeleteDC(mem);
-  DeleteObject(fb);
-  DeleteDC(full);
-  ReleaseDC(nullptr, screen);
-  return rows == h;
-}
 
 // A plain screen copy (only right while League is in front).
 bool screen_copy(int sx, int sy, int w, int h, std::vector<uint8_t>* out) {
@@ -380,28 +373,34 @@ class WinPlatform : public Platform {
     if (!hwnd || w <= 0 || h <= 0) return false;
     double t = now();
     out->age = 0;
-    // 1) Windows Graphics Capture (covered or alt-tabbed too), unless it failed 5 times in a row (retried every 30 s)
+    out->waited = 0;
+    note_.clear();
+    // 1) Windows Graphics Capture (covered or alt-tabbed too), unless it failed 5 times in a row (retried every 30 s).
+    // A failed WGC read is skipped, not replaced: PrintWindow made League redraw its window (161 ms and 1,079 ms
+    // frame reads in the first real game, 2026-11-30), so it is never used.
     if ((wgc_fails_ < 5 || t - wgc_failed_at_ > 30.0) && wgc_.usable()) {
-      if (wgc_.grab(hwnd, x, y, w, h, &out->bgra, &out->age)) {
+      if (wgc_.grab(hwnd, x, y, w, h, &out->bgra, &out->age, &out->waited)) {
         wgc_fails_ = 0;
         out->source = Source::Wgc;
         return finish(out, w, h, ow, oh);
       }
+      note_ = std::string("wgc: ") + wgc_.why();
       if (++wgc_fails_ >= 5) wgc_failed_at_ = t;
+      if (wgc_fails_ < 5) return false;  // the next read tries again
+    } else if (!wgc_.usable()) {
+      note_ = "wgc not usable";
     }
-    // 2) PrintWindow (covered too; may be a stale picture)
-    if (print_window(hwnd, x, y, w, h, &out->bgra) && !dark(out->bgra)) {
-      out->source = Source::PrintWindow;
-      return finish(out, w, h, ow, oh);
-    }
-    // 3) the screen, only with League in front
+    // 2) the screen, only with League in front
     POINT at{0, 0};
     if (GetForegroundWindow() == hwnd && ClientToScreen(hwnd, &at) && screen_copy(at.x + x, at.y + y, w, h, &out->bgra)) {
       out->source = Source::Screen;
       return finish(out, w, h, ow, oh);
     }
+    if (note_.empty()) note_ = "league not in front";
     return false;
   }
+
+  std::string capture_note() override { return note_; }
 
   void capture_wanted(bool on) override {
     std::unique_lock<std::timed_mutex> lock(mu_, std::defer_lock);
@@ -593,6 +592,7 @@ class WinPlatform : public Platform {
   std::timed_mutex mu_;
   WgcCapture wgc_;
   int wgc_fails_ = 0;
+  std::string note_;
   double wgc_failed_at_ = -1e18, wanted_at_ = -1e18;
   wocr::OcrEngine engine_{nullptr};
   bool engine_ready_ = false;

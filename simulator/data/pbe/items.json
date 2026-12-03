@@ -2,7 +2,7 @@
  "meta": {
   "game_version": "16.24",
   "notes": [
-   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem over ARAM over base) read from it."
+   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
  },
  "items": {
@@ -1202,7 +1202,7 @@
     "hp": 300
    },
    "effects": {
-    "burn_max_hp": 0.018,
+    "burn_max_hp": 0.02,
     "burn_duration": 3,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.06
@@ -1798,7 +1798,7 @@
    "stats": {
     "hp": 300,
     "armor": 50,
-    "ah": 15
+    "ah": 20
    },
    "effects": {
     "spellblade_base_ad": 1.5,
@@ -2186,7 +2186,10 @@
     "mana_regen": 1.25
    },
    "effects": {
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "rapids_ap": 40,
+    "rapids_ah": 15,
+    "rapids_duration": 6
    },
    "confidence": "verified"
   },
@@ -3271,9 +3274,9 @@
     "trig_on": 1,
     "trig_cd": 10,
     "trig_ad": 1.6,
-    "trig_own_hp": 0.06,
+    "trig_own_hp": 0.04,
     "trig_splash_ad": 1.6,
-    "trig_splash_own_hp": 0.1,
+    "trig_splash_own_hp": 0.07,
     "trig_radius": 450,
     "trig_type": 0,
     "trig_ranged": 0.5
