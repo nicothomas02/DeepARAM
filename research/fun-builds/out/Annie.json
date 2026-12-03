@@ -61,19 +61,19 @@
     "jeweled_gauntlet": 0.0967
    },
    "vs_usual_best": {
-    "mean": -48.3993929654815,
-    "p95": -40.92520866292073,
-    "p95_lo": -41.81993156544055,
-    "p95_hi": -38.05771302228018,
-    "p50": -49.33760683760684,
-    "p5": -54.36910482292223,
+    "mean": -46.96708537719097,
+    "p95": -37.85768401421995,
+    "p95_lo": -41.54104732391407,
+    "p95_hi": -37.34905606893816,
+    "p50": -48.03090148698884,
+    "p5": -52.74697956545518,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 2972.87,
-     "armor": 99.78,
-     "mr": 51.9,
-     "phys": 0.47,
+     "hp": 3015.07,
+     "armor": 101.9,
+     "mr": 54.42,
+     "phys": 0.6,
      "cc": 1.73,
      "size": 3.0
     },
@@ -87,13 +87,13 @@
     }
    },
    "raw": {
-    "dps": 939.65,
-    "damage": 9349.966666666667,
-    "alive": 9.998833333333332,
+    "dps": 965.9266666666666,
+    "damage": 9625.466666666667,
+    "alive": 10.014166666666666,
     "healing": 0.0,
-    "shielding": 979.9,
-    "heal_shield_out": 1062.1666666666667,
-    "mitigated": 4431.816666666667
+    "shielding": 979.6833333333333,
+    "heal_shield_out": 1064.1,
+    "mitigated": 4464.733333333334
    },
    "theme": null,
    "approx_augments": [],
@@ -154,13 +154,13 @@
     "hand_of_baron": 0.0051
    },
    "vs_usual_best": {
-    "mean": -17.523155574499405,
-    "p95": -3.9991445680068516,
-    "p95_lo": -7.855545251213791,
-    "p95_hi": -0.2564251996037159,
-    "p50": -18.03601298829085,
-    "p5": -28.603579466295137,
-    "win_share": 0.016666666666666666,
+    "mean": -15.373365406076527,
+    "p95": -4.389435414884524,
+    "p95_lo": -6.407168860263235,
+    "p95_hi": 1.0431843347514347,
+    "p50": -15.905613746028024,
+    "p5": -25.2871277283349,
+    "win_share": 0.03333333333333333,
     "n": 120,
     "top_situations": {
      "hp": 2972.87,
@@ -180,13 +180,13 @@
     }
    },
    "raw": {
-    "dps": 1500.5833333333333,
-    "damage": 15374.633333333333,
-    "alive": 10.285666666666666,
+    "dps": 1539.4366666666667,
+    "damage": 15830.383333333333,
+    "alive": 10.320666666666666,
     "healing": 0.0,
-    "shielding": 1200.5666666666666,
-    "heal_shield_out": 1606.75,
-    "mitigated": 4868.15
+    "shielding": 1205.75,
+    "heal_shield_out": 1626.8333333333333,
+    "mitigated": 4894.983333333334
    },
    "theme": null,
    "approx_augments": [],
@@ -461,18 +461,18 @@
   },
   "style:lethality": {
    "items": [
-    "sorcerers",
+    "berserkers",
     "rabadons",
-    "umbral_glaive",
-    "axiom_arc",
-    "collector",
-    "seryldas"
+    "profane_hydra",
+    "hubris",
+    "seryldas",
+    "umbral_glaive"
    ],
    "augments": [
     "adapt",
-    "jeweled_gauntlet",
     "marksmage",
-    "ethereal_weapon"
+    "ethereal_weapon",
+    "forged_by_the_master"
    ],
    "anvils": [
     "shard_g_might",
@@ -480,18 +480,18 @@
    ],
    "names": {
     "items": [
-     "Sorcerer's Shoes",
+     "Berserker's Greaves",
      "Rabadon's Deathcap",
-     "Umbral Glaive",
-     "Axiom Arc",
-     "The Collector",
-     "Serylda's Grudge"
+     "Profane Hydra",
+     "Hubris",
+     "Serylda's Grudge",
+     "Umbral Glaive"
     ],
     "augments": [
      "ADAPt",
-     "Jeweled Gauntlet",
      "Marksmage",
-     "Ethereal Weapon"
+     "Ethereal Weapon",
+     "Forged By The Master"
     ],
     "anvils": [
      "Might shard (Gold)",
@@ -499,32 +499,32 @@
     ]
    },
    "off_meta_items": [
-    "umbral_glaive",
-    "axiom_arc",
-    "collector",
-    "seryldas"
+    "profane_hydra",
+    "hubris",
+    "seryldas",
+    "umbral_glaive"
    ],
    "item_share": {
-    "sorcerers": 0,
+    "berserkers": 0,
     "rabadons": 0.4926,
-    "umbral_glaive": 0,
-    "axiom_arc": 0.003,
-    "collector": 0.0009,
-    "seryldas": 0
+    "profane_hydra": 0,
+    "hubris": 0,
+    "seryldas": 0,
+    "umbral_glaive": 0
    },
    "aug_pick": {
     "adapt": 0.0801,
-    "jeweled_gauntlet": 0.0967,
     "marksmage": 0.0149,
-    "ethereal_weapon": 0.028
+    "ethereal_weapon": 0.028,
+    "forged_by_the_master": 0.0372
    },
    "vs_usual_best": {
-    "mean": -39.761692372273195,
-    "p95": -26.10473256790814,
-    "p95_lo": -29.213916107013095,
-    "p95_hi": -24.492549901602466,
-    "p50": -40.28341120295734,
-    "p5": -49.49279231179926,
+    "mean": -40.38148409820201,
+    "p95": -28.216185942313075,
+    "p95_lo": -32.1534735219641,
+    "p95_hi": -27.151931930765205,
+    "p50": -41.454767726161364,
+    "p5": -49.73010528566084,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
@@ -545,13 +545,13 @@
     }
    },
    "raw": {
-    "dps": 1095.7050000000002,
-    "damage": 10002.916666666666,
-    "alive": 9.193999999999999,
+    "dps": 1084.125,
+    "damage": 9890.833333333334,
+    "alive": 9.179499999999999,
     "healing": 0.0,
-    "shielding": 646.5166666666667,
-    "heal_shield_out": 748.3833333333333,
-    "mitigated": 3472.7
+    "shielding": 659.05,
+    "heal_shield_out": 763.1666666666666,
+    "mitigated": 3476.266666666667
    },
    "theme": null,
    "approx_augments": [],

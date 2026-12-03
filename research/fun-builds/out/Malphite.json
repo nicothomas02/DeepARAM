@@ -61,20 +61,20 @@
     "eureka": 0.0878
    },
    "vs_usual_best": {
-    "mean": -64.69346758904923,
-    "p95": -55.05498112588215,
-    "p95_lo": -57.851851851851855,
-    "p95_hi": -53.52241537053979,
-    "p50": -66.067616883564,
-    "p5": -73.82295242766061,
+    "mean": -64.49306301134449,
+    "p95": -54.63925347090509,
+    "p95_lo": -57.175702736779655,
+    "p95_hi": -53.21517836855259,
+    "p50": -65.6520185780636,
+    "p5": -73.61395735253393,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3031.4,
-     "armor": 100.94,
-     "mr": 52.46,
+     "hp": 2997.33,
+     "armor": 117.52,
+     "mr": 57.22,
      "phys": 0.47,
-     "cc": 1.67,
+     "cc": 1.73,
      "size": 3.0
     },
     "all_situations": {
@@ -87,17 +87,17 @@
     }
    },
    "raw": {
-    "dps": 519.7716666666666,
-    "damage": 5207.9,
-    "alive": 10.069833333333333,
+    "dps": 527.0933333333334,
+    "damage": 5273.083333333333,
+    "alive": 10.0555,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 7525.883333333333
+    "mitigated": 7528.766666666666
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -4.4
+   "job_loss": -5.6
   },
   "usual_best": {
    "items": [
@@ -154,20 +154,20 @@
     "lich_brain": 0.0392
    },
    "vs_usual_best": {
-    "mean": -23.98350111895666,
-    "p95": -8.477379869324286,
-    "p95_lo": -10.303760203398904,
-    "p95_hi": -3.2395781014565417,
-    "p50": -26.270706052780756,
-    "p5": -37.69648073445542,
+    "mean": -24.080526753014016,
+    "p95": -7.306425041186159,
+    "p95_lo": -10.506017687346237,
+    "p95_hi": -4.77798830216657,
+    "p50": -26.028528528528525,
+    "p5": -38.563003361024805,
     "win_share": 0.0,
     "n": 120,
     "top_situations": {
-     "hp": 3031.4,
-     "armor": 100.94,
-     "mr": 52.46,
-     "phys": 0.47,
-     "cc": 1.67,
+     "hp": 3074.83,
+     "armor": 108.7,
+     "mr": 58.59,
+     "phys": 0.4,
+     "cc": 1.73,
      "size": 3.0
     },
     "all_situations": {
@@ -180,17 +180,17 @@
     }
    },
    "raw": {
-    "dps": 1126.0616666666667,
-    "damage": 11206.433333333332,
-    "alive": 9.9815,
+    "dps": 1133.57,
+    "damage": 11277.566666666668,
+    "alive": 9.979166666666666,
     "healing": 0.0,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 7702.216666666666
+    "mitigated": 7712.65
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -5.0
+   "job_loss": -6.0
   },
   "style:ap": {
    "items": [
@@ -202,10 +202,10 @@
     "rabadons"
    ],
    "augments": [
+    "dive_bomber",
     "marksmage",
     "master_of_duality",
-    "forged_by_the_master",
-    "dive_bomber"
+    "forged_by_the_master"
    ],
    "anvils": [
     "shard_g_as",
@@ -221,10 +221,10 @@
      "Rabadon's Deathcap"
     ],
     "augments": [
+     "Dive Bomber",
      "Marksmage",
      "Master of Duality",
-     "Forged By The Master",
-     "Dive Bomber"
+     "Forged By The Master"
     ],
     "anvils": [
      "Attack Speed shard (Gold)",
@@ -246,18 +246,18 @@
     "rabadons": 0.5114
    },
    "aug_pick": {
+    "dive_bomber": 0.0697,
     "marksmage": 0.0303,
     "master_of_duality": 0.007,
-    "forged_by_the_master": 0.0254,
-    "dive_bomber": 0.0697
+    "forged_by_the_master": 0.0254
    },
    "vs_usual_best": {
-    "mean": 18.737143074205086,
-    "p95": 29.92567479462773,
-    "p95_lo": 28.24659727782226,
-    "p95_hi": 36.02877340940096,
-    "p50": 18.296296296296298,
-    "p5": 8.068927789934355,
+    "mean": 17.77415529673087,
+    "p95": 29.261485616144256,
+    "p95_lo": 26.528497409326413,
+    "p95_hi": 36.51129504013939,
+    "p50": 16.219847328244263,
+    "p5": 6.398630223856916,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
@@ -288,7 +288,7 @@
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -9.1,
+   "job_loss": -9.7,
    "verdict": "tech"
   },
   "style:onhit": {
@@ -352,20 +352,20 @@
     "marksmage": 0.0303
    },
    "vs_usual_best": {
-    "mean": 31.577983900667626,
-    "p95": 46.25817220753932,
-    "p95_lo": 45.154688816660624,
-    "p95_hi": 47.891123099558605,
-    "p50": 31.020875763747433,
-    "p5": 14.204025617566352,
+    "mean": 30.539066064424212,
+    "p95": 45.340204920547265,
+    "p95_lo": 44.024381891651274,
+    "p95_hi": 46.76133980466175,
+    "p50": 31.218487394957982,
+    "p5": 12.593885137698212,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 5772.41,
-     "armor": 156.16,
-     "mr": 95.14,
-     "phys": 0.73,
-     "cc": 1.93,
+     "hp": 5909.1,
+     "armor": 168.35,
+     "mr": 91.52,
+     "phys": 0.47,
+     "cc": 2.13,
      "size": 3.0
     },
     "all_situations": {
@@ -388,7 +388,7 @@
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -1.5,
+   "job_loss": -2.2,
    "verdict": "tech"
   },
   "style:crit": {
@@ -452,13 +452,13 @@
     "forged_by_the_master": 0.0254
    },
    "vs_usual_best": {
-    "mean": 1.793699933249549,
-    "p95": 11.442169774416477,
-    "p95_lo": 9.959967974379502,
-    "p95_hi": 11.987514762949214,
-    "p50": 1.9594388533089369,
-    "p5": -8.320912782032174,
-    "win_share": 0.6,
+    "mean": 0.9361855012676362,
+    "p95": 9.617861743237421,
+    "p95_lo": 7.9099678456591604,
+    "p95_hi": 11.5546218487395,
+    "p50": 0.7877862595419893,
+    "p5": -7.6656935884960475,
+    "win_share": 0.5833333333333334,
     "n": 120,
     "top_situations": {
      "hp": 3584.87,
@@ -488,7 +488,7 @@
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -11.7,
+   "job_loss": -12.2,
    "verdict": "high-ceiling"
   },
   "style:lethality": {
@@ -552,20 +552,20 @@
     "jeweled_gauntlet": 0.0668
    },
    "vs_usual_best": {
-    "mean": 4.002546581913046,
-    "p95": 13.795412690440333,
-    "p95_lo": 13.18274259151655,
-    "p95_hi": 14.597341673182186,
-    "p50": 5.659758656873026,
-    "p5": -10.370066752547135,
-    "win_share": 0.6833333333333333,
+    "mean": 3.1301064689662454,
+    "p95": 12.644151565074125,
+    "p95_lo": 11.546923602154614,
+    "p95_hi": 14.085950655245604,
+    "p50": 3.7587952104678246,
+    "p5": -12.79310141161183,
+    "win_share": 0.6333333333333333,
     "n": 120,
     "top_situations": {
-     "hp": 3102.43,
-     "armor": 112.55,
-     "mr": 64.43,
-     "phys": 0.5,
-     "cc": 1.73,
+     "hp": 3190.23,
+     "armor": 127.41,
+     "mr": 82.17,
+     "phys": 0.4,
+     "cc": 1.8,
      "size": 3.0
     },
     "all_situations": {
@@ -588,7 +588,7 @@
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -13.2,
+   "job_loss": -13.8,
    "verdict": "high-ceiling"
   },
   "style:fighter": {
@@ -652,20 +652,20 @@
     "zealot": 0.0249
    },
    "vs_usual_best": {
-    "mean": 9.858548013701725,
-    "p95": 15.337731249103692,
-    "p95_lo": 14.004404715636753,
-    "p95_hi": 16.21933621933622,
-    "p50": 9.27242146383811,
-    "p5": 5.527599878011591,
+    "mean": 8.959434642315129,
+    "p95": 13.372747747747749,
+    "p95_lo": 12.76170060735977,
+    "p95_hi": 14.863317589809633,
+    "p50": 8.850056369785797,
+    "p5": 4.8109399456297774,
     "win_share": 1.0,
     "n": 120,
     "top_situations": {
-     "hp": 4658.56,
-     "armor": 137.55,
-     "mr": 83.32,
-     "phys": 0.53,
-     "cc": 1.8,
+     "hp": 4013.22,
+     "armor": 132.8,
+     "mr": 81.65,
+     "phys": 0.77,
+     "cc": 2.0,
      "size": 3.0
     },
     "all_situations": {
@@ -688,82 +688,82 @@
    },
    "theme": null,
    "approx_augments": [],
-   "job_loss": -14.5,
-   "verdict": "tech"
+   "job_loss": -15.1,
+   "verdict": "tech, gives up its role job"
   },
   "style:tank": {
    "items": [
     "berserkers",
     "riftmaker",
     "botrk",
-    "liandrys",
     "titanic",
+    "liandrys",
     "heartsteel"
    ],
    "augments": [
     "dive_bomber",
     "forged_by_the_master",
-    "ultimate_awakening",
-    "heavy_hitter"
+    "heavy_hitter",
+    "zealot"
    ],
    "anvils": [
-    "shard_g_as",
-    "shard_g_as"
+    "shard_g_swift",
+    "shard_g_lethality"
    ],
    "names": {
     "items": [
      "Berserker's Greaves",
      "Riftmaker",
      "Blade of The Ruined King",
-     "Liandry's Torment",
      "Titanic Hydra",
+     "Liandry's Torment",
      "Heartsteel"
     ],
     "augments": [
      "Dive Bomber",
      "Forged By The Master",
-     "Ultimate Awakening",
-     "Heavy Hitter"
+     "Heavy Hitter",
+     "Zealot"
     ],
     "anvils": [
-     "Attack Speed shard (Gold)",
-     "Attack Speed shard (Gold)"
+     "Swiftness shard (Gold)",
+     "Lethality shard (Gold)"
     ]
    },
    "off_meta_items": [
     "riftmaker",
     "botrk",
-    "liandrys",
-    "titanic"
+    "titanic",
+    "liandrys"
    ],
    "item_share": {
     "berserkers": 0,
     "riftmaker": 0.0228,
     "botrk": 0.0017,
-    "liandrys": 0.0104,
     "titanic": 0.0043,
+    "liandrys": 0.0104,
     "heartsteel": 0.2767
    },
    "aug_pick": {
     "dive_bomber": 0.0697,
     "forged_by_the_master": 0.0254,
-    "ultimate_awakening": 0.0401,
-    "heavy_hitter": 0.0352
+    "heavy_hitter": 0.0352,
+    "zealot": 0.0249
    },
    "vs_usual_best": null,
    "raw": {
-    "dps": 1491.745,
-    "damage": 15679.6,
-    "alive": 10.498,
-    "healing": 1104.7333333333333,
+    "dps": 1503.2166666666667,
+    "damage": 15923.3,
+    "alive": 10.577333333333334,
+    "healing": 1201.3,
     "shielding": 0.0,
     "heal_shield_out": 0.0,
-    "mitigated": 7219.116666666667
+    "mitigated": 7250.416666666667
    },
    "theme": null,
    "approx_augments": [],
    "job_loss": null
   }
  },
- "noise_floor_p95": 7.541758056352266
+ "noise_floor_p95": 6.142857142857139
 }
