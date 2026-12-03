@@ -676,13 +676,15 @@ void PlanRun::setup() {
   } else {
     champ1 = champ0;
   }
-  // AP Ashe with Archmage: the haste route for the loop augments you took (the route with the most of them).
+  // AP Ashe with Archmage: the haste route for the loop augments you took (the route with the most of them), only when
+  // its items reach the loop's haste (build-engine.ts).
   arch = rule("archmageRoute") && champ0.get("archmage").truthy() && taken_has(champ0.get("archmage").get("augment")) ? champ0.get("archmage")
                                                                                                                        : Val(nullptr);
   route = Val(nullptr);
   if (arch.truthy()) {
     Arr routes;
     for (const Val& r : each(arch.get("routes"))) {
+      if (!r.get("reach").truthy()) continue;  // only a route whose items reach the loop's haste (Nico 2026-12-03)
       bool every = true;
       for (const Val& a : each(r.get("with"))) if (!taken_has(a)) { every = false; break; }
       if (every) routes.push_back(r);

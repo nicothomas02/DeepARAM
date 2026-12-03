@@ -1050,6 +1050,10 @@ describe("build engine", () => {
       },
     };
     expect(ids(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [] }).path).slice(0, 3)).toEqual([3006, 3031, 3046]);
+    // Archmage alone: its route can't reach the loop's haste, so Ashe keeps her own build (Nico 2026-12-03)
+    const alone = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087] });
+    expect(alone.rules).not.toContain("archmageRoute");
+    expect(alone.switched?.style ?? "").not.toMatch(/^ap/);
     const p = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087, 1349] });
     expect(ids(p.path)).toEqual([3006, 3003, 3036]);
     expect(p.coreLen).toBe(2);
