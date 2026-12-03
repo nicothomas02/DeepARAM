@@ -147,15 +147,6 @@
    "edge": 0.181
   },
   {
-   "champion": "Ivern",
-   "name": "Ivern",
-   "role": "support",
-   "dps_short": 999.6,
-   "dps_long": 764.6,
-   "ratio": 0.765,
-   "edge": 0.173
-  },
-  {
    "champion": "Ezreal",
    "name": "Ezreal",
    "role": "marksman",
@@ -235,6 +226,15 @@
    "dps_long": 653.5,
    "ratio": 0.728,
    "edge": 0.117
+  },
+  {
+   "champion": "Ivern",
+   "name": "Ivern",
+   "role": "support",
+   "dps_short": 891.2,
+   "dps_long": 648.1,
+   "ratio": 0.727,
+   "edge": 0.115
   },
   {
    "champion": "Lucian",
