@@ -38,7 +38,8 @@
     return parts.join(" > ");
   };
   /** @param {Element} el */
-  const hasPicture = (el) => [...el.querySelectorAll("img, svg, canvas")].some((i) => visible(i) && i.getBoundingClientRect().width >= 8);
+  const hasPicture = (el) => [el, ...el.querySelectorAll("*")].some((i) => visible(i) && i.getBoundingClientRect().width >= 8
+    && (/^(IMG|SVG|CANVAS|PICTURE|VIDEO)$/i.test(i.tagName) || getComputedStyle(i).backgroundImage !== "none"));
 
   // Words that mean the page printed a value it didn't have. "#1234" is an augment or item id shown instead of
   // its name (Nico 2026-11-24: not "#3172"); ranks like "#12" stay fine.
@@ -105,7 +106,8 @@
     /** @param {number[]} c */
     const lum = (c) => { const f = (/** @type {number} */ v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
     /** @param {Element} el */
-    const bgOf = (el) => { for (let e = /** @type {Element | null} */ (el); e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c[3] > 0.5) return c; } return [9, 11, 15, 1]; };
+    // null: a picture or gradient sits behind the text, so its contrast can't be read off a colour
+    const bgOf = (el) => { for (let e = /** @type {Element | null} */ (el); e; e = e.parentElement) { const st = getComputedStyle(e); if (st.backgroundImage !== "none") return null; const c = rgb(st.backgroundColor); if (c && c[3] > 0.5) return c; } return [9, 11, 15, 1]; };
     const inGame = !!doc.querySelector("#augs");
     /** @type {Element[]} */
     const leaves = [];
@@ -116,20 +118,26 @@
       leaves.push(el);
       const st = getComputedStyle(el), size = parseFloat(st.fontSize), fg = rgb(st.color);
       if (size < 11) add("tiny-text", "flag", `Small text (${size}px): "${own.slice(0, 50)}"`, el);
-      if (fg) {
-        const bg = bgOf(el), a = lum(fg) * Number(st.opacity || 1), b = lum(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-        if (ratio < (size >= 18 ? 3 : 4.5)) add("low-contrast", "flag", `Hard to read (contrast ${ratio.toFixed(1)}:1): "${own.slice(0, 50)}"`, el);
+      // gradient text (background-clip: text) paints its own colours: the computed colour says nothing
+      const clipText = /text/.test(st.backgroundClip || st.getPropertyValue("-webkit-background-clip")) || rgb(st.getPropertyValue("-webkit-text-fill-color") || "")?.[3] === 0;
+      if (fg && !clipText) {
+        const bg = bgOf(el), a = lum(fg) * Number(st.opacity || 1), b = bg ? lum(bg) : a, ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        if (bg && ratio < (size >= 18 ? 3 : 4.5)) add("low-contrast", "flag", `Hard to read (contrast ${ratio.toFixed(1)}:1): "${own.slice(0, 50)}"`, el);
       }
       // In a game a glance is all there is (Nico 2026-11-24: seconds per alt-tab): long lines don't get read.
       if (inGame && el.closest("#augs .offer, #items") && own.split(" ").length > 8) add("wordy-in-game", "flag", `${own.split(" ").length} words to read in a game: "${own.slice(0, 70)}"`, el);
     }
-    // Words drawn on top of other words.
-    const rects = leaves.slice(0, 400).map((el) => [el, el.getBoundingClientRect()]);
+    // Words drawn on top of other words: each line box of one text against each of another's (a wrapped inline
+    // text's bounding box covers whole lines it doesn't paint, so whole boxes would overlap falsely).
+    const rects = leaves.slice(0, 400).map((el) => /** @type {[Element, DOMRect[]]} */ ([el, [...el.getClientRects()].filter((r) => r.width > 2 && r.height > 2)]));
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
-      const [ea, a] = /** @type {[Element, DOMRect]} */ (rects[i]), [eb, b] = /** @type {[Element, DOMRect]} */ (rects[j]);
+      const [ea, ra] = rects[i], [eb, rb] = rects[j];
       if (ea.contains(eb) || eb.contains(ea)) continue;
-      const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-      if (w > 4 && h > 4 && w * h > 0.3 * Math.min(a.width * a.height, b.width * b.height)) add("overlap", "warn", `"${text(ea).slice(0, 30)}" and "${text(eb).slice(0, 30)}" are drawn on top of each other`, ea);
+      const hit = ra.some((a) => rb.some((b) => {
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        return w > 4 && h > 4 && w * h > 0.3 * Math.min(a.width * a.height, b.width * b.height);
+      }));
+      if (hit) add("overlap", "warn", `"${text(ea).slice(0, 30)}" and "${text(eb).slice(0, 30)}" are drawn on top of each other`, ea);
     }
 
     // 7. Augment offer: one clear call per card, and the line under the cards agrees with the cards.
