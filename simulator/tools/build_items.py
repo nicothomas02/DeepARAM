@@ -206,6 +206,8 @@ BIN_EFFECTS = {
                         "soul_min": dv("MinimumHealToTrigger"), "soul_max_l1": calc_level_breakpoint("MaxCharges", 1),
                         "soul_max_l18": calc_level_breakpoint("MaxCharges", 18)},
     "ardent_censer": {"censer_as": dv("AttackSpeedMin"), "censer_onhit": dv("OnHitMin"), "censer_duration": dv("Duration")},
+    # Rapids: healing or shielding an ally gives you both AP and ability haste (the ally's half counts in ally gain).
+    "flowing_water": {"rapids_ap": dv("APMod"), "rapids_ah": dv("AHMod"), "rapids_duration": dv("BuffDuration")},
     "imperial_mandate": {"immob_vuln": dv("DamageAmp"), "immob_vuln_duration": dv("DamageAmpDuration"),
                          "immob_ah": dv("ImmobilizingAbilityAH")},
     "locket": {"active_cd": dv("Cooldown"), "active_shield_b1": calc_level_breakpoint("ShieldAmount", 1),

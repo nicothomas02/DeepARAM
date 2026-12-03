@@ -5,6 +5,7 @@ import { championSplit } from "@/lib/quick-build";
 import { rankUpLabels } from "@/lib/rank-ups";
 import type { Metadata } from "next";
 import { SHOW_AUGMENT_WIN_RATES } from "@/lib/augment-policy";
+import { styleBadges } from "@/lib/build-badges";
 import { Breadcrumbs } from "@/components/JsonLd";
 import Link from "next/link";
 import RowLink from "@/components/RowLink";
@@ -68,6 +69,8 @@ import ShowMore from "@/components/champion/ShowMore";
 import { LazyItems, LazyMates } from "@/components/champion/LazyLists";
 import { MATES_FIRST } from "@/lib/champion-lists";
 import SimTag from "@/components/champion/SimTag";
+import MorePlaystyles from "@/components/champion/MorePlaystyles";
+import { championPlaystyles } from "@/lib/fun-builds";
 import Quests from "@/components/champion/Quests";
 import AugmentTable from "@/components/champion/AugmentTable";
 import SectionRail from "@/components/champion/SectionRail";
@@ -866,6 +869,8 @@ export default async function ChampionPage({
     </>
   );
   // The glance row follows the card's default build (the first tab: best DeepScore).
+  // Tech and few-games badges on the style tabs (lib/build-badges.ts).
+  const badges = styleBadges(p.builds);
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;
   const glanceAugs = p.builds.length > 1 ? styleAugs(p.builds[0].augments) : pickRows;
@@ -1023,6 +1028,7 @@ export default async function ChampionPage({
               tabs={p.builds.map((b, i) => ({
                 key: b.style,
                 label: buildLabel(b.style, b.niche),
+                badges: badges[b.style]?.join(","),
                 share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
                 panel: cardTiles(
                   b.start,
@@ -1270,6 +1276,7 @@ export default async function ChampionPage({
               </ShowMore>
             </Panel>
           )}
+          <MorePlaystyles styles={championPlaystyles(alias)} />
           {p.items.length > 0 && (
             <Fold titles={["All items"]}>
               <Panel

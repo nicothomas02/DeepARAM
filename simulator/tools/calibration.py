@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""One calibration from simulator results to real win-rate gaps, shared by everything that turns a simulator gap into
+a decision (Nico 2026-11-30: one fit, not one per thread; build pivots, engine weights and the weekly accuracy check
+read this one).
+
+Pairs (public AramHex data, latest patch): each champion's real build (tools/real_builds.py) with and without each of
+its most held Legendary items, and with and without each of its most picked augments the simulator models (300+ games
+each, up to 10 of each). Real value: the holders' win rate minus the champion's, shrunk by 400 games. Correlated, not
+causal: holders differ in more than the item.
+
+Simulator value: the change in each result when the item or augment is added (damage, alive, taken, mitigated,
+healing, shielding, heal_shield_out, cc, ally_gain: the damage allies gain from your buffs, marks and resist cuts), as a share of the champion's typical value of that result. Both sides are
+centred within the champion and kind (items, augments), so only differences between a champion's own options count.
+
+Model, per role: real gap in win-rate points = sum over results of beta x the result's change (ridge, weighted by
+games, ridge strength picked by held-out error). Per champion: a multiplier on the prediction, shrunk toward 1 by
+how many pairs the champion has (n / (n + SHRINK)); it corrects a kit the simulator misjudges in every build (one
+whose damage it rates too high scales down).
+
+Graded held out (the weekly accuracy check reads this):
+  champion folds  beta fitted without the champion, then its pairs predicted: within-champion rank agreement,
+                  direction agreement on pairs of its options whose real gap is clear (2+ standard errors),
+                  calibration slope (real on predicted; 1 = right size) and error in points; the same for the current
+                  site score (web/src/data/item-purpose.json weights) as the baseline.
+  corrections     each champion's multiplier fitted on its items and tested on its augments, and the other way.
+
+    python3 simulator/tools/calibration.py [--trials 400] [--set k=v] [--out simulator/analysis/calibration.json]
+
+Use it from Python: `from calibration import predict` (tools/ on sys.path), predict(champion, role, with_results,
+without_results) -> expected gap in win-rate points; or read beta and the multipliers from the JSON.
+Writes only aggregates (public AramHex data and simulator output).
+"""
+import argparse
+import datetime
+import json
+import math
+import os
+import statistics as st
+import subprocess
+import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SIM = os.path.dirname(HERE)
+R = os.path.dirname(SIM)
+sys.path.insert(0, HERE)
+from real_builds import load, real_build, spearman  # noqa: E402
+
+RESULTS = ["damage", "alive", "taken", "mitigated", "healing", "shielding", "heal_shield_out", "cc", "ally_gain"]
+SUMMARY = {"damage": "damage_per_fight", "alive": "time_alive", "taken": "damage_taken", "mitigated": "damage_mitigated",
+           "healing": "healing", "shielding": "shielding", "heal_shield_out": "heal_shield_out", "cc": "cc_seconds",
+           "ally_gain": "ally_gain"}
+MIN_GAMES, PRIOR, PER_CHAMP, MIN_PAIRS = 300, 400, 10, 5
+FOLDS, RIDGE, SHRINK = 5, (0.0, 0.3, 1.0, 3.0, 10.0, 30.0), 12.0
+# A result's change is capped at this share of the champion's typical value: healing and shielding changes run to
+# several times it for champions who barely heal, and those few pairs otherwise set the size of every prediction
+# (held-out calibration slope 0.22 uncapped). Picked by held-out error with the ridge strength.
+CLIPS = (0.25, 0.5, 1.0, None)
+DEFAULT_OUT = os.path.join(SIM, "analysis", "calibration.json")
+SIM_BIN = os.path.join(SIM, "mayhem_sim")
+# Situation offsets per item, in win-rate points (research/selection-bias, 2026-11-30: BotRK is bought into tanky
+# teams and looks 1.4 points worse than it is, Rabadon's is bought when ahead; shrunk, spread about 0.35 points).
+# Added to an item's real gap before fitting when the file is there; keyed by item id (Mayhem copies are 120000 +).
+OFFSETS = os.path.join(R, "research", "selection-bias", "item-situation-offsets-shrunk.json")
+
+
+def results_of(summary):
+    """The simulator results the calibration reads, from a --json build summary."""
+    return {m: float(summary.get(SUMMARY[m], 0.0)) for m in RESULTS}
+
+
+def change(with_r, without_r, scale, clip=None):
+    """Each result's change as a share of the champion's typical value of it (0 where the champion never has any),
+    capped at +-clip."""
+    x = [(with_r[m] - without_r[m]) / scale[m] if scale.get(m, 0) > 0 else 0.0 for m in RESULTS]
+    return [max(-clip, min(clip, v)) for v in x] if clip else x
+
+
+_CAL = None
+SCALE_FLOOR = 0.25  # a champion's scale for a result is at least this share of its role's typical scale
+
+
+def predict(champion, role, with_results, without_results, cal=None):
+    """Expected real win-rate gap, in points, of the build with `with_results` over the one with `without_results`
+    (both simulator summaries or results_of() dicts), for this champion and role."""
+    global _CAL
+    cal = cal or _CAL or json.load(open(DEFAULT_OUT))
+    _CAL = cal
+    w = {m: float(with_results.get(m, with_results.get(SUMMARY[m], 0.0))) for m in RESULTS}
+    o = {m: float(without_results.get(m, without_results.get(SUMMARY[m], 0.0))) for m in RESULTS}
+    typical = cal.get("role_scales", {}).get(role, {})
+    floor = cal.get("scale_floor", 0)
+    scale = cal["scales"].get(champion) or {m: max(abs(o[m]), floor * typical.get(m, 0), 1e-9) for m in RESULTS}
+    beta = cal["roles"][role]["beta"]
+    raw = sum(beta[m] * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
+    return raw * cal["champion_multiplier"].get(champion, 1.0)
+
+
+def sim(champ, items, augs, trials, extra):
+    cmd = [SIM_BIN, "--champ", champ, "--items", ",".join(items), "--trials", str(trials),
+           "--seed", "7", "--threads", "1", "--json"] + extra
+    if augs:
+        cmd += ["--augs", ",".join(augs)]
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=SIM)
+    try:
+        return results_of(json.loads(r.stdout)["builds"][0]["summary"])
+    except (ValueError, KeyError, IndexError):
+        return None
+
+
+def pairs(trials, extra):
+    by_id, aug_by_id = load()
+    items = json.load(open(os.path.join(SIM, "data", "items.json")))["items"]
+    augments = json.load(open(os.path.join(SIM, "data", "augments.json")))["augments"]
+    champs = json.load(open(os.path.join(SIM, "data", "champions.json")))["champions"]
+    patch = json.load(open(os.path.join(R, "data", "aramhex", "patches", "index.json")))["latest"]
+    real_items = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "items.json")))
+    real_augs = json.load(open(os.path.join(R, "data", "aramhex", "patches", patch, "augments.json")))
+    offsets = json.load(open(OFFSETS)) if os.path.exists(OFFSETS) else {}
+
+    def offset(k):
+        i = items[k]["id"]
+        return offsets.get(str(i), offsets.get(str(i - 120000), 0.0)) / 100.0
+    jobs = []
+    for c in champs:
+        rb = real_build(c, by_id, aug_by_id)
+        ri = real_items.get(str(c["champion_id"]))
+        if not rb or not ri or not c.get("role"):
+            continue
+        base_items, augs = rb
+        games, wins = ri["all"]
+        wr = wins / games
+        for kind, table in (("item", ri["items"]), ("augment", real_augs.get(str(c["champion_id"])) or {})):
+            cands = []
+            for xid, (g, w) in table.items():
+                if g < MIN_GAMES:
+                    continue
+                k = (by_id if kind == "item" else aug_by_id).get(int(xid))
+                if not k or (kind == "item" and items[k].get("slot") != "legendary") or (kind == "augment" and k not in augments):
+                    continue
+                p = w / g
+                lift = (p - wr) * g / (g + PRIOR) + (offset(k) if kind == "item" else 0.0)
+                cands.append((g, k, lift, math.sqrt(max(p * (1 - p), 1e-6) / g)))
+            for g, k, lift, se in sorted(cands, reverse=True)[:PER_CHAMP]:
+                if kind == "item":
+                    rest = [i for i in base_items if i != k]
+                    boots = [i for i in rest if items[i].get("slot") == "boots"][:1]
+                    base = boots + [i for i in rest if items[i].get("slot") != "boots"][:4]
+                    jobs.append((c["id"], c["role"], kind, k, lift, se, g, (base, augs), (base + [k], augs), games))
+                else:
+                    rest = [x for x in augs if x != k][:3]
+                    jobs.append((c["id"], c["role"], kind, k, lift, se, g, (base_items, rest), (base_items, rest + [k]), games))
+
+    def run(j):
+        b, f = sim(j[0], *j[7], trials, extra), sim(j[0], *j[8], trials, extra)
+        return None if not b or not f else {"champ": j[0], "role": j[1], "kind": j[2], "key": j[3], "lift": j[4], "se": j[5],
+                                            "games": j[6], "champ_games": j[9], "without": b, "with": f}
+
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        rows = [r for r in ex.map(run, jobs) if r]
+    return patch, rows
+
+
+def design(rows, clip=None):
+    """Per champion: its result scales, and each pair's centred change and centred real lift (points)."""
+    scales, out = {}, []
+    by = defaultdict(list)
+    for r in rows:
+        by[r["champ"]].append(r)
+    for c, rs in by.items():
+        scales[c] = {m: st.mean(abs(r["without"][m]) for r in rs) for m in RESULTS}
+    role_scales = role_typical(scales, {c: rs[0]["role"] for c, rs in by.items()})
+    for c, rs in by.items():
+        # a result the champion barely has (Swain's healing on an AD build, 130 vs 210) is measured against the
+        # role's typical value, so a tiny base can't turn a small change into a large share
+        scales[c] = {m: max(v, SCALE_FLOOR * role_scales[rs[0]["role"]][m]) for m, v in scales[c].items()}
+        for kind in ("item", "augment"):
+            ks = [r for r in rs if r["kind"] == kind]
+            if len(ks) < MIN_PAIRS:
+                continue
+            xs = [change(r["with"], r["without"], scales[c], clip) for r in ks]
+            mx = [st.mean(x[i] for x in xs) for i in range(len(RESULTS))]
+            my = st.mean(r["lift"] for r in ks)
+            for r, x in zip(ks, xs):
+                out.append({**r, "x": [a - b for a, b in zip(x, mx)], "y": 100 * (r["lift"] - my), "se_pts": 100 * r["se"]})
+    return scales, out, role_scales
+
+
+def role_typical(scales, role_of):
+    """Each role's median champion scale for every result."""
+    out = {}
+    for role in set(role_of.values()):
+        cs = [scales[c] for c in scales if role_of[c] == role]
+        out[role] = {m: st.median(s[m] for s in cs) for m in RESULTS}
+    return out
+
+
+def fit(ds, alpha):
+    X = np.array([d["x"] for d in ds])
+    y = np.array([d["y"] for d in ds])
+    w = np.array([1.0 / (d["se_pts"] ** 2 + 1.0) for d in ds])  # 1 point of real noise beyond sampling
+    sd = X.std(axis=0)
+    sd[sd == 0] = 1.0
+    Z = X / sd
+    A = Z.T @ (Z * w[:, None]) + alpha * w.sum() / len(ds) * np.eye(len(RESULTS))
+    b = np.linalg.solve(A, Z.T @ (w * y))
+    return b / sd
+
+
+def wilson(k, n, z=1.96):
+    """95% interval of a proportion k/n (Wilson). Pairs of one champion's options share options, so it is a little
+    narrower than the truth."""
+    if not n:
+        return None
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return [round(c - h, 3), round(c + h, 3)]
+
+
+def grade(ds, pred):
+    """Within-champion rank agreement, direction agreement on clear pairs, calibration slope, error in points."""
+    by = defaultdict(list)
+    for d, p in zip(ds, pred):
+        by[(d["champ"], d["kind"])].append((d, p))
+    rhos, agree, n_clear = [], 0, 0
+    for g in by.values():
+        if len(g) >= MIN_PAIRS:
+            rhos.append(spearman([p for _, p in g], [d["y"] for d, _ in g]))
+        for i in range(len(g)):
+            for j in range(i + 1, len(g)):
+                (di, pi), (dj, pj) = g[i], g[j]
+                if abs(di["y"] - dj["y"]) >= 2 * math.hypot(di["se_pts"], dj["se_pts"]) and pi != pj:
+                    n_clear += 1
+                    agree += (pi > pj) == (di["y"] > dj["y"])
+    p = np.array(pred)
+    y = np.array([d["y"] for d in ds])
+    slope = float(p @ y / (p @ p)) if p @ p > 0 else 0.0
+    return {"rank_agreement": round(st.mean(rhos), 3) if rhos else None,
+            "clear_pairs": n_clear, "direction_agreement": round(agree / n_clear, 3) if n_clear else None,
+            "direction_ci95": wilson(agree, n_clear),
+            "calibration_slope": round(slope, 3), "error_points": round(float(np.mean(np.abs(p - y))), 3),
+            "error_points_zero": round(float(np.mean(np.abs(y))), 3)}
+
+
+def disagreements(ds, pred):
+    """Per champion, where the held-out prediction and real win rates disagree on its own options (the owner's
+    disagreement list reads this): clear pairs called the wrong way, and the option whose real gap it misses most."""
+    by = defaultdict(list)
+    for d, p in zip(ds, pred):
+        by[d["champ"]].append((d, p))
+    out = {}
+    for c, g in by.items():
+        wrong = clear = 0
+        for i in range(len(g)):
+            for j in range(i + 1, len(g)):
+                (di, pi), (dj, pj) = g[i], g[j]
+                if di["kind"] == dj["kind"] and abs(di["y"] - dj["y"]) >= 2 * math.hypot(di["se_pts"], dj["se_pts"]) and pi != pj:
+                    clear += 1
+                    wrong += (pi > pj) != (di["y"] > dj["y"])
+        d, p = max(g, key=lambda dp: abs(dp[1] - dp[0]["y"]) / max(dp[0]["se_pts"], 0.1))
+        out[c] = {"games": g[0][0]["champ_games"], "role": g[0][0]["role"], "options": len(g), "clear_pairs": clear,
+                  "wrong_calls": wrong, "worst": {"kind": d["kind"], "key": d["key"], "real_points": round(d["y"], 2),
+                                                   "predicted_points": round(p, 2), "real_se": round(d["se_pts"], 2)}}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--trials", type=int, default=400)
+    ap.add_argument("--set", action="append", default=[])
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
+    ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
+    a = ap.parse_args()
+    global SIM_BIN
+    SIM_BIN = os.path.abspath(a.sim) if a.sim else SIM_BIN
+    extra = [x for s in a.set for x in ("--set", s)]
+    if a.rows and os.path.exists(a.rows):
+        patch, rows = json.load(open(a.rows))
+    else:
+        patch, rows = pairs(a.trials, extra)
+        if a.rows:
+            json.dump([patch, rows], open(a.rows, "w"))
+    site = {role: r["weights"] for role, r in json.load(open(os.path.join(R, "web", "src", "data", "item-purpose.json")))["roles"].items()}
+
+    def fit_roles(ds):
+        """Per role: ridge strength by held-out error over champion folds, then beta on all its pairs."""
+        roles, held_pred, held_site, held_ds = {}, [], [], []
+        for role in sorted({d["role"] for d in ds}):
+            rd = [d for d in ds if d["role"] == role]
+            champs = sorted({d["champ"] for d in rd})
+            fold = {c: i % FOLDS for i, c in enumerate(champs)}
+            best = None
+            for alpha in RIDGE:
+                pred = [0.0] * len(rd)
+                for f in range(FOLDS):
+                    train = [d for d in rd if fold[d["champ"]] != f]
+                    if len(train) < 3 * len(RESULTS):
+                        continue
+                    b = fit(train, alpha)
+                    for i, d in enumerate(rd):
+                        if fold[d["champ"]] == f:
+                            pred[i] = float(np.dot(b, d["x"]))
+                err = float(np.mean([abs(p - d["y"]) for p, d in zip(pred, rd)]))
+                if best is None or err < best[0]:
+                    best = (err, alpha, pred)
+            _, alpha, pred = best
+            b = fit(rd, alpha)
+            sw = site.get(role) or {}
+            site_pred = [sum(sw.get(m, 0.0) * x for m, x in zip(RESULTS, d["x"])) for d in rd]
+            roles[role] = {"beta": {m: round(float(v), 4) for m, v in zip(RESULTS, b)}, "ridge": alpha,
+                           "pairs": len(rd), "champions": len(champs), "held_out": grade(rd, pred),
+                           "site_score_held_out": grade(rd, site_pred)}
+            held_pred += pred
+            held_site += site_pred
+            held_ds += rd
+        return roles, held_pred, held_site, held_ds
+
+    fits = []
+    for clip in CLIPS:  # the cap on changes, by held-out error
+        scales, ds, role_scales = design(rows, clip)
+        roles, held_pred, held_site, held_ds = fit_roles(ds)
+        err = float(np.mean([abs(p - d["y"]) for p, d in zip(held_pred, held_ds)]))
+        fits.append((err, CLIPS.index(clip), clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales))
+    _, _, clip, scales, ds, roles, held_pred, held_site, held_ds, role_scales = min(fits, key=lambda f: (f[0], f[1]))
+    out = {"version": 2, "patch": patch, "date": datetime.date.today().isoformat(), "trials": a.trials, "set": a.set, "results": RESULTS,
+           "clip": clip, "pairs": len(ds), "champions": len({d["champ"] for d in ds}), "roles": roles, "held_out": {},
+           "champion_multiplier": {}, "scales": {c: {m: round(v, 4) for m, v in s.items()} for c, s in scales.items()},
+           "role_scales": {r: {m: round(v, 4) for m, v in s.items()} for r, s in role_scales.items()}, "scale_floor": SCALE_FLOOR,
+           "clip_errors": {str(f[2]): round(f[0], 4) for f in fits}}
+    out["held_out"] = {"calibration": grade(held_ds, held_pred), "site_score": grade(held_ds, held_site)}
+    for kind in ("item", "augment"):
+        idx = [i for i, d in enumerate(held_ds) if d["kind"] == kind]
+        out["held_out"][kind] = {"calibration": grade([held_ds[i] for i in idx], [held_pred[i] for i in idx]),
+                                 "site_score": grade([held_ds[i] for i in idx], [held_site[i] for i in idx])}
+    out["disagreements"] = disagreements(held_ds, held_pred)
+
+    # Per-champion multipliers on the role prediction (in-sample beta: the multiplier corrects a kit, not the fit),
+    # shrunk toward 1; checked across kinds (fitted on items, tested on augments, and the other way).
+    def mult(dd):
+        p = np.array([float(np.dot([out["roles"][d["role"]]["beta"][m] for m in RESULTS], d["x"])) for d in dd])
+        y = np.array([d["y"] for d in dd])
+        if p @ p <= 0:
+            return 1.0
+        lam = float(np.clip(p @ y / (p @ p), -1.0, 3.0))
+        return 1.0 + (lam - 1.0) * len(dd) / (len(dd) + SHRINK)
+    by = defaultdict(list)
+    for d in ds:
+        by[d["champ"]].append(d)
+    cross_with, cross_without = [], []
+    for c, dd in by.items():
+        out["champion_multiplier"][c] = round(mult(dd), 3)
+        it, au = [d for d in dd if d["kind"] == "item"], [d for d in dd if d["kind"] == "augment"]
+        if len(it) >= MIN_PAIRS and len(au) >= MIN_PAIRS:
+            for fit_on, test in ((it, au), (au, it)):
+                m = mult(fit_on)
+                for d in test:
+                    base = float(np.dot([out["roles"][d["role"]]["beta"][k] for k in RESULTS], d["x"]))
+                    cross_without.append((d, base))
+                    cross_with.append((d, base * m))
+    if cross_with:
+        out["held_out"]["multiplier_across_kinds"] = {
+            "with": grade([d for d, _ in cross_with], [p for _, p in cross_with]),
+            "without": grade([d for d, _ in cross_without], [p for _, p in cross_without])}
+    # The corrections are used only when they help on the other kind of option; otherwise every champion gets 1
+    # (no champion-specific correction without evidence that it carries over).
+    mk = out["held_out"].get("multiplier_across_kinds")
+    out["champion_multiplier_used"] = bool(mk and mk["with"]["error_points"] < mk["without"]["error_points"])
+    if not out["champion_multiplier_used"]:
+        out["champion_multiplier_fitted"] = out["champion_multiplier"]
+        out["champion_multiplier"] = {}
+    out["note"] = ("Real gap in win-rate points of an option over the champion's other options = multiplier x sum(beta x "
+                   "change), change = the simulator result's change as a share of the champion's scale for it, capped at "
+                   "+-clip (none when clip is null). "
+                   "Correlated, not causal. held_out grades the fit on champions it was not fitted on; site_score is the "
+                   "current item-purpose weights on the same pairs; multiplier_across_kinds tests the per-champion "
+                   "multipliers on the other kind of option, and they are used (champion_multiplier) only when they "
+                   "lower its error; otherwise champion_multiplier is empty (1 for everyone) and the fitted ones are kept "
+                   "in champion_multiplier_fitted for reference.")
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    json.dump(out, open(a.out, "w"), indent=1)
+    print(json.dumps({"pairs": out["pairs"], "champions": out["champions"], "held_out": out["held_out"],
+                      "roles": {r: v["held_out"] for r, v in out["roles"].items()}}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

@@ -72,6 +72,17 @@ struct Ability {
     double shieldDuration = 0;
     double cost = 0;           // mana or energy per cast
     Bag heal;                  // Health restored to yourself when cast (its scaling)
+    // Heals read from the tooltip's <healing> text: a share of the damage this cast deals (Fiddlesticks W,
+    // Warwick Q), a share of your missing Health (Darius Q, Gangplank W), once per cast or per champion hit up to
+    // healMissingMax hits (healOnHit: the flat heal too needs a hit), and a heal over time (Dr. Mundo R).
+    Bag healDealt;
+    bool healOfListed = false;  // the share is of the damage before resists, not what was dealt
+    double healMissing = 0;
+    int healMissingMax = 0;
+    bool healOnHit = false;
+    Bag healOver;
+    double healOverDuration = 0;
+    bool healWhenHurt = false;  // a heal-only cast held until you are missing at least what it restores
     Area area = Area::Single;
     Geometry geo;
     bool aura = false;  // per-second damage on a toggle or very short cooldown: always on
@@ -116,6 +127,11 @@ struct Ability {
     bool ally = false;
     // A heal or shield that only goes to an ally (Soraka W, Senna Q, Yuumi R): counted for the team, not on you.
     Bag allyHeal, allyShield;
+    // A buff the ability gives allies (Nami E, Lulu W, Janna E...): stats for duration seconds to `allies` allies
+    // (0: the allies next to you, Rules::ally.nearby), or on-hit magic damage (onhit) on their next `attacks` attacks.
+    // Counted in Result::allyGain only; allies aren't simulated.
+    Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
+    double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
@@ -153,8 +169,18 @@ struct Ability {
     // (flat, and a share of your bonus AD), damage of your attacks (multiplier), omnivamp, healing received, and
     // bonus move speed (a share, plus buffMsAp per AP: Viego's Harrowed Path).
     double buffDuration = 0, buffAs = 0, buffAd = 0, buffBonusAdPct = 0, buffAttackMult = 1, buffVamp = 0, buffHealAmp = 0;
-    double buffMsPct = 0, buffMsAp = 0;
-    bool toTerrain = false;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
+    Bag buffStats;  // every number of the buff, for the generic stats (ms, ms_pct, armor, mr, ap) and their ratios
+    bool toTerrain = false;
+    bool procModifierBug = false;  // its on-hit effectiveness also cuts the item effects it sets off (a League bug)
+    // A knockback that stuns only into a wall (Vayne E, Poppy E, Gnar R, Bard Q): the stun, and wallHits (bonus
+    // damage on impact), land only when a lane wall lies within wallReach behind the target, pushed away from
+    // where the cast started (wallFree: in the direction the caster picks, so the nearest wall); wallOrSecond also
+    // when the cast hits a second enemy (Bard Q). Otherwise elseCc, if any (the knockback's airborne, a slow).
+    double wallReach = 0;
+    bool wallFree = false, wallOrSecond = false;
+    std::string elseCc;
+    double elseCcDuration = 0, elseCcSlow = 0;
+    std::vector<Hit> wallHits;  // sent at the nearest wall, not at an enemy (Viego's Harrowed Path): the replay shows it there
     bool missingIsolated = false;  // the missing-Health bonus only on an immobilized target or a lone hit (Hwei's Severing Bolt)
     bool placeholder = false;     // a slot kept empty until the kit fills it mid-fight (Viego's possessions, Aphelios' off-hand)
     // A summon that fights on its own for petDuration seconds: an attack every 1/petAs seconds on your
@@ -189,7 +215,7 @@ struct Ability {
 
 // A champion passive's damage and when it lands (data/passives.json via data/champions.json).
 struct Passive {
-    enum class Trigger { Attack, Ability, Hit, AfterAbility } trigger = Trigger::Attack;
+    enum class Trigger { Attack, Ability, Hit, AfterAbility, Pickup } trigger = Trigger::Attack;  // Pickup: on picking up a dagger (Katarina)
     int every = 1;          // every Nth attack / ability hit / either
     double cooldown = 0;    // seconds between procs (per enemy when perTarget)
     bool perTarget = false;
@@ -317,6 +343,7 @@ struct Rules {
     // missing one carries an anti-heal item as often as the enemy pool's builds do (1: on, 0: only the
     // enemies in the fight count).
     double teamAntiHeal = 0;
+    double antiHealFinished = 1;  // share of anti-heal items in end-of-game builds already finished at fight time
     double comboOrder = 1;  // 1: cast in each champion's recommended combo order; 0: by damage
     // 1: realistic fights (attack rates measured from real games, skillshots that get dodged, enemy abilities
     // that miss); 0: a simple calculation where every attack window is used and every hit lands, both ways.
@@ -331,6 +358,31 @@ struct Rules {
     double enemyHitChance = 0.7;   // chance an enemy skillshot lands on you (targeted ones always do)
     double enemyAbilityHaste = 60; // enemies' ability haste on top of their Mayhem bonus
     double enemyAbilityShare = 0.65, enemyAbilityShareMarksman = 0.35;  // share of damage from abilities
+    // A typical ally, to size the damage your buffs give allies (Result::allyGain): its damage per second and
+    // what one more point of each stat (and of on-hit magic damage) adds to it, measured in the simulator over
+    // every champion's real build weighted by how often it is played (tools/ally_reference.py), the share of
+    // magic damage that gets through a typical enemy's Magic Resist, and how many allies fight next to you
+    // (allies aren't simulated). All zero: no ally gain.
+    struct AllyRef {
+        double dps = 0, perAd = 0, perAp = 0, perAs = 0, perAh = 0, perOnhit = 0, magicThrough = 0, nearby = 0;
+    } ally;
+    // Who each class really hits (Nico 2026-11-30, teamfight targeting): the weight an enemy of each class gets when
+    // a fight's enemies are drawn from the pool, by your class, relative to the average attacker (share of a
+    // class's damage at deaths landing on each victim class, 1,268 archived games, research/targeting). Empty: 1.
+    std::map<std::string, std::map<std::string, double, std::less<>>, std::less<>> targetPref;
+    // Howling Abyss aura: heals on allies are cut by this share of their size (self-heals aren't).
+    double allyHealMult = 1;
+    // 5v5 (runTeam): a support's heals and shields on allies go to its lowest-Health teammate, and each team's
+    // hard crowd control silences the other team's damage for that share of the time, relative to the two teams'
+    // average (Nico 2026-11-30: enchanters keep the carry alive and their CC disrupts the fight). 0: off.
+    double teamCare = 0, teamCareCc = -1;
+    // 5v5 experiments (runTeam): teamFightScale multiplies both teams' damage (below 1: longer fights);
+    // teamStagger: each champion joins at a random time up to this many seconds in (fights that don't start 5v5).
+    double teamFightScale = 1, teamStagger = 0;
+    // teamFocus (0-1): how much each team's damage goes after the enemy worth the most to kill now (its damage per
+    // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
+    // shares (weight = soak^(1-focus) x value^focus).
+    double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
 };
 
 struct OptimizerSettings {
@@ -400,7 +452,7 @@ struct Library {
     // Sets an enemy's Health, Armor and Magic Resist from its base stats at this level plus
     // its build (items and augments); enemies without a build keep the pool's estimate.
     // listed: the build was given by hand, so an empty one means no items at all.
-    void equipEnemy(EnemyProfile& p, int level, bool listed = false) const;
+    void equipEnemy(EnemyProfile& p, int level, bool listed = false, int maxItems = -1) const;
     // The pick-weighted average enemy's HP, armor and magic resist at this level: the training dummy's defaults.
     std::array<double, 4> averageEnemy(int level) const;  // HP, armor, MR, bonus HP
     void validate(const Build& b) const;
@@ -421,6 +473,8 @@ struct Result {
     double ccDealt = 0;    // seconds of crowd control you put on enemies (overlaps on one enemy count once)
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
+    double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
+    double allyGain = 0;  // damage your allies gain from you: your resist cuts and Vulnerable marks and your buffs (Rules::ally)
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
@@ -492,6 +546,8 @@ struct Summary {
     double damageTaken = 0, damageMitigated = 0, healing = 0, ccSeconds = 0, shielding = 0;
     double healShieldOut = 0;  // per fight, Result::healShieldOut
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
+    double allyAmp = 0;        // Result::allyAmp, averaged over fights
+    double allyGain = 0;       // Result::allyGain, per fight
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;

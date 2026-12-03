@@ -239,8 +239,8 @@
  "Male": "Male",
  "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.": "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.",
  "A fight simulator to play with": "A fight simulator to play with",
- "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.": "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.",
- "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.": "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.",
+ "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.": "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.",
+ "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.": "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.",
  "Live": "Live",
  "{n} sets": "{n} sets",
  "Builds are saved from patch {patch} on, so the card shows rates only.": "Builds are saved from patch {patch} on, so the card shows rates only.",
@@ -257,5 +257,8 @@
  "Top 5%": "Top 5%",
  "Tier List skill bracket": "Tier List skill bracket",
  "Builds and augments from games up to": "Builds and augments from games up to",
- "Support DeepARAM": "Support DeepARAM"
+ "Support DeepARAM": "Support DeepARAM",
+ "Get the app": "Get the app",
+ "Desktop app": "Desktop app",
+ "Next patch's Mayhem changes.": "Next patch's Mayhem changes."
 }

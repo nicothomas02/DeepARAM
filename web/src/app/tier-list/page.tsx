@@ -4,6 +4,7 @@ import { livePatch } from "@/lib/highlights";
 import augmentNames from "@/data/augment-names.json";
 import { AdvancedProvider } from "@/components/Advanced";
 import ChampionTiers from "@/components/ChampionTiers";
+import { tierBadges } from "@/lib/build-badges";
 import { patchChanges } from "@/lib/patch-changes";
 import { readRepoJson } from "@/lib/repo-data";
 import type { PatchSchedule } from "@/lib/patch-schedule";
@@ -38,6 +39,8 @@ import Pending from "@/components/Pending";
 import SubTabs from "@/components/SubTabs";
 import HeadlinersPanel, { type HeadlinerView } from "@/components/HeadlinersPanel";
 import { readRepoCsv } from "@/lib/repo-data";
+import FunBuilds from "@/components/FunBuilds";
+import { funBuilds } from "@/lib/fun-builds";
 import { allChampionTags, championTagData } from "@/lib/champion-tags";
 import { fillGames } from "@/lib/fill";
 import { matchesByPatch } from "@/lib/sample";
@@ -126,6 +129,7 @@ export default function TierListPage() {
               brackets={bracketData()}
               patchDay={patchDay}
               splits={tierSplits(latest.patch)}
+              badges={tierBadges()}
             />
           }
           duos={duos ? <DuosTable archetypes={archetypeRows()} tagInfo={championTagData().info} version={duoVersion()} quests={teamQuests()} /> : undefined}
@@ -298,6 +302,12 @@ export default function TierListPage() {
         </>
       ),
     });
+  }
+
+  // Fun builds (Nico 2026-11-30): off-meta playstyles whose best 5% of simulated matchups reach the usual build.
+  const fun = funBuilds();
+  if (fun.length) {
+    tabs.push({ id: "fun-builds", label: "Fun builds", lazy: true, content: <FunBuilds rows={fun} /> });
   }
 
   // Which Legendary item to make the Weapon of Destiny (gold augment), from real games with the augment (AramHex).

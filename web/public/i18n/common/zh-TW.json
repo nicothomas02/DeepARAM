@@ -243,8 +243,8 @@
  "Male": "男聲",
  "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.": "專為 Mayhem 打造：數據不只計數，更能預測，還有好玩的對戰模擬器。",
  "A fight simulator to play with": "好玩的對戰模擬器",
- "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.": "讓任意出裝在 3D 重播中對上真實英雄技能。它只是娛樂沙盒，網站上的任何排名都不依賴它。",
- "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.": "DeepARAM 專為 ARAM Mayhem 打造。排名來自數據科學，對戰模擬器只為娛樂。",
+ "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.": "讓任意出裝在 3D 重播中對上真實英雄技能。排名來自真實對局，模擬器只幫助安排少數出裝步驟的順序。",
+ "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.": "DeepARAM 專為 ARAM Mayhem 打造。排名來自數據科學，對戰模擬器用於檢查出裝順序。",
  "Live": "即時",
  "{n} sets": "{n} 個賽季",
  "Builds are saved from patch {patch} on, so the card shows rates only.": "出裝從 {patch} 版本開始保存，所以卡片只顯示勝率和選取率。",
@@ -261,5 +261,8 @@
  "Top 5%": "前 5%",
  "Tier List skill bracket": "梯隊榜水準段",
  "Builds and augments from games up to": "出裝和海克斯資料截至",
- "Support DeepARAM": "支持 DeepARAM"
+ "Support DeepARAM": "支持 DeepARAM",
+ "Get the app": "取得應用程式",
+ "Desktop app": "桌面應用程式",
+ "Next patch's Mayhem changes.": "下個版本的大混戰變更。"
 }

@@ -1,6 +1,6 @@
 # PBE build preview: 16.23 -> 16.24
 
-Built 2026-11-30T11:12:37Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
+Built 2026-12-01T01:49:40Z by `simulator/tools/pbe_preview.py`. Estimated: the PBE can still change, and server-side Mayhem modifiers only arrive with the patch notes. Nothing on live tabs or apps reads this.
 
 ## What the simulator sees change
 
@@ -406,7 +406,7 @@ Built 2026-11-30T11:12:37Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Kayle | -0.84% DPS | no | berserkers, botrk, lord_dominiks, rageblade, terminus, yuntal | berserkers, botrk, lord_dominiks, rageblade, terminus, yuntal |
 | Kayn | +0.00% DPS | no | berserkers, botrk, collector, kraken, profane_hydra, seryldas | berserkers, botrk, collector, kraken, profane_hydra, seryldas |
 | Kha'Zix | -0.09% DPS | no | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal | berserkers, collector, infinity_edge, lord_dominiks, seryldas, yuntal |
-| Kog'Maw | -1.36% DPS | no | berserkers, dusk_and_dawn, nashors, rabadons, rageblade, void_staff | berserkers, dusk_and_dawn, malignance, nashors, rabadons, void_staff |
+| Kog'Maw | -1.34% DPS | yes | berserkers, dusk_and_dawn, malignance, nashors, rageblade, void_staff | berserkers, nashors, rageblade, shadowflame, terminus, void_staff |
 | Lee Sin | +0.37% DPS | no | berserkers, botrk, kraken, rageblade, seryldas, terminus | berserkers, botrk, kraken, rageblade, seryldas, terminus |
 | Leona | +0.04% DPS | no | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff | sorcerers, lich_bane, nashors, rabadons, shadowflame, void_staff |
 | Lillia | +0.22% DPS | no | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff | sorcerers, blackfire, liandrys, rabadons, shadowflame, void_staff |
@@ -460,6 +460,7 @@ Built 2026-11-30T11:12:37Z by `simulator/tools/pbe_preview.py`. Estimated: the P
 | Udyr | +0.00% DPS | no | berserkers, botrk, collector, essence_reaver, navori, seryldas | berserkers, botrk, collector, essence_reaver, navori, seryldas |
 | Urgot | -0.34% DPS | no | berserkers, black_cleaver, botrk, collector, profane_hydra, seryldas | berserkers, botrk, collector, kraken, profane_hydra, seryldas |
 | Varus | +0.59% DPS | no | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal | berserkers, botrk, collector, infinity_edge, lord_dominiks, yuntal |
+| Veigar | -0.04% DPS | no | sorcerers, blackfire, cryptbloom, liandrys, lich_bane, rabadons | sorcerers, blackfire, cryptbloom, liandrys, lich_bane, rabadons |
 | Vel'Koz | +0.22% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
 | Vex | +0.13% DPS | no | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff | sorcerers, blackfire, liandrys, lich_bane, rabadons, void_staff |
 | Viego | -0.43% DPS | no | berserkers, botrk, collector, manamune, seryldas, terminus | berserkers, botrk, collector, manamune, seryldas, terminus |
@@ -548,8 +549,8 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Jhin | Serylda's Grudge | 1st past 60, 2nd past 90 | 1st past 60, 2nd past 90 | no |
 | Kalista | Mortal Reminder | 2nd past 90, 4th past 120 | 2nd past 90, 4th past 120 | no |
 | Kalista | Lord Dominik's Regards | none | none | no |
-| Karma | Void Staff | 1st past 110, 2nd past 70 | 1st past 130, 2nd past 70 | yes |
-| Karma | Cryptbloom | 2nd past 80, 3rd past 70, 4th past 80 | 2nd past 80, 3rd past 70 | yes |
+| Karma | Void Staff | 1st past 110, 2nd past 70, 4th past 70 | 1st past 130, 2nd past 70 | yes |
+| Karma | Cryptbloom | 2nd past 80, 3rd past 70, 4th past 100 | 2nd past 80, 3rd past 70 | yes |
 | Karthus | Void Staff | 1st past 150, 3rd past 70 | 1st past 70, 3rd past 60 | yes |
 | Karthus | Cryptbloom | 3rd past 80 | 1st past 170, 3rd past 70 | yes |
 | Karthus | Bloodletter's Curse | 3rd past 130, 4th past 130 | 3rd past 130, 4th past 140 | yes |
@@ -663,7 +664,7 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Trundle | Lord Dominik's Regards | 4th past 100 | 4th past 110 | yes |
 | Trundle | Black Cleaver | 5th past 200 | 5th past 210 | yes |
 | Trundle | Void Staff | none | none | no |
-| Trundle | Cryptbloom | none | 6th past 150 | yes |
+| Trundle | Cryptbloom | 4th past 70 | 6th past 150 | yes |
 | Trundle | Terminus | 4th past 180 | 4th past 140 | yes |
 | Trundle | Bloodletter's Curse | none | none | no |
 | Tryndamere | Mortal Reminder | 1st past 50, 2nd past 80, 3rd past 200 | 1st past 50, 2nd past 80, 3rd past 200 | no |
@@ -678,7 +679,7 @@ Clear breakpoints (slot, from which enemy resist the item beats the planned one)
 | Twitch | Terminus | 3rd past 120 | 3rd past 120 | no |
 | Udyr | Mortal Reminder | 5th past 250 | 5th past 250 | no |
 | Udyr | Lord Dominik's Regards | none | none | no |
-| Udyr | Void Staff | 2nd past 80, 3rd past 80, 4th past 200 | 2nd past 80, 3rd past 80, 4th past 200 | no |
+| Udyr | Void Staff | 2nd past 80, 3rd past 80, 4th past 210 | 2nd past 80, 3rd past 80, 4th past 210 | no |
 | Udyr | Cryptbloom | 1st past 140, 2nd past 130, 4th past 100 | 1st past 140, 2nd past 130, 4th past 100 | no |
 | Udyr | Bloodletter's Curse | 2nd past 180, 3rd past 130 | 2nd past 180, 3rd past 130 | no |
 | Urgot | Black Cleaver | none | none | no |

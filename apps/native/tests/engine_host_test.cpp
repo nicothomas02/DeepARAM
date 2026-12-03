@@ -60,9 +60,21 @@ int main() {
     auto lg = host.eval_json("liveGame(live, 300, [1001], 'kda')", &err);
     CHECK(lg && *lg ==
           R"({"t":300,"champ":"Caitlyn","level":7,"kda":[3,1,4],"dead":true,"items":[3006,3031],)"
-          R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","level":6}],)"
+          R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","items":[],"level":6}],)"
           R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
+    // a replay or spectating: activePlayer matches no allPlayers row, so no game for the overlay (game.jsonl
+    // "played":false)
+    {
+      std::string e2;
+      CHECK(host.set_global_json("spect", R"({"activePlayer":{"riotId":"Viewer#NA1"},"allPlayers":[)"
+                                          R"({"riotId":"Foe#NA1","team":"CHAOS","level":8,)"
+                                          R"("rawChampionName":"game_character_displayname_Jinx","items":[]}]})", &e2));
+      auto none = host.eval_json("!!liveGame(spect, 0, [], null)", &e2);
+      CHECK(none && *none == "false");
+      auto me = host.eval_json("!!liveGame(live, 0, [], null)", &e2);
+      CHECK(me && *me == "true");
+    }
     // the re-plan key ignores the clock, gold and score
     auto k1 = host.eval_json("liveKey(live)", &err);
     CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));
@@ -183,6 +195,27 @@ int main() {
     CHECK(c("skillCue({tips:[{kind:'skill',text:'W'}], rules:[], skillSplit:{first:'Q',points:3}}, {level:6, skills:[3,1,1,0]}, [])") == "null");
     CHECK(c("skillCue({tips:[{kind:'skill',text:'W'}], rules:[]}, {level:6, skills:[3,1,1,0]}, [1004])") == "\"W\"");
     CHECK(c("skillCue({tips:[], rules:['styleSkills']}, {level:6, skills:[1,1,1,0]}, [])") == "null");
+  }
+
+  {
+    // the pivot explainer: the engine's switch and its reason, one short line, null when the usual build holds
+    std::string e4;
+    auto c = [&](const char* expr) { auto r = host.eval_json(expr, &e4); return r ? *r : std::string("ERR ") + e4; };
+    CHECK(c("pivotLine({switched:{style:'AP', because:'escAPADe'}})") == "\"AP build: escAPADe\"");
+    CHECK(c("pivotLine({switched:{style:'Haste (haste for the loop)', because:'Archmage'}})") == "\"Haste (haste for the loop): Archmage\"");
+    CHECK(c("pivotLine({switched:{style:'On-hit', because:''}})") == "\"On-hit build\"");
+    CHECK(c("pivotLine({switched:null})") == "null");
+    CHECK(c("pivotLine(null)") == "null");
+  }
+
+  {
+    // the stat sheet: the game's own championStats with level, items and augments, and a signature of those three
+    std::string e5;
+    auto sh = host.eval_json("(() => { const s = statSheet(live, [1001]); return [s.level, s.augments, typeof s.stats, s.sig]; })()", &e5);
+    CHECK(sh && sh->find("[1001]") != std::string::npos && sh->find("\"object\"") != std::string::npos);
+    if (sh) std::fprintf(stderr, "%s\n", sh->c_str());
+    auto none = host.eval_json("statSheet({}, [])", &e5);
+    CHECK(none && *none == "null");
   }
 
   CHECK(host.memory_used() > 0);

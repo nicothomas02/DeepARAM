@@ -6,9 +6,9 @@ name: C++ engine parity
 on:
   push:
     branches: [main]
-    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
+    paths: ["apps/native/engine/**", "cmake/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
   pull_request:
-    paths: ["apps/native/engine/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
+    paths: ["apps/native/engine/**", "cmake/**", "web/src/lib/engine/**", "web/src/lib/team-fit-score.ts", "web/src/data/**", "apps/desktop/ui/engine.js", "web/public/engine/**", "web/scripts/build-engine.mjs", "web/scripts/engine-cpp-loader.js", ".github/workflows/engine-parity.yml"]
   schedule:
     - cron: "40 8 * * *"
   workflow_dispatch:
@@ -30,9 +30,16 @@ jobs:
   parity:
     name: Engine parity (native + WebAssembly)
     runs-on: ubuntu-latest
+    env:
+      DEEPARAM_DEPS_CACHE: ${{ github.workspace }}/.deps-cache
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      - name: GoogleTest download cache (cmake/googletest.cmake)
+        uses: actions/cache@v6
+        with:
+          path: .deps-cache
+          key: googletest-1.15.2-${{ runner.os }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -105,9 +112,16 @@ jobs:
   windows:
     name: Engine on Windows (MSVC)
     runs-on: windows-latest
+    env:
+      DEEPARAM_DEPS_CACHE: ${{ github.workspace }}/.deps-cache
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+      - name: GoogleTest download cache (cmake/googletest.cmake)
+        uses: actions/cache@v6
+        with:
+          path: .deps-cache
+          key: googletest-1.15.2-${{ runner.os }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22

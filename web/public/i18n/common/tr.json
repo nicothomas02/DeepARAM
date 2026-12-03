@@ -243,8 +243,8 @@
  "Male": "Erkek",
  "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.": "Yalnızca Mayhem için yapıldı: sadece saymak yerine tahmin eden istatistikler ve oynamak için bir dövüş simülatörü.",
  "A fight simulator to play with": "Oynamak için bir dövüş simülatörü",
- "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.": "İstediğin dizilimi 3B tekrarda gerçek yetenek setlerine karşı dövüştür. Eğlence için bir oyun alanı; sitedeki hiçbir sıralama ona dayanmaz.",
- "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.": "DeepARAM yalnızca ARAM Mayhem için yapıldı. Sıralamalar veri biliminden gelir, dövüş simülatörü ise eğlence içindir.",
+ "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.": "İstediğin dizilimi 3B tekrarda gerçek yetenek setlerine karşı dövüştür. Sıralamalar gerçek maçlardan gelir; simülatör yalnızca birkaç dizilim adımını sıralamaya yardım eder.",
+ "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.": "DeepARAM yalnızca ARAM Mayhem için yapıldı. Sıralamalar veri biliminden gelir, dövüş simülatörü ise dizilim sırasını kontrol etmeye yardım eder.",
  "Live": "Canlı",
  "{n} sets": "{n} set",
  "Builds are saved from patch {patch} on, so the card shows rates only.": "Buildler {patch} yamasından beri kaydediliyor, bu yüzden kart yalnızca oranları gösteriyor.",
@@ -261,5 +261,8 @@
  "Top 5%": "İlk %5",
  "Tier List skill bracket": "Tier List beceri seviyesi",
  "Builds and augments from games up to": "Dizilimler ve güçlendirmeler şu tarihe kadarki maçlardan:",
- "Support DeepARAM": "DeepARAM'ı destekle"
+ "Support DeepARAM": "DeepARAM'ı destekle",
+ "Get the app": "Uygulamayı indir",
+ "Desktop app": "Masaüstü uygulaması",
+ "Next patch's Mayhem changes.": "Sonraki yamadaki ARAM: Şamata değişiklikleri."
 }

@@ -529,6 +529,9 @@ SPEC = {
     # Icathia's Fall: Hollow Radiance and Sunfire Aegis "in spite of the item limit imposed by Immolate" (wiki). The
     # item bin puts both in ImmolateItems (one per inventory); in Nico's archive 90 players bought both, 84 of the 88
     # holders of this augment. Its gold, free Bami's Cinder and quest reward are items, not an effect.
+    1044: {"effects": {"slow_flat": dv("ExtraSlowAmount")}, "confidence": "approx",
+           "note": "Your slows take 75 more Move Speed off (wiki); counted for enemy movement and the weighted crowd "
+                   "control count"},
     1361: {"lifts_limit": ["hollow_radiance", "sunfire"],
            "note": "lets Hollow Radiance and Sunfire Aegis be held together (wiki); the free Bami's Cinder and the "
                    "quest's Void Immolation are items in the build"},
@@ -542,6 +545,6 @@ NOT_MODELED = {
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
     "dying, reviving or takedowns": [3081, 3121, 1326, 2026, 2031, 2032, 1400],
-    "movement or brush": [1044, 1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
+    "movement or brush": [1073, 1105, 2042, 2043, 2119, 2125, 1070, 1316, 1405, 2042],
     "abilities the simulator can't tell apart": [1154, 2055, 2064, 2078, 2096, 2126, 2129, 2135, 2148],
 }

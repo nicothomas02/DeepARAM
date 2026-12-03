@@ -243,8 +243,8 @@
  "Male": "Masculin",
  "Built just for Mayhem, with stats that predict instead of just count, and a fight simulator to play with.": "Conçu uniquement pour Mayhem, avec des stats qui prédisent au lieu de simplement compter, et un simulateur de combat pour s'amuser.",
  "A fight simulator to play with": "Un simulateur de combat pour s'amuser",
- "Pit any build against real kits in a 3D replay. It's a sandbox for fun, so no ranking on the site leans on it.": "Opposez n'importe quel build à de vrais kits dans un replay 3D. C'est un bac à sable pour le plaisir : aucun classement du site ne s'appuie dessus.",
- "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator is there for fun.": "DeepARAM est conçu uniquement pour ARAM Mayhem. Les classements viennent de la data science, et le simulateur de combat est là pour s'amuser.",
+ "Pit any build against real kits in a 3D replay. Rankings come from real games; the simulator only helps order a few build steps.": "Opposez n'importe quel build à de vrais kits dans un replay 3D. Les classements viennent de vraies parties ; le simulateur aide seulement à ordonner quelques étapes du build.",
+ "DeepARAM is built just for ARAM Mayhem. Rankings come from data science, and the fight simulator helps check build order.": "DeepARAM est conçu uniquement pour ARAM Mayhem. Les classements viennent de la data science, et le simulateur de combat aide à vérifier l'ordre du build.",
  "Live": "En direct",
  "{n} sets": "{n} sets",
  "Builds are saved from patch {patch} on, so the card shows rates only.": "Les builds sont enregistrés depuis le patch {patch} : la carte n'affiche que les taux.",
@@ -261,5 +261,8 @@
  "Top 5%": "Top 5 %",
  "Tier List skill bracket": "Niveau de jeu de la Tier List",
  "Builds and augments from games up to": "Builds et augments des parties jusqu'au",
- "Support DeepARAM": "Soutenir DeepARAM"
+ "Support DeepARAM": "Soutenir DeepARAM",
+ "Get the app": "Télécharger l'app",
+ "Desktop app": "Application de bureau",
+ "Next patch's Mayhem changes.": "Changements de l'ARAM du chaos au prochain patch."
 }

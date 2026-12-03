@@ -2071,6 +2071,34 @@ html[data-device="mobile"] .admin-bar {
   filter: brightness(1.08);
 }
 
+/* Get the app: the desktop app is Windows only, so it's left out on phones and tablets. */
+.app-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  height: 36px;
+  padding: 0 0.8rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+.app-btn:hover { filter: brightness(1.08); }
+@media (max-width: 1360px) {
+  .app-btn span { display: none; }
+  .app-btn { padding: 0 0.6rem; }
+}
+@media (max-width: 1100px) {
+  .app-btn { display: none; }
+}
+html[data-device="mobile"] .app-btn,
+html[data-device="mobile"] .hero-app { display: none; }
+
 .theme-toggle {
   display: flex;
   flex: none;
@@ -4811,49 +4839,6 @@ html[data-device="mobile"] .settings-menu {
   max-height: calc(100dvh - 100px - var(--tabbar-h) - var(--tabbar-gap));
 }
 
-/* Recently played (Home) */
-.recent-row {
-  display: flex;
-  gap: 0.6rem;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
-  scrollbar-width: thin;
-}
-.recent-item {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.6rem;
-  max-width: 15rem;
-  padding: 0.5rem 0.85rem 0.5rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--raised);
-}
-.recent-item:hover {
-  border-color: var(--accent);
-}
-.recent-item img {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-}
-.recent-item span {
-  display: grid;
-  min-width: 0;
-}
-.recent-item b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.875rem;
-}
-.recent-item small {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
 /* Table header tooltips: the column's plain-language meaning on hover or keyboard focus. */
 th > button[data-tip] {
   position: relative;
@@ -5201,9 +5186,54 @@ th > button[data-tip] {
   text-decoration: none;
 }
 .acct-nav a:hover, .acct-nav a:focus-visible { border-color: var(--accent); color: var(--accent); }
-.acct-nav a.danger:hover, .acct-nav a.danger:focus-visible { border-color: var(--bad); color: var(--bad); }
 .acct-group, #my-stats, #kitchen { scroll-margin-top: 5rem; }
 .acct-group > h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+/* The owner's splash, faint behind the welcome card (src/data/profile-banner.json). */
+.acct-welcome.acct-banner { position: relative; isolation: isolate; overflow: hidden; }
+.acct-welcome.acct-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--banner) center 20% / cover no-repeat;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 55%);
+  mask-image: linear-gradient(to right, transparent, #000 55%);
+  pointer-events: none;
+}
+/* Profile, sign-in and security: folded away until opened (or linked to). */
+.acct-settings > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+.acct-settings > summary::-webkit-details-marker { display: none; }
+.acct-settings > summary h2 { margin: 0; font-size: 1.25rem; }
+.acct-settings > summary::after { content: "▸"; margin-left: auto; color: var(--muted); transition: rotate 0.15s; }
+.acct-settings[open] > summary::after { rotate: 90deg; }
+.acct-settings[open] > summary { margin-bottom: 0.75rem; }
+.acct-sub { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
+/* My Stats from the app: record, recent results, top champions. */
+.app-stats { display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+.app-stats .acct-hint { margin: 0; }
+.app-stats .stat-row { margin: 0; }
+.app-stats-recent { display: flex; flex-wrap: wrap; gap: 4px; }
+.app-stats-recent span {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--line);
+  border-bottom: 3px solid var(--bad);
+}
+.app-stats-recent span.win { border-bottom-color: var(--good); }
+.app-stats-recent img { display: block; width: 100%; height: 100%; }
+.app-stats-recent span.loss img { filter: grayscale(0.6); }
+.app-stats-top { max-width: 26rem; display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.app-stats-top li { display: grid; grid-template-columns: 24px 1fr auto auto; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+.app-stats-top img { border-radius: 4px; }
+.app-stats-top a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); text-decoration: none; font-weight: 600; }
+.app-stats-top a:hover { text-decoration: underline; }
+.app-stats-top small { color: var(--muted); }
+.app-stats-top b { min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.app-stats-top b.wr-high { color: var(--good); }
+.app-stats-top b.wr-low { color: var(--bad); }
 
 /* Item page: simulated damage */
 .item-sim { margin-top: 1.5rem; }
@@ -7221,3 +7251,25 @@ html[data-view="detailed"] .wr-ci {
   display: block;
   border-radius: 0.3rem;
 }
+
+/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+.build-badge {
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+  cursor: help;
+}
+.build-badge-tech { color: var(--accent, #c8a24a); }
+.build-badge-low { color: var(--muted, #8a8f98); font-weight: 500; border-style: dashed; }
+
+/* Owner-only simulator accuracy on /account (SimAccuracy.tsx): change from the week before. */
+.sim-acc-delta { color: var(--muted); }
+.sim-acc-delta.up { color: var(--good); }
+.sim-acc-delta.down { color: var(--bad); }
+
+.sim-acc-off { color: var(--bad); font-weight: 600; }

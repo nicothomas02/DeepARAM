@@ -189,5 +189,14 @@
  "Used for": "Do czego",
  "What it's for, in the Mayhem shop's own words.": "Do czego służy, słowami samego sklepu w Mayhem.",
  "Best with": "Najlepiej z",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Trzech najlepszych sojuszników każdego bohatera według wzrostu współczynnika zwycięstw: o ile częściej wygrywają razem, niż wynika z ich własnych współczynników. Tylko sojusznicy obecni w co najmniej 0,8% jego gier (jak na stronach bohaterów)."
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Trzech najlepszych sojuszników każdego bohatera według wzrostu współczynnika zwycięstw: o ile częściej wygrywają razem, niż wynika z ich własnych współczynników. Tylko sojusznicy obecni w co najmniej 0,8% jego gier (jak na stronach bohaterów).",
+ "Tech": "Tech",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Mniej graczy wybiera ten build, ale ma wyższy DeepScore niż najczęściej grany build.",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Za tym buildem stoi mniej niż 10 000 gier, więc jego współczynnik zwycięstw może się różnić o około 1 punkt w obie strony, a jego miejsce wśród buildów tego bohatera jest mniej pewne.",
+ "Simulator leaderboards": "Rankingi symulatora",
+ "Full leaderboard →": "Pełny ranking →",
+ "Damage": "Obrażenia",
+ "Healing": "Leczenie",
+ "Shields": "Tarcze",
+ "Heals and shields for allies": "Leczenie i tarcze dla sojuszników"
 }

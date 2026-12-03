@@ -60,6 +60,8 @@ STRINGTABLE = CDRAGON + "/game/en_us/data/menu/en_us/lol.stringtable.json"
 CHAMP_BIN = CDRAGON + "/game/data/characters/{c}/{c}.bin.json"
 # Per-champion Mayhem modifiers, read from the official wiki by the Info tools (shared with the guide).
 MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifiers.json")
+# The League wiki's ability data (data/wiki/ability_tags.py): its cast time per ability.
+WIKI_ABILITIES = os.path.join(HERE, "..", "..", "data", "wiki", "ability_tags.json")
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
@@ -478,6 +480,8 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         notes.add("cooldown is the ammo recharge time")
     durations = [v for k, v in ev.values.items() if "duration" in k and v]
     duration = float(durations[0][min(rank, len(durations[0]) - 1)]) if durations else 0.0
+    buffs = parse_buffs(body, ev)
+    more_heal = parse_heal_more(body, ev)
     targeting = (spell.get("mTargetingTypeData") or {}).get("__type", "")
     area = "aoe" if targeting in AOE_TARGETING else "line" if targeting in LINE_TARGETING else "single"
     return {
@@ -488,7 +492,10 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
         **cast_timing(spell, rank, targeting),
         **({"cc": cc} if (cc := parse_cc(text, ev)) else {}),
         **({"shield": sh} if (sh := parse_shield(body, ev)) else {}),
-        **({"heal": hl} if (hl := parse_heal(body, ev)) else {}),
+        **({"heal": hl} if (hl := parse_heal(body, ev) or more_heal[1]) else {}),
+        **more_heal[0],
+        **({"buff": bf} if (bf := buffs[0]) else {}),
+        **({"passive_stats": buffs[1]} if buffs[1] else {}),
         # a heal or shield the text says can go to allies (Moonstone, Helia and Ardent react to those); self-only
         # ones (Garen W, Vladimir Q) don't name allies. A hand fix ("ally": false) covers text that names allies for
         # another part (Kled R's trail).
@@ -505,6 +512,108 @@ def parse_spell(slot, spell_obj, strings, base_stats, attack_range=125):
 
 
 ALLY_TEXT = re.compile(r"\ball(?:y|ies|ied)\b", re.I)
+
+# Stats an ability grants its caster (tooltip word -> buff key). Percent move speed is ms_pct, flat is ms.
+BUFF_STATS = {"attack speed": "as", "move speed": "ms", "movement speed": "ms", "attack damage": "ad",
+              "ability power": "ap", "armor": "armor", "magic resist": "mr", "omnivamp": "omnivamp",
+              "life steal": "omnivamp", "lifesteal": "omnivamp", "armor penetration": "armor_pen"}
+BUFF_RX = re.compile(r"(@[^@]+@)(%?)\s*(?:\([^)]*\)\s*)?(?:bonus\s+)?(" + "|".join(sorted(BUFF_STATS, key=len, reverse=True))
+                     + r")\b", re.I)
+BUFF_SELF = re.compile(r"\b(gains?|grants? (?:himself|herself|itself|themselves))\b", re.I)
+BUFF_NOT_SELF = re.compile(r"\b(enem\w*|target\w*|reduc\w*|slow\w*|shred\w*|steal\w*|loses?|all(?:y|ies|ied)|wraiths?|"
+                           r"minions?|soldiers?|clones?|units?)\b", re.I)
+# Conditions a fight never or rarely meets, or that the fight model can't follow: left to hand fixes.
+BUFF_SKIP = re.compile(r"next (?:two|three|\d|@[^@]+@) (?:basic )?attacks|out of combat|not taking damage|hasn't been "
+                       r"damaged|haven't been damaged|feared|while (?:camouflaged|invisible)|after exiting|recast|"
+                       r"empower|toward (?:the )?mark|for each|per (?:additional|stack|rank)|\bBonus:|Upgraded|"
+                       r"Camouflag|Invisib|True Sight|Stealth|while casting", re.I)
+BUFF_DURATION = re.compile(r"\b(?:for|over|lasting) (?:the next |up to )?@([^@*]+)(?:\*[^@]*)?@ seconds?", re.I)
+
+
+def buff_value(ref, pct_sign, ev):
+    """(value, ratios) of a tooltip number: a share when the tooltip shows it as a percent."""
+    m = REF.fullmatch(ref)
+    if not m:
+        return None, {}
+    name, mult = m.group(1), m.group(2)
+    lin, as_pct = ev.calc(name)
+    if lin is None:
+        return None, {}
+    scale = 1.0
+    if mult:
+        scale = 1.0 if float(mult) == 100 else float(mult) / 100.0 if pct_sign else float(mult)
+    elif pct_sign and not as_pct:
+        scale = 0.01
+    lin = lin.scale(scale)
+    return lin.const(), {k: v for k, v in lin.items() if k != "const" and abs(v) > 1e-9}
+
+
+def parse_buffs(body, ev):
+    """Stats the tooltip says the caster gains: ({buff with duration}, {passive stats}). A passive part
+    ("Passive: ... gains 30% Attack Speed") holds all fight; an active one lasts the duration its sentence names
+    (a decaying bonus counts at half). Conditional bonuses the fight can't follow are left out (BUFF_SKIP)."""
+    buff, passive = {}, {}
+    section = "active"
+    for raw in re.split(r"(?<=[.!?])\s+|<br\s*/?>", body):
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+        mark = re.match(r"(Passive|Active|Innate)\b", text)
+        if mark:
+            section = "passive" if mark.group(1) in ("Passive", "Innate") else "active"
+        if not text or BUFF_SKIP.search(text):
+            continue
+        found = []
+        for m in BUFF_RX.finditer(text):
+            pre = text[:m.start()]
+            if not BUFF_SELF.search(pre) or BUFF_NOT_SELF.search(pre[-80:]):
+                continue
+            if re.search(r"(increased to|up to|instead|doubled to)\s*$", pre, re.I) or re.search(r"ally", m.group(1), re.I):
+                continue  # an alternative value (moving toward a champion, empowered) or a bonus for allies
+            stat = BUFF_STATS[m.group(3).lower()]
+            val, ratios = buff_value(m.group(1), m.group(2), ev)
+            if not val and not ratios:
+                continue
+            is_pct = bool(m.group(2)) or "*100" in m.group(1) or (stat == "ms" and 0 < val < 3)
+            if stat == "ms" and is_pct:
+                stat = "ms_pct"
+            if stat in ("armor", "mr") and (is_pct or set(ratios) == {"bonus_" + stat}):
+                # A share of the caster's own total Armor or Magic Resist ("gains 30% Armor", Malphite W; "gains
+                # 16% of Armor as bonus Armor", Poppy W: base share as const plus the same share of bonus): held
+                # all fight when it is a passive part with no duration. A share of bonus only stays a lead.
+                share = val if is_pct and not ratios else ratios["bonus_" + stat] if val > 1e-9 else 0.0
+                if section == "passive" and share > 0 and not BUFF_DURATION.search(text[m.end():]):
+                    key = f"{stat}_total_pct"
+                    passive[key] = max(passive.get(key, 0.0), round(share, 4))
+                continue
+            if stat == "armor_pen" and not is_pct:
+                continue  # flat penetration is lethality, scaled differently: a hand fix
+            after = text[m.end():]
+            if re.match(r"\W*decaying", after, re.I):
+                val, ratios = val * 0.5, {k: v * 0.5 for k, v in ratios.items()}
+            # Its duration: the first "for/over N seconds" after it (several stats can share one at the end).
+            d = BUFF_DURATION.search(after)
+            found.append((stat, val, ratios, ev.dv(d.group(1)) if d else 0.0))
+        if not found:
+            continue
+        if section == "passive" and not any(f[3] for f in found):
+            for stat, val, ratios, _ in found:
+                if not ratios:  # a stat that grows with another stat is a kit passive's job (kit_passives.json)
+                    passive[stat] = max(passive.get(stat, 0.0), round(val, 4))
+            continue
+        for stat, val, ratios, dur in found:
+            if dur <= 0:
+                continue
+            # One duration per ability: the longest; a stat that lasts less counts for its share of it.
+            if buff.get("duration") and dur != buff["duration"]:
+                longest = max(dur, buff["duration"])
+                for k in [k for k in buff if k != "duration"]:
+                    buff[k] = round(buff[k] * buff["duration"] / longest, 6)
+                val, ratios = val * dur / longest, {k: v * dur / longest for k, v in ratios.items()}
+                buff["duration"] = longest
+            buff.setdefault("duration", round(dur, 3))
+            buff[stat] = round(max(buff.get(stat, 0.0), val), 4)
+            for k, r in ratios.items():
+                buff[f"{stat}_{k}"] = round(max(buff.get(f"{stat}_{k}", 0.0), r), 6)
+    return (buff if len(buff) > 1 else {}), passive
 
 
 # Crowd control named in a tooltip's <status> tags, strongest first, with typical durations
@@ -675,6 +784,106 @@ def parse_heal(body, ev):
             continue
         return {"scaling": round_lin(lin)}
     return None
+
+
+def wiki_cast_time(field):
+    """The League wiki's cast time when it is one plain number or "none" (0); None for forms, formulas and notes."""
+    f = (field or "").strip()
+    if f.lower() == "none":
+        return 0.0
+    m = re.fullmatch(r"(?:\{\{fd\|)?(\d+(?:\.\d+)?)(?:\}\})?", f)
+    return float(m.group(1)) if m else None
+
+
+def wiki_cast_fix(a, wiki_ability):
+    """A cast time the game record leaves out: none in the record (and none read from it) but one on the wiki
+    (Aatrox Q, Cassiopeia R, Pyke R, self-cast ultimates). Hand overrides still win. Archive check 2026-11-30 (1,244
+    games): champion share rank 0.710 -> 0.718, error 5.84 -> 5.82. The other direction (the record's 0.25 template
+    where the wiki says none: 79 abilities, mostly dashes) is NOT applied: it made the archive worse (champion error
+    2.42 -> 2.44; Vayne, Orianna, Riven, already over-credited, got more), so revisit it after the attack over-credit."""
+    w = wiki_cast_time((wiki_ability or {}).get("cast time"))
+    if w is not None and a["cast_time"] == 0 and w > 0:
+        a["cast_time"] = round(min(w, 1.5), 3)
+        a["notes"].append("cast time from the League wiki (the game record has none)")
+REF_OR_NUM = r"(?:@(?:spell\.[A-Za-z0-9_]+:)?([A-Za-z0-9_.{}]+?)(?:\*(-?[0-9.]+))?@|\b(\d+(?:\.\d+)?)(?=%))"
+HEAL_DEALT = re.compile(REF_OR_NUM + r"\s*%?\s*(?:\(\+[^)]*\)\s*)?of (?:all |the )?(?:post-mitigation )?damage(?! taken)", re.I)
+HEAL_MISSING = re.compile(REF_OR_NUM + r"\s*%\s*(?:of (?:his|her|its|their) )?missing Health", re.I)
+HEAL_MAX_HP = re.compile(REF_OR_NUM + r"\s*%\s*(?:of (?:his|her|its|their) )?max(?:imum)? Health", re.I)
+
+
+def heal_share(m, ev):
+    """A heal's share (0-1) from a REF@...@ or a literal number before '%': a *100 display or a percent calc
+    already holds the fraction; otherwise the shown number is a percent."""
+    if m.group(3):
+        return Lin({"const": float(m.group(3)) / 100})
+    lin, is_pct = ev.calc(m.group(1))
+    if lin is None:
+        return None
+    if m.group(2) or is_pct:
+        return lin
+    shown_pct = m.string[m.end(1):m.end(1) + 3].lstrip("@").startswith("%")
+    return lin.scale(0.01) if shown_pct or lin.const() > 1.5 else lin
+
+
+def parse_heal_more(body, ev):
+    """The self-heals parse_heal leaves out, from each <healing> text: a share of the ability's damage
+    (heal_dealt), a share of missing Health (heal_missing: per champion hit up to max_hits when the text says
+    "per enemy champion ... up to a max of", one hit when it says "On champion hit", else once per cast) and a
+    share of max Health restored over a duration (heal_over). Passive parts (the kit's, not the cast's),
+    alternative forms ("Instead") and heals for allies only are skipped. Returns (fields, flat heal or None):
+    the flat heal written beside a missing-Health share (Gangplank W), which parse_heal skips."""
+    out, flat = {}, None
+    for m in HEAL_TAG.finditer(body):
+        t = m.group(1)
+        before = re.split(r"(?<=[.!?])\s+|<br\s*/?>", body[:m.start()])[-1]
+        so_far = plain_text(body[:m.start()])
+        after = body[m.end():m.end() + 120]
+        if (so_far.rfind("Passive") > so_far.rfind("Active") or re.search(r"Instead|^\s*Allies", plain_text(before))
+                or re.match(r"\s*to (?:them|allies|\w+ allies)", plain_text(after))):
+            continue
+        if (d := HEAL_DEALT.search(t)) and "heal_dealt" not in out:
+            lin = heal_share(d, ev)
+            if lin is not None and (lin.const() > 0 or not lin.is_const()):
+                out["heal_dealt"] = round_lin(lin)
+                flat = flat_before(t, d, ev) or flat
+            continue
+        if (mm := HEAL_MISSING.search(t)) and "heal_missing" not in out:
+            lin = heal_share(mm, ev)
+            if lin is None or not lin.is_const() or lin.const() <= 0:
+                continue
+            hm = {"share": round(lin.const(), 4)}
+            cap = re.search(r"per enemy champion.{0,80}?up to a max of\s*<healing>\s*" + REF_OR_NUM, body[m.start():], re.S)
+            if cap and (cl := heal_share(cap, ev)) is not None and cl.is_const():
+                hm["max_hits"] = max(1, round(cl.const() / lin.const()))
+            elif re.search(r"On (?:enemy )?champion hit", before, re.I):
+                hm["max_hits"] = 1
+            out["heal_missing"] = hm
+            flat = flat_before(t, mm, ev) or flat
+            continue
+        if (mx := HEAL_MAX_HP.search(t)) and "heal_over" not in out:
+            dur = re.match(r"\s*over\s*(?:@([A-Za-z0-9_.{}]+?)@|(\d+(?:\.\d+)?))\s*seconds", plain_text(after))
+            lin = heal_share(mx, ev)
+            if dur and lin is not None and lin.is_const():
+                dl = Lin({"const": float(dur.group(2))}) if dur.group(2) else ev.calc(dur.group(1))[0]
+                d = dl.const() if dl is not None and dl.is_const() else 0
+                if 0.5 <= d <= 30:
+                    out["heal_over"] = {"scaling": {"max_hp": round(lin.const(), 4)}, "duration": round(d, 3)}
+    return out, flat
+
+
+def flat_before(t, share_match, ev):
+    """The flat heal written before a share in the same <healing> text ("@BaseHeal@ plus @Pct@% missing Health")."""
+    first = REF.search(t)
+    if not first or first.start() >= share_match.start() or t[first.end():first.end() + 1] == "%":
+        return None
+    fl, is_pct = ev.calc(first.group(1))
+    if fl is None or is_pct or (fl.is_const() and fl.const() <= 0):
+        return None
+    return {"scaling": round_lin(fl)}
+
+
+def plain_text(s):
+    return re.sub(r"<[^>]+>", "", s)
 
 
 def attack_windup(record):
@@ -1038,6 +1247,8 @@ def main():
         pool = json.load(f)
     with open(args.overrides, encoding="utf-8") as f:
         overrides = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    with open(WIKI_ABILITIES, encoding="utf-8") as f:
+        wiki_abilities = json.load(f)
     with open(os.path.join(DATA, "kit_passives.json"), encoding="utf-8") as f:
         kit_passives = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
     with open(args.passives, encoding="utf-8") as f:
@@ -1119,6 +1330,8 @@ def main():
                 # Passives, resource-gated and charge abilities keep no usable cooldown.
                 a["cooldown"] = DEFAULT_R_COOLDOWN if a["slot"] == "R" else DEFAULT_COOLDOWN
                 a["notes"].append(f"cooldown unknown; assumed {a['cooldown']:g}s")
+        for a in abilities:
+            wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
         for slot, fix in overrides.get(c["id"], {}).items():
             if slot == "death":
                 continue
@@ -1186,7 +1399,18 @@ def main():
         }
         kit = kit_passives.get(c["id"])
         if kit:  # stat and stacking passives (data/kit_passives.json)
-            entry["kit"] = {k: v for k, v in kit.items() if k in ("stats", "effects")}
+            entry["kit"] = {k: dict(v) for k, v in kit.items() if k in ("stats", "effects")}
+        # Stats an ability's passive grants all fight ("Passive: Kog'Maw gains 25% Attack Speed"), unless the kit
+        # passives already carry that stat (a hand entry wins: it can grow with level or another stat).
+        for a in abilities:
+            for stat, v in (a.pop("passive_stats", None) or {}).items():
+                kit = entry.setdefault("kit", {})
+                held = set(kit.get("stats", {})) | set(kit.get("effects", {}))
+                if any(stat == h or h.startswith(stat + "_") for h in held):
+                    continue
+                part = "effects" if stat in ("ms", "ms_pct") or stat.endswith("_total_pct") else "stats"
+                kit.setdefault(part, {})[stat] = v
+                a.setdefault("notes", []).append(f"passive {stat} {v} from the tooltip (kit {part})")
         death = overrides.get(c["id"], {}).get("death")
         if death:  # cheating death once a fight (champion_overrides.json)
             entry["death"] = {k: v for k, v in death.items() if k != "why"}

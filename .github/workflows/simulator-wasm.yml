@@ -1,6 +1,7 @@
 name: Simulator WASM
 
-# Rebuilds the browser copy of the simulator (simulator/viewer/replay-data/mayhem_sim.js and .wasm) with
+# Rebuilds the browser copy of the simulator (simulator/viewer/replay-data/mayhem_sim.js and .wasm, and the data
+# files it embeds in replay-data/live/ for the native apps) with
 # Emscripten and commits it to the branch it was started on, so no computer needs Emscripten installed.
 # Start it from the Actions tab or the API on a work branch (never main) after changing simulator/src or the
 # data embedded in the WASM. Commits made with the workflow token don't start other workflows, so it then
@@ -39,14 +40,15 @@ jobs:
       - name: Commit
         id: commit
         run: |
-          if git diff --quiet -- simulator/viewer/replay-data/mayhem_sim.js simulator/viewer/replay-data/mayhem_sim.wasm; then
+          git add -N simulator/viewer/replay-data/live   # new files count as changes
+          if git diff --quiet -- simulator/viewer/replay-data/mayhem_sim.js simulator/viewer/replay-data/mayhem_sim.wasm simulator/viewer/replay-data/live; then
             echo "WASM unchanged."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add simulator/viewer/replay-data/mayhem_sim.js simulator/viewer/replay-data/mayhem_sim.wasm
+          git add simulator/viewer/replay-data/mayhem_sim.js simulator/viewer/replay-data/mayhem_sim.wasm simulator/viewer/replay-data/live
           git commit -m "Rebuild the simulator WASM"
           git push origin "HEAD:${GITHUB_REF_NAME}"
           echo "changed=true" >> "$GITHUB_OUTPUT"

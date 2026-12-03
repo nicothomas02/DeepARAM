@@ -189,5 +189,14 @@
  "Used for": "Για τι",
  "What it's for, in the Mayhem shop's own words.": "Σε τι χρησιμεύει, με τα λόγια του ίδιου του καταστήματος του Mayhem.",
  "Best with": "Καλύτερα με",
- "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Οι τρεις καλύτεροι συμπαίκτες κάθε champion κατά ενίσχυση ποσοστού νικών: πόσο περισσότερο κερδίζουν μαζί από ό,τι προβλέπουν τα δικά τους ποσοστά. Μόνο συμπαίκτες που έχει σε τουλάχιστον 0,8% των αγώνων του (όπως στις σελίδες των champion)."
+ "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "Οι τρεις καλύτεροι συμπαίκτες κάθε champion κατά ενίσχυση ποσοστού νικών: πόσο περισσότερο κερδίζουν μαζί από ό,τι προβλέπουν τα δικά τους ποσοστά. Μόνο συμπαίκτες που έχει σε τουλάχιστον 0,8% των αγώνων του (όπως στις σελίδες των champion).",
+ "Tech": "Tech",
+ "Fewer players build this, but it scores higher on DeepScore than the most played build.": "Λιγότεροι παίκτες το φτιάχνουν, αλλά έχει υψηλότερο DeepScore από το πιο δημοφιλές build.",
+ "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "Λιγότερα από 10.000 παιχνίδια πίσω από αυτό το build, οπότε το ποσοστό νικών του μπορεί να αποκλίνει περίπου 1 μονάδα προς κάθε κατεύθυνση και η θέση του ανάμεσα στα builds αυτού του champion είναι λιγότερο βέβαιη.",
+ "Simulator leaderboards": "Κατατάξεις προσομοιωτή",
+ "Full leaderboard →": "Όλη η κατάταξη →",
+ "Damage": "Ζημιά",
+ "Healing": "Θεραπεία",
+ "Shields": "Ασπίδες",
+ "Heals and shields for allies": "Θεραπεία και ασπίδες για συμμάχους"
 }

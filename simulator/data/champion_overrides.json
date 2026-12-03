@@ -1,5 +1,5 @@
 {
- "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R). buff: a self-buff, {duration, as, ad, bonus_ad_pct, attack_mult, omnivamp, heal_amp, ms_pct, ms_ap (bonus move speed share per AP)}, each a number or the name of one of the spell's own values. to_terrain: the ability is sent at the nearest wall, not at an enemy (Viego E).",
+ "_note": "Hand fixes applied by tools/build_champion_pool.py on top of the parsed game data, for abilities the generic parser can't read correctly. Per champion id and ability slot: cooldown (seconds, max rank), onhit_every (the ability is a passive that procs on every Nth attack instead of being cast), skip (ability has no damage worth modelling), cast_time (seconds before it fires), lock (seconds a channel keeps the caster busy after that), attack_reset (the next attack can start right away). Add to this file when a champion's results look wrong. debuff: a debuff on the targets hit, {duration, armor_shred, mr_shred, damage_taken, own_hits, amp_true, upfront, ramp}, each a number or the name of one of the spell's own values (upfront and ramp: a shred that lands partly on cast and builds up once a second over ramp seconds, Trundle R). buff: a self-buff, {duration, as, ad, bonus_ad_pct, attack_mult, omnivamp, heal_amp, ms, ms_pct, armor, mr, ap; any of them with _ap, _ad, _bonus_ad, _hp, _bonus_hp, _bonus_armor, _bonus_mr, _lethality for a share of that stat (ms_pct_ap: move speed per AP)}, each a number or the name of one of the spell's own values. to_terrain: the ability is sent at the nearest wall, not at an enemy (Viego E).",
  "TwistedFate": {
   "E": {
    "onhit_every": 4,
@@ -59,7 +59,12 @@
     "duration": 2.0,
     "amount": 0.4
    },
-   "why": "Tongue Lash only stuns at 3 An Acquired Taste stacks; otherwise slows"
+   "why": "Tongue Lash only stuns at 3 An Acquired Taste stacks; otherwise slows; Tongue Lash heals 10 to 50 (+5 to 7% missing Health) when it hits a champion (spell values BaseHeal, PercentHealthHealing; League wiki)",
+   "heal": {
+    "scaling": {
+     "const": 50
+    }
+   }
   }
  },
  "Shyvana": {
@@ -178,8 +183,7 @@
    "hit_mults": {
     "BonusPoisonedDamage": 2
    },
-   "why": "Twin Fang is spammable (0.75s) and the target is always poisoned, so the bonus always applies; no self-heal: E heals only when it kills",
-   "heal": null
+   "why": "Twin Fang is spammable (0.75s) and the target is always poisoned, so the bonus always applies; Twin Fang heals Cassiopeia against poisoned targets (16% AP at rank 5, HealCalc; League wiki), so the parsed heal stays"
   }
  },
  "Vayne": {
@@ -195,7 +199,17 @@
    "alt_calcs": [
     "EmpoweredDamageTT"
    ],
-   "why": "Condemn wall-collision damage is the alternative (bonus) value, not an extra hit"
+   "why": "Condemn wall-collision damage is the alternative (bonus) value, not an extra hit; Condemn knocks back 475 units and stuns (with bonus damage) only if the target hits a wall (wiki); otherwise the knockback's flight (475 at 2000 speed, 0.24 s)",
+   "wall_stun": {
+    "reach": 475,
+    "hits": [
+     "EmpoweredDamageTT"
+    ],
+    "else": {
+     "type": "knockup",
+     "duration": 0.24
+    }
+   }
   }
  },
  "Vi": {
@@ -264,6 +278,14 @@
    "attack_cdr": 0.5,
    "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)",
    "crits": true
+  },
+  "R": {
+   "buff": {
+    "duration": 5,
+    "as": 0.3,
+    "ms_pct": 0.15
+   },
+   "why": "Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
   }
  },
  "Yasuo": {
@@ -365,6 +387,13 @@
     "TotalDamage5": 2
    },
    "why": "Needlework's three casts (1, 3, 5 needles) all land in one use; offset the 0.5 secondary weight so 9 needles count"
+  },
+  "E": {
+   "buff": {
+    "duration": 4,
+    "as": 0.8
+   },
+   "why": "Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
   }
  },
  "Hecarim": {
@@ -380,11 +409,12 @@
   },
   "W": {
    "cast_time": 0,
-   "why": "Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s",
+   "why": "Spirit of Dread is instant; Spirit of Dread heals Hecarim for 25% of the post-mitigation damage he deals to enemies in the area for 4s; the tooltip's heal share is that same buff, so the parsed heal_dealt is dropped",
    "buff": {
     "duration": 4,
     "omnivamp": 0.25
-   }
+   },
+   "heal_dealt": null
   },
   "Q": {
    "cooldown": 1.75,
@@ -685,7 +715,7 @@
    "hit_mults": {
     "HandleDamage": 0
    },
-   "why": "Decimate spins 0.75s before it hits; blade and handle damage are alternatives by distance, not both",
+   "why": "Decimate spins 0.75s before it hits; blade and handle damage are alternatives by distance, not both; Decimate's blade heals 17% of missing Health per champion hit, 51% at most (spell values MissingHealthHeal, MissingHealPercent; League wiki)",
    "spinning": true
   },
   "R": {
@@ -704,7 +734,12 @@
  "Fiora": {
   "E": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Bladework: 90% attack speed for her next two attacks within 3 s (game files ASPercent, BuffDuration)",
+   "buff": {
+    "duration": 3,
+    "as": 0.9,
+    "attacks": 2
+   }
   },
   "W": {
    "cc": {
@@ -830,6 +865,16 @@
   "E": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
+  },
+  "R": {
+   "buff": {
+    "duration": 8,
+    "armor": 75,
+    "armor_bonus_ad": 0.4,
+    "mr": 45,
+    "mr_bonus_ad": 0.24
+   },
+   "why": "Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
   }
  },
  "Jayce": {
@@ -955,7 +1000,12 @@
    "alt_calcs": [
     "EmpoweredQTotalDamage"
    ],
-   "why": "resets the basic attack timer; empowered (Ferocity) version replaces the normal one"
+   "why": "resets the basic attack timer; empowered (Ferocity) version replaces the normal one; Savagery: 40% attack speed for the next 2 attacks (game files ASBonus); the max-Ferocity 101% for 5 s comes only every few casts, so it is not counted (the archive check overshot Rengar by 7 points with it)",
+   "buff": {
+    "duration": 3,
+    "as": 0.4,
+    "attacks": 2
+   }
   },
   "W": {
    "alt_calcs": [
@@ -1011,7 +1061,11 @@
  "Sivir": {
   "W": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)",
+   "buff": {
+    "duration": 4,
+    "as": 0.4
+   }
   },
   "Q": {
    "hit_mults": {
@@ -1047,7 +1101,19 @@
     "upfront": "PercentOfDamageAndShredUpfront",
     "ramp": "DurationOfDrainForTooltip"
    },
-   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled"
+   "why": "Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for all the damage it drains (League wiki), which the tooltip's <healing> text doesn't state as a share",
+   "heal_dealt": {
+    "const": 1.0
+   }
+  },
+  "W": {
+   "buff": {
+    "duration": 8,
+    "as": 1.1,
+    "ms_pct": 0.52,
+    "heal_amp": 0.25
+   },
+   "why": "Frozen Domain (game files ASBonus, MSBonus, HealingBonus; wiki): 110% attack speed, 52% move speed and 25% more healing while Trundle stands in the 8-second area; he fights inside it, so the whole duration counts (as Viego's Mist)"
   }
  },
  "MonkeyKing": {
@@ -1062,12 +1128,19 @@
   "R": {
    "why": "a spinning ability, so Spin To Win applies (League wiki list)",
    "spinning": true
+  },
+  "E": {
+   "why": "Nimbus Strike: Wukong gains 60% attack speed for 5 s at rank 5 (game files AttackSpeed, AttackSpeedDuration); the clone's share is not modeled",
+   "buff": {
+    "duration": 5,
+    "as": 0.6
+   }
   }
  },
  "Yorick": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
   },
   "W": {
    "heal": null,
@@ -1088,8 +1161,13 @@
  "RekSai": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer",
-   "spinning": true
+   "why": "resets the basic attack timer; Queen's Wrath: 35% attack speed on the next 3 attacks within 3 s (game files AttackSpeed, BuffDuration)",
+   "spinning": true,
+   "buff": {
+    "duration": 3,
+    "as": 0.35,
+    "attacks": 3
+   }
   },
   "R": {
    "hit_mults": {
@@ -1152,6 +1230,13 @@
   }
  },
  "Katarina": {
+  "W": {
+   "buff": {
+    "duration": "MovespeedDuration",
+    "ms_pct": 0.45
+   },
+   "why": "Preparation: tosses a dagger (it lands at her feet after 1.25 s: kit_passives dagger_w) and gains 90% move speed (rank 5, the spell's MovespeedAmount) decaying over 1.25 s, 45% on average"
+  },
   "R": {
    "lock": 2.5,
    "alt_calcs": [
@@ -1161,8 +1246,9 @@
    "hit_mults": {
     "TotalADDamageCalc": 2
    },
-   "why": "Death Lotus channels for 2.5 seconds; the totals are the whole channel; per-dagger numbers are part of them",
-   "spinning": true
+   "why": "Death Lotus channels for 2.5 seconds; the totals are the whole channel; per-dagger numbers are part of them; live League bug (wiki, 26.23): the daggers' on-attack modifier (35% at rank 3) also cuts the item effects they set off (Luden's, Liandry's, Blackfire, Alternator), so those are scaled the same; drop when the text watch shows a fix",
+   "spinning": true,
+   "on_attack_modifier_bug": true
   }
  },
  "Malzahar": {
@@ -1176,6 +1262,10 @@
    "lock": 0,
    "why": "Crowstorm channels 1.5 seconds before the blink; the damage starts after the channel, not with it",
    "cast_time": 1.5
+  },
+  "W": {
+   "heal_of_listed": true,
+   "why": "Bountiful Harvest heals from the pre-mitigation damage (wiki), not the damage dealt"
   }
  },
  "Xerath": {
@@ -1613,7 +1703,10 @@
    "no_haste": true,
    "attack_reset": true,
    "applies_onhit": true,
-   "why": "Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target"
+   "why": "Void Surge: four directions with their own 12s cooldowns (reduced only by 0.2 haste per 1% bonus attack speed, ~25 at ~125%), so about one dash per 2.4s; resets the attack timer and applies on-hit to the first target. Void Surge: Bel'Veth dashes, hitting enemies she passes through (tooltip; ability sweep 2026-11-30)",
+   "geometry": {
+    "move": "dash"
+   }
   }
  },
  "Briar": {
@@ -1621,13 +1714,28 @@
    "hit_mults": {
     "TotalAttackBonusDamage": 2
    },
-   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully"
+   "why": "Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)",
+   "buff": {
+    "duration": 5,
+    "as": 0.95,
+    "ms_pct": 0.6
+   }
   },
   "E": {
    "alt_calcs": [
     "WallHitDamage"
    ],
-   "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one"
+   "why": "Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s)",
+   "wall_stun": {
+    "reach": 575,
+    "hits": [
+     "WallHitDamage"
+    ],
+    "else": {
+     "type": "knockup",
+     "duration": 0.32
+    }
+   }
   },
   "Q": {
    "debuff": {
@@ -1636,6 +1744,17 @@
     "mr_shred": "ShredPercent"
    },
    "why": "Head Rush: reduces the target's armor and magic resistance by 10 to 20% for 5 seconds; its own damage is still mitigated by the unreduced resistances (League wiki; spell values ShredPercent, ShredDuration)"
+  },
+  "R": {
+   "buff": {
+    "duration": 25,
+    "until_kill": 1,
+    "lifesteal": 0.2,
+    "armor_bonus_ad": 0.2,
+    "mr_bonus_ad": 0.2,
+    "ms_pct": 0.3
+   },
+   "why": "Certain Death: until her marked target dies (up to 25 s) Briar gains 20% bonus AD as armor and magic resist, 20% life steal and 30% move speed (game files ResistADRatio, LifestealPercent, ExtraMoveSpeedPercent, HuntDuration); a takedown ends it"
   }
  },
  "Caitlyn": {
@@ -1742,6 +1861,22 @@
   "W": {
    "onhit_every": 3,
    "why": "Mini Gnar W (Hyper) is a passive proc on every 3rd hit, not an active on a 7s cooldown"
+  },
+  "R": {
+   "wall_stun": {
+    "reach": 590,
+    "aim": "free",
+    "hits": [
+     "WallDamage"
+    ],
+    "weight": 0.3333,
+    "else": {
+     "type": "slow",
+     "duration": 1.75,
+     "amount": 0.45
+    }
+   },
+   "why": "GNAR! knocks enemies up to 590 units in the direction Gnar picks; into a wall they are stunned and take 50% more (WallDamage replaces Damage, so a third of it on top), otherwise slowed 45% for 1.75 s (wiki, game files RSlowPercent, RCCDuration)"
   }
  },
  "Gragas": {
@@ -1933,6 +2068,16 @@
    },
    "shield": null,
    "why": "Mantra cast modelled as Soulflare (RQ): a Q-style missile plus field; the root (RW) and shield (RE) belong to other mantra casts"
+  },
+  "E": {
+   "shield": {
+    "scaling": {
+     "const": 280.0,
+     "ap": 0.6
+    },
+    "duration": 2.5
+   },
+   "why": "Inspire shields an ally or Karma for 280 (+60% AP) for 2.5 s at rank 5 (spell values BaseShield 280, ShieldRatio 0.6, ShieldDuration 2.5; League wiki); the parser found no shield. The R-empowered version (Defiance) belongs to another mantra cast"
   }
  },
  "Kennen": {
@@ -2015,6 +2160,13 @@
     "PercentHPCarryThrough": 0
    },
    "why": "Damage is listed twice (target + collateral) so it counted double; the %HP part only hits enemies the kicked target collides with"
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "omnivamp": 0.26
+   },
+   "why": "Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
   }
  },
  "Locke": {
@@ -2223,6 +2375,15 @@
     "HalfDamage"
    ],
    "why": "Keeper's Verdict deals half damage on a quick tap or full when charged; one hit"
+  },
+  "E": {
+   "wall_stun": {
+    "reach": 400,
+    "hits": [
+     "TackleDamage"
+    ]
+   },
+   "why": "Heroic Charge carries the target up to 400 units; the stun and the second tackle damage only on hitting a wall (wiki); the carry's own airborne time is not in the files, so none is counted"
   }
  },
  "Pyke": {
@@ -2384,7 +2545,12 @@
     "BaseFlatDamage": 3,
     "BasePercentHealth": 3
    },
-   "why": "Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks"
+   "why": "Base and empowered %HP are alternatives; Twilight Assault empowers 3 attacks; Twilight Assault: if the blade hit an enemy champion, those 3 attacks get 50% attack speed within 8 s (game files SteroidAS, NumEnhancedAttacks, AttackBuffDuration; assumed the blade hits a champion in a fight)",
+   "buff": {
+    "duration": 8,
+    "as": 0.5,
+    "attacks": 3
+   }
   },
   "R": {
    "skip": true,
@@ -2432,8 +2598,7 @@
    "why": "Flap fires ~6 shots at the lowest-health nearby enemy"
   },
   "R": {
-   "heal": null,
-   "why": "no self-heal: R heals Smolder only if it lands on himself"
+   "why": "MMOOOMMMM!'s wave starts 600 units behind Smolder (MomDistBehindOffset) and heals him as it passes (League wiki), so the parsed heal stays"
   }
  },
  "Sona": {
@@ -2441,7 +2606,15 @@
    "hit_mults": {
     "TotalStaccatoDamage": 0
    },
-   "why": "Staccato is a Power Chord variant already covered by the passive"
+   "why": "Staccato is a Power Chord variant already covered by the passive; Hymn of Valor: allies in the 400 aura also deal 30 (+10% AP) magic damage on their next attack within 5 s (spell values BaseOnHitDamage 30, OnHitRatio 0.1, OnHitProcs 1; League wiki), counted in ally gain for the allies next to Sona",
+   "ally_buff": {
+    "onhit": {
+     "const": 30.0,
+     "ap": 0.1
+    },
+    "attacks": 1,
+    "allies": 0
+   }
   }
  },
  "Swain": {
@@ -2594,6 +2767,14 @@
     "PercentHPBlast": 0.5
    },
    "why": "awakened %HP blast only every other cast"
+  },
+  "W": {
+   "buff": {
+    "duration": 4,
+    "lifesteal": 0.19,
+    "attacks": 2
+   },
+   "why": "Iron Mantle: 19% life steal on the next two attacks (game files LifeSteal); its per-hit heal is not counted"
   }
  },
  "Varus": {
@@ -2655,7 +2836,7 @@
     "duration": "MistDuration",
     "as": "AttackSpeed",
     "ms_pct": "MoveSpeed",
-    "ms_ap": "MSAPRatio"
+    "ms_pct_ap": "MSAPRatio"
    },
    "to_terrain": true,
    "why": "Harrowed Path: the spectre haunts the first wall it reaches; inside the Mist around it Viego gains attack speed, move speed (more with AP) and Camouflage for 8 s (the spell's own values). Assumed to fight inside it throughout, since ARAM's lane is lined with walls. Camouflage is not modeled"
@@ -2923,6 +3104,17 @@
     "duration": 0.5
    },
    "why": "Monsoon knocks enemies back briefly; the 3 s is its channel"
+  },
+  "E": {
+   "ally_buff": {
+    "ad": {
+     "const": 30.0,
+     "ap": 0.1
+    },
+    "duration": 5.0,
+    "allies": 1
+   },
+   "why": "Eye of the Storm: the shielded ally also gains 30 (+10% AP) Attack Damage for 5 s (spell values BonusAD 30, ADAPRatio 0.1, EmpowerDuration 5; League wiki), counted in ally gain"
   }
  },
  "Khazix": {
@@ -2972,7 +3164,7 @@
    "geometry": {
     "move": "dash"
    },
-   "why": "Jaws of the Beast held down makes Warwick leap with his target"
+   "why": "Jaws of the Beast held down makes Warwick leap with his target; Jaws of the Beast heals for 75% of its post-mitigation damage at rank 5 (spell value LifestealPercent; League wiki)"
   }
  },
  "Amumu": {
@@ -3140,13 +3332,20 @@
      "bonus_ad": 0.66
     }
    },
-   "why": "Grim Deliverance heals 33% of its damage per champion hit"
+   "why": "Grim Deliverance heals 33% of its damage per champion hit; the parsed heal_dealt is dropped since this flat heal already is the game's (bugged, wiki) 33% of listed damage",
+   "heal_dealt": null
   },
   "death": {
    "revive_frac": 0.75,
    "revive_delay": 4,
    "chance": 0.8,
    "why": "Determination: at 12 stacks, lethal damage puts Zaahen in a 4s resurrection restoring 75% of max Health (120s cooldown, so once a fight); at max stacks most of the time"
+  },
+  "E": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Zaahen dashes, then slices around himself (tooltip; ability sweep 2026-11-30)"
   }
  },
  "Azir": {
@@ -3406,6 +3605,59 @@
    "can_crit": true,
    "crits": true,
    "why": "Parrrley can critically strike and applies on-hit effects (wiki)"
+  },
+  "W": {
+   "heal": {
+    "scaling": {
+     "const": 145,
+     "ap": 0.9
+    }
+   },
+   "cast_for_heal": true,
+   "why": "Remove Scurvy heals 45 to 145 (+90% AP) (+13% missing Health) (League wiki; spell values BaseHeal, PercentHeal); cast for its heal"
+  }
+ },
+ "Skarner": {
+  "E": {
+   "geometry": {
+    "move": "dash"
+   },
+   "why": "Ixtal's Impact: Skarner charges forward, dragging a champion he runs into; the stun needs a wall (tooltip; ability sweep 2026-11-30)"
+  }
+ },
+ "Bard": {
+  "Q": {
+   "wall_stun": {
+    "reach": 300,
+    "or_second_hit": true,
+    "else": {
+     "type": "slow",
+     "duration": 2.0,
+     "amount": 0.6
+    }
+   },
+   "why": "Cosmic Binding stuns only if the bolt goes on to hit a second enemy or a wall within about 300 units behind the first (wiki); otherwise the first target is slowed 60% for 2 s (game files SlowAmountPercentage, SlowDuration)"
+  }
+ },
+ "Braum": {
+  "W": {
+   "buff": {
+    "duration": 3,
+    "armor": 40,
+    "armor_bonus_armor": 0.36,
+    "mr": 40,
+    "mr_bonus_mr": 0.36
+   },
+   "why": "Stand Behind Me: Braum gains 40 (+36% bonus armor) armor and 40 (+36% bonus MR) magic resist for 3 s (game files GrantedBraumArmor, GrantedBraumMR, Duration)"
+  }
+ },
+ "Nilah": {
+  "Q": {
+   "buff": {
+    "duration": 4,
+    "as": 0.6
+   },
+   "why": "Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
   }
  }
 }

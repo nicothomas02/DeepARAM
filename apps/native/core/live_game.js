@@ -24,7 +24,9 @@ function liveGame(data, t, offer, headliner) {
     items: itemsOf(row),
     enemies: players.filter((p) => typeof p.team === "string" && p.team !== team)
       .map((p) => ({ champ: alias(p.rawChampionName), items: itemsOf(p), level: lvl(p) })),
-    allies: players.filter((p) => p.team === team && p !== row).map((p) => ({ champ: alias(p.rawChampionName), level: lvl(p) })),
+    // allies' items (engine: an ally's anti-heal counts, so you don't double it); ignored by engines before it
+    allies: players.filter((p) => p.team === team && p !== row)
+      .map((p) => ({ champ: alias(p.rawChampionName), items: itemsOf(p), level: lvl(p) })),
     gold: typeof ap.currentGold === "number" ? ap.currentGold : 0,
     stats: ["critChance", "attackSpeed", "abilityHaste"].map((k) => ap.championStats?.[k] ?? 0),
     skills: ["Q", "W", "E", "R"].map((k) => ap.abilities?.[k]?.abilityLevel ?? 0),
@@ -109,4 +111,36 @@ function skillCue(plan, g, taken) {
   const owed = si >= 0 && (pts[si] ?? 0) < split.points;
   const noR = (taken ?? []).some((id) => id === 1004 || id === 4);
   return changed || owed || noR ? String(tip.text) : null;
+}
+
+// One line on why the overlay's build switched (Nico 2026-11-30, the pivot explainer): the engine's own switch and
+// its reason (plan.switched: the style and the augments or items behind it), e.g. "AP build: escAPADe". Null while
+// the champion's usual build holds. Words only from the engine, no numbers of our own.
+function pivotLine(plan) {
+  const s = plan?.switched;
+  if (!s || !s.style) return null;
+  const style = String(s.style);
+  const because = String(s.because ?? "").trim();
+  const line = (/build|route|loop/i.test(style) ? style : style + " build") + (because ? ": " + because : "");
+  return line.length > 60 ? line.slice(0, 59) + "…" : line;
+}
+
+// The game's own stat sheet (Live Client Data activePlayer.championStats, every field as the game reports it), with
+// what it depends on: level, items, augments taken. The overlay logs it when `sig` changes (owner build), so the
+// simulator's stats can be checked against the game's at each level, buy and augment.
+function statSheet(data, taken) {
+  const g = liveGame(data, 0, [], null);
+  const stats = data?.activePlayer?.championStats;
+  if (!g || !stats || typeof stats !== "object") return null;
+  const augments = Array.isArray(taken) ? taken : [];
+  return {
+    t: data?.gameData?.gameTime ?? null,
+    champ: g.champ,
+    level: g.level,
+    items: g.items,
+    augments,
+    skills: g.skills,
+    stats,
+    sig: JSON.stringify([g.level, g.items, augments]),
+  };
 }

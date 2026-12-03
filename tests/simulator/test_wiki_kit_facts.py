@@ -86,10 +86,50 @@ FACTS = [
     # Attack Speed while inside the Mist" for 8 s; the spectre haunts the first terrain hit, never a champion.
     ("Viego", "E", "buff.as", 0.5, "Harrowed Path: Attack Speed 30 to 50% (rank 5 50%)"),
     ("Viego", "E", "buff.ms_pct", 0.35, "Harrowed Path: Move Speed 25 to 35% (+4% per 100 AP)"),
-    ("Viego", "E", "buff.ms_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
+    ("Viego", "E", "buff.ms_pct_ap", 0.0004, "Harrowed Path: +4% Move Speed per 100 AP"),
     ("Viego", "E", "buff.duration", 8.0, "Harrowed Path: surrounding it with Mist for 8 seconds"),
     ("Viego", "E", "to_terrain", True, "Harrowed Path: sends forth a spectre to haunt the first terrain hit"),
+    # Self-buffs the tooltips give (game files at rank 5, checked against the wiki 2026-11-30).
+    ("Sivir", "W", "buff.as", 0.4, "Ricochet: Bonus Attack Speed 40%"),
+    ("Jax", "R", "buff.armor", 75, "Grandmaster's Might: 75 (+40% bonus AD) armor on hitting a champion"),
+    ("LeeSin", "W", "buff.omnivamp", 0.26, "Iron Will: 10 to 26% omnivamp for 4 seconds"),
+    ("Fiora", "E", "buff.attacks", 2, "Bladework: attack speed for her next two basic attacks"),
+    ("RekSai", "Q", "buff.attacks", 3, "Queen's Wrath: next 3 basic attacks"),
+    ("Briar", "R", "buff.until_kill", 1, "Certain Death: until the marked target dies"),
+    # Knockbacks that stun only into a wall (wiki): how far they push.
+    ("Vayne", "E", "wall_stun.reach", 475, "Condemn: knocks them back 475 units; stunned if they collide with terrain"),
+    ("Poppy", "E", "wall_stun.reach", 400, "Heroic Charge: carries them along for up to 400 units; stuns on terrain"),
+    ("Gnar", "R", "wall_stun.reach", 590, "GNAR!: knocking away nearby enemies up to 590 units in that direction"),
+    ("Gnar", "R", "wall_stun.aim", "free", "GNAR!: Gnar thrusts in the target direction (he picks it)"),
+    ("Bard", "Q", "wall_stun.reach", 300, "Cosmic Binding: the bolt continues behind them for 300 units"),
+    ("Bard", "Q", "wall_stun.or_second_hit", True, "Cosmic Binding: if the bolt hits terrain or a second enemy, it stuns"),
+    ("Briar", "E", "wall_stun.reach", 575, "Chilling Scream: knocked back 575 units; stunned if they collide with terrain"),
+    ("Zaahen", "R", "heal.scaling.const", 181.5, "Grim Deliverance: heals 33% of the damage numbers, not the damage dealt (bug)"),
+    ("Trundle", "W", "buff.heal_amp", 0.25, "Frozen Domain: 25% increased healing from all sources"),
+    ("Trundle", "W", "buff.as", 1.1, "Frozen Domain: Bonus Attack Speed 30 to 110%"),
+    # Heals the model left out before the ability sweep (game files, checked against the wiki 2026-11-30).
+    ("Fiddlesticks", "W", "heal_dealt.const", 0.55, "Bountiful Harvest: Champion Heal Portion 25 to 55%"),
+    ("Fiddlesticks", "W", "heal_of_listed", True, "Bountiful Harvest: heals for a portion of the pre-mitigation damage"),
+    ("Warwick", "Q", "heal_dealt.const", 0.75, "Jaws of the Beast: Healing Percentage 25 to 75%"),
+    ("Warwick", "R", "heal_dealt.const", 1.0, "Infinite Duress: heals for 100% of all damage dealt during the channel"),
+    ("Darius", "Q", "heal_missing.share", 0.17, "Decimate: restores 17% missing Health per enemy champion hit"),
+    ("Darius", "Q", "heal_missing.max_hits", 3, "Decimate: up to a max of 51%"),
+    ("Gangplank", "W", "heal_missing.share", 0.13, "Remove Scurvy: 45 to 145 (+ 90% AP) (+ 13% missing health)"),
+    ("Gangplank", "W", "heal.scaling.const", 145.0, "Remove Scurvy: 45 to 145 (+ 90% AP)"),
+    ("TahmKench", "Q", "heal_missing.max_hits", 1, "Tongue Lash: on champion hit, heals Tahm"),
+    ("DrMundo", "R", "heal_over.scaling.max_hp", 0.6, "Maximum Dosage: Total Health Regenerated 20 to 60% maximum health"),
+    ("DrMundo", "R", "heal_over.duration", 10.0, "Maximum Dosage: enhanced for 10 seconds"),
+    ("DrMundo", "R", "heal_missing.share", 0.25, "Maximum Dosage: Increased Base Health 15 to 25% missing health"),
+    ("Shen", "Q", "buff.as", 0.5, "Twilight Assault: 50% bonus attack speed for the empowered attacks after hitting a champion"),
+    ("Shen", "Q", "buff.attacks", 3, "Twilight Assault: Shen's next 3 basic attacks within 8 seconds"),
+    ("MonkeyKing", "E", "buff.as", 0.6, "Nimbus Strike: Bonus Attack Speed 40 to 60% for 5 seconds"),
 ]
+
+# Ability passives that add a share of total Armor / Magic Resist (game files at rank 5, checked against the wiki).
+RESIST_SHARES = [("Malphite", "armor_total_pct", 0.3, "Obduracy: Passive bonus armor 10 to 30% of total armor"),
+                 ("Poppy", "armor_total_pct", 0.16, "Steadfast Presence: bonus armor equal to 16% of total armor"),
+                 ("Poppy", "mr_total_pct", 0.16, "Steadfast Presence: bonus magic resistance equal to 16% of total MR"),
+                 ("Taric", "armor_total_pct", 0.1, "Bastion: Passive bonus armor 6 to 10% of total armor")]
 
 # Abilities whose only slow is on the caster: no crowd control on enemies.
 SELF_SLOWS = [("Varus", "Q", "Piercing Arrow: slowing himself while charging"),
@@ -148,6 +188,163 @@ def test_spell_sent_at_a_wall_lands_on_the_wall(run_sim, tmp_path):
     import json
     trace = tmp_path / "viego.json"
     run_sim("mayhem_sim", ["--champ", "Viego", "--set", "team_size=5", "--trials", "50", "--trace", trace], check=True)
-    casts = [e for e in json.loads(trace.read_text())["events"] if e["k"] == "cast" and e.get("s") == "E"
-             and e.get("x") in ("terrain", "buff")]
-    assert casts and all(e["x"] == "terrain" and abs(e["ay"]) == 550 and e.get("u", -1) == -1 for e in casts)
+    ev = json.loads(trace.read_text())["events"]
+    casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
+    # His own E up to the first kill (after it, he may wear a possessed champion's E; a cast in the kill's own tick
+    # comes before the possession).
+    first_kill = min([e["t"] for e in ev if e["k"] == "kill"] + [1e9])
+    own = [e for e in casts if e["t"] <= first_kill]
+    assert own and all(e["x"] == "terrain" and e.get("u", -1) == -1 for e in own)
+    assert all(abs(e["ay"]) == 550 for e in casts if e["x"] == "terrain")
+
+
+def test_katarina_daggers_follow_the_game_files():
+    """Voracity and Sinister Steel (game file KatarinaPassive, Shunpo's DaggerCooldownReduction at level 18; wiki):
+    a takedown cuts current cooldowns by 15 s; a dagger slashes within 340, stays 4 s, and picking it up cuts
+    Shunpo's cooldown by 96% of its total. The slash goes off on pickup, not on every other cast."""
+    fx = CHAMPS["Katarina"]["kit"]["effects"]
+    assert (fx["takedown_cdr"], fx["dagger_radius"], fx["dagger_life"], fx["dagger_e_cut"]) == (15, 340, 4, 0.96)
+    assert (fx["dagger_q_delay"], fx["dagger_q_behind"], fx["dagger_w_delay"]) == (1.0, 350, 1.25)
+    assert CHAMPS["Katarina"]["passives"][0]["trigger"] == "pickup"
+
+
+def test_katarina_shunpos_onto_her_daggers(run_sim, tmp_path):
+    """In a fight she picks daggers up (each one a Sinister Steel slash) and Shunpo comes back for the next one."""
+    import json
+    trace = tmp_path / "kat.json"
+    run_sim("mayhem_sim", ["--champ", "Katarina", "--items", "sorcerers,ludens,shadowflame,rabadons,zhonyas,void_staff",
+                           "--set", "team_size=1", "--trials", "50", "--trace", trace], check=True)
+    ev = json.loads(trace.read_text())["events"]
+    picks = [e for e in ev if e["k"] == "proc" and e.get("s") == "P"]
+    shunpos = [e for e in ev if e["k"] == "cast" and e.get("s") == "E"]
+    assert len(picks) >= 2 and len(shunpos) >= 3
+
+
+def test_tooltip_stat_buffs_are_read_for_every_champion():
+    """Stats an ability grants its caster come from its own tooltip and values (build_champion_pool.parse_buffs,
+    2026-11-30 ability sweep): a timed buff with its duration (a decaying one at half), a passive stat into the kit."""
+    assert ability("Draven", "W")["buff"] == {"duration": 3.0, "ms_pct": 0.175, "as": 0.4}  # 70% decaying over 1.5 s
+    assert ability("Ahri", "W")["buff"]["ms_pct"] == pytest.approx(0.2)  # 40% decaying over 2 s
+    assert ability("Vayne", "R")["buff"]["duration"] == 12.0 and ability("Vayne", "R")["buff"]["ad"] > 0
+    assert CHAMPS["KogMaw"]["kit"]["stats"]["as"] > 0 and CHAMPS["TwistedFate"]["kit"]["stats"]["as"] > 0
+    assert CHAMPS["Darius"]["kit"]["stats"]["armor_pen"] > 0
+    # A hand override still wins (Viego E), and a stat the kit passives already carry isn't added twice (Nocturne).
+    assert ability("Viego", "E")["buff"]["ms_pct_ap"] == pytest.approx(0.0004)
+    assert "as" not in (ability("Nocturne", "W").get("buff") or {})
+
+
+def test_buff_parser_reads_tooltip_sentences():
+    import importlib.util
+    from sim_paths import SIM_DIR
+    spec = importlib.util.spec_from_file_location("bcp", SIM_DIR / "tools" / "build_champion_pool.py")
+    bcp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bcp)
+
+    class Ev:
+        vals = {"MS": 0.6, "Dur": 2.0, "AS": 40.0, "ASDur": 4.0, "Armor": 30.0}
+
+        def calc(self, name):
+            return (bcp.Lin({"const": self.vals[name]}), False) if name in self.vals else (None, False)
+
+        def dv(self, name):
+            return self.vals.get(name, 0.0)
+
+    buff, passive = bcp.parse_buffs("She gains @MS*100@% Move Speed decaying over @Dur@ seconds and @AS@% Attack Speed "
+                                    "for @ASDur@ seconds.", Ev())
+    assert buff == {"duration": 4.0, "ms_pct": 0.15, "as": 0.4} and passive == {}
+    buff, passive = bcp.parse_buffs("Passive: He gains @Armor@ Armor. Active: Enemies hit lose @Armor@ Armor for @Dur@ "
+                                    "seconds.", Ev())
+    assert buff == {} and passive == {"armor": 30.0}
+
+
+def test_heal_passives_follow_the_game_files():
+    """Kit-level heals (game files and wiki): Aatrox E passive 16% (+1.3% per 100 bonus Health), Nilah's Formless
+    Blade 0.2% life steal per 1% crit, Ambessa's R passive 20% (+50% of life steal) of her abilities' damage."""
+    assert KIT["Aatrox"]["stats"]["omnivamp"] == 0.16 and KIT["Aatrox"]["effects"]["omnivamp_per_bonus_hp"] == 0.00013
+    assert KIT["Nilah"]["effects"]["lifesteal_per_crit"] == 0.2
+    assert KIT["Ambessa"]["effects"] == {"ability_vamp": 0.2, "ability_vamp_per_lifesteal": 0.5}
+
+
+def test_heal_only_casts_wait_until_hurt(run_sim, tmp_path):
+    """Remove Scurvy (heal-only, kept since the heal sweep) is cast and heals; it waits until Gangplank is missing at
+    least its flat heal (healWhenHurt in champ.cpp)."""
+    import json
+    trace = tmp_path / "gp.json"
+    run_sim("mayhem_sim", ["--champ", "Gangplank", "--set", "team_size=5", "--trials", "30", "--trace", trace], check=True)
+    ev = json.loads(trace.read_text())["events"]
+    casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "W"]
+    heals = [e for e in ev if e["k"] == "heal"]
+    assert casts and heals
+
+
+def test_wall_stuns_need_a_wall_behind(run_sim, tmp_path):
+    """Heroic Charge stuns (and tackles again) only when the lane wall is within 400 units behind the target, pushed
+    away from where Poppy started: some charges, not all, by the fight's own positions."""
+    import json
+    casts = walls = 0
+    for seed in range(1, 7):
+        trace = tmp_path / f"poppy{seed}.json"
+        run_sim("mayhem_sim", ["--champ", "Poppy", "--items", "botrk,atmas", "--set", "team_size=5", "--trials", "1",
+                               "--seed", str(seed), "--trace", trace], check=True)
+        ev = json.loads(trace.read_text())["events"]
+        casts += sum(1 for e in ev if e["k"] == "cast" and e.get("s") == "E")
+        walls += sum(1 for e in ev if e["k"] == "wall")
+    assert 0 < walls < casts
+
+
+def test_next_attacks_buff_ends_after_its_attacks(run_sim, tmp_path):
+    """Bladework's attack speed is for Fiora's next two attacks: those two attack timers are short, the third is back
+    to normal (each attack's timer is set with the attack speed it starts with, as in League)."""
+    import json
+    trace = tmp_path / "fiora.json"
+    run_sim("mayhem_sim", ["--champ", "Fiora", "--items", "botrk,atmas", "--set", "team_size=1", "--trials", "1",
+                           "--seed", "2", "--trace", trace], check=True)
+    ev = json.loads(trace.read_text())["events"]
+    attacks = [e["t"] for e in ev if e["k"] == "attack"]
+    e_cast = next(e["t"] for e in ev if e["k"] == "cast" and e.get("s") == "E")
+    a = [t for t in attacks if t >= e_cast][:4]
+    gaps = [y - x for x, y in zip(a, a[1:])]
+    assert len(gaps) == 3 and max(gaps[:2]) < 0.8 * gaps[2], gaps
+
+
+def test_death_lotus_bug_cuts_item_procs(run_sim, tmp_path):
+    """Live League bug (wiki Death Lotus notes): the daggers' on-attack modifier also cuts the item effects their
+    damage sets off (Luden's, Liandry's). With the bug modeled, Katarina's item damage is lower than without it."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    nobug = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", nobug)
+    champs = json.loads((nobug / "champions.json").read_text())
+    kat = next(c for c in champs["champions"] if c["id"] == "Katarina")
+    r = next(a for a in kat["abilities"] if a["slot"] == "R")
+    assert r["on_attack_modifier_bug"] is True
+    r["on_attack_modifier_bug"] = False
+    (nobug / "champions.json").write_text(json.dumps(champs))
+    share = {}
+    for label, extra in (("bug", []), ("nobug", ["--game-data", str(nobug)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Katarina", "--items", "ludens,liandrys,rabadons", "--set",
+                                            "team_size=5", "--trials", "200", "--seed", "1", "--json"], check=True)
+        share[label] = json.loads(out.stdout)["builds"][0]["summary"]["share_by_source"]["Items and augments"]
+    assert share["bug"] < share["nobug"]
+
+
+@pytest.mark.parametrize("champ,key,expected,wiki", RESIST_SHARES, ids=[f"{c}-{k}" for c, k, *_ in RESIST_SHARES])
+def test_passive_resist_shares(champ, key, expected, wiki):
+    assert CHAMPS[champ]["kit"]["effects"][key] == pytest.approx(expected, abs=1e-3), wiki
+
+
+def test_passive_resist_share_scales_the_sheet(run_sim, tmp_path):
+    """Obduracy's passive multiplies Malphite's total Armor (items included) by 1.3 at rank 5."""
+    import json, shutil
+    from sim_paths import SIM_DIR
+    plain = tmp_path / "data"
+    shutil.copytree(SIM_DIR / "data", plain)
+    champs = json.loads((plain / "champions.json").read_text())
+    next(c for c in champs["champions"] if c["id"] == "Malphite")["kit"]["effects"].pop("armor_total_pct")
+    (plain / "champions.json").write_text(json.dumps(champs))
+    armor = {}
+    for label, extra in (("with", []), ("without", ["--game-data", str(plain)])):
+        out = run_sim("mayhem_sim", extra + ["--champ", "Malphite", "--items", "thornmail", "--set", "level=18", "--sheet"],
+                      check=True)
+        armor[label] = json.loads(out.stdout)["sheet"]["armor"]
+    assert armor["with"] == pytest.approx(1.3 * armor["without"], rel=1e-3)

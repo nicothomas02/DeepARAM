@@ -217,6 +217,7 @@ struct View {
   bool in_game = false;
   std::vector<std::string> next;  // the plan's next items, by name
   std::string skill;              // the ability to level now, only when the usual order changed (skillCue)
+  std::string why;                // why the build switched (pivotLine), shown for a while after a switch and while dead
 };
 std::mutex g_view_mu;
 View g_view;
@@ -273,8 +274,13 @@ void worker() {
   Health health;
   auto next_health = std::chrono::steady_clock::now();
   bool was_in_game = false;
+  bool played = false;  // this game had this player in it (not a replay or spectating)
   auto last_seen = std::chrono::steady_clock::now();
   std::string last_next, last_key, taken = "[]";
+  std::string pivot;  // the current switch's line ("AP build: escAPADe"), empty while the usual build holds
+  auto pivot_until = std::chrono::steady_clock::now();
+  bool dead = false;
+  std::string last_sheet;  // level, items and augments of the last stat sheet logged
   const auto start = std::chrono::steady_clock::now();
   // The screen readers (apps/native/readers): augment offers, rerolls and picks, HUD icons, headliner, Tab (owner),
   // death recap and anvil text. Shadow mode only for now: they read and log, nothing is shown. They capture only
@@ -320,6 +326,7 @@ void worker() {
     else pending_flag = f.dump();  // flags live in a game's folder: the next game's
 #endif
   };
+  std::string stale_said;  // the served engine version last reported as newer than the built-in one
   auto choose_impl = [&]() {
     bool use = js_live && js_ver == native_ver && !native_bad;
     std::string detail, e3;
@@ -331,8 +338,32 @@ void worker() {
         return;
       }
     }
+    const bool was_native = host.native_on();
     host.set_native(use);
     log_impl(detail.empty() ? "" : ",\"check\":" + detail);
+    // The site's engine moved past the one built in (every engine merge does): JavaScript runs, right but heavier,
+    // until the overlay is rebuilt. Said once per served version, and flagged in the owner build, so the after-game
+    // check sees it.
+    if (!use && !native_bad && js_live && js_ver != native_ver && stale_said != js_ver) {
+      stale_said = js_ver;
+      PROCESS_MEMORY_COUNTERS pm{};
+      GetProcessMemoryInfo(GetCurrentProcess(), &pm, sizeof(pm));
+      char mb[32];
+      snprintf(mb, sizeof(mb), "%.1f", pm.WorkingSetSize / 1048576.0);
+      g_logs.line("app.jsonl", "\"engine_impl_switch\":{\"from\":" + jstr(was_native ? "native" : "js") +
+                                   ",\"to\":\"js\",\"native\":" + jstr(native_ver) + ",\"served\":" + jstr(js_ver) +
+                                   ",\"mem_mb\":" + mb + "}");
+#ifdef DEEPARAM_OWNER
+      nlohmann::json f = {
+          {"at", std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count()},
+          {"gameId", nullptr}, {"t", nullptr}, {"kind", "new_situation"}, {"what", "engine_stale"},
+          {"champ", ""}, {"augments", nlohmann::json::array()}, {"items", nlohmann::json::array()},
+          {"expected", native_ver}, {"seen", js_ver},
+          {"note", "the site's engine is newer than the overlay's built-in one; JavaScript runs until a rebuild"}};
+      if (was_in_game) g_logs.raw("flags.jsonl", f.dump());
+      else pending_flag = f.dump();
+#endif
+    }
   };
   while (!g_quit) {
     const auto now = std::chrono::steady_clock::now();
@@ -403,15 +434,20 @@ void worker() {
         g_logs.line("game.jsonl", "\"game\":\"start\"");
         if (screen) screen->set_game_dir(g_logs.dir().wstring());
         was_in_game = true;
+        played = false;
         last_next.clear();
         last_key.clear();
+        pivot.clear();
+        last_sheet.clear();
         host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
 #ifdef DEEPARAM_OWNER
         if (!pending_flag.empty()) g_logs.raw("flags.jsonl", pending_flag), pending_flag.clear();
 #endif
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
-      g_logs.line("game.jsonl", "\"game\":\"end\"");
+      // played false: liveGame found this player in no tick all game (a replay or spectating: activePlayer matches no
+      // allPlayers row), so game checks and the test-case miner can leave it out
+      g_logs.line("game.jsonl", std::string("\"game\":\"end\",\"played\":") + (played ? "true" : "false"));
       if (screen) {
         screen->on_live("");  // the game is over: the readers end theirs and go idle
         screen->set_game_dir(L"");
@@ -433,7 +469,8 @@ void worker() {
         for (auto id : screen->picked()) taken += (taken.size() > 1 ? "," : "") + std::to_string(id);
       taken += "]";
       k += taken;
-      replan = k != last_key || k.find("\"dead\":true") != std::string::npos;
+      dead = k.find("\"dead\":true") != std::string::npos;
+      replan = k != last_key || dead;
       last_key = k;
     }
     if (replan) {
@@ -451,7 +488,7 @@ void worker() {
       auto out = host.eval_json(
           "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
           " globalThis.__plan = p; return { next: (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''),"
-          " skill: skillCue(p, o.game, o.taken) }; })()",
+          " skill: skillCue(p, o.game, o.taken), why: pivotLine(p) }; })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
       const bool ran_native = host.native_on();
@@ -465,12 +502,23 @@ void worker() {
         }
       }
       v.in_game = true;
+      if (!played) {
+        // this player is in the game (a known champion or not): a replay or spectating has no activePlayer row
+        auto me = host.eval_json("!!liveGame(live, 0, [], null)", &err);
+        played = me && *me == "true";
+      }
       if (out && *out != "null") {
         auto o = nlohmann::json::parse(*out, nullptr, false);
         if (o.is_object()) {
           for (const auto& n : o.value("next", nlohmann::json::array()))
             if (n.is_string()) v.next.push_back(n.get<std::string>());
           if (o.contains("skill") && o["skill"].is_string()) v.skill = o["skill"].get<std::string>();
+          // a new switch shows its reason for 20 s (then again on each death), so it's seen without staying on screen
+          const std::string w = o.contains("why") && o["why"].is_string() ? o["why"].get<std::string>() : "";
+          if (w != pivot) {
+            pivot = w;
+            pivot_until = std::chrono::steady_clock::now() + std::chrono::seconds(20);
+          }
         }
       }
       char ms[96];
@@ -482,6 +530,19 @@ void worker() {
                                      (next != last_next ? ",\"next\":" + next : ""));
       last_next = next;
 #ifdef DEEPARAM_OWNER
+      // Owner build: the game's own stat sheet each time level, items or augments change, so the simulator's stats
+      // can be checked against the game's (interactions thread, 2026-11-30). One line per change, append only.
+      if (auto sh = host.eval_json("statSheet(live, " + taken + ")", &err); sh && *sh != "null") {
+        auto j = nlohmann::json::parse(*sh, nullptr, false);
+        if (j.is_object()) {
+          const std::string sig = j.value("sig", "");
+          if (sig != last_sheet) {
+            last_sheet = sig;
+            j.erase("sig");
+            g_logs.line("stats.jsonl", j.dump().substr(1, j.dump().size() - 2));
+          }
+        }
+      }
       // Owner build: situations the test set hasn't seen, one JSON line each, for the test-case miner (DeepARAM-PC
       // tools/replay/mine.py overlay_flags). Same tick as the plan, append only.
       auto fl = host.eval_json("liveFlags(liveGame(live, " + std::to_string(t) +
@@ -505,9 +566,10 @@ void worker() {
       v = g_view;  // nothing the plan reads changed: keep what's shown
       v.in_game = true;
     }
+    v.why = v.in_game && !pivot.empty() && (dead || std::chrono::steady_clock::now() < pivot_until) ? pivot : "";
     {
       std::lock_guard<std::mutex> lk(g_view_mu);
-      if (v.in_game != g_view.in_game || v.next != g_view.next || v.skill != g_view.skill) {
+      if (v.in_game != g_view.in_game || v.next != g_view.next || v.skill != g_view.skill || v.why != g_view.why) {
         g_view = v;
         g_changed = true;
       }
@@ -667,7 +729,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
       ImGui_ImplDX11_NewFrame();
       ImGui_ImplWin32_NewFrame();
       ImGui::NewFrame();
-      if (!v.next.empty() || !v.skill.empty()) {
+      if (!v.next.empty() || !v.skill.empty() || !v.why.empty()) {
         const float w = static_cast<float>(r.right - r.left);
         ImGui::SetNextWindowPos(ImVec2(w - 16.0f, 16.0f), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
         ImGui::SetNextWindowBgAlpha(0.6f);
@@ -676,6 +738,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
                          ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
         // the ability to level, only when the build, an augment, a split or the Archmage route changed the usual order
         // (Nico 2026-11-30); a highlight, never an input
+        // why the build switched (Nico 2026-11-30: one line, the pivot is the hardest part to trust)
+        if (!v.why.empty()) ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.35f, 1.0f), "%s", v.why.c_str());
         if (!v.skill.empty()) ImGui::TextColored(ImVec4(0.35f, 0.7f, 1.0f, 1.0f), "Level %s", v.skill.c_str());
         if (!v.next.empty()) ImGui::TextUnformatted("Next");
         for (const auto& n : v.next) ImGui::TextUnformatted(n.c_str());

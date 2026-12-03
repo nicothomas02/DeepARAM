@@ -1,5 +1,5 @@
 {
- "_note": "Which champion passives deal damage in the simulator and when, on top of the damage numbers read from each passive's tooltip. trigger: attack (every Nth attack), ability (every Nth ability cast that hits), hit (attacks and ability hits both count), after_ability (each cast grants `charges` empowered attacks, up to max_charges). every, cooldown, max_charges and below_hp take a number or the passive's own value name. per_target: the cooldown is per enemy. calcs: which of the tooltip's damage numbers count (default: all). mult: scales them (average stacks, uptime). aoe: also hits enemies near the target. Passives left out (allies, deaths, summons, stat-only) deal no damage here.",
+ "_note": "Which champion passives deal damage in the simulator and when, on top of the damage numbers read from each passive's tooltip. trigger: attack (every Nth attack), ability (every Nth ability cast that hits), hit (attacks and ability hits both count), after_ability (each cast grants `charges` empowered attacks, up to max_charges), pickup (each dagger picked up: the kit_passives dagger_* effects, Katarina). every, cooldown, max_charges and below_hp take a number or the passive's own value name. per_target: the cooldown is per enemy. calcs: which of the tooltip's damage numbers count (default: all). mult: scales them (average stacks, uptime). aoe: also hits enemies near the target. Passives left out (allies, deaths, summons, stat-only) deal no damage here.",
  "Aatrox": [
   {
    "trigger": "attack",
@@ -201,9 +201,7 @@
  ],
  "Katarina": [
   {
-   "trigger": "ability",
-   "every": 2,
-   "aoe": true
+   "trigger": "pickup"
   }
  ],
  "Kayle": [

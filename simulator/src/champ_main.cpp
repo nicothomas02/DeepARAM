@@ -244,15 +244,15 @@ bool writeTrace(const Library& lib, const ChampionKit& c, const Build& b, const 
 }
 
 std::string summaryJson(const Summary& s) {
-    char buf[768];
+    char buf[1024];
     std::snprintf(buf, sizeof buf,
                   "{\"mean_dps\": %.1f, \"ci95\": %.1f, \"p5\": %.1f, \"median\": %.1f, \"p95\": %.1f, "
                   "\"single_target_dps\": %.1f, \"kills_per_minute\": %.3f, \"survival_rate\": %.4f, "
                   "\"time_alive\": %.2f, \"damage_per_fight\": %.0f, \"damage_taken_per_s\": %.1f, \"dps_short_fight\": %.1f, \"dps_long_fight\": %.1f, "
-                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"share_by_source\": {",
+                  "\"damage_taken\": %.0f, \"damage_mitigated\": %.0f, \"healing\": %.0f, \"shielding\": %.0f, \"heal_shield_out\": %.0f, \"cc_seconds\": %.2f, \"cc_hard_seconds\": %.2f, \"ally_amp\": %.4f, \"ally_gain\": %.0f, \"share_by_source\": {",
                   s.meanDps, s.ci95, s.p5, s.median, s.p95, s.singleTargetDps, s.killsPerMinute, s.survivalRate,
                   s.meanTimeAlive, s.damagePerFight, s.damageTakenPerSec, s.shortDps, s.longDps, s.damageTaken, s.damageMitigated, s.healing,
-                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds);
+                  s.shielding, s.healShieldOut, s.ccSeconds, s.ccHardSeconds, s.allyAmp, s.allyGain);
     std::string out = buf;
     for (int i = 0; i < SrcCount; ++i) {
         std::snprintf(buf, sizeof buf, "%s\"%s\": %.4f", i ? ", " : "", kSourceNames[i], s.shareBySource[i]);
@@ -484,7 +484,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"team_size", sc.teamSizeRule > 0 ? sc.teamSizeRule : 5},
             {"enemy_damage_scale", 1}, {"cc_scale", 1}, {"cc_min", sc.ccMin}, {"cc_max", sc.ccMax},
             {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance},
-            {"retarget_delay", sc.retargetDelay}, {"fixed_target", 0}, {"target_hp", dummy[0]},
+            {"retarget_delay", sc.retargetDelay}, {"bonus_ad", 0}, {"bonus_ap", 0}, {"bonus_as", 0}, {"bonus_ah", 0}, {"bonus_onhit", 0}, {"enemy_items", -1}, {"start_mana", 1}, {"fixed_target", 0}, {"target_hp", dummy[0]},
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},
             {"stasis_hp", r.stasisHp}, {"stasis_react", r.stasisReact},

@@ -6,10 +6,9 @@ import { T } from "@/components/I18n";
 import { text } from "@/lib/content";
 import Pending from "@/components/Pending";
 import SimBuildsTable, { type SimBuild } from "@/components/SimBuildsTable";
-import SimLeaderboards, { type LeaderChecks, type LeaderRow } from "@/components/SimLeaderboards";
-import { simPieces } from "@/lib/highlights";
 import SimReplayEmbed from "@/components/SimReplayEmbed";
 import SubTabs from "@/components/SubTabs";
+import Link from "next/link";
 import { AccuracyTab, TuningTab } from "@/components/SimAnalysisTabs";
 import { itemPages } from "@/lib/item-pages";
 import type { Tuning, Validation } from "@/lib/sim-analysis";
@@ -30,7 +29,6 @@ type BestBuilds = {
 };
 
 const VIEWER = "simulator/viewer";
-const STATS = ["dps", "damage_taken", "damage_mitigated", "healing", "shielding", "ally_heal_shield", "cc_seconds"];
 
 export default function SimulatorPage() {
   if (!repoHas(`${VIEWER}/index.html`) && !repoHas("simulator/README.md")) {
@@ -70,23 +68,18 @@ export default function SimulatorPage() {
       content: <Embed src="/embed/simulator/team.html" title="Mayhem teamfight" minHeight={1100} />,
     });
   }
-  // Leaderboards: every champion with its players' most-played build (simulator/tools/build_sim_leaderboards.py).
-  const boards = readRepoJson<{ patch: string | null; checks: LeaderChecks; champions: (Record<string, number> & { champion: string; role: string; items: string[]; augments: string[] })[] }>(
-    `${VIEWER}/replay-data/leaderboards.json`,
-  );
-  if (boards) {
-    const { item, augment } = simPieces();
-    const rows: LeaderRow[] = boards.champions.map((c) => ({
-      champion: c.champion,
-      role: c.role,
-      stats: Object.fromEntries(STATS.map((k) => [k, Number(c[k] ?? 0)])),
-      items: c.items.map(item),
-      augments: c.augments.map(augment),
-    }));
+  // The leaderboards have their own page now (/simulator/leaderboards, a tab per stat); this tab keeps old links working.
+  if (repoHas(`${VIEWER}/replay-data/leaderboards.json`)) {
     tabs.push({
       id: "leaderboards",
       label: "Leaderboards",
-      content: <SimLeaderboards rows={rows} checks={boards.checks} patch={boards.patch} />,
+      content: (
+        <p className="subtab-note">
+          <Link href="/simulator/leaderboards">
+            <T ns="tables">Full leaderboard →</T>
+          </Link>
+        </p>
+      ),
     });
   }
   if (best) {

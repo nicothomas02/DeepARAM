@@ -1356,10 +1356,12 @@
     "trig_flat": 120,
     "trig_ap": 0.084,
     "trig_per_target": 1,
-    "trig_cd": 3
+    "trig_cd": 3,
+    "trig_mr_flat": 10,
+    "trig_mr_duration": 3
    },
    "confidence": "approx",
-   "note": "Hatefog (Mayhem 40 + 2.8% AP per second for 3 s) counted as one hit per target per 3 s on ultimate damage; its 10 MR reduction isn't counted"
+   "note": "Hatefog (Mayhem 40 + 2.8% AP per second for 3 s) counted as one hit per target per 3 s on ultimate damage, with its 10 Magic Resist cut on that target for 3 s (for you and your allies)"
   },
   "archangels": {
    "id": 3003,
@@ -1464,8 +1466,12 @@
     "ap": 65,
     "hp": 400
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "ability_slow": 0.3,
+    "ability_slow_duration": 1
+   },
+   "confidence": "approx",
+   "note": "Rimefrost: damaging abilities slow 30% for 1 s (client tooltip 16.23); counted for enemy movement and crowd control"
   },
   "rocketbelt": {
    "id": 3152,
@@ -1833,7 +1839,7 @@
     "magic_amp": 0.12
    },
    "confidence": "approx",
-   "note": "Abyssal Mask's Unmake: enemies near you take 12% more magic damage (from you only)"
+   "note": "Abyssal Mask's Unmake: enemies near you take 12% more magic damage (from anyone; your allies' share is ally_amp)"
   },
   "mercurial_scimitar": {
    "id": 3139,
@@ -2180,7 +2186,10 @@
     "mana_regen": 1.25
    },
    "effects": {
-    "heal_shield_power": 0.1
+    "heal_shield_power": 0.1,
+    "rapids_ap": 40,
+    "rapids_ah": 15,
+    "rapids_duration": 6
    },
    "confidence": "verified"
   },
