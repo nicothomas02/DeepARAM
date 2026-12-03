@@ -105,7 +105,7 @@ def predict(champion, role, with_results, without_results, cal=None):
     floor = cal.get("scale_floor", 0)
     scale = cal["scales"].get(champion) or {m: max(abs(o[m]), floor * typical.get(m, 0), 1e-9) for m in RESULTS}
     beta = cal["roles"][role]["beta"]
-    raw = sum(beta[m] * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
+    raw = sum(beta.get(m, 0.0) * x for m, x in zip(RESULTS, change(w, o, scale, cal.get("clip"))))
     return raw * cal["champion_multiplier"].get(champion, 1.0)
 
 
