@@ -69,12 +69,12 @@ class Game:
         return f"{self.gd}/champion-icons/{champ_id}.png"
 
     def item(self, iid):
-        """Item stats and data values, with ARAM then Mayhem (Kiwi) overrides applied. None if missing."""
+        """Item stats and data values, with Mayhem's (Kiwi) overrides applied (regular ARAM's don't reach Mayhem). None if missing."""
         b, s = self.items_bin.get(f"Items/{iid}"), self.items_summary.get(iid)
         if not b or not s:
             return None
         dv = {d["mName"]: d["mValue"] for d in b.get("mDataValues", []) if "mValue" in d}
-        for mode in ("ARAM", "Kiwi"):
+        for mode in ("Kiwi",):
             for d in (b.get("DataValuesModeOverride") or {}).get(mode, {}).get("DataValues", []):
                 dv[d["mName"]] = d["mValue"]
         return {
