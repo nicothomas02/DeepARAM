@@ -736,10 +736,21 @@
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
   const rankAugments = (d, ck, taken, tier) => E.rankAugments(d, ck, taken, { seen: [...seen], tier, headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], ...kdaPicks() });
-  /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string }} */
+  /** @param {CompPicks} d @param {CompRanked[]} all @param {CompOffered[]} offered @param {number[]} taken @returns {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
   function rerollAdvice(d, all, offered, taken) {
     const a = E.rerollAdvice(d, all, offered, taken, { seen: [...seen], rerolled: [...rerolled], headliner: /** @type {string | undefined} */ (game?.headliner), items: game?.items ?? [], champ: game?.champ, ...kdaPicks() });
     if (!a) return { html: "", card: null };
+    // rerollAll (engine): one call per card on offer: "reroll" (free: the best card stays either way), "take" or "done".
+    // Two cards about even: the tie-break card is the Take and the other one is a free reroll (Nico 2026-12-03: "if two
+    // augments are about even, should spend reroll").
+    if (a.cards) {
+      const rr = Object.entries(a.cards).filter(([, c]) => c === "reroll").map(([id]) => Number(id));
+      const best = d.augments[a.best]?.[0] ?? `#${a.best}`;
+      const html = rr.length
+        ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll ${rr.length > 1 ? `the ${rr.length} marked cards` : "the marked card"} first, then take ${esc(best)}</div>`
+        : `<div class="cue green" title="${esc(`No reroll left that can help: take ${best}.`)}">${ico("check")} Take ${esc(best)}, no reroll</div>`;
+      return { html, card: a.action === "reroll" ? a.card : null, cards: a.cards, best: a.best, why: `Free reroll: you keep ${best} either way, and the new card may beat it.` };
+    }
     // In game only a glance (Nico 2026-11-24: a few seconds per alt-tab): the cue, with the reason on hover.
     /** @param {number} id */
     const plain = (id) => d.augments[id]?.[0] ?? `#${id}`;
@@ -908,7 +919,10 @@
     /** @type {CompOffered[]} */
     const offered = onOffer.length ? [...ranked.filter((a) => onOffer.includes(a.id)), ...onOffer.filter((id) => !ranked.some((a) => a.id === id)).map((id) => ({ id, boost: null, deep: -1, mate: null, combo: null, potential: 0 }))] : [];
     if (offered.length) appCall = offered[0].id;
+    /** @type {{ html: string, card: number | null, why?: string, cards?: Record<number, string>, best?: number }} */
     const advice = offered.length >= 2 ? rerollAdvice(d, ranked, offered, taken) : { html: "", card: null };
+    // the review's "Followed the app" compares with the card that says Take (a near tie's tie-break card)
+    if (advice.best != null && offered.some((o) => o.id === advice.best)) appCall = advice.best;
     // Cards within noise of the best: highlighted too, "either is fine".
     const ties = offered.length >= 2 && offered.every((a) => typeof a.score === "number") ? E.nearTies(d, ck, /** @type {CompRanked[]} */ (offered)) : []; // every card has a score here
     // Can't decide between them: more combo potential, else the less common pick (Nico 2026-11-24).
@@ -940,8 +954,12 @@
       const [tag, tone, why] = reason(a);
       const pick = tb && tb.id === a.id ? `Can't decide? This one: ${tb.why}` : "";
       const hover = [why, pick, whatItDoes("augments", Number(a.id))].filter(Boolean).join("\n");
-      const take = i === 0 || ties.includes(a.id);
-      const badge = advice.card === a.id ? `<span class="badge blue" title="${esc(advice.why ?? "")}">${ico("reroll")} Reroll</span>` : take ? `<span class="badge green">${ico(ties.length ? "approx" : "check")} Take</span>` : "";
+      // One clear call per card (Nico 2026-12-03: the reroll UI must say what to do): with the engine's per-card
+      // advice, the card to take says Take and every card worth rerolling says Reroll, near ties included.
+      const per = advice.cards?.[a.id];
+      const take = advice.cards ? per === "take" || (per !== "reroll" && advice.best === a.id) : i === 0 || ties.includes(a.id);
+      const badge = per === "reroll" || (!advice.cards && advice.card === a.id) ? `<span class="badge blue" title="${esc(advice.why ?? "")}">${ico("reroll")} Reroll</span>`
+        : take ? `<span class="badge green">${ico(ties.length && !advice.cards ? "approx" : "check")} Take</span>` : "";
       // The engine scores in points (row score × 100).
       const gd = typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : -1;
       return `
@@ -971,7 +989,7 @@
     // Narrow window: the cards go first while they're up (most important on top).
     document.querySelector(".cols")?.classList.toggle("offer-up", offered.length > 0);
     box.innerHTML = `${took}
-      ${offered.length ? `<div class="offer">${ties.length ? `<div class="cue gold" title="The highlighted cards are within noise of each other.${tb ? " The star breaks the tie (hover it)." : ""}">${ico("approx")} Either${tb ? ` · ${augIco(tb.id)}${esc(name(tb.id))}` : ""}</div>` : ""}${offered.map(card).join("")}${advice.html}</div>` : ""}`;
+      ${offered.length ? `<div class="offer">${ties.length && !advice.cards ? `<div class="cue gold" title="The highlighted cards are within noise of each other.${tb ? " The star breaks the tie (hover it)." : ""}">${ico("approx")} Either${tb ? ` · ${augIco(tb.id)}${esc(name(tb.id))}` : ""}</div>` : ""}${offered.map(card).join("")}${advice.html}</div>` : ""}`;
     const rows = document.getElementById("bestRows"), head = document.getElementById("bestHead");
     if (rows) {
       const tierName = tiers.size === 1 ? `${[...tiers][0]} ` : "";
