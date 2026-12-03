@@ -2173,6 +2173,10 @@ Val PlanRun::target(double id, const RefSet& taken0, bool aug, const Ids& by) {
   if (clashP.nullish())
     for (const Val& p : path) if (rules.clash(iid(p), id)) { clashP = p; break; }
   if (clashP.truthy()) return clashP;
+  // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
+  // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots)
+  if (bootIds.has(id))
+    for (const Val& p : path) if (TIER1_BOOTS.has(iid(p)) && !taken0.has(p)) return p;
   Val sub;
   for (const Val& p : unbought) if (rules.substitute(iid(p), id)) { sub = p; break; }
   if (sub.truthy()) {
@@ -2654,8 +2658,11 @@ void PlanRun::shop_tips() {
 
 // Sell pushback (sellMismatch): exactly one finished item of the other damage type than the champion's own build.
 void PlanRun::sell_mismatch() {
+  // The path drop doesn't wait on other sell tips either: an inventory-full tip had skipped it (archive check 2026-12-01);
+  // only the new sell tip itself waits on them
+  bool sellTipBefore = false;
+  for (const Val& t : tips) if (t.get("kind").is_str() && t.get("kind").str() == "sell") { sellTipBefore = true; break; }
   if (!(rule("sellMismatch") && k.truthy() && !next.empty() && next[0].truthy() && !picked.get("style").truthy())) return;
-  for (const Val& t : tips) if (t.get("kind").is_str() && t.get("kind").str() == "sell") return;
   // the champion's type only when every build style's core agrees
   std::vector<std::string> own0;
   {
@@ -2727,7 +2734,7 @@ void PlanRun::sell_mismatch() {
   const double costN = recipe(iid(next[0])).get(1).num_or(INF);
   if (!(!type.empty() && !converts && off.size() == 1 && pure(iid(next[0])) != pure(off[0]) && !bootIds.has(iid(next[0])))) return;
   applied("sellMismatch");
-  if (game.get("gold").num_or(0) + js::math_round(cost(off[0]) * 0.7) >= costN) {
+  if (!sellTipBefore && game.get("gold").num_or(0) + js::math_round(cost(off[0]) * 0.7) >= costN) {
     tips.push_back(Val::obj({{"rank", Val(2)},
                              {"kind", Val("sell")},
                              {"item", Val(off[0])},
@@ -2810,6 +2817,12 @@ Val PlanRun::result() {
       for (const Val& r : each(picks.get("champions").get(*ck))) pool.add(r.get(0).num());
     bp = breakpoints(js::coalesce(game.get("enemies"), Val::arr()), game.get("level").num_or(18), magic, known, pool);
     for (const Val& b : each(bp)) if (b.get("passed").truthy()) { applied("breakpoints"); break; }
+  }
+  // again after the swaps and sell tips: one of them can take the moved pen item out of the path (archive check 2026-12-01)
+  if (used.has("penSecond")) {
+    bool inP = false;
+    for (const Val& it : path) if (num_eq(penNow.get("id"), owned_id(iid(it)))) { inP = true; break; }
+    if (!inP) used.erase("penSecond");
   }
   Arr heldPath;
   for (const Val& it : path) heldPath.push_back(held_form(it, gitems, k));
