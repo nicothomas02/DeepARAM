@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.64";
+export const ENGINE_VERSION = "1.4.65";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -2968,6 +2968,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
     const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
     if (clash) return clash;
+    // boots for the plain Boots you hold (tier 1, a part of every boots, so no clash): they're what the swap upgrades,
+    // not the last open legendary (archive check 2026-12-01: Mercury's Treads took Rylai's place next to held Boots
+    // in 52 moments, so the path held two boots)
+    if (bootIds.has(id)) { const t1 = path.find((p) => TIER1_BOOTS.has(itemId(p.icon)) && !taken0.has(p)); if (t1) return t1; }
     const sub = unbought.find((p) => rules.substitute(itemId(p.icon), id));
     if (sub) { applied("substitutes"); return sub; }
     // the open item your augments pull out of the build the most (holders finish it less often), if any
@@ -3204,7 +3208,10 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   }
   // Sell pushback (sellMismatch): exactly one finished item of the other damage type than the champion's own build,
   // and selling it (70%) plus your gold buys the next path item now.
-  if (RULES.sellMismatch.on && k && next[0] && !picked.style && !tips.some((t) => t.kind === "sell")) {
+  // The path drop doesn't wait on other sell tips either: an inventory-full tip (which needs the gold for the next
+  // item) had skipped it, so 2,000 more gold put the off-type item back (archive check 2026-12-01, 15 moments).
+  const sellTipBefore = tips.some((t) => t.kind === "sell");
+  if (RULES.sellMismatch.on && k && next[0] && !picked.style) {
     const pure = (id: number) => { const t = k.items[String(id)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
     // the champion's type only when every build style's core agrees (Volibear's Riftmaker builds make him neither)
     const cores = [champ0?.items ?? [], ...(champ0?.builds ?? []).map((b) => b.items ?? [])];
@@ -3243,7 +3250,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     // inventory tip has the same rule): boots don't replace the item's damage
     if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
       applied("sellMismatch");
-      if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+      if (!sellTipBefore && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
         tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
         applied("sellMismatch");
       }
@@ -3293,6 +3300,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (list.some((b) => b.passed)) applied("breakpoints");
     return list;
   })();
+  // again after the swaps and sell tips: one of them can take the moved pen item out of the path (counterInCore's
+  // Thornmail "Instead of Void Staff"), and then the rule didn't shape what the player sees (archive check 2026-12-01)
+  if (used.has("penSecond") && !path.some((it) => ownedId(itemId(it.icon)) === penNow?.id)) used.delete("penSecond");
   return {
     path: path.map((it) => heldForm(it, game.items, k)),
     // sellMismatch can take an item out of the core

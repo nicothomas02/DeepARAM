@@ -1559,9 +1559,14 @@
     if (!spec || !norm) return null;
     /** @param {string} k */
     const z = (k) => { const [m, sd] = norm.stats?.[k] ?? [0, 0]; return sd > 0 ? (row[k] - m) / sd : 0; };
-    const stats = spec.filter(([k]) => k !== "win").map(([k, sign]) => ({ stat: k, label: rs.labels?.[k] ?? k, z: sign * z(k), you: row[k], typical: norm.stats?.[k]?.[0] }));
+    // Healing stats only for champions whose typical player heals allies (2+ units healed a game): on Shaco, Zeri or
+    // Blitzcrank the "support" score's healing lines compared self-heals and said nothing useful (Nico 2026-12-03:
+    // enchanter stats shown after a game where they don't fit). The score keeps its other stats.
+    const heals = (norm.stats?.units_healed?.[0] ?? 0) >= 2;
+    const use = spec.filter(([k]) => heals || (k !== "heal_share" && k !== "units_healed"));
+    const stats = use.filter(([k]) => k !== "win").map(([k, sign]) => ({ stat: k, label: rs.labels?.[k] ?? k, z: sign * z(k), you: row[k], typical: norm.stats?.[k]?.[0] }));
     stats.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
-    return { z: spec.reduce((t, [k, sign]) => t + sign * z(k), 0) / spec.length, players: norm.n, pooled, stats };
+    return { z: use.reduce((t, [k, sign]) => t + sign * z(k), 0) / use.length, players: norm.n, pooled, stats };
   };
   window.whatMattered = async (g, pid) => {
     try {
