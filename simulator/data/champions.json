@@ -16037,10 +16037,6 @@
     "stats": {
      "as": 0.3
     }
-   },
-   "death": {
-    "act": 2.5,
-    "needs_r": true
    }
   },
   {
@@ -33996,10 +33992,6 @@
     "effects": {
      "armor_total_pct": 0.1
     }
-   },
-   "death": {
-    "act": 2.5,
-    "needs_r": true
    }
   },
   {

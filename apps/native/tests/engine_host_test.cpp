@@ -63,6 +63,18 @@ int main() {
           R"("enemies":[{"champ":"Jinx","items":[3031],"level":8}],"allies":[{"champ":"Leona","items":[],"level":6}],)"
           R"("gold":812.5,"stats":[0.25,1.1,10],"skills":[3,1,1,1],"offer":[1001],"headliner":"kda","live":null})");
     if (lg) std::fprintf(stderr, "%s\n", lg->c_str());
+    // a replay or spectating: activePlayer matches no allPlayers row, so no game for the overlay (game.jsonl
+    // "played":false)
+    {
+      std::string e2;
+      CHECK(host.set_global_json("spect", R"({"activePlayer":{"riotId":"Viewer#NA1"},"allPlayers":[)"
+                                          R"({"riotId":"Foe#NA1","team":"CHAOS","level":8,)"
+                                          R"("rawChampionName":"game_character_displayname_Jinx","items":[]}]})", &e2));
+      auto none = host.eval_json("!!liveGame(spect, 0, [], null)", &e2);
+      CHECK(none && *none == "false");
+      auto me = host.eval_json("!!liveGame(live, 0, [], null)", &e2);
+      CHECK(me && *me == "true");
+    }
     // the re-plan key ignores the clock, gold and score
     auto k1 = host.eval_json("liveKey(live)", &err);
     CHECK(host.eval_json("(live.activePlayer.currentGold = 2000, live.allPlayers[0].scores.kills = 9, 0)", &err));

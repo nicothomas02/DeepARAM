@@ -1,0 +1,478 @@
+{
+ "_note": "Built by tools/build_targetability.py (League wiki rules on untargetability, stasis, invulnerability and stealth; durations from the champion bins at the level-18 rank where the client has them). Loaded onto each kit's ability by its slot; README.md, Targetability.",
+ "patch": "16.23",
+ "states": {
+  "untargetable": "no new attack, spell or area can target or hit it; damage over time keeps going; targeted missiles already flying at it are destroyed unless keeps_missiles",
+  "stasis": "untargetable and invulnerable, and it can't act",
+  "invulnerable": "takes no damage, but can still be targeted (enemy spells are spent on it)",
+  "invisible": "attacks and targeted spells can't be started on it; skillshots and areas still hit it where it is; attacking or casting breaks it unless kept",
+  "camouflage": "invisible to enemy champions farther than its detection radius"
+ },
+ "abilities": {
+  "Akali": {
+   "W": {
+    "spell": "AkaliW",
+    "state": "invisible",
+    "duration": 7.0,
+    "regain": 0.625,
+    "starts": "cast",
+    "breaks_at": "start",
+    "values": [
+     "BaseDuration"
+    ],
+    "source": "wiki",
+    "why": "Twilight Shroud: invisible in the shroud for BaseDuration; declaring an attack or casting breaks it and keeps her out for 0.625 s from level 16 (League wiki). ASSUMED she stays in the shroud"
+   }
+  },
+  "Aurora": {
+   "W": {
+    "spell": "AuroraW",
+    "state": "invisible",
+    "duration": 1.6,
+    "starts": "cast",
+    "breaks_at": "end",
+    "values": [
+     "InvisDuration"
+    ],
+    "source": "client",
+    "why": "Across the Veil: invisible for InvisDuration once the dash ends (tooltip, League wiki)"
+   }
+  },
+  "Camille": {
+   "R": {
+    "spell": "CamilleR",
+    "state": "untargetable",
+    "duration": 0.5,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "The Hextech Ultimatum: untargetable for the 0.5 s leap (League wiki)"
+   }
+  },
+  "Ekko": {
+   "R": {
+    "spell": "EkkoR",
+    "state": "stasis",
+    "duration": 0.75,
+    "starts": "cast_start",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Chronobreak: stasis from the start of the 0.25 s cast through the 0.5 s dash back (League wiki)"
+   }
+  },
+  "Evelynn": {
+   "R": {
+    "spell": "EvelynnR",
+    "state": "untargetable",
+    "duration": 0.5,
+    "starts": "cast_start",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Last Caress: untargetable from the start of the cast until she blinks back 0.5 s later (League wiki)"
+   }
+  },
+  "Fizz": {
+   "E": {
+    "spell": "FizzE",
+    "state": "untargetable",
+    "duration": 1.25,
+    "starts": "cast_start",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Playful: untargetable from the dash through the 0.75 s balance on the trident and the 0.5 s hop off (League wiki; the tooltip's 0.75 s is the balance alone)"
+   }
+  },
+  "Galio": {
+   "R": {
+    "spell": "GalioR",
+    "state": "untargetable",
+    "duration": 1.0,
+    "delay": 1.25,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Hero's Entrance: untargetable for the 0.8 s leap and 0.2 s dash after 1.25 s of channel (League wiki)"
+   }
+  },
+  "Gwen": {
+   "W": {
+    "spell": "GwenW",
+    "state": "untargetable",
+    "duration": 4.0,
+    "inside": 370.0,
+    "starts": "cast",
+    "values": [
+     "ZoneDuration",
+     "ZoneRadius"
+    ],
+    "source": "client",
+    "why": "Hallowed Mist: untargetable to enemies outside the mist for ZoneDuration; those inside it (ZoneRadius) can target her (tooltip, League wiki). ASSUMED she stays in it: the recast moves it to her"
+   }
+  },
+  "Kayle": {
+   "R": {
+    "spell": "KayleR",
+    "state": "invulnerable",
+    "duration": 2.5,
+    "starts": "cast_start",
+    "use": "low",
+    "values": [
+     "InvulnDuration"
+    ],
+    "source": "client",
+    "why": "Divine Judgment on herself: invulnerable for InvulnDuration from the start of the cast (tooltip, League wiki); held for low Health like Zhonya's"
+   }
+  },
+  "Kayn": {
+   "R": {
+    "spell": "KaynR",
+    "state": "untargetable",
+    "duration": 2.75,
+    "starts": "cast",
+    "acts": false,
+    "values": [
+     "InfestDuration"
+    ],
+    "source": "client",
+    "why": "Umbral Trespass: vanishes for the 0.25 s dash and stays inside the target for InfestDuration (League wiki); he can leave after 0.5 s, the full stay is ASSUMED"
+   }
+  },
+  "Khazix": {
+   "R": {
+    "spell": "KhazixR",
+    "state": "invisible",
+    "duration": 1.25,
+    "starts": "cast",
+    "breaks_at": "end",
+    "values": [
+     "StealthDuration"
+    ],
+    "source": "client",
+    "why": "Void Assault: invisible for StealthDuration (the evolved 2 s is not modeled); attacks break it at the end of the wind-up (League wiki)"
+   }
+  },
+  "Lissandra": {
+   "R": {
+    "spell": "LissandraR",
+    "state": "stasis",
+    "duration": 2.5,
+    "starts": "cast",
+    "use": "low_self",
+    "acts": false,
+    "values": [
+     "SelfCastDuration"
+    ],
+    "source": "client",
+    "why": "Frozen Tomb on herself: stasis for SelfCastDuration (tooltip); her heal over it is not modeled"
+   }
+  },
+  "Maokai": {
+   "W": {
+    "spell": "MaokaiW",
+    "state": "untargetable",
+    "duration": 0.35,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "client",
+    "why": "Twisted Advance: untargetable while dashing to the target, 525 range at 1500 speed (kit geometry)"
+   }
+  },
+  "MasterYi": {
+   "Q": {
+    "spell": "AlphaStrike",
+    "state": "untargetable",
+    "duration": 0.94,
+    "starts": "cast_start",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Alpha Strike: vanishes for four marks 0.2 s apart and reappears; able to act 1.087 s after the cast starts with four bounces, 0.15 s after reappearing (League wiki)"
+   }
+  },
+  "MonkeyKing": {
+   "W": {
+    "spell": "MonkeyKingDecoy",
+    "state": "invisible",
+    "duration": 1.0,
+    "starts": "cast",
+    "breaks_at": "end",
+    "values": [
+     "StealthDuration"
+    ],
+    "source": "client",
+    "why": "Warrior Trickster: invisible for StealthDuration (tooltip); the clone is not modeled"
+   }
+  },
+  "Naafiri": {
+   "W": {
+    "spell": "NaafiriR",
+    "state": "untargetable",
+    "duration": 1.0,
+    "starts": "cast",
+    "values": [
+     "UntargetableDuration"
+    ],
+    "source": "client",
+    "why": "The Call of the Pack: untargetable and ghosted for the hunt's first second (tooltip)"
+   }
+  },
+  "Neeko": {
+   "W": {
+    "spell": "NeekoW",
+    "state": "invisible",
+    "duration": 0.5,
+    "starts": "cast",
+    "breaks_at": "start",
+    "values": [
+     "StealthDuration"
+    ],
+    "source": "client",
+    "why": "Shapesplitter: invisible for StealthDuration (tooltip); the clone is not modeled"
+   }
+  },
+  "Poppy": {
+   "R": {
+    "spell": "PoppyR",
+    "state": "untargetable",
+    "duration": "cc",
+    "on": "hit",
+    "keeps_missiles": true,
+    "values": [],
+    "source": "wiki",
+    "why": "Keeper's Verdict: enemies knocked back are untargetable while they fly, for the knock-up the kit carries; it doesn't destroy missiles already flying at them (League wiki)"
+   }
+  },
+  "Pyke": {
+   "W": {
+    "spell": "PykeW",
+    "state": "camouflage",
+    "duration": 5.0,
+    "detect": 600.0,
+    "starts": "cast",
+    "breaks_at": "end",
+    "values": [
+     "CamoDuration"
+    ],
+    "source": "client",
+    "why": "Ghostwater Dive: camouflaged for CamoDuration, seen by enemy champions within 600 (League wiki); attacking or casting ends it"
+   }
+  },
+  "RekSai": {
+   "R": {
+    "spell": "RekSaiR",
+    "state": "untargetable",
+    "duration": 0.9,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Void Rush: vanishes into the ground for 0.9 s after the cast time (League wiki)"
+   }
+  },
+  "Rengar": {
+   "R": {
+    "spell": "RengarR",
+    "state": "camouflage",
+    "duration": 18.0,
+    "delay": 2.0,
+    "detect": 750.0,
+    "starts": "cast",
+    "breaks_at": "start",
+    "values": [
+     "StealthDuration",
+     "FadeTime",
+     "SelfRevealRange"
+    ],
+    "source": "client",
+    "why": "Thrill of the Hunt: camouflaged after FadeTime for the rest of StealthDuration, seen within SelfRevealRange (the wiki says 710)"
+   }
+  },
+  "Shaco": {
+   "Q": {
+    "spell": "Deceive",
+    "state": "invisible",
+    "duration": 3.5,
+    "starts": "cast",
+    "breaks_at": "end",
+    "keep": "WR",
+    "values": [
+     "StealthDuration"
+    ],
+    "source": "client",
+    "why": "Deceive: invisible for StealthDuration; attacks (at the end of the wind-up) and Two-Shiv Poison break it, Jack in the Box and Hallucinate don't (tooltip, League wiki)"
+   },
+   "R": {
+    "spell": "HallucinateFull",
+    "state": "untargetable",
+    "duration": 0.5,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Hallucinate: vanishes for 0.5 seconds (League wiki)"
+   }
+  },
+  "Talon": {
+   "R": {
+    "spell": "TalonR",
+    "state": "invisible",
+    "duration": 2.5,
+    "starts": "cast",
+    "breaks_at": "end",
+    "values": [
+     "Duration"
+    ],
+    "source": "client",
+    "why": "Shadow Assault: invisible for Duration; attacking or casting breaks it (tooltip, League wiki)"
+   }
+  },
+  "Taric": {
+   "R": {
+    "spell": "TaricR",
+    "state": "invulnerable",
+    "duration": 2.5,
+    "delay": 2.5,
+    "starts": "cast",
+    "use": "low",
+    "values": [
+     "InvulnDuration",
+     "InitialDelay"
+    ],
+    "source": "client",
+    "why": "Cosmic Radiance: invulnerable for InvulnDuration after InitialDelay (tooltip); held for low Health like Zhonya's"
+   }
+  },
+  "Twitch": {
+   "Q": {
+    "spell": "TwitchHideInShadows",
+    "state": "camouflage",
+    "duration": 14.0,
+    "delay": 1.0,
+    "detect": 500.0,
+    "starts": "cast",
+    "breaks_at": "start",
+    "keep": "R",
+    "values": [
+     "StealthDuration",
+     "MaxFadeTime",
+     "StealthDetectionRange"
+    ],
+    "source": "wiki",
+    "why": "Ambush: camouflaged for StealthDuration after a MaxFadeTime delay, seen within StealthDetectionRange; attacking or casting Venom Cask or Contaminate ends it (League wiki)"
+   }
+  },
+  "Vayne": {
+   "Q": {
+    "spell": "VayneTumble",
+    "state": "invisible",
+    "duration": 1.0,
+    "window": 12.0,
+    "starts": "cast",
+    "breaks_at": "start",
+    "during": "R",
+    "values": [
+     "spell.R:TumbleStealthDuration",
+     "spell.R:BaseDuration"
+    ],
+    "source": "client",
+    "why": "Final Hour: each Tumble while it lasts makes Vayne invisible for TumbleStealthDuration (tooltip)"
+   }
+  },
+  "Viego": {
+   "E": {
+    "spell": "ViegoE",
+    "state": "camouflage",
+    "duration": 8.0,
+    "detect": 450.0,
+    "regain": 0.6,
+    "starts": "cast",
+    "breaks_at": "start",
+    "zone": "line",
+    "values": [
+     "MistDuration",
+     "CamoRadius",
+     "RestealthTime"
+    ],
+    "source": "client",
+    "why": "Harrowed Path: camouflaged in the Mist (MistDuration) while not attacking or casting, seen within CamoRadius, back RestealthTime after the last attack or cast (the wiki says 1 s)"
+   }
+  },
+  "Vladimir": {
+   "W": {
+    "spell": "VladimirSanguinePool",
+    "state": "untargetable",
+    "duration": 2.0,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "client",
+    "why": "Sanguine Pool: untargetable for 2 seconds, no attacks or abilities (tooltip, League wiki)"
+   }
+  },
+  "Xayah": {
+   "R": {
+    "spell": "XayahR",
+    "state": "untargetable",
+    "duration": 1.5,
+    "starts": "cast",
+    "acts": false,
+    "values": [],
+    "source": "client",
+    "why": "Featherstorm: untargetable for 1.5 seconds, no attacks or abilities (tooltip and League wiki; the bin's RUntargetable value is 1.25)"
+   }
+  },
+  "Zed": {
+   "R": {
+    "spell": "ZedR",
+    "state": "untargetable",
+    "duration": 0.95,
+    "starts": "cast_start",
+    "acts": false,
+    "values": [],
+    "source": "wiki",
+    "why": "Death Mark: untargetable for the 0.6 s delay and the 0.35 s dash (League wiki)"
+   }
+  }
+ },
+ "revives": {
+  "Zilean": {
+   "why": "Chronoshift: in resurrection for 3 seconds, invulnerable, untargetable and unable to act (League wiki)"
+  },
+  "Zac": {
+   "why": "Cell Division: untargetable while the bloblets reform (League wiki, Untargetability)"
+  },
+  "Zaahen": {
+   "why": "Cultivation of War: untargetable and invulnerable while it revives him (League wiki)"
+  }
+ },
+ "not_modeled": {
+  "Kaisa": {
+   "E": "the invisibility comes only once Supercharge evolves (100% bonus attack speed from items), and evolutions aren't modeled"
+  },
+  "Qiyana": {
+   "Q": "the invisibility comes only with the Brush element, and which element she holds isn't modeled"
+  },
+  "Naafiri": {
+   "E": "the Packmates' untargetability: Packmates aren't modeled",
+   "R": "the Packmates' untargetability: Packmates aren't modeled"
+  },
+  "Yuumi": {
+   "W": "already carried by the attached state (no attacks of her own; her ally's fight sets her damage taken)"
+  },
+  "Kalista": {
+   "R": "Fate's Call puts her ally in stasis, not herself; allies aren't modeled"
+  },
+  "Zilean": {
+   "R": "carried by his revive (a death cheat): down for the revive delay, untargetable and invulnerable"
+  },
+  "Bard": {
+   "R": "Tempered Fate isn't cast in the model (no damage, and its stasis on enemies needs the cast first)"
+  }
+ }
+}
