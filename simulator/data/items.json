@@ -1783,7 +1783,8 @@
    "effects": {
     "drain_bonus_hp": 0.03,
     "drain_cd": 4,
-    "drain_range": 650
+    "drain_range": 650,
+    "drain_heal": 2.5
    },
    "confidence": "approx"
   },

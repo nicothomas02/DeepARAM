@@ -1,0 +1,157 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import DataTable, { type Column, type Row } from "@/components/DataTable";
+import type { AugmentItemList } from "@/lib/augment-item-tiers";
+import { getParam, setParams } from "@/lib/url-state";
+import { useNames, useT } from "./I18n";
+
+// The Tier List's Augment items tab (?tab=augment-items, Nico 2026-11-30): pick an augment that changes what to build
+// (Apex Inventor first) and see its items ranked S to D by what the augment adds to them, simulated for the champions
+// who take it (lib/augment-item-tiers.ts). ?aug=<augment page slug> opens one; "By champion" (?aiview=champions) shows
+// each of those champions' own best items with it. Weapon of Destiny keeps its own list under Headliners.
+
+const pct = (n: number | null) => (n == null ? null : `${Math.round(n * 100)}%`);
+
+export default function AugmentItems({ lists }: { lists: AugmentItemList[] }) {
+  const t = useT("augment-items");
+  const names = useNames();
+  const [slug, setSlug] = useState(lists[0]?.slug ?? "");
+  const [view, setView] = useState<"items" | "champions">("items");
+  useEffect(() => {
+    const want = getParam("aug");
+    if (want && lists.some((l) => l.slug === want)) setSlug(want);
+    if (getParam("aiview") === "champions") setView("champions");
+  }, [lists]);
+  const list = lists.find((l) => l.slug === slug) ?? lists[0];
+  const pickAugment = (s: string) => {
+    setSlug(s);
+    setParams({ aug: s === lists[0]?.slug ? null : s, sort: null, q: null });
+  };
+  const pickView = (v: "items" | "champions") => {
+    setView(v);
+    setParams({ aiview: v === "champions" ? v : null, sort: null, q: null });
+  };
+
+  const scoreHelp = t(
+    "DeepScore rates each item from 0 to 100 against this augment's other items, where 50 is average: how much more the augment makes the item worth, simulated for the champions who take it. Tiers: S 70+, A 59+, B 44+, C 32+, D below.",
+  );
+  const columns: Column[] = [
+    { key: "tier", label: t("Tier"), format: "tier", sortKey: "rank", hint: scoreHelp },
+    { key: "name", label: t("Item"), format: "item", iconKey: "icon", hrefKey: "href" },
+    { key: "score", label: "DeepScore", format: "deepscore", sortKey: "rank", hint: scoreHelp },
+    {
+      key: "built",
+      label: t("Holders build it"),
+      format: "text",
+      sortKey: "builtN",
+      phone: "hide",
+      hint: t("Real games: the share of players with the augment who built the item, then the share of the same champions' players without it."),
+    },
+    {
+      key: "fits",
+      label: t("Fits"),
+      format: "pct",
+      phone: "hide",
+      hint: t("Share of the augment's games whose champion builds this kind of item, among the champions checked."),
+    },
+  ];
+  const rows: Row[] = useMemo(
+    () =>
+      (list?.items ?? []).map((i) => ({
+        id: i.id,
+        name: names("items", i.id, i.name),
+        icon: i.icon,
+        href: i.slug ? `/items/${i.slug}` : null,
+        tier: i.tier,
+        score: i.score,
+        rank: i.rank,
+        fits: i.fits,
+        built: i.built == null ? null : `${pct(i.built)} ${t("vs")} ${pct(i.base)}${i.confirmed ? " ✓" : ""}`,
+        builtN: i.built == null ? null : i.built - (i.base ?? 0),
+      })),
+    [list, names, t],
+  );
+  const championColumns: Column[] = [
+    { key: "champion", label: t("Champion"), format: "champion" },
+    { key: "items", label: t("Best items with it"), format: "items", iconKey: "icons", hrefKey: "hrefs", sortable: false },
+    { key: "share", label: t("Share of its games"), format: "pct", hint: t("This champion's share of the augment's games, among the champions checked.") },
+  ];
+  const championRows: Row[] = useMemo(
+    () =>
+      (list?.champions ?? []).map((c) => ({
+        champion: c.champion,
+        items: c.items.map((i) => names("items", i.id, i.name)).join("|"),
+        icons: c.items.map((i) => i.icon).join("|"),
+        hrefs: c.items.map((i) => (i.slug ? `/items/${i.slug}` : "")).join("|"),
+        share: c.share,
+      })),
+    [list, names],
+  );
+  if (!list) return null;
+
+  return (
+    <>
+      <div className="subtab-note helper-threats" role="group" aria-label={t("Augment")}>
+        <label className="ai-pick">
+          <span>{t("Augment")}</span>{" "}
+          <select value={list.slug ?? ""} onChange={(e) => pickAugment(e.target.value)}>
+            {lists.map((l) => (
+              <option key={l.id} value={l.slug ?? ""}>
+                {names("augments", l.id, l.name)}
+              </option>
+            ))}
+          </select>
+        </label>{" "}
+        {list.champions.length > 0 && (
+          <>
+            <button type="button" className="chip-toggle" aria-pressed={view === "items"} onClick={() => pickView("items")}>
+              {t("By item")}
+            </button>
+            <button type="button" className="chip-toggle" aria-pressed={view === "champions"} onClick={() => pickView("champions")}>
+              {t("By champion")}
+            </button>
+          </>
+        )}
+      </div>
+      <p className="patch-note subtab-note">
+        {t(
+          "The items {augment} makes better for the champions who take it, simulated: their usual build with and without each item, with and without the augment. ✓ marks items its holders really build far more often.",
+          { augment: names("augments", list.id, list.name) },
+        )}{" "}
+        {t("An item can also rank high by feeding the rest of the usual build.")}{" "}
+        {list.slug && (
+          <a className="inline-link" href={`/augments/${list.slug}`}>
+            {t("About the augment")}
+          </a>
+        )}
+      </p>
+      {view === "champions" ? (
+        <DataTable
+          key={`champions-${list.id}`}
+          columns={championColumns}
+          rows={championRows}
+          initialSort={{ key: "share", desc: true }}
+          searchKey="champion"
+          searchLabel={t("Find a champion")}
+          urlTab="augment-items"
+        />
+      ) : (
+        <DataTable
+          key={`items-${list.id}`}
+          columns={columns}
+          rows={rows}
+          initialSort={{ key: "rank", desc: true }}
+          searchKey="name"
+          searchLabel={t("Find an item")}
+          urlTab="augment-items"
+        />
+      )}
+      <p className="patch-note">
+        {t(
+          "Simulated estimates call the better of two options about 6 times in 10: use them to rank items, not to settle close calls. Real build shares are correlated with winning, not proof.",
+        )}
+      </p>
+    </>
+  );
+}

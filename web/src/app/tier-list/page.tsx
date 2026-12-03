@@ -49,6 +49,8 @@ import WeaponOfDestiny from "@/components/WeaponOfDestiny";
 import { bracketData } from "@/lib/brackets";
 import { destinyByChampion, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 import Pentakill from "@/components/Pentakill";
+import AugmentItems from "@/components/AugmentItems";
+import { augmentItemLists } from "@/lib/augment-item-tiers";
 import { pentakill } from "@/lib/pentakill";
 
 export const metadata: Metadata = pageMeta(
@@ -110,7 +112,7 @@ export default function TierListPage() {
       dead: num(r.avg_death_time),
       augs: r.augment_ids ?? "",
     }));
-  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[] }[] = [
+  const tabs: { id: string; label: string; content: React.ReactNode; lazy?: boolean; aliases?: string[]; more?: boolean }[] = [
     {
       id: "champions",
       label: "Champions",
@@ -304,10 +306,17 @@ export default function TierListPage() {
     });
   }
 
+  // Augment items (Nico 2026-11-30): the items each build-changing augment makes better, Apex Inventor first.
+  const augmentItems = augmentItemLists();
+  if (augmentItems.length) {
+    tabs.push({ id: "augment-items", label: "Augment items", lazy: true, content: <AugmentItems lists={augmentItems} /> });
+  }
+
+  // The smaller tabs sit in the row's More list (Nico 2026-11-30).
   // Fun builds (Nico 2026-11-30): off-meta playstyles whose best 5% of simulated matchups reach the usual build.
   const fun = funBuilds();
   if (fun.length) {
-    tabs.push({ id: "fun-builds", label: "Fun builds", lazy: true, content: <FunBuilds rows={fun} /> });
+    tabs.push({ id: "fun-builds", label: "Fun builds", lazy: true, more: true, content: <FunBuilds rows={fun} /> });
   }
 
   // Which Legendary item to make the Weapon of Destiny (gold augment), from real games with the augment (AramHex).
@@ -341,6 +350,7 @@ export default function TierListPage() {
       id: "headliners",
       label: "Headliners",
       lazy: true,
+      more: true,
       aliases: headliners.map((h) => h.id),
       content: <HeadlinersPanel views={headliners} />,
     });

@@ -120,5 +120,7 @@
  "Ranked by how often each champion's damage reaches enemies before they die in real games. Serpent's Fang counts AD champions only, and melee champions cut shields more (50% against 35%).": "Ordonat după cât de des daunele fiecărui campion ajung la inamici înainte să moară, în meciuri reale. Colțul șarpelui ia în calcul doar campionii cu daune fizice, iar campionii de corp la corp reduc mai mult scuturile (50% față de 35%).",
  "Add your teammates above to see who should build them.": "Adaugă-ți coechipierii mai sus ca să vezi cine ar trebui să le cumpere.",
  "Draw Your Sword makes a ranged champion count as melee.": "Scoate-ți sabia face ca un campion la distanță să conteze ca unul corp la corp.",
- "Fun builds": "Build-uri distractive"
+ "Fun builds": "Build-uri distractive",
+ "Augment items": "Obiecte de augmentări",
+ "More": "Mai mult"
 }
