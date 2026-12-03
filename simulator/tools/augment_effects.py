@@ -74,10 +74,7 @@ SPEC = {
     1027: {"effects": {"trig_on": DASH, "trig_cd": dv("PerwaveDamageCD"), "trig_type": PHYS,
                        "trig_around_me": dv("ExplosionRadius"), "trig_": calc("Damage")},
            "note": "the trail is taken to hit enemies near where the dash ends"},
-    # 1 s per target (Mayhem wiki text): the game files' 1.5 s Cooldown is Arena's. This was a hand fix in data/augments.json
-    # (#943) that a rebuild dropped, so the PBE file read 1.5 and the PBE build preview took it for a game change.
-    1029: {"effects": {"trig_on": ABILITY, "trig_cd": 1, "trig_per_target": 1, "trig_onhit": 1},
-           "note": "1 s per target (Mayhem wiki text); the 1.5 s in the game files is Arena's"},
+    1029: {"effects": {"trig_on": ABILITY, "trig_cd": dv("Cooldown"), "trig_per_target": 1, "trig_onhit": 1}},
     1036: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds"),
                        "trig_burn_ticks": dv("BleedDuration")},
            "note": "each attack's 5 s burn is dealt at once (its 5 ticks, one a second assumed, count for Infernal "
