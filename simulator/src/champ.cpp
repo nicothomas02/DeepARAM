@@ -625,6 +625,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamStagger = std::clamp(m["team_stagger"].asNumber(0.0), 0.0, 30.0);
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
+    lib.rules.ultUse = std::clamp(m["ult_use"].asNumber(1.0), 0.05, 1.0);
     if (const auto& pc = m["team_peel_champions"]; pc.isArray())
         for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
     if (const auto& tp = m["target_preference"]; tp.isObject())
@@ -1326,7 +1327,7 @@ private:
     // charges: when each stored charge runs out (trig_charges_max: casts store charges, each firing spends one).
     struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; std::vector<double> charges; };
     std::vector<Trig> trigs_;
-    std::vector<std::array<double, 2>> msBursts_;  // {ends at, move speed}: short move speed from spent charges
+    std::map<const Bag*, std::array<double, 2>> msBursts_;  // per effect {ends at, move speed}: short move speed from spent charges
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
     std::vector<Stack> stacks_;
@@ -1456,6 +1457,7 @@ private:
         else if (ms > 415) ms = 415 + 0.8 * (ms - 415);
         return ms;
     }
+    double msSum_ = 0;  // bonus move speed x seconds, for Result::bonusMs
     double msFlat_ = 335;  // base and flat bonus move speed, which share bonuses multiply
     double moveSpeed_ = 335, posClock_ = 0, nextPosAt_ = 0, busyUntil_ = 0, wantRange_ = 0;
     Rng moveRng_{1, 2};
@@ -2659,6 +2661,7 @@ private:
                 }
                 regainAt_ = -1;
             }
+            msSum_ += (effMs() - ch_.moveSpeed) * dt;
             moveEnemies(now, dt);
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
@@ -4665,9 +4668,11 @@ private:
             tr.charges.erase(tr.charges.begin());
             // The spent charge's move speed (Boom and the Bass: 75-150% decaying over 2 s), counted as half of it for
             // the whole time, the same total.
+            // A new one replaces the one still running.
             if (const double ms = get(f, "trig_charge_ms") * msFlat_ * 0.5; ms > 0) {
-                msBursts_.push_back({t_ + get(f, "trig_charge_ms_duration", 2), ms});
-                moveSpeed_ += ms;
+                auto& b = msBursts_[&f];
+                moveSpeed_ += ms - b[1];
+                b = {t_ + get(f, "trig_charge_ms_duration", 2), ms};
                 if (msToAs_ > 0) updateAs();
             }
         }
@@ -4781,10 +4786,10 @@ private:
     }
     void tickStacks() {
         expireItemBuffs();
-        for (size_t i = 0; i < msBursts_.size();) {
-            if (t_ < msBursts_[i][0]) { ++i; continue; }
-            moveSpeed_ -= msBursts_[i][1];
-            msBursts_.erase(msBursts_.begin() + static_cast<long>(i));
+        for (auto it = msBursts_.begin(); it != msBursts_.end();) {
+            if (t_ < it->second[0]) { ++it; continue; }
+            moveSpeed_ -= it->second[1];
+            it = msBursts_.erase(it);
             if (msToAs_ > 0) updateAs();
         }
         expireCenser();
@@ -5670,7 +5675,7 @@ Result Fight::run() {
             if (primary_ >= 0) castAbility(i, ct);
             castingR_ = false;
             castStack_[i] = {stackUid_, stackCount_};  // the stacks it used up
-            readyAt_[i] = t_ + cooldownOf(a);
+            readyAt_[i] = t_ + cooldownOf(a) / (a.slot == 'R' ? rules_.ultUse : 1.0);
             if (isChain(a) && ++chainCast_[i] < a.casts) {  // the next cast of the chain is up after the gap
                 readyAt_[i] = t_ + a.recastGap;
                 chainUntil_[i] = t_ + a.recastWindow;
@@ -5786,6 +5791,7 @@ Result Fight::run() {
     if (sc_.untilDeath && dead_) res_.duration = std::max(res_.timeAlive, 0.5);
     res_.exposure = exposureTime_ > 0 ? exposureSum_ / exposureTime_ : 0.0;
     res_.allyAmp = exposureTime_ > 0 ? allyAmpSum_ / exposureTime_ : 0.0;
+    { const double alive = dead_ ? res_.timeAlive : duration_; res_.bonusMs = alive > 0 ? msSum_ / alive : 0.0; }
     res_.allyGain += allyAmpSum_ * rules_.ally.nearby * rules_.ally.dps;  // your resist cuts, for the allies next to you
     if (trace_) {
         lastSelfAt_ = -1;
@@ -5863,6 +5869,7 @@ Summary summarize(const std::vector<Result>& results) {
         s.healShieldOut += r.healShieldOut;
         s.allyAmp += r.allyAmp;
         s.allyGain += r.allyGain;
+        s.bonusMs += r.bonusMs;
         total += r.totalDamage;
         for (int i = 0; i < SrcCount; ++i) s.shareBySource[i] += r.bySource[i];
         for (size_t i = 0; i < 3; ++i) s.shareByType[i] += r.byType[i];
@@ -5897,6 +5904,7 @@ Summary summarize(const std::vector<Result>& results) {
     s.healShieldOut /= n;
     s.allyAmp /= n;
     s.allyGain /= n;
+    s.bonusMs /= n;
     s.ccSeconds /= n;
     s.ccHardSeconds /= n;
     s.shortDps /= n;

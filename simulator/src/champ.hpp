@@ -418,6 +418,9 @@ struct Rules {
     // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
     // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
     double teamPeel = 0;
+    // ultUse (0.05-1): how often the ultimate is cast, as a share of what its cooldown allows; each cast's cooldown is
+    // stretched to cooldown / ultUse (players hold it for the right moment). Model key ult_use, 1 = on cooldown.
+    double ultUse = 1;
     std::vector<std::string> teamPeelIds;
 };
 
@@ -510,6 +513,7 @@ struct Result {
     double ccHard = 0;     // the same, weighted by strength: a stun 1, a root 0.75, a silence 0.5, a slow its amount
     double exposure = 0;  // share of the enemies' damage that could reach you, averaged over the fight
     double allyAmp = 0;   // how much more damage your allies deal because of your Armor/Magic Resist cuts, averaged over the fight
+    double bonusMs = 0;   // bonus move speed (after the soft caps) over the time alive, averaged
     double allyGain = 0;  // damage your allies gain from you: your resist cuts and Vulnerable marks and your buffs (Rules::ally)
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
@@ -584,6 +588,7 @@ struct Summary {
     double ccHardSeconds = 0;  // crowd control seconds weighted by strength (Result::ccHard)
     double allyAmp = 0;        // Result::allyAmp, averaged over fights
     double allyGain = 0;       // Result::allyGain, per fight
+    double bonusMs = 0;        // Result::bonusMs, averaged over fights
     // Short against long fights: damage per second over the first kShortFight and the first
     // kLongFight seconds from your first hit (going down early counts against both).
     double shortDps = 0, longDps = 0;
