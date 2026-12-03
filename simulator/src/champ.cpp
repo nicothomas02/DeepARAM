@@ -131,6 +131,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     const json::Value& s = c["stats"];
     k.hp = s["hp"].asNumber(k.hp);
     k.hpG = s["hp_per_level"].asNumber(k.hpG);
+    k.hpRegen = s["hp_regen"].asNumber(k.hpRegen);
+    k.hpRegenG = s["hp_regen_per_level"].asNumber(k.hpRegenG);
     k.armor = s["armor"].asNumber(k.armor);
     k.armorG = s["armor_per_level"].asNumber(k.armorG);
     k.mr = s["mr"].asNumber(k.mr);
@@ -1336,6 +1338,8 @@ private:
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    double hpRegen_ = 0, regenNext_ = 0.5;  // health regeneration per second, and the next 0.5 s regen tick
+    double lastHurt_ = -1e9;  // when champion damage last reached you (Warmog's Heart waits for a quiet spell)
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
     // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
     std::vector<std::array<double, 2>> conduitCuts_;
@@ -1758,6 +1762,9 @@ private:
             manaRegen_ = ch_.manaRegen;
         }
         mana_ = maxMana_ * std::clamp(sc_.startMana, 0.0, 1.0);
+        // Health regeneration per second: the champion's base, raised by items' base health regen (Warmog's, Spirit
+        // Visage: +100%). It ticks every 0.5 s like League's and goes through heal() (Spirit Visage, Grievous Wounds).
+        hpRegen_ = (ch_.hpRegen + ch_.hpRegenG * g) * (1.0 + get(stats, "hp_regen"));
         manaT_ = 0;
         costMult_ = 1.0 + get(fx_, "cost_mult");
         // Vladimir's Crimson Pact: 160% of his ability power as bonus Health and 3.33% of his bonus
@@ -2660,6 +2667,18 @@ private:
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
             if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
+            // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
+            // from any source, once no champion damage has reached you for 8 s (item bin, Kiwi layer). Regen at full Health
+            // still counts as healing done (Circle of Death converts it: Nico, in game 2026-12-03). An attached Yuumi takes
+            // no damage, so her Warmog's Heart stays on and her regen only counts for Circle of Death.
+            while (now + 1e-9 >= regenNext_) {
+                regenNext_ += 0.5;
+                double r = hpRegen_ * 0.5;
+                if (get(fx_, "warmog_regen") > 0 && bonusHp_ + 1e-9 >= get(fx_, "warmog_min_bonus_hp") &&
+                    now - lastHurt_ >= get(fx_, "warmog_delay"))
+                    r += get(fx_, "warmog_regen") * 0.5 * maxHp_;
+                heal(r, !attached_);
+            }
             tickConduitCuts(now);
             const bool hidden = meHidden(now);
             if (!meUntargetable(now) && !hidden) lastSeen_ = me_;
@@ -2751,6 +2770,7 @@ private:
             }
             if (incoming <= 0 && now >= stasisUntil_) res_.mitigated += rawTick;  // invulnerable (not untargetable)
             if (incoming > 0) {
+                if (!attached_) lastHurt_ = now;  // attached Yuumi is untargetable: her damage here is her ally's
                 const double lost = absorb(incoming, now);
                 if (lost >= myHp_ && press != -1 && !byLine) {
                     // Simple: used on the exact hit that would kill (perfect foresight).
@@ -3027,8 +3047,10 @@ private:
         if (dead_ || amount <= 0) return;
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
         if (chain > 0) produced(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
+        if (chain > 0 && !shield) healToDamage(amount * chain * rules_.allyHealMult);
         if (get(fx_, "soul_rate") > 0 && soul_ >= get(fx_, "soul_min")) {
             produced(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_ * rules_.allyHealMult, false);
+            healToDamage(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_ * rules_.allyHealMult);
             soul_ = 0;
         }
         if (get(fx_, "censer_duration") > 0) {
@@ -3060,7 +3082,20 @@ private:
         tempAs_ -= get(fx_, "censer_as");
         updateAs();
     }
-    void heal(double amount) {
+    // Circle of Death: healing and health regen you do (overheal and heals on allies included: wiki "Healing and health
+    // regeneration you do"; regen at full Health counts, Nico in game 2026-12-03) hurt the nearest enemy champion
+    // within 1000 units for 70% of the value (not the healing that damage brings back).
+    void healToDamage(double amount) {
+        if (get(fx_, "heal_to_damage") <= 0 || converting_ || dead_ || amount <= 0) return;
+        converting_ = true;
+        const int n = nearestAlive(me_);
+        if (n >= 0 && distTo(enemies_[static_cast<size_t>(n)]) <= 1000)
+            deal(&enemies_[static_cast<size_t>(n)], amount * get(fx_, "heal_to_damage"), DamageType::Magic, SrcItems);
+        converting_ = false;
+    }
+    // heal(amount, false): the amount only counts as healing you do (Circle of Death), your Health stays (the regen of
+    // an attached Yuumi, who sits untargetable at full Health while her Health here stands for her ally's fight).
+    void heal(double amount, bool toHealth = true) {
         if (dead_ || amount <= 0) return;
         amount *= (1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
         if (sc_.onFire) amount *= 1.0 - rules_.fireHeal;
@@ -3068,17 +3103,10 @@ private:
         // The rest of their team (not in a small fight) applies it too, when one of them carries it.
         for (const auto& e : enemies_)
             if (e.alive && (e.antiHeal || teamAntiHeal_) && distTo(e) <= e.reach + 2 * rules_.hitbox) { amount *= 1.0 - rules_.grievous; break; }
-        const double got = std::min(maxHp_, myHp_ + amount) - myHp_;
+        const double got = toHealth ? std::min(maxHp_, myHp_ + amount) - myHp_ : 0.0;
         myHp_ += got;
         res_.healed += got;
-        // Circle of Death: healing also hurts the nearest enemy (not the healing that damage brings back).
-        if (get(fx_, "heal_to_damage") > 0 && !converting_) {
-            converting_ = true;
-            const int n = nearestAlive(me_);
-            if (n >= 0 && distTo(enemies_[static_cast<size_t>(n)]) <= 1000)
-                deal(&enemies_[static_cast<size_t>(n)], amount * get(fx_, "heal_to_damage"), DamageType::Magic, SrcItems);
-            converting_ = false;
-        }
+        healToDamage(amount);
         if (trace_ && got > 0) {
             TraceEvent ev;
             ev.t = t_; ev.kind = "heal"; ev.amount = got; ev.total = res_.healed;
@@ -3648,7 +3676,11 @@ private:
             produced(scaled(a.healOver) * slotHsp, false);
         }
         if (a.ally && !a.heal.empty()) allyCare(scaled(a.heal) * slotHsp, false);
-        if (!a.allyHeal.empty()) produced(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult, false), allyCare(scaled(a.allyHeal) * slotHsp, false);
+        if (!a.allyHeal.empty()) {
+            produced(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult, false);
+            healToDamage(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult);
+            allyCare(scaled(a.allyHeal) * slotHsp, false);
+        }
         if (!a.allyShield.empty()) produced(scaled(a.allyShield) * slotHsp, true), allyCare(scaled(a.allyShield) * slotHsp, true);
         if (a.allyBuffAttacks > 0 && !a.allyBuffOnhit.empty() && !dead_) {
             // Empowered attacks (Nami E): that many of the allies' next attacks deal the bonus magic damage.

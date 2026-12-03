@@ -68,6 +68,7 @@ BIN_STATS = {
     "omnivamp": "PercentOmnivampMod",
     "mana": "flatMPPoolMod",
     "mana_regen": "percentBaseMPRegenMod",
+    "hp_regen": "mPercentBaseHPRegenMod",
 }
 
 
@@ -202,7 +203,12 @@ BIN_EFFECTS = {
     "shadowflame": {"low_hp_amp": dv("SpellItemDamageAmp"), "low_hp_amp_threshold": dv("HealthThreshold")},
     "malignance": {"ah_r": dv("UltimateHaste")},
     "bloodletters": {"vile_shred": dv("ShredPerStack"), "vile_max": dv("MaxStacks"), "vile_duration": dv("DebuffDuration")},
-    "warmogs": {"item_hp_amp": dv("HPAmp")},
+    # Warmog's Heart: MaxHealthRatio of max Health every SecondsPerHeal seconds (as a share per second), with
+    # HealthThreshold bonus Health, OOCTimerChampion seconds after champion damage (Kiwi layer).
+    "warmogs": {"item_hp_amp": dv("HPAmp"),
+                "warmog_regen": lambda vals, calcs: None if "MaxHealthRatio" not in vals or not vals.get("SecondsPerHeal")
+                else vals["MaxHealthRatio"] / vals["SecondsPerHeal"],
+                "warmog_min_bonus_hp": dv("HealthThreshold"), "warmog_delay": dv("OOCTimerChampion")},
     "jaksho": {"resist_boost": dv("BonusResistPercentage"), "resist_boost_after": dv("MaxStacks")},
     "kaenic": {"magic_shield_own_hp": dv("ShieldAmount")},
     "abyssal_mask": {"magic_amp": dv("DamageAmp")},

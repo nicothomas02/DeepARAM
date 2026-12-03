@@ -1292,6 +1292,11 @@ def main():
             "attackspeedperlevel": st("attackSpeedPerLevelModifiable", "attackSpeedPerLevel"),
             "attackrange": st("attackRangeModifiable", "attackRange"),
             "movespeed": st("baseMoveSpeedModifiable", "baseMoveSpeed"),
+            # Health regeneration per second; a record without the base value uses the game's default of 1.0
+            # (Yuumi, Zac, Rakan...: Data Dragon gives them 5 per 5 seconds).
+            "hpregen": st("baseStaticHPRegenModifiable", "baseStaticHPRegen") if any(
+                n in record for n in ("baseStaticHPRegenModifiable", "baseStaticHPRegen")) else 1.0,
+            "hpregenperlevel": st("hpRegenPerLevelModifiable", "hpRegenPerLevel"),
         }
         base = {
             "ad": level_stat(s["attackdamage"], s["attackdamageperlevel"]),
@@ -1372,6 +1377,7 @@ def main():
             "ranged": s["attackrange"] >= 300,
             "stats": {
                 "hp": s["hp"], "hp_per_level": s["hpperlevel"],
+                "hp_regen": s["hpregen"], "hp_regen_per_level": s["hpregenperlevel"],
                 "armor": s["armor"], "armor_per_level": s["armorperlevel"],
                 "mr": s["spellblock"], "mr_per_level": s["spellblockperlevel"],
                 "ad": s["attackdamage"], "ad_per_level": s["attackdamageperlevel"],

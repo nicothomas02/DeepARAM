@@ -269,6 +269,7 @@ struct ChampionKit {
     int championId = 0;
     bool ranged = false;
     double hp = 600, hpG = 100, armor = 30, armorG = 4.5, mr = 32, mrG = 2;
+    double hpRegen = 1.0, hpRegenG = 0;  // health regeneration per second at level 1, and its growth
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity

@@ -83,7 +83,7 @@
   "3068": {"key": "sunfire", "roles": ["tank"], "effects": {"aura_flat": 20, "aura_bonus_hp": 0.015}, "confidence": "verified"},
   "6664": {"key": "hollow_radiance", "roles": ["tank"], "effects": {"aura_flat": 15, "aura_bonus_hp": 0.01}},
   "3084": {"key": "heartsteel", "roles": ["tank"], "effects": {"heartsteel_flat": 70, "heartsteel_own_hp": 0.06, "heartsteel_cd": 30}, "stats_add": {"hp": 400}, "note": "extra HP stands in for stacks gained by the late game"},
-  "3083": {"key": "warmogs", "roles": ["tank"], "effects": {"item_hp_amp": 0.12}, "note": "Warmog's Heart counted (+12% Health from items); the out-of-combat regeneration isn't"},
+  "3083": {"key": "warmogs", "roles": ["tank"], "effects": {"item_hp_amp": 0.12}, "note": "Warmog's Vitality (+12% Health from items) and Warmog's Heart (1.5% max Health every 0.5 s with 2,000 bonus Health from any source, 8 s after champion damage; tools/build_items.py) are modeled, with the item's +100% base health regen"},
   "3075": {"key": "thornmail", "roles": ["tank"], "effects": {"grievous": 1, "thorns_flat": 20, "thorns_bonus_armor": 0.1}},
   "3143": {"key": "randuins", "roles": ["tank"]},
   "3742": {"key": "dead_mans", "roles": ["tank"]},
