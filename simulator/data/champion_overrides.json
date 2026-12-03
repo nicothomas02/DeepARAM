@@ -620,11 +620,6 @@
   }
  },
  "Kayle": {
-  "death": {
-   "act": 2.5,
-   "needs_r": true,
-   "why": "Divine Judgment: invulnerable for 2.5 seconds"
-  },
   "E": {
    "hit_mults": {
     "EPassiveTotalDamage": 0
@@ -641,11 +636,6 @@
   }
  },
  "Taric": {
-  "death": {
-   "act": 2.5,
-   "needs_r": true,
-   "why": "Cosmic Radiance: invulnerable for 2.5 seconds"
-  },
   "Q": {
    "cooldown": 3,
    "why": "each Bravado-empowered attack stocks a Starlight charge, so in a fight Q is recast on its 3s static cooldown (one charge each), not on the 15s natural recharge; kept as a self-cast heal so its casts charge Bravado",

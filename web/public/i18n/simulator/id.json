@@ -302,5 +302,15 @@
  "Use Performance mode": "Gunakan mode performa",
  "Close": "Tutup",
  "Wins this simulated fight": "Menang di pertarungan simulasi ini",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Satu teamfight simulasi antara build ini, bukan prediksi pertandingan: pertandingan nyata ditentukan oleh jauh lebih banyak hal."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Satu teamfight simulasi antara build ini, bukan prediksi pertandingan: pertandingan nyata ditentukan oleh jauh lebih banyak hal.",
+ "Your team wins": "Timmu menang",
+ "Simple": "Sederhana",
+ "Simple fight": "Pertarungan sederhana",
+ "Simple fight: every realism factor is off.": "Pertarungan sederhana: semua faktor realisme dimatikan.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Perhitungan murni dengan semua faktor realisme dimatikan, misalnya timing item yang sempurna (Zhonya tepat pada serangan mematikan). Paling cocok untuk membandingkan angka mentah.",
+ "STASIS": "STASIS",
+ "INVULNERABLE": "KEBAL",
+ "UNTARGETABLE": "TAK BISA DITARGET",
+ "INVISIBLE": "TAK TERLIHAT",
+ "CAMOUFLAGED": "KAMUFLASE"
 }

@@ -302,5 +302,15 @@
  "Use Performance mode": "Performans modunu kullan",
  "Close": "Kapat",
  "Wins this simulated fight": "Bu simüle edilmiş dövüşü kazanır",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Bu buildler arasında simüle edilmiş tek bir takım dövüşü, oyunun tahmini değil: gerçek oyunlar çok daha fazlasına bağlıdır."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Bu buildler arasında simüle edilmiş tek bir takım dövüşü, oyunun tahmini değil: gerçek oyunlar çok daha fazlasına bağlıdır.",
+ "Your team wins": "Takımın kazanır",
+ "Simple": "Basit",
+ "Simple fight": "Basit savaş",
+ "Simple fight: every realism factor is off.": "Basit savaş: tüm gerçekçilik etkenleri kapalı.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Tüm gerçekçilik etkenleri kapalı düz hesap; örneğin kusursuz eşya zamanlaması (Zhonya tam öldürücü vuruşta). Ham sayıları karşılaştırmak için en iyisi.",
+ "STASIS": "DURAĞANLIK",
+ "INVULNERABLE": "HASAR ALMAZ",
+ "UNTARGETABLE": "HEDEF ALINAMAZ",
+ "INVISIBLE": "GÖRÜNMEZ",
+ "CAMOUFLAGED": "KAMUFLE"
 }
