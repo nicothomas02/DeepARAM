@@ -23057,7 +23057,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.64";
+  var ENGINE_VERSION = "1.4.65";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -25123,6 +25123,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
+      if (bootIds.has(id)) {
+        const t1 = path.find((p) => TIER1_BOOTS.has(itemId(p.icon)) && !taken0.has(p));
+        if (t1) return t1;
+      }
       const sub = unbought.find((p) => rules.substitute(itemId(p.icon), id));
       if (sub) {
         applied("substitutes");
@@ -25312,7 +25316,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("fullBuildShop");
       }
     }
-    if (RULES.sellMismatch.on && k && next[0] && !picked.style && !tips.some((t) => t.kind === "sell")) {
+    const sellTipBefore = tips.some((t) => t.kind === "sell");
+    if (RULES.sellMismatch.on && k && next[0] && !picked.style) {
       const pure = (id) => {
         const t = k.items[String(id)] ?? [];
         return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";
@@ -25332,7 +25337,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
-        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+        if (!sellTipBefore && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
           applied("sellMismatch");
         }
@@ -25377,6 +25382,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (list.some((b) => b.passed)) applied("breakpoints");
       return list;
     })();
+    if (used.has("penSecond") && !path.some((it) => ownedId(itemId(it.icon)) === penNow?.id)) used.delete("penSecond");
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
       // sellMismatch can take an item out of the core
@@ -25431,7 +25437,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "c90a93160967";
+  var hash = "ccca0d9efd1e";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

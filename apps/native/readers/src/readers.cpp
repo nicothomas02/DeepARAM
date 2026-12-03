@@ -45,6 +45,7 @@ constexpr int64_t ANVIL_ITEM = 6032;
 constexpr double HEARTBEAT_READ = 10.0;  // one read every 10 s in game, so an unexpected screen is still caught
 constexpr double CLICK_EVERY = 0.040;
 constexpr int VK_TAB_ = 0x09;
+constexpr double BAD_LIVE_END = 20.0;  // seconds of answers that aren't a game state before a game is taken as over
 constexpr double CHAT_EVERY = 5.0;   // owner: chat box read while dead, at most every 5 s
 constexpr int CHAT_MAX = 80;          // and at most this many a game
 constexpr double UNIT_GAP = 4.0;      // owner: a clicked champion's stats box, at most every 4 s
@@ -129,9 +130,12 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
   std::string last_chat_text;
   std::string last_reads_line, last_anvil_text;
   Source last_source = Source::None;
+  std::string last_fail_note;
   int blank_reads = 0;
   bool blank_noted = false;
   double last_game_time = 0;
+  double last_good_at = 0;  // platform clock of the last tick that was a game state
+  bool bad_noted = false;
   // owner build: read_conflict flags for the test-case miner (DeepARAM-PC tools/replay/mine.py overlay_flags)
   std::string champ;
   Ids items;
@@ -273,6 +277,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
     cpu_at_health = p->cpu_seconds();
     written.clear();
     flagged.clear();
+    bad_noted = false;
     items.clear();
     champ.clear();
     settings = p->league_settings();
@@ -303,10 +308,30 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
 
   // ---- one Live Client Data tick (ingame.rs tick) ----
   void tick(const std::string& text) {
+    if (text.empty()) {  // the host says the game is over
+      std::lock_guard<std::mutex> g(m);
+      if (in_game) end_game(clock());
+      return;
+    }
     bool ok = false;
     json::Value v = json::parse(text, &ok);
     std::string mode = v["gameData"]["gameMode"].as_str();
-    if (!ok || mode != MAYHEM_MODE) {
+    if (!ok || mode.empty()) {
+      // not a game state (an error body while League loads or changes screens, or a cut-off answer): ignore it. Only
+      // a long run of them ends a game (2026-11-30: one such answer 104 s in split a game in two)
+      std::lock_guard<std::mutex> g(m);
+      if (in_game) {
+        double now = p->now();
+        if (!bad_noted) {
+          bad_noted = true;
+          emit(ReaderEvent::Kind::Game, clock(),
+               "{\"t\":" + num(clock()) + ",\"ignored\":" + json::quote(text.substr(0, 120)) + "}");
+        }
+        if (now - last_good_at > BAD_LIVE_END) end_game(clock());
+      }
+      return;
+    }
+    if (mode != MAYHEM_MODE) {
       std::lock_guard<std::mutex> g(m);
       if (in_game) end_game(clock());
       return;
@@ -318,6 +343,7 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       if (in_game && game_time + 30 < last_game_time) end_game(clock());
       if (!in_game) start_game(v);
       last_game_time = game_time;
+      last_good_at = p->now();
     }
     const json::Value* row = nullptr;
     uint64_t top_lvl = 0;
@@ -425,13 +451,32 @@ struct Readers::Impl : std::enable_shared_from_this<Readers::Impl> {
       ok = false;
     }
     double took = p->now() - t0;
+    // the work of a read, without the idle wait for a new capture session's first frame (logged on its own)
+    double work = took - (ok ? pic->waited : 0.0);
+    if (work > 0.050) {
+      std::lock_guard<std::mutex> g(m);
+      go_quiet(clock(), "a frame read took " + num(work * 1000) + " ms (limit 50)");
+    }
     if (!ok) {
       ++n_failed;
+      std::string why = p->capture_note();
+      std::lock_guard<std::mutex> g(m);
+      if (why != last_fail_note) {
+        last_fail_note = why;
+        double t = clock();
+        emit(ReaderEvent::Kind::Capture, t, "{\"t\":" + num(t) + ",\"failed\":" + json::quote(why) + "}");
+      }
       return false;
     }
-    if (took > 0.050) {
+    if (pic->waited > 0) {
       std::lock_guard<std::mutex> g(m);
-      go_quiet(clock(), "a frame read took " + num(took * 1000) + " ms (limit 50)");
+      double t = clock();
+      emit(ReaderEvent::Kind::Capture, t,
+           "{\"t\":" + num(t) + ",\"first_frame_ms\":" + num(pic->waited * 1000) + ",\"read_ms\":" + num(work * 1000) + "}");
+    }
+    {
+      std::lock_guard<std::mutex> g(m);
+      last_fail_note.clear();
     }
     if (pic->source != last_source) {
       double t = clock();
@@ -966,6 +1011,12 @@ void Readers::stop() {
 }
 
 void Readers::on_live(std::string_view allgamedata_json) {
+  if (allgamedata_json.empty()) {
+    // the game is over: end it here, now, so its end line lands in this game's folder before the host moves on
+    // (2026-11-30: handled on the reader thread, the end was written after set_game_dir(L"") and lost)
+    impl_->tick(std::string());
+    return;
+  }
   {
     std::lock_guard<std::mutex> g(impl_->m);
     impl_->live_queue.emplace_back(allgamedata_json);

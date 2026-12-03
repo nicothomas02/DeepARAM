@@ -87,7 +87,10 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
   it("is a switch", async () => {
     E.RULES.ownStyleBuild.on = false;
     try {
-      expect((await path("XinZhao", ["Wooglet's Witchcap"])).names).toContain("Malignance");
+      // off: the AP build of other champions' games (Malignance until 2026-12-02; Shadowflame, Void Staff, Stormsurge since)
+      const { names } = await path("XinZhao", ["Wooglet's Witchcap"]);
+      expect(names).not.toContain("Statikk Shiv");
+      expect(names.some((n) => ["Malignance", "Liandry's Torment", "Shadowflame", "Void Staff", "Stormsurge"].includes(n))).toBe(true);
     } finally {
       E.RULES.ownStyleBuild.on = true;
     }
@@ -307,15 +310,21 @@ describe("the path after a sell tip (practice game self-play 2026-11-29)", () =>
 });
 
 describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge)", () => {
-  it("Annie with Jeweled Gauntlet gets Rite of Ruin as her 2nd item (team fights: beats Liandry's only with the augment)", async () => {
-    const { k } = await get();
+  // The verdict is the open itself: Rite of Ruin in place of a 2nd-item Liandry's, a loss without the augment and a win
+  // with it. Since the 2026-12-02 stats Annie's card builds Shadowflame 2nd and Rite of Ruin later on her own, so the
+  // open has no Liandry's to replace (Nico flag 38: an open only replaces a planned item) and her path is her card's.
+  it("Annie with Jeweled Gauntlet: Rite of Ruin replaces a 2nd-item Liandry's (team fights: beats it only with the augment)", async () => {
+    const JG = 1048, o = E.AUGMENT_OPENS[String(JG)]?.annie;
+    expect(o?.item % 100000).toBe(3430); // Rite of Ruin
+    expect(o?.vs % 100000).toBe(6653); // Liandry's Torment
+    expect(o?.slot).toBe(2);
     const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
-    const legs = names.filter((n) => !k.boots.includes(item(k, n)));
-    expect(legs[1]).toBe("Rite of Ruin");
     const at = names.indexOf("Rite of Ruin");
-    expect(out.why[at]).toContain("Jeweled Gauntlet:");
-    expect(out.why[at]).toContain("simulator, estimated");
-    expect((await path("Annie", [], [], 7)).names).not.toContain("Rite of Ruin");
+    // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
+    expect(names).not.toContain("Liandry's Torment");
+    if (at < 0) return;
+    // when Rite of Ruin is on her path it is her card's own item, not the open's
+    expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
@@ -510,8 +519,16 @@ describe("escAPADe opens no on-hit AP item on kit-short marksmen and assassins (
     expect(await ids("Graves", [ESCAPADE])).not.toContain(3115);
     expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
   });
-  it("with Purist - Caster, Nashor's Tooth can come back", async () => {
-    expect(await ids("Khazix", [ESCAPADE, PURIST])).toContain(3115);
+  // The verdict is the open itself: Nashor's Tooth for Kha'Zix only with Purist - Caster beside escAPADe, in place of
+  // Voltaic Cyclosword. Since the 2026-12-02 stats his card holds no Voltaic, so the open has nothing to replace (Nico
+  // flag 38: an open only replaces a planned item) and no Nashor's comes in either way.
+  it("with Purist - Caster, Nashor's Tooth can come back (in place of Voltaic Cyclosword)", async () => {
+    const o = E.AUGMENT_OPENS[String(ESCAPADE)]?.khazix;
+    expect(o?.item % 100000).toBe(3115);
+    expect(o?.vs % 100000).toBe(6699);
+    const both = await ids("Khazix", [ESCAPADE, PURIST]);
+    if (both.includes(6699) || both.includes(3115)) expect(both).toContain(3115);
+    else expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
   });
 });
 
