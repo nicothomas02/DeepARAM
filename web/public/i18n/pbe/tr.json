@@ -67,5 +67,17 @@
  "Patch {patch}": "Yama {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} şampiyon, sapma {mae} puan ({base} karşısında), %{in95} aralıkta",
  "All patches": "Tüm yamalar",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Yama {patch}: 1 şampiyonun tahmini kaydedildi. Sonuç bir haftalık oyunun ardından gelir ({of} günün {day}. günü)."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Yama {patch}: 1 şampiyonun tahmini kaydedildi. Sonuç bir haftalık oyunun ardından gelir ({of} günün {day}. günü).",
+ "Niche:": "Niş:",
+ "Main": "Ana",
+ "Default build": "Varsayılan dizilim",
+ "projected to beat the default": "varsayılanı geçmesi bekleniyor",
+ "gains on the default": "varsayılana yaklaşıyor",
+ "loses ground to the default": "varsayılanın gerisinde kalıyor",
+ "Next patch's builds": "Gelecek yamanın dizilimleri",
+ "projected": "tahmin",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Her şampiyonun sayfasında görünen dizilimleri, test sunucusunun sayılarıyla simülatörde yeniden çalıştırıldı. Sayı, varsayılan dizilimin takım savaşlarındaki değişimi; satırlar hangi dizilimlerin birbirine göre kaydığını söyler.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Test sunucusunun sayılarıyla hiçbir şampiyonun dizilimi %1'den fazla değişmiyor.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Bir değişiklik 1 şampiyona daha dokunuyor, ama dizilimleri %1'den az değişiyor.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Bir değişiklik {n} şampiyona daha dokunuyor, ama dizilimleri %1'den az değişiyor."
 }

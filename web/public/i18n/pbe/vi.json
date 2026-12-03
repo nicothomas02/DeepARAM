@@ -67,5 +67,17 @@
  "Patch {patch}": "Bản {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} tướng, sai lệch {mae} điểm so với {base}, {in95}% trong khoảng",
  "All patches": "Mọi bản cập nhật",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Bản {patch}: đã lưu dự báo cho 1 tướng. Kết quả có sau một tuần chơi (ngày {day}/{of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Bản {patch}: đã lưu dự báo cho 1 tướng. Kết quả có sau một tuần chơi (ngày {day}/{of}).",
+ "Niche:": "Ngách:",
+ "Main": "Chính",
+ "Default build": "Lối lên đồ mặc định",
+ "projected to beat the default": "dự kiến vượt lối mặc định",
+ "gains on the default": "bắt kịp lối mặc định",
+ "loses ground to the default": "tụt lại so với lối mặc định",
+ "Next patch's builds": "Lối lên đồ bản sau",
+ "projected": "dự kiến",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Lối lên đồ của mỗi tướng, như trang của tướng đó hiển thị, được chạy lại trong trình mô phỏng với số liệu máy chủ thử nghiệm. Con số là thay đổi của lối mặc định khi giao tranh tổng; các dòng cho biết lối nào dịch chuyển so với nhau.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Với số liệu máy chủ thử nghiệm, không lối lên đồ nào của tướng nào đổi quá 1%.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Một thay đổi chạm tới thêm 1 tướng, nhưng lối lên đồ của tướng đó đổi dưới 1%.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Một thay đổi chạm tới thêm {n} tướng, nhưng lối lên đồ của họ đổi dưới 1%."
 }

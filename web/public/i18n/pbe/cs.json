@@ -67,5 +67,17 @@
  "Patch {patch}": "Patch {patch}",
  "{n} champions, miss {mae} pts against {base}, {in95}% in range": "{n} šampionů, odchylka {mae} b. oproti {base}, {in95} % v rozsahu",
  "All patches": "Všechny patche",
- "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: předpověď pro 1 šampiona je uložená. Vyhodnocení přijde po týdnu her (den {day} z {of})."
+ "Patch {patch}: the forecast for 1 champion is saved. The score comes after a week of games (day {day} of {of}).": "Patch {patch}: předpověď pro 1 šampiona je uložená. Vyhodnocení přijde po týdnu her (den {day} z {of}).",
+ "Niche:": "Niche:",
+ "Main": "Hlavní",
+ "Default build": "Výchozí build",
+ "projected to beat the default": "podle projekce porazí výchozí",
+ "gains on the default": "získává na výchozí",
+ "loses ground to the default": "ztrácí na výchozí",
+ "Next patch's builds": "Buildy příštího patche",
+ "projected": "odhad",
+ "Each champion's builds, as its page shows them, re-run in the simulator on the test server's numbers. The number is the default build's change in team fights; the lines say which builds move against each other.": "Buildy každého šampiona, jak je ukazuje jeho stránka, znovu spuštěné v simulátoru s čísly testovacího serveru. Číslo je změna výchozího buildu v týmových soubojích; řádky ukazují, které buildy se posouvají vůči sobě.",
+ "No champion's builds move by more than 1% on the test server's numbers.": "Buildy žádného šampiona se s čísly testovacího serveru nepohnou o víc než 1 %.",
+ "1 more champion is reached by a change, but its builds move by less than 1%.": "Změna se týká ještě 1 šampiona, ale jeho buildy se pohnou o méně než 1 %.",
+ "{n} more champions are reached by a change, but their builds move by less than 1%.": "Změna se týká ještě {n} šampionů, ale jejich buildy se pohnou o méně než 1 %."
 }
