@@ -1473,8 +1473,16 @@
     /** @type {NodeListOf<HTMLElement>} */ (el.querySelectorAll("[data-style]")).forEach(restyle);
   } })
     .observe(document.body, { childList: true, subtree: true });
-  // a picture that fails tries its data-alt once (finished items: Mayhem art id vs plain id), then goes
-  document.addEventListener("error", (e) => { const im = /** @type {HTMLImageElement} */ (e.target); if (!im.matches?.("img[data-drop]")) return; if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.src = a; } else im.remove(); }, true);
+  // a picture that fails tries its data-alt once (finished items: Mayhem art id vs plain id); an item picture then
+  // tries the other art ids the site has for that item (22xxxx Mayhem, plain, 32xxxx, 77xxxx: some items only have one,
+  // e.g. Imperial Mandate is only 324005, Ionian Boots only 223158), and only goes once none loads
+  document.addEventListener("error", (e) => { const im = /** @type {HTMLImageElement} */ (e.target); if (!im.matches?.("img[data-drop]")) return;
+    if (im.dataset.alt) { const a = im.dataset.alt; im.dataset.alt = ""; im.dataset.tried = (im.src.match(/(\d+)\.png$/) ?? [])[1] ?? ""; im.src = a; return; }
+    const m = im.src.match(/^(.*\/img\/item\/)(\d+)\.png$/);
+    if (m) { const b = Number(m[2]) % 10000, tried = (im.dataset.tried ?? "").split(",").concat(m[2]);
+      const next = [220000 + b, b, 320000 + b, 770000 + b].map(String).find((v) => !tried.includes(v));
+      if (next) { im.dataset.tried = tried.join(","); im.src = `${m[1]}${next}.png`; return; } }
+    im.remove(); }, true);
   // Esc leaves full screen, F11 flips it.
   addEventListener("keydown", (e) => {
     if ((e.key === "Escape" || e.key === "F11") && TAURI) {
