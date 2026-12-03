@@ -302,5 +302,15 @@
  "Use Performance mode": "パフォーマンスモードを使う",
  "Close": "閉じる",
  "Wins this simulated fight": "このシミュレーション戦闘に勝利",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "これらのビルド同士のシミュレーション集団戦1回分で、試合の予測ではありません。実際の試合はもっと多くの要素で決まります。"
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "これらのビルド同士のシミュレーション集団戦1回分で、試合の予測ではありません。実際の試合はもっと多くの要素で決まります。",
+ "Your team wins": "味方チームの勝利",
+ "Simple": "シンプル",
+ "Simple fight": "シンプルな戦闘",
+ "Simple fight: every realism factor is off.": "シンプルな戦闘：リアルさの要素はすべてオフです。",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "リアルさの要素をすべてオフにした単純計算です。たとえばアイテムのタイミングが完璧（ゾーニャはとどめの一撃ちょうどに発動）。素の数値の比較に最適です。",
+ "STASIS": "ステイシス",
+ "INVULNERABLE": "無敵",
+ "UNTARGETABLE": "対象指定不可",
+ "INVISIBLE": "インビジブル",
+ "CAMOUFLAGED": "カモフラージュ"
 }

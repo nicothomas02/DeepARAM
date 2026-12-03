@@ -302,5 +302,15 @@
  "Use Performance mode": "Dùng chế độ hiệu năng",
  "Close": "Đóng",
  "Wins this simulated fight": "Thắng trận đấu mô phỏng này",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Một pha giao tranh tổng mô phỏng giữa các build này, không phải dự đoán trận đấu: trận thật phụ thuộc vào nhiều yếu tố hơn."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Một pha giao tranh tổng mô phỏng giữa các build này, không phải dự đoán trận đấu: trận thật phụ thuộc vào nhiều yếu tố hơn.",
+ "Your team wins": "Đội bạn thắng",
+ "Simple": "Đơn giản",
+ "Simple fight": "Trận đánh đơn giản",
+ "Simple fight: every realism factor is off.": "Trận đánh đơn giản: mọi yếu tố thực tế đều tắt.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Phép tính thuần với mọi yếu tố thực tế đều tắt, ví dụ dùng trang bị đúng thời điểm hoàn hảo (Zhonya đúng đòn kết liễu). Tốt nhất để so sánh số liệu thô.",
+ "STASIS": "BẤT ĐỘNG",
+ "INVULNERABLE": "BẤT TỬ",
+ "UNTARGETABLE": "KHÔNG THỂ CHỌN LÀM MỤC TIÊU",
+ "INVISIBLE": "TÀNG HÌNH",
+ "CAMOUFLAGED": "NGỤY TRANG"
 }
