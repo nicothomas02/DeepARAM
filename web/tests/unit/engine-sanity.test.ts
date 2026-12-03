@@ -27,7 +27,7 @@ const TEAR = new Set([3003, 3004, 3040, 3042, 3119, 3121]);
 const REVIEWED_FINE: { kind: string; champs: string[]; items: number[]; why: string }[] = [
   { kind: "augment rush: Wooglet's Witchcap", champs: [], items: [3157], why: "Nico 2026-11-29 (2, 16): fine when the augment is taken on purpose" },
   { kind: "augment rush: Upgrade Zhonya's", champs: [], items: [3157], why: "Nico 2026-11-29 (2): fine when the augment is taken on purpose" },
-  { kind: "off-type item (in a public build)", champs: ["Senna"], items: [4011, 6621, 3504], why: "Nico 2026-11-29 (13): her own utility build" },
+  { kind: "off-type item (in a public build)", champs: ["Senna"], items: [4011, 6621, 3504, 6617], why: "Nico 2026-11-29 (13): her own utility build (Moonstone Renewer added 2026-12-03: the build's 5th item since the Dec 2 data)" },
   { kind: "crit item, no crit source", champs: ["Bard"], items: [3094], why: "Nico 2026-11-29 (15): Rapid Firecannon's first auto, like Twisted Fate's" },
   { kind: "(simulator): Gift of the Drowned", champs: ["Urgot"], items: [3073], why: "Nico 2026-11-29 (18): Hexplate gives health" },
   { kind: "(simulator): ADAPt", champs: ["Gragas", "Leblanc"], items: [3161], why: "Nico 2026-11-29 (11): Shojin is a universal item with ADAPt" },

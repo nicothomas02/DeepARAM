@@ -12,6 +12,7 @@ import { plan, itemId, itemRules, ownedId, RULES, type Fit, type Kinds, type Ove
 // same promises as engine-invariants.test.ts on real inventories (half-built items, sold items, odd orders).
 const FILE = process.env.ENGINE_ARCHIVE_STEPS;
 const EVERY = Number(process.env.ENGINE_ARCHIVE_EVERY ?? 1);
+const TIER1_BOOTS = new Set([1001, 2422]);
 type Raw = { g: number; champ: string; taken: number[]; game: GameState };
 
 describe.skipIf(!FILE)("engine on real archived games", () => {
@@ -20,8 +21,7 @@ describe.skipIf(!FILE)("engine on real archived games", () => {
     const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
     const byId = new Map(champs.map((c) => [c.id.toLowerCase(), c]));
     const raw = (JSON.parse(readFileSync(FILE!, "utf8")) as Raw[]).filter((_, i) => i % EVERY === 0);
-    const r0 = itemRules(k), tears = new Set([3003, 3004, 3119, 2526]);
-    const clash = (a: number, b: number) => !(tears.has(ownedId(a)) && tears.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && r0.clash(a, b);
+    const tears = new Set([3003, 3004, 3119, 2526]);
     const fails = new Map<string, string[]>();
     const fail = (kind: string, at: string) => { const l = fails.get(kind) ?? []; if (l.length < 5) l.push(at); fails.set(kind, l); };
     const count = new Map<string, number>();
@@ -39,6 +39,10 @@ describe.skipIf(!FILE)("engine on real archived games", () => {
       const p = out.path.map((x) => itemId(x.icon));
       const owned = new Set(s.game.items.map((i) => i % 10000));
       const pathSet = new Set(p);
+      // limits as the engine applies them: an augment you took lifts its group (Ultra Hydra, Icathia's Fall), and two
+      // items you already hold are an inventory fact, not a path the engine chose
+      const r0 = itemRules(k, s.taken);
+      const clash = (a: number, b: number) => !(owned.has(a) && owned.has(b)) && !(tears.has(ownedId(a)) && tears.has(ownedId(b)) && ownedId(a) !== ownedId(b)) && r0.clash(a, b);
       const bad = (kind: string, ok: boolean, extra = "") => { if (!ok) { bump(kind); fail(kind, `${at} ${extra}`); } };
       bad("path over six", p.length <= 6, `${p}`);
       bad("item twice", new Set(p).size === p.length, `${p}`);
@@ -49,14 +53,16 @@ describe.skipIf(!FILE)("engine on real archived games", () => {
       for (const sw of out.swaps) {
         bad("swap without reason", sw.why.length > 0);
         if ("label" in sw) bad("swap without label", (sw as { label: string }).label.length > 0, `${itemId(sw.item.icon)} ${sw.kind}`);
-        if (sw.replaces) bad("swap replaces an owned item", !owned.has(itemId(sw.replaces.icon)), `${itemId(sw.replaces.icon)}`);
+        // the plain Boots you hold are what a boots swap upgrades, so replacing them is the point
+        if (sw.replaces) bad("swap replaces an owned item", !owned.has(itemId(sw.replaces.icon)) || TIER1_BOOTS.has(itemId(sw.replaces.icon)), `${itemId(sw.replaces.icon)}`);
         bad("swap names an owned item", !owned.has(itemId(sw.item.icon)), `${itemId(sw.item.icon)}`);
       }
       for (const b of out.breakpoints) bad("breakpoint passed flag", b.passed === (b.value >= b.threshold));
       for (const t of out.tips) if (t.kind === "sell") bad("sells an item not owned", owned.has(t.item!), `${t.item}`);
       // what you bought stays on the path: every finished legendary you hold (the engine's boughtFirst promise)
       const legend = [...owned].filter((i) => (k.recipes[i]?.[1] ?? 0) >= 2000 && !k.boots.includes(i));
-      if (legend.length <= 6) for (const i of legend) bad("owned legendary dropped", pathSet.has(i), `${i} path ${p}`);
+      // except an off-type item sellMismatch drops on purpose (it says so in rules, and a sell tip follows once gold allows)
+      if (legend.length <= 6 && !out.rules.includes("sellMismatch")) for (const i of legend) bad("owned legendary dropped", pathSet.has(i), `${i} path ${p}`);
       if (penOn && out.rules.includes("penSecond")) {
         bump("_penSecond");
         bad("penSecond without a lit reason", out.lit.some((l) => /^Enemy [a-z ]+ about \d+/.test(l.why)));

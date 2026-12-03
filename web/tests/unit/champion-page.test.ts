@@ -86,7 +86,8 @@ describe("DeepScore ranking of build lists", () => {
     const top = Math.max(...p.core.map((r) => r.pickRate));
     const followedCores = p.core.filter((r) => r.pickRate >= MIN_FOLLOWING * top);
     expect(p.core.slice(0, followedCores.length)).toEqual(followedCores);
-    const scores = followedCores.map((r) => r.deepScore!);
+    // Build first (2026-11-28): the first core is the one inside the card's build; the others follow best DeepScore first.
+    const scores = followedCores.slice(1).map((r) => r.deepScore!);
     expect(scores).toEqual([...scores].sort((a, b) => b - a));
     // Starting items come in up to six groups (with a real following or not; each split into build into the first
     // core item, into the build, the rest), each best DeepScore first.
@@ -123,17 +124,20 @@ describe("DeepScore ranking of build lists", () => {
       const c = championPage(alias)?.core[0];
       expect(c?.items.map((i) => i % 10000).filter((i) => i === 3040 || i === 3042) ?? []).toEqual([]);
     }
+    // Since 2026-12-02 the live patch carries AramHex's own buying orders, so the cores are today's real ones, not ones
+    // from earlier games (that fallback is only for cores rebuilt from six-item builds).
     const p = championPage("Kassadin")!;
-    expect(p.coreFromEarlier).toBe(true);
+    expect(p.coreFromEarlier).toBe(false);
+    expect(p.core.every((r) => (r.games ?? 0) > 0)).toBe(true);
     // Kassadin's best real build holding his must-haves (Rod of Ages, Malignance) has no Tear item
     expect(p.core[0].items.map((i) => i % 10000)).toEqual(expect.arrayContaining([6657]));
-    // Annie's earlier cores are still backed by today's six-item builds, so they stay too (see the Yunara case).
-    expect(championPage("Annie")!.coreFromEarlier).toBe(true);
+    expect(championPage("Annie")!.coreFromEarlier).toBe(false);
   });
 
   it("keeps the item bought first that six-item builds rank low (Yunara: Yun Tal first, Nico 2026-11-21)", () => {
     const p = championPage("Yunara")!;
-    expect(p.coreFromEarlier).toBe(true);
+    // today's real orders (the live patch's own since 2026-12-02), not cores from earlier games
+    expect(p.coreFromEarlier).toBe(false);
     // Since 2026-11-28 the cores are AramHex's real buying orders (newest patch with its own), so a Yun Tal-first core
     // keeps Yun Tal first; DeepScore picks between real orders (Kraken Slayer first is one too).
     expect(p.core.some((r) => r.items[0] % 10000 === 3032)).toBe(true);
@@ -209,10 +213,12 @@ describe("champion card builds by style", () => {
   // Champion review 2026-11-28: tank Pantheon (Heartsteel + Warmog's + Overlord's) is one of AramHex's top cores but
   // wasn't in the feed's, and a 0.5% crit core counted as 8% of his games.
   it("builds styles from AramHex's top cores too, sized by legendary buys, with their own cores' games", () => {
+    // (Pantheon's tank core left AramHex's top three on 2026-12-02; his lethality build now leads with one of them.)
     const pantheon = championPage("Pantheon")!;
-    expect(pantheon.builds.map((b) => b.style)).toContain("tank");
-    const tank = pantheon.builds.find((b) => b.style === "tank")!;
-    expect(tank.core.items.map((i) => i % 10000)).toEqual(expect.arrayContaining([3084, 3083]));
+    const key = (items: number[]) => items.map((i) => i % 10000).sort((a, b) => a - b).join(",");
+    const top = new Set(pantheon.core.map((r) => key(r.items)));
+    expect(pantheon.builds.some((b) => top.has(key(b.core.items)))).toBe(true);
+    expect(pantheon.builds.length).toBeGreaterThanOrEqual(2);
     // AramHex's top three are all AP on Miss Fortune; her crit build (a quarter of her legendary buys) stays
     expect(championPage("MissFortune")!.builds.map((b) => b.style)).toEqual(expect.arrayContaining(["ap", "crit"]));
     const crit = pantheon.builds.find((b) => b.style === "crit")!;
