@@ -479,15 +479,16 @@ def merge_builds(check, live):
         ci = core_items.get(cid)
         if own_cores and tc and ti and ci:
             den = ci["all"][0]
+            # The feed's own core list stays for what needs every core players build, not three: the build styles
+            # and their shares (data/estimates/build_archetypes.py) and the patch snapshots (data/cn/builds_history.py).
+            # Also when AramHex's cores are the live patch's own: dropping it there (2026-12-02) left 45 champions'
+            # build styles at 29 (AP and crit Ezreal became one style).
+            if "core_feed" not in it and src.get("items.core") != "aramhex":
+                it["core_feed"] = it.get("core") or []
             if core_patch != live:
-                # The feed's own core list stays for what needs every core players build, not three: the build
-                # styles' shares (data/estimates/build_archetypes.py) and the patch snapshots (data/cn/builds_history.py).
-                if "core_feed" not in it and src.get("items.core") != "aramhex":
-                    it["core_feed"] = it.get("core") or []
                 b["core_patch"] = core_patch
             else:
                 b.pop("core_patch", None)
-                it.pop("core_feed", None)
             it["core"] = [dict(row(ids, g, w, den), ordered=True) for ids, g, w in sorted(tc, key=lambda c: -c[1])]
             src["items.core"] = "aramhex"
         else:
