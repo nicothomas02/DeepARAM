@@ -302,5 +302,15 @@
  "Use Performance mode": "Χρήση λειτουργίας απόδοσης",
  "Close": "Κλείσιμο",
  "Wins this simulated fight": "Κερδίζει αυτή την προσομοιωμένη μάχη",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Μία προσομοιωμένη ομαδική μάχη ανάμεσα σε αυτά τα builds, όχι πρόβλεψη του παιχνιδιού: τα πραγματικά παιχνίδια κρίνονται από πολλά περισσότερα."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Μία προσομοιωμένη ομαδική μάχη ανάμεσα σε αυτά τα builds, όχι πρόβλεψη του παιχνιδιού: τα πραγματικά παιχνίδια κρίνονται από πολλά περισσότερα.",
+ "Your team wins": "Η ομάδα σου κερδίζει",
+ "Simple": "Απλή",
+ "Simple fight": "Απλή μάχη",
+ "Simple fight: every realism factor is off.": "Απλή μάχη: όλοι οι παράγοντες ρεαλισμού είναι κλειστοί.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Απλός υπολογισμός χωρίς κανέναν παράγοντα ρεαλισμού, π.χ. τέλειος συγχρονισμός αντικειμένων (Zhonya ακριβώς στο θανατηφόρο χτύπημα). Ιδανική για σύγκριση καθαρών αριθμών.",
+ "STASIS": "ΣΤΑΣΗ",
+ "INVULNERABLE": "ΑΤΡΩΤΟΣ",
+ "UNTARGETABLE": "ΜΗ ΣΤΟΧΕΥΣΙΜΟΣ",
+ "INVISIBLE": "ΑΟΡΑΤΟΣ",
+ "CAMOUFLAGED": "ΚΑΜΟΥΦΛΑΖ"
 }

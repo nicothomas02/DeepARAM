@@ -302,5 +302,15 @@
  "Use Performance mode": "Utiliser le mode performance",
  "Close": "Fermer",
  "Wins this simulated fight": "Remporte ce combat simulé",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Un combat d'équipe simulé entre ces builds, pas une prédiction de la partie : les vraies parties dépendent de bien plus."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Un combat d'équipe simulé entre ces builds, pas une prédiction de la partie : les vraies parties dépendent de bien plus.",
+ "Your team wins": "Votre équipe gagne",
+ "Simple": "Simple",
+ "Simple fight": "Combat simple",
+ "Simple fight: every realism factor is off.": "Combat simple : tous les facteurs de réalisme sont désactivés.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Calcul brut avec tous les facteurs de réalisme désactivés, par exemple un timing d'objet parfait (Zhonya pile sur le coup fatal). Idéal pour comparer les chiffres bruts.",
+ "STASIS": "STASE",
+ "INVULNERABLE": "INVULNÉRABLE",
+ "UNTARGETABLE": "INCIBLABLE",
+ "INVISIBLE": "INVISIBLE",
+ "CAMOUFLAGED": "CAMOUFLÉ"
 }

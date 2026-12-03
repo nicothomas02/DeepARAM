@@ -192,6 +192,7 @@
   .ii { width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 3px; }
   .ii.round { border-radius: 50%; }
   .ii.fade { opacity: .45; filter: grayscale(.6); }
+  .row.aug.fade { opacity: .55; }
   .key.inl { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 6px; background: var(--raised); color: var(--accent); font-weight: 700; font-size: 12px; margin-left: 2px; }
   .up { color: var(--good); } .down { color: var(--bad); }
   .hero .fs { position: absolute; top: 10px; right: 10px; z-index: 2; font: inherit; font-size: 11px; font-weight: 600; color: var(--text, #fff);
@@ -614,6 +615,10 @@
       swapped.forEach((id) => rerolled.add(id));
       if (ids.length >= 3) lastScreen = ids;
       ids.forEach((id) => seen.add(id));
+      // the round by the level reached: offers come at levels 1, 7, 11 and 15
+      const r = Math.max(0, AUGMENT_LEVELS.filter((l) => l <= (game?.level ?? 1)).length - 1);
+      (roundCards[r] ??= new Set());
+      ids.forEach((id) => roundCards[r].add(id));
       sawOffer = true;
     } else if (offer.length && game) { closedAt = game.t; owed = Math.max(0, owed - 1); }
     offer = ids;
@@ -720,7 +725,13 @@
   let kdaX = null;
   const kdaPicks = () => (kdaX ? { extraScreen: !!kdaX.screen, extraTaken: kdaX.taken || 0 } : {});
   window.setExtraPicks = (x) => { kdaX = x && typeof x === "object" ? x : null; if (game) renderAugments(); };
-  const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; kdaX = null; };
+  const resetTrack = () => { seen = new Set(); rerolled = new Set(); lastScreen = []; kdaX = null; roundCards = []; };
+  // Best augments filters (Nico 2026-12-03): rarity ("auto" follows the cards on screen, as before) and round (the
+  // cards read in that augment round of this game; 0 = every augment). Cards already offered stay listed under
+  // their own label instead of vanishing from the list (they can't be offered again, so they're dimmed).
+  let bestRarity = "auto", bestRound = 0;
+  /** Cards read on screen per augment round (index 0 = the level 1 round). @type {Set<number>[]} */
+  let roundCards = [];
   // tier: the screen on offer (the picks left are counted per partner tier). headliner: only once the game reports one.
   // The game says null for no headliner yet, which the engine reads as none (headlinerKey), the same as undefined.
   /** @param {CompPicks} d @param {string} ck @param {number[]} taken @param {string | undefined} tier */
@@ -909,7 +920,15 @@
     const NEXT = { silver: "gold", gold: "prismatic" };
     const tiers = new Set(/** @type {string[]} */ (offer.map((id) => d.augments[id]?.[1]).filter(Boolean)));
     if (/command/i.test(game?.headliner ?? "")) for (const t of [...tiers]) if (NEXT[t]) tiers.add(NEXT[t]);
-    const shown = ranked.filter((a) => (onOffer.includes(a.id) || !seen.has(a.id)) && !PENTA[a.id] && (!tiers.size || tiers.has(d.augments[a.id]?.[1])));
+    // Filters: the rarity chips (auto = the screen's rarity, as before) and the round chips (that round's cards).
+    const want = bestRarity === "auto" ? tiers : bestRarity === "all" ? new Set() : new Set([bestRarity]);
+    const inRound = bestRound ? roundCards[bestRound - 1] ?? new Set() : null;
+    const shown = ranked.filter((a) => !PENTA[a.id] && (!want.size || want.has(d.augments[a.id]?.[1] ?? "")) && (!inRound || inRound.has(a.id)));
+    // Thin data is labelled, never hidden (project rule): no real games on this champion = projected; a wide
+    // standard error (over 4 win-rate points, about 150 games or fewer) = low sample.
+    const seOf = new Map((d.champions?.[ck] ?? []).map((r) => [r[0], typeof r[4] === "number" ? r[4] : -1]));
+    /** @param {number} id */
+    const thin = (id) => { const se = seOf.get(id) ?? -1; return se < 0 ? ["Projected", "No real games on this champion yet: ranked by the simulator and practice-game estimates (lower confidence)"] : se > 4 ? ["Low sample", `Few real games on this champion (±${se.toFixed(1)} win-rate points): lower confidence`] : null; };
     // A one-word label at most; the reason and what the augment does are on hover.
     // [label html, colour, hover]
     /** @param {CompOffered} a @returns {[string, string, string]} */
@@ -942,7 +961,7 @@
       return `
       <div class="row aug${best ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
-        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${typeof a.draw === "number" && Math.abs(a.draw) >= 0.1 ? `<div class="cue sm ${a.draw > 0 ? "green" : "red"}">${ico("dice")} ${a.draw > 0 ? "+" : ""}${a.draw.toFixed(1)}</div>` : ""}</div>
+        <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${(() => { const t = thin(a.id); return t ? `<div class="cue sm gold" title="${esc(t[1])}">${t[0]}</div>` : ""; })()}${seen.has(a.id) && !onOffer.includes(a.id) ? `<div class="cue sm" title="Already offered this game: it can't come back">Offered</div>` : ""}${typeof a.draw === "number" && Math.abs(a.draw) >= 0.1 ? `<div class="cue sm ${a.draw > 0 ? "green" : "red"}">${ico("dice")} ${a.draw > 0 ? "+" : ""}${a.draw.toFixed(1)}</div>` : ""}</div>
         ${(() => { const gd = typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : a.deep; return `<div class="num${gd >= 0 ? ` big ${tierCls(gd)}` : ""}" title="DeepScore in this game${gd >= 0 ? `, tier ${deepTier(gd)}` : ""}${a.deep >= 0 ? `\nOn this champion: ${a.deep}` : ""}">${gd >= 0 ? gd : ranked.includes(a) ? `#${ranked.indexOf(a) + 1}` : ""}</div>`; })()}
       </div>`;
     };
@@ -956,8 +975,16 @@
     const rows = document.getElementById("bestRows"), head = document.getElementById("bestHead");
     if (rows) {
       const tierName = tiers.size === 1 ? `${[...tiers][0]} ` : "";
-      if (head) head.innerHTML = `Best ${esc(tierName)}augments <span class="tag">${shown.length}</span>`;
-      rows.innerHTML = shown.map((a, i) => row(a, onOffer.includes(a.id)).replace('<div class="row aug', `<div data-n="${esc(name(a.id).toLowerCase())}" class="row aug${onOffer.includes(a.id) ? " offered" : ""}`).replace(/(<div class="name">)/, `$1<span class="why">#${i + 1}</span> `)).join("");
+      const rTier = bestRarity === "auto" ? tierName : bestRarity === "all" ? "" : `${bestRarity} `;
+      if (head) head.innerHTML = `Best ${esc(rTier)}augments${bestRound ? ` · round ${bestRound}` : ""} <span class="tag">${shown.length}</span>`;
+      const fbox = document.getElementById("bestFilters");
+      if (fbox) {
+        const RAR = [["auto", "Auto"], ["all", "All"], ["prismatic", "Prismatic"], ["gold", "Gold"], ["silver", "Silver"]];
+        const rounds = AUGMENT_LEVELS.map((l, i) => [i + 1, `R${i + 1}`, l]);
+        fbox.innerHTML = `<div class="filters">${RAR.map(([v, l]) => `<button class="chip f${bestRarity === v ? " on" : ""}" data-rar="${v}"${v === "auto" ? ' title="The rarity of the cards on screen"' : ""}>${l}</button>`).join("")}</div>
+          <div class="filters"><button class="chip f${bestRound === 0 ? " on" : ""}" data-round="0">Every round</button>${rounds.map(([n, l, lv]) => `<button class="chip f${bestRound === n ? " on" : ""}" data-round="${n}" title="Cards offered in round ${n} (level ${lv}) this game${roundCards[Number(n) - 1]?.size ? "" : ": none read yet"}">${l}</button>`).join("")}</div>`;
+      }
+      rows.innerHTML = shown.map((a, i) => row(a, onOffer.includes(a.id)).replace('<div class="row aug', `<div data-n="${esc(name(a.id).toLowerCase())}" class="row aug${onOffer.includes(a.id) ? " offered" : seen.has(a.id) ? " fade" : ""}`).replace(/(<div class="name">)/, `$1<span class="why">#${i + 1}</span> `)).join("");
       filterBest();
     }
   }
@@ -1167,9 +1194,17 @@
         <div id="augs"></div></section>
         </div>
         ${!OWNER ? "" : `<details class="best" id="bestBox"${bestOpen ? " open" : ""}><summary><h2 id="bestHead">Best augments</h2></summary>
+        <div id="bestFilters"></div>
         <input id="augFind" type="search" placeholder="Find an augment" autocomplete="off" spellcheck="false">
         <div id="bestRows"></div></details>`}`);
       document.getElementById("augFind")?.addEventListener("input", (e) => { augQuery = /** @type {HTMLInputElement} */ (e.target).value; filterBest(); });
+      document.getElementById("bestFilters")?.addEventListener("click", (e) => {
+        const b = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest("button"));
+        if (!b) return;
+        if (b.dataset.rar) bestRarity = b.dataset.rar;
+        if (b.dataset.round !== undefined) bestRound = Number(b.dataset.round) || 0;
+        renderAugments();
+      });
       renderQuick();
       renderAugments();
     }
@@ -1524,9 +1559,14 @@
     if (!spec || !norm) return null;
     /** @param {string} k */
     const z = (k) => { const [m, sd] = norm.stats?.[k] ?? [0, 0]; return sd > 0 ? (row[k] - m) / sd : 0; };
-    const stats = spec.filter(([k]) => k !== "win").map(([k, sign]) => ({ stat: k, label: rs.labels?.[k] ?? k, z: sign * z(k), you: row[k], typical: norm.stats?.[k]?.[0] }));
+    // Healing stats only for champions whose typical player heals allies (2+ units healed a game): on Shaco, Zeri or
+    // Blitzcrank the "support" score's healing lines compared self-heals and said nothing useful (Nico 2026-12-03:
+    // enchanter stats shown after a game where they don't fit). The score keeps its other stats.
+    const heals = (norm.stats?.units_healed?.[0] ?? 0) >= 2;
+    const use = spec.filter(([k]) => heals || (k !== "heal_share" && k !== "units_healed"));
+    const stats = use.filter(([k]) => k !== "win").map(([k, sign]) => ({ stat: k, label: rs.labels?.[k] ?? k, z: sign * z(k), you: row[k], typical: norm.stats?.[k]?.[0] }));
     stats.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
-    return { z: spec.reduce((t, [k, sign]) => t + sign * z(k), 0) / spec.length, players: norm.n, pooled, stats };
+    return { z: use.reduce((t, [k, sign]) => t + sign * z(k), 0) / use.length, players: norm.n, pooled, stats };
   };
   window.whatMattered = async (g, pid) => {
     try {

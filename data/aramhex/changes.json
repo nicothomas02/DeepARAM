@@ -8,5 +8,15 @@
   "date": "2026-12-01",
   "note": "No new AramHex release for 5 days (newest data 2026-11-26); 101 covers the live patch meanwhile",
   "reported": true
+ },
+ {
+  "date": "2026-12-03",
+  "note": "New tables in patches/16.23/normal: bands/casual/hero_augments.json, bands/casual/hero_spells.json, bands/casual/heroes.json, bands/high/hero_augments.json, bands/high/hero_spells.json, bands/high/heroes.json, bands/mid/hero_augments.json, bands/mid/hero_spells.json, bands/mid/heroes.json, bands/top/hero_augments.json, bands/top/hero_spells.json, bands/top/heroes.json",
+  "reported": true
+ },
+ {
+  "date": "2026-12-03",
+  "note": "MMR bands now available for 16.23 normal",
+  "reported": true
  }
 ]

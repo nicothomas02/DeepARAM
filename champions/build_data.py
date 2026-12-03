@@ -7,7 +7,7 @@ Writes champions/data.js and champions/tags.json (roles, subclasses, playstyles)
 What it reads:
   v1/champion-summary.json, v1/champions/{id}.json   names, titles, roles, splash, ability text and icons, pick quote
   game/data/characters/{alias}/{alias}.bin.json      Mayhem ability changes (DataValuesModeOverride and the
-                                                     cooldown override, ARAM then Kiwi)
+                                                     cooldown override, Kiwi only)
   v1/items.json, v1/cherry-augments.json             item and augment names and icons (ids match Tencent's)
   data/cn/builds/{id}.json (in this repo)            Mayhem build stats per champion (101.qq.com, refreshed daily
                                                      by the My Stats thread): items, augments, skill orders, teammates
@@ -26,7 +26,7 @@ BASE = "https://raw.communitydragon.org"
 CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-champions")
 SLOTS = ["Q", "W", "E", "R", "P"]
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
-MODES = ("ARAM", "Kiwi")  # Kiwi is Mayhem; it is applied on top of the ARAM layer
+MODES = ("Kiwi",)  # Kiwi is Mayhem. Regular ARAM's overrides don't reach Mayhem (simulator/tools/build_champion_pool.py MODE_LAYERS)
 COOLDOWN_OVERRIDE = "{f9c2333e}"  # per-mode cooldownTime override (unhashed name unknown)
 
 

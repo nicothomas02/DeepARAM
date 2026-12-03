@@ -34,6 +34,19 @@ export type Disagreement = {
   worst: { kind: string; key: string; real_points: number; predicted_points: number } | null;
 };
 
+// Items and augments the shared calibration misses the same way on many champions, worst first (calibration.json
+// option_misses): the owner's weekly questions start from these (Nico 2026-12-01).
+export type OptionMiss = {
+  kind: string;
+  key: string;
+  champions: number;
+  same_way: number;
+  miss_points: number;
+  real_points: number;
+  predicted_points: number;
+  holder_games: number;
+};
+
 export type Readiness = {
   ready: boolean;
   checks: { calls: boolean; pairs: boolean; slope: boolean } | null;
@@ -42,7 +55,7 @@ export type Readiness = {
   status: string;
 };
 
-export type AccuracyFile = { points: AccuracyPoint[]; disagreements?: { date: string; rows: Disagreement[] }; ready?: Readiness };
+export type AccuracyFile = { points: AccuracyPoint[]; disagreements?: { date: string; rows: Disagreement[]; options?: OptionMiss[] }; ready?: Readiness };
 
 const WEEKS = 12;
 
@@ -110,6 +123,43 @@ function Disagreements({ rows }: { rows: Disagreement[] }) {
   );
 }
 
+// The same item or augment missed the same way across champions: a general cause, so the week's questions come from here.
+function OptionMisses({ rows }: { rows: OptionMiss[] }) {
+  if (!rows.length) return null;
+  return (
+    <>
+      <h3><T ns="account">Missed the same way on many champions</T></h3>
+      <p className="acct-hint">
+        <T ns="account">
+          {"Worst first: the real win-rate gap of holding it minus the simulator's, averaged over the champions that hold it. A miss shared by many champions points to a general cause, not a champion."}
+        </T>
+      </p>
+      <div className="research-table-wrap">
+        <table className="research-table">
+          <thead>
+            <tr>
+              <th><T ns="account">Item or augment</T></th>
+              <th><T ns="account">Champions</T></th>
+              <th><T ns="account">Same way</T></th>
+              <th><T ns="account">Real vs simulator</T></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={`${r.kind}:${r.key}`}>
+                <td>{words(r.key)} <small>({r.kind})</small></td>
+                <td>{r.champions}</td>
+                <td>{r.same_way}</td>
+                <td>{`${pts(r.real_points)} real, ${pts(r.predicted_points)} sim`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 // Change from the week before, signed, with whether it is better (higher agreement, lower error).
 function Delta({ now, before, lowerIsBetter = false, digits = 3 }: { now: number | null; before?: number | null; lowerIsBetter?: boolean; digits?: number }) {
   if (now == null || before == null) return null;
@@ -168,6 +218,7 @@ export default function SimAccuracy({ points, disagreements, ready }: { points: 
         </div>
         {ready && <Ready r={ready} />}
         {disagreements && <Disagreements rows={disagreements.rows} />}
+        {disagreements?.options && <OptionMisses rows={disagreements.options} />}
       </section>
     </div>
   );
