@@ -26,19 +26,34 @@ const REPO: &str = "https://github.com/nicothomas02/DeepARAM-PC.git";
 const COMMITTER: (&str, &str) = ("nicothomas02", "24816836+nicothomas02@users.noreply.github.com");
 /// How often to look for new games (a game's timeline can take a while to appear in the client).
 const EVERY: Duration = Duration::from_secs(15 * 60);
+/// How often to look whether a game just ended: one process-name scan, no client call while a game runs.
+const TICK: Duration = Duration::from_secs(60);
 /// The newest matches looked at each time (enough to cover the gap since the old app stopped, 2026-11-27).
 const RECENT: usize = 100;
 
+/// Sends new games right after each game, and every 15 minutes otherwise. Before 2026-12-03 it only looked every 15
+/// minutes, and only did anything when that moment found the client idle: back-to-back games and closing the client
+/// after the last one left 5 of that night's 8 games unsent (the 15-minute checks all fell in champion select or a
+/// game). Now a game ending is noticed within a minute, and the send waits for the first idle moment after it.
 pub fn watch(app: AppHandle) {
     thread::spawn(move || {
         thread::sleep(Duration::from_secs(120));
+        let mut last: Option<std::time::Instant> = None;
+        // a game ended (or the app just started) and nothing has been sent since
+        let mut pending = true;
         loop {
             if crate::owner_pc(app.clone()) {
-                if let Err(e) = sync(&app) {
-                    log(&app, &format!("archive: {e}"));
+                if crate::procs::running("League of Legends.exe") {
+                    pending = true; // in a game: nothing else, not even a client call
+                } else if pending || last.map_or(true, |t| t.elapsed() >= EVERY) {
+                    last = Some(std::time::Instant::now());
+                    match sync(&app) {
+                        Ok(ran) => pending = pending && !ran,
+                        Err(e) => log(&app, &format!("archive: {e}")),
+                    }
                 }
             }
-            thread::sleep(EVERY);
+            thread::sleep(TICK);
         }
     });
 }
@@ -87,9 +102,16 @@ pub(crate) fn compact_curves(timeline: &Value) -> Value {
     Value::Object(curves)
 }
 
+/// The recording files sent per game: small text logs only (no pictures, no mouse log).
+const LOG_FILES: [&str; 2] = ["offers.jsonl", "shown.jsonl"];
+
 fn gz(v: &Value) -> Vec<u8> {
+    gzip(v.to_string().as_bytes())
+}
+
+fn gzip(bytes: &[u8]) -> Vec<u8> {
     let mut e = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
-    let _ = e.write_all(v.to_string().as_bytes());
+    let _ = e.write_all(bytes);
     e.finish().unwrap_or_default()
 }
 
@@ -170,11 +192,13 @@ impl Git {
 
 /// New games and timelines to the archive. Nothing happens in a game, without the League client or the GitHub
 /// sign-in, or when nothing is new.
-fn sync(app: &AppHandle) -> Result<(), String> {
-    let Some(lcu) = crate::sharing::Lcu::find() else { return Ok(()) };
+/// Ok(false): skipped (no client, or the client is busy: champion select or a game); Ok(true): looked, and sent
+/// whatever was new.
+fn sync(app: &AppHandle) -> Result<bool, String> {
+    let Some(lcu) = crate::sharing::Lcu::find() else { return Ok(false) };
     let phase = lcu.get("/lol-gameflow/v1/gameflow-phase").ok().and_then(|v| v.as_str().map(str::to_string));
     if !matches!(phase.as_deref(), None | Some("None" | "Lobby" | "Matchmaking" | "EndOfGame" | "PreEndOfGame")) {
-        return Ok(());
+        return Ok(false);
     }
     let ids = crate::sharing::recent_mayhem(&lcu, RECENT).unwrap_or_default();
     let base = app.path().app_data_dir().map_err(|e| e.to_string())?;
@@ -185,9 +209,17 @@ fn sync(app: &AppHandle) -> Result<(), String> {
         fs::read_to_string(&sent_path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!({}));
     let has = |k: &str, id: u64| sent[k].as_array().is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(id)));
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
-    let todo: Vec<u64> = ids.iter().copied().filter(|&id| !has("games", id) || !has("timelines", id)).collect();
+    // the app's own recording of each game (offers/<gameId>/: the cards it read, what it showed), so the checks on
+    // GitHub see the live app's misses (unread rounds, picks never marked) after every game (2026-12-03)
+    let logs_of = |id: u64| base.join("offers").join(id.to_string());
+    let has_logs = |id: u64| LOG_FILES.iter().any(|f| logs_of(id).join(f).is_file());
+    let todo: Vec<u64> = ids
+        .iter()
+        .copied()
+        .filter(|&id| !has("games", id) || !has("timelines", id) || (has_logs(id) && !has("logs", id)))
+        .collect();
     if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
-        return Ok(());
+        return Ok(true);
     }
     let Some(token) = gh_token() else { return Err("no GitHub sign-in (gh auth token)".into()) };
     let header = format!(
@@ -205,7 +237,20 @@ fn sync(app: &AppHandle) -> Result<(), String> {
         let mut paths: Vec<String> = Vec::new();
         let mut now_games: Vec<u64> = Vec::new();
         let mut now_tls: Vec<u64> = Vec::new();
+        let mut now_logs: Vec<u64> = Vec::new();
         for &id in &ids {
+            if has("logs", id) {
+                now_logs.push(id);
+            } else if has_logs(id) {
+                for f in LOG_FILES {
+                    if let Ok(bytes) = fs::read(logs_of(id).join(f)) {
+                        let p = format!("archive/owner-app/games/{id}/{f}.gz");
+                        write(&git.dir.join(&p), &gzip(&bytes))?;
+                        paths.push(p);
+                    }
+                }
+                now_logs.push(id);
+            }
             let gname = format!("{id}.json.gz");
             let in_games = games.contains(&gname);
             let in_tls = timelines.contains(&gname);
@@ -274,9 +319,10 @@ fn sync(app: &AppHandle) -> Result<(), String> {
         let mut s = sent.clone();
         s["games"] = json!(now_games);
         s["timelines"] = json!(now_tls);
+        s["logs"] = json!(now_logs);
         s["offers_len"] = json!(offers_len);
         let _ = fs::write(&sent_path, s.to_string());
-        return Ok(());
+        return Ok(true);
     }
 }
 
