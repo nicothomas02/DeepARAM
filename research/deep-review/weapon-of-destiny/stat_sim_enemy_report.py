@@ -381,9 +381,13 @@ SITE = arg("--site")
 if SITE:
     how = "role"
     out = {}
+    real = json.load(open(P(latest, "destiny")))
     for c in sorted(full):
-        cand = cands(c)
-        if len(cand) < 2:
+        # the items players make this champion's Weapon: 25%+ of its most made Weapon's games (the site's MIN_SHARE)
+        made = {int(i): n for i, (n, _) in real.get(str(c), {"items": {}})["items"].items()}
+        top = max(made.values(), default=0)
+        cand = [i for i in cands(c) if top and made.get(i, 0) >= 0.25 * top]
+        if not cand:
             continue
         opts = []
         for i in cand:
@@ -395,11 +399,9 @@ if SITE:
                 if abs(d) >= 1e-4: sl[s] = round(100 * d, 2)
             opts.append([i, round(100 * base, 2), sl])
         opts.sort(key=lambda o: -o[1])
-        # leave out an item another one beats against every enemy team in the tested range (the score is linear in
-        # each shift's 0-1 weight, so beating it at the worst corner is enough)
-        dom = lambda a, b: b[1] - a[1] + sum(min(0.0, b[2].get(s, 0) - a[2].get(s, 0)) for s in UNITS) >= 0
-        out[str(c)] = [a for n, a in enumerate(opts)
-                       if not any(dom(a, b) and (m < n or not dom(b, a)) for m, b in enumerate(opts) if m != n)]
+        # every candidate is kept: the site restricts them to the items players make their Weapon (hybrid, Nico
+        # 2026-12-03) and only then leaves out the ones another option beats against every enemy team
+        out[str(c)] = opts
     json.dump({"patch": latest, "takedowns": 10,
                "note": "research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py (simulator, estimated). Per champion: "
                        "[item, gain % of its role outcome vs usual enemies, {enemy shift: change at the full simulated shift}]",
@@ -407,5 +409,4 @@ if SITE:
                           "phys_up": 0.25, "phys_down": 0.25},
                "champions": out}, open(os.path.join(R, SITE), "w"), separators=(",", ":"))
     open(os.path.join(R, SITE), "a").write("\n")
-    moved = sum(1 for c, o in out.items() if len(o) > 1)
-    print(f"\nSite data -> {SITE}: {len(out)} champions, {moved} whose pick can change with the enemy team")
+    print(f"\nSite data -> {SITE}: {len(out)} champions, {sum(map(len, out.values()))} options")

@@ -126,14 +126,14 @@ export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   };
 }
 
-// By champion (Nico 2026-12-01: "Use sim for weapon of destiny ... consider how rankings may shift depending on enemy
-// team"): each champion's item is the simulator's pick, research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py
-// (data/destiny-sim.json): among the Legendaries it builds in 300+ AramHex games, the one whose Destiny stats (10
-// takedowns) do most for its role outcome against usual enemies, and the items that take over against a tanky, squishy,
-// more physical, more magic or anti-heal enemy team (class shifts that are clear in the simulator). Estimated. The
-// players' best from real games (the old pick: among the items with a real following, the best win rate above the
-// champion's Weapon of Destiny average, shrunk) stays alongside with its DeepScore; champions the simulator has no
-// pick for keep it as their item.
+// By champion, hybrid (Nico 2026-12-03, after the simulator's pick matched real results only about half the time):
+// each champion's item is the players' best from real games (among the items with a real following, the best win rate
+// above the champion's Weapon of Destiny average, shrunk), and the simulator (data/destiny-sim.json,
+// research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py) only says when another of those followed items
+// takes over against this game's enemy team. The simulator's own ordering never replaces the players' item against
+// usual enemies: the players' best is given the top simulated gain among the followed items plus 0.5 points, and
+// another one takes over only where its simulated change at the enemy shift (class shifts that are clear: armor, MR, Health, damage mix,
+// anti-heal) beats its simulated gap to the top. Champions with no real pick get the simulator's pick, estimated.
 
 type DestinySim = { patch: string; champions: Record<string, [number, number, Partial<Record<DestinyShift, number>>][]> };
 const SIM = destinySim as unknown as DestinySim;
@@ -150,19 +150,22 @@ type ItemRef = { id: number; slug: string; name: string; icon: string };
 export type DestinyChampionRow = {
   /** Champion id, as the tables and pages use it ("MonkeyKing"). */
   champion: string;
-  /** The item to make the Weapon: the simulator's pick vs usual enemies, else the players' best. */
+  /** The item to make the Weapon: the players' best, else the simulator's pick. */
   item: ItemRef;
-  /** The simulated gain of its Destiny stats at 10 takedowns, share of the role outcome (null: real-games pick). */
-  gain: number | null;
+  /** True when the item is the simulator's pick (no real pick for the champion). */
+  estimated: boolean;
   /** Items that take over against other enemy teams (simulator, at the full tested shift). */
   shifts: { when: string; item: ItemRef }[];
   /** The players' best item from real games with the augment, its DeepScore and games (null when there are none). */
   real: { item: ItemRef; score: number; games: number } | null;
 };
 
-function realPicks(): Map<string, { id: number; games: number; lift: number }> {
+type RealPick = { id: number; games: number; lift: number; followed: number[] };
+let realCache: Map<string, RealPick> | null = null;
+function realPicks(): Map<string, RealPick> {
+  if (realCache) return realCache;
   const real = aramhexLatest<Destiny>("destiny");
-  const out = new Map<string, { id: number; games: number; lift: number }>();
+  const out = (realCache = new Map<string, RealPick>());
   if (!real) return out;
   const pages = new Map(itemPages().map((p) => [base10k(p.id), p]));
   const all: { champion: string; id: number; games: number; wins: number; base: number }[] = [];
@@ -179,7 +182,7 @@ function realPicks(): Map<string, { id: number; games: number; lift: number }> {
   for (const [champion, opts] of byChamp) {
     const top = Math.max(...opts.map((o) => o.games));
     const [first] = [...opts].sort((a, b) => Number(b.games >= MIN_SHARE * top) - Number(a.games >= MIN_SHARE * top) || b.lift - a.lift);
-    out.set(champion, first);
+    out.set(champion, { ...first, followed: opts.filter((o) => o.games >= MIN_SHARE * top).map((o) => o.id) });
   }
   return out;
 }
@@ -189,18 +192,48 @@ const itemRef = (id: number): ItemRef | null => {
   return p && p.slug ? { id: p.id, slug: p.slug, name: p.name, icon: p.icon ?? "" } : null;
 };
 
-/** The simulator's options for a champion, best vs usual enemies first (only items with a page). */
-function simOptions(alias: string) {
+type SimOption = { id: number; item: ItemRef; gain: number; shift: Partial<Record<DestinyShift, number>> };
+
+/** The simulator's options for a champion (only items with a page). */
+function simOptions(alias: string): SimOption[] {
   const key = (championIds as Record<string, number>)[alias];
   const rows = key !== undefined ? SIM.champions[String(key)] : undefined;
   return (rows ?? []).flatMap(([id, gain, shift]) => {
     const item = itemRef(id);
-    return item ? [{ item, gain, shift }] : [];
+    return item ? [{ id, item, gain, shift }] : [];
   });
 }
 
+/** How much more another followed item must gain at this game's enemy team than players' best, in simulated points:
+ *  the smallest class shift the simulator keeps (stat_sim_enemy_report.py, 0.5 points), so a switch never rests on a
+ *  change too small to count as clear. */
+const SWITCH_MARGIN = 0.5;
+
+/** The options the enemy team can switch between, the default first: the players' best given the top simulated gain
+ *  among the champion's followed items, then the other followed items the simulator scores, leaving out any that
+ *  another option beats against every enemy team in the tested range (the score is linear in each shift's 0-1 weight,
+ *  so beating it at the worst corner is enough). No real pick: the simulator's options, its best first (estimated). */
+function hybridOptions(alias: string): { options: SimOption[]; estimated: boolean } {
+  const sim = simOptions(alias);
+  const r = realPicks().get(alias);
+  let opts: SimOption[];
+  if (r && itemRef(r.id)) {
+    const best = sim.find((o) => o.id === r.id);
+    if (!best) return { options: [], estimated: false };
+    const others = sim.filter((o) => o.id !== r.id && r.followed.includes(o.id)).sort((a, b) => b.gain - a.gain);
+    opts = [{ ...best, gain: Math.max(best.gain, ...others.map((o) => o.gain)) + (others.length ? SWITCH_MARGIN : 0) }, ...others];
+  } else {
+    if (!sim.length) return { options: [], estimated: false };
+    opts = [...sim].sort((a, b) => b.gain - a.gain);
+  }
+  const worst = (a: SimOption, b: SimOption) =>
+    b.gain - a.gain + DESTINY_WHEN.reduce((t, [s]) => t + Math.min(0, (b.shift[s] ?? 0) - (a.shift[s] ?? 0)), 0);
+  const kept = opts.filter((a, n) => n === 0 || !opts.some((b, m) => m !== n && worst(a, b) >= 0 && (m < n || worst(b, a) < 0)));
+  return { options: kept, estimated: !r };
+}
+
 /** Weapon of Destiny's pick at one full tested enemy shift (or usual enemies). */
-const pickAt = (opts: ReturnType<typeof simOptions>, s?: DestinyShift) =>
+const pickAt = (opts: SimOption[], s?: DestinyShift) =>
   opts.reduce((a, b) => (b.gain + (s ? b.shift[s] ?? 0 : 0) > a.gain + (s ? a.shift[s] ?? 0 : 0) ? b : a));
 
 export function destinyByChampion(): DestinyChampionRow[] {
@@ -212,35 +245,35 @@ export function destinyByChampion(): DestinyChampionRow[] {
   for (const champion of champs) {
     const r = real.get(champion);
     const realRow = r && itemRef(r.id) ? { item: itemRef(r.id)!, score: realScore.get(champion)!, games: r.games } : null;
-    const opts = simOptions(champion);
+    const { options: opts, estimated } = hybridOptions(champion);
     if (!opts.length) {
-      if (realRow) out.push({ champion, item: realRow.item, gain: null, shifts: [], real: realRow });
+      if (realRow) out.push({ champion, item: realRow.item, estimated: false, shifts: [], real: realRow });
       continue;
     }
-    const usual = pickAt(opts);
+    const usual = opts[0];
     const shifts = DESTINY_WHEN.flatMap(([s, when]) => {
       const p = pickAt(opts, s);
       return p.item.id !== usual.item.id ? [{ when, item: p.item }] : [];
     });
-    out.push({ champion, item: usual.item, gain: usual.gain / 100, shifts, real: realRow });
+    out.push({ champion, item: usual.item, estimated, shifts, real: realRow });
   }
   return out;
 }
 
-/** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`) and the options
- *  the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor). */
+/** The overlay feed's Weapon of Destiny data for one champion: its pick vs usual enemies (`destiny`, the players' best)
+ *  and the options the build engine weighs against the game's enemy team (`destinySim`, engine destinyFor; the
+ *  default first, which the engine keeps unless another option scores strictly higher). */
 export function destinyForOverlay(alias: string): { destiny: Named | null; destinySim?: { magic: number; options: { item: Named; gain: number; shift: Partial<Record<DestinyShift, number>> }[] } } {
-  const opts = simOptions(alias);
+  const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
+  const { options: opts } = hybridOptions(alias);
   if (!opts.length) {
     const r = realPicks().get(alias);
     const item = r ? itemRef(r.id) : null;
-    return { destiny: item ? { name: item.name, icon: item.icon || null } : null };
+    return { destiny: item ? named(item) : null };
   }
-  const named = (i: ItemRef) => ({ name: i.name, icon: i.icon || null });
-  const sorted = [...opts].sort((a, b) => b.gain - a.gain);
   return {
-    destiny: named(sorted[0].item),
-    destinySim: { magic: usualMagic(), options: sorted.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) },
+    destiny: named(opts[0].item),
+    ...(opts.length > 1 && { destinySim: { magic: usualMagic(), options: opts.map((o) => ({ item: named(o.item), gain: o.gain, shift: o.shift })) } }),
   };
 }
 

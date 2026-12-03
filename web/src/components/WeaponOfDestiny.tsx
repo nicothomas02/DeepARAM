@@ -8,7 +8,7 @@ import { useNames, useT } from "./I18n";
 
 // The Tier List's Weapon of Destiny tab (?tab=weapon-of-destiny): Legendary items ranked by how they do as the Weapon
 // in real games with the augment (AramHex, lib/weapon-of-destiny.ts). "By champion" (?wview=champions) shows each
-// champion's own item instead: the simulator's pick and how it shifts with the enemy team. Rows are built here so the item names and stats show in the page's language.
+// champion's own item instead: players' best, and the item that takes over against another enemy team (simulator). Rows are built here so the item names and stats show in the page's language.
 
 type Item = {
   id: number;
@@ -119,8 +119,8 @@ export default function WeaponOfDestiny({
     "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.",
   );
 
-  // By champion (Nico 2026-12-01: "Use sim for weapon of destiny ... consider how rankings may shift depending on
-  // enemy team"): the simulator's pick, the items that take over against other enemy teams, then players' best.
+  // By champion, hybrid (Nico 2026-12-03): players' best item from real games, and the simulator's say on which of the
+  // other items players make their Weapon takes over against another enemy team.
   const championColumns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
     {
@@ -131,16 +131,8 @@ export default function WeaponOfDestiny({
       hrefKey: "href",
       sortable: false,
       hint: t(
-        "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked) against usual enemies, among the Legendary items it builds. It scores only the Destiny stats, not the item itself.",
+        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
       ),
-    },
-    {
-      key: "gain",
-      label: t("Simulated gain"),
-      format: "text",
-      sortKey: "gainSort",
-      phone: "hide",
-      hint: t("How much 10 takedowns of its Destiny stats add to the champion's role result in the simulator."),
     },
     {
       key: "shifts",
@@ -148,41 +140,25 @@ export default function WeaponOfDestiny({
       format: "text",
       sortable: false,
       hint: t(
-        "Items that take over against another enemy team in the simulator: high or low armor or magic resist, high Health, mostly physical or mostly magic damage, or anti-heal. The overlay checks the enemy team in your game. Estimated.",
-      ),
-    },
-    {
-      key: "real",
-      label: t("Players' best"),
-      format: "text",
-      hrefKey: "realHref",
-      sortable: false,
-      phone: "hide",
-      hint: t(
-        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
+        "Another item players also make this champion's Weapon, which the simulator expects to do more against that enemy team: high or low armor or magic resist, high Health, mostly physical or mostly magic damage, or anti-heal. The overlay checks the enemy team in your game. Estimated.",
       ),
     },
     {
       key: "score",
       label: "DeepScore",
       format: "deepscore",
-      phone: "hide",
       hint: t(
-        "How players' best item does on this champion, 0 to 100 against every champion's: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
+        "How the best item does on this champion, 0 to 100 against every champion's: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
       ),
     },
     { key: "games", label: t("Games"), format: "int", phone: "hide", hint: gamesHelp },
   ];
   const championRows: Row[] = champions.map((c) => ({
     champion: c.champion,
-    item: names("items", c.item.id, c.item.name),
+    item: names("items", c.item.id, c.item.name) + (c.estimated ? ` (${t("estimated")})` : ""),
     icon: c.item.icon,
     href: `/items/${c.item.slug}`,
-    gain: c.gain === null ? null : `+${Math.round(c.gain * 100)}%`,
-    gainSort: c.gain,
     shifts: c.shifts.length ? c.shifts.map((x) => `${t(x.when)}: ${names("items", x.item.id, x.item.name)}`).join(" · ") : null,
-    real: c.real ? names("items", c.real.item.id, c.real.item.name) : null,
-    realHref: c.real ? `/items/${c.real.item.slug}` : null,
     score: c.real?.score ?? null,
     games: c.real?.games ?? null,
   }));
@@ -220,21 +196,21 @@ export default function WeaponOfDestiny({
         <>
           <p className="patch-note subtab-note">
             {t(
-              "Each champion's item to make its Weapon of Destiny, from the simulator (estimated): the one whose Destiny stats do most for its role against usual enemies, and the items that take over against other enemy teams. Players' best from real games is alongside.",
+              "Each champion's item to make its Weapon of Destiny: the one that wins most above its usual in real games with the augment. Against some enemy teams, the simulator expects another item players also use to do more, shown under Vs enemy team (estimated).",
             )}
           </p>
           <DataTable
             key="champions"
             columns={championColumns}
             rows={championRows}
-            initialSort={{ key: "gainSort", desc: true }}
+            initialSort={{ key: "score", desc: true }}
             searchKey="champion"
             searchLabel={t("Find a champion")}
             urlTab="weapon-of-destiny"
           />
           <p className="patch-note">
             {t(
-              "Simulated with each champion's popular build and 10 takedowns of each stat, so estimated. Players' best and its DeepScore come from real games: correlated, not proof it causes the wins.",
+              "The best item and its DeepScore come from real games: correlated, not proof it causes the wins. Vs enemy team is simulated with each champion's popular build and 10 takedowns, so estimated.",
             )}
           </p>
         </>

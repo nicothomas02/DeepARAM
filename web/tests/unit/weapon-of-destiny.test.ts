@@ -77,7 +77,7 @@ describe("Weapon of Destiny by champion", () => {
   const rows = destinyByChampion();
   const pages = new Map(itemPages().map((i) => [i.id, i]));
 
-  it("gives most champions a Legendary item with a page, the simulator's where it has one", () => {
+  it("gives most champions a Legendary item with a page: players' best, the simulator's only where there is none", () => {
     expect(rows.length).toBeGreaterThan(150);
     for (const r of rows) {
       expect(championIds, r.champion).toHaveProperty(r.champion);
@@ -86,15 +86,15 @@ describe("Weapon of Destiny by champion", () => {
         expect(r.real.score, r.champion).toBeGreaterThanOrEqual(0);
         expect(r.real.score, r.champion).toBeLessThanOrEqual(100);
         expect(r.real.games, r.champion).toBeGreaterThan(0);
-      }
-      // a champion without a simulator pick keeps players' best from real games
-      if (r.gain === null) expect(r.item.id, r.champion).toBe(r.real?.item.id);
+        // hybrid (Nico 2026-12-03): against usual enemies the item is always players' best
+        expect(r.item.id, r.champion).toBe(r.real.item.id);
+        expect(r.estimated, r.champion).toBe(false);
+      } else expect(r.estimated, r.champion).toBe(true);
     }
-    // Nico 2026-12-01 "Use sim for weapon of destiny": the simulator picks for nearly everyone
-    expect(rows.filter((r) => r.gain !== null).length).toBeGreaterThan(140);
+    expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
   });
 
-  it("lists only enemy-team switches to another item, each a Legendary with a page", () => {
+  it("switches against other enemy teams only to items players also make their Weapon, each a Legendary with a page", () => {
     for (const r of rows)
       for (const x of r.shifts) {
         expect(x.item.id, `${r.champion} ${x.when}`).not.toBe(r.item.id);
@@ -106,13 +106,16 @@ describe("Weapon of Destiny by champion", () => {
     expect(moved).toBeLessThan(rows.length);
   });
 
-  it("feeds the overlay the same pick, with the options the engine weighs", () => {
-    for (const r of rows.filter((x) => x.gain !== null).slice(0, 40)) {
+  it("feeds the overlay the same pick, with the options the engine weighs only where the enemy team can change it", () => {
+    for (const r of rows) {
       const o = destinyForOverlay(r.champion);
       expect(o.destiny?.name, r.champion).toBe(r.item.name);
-      expect(o.destinySim?.options[0].item.name, r.champion).toBe(r.item.name);
-      const gains = o.destinySim!.options.map((x) => x.gain);
-      expect(gains, r.champion).toEqual([...gains].sort((a, b) => b - a));
+      if (!o.destinySim) continue;
+      const [first, ...rest] = o.destinySim.options;
+      expect(first.item.name, r.champion).toBe(r.item.name);
+      // the default holds against usual enemies: no other option's simulated gain is above it
+      for (const x of rest) expect(x.gain, r.champion).toBeLessThanOrEqual(first.gain);
     }
+    expect(rows.filter((r) => r.shifts.length).every((r) => destinyForOverlay(r.champion).destinySim)).toBe(true);
   });
 });
