@@ -56,8 +56,8 @@ class Text(HTMLParser):
 def js_strings(src):
     out = set(m.group(2).encode().decode("unicode_escape").encode("latin-1").decode("utf-8")
               for m in re.finditer(r'\bT\((["`])((?:[^"\\`]|\\.)*)\1', src))
-    # LABELS values, ADVANCED group names, CHOICES and ENEMY_STATS labels, CC badges, rarities.
-    for block in ("LABELS", "CHOICES", "ENEMY_STATS", "ADVANCED", "CC_LOOK"):
+    # LABELS values, ADVANCED group names, CHOICES and ENEMY_STATS labels, CC badges, state labels, rarities.
+    for block in ("LABELS", "CHOICES", "ENEMY_STATS", "ADVANCED", "CC_LOOK", "VEIL_LOOK"):
         m = re.search(r"const %s = ([\[{].*?\n  [\]}]);" % block, src, re.S)
         if m:
             out.update(s for s in re.findall(r'"([^"]*[A-Za-z]{2}[^"]*)"', m.group(1))

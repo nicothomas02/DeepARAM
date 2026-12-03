@@ -241,7 +241,7 @@
     const f = /** @type {SimFight} */ ({ duration: Math.max(tr.fight.duration, end ? end.t : 0), length: tr.fight.duration, engage: tr.fight.engage_at, maxHp: tr.fight.max_hp, events: ev,
       casts: [], attacks: [], procs: [], cc: [], kills: [], self: [], marks: [], spawns: new Map(), focus: [], numbers: [],
       ecc: [], heals: [], shields: [], toggles: [],
-      damage: [], death: null, pos: [], geo: {}, poros: [], summons: [], sattacks: [], enemyCasts: new Map(), positional: false });
+      damage: [], death: null, pos: [], geo: {}, poros: [], summons: [], sattacks: [], enemyCasts: new Map(), veils: [], positional: false });
     for (const a of tr.abilities || []) f.geo[a.slot] = a;
     /** @type {SimNumber | null} */
     let lastNum = null;
@@ -285,6 +285,13 @@
         case "summon": f.summons.push({ u: e.u, x: e.x, t: e.t, end: e.a !== undefined && e.a > 0 ? e.t + e.a : Infinity, at: { x: e.ax, y: e.ay } }); break;
         case "unsummon": for (const q of f.summons) if (q.u === e.u && q.t <= e.t) q.end = Math.min(q.end, e.t); break;
         case "sattack": f.sattacks.push(e); break;
+        // Untargetable, stasis, invulnerable or stealthed (README.md, Targetability); an unveil ends a stealth early.
+        case "veil": f.veils.push({ u: e.u === undefined ? -1 : e.u, x: e.x, t: e.t, a: e.a }); break;
+        case "unveil": {
+          const u = e.u === undefined ? -1 : e.u;
+          for (const v of f.veils) if (v.u === u && (v.x === "invisible" || v.x === "camouflage") && v.t <= e.t && e.t < v.a) v.a = e.t;
+          break;
+        }
         case "damage": {
           f.damage.push(e);
           // Merge ticks that land together on one target so numbers stay readable.
@@ -667,6 +674,37 @@
       if (c.u === uid && time < c.a && (!best || c.a > best.a)) best = c;
     }
     return best;
+  }
+  // The state someone is in at time t (uid -1: you), strongest first: stasis, invulnerable, untargetable, then stealth.
+  const VEIL_RANK = ["stasis", "invulnerable", "untargetable", "invisible", "camouflage"];
+  /** @param {number} uid @param {number} time @returns {string | null} */
+  function veilAt(uid, time) {
+    let best = null;
+    for (const v of fight.veils) {
+      if (v.t > time) break;
+      if (v.u === uid && time < v.a && (best === null || VEIL_RANK.indexOf(v.x) < VEIL_RANK.indexOf(best))) best = v.x;
+    }
+    return best;
+  }
+  // How a state shows: the model fades while it can't be targeted or seen; a golden ring marks no damage taken.
+  // [label, ring colour, model opacity]
+  /** @type {Record<string, [string, string, number]>} */
+  const VEIL_LOOK = {
+    stasis: ["STASIS", "#ffd36b", 1], invulnerable: ["INVULNERABLE", "#ffd36b", 1],
+    untargetable: ["UNTARGETABLE", "#dce6f3", 0.35], invisible: ["INVISIBLE", "#9a7bff", 0.35],
+    camouflage: ["CAMOUFLAGED", "#9a7bff", 0.5],
+  };
+  // A ring around someone in a state (dashed while untargetable or unseen), and its name under them.
+  /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} rad @param {string} kind @param {number} u @param {number | null} labelY */
+  function veilRing(g, x, y, rad, kind, u, labelY) {
+    const look = VEIL_LOOK[kind];
+    if (!look) return;
+    const [label, ring, alpha] = look;
+    g.strokeStyle = ring; g.lineWidth = 2.5 * u;
+    if (alpha < 1) g.setLineDash([6 * u, 5 * u]);
+    g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    if (labelY !== null) floatText(g, T(label), x, labelY, 0.9, ring, 12 * u);
   }
   /** @type {Record<string, [string, string]>} */
   const CC_LOOK = {
@@ -1348,8 +1386,9 @@
       const calm = (a) => (a.role === "idle" ? { ...a, rate: 1, base: time >= fight.engage } : a);
       const mine = myAnim(time, s), myV = world && velocity(before.me, after.me);
       const myRun = !s.dead && runs(mine, myV);
+      const myVeil = s.dead ? null : veilAt(-1, time);
       /** @type {(SimFighter & {lift?: number})[]} */
-      const fighters = [{ key: "me", champ: champ.id, x: meX, y: meY, face: 1,
+      const fighters = [{ key: "me", champ: champ.id, x: meX, y: meY, face: 1, alpha: myVeil ? VEIL_LOOK[myVeil][2] : 1,
         dir: myRun && myV ? screenDir({ x: meX, y: meY }, myV) : world && s.focus >= 0 ? look(st.me, posOf(s.focus)) : null,
         ...(myRun ? runPose(myV) : calm(mine)) }];
       for (const en of alive) {
@@ -1363,8 +1402,10 @@
         const run = en.died === null && runs(anim, v);
         // The fallen fade out over the last part of their stay.
         const gone = en.died === null ? 0 : time - en.died;
+        const ev = en.died === null ? veilAt(en.uid, time) : null;
         fighters.push({ key: "e" + en.uid, champ: en.champ, x: p.x, y: p.y, face: -1,
-          dir: run && v ? screenDir(p, v) : world ? look(p, st.me) : null, alpha: Math.max(0, Math.min(1, (DEAD_FOR - gone) / 0.6)),
+          dir: run && v ? screenDir(p, v) : world ? look(p, st.me) : null,
+          alpha: Math.max(0, Math.min(1, (DEAD_FOR - gone) / 0.6)) * (ev ? VEIL_LOOK[ev][2] : 1),
           ...(run ? runPose(v) : calm(anim)) });
       }
       for (const q of summonsNow) {
@@ -1458,6 +1499,8 @@
         g.strokeStyle = en.uid === s.focus ? "#f0605a" : "rgba(240,96,90,.55)"; g.lineWidth = 2.5 * u;
         g.beginPath(); g.ellipse(p.x, p.y, hb, hb * FLOOR_TILT, 0, 0, Math.PI * 2); g.stroke();
         g.globalAlpha = 1;
+        const ev3 = en.died === null ? veilAt(en.uid, time) : null;
+        if (ev3) veilRing(g, p.x, p.y, hb * 1.2, ev3, u, null);
         if (en.died === null) {
           const bw = rr * 2;
           drawIcon(og, iconRow(en.champ), 0, head.x - bw / 2 - 22 * u, head.y - 10 * u, 18 * u, true);
@@ -1470,8 +1513,12 @@
       g.fillStyle = "rgba(240,96,90,.25)";
       g.beginPath(); g.arc(p.x, p.y, rr + 5 * u, 0, Math.PI * 2); g.fill();
       if (en.died !== null && extras()) g.filter = "grayscale(1)";
+      const ev2 = en.died === null ? veilAt(en.uid, time) : null;
+      if (ev2) g.globalAlpha *= VEIL_LOOK[ev2][2];
       drawIcon(g, iconRow(en.champ), 0, p.x - rr, p.y - rr, rr * 2, true);
+      g.globalAlpha = Math.max(0, fade) * born;
       g.filter = "none";
+      if (ev2) veilRing(g, p.x, p.y, rr + 8 * u, ev2, u, null);
       g.strokeStyle = en.uid === s.focus ? "#f0605a" : "rgba(240,96,90,.6)"; g.lineWidth = 3 * u;
       g.beginPath(); g.arc(p.x, p.y, rr, 0, Math.PI * 2); g.stroke();
       hpBar(og, p.x - rr, p.y - rr - 14 * u, rr * 2, d.hp / en.max, "#f0605a");
@@ -1519,7 +1566,10 @@
       g.fillStyle = s.dead ? "rgba(120,120,120,.2)" : "rgba(143,211,255,.18)";
       g.beginPath(); g.arc(meX, meY, R + 7 * u, 0, Math.PI * 2); g.fill();
       if (s.dead || s.cc) g.filter = s.dead ? "grayscale(1) brightness(.5)" : "saturate(.4)";
+      const mv = s.dead ? null : veilAt(-1, time);
+      g.globalAlpha = mv ? VEIL_LOOK[mv][2] : 1;
       drawIcon(g, champ.row, 0, meX - R, meY - R, R * 2, true);
+      g.globalAlpha = 1;
       g.filter = "none";
       g.strokeStyle = "#8fd3ff"; g.lineWidth = 3 * u;
       g.beginPath(); g.arc(meX, meY, R, 0, Math.PI * 2); g.stroke();
@@ -1537,6 +1587,8 @@
       if (c) ccBadge(og, meX, top, kind, c.a - time, c.a - c.t, u);
       else floatText(og, CC_LOOK.stun[0], meX, labelY, 1, CC_LOOK.stun[1], 15 * u);
     }
+    const myState = s.dead ? null : veilAt(-1, time);
+    if (myState) veilRing(og, meX, meY, (myHead ? R * 0.9 : R) + 6 * u, myState, u, s.cc ? null : labelY);
     if (s.dead) floatText(og, T("SLAIN"), meX, labelY, 1, "#f0605a", 18 * u);
     else if (time < fight.engage) floatText(og, T("ENEMIES ENGAGE IN {n} s", { n: (fight.engage - time).toFixed(1) }), meX, labelY + (s.cc ? 18 * u : 0), 0.8, "#8295a8", 13 * u);
 

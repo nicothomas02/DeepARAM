@@ -302,5 +302,15 @@
  "Use Performance mode": "استخدم وضع الأداء",
  "Close": "إغلاق",
  "Wins this simulated fight": "يفوز في هذه المعركة المحاكاة",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "معركة جماعية محاكاة واحدة بين هذه البنيات، وليست توقعًا لنتيجة المباراة: المباريات الحقيقية تعتمد على أكثر من ذلك بكثير."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "معركة جماعية محاكاة واحدة بين هذه البنيات، وليست توقعًا لنتيجة المباراة: المباريات الحقيقية تعتمد على أكثر من ذلك بكثير.",
+ "Your team wins": "فريقك يفوز",
+ "Simple": "بسيط",
+ "Simple fight": "معركة بسيطة",
+ "Simple fight: every realism factor is off.": "معركة بسيطة: كل عوامل الواقعية متوقفة.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "حساب مباشر مع إيقاف كل عوامل الواقعية، مثل توقيت مثالي للعناصر (Zhonya على الضربة القاتلة تمامًا). الأفضل لمقارنة الأرقام الخام.",
+ "STASIS": "في حالة سكون",
+ "INVULNERABLE": "منيع",
+ "UNTARGETABLE": "لا يمكن استهدافه",
+ "INVISIBLE": "غير مرئي",
+ "CAMOUFLAGED": "متخفٍّ"
 }
