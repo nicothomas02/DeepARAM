@@ -584,7 +584,8 @@ double destiny_size(std::string_view s) {
 
 /** destinyContext(): how far the enemy team is along each tested shift, 0 to 1 (unset = 0). */
 StrMap<double> destiny_context(const Val& game, double magic_usual, const Val& k) {
-  auto cap = [](double z) { return std::max(0.0, std::min(1.0, z)); };
+  // Math.max(0, Math.min(1, z)): NaN stays NaN (std::min/max would turn it into 1)
+  auto cap = [](double z) { return z != z ? z : std::max(0.0, std::min(1.0, z)); };
   const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
   StrMap<double> at;
   const auto st = enemy_stats(enemies, js::coalesce(game.get("level"), Val(18)).num());
