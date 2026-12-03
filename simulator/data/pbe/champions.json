@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-01T15:28:39+00:00",
+  "built_at": "2026-12-03T16:25:36+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -889,7 +889,7 @@
        "type": "physical",
        "calc": "DamageToDeal",
        "scaling": {
-        "const": 65.75,
+        "const": 73.75,
         "bonus_ad": 0.25
        },
        "target": "flat",
@@ -4831,7 +4831,7 @@
        "scaling": {
         "const": 160.0,
         "ap": 0.6,
-        "bonus_ad": 0.8
+        "bonus_ad": 0.6
        },
        "target": "flat",
        "per_second": false,
@@ -4969,8 +4969,8 @@
        "type": "magic",
        "calc": "WallHitDamage",
        "scaling": {
-        "const": 440.0,
-        "bonus_ad": 2.4,
+        "const": 380.0,
+        "bonus_ad": 2.0,
         "ap": 2.4
        },
        "target": "flat",
@@ -6539,7 +6539,7 @@
        "calc": "BleedDamagePerStack",
        "scaling": {
         "const": 30.0,
-        "bonus_ad": 0.3
+        "bonus_ad": 0.25
        },
        "target": "flat",
        "per_second": false,
@@ -7303,7 +7303,7 @@
    "resource": {
     "kind": "mana",
     "pool": 280.0,
-    "pool_per_level": 70.0,
+    "pool_per_level": 60.0,
     "regen": 1.4,
     "regen_per_level": 0.16
    },
@@ -12443,7 +12443,7 @@
        "calc": "TotalDamage",
        "scaling": {
         "const": 260.0,
-        "ap": 0.7
+        "ap": 0.8
        },
        "target": "flat",
        "per_second": false,
@@ -12466,8 +12466,8 @@
      },
      "shield": {
       "scaling": {
-       "const": 235.0,
-       "ap": 0.5
+       "const": 215.0,
+       "ap": 0.6
       },
       "duration": 2.5
      },
@@ -14330,9 +14330,9 @@
        "type": "physical",
        "calc": "TotalIndividualMissileDamage",
        "scaling": {
-        "const": 225.0,
+        "const": 213.75,
         "bonus_ad": 1.4625,
-        "ap": 0.45
+        "ap": 0.3375
        },
        "target": "flat",
        "per_second": false,
@@ -17915,7 +17915,7 @@
    "stats": {
     "hp": 646.0,
     "hp_per_level": 101.0,
-    "armor": 43.0,
+    "armor": 38.0,
     "armor_per_level": 4.8,
     "mr": 32.0,
     "mr_per_level": 2.05,
@@ -22775,7 +22775,7 @@
     "ad_per_level": 2.5,
     "attack_speed": 0.625,
     "attack_speed_per_level": 0.035,
-    "attack_speed_ratio": 0.67,
+    "attack_speed_ratio": 0.7,
     "attack_range": 550.0,
     "attack_windup": 0.2,
     "attack_windup_mod": 1.0,
@@ -22877,7 +22877,8 @@
        "calc": "PassiveBonusDamageCalc",
        "scaling": {
         "const": 170.0,
-        "ap": 0.6
+        "ap": 0.6,
+        "bonus_ad": 0.3
        },
        "target": "flat",
        "per_second": false,
@@ -22898,7 +22899,7 @@
      "cast_time": 0.25,
      "cc": {
       "type": "root",
-      "duration": 2.25
+      "duration": 2.35
      },
      "cost": 80.0,
      "targeting": "Direction",
@@ -23455,11 +23456,11 @@
     "hp": 640.0,
     "hp_per_level": 109.0,
     "armor": 36.0,
-    "armor_per_level": 4.2,
+    "armor_per_level": 4.6,
     "mr": 32.0,
-    "mr_per_level": 1.55,
+    "mr_per_level": 2.05,
     "ad": 62.0,
-    "ad_per_level": 2.6,
+    "ad_per_level": 3.0,
     "attack_speed": 0.721,
     "attack_speed_per_level": 0.027000000000000003,
     "attack_speed_ratio": 0.721,
@@ -23661,7 +23662,7 @@
        "type": "physical",
        "calc": "TotalDamageNoCrit",
        "scaling": {
-        "const": 127.44,
+        "const": 135.6,
         "bonus_ad": 1.2
        },
        "target": "flat",
@@ -28028,7 +28029,7 @@
        "calc": "DamagePerSecond",
        "scaling": {
         "const": 280.0,
-        "ap": 0.4
+        "ap": 0.48
        },
        "target": "flat",
        "per_second": true,
@@ -28121,7 +28122,7 @@
        "calc": "QDamageCalc",
        "scaling": {
         "const": 310.0,
-        "ap": 1.1,
+        "ap": 1.2,
         "bonus_mana": 0.04
        },
        "target": "flat",
@@ -28199,7 +28200,7 @@
        "calc": "EDamageCalc",
        "scaling": {
         "const": 180.0,
-        "ap": 0.5,
+        "ap": 0.6,
         "bonus_mana": 0.02
        },
        "target": "flat",
@@ -29648,7 +29649,7 @@
      "cost": 50.0,
      "targeting": "Location",
      "area": "aoe",
-     "duration": 2.0,
+     "duration": 1.5,
      "geometry": {
       "shape": "circle",
       "range": 500.0,
@@ -29664,7 +29665,7 @@
        "calc": "AoEDamage",
        "scaling": {
         "const": 30.0,
-        "ap": 0.12
+        "ap": 0.1
        },
        "target": "flat",
        "per_second": false,
@@ -29675,7 +29676,7 @@
        "calc": "STDamage",
        "scaling": {
         "const": 255.0,
-        "ap": 0.54
+        "ap": 0.45
        },
        "target": "flat",
        "per_second": false,
@@ -36270,8 +36271,8 @@
        "type": "physical",
        "calc": "ADRatioBonus",
        "scaling": {
-        "const": 114.9425,
-        "bonus_ad": 1.15,
+        "const": 124.9375,
+        "bonus_ad": 1.25,
         "ap": 0.5
        },
        "target": "flat",
@@ -38882,7 +38883,7 @@
     "mr": 33.0,
     "mr_per_level": 1.1,
     "ad": 60.0,
-    "ad_per_level": 3.5,
+    "ad_per_level": 3.0,
     "attack_speed": 0.658,
     "attack_speed_per_level": 0.039,
     "attack_speed_ratio": 0.658,
@@ -41922,8 +41923,8 @@
    },
    "resource": {
     "kind": "mana",
-    "pool": 480.0,
-    "pool_per_level": 23.5,
+    "pool": 420.0,
+    "pool_per_level": 40.0,
     "regen": 1.6,
     "regen_per_level": 0.16
    },
@@ -42001,7 +42002,7 @@
        "type": "magic",
        "calc": "TotalDamage",
        "scaling": {
-        "const": 210.0,
+        "const": 250.0,
         "ap": 0.5
        },
        "target": "flat",
