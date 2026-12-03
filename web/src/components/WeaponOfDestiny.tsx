@@ -8,7 +8,7 @@ import { useNames, useT } from "./I18n";
 
 // The Tier List's Weapon of Destiny tab (?tab=weapon-of-destiny): Legendary items ranked by how they do as the Weapon
 // in real games with the augment (AramHex, lib/weapon-of-destiny.ts). "By champion" (?wview=champions) shows each
-// champion's own best item instead. Rows are built here so the item names and stats show in the page's language.
+// champion's own item instead: players' best, and the item that takes over against another enemy team (simulator). Rows are built here so the item names and stats show in the page's language.
 
 type Item = {
   id: number;
@@ -119,50 +119,48 @@ export default function WeaponOfDestiny({
     "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.",
   );
 
+  // By champion, hybrid (Nico 2026-12-03): players' best item from real games, and the simulator's say on which of the
+  // other items players make their Weapon takes over against another enemy team.
   const championColumns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
-    { key: "item", label: t("Best item"), format: "item", iconKey: "icon", hrefKey: "href", sortable: false },
+    {
+      key: "item",
+      label: t("Best item"),
+      format: "item",
+      iconKey: "icon",
+      hrefKey: "href",
+      sortable: false,
+      hint: t(
+        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
+      ),
+    },
+    {
+      key: "shifts",
+      label: t("Vs enemy team"),
+      format: "text",
+      sortable: false,
+      hint: t(
+        "Another item players also make this champion's Weapon, which the simulator expects to do more against that enemy team: high or low armor or magic resist, high Health, mostly physical or mostly magic damage, or anti-heal. The overlay checks the enemy team in your game. Estimated.",
+      ),
+    },
     {
       key: "score",
       label: "DeepScore",
       format: "deepscore",
       hint: t(
-        "How the best item does on this champion, 0 to 100 against every champion's best item: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
+        "How the best item does on this champion, 0 to 100 against every champion's: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
       ),
     },
     { key: "games", label: t("Games"), format: "int", phone: "hide", hint: gamesHelp },
-    {
-      key: "sim",
-      label: t("Simulated pick"),
-      format: "text",
-      hrefKey: "simHref",
-      sortable: false,
-      phone: "hide",
-      hint: t(
-        "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.",
-      ),
-    },
-    {
-      key: "next",
-      label: t("Next best"),
-      format: "text",
-      hrefKey: "nextHref",
-      sortable: false,
-      phone: "hide",
-      hint: t("The second-best item to make the Weapon for this champion."),
-    },
   ];
   const championRows: Row[] = champions.map((c) => ({
     champion: c.champion,
-    item: names("items", c.item.id, c.item.name),
+    item: names("items", c.item.id, c.item.name) + (c.estimated ? ` (${t("estimated")})` : ""),
     icon: c.item.icon,
     href: `/items/${c.item.slug}`,
-    score: c.score,
-    games: c.games,
-    next: c.next ? names("items", c.next.id, c.next.name) : null,
-    nextHref: c.next ? `/items/${c.next.slug}` : null,
-    sim: c.sim ? names("items", c.sim.id, c.sim.name) : null,
-    simHref: c.sim ? `/items/${c.sim.slug}` : null,
+    shifts: c.shifts.length ? c.shifts.map((x) => `${t(x.when)}: ${names("items", x.item.id, x.item.name)}`).join(" · ") : null,
+    score: c.real?.score ?? null,
+    games: c.real?.games ?? null,
   }));
 
   return (
@@ -198,7 +196,7 @@ export default function WeaponOfDestiny({
         <>
           <p className="patch-note subtab-note">
             {t(
-              "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.",
+              "Each champion's item to make its Weapon of Destiny: the one that wins most above its usual in real games with the augment. Against some enemy teams, the simulator expects another item players also use to do more, shown under Vs enemy team (estimated).",
             )}
           </p>
           <DataTable
@@ -211,7 +209,9 @@ export default function WeaponOfDestiny({
             urlTab="weapon-of-destiny"
           />
           <p className="patch-note">
-            {why}
+            {t(
+              "The best item and its DeepScore come from real games: correlated, not proof it causes the wins. Vs enemy team is simulated with each champion's popular build and 10 takedowns, so estimated.",
+            )}
           </p>
         </>
       ) : (

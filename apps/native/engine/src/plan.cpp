@@ -1,6 +1,7 @@
 // build-engine.ts plan() (from `export function plan(` to the end of the file): the build path, Next, swaps, pointers,
 // tips and skill order for one moment of a game. One TS closure = one member function or lambda of PlanRun, which
 // holds the state the TS closures share; each TS block is one member function, in the TS order (see PORTING.md).
+#include <array>
 #include <cmath>
 #include <cstddef>
 #include <functional>
@@ -570,6 +571,75 @@ struct PlanRun {
 };
 
 // ---------------------------------------------------------------------------------------------------------------
+// Weapon of Destiny against the enemy team (TS destinyContext / destinyFor, RULES.destinyEnemy)
+
+/** The enemy shifts the Weapon of Destiny simulator test ran and the size of each (TS DESTINY_SHIFTS, same order). */
+const std::array<std::pair<const char*, double>, 8> DESTINY_SHIFTS{{{"armor_up", 0.4}, {"armor_down", 0.25}, {"mr_up", 0.4},
+                                                                    {"mr_down", 0.25}, {"hp_up", 0.3}, {"phys_up", 0.25},
+                                                                    {"phys_down", 0.25}, {"antiheal", 1}}};
+double destiny_size(std::string_view s) {
+  for (const auto& [n, v] : DESTINY_SHIFTS) if (s == n) return v;
+  return 1;
+}
+
+/** destinyContext(): how far the enemy team is along each tested shift, 0 to 1 (unset = 0). */
+StrMap<double> destiny_context(const Val& game, double magic_usual, const Val& k) {
+  // Math.max(0, Math.min(1, z)): NaN stays NaN (std::min/max would turn it into 1)
+  auto cap = [](double z) { return z != z ? z : std::max(0.0, std::min(1.0, z)); };
+  const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
+  StrMap<double> at;
+  const auto st = enemy_stats(enemies, js::coalesce(game.get("level"), Val(18)).num());
+  if (st) {
+    const double q0 = st->got[0] / st->usual[0], q1 = st->got[1] / st->usual[1], q2 = st->got[2] / st->usual[2];
+    at.set("hp_up", cap((q0 - 1) / destiny_size("hp_up")));
+    at.set("armor_up", cap((q1 - 1) / destiny_size("armor_up")));
+    at.set("armor_down", cap((1 - q1) / destiny_size("armor_down")));
+    at.set("mr_up", cap((q2 - 1) / destiny_size("mr_up")));
+    at.set("mr_down", cap((1 - q2) / destiny_size("mr_down")));
+  }
+  const Val magic = k.truthy() ? enemy_magic(k, enemies) : Val(nullptr);
+  if (!magic.nullish()) {
+    at.set("phys_up", cap((magic_usual - magic.num()) / destiny_size("phys_up")));
+    at.set("phys_down", cap((magic.num() - magic_usual) / destiny_size("phys_down")));
+  }
+  bool anti = false;
+  for (const Val& e : each(enemies)) {
+    for (const Val& i : each(e.get("items"))) if (ANTI_HEAL.has(base(i.num()))) { anti = true; break; }
+    if (anti) break;
+  }
+  if (anti) at.set("antiheal", 1);
+  return at;
+}
+
+/** destinyFor(): the champion with its Weapon of Destiny item picked for this game's enemy team. */
+Val destiny_for(const Val& champ, const Val& game, const Ids& taken, const Val& k, const std::function<void(const std::string&)>& applied) {
+  if (!champ.truthy()) return champ;
+  const Val sim = champ.get("destinySim");
+  const Val opts = sim.truthy() ? sim.get("options") : Val(nullptr);
+  if (!opts.truthy() || opts.items().empty() || !rule("destinyFirst")) return champ;
+  bool offered = false;
+  for (const Val& o : each(game.get("offer"))) if (o.is_num() && o.n == WEAPON_OF_DESTINY) { offered = true; break; }
+  if (!includes(taken, WEAPON_OF_DESTINY) && !offered) return champ;
+  const StrMap<double> at = rule("destinyEnemy") ? destiny_context(game, sim.get("magic").num(), k) : StrMap<double>{};
+  size_t best = 0;
+  double top = -std::numeric_limits<double>::infinity();
+  const auto& list = opts.items();
+  for (size_t n = 0; n < list.size(); ++n) {
+    const Val& o = list[n];
+    double v = o.get("gain").num();
+    for (const auto& [s, size] : DESTINY_SHIFTS) {
+      (void)size;
+      const double* a = at.find(s);
+      v += (a ? *a : 0) * o.get("shift").get(s).num_or(0);
+    }
+    if (v > top) { top = v; best = n; }
+  }
+  if (best == 0) return champ;
+  applied("destinyEnemy");
+  return js::merge(champ, Val::obj({{"destiny", list[best].get("item")}}));
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 
 void PlanRun::setup() {
   penWhy = "";
@@ -581,6 +651,8 @@ void PlanRun::setup() {
     const double x = base(x0);
     if (TEAR_ITEMS.has(x)) { stacking = x; break; }
   }
+  // Weapon of Destiny's item for this game's enemy team (destinyEnemy), before anything reads champ.destiny
+  champ0 = destiny_for(champ0, game, taken, k, [this](const std::string& r) { applied(r); });
   {
     const Val enemies = js::coalesce(game.get("enemies"), Val::arr());
     double front = 0;
