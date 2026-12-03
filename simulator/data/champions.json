@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-03T22:54:24+00:00",
+  "built_at": "2026-12-03T23:20:38+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -207,6 +207,7 @@
      "notes": [
       "hand override: World Ender fears only minions; no crowd control on champions; World Ender: +40% AD (rank 3, about 58 + 40% bonus AD at 18) and +100% self-healing for 10s"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 10,
       "ad": 58,
@@ -2744,6 +2745,7 @@
       "hand override: Ranger's Focus: costs 4 Focus (4 attacks, ~4s) and lasts 6s: +60% attack speed and flurries of 5 arrows for 130% AD (rank 5), a buff rather than a hit; resets the attack timer"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "no_haste": true,
      "buff": {
       "duration": 6,
@@ -4185,6 +4187,7 @@
      "notes": [
       "hand override: Overdrive: +70% attack speed for 5s (rank 5); its slow is on Blitzcrank afterwards, not on the enemy"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.7
@@ -4955,6 +4958,7 @@
       "hand override: Snack Attack recast always follows the Blood Frenzy leap; count it fully; Blood Frenzy: 95% attack speed and 60% move speed for 5 s (game files BerserkAS, BerserkMS, BerserkDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.95,
@@ -5615,7 +5619,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -6256,6 +6261,7 @@
      "notes": [
       "hand override: Gatling Gun: each tick stacks a flat 3-5 Armor and Magic Resist reduction, up to 4 stacks (12-20, spell value ShredMax), full after 1 second; stacks last 2 s and refresh while the 4 s spray hits, so 6 s from the cast (League wiki). The spray's own damage counts the full reduction, a little high for its first second"
      ],
+     "attack_buff_duration": true,
      "debuff": {
       "duration": 6,
       "armor_reduce": 20.0,
@@ -6751,6 +6757,7 @@
      "notes": [
       "hand override: Pale Cascade has three orbs that each hit a nearby target; each orb bursts on the first enemy it touches, so with several enemies near, the three orbs are shared among them, not three on each (split)."
      ],
+     "attack_buff_duration": true,
      "split": 1
     },
     {
@@ -7024,7 +7031,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Heart Zapper: 80 magic damage per second for its 3s (the tooltip number is per second), then the recast blast (doubled here because a second number counts at half weight)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -7093,7 +7101,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -7227,7 +7236,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -8869,7 +8879,8 @@
      "notes": [
       "hand override: Seastone Trident cooldown is 7/6.5/6/5.5/5, not 3; Seastone Trident's cast deals the active hit; its bleed and the 5s on-hit buff are attack passives (passives.json)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -9677,7 +9688,8 @@
      ],
      "notes": [
       "Kiwi cooldown"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -10654,6 +10666,7 @@
       "hand override: Skip 'n Slash: 80% attack speed for 4 s (game files BaseAttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.8
@@ -13073,7 +13086,8 @@
      "mode_overrides": [],
      "notes": [
       "passive as 0.3 from the tooltip (kit stats)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "R",
@@ -13348,6 +13362,7 @@
      "notes": [
       "hand override: a spinning ability, so Spin To Win applies (League wiki list)"
      ],
+     "attack_buff_duration": true,
      "spinning": true
     },
     {
@@ -13397,6 +13412,7 @@
      "notes": [
       "hand override: Grandmaster's Might: on hitting a champion, 75 (+40% bonus AD) armor and 45 (+24% bonus AD) magic resist for 8 s (game files BaseArmor, BaseMR, Duration); more per extra champion hit is not counted"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 8,
       "armor": 75,
@@ -14514,6 +14530,7 @@
      "notes": [
       "hand override: each attack takes 0.5 s off its cooldown"
      ],
+     "attack_buff_duration": true,
      "attack_cdr": 0.5
     },
     {
@@ -15905,7 +15922,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -16743,7 +16761,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Void Assault turns Kha'Zix invisible; it slows no one"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -16919,7 +16938,8 @@
      "mode_overrides": [],
      "notes": [
       "stack-based scaling ignored"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -17392,6 +17412,7 @@
      "notes": [
       "hand override: Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -17921,6 +17942,7 @@
      "notes": [
       "hand override: Iron Will: 26% omnivamp for 4 s (game files LifestealAndSpellVamp, LifestealAndSpellVampTime)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "omnivamp": 0.26
@@ -18162,7 +18184,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -19358,7 +19381,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -19431,7 +19455,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -19844,7 +19869,8 @@
      "notes": [
       "passive armor_total_pct 0.3 from the tooltip (kit effects)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -20588,6 +20614,7 @@
      "notes": [
       "hand override: Wuju Style is on-hit true damage for 5s of a 14s cooldown, not a single hit"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -20617,7 +20644,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -21254,7 +21282,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Strut active: +100% attack speed for 4s (rank 5)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -22177,7 +22206,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: this slot holds the NaafiriW spell (Hounds' Pursuit damage dash): basic-ability cooldown"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -22387,7 +22417,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Tidecaller's Blessing empowers Nami's next 3 attacks, each dealing the bonus damage"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "R",
@@ -22654,7 +22685,8 @@
      "notes": [
       "cast time from the League wiki (the game record has none)",
       "hand override: Fury of the Sands burns nearby enemies for 2.5% (+0.5% per 100 AP) max HP per 0.5s tick, but capped at MaxDamageCap 240 per second, which a level-18 Nasus always reaches: 240/s for about 10 of its 15s in a typical duel (the uncapped %HP x10 was over twice that); radius is at least MinAoERadius 400"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -23060,6 +23092,7 @@
      "notes": [
       "hand override: Shapesplitter's damage is its passive: every 3rd attack deals bonus magic damage; the active is only a clone"
      ],
+     "attack_buff_duration": true,
      "onhit_every": 3
     },
     {
@@ -23290,7 +23323,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -23483,6 +23517,7 @@
       "unsupported stat 9",
       "hand override: Formless Blade: on a hit, 60% attack speed for 4 s (game files BonusAttackSpeedCalc, BuffDuration)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.6
@@ -23509,7 +23544,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -24254,7 +24290,8 @@
      "notes": [
       "hand override: Tough It Out: +80% attack speed for 5s (rank 5) and resets the attack timer"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -24322,7 +24359,8 @@
      "mode_overrides": [],
      "notes": [
       "hand override: Ragnarok makes Olaf immune to crowd control; it puts none on enemies; Ragnarok: +30 (+25% AD) attack damage (about 67 + 25% bonus AD at 18) for 3s, extended 2.5s by every attack on a champion, so for the rest of a fight"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -25302,7 +25340,8 @@
      "notes": [
       "passive armor_total_pct 0.16 from the tooltip (kit effects)",
       "passive mr_total_pct 0.16 from the tooltip (kit effects)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -27472,7 +27511,8 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)"
-     ]
+     ],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -27972,6 +28012,7 @@
       "cast time from the League wiki (the game record has none)",
       "hand override: bonus AD is a buff not a hit; Wind Slash is one hit (min..max by missing health); Blade of the Exile grants 20% of total AD as bonus AD for 15s (23 = 20% of base AD at 18, plus 20% of bonus AD)"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 15,
       "ad": 23,
@@ -29593,7 +29634,8 @@
      "notes": [
       "hand override: Knuckle Down empowers the next two attacks"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "W",
@@ -31182,6 +31224,7 @@
       "hand override: resets the basic attack timer; Ricochet: 40% attack speed for 4 s (game files RicochetAttackSpeed, BuffDuration)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "buff": {
       "duration": 4,
       "as": 0.4
@@ -31234,7 +31277,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -34172,7 +34216,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -34619,7 +34664,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "W",
@@ -34983,6 +35029,7 @@
      "notes": [
       "hand override: Subjugate: 40% of the target's armor and magic resistance, half on cast and 5% more each drain tick over 4 seconds, lingering 4 seconds after the drain ends (League wiki; spell values ArmorMRShred, PercentOfDamageAndShredUpfront, DurationOfDrainForTooltip, ShredDuration 8). Trundle's own stolen resistances aren't modelled; Subjugate heals Trundle for all the damage it drains (League wiki), which the tooltip's <healing> text doesn't state as a share"
      ],
+     "attack_buff_duration": true,
      "debuff": {
       "duration": 8.0,
       "armor_shred": 0.4,
@@ -35166,7 +35213,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "partial",
@@ -35498,7 +35546,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "W",
@@ -35628,7 +35677,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "passives": [
@@ -36694,7 +36744,8 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -38820,7 +38871,8 @@
      "mode_overrides": [],
      "notes": [
       "cast time from the League wiki (the game record has none)"
-     ]
+     ],
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -38847,7 +38899,8 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": []
+     "notes": [],
+     "attack_buff_duration": true
     },
     {
      "slot": "R",
@@ -39285,7 +39338,8 @@
      "notes": [
       "hand override: Deadly Plumage: 4 s of +55% attack speed (rank 5) and a second, smaller feather per attack for 25% of its damage (wiki); its movement speed isn't counted"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     },
     {
      "slot": "E",
@@ -39879,6 +39933,7 @@
      "notes": [
       "hand override: a spinning ability, so Spin To Win applies (League wiki list)"
      ],
+     "attack_buff_duration": true,
      "spinning": true
     }
    ],
@@ -40759,6 +40814,7 @@
       "hand override: Q's passive is on-hit (the Yunara simulator models her fully)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "onhit_every": 1
     },
     {
@@ -40911,7 +40967,8 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [],
-     "attack_reset": true
+     "attack_reset": true,
+     "attack_buff_duration": true
     }
    ],
    "parse_quality": "good",
@@ -42125,6 +42182,7 @@
       "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
      "attack_reset": true,
+     "attack_buff_duration": true,
      "attack_cdr": 0.5,
      "crits": true
     },
@@ -42177,6 +42235,7 @@
       "cast time from the League wiki (the game record has none)",
       "hand override: Lightning Crash: on hitting a champion, 30% attack speed and 15% move speed for 5 s (game files BaseASPercent, BaseBonusMS, RDuration); the stacks that lengthen it are not counted"
      ],
+     "attack_buff_duration": true,
      "buff": {
       "duration": 5,
       "as": 0.3,

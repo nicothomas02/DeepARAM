@@ -1327,6 +1327,11 @@ def main():
             if any("Trait_AttackReset" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_reset"] = True
+            # Trait_AttackBuff_Duration: an ability with a duration that empowers basic attacks (Ashe Q, Kog'Maw W).
+            # Pin Cushion and Lil' Extra Help are offered only on champions with one (every pick in the stats).
+            if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
+                   for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
+                abilities[-1]["attack_buff_duration"] = True
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):

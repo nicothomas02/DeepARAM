@@ -238,6 +238,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.lock = std::max(0.0, a["lock"].asNumber(0));
         ab.castFromAttack = a["cast_from_attack"].asNumber(0);
         ab.attackReset = a["attack_reset"].asBool(false);
+        ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
             ab.cc = cc["type"].asString();
@@ -483,6 +484,13 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         }
         keep = !ab.hits.empty() || !ab.shield.empty() || ccOnly || ab.debuffDuration > 0 || healCast || ab.healWhenHurt || allyCast || ab.buffDuration > 0 || bareUlt || bareDash ||
                ab.placeholder || ab.petDuration > 0 || ab.refundOnly || bareVeil;
+        // An attack-buff ability with no modelled effect of its own (Tristana Q, Kog'Maw W): kept only for Pin
+        // Cushion's Nails, and never cast without it.
+        if (!keep && !variant && ab.attackBuffDuration && ab.geo.move == Move::None) {
+            ab.nailOnly = keep = true;
+            ab.geo.selfBuff = true;
+            ab.geo.range = k.attackRange;
+        }
         return ab;
     };
     for (const auto& a : c["abilities"].arr) {
@@ -1194,6 +1202,7 @@ struct Enemy {
     double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
+    int nails = 0;              // Pin Cushion's Nail stacks on it
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
@@ -1338,6 +1347,9 @@ private:
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    // Pin Cushion: the ability whose window lets attacks plant Nails, until when the window is open, and the
+    // move speed its last detonation gave (until nailMsUntil_).
+    int nailSlot_ = -1; double nailUntil_ = -1, nailNext_ = 0, nailMs_ = 0, nailMsUntil_ = -1;
     double hpRegen_ = 0, regenNext_ = 0.5;  // health regeneration per second, and the next 0.5 s regen tick
     double lastHurt_ = -1e9;  // when champion damage last reached you (Warmog's Heart waits for a quiet spell)
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
@@ -1657,6 +1669,11 @@ private:
                 fx_["ms_pct"] += get(fx_, "mad_ms_pct");
             }
         }
+        // Pin Cushion upgrades the ability the game tags Trait_AttackBuff_Duration; with two tagged (Jax E and R),
+        // the first in Q, W, E, R order (which one the game picks is not in its data: an assumption).
+        if (get(fx_, "nail_dmg") > 0)
+            for (size_t i = 0; i < ch_.abilities.size() && nailSlot_ < 0; ++i)
+                if (ch_.abilities[i].attackBuffDuration) nailSlot_ = static_cast<int>(i);
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;
         // Awe (wiki): Manamune / Muramana 2% maximum mana as bonus AD, Archangel's 1% and Seraph's 2% bonus mana as AP,
@@ -1915,6 +1932,7 @@ private:
             byDamage.push_back({(a.slot == 'R' ? 1e12 : 0) + raw, i});
             if (a.placeholder) readyAt_[i] = 1e18;
             if (a.refundOnly && get(fx_, "archmage") <= 0) readyAt_[i] = 1e18;
+            if (a.nailOnly && static_cast<int>(i) != nailSlot_) readyAt_[i] = 1e18;
             if (a.slot == 'R' && (!rUp_ || noUlt_)) readyAt_[i] = 1e18;
         }
         for (auto& bd : bound_) bd.idx = bindAbility(bd.kind);
@@ -1935,7 +1953,7 @@ private:
         double bestV = -1;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             const Ability& a = ch_.abilities[i];
-            if (a.slot == 'R' || a.aura || a.onhitEvery > 0 || a.placeholder) continue;
+            if (a.slot == 'R' || a.aura || a.onhitEvery > 0 || a.placeholder || a.nailOnly) continue;
             const Geometry& g = a.geo;
             const bool ok = kind == "any"       ? !a.hits.empty()
                             : kind == "aoe"     ? !a.hits.empty() && (g.shape == Shape::Circle || g.shape == Shape::Cone)
@@ -2667,6 +2685,7 @@ private:
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
             if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
+            tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
             // from any source, once no champion damage has reached you for 8 s (item bin, Kiwi layer). Regen at full Health
             // still counts as healing done (Circle of Death converts it: Nico, in game 2026-12-03). An attached Yuumi takes
@@ -3195,6 +3214,7 @@ private:
     void onKill(Enemy* target) {
         ++res_.kills;
         target->alive = false;
+        target->nails = 0;
         target->respawnAt = t_ + sc_.retargetDelay;
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
@@ -3711,6 +3731,8 @@ private:
         snipeHit_ = false;
         bool first = true;
         startBuff(a);
+        if (nailSlot_ >= 0 && &a == &ch_.abilities[static_cast<size_t>(nailSlot_)])  // Pin Cushion: the window opens (a recast extends it)
+            nailUntil_ = std::max(nailUntil_, t_ + (a.buffDuration > 0 ? a.buffDuration : a.duration));
         if (a.invuln > 0) invulnUntil_ = std::max(invulnUntil_, t_ + a.invuln);  // Pantheon E: blocks the damage in front
         for (auto& [e, w] : targets) {
             const double from = distTo(*e);
@@ -3982,7 +4004,26 @@ private:
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
     }
 
+    // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
+    void detonateNails(Enemy* e) {
+        const int n = e->nails;
+        if (n <= 0) return;
+        e->nails = 0;
+        if (e->alive) deal(e, n * get(fx_, "nail_dmg"), DamageType::Physical, SrcItems);
+        if (nailMsUntil_ > t_) moveSpeed_ -= nailMs_;
+        nailMs_ = n * get(fx_, "nail_ms");
+        moveSpeed_ += nailMs_;
+        nailMsUntil_ = t_ + get(fx_, "nail_ms_duration", 3);
+    }
+    void tickNails(double now) {
+        if (nailMsUntil_ >= 0 && now >= nailMsUntil_) { moveSpeed_ -= nailMs_; nailMs_ = 0; nailMsUntil_ = -1; }
+        if (nailUntil_ >= 0 && now >= nailUntil_) {  // the window closed: every enemy's Nails go off
+            nailUntil_ = -1;
+            for (auto& o : enemies_) detonateNails(&o);
+        }
+    }
     void die(double at) {
+        for (auto& o : enemies_) detonateNails(&o);  // Pin Cushion: dying sets the Nails off
         // Dive Bomber: you explode for a share of each nearby enemy's max Health as true damage.
         // One explosion per life: a build that dies sooner doesn't get more of them per second.
         if (get(fx_, "death_blast_max_hp") > 0) {
@@ -4109,6 +4150,18 @@ private:
             heal((get(fx_, "sky_heal_base_ad") * baseAd_ + get(fx_, "sky_heal_missing") * (maxHp_ - myHp_)) * hsp_);
         if (crit) heal(hit * get(fx_, "crit_lifesteal"));  // Soul Siphon
         applyOnHit(e, get(fx_, "attack_onhit_mult", 1.0));
+        // Pin Cushion: each attack in the window plants a Nail; the Nails go off at once if their damage would kill.
+        if (nailSlot_ >= 0 && ch_.abilities[static_cast<size_t>(nailSlot_)].onhitEvery > 0 && t_ >= nailNext_) {
+            // An attack buff modelled as always-on on-hit damage (Kog'Maw W, Master Yi E) isn't cast: its window opens
+            // with the first attack once its cooldown is back.
+            const Ability& na = ch_.abilities[static_cast<size_t>(nailSlot_)];
+            nailUntil_ = t_ + na.duration;
+            nailNext_ = t_ + cooldownOf(na);
+        }
+        if (t_ < nailUntil_ && e->alive) {
+            ++e->nails;
+            if (e->nails * get(fx_, "nail_dmg") * physMultOf(*e) >= e->hp) detonateNails(e);
+        }
         if (crit && get(fx_, "crit_onhit_extra") > 0) onHitAgain(e, get(fx_, "crit_onhit_extra"));  // Double Tap
         if (shrink_ > 0) e->shrinkUntil = t_ + get(fx_, "shrink_duration");
         // Typhoon: a missile at a second enemy, for part of the attack plus on-hit.
