@@ -5,6 +5,7 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, rankAugments, augmentConflict, itemId, ownedId, itemRules, QUEST_ITEMS, TEAR_ITEMS, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Synthetic full games for LOGIC testing only (Nico 2026-11-28: "simulate games with realistic stats to test things").
 // Each game plays one champion minute by minute: levels, legendary buy times and game length follow the real
@@ -41,8 +42,8 @@ type Moment = { champ: OverlayChamp; input: Parameters<typeof plan>[0]; out: Pla
 type Flags = Map<string, string[]>;
 
 async function load() {
-  const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-  const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+  const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+  const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as Fit;
   return { champs, k, picks, fit };
 }
 

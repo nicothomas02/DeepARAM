@@ -5,15 +5,16 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import * as E from "@/lib/engine/build-engine";
 import type { Fit, Kinds, OverlayChamp, Picks } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Calls Nico marked bad in the self-play review (2026-11-29, thread "Run practice games automatically"), on the real
 // site data. Each one is a rule from the reason behind it, checked here on the case he named.
 
 const load = async () => ({
-  champs: ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions,
-  picks: (await picksGET().json()) as Picks,
-  k: (await kindsGET().json()) as Kinds,
-  fit: (await fitGET().json()) as Fit,
+  champs: ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions,
+  picks: (await feed(picksGET)) as Picks,
+  k: (await feed(kindsGET)) as Kinds,
+  fit: (await feed(fitGET)) as Fit,
 });
 let data: Awaited<ReturnType<typeof load>> | null = null;
 const get = async () => (data ??= await load());
@@ -326,7 +327,7 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     if (at < 0) return;
     // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
     // it to replace (card slot swaps 2026-12-04: Liandry's takes Void Staff's place on Annie's card)
-    const annie = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
+    const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
     const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
     if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);

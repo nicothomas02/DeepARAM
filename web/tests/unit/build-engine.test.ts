@@ -9,7 +9,11 @@ import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 
 // The real data feeds are built once per file: rebuilding them in every test made the file run 70 s on CI, long enough
 // for the vitest worker to time out reporting results.
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET);
 import {
   itemId,

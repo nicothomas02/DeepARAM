@@ -9,7 +9,11 @@ import { plan, itemId, itemRules, ownedId, mustHave, RULES, type Fit, type Kinds
 // own path with off-path detours, random enemies and allies), and every plan along the way must keep the engine's
 // promises. These hold whatever the day's data says, so a data refresh can't break them but an engine change can.
 
-const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= get().json()); };
+// Each feed builds synchronously for seconds (overlay and augment picks about 10 s each locally, 1.7x that on CI). Loaded
+// back to back they ran as one block past vitest's 60 s RPC limit ("Timeout calling onTaskUpdate") with every test
+// green, so hand the worker its event loop back before and after each one.
+const tick = () => new Promise((r) => setImmediate(r));
+const once = (get: () => Response) => { let p: Promise<unknown> | null = null; return () => (p ??= (async () => { await tick(); const j = await get().json(); await tick(); return j; })()); };
 const overlayJSON = once(overlayGET), kindsJSON = once(kindsGET), picksJSON = once(picksGET), fitJSON = once(fitGET);
 
 function rng(seed: number) {
