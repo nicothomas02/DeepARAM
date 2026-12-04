@@ -342,8 +342,9 @@ SPEC = {
            "effects": {"bonus_ad_pct": lvl("{cdab7380}"), "as_to_crit": lvl("{5615d931}"),
                        "as_crit_rate": dv("ConversionCritNum", 100)}},
     3048: {"stats": {"ad": 60},
-           "effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": PHYS, "trig_onhit": 1, "trig_ad": lvl("{7a4416b1}")},
-           "note": "the bounce after each ability cast (about every 5 s) lands on a second enemy; 2 quest levels "
+           "effects": {"trig_on": ATTACK, "trig_cast_window": dv("BounceProcDuration"), "trig_type": PHYS, "trig_onhit": 1,
+                       "trig_ad": lvl("{7a4416b1}")},
+           "note": "the next attack within 10 s of an ability cast bounces to a second enemy; 2 quest levels "
                    "(+60 AD) assumed"},
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
@@ -380,18 +381,20 @@ SPEC = {
                        "trig_type": MAGIC, "trig_around_me": dv("KnockbackRange"), "trig_": calc("Damage"),
                        "trig_heal_": calc("TotalHeal")},
            "note": "goes off once your Health drops under half; the knockback and the heal on allies aren't modeled"},
-    3129: {"effects": {"trig_on": ATTACK, "trig_cd": 12, "trig_type": PHYS, "trig_": calc("{6e2963c5}"),
+    3129: {"effects": {"trig_on": ATTACK, "trig_cd": 12, "trig_onhit_empower": 1, "trig_type": PHYS, "trig_": calc("{6e2963c5}"),
                        "trig_heal_": calc("{21ee825e}")},
-           "note": "20 s cooldown less 3 s per ability cast: about every 12 s assumed"},
+           "note": "20 s cooldown less 3 s per ability cast: about every 12 s assumed; an on-hit empowered attack, so it "
+                   "also lands with that attack's Runaan's bolts (as The Boom and the Bass)"},
     3131: {"effects": {"as_missing": dv("ASPerMissingPercentHP", 70), "lifesteal_missing": dv("OmnivampPerMissingPercentHP", 70)},
            "note": "attack speed and life steal per missing Health, full at 30% Health; its haste isn't counted"},
     3116: {"effects": {"trig_on": HIT, "trig_onhit_aug": 1, "trig_cd": 0.5, "trig_per_target": 1, "trig_type": MAGIC,
                        "trig_ranged": rmult("{c75ec8fe}"), "trig_": calc("{c75ec8fe}", 1.4)},
            "note": "an average of 2 earlier stacks (+40%) on each hit; the burst at 5 stacks isn't modeled"},
-    3078: {"effects": {"trig_on": ATTACK, "trig_cd": 5, "trig_type": MAGIC,
-                       "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
-           "note": "the empowered attack after each ability cast (about every 5 s); its attack speed and move speed "
-                   "aren't modeled"},
+    3078: {"effects": {"trig_on": ATTACK, "trig_cast_window": dv("Charge_Duration"), "trig_onhit_empower": 1,
+                       "trig_type": MAGIC, "trig_ranged": rmult("Calc_Damage"), "trig_": calc("Calc_Damage")},
+           "note": "the next attack within 6 s of an ability cast (no cooldown); its on-hit damage also lands with "
+                   "the attack's Runaan's bolts (Nico, in game 2026-12-04); its attack speed and move speed aren't "
+                   "modeled"},
     3016: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_every": 3, "trig_type": TRUE, "trig_ranged": rmult("Calc_Damage"),
                        "trig_max_hp": lvl("Calc_Damage"), "trig_flat": 200},
            "note": "20 stacks from earlier fights assumed (+200 true damage)"},

@@ -1334,7 +1334,10 @@ private:
     // level ("x_l1"/"x_l18" pairs become "x"); a deque so pointers into it stay valid.
     std::deque<Bag> bags_;
     // Damage, heals, shields and crowd control set off by an event (trig_on, see TrigOn).
-    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0; int counter = 0; std::map<int, double> perTarget; };
+    // armedAt: when an ability cast armed it (trig_cast_window); firedAt: when it last went off (an on-hit
+    // empowered attack's bolts share it, trig_onhit_empower).
+    struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0; std::map<int, double> perTarget; };
+    bool boltEmpower_ = false;  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
     std::vector<Trig> trigs_;
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
@@ -3910,6 +3913,16 @@ private:
             spellbladeArmed_ = true;
             spellbladeArmedAt_ = t_;
         }
+        for (auto& tr : trigs_)
+            if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
+    }
+    // An on-hit empowered attack (The Boom and the Bass, Sap Magic) puts its on-hit effect on that attack's bolts
+    // too (Runaan's Hurricane's bolts: Nico, in game 2026-12-04, Zeri with The Boom and the Bass).
+    void empowerBolt(Enemy* s, double eff) {
+        boltEmpower_ = true;
+        for (auto& tr : trigs_)
+            if (get(*tr.fx, "trig_onhit_empower") > 0 && tr.firedAt == t_ && s->alive) fireTrig(tr, s, eff);
+        boltEmpower_ = false;
     }
 
     // Poro Charge (Poro Stampede's quest reward): waves of Poros charge down the lane at the enemy
@@ -4269,7 +4282,7 @@ private:
                 if (dot(s->pos - me_, e->pos - me_) < 0) continue;  // only enemies in front of you (wiki: 180 degrees)
                 if (bolts-- <= 0) break;
                 deal(s, get(fx_, "bolts_ad") * ad_ * (crit ? critMult : 1.0), DamageType::Physical, SrcItems, true);
-                if (get(fx_, "bolts_onhit") > 0) onHitAgain(s, get(fx_, "bolts_onhit"));
+                if (get(fx_, "bolts_onhit") > 0) { onHitAgain(s, get(fx_, "bolts_onhit")); empowerBolt(s, get(fx_, "bolts_onhit")); }
                 // Double Tap: a bolt crits with its attack, so it applies on-hit an additional time too (Nico
                 // 2026-11-29: "Assume double tap works on runaan since online consensus is that it does (as long as
                 // bolt crits with attack)"; the wiki text doesn't say either way)
@@ -4722,7 +4735,10 @@ private:
         if (e && !e->alive) return false;
         const bool perTarget = e && get(f, "trig_per_target") > 0;
         double& ready = perTarget ? tr.perTarget[e->uid] : tr.readyAt;
+        if (boltEmpower_) return fireTrigEffect(tr, e, scale, shieldFor);
         if (t_ < ready) return false;
+        // Armed by an ability cast, for the next attack within the window (The Boom and the Bass, BEES)
+        if (get(f, "trig_cast_window") > 0 && (tr.armedAt < 0 || t_ - tr.armedAt > get(f, "trig_cast_window"))) return false;
         if (get(f, "trig_below") > 0 && (!e || e->hp > get(f, "trig_below") * e->maxHp)) return false;
         if (get(f, "trig_self_below") > 0 && myHp_ > get(f, "trig_self_below") * maxHp_) return false;
         if (get(f, "trig_min_range") > 0 && (!e || distTo(*e) < get(f, "trig_min_range"))) return false;
@@ -4730,6 +4746,12 @@ private:
         if (++tr.counter < static_cast<int>(get(f, "trig_every", 1))) return false;
         tr.counter = 0;
         ready = t_ + get(f, "trig_cd");
+        tr.armedAt = -1;
+        tr.firedAt = t_;
+        return fireTrigEffect(tr, e, scale, shieldFor);
+    }
+    bool fireTrigEffect(Trig& tr, Enemy* e, double scale, double shieldFor) {
+        const Bag& f = *tr.fx;
         scale *= get(f, "trig_scale", 1.0) * get(f, "trig_chance", 1.0) * (ranged_ ? get(f, "trig_ranged", 1.0) : 1.0);
         if (get(f, "trig_chance_crit") > 0) scale *= std::min(1.0, crit_);  // Salvage the Wreckage: crit chance odds
         std::vector<Enemy*> hit;
@@ -4781,8 +4803,8 @@ private:
         const double shield = amountOf(f, "trig_shield_", nullptr) * scale * hsp_;
         if (shield > 0) produced(shield, true), addShield(shield, std::max(shieldFor, get(f, "trig_shield_duration")), 'I',
                                   get(f, "trig_shield_refresh") > 0 ? static_cast<const void*>(&f) : nullptr);
-        if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0)  // each enemy on the outer edge shortens the cooldown
-            ready = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
+        if (inner > 0 && get(f, "trig_cd_cut_per_outer") > 0 && !boltEmpower_)  // each enemy on the outer edge shortens the cooldown
+            (e && get(f, "trig_per_target") > 0 ? tr.perTarget[e->uid] : tr.readyAt) = t_ + std::max(get(f, "trig_cd_min"), get(f, "trig_cd") * (1.0 - get(f, "trig_cd_cut_per_outer") * outer));
         const double missingHeal = get(f, "trig_heal_missing") * (maxHp_ - myHp_) * (inner > 0 ? outer : 1);
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
