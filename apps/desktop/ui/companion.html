@@ -57,6 +57,10 @@
   .num.t-s { color: #e0573f; } .num.t-a { color: #f0913a; } .num.t-b { color: #e6c24a; } .num.t-c { color: #7fb6e8; } .num.t-d { color: #8b93a3; }
   .row.card { padding: 10px 12px; }
   .tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  /* Champion select: who has each ranked champion (Nico 2026-12-04: "which champs are already selected") */
+  .tag.you { color: var(--accent); border-color: var(--accent); } .tag.free { color: var(--good); border-color: var(--good); }
+  .row .name .tag { white-space: nowrap; vertical-align: 1px; }
+  .tag.mate { color: var(--gold); border-color: var(--gold); } .row.mate { opacity: .62; } .row.mate:hover { opacity: 1; }
   .dim .row { opacity: .55; padding: 5px 8px; font-size: 12px; } .dim .row .name { font-size: 13px; }
   /* In-game cues (Nico 2026-11-24: icons and pictures, required text larger and coloured). */
   .cue { font-size: 15px; font-weight: 600; margin-top: 8px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -401,9 +405,9 @@
     }
     ranked.sort((x, y) => y.score - x.score);
     const rows = ranked.map((p, i) => `
-      <div class="row${i === 0 && p.id !== mineA ? " best" : ""}">
+      <div class="row${i === 0 && p.id !== mineA ? " best" : ""}${p.trade ? " mate" : ""}">
         ${icon(p.id)}
-        <div><div class="name">${esc(label(p.id))}${p.id === mineA ? " <span class=\"why\">(yours)</span>" : p.trade ? ` <span class="why" title="A teammate's champion: yours by trading">${ico("swap")}</span>` : ""}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
+        <div><div class="name">${esc(label(p.id))} ${p.id === mineA ? `<span class="tag you" title="Your champion now">Yours</span>` : p.trade ? `<span class="tag mate" title="Already picked by a teammate: yours only by trading">Taken</span>` : `<span class="tag free" title="On the bench: free to take">Bench</span>`}</div><div class="why">${[p.base >= 0.01 ? "Strong this patch" : "", p.rec ? `Your record ${p.rec.w}-${p.rec.n - p.rec.w} (${pts(p.rec.nudge)})` : ""].filter(Boolean).join(" · ")}</div><div class="sbar"><span data-style="width:${Math.max(4, Math.min(100, 50 + p.strength * 1000))}%;background:${p.strength >= 0.01 ? "var(--good)" : p.strength <= -0.01 ? "var(--bad)" : "var(--gold)"}"></span></div></div>
         <div class="num pickn"><span class="tm" title="For your team (projected): strength ${pts(p.strength)} + fit with ${p.trade ? "the other four" : "your teammates"} ${pts(p.fit)} (pair synergy against an average pick). Ranked on strength.${esc(fitTitle(p))}"><small>Team</small> <b class="${tone(p.strength + p.fit)}">${pts(p.strength + p.fit)}</b></span>
           <span title="Strength this patch${bracket !== "all" ? ` for ${esc(/** @type {string[]} */ (BRACKETS.find(([b]) => b === bracket))[1])} players` : ""}, in win-rate points. A guide, not a promise."><small>Strength</small> ${pts(p.strength)}</span></div>
       </div>`).join("");
@@ -575,8 +579,11 @@
   };
   /** @param {number} id */
   const augIco = (id) => `<img class="ii round" src="${SITE}/icons/augments/${id}.webp" alt="" data-drop>`;
+  // The engine's own reading of an icon (build-engine.ts itemId): some icons are another mode's copy of the item, so
+  // the last four digits aren't its id (The Collector's 667666 is 6676, Overlord's Bloodmail's 447111 is 2501). With
+  // % 10000 alone the app logged and ringed a "7666" (Xayah 2026-12-04) and a bought Collector never read as owned.
   /** @param {string} icon */
-  const itemId = (icon) => Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
+  const itemId = (icon) => /** @type {any} */ (window).DeepEngine?.itemId?.(icon) ?? Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
   // No taps in game (Nico 2026-11-24: "Mayhem is fast-paced and can't afford it"): nothing here waits on a click.
   let game = /** @type {CompGame | null} */ (null), reached = /** @type {Record<number, number>} */ ({}), offer = /** @type {number[]} */ ([]), closedAt = /** @type {number | null} */ (null);
   // Which view is up: "idle", "pick", "game" or "over" (for the iPhone app, window.companionState).
@@ -1064,6 +1071,33 @@
     box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates">${foes.map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
   }
 
+  // Path changed (Nico 2026-12-04, Yuumi: "For Yuumi I didn't notice swap"): when an augment you take changes your next
+  // one or two items (a new item, or a later one moved up), a short cue (the new item, a swap arrow, the item it took
+  // the place of faded, the augment) shows while you're dead (shop open), then goes once you're back alive. Never alive.
+  /** @type {{ champ: string, taken: string, up: number[] } | null} */
+  let pathMemo = null;
+  /** @type {{ champ: string, pairs: [number, number | undefined][], aug: number | undefined, seenDead: boolean } | null} */
+  let pathChange = null;
+  /** @param {CompGame} g @param {number[]} taken @param {number[]} up @param {Set<number>} owned */
+  function notePathChange(g, taken, up, owned) {
+    const tk = taken.join(",");
+    if (pathMemo && pathMemo.champ === g.champ && pathMemo.taken !== tk && taken.length > pathMemo.taken.split(",").filter(Boolean).length) {
+      const mu = pathMemo.up.filter((i) => !owned.has(i));
+      /** @type {[number, number | undefined][]} */
+      const pairs = [];
+      for (let i = 0; i < Math.min(2, up.length); i++) if (up[i] !== mu[i] && !mu.slice(0, i + 1).includes(up[i])) pairs.push([up[i], mu[i]]);
+      if (pairs.length) pathChange = { champ: g.champ, pairs, aug: taken.find((a) => !pathMemo?.taken.split(",").includes(String(a))), seenDead: false };
+    }
+    pathMemo = { champ: g.champ, taken: tk, up };
+    if (pathChange && pathChange.champ !== g.champ) pathChange = null;
+    if (!pathChange) return "";
+    if (!g.dead) { if (pathChange.seenDead) pathChange = null; return ""; }
+    pathChange.seenDead = true;
+    const pc = pathChange;
+    const aug = pc.aug != null ? ` ${augIco(pc.aug)}` : "";
+    return `<div class="cue gold" title="Path changed by the augment you took: buy the new item in this slot instead">${pc.pairs.map(([a, b]) => `${itemImg(a)}${b != null ? ` ${ico("swap")} ${itemImg(b, "ii fade")}` : ""}`).join(" ")}${aug}</div>`;
+  }
+
   async function renderItems() {
     const box = document.getElementById("items");
     if (!box || !game) return;
@@ -1093,6 +1127,7 @@
     const ACT = { skill: "Level", buy: "Buy", sell: "Sell", cap: "AS cap", anvil: "Buy", elixir: "Buy" };
     /** @param {CompTip} t */
     const tipHtml = (t) => t.kind === "skill" ? `${ico("up")} <span class="key inl">${esc(t.text)}</span>`
+      // icon only, no item name (Nico 2026-12-04: "Icon only"; names were tried after the Xayah game and reverted)
       : t.kind === "buy" && t.item === nextId0 ? "Buy now"
       : t.kind === "cap" ? `${ico("warn")} AS cap`
       : `${ACT[t.kind]} ${t.item != null && itemImg(t.item) ? itemImg(t.item) : esc(tipItem(t))}`;
@@ -1202,7 +1237,9 @@
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
+    const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
     const lines = [
+      changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
       bps,

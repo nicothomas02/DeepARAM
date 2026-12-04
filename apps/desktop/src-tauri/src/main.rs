@@ -47,6 +47,10 @@ pub(crate) const HIDDEN_ARG: &str = "--hidden";
 const PAGE_SCRIPT: &str = r#"
 (() => {
   if (!/(^|\.)deeparam\.com$/.test(location.hostname)) return;
+  // set before the page draws, so site-only parts (Get the app) never flash in the app; the script can run before
+  // <html> exists, so it waits for it (and sets it again once the page is ready, below)
+  const markApp = () => { if (document.documentElement) document.documentElement.dataset.app = "DESKTOP_PLATFORM"; return !!document.documentElement; };
+  if (!markApp()) new MutationObserver((_, o) => { if (markApp()) o.disconnect(); }).observe(document, { childList: true });
   const SECTIONS = ["/", "/tier-list", "/simulator", "/patches", "/pbe", "/champions", "/kitchen"];
   const ready = (fn) => document.readyState === "loading" ? addEventListener("DOMContentLoaded", fn) : fn();
   const pill = (text) => {

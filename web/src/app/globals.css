@@ -1691,7 +1691,7 @@ html[data-device="mobile"] .data-table th {
     max-width: 0;
   }
 
-  /* Its tags (style, Tech, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
+  /* Its tags (style, Less played, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
   .data-table.fit > .table-scroll td.pin {
     white-space: normal;
     line-height: 1.6;
@@ -2110,6 +2110,16 @@ html[data-device="mobile"] .admin-bar {
 }
 html[data-device="mobile"] .app-btn,
 html[data-device="mobile"] .hero-app { display: none; }
+/* Inside the desktop app (its page script sets data-app on <html>): nothing asks to download the app
+   (Nico 2026-12-04: the app still showed "Get the app"). */
+html[data-app] .app-btn,
+html[data-app] .hero-app,
+html[data-app] .get-app { display: none; }
+/* The app window: a slim scroll bar in the page's colours instead of the wide system one. */
+html[data-app] {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
 
 .theme-toggle {
   display: flex;
@@ -7266,7 +7276,7 @@ html[data-view="detailed"] .wr-ci {
   border-radius: 0.3rem;
 }
 
-/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+/* Build badges (components/BuildBadges.tsx): Less played and Few games, after a champion's name or on a style tab. */
 .build-badge {
   margin-left: 0.4rem;
   padding: 0 0.35rem;

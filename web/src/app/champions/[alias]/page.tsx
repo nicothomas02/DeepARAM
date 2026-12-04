@@ -869,7 +869,7 @@ export default async function ChampionPage({
     </>
   );
   // The glance row follows the card's default build (the first tab: best DeepScore).
-  // Tech and few-games badges on the style tabs (lib/build-badges.ts).
+  // Less played and few-games badges on the style tabs (lib/build-badges.ts).
   const badges = styleBadges(p.builds);
   const glanceCore = p.builds[0]?.core ?? bestCore;
   const glanceSkill = p.builds[0]?.skills[0] ?? bestSkill;

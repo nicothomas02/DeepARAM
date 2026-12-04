@@ -15,8 +15,8 @@
 // moment League starts; it runs at below-normal priority with one headless browser tab. Nothing here talks to the app
 // or the game.
 //
-//   node apps/desktop/tools/ui-review.mjs [--offers <dir>] [--out <dir>] [--days 14] [--max 10] [--force] [--game <id>]
-//   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size
+//   node apps/desktop/tools/ui-review.mjs [--offers <dir>] [--out <dir>] [--days 14] [--max 10] [--force] [--game <id>] [--live-data]
+//   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size, and in the app's window
 //
 // Needs playwright-core (or playwright) resolvable from here or from DEEPARAM_PLAYWRIGHT (a node_modules folder). On
 // Windows it drives the installed Microsoft Edge, so nothing is downloaded.
@@ -24,16 +24,32 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UI = resolve(HERE, "../ui");
 const SITE = "https://deeparam.com";
+// Where the companion's site files come from, in order: web/public in this checkout (icons and item art are committed;
+// data/ exists only after a site build), then the site itself, read by the review (not the page) from each origin in
+// turn: DEEPARAM_SITE_ORIGIN first when set, then deeparam.com, then the Worker's workers.dev address. GitHub's runners
+// are blocked by deeparam.com's bot protection (2026-12-04: every replayed screen said "No build for this champion
+// yet"); the workers.dev address serves the same production version without it (as deploy-watch.yml uses).
+// --live-data skips the checkout.
+const MIRROR = "https://deeparam.nico-ac-thomas.workers.dev";
+const ORIGINS = [...new Set([process.env.DEEPARAM_SITE_ORIGIN, SITE, MIRROR].filter(Boolean).map((o) => o.replace(/\/+$/, "")))];
+const PUBLIC = resolve(HERE, "../../../web/public");
 const APP = "http://app.test";
 const args = process.argv.slice(2);
 const opt = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : dflt; };
 const flag = (name) => args.includes(`--${name}`);
+const localSite = (pathname) => {
+  if (flag("live-data")) return null;
+  const f = resolve(PUBLIC, decodeURIComponent(pathname).replace(/^\/+/, ""));
+  return f.startsWith(PUBLIC + sep) && existsSync(f) && statSync(f).isFile() ? f : null;
+};
+const MIME = { html: "text/html", js: "text/javascript", json: "application/json", woff2: "font/woff2", png: "image/png", webp: "image/webp", svg: "image/svg+xml", jpg: "image/jpeg" };
+const mime = (p) => MIME[/\.(\w+)$/.exec(p)?.[1]?.toLowerCase() ?? ""] ?? "application/octet-stream";
 const WIN = process.platform === "win32";
 const offersDir = opt("offers", WIN ? join(process.env.APPDATA ?? "", "com.deeparam.app", "offers") : join(os.homedir(), ".local/share/com.deeparam.app/offers"));
 const outDir = resolve(opt("out", WIN ? join(process.env.LOCALAPPDATA ?? "", "DeepARAM", "ui-review") : join(os.homedir(), "deeparam-ui-review")));
@@ -64,22 +80,45 @@ const readLines = (p) => (existsSync(p) ? readFileSync(p, "utf8").split(/\r?\n/)
 const hms = (ms) => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-async function openPage(browser, { owner, width, height }) {
-  const page = await browser.newPage({ viewport: { width, height } });
+async function openPage(browser, { owner, width, height, companion = false }) {
+  const page = await browser.newPage({ viewport: { width, height }, timezoneId: "America/New_York", locale: "en-US" }); // as Nico sees it (a cloud run is UTC)
   const errors = [];
+  const dataErrors = new Set(); // site data the page asked for and didn't get: its screens can't show real advice
   page.on("pageerror", (e) => errors.push(e.message));
-  // The app's own page files from this checkout (the version being reviewed); the site's data stays live.
+  if (companion) {
+    page.on("requestfailed", (q) => { if (q.url().startsWith(`${SITE}/data/`)) dataErrors.add(`${new URL(q.url()).pathname}: ${q.failure()?.errorText ?? "failed"}`); });
+    page.on("response", (r) => {
+      const u = r.url();
+      if (!u.startsWith(`${SITE}/data/`)) return;
+      const bad = r.status() >= 400 ? `HTTP ${r.status()}` : /html/i.test(r.headers()["content-type"] ?? "") ? "got a web page (blocked?)" : null;
+      if (bad) dataErrors.add(`${new URL(u).pathname}: ${bad}`);
+    });
+    await page.route(`${SITE}/**`, async (r) => {
+      const u = new URL(r.request().url());
+      const f = localSite(u.pathname);
+      if (!f) {
+        for (const origin of ORIGINS) {
+          const res = await r.fetch({ url: origin + u.pathname + u.search, timeout: 30000 }).catch(() => null);
+          const type = res?.headers()["content-type"] ?? "";
+          if (!res?.ok() || (u.pathname.endsWith(".json") && /html/i.test(type))) continue; // a block page isn't data
+          return r.fulfill({ response: res, headers: { ...res.headers(), "access-control-allow-origin": "*" } });
+        }
+        return r.abort("failed");
+      }
+      return r.fulfill({ status: 200, body: readFileSync(f), contentType: mime(f), headers: { "access-control-allow-origin": "*" } });
+    });
+  }
+  // The app's own page files from this checkout (the version being reviewed).
   await page.route(`${APP}/**`, (r) => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\/+/, "");
     const f = join(UI, p);
     if (!f.startsWith(UI) || !existsSync(f)) return r.fulfill({ status: 404, body: "" });
-    const type = p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".woff2") ? "font/woff2" : p.endsWith(".png") ? "image/png" : "application/octet-stream";
-    return r.fulfill({ status: 200, body: readFileSync(f), contentType: type });
+    return r.fulfill({ status: 200, body: readFileSync(f), contentType: mime(p) });
   });
   if (owner) await page.addInitScript(() => { window.DEEPARAM_OWNER = true; });
   // what today's page logs as meant (companion logShown, replay only), per kind, from the call just played
   await page.addInitScript(() => { window.__deepNow = {}; window.__deepShown = (v) => { window.__deepNow[v.kind] = v; }; });
-  return { page, errors };
+  return { page, errors, dataErrors };
 }
 const settle = async (page) => { await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(200); };
 const addChecks = (page) => page.addScriptTag({ path: join(UI, "ui-checks.js") });
@@ -92,7 +131,7 @@ async function reviewGame(browser, id, names) {
   if (!lines.length) return null;
   const out = join(outDir, id);
   mkdirSync(out, { recursive: true });
-  const { page, errors } = await openPage(browser, { owner: true, width: 420, height: 680 }); // the companion's own window size
+  const { page, errors, dataErrors } = await openPage(browser, { owner: true, width: 420, height: 680, companion: true }); // the companion's own window size
   await page.goto(`${APP}/companion.html?replay`);
   await addChecks(page);
   const moments = [];
@@ -143,7 +182,14 @@ async function reviewGame(browser, id, names) {
     for (const f of res.findings) appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, t, what, png: join(id, `${label}.png`), ...f }) + "\n");
   }
   await page.close();
-  const review = { game: id, champ, reviewedAt: new Date().toISOString(), moments, scriptErrors: errors };
+  // A review that couldn't load the site's data shows "No build" everywhere: say so loudly instead of passing quietly.
+  const missing = [...dataErrors];
+  if (missing.length) {
+    const f = { rule: "review-data", level: "error", text: `This review couldn't load the site's data (${missing.slice(0, 4).join("; ")}${missing.length > 4 ? "; ..." : ""}), so its screens don't show the real advice` };
+    appendFileSync(join(outDir, "flags.jsonl"), JSON.stringify({ game: id, champ, what: "setup", ...f }) + "\n");
+    story.unshift(`- ⚑ ${f.level}: ${f.text}`);
+  }
+  const review = { game: id, champ, reviewedAt: new Date().toISOString(), moments, scriptErrors: errors, dataErrors: missing };
   writeFileSync(join(out, "review.json"), JSON.stringify(review, null, 1));
   writeFileSync(join(out, "player.md"), `# ${champ} · game ${id}\n\nA pretend player reading only what the companion showed, moment by moment.\n\n${story.join("\n")}\n${errors.length ? `\nScript errors: ${errors.join("; ")}\n` : ""}`);
   return review;
@@ -156,9 +202,14 @@ async function reviewSite(browser) {
   const out = join(outDir, `site-${day}`);
   mkdirSync(out, { recursive: true });
   const all = [];
-  for (const [size, w, h] of [["desktop", 1440, 900], ["phone", 390, 844]]) {
+  // "app": the desktop app's window (1360x860), with the mark its page script puts on the site
+  for (const [size, w, h] of [["desktop", 1440, 900], ["phone", 390, 844], ["app", 1360, 860]]) {
     for (const path of SITE_PAGES) {
       const { page, errors } = await openPage(browser, { owner: false, width: w, height: h });
+      if (size === "app") await page.addInitScript(() => {
+        const mark = () => { if (document.documentElement) document.documentElement.dataset.app = "windows"; return !!document.documentElement; };
+        if (!mark()) new MutationObserver((_, o) => { if (mark()) o.disconnect(); }).observe(document, { childList: true });
+      });
       await page.goto(SITE + path, { waitUntil: "load", timeout: 60000 }).catch(() => {});
       await settle(page);
       await page.waitForTimeout(1200);
@@ -196,14 +247,20 @@ async function main() {
       .filter((g) => flag("force") || only || !existsSync(join(outDir, g.d, "review.json")))
       .sort((a, b) => b.at - a.at).slice(0, max);
     if (!ids.length) { console.log("ui-review: no new games to review"); return; }
-    const picks = await (await fetch(`${SITE}/data/augment-picks.json`)).json().catch(() => ({ augments: {} }));
+    const local = localSite("/data/augment-picks.json");
+    let picks = local ? JSON.parse(readFileSync(local, "utf8")) : null;
+    for (const origin of ORIGINS) {
+      if (picks) break;
+      picks = await fetch(`${origin}/data/augment-picks.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    picks ??= { augments: {} };
     const names = Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]]));
     for (const { d } of ids) {
       guard();
       const r = await reviewGame(browser, d, names);
       if (!r) continue;
       const f = r.moments.flatMap((m) => m.findings);
-      console.log(`ui-review: ${d} ${r.champ}: ${r.moments.length} moments, ${f.filter((x) => x.level === "error").length} errors, ${f.filter((x) => x.level === "warn").length} warnings, ${f.filter((x) => x.level === "flag").length} possible issues`);
+      console.log(`ui-review: ${d} ${r.champ}: ${r.moments.length} moments, ${f.filter((x) => x.level === "error").length} errors, ${f.filter((x) => x.level === "warn").length} warnings, ${f.filter((x) => x.level === "flag").length} possible issues${r.dataErrors.length ? `; SITE DATA MISSING: ${r.dataErrors.join("; ")}` : ""}`);
     }
   } finally {
     await browser.close();

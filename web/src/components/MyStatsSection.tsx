@@ -164,7 +164,7 @@ export default function MyStatsSection() {
         <>
           {/* The games the app saved to this account, summed up (Nico 2026-11-30: the account page shows the app's info). */}
           {inside && <AppStats />}
-          <p className="lede">
+          <p className="lede get-app">
             {t("Your Mayhem games, win rate and matches are in the DeepARAM desktop app now.")}{" "}
             <Link href="/download">{t("Get the app →")}</Link>
           </p>

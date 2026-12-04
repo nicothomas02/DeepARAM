@@ -147,6 +147,26 @@
       if (hit) add("overlap", "warn", `"${text(ea).slice(0, 30)}" and "${text(eb).slice(0, 30)}" are drawn on top of each other`, ea);
     }
 
+    // 9. Inside the app (Nico 2026-12-04): nothing that only makes sense on the website, like "Get the app". The app's
+    // page script marks the site with <html data-app>; the companion and replay windows are always the app.
+    const inApp = doc.documentElement.hasAttribute("data-app") || /\/(companion|replay|index)\.html$/.test(doc.location?.pathname ?? "");
+    if (inApp) {
+      for (const el of doc.querySelectorAll('a[href*="/download"], a, button')) {
+        if (!visible(el)) continue;
+        if (el.matches('a[href*="/download"]') || /\b(get|download) (the|our) app\b/i.test(text(el)))
+          add("site-only-in-app", "error", `The app shows a website-only "${text(el).slice(0, 40) || "download"}" link`, el);
+      }
+    }
+    // A scroll bar for a few pixels: the page scrolls, but there's next to nothing below the fold.
+    const se = doc.scrollingElement;
+    if (se && se.scrollHeight - se.clientHeight > 0 && se.scrollHeight - se.clientHeight <= 24)
+      add("needless-scroll", "flag", `The page scrolls by only ${se.scrollHeight - se.clientHeight}px, so a scroll bar shows for almost nothing`);
+    for (const el of [...doc.querySelectorAll("body *")].slice(0, 3000)) {
+      const st = getComputedStyle(el);
+      if (/scroll/.test(st.overflowY) && el.scrollHeight <= el.clientHeight && el.clientHeight > 40 && visible(el))
+        add("needless-scroll", "flag", "A box always shows a scroll bar (overflow: scroll) though its content fits", el);
+    }
+
     // 7. Augment offer: one clear call per card, and the line under the cards agrees with the cards.
     const read = readAsPlayer(doc);
     for (const p of read.confused) add("player-confused", "error", p);
@@ -186,7 +206,11 @@
       const names = cards.map((c) => c.name).filter(Boolean);
       if (new Set(names).size < names.length) confused.push(`The same card shows twice: ${names.join(", ")}`);
       // The line under the cards names the card to take ("... then take X", "Take X, no reroll").
-      const lineTake0 = /take (.+?)(?:,| no reroll|$)/i.exec(line.replace(/^.*(?:then|→) /i, ""))?.[1]?.trim() ?? null;
+      // A card's own name wins over the comma cut, since names can hold commas ("No Mana, No Problem": Aurora 2026-12-04).
+      const tail = line.replace(/^.*(?:then|→) /i, "");
+      const after = /take (.+)$/i.exec(tail)?.[1]?.toLowerCase() ?? "";
+      const named = [...names].sort((a, b) => b.length - a.length).find((n) => after.startsWith(n.toLowerCase()));
+      const lineTake0 = named ?? /take (.+?)(?:,| no reroll|$)/i.exec(tail)?.[1]?.trim() ?? null;
       const BEST = /best (?:card )?on screen/i;
       const lineTake = lineTake0 && BEST.test(lineTake0) ? null : lineTake0;
       const lineRerolls = /reroll the (\d+) marked cards/i.exec(line)?.[1] ?? (/reroll the marked card/i.test(line) ? "1" : null);
