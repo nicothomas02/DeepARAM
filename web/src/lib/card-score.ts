@@ -362,6 +362,22 @@ export function laterItems<T extends ItemRow>(pool: T[], core: ItemRow, classesO
   return leading(sameStyle(pool.filter((r) => !skip.has(r.items[0])), core.items, classesOf), ITEM_FOLLOWING).slice(0, n);
 }
 
+/**
+ * Items past the later list's cap that clearly beat the champion's average (Nico 2026-12-04: "yes", list them even past
+ * the 5 options): the champion's own players build it (MIN_GAMES games and 0.5% of games, as everywhere) and its lead
+ * over the champion's win rate is at least CLEAR_LEAD (1 pt) and CLEAR_Z standard errors; the CLEAR_MAX best leads. Echoes of Helia on Nami (53.1%, 22k games) was cut
+ * by the cap because fewer than 5% of Nami players buy it.
+ */
+export const CLEAR_Z = 3, CLEAR_LEAD = 0.01, CLEAR_MAX = 2;
+export function clearlyBetter<T extends ItemRow>(pool: T[], shown: T[], core: ItemRow, classesOf: (id: number) => string[]): T[] {
+  const skip = new Set([...core.items, ...(core.boots !== undefined ? [core.boots] : []), ...shown.map((r) => r.items[0])]);
+  return sameStyle(pool.filter((r) => !skip.has(r.items[0])), core.items, classesOf).filter((r) => {
+    const n = r.games ?? 0;
+    if (n < MIN_GAMES || r.pickRate < 0.005 || !(r.lift >= CLEAR_LEAD) || !(r.winRate > 0 && r.winRate < 1)) return false;
+    return r.lift / Math.sqrt((r.winRate * (1 - r.winRate)) / n) >= CLEAR_Z;
+  }).sort((a, b) => b.lift - a.lift).slice(0, CLEAR_MAX);
+}
+
 /** Per item id: how many players first bought it as their 1st to 6th legendary (data/estimates/item_slots.json). */
 export type SlotCounts = Record<string, number[]>;
 /** An item is listed in a slot once at least this share of its buys after the core land there. */
