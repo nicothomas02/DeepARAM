@@ -34,6 +34,11 @@ for (a, c), rs in sorted(flips.items()):
     slot = min(r["slot"] for r in rs)
     at = sorted([r for r in rs if r["slot"] == slot], key=lambda r: -r["with"])
     out[str(a)][c] = {"slot": slot, "item": at[0]["item"], "vs": at[0]["vs"], "gain": at[0]["with"], "alts": [r["item"] for r in at[1:4]]}
+# augments whose opened items another script finds (crit_heal_opens.py: Critical Healing re-prices crit as heal power)
+for f in ("crit_heal_opens.json",):
+    if os.path.exists(os.path.join(HERE, f)):
+        x = json.load(open(os.path.join(HERE, f)))
+        out[str(x["augment"])] = x["entries"]
 print(json.dumps({"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment "
                   "and a clear win with it at that legendary decision (simulator, estimated; research/breakpoints/opens_rule.py). "
                   "Pairs real holders contradict are left out.", "contradicted": sorted([list(x) for x in contra]),

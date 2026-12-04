@@ -376,6 +376,27 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
 
+  it("Karma with Critical Healing: Rite of Ruin in place of Ardent Censer (Nico 2026-12-04: 'Rite of ruin on karma was for critical healing')", async () => {
+    const o = E.AUGMENT_OPENS["1118"]?.karma;
+    expect(o?.item % 100000).toBe(3430);
+    expect(o?.vs).toBe(3504);
+    const without = (await path("Karma", [], [], 7)).names, withIt = (await path("Karma", ["Critical Healing"], [], 7)).names;
+    expect(without).toContain("Ardent Censer");
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf("Ardent Censer"));
+  }, 120_000);
+
+  it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
+    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
+  });
+
+  it("an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)", async () => {
+    const without = (await path("Nami", [], [], 7)).names, withIt = (await path("Nami", ["Critical Healing"], [], 7)).names;
+    const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
+    const vsName = (await get()).k.recipes[vs!][0];
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf(vsName));
+    expect(withIt).toContain(vsName);
+  }, 120_000);
+
   it("is a switch", async () => {
     E.RULES.augmentOpens.on = false;
     try {

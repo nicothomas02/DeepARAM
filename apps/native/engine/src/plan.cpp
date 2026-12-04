@@ -1529,7 +1529,17 @@ void PlanRun::converters() {
     for (const Val& it : build) idl.push_back(iid(it));
     Arr cands{o.get("item")};
     append(cands, o.get("alts"));
+    // already planned, but after the item it beats at this decision (augmentShift puts Critical Healing's Rite of Ruin
+    // after the core): the two trade places below, so nothing drops out of the path (Nico 2026-12-04, Karma: "Rite of
+    // ruin on karma was for critical healing")
+    std::optional<size_t> vsAt, lateAt;
     {
+      const double vsOwned = owned_id(o.get("vs").num());
+      for (size_t x = 0; x < idl.size(); ++x) if (owned_id(idl[x]) == vsOwned) { vsAt = x; break; }
+      for (size_t x = 0; x < idl.size(); ++x) if (idl[x] == o.get("item").num()) { lateAt = x; break; }
+    }
+    const bool swap = vsAt && lateAt && *lateAt > *vsAt && !owned.has(o.get("item").num()) && !owned.has(idl[*vsAt]) && !owned.has(owned_id(idl[*vsAt]));
+    if (!swap) {
       bool any = false;
       for (const Val& iv : cands) if (includes(idl, iv.num()) || owned.has(iv.num())) { any = true; break; }
       if (any) continue;
@@ -1556,6 +1566,14 @@ void PlanRun::converters() {
         if (!usual.has(i)) ++off;
       }
       if (off > legs - off) continue;
+    }
+    if (swap) {
+      const RefSet claimed = claimed_items();
+      if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
+      std::swap(build[*vsAt], build[*lateAt]);
+      converted.push_back({build[*vsAt], a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying")), o.get("slot")});
+      applied("augmentOpens");
+      continue;
     }
     Ids with = owned.list();
     with.insert(with.end(), idl.begin(), idl.end());
