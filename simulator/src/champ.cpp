@@ -1371,6 +1371,9 @@ private:
     // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
     // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
     std::vector<std::array<double, 2>> conduitCuts_;
+    // Damage over time still ticking on an enemy, for the procs that apply on-hit on ability damage (Ethereal
+    // Weapon): {next tick, ticks left, enemy uid}.
+    std::vector<std::array<double, 3>> dotProcs_;
     Vec castFrom_{};  // where the current cast started
     double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
@@ -2720,6 +2723,7 @@ private:
                 heal(r, !attached_);
             }
             tickConduitCuts(now);
+            tickDotProcs(now);
             const bool hidden = meHidden(now);
             if (!meUntargetable(now) && !hidden) lastSeen_ = me_;
             // Damage taken: each enemy hits you only while you're within its reach. Its attacks and the rest of its
@@ -3797,6 +3801,7 @@ private:
             // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
             // counts (items' burns don't: wiki notes, a bug), at one tick a second like Firebrand.
             queueConduitCut(dotTicks);
+            if (dotTicks > 0 && hasDotOnHit()) dotProcs_.push_back({t_ + 1.0, dotTicks, static_cast<double>(e->uid)});
             if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
@@ -3984,6 +3989,36 @@ private:
     // A Burn of `ticks` one-second ticks starting now: Infernal Conduit cuts basic ability cooldowns on each tick.
     void queueConduitCut(double ticks) {
         if (ticks > 0 && get(fx_, "conduit_cdr_per_tick") > 0) conduitCuts_.push_back({t_ + 1.0, ticks});
+    }
+    // Ability damage over time applies on-hit through the procs that turn ability damage into on-hit (Ethereal
+    // Weapon), each tick under the proc's own cooldown (Nico 2026-12-04: "DoTs apply on-hits", Singed's poison
+    // included). One tick a second for lumped DoTs, as for Infernal Conduit; auras tick as they burn (tickAuras).
+    bool hasDotOnHit() const {
+        for (const auto& tr : trigs_)
+            if (get(*tr.fx, "trig_onhit") > 0 && static_cast<int>(get(*tr.fx, "trig_on")) == OnAbility) return true;
+        return false;
+    }
+    void dotOnHit(Enemy* e) {
+        for (auto& tr : trigs_)
+            if (e->alive && get(*tr.fx, "trig_onhit") > 0 && static_cast<int>(get(*tr.fx, "trig_on")) == OnAbility) fireTrig(tr, e, 1.0);
+    }
+    void tickDotProcs(double now) {
+        for (size_t i = 0; i < dotProcs_.size();) {
+            auto& d = dotProcs_[i];
+            Enemy* e = nullptr;
+            for (auto& o : enemies_)
+                if (static_cast<double>(o.uid) == d[2]) e = &o;
+            while (e && e->alive && d[1] > 1e-9 && now + 1e-9 >= d[0]) {
+                const double saved = t_;
+                t_ = std::max(saved, d[0]);
+                dotOnHit(e);
+                t_ = saved;
+                d[1] -= 1.0;
+                d[0] += 1.0;
+            }
+            if (!e || !e->alive || d[1] <= 1e-9) dotProcs_.erase(dotProcs_.begin() + static_cast<long>(i));
+            else ++i;
+        }
     }
     void tickConduitCuts(double now) {
         if (conduitCuts_.empty()) return;
@@ -4606,6 +4641,7 @@ private:
                 for (Enemy* e : near(at, auraRadius(*a))) {
                     deal(e, hitRaw(*h, *e) * abilityAmp_ * form * dt, h->type, src);
                     if (e->alive) onAbilityDamage(e, false);  // a damage-over-time ability still lights Liandry's
+                    if (e->alive) dotOnHit(e);
                 }
                 continue;
             }
@@ -4624,6 +4660,7 @@ private:
                 else if (last <= 0 || until - last > a->linger) continue;
                 deal(&e, hitRaw(*h, e) * abilityAmp_ * dt, h->type, src);
                 if (e.alive) onAbilityDamage(&e, false);
+                if (e.alive) dotOnHit(&e);
             }
         }
         if (trace_) traceToggles();
