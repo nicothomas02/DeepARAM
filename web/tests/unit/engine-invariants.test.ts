@@ -30,7 +30,8 @@ function games() {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, picks = (await picksJSON()) as Picks, fit = (await fitJSON()) as Fit;
     const steps: Step[] = [];
-    champs.forEach((c, ci) => {
+    for (const [ci, c] of champs.entries()) {
+      await new Promise((r) => setImmediate(r)); // let the test worker answer vitest between champions
       const r = rng(ci + 1);
       const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
       const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
@@ -63,7 +64,7 @@ function games() {
         const rules0 = itemRules(k);
         if (nextBuy !== undefined && items.length < 6 && !items.includes(nextBuy) && !items.some((o) => rules0.clash(o, nextBuy))) items.push(nextBuy);
       }
-    });
+    }
     return { steps, k };
   })());
 }

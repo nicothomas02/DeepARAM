@@ -218,6 +218,7 @@ describe("sell tips (sellMismatch) on real-game shapes", () => {
     const pure = (i: number) => { const t = k.items[String(i)] ?? []; return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : ""; };
     let tips = 0;
     for (const c of champs) for (const off of [3116, 3089, 3031, 6676, 2524]) for (const gold of [0, 3000]) {
+      await new Promise((r) => setImmediate(r));
       const game: GameState = { champ: c.id, items: [off], level: 9, t: 540, gold, enemies: [] };
       const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
       const path = out.path.map((x) => ownedId(itemId(x.icon)));
