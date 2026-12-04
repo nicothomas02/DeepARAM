@@ -34,7 +34,8 @@ def test_every_champion_offered_pin_cushion_has_an_attack_buff_ability():
 
 
 def _damage(run_sim, champ, augs):
-    args = ["--champ", champ, "--items", "", "--set", "level=18", "--trials", "20", "--json"]
+    # Allies' damage off: enemies finished early take their Nails with them, which blurs the Nail damage measured here.
+    args = ["--champ", champ, "--items", "", "--set", "level=18,ally_damage=0", "--trials", "20", "--json"]
     if augs:
         args += ["--augs", augs]
     out = run_sim("mayhem_sim", args, check=True)

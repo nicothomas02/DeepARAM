@@ -65,3 +65,19 @@ def test_passive_strikes_apply_on_hit_and_crit():
     yi = CHAMPS["MasterYi"]["passives"][0]
     assert yi["onhit"] == 1.0 and yi["crits"]
 
+
+
+def test_allies_damage_makes_assists_takedowns(run_sim):
+    """Allies damage the enemies in your fight; one they finish within 10 s of your hit is your takedown, so
+    Katarina's Voracity resets her abilities more often (default ally_damage 1, from the archive check)."""
+    assert RULES["scenario"]["ally_damage"] == 1
+    alone = _summary(run_sim, "Katarina", "nashors,rabadons,shadowflame", "team_size=5,ally_damage=0")
+    with_team = _summary(run_sim, "Katarina", "nashors,rabadons,shadowflame", "team_size=5,ally_damage=1")
+    assert with_team["damage_per_fight"] > alone["damage_per_fight"] * 1.05
+
+
+def test_allies_damage_leaves_dummies_and_simple_mode_alone(run_sim):
+    for sets in ("fixed_target=1", "realistic=0"):
+        off = _summary(run_sim, "Jinx", "kraken,infinity_edge", sets + ",ally_damage=0", "40")
+        on = _summary(run_sim, "Jinx", "kraken,infinity_edge", sets + ",ally_damage=1", "40")
+        assert on["damage_per_fight"] == off["damage_per_fight"], sets

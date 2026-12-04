@@ -496,7 +496,7 @@ def test_swain_ultimate_drains_for_as_long_as_he_fights(run_json):
     long as an enemy is in its reach, with a Demonflare every 8 s, so it heals far more over a long fight."""
     def run(r_chance):
         return summary(run_json("mayhem_sim", ["--champ", "Swain", "--items", "spirit_visage,mercurys,rylais,riftmaker,liandrys,rod_of_ages",
-                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5",
+                                               "--set", f"r_ready_chance={r_chance},enemy_damage_scale=0.5,ally_damage=0",  # no ally kills cutting the drain short
                                                "--trials", "100", "--seed", "4", "--json"]))
     with_r, without = run(1), run(0)
     assert with_r["share_by_source"]["R"] > 0.1 and without["share_by_source"]["R"] == 0

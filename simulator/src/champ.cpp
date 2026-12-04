@@ -549,6 +549,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
         {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
+        {"ally_damage", "allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 10 s of your hit is your takedown (assist)"},
         {"retarget_delay", "seconds to reach the next target after a kill"},
         {"bonus_ad", "extra bonus Attack Damage on your champion (to measure what a stat is worth)"},
         {"bonus_ap", "extra Ability Power on your champion (to measure what a stat is worth)"},
@@ -1101,6 +1102,7 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("r_ready_chance", sc.rReadyChance);
     set("ready_from_cooldown", sc.readyFromCooldown);
     set("r_ready_from_cooldown", sc.rReadyFromCooldown);
+    set("ally_damage", sc.allyDamage);
     set("retarget_delay", sc.retargetDelay);
     set("bonus_ad", sc.bonusAd);
     set("bonus_ap", sc.bonusAp);
@@ -1218,6 +1220,7 @@ struct Enemy {
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     int nails = 0;              // Pin Cushion's Nail stacks on it
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
+    double myHitAt = -1;   // when you last damaged it (an ally finishing it within 10 s makes it your takedown)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
@@ -2711,6 +2714,7 @@ private:
             moveEnemies(now, dt);
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
+            allyHits(now, dt);
             if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
             tickNails(now);
             // Health regeneration, every 0.5 s. Warmog's Heart adds 1.5% max Health a tick (3%/s) with 2,000 bonus Health
@@ -3239,8 +3243,9 @@ private:
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
-    void onKill(Enemy* target) {
-        ++res_.kills;
+    void onKill(Enemy* target, bool mine = true) {
+        if (mine) ++res_.kills;
+        else ++res_.assists;
         target->alive = false;
         target->nails = 0;
         target->respawnAt = t_ + sc_.retargetDelay;
@@ -3287,6 +3292,32 @@ private:
         recordFocus();
     }
 
+    // Allies' damage on the enemies in your fight (ally_damage): the nearby reference allies' damage per second, spread
+    // evenly over the enemies that can be hit. An enemy they finish within 10 s of your last hit is your takedown (League
+    // assist window): takedown effects (Voracity, Viego's possession, takedown augments) go off; one you never touched
+    // just falls.
+    void allyHits(double now, double dt) {
+        // Off for fight dummies and in the Simple mode (realistic 0: the plain calculation).
+        if (sc_.allyDamage <= 0 || sc_.fixedTarget || rules_.realistic < 0.5 || now <= engageAt_ || dead_) return;
+        std::vector<Enemy*> up;
+        for (auto& e : enemies_)
+            if (e.alive && canHit(e, now)) up.push_back(&e);
+        if (up.empty()) return;
+        const double each = sc_.allyDamage * rules_.ally.dps * rules_.ally.nearby * dt / static_cast<double>(up.size());
+        for (Enemy* e : up) {
+            e->hp -= each;
+            if (e->hp > 0) continue;
+            if (e->myHitAt >= 0 && now - e->myHitAt <= 10.0) {
+                onKill(e, false);
+                if (possessPending_) possess(std::exchange(possessPending_, nullptr));  // Viego takes the soul at once
+            } else {
+                e->alive = false;
+                e->nails = 0;
+                e->respawnAt = now + sc_.retargetDelay;
+                if (!hasPrimary()) { primary_ = nearestAlive(me_); recordFocus(); }
+            }
+        }
+    }
     // Other living enemies within radius of a point, nearest first.
     // Enemies an area at `at` reaches (not the untargetable: no area can hit them).
     std::vector<Enemy*> near(Vec at, double radius, const Enemy* skip = nullptr) {
@@ -3383,6 +3414,7 @@ private:
             vamp += get(fx_, "vamp_missing") * std::clamp((1.0 - myHp_ / maxHp_) / 0.7, 0.0, 1.0);
         heal(dmg * vamp);
         target->hp -= dmg;
+        if (dmg > 0) target->myHitAt = t_;
         if (type == DamageType::Physical && target->cleaver < 5 && get(fx_, "cleaver_shred") > 0) {
             ++target->cleaver;
             target->physMult = physMultOf(*target);
