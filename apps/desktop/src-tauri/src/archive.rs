@@ -103,8 +103,9 @@ pub(crate) fn compact_curves(timeline: &Value) -> Value {
 }
 
 /// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
-/// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub.
-const LOG_FILES: [&str; 3] = ["offers.jsonl", "shown.jsonl", "screens.jsonl"];
+/// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl
+/// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
+const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", "shadow.jsonl"];
 
 fn gz(v: &Value) -> Vec<u8> {
     gzip(v.to_string().as_bytes())
