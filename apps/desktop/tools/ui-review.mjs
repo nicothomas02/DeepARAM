@@ -65,7 +65,7 @@ const hms = (ms) => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 async function openPage(browser, { owner, width, height }) {
-  const page = await browser.newPage({ viewport: { width, height } });
+  const page = await browser.newPage({ viewport: { width, height }, timezoneId: "America/New_York", locale: "en-US" }); // as Nico sees it (a cloud run is UTC)
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   // The app's own page files from this checkout (the version being reviewed); the site's data stays live.
