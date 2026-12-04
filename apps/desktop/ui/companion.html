@@ -1071,6 +1071,33 @@
     box.innerHTML = magic === null ? "" : `<div class="why lbl">Enemy team</div><div class="mates">${foes.map((e) => icon(e.champ)).join("")}</div>${splitBar(magic)}`;
   }
 
+  // Path changed (Nico 2026-12-04, Yuumi: "For Yuumi I didn't notice swap"): when an augment you take changes your next
+  // one or two items (a new item, or a later one moved up), a short cue (the new item, a swap arrow, the item it took
+  // the place of faded, the augment) shows while you're dead (shop open), then goes once you're back alive. Never alive.
+  /** @type {{ champ: string, taken: string, up: number[] } | null} */
+  let pathMemo = null;
+  /** @type {{ champ: string, pairs: [number, number | undefined][], aug: number | undefined, seenDead: boolean } | null} */
+  let pathChange = null;
+  /** @param {CompGame} g @param {number[]} taken @param {number[]} up @param {Set<number>} owned */
+  function notePathChange(g, taken, up, owned) {
+    const tk = taken.join(",");
+    if (pathMemo && pathMemo.champ === g.champ && pathMemo.taken !== tk && taken.length > pathMemo.taken.split(",").filter(Boolean).length) {
+      const mu = pathMemo.up.filter((i) => !owned.has(i));
+      /** @type {[number, number | undefined][]} */
+      const pairs = [];
+      for (let i = 0; i < Math.min(2, up.length); i++) if (up[i] !== mu[i] && !mu.slice(0, i + 1).includes(up[i])) pairs.push([up[i], mu[i]]);
+      if (pairs.length) pathChange = { champ: g.champ, pairs, aug: taken.find((a) => !pathMemo?.taken.split(",").includes(String(a))), seenDead: false };
+    }
+    pathMemo = { champ: g.champ, taken: tk, up };
+    if (pathChange && pathChange.champ !== g.champ) pathChange = null;
+    if (!pathChange) return "";
+    if (!g.dead) { if (pathChange.seenDead) pathChange = null; return ""; }
+    pathChange.seenDead = true;
+    const pc = pathChange;
+    const aug = pc.aug != null ? ` ${augIco(pc.aug)}` : "";
+    return `<div class="cue gold" title="Path changed by the augment you took: buy the new item in this slot instead">${pc.pairs.map(([a, b]) => `${itemImg(a)}${b != null ? ` ${ico("swap")} ${itemImg(b, "ii fade")}` : ""}`).join(" ")}${aug}</div>`;
+  }
+
   async function renderItems() {
     const box = document.getElementById("items");
     if (!box || !game) return;
@@ -1210,7 +1237,9 @@
     const bpIcon = (b) => b.kind === "augment" ? augIco(b.id) : itemImg(b.id);
     // Not for an item already in the path (penSecond moves pen there itself, labelled "Vs MR" or "Vs armor").
     const bps = (p.breakpoints ?? []).filter((b) => b.passed && !(b.kind === "item" && inPath.has(b.id))).slice(0, 2).map((b) => `<div class="cue green" title="${esc(`${b.why} (estimated, simulator math)`)}">${bpIcon(b)} Vs ${b.stat === "mr" ? "MR" : b.stat === "hp" ? "HP" : "armor"}</div>`).join("");
+    const changed = notePathChange(/** @type {CompGame} */ (game), getTaken(game), p.path.map((x) => itemId(/** @type {string} */ (x.icon)) % 10000).filter((i) => !owned.has(i) && !bootIds.has(i)), owned);
     const lines = [
+      changed,
       p.switched ? `<div class="cue gold"${p.switched.because ? ` title="For ${esc(p.switched.because)}"` : ""}>${ico("swap")} ${esc(p.switched.style)}</div>` : "",
       opts ? `<div class="cue gold">${opts}</div>` : "",
       bps,

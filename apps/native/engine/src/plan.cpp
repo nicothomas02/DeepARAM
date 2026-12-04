@@ -242,6 +242,7 @@ struct PlanRun {
   Arr next;
   double finished = 0;
   std::vector<Val> timing;  // {item, because}
+  RefSet softTimed;  // timing from augmentShift alone: pen timing (lateBuys, penSecond) overrides it
   RefMap<double> convSlot;
   RefMap<std::string> convWhy;
   RefMap<std::string> typeWhy;
@@ -498,6 +499,14 @@ struct PlanRun {
   }
   bool timed_item(const Val& it) const {
     for (const Val& t : timing) if (same(t.get("item"), it)) return true;
+    return false;
+  }
+  bool hard_timed(const Val& it) const {
+    for (const Val& t : timing) if (same(t.get("item"), it) && !softTimed.has(it)) return true;
+    return false;
+  }
+  bool any_hard_timing() const {
+    for (const Val& t : timing) if (!softTimed.has(t.get("item"))) return true;
     return false;
   }
   void front(double idx, const std::string& because) {
@@ -1860,9 +1869,11 @@ void PlanRun::next_timing() {
       const Val& it = sorted[i];
       if (static_cast<double>(i) < ref_index(rest0, it)) {
         const Shift sh = shift_of(taken, iid(it));
-        if (!sh.by.is_null())
+        if (!sh.by.is_null()) {
           timing.push_back(Val::obj({{"item", it},
                                      {"because", Val(aug_name(sh.by.num()) + ": players who take it buy this earlier" + (sh.sure ? "" : " (estimated)"))}}));
+          softTimed.add(it);
+        }
       }
     }
     if (differs(sorted, rest0)) applied("augmentShift");
@@ -1913,13 +1924,14 @@ void PlanRun::next_moves() {
     }
     for (const Val& it : l) pathIds0.add(owned_id(iid(it)));
   }
+  const Arr beforePen = next;
   if (rule("lateBuys") && finished < 2) {
     bool any = false;
     for (const Val& it : next) if (LATE_BUYS.has(owned_id(iid(it)))) { any = true; break; }
     if (any) {
       const Val moved = late_buy_order(
           Val(next), [](const Val& it) { return owned_id(iid(it)); }, [this](const Val& it) { return bootIds.has(iid(it)); }, 2 - finished,
-          [this](const Val& it) { return timed_item(it); });
+          [this](const Val& it) { return hard_timed(it); });
       if (differs(moved.items(), next)) {
         next = moved.items();
         applied("lateBuys");
@@ -1939,7 +1951,7 @@ void PlanRun::next_moves() {
   bool lead = false;
   if (!finished)
     for (const Val& it : next) if (FIRST_BUYS.has(owned_id(iid(it))) || STACKING.has(iid(it))) { lead = true; break; }
-  if (rule("penSecond") && finished < 6 && timing.empty()) {
+  if (rule("penSecond") && finished < 6 && !any_hard_timing()) {
     Ids pids;
     for (const Val& it : next) {
       const double i = owned_id(iid(it));
@@ -1960,6 +1972,11 @@ void PlanRun::next_moves() {
       applied("penSecond");
       penWhy = sv(penNow.get("why"));
     }
+  }
+  // a soft-timed item the pen rules moved later loses its "players buy this earlier" tip
+  for (size_t i = timing.size(); i-- > 0;) {
+    const Val it = timing[i].get("item");
+    if (softTimed.has(it) && ref_index(next, it) > ref_index(beforePen, it)) timing.erase(timing.begin() + static_cast<long>(i));
   }
   for (size_t i = 0; i < next.size(); ++i) order.set(iid(next[i]), static_cast<double>(i));
   next = slice(next, 0, 2);
