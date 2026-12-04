@@ -1160,14 +1160,30 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   font-size: 0.875rem;
   white-space: nowrap;
 }
+/* Headliners: the line under the picks (other enemy teams' Weapon, Pentakill's close call) spans both columns. */
+.cp-hl-more {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.cp-hl-more .cell-link {
+  color: var(--fg);
+}
 @media (max-width: 560px) {
   .cp-upg {
-    grid-template-columns: minmax(0, 1fr) repeat(2, 3.9rem);
+    grid-template-columns: minmax(0, 1fr) repeat(2, 4.6rem);
     gap: 0.35rem;
     padding: 0.5rem 0.7rem;
   }
+  /* Label and numbers share the first line; the picks get the full width below, so names don't break mid-word. */
   .cp-upg-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .cp-upg > .cp-what {
     grid-column: 1 / -1;
+    grid-row: 2;
   }
   .cp-quad {
     grid-template-columns: minmax(0, 1fr);
@@ -2083,6 +2099,20 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   color: var(--muted);
   font-size: 0.875rem;
 }
+/* The one timeframe dropdown (Nico 2026-12-04): fits a phone screen; each set is a full-width box over its patches. */
+.patch-pick-list.cp-tf-list {
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+}
+.cp-tf-one summary {
+  min-height: 2.25rem;
+}
+.cp-tf-list .patch-pick-set-head small {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: var(--muted);
+  font: 500 0.8125rem var(--mono);
+}
 .cp-tf-loading {
   color: var(--muted);
   font-size: 0.875rem;
@@ -2224,6 +2254,13 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 .cp-style-tablist button.on {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
+}
+.cp-tab-style {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.3rem;
+  vertical-align: -0.15rem;
+  object-fit: contain;
 }
 .cp-style-tablist small {
   color: var(--muted);

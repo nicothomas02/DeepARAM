@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Bu şampiyon için Silah yapılacak ikinci en iyi eşya.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Her şampiyonun Kader Silahı için en iyi eşyası, güçlendirmeyle oynanan gerçek oyunlardan: sık sık Silah yaptığı eşyalar arasında olağanının en çok üstünde kazanan.",
  "Simulated pick": "Simülasyon seçimi",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Tahmini: bu şampiyonun yaptığı eşyalar arasında, Kader Silahı istatistikleri simülatörde şampiyonun rolüne (hasar, iyileştirme ve kalkanlar ya da karşılanan hasar) en çok katkı sağlayan eşya. Yalnızca Kader istatistiklerini puanlar, eşyanın kendisini değil."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Tahmini: bu şampiyonun yaptığı eşyalar arasında, Kader Silahı istatistikleri simülatörde şampiyonun rolüne (hasar, iyileştirme ve kalkanlar ya da karşılanan hasar) en çok katkı sağlayan eşya. Yalnızca Kader istatistiklerini puanlar, eşyanın kendisini değil.",
+ "Vs enemy team": "Rakip takıma karşı",
+ "high armor": "yüksek zırh",
+ "high magic resist": "yüksek büyü direnci",
+ "high Health": "yüksek can",
+ "low armor": "düşük zırh",
+ "low magic resist": "düşük büyü direnci",
+ "mostly physical damage": "çoğunlukla fiziksel hasar",
+ "mostly magic damage": "çoğunlukla büyü hasarı",
+ "anti-heal": "iyileşme azaltma",
+ "estimated": "tahmini"
 }

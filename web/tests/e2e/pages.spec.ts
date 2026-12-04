@@ -367,16 +367,24 @@ test("champion header timeframe: live patch by default, then patches, sets or al
   await expect(pick.locator(".cp-tf-plus")).toHaveCount(0);
   await expect(page.locator(".cp-strip").first()).toContainText("since");
   const liveStrip = await page.locator(".cp-strip").first().innerText();
+  // One dropdown holds the presets and the set and patch boxes (Nico 2026-12-04: the separate controls got cut off on
+  // phones).
+  const dropdown = pick.locator("details.cp-tf-one");
+  const open = async () => {
+    if ((await dropdown.getAttribute("open")) === null) await dropdown.locator("> summary").click();
+  };
   // All time: rates over every patch, and the card says which patches its builds cover.
+  await open();
   await pick.getByRole("button", { name: "All time" }).click();
   await expect(page).toHaveURL(/tf=all/);
   await expect(pick.locator(".stat-range-span")).toContainText("Patches");
   await expect(page.locator(".cp-strip").first()).not.toHaveText(liveStrip);
   await expect(page.locator(".cp-game .cp-best-augs .cp-named")).not.toHaveCount(0);
-  // One set at a time from the set dropdown.
-  await pick.locator(".patch-pick").nth(1).locator("> summary").click();
-  await pick.locator(".cp-tf-sets label").first().click();
+  // A set from its box in the same dropdown.
+  await open();
+  await pick.locator(".patch-pick-set-head").first().click();
   await expect(page).toHaveURL(/tf=s(:|%3A)/);
+  await open();
   await expect(pick.getByRole("button", { name: "All time" })).toHaveAttribute("aria-pressed", "false");
   // An old patch has rates but no saved builds.
   await page.goto("/champions/Ashe?tf=p:16.10");
