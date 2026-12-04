@@ -109,6 +109,7 @@
     // null: a picture or gradient sits behind the text, so its contrast can't be read off a colour
     const bgOf = (el) => { for (let e = /** @type {Element | null} */ (el); e; e = e.parentElement) { const st = getComputedStyle(e); if (st.backgroundImage !== "none") return null; const c = rgb(st.backgroundColor); if (c && c[3] > 0.5) return c; } return [9, 11, 15, 1]; };
     const inGame = !!doc.querySelector("#augs");
+    const cardNames = [...doc.querySelectorAll("#augs .offer .card .name")].map((e) => (e.textContent ?? "").trim()).filter((n) => n.length > 3).sort((x, y) => y.length - x.length);
     /** @type {Element[]} */
     const leaves = [];
     for (const el of doc.body.querySelectorAll("*")) {
@@ -117,7 +118,8 @@
       if (!own) continue;
       leaves.push(el);
       const st = getComputedStyle(el), size = parseFloat(st.fontSize), fg = rgb(st.color);
-      if (size < 11) add("tiny-text", "flag", `Small text (${size}px): "${own.slice(0, 50)}"`, el);
+      // 9-10px short labels ("1st", "Taken") are fine (Nico 2026-12-04): flag only below 9px.
+      if (size < 9) add("tiny-text", "flag", `Small text (${size}px): "${own.slice(0, 50)}"`, el);
       // gradient text (background-clip: text) paints its own colours: the computed colour says nothing
       const clipText = /text/.test(st.backgroundClip || st.getPropertyValue("-webkit-background-clip")) || rgb(st.getPropertyValue("-webkit-text-fill-color") || "")?.[3] === 0;
       if (fg && !clipText) {
@@ -125,7 +127,12 @@
         if (bg && ratio < (size >= 18 ? 3 : 4.5)) add("low-contrast", "flag", `Hard to read (contrast ${ratio.toFixed(1)}:1): "${own.slice(0, 50)}"`, el);
       }
       // In a game a glance is all there is (Nico 2026-11-24: seconds per alt-tab): long lines don't get read.
-      if (inGame && el.closest("#augs .offer, #items") && own.split(" ").length > 8) add("wordy-in-game", "flag", `${own.split(" ").length} words to read in a game: "${own.slice(0, 70)}"`, el);
+      // A card's name counts as one word ("Reroll marked → take The Boom and the Bass" is 5 to read).
+      if (inGame && el.closest("#augs .offer, #items")) {
+        let t = own; for (const n of cardNames) if (n) t = t.split(n).join("X");
+        const words = t.split(/\s+/).filter((w) => /\w/.test(w)).length;
+        if (words > 8) add("wordy-in-game", "flag", `${words} words to read in a game: "${own.slice(0, 70)}"`, el);
+      }
     }
     // Words drawn on top of other words: each line box of one text against each of another's (a wrapped inline
     // text's bounding box covers whole lines it doesn't paint, so whole boxes would overlap falsely).
@@ -179,19 +186,24 @@
       const names = cards.map((c) => c.name).filter(Boolean);
       if (new Set(names).size < names.length) confused.push(`The same card shows twice: ${names.join(", ")}`);
       // The line under the cards names the card to take ("... then take X", "Take X, no reroll").
-      const lineTake0 = /take (.+?)(?:,| no reroll|$)/i.exec(line.replace(/^.*then /i, ""))?.[1]?.trim() ?? null;
-      const lineTake = lineTake0 && /best card on screen/i.test(lineTake0) ? null : lineTake0;
+      const lineTake0 = /take (.+?)(?:,| no reroll|$)/i.exec(line.replace(/^.*(?:then|→) /i, ""))?.[1]?.trim() ?? null;
+      const BEST = /best (?:card )?on screen/i;
+      const lineTake = lineTake0 && BEST.test(lineTake0) ? null : lineTake0;
       const lineRerolls = /reroll the (\d+) marked cards/i.exec(line)?.[1] ?? (/reroll the marked card/i.test(line) ? "1" : null);
       const either = /\bEither\b/.test(line);
       if (takes.length > 1 && !either) confused.push(`${takes.length} cards say Take (${takes.map((c) => c.name).join(", ")}) and nothing says which one`);
-      if (takes.length === 0 && !lineTake && !/best card on screen/i.test(line) && cards.length >= 2 && !isPublic(doc)) confused.push("No card says Take and no line says what to take");
+      if (takes.length === 0 && !lineTake && !BEST.test(line) && cards.length >= 2 && !isPublic(doc)) confused.push("No card says Take and no line says what to take");
       if (lineTake && takes.length && !takes.some((c) => lineTake.toLowerCase().startsWith(c.name.toLowerCase()) || c.name.toLowerCase() === lineTake.toLowerCase()))
         confused.push(`The line says "take ${lineTake}" but the card marked Take is ${takes.map((c) => `"${c.name}"`).join(" and ")}`);
       if (lineTake && rerolls.some((c) => lineTake.toLowerCase() === c.name.toLowerCase())) confused.push(`The line says "${line}" but the "${lineTake}" card says Reroll (cards: ${cards.map((c) => `${c.name} [${c.labels.join(", ") || "-"}]`).join("; ")})`);
       if (lineRerolls && Number(lineRerolls) !== rerolls.length) confused.push(`The line says to reroll ${lineRerolls} marked card(s) but ${rerolls.length} card(s) say Reroll`);
       if (/no reroll/i.test(line) && rerolls.length) confused.push(`The line says "no reroll" but ${rerolls.map((c) => `"${c.name}"`).join(", ")} says Reroll`);
       // "then take the best card on screen": the player takes the card with the highest number on it.
-      const bestOnScreen = /best card on screen/i.test(line) ? [...cards].filter((c) => !says(c, /\bReroll\b/i)).sort((x, y) => (parseFloat(y.score) || -1) - (parseFloat(x.score) || -1))[0]?.name ?? null : null;
+      const bestOnScreen = BEST.test(line) ? [...cards].filter((c) => !says(c, /\bReroll\b/i)).sort((x, y) => (parseFloat(y.score) || -1) - (parseFloat(x.score) || -1))[0]?.name ?? null : null;
+      // Take on a lower number than a card it doesn't take reads as a mistake, unless the numbers say they're even (≈).
+      const num = (/** @type {PlayerCard} */ c) => parseFloat(c.score);
+      for (const t of takes) for (const c of cards) if (c !== t && !says(c, /\bTake\b/i) && num(c) > num(t))
+        confused.push(`"${t.name}" says Take on ${t.score} but "${c.name}" shows the higher ${c.score}`);
       const take = takes.length === 1 ? takes[0].name : bestOnScreen ?? lineTake ?? (takes.length ? takes[0].name : null);
       decision = { take, reroll: rerolls.map((c) => c.name) };
       said.push(rerolls.length ? `I reroll ${rerolls.map((c) => c.name).join(" and ")}, then take ${take ?? "?"}` : `I take ${take ?? "?"}`);
