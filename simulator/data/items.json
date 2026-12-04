@@ -1970,10 +1970,12 @@
    "effects": {
     "tenacity": 0.2,
     "ah_per_bonus_ad": 0.13,
-    "ah_per_bonus_ad~ranged": 0.1
+    "ah_per_bonus_ad~ranged": 0.1,
+    "takedown_omnivamp": 0.15,
+    "takedown_omnivamp_duration": 8
    },
    "confidence": "approx",
-   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast's takedown omnivamp isn't"
+   "note": "Famine counted (5 + 13% bonus AD ability haste, ranged 10%); Feast counted (takedown omnivamp, values from the item bin)"
   },
   "dusk_and_dawn": {
    "id": 2510,

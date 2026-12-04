@@ -293,6 +293,7 @@ BIN_EFFECTS = {
     "haunting_guise": {"ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "rocketbelt": {"active_flat": dv("BaseDamage"), "active_ap": dv("APRatio"), "active_cd": dv("Cooldown")},
     "gunblade": {"active_cd": dv("Cooldown")},
+    "endless_hunger": {"takedown_omnivamp": dv("OmnivampOnTakedown"), "takedown_omnivamp_duration": dv("OmnivampDuration")},
     "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
 }
