@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "The second-best item to make the Weapon for this champion.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.",
  "Simulated pick": "Simulated pick",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.",
+ "Vs enemy team": "Vs enemy team",
+ "high armor": "high armor",
+ "high magic resist": "high magic resist",
+ "high Health": "high Health",
+ "low armor": "low armor",
+ "low magic resist": "low magic resist",
+ "mostly physical damage": "mostly physical damage",
+ "mostly magic damage": "mostly magic damage",
+ "anti-heal": "anti-heal",
+ "estimated": "estimated"
 }

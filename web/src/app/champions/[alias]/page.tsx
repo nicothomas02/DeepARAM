@@ -98,10 +98,10 @@ import augmentNames from "@/data/augment-names.json";
 import descriptions from "@/data/descriptions.json";
 import "../champion-page.css";
 import { patchName } from "@/lib/patch-name";
-import BestUpgrades from "@/components/champion/BestUpgrades";
+import BestUpgrades, { Headliners } from "@/components/champion/BestUpgrades";
 import KitInteractions from "@/components/champion/KitInteractions";
 import { kitInteractions } from "@/lib/kit-interactions";
-import { championUpgrades } from "@/lib/champion-upgrades";
+import { championHeadliners, championUpgrades } from "@/lib/champion-upgrades";
 import { publicPair } from "@/lib/synergy-picks";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { augmentBuilds, buildChangers, CHANGES_BUILD } from "@/lib/augment-builds";
@@ -212,6 +212,10 @@ const BOOTS_WHEN: Record<number, string> = {
   3: "Boots after the 3rd item",
 };
 // Build styles from data/estimates/build_archetypes.json (the card's build tabs).
+// The crit sell row (buildPlan): what it says, and its hover (Nico 2026-12-04: "make more clear").
+const CRIT_SELL_WHY = "Sell in this order, left first, for a non-crit item";
+const CRIT_SELL_HELP =
+  "Crit chance stops at 100%, so extra crit is wasted. If augments or Stat Anvils push you past 100%, sell crit items in this order, left first, and buy a non-crit item instead. From the simulator.";
 const BOOTS_HELP =
   "Boots are placed where players usually buy them, unless another point clearly wins more games.";
 // The slots after the core are narrow: win rate sits under the item's name, DeepScore on the right.
@@ -278,6 +282,7 @@ export async function generateMetadata({
 // What a player checks mid-match comes first; stats and graphs follow, and More details sits last.
 // One link per section, named for what a player looks for (Nico, 2026-11-20: "Builds" hid the items).
 const SPOTS = [
+  { id: "headliners", label: "Headliners" },
   { id: "augments", label: "Augments" },
   { id: "combos", label: "Augment synergies" },
   { id: "builds", label: "Items" },
@@ -355,6 +360,7 @@ export default async function ChampionPage({
   const info = p.itemInfo;
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
+  const headliners = championHeadliners(c.alias);
   const augBuilds = SIMULATOR_IN_STATS ? augmentBuilds(c.alias) : null;
   const changers = SIMULATOR_IN_STATS ? buildChangers(c.alias) : new Set<number>();
   const bestCore = p.core[0]; // the lists rank by DeepScore, which already trusts rare builds less
@@ -382,28 +388,17 @@ export default async function ChampionPage({
       ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
       ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
     ];
-    // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04): a small number on each.
+    // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04). A row at the end of
+    // Situational items, not numbers on the path (Nico: the numbers confused readers who don't know the tool).
     const sellN = critSellRanks(c.alias, path.map((x) => x.id));
-    const withSell = (id: number, icon: React.ReactNode) => {
-      const n = sellN.get(id);
-      if (!n) return icon;
-      const tip = n === 1 ? "Past 100% crit, sell this one first" : `Past 100% crit, sell order ${n}`;
-      return (
-        <span className="cp-sell-wrap">
-          {icon}
-          <span className={`cp-crit-sell${n === 1 ? " first" : ""}`} title={tip} aria-label={tip}>
-            {n}
-          </span>
-        </span>
-      );
-    };
+    const sellOrder = [...sellN].sort((a, b) => a[1] - b[1]).map(([id]) => id);
     const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
               the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
           {lead !== undefined && (
             <li className="cp-full-pick" title="Most players buy it as their first legendary">
-              {withSell(lead, <ItemIcon id={lead} info={info} named />)}
+              <ItemIcon id={lead} info={info} named />
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
@@ -413,14 +408,14 @@ export default async function ChampionPage({
             const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);
             return (
               <li key={id} title={flex ? (cs.hold[String(id % 10000)] ? `Flexible: about ${Math.round(cs.hold[String(id % 10000)] * 100)}% of players finish it` : "Flexible: few players finish it") : undefined}>
-                {withSell(id, <ItemIcon id={id} info={info} named />)}
+                <ItemIcon id={id} info={info} named />
               </li>
             );
           })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
           {(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
-              {withSell(r.items[0], <ItemIcon id={r.items[0]} info={info} named />)}
+              <ItemIcon id={r.items[0]} info={info} named />
             </li>
           ))}
         </ol>
@@ -500,7 +495,7 @@ export default async function ChampionPage({
           title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
         />
       )}
-      {(situ.length > 0 || swaps.length > 0) && (
+      {(situ.length > 0 || swaps.length > 0 || sellOrder.length > 0) && (
         <div className="cp-best cp-best-wide cp-best-sit">
           <h4>
             <T ns={NS}>Situational items</T>
@@ -567,6 +562,32 @@ export default async function ChampionPage({
                 </li>
               );
             })}
+            {sellOrder.length > 0 && (
+              <li className="cp-sit-row-sell" title={CRIT_SELL_HELP}>
+                <span className="cp-sit-when">
+                  <img src="/assets/ux/floatingtext/criticon.png" alt="" width={16} height={16} />
+                  <T ns={NS}>Over 100% crit</T>
+                </span>
+                <span className="cp-sit-best">
+                  <ItemIcon id={sellOrder[0]} info={info} named />
+                </span>
+                <span className="cp-sit-alt">
+                  {sellOrder.length > 1 && (
+                    <>
+                      <small>
+                        <T ns={NS}>Then</T>
+                      </small>
+                      {sellOrder.slice(1).map((id) => (
+                        <ItemIcon key={id} id={id} info={info} />
+                      ))}
+                    </>
+                  )}
+                </span>
+                <small className="cp-sit-why">
+                  <T ns={NS}>{CRIT_SELL_WHY}</T>
+                </small>
+              </li>
+            )}
           </ul>
         </div>
       )}
@@ -1037,30 +1058,56 @@ export default async function ChampionPage({
           late game (Nico, 2026-11-20). The taken-augments row (drag to replace) is planned to sit at its end. */}
       <TfCard alias={c.alias} patches={c.patches} matches={matches} spells={spellsTile} skill={skillTile(glanceSkill)}>
       <section className="cp-game" id="build" aria-label="Build for your game">
-          {p.builds.length > 1 ? (
-            <StyleTabs
-              whole
-              param="build"
-              tabs={p.builds.map((b, i) => ({
-                key: b.style,
-                label: buildLabel(b.style, b.niche),
-                badges: badges[b.style]?.join(","),
-                share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
-                panel: cardTiles(
-                  b.start,
-                  styleAugs(b.augments),
-                  b.skills[0] ?? bestSkill,
-                  <>
-                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
-                    {b.archmage && archmageTile(b.archmage)}
-                  </>,
-                  true,
-                ),
-              }))}
-            />
-          ) : (
-            cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
-          )}
+          {(() => {
+            // Recommended first, then Most popular, then the champion's other build styles (Nico 2026-12-04: "default
+            // page should be deep recommended", "a tab to show most popular", "include the other builds too").
+            // p.recommended is the best DeepScore path when it differs from the usual card path (core[0]), which then
+            // becomes the Most popular tab.
+            const rec = p.recommended;
+            const multi = p.builds.length > 1;
+            const augs0 = multi ? styleAugs(p.builds[0].augments) : pickRows;
+            const skill0 = multi ? (p.builds[0].skills[0] ?? bestSkill) : glanceSkill;
+            const recTab = rec && {
+              key: "recommended",
+              label: "Recommended",
+              style: rec.style,
+              share: `${multi ? `${buildLabel(p.builds[0].style, p.builds[0].niche)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
+              panel: cardTiles(rec.start ?? bestStart, augs0, skill0, buildPlan(rec.core, rec.situational, rec.rush, rec.augmentSwaps, multi ? 0 : null), multi),
+            };
+            const styleTabs = p.builds.map((b, i) => ({
+              key: i === 0 && rec ? "popular" : b.style,
+              label: i === 0 && rec ? "Most popular" : buildLabel(b.style, b.niche),
+              style: b.style,
+              badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
+              share:
+                i === 0 && rec
+                  ? `DeepScore ${b.core.deepScore ?? b.deepScore}`
+                  : b.niche
+                    ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
+                    : `${pct(b.share)} · DeepScore ${b.deepScore}`,
+              panel: cardTiles(
+                b.start,
+                styleAugs(b.augments),
+                b.skills[0] ?? bestSkill,
+                <>
+                  {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
+                  {b.archmage && archmageTile(b.archmage)}
+                </>,
+                true,
+              ),
+            }));
+            if (multi) return <StyleTabs whole param="build" tabs={recTab ? [recTab, ...styleTabs] : styleTabs} />;
+            const plain = cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false);
+            return recTab && bestCore ? (
+              <StyleTabs
+                whole
+                param="build"
+                tabs={[recTab, { key: "popular", label: "Most popular", style: p.coreStyle, share: `DeepScore ${bestCore.deepScore ?? "–"}`, panel: plain }]}
+              />
+            ) : (
+              plain
+            );
+          })()}
       </section>
       </TfCard>
 
@@ -1068,6 +1115,8 @@ export default async function ChampionPage({
 
         <div className="cp-main">
           <HowRankings />
+          {/* Weapon of Destiny and Pentakill picks first, so they're quick to find in a Headliner game (Nico, 2026-12-04). */}
+          {headliners && <Headliners h={headliners} />}
           <h2 className="cp-group" id="augments">
             <T ns={NS}>Augments</T>
           </h2>
@@ -1128,11 +1177,7 @@ export default async function ChampionPage({
                 ))}
               </ShowMore>
             </Panel>
-          ) : (
-            <Panel id="combos" title="Augment synergies">
-              <NotYet text="No confirmed augment synergies for this champion yet." />
-            </Panel>
-          )}
+          ) : null}
           {interactions.length > 0 && <KitInteractions rows={interactions} />}
           {upgrades && <BestUpgrades u={upgrades} />}
 
@@ -1208,7 +1253,10 @@ export default async function ChampionPage({
               )}
             </Panel>
           )}
+          {/* The game card above already shows each situation's pick; the ranked options with their numbers are
+              detail, behind Show more (Nico, 2026-12-04: cut clutter). */}
           {p.situational.length > 0 && (
+            <Fold titles={["Situational items"]}>
             <Panel
               title="Situational items"
               note={
@@ -1258,6 +1306,7 @@ export default async function ChampionPage({
                 ))}
               </div>
             </Panel>
+            </Fold>
           )}
           <div className="cp-two">
             {p.starting.length > 0 && (
@@ -1707,7 +1756,7 @@ export default async function ChampionPage({
           )}
         </div>
 
-        <SectionRail spots={SPOTS} />
+        <SectionRail spots={SPOTS.filter((x) => (x.id !== "headliners" || headliners) && (x.id !== "combos" || gains.length))} />
       </div>
     </>
   );

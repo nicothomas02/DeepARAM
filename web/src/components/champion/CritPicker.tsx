@@ -161,8 +161,8 @@ export default function CritPicker({
         <ol className="cp-icons cp-buy-order">
           {slots.map((s, i, all) => {
             const why = hover(s);
-            // past 100% crit, the order to sell its crit items in (lib/crit-sell.ts), as on the card's own path
-            const sell = critSellRanks(alias, all.map((x) => x.id)).get(s.id);
+            // past 100% crit, the order to sell its crit items in (lib/crit-sell.ts); only once the picked crit reaches 100%
+            const sell = crit >= 1 ? critSellRanks(alias, all.map((x) => x.id)).get(s.id) : undefined;
             const sellTip = sell ? (sell === 1 ? t("Past 100% crit, sell this one first") : t("Past 100% crit, sell order {n}", { n: sell })) : "";
             return (
               <li key={`${s.id}-${i}`} className={[full[i] ? "cp-full-pick" : "", s.was ? "cp-crit-swap" : ""].filter(Boolean).join(" ") || undefined} title={why}>

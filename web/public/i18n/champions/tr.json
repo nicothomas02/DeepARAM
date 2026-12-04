@@ -174,7 +174,7 @@
  "All picks": "Tüm seçimler",
  "Estimated: augments often taken at this pick on this champion.": "Tahmini: bu şampiyonda bu seçimde sık alınan güçlendirmeler.",
  "Best upgrades": "En iyi yükseltmeler",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simülasyon ve tahmin. En iyi 4 güçlendirme, yalnızca tek tek değil birlikte ne kadar iyi çalıştıklarını da hesaba katar. Kader Silahı, yükseltmelerinden en çok kazanan eşyayı gösterir.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simülasyon ve tahmin. En iyi 4 güçlendirme, yalnızca tek tek değil birlikte ne kadar iyi çalıştıklarını da hesaba katar.",
  "Best 4 augments together": "Birlikte en iyi 4 güçlendirme",
  "Est. boost": "Tah. artış",
  "Simulated gain": "Simüle artış",
@@ -385,5 +385,11 @@
  "{n}% crit": "%{n} kritik",
  "Replaces {item}: past 100% crit": "{item} yerine: %100 kritiğin üstünde",
  "Replaces {item}": "{item} yerine",
- "Kept past 100% crit: still worth it": "%100 kritiğin üstünde tutuldu: hâlâ değer"
+ "Kept past 100% crit: still worth it": "%100 kritiğin üstünde tutuldu: hâlâ değer",
+ "Headliners": "Manşet Grupları",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Oyunun manşet grubu Kaderin Silahı ya da Pentakill olduğunda ne seçmeli, gerçek oyunlardan.",
+ "Recommended": "Önerilen",
+ "Most popular": "En popüler",
+ "Over 100% crit": "%100 kritik üstü",
+ "Sell in this order, left first, for a non-crit item": "Bu sırayla sat, önce soldaki, kritik olmayan bir eşya için"
 }

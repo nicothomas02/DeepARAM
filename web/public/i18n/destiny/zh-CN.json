@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "这个英雄做成武器的第二好的装备。",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "每个英雄做命运之武的最佳装备，来自带该强化的真实对局：在它常做成武器的装备中，比平常胜率高出最多的那件。",
  "Simulated pick": "模拟器推荐",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "估算：在该英雄会出的装备中，命运之武器属性在模拟器里对其定位（伤害、治疗与护盾，或承受的伤害）帮助最大的那件。只评估命运属性，不评估装备本身。"
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "估算：在该英雄会出的装备中，命运之武器属性在模拟器里对其定位（伤害、治疗与护盾，或承受的伤害）帮助最大的那件。只评估命运属性，不评估装备本身。",
+ "Vs enemy team": "对敌方阵容",
+ "high armor": "高护甲",
+ "high magic resist": "高魔抗",
+ "high Health": "高生命值",
+ "low armor": "低护甲",
+ "low magic resist": "低魔抗",
+ "mostly physical damage": "以物理伤害为主",
+ "mostly magic damage": "以魔法伤害为主",
+ "anti-heal": "重伤",
+ "estimated": "估计"
 }

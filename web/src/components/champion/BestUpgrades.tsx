@@ -2,12 +2,13 @@ import RowLink from "@/components/RowLink";
 import { Name, T } from "@/components/I18n";
 import augmentNames from "@/data/augment-names.json";
 import { augmentHref } from "@/lib/augments";
-import type { ChampionUpgrades } from "@/lib/champion-upgrades";
+import type { ChampionHeadliners, ChampionUpgrades } from "@/lib/champion-upgrades";
 import { Cell, Panel, signed } from "./Ranked";
 import SimTag from "./SimTag";
 
-// A champion page's "Best upgrades" panel (lib/champion-upgrades.ts): the best 4 augments together, the item to
-// make the Weapon of Destiny and the Pentakill picks. Labelled simulated and estimated, like the Tier List tab.
+// A champion page's "Best upgrades" panel (lib/champion-upgrades.ts): the best 4 augments together, labelled
+// simulated and estimated; and its "Headliners" panel: the Weapon of Destiny item and the Pentakill Empowers from
+// real games, the same picks as the Tier List's Headliners tab.
 
 const NS = "champions";
 const AUG_NAMES = augmentNames as Record<string, string>;
@@ -57,7 +58,7 @@ export default function BestUpgrades({ u }: { u: ChampionUpgrades }) {
       note={
         <T ns={NS}>
           {
-            "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades."
+            "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone."
           }
         </T>
       }
@@ -99,42 +100,89 @@ export default function BestUpgrades({ u }: { u: ChampionUpgrades }) {
             </span>
           </Line>
         )}
-        {u.destiny && (
+      </div>
+    </Panel>
+  );
+}
+
+/** The Headliner picks, near the top of every champion page so they're easy to find in a Headliner game. */
+export function Headliners({ h }: { h: ChampionHeadliners }) {
+  const { destiny: d, pentakill: p } = h;
+  return (
+    <Panel
+      id="headliners"
+      title="Headliners"
+      note={<T ns={NS}>{"What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games."}</T>}
+    >
+      <div className="cp-rows">
+        {d && (
           <Line
             label="Weapon of Destiny"
             cells={
               <>
-                <Cell value={`+${Math.round(u.destiny.gain * 100)}%`} label="Simulated gain" />
-                <Cell value={u.destiny.takedowns} label="Takedowns" />
+                <Cell value={d.real ? d.real.score : "–"} label="DeepScore" />
+                <Cell value={d.real ? d.real.games.toLocaleString("en-US") : "–"} label="Games" />
               </>
             }
           >
-            <RowLink className="cell-link" href={`/items/${u.destiny.slug}`}>
-              <span className="cp-pair-one">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {u.destiny.icon && <img className="cp-icon" src={u.destiny.icon} alt="" width={32} height={32} loading="lazy" />}
-                <span className="cp-name">
-                  <Name kind="items" id={u.destiny.id}>
-                    {u.destiny.name}
-                  </Name>
+            <span className="cp-quad cp-hl">
+              <RowLink className="cell-link" href={`/items/${d.item.slug}`}>
+                <span className="cp-pair-one">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {d.item.icon && <img className="cp-icon" src={d.item.icon} alt="" width={32} height={32} loading="lazy" />}
+                  <span className="cp-name">
+                    <Name kind="items" id={d.item.id}>
+                      {d.item.name}
+                    </Name>
+                    {d.estimated && (
+                      <small className="cp-upg-when">
+                        {" "}
+                        <T ns="destiny">estimated</T>
+                      </small>
+                    )}
+                  </span>
                 </span>
-              </span>
-            </RowLink>
+              </RowLink>
+              {d.shifts.length > 0 && (
+                <small className="cp-hl-more">
+                  <T ns="destiny">Vs enemy team</T>
+                  {d.shifts.map((x) => (
+                    <span key={x.when}>
+                      {" · "}
+                      <T ns="destiny">{x.when}</T>
+                      {": "}
+                      <RowLink className="cell-link" href={`/items/${x.item.slug}`}>
+                        <Name kind="items" id={x.item.id}>
+                          {x.item.name}
+                        </Name>
+                      </RowLink>
+                    </span>
+                  ))}
+                </small>
+              )}
+            </span>
           </Line>
         )}
-        {u.pentakill && (
+        {p && (
           <Line
             label="Pentakill"
             cells={
               <>
-                <Cell value={u.pentakill.startScore} label="DeepScore" />
-                <Cell value={u.pentakill.games.toLocaleString("en-US")} label="Games" />
+                <Cell value={p.startScore} label="DeepScore" />
+                <Cell value={p.games.toLocaleString("en-US")} label="Games" />
               </>
             }
           >
             <span className="cp-quad">
-              <Ability when="Start" champion={u.pentakill.champion} slot={u.pentakill.start} name={u.pentakill.startName} icon={u.pentakill.startIcon} />
-              <Ability when="Level 18" champion={u.pentakill.champion} slot={u.pentakill.level18} name={u.pentakill.level18Name} icon={u.pentakill.level18Icon} />
+              <Ability when="Start" champion={p.champion} slot={p.start} name={p.startName} icon={p.startIcon} />
+              <Ability when="Level 18" champion={p.champion} slot={p.level18} name={p.level18Name} icon={p.level18Icon} />
+              {p.closeCall && (
+                <small className="cp-hl-more">
+                  <T ns="pentakill">Close call</T>
+                  {": "}
+                  {p.closeCall}
+                </small>
+              )}
             </span>
           </Line>
         )}

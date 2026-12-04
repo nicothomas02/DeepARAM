@@ -3,7 +3,7 @@
 // come from real games (AramHex).
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
-import { championUpgrades } from "@/lib/champion-upgrades";
+import { championHeadliners, championUpgrades } from "@/lib/champion-upgrades";
 import { itemPages } from "@/lib/item-pages";
 import { pentakill } from "@/lib/pentakill";
 
@@ -41,17 +41,28 @@ describe("Pentakill picks", () => {
   });
 });
 
-describe("Best upgrades on champion pages", () => {
-  it("gives most champions 4 augments, a Legendary Weapon of Destiny and their Pentakill picks", () => {
-    const all = Object.keys(championIds).map((alias) => [alias, championUpgrades(alias)] as const);
-    const full = all.filter(([, u]) => u?.augments && u.destiny && u.pentakill);
-    expect(full.length).toBeGreaterThan(150);
+describe("Headliner picks on champion pages", () => {
+  it("gives every champion its Pentakill picks and a Legendary Weapon of Destiny when it can be offered the augment", () => {
+    const real = Object.keys(championIds).filter((alias) => !alias.startsWith("Jade"));
     const pages = new Map(itemPages().map((i) => [i.id, i]));
+    for (const alias of real) {
+      const h = championHeadliners(alias);
+      expect(h?.pentakill?.champion, alias).toBe(alias);
+      // Viego is never offered Weapon of Destiny (no games with it).
+      if (alias === "Viego") continue;
+      expect(pages.get(h!.destiny!.item.id)?.tier, alias).toBe("legendary");
+    }
+  });
+});
+
+describe("Best upgrades on champion pages", () => {
+  it("gives most champions 4 augments", () => {
+    const all = Object.keys(championIds).map((alias) => [alias, championUpgrades(alias)] as const);
+    const full = all.filter(([, u]) => u?.augments);
+    expect(full.length).toBeGreaterThan(150);
     for (const [alias, u] of full) {
       expect(new Set(u!.augments!.ids).size, alias).toBe(4);
       expect(typeof u!.augments!.simulated, alias).toBe("boolean");
-      expect(pages.get(u!.destiny!.id)?.tier, alias).toBe("legendary");
-      expect(u!.pentakill!.champion).toBe(alias);
     }
   });
 });
