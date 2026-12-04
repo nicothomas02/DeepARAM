@@ -317,7 +317,7 @@ describe("kitFit pairs need the augment to move the rate", () => {
       if ((c.typeShare?.ad ?? 1) >= TYPE_MIN) continue;
       // unless the champion's own players clearly win with it (clearlyBetter lists it, any class: Akali's Infinity
       // Edge, 2% of her players at +2 pts, Nico 2026-12-04 "don't limit champs to their own class's items")
-      if ((c.later ?? []).some((l) => l.id === 3031)) continue;
+      if ((c.later ?? []).some((l) => itemId(l.icon) === 3031)) continue;
       seen++;
       const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 13, t: 600, gold: 0, enemies: [] }, taken: [1356] });
       const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item)].map((x) => ownedId(itemId(x.icon)));
