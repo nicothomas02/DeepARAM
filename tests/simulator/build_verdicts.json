@@ -10927,62 +10927,6 @@
   ]
  },
  {
-  "id": "Akshan:crit-vs-ap:tickle_monster",
-  "objects": {
-   "champions": [
-    "Akshan"
-   ],
-   "items": [
-    "berserkers",
-    "collector",
-    "dusk_and_dawn",
-    "infinity_edge",
-    "lord_dominiks",
-    "rapid_firecannon",
-    "shadowflame",
-    "yuntal"
-   ],
-   "augments": [
-    "tickle_monster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     3032,
-     3094
-    ]
-   ],
-   "alt": [
-    "ap",
-    [
-     3006,
-     2510,
-     4645,
-     6676,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "tickle_monster",
-  "winner": "alt",
-  "margin": 2.2,
-  "se": 0.34,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "Akshan:crit-vs-ap best:none",
   "objects": {
    "champions": [
