@@ -55,6 +55,22 @@ const PAGE_SCRIPT: &str = r#"
     el.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;padding:8px 14px;border-radius:8px;background:#11151b;color:#e7ebef;border:1px solid #222a33;font:13px 'Segoe UI',Cantarell,'Noto Sans',system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)";
     return el;
   };
+  // A site update swaps the style files, and a page that asks for an old one comes up unstyled until a reload
+  // (NicoPC 2026-12-04). Reload once by itself when a style file fails; the guard stops a loop if it keeps failing,
+  // and clears after a page loads with its styles.
+  const GUARD = "app-style-reload";
+  let styleFailed = false;
+  addEventListener("error", (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLLinkElement) || !/stylesheet/i.test(t.rel)) return;
+    styleFailed = true;
+    try {
+      if (sessionStorage.getItem(GUARD) === location.pathname) return;
+      sessionStorage.setItem(GUARD, location.pathname);
+    } catch { return; }
+    location.reload();
+  }, true);
+  addEventListener("load", () => { if (!styleFailed) try { sessionStorage.removeItem(GUARD); } catch {} });
   // Full screen for the site window: F11 switches, Esc leaves. The page can't call the app (it's the live site), so it
   // asks with a link the app catches and never opens (ACTION_HOST); the app answers in window.__appFull.
   addEventListener("keydown", (e) => {
@@ -779,6 +795,13 @@ mod tests {
     #[test]
     fn page_script_has_the_platform_slot() {
         assert!(PAGE_SCRIPT.contains("DESKTOP_PLATFORM"));
+    }
+
+    #[test]
+    fn page_script_reloads_once_when_a_style_file_fails() {
+        // Capture phase (a link's error doesn't bubble) and a guard so it can't loop.
+        assert!(PAGE_SCRIPT.contains("HTMLLinkElement") && PAGE_SCRIPT.contains("}, true);"));
+        assert!(PAGE_SCRIPT.contains("sessionStorage.getItem(GUARD)"));
     }
 
     #[test]
