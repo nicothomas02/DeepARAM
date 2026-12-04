@@ -27671,6 +27671,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if (at >= core0.size && last !== void 0 && last >= Math.max(0, ...path.map((p, j) => isOwned(p) ? j + 1 : 0))) at = last;
           if (at < core0.size) applied("counterInCore");
         }
+        const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
+        if (penAt >= 0 && at <= penAt) at = penAt + 1;
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why}${answers ? ` ${answers}` : ""} Instead of ${s.replaces.name}.`);
         s.at = at;
@@ -27912,7 +27914,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "ba058e6a1e51";
+  var hash = "8cf114ad9705";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

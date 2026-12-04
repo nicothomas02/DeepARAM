@@ -129,7 +129,7 @@ describe("build engine", () => {
       expect(RULES[r].on, r).toBe(false);
     for (const [name, r] of Object.entries(RULES)) if (r.on && r.source === "assumption") expect(r.why, name).toMatch(/Nico (decides|approved)/);
     // only the triggers that passed a test
-    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control"]);
+    expect(Object.keys(triggers(kinds, fit, game(["Lux", "Brand", "Annie"]).enemies))).toEqual(["Vs magic damage", "Vs auto attacks", "Vs heavy crowd control", "Vs high health"]);
   });
 
   it("3+ enemies built to lock you down make a tenacity or cleanse item a swap (ccCounters)", () => {

@@ -3145,6 +3145,9 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         if (at >= core0.size && last !== undefined && last >= Math.max(0, ...path.map((p, j) => (isOwned(p) ? j + 1 : 0)))) at = last;
         if (at < core0.size) applied("counterInCore");
       }
+      // a pen item penSecond placed keeps its slot (the simulator's own test at that decision): a swap lands after it
+      const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
+      if (penAt >= 0 && at <= penAt) at = penAt + 1;
       path.splice(at, 0, item);
       swapAt.set(item, `${s.why}${answers ? ` ${answers}` : ""} Instead of ${s.replaces.name}.`);
       s.at = at;

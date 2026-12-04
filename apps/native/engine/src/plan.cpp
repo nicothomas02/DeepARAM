@@ -2548,6 +2548,11 @@ void PlanRun::swaps_in_path() {
       if (at >= static_cast<double>(core0.size()) && last >= 0 && last >= ownedEnd) at = last;
       if (at < static_cast<double>(core0.size())) applied("counterInCore");
     }
+    // a pen item penSecond placed keeps its slot (the simulator's own test at that decision): a swap lands after it
+    if (!penWhy.empty()) {
+      for (size_t j = 0; j < path.size(); ++j)
+        if (num_eq(penNow.get("id"), owned_id(iid(path[j])))) { if (at <= static_cast<double>(j)) at = static_cast<double>(j + 1); break; }
+    }
     insert_at(path, at, item);
     swapAt.set(item, sv(s.get("why")) + (answers.empty() ? "" : " " + answers) + " Instead of " + sv(rep.get("name")) + ".");
     s.set("at", Val(at));

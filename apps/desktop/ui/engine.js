@@ -27671,6 +27671,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if (at >= core0.size && last !== void 0 && last >= Math.max(0, ...path.map((p, j) => isOwned(p) ? j + 1 : 0))) at = last;
           if (at < core0.size) applied("counterInCore");
         }
+        const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
+        if (penAt >= 0 && at <= penAt) at = penAt + 1;
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why}${answers ? ` ${answers}` : ""} Instead of ${s.replaces.name}.`);
         s.at = at;
