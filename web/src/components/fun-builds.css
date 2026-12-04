@@ -26,3 +26,5 @@
 }
 .fb-panel > .fb-intro { padding: 0.7rem 1rem 0.2rem; margin: 0; }
 .fb-panel > .fb-row { padding-inline: 1rem; }
+.fb-combo { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; }
+.fb-combo span { white-space: nowrap; }

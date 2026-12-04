@@ -385,5 +385,7 @@
  "{n}% crit": "치명타 {n}%",
  "Replaces {item}: past 100% crit": "{item} 대체: 치명타 100% 초과",
  "Replaces {item}": "{item} 대체",
- "Kept past 100% crit: still worth it": "치명타 100% 초과에도 유지: 여전히 가치 있음"
+ "Kept past 100% crit: still worth it": "치명타 100% 초과에도 유지: 여전히 가치 있음",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}의 추가 타격이 적중 시 효과를 적용해서 {2}이(가) 더 자주 발동합니다.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1}의 이동 속도가 {2}의 보너스를 키웁니다."
 }

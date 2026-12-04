@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% κρίσιμο",
  "Replaces {item}: past 100% crit": "Αντικαθιστά το {item}: πάνω από 100% κρίσιμο",
  "Replaces {item}": "Αντικαθιστά το {item}",
- "Kept past 100% crit: still worth it": "Μένει πάνω από 100% κρίσιμο: αξίζει ακόμα"
+ "Kept past 100% crit: still worth it": "Μένει πάνω από 100% κρίσιμο: αξίζει ακόμα",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Τα επιπλέον χτυπήματα του {1} εφαρμόζουν τα εφέ κατά το χτύπημα, οπότε το {2} ενεργοποιείται πιο συχνά.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Η ταχύτητα κίνησης του {1} τροφοδοτεί το μπόνους του {2}."
 }

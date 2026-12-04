@@ -385,5 +385,7 @@
  "{n}% crit": "{n} % krit.",
  "Replaces {item}: past 100% crit": "Nahrazuje {item}: přes 100 % krit.",
  "Replaces {item}": "Nahrazuje {item}",
- "Kept past 100% crit: still worth it": "Ponecháno i přes 100 % krit.: pořád se vyplatí"
+ "Kept past 100% crit: still worth it": "Ponecháno i přes 100 % krit.: pořád se vyplatí",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Další zásahy {1} aplikují efekty při zásahu, takže se {2} spouští častěji.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Rychlost pohybu z {1} posiluje bonus {2}."
 }

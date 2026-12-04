@@ -385,5 +385,7 @@
  "{n}% crit": "%{n} kritik",
  "Replaces {item}: past 100% crit": "{item} yerine: %100 kritiğin üstünde",
  "Replaces {item}": "{item} yerine",
- "Kept past 100% crit: still worth it": "%100 kritiğin üstünde tutuldu: hâlâ değer"
+ "Kept past 100% crit: still worth it": "%100 kritiğin üstünde tutuldu: hâlâ değer",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1} ek vuruşlarıyla isabet etkilerini uygular, yani {2} daha sık tetiklenir.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1} hareket hızıyla {2} bonusunu besler."
 }

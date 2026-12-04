@@ -19,26 +19,26 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 # not a chain; Deft + Tap Dancer and Pursuit of Haste + Archmage tested worse): only refunds and resets count as extra
 # casts (ONLY below), and RISE recasts are left out because the wiki doesn't say they count as Ultimate casts.
 CHAINS = [
-    ("onhit", "onhit", "Its extra hits apply on-hit effects, so the other augment triggers more often."),
-    ("haste_stat", "haste_stat", "Its Ability Haste feeds the other augment, which scales with Ability Haste."),
-    ("casts", "casts", "Its extra casts empower more of the other augment's attacks."),
-    ("ult_haste", "ult_casts", "More Ultimate casts trigger the other augment more often."),
-    ("summoner_haste", "summoner_casts", "Its summoner spell haste brings the other augment's summoner spell back sooner."),
+    ("onhit", "onhit", "{g}'s extra hits apply on-hit effects, so {u} triggers more often."),
+    ("haste_stat", "haste_stat", "{g}'s Ability Haste feeds {u}, which scales with Ability Haste."),
+    ("casts", "casts", "{g}'s extra casts empower more of {u}'s attacks."),
+    ("ult_haste", "ult_casts", "More Ultimate casts trigger {u} more often."),
+    ("summoner_haste", "summoner_casts", "{g}'s summoner spell haste brings {u}'s summoner spell back sooner."),
     ("flash_casts", "flash_casts", "More Flash charges set off more Flashbang explosions."),
-    ("move_speed", "move_speed", "Its Move Speed feeds the other augment's bonus."),
+    ("move_speed", "move_speed", "{g}'s Move Speed feeds {u}'s bonus."),
     ("dash", "dash", "More dashes, so the dash effects trigger more often."),
-    ("stealth", "stealth", "Leaving stealth triggers the other augment."),
-    ("immobilize", "immobilize", "Its immobilize triggers the other augment."),
-    ("slow", "slow", "Its slow gets Ice Cold's extra slow."),
-    ("healing", "healing", "Its healing feeds the other augment, which triggers on heals."),
-    ("shield", "shield", "Its shields trigger the other augment."),
-    ("hs_power", "hs_power", "Its stronger heals and shields feed the other augment, which scales with them."),
-    ("ally_hs", "ally_hs", "It heals or shields more allies, so the other augment triggers more often."),
-    ("health", "health", "Its bonus Health feeds the other augment, which scales with Health."),
-    ("armor", "armor", "Its bonus Armor feeds the other augment, which scales with it."),
-    ("magic_resist", "magic_resist", "Its bonus Magic Resist feeds the other augment, which scales with it."),
-    ("range", "range", "Its attack range lets more attacks land from far enough for the other augment."),
-    ("burn", "burn", "Its burn feeds the other augment."),
+    ("stealth", "stealth", "Leaving stealth triggers {u}."),
+    ("immobilize", "immobilize", "{g}'s immobilize triggers {u}."),
+    ("slow", "slow", "{g}'s slow gets Ice Cold's extra slow."),
+    ("healing", "healing", "{g}'s healing feeds {u}, which triggers on heals."),
+    ("shield", "shield", "{g}'s shields trigger {u}."),
+    ("hs_power", "hs_power", "{g}'s stronger heals and shields feed {u}, which scales with them."),
+    ("ally_hs", "ally_hs", "{g} heals or shields more allies, so {u} triggers more often."),
+    ("health", "health", "{g}'s bonus Health feeds {u}, which scales with Health."),
+    ("armor", "armor", "{g}'s bonus Armor feeds {u}, which scales with it."),
+    ("magic_resist", "magic_resist", "{g}'s bonus Magic Resist feeds {u}, which scales with it."),
+    ("range", "range", "{g}'s attack range lets more attacks land from far enough for {u}."),
+    ("burn", "burn", "{g}'s burn feeds {u}."),
 ]
 
 
@@ -48,13 +48,14 @@ ONLY = {"casts": {"Archmage", "Ultimate Awakening", "Mystic Punch", "Skilled Sni
 SKIP = {"onhit": {"CRIMSON COBALT", "Sap Magic"}, "attack_speed": {"CRIMSON COBALT", "Sap Magic", "Shrink Ray"}}
 # giver x consumer pairs a chain leaves out: these consumers already count ability hits, so Ethereal Weapon adds nothing
 SKIP_PAIR = {("Ethereal Weapon", "Take'em Down Down Down"), ("Ethereal Weapon", "Hellbent")}
-# reasons already written (and translated) for these consumers
-WHY = {"Circle of Death": "Its healing also deals damage with Circle of Death.",
-       "With Haste": "Its Ability Haste also becomes Move Speed with With Haste.",
-       "Don't Blink": "Its movement speed widens the gap Don't Blink turns into damage.",
-       "Gift of the Drowned": "Its bonus Health becomes Lethality with Gift of the Drowned."}
-WHY[("slow", "Don't Blink")] = "Its slow widens the move speed gap Don't Blink turns into damage."
-WHY.update({("casts", b): "Its extra casts trigger the other augment more often." for b in ("Archmage", "Double Time", "Master of Duality", "Overloaded")})
+# reasons already written (and translated) for these consumers. {g} = the augment that feeds, {u} = the one it feeds
+# (Nico 2026-12-04: name the augment a reason starts from, not "Its")
+WHY = {"Circle of Death": "{g}'s healing also deals damage through Circle of Death.",
+       "With Haste": "{g}'s Ability Haste also becomes Move Speed through With Haste.",
+       "Don't Blink": "{g}'s movement speed widens the gap Don't Blink turns into damage.",
+       "Gift of the Drowned": "{g}'s bonus Health becomes Lethality through Gift of the Drowned."}
+WHY[("slow", "Don't Blink")] = "{g}'s slow widens the move speed gap Don't Blink turns into damage."
+WHY.update({("casts", b): "{g}'s extra casts trigger {u} more often." for b in ("Archmage", "Double Time", "Master of Duality", "Overloaded")})
 
 
 def load():
@@ -82,7 +83,7 @@ def candidates(cat, key, have):
                 if p in have or p in seen:
                     continue
                 seen.add(p)
-                out.append({"chain": f"{g} -> {u}", "a": a, "b": b, "ka": key[a], "kb": key[b], "why": WHY.get((g, b), WHY.get(b, why))})
+                out.append({"chain": f"{g} -> {u}", "a": a, "b": b, "ka": key[a], "kb": key[b], "why": WHY.get((g, b), WHY.get(b, why)).format(g=a, u=b)})
     return out
 
 

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- small local icons */
-import { T } from "@/components/I18n";
+import { Name, T } from "@/components/I18n";
 import { CUE_LABEL, signedPct, type FunStyle, type Icon } from "@/lib/fun-builds";
 import "./fun-builds.css";
 
@@ -33,6 +33,19 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
       <div className="fb-name">
         <b>
           <T ns={NS}>{s.label}</T>
+          {s.combo && (
+            <>
+              {": "}
+              {s.combo.map((a, i) => (
+                <span key={a.id}>
+                  {i > 0 && " + "}
+                  <Name kind="augments" id={String(a.id)}>
+                    {a.name}
+                  </Name>
+                </span>
+              ))}
+            </>
+          )}
         </b>
         <span className={`fb-verdict fb-v-${s.verdict}`}>
           <T ns={NS}>{VERDICT[s.verdict] ?? s.verdict}</T>
@@ -77,6 +90,32 @@ export default function FunStyleRow({ s }: { s: FunStyle }) {
               </small>
             </span>
           </>
+        )}
+        {s.combo && s.synergy != null && (
+          <small className="fb-combo">
+            <span>
+              <T ns={NS}>Synergy</T> <b className="up">+{s.synergyLow ?? s.synergy}%</b>
+            </span>
+            {s.bothOffered != null && (
+              <span>
+                <T ns={NS}>Both offered</T> {Math.max(1, Math.round(100 * s.bothOffered))}%
+              </span>
+            )}
+            {s.ifOnly &&
+              !tech &&
+              !unrated &&
+              s.combo.map((a) =>
+                s.ifOnly![String(a.id)] != null ? (
+                  <span key={a.id}>
+                    <T ns={NS}>Only</T>{" "}
+                    <Name kind="augments" id={String(a.id)}>
+                      {a.name}
+                    </Name>
+                    : {signedPct(s.ifOnly![String(a.id)])}
+                  </span>
+                ) : null,
+              )}
+          </small>
         )}
         {!unrated && s.cues.length > 0 && (
           <small className="fb-cue">

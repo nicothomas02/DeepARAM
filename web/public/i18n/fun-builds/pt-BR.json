@@ -37,5 +37,9 @@
  "Each playstyle's best build in the Simulator, compared with the champion's usual playstyle. Both get their best items, augments and two stat anvils. Best matchups: the 5% of enemy teams that suit the build most.": "A melhor build de cada estilo de jogo no simulador, comparada com o estilo de jogo habitual do campeão. As duas recebem seus melhores itens, aumentos e duas bigornas de atributos. Melhores confrontos: os 5% de times inimigos que mais favorecem a build.",
  "Off-meta builds that lose on average but, with the right augments, anvils and enemy team, match or beat the usual build at its best. Best matchups: the 5% of enemy teams that suit the build most.": "Builds fora do meta que perdem na média, mas que, com os aumentos, bigornas e inimigos certos, igualam ou superam a build habitual no seu melhor. Melhores confrontos: os 5% de times inimigos que mais favorecem a build.",
  "Not compared": "Sem comparação",
- "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "O simulador não consegue ajustar a build habitual do mesmo jeito, então não há nada equivalente para comparar"
+ "The Simulator can't tune the usual build the same way, so there is nothing like for like to compare with": "O simulador não consegue ajustar a build habitual do mesmo jeito, então não há nada equivalente para comparar",
+ "Combo": "Combo",
+ "Synergy": "Sinergia",
+ "Both offered": "Ambos oferecidos",
+ "Only": "Só"
 }

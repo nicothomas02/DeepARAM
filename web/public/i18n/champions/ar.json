@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% ضربة حرجة",
  "Replaces {item}: past 100% crit": "يحل محل {item}: فوق 100% ضربة حرجة",
  "Replaces {item}": "يحل محل {item}",
- "Kept past 100% crit: still worth it": "يبقى فوق 100% ضربة حرجة: ما زال يستحق"
+ "Kept past 100% crit: still worth it": "يبقى فوق 100% ضربة حرجة: ما زال يستحق",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "ضربات {1} الإضافية تطبّق تأثيرات الإصابة، لذا يتفعّل {2} أكثر.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "سرعة الحركة من {1} تغذّي مكافأة {2}."
 }

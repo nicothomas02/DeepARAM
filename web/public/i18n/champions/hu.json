@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% kritikus esély",
  "Replaces {item}: past 100% crit": "Lecseréli: {item} – 100% kritikus esély felett",
  "Replaces {item}": "Lecseréli: {item}",
- "Kept past 100% crit: still worth it": "100% kritikus esély felett is megtartva: még mindig megéri"
+ "Kept past 100% crit: still worth it": "100% kritikus esély felett is megtartva: még mindig megéri",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "A(z) {1} plusz találatai alkalmazzák a találatkori hatásokat, így a(z) {2} gyakrabban aktiválódik.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "A(z) {1} mozgási sebessége táplálja a(z) {2} bónuszát."
 }

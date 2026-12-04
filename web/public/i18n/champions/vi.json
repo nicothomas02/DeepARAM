@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% chí mạng",
  "Replaces {item}: past 100% crit": "Thay {item}: vượt 100% chí mạng",
  "Replaces {item}": "Thay {item}",
- "Kept past 100% crit: still worth it": "Giữ lại khi vượt 100% chí mạng: vẫn đáng giá"
+ "Kept past 100% crit: still worth it": "Giữ lại khi vượt 100% chí mạng: vẫn đáng giá",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Các đòn thêm của {1} áp dụng hiệu ứng trên đòn đánh, nên {2} kích hoạt thường xuyên hơn.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Tốc độ di chuyển từ {1} tăng phần thưởng của {2}."
 }
