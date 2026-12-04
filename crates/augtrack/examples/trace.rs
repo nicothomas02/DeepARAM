@@ -17,9 +17,18 @@ fn main() {
     let mut t = Tracker::new();
     let mut level = 0;
     let mut last_ids: Vec<i64> = Vec::new();
+    // the app's own resume (apps/desktop ingame.rs replay_inputs) joins up a restart's clock jump the same way
+    let (mut shift, mut last_raw, mut last_now) = (0.0, f64::NEG_INFINITY, 0.0);
     for line in text.lines() {
         let Ok(e) = serde_json::from_str::<Value>(line) else { continue };
-        let now = e["now"].as_f64().unwrap_or(0.0);
+        let raw = e["now"].as_f64().unwrap_or(0.0);
+        if raw + 1.0 < last_raw {
+            shift = last_now - raw;
+            println!("{last_now:8.2} -- the app restarted: its clock went back to {raw:.2}, joined up");
+        }
+        last_raw = raw;
+        let now = raw + shift;
+        last_now = now;
         if let Some(g) = e.get("game").and_then(Value::as_array) {
             let gt = g.first().and_then(Value::as_f64).unwrap_or(0.0);
             let lv = g.get(1).and_then(Value::as_u64).unwrap_or(0) as u32;
