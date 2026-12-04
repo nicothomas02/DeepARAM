@@ -179,6 +179,8 @@ pub struct Tracker {
     col_seen: Vec<(i64, f64, f64)>,
     layout: Vec<f64>,
     last_xs: Vec<f64>,
+    /// Distance between two neighbouring cards, from the last whole row read (0: none yet)
+    spacing: f64,
     burst_until: f64,
     started: bool,
     now: f64,
@@ -317,6 +319,16 @@ impl Tracker {
         } else {
             self.width / 3.0
         };
+        // A screen read without its middle card has its outer two twice a card apart: a click on that middle card
+        // went to the nearer outer one (Zeri 2026-12-04, round 3: Take'em Down Down Down's title was read only now and
+        // then, the screen became its two neighbours, and the pick marked It's Killing Time). At most a card apart:
+        // the last whole row's spacing, else 409 px at 1920 wide (NicoPC's rows: 550 / 959 / 1368).
+        let card = if self.spacing > 0.0 {
+            self.spacing
+        } else {
+            self.width * 409.0 / 1920.0
+        };
+        let gap = if card > 0.0 { gap.min(card) } else { gap };
         let i = (0..xs.len()).min_by(|&a, &b| (x - xs[a]).abs().total_cmp(&(x - xs[b]).abs()))?;
         ((x - xs[i]).abs() <= gap / 2.0).then_some(i)
     }
@@ -390,6 +402,9 @@ impl Tracker {
                 };
             } else {
                 if cs.len() == raw.len() {
+                    if whole && raw.len() >= 3 {
+                        self.spacing = gaps.iter().cloned().fold(f64::INFINITY, f64::min);
+                    }
                     self.last_xs = cs;
                 }
                 ids = Some(raw);
