@@ -1767,18 +1767,6 @@ window.GUIDE_DATA = {
    ]
   },
   {
-   "id": 3084,
-   "name": "Heartsteel",
-   "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3084_tank_t4_heartsteel.png",
-   "changes": [
-    {
-     "name": "DamageToMaxHealthRatio",
-     "rift": 0.10000000149011612,
-     "mayhem": 0.05000000074505806
-    }
-   ]
-  },
-  {
    "id": 3155,
    "name": "Hexdrinker",
    "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3155_fighter_t2_hexdrinker.png",
@@ -1787,28 +1775,6 @@ window.GUIDE_DATA = {
      "name": "Cooldown",
      "rift": 90.0,
      "mayhem": 75.0
-    }
-   ]
-  },
-  {
-   "id": 6697,
-   "name": "Hubris",
-   "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6697_hubris.png",
-   "changes": [
-    {
-     "name": "BuffDuration",
-     "rift": 90.0,
-     "mayhem": 45.0
-    },
-    {
-     "name": "ADPerStatueMelee",
-     "rift": 3.0,
-     "mayhem": 2.0
-    },
-    {
-     "name": "ADPerStatueRangedMult",
-     "rift": 0.6669999957084656,
-     "mayhem": 0.5
     }
    ]
   },
@@ -1833,18 +1799,6 @@ window.GUIDE_DATA = {
      "name": "RangedDamageMultiplier",
      "rift": 0.800000011920929,
      "mayhem": 1.0
-    }
-   ]
-  },
-  {
-   "id": 6653,
-   "name": "Liandry's Torment",
-   "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6653_mage_t4_liandrysanguish.png",
-   "changes": [
-    {
-     "name": "BurnPercentHealthDamage",
-     "rift": 0.019999999552965164,
-     "mayhem": 0.017999999225139618
     }
    ]
   },
@@ -2070,18 +2024,6 @@ window.GUIDE_DATA = {
      "name": "Tier2PalisadeValue",
      "rift": 120.0,
      "mayhem": 100.0
-    }
-   ]
-  },
-  {
-   "id": 1503,
-   "name": "Warden's Eye",
-   "icon": "/assets/cd/latest/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/096_eye_of_the_observer.png",
-   "changes": [
-    {
-     "name": "TrueSightRadius",
-     "rift": 1100.0,
-     "mayhem": 900.0
     }
    ]
   },

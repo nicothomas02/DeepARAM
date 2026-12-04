@@ -8,7 +8,7 @@ import { keyIn, type Kinds, type OverlayChamp, type Picks, type Profiles, type W
 import { mechanismProfiles } from "@/lib/mechanisms";
 import { overlayChampion } from "@/lib/overlay-champion";
 import { quickBuild } from "@/lib/quick-build";
-import { destinyByChampion } from "@/lib/weapon-of-destiny";
+import { destinyForOverlay } from "@/lib/weapon-of-destiny";
 import { whyBestData } from "@/lib/why-best";
 
 export type ChampionBuildData = {
@@ -20,14 +20,13 @@ export type ChampionBuildData = {
 };
 
 // Built once per worker: every champion's file reads the same feeds.
-let feeds: { picks: Picks; kinds: Kinds; why: WhyData; profiles: Profiles | null; destiny: Map<string, { name: string; icon: string | null }> } | null = null;
+let feeds: { picks: Picks; kinds: Kinds; why: WhyData; profiles: Profiles | null } | null = null;
 const shared = () =>
   (feeds ??= {
     picks: augmentPicks() as unknown as Picks,
     kinds: damageTypes() as unknown as Kinds,
     why: whyBestData(),
     profiles: mechanismProfiles() ? { items: mechanismProfiles()!.items } : null,
-    destiny: new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }])),
   });
 
 /** Only this champion's rows of a champion-keyed table (the engine looks them up by the champion's key). */
@@ -41,7 +40,7 @@ export function championBuildData(alias: string): ChampionBuildData | null {
   if (!q) return null;
   const f = shared();
   return {
-    champ: overlayChampion(q, f.destiny.get(q.id) ?? null) as unknown as OverlayChamp,
+    champ: overlayChampion(q, destinyForOverlay(q.id)) as unknown as OverlayChamp,
     kinds: f.kinds,
     // builds stays whole: a build switch can borrow another champion's class build (engine classBuild)
     picks: { augments: f.picks.augments, styles: f.picks.styles, builds: f.picks.builds, champions: one(f.picks.champions, alias), pairs: one(f.picks.pairs, alias) },

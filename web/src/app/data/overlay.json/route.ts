@@ -5,13 +5,12 @@
 import { livePatch } from "@/lib/highlights";
 import { patchName } from "@/lib/patch-name";
 import { quickBuilds } from "@/lib/quick-build";
-import { destinyByChampion } from "@/lib/weapon-of-destiny";
+import { destinyForOverlay } from "@/lib/weapon-of-destiny";
 import { overlayChampion } from "@/lib/overlay-champion";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const destiny = new Map(destinyByChampion().map((r) => [r.champion, { name: r.item.name, icon: r.item.icon || null }]));
-  const champions = quickBuilds().map((q) => overlayChampion(q, destiny.get(q.id) ?? null));
+  const champions = quickBuilds().map((q) => overlayChampion(q, destinyForOverlay(q.id)));
   return Response.json({ patch: patchName(livePatch()) || null, champions });
 }

@@ -36,6 +36,8 @@ import {
   situational,
   skillUp,
   slotCue,
+  destinyFor,
+  destinyContext,
   WEAPON_OF_DESTINY,
   UPGRADES,
   KING_ME,
@@ -289,6 +291,28 @@ describe("build engine", () => {
     expect(ids(on.path)).toContain(3065);
     expect(on.rules).toContain("nicheBuilds");
     expect(plan({ champ, kinds, picks: niche, fit, game: game([]), taken: [2018] }).switched).toBeNull();
+  });
+
+  it("Weapon of Destiny's item follows the enemy team (destinyEnemy, simulator shifts, never past the tested size)", () => {
+    const sim = { magic: 0.5, options: [{ item: item(3036), gain: 10, shift: { antiheal: -3 } }, { item: item(3031), gain: 9, shift: {} }] };
+    const withSim = { ...champ, destinySim: sim };
+    const anti = game([], { enemies: [{ champ: "Malphite", items: [3075] }] });
+    const used: string[] = [];
+    // Thornmail on an enemy: anti-heal costs the first option 3 points, so the second takes over
+    expect(itemId(destinyFor(withSim, anti, [3081], kinds, (r) => used.push(r))?.destiny?.icon)).toBe(3031);
+    expect(used).toEqual(["destinyEnemy"]);
+    expect(destinyContext(anti, 0.5, kinds).antiheal).toBe(1);
+    // no anti-heal: the usual pick; Weapon of Destiny neither offered nor taken: the champion unchanged
+    expect(itemId(destinyFor(withSim, game([]), [3081], kinds, () => {})?.destiny?.icon)).toBe(3036);
+    expect(destinyFor(withSim, anti, [], kinds, () => {})).toBe(withSim);
+    expect(itemId(destinyFor(withSim, { ...anti, offer: [3081] }, [], kinds, () => {})?.destiny?.icon)).toBe(3031);
+    // shifts are capped at the size the simulator tested
+    const ctx = destinyContext(game([], { enemies: [{ champ: "Malphite", items: [3075, 3110, 3143, 3068, 6665, 4401], level: 18 }] }), 0.5, kinds);
+    for (const v of Object.values(ctx)) expect(v).toBeLessThanOrEqual(1);
+    // through plan: the enemy-team pick goes first and the rule is listed
+    const p = plan({ champ: withSim, kinds, picks, fit, game: anti, taken: [3081] });
+    expect(itemId(p.next[0].icon)).toBe(3031);
+    expect(p.rules).toContain("destinyEnemy");
   });
 
   it("Weapon of Destiny moves the champion's best Weapon item first; measured augments move their item up", () => {
@@ -1026,6 +1050,10 @@ describe("build engine", () => {
       },
     };
     expect(ids(plan({ champ: c, kinds, picks, fit, game: game([]), taken: [] }).path).slice(0, 3)).toEqual([3006, 3031, 3046]);
+    // Archmage alone: its route can't reach the loop's haste, so Ashe keeps her own build (Nico 2026-12-03)
+    const alone = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087] });
+    expect(alone.rules).not.toContain("archmageRoute");
+    expect(alone.switched?.style ?? "").not.toMatch(/^ap/);
     const p = plan({ champ: c, kinds, picks, fit, game: game([]), taken: [2087, 1349] });
     expect(ids(p.path)).toEqual([3006, 3003, 3036]);
     expect(p.coreLen).toBe(2);
