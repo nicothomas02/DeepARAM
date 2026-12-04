@@ -1234,7 +1234,6 @@ struct Enemy {
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     int nails = 0;              // Pin Cushion's Nail stacks on it
-    double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double myHitAt = -1;   // when you last damaged it (an ally finishing it within 3 s makes it your takedown)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
@@ -1716,6 +1715,17 @@ private:
                 Trig tr;
                 tr.fx = &f;
                 tr.readyAt = get(f, "trig_first");
+                trigs_.push_back(std::move(tr));
+            }
+            // A second trigger on the same effect (Clown College's Deceive beside Backstab): its "trig2_" keys as "trig_".
+            if (get(f, "trig2_on") > 0) {
+                Bag g;
+                for (const auto& [k, v] : f)
+                    if (k.rfind("trig2_", 0) == 0) g["trig_" + k.substr(6)] = v;
+                bags_.push_back(std::move(g));
+                Trig tr;
+                tr.fx = &bags_.back();
+                tr.readyAt = get(bags_.back(), "trig_first");
                 trigs_.push_back(std::move(tr));
             }
             for (const char* p : {"stack_", "stack2_"})
@@ -3309,6 +3319,7 @@ private:
     double riseUntil_ = -1, riseSaved_ = 0;  // RISE: a recast is up until then; the ultimate's own cooldown meanwhile
     int riseCount_ = 0;                      // recasts granted since the ultimate's last first cast
     const Bag* mercy_ = nullptr;  // Mercy's Strike: armed by the bound cast, spent by the next attack
+    Source killSrc_ = SrcItems;  // what dealt the last killing blow (RISE)
     bool castingR_ = false, riseCast_ = false;  // the ultimate is being cast; that cast is a RISE recast
     double ccLeft_ = 0;  // share of a stopped enemy's damage that still lands (the champions it stands in for)
 
@@ -3350,10 +3361,10 @@ private:
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] > t_ && readyAt_[i] < 1e17)
                     readyAt_[i] = std::max(t_, readyAt_[i] - (get(fx_, "kill_refund_r") + get(fx_, "kill_refund_r_lethality") * lethality_) *
                                                              cooldownOf(ch_.abilities[i]));
-        // RISE: a kill within 3 s of your ultimate hitting the target gives the ultimate a recast for 5 s (up to 2 from
-        // one cast), each recast 25% stronger than the cast before. The recast leaves the ultimate's cooldown as it was.
-        if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") &&
-            target->ultHitAt >= 0 && target->ultHitAt >= t_ - get(fx_, "rise_window", 3))
+        // RISE: killing a champion with the ultimate itself (its killing blow; game text "use it to kill") gives the
+        // ultimate a recast for 5 s (up to 2 from one cast), each recast 25% stronger than the cast before. The recast
+        // leaves the ultimate's cooldown as it was. Assists and kills by other damage don't count.
+        if (get(fx_, "rise_recasts") > 0 && riseUntil_ < 0 && riseCount_ < get(fx_, "rise_recasts") && mine && killSrc_ == SrcR)
             for (size_t i = 0; i < readyAt_.size(); ++i)
                 if (ch_.abilities[i].slot == 'R' && readyAt_[i] < 1e17) {
                     if (!castingR_) { riseSaved_ = readyAt_[i]; readyAt_[i] = t_; }  // mid-cast: set when the cast ends
@@ -3456,7 +3467,6 @@ private:
             deal(target, amountOf(fx_, "butterfly_", nullptr) * (1.0 + (n - 1) * get(fx_, "butterfly_repeat", 1.0)), DamageType::Magic, SrcItems);
             if (!target->alive) return 0.0;
         }
-        if (src == SrcR) target->ultHitAt = t_;  // RISE: the ultimate damaged it
         if (firstHitAt_ < 0) firstHitAt_ = t_;
         if (src == SrcItems) {
             raw *= itemAmp_;  // Forged By The Master
@@ -3550,6 +3560,7 @@ private:
             }
         }
         const Vec at = target->pos;
+        killSrc_ = src;  // RISE: the killing blow's source
         if (target->hp <= 0) onKill(target);
         // Dropkick: the executed champion explodes on the enemies around it.
         if (executed > 0 && get(fx_, "exec_blast_flat") > 0) {
@@ -4255,8 +4266,10 @@ private:
         // One explosion per life: a build that dies sooner doesn't get more of them per second.
         if (get(fx_, "death_blast_max_hp") > 0) {
             const double life = rules_.deathBlastLife > 0 ? std::min(1.0, at / rules_.deathBlastLife) : 1.0;
-            for (Enemy* o : near(me_, get(fx_, "death_blast_radius", 500)))
+            for (Enemy* o : near(me_, get(fx_, "death_blast_radius", 500))) {
                 deal(o, life * get(fx_, "death_blast_max_hp") * o->maxHp, DamageType::True, SrcItems);
+                ccEnemy(*o, get(fx_, "death_blast_cc"), "fear");  // Clown College's Hallucinate fears
+            }
         }
         // DropBear: Tibbers lands where you die, damaging and stunning the enemies around you (his chase is not modeled).
         // As Dive Bomber: one per life, scaled down for a short life, so dying sooner doesn't pay.
@@ -5050,7 +5063,11 @@ private:
                 for (Enemy* o : near(e->pos, get(f, "trig_radius"), e)) hit.push_back(o);
         }
         const double count = get(f, "trig_count", 1) + get(f, "trig_count_per_crit") * crit_;
-        const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        // trig_behind_crit: the hit crits for that multiplier (plus bonus crit damage) when it lands from behind, on
+        // trig_behind of hits (Clown College's Deceive).
+        const double critF = get(f, "trig_can_crit") > 0 ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0)
+                             : get(f, "trig_behind_crit") > 0 ? 1.0 + get(f, "trig_behind") * (get(f, "trig_behind_crit") + critDamage_ - 1.0)
+                                                              : 1.0;
         const DamageType type = typeOf(get(f, "trig_type", 1));
         const double onhit = get(f, "trig_onhit"), cc = get(f, "trig_cc");
         // Titanic Hydra's and Ultra Hydra's empowered Cleave: other enemies take their own amount ("trig_splash_").

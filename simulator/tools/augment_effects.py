@@ -8,6 +8,7 @@ them) and where each value comes from:
     (flat, ap, ad, bonus_ad, own_hp, bonus_hp, bonus_armor, bonus_mr; level-based parts become
     "flat_l1"/"flat_l18", which the engine reads at the fight's level);
   - lvl("Name"): a calculation that is only a value by level, as "<key>_l1"/"<key>_l18";
+  - field("name"): a field of the spell itself (cooldownTime), its first rank;
   - rmult("Calc"[, "DataValue"]): the calculation's ranged multiplier (mRangedMultiplier), times the DataValue
     when one is named (the ranged champion's share or value).
 A key ending in "__ranged" replaces the key without it for ranged champions (the engine picks one).
@@ -37,6 +38,12 @@ class calc:
 class lvl:
     def __init__(self, name, scale=1.0):
         self.name, self.scale = name, scale
+
+
+class field:
+    """A field of the augment's spell itself (cooldownTime), its first rank."""
+    def __init__(self, name):
+        self.name = name
 
 
 class rmult:
@@ -187,8 +194,14 @@ SPEC = {
     1308: {"effects": {"trig_on": TIMER, "trig_cd": dv("Cooldown"), "trig_range": dv("AcquisitionRange"),
                        "trig_type": ADAPTIVE, "trig_scale": 1.6, "trig_": calc("SingleFireDamage")},
            "note": "three flames, the second and third at 30%"},
-    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage")},
-           "note": "Backstab only, on about 30% of attacks; Deceive and Hallucinate aren't modeled"},
+    1310: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_chance": 0.3, "trig_type": PHYS, "trig_": calc("BasicAttackDamage"),
+                       "trig2_on": ATTACK, "trig2_cd": field("cooldownTime"), "trig2_type": PHYS, "trig2_": calc("TotalDamage"), "trig2_behind": 0.3,
+                       "trig2_behind_crit": 1.55,
+                       "death_blast_max_hp": dv("FearDamage"), "death_blast_radius": dv("FearRadius"),
+                       "death_blast_cc": dv("FearDuration")},
+           "note": "Backstab on about 30% of attacks (from behind, assumed); Deceive's empowered attack once per cooldown "
+                   "(its stealth and teleport aren't), critting for 155% plus bonus crit damage on the same 30%; "
+                   "Hallucinate's death blast (max Health true damage, fear)"},
     1314: {"effects": {"stack_on": SHIELD, "stack_max": 1, "stack_cd": dv("Cooldown"),
                        "stack_duration": dv("ShieldDuration"), "stack_af": lvl("AdaptiveAmp")}},
     1315: {"effects": {"trig_on": DASH, "trig_cd": dv("Cooldown"), "trig_shield_": calc("ShieldAmount"),
@@ -445,10 +458,10 @@ SPEC = {
            "note": "each fight rolls one form, half the time each: 30% more AP and bonus AD (client APAmp/ADAmp; the wiki says "
                    "adaptive force) and 20% more max Health (HealthAmp read as % max Health), or 70 ability haste and 40% move "
                    "speed; size is not modeled"},
-    3159: {"effects": {"rise_recasts": 2, "rise_window": 3, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
-           "note": "a kill within 3 s of the ultimate hitting the target gives a recast for 5 s, up to 2 per cast, each 25% more "
-                   "damage than the cast before; the recast keeps the ultimate's own cooldown. Kills only (an ally's kill is not "
-                   "seen); 2 recasts and the 3 s window are from the wiki (the client has two unnamed 3s and a 10)"},
+    3159: {"effects": {"rise_recasts": 2, "rise_amp": lvl("{a4fddd2e}"), "rise_duration": lvl("{2cba9193}")},
+           "note": "killing a champion with the ultimate itself (game text: use it to kill) gives a recast, up to 2 per cast, "
+                   "each 25% more damage than the cast before; the recast keeps the ultimate's own cooldown. Assists and kills "
+                   "by other damage don't count; 2 recasts from the game text"},
 
     1379: {"requires_item": "blossoming_dawn", "stats": {"as": dv("AttackSpeed")},
            "note": "100% attack speed; Peppermint's ally heal (250%) is not modeled, nor is the client's AttackDamageNerf "

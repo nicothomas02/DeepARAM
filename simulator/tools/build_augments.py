@@ -318,6 +318,11 @@ def resolve(spell, group):
             if v.times and v.times not in spell.values:
                 raise ValueError(f"DataValue {v.times} missing")
             out[k] = tidy(m.get("mNumber", 1.0) * (spell.values[v.times] if v.times else 1.0))
+        elif isinstance(v, AE.field):
+            x = spell.sp.get(v.name)
+            if not x:
+                raise ValueError(f"spell field {v.name} missing")
+            out[k] = tidy(x[0])
         elif isinstance(v, AE.lvl):
             amounts = calc_amounts(spell, v.name)
             if set(amounts) - {"flat", "flat_l1", "flat_l18"}:
