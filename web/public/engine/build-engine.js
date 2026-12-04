@@ -73,6 +73,7 @@ var DeepEngine = (() => {
     PROVEN: () => PROVEN,
     QUEST_ITEMS: () => QUEST_ITEMS,
     QUEST_REWARDS: () => QUEST_REWARDS,
+    REACTIVE_ANTI_HEAL: () => REACTIVE_ANTI_HEAL,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -25527,7 +25528,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
-    counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+    counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
     lateBuys: { source: "game data", on: true, why: `Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only "players who take the augment buy it earlier" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: "void staff and ldr were recommended early or against teams with little resistances"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list.` },
@@ -26042,6 +26043,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var BURSTY = /* @__PURE__ */ new Set(["Burst", "Assassin"]);
   var CATCH = /* @__PURE__ */ new Set(["Catcher", "Vanguard"]);
   var ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
+  var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
   var SHIELD_AUGMENTS = { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" };
   var SHIELD_ITEMS = /* @__PURE__ */ new Set([6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156]);
@@ -27640,8 +27642,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const marksmen = foes.filter((e) => arch2(e.champ).includes("Marksman")).length;
       if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
       const healers = foes.filter((e) => e.items.some((i) => SUSTAIN_ITEMS.has(base2(i)))).length;
-      const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i))));
-      if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally has anti-heal yet.`;
+      const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i)) && !REACTIVE_ANTI_HEAL.has(base2(i))));
+      if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
       return "";
     };
     if (RULES.swapsInPath.on) {
@@ -27919,7 +27921,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "27927c381704";
+  var hash = "1516a4579e2f";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

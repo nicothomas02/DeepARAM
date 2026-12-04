@@ -235,6 +235,8 @@ struct ShadowGame {
   std::mutex mu;
   nlohmann::json offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
   nlohmann::json flag_kinds = nlohmann::json::object();
+  // owner build: the game's stat sheets (as stats.jsonl), so the after-game check gets them with the game's upload
+  nlohmann::json sheets = nlohmann::json::array();
   int flags = 0, ticks = 0, plans = 0;
   double first_plan_s = -1, peak_cpu = 0, peak_mb = 0;
   std::chrono::steady_clock::time_point began;
@@ -242,6 +244,7 @@ struct ShadowGame {
     std::lock_guard<std::mutex> lk(mu);
     offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
     flag_kinds = nlohmann::json::object();
+    sheets = nlohmann::json::array();
     flags = ticks = plans = 0;
     first_plan_s = -1, peak_cpu = peak_mb = 0;
     began = std::chrono::steady_clock::now();
@@ -290,6 +293,7 @@ void write_shadow_summary(bool played, const char* impl, const std::string& nati
          {"readers", g.readers_end},
          {"flags", g.flags},
          {"flag_kinds", g.flag_kinds},
+         {"sheets", g.sheets},
          {"peak_cpu_pct", g.peak_cpu},
          {"peak_mem_mb", g.peak_mb}};
   }
@@ -658,6 +662,8 @@ void worker_body() {
             last_sheet = sig;
             j.erase("sig");
             g_logs.line("stats.jsonl", j.dump().substr(1, j.dump().size() - 2));
+            std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+            if (g_shadow_game.sheets.size() < 400) g_shadow_game.sheets.push_back(j);
           }
         }
       }
