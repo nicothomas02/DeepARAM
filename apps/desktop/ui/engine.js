@@ -25418,7 +25418,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.70";
+  var ENGINE_VERSION = "1.4.71";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -27180,7 +27180,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const claimed3 = new Set([...rushed, ...converted].map((r) => r.item));
           if (claimed3.has(build[vsAt]) || must.has(ids[vsAt])) continue;
           [build[vsAt], build[lateAt]] = [build[lateAt], build[vsAt]];
-          converted.push({ item: build[vsAt], by: a, does: opensDoes(a, o), at: o.slot });
+          converted.push({ item: build[vsAt], by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected });
           applied("augmentOpens");
           continue;
         }
@@ -27192,6 +27192,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed2.has(x) && !must.has(o.vs));
         const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        const was = vs >= 0 ? build[vs] : void 0;
         if (j === void 0) {
           build.splice(Math.min(coreLen, build.length), 0, it);
           applied("mustCore");
@@ -27200,7 +27201,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
-        converted.push({ item: it, by: a, does: opensDoes(a, o), at: o.slot });
+        converted.push({ item: it, by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected, was });
         applied("augmentOpens");
       }
     }
@@ -27826,6 +27827,35 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       skills: sp.order,
       skillSplit: sp.split,
       breakpoints: bp,
+      opened: (() => {
+        const ids = new Set(path.map((it) => itemId(it.icon)));
+        const out = [];
+        for (const c of converted) {
+          const id = itemId(c.item.icon);
+          if (ids.has(id) && !out.some((o) => o.id === id)) out.push({ id, by: c.by, projected: !!c.projected });
+        }
+        return out;
+      })(),
+      // Up to two ranked options for the next item (Nico 2026-12-04: "show multiple item options for next item ranked by
+      // recommendation"): the planned item an augment's opening replaced, then its slot's own alternatives (laterPicks,
+      // the site's order), never one you own, one on the path or one that clashes with them.
+      nextAlts: (() => {
+        const n0 = next[0];
+        if (!n0) return [];
+        const id = itemId(n0.icon);
+        const ids = path.map((it) => itemId(it.icon));
+        const held = [...owned, ...ids.filter((i) => i !== id)];
+        const c = converted.find((x) => itemId(x.item.icon) === id);
+        const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === id);
+        const out = [];
+        for (const x of [...c?.was ? [c.was] : [], ...row?.alts ?? []]) {
+          const xi = itemId(x.icon);
+          if (out.length >= 2 || xi === id || out.some((o) => itemId(o.icon) === xi) || owned.has(xi) || ids.includes(xi)) continue;
+          if (held.some((o) => rules.clash(o, xi))) continue;
+          out.push(x);
+        }
+        return out;
+      })(),
       slotCue: (() => {
         const c = slotCue(game, taken, path, champ?.destiny ? itemId(champ.destiny.icon) : null, k, augName);
         if (!c) return null;

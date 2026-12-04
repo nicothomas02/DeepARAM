@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.70";
+export const ENGINE_VERSION = "1.4.71";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -1938,6 +1938,11 @@ export type Plan = {
   slotCue: { item: Named; why: string; estimated: boolean } | null;
   /** Items and augments whose value grows with enemy armor, magic resist or health, checked against this game. */
   breakpoints: Breakpoint[];
+  /** Path items an augment you took put there (converter, lean-in or augmentOpens), with that augment; projected:
+   *  simulator only, no real holders (Nico 2026-12-04: "Rare items are too small in app"; the app rings them). */
+  opened: { id: number; by: number; projected: boolean }[];
+  /** Up to two ranked options for the next item to buy, best first (the app shows them small beside it). */
+  nextAlts: Named[];
 };
 
 export type PlanInput = {
@@ -2414,7 +2419,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // -> Zhonya's) puts that item in the core and makes it Next. Smaller pulls only nudge the order (augmentShift).
   const rushed: { item: Named; by: number; sim?: boolean }[] = [];
   const augName0 = (id: number) => picks?.augments[id]?.[0] ?? `#${id}`;
-  const converted: { item: Named; by: number; does: string; at?: number; late?: boolean }[] = [];
+  const converted: { item: Named; by: number; does: string; at?: number; late?: boolean; projected?: boolean; was?: Named }[] = [];
   const must = mustHave(game.champ);
   // Kit fit (kitFit): what an augment adds must suit the champion (rule text above).
   const ownIds = new Set([champ0, ...(champ0?.builds ?? [])].flatMap((b) => [...(b?.items ?? []), ...(b?.rest ?? []), ...(b?.full ?? []),
@@ -2606,7 +2611,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
         const claimed = new Set([...rushed, ...converted].map((r) => r.item));
         if (claimed.has(build[vsAt]) || must.has(ids[vsAt])) continue;
         [build[vsAt], build[lateAt]] = [build[lateAt], build[vsAt]];
-        converted.push({ item: build[vsAt], by: a, does: opensDoes(a, o), at: o.slot });
+        converted.push({ item: build[vsAt], by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected });
         applied("augmentOpens");
         continue;
       }
@@ -2625,10 +2630,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
       const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed.has(x) && !must.has(o.vs));
       const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed.has(build[x]) && !must.has(itemId(build[x].icon)));
       // a core of must-haves only (Karthus): it joins right after the core, as a converter item does (mustCore)
+      // the planned item it replaces in place: the next item's first alternative (nextAlts)
+      const was = vs >= 0 ? build[vs] : undefined;
       if (j === undefined) { build.splice(Math.min(coreLen, build.length), 0, it); applied("mustCore"); }
       else if (vs >= 0) build[j] = it;
       else { const [moved] = build.splice(j, 1, it); build.splice(Math.min(coreLen, build.length), 0, moved); }
-      converted.push({ item: it, by: a, does: opensDoes(a, o), at: o.slot });
+      converted.push({ item: it, by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected, was });
       applied("augmentOpens");
     }
   }
@@ -3353,6 +3360,35 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     skills: sp.order,
     skillSplit: sp.split,
     breakpoints: bp,
+    opened: (() => {
+      const ids = new Set(path.map((it) => itemId(it.icon)));
+      const out: { id: number; by: number; projected: boolean }[] = [];
+      for (const c of converted) {
+        const id = itemId(c.item.icon);
+        if (ids.has(id) && !out.some((o) => o.id === id)) out.push({ id, by: c.by, projected: !!c.projected });
+      }
+      return out;
+    })(),
+    // Up to two ranked options for the next item (Nico 2026-12-04: "show multiple item options for next item ranked by
+    // recommendation"): the planned item an augment's opening replaced, then its slot's own alternatives (laterPicks,
+    // the site's order), never one you own, one on the path or one that clashes with them.
+    nextAlts: (() => {
+      const n0 = next[0];
+      if (!n0) return [];
+      const id = itemId(n0.icon);
+      const ids = path.map((it) => itemId(it.icon));
+      const held = [...owned, ...ids.filter((i) => i !== id)];
+      const c = converted.find((x) => itemId(x.item.icon) === id);
+      const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === id);
+      const out: Named[] = [];
+      for (const x of [...(c?.was ? [c.was] : []), ...(row?.alts ?? [])]) {
+        const xi = itemId(x.icon);
+        if (out.length >= 2 || xi === id || out.some((o) => itemId(o.icon) === xi) || owned.has(xi) || ids.includes(xi)) continue;
+        if (held.some((o) => rules.clash(o, xi))) continue;
+        out.push(x);
+      }
+      return out;
+    })(),
     slotCue: (() => {
       const c = slotCue(game, taken, path, champ?.destiny ? itemId(champ.destiny.icon) : null, k, augName);
       if (!c) return null;
