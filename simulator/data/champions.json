@@ -41855,7 +41855,9 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.75
+     "attack_rate": 0.75,
+     "own_as_cap": 1.5,
+     "excess_as_ad": 0.6
     }
    }
   },

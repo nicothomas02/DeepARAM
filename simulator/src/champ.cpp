@@ -1315,6 +1315,7 @@ private:
     // build
     Bag fx_;  // summed effects
     Bag itemFx_;  // the items' effects alone (Vulnerability crits item effects, not augments)
+    double excessAd_ = 0;  // bonus AD from attack speed over a kit's own cap (updateAs)
     double ad_ = 0, bonusAd_ = 0, baseAd_ = 0, ap_ = 0, bonusAs_ = 0, crit_ = 0, critDamage_ = 0;
     double maxHp_ = 0, bonusHp_ = 0, armor_ = 0, bonusArmor_ = 0, mr_ = 0, bonusMr_ = 0, ah_ = 0, bonusMana_ = 0;
     double lethality_ = 0, armorPen_ = 0, magicPen_ = 0, magicPenPct_ = 0, lifesteal_ = 0, omnivamp_ = 0;
@@ -1557,9 +1558,19 @@ private:
         return maxHp_ > 0 ? std::clamp((1.0 - myHp_ / maxHp_) / get(fx_, "missing_cap", 0.7), 0.0, 1.0) : 0.0;
     }
     void updateAs() {
-        attackSpeed_ = std::min(asCap_, (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + msToAs_ * effMs() +
-                                                                 get(fx_, "as_missing") * missingFrac())) *
-                                            (1.0 + get(fx_, "total_as_mult") + ch_.mayhemAs));
+        const double raw = (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + msToAs_ * effMs() +
+                                                    get(fx_, "as_missing") * missingFrac())) *
+                           (1.0 + get(fx_, "total_as_mult") + ch_.mayhemAs);
+        attackSpeed_ = std::min(asCap_, raw);
+        // A kit's own lower cap whose excess becomes bonus AD (Zeri's Burst Fire: AttackSpeedCap 1.5,
+        // ExcessAttackSpeedToADMult 0.6 bonus AD per 1% attack speed over it; game files), redone as attack speed changes.
+        if (get(fx_, "own_as_cap") > 0) {
+            const double extra = get(fx_, "excess_as_ad") * 100.0 * std::max(0.0, std::min(asCap_, raw) - get(fx_, "own_as_cap"));
+            bonusAd_ += extra - excessAd_;
+            ad_ += extra - excessAd_;
+            excessAd_ = extra;
+            attackSpeed_ = std::min(attackSpeed_, get(fx_, "own_as_cap"));
+        }
     }
 
     void setupBuild(const Build& b) {
@@ -1673,6 +1684,7 @@ private:
         }
         stats["ad"] += sc_.bonusAd; stats["ap"] += sc_.bonusAp; stats["as"] += sc_.bonusAs; stats["ah"] += sc_.bonusAh;
         bonusAd_ = get(stats, "ad");
+        excessAd_ = 0;
         ap_ = get(stats, "ap");
         // AP that grows with level (Witchful Thinking: ap_min at level 1 up to ap_max at 18).
         if (get(fx_, "ap_max") > 0) ap_ += get(fx_, "ap_min") + (get(fx_, "ap_max") - get(fx_, "ap_min")) * std::min(1.0, (sc_.level - 1) / 17.0);
