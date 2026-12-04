@@ -465,6 +465,7 @@ def main():
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--sim", help="simulator to run (default simulator/mayhem_sim), e.g. a wrapper that adds --rules")
     ap.add_argument("--rows", help="cache of the simulator runs: read if it exists, else written (for refitting only)")
+    ap.add_argument("--pairs-out", help="also write every held-out pair (champion, option, real and predicted gap, points) here")
     ap.add_argument("--fit-cores", action="store_true", help="fit on the core comparisons too (an experiment; default grade only)")
     a = ap.parse_args()
     fit_kinds = FIT_KINDS + (("core",) if a.fit_cores else ())
@@ -564,6 +565,10 @@ def main():
     out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
+    if a.pairs_out:  # public AramHex data and simulator output only
+        json.dump([{"champ": d["champ"], "role": d["role"], "kind": d["kind"], "key": d["key"], "real": round(d["y"], 3),
+                    "pred": round(p, 3), "se": round(d["se_pts"], 3), "games": d["games"], "x": dict(zip(RESULTS, (round(v, 4) for v in d["x"])))}
+                   for d, p in zip(held_ds + core_ds, held_pred + core_pred)], open(a.pairs_out, "w"))
 
     # Per-champion multipliers on the role prediction (in-sample beta: the multiplier corrects a kit, not the fit),
     # shrunk toward 1; checked across kinds (fitted on items, tested on augments, and the other way).
