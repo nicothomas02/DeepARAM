@@ -168,6 +168,10 @@ Augment effects come in a few families, handled by the engine in `src/champ.cpp`
 | `onhit_magic_at_as`, `onhit_at_as` | on-hit magic damage while your attack speed is at a breakpoint or above (Lightning Strikes) |
 | `death_aoe_radius` + `death_aoe_*`, `death_aoe_stun` | DropBear: on death, damage (amount keys) and a stun around you, scaled for a short life like Dive Bomber |
 | `trig_heal_dealt` | a proc heals you for this share of the damage it dealt (Quantum Computing) |
+| `dance_duration`, `dance_min_hp`, `dance_heal_*`, `dance_cd` | Totentanz: on a lethal hit, Unkillable at this much Health for a while; a takedown in that time heals (amount keys, also `lethality`, `magic_pen`), otherwise you die when it ends; its cooldown sets how often it is back at a fight's start |
+| `trig_grow_hp_*`, `trig_grow_duration` | a proc gives this much max Health for a while (Growth Spurt; you keep your share of Health when it ends) |
+| `butterfly_max`, `butterfly_*`, `butterfly_repeat` | Enchanting Butterflies: each heal or shield on an ally gathers one; with all gathered, your next damage to an enemy fires them all (amount keys, also `hsp` per point of Heal and Shield Power; the ones after the first at `butterfly_repeat`) |
+| `pepper_heal_*` (amount keys) | Sword of Blossoming Dawn's Peppermint: on-hit ally heal, counted in `heal_shield_out` and as an ally heal |
 | `trig_root` | a proc roots the enemies it hits for this long: they can't move but still act (Frost Wraith) |
 | `trig_onhit`, `trig_onhit_times`, `trig_onhit_aug`, `stack_onhit_aug` | a proc applies on-hit effects at this effectiveness (this many times); a proc or stack that also fires from extra on-hit applications (see above) |
 | `trig_cast_window`, `trig_onhit_empower` | the proc is armed by an ability cast and goes off on the next attack within this many seconds; an on-hit empowered attack whose effect also lands on that attack's Runaan's bolts |

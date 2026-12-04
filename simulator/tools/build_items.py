@@ -232,7 +232,10 @@ BIN_EFFECTS = {
                      "trig_shield_flat_l1": calc_part("ShieldCalc", "start"), "trig_shield_flat_l18": calc_part("ShieldCalc", "end"),
                      "trig_shield_ap": calc_part("ShieldCalc", "coef"), "trig_shield_bonus_ad": calc_part("ShieldCalc", "coef", 2, 2),
                      "trig_shield_duration": dv("ShieldDuration")},
-    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS")},
+    # Peppermint: on-hit ally heal (TotalHealing: 15-45 by level + HealbADRatio x bonus AD + HealAPRatio x AP).
+    "blossoming_dawn": {"as_per_hsp": dv("ASPerHS"), "pepper_heal_flat_l1": calc_part("TotalHealing", "start"),
+                        "pepper_heal_flat_l18": calc_part("TotalHealing", "end"), "pepper_heal_bonus_ad": dv("HealbADRatio"),
+                        "pepper_heal_ap": dv("HealAPRatio")},
     "hubris": {"stack_first_ad": dv("BaseADBonusMelee"), "stack_first_ad~ranged": dv_product("BaseADBonusMelee", "BaseADRangedMult"),
                "stack_ad": dv("ADPerStatueMelee"), "stack_ad~ranged": dv_product("ADPerStatueMelee", "ADPerStatueRangedMult"),
                "stack_duration": dv("BuffDurationMelee"), "stack_duration~ranged": dv("BuffDurationRange")},

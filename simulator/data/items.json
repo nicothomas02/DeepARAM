@@ -1940,10 +1940,14 @@
    },
    "effects": {
     "heal_shield_power": 0.12,
-    "as_per_hsp": 1.2
+    "as_per_hsp": 1.2,
+    "pepper_heal_flat_l1": 15,
+    "pepper_heal_flat_l18": 45,
+    "pepper_heal_bonus_ad": 0.1,
+    "pepper_heal_ap": 0.07
    },
    "confidence": "approx",
-   "note": "Mayhem's copy; Effervescence counted, Peppermint's ally heal isn't"
+   "note": "Mayhem's copy; Effervescence counted; Peppermint's on-hit ally heal counts as heal_shield_out and as an ally heal (allies aren't simulated)"
   },
   "endless_hunger": {
    "id": 2517,

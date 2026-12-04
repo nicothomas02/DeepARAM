@@ -346,6 +346,10 @@ SPEC = {
                        "trig_ad": lvl("{7a4416b1}")},
            "note": "the next attack within 10 s of an ability cast bounces to a second enemy; 2 quest levels "
                    "(+60 AD) assumed"},
+    3163: {"effects": {"butterfly_max": 7, "butterfly_": calc("SingleFireDamage"), "butterfly_repeat": 0.75},
+           "note": "each heal or shield on an ally gathers a Butterfly; at 7 (the spell's unnamed 7 constant, assumed to be "
+                   "MaxButterfly) the next damage to an enemy fires them all, the first at SingleFireDamage and the rest at "
+                   "75% (RepeatDamageMod). No cooldown between volleys assumed (none in the augment spell)"},
     1401: {"effects": {"trig_on": TIMER, "trig_cd": 76.5, "trig_around_me": dv("AoERadius"), "trig_cc": dv("KnockbackDuration"),
                        "trig_grow_hp_": calc("TotalBonusHealth"), "trig_grow_duration": dv("BuffDuration")},
            "note": "summoner spell (76.5 s cooldown from the spell's Cooldown), cast once enemies are within its radius: "
@@ -547,7 +551,7 @@ SPEC = {
 
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
-    "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
+    "allies": [3025, 3149, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
     "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,

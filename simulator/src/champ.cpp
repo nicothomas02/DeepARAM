@@ -1537,6 +1537,7 @@ private:
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
+    int butterflies_ = 0;  // Enchanting Butterflies gathered
     double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
     double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
     bool danceOn_ = false;
@@ -3113,6 +3114,8 @@ private:
     // produced() for an ability's heal).
     void allyCare(double amount, bool shield) {
         if (dead_ || amount <= 0) return;
+        // Enchanting Butterflies: each heal or shield on an ally gathers one, up to butterfly_max.
+        if (get(fx_, "butterfly_max") > 0) butterflies_ = std::min(butterflies_ + 1, static_cast<int>(get(fx_, "butterfly_max")));
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
         if (chain > 0) produced(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
         if (chain > 0 && !shield) healToDamage(amount * chain * rules_.allyHealMult);
@@ -3394,6 +3397,13 @@ private:
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
         if (t_ < target->invulnUntil) return 0.0;  // invulnerable or in stasis: no damage of any kind (League wiki)
+        // Enchanting Butterflies: with all of them gathered, damaging an enemy fires them all at it (the first at
+        // full damage, the rest at butterfly_repeat).
+        if (butterflies_ > 0 && butterflies_ >= static_cast<int>(get(fx_, "butterfly_max"))) {
+            const int n = std::exchange(butterflies_, 0);
+            deal(target, amountOf(fx_, "butterfly_", nullptr) * (1.0 + (n - 1) * get(fx_, "butterfly_repeat", 1.0)), DamageType::Magic, SrcItems);
+            if (!target->alive) return 0.0;
+        }
         if (src == SrcR) target->ultHitAt = t_;  // RISE: the ultimate damaged it
         if (firstHitAt_ < 0) firstHitAt_ = t_;
         if (src == SrcItems) {
@@ -4148,6 +4158,10 @@ private:
         deal(e, scale * itemPhys, DamageType::Physical, SrcItems, true, FxOnHitPhys);
         deal(e, scale * (phys - itemPhys), DamageType::Physical, SrcItems, true);
         if (deathOnhit_ > 0) deal(e, scale * deathOnhit_ * e->maxHp, DamageType::Physical, SrcPassive, true);
+        // Sword of Blossoming Dawn's Peppermint: on-hit, heal the lowest-Health ally near you (allies aren't simulated:
+        // it counts as heal_shield_out after the Howling Abyss cut, and as an ally heal for what ally heals set off).
+        const double pep = amountOf(fx_, "pepper_heal_", nullptr) * hsp_ * rules_.allyHealMult;
+        if (pep > 0) produced(pep, false), allyCare(pep, false);
     }
 
     // Pin Cushion: the Nails on one enemy go off (physical damage per Nail) and you gain move speed per Nail for a while.
@@ -4877,7 +4891,8 @@ private:
                    get(f, p + "own_hp") * maxHp_ + get(f, p + "bonus_hp") * bonusHp_ +
                    get(f, p + "bonus_armor") * bonusArmor_ + get(f, p + "bonus_mr") * bonusMr_ +
                    get(f, p + "max_mana") * maxMana_ + get(f, p + "base_ad") * baseAd_ +
-                   get(f, p + "lethality") * lethality_ + get(f, p + "magic_pen") * magicPen_;
+                   get(f, p + "lethality") * lethality_ + get(f, p + "magic_pen") * magicPen_ +
+                   get(f, p + "hsp") * hspStat_;
         if (e) v += (get(f, p + "max_hp") + get(f, p + "max_hp_per_ap") * ap_ + get(f, p + "max_hp_per_bonus_ad") * bonusAd_) * e->maxHp +
                     get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
         return v;
