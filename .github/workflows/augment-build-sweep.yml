@@ -7,12 +7,13 @@ name: Augment build sweep
 # research/breakpoints/mech_sweep.jsonl and mech_flips.txt; nothing in the engine reads them.
 # --augs opens (Nico 2026-11-29): the conversions plus Jeweled Gauntlet, with every item of the stat the augment converts as
 # a candidate, so held augments can open off-type items (ADAPt -> AD items, Purist - Caster -> attack speed items).
-# By hand only (12 shards, about an hour each).
+# --augs wide (Nico 2026-12-04): every modeled augment, every legendary of the champion's damage type as a candidate.
+# By hand only (12 shards, about an hour each; wide about three).
 on:
   workflow_dispatch:
     inputs:
       augs:
-        description: "conv, mech or opens"
+        description: "conv, mech, opens or wide"
         default: mech
 
 permissions:
