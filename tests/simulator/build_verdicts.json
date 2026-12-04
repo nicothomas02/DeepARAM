@@ -1697,65 +1697,6 @@
   ]
  },
  {
-  "id": "Tryndamere:crit-vs-lethality:ethereal_weapon",
-  "objects": {
-   "champions": [
-    "Tryndamere"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "botrk",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "navori",
-    "phantom_dancer",
-    "profane_hydra",
-    "seryldas",
-    "voltaic",
-    "youmuus"
-   ],
-   "augments": [
-    "ethereal_weapon"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3153,
-     3046,
-     3031,
-     6675,
-     2512
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     3142,
-     6698,
-     6699,
-     6696,
-     6694
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "ethereal_weapon",
-  "winner": "main",
-  "margin": -4.2,
-  "se": 1.69,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "Tryndamere:crit-vs-lethality:its_critical",
   "objects": {
    "champions": [
@@ -3437,64 +3378,6 @@
   "winner": "main",
   "margin": -7.3,
   "se": 1.13,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Corki:crit-vs-lethality:purist_caster",
-  "objects": {
-   "champions": [
-    "Corki"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "essence_reaver",
-    "infinity_edge",
-    "lord_dominiks",
-    "rapid_firecannon",
-    "seryldas",
-    "voltaic",
-    "youmuus"
-   ],
-   "augments": [
-    "purist_caster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     3508,
-     3094
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3142,
-     6699,
-     6694,
-     6676
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "purist_caster",
-  "winner": "alt",
-  "margin": 2.3,
-  "se": 0.65,
   "seeds": [
    7,
    8,
@@ -5767,64 +5650,6 @@
   ]
  },
  {
-  "id": "Vayne:onhit-vs-crit:gift_of_the_drowned",
-  "objects": {
-   "champions": [
-    "Vayne"
-   ],
-   "items": [
-    "berserkers",
-    "botrk",
-    "collector",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "kraken",
-    "lord_dominiks",
-    "rageblade",
-    "terminus",
-    "wits_end"
-   ],
-   "augments": [
-    "gift_of_the_drowned"
-   ]
-  },
-  "builds": {
-   "main": [
-    "onhit",
-    [
-     3006,
-     3153,
-     3124,
-     3302,
-     6672,
-     3091
-    ]
-   ],
-   "alt": [
-    "crit",
-    [
-     3006,
-     3153,
-     2512,
-     3031,
-     6676,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "gift_of_the_drowned",
-  "winner": "alt",
-  "margin": 3.8,
-  "se": 1.53,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
   "id": "Vayne:onhit-vs-crit:tickle_monster",
   "objects": {
    "champions": [
@@ -6669,64 +6494,6 @@
   "winner": "alt",
   "margin": 66.3,
   "se": 5.67,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Nasus:tank-vs-lethality best:adapt",
-  "objects": {
-   "champions": [
-    "Nasus"
-   ],
-   "items": [
-    "deaths_dance",
-    "endless_hunger",
-    "frozen_heart",
-    "heartsteel",
-    "liandrys",
-    "mercurys",
-    "overlords_bloodmail",
-    "spirit_visage",
-    "sundered_sky",
-    "trinity"
-   ],
-   "augments": [
-    "adapt"
-   ]
-  },
-  "builds": {
-   "main": [
-    "tank",
-    [
-     3111,
-     3078,
-     3110,
-     3065,
-     3084,
-     6653
-    ]
-   ],
-   "alt": [
-    "lethality best",
-    [
-     3111,
-     6610,
-     2501,
-     2517,
-     6333,
-     3078
-    ]
-   ]
-  },
-  "role": "tank",
-  "augment": "adapt",
-  "winner": "main",
-  "margin": -5.8,
-  "se": 0.22,
   "seeds": [
    7,
    8,
@@ -12233,7 +12000,6 @@
     "mercurys",
     "overlords_bloodmail",
     "steraks",
-    "sundered_sky",
     "thornmail",
     "titanic",
     "warmogs"
@@ -12257,18 +12023,18 @@
     [
      3111,
      3084,
-     2501,
      3748,
+     2501,
      6333,
-     6610
+     3053
     ]
    ]
   },
   "role": "tank",
   "augment": null,
-  "winner": "main",
-  "margin": -11.9,
-  "se": 0.42,
+  "winner": "alt",
+  "margin": 90.7,
+  "se": 35.8,
   "seeds": [
    7,
    8,

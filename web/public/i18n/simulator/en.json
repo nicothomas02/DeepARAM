@@ -24,7 +24,7 @@
  "Advanced settings": "Advanced settings",
  "Advanced settings applied. Simulate to see them.": "Advanced settings applied. Simulate to see them.",
  "Aim ahead (0-1)": "Aim ahead (0-1)",
- "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 10 s of your hit is your takedown (assist)": "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 10 s of your hit is your takedown (assist)",
+ "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)": "Allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)",
  "Ally {n}": "Ally {n}",
  "Animated fight": "Animated fight",
  "Apply": "Apply",
