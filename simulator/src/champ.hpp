@@ -271,7 +271,11 @@ struct Passive {
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
     double onHitEff = 0;    // > 0: a strike of its own that applies on-hit effects at this effectiveness (Double Strike)
     bool crits = false;     // rolls its own critical strike like an attack (Akshan's and Lucian's second shot)
+    double chargedAs = 0;   // AfterAbility: bonus attack speed while at least one charge is held (Sylas)
+    double chargeDuration = 0;  // AfterAbility: > 0: unused charges expire this long after the last cast
+    double aoeRadius = 350;     // aoeHits: how far from the target the other enemies are hit
     std::vector<Hit> hits;
+    std::vector<Hit> aoeHits;   // > 0 hits: what the other enemies near the target take instead (Sylas' Petricite Burst)
 };
 
 struct ChampionKit {

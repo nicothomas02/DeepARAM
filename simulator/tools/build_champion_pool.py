@@ -1054,6 +1054,11 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
         if not hits:
             notes.append(f"P: no damage for {rule.get('calcs') or 'its passive'}")
             continue
+        # aoe_calcs: what the other enemies near the target take instead of the main hit (Sylas' Petricite Burst).
+        aoe_hits = [dict(h, per_second=False) for h in parsed["hits"]
+                    if rule.get("aoe_calcs") and h["calc"].split("~")[0] in rule["aoe_calcs"] and h["scaling"]]
+        if rule.get("aoe_calcs") and not aoe_hits:
+            notes.append(f"P: no damage for {rule['aoe_calcs']}")
         out.append({
             "trigger": rule["trigger"],
             "every": max(1, int(round(value(rule.get("every"), 1)))),
@@ -1070,6 +1075,9 @@ def parse_passives(bin_data, record, rules, strings, base, attack_range, notes):
             **({"line": rule["line"]} if rule.get("line") else {}),
             **({"onhit": float(rule["onhit"])} if rule.get("onhit") else {}),
             **({"crits": True} if rule.get("crits") else {}),
+            **({"aoe_hits": aoe_hits, "aoe_radius": round(value(rule.get("aoe_radius"), 350.0), 3)} if aoe_hits else {}),
+            **({"charged_as": round(value(rule["charged_as"], 0.0), 4)} if rule.get("charged_as") else {}),
+            **({"charge_duration": round(value(rule["charge_duration"], 0.0), 3)} if rule.get("charge_duration") else {}),
             "hits": hits,
         })
     return out

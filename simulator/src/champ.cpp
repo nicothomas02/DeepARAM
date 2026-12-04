@@ -227,7 +227,11 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.needsHit = p["needs_hit"].asBool(false);
         ps.onHitEff = std::max(0.0, p["onhit"].asNumber(0));
         ps.crits = p["crits"].asBool(false);
+        ps.chargedAs = std::max(0.0, p["charged_as"].asNumber(0));
+        ps.chargeDuration = std::max(0.0, p["charge_duration"].asNumber(0));
+        ps.aoeRadius = p["aoe_radius"].asNumber(350);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
+        for (const auto& h : p["aoe_hits"].arr) ps.aoeHits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
     }
     // One ability from its JSON; keep says whether it does anything the fight models. A variant
@@ -1397,6 +1401,7 @@ private:
     double tempAs_ = 0, msToAs_ = 0, asCap_ = 5, execute_ = 0, itemAmp_ = 1, itemCrit_ = 0, vulnCd_ = 0, trueExtra_ = 0;
     double lowResistAt_ = 0, lowResistMult_ = 1;
     bool stasisUsed_ = false;
+    double stasisReadyAt_ = 0;  // ready_from_cooldown: Zhonya's back this far into the fight (used in an earlier one)
     double stasisUntil_ = -1;  // Zhonya's: untargetable until then
     double stasisAt_ = -1;     // realistic Zhonya's: when the player's press lands (Health seen low, then reacting)
     Rng playerRng_{1, 6};      // the player's own reactions, apart from the fight's other draws
@@ -1609,7 +1614,7 @@ private:
         return maxHp_ > 0 ? std::clamp((1.0 - myHp_ / maxHp_) / get(fx_, "missing_cap", 0.7), 0.0, 1.0) : 0.0;
     }
     void updateAs() {
-        attackSpeed_ = std::min(asCap_, (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + msToAs_ * effMs() +
+        attackSpeed_ = std::min(asCap_, (ch_.as + ch_.asRatio * (bonusAs_ + tempAs_ + chargedAs() + msToAs_ * effMs() +
                                                                  get(fx_, "as_missing") * missingFrac())) *
                                             (1.0 + get(fx_, "total_as_mult") + ch_.mayhemAs));
     }
@@ -2386,7 +2391,7 @@ private:
     // The low-Health press (realistic Zhonya's, Rules::stasisHp): what it can use now. -2: Zhonya's; else the index of a
     // ready ability held for it (Kayle R, Taric R) or self-castable for it (Lissandra R); -1: nothing.
     int pressable(double now) const {
-        if (get(fx_, "stasis_duration") > 0 && !stasisUsed_) return -2;
+        if (get(fx_, "stasis_duration") > 0 && !stasisUsed_ && now >= stasisReadyAt_) return -2;
         for (size_t i = 0; i < ch_.abilities.size(); ++i) {
             const Ability& a = ch_.abilities[i];
             if (a.veil.on() && a.veil.use != Veil::Use::Cast && readyAt_[i] <= now && affordable(a, now)) return static_cast<int>(i);
@@ -4685,8 +4690,10 @@ private:
             if (t_ < ready) continue;
             if (p.belowHp > 0 && e->hp > p.belowHp * e->maxHp) continue;
             if (p.trigger == T::AfterAbility) {
+                if (p.chargeDuration > 0 && t_ > st.chargesUntil) st.charges = 0;
                 if (st.charges <= 0) continue;
                 --st.charges;
+                if (p.chargedAs > 0 && st.charges == 0) updateAs();
             } else if (++st.count < p.every) {
                 continue;
             }
@@ -4720,14 +4727,14 @@ private:
                         if (std::abs(cross(u, r)) <= p.lineWidth / 2 + along * spread + rules_.hitbox) targets.push_back(&o);
                     }
                 }
-            } else if (p.aoe)
-                for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
+            } else if (p.aoe || !p.aoeHits.empty())
+                for (Enemy* o : near(e->pos, p.aoeHits.empty() ? 350 : p.aoeRadius, e)) targets.push_back(o);
             // A passive that is a strike of its own (passives.json onhit / crits, League wiki kit data): it rolls its
             // own crit like an attack, and applies on-hit effects on every enemy it hits (Master Yi's Double Strike,
             // Akshan's second shot, Nocturne's Umbra Blades).
             const double critF = p.crits ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
             for (Enemy* t : targets) {
-                for (const auto& h : p.hits)
+                for (const auto& h : (t != e && !p.aoeHits.empty()) ? p.aoeHits : p.hits)
                     if (t->alive) dealHit(t, hitRaw(h, *t) * eff * critF, h, SrcPassive);
                 if (p.onHitEff > 0 && !again && t->alive) {
                     passiveStrike_ = static_cast<int>(i);
@@ -4744,10 +4751,24 @@ private:
             const Passive& p = ch_.passives[i];
             if (p.trigger != Passive::Trigger::AfterAbility || (p.needsHit && !hit)) continue;
             PassiveState& st = passiveState_[i];
+            if (p.chargeDuration > 0 && t_ > st.chargesUntil) st.charges = 0;
+            const bool had = st.charges > 0;
             st.charges = std::min(p.maxCharges, st.charges + p.charges * casts);
+            st.chargesUntil = t_ + p.chargeDuration;
+            if (p.chargedAs > 0 && !had) updateAs();
         }
     }
-    struct PassiveState { int count = 0, charges = 0; double readyAt = 0; std::map<int, double> targetReady; };
+    // Bonus attack speed from passives while they hold a charge (Sylas: 125% while he has at least one).
+    double chargedAs() const {
+        double as = 0;
+        for (size_t i = 0; i < ch_.passives.size() && i < passiveState_.size(); ++i) {
+            const Passive& p = ch_.passives[i];
+            const PassiveState& st = passiveState_[i];
+            if (p.chargedAs > 0 && st.charges > 0 && (p.chargeDuration <= 0 || t_ <= st.chargesUntil)) as += p.chargedAs;
+        }
+        return as;
+    }
+    struct PassiveState { int count = 0, charges = 0; double readyAt = 0, chargesUntil = 0; std::map<int, double> targetReady; };
     std::vector<PassiveState> passiveState_;
 
     void tickAuras(double until) {
@@ -5826,6 +5847,8 @@ private:
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(get(fx_, "spell_shield_cd")));
         danceReady_ = std::max(danceReady_, startWait(get(fx_, "dance_cd")));
+        // Zhonya's Stasis: its 120 s cooldown (item haste counts) leaves it down in many fights (it was used in an earlier one).
+        stasisReadyAt_ = std::max(stasisReadyAt_, startWait(get(fx_, "stasis_cd") * itemHaste));
         if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
             Rng r(targetSeed_, 11);
             markReady_ = r.uniform() < readyShare(rules_.mark.cd) ? 0.0 : r.uniform() * rules_.mark.cd;

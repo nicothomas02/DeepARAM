@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T16:02:41+00:00",
+  "built_at": "2026-12-04T17:39:11+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -33271,6 +33271,23 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "aoe_hits": [
+      {
+       "type": "magic",
+       "calc": "PassiveAoEDamage",
+       "scaling": {
+        "const": 44.8,
+        "bonus_ad": 0.4,
+        "ap": 0.2
+       },
+       "target": "flat",
+       "per_second": false,
+       "alt": false
+      }
+     ],
+     "aoe_radius": 300.0,
+     "charged_as": 1.25,
+     "charge_duration": 4.0,
      "hits": [
       {
        "type": "magic",
