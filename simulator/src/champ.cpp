@@ -1527,6 +1527,9 @@ private:
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
     double invulnUntil_ = -1, dieAt_ = -1, reviveAt_ = -1, deathOnhit_ = 0;
+    double danceReady_ = 0;  // Totentanz: when A Dance with Death is back
+    double growHp_ = 0, growUntil_ = -1;  // Growth Spurt's max Health and when it ends
+    bool danceOn_ = false;
 
     static double levelScale(int level) { return statGrowth(level); }
 
@@ -2685,6 +2688,7 @@ private:
                 die(now);
                 return true;
             }
+            if (growUntil_ >= 0 && now >= growUntil_) endGrow();
             if (reviveAt_ >= 0 && now >= reviveAt_) {
                 reviveAt_ = -1;
                 myHp_ = reviveFrac_ * maxHp_;
@@ -3249,6 +3253,12 @@ private:
         target->respawnAt = t_ + sc_.retargetDelay;
         stackEvent(OnKill);
         trigger(OnKill, nullptr);
+        if (danceOn_ && dieAt_ > t_) {  // Totentanz: the takedown saves you
+            danceOn_ = false;
+            dieAt_ = -1;
+            invulnUntil_ = t_;
+            heal(amountOf(fx_, "dance_heal_", nullptr));
+        }
         delayed_.clear();  // Death's Dance: a takedown cleanses the damage still stored
         for (auto& b : buffs_)  // a buff that lasts until its hunt ends (Briar R): the takedown ends it
             if (get(b.second->buffStats, "until_kill") > 0) b.first = std::min(b.first, t_);
@@ -4166,6 +4176,18 @@ private:
     // Lethal damage at time `at`: true if a passive or the ultimate keeps the champion going.
     bool cheatDeath(double at) {
         if (kitCheatDeath(at)) return true;
+        // Totentanz (A Dance with Death, summoner spell): Unkillable at dance_min_hp for dance_duration; a takedown in
+        // that time heals and ends it (onKill), otherwise you die when it runs out. ASSUMPTION: cast on the hit that
+        // would kill (like Hellbent's revive), when it is back (dance_cd, ready at the fight's start as often as
+        // fight_ready_by_cooldown says).
+        if (get(fx_, "dance_duration") > 0 && !danceOn_ && at >= danceReady_) {
+            danceReady_ = 1e18;
+            danceOn_ = true;
+            myHp_ = std::max(1.0, get(fx_, "dance_min_hp"));
+            invulnUntil_ = dieAt_ = at + get(fx_, "dance_duration");
+            recordSelf(at, "defy");
+            return true;
+        }
         // Hellbent: revive once, a few seconds later, with a share of max Health.
         if (augReviveUsed_ || get(fx_, "revive_frac") <= 0) return false;
         augReviveUsed_ = augRevive_ = true;
@@ -4826,7 +4848,8 @@ private:
         double v = get(f, p + "flat") + get(f, p + "ap") * ap_ + get(f, p + "ad") * ad_ + get(f, p + "bonus_ad") * bonusAd_ +
                    get(f, p + "own_hp") * maxHp_ + get(f, p + "bonus_hp") * bonusHp_ +
                    get(f, p + "bonus_armor") * bonusArmor_ + get(f, p + "bonus_mr") * bonusMr_ +
-                   get(f, p + "max_mana") * maxMana_ + get(f, p + "base_ad") * baseAd_;
+                   get(f, p + "max_mana") * maxMana_ + get(f, p + "base_ad") * baseAd_ +
+                   get(f, p + "lethality") * lethality_ + get(f, p + "magic_pen") * magicPen_;
         if (e) v += (get(f, p + "max_hp") + get(f, p + "max_hp_per_ap") * ap_ + get(f, p + "max_hp_per_bonus_ad") * bonusAd_) * e->maxHp +
                     get(f, p + "cur_hp") * e->hp + get(f, p + "missing_hp") * (e->maxHp - e->hp);
         return v;
@@ -4924,7 +4947,24 @@ private:
         const double heal_ = (amountOf(f, "trig_heal_", nullptr) + missingHeal) * scale * hsp_ +
                              get(f, "trig_heal_dealt") * dealt * hsp_;  // Quantum Computing: a share of the damage it dealt
         if (heal_ > 0) produced(heal_, false), heal(heal_);
+        // Growth Spurt: max Health for a while (trig_grow_hp_ for trig_grow_duration).
+        const double grow = amountOf(f, "trig_grow_hp_", nullptr);
+        if (grow > 0) {
+            endGrow();
+            maxHp_ += grow; bonusHp_ += grow; myHp_ += grow;
+            growHp_ = grow;
+            growUntil_ = t_ + get(f, "trig_grow_duration");
+        }
         return true;
+    }
+    // A max Health buff running out. ASSUMPTION: you keep the same share of your Health (the League wiki doesn't say).
+    void endGrow() {
+        if (growHp_ <= 0) return;
+        const double before = maxHp_;
+        maxHp_ -= growHp_; bonusHp_ -= growHp_;
+        myHp_ = std::max(1.0, myHp_ * maxHp_ / before);
+        growHp_ = 0;
+        growUntil_ = -1;
     }
 
     // only: just the stacks of that augment (an ability's bound augment, on casting it).
@@ -5714,6 +5754,7 @@ private:
         for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "proc_cd")));
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(get(fx_, "spell_shield_cd")));
+        danceReady_ = std::max(danceReady_, startWait(get(fx_, "dance_cd")));
         flurryReady_ = std::max(flurryReady_, startWait(get(fx_, "flurry_cd")));
         overdriveReady_ = std::max(overdriveReady_, startWait(get(fx_, "overdrive_cd")));
         barrageReady_ = std::max(barrageReady_, startWait(get(fx_, "barrage_cd")));

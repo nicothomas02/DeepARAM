@@ -346,6 +346,16 @@ SPEC = {
                        "trig_ad": lvl("{7a4416b1}")},
            "note": "the next attack within 10 s of an ability cast bounces to a second enemy; 2 quest levels "
                    "(+60 AD) assumed"},
+    1401: {"effects": {"trig_on": TIMER, "trig_cd": 76.5, "trig_around_me": dv("AoERadius"), "trig_cc": dv("KnockbackDuration"),
+                       "trig_grow_hp_": calc("TotalBonusHealth"), "trig_grow_duration": dv("BuffDuration")},
+           "note": "summoner spell (76.5 s cooldown from the spell's Cooldown), cast once enemies are within its radius: "
+                   "knocks them up for 1 s and gives max Health for 7 s. The knock-up counts as a stun; abilities that need "
+                   "an airborne target (Yasuo R) aren't gated on it in the simulator"},
+    3079: {"effects": {"dance_duration": dv("Buff_Duration"), "dance_min_hp": dv("MinHealth"), "dance_heal_": calc("Calc_Heal"),
+                       "dance_cd": 120},
+           "note": "A Dance with Death (summoner spell, 120 s cooldown from the spell's Cooldown): Unkillable for 5 s; a "
+                   "takedown in that time heals, else you die. Assumed cast on the hit that would kill; the blink and the "
+                   "20 s cooldown refund (longer than a fight) are left out"},
     3086: {"effects": {"trig_on": ABILITY, "trig_cd": lvl("{4b11fb1c}"), "trig_type": MAGIC,
                        "trig_radius": dv("AoE_Radius"), "trig_": calc("Calc_Damage"), "trig_onhit": 0.4, "trig_onhit_times": 4},
            "note": "the hive's damage lands at once, with its 4 on-hit applications at 40% (wiki); its slow isn't modeled"},
@@ -538,7 +548,7 @@ SPEC = {
 # Listed with the reason they have no effect in a simulated fight.
 NOT_MODELED = {
     "allies": [3025, 3149, 3163, 1005, 1072, 1076, 1095, 1104, 1141, 1420, 2004, 2082, 2104, 2108, 2137, 1372, 2082, 2108, 2137],
-    "summoner spells, Snowball or Flash": [3004, 3071, 3079, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 1401, 2034, 2063,
+    "summoner spells, Snowball or Flash": [3004, 3071, 1006, 1116, 1187, 1329, 1347, 1348, 1358, 1386, 1392, 2034, 2063,
                                            2080, 2088, 1334, 1342, 2034, 2063],
     "gold, items or random augments": [1237, 1238, 1243, 1318, 1319, 1337, 1361, 1384, 2089,
                                        2095, 2128, 12317, 1343, 1313, 1391, 2089, 2095, 2128, 1338, 1340, 1411, 1317, 1341, 2001],
