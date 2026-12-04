@@ -198,5 +198,7 @@
  "Damage": "ダメージ",
  "Healing": "回復",
  "Shields": "シールド",
- "Heals and shields for allies": "味方への回復とシールド"
+ "Heals and shields for allies": "味方への回復とシールド",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "このチャンピオンのおすすめビルドのスタイル。スタイルから主なダメージが分からない場合は AP か AD を付けています。",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "このチャンピオンはビルドごとの勝ち方が大きく違うため、ビルドごとに行を分けています。各ビルドのプレイヤーが完成させたアイテムから推定。"
 }

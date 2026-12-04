@@ -198,5 +198,7 @@
  "Damage": "Daune",
  "Healing": "Vindecare",
  "Shields": "Scuturi",
- "Heals and shields for allies": "Vindecare și scuturi pentru aliați"
+ "Heals and shields for allies": "Vindecare și scuturi pentru aliați",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Stilul buildului recomandat al acestui campion, cu AP sau AD când stilul nu spune ce daune face în principal.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Buildurile acestui campion câștigă atât de diferit încât fiecare are propriul rând. Estimat din obiectele pe care le termină jucătorii fiecărui build."
 }

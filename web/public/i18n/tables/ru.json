@@ -198,5 +198,7 @@
  "Damage": "Урон",
  "Healing": "Лечение",
  "Shields": "Щиты",
- "Heals and shields for allies": "Лечение и щиты для союзников"
+ "Heals and shields for allies": "Лечение и щиты для союзников",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Стиль рекомендуемой сборки этого чемпиона, с AP или AD, когда по стилю не видно, какой урон он в основном наносит.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Сборки этого чемпиона побеждают настолько по-разному, что у каждой своя строка. Оценка по предметам, которые собирают игроки каждой сборки."
 }

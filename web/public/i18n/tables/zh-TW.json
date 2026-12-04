@@ -198,5 +198,7 @@
  "Damage": "傷害",
  "Healing": "治療",
  "Shields": "護盾",
- "Heals and shields for allies": "為隊友治療和護盾"
+ "Heals and shields for allies": "為隊友治療和護盾",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "該英雄推薦出裝的風格；風格看不出主要傷害類型時，會加上 AP 或 AD。",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "該英雄各出裝的勝率差異很大，因此每種出裝單獨一列。根據各出裝玩家完成的裝備估算。"
 }
