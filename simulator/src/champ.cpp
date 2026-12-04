@@ -1343,6 +1343,7 @@ private:
     const Bag* spellblade_ = nullptr;
     std::vector<Proc> abilityProcs_, attackProcs_, actives_;
     Proc missile_, kraken_, storm_, eclipse_;
+    bool missileVolley_ = false;  // this cast set off Magic Missile, so each enemy it hits takes the missiles
     const Bag* poro_ = nullptr;  // Poro Stampede: the Poro Charge summoner spell
     // Augment mechanics (effect keys in README.md). Each item and augment's effects at the fight's
     // level ("x_l1"/"x_l18" pairs become "x"); a deque so pointers into it stay valid.
@@ -3608,6 +3609,16 @@ private:
             deal(e, get(fx_, "conduit_flat") + get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
             queueConduitCut(conduitDur);
         }
+        // Magic Missile: "fires its missiles at each enemy hit" (client text), so a cast that finds it ready fires
+        // at every enemy that cast hits; later damage over time from the cast doesn't.
+        if (hasMissile_ && e->alive && (first ? t_ >= missile_.readyAt : missileVolley_)) {
+            if (first) {
+                missile_.readyAt = t_ + get(*missile_.fx, "missile_cd");
+                missileVolley_ = true;
+            }
+            deal(e, get(*missile_.fx, "missile_count") * get(*missile_.fx, "missile_max_hp") * e->maxHp,
+                 DamageType::True, SrcItems);
+        }
         if (!first) return;
         for (auto& p : abilityProcs_) {
             if (t_ < p.readyAt || !e->alive) continue;
@@ -3621,11 +3632,6 @@ private:
             const double left = static_cast<double>(extra - static_cast<int>(others.size()));
             deal(e, dmg * (1.0 + get(*p.fx, "proc_leftover_amp") * left), DamageType::Magic, SrcItems, false, FxProc);
             for (Enemy* s : others) deal(s, dmg, DamageType::Magic, SrcItems, false, FxProc);
-        }
-        if (hasMissile_ && t_ >= missile_.readyAt && e->alive) {
-            missile_.readyAt = t_ + get(*missile_.fx, "missile_cd");
-            deal(e, get(*missile_.fx, "missile_count") * get(*missile_.fx, "missile_max_hp") * e->maxHp,
-                 DamageType::True, SrcItems);
         }
     }
 
@@ -3887,6 +3893,7 @@ private:
             if (first && !a.hits.empty() && e->alive) passivesOn(e, false);
             first = false;
         }
+        missileVolley_ = false;
         abilityOnHitOn_ = nullptr;
         if (!targets.empty() && !a.hits.empty()) {
             stackEvent(OnAbility);
