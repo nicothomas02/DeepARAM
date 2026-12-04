@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
+import cardSlotSwaps from "@/data/card-slot-swaps.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
@@ -335,6 +336,29 @@ export function buildStyles(ro: string[]): string[] {
   return [...itemStyles(ro), ...(r.has("tank") || r.has("ap_tank") ? ["tank"] : []), ...(r.has("support") ? ["enchanter"] : [])];
 }
 
+/**
+ * Card slot swaps (Nico 2026-12-04, "don't limit champs" and the top-10 audits: Irelia's Ravenous Hydra over Trinity
+ * Force): a later option takes a 5th/6th card item's place where the champion's own players win clearly more with it
+ * AND the simulator agrees (data/card-slot-swaps.json, research/card-slots). Only when the replacement is in the
+ * champion's later pool, not already on the card, and in no limit group the build already holds.
+ */
+const SLOT_SWAPS = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
+export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: number, core: number[] = []): T[] {
+  const to = SLOT_SWAPS[String(champId)];
+  if (!to) return picks;
+  const base = (i: number) => i % 10000;
+  const out = [...picks];
+  out.forEach((r, i) => {
+    const want = to[String(base(r.items[0]))];
+    if (want === undefined || out.some((p) => base(p.items[0]) === want)) return;
+    const alt = pool.find((x) => base(x.items[0]) === want);
+    // never into a game limit group the core or another pick already holds (Amumu: Hollow Radiance next to Sunfire)
+    const others = [...core, ...out.filter((_, j) => j !== i).map((p) => p.items[0])];
+    if (alt && clashWith(alt.items[0], others) === undefined) out[i] = alt;
+  });
+  return out;
+}
+
 export function championPage(alias: string): ChampionPage | null {
   const id = IDS[alias];
   if (id === undefined) return null;
@@ -610,7 +634,7 @@ export function championPage(alias: string): ChampionPage | null {
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
-    const picks = realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits, must) ?? fullPicks(row, bySlot ?? undefined, later);
+    const picks = slotSwaps(realFullPicks(row, full, single, bySlot ?? undefined, isBoots, 6, fits, must) ?? fullPicks(row, bySlot ?? undefined, later), pool, id, buildOrder(row));
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
