@@ -73,6 +73,7 @@ var DeepEngine = (() => {
     PROVEN: () => PROVEN,
     QUEST_ITEMS: () => QUEST_ITEMS,
     QUEST_REWARDS: () => QUEST_REWARDS,
+    REACTIVE_ANTI_HEAL: () => REACTIVE_ANTI_HEAL,
     REQUIRES: () => REQUIRES,
     REROLL_GAIN: () => REROLL_GAIN,
     RESIST_AUGMENTS: () => RESIST_AUGMENTS,
@@ -115,6 +116,7 @@ var DeepEngine = (() => {
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
     bhBar: () => bhBar,
+    bootsCost: () => bootsCost,
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
@@ -17169,7 +17171,205 @@ var DeepEngine = (() => {
   var augment_opens_default = {
     about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out. Critical Healing's entries come from crit_heal_opens.py (the augment's own gain must beat the item's whole lead without it).",
     augments: {
+      "1004": {
+        fiora: {
+          alts: [],
+          gain: 5.17,
+          item: 3508,
+          none: -1.92,
+          projected: true,
+          shift: 7.09,
+          slot: 4,
+          vs: 3078
+        },
+        sylas: {
+          alts: [],
+          gain: 9.45,
+          item: 2503,
+          none: -7.62,
+          projected: true,
+          shift: 17.07,
+          slot: 3,
+          vs: 123430
+        },
+        tryndamere: {
+          alts: [],
+          gain: 5.47,
+          item: 3095,
+          none: -6.8,
+          projected: true,
+          shift: 12.27,
+          slot: 4,
+          vs: 2512
+        },
+        warwick: {
+          alts: [],
+          gain: 5.7,
+          item: 6657,
+          none: -6.67,
+          projected: true,
+          shift: 12.37,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "1029": {
+        ekko: {
+          alts: [],
+          gain: 19.43,
+          item: 3153,
+          none: -1.57,
+          projected: true,
+          shift: 21,
+          slot: 2,
+          vs: 4645
+        },
+        hecarim: {
+          alts: [],
+          gain: 28.98,
+          item: 3153,
+          none: 7.82,
+          projected: true,
+          shift: 21.16,
+          slot: 3,
+          vs: 2517
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 20.8,
+          item: 3153,
+          none: 9.9,
+          projected: true,
+          shift: 10.9,
+          slot: 2,
+          vs: 6696
+        },
+        karma: {
+          alts: [],
+          gain: 12.28,
+          item: 3153,
+          none: 5.83,
+          projected: true,
+          shift: 6.45,
+          slot: 3,
+          vs: 6621
+        },
+        kassadin: {
+          alts: [],
+          gain: 44.4,
+          item: 3153,
+          none: 15.1,
+          projected: true,
+          shift: 29.3,
+          slot: 2,
+          vs: 3004
+        },
+        kayn: {
+          alts: [],
+          gain: 16.5,
+          item: 3153,
+          none: 0.07,
+          projected: true,
+          shift: 16.43,
+          slot: 3,
+          vs: 2517
+        },
+        locke: {
+          alts: [],
+          gain: 30.23,
+          item: 3153,
+          none: 5.6,
+          projected: true,
+          shift: 24.63,
+          slot: 2,
+          vs: 4645
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 5.28,
+          item: 3153,
+          none: -11.8,
+          projected: true,
+          shift: 17.08,
+          slot: 3,
+          vs: 6653
+        },
+        rumble: {
+          alts: [],
+          gain: 13.88,
+          item: 3153,
+          none: 2.85,
+          projected: true,
+          shift: 11.03,
+          slot: 2,
+          vs: 4645
+        },
+        ryze: {
+          alts: [],
+          gain: 7.2,
+          item: 3115,
+          none: 2.12,
+          projected: true,
+          shift: 5.08,
+          slot: 5,
+          vs: 2522
+        },
+        vi: {
+          alts: [],
+          gain: 23.73,
+          item: 3153,
+          none: 11.45,
+          projected: true,
+          shift: 12.28,
+          slot: 3,
+          vs: 3031
+        },
+        zed: {
+          alts: [],
+          gain: 40.38,
+          item: 3153,
+          none: 14.53,
+          projected: true,
+          shift: 25.85,
+          slot: 3,
+          vs: 6699
+        }
+      },
+      "1030": {
+        mordekaiser: {
+          alts: [],
+          gain: 11.97,
+          item: 3135,
+          none: -0.55,
+          projected: true,
+          shift: 12.52,
+          slot: 5,
+          vs: 2510
+        }
+      },
+      "1047": {
+        kalista: {
+          alts: [],
+          gain: 8.45,
+          item: 3031,
+          none: 1.65,
+          projected: true,
+          shift: 6.8,
+          slot: 2,
+          vs: 3124
+        }
+      },
       "1048": {
+        ambessa: {
+          alts: [],
+          gain: 13.43,
+          item: 3036,
+          none: 4.83,
+          projected: true,
+          shift: 8.6,
+          slot: 2,
+          vs: 6333
+        },
         annie: {
           alts: [],
           gain: 7.25,
@@ -17177,12 +17377,326 @@ var DeepEngine = (() => {
           slot: 2,
           vs: 6653
         },
+        ashe: {
+          alts: [],
+          gain: 7.5,
+          item: 123430,
+          none: -0.93,
+          projected: true,
+          shift: 8.43,
+          slot: 4,
+          vs: 3137
+        },
         hecarim: {
           alts: [],
           gain: 5.5,
           item: 123430,
           slot: 4,
           vs: 6333
+        },
+        illaoi: {
+          alts: [],
+          gain: 14.82,
+          item: 123430,
+          none: -0.05,
+          projected: true,
+          shift: 14.87,
+          slot: 3,
+          vs: 3083
+        },
+        irelia: {
+          alts: [],
+          gain: 7.92,
+          item: 123430,
+          none: 1.82,
+          projected: true,
+          shift: 6.1,
+          slot: 4,
+          vs: 2517
+        },
+        kalista: {
+          alts: [],
+          gain: 7.53,
+          item: 3031,
+          none: 1.65,
+          projected: true,
+          shift: 5.88,
+          slot: 2,
+          vs: 3124
+        },
+        kassadin: {
+          alts: [],
+          gain: 15.68,
+          item: 123430,
+          none: 3.42,
+          projected: true,
+          shift: 12.26,
+          slot: 5,
+          vs: 3004
+        },
+        lillia: {
+          alts: [],
+          gain: 14.57,
+          item: 123430,
+          none: 2.77,
+          projected: true,
+          shift: 11.8,
+          slot: 4,
+          vs: 3116
+        },
+        malphite: {
+          alts: [],
+          gain: 5.4,
+          item: 3031,
+          none: 1.35,
+          projected: true,
+          shift: 4.05,
+          slot: 4,
+          vs: 4646
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 15.65,
+          item: 123430,
+          none: 3.78,
+          projected: true,
+          shift: 11.87,
+          slot: 4,
+          vs: 3116
+        },
+        renekton: {
+          alts: [],
+          gain: 6.47,
+          item: 3031,
+          none: 0.23,
+          projected: true,
+          shift: 6.24,
+          slot: 3,
+          vs: 2517
+        },
+        seraphine: {
+          alts: [],
+          gain: 71.45,
+          item: 123430,
+          none: 34.42,
+          projected: true,
+          shift: 37.03,
+          slot: 3,
+          vs: 3116
+        },
+        sivir: {
+          alts: [],
+          gain: 5.12,
+          item: 6672,
+          none: -4.22,
+          projected: true,
+          shift: 9.34,
+          slot: 5,
+          vs: 6675
+        },
+        volibear: {
+          alts: [],
+          gain: 13.22,
+          item: 3036,
+          none: 5.5,
+          projected: true,
+          shift: 7.72,
+          slot: 2,
+          vs: 2510
+        },
+        warwick: {
+          alts: [],
+          gain: 6.83,
+          item: 3036,
+          none: 1.48,
+          projected: true,
+          shift: 5.35,
+          slot: 2,
+          vs: 4645
+        },
+        zed: {
+          alts: [],
+          gain: 6.28,
+          item: 3031,
+          none: -0.08,
+          projected: true,
+          shift: 6.36,
+          slot: 4,
+          vs: 6699
+        }
+      },
+      "1054": {
+        kaisa: {
+          alts: [],
+          gain: 5.45,
+          item: 6675,
+          none: -2.83,
+          projected: true,
+          shift: 8.28,
+          slot: 4,
+          vs: 4645
+        },
+        kassadin: {
+          alts: [],
+          gain: 5.27,
+          item: 2510,
+          none: -2.45,
+          projected: true,
+          shift: 7.72,
+          slot: 5,
+          vs: 3003
+        },
+        kayle: {
+          alts: [],
+          gain: 8.53,
+          item: 3124,
+          none: -7.3,
+          projected: true,
+          shift: 15.83,
+          slot: 3,
+          vs: 3089
+        },
+        nidalee: {
+          alts: [],
+          gain: 7.65,
+          item: 2510,
+          none: 2.08,
+          projected: true,
+          shift: 5.57,
+          slot: 3,
+          vs: 3089
+        }
+      },
+      "1058": {
+        briar: {
+          alts: [],
+          gain: 5.42,
+          item: 3161,
+          none: -0.62,
+          projected: true,
+          shift: 6.04,
+          slot: 2,
+          vs: 6333
+        },
+        ekko: {
+          alts: [],
+          gain: 13.97,
+          item: 2503,
+          none: -1.67,
+          projected: true,
+          shift: 15.64,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 8.55,
+          item: 3040,
+          none: -0.95,
+          projected: true,
+          shift: 9.5,
+          slot: 2,
+          vs: 4645
+        },
+        jax: {
+          alts: [],
+          gain: 13.15,
+          item: 3040,
+          none: -16.65,
+          projected: true,
+          shift: 29.8,
+          slot: 2,
+          vs: 3153
+        },
+        xayah: {
+          alts: [],
+          gain: 10.93,
+          item: 3508,
+          none: -3.68,
+          projected: true,
+          shift: 14.61,
+          slot: 4,
+          vs: 6675
+        }
+      },
+      "1079": {
+        chogath: {
+          alts: [],
+          gain: 26.43,
+          item: 3139,
+          none: -9.72,
+          projected: true,
+          shift: 36.15,
+          slot: 2,
+          vs: 3083
+        }
+      },
+      "1081": {
+        mordekaiser: {
+          alts: [],
+          gain: 5.78,
+          item: 3135,
+          none: -1.95,
+          projected: true,
+          shift: 7.73,
+          slot: 4,
+          vs: 2510
+        }
+      },
+      "1092": {
+        yasuo: {
+          alts: [],
+          gain: 13.85,
+          item: 3302,
+          none: -0.62,
+          projected: true,
+          shift: 14.47,
+          slot: 2,
+          vs: 123430
+        }
+      },
+      "1103": {
+        warwick: {
+          alts: [],
+          gain: 12.28,
+          item: 3118,
+          none: 4.15,
+          projected: true,
+          shift: 8.13,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "1113": {
+        aphelios: {
+          alts: [],
+          gain: 8.38,
+          item: 3042,
+          none: 3.4,
+          projected: true,
+          shift: 4.98,
+          slot: 2,
+          vs: 3031
+        },
+        jinx: {
+          alts: [],
+          gain: 30.38,
+          item: 3042,
+          none: 7.47,
+          projected: true,
+          shift: 22.91,
+          slot: 2,
+          vs: 3085
+        },
+        xerath: {
+          alts: [],
+          gain: 8.72,
+          item: 3118,
+          none: -0.47,
+          projected: true,
+          shift: 9.19,
+          slot: 2,
+          vs: 4645
         }
       },
       "1118": {
@@ -17304,7 +17818,141 @@ var DeepEngine = (() => {
           vs: 6616
         }
       },
+      "1129": {
+        elise: {
+          alts: [],
+          gain: 10.35,
+          item: 2510,
+          none: 3.05,
+          projected: true,
+          shift: 7.3,
+          slot: 2,
+          vs: 4645
+        },
+        ezreal: {
+          alts: [],
+          gain: 16,
+          item: 3089,
+          none: -3.4,
+          projected: true,
+          shift: 19.4,
+          slot: 2,
+          vs: 3004
+        },
+        kalista: {
+          alts: [],
+          gain: 9.5,
+          item: 3115,
+          none: -4.72,
+          projected: true,
+          shift: 14.22,
+          slot: 3,
+          vs: 3302
+        },
+        leblanc: {
+          alts: [],
+          gain: 7.33,
+          item: 2510,
+          none: 0.22,
+          projected: true,
+          shift: 7.11,
+          slot: 4,
+          vs: 4646
+        },
+        nidalee: {
+          alts: [],
+          gain: 11.82,
+          item: 2510,
+          none: 2.67,
+          projected: true,
+          shift: 9.15,
+          slot: 4,
+          vs: 4646
+        },
+        rumble: {
+          alts: [],
+          gain: 12.43,
+          item: 2510,
+          none: 5.5,
+          projected: true,
+          shift: 6.93,
+          slot: 4,
+          vs: 3118
+        },
+        volibear: {
+          alts: [],
+          gain: 5.05,
+          item: 3146,
+          none: 0.25,
+          projected: true,
+          shift: 4.8,
+          slot: 5,
+          vs: 6333
+        },
+        zeri: {
+          alts: [],
+          gain: 5.22,
+          item: 3146,
+          none: -4.62,
+          projected: true,
+          shift: 9.84,
+          slot: 2,
+          vs: 3085
+        }
+      },
+      "1134": {
+        kalista: {
+          alts: [],
+          gain: 9.22,
+          item: 3031,
+          none: 1.65,
+          projected: true,
+          shift: 7.57,
+          slot: 2,
+          vs: 3124
+        },
+        twistedfate: {
+          alts: [],
+          gain: 42.35,
+          item: 3031,
+          none: -0.33,
+          projected: true,
+          shift: 42.68,
+          slot: 2,
+          vs: 4645
+        },
+        twitch: {
+          alts: [],
+          gain: 80.95,
+          item: 6698,
+          none: -8.45,
+          projected: true,
+          shift: 89.4,
+          slot: 2,
+          vs: 3085
+        },
+        yunara: {
+          alts: [],
+          gain: 7.68,
+          item: 6673,
+          none: -48.65,
+          projected: true,
+          shift: 56.33,
+          slot: 5,
+          vs: 3085
+        }
+      },
       "1205": {
+        kalista: {
+          alts: [],
+          gain: 14.45,
+          item: 3115,
+          none: -1.95,
+          projected: true,
+          shift: 16.4,
+          slot: 2,
+          vs: 3124
+        },
         kennen: {
           alts: [],
           gain: 2.67,
@@ -17326,6 +17974,16 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 3031
         },
+        twitch: {
+          alts: [],
+          gain: 10.38,
+          item: 3115,
+          none: -14.65,
+          projected: true,
+          shift: 25.03,
+          slot: 5,
+          vs: 3031
+        },
         veigar: {
           alts: [],
           gain: 2.12,
@@ -17342,6 +18000,26 @@ var DeepEngine = (() => {
         }
       },
       "1206": {
+        fiora: {
+          alts: [],
+          gain: 7.75,
+          item: 3146,
+          none: -6.9,
+          projected: true,
+          shift: 14.65,
+          slot: 2,
+          vs: 6333
+        },
+        jinx: {
+          alts: [],
+          gain: 9.18,
+          item: 3146,
+          none: 3.8,
+          projected: true,
+          shift: 5.38,
+          slot: 2,
+          vs: 3085
+        },
         khazix: {
           alts: [],
           gain: 6.2,
@@ -17363,6 +18041,26 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 6676
         },
+        shaco: {
+          alts: [],
+          gain: 6.3,
+          item: 2512,
+          none: -8.28,
+          projected: true,
+          shift: 14.58,
+          slot: 4,
+          vs: 4645
+        },
+        shyvana: {
+          alts: [],
+          gain: 13.03,
+          item: 2517,
+          none: -5.53,
+          projected: true,
+          shift: 18.56,
+          slot: 4,
+          vs: 2510
+        },
         smolder: {
           alts: [],
           gain: 2,
@@ -17376,15 +18074,1155 @@ var DeepEngine = (() => {
           item: 4005,
           slot: 4,
           vs: 3089
+        },
+        udyr: {
+          alts: [],
+          gain: 8.12,
+          item: 3036,
+          none: -16.43,
+          projected: true,
+          shift: 24.55,
+          slot: 4,
+          vs: 3118
+        }
+      },
+      "1225": {
+        corki: {
+          alts: [],
+          gain: 8.95,
+          item: 6672,
+          none: 3.17,
+          projected: true,
+          shift: 5.78,
+          slot: 4,
+          vs: 3508
+        },
+        udyr: {
+          alts: [],
+          gain: 32.27,
+          item: 3153,
+          none: 15.9,
+          projected: true,
+          shift: 16.37,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "1311": {
+        corki: {
+          alts: [],
+          gain: 31.33,
+          item: 3042,
+          none: 1.27,
+          projected: true,
+          shift: 30.06,
+          slot: 2,
+          vs: 3031
+        },
+        diana: {
+          alts: [],
+          gain: 18.55,
+          item: 3040,
+          none: -2.27,
+          projected: true,
+          shift: 20.82,
+          slot: 2,
+          vs: 4645
+        },
+        elise: {
+          alts: [],
+          gain: 10.3,
+          item: 3040,
+          none: 4.17,
+          projected: true,
+          shift: 6.13,
+          slot: 2,
+          vs: 4645
+        },
+        fizz: {
+          alts: [],
+          gain: 50.12,
+          item: 3040,
+          none: 0.97,
+          projected: true,
+          shift: 49.15,
+          slot: 2,
+          vs: 4645
+        },
+        gwen: {
+          alts: [],
+          gain: 18.23,
+          item: 3040,
+          none: -0.95,
+          projected: true,
+          shift: 19.18,
+          slot: 2,
+          vs: 4645
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 14.15,
+          item: 3042,
+          none: 3.05,
+          projected: true,
+          shift: 11.1,
+          slot: 2,
+          vs: 6696
+        },
+        karma: {
+          alts: [],
+          gain: 16.38,
+          item: 3042,
+          none: 7.93,
+          projected: true,
+          shift: 8.45,
+          slot: 2,
+          vs: 2526
+        },
+        kayn: {
+          alts: [],
+          gain: 44.95,
+          item: 3042,
+          none: 1.57,
+          projected: true,
+          shift: 43.38,
+          slot: 2,
+          vs: 6696
+        },
+        khazix: {
+          alts: [],
+          gain: 31.78,
+          item: 3042,
+          none: 15.3,
+          projected: true,
+          shift: 16.48,
+          slot: 2,
+          vs: 6699
+        },
+        locke: {
+          alts: [],
+          gain: 59.92,
+          item: 3040,
+          none: -3.92,
+          projected: true,
+          shift: 63.84,
+          slot: 2,
+          vs: 4645
+        },
+        lucian: {
+          alts: [],
+          gain: 12.3,
+          item: 3042,
+          none: 0.97,
+          projected: true,
+          shift: 11.33,
+          slot: 2,
+          vs: 3031
+        },
+        naafiri: {
+          alts: [],
+          gain: 40,
+          item: 3042,
+          none: 7.92,
+          projected: true,
+          shift: 32.08,
+          slot: 2,
+          vs: 6696
+        },
+        nocturne: {
+          alts: [],
+          gain: 117.6,
+          item: 3042,
+          none: -0.68,
+          projected: true,
+          shift: 118.28,
+          slot: 2,
+          vs: 6696
+        },
+        nunu: {
+          alts: [],
+          gain: 21.3,
+          item: 3040,
+          none: 10.5,
+          projected: true,
+          shift: 10.8,
+          slot: 2,
+          vs: 4645
+        },
+        pantheon: {
+          alts: [],
+          gain: 54.62,
+          item: 3042,
+          none: 6.88,
+          projected: true,
+          shift: 47.74,
+          slot: 2,
+          vs: 6333
+        },
+        poppy: {
+          alts: [],
+          gain: 9.45,
+          item: 3004,
+          none: 4.22,
+          projected: true,
+          shift: 5.23,
+          slot: 2,
+          vs: 2502
+        },
+        skarner: {
+          alts: [],
+          gain: 6.22,
+          item: 3118,
+          none: -3.35,
+          projected: true,
+          shift: 9.57,
+          slot: 2,
+          vs: 3083
+        },
+        smolder: {
+          alts: [],
+          gain: 39.45,
+          item: 3042,
+          none: 5.38,
+          projected: true,
+          shift: 34.07,
+          slot: 2,
+          vs: 3031
+        },
+        tahmkench: {
+          alts: [],
+          gain: 34.5,
+          item: 3040,
+          none: -3.62,
+          projected: true,
+          shift: 38.12,
+          slot: 2,
+          vs: 3083
+        },
+        udyr: {
+          alts: [],
+          gain: 37.83,
+          item: 3040,
+          none: 18.15,
+          projected: true,
+          shift: 19.68,
+          slot: 2,
+          vs: 4645
+        },
+        zaahen: {
+          alts: [],
+          gain: 15.53,
+          item: 3042,
+          none: 4.2,
+          projected: true,
+          shift: 11.33,
+          slot: 2,
+          vs: 6333
+        }
+      },
+      "1328": {
+        corki: {
+          alts: [],
+          gain: 5.5,
+          item: 3302,
+          none: -3.2,
+          projected: true,
+          shift: 8.7,
+          slot: 4,
+          vs: 3508
+        },
+        sivir: {
+          alts: [],
+          gain: 7.17,
+          item: 3302,
+          none: -3.7,
+          projected: true,
+          shift: 10.87,
+          slot: 5,
+          vs: 6675
+        }
+      },
+      "1349": {
+        akshan: {
+          alts: [],
+          gain: 9.22,
+          item: 3004,
+          none: -6.17,
+          projected: true,
+          shift: 15.39,
+          slot: 2,
+          vs: 3031
+        },
+        alistar: {
+          alts: [],
+          gain: 13.85,
+          item: 3042,
+          none: -1.32,
+          projected: true,
+          shift: 15.17,
+          slot: 2,
+          vs: 3083
+        },
+        braum: {
+          alts: [],
+          gain: 16.35,
+          item: 3042,
+          none: -3.77,
+          projected: true,
+          shift: 20.12,
+          slot: 2,
+          vs: 3083
+        },
+        caitlyn: {
+          alts: [],
+          gain: 16.85,
+          item: 3042,
+          none: -0.88,
+          projected: true,
+          shift: 17.73,
+          slot: 2,
+          vs: 3031
+        },
+        camille: {
+          alts: [],
+          gain: 10.97,
+          item: 3042,
+          none: -8.03,
+          projected: true,
+          shift: 19,
+          slot: 2,
+          vs: 3074
+        },
+        graves: {
+          alts: [],
+          gain: 27.75,
+          item: 3042,
+          none: 0.3,
+          projected: true,
+          shift: 27.45,
+          slot: 2,
+          vs: 3031
+        },
+        gwen: {
+          alts: [],
+          gain: 10.88,
+          item: 2503,
+          none: -0.25,
+          projected: true,
+          shift: 11.13,
+          slot: 2,
+          vs: 4645
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 8.05,
+          item: 3004,
+          none: -9.22,
+          projected: true,
+          shift: 17.27,
+          slot: 2,
+          vs: 6696
+        },
+        jax: {
+          alts: [],
+          gain: 27.05,
+          item: 2503,
+          none: -19.57,
+          projected: true,
+          shift: 46.62,
+          slot: 2,
+          vs: 3153
+        },
+        jinx: {
+          alts: [],
+          gain: 32.5,
+          item: 3004,
+          none: -5.58,
+          projected: true,
+          shift: 38.08,
+          slot: 2,
+          vs: 3085
+        },
+        kalista: {
+          alts: [],
+          gain: 8.38,
+          item: 3042,
+          none: -3.2,
+          projected: true,
+          shift: 11.58,
+          slot: 2,
+          vs: 3124
+        },
+        leona: {
+          alts: [],
+          gain: 18.8,
+          item: 3042,
+          none: -4.17,
+          projected: true,
+          shift: 22.97,
+          slot: 2,
+          vs: 3083
+        },
+        lucian: {
+          alts: [],
+          gain: 8.12,
+          item: 3042,
+          none: 0.97,
+          projected: true,
+          shift: 7.15,
+          slot: 2,
+          vs: 3031
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 9.55,
+          item: 3135,
+          none: -1.95,
+          projected: true,
+          shift: 11.5,
+          slot: 4,
+          vs: 2510
+        },
+        naafiri: {
+          alts: [],
+          gain: 10.85,
+          item: 3004,
+          none: -10.5,
+          projected: true,
+          shift: 21.35,
+          slot: 2,
+          vs: 6696
+        },
+        nautilus: {
+          alts: [],
+          gain: 20.17,
+          item: 3042,
+          none: -3.27,
+          projected: true,
+          shift: 23.44,
+          slot: 2,
+          vs: 3083
+        },
+        nocturne: {
+          alts: [],
+          gain: 13.95,
+          item: 3042,
+          none: -0.68,
+          projected: true,
+          shift: 14.63,
+          slot: 2,
+          vs: 6696
+        },
+        pantheon: {
+          alts: [],
+          gain: 15,
+          item: 3004,
+          none: -7,
+          projected: true,
+          shift: 22,
+          slot: 2,
+          vs: 6333
+        },
+        skarner: {
+          alts: [],
+          gain: 10.4,
+          item: 3042,
+          none: -3.9,
+          projected: true,
+          shift: 14.3,
+          slot: 2,
+          vs: 3083
+        },
+        smolder: {
+          alts: [],
+          gain: 13.47,
+          item: 3004,
+          none: -8.97,
+          projected: true,
+          shift: 22.44,
+          slot: 2,
+          vs: 3031
+        },
+        urgot: {
+          alts: [],
+          gain: 24.3,
+          item: 3042,
+          none: -3.58,
+          projected: true,
+          shift: 27.88,
+          slot: 2,
+          vs: 3748
+        }
+      },
+      "1402": {
+        yasuo: {
+          alts: [],
+          gain: 14.22,
+          item: 6675,
+          none: -2.18,
+          projected: true,
+          shift: 16.4,
+          slot: 2,
+          vs: 123430
+        },
+        yone: {
+          alts: [],
+          gain: 11.97,
+          item: 2512,
+          none: -2.1,
+          projected: true,
+          shift: 14.07,
+          slot: 2,
+          vs: 123430
+        }
+      },
+      "1403": {
+        yasuo: {
+          alts: [],
+          gain: 9.57,
+          item: 2512,
+          none: -1.93,
+          projected: true,
+          shift: 11.5,
+          slot: 2,
+          vs: 123430
+        }
+      },
+      "1404": {
+        hecarim: {
+          alts: [],
+          gain: 10.55,
+          item: 3071,
+          none: -1.68,
+          projected: true,
+          shift: 12.23,
+          slot: 4,
+          vs: 6333
+        }
+      },
+      "1996": {
+        akshan: {
+          alts: [],
+          gain: 9.18,
+          item: 3078,
+          none: -1.78,
+          projected: true,
+          shift: 10.96,
+          slot: 4,
+          vs: 3153
+        },
+        anivia: {
+          alts: [],
+          gain: 183.47,
+          item: 2510,
+          none: 38.27,
+          projected: true,
+          shift: 145.2,
+          slot: 3,
+          vs: 6653
+        },
+        ashe: {
+          alts: [],
+          gain: 12.18,
+          item: 2510,
+          none: 0.88,
+          projected: true,
+          shift: 11.3,
+          slot: 3,
+          vs: 4628
+        },
+        cassiopeia: {
+          alts: [],
+          gain: 19.12,
+          item: 2510,
+          none: 2.45,
+          projected: true,
+          shift: 16.67,
+          slot: 3,
+          vs: 6653
+        },
+        darius: {
+          alts: [],
+          gain: 9.45,
+          item: 3508,
+          none: 1.65,
+          projected: true,
+          shift: 7.8,
+          slot: 4,
+          vs: 6676
+        },
+        drmundo: {
+          alts: [],
+          gain: 7.95,
+          item: 2510,
+          none: 2.77,
+          projected: true,
+          shift: 5.18,
+          slot: 3,
+          vs: 3065
+        },
+        elise: {
+          alts: [],
+          gain: 18.85,
+          item: 2510,
+          none: 3.05,
+          projected: true,
+          shift: 15.8,
+          slot: 2,
+          vs: 4645
+        },
+        gragas: {
+          alts: [],
+          gain: 6.75,
+          item: 2510,
+          none: -2.1,
+          projected: true,
+          shift: 8.85,
+          slot: 4,
+          vs: 4646
+        },
+        irelia: {
+          alts: [],
+          gain: 20.88,
+          item: 2510,
+          none: 9.55,
+          projected: true,
+          shift: 11.33,
+          slot: 3,
+          vs: 2517
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 9.38,
+          item: 3078,
+          none: 1.32,
+          projected: true,
+          shift: 8.06,
+          slot: 2,
+          vs: 6696
+        },
+        kassadin: {
+          alts: [],
+          gain: 15.35,
+          item: 3100,
+          none: 2.15,
+          projected: true,
+          shift: 13.2,
+          slot: 3,
+          vs: 3003
+        },
+        khazix: {
+          alts: [],
+          gain: 20.45,
+          item: 3078,
+          none: 4.55,
+          projected: true,
+          shift: 15.9,
+          slot: 4,
+          vs: 6676
+        },
+        kled: {
+          alts: [],
+          gain: 5.2,
+          item: 2510,
+          none: -0.35,
+          projected: true,
+          shift: 5.55,
+          slot: 4,
+          vs: 6333
+        },
+        leblanc: {
+          alts: [],
+          gain: 7.4,
+          item: 3100,
+          none: -3.28,
+          projected: true,
+          shift: 10.68,
+          slot: 3,
+          vs: 3089
+        },
+        naafiri: {
+          alts: [],
+          gain: 9.18,
+          item: 3508,
+          none: 0.9,
+          projected: true,
+          shift: 8.28,
+          slot: 4,
+          vs: 6676
+        },
+        nidalee: {
+          alts: [],
+          gain: 8.9,
+          item: 3100,
+          none: -0.88,
+          projected: true,
+          shift: 9.78,
+          slot: 2,
+          vs: 4645
+        },
+        orianna: {
+          alts: [],
+          gain: 8,
+          item: 2510,
+          none: 3.35,
+          projected: true,
+          shift: 4.65,
+          slot: 3,
+          vs: 3089
+        },
+        pantheon: {
+          alts: [],
+          gain: 12.23,
+          item: 3078,
+          none: 2.33,
+          projected: true,
+          shift: 9.9,
+          slot: 4,
+          vs: 6676
+        },
+        qiyana: {
+          alts: [],
+          gain: 9.5,
+          item: 3078,
+          none: 0.7,
+          projected: true,
+          shift: 8.8,
+          slot: 4,
+          vs: 6696
+        },
+        rengar: {
+          alts: [],
+          gain: 18.62,
+          item: 3078,
+          none: 7.1,
+          projected: true,
+          shift: 11.52,
+          slot: 3,
+          vs: 6676
+        },
+        riven: {
+          alts: [],
+          gain: 10.68,
+          item: 3078,
+          none: 0.3,
+          projected: true,
+          shift: 10.38,
+          slot: 3,
+          vs: 2517
+        },
+        rumble: {
+          alts: [],
+          gain: 14.18,
+          item: 2510,
+          none: 5.5,
+          projected: true,
+          shift: 8.68,
+          slot: 4,
+          vs: 3118
+        },
+        ryze: {
+          alts: [],
+          gain: 35.52,
+          item: 2510,
+          none: 12.45,
+          projected: true,
+          shift: 23.07,
+          slot: 4,
+          vs: 2522
+        },
+        samira: {
+          alts: [],
+          gain: 6.88,
+          item: 3078,
+          none: -1.6,
+          projected: true,
+          shift: 8.48,
+          slot: 2,
+          vs: 3031
+        },
+        shaco: {
+          alts: [],
+          gain: 7.9,
+          item: 3100,
+          none: 0.25,
+          projected: true,
+          shift: 7.65,
+          slot: 3,
+          vs: 3089
+        },
+        singed: {
+          alts: [],
+          gain: 56.02,
+          item: 3078,
+          none: 2.67,
+          projected: true,
+          shift: 53.35,
+          slot: 2,
+          vs: 6653
+        },
+        talon: {
+          alts: [],
+          gain: 5.35,
+          item: 3078,
+          none: -3,
+          projected: true,
+          shift: 8.35,
+          slot: 2,
+          vs: 6696
+        },
+        teemo: {
+          alts: [],
+          gain: 14.15,
+          item: 3100,
+          none: 3.83,
+          projected: true,
+          shift: 10.32,
+          slot: 2,
+          vs: 2503
+        },
+        trundle: {
+          alts: [],
+          gain: 18,
+          item: 3100,
+          none: 2.83,
+          projected: true,
+          shift: 15.17,
+          slot: 2,
+          vs: 2503
+        },
+        tryndamere: {
+          alts: [],
+          gain: 10.82,
+          item: 3078,
+          none: -0.05,
+          projected: true,
+          shift: 10.87,
+          slot: 2,
+          vs: 2512
+        },
+        twistedfate: {
+          alts: [],
+          gain: 11.12,
+          item: 2510,
+          none: 5.3,
+          projected: true,
+          shift: 5.82,
+          slot: 2,
+          vs: 4645
+        },
+        udyr: {
+          alts: [],
+          gain: 13.2,
+          item: 2510,
+          none: 4.83,
+          projected: true,
+          shift: 8.37,
+          slot: 3,
+          vs: 3089
+        },
+        varus: {
+          alts: [],
+          gain: 13.02,
+          item: 3078,
+          none: 2.48,
+          projected: true,
+          shift: 10.54,
+          slot: 4,
+          vs: 6676
+        },
+        viego: {
+          alts: [],
+          gain: 25.43,
+          item: 3078,
+          none: 10.78,
+          projected: true,
+          shift: 14.65,
+          slot: 2,
+          vs: 3031
+        },
+        vladimir: {
+          alts: [],
+          gain: 10.03,
+          item: 2510,
+          none: 3.7,
+          projected: true,
+          shift: 6.33,
+          slot: 2,
+          vs: 3089
+        },
+        zed: {
+          alts: [],
+          gain: 23.25,
+          item: 3078,
+          none: 8.82,
+          projected: true,
+          shift: 14.43,
+          slot: 3,
+          vs: 6699
+        },
+        zoe: {
+          alts: [],
+          gain: 6.42,
+          item: 2510,
+          none: 1.62,
+          projected: true,
+          shift: 4.8,
+          slot: 3,
+          vs: 3089
+        }
+      },
+      "2009": {
+        mordekaiser: {
+          alts: [],
+          gain: 5.4,
+          item: 3135,
+          none: -1.95,
+          projected: true,
+          shift: 7.35,
+          slot: 4,
+          vs: 2510
+        },
+        sivir: {
+          alts: [],
+          gain: 8.25,
+          item: 3302,
+          none: -3.7,
+          projected: true,
+          shift: 11.95,
+          slot: 5,
+          vs: 6675
+        }
+      },
+      "2010": {
+        graves: {
+          alts: [],
+          gain: 20.15,
+          item: 3153,
+          none: 9.43,
+          projected: true,
+          shift: 10.72,
+          slot: 4,
+          vs: 126697
+        },
+        jhin: {
+          alts: [],
+          gain: 17.88,
+          item: 3153,
+          none: 8.72,
+          projected: true,
+          shift: 9.16,
+          slot: 4,
+          vs: 3094
+        },
+        lucian: {
+          alts: [],
+          gain: 17.5,
+          item: 3153,
+          none: 6.95,
+          projected: true,
+          shift: 10.55,
+          slot: 4,
+          vs: 6696
+        },
+        samira: {
+          alts: [],
+          gain: 8.12,
+          item: 3153,
+          none: 2,
+          projected: true,
+          shift: 6.12,
+          slot: 4,
+          vs: 3072
+        },
+        sivir: {
+          alts: [],
+          gain: 6.35,
+          item: 3302,
+          none: -3.7,
+          projected: true,
+          shift: 10.05,
+          slot: 5,
+          vs: 6675
+        },
+        smolder: {
+          alts: [],
+          gain: 11.93,
+          item: 3153,
+          none: 4.85,
+          projected: true,
+          shift: 7.08,
+          slot: 4,
+          vs: 3161
+        },
+        yasuo: {
+          alts: [],
+          gain: 64.7,
+          item: 3153,
+          none: 30.4,
+          projected: true,
+          shift: 34.3,
+          slot: 2,
+          vs: 123430
         }
       },
       "2016": {
+        aphelios: {
+          alts: [],
+          gain: 9.05,
+          item: 3042,
+          none: 3.4,
+          projected: true,
+          shift: 5.65,
+          slot: 2,
+          vs: 3031
+        },
+        ashe: {
+          alts: [],
+          gain: 17.98,
+          item: 3040,
+          none: 8.62,
+          projected: true,
+          shift: 9.36,
+          slot: 2,
+          vs: 4005
+        },
         diana: {
           alts: [],
           gain: 2.42,
           item: 2503,
           slot: 3,
           vs: 4633
+        },
+        ekko: {
+          alts: [],
+          gain: 8.47,
+          item: 3040,
+          none: -2.88,
+          projected: true,
+          shift: 11.35,
+          slot: 2,
+          vs: 4645
+        },
+        elise: {
+          alts: [],
+          gain: 9.85,
+          item: 2510,
+          none: 1.52,
+          projected: true,
+          shift: 8.33,
+          slot: 3,
+          vs: 3089
+        },
+        fiora: {
+          alts: [],
+          gain: 11.8,
+          item: 3042,
+          none: 2.12,
+          projected: true,
+          shift: 9.68,
+          slot: 2,
+          vs: 6333
+        },
+        gangplank: {
+          alts: [],
+          gain: 12.7,
+          item: 3042,
+          none: 5.55,
+          projected: true,
+          shift: 7.15,
+          slot: 2,
+          vs: 6676
+        },
+        gwen: {
+          alts: [],
+          gain: 12.75,
+          item: 3040,
+          none: -0.95,
+          projected: true,
+          shift: 13.7,
+          slot: 2,
+          vs: 4645
+        },
+        irelia: {
+          alts: [],
+          gain: 12.15,
+          item: 3042,
+          none: 5.4,
+          projected: true,
+          shift: 6.75,
+          slot: 2,
+          vs: 6333
+        },
+        jarvaniv: {
+          alts: [],
+          gain: 9.22,
+          item: 3042,
+          none: 3.05,
+          projected: true,
+          shift: 6.17,
+          slot: 2,
+          vs: 6696
+        },
+        kalista: {
+          alts: [],
+          gain: 10.32,
+          item: 3042,
+          none: -3.2,
+          projected: true,
+          shift: 13.52,
+          slot: 2,
+          vs: 3124
+        },
+        kassadin: {
+          alts: [],
+          gain: 6.9,
+          item: 2510,
+          none: -1.18,
+          projected: true,
+          shift: 8.08,
+          slot: 4,
+          vs: 3003
+        },
+        smolder: {
+          alts: [],
+          gain: 13.02,
+          item: 3042,
+          none: 5.38,
+          projected: true,
+          shift: 7.64,
+          slot: 2,
+          vs: 3031
+        },
+        talon: {
+          alts: [],
+          gain: 8.62,
+          item: 3042,
+          none: 3.25,
+          projected: true,
+          shift: 5.37,
+          slot: 2,
+          vs: 6696
+        },
+        trundle: {
+          alts: [],
+          gain: 9.38,
+          item: 3040,
+          none: 0.05,
+          projected: true,
+          shift: 9.33,
+          slot: 2,
+          vs: 2503
+        },
+        warwick: {
+          alts: [],
+          gain: 20.7,
+          item: 3040,
+          none: 5.88,
+          projected: true,
+          shift: 14.82,
+          slot: 2,
+          vs: 4645
         }
       },
       "2018": {
@@ -17408,9 +19246,157 @@ var DeepEngine = (() => {
           item: 3046,
           slot: 5,
           vs: 3118
+        },
+        sivir: {
+          alts: [],
+          gain: 8.03,
+          item: 2523,
+          none: -3.62,
+          projected: true,
+          shift: 11.65,
+          slot: 5,
+          vs: 6675
+        },
+        zoe: {
+          alts: [],
+          gain: 7.55,
+          item: 2510,
+          none: 2.83,
+          projected: true,
+          shift: 4.72,
+          slot: 4,
+          vs: 4646
+        }
+      },
+      "2087": {
+        jinx: {
+          alts: [],
+          gain: 11.07,
+          item: 6655,
+          none: 0.57,
+          projected: true,
+          shift: 10.5,
+          slot: 2,
+          vs: 3085
+        },
+        zoe: {
+          alts: [],
+          gain: 8.03,
+          item: 4628,
+          none: 0.95,
+          projected: true,
+          shift: 7.08,
+          slot: 3,
+          vs: 3089
+        }
+      },
+      "2123": {
+        fizz: {
+          alts: [],
+          gain: 14.15,
+          item: 3040,
+          none: 0.97,
+          projected: true,
+          shift: 13.18,
+          slot: 2,
+          vs: 4645
+        }
+      },
+      "2127": {
+        ekko: {
+          alts: [],
+          gain: 7.33,
+          item: 3153,
+          none: -1.57,
+          projected: true,
+          shift: 8.9,
+          slot: 2,
+          vs: 4645
+        },
+        kayle: {
+          alts: [],
+          gain: 8.53,
+          item: 3153,
+          none: 0.05,
+          projected: true,
+          shift: 8.48,
+          slot: 3,
+          vs: 3089
+        },
+        sett: {
+          alts: [],
+          gain: 5.17,
+          item: 3153,
+          none: -0.7,
+          projected: true,
+          shift: 5.87,
+          slot: 2,
+          vs: 2501
+        }
+      },
+      "3016": {
+        ashe: {
+          alts: [],
+          gain: 9.68,
+          item: 2510,
+          none: 0.88,
+          projected: true,
+          shift: 8.8,
+          slot: 3,
+          vs: 4628
+        },
+        garen: {
+          alts: [],
+          gain: 5.08,
+          item: 3032,
+          none: 0.57,
+          projected: true,
+          shift: 4.51,
+          slot: 3,
+          vs: 3031
+        },
+        vi: {
+          alts: [],
+          gain: 9.72,
+          item: 3124,
+          none: -1.38,
+          projected: true,
+          shift: 11.1,
+          slot: 2,
+          vs: 6676
+        },
+        warwick: {
+          alts: [],
+          gain: 10.62,
+          item: 3091,
+          none: 0.33,
+          projected: true,
+          shift: 10.29,
+          slot: 3,
+          vs: 3089
+        },
+        yorick: {
+          alts: [],
+          gain: 23.18,
+          item: 2510,
+          none: -0.42,
+          projected: true,
+          shift: 23.6,
+          slot: 2,
+          vs: 6610
         }
       },
       "3058": {
+        briar: {
+          alts: [],
+          gain: 11.75,
+          item: 6672,
+          none: -4.17,
+          projected: true,
+          shift: 15.92,
+          slot: 2,
+          vs: 6333
+        },
         diana: {
           alts: [],
           gain: 7.97,
@@ -17438,6 +19424,26 @@ var DeepEngine = (() => {
           item: 3087,
           slot: 3,
           vs: 4645
+        },
+        sivir: {
+          alts: [],
+          gain: 15.2,
+          item: 3124,
+          none: -3.33,
+          projected: true,
+          shift: 18.53,
+          slot: 3,
+          vs: 3031
+        },
+        tryndamere: {
+          alts: [],
+          gain: 12.93,
+          item: 6672,
+          none: -9.6,
+          projected: true,
+          shift: 22.53,
+          slot: 4,
+          vs: 2512
         }
       },
       "3059": {
@@ -17447,6 +19453,16 @@ var DeepEngine = (() => {
           item: 2503,
           slot: 3,
           vs: 4633
+        },
+        evelynn: {
+          alts: [],
+          gain: 5.67,
+          item: 3118,
+          none: -0.33,
+          projected: true,
+          shift: 6,
+          slot: 4,
+          vs: 4646
         },
         gwen: {
           alts: [],
@@ -17479,6 +19495,16 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 6676
         },
+        graves: {
+          alts: [],
+          gain: 6.42,
+          item: 3071,
+          none: 0.57,
+          projected: true,
+          shift: 5.85,
+          slot: 4,
+          vs: 126697
+        },
         illaoi: {
           alts: [],
           gain: 11.5,
@@ -17486,12 +19512,228 @@ var DeepEngine = (() => {
           slot: 4,
           vs: 2501
         },
+        kled: {
+          alts: [],
+          gain: 13.15,
+          item: 3074,
+          none: -4.9,
+          projected: true,
+          shift: 18.05,
+          slot: 2,
+          vs: 3748
+        },
         skarner: {
           alts: [],
           gain: 2.73,
           item: 124011,
           slot: 2,
           vs: 3083
+        },
+        smolder: {
+          alts: [],
+          gain: 5.97,
+          item: 3071,
+          none: 0.12,
+          projected: true,
+          shift: 5.85,
+          slot: 2,
+          vs: 3031
+        }
+      },
+      "3085": {
+        ashe: {
+          alts: [],
+          gain: 6.6,
+          item: 6675,
+          none: 0.32,
+          projected: true,
+          shift: 6.28,
+          slot: 3,
+          vs: 4628
+        }
+      },
+      "3123": {
+        yasuo: {
+          alts: [],
+          gain: 15.07,
+          item: 6672,
+          none: 0.5,
+          projected: true,
+          shift: 14.57,
+          slot: 2,
+          vs: 123430
+        }
+      },
+      "3150": {
+        ashe: {
+          alts: [],
+          gain: 49.9,
+          item: 4646,
+          none: 3.7,
+          projected: true,
+          shift: 46.2,
+          slot: 3,
+          vs: 4628
+        },
+        gwen: {
+          alts: [],
+          gain: 23.2,
+          item: 4646,
+          none: -0.17,
+          projected: true,
+          shift: 23.37,
+          slot: 4,
+          vs: 4633
+        },
+        kaisa: {
+          alts: [],
+          gain: 35.5,
+          item: 4646,
+          none: 0.45,
+          projected: true,
+          shift: 35.05,
+          slot: 3,
+          vs: 3089
+        },
+        karma: {
+          alts: [],
+          gain: 18.35,
+          item: 4646,
+          none: 0.83,
+          projected: true,
+          shift: 17.52,
+          slot: 4,
+          vs: 123430
+        },
+        kassadin: {
+          alts: [],
+          gain: 57.4,
+          item: 4646,
+          none: 24.88,
+          projected: true,
+          shift: 32.52,
+          slot: 2,
+          vs: 3004
+        },
+        mel: {
+          alts: [],
+          gain: 8.95,
+          item: 4646,
+          none: 1.5,
+          projected: true,
+          shift: 7.45,
+          slot: 3,
+          vs: 4645
+        },
+        missfortune: {
+          alts: [],
+          gain: 18.65,
+          item: 4646,
+          none: 3.35,
+          projected: true,
+          shift: 15.3,
+          slot: 3,
+          vs: 4628
+        },
+        mordekaiser: {
+          alts: [],
+          gain: 6.08,
+          item: 4646,
+          none: -11.28,
+          projected: true,
+          shift: 17.36,
+          slot: 3,
+          vs: 6653
+        },
+        nasus: {
+          alts: [],
+          gain: 10.35,
+          item: 4646,
+          none: 0.15,
+          projected: true,
+          shift: 10.2,
+          slot: 4,
+          vs: 4645
+        },
+        rumble: {
+          alts: [],
+          gain: 19.9,
+          item: 4646,
+          none: 1.32,
+          projected: true,
+          shift: 18.58,
+          slot: 3,
+          vs: 3089
+        },
+        shaco: {
+          alts: [],
+          gain: 29.27,
+          item: 4646,
+          none: 3.67,
+          projected: true,
+          shift: 25.6,
+          slot: 3,
+          vs: 3089
+        },
+        taliyah: {
+          alts: [],
+          gain: 14.28,
+          item: 4646,
+          none: -2.02,
+          projected: true,
+          shift: 16.3,
+          slot: 4,
+          vs: 6655
+        },
+        teemo: {
+          alts: [],
+          gain: 45.3,
+          item: 4646,
+          none: 9.88,
+          projected: true,
+          shift: 35.42,
+          slot: 2,
+          vs: 2503
+        },
+        trundle: {
+          alts: [],
+          gain: 28.52,
+          item: 4646,
+          none: 4.55,
+          projected: true,
+          shift: 23.97,
+          slot: 4,
+          vs: 3118
+        },
+        veigar: {
+          alts: [],
+          gain: 6.33,
+          item: 4646,
+          none: -2.67,
+          projected: true,
+          shift: 9,
+          slot: 2,
+          vs: 3003
+        },
+        velkoz: {
+          alts: [],
+          gain: 6.7,
+          item: 4646,
+          none: -2.88,
+          projected: true,
+          shift: 9.58,
+          slot: 4,
+          vs: 6655
+        },
+        ziggs: {
+          alts: [],
+          gain: 6.15,
+          item: 4646,
+          none: -0.23,
+          projected: true,
+          shift: 6.38,
+          slot: 4,
+          vs: 3089
         }
       }
     },
@@ -23167,6 +25409,1267 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
     }
   };
 
+  // src/data/boots-tradeoff.json
+  var boots_tradeoff_default = {
+    about: "Defensive boots vs the champion's own boots (research/counter-items/boots_tradeoff.py): per champion, its own boots' id, then per defensive boots id [change in damage per fight %, change in time alive %] against a whole team of the damage type they answer. The engine's bootsTradeoff rule reads the damage change.",
+    champions: {
+      Aatrox: {
+        boots: 3008,
+        "3111": [
+          5.6,
+          1.9
+        ],
+        "3047": [
+          0.3,
+          -0.8
+        ]
+      },
+      Ahri: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -2.7
+        ],
+        "3047": [
+          1.9,
+          2.2
+        ]
+      },
+      Akali: {
+        boots: 3020,
+        "3111": [
+          -3.1,
+          4.4
+        ],
+        "3047": [
+          -3.8,
+          4.5
+        ]
+      },
+      Akshan: {
+        boots: 3008,
+        "3111": [
+          0.3,
+          -2.1
+        ],
+        "3047": [
+          1.8,
+          1.6
+        ]
+      },
+      Ambessa: {
+        boots: 3008,
+        "3111": [
+          4.5,
+          2.4
+        ],
+        "3047": [
+          1.2,
+          0.8
+        ]
+      },
+      Anivia: {
+        boots: 3020,
+        "3111": [
+          -5.5,
+          0.8
+        ],
+        "3047": [
+          -1.5,
+          4.5
+        ]
+      },
+      Aphelios: {
+        boots: 3008,
+        "3111": [
+          -0.5,
+          -2.1
+        ],
+        "3047": [
+          2.1,
+          2.1
+        ]
+      },
+      AurelionSol: {
+        boots: 3008,
+        "3111": [
+          0.6,
+          -2.6
+        ],
+        "3047": [
+          1.7,
+          1.6
+        ]
+      },
+      Aurora: {
+        boots: 3008,
+        "3111": [
+          0,
+          -2
+        ],
+        "3047": [
+          2,
+          2.2
+        ]
+      },
+      Azir: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -2
+        ],
+        "3047": [
+          1.2,
+          1.5
+        ]
+      },
+      Bard: {
+        boots: 3020,
+        "3111": [
+          -4.9,
+          1
+        ],
+        "3047": [
+          -2.7,
+          5.1
+        ]
+      },
+      Briar: {
+        boots: 3008,
+        "3111": [
+          6.1,
+          2.4
+        ],
+        "3047": [
+          1.3,
+          1.8
+        ]
+      },
+      Camille: {
+        boots: 3008,
+        "3111": [
+          3.2,
+          -0.8
+        ],
+        "3047": [
+          -0.3,
+          -0.6
+        ]
+      },
+      Cassiopeia: {
+        boots: 3020,
+        "3111": [
+          -3.9,
+          1.4
+        ],
+        "3047": [
+          -1.5,
+          5.4
+        ]
+      },
+      Corki: {
+        boots: 3008,
+        "3111": [
+          0.4,
+          -4.1
+        ],
+        "3047": [
+          0.4,
+          0.1
+        ]
+      },
+      Draven: {
+        boots: 3008,
+        "3111": [
+          0.7,
+          -3.2
+        ],
+        "3047": [
+          1.3,
+          0.8
+        ]
+      },
+      Ekko: {
+        boots: 3008,
+        "3111": [
+          2.9,
+          1.2
+        ],
+        "3047": [
+          2.4,
+          2.4
+        ]
+      },
+      Elise: {
+        boots: 3020,
+        "3111": [
+          -7,
+          1.2
+        ],
+        "3047": [
+          -4.5,
+          5.3
+        ]
+      },
+      Evelynn: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -0.3
+        ],
+        "3047": [
+          0.5,
+          0.5
+        ]
+      },
+      FiddleSticks: {
+        boots: 3008,
+        "3111": [
+          -1.6,
+          -4.3
+        ],
+        "3047": [
+          1.1,
+          0.5
+        ]
+      },
+      Fiora: {
+        boots: 3008,
+        "3111": [
+          5,
+          1.3
+        ],
+        "3047": [
+          1.6,
+          1.2
+        ]
+      },
+      Fizz: {
+        boots: 3008,
+        "3111": [
+          1.6,
+          -0.8
+        ],
+        "3047": [
+          0.3,
+          -0.3
+        ]
+      },
+      Gangplank: {
+        boots: 3008,
+        "3111": [
+          5.1,
+          0.8
+        ],
+        "3047": [
+          1.1,
+          1.3
+        ]
+      },
+      Garen: {
+        boots: 3006,
+        "3111": [
+          10.8,
+          4.6
+        ],
+        "3047": [
+          1.1,
+          4.1
+        ]
+      },
+      Gragas: {
+        boots: 3020,
+        "3111": [
+          -5.9,
+          3.6
+        ],
+        "3047": [
+          -5.5,
+          4.8
+        ]
+      },
+      Graves: {
+        boots: 3008,
+        "3111": [
+          1.3,
+          -3.4
+        ],
+        "3047": [
+          0.7,
+          0.3
+        ]
+      },
+      Gwen: {
+        boots: 3008,
+        "3111": [
+          5.5,
+          1.4
+        ],
+        "3047": [
+          1.1,
+          1.2
+        ]
+      },
+      Hecarim: {
+        boots: 3008,
+        "3111": [
+          6.7,
+          0.6
+        ],
+        "3047": [
+          0.1,
+          -0.1
+        ]
+      },
+      Heimerdinger: {
+        boots: 3008,
+        "3111": [
+          -1.1,
+          -2.2
+        ],
+        "3047": [
+          1.5,
+          1.9
+        ]
+      },
+      Hwei: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -2.8
+        ],
+        "3047": [
+          1.5,
+          1.4
+        ]
+      },
+      Illaoi: {
+        boots: 3008,
+        "3111": [
+          4.2,
+          1.5
+        ],
+        "3047": [
+          1.5,
+          1.9
+        ]
+      },
+      Ivern: {
+        boots: 3009,
+        "3111": [
+          2.6,
+          1.3
+        ],
+        "3047": [
+          4.5,
+          4.5
+        ]
+      },
+      Janna: {
+        boots: 3009,
+        "3111": [
+          0.9,
+          1
+        ],
+        "3047": [
+          3,
+          4.8
+        ]
+      },
+      Jayce: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -1.8
+        ],
+        "3047": [
+          0.9,
+          0.5
+        ]
+      },
+      Jhin: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -4.2
+        ],
+        "3047": [
+          0.4,
+          0.1
+        ]
+      },
+      Kaisa: {
+        boots: 3020,
+        "3111": [
+          -2.7,
+          0.8
+        ],
+        "3047": [
+          -1.7,
+          5
+        ]
+      },
+      Kalista: {
+        boots: 3008,
+        "3111": [
+          1.1,
+          -0.8
+        ],
+        "3047": [
+          4.4,
+          2.7
+        ]
+      },
+      Karma: {
+        boots: 3020,
+        "3111": [
+          -4.5,
+          1.5
+        ],
+        "3047": [
+          -3,
+          5.1
+        ]
+      },
+      Kassadin: {
+        boots: 3020,
+        "3111": [
+          -2.7,
+          2.6
+        ],
+        "3047": [
+          -1.9,
+          5.6
+        ]
+      },
+      Katarina: {
+        boots: 3008,
+        "3111": [
+          3.3,
+          0.3
+        ],
+        "3047": [
+          0.4,
+          -0.1
+        ]
+      },
+      Kayle: {
+        boots: 3008,
+        "3111": [
+          2,
+          -4
+        ],
+        "3047": [
+          -0.4,
+          -0.7
+        ]
+      },
+      Kayn: {
+        boots: 3008,
+        "3111": [
+          5.8,
+          0.8
+        ],
+        "3047": [
+          1.3,
+          0.8
+        ]
+      },
+      Kennen: {
+        boots: 3020,
+        "3111": [
+          -6.2,
+          2.1
+        ],
+        "3047": [
+          -5.8,
+          3.9
+        ]
+      },
+      Khazix: {
+        boots: 3008,
+        "3111": [
+          4.5,
+          1.4
+        ],
+        "3047": [
+          1.5,
+          1.6
+        ]
+      },
+      Kindred: {
+        boots: 3008,
+        "3111": [
+          0.9,
+          -1.7
+        ],
+        "3047": [
+          1.6,
+          1.9
+        ]
+      },
+      KogMaw: {
+        boots: 3020,
+        "3111": [
+          -4.6,
+          0.5
+        ],
+        "3047": [
+          -4.9,
+          3.3
+        ]
+      },
+      Leblanc: {
+        boots: 3008,
+        "3111": [
+          -0.4,
+          -3.2
+        ],
+        "3047": [
+          1.2,
+          1.3
+        ]
+      },
+      LeeSin: {
+        boots: 3008,
+        "3111": [
+          1.5,
+          2.4
+        ],
+        "3047": [
+          1.1,
+          2.1
+        ]
+      },
+      Lillia: {
+        boots: 3008,
+        "3111": [
+          0.5,
+          -3.6
+        ],
+        "3047": [
+          1.7,
+          0.9
+        ]
+      },
+      Lissandra: {
+        boots: 3020,
+        "3111": [
+          -4.1,
+          1.3
+        ],
+        "3047": [
+          -5.8,
+          4.5
+        ]
+      },
+      Locke: {
+        boots: 3008,
+        "3111": [
+          3.1,
+          0.4
+        ],
+        "3047": [
+          1.2,
+          1.4
+        ]
+      },
+      Lucian: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -4.7
+        ],
+        "3047": [
+          0.6,
+          -0.1
+        ]
+      },
+      Lulu: {
+        boots: 3009,
+        "3111": [
+          1.8,
+          1.1
+        ],
+        "3047": [
+          4.1,
+          5
+        ]
+      },
+      Malphite: {
+        boots: 3020,
+        "3111": [
+          -5.4,
+          3.1
+        ],
+        "3047": [
+          -2.8,
+          5.5
+        ]
+      },
+      Malzahar: {
+        boots: 3008,
+        "3111": [
+          2.2,
+          -2.8
+        ],
+        "3047": [
+          1.2,
+          1.2
+        ]
+      },
+      MasterYi: {
+        boots: 3008,
+        "3111": [
+          7.1,
+          1.4
+        ],
+        "3047": [
+          1.4,
+          1.4
+        ]
+      },
+      Mel: {
+        boots: 3020,
+        "3111": [
+          -7.2,
+          1.4
+        ],
+        "3047": [
+          -4.6,
+          4.7
+        ]
+      },
+      Milio: {
+        boots: 3009,
+        "3111": [
+          1.6,
+          1.2
+        ],
+        "3047": [
+          5.7,
+          4.9
+        ]
+      },
+      MissFortune: {
+        boots: 3006,
+        "3111": [
+          1.1,
+          1.2
+        ],
+        "3047": [
+          0.3,
+          5.3
+        ]
+      },
+      Mordekaiser: {
+        boots: 3008,
+        "3111": [
+          8.1,
+          3.4
+        ],
+        "3047": [
+          2.5,
+          2.4
+        ]
+      },
+      Morgana: {
+        boots: 3020,
+        "3111": [
+          -6.8,
+          1.2
+        ],
+        "3047": [
+          -2.5,
+          4.4
+        ]
+      },
+      Naafiri: {
+        boots: 3008,
+        "3111": [
+          6.5,
+          1.8
+        ],
+        "3047": [
+          1.5,
+          1.6
+        ]
+      },
+      Nami: {
+        boots: 3009,
+        "3111": [
+          1.3,
+          1.5
+        ],
+        "3047": [
+          3.9,
+          4.9
+        ]
+      },
+      Neeko: {
+        boots: 3020,
+        "3111": [
+          -6.7,
+          1.3
+        ],
+        "3047": [
+          -3.2,
+          4.9
+        ]
+      },
+      Nidalee: {
+        boots: 3020,
+        "3111": [
+          -5.2,
+          1.5
+        ],
+        "3047": [
+          -2.9,
+          4.9
+        ]
+      },
+      Nilah: {
+        boots: 3008,
+        "3111": [
+          8,
+          1.1
+        ],
+        "3047": [
+          1.8,
+          1.6
+        ]
+      },
+      Nocturne: {
+        boots: 3009,
+        "3111": [
+          4.1,
+          3.7
+        ],
+        "3047": [
+          1.7,
+          3.7
+        ]
+      },
+      Nunu: {
+        boots: 3020,
+        "3111": [
+          -1.3,
+          5.9
+        ],
+        "3047": [
+          -7.8,
+          5.6
+        ]
+      },
+      Olaf: {
+        boots: 3008,
+        "3111": [
+          11,
+          1.1
+        ],
+        "3047": [
+          0.3,
+          -0.1
+        ]
+      },
+      Orianna: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          -3.1
+        ],
+        "3047": [
+          1.4,
+          1.5
+        ]
+      },
+      Pyke: {
+        boots: 3158,
+        "3111": [
+          3.5,
+          3.7
+        ],
+        "3047": [
+          0.8,
+          4.2
+        ]
+      },
+      Qiyana: {
+        boots: 3008,
+        "3111": [
+          3.1,
+          -0.2
+        ],
+        "3047": [
+          -0.5,
+          -1
+        ]
+      },
+      Quinn: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -1.9
+        ],
+        "3047": [
+          2,
+          1.8
+        ]
+      },
+      Renata: {
+        boots: 3009,
+        "3111": [
+          1.4,
+          1.6
+        ],
+        "3047": [
+          3.9,
+          5.4
+        ]
+      },
+      Rengar: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          -0.4
+        ],
+        "3047": [
+          -0.2,
+          -0.4
+        ]
+      },
+      Riven: {
+        boots: 3008,
+        "3111": [
+          4.3,
+          1.6
+        ],
+        "3047": [
+          0.9,
+          1.1
+        ]
+      },
+      Rumble: {
+        boots: 3008,
+        "3111": [
+          2.1,
+          -2
+        ],
+        "3047": [
+          0.8,
+          0.2
+        ]
+      },
+      Ryze: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -2.8
+        ],
+        "3047": [
+          1.6,
+          1.2
+        ]
+      },
+      Samira: {
+        boots: 3008,
+        "3111": [
+          1.8,
+          -4.5
+        ],
+        "3047": [
+          0.4,
+          -0.2
+        ]
+      },
+      Senna: {
+        boots: 3158,
+        "3111": [
+          1.7,
+          1.4
+        ],
+        "3047": [
+          3.5,
+          5.4
+        ]
+      },
+      Seraphine: {
+        boots: 3020,
+        "3111": [
+          -6.6,
+          1.4
+        ],
+        "3047": [
+          -3.3,
+          4.9
+        ]
+      },
+      Shaco: {
+        boots: 3158,
+        "3111": [
+          3.2,
+          3.1
+        ],
+        "3047": [
+          1.6,
+          4.4
+        ]
+      },
+      Sivir: {
+        boots: 3006,
+        "3111": [
+          -2.1,
+          1.3
+        ],
+        "3047": [
+          -3.6,
+          5.4
+        ]
+      },
+      Smolder: {
+        boots: 3008,
+        "3111": [
+          0.4,
+          -2.7
+        ],
+        "3047": [
+          1.6,
+          2
+        ]
+      },
+      Sona: {
+        boots: 3009,
+        "3111": [
+          1.6,
+          1.4
+        ],
+        "3047": [
+          5.8,
+          5.4
+        ]
+      },
+      Soraka: {
+        boots: 3009,
+        "3111": [
+          0.5,
+          1
+        ],
+        "3047": [
+          4,
+          4.9
+        ]
+      },
+      Taliyah: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -1.8
+        ],
+        "3047": [
+          2.3,
+          3
+        ]
+      },
+      Talon: {
+        boots: 3009,
+        "3111": [
+          5,
+          4.9
+        ],
+        "3047": [
+          3.3,
+          5.1
+        ]
+      },
+      Teemo: {
+        boots: 3020,
+        "3111": [
+          -5.8,
+          1.2
+        ],
+        "3047": [
+          -3.4,
+          5.9
+        ]
+      },
+      Tristana: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -3.1
+        ],
+        "3047": [
+          1.1,
+          0.8
+        ]
+      },
+      Tryndamere: {
+        boots: 3006,
+        "3111": [
+          0.5,
+          3.5
+        ],
+        "3047": [
+          -3.5,
+          5
+        ]
+      },
+      TwistedFate: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -0.8
+        ],
+        "3047": [
+          2.9,
+          3.1
+        ]
+      },
+      Twitch: {
+        boots: 3008,
+        "3111": [
+          0.8,
+          -2.2
+        ],
+        "3047": [
+          2.2,
+          1.7
+        ]
+      },
+      Udyr: {
+        boots: 3020,
+        "3111": [
+          3.8,
+          5.2
+        ],
+        "3047": [
+          0.9,
+          5.2
+        ]
+      },
+      Varus: {
+        boots: 3006,
+        "3111": [
+          -0.4,
+          1.1
+        ],
+        "3047": [
+          -0.6,
+          5.4
+        ]
+      },
+      Velkoz: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -1.1
+        ],
+        "3047": [
+          2.1,
+          2.9
+        ]
+      },
+      Vex: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -0.6
+        ],
+        "3047": [
+          2.1,
+          3.7
+        ]
+      },
+      Vi: {
+        boots: 3008,
+        "3111": [
+          5.9,
+          0.7
+        ],
+        "3047": [
+          1.3,
+          1.3
+        ]
+      },
+      Viego: {
+        boots: 3008,
+        "3111": [
+          5.9,
+          0.7
+        ],
+        "3047": [
+          0.7,
+          0.8
+        ]
+      },
+      Viktor: {
+        boots: 3020,
+        "3111": [
+          -6.6,
+          1.1
+        ],
+        "3047": [
+          -4,
+          5.8
+        ]
+      },
+      Vladimir: {
+        boots: 3020,
+        "3111": [
+          -2.1,
+          3.3
+        ],
+        "3047": [
+          -3.1,
+          4.9
+        ]
+      },
+      Volibear: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          2.1
+        ],
+        "3047": [
+          1.6,
+          2.5
+        ]
+      },
+      Xayah: {
+        boots: 3008,
+        "3111": [
+          1.3,
+          -1.8
+        ],
+        "3047": [
+          1.6,
+          1.7
+        ]
+      },
+      Xerath: {
+        boots: 3020,
+        "3111": [
+          -7.4,
+          1.3
+        ],
+        "3047": [
+          -5.5,
+          5.3
+        ]
+      },
+      XinZhao: {
+        boots: 3008,
+        "3111": [
+          4.7,
+          1.4
+        ],
+        "3047": [
+          1.2,
+          1.4
+        ]
+      },
+      Yasuo: {
+        boots: 3008,
+        "3111": [
+          6.4,
+          2.1
+        ],
+        "3047": [
+          0.6,
+          0.9
+        ]
+      },
+      Yone: {
+        boots: 3008,
+        "3111": [
+          4.8,
+          1.3
+        ],
+        "3047": [
+          0.5,
+          0.5
+        ]
+      },
+      Yunara: {
+        boots: 3008,
+        "3111": [
+          -0.9,
+          -3.5
+        ],
+        "3047": [
+          0.6,
+          0.4
+        ]
+      },
+      Zed: {
+        boots: 3008,
+        "3111": [
+          3,
+          -2
+        ],
+        "3047": [
+          -0.2,
+          -0.8
+        ]
+      },
+      Zeri: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -3.9
+        ],
+        "3047": [
+          0.8,
+          0.4
+        ]
+      },
+      Ziggs: {
+        boots: 3020,
+        "3111": [
+          -6,
+          1.4
+        ],
+        "3047": [
+          -4.1,
+          5.1
+        ]
+      },
+      Zilean: {
+        boots: 3158,
+        "3111": [
+          -3.6,
+          0.4
+        ],
+        "3047": [
+          -1,
+          4.5
+        ]
+      },
+      Zoe: {
+        boots: 3008,
+        "3111": [
+          -0.7,
+          -1.5
+        ],
+        "3047": [
+          2,
+          2.1
+        ]
+      },
+      Zyra: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -2
+        ],
+        "3047": [
+          1.4,
+          1.7
+        ]
+      }
+    }
+  };
+
   // src/data/item-buy-slot.json
   var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
 
@@ -23178,7 +26681,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.69";
+  var ENGINE_VERSION = "1.4.74";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -23191,7 +26694,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
+    hpCounters: { source: "data", on: true, why: `Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team ("Vs high health": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'.` },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
@@ -23243,7 +26748,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Every converter augment has rows since the rules audit (2026-11-29, simNoise bar): Jeweled Gauntlet, ADAPt, EscAPADe, Purist - Caster, No Mana No Problem, Big Shot and Juiced too; adding those seven changed no path, because the holders-build-it-earlier check (augmentItemsEarly) decides first (research/rule-audit/converter_paths.ts). Champions without a simulator row keep the rule as before. Estimated." },
-    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Estimated." },
+    opensType: { source: "data", on: true, why: "A projected opening (simulator only, no real holders yet) of an item whose damage type the champion's build has none of (an AD item for an AP or tank build, an AP item for an AD one) counts only with a converter (ADAPt, escAPADe): Nico's rules, IE on mages only with ADAPt and Jeweled Gauntlet (2026-11-24) and Ethereal Weapon taking AP champions to Lich Bane, not on-hit (2026-11-29). 35 of the 218 wide openings broke them (BotRK on AP Ekko, Kassadin, Mordekaiser and Rumble with Ethereal Weapon; Infinity Edge on AP Malphite with Jeweled Gauntlet; Lich Bane on AD Trundle with Upgrade Sheen; Stormsurge on AD Ashe with Upgrade Stormsurge), found 2026-12-04 checking openings against the champion's own build lists." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Any other augment (Nico 2026-12-04: 'not sure if there's enough item variety when augments might adjust what to go'): every modeled augment was tried against every legendary of the champion's damage type (research/breakpoints/conv_breakpoints.py --augs wide), and the leads replayed in five-enemy fights scored by the role's weights with Critical Healing's test plus a stronger bar, since no real holders confirm them (with >= 5 pts, 8 for an item nobody builds, and the augment's own shift >= 4); where 50+ real holders of the augment don't build the item more it is left out, and without such holders the item must not already lead by more than 1 pt without the augment, the simulator's known overrating of rare items (Corki's Trinity Force led by 4 with no augment and 'opened' with Tank It Or Leave It) (research/breakpoints/wide_opens.py; 218 entries over 38 augments). These say 'Projected' on the card. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
@@ -23285,7 +26791,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentShift: { source: "data", on: true, why: "Every augment pulls items earlier/later and in/out of the build by how players who took it really build, vs the same champion's players without it (10-player archive lobbies, EB-shrunk so thin pairs barely move; data/augment-item-shift.json). Nico 2026-11-24: all augments change build and order." },
     augmentReplan: { source: "assumption", on: false, why: "Other augments switch the build style (style tags, the other 3-vote build changers, the class-wide fallback build). Off until measured like Draw Your Sword -> Death's Dance." },
     shieldAugments: { source: "assumption", on: true, why: "An enemy with Big Brain or Don't Change the Channel lights the champion's own 'Vs shields' items (Serpent's Fang: Shield Reaver cuts shields gained by 50% melee / 35% ranged and the current shield on the first hit; wiki Module:ItemData 2026-11-28). Nico approved 2026-11-25 (he asked for it); estimated: the archive can't confirm it (Serpent's builders vs an enemy Big Brain: win -22 +/- 15 pts, n 26). Needs the app to pass enemy augments." },
-    counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
+    counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
     lateBuys: { source: "game data", on: true, why: `Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only "players who take the augment buy it earlier" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: "void staff and ldr were recommended early or against teams with little resistances"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list.` },
@@ -23800,13 +27306,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var BURSTY = /* @__PURE__ */ new Set(["Burst", "Assassin"]);
   var CATCH = /* @__PURE__ */ new Set(["Catcher", "Vanguard"]);
   var ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075, 3033, 3123, 3165, 3916, 6609]);
+  var REACTIVE_ANTI_HEAL = /* @__PURE__ */ new Set([3076, 3075]);
   var SUSTAIN_ITEMS = /* @__PURE__ */ new Set([3072, 3153, 3074, 4633, 3146, 6610, 6673, 3065, 3083]);
   var SHIELD_AUGMENTS = { 1180: "Big Brain", 180: "Big Brain", 2131: "Don't Change the Channel" };
   var SHIELD_ITEMS = /* @__PURE__ */ new Set([6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156]);
   var PROVEN = [
     { when: "Vs magic damage", items: [2504, 3065, 3111], trigger: "magic" },
-    { when: "Vs auto attacks", items: "armor", trigger: "marksmen" }
+    { when: "Vs auto attacks", items: "armor", trigger: "marksmen" },
+    { when: "Vs high health", items: [3036, 6653], trigger: "health" }
   ];
+  var HP_ITEMS = /* @__PURE__ */ new Set([3153, 3036, 6653]);
   function triggers(k, fit, enemies) {
     const list = enemies.filter((e) => e.champ);
     const arch = (e) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
@@ -23823,12 +27332,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const n = (x, what) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
     const bigShields = RULES.shieldAugments.on ? [...new Set(list.flatMap((e) => (e.augments ?? []).map((a) => SHIELD_AUGMENTS[a]).filter(Boolean)))] : [];
     const shieldAug = bigShields.length ? `Enemy ${bigShields.join(" and ")}: Shield Reaver cuts the shield.` : "";
+    const hpSt = RULES.hpCounters.on ? enemyStats(list) : null;
+    const hpVal = hpSt ? Math.round(hpSt.got[0]) : 0, hpCut = hpSt ? Math.round(hpSt.usual[0] * BP.cut.hp) : 0;
+    const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
     const proven = {
       "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
       // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
       "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
       "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
-      ...shieldAug ? { "Vs shields": shieldAug } : {}
+      ...shieldAug ? { "Vs shields": shieldAug } : {},
+      "Vs high health": hpWhy
     };
     if (!RULES.countTriggers.on) return proven;
     return {
@@ -23847,6 +27360,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
   var MERCURY = 3111;
+  var STEELCAPS = 3047;
+  var BOOTS_COST = boots_tradeoff_default.champions;
+  function bootsCost(champ, id) {
+    const v = BOOTS_COST[keyIn(BOOTS_COST, champ) ?? ""]?.[String(id)];
+    return v ? v[0] : null;
+  }
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`, styleItems) {
     const own = champ?.situational ?? [];
@@ -23902,6 +27421,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (Array.isArray(it.augments))
         return { ...it, aug: true, why: it.augments.some((a) => has.has(Number(a))) ? it.why || it.when || "fits an augment you took" : "" };
       const id = itemId(it.icon);
+      if (RULES.hpCounters.on && it.when === "Vs tanks" && HP_ITEMS.has(id)) it = { ...it, when: "Vs high health" };
       let why = t[it.when ?? ""] || "";
       let proven = false;
       const kit = RULES.ccCounters.on && !!t["Vs heavy crowd control"] && (CC_ITEMS.has(id) || it.when === "Vs heavy crowd control");
@@ -24414,7 +27934,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   function situationLabel(when) {
     if (!when) return "";
     if (/^With /.test(when)) return "Augment";
-    const short = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit" };
+    const short = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit", "Vs high health": "Vs tanks" };
     return short[when] ?? when;
   }
   function startFor(champ, taken, gold, kinds) {
@@ -24573,15 +28093,32 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const bootIds = new Set(k?.boots ?? []);
     let slotRows = laterPicks(champ, owned, rules);
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
-    const opens = (i) => RULES.augmentOpens.on && taken.some((a) => {
-      const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)];
+    const pureType = (t) => t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";
+    const buildTypes = new Set([...champ0?.items ?? [], ...champ0?.rest ?? [], ...champ0?.full ?? []].map((it) => it?.icon ? pureType(k?.items?.[String(itemId(it.icon))] ?? []) : ""));
+    let tankyMemo;
+    const tanky = () => tankyMemo ?? (tankyMemo = (() => {
+      const st = enemyStats(game.enemies ?? []);
+      return !!st && Math.round(st.got[0]) >= Math.round(st.usual[0] * BP.cut.hp);
+    })());
+    const openOf = (a) => {
+      const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
+      if (!o || !RULES.opensType.on || !o.projected || TO_AP.has(a) || TO_AD.has(a)) return o;
+      const p = pureType(k?.items?.[String(o.item)] ?? []);
+      if (p && !buildTypes.has(p) && !(RULES.hpCounters.on && HP_ITEMS.has(o.item) && tanky())) {
+        applied("opensType");
+        return void 0;
+      }
+      return o;
+    };
+    const opens = (i) => taken.some((a) => {
+      const o = openOf(a);
       return !!o && [o.item, ...o.alts].includes(ownedId(i));
     });
     const augPulled = (i, but = []) => {
       const id = ownedId(i);
       const held = but.length ? taken.filter((a) => !but.includes(a) && !but.includes(a + 1e3) && !but.includes(a - 1e3)) : taken;
-      if (RULES.augmentOpens.on && held.some((a) => {
-        const o = AUGMENT_OPENS[String(a)]?.[champKey(game.champ)];
+      if (held.some((a) => {
+        const o = openOf(a);
         return !!o && [o.item, ...o.alts].includes(id);
       })) return true;
       if (RULES.destinyFirst.on && held.includes(WEAPON_OF_DESTINY) && champ0?.destiny && itemId(champ0.destiny.icon) === id) return true;
@@ -24923,8 +28460,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         converted.push({ item: it, by: a, does: cv.does });
         applied(CONVERTERS[String(a)] ? "converterItems" : "leanIn");
       }
+      const opensDoes = (a, o) => `${o.projected ? "Projected: " : ""}${CONVERTERS[String(a)]?.does ?? "Makes this item worth buying"}`;
       for (const a of taken) {
-        const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
+        const o = openOf(a);
         if (!o) continue;
         const ids = build.map((it2) => itemId(it2.icon));
         const vsAt = ids.findIndex((i) => ownedId(i) === ownedId(o.vs)), lateAt = ids.indexOf(o.item);
@@ -24939,7 +28477,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const claimed3 = new Set([...rushed, ...converted].map((r) => r.item));
           if (claimed3.has(build[vsAt]) || must.has(ids[vsAt])) continue;
           [build[vsAt], build[lateAt]] = [build[lateAt], build[vsAt]];
-          converted.push({ item: build[vsAt], by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+          converted.push({ item: build[vsAt], by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected });
           applied("augmentOpens");
           continue;
         }
@@ -24951,6 +28489,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const claimed2 = new Set([...rushed, ...converted].map((r) => r.item));
         const vs = build.findIndex((x) => itemId(x.icon) === o.vs && !owned.has(o.vs) && !claimed2.has(x) && !must.has(o.vs));
         const j = vs >= 0 ? vs : [...build.keys()].slice(0, coreLen).reverse().find((x) => !owned.has(itemId(build[x].icon)) && !bootIds.has(itemId(build[x].icon)) && !claimed2.has(build[x]) && !must.has(itemId(build[x].icon)));
+        const was = vs >= 0 ? build[vs] : void 0;
         if (j === void 0) {
           build.splice(Math.min(coreLen, build.length), 0, it);
           applied("mustCore");
@@ -24959,7 +28498,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           const [moved] = build.splice(j, 1, it);
           build.splice(Math.min(coreLen, build.length), 0, moved);
         }
-        converted.push({ item: it, by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+        converted.push({ item: it, by: a, does: opensDoes(a, o), at: o.slot, projected: !!o.projected, was });
         applied("augmentOpens");
       }
     }
@@ -25337,6 +28876,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
     if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
+    let bootsHeld = 0;
     for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x))]) {
       const id = itemId(it.icon);
       const ownedClash = [...owned].find((o) => rules.clash(o, id));
@@ -25350,7 +28890,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("kitFit");
         continue;
       }
-      if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
+      const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
+      if (bootsLoss) {
+        applied("bootsTradeoff");
+        bootsHeld = 1;
+      }
+      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
@@ -25372,8 +28917,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const marksmen = foes.filter((e) => arch2(e.champ).includes("Marksman")).length;
       if ((k.items[String(id)] ?? []).includes("armor") && marksmen >= 2) return `${marksmen} enemies are marksmen, so its armor counts now.`;
       const healers = foes.filter((e) => e.items.some((i) => SUSTAIN_ITEMS.has(base2(i)))).length;
-      const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i))));
-      if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally has anti-heal yet.`;
+      const allyCut = (game.allies ?? []).some((a) => (a.items ?? []).some((i) => ANTI_HEAL.has(base2(i)) && !REACTIVE_ANTI_HEAL.has(base2(i))));
+      if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return `${healers} enemies heal a lot and no ally applies anti-heal often yet.`;
       return "";
     };
     if (RULES.swapsInPath.on) {
@@ -25408,6 +28953,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
           if (at >= core0.size && last !== void 0 && last >= Math.max(0, ...path.map((p, j) => isOwned(p) ? j + 1 : 0))) at = last;
           if (at < core0.size) applied("counterInCore");
         }
+        const penAt = penWhy ? path.findIndex((p) => ownedId(itemId(p.icon)) === penNow?.id) : -1;
+        if (penAt >= 0 && at <= penAt) at = penAt + 1;
         path.splice(at, 0, item);
         swapAt.set(item, `${s.why}${answers ? ` ${answers}` : ""} Instead of ${s.replaces.name}.`);
         s.at = at;
@@ -25585,6 +29132,35 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       skills: sp.order,
       skillSplit: sp.split,
       breakpoints: bp,
+      opened: (() => {
+        const ids = new Set(path.map((it) => itemId(it.icon)));
+        const out = [];
+        for (const c of converted) {
+          const id = itemId(c.item.icon);
+          if (ids.has(id) && !out.some((o) => o.id === id)) out.push({ id, by: c.by, projected: !!c.projected });
+        }
+        return out;
+      })(),
+      // Up to two ranked options for the next item (Nico 2026-12-04: "show multiple item options for next item ranked by
+      // recommendation"): the planned item an augment's opening replaced, then its slot's own alternatives (laterPicks,
+      // the site's order), never one you own, one on the path or one that clashes with them.
+      nextAlts: (() => {
+        const n0 = next[0];
+        if (!n0) return [];
+        const id = itemId(n0.icon);
+        const ids = path.map((it) => itemId(it.icon));
+        const held = [...owned, ...ids.filter((i) => i !== id)];
+        const c = converted.find((x) => itemId(x.item.icon) === id);
+        const row = (slotRows ?? []).find((r) => itemId(r.it.icon) === id);
+        const out = [];
+        for (const x of [...c?.was ? [c.was] : [], ...row?.alts ?? []]) {
+          const xi = itemId(x.icon);
+          if (out.length >= 2 || xi === id || out.some((o) => itemId(o.icon) === xi) || owned.has(xi) || ids.includes(xi)) continue;
+          if (held.some((o) => rules.clash(o, xi))) continue;
+          out.push(x);
+        }
+        return out;
+      })(),
       slotCue: (() => {
         const c = slotCue(game, taken, path, champ?.destiny ? itemId(champ.destiny.icon) : null, k, augName);
         if (!c) return null;

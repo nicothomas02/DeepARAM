@@ -22,7 +22,8 @@ OPENS = os.path.join(ut.ROOT, "web/src/data/augment-opens.json")
 data = json.load(open(OPENS))
 AKEY = {v["id"]: k for k, v in ut.AUGS.items()}
 # augments whose entries another script tests its own way (crit_heal_opens.py: the augment's gain must beat the item's
-# whole lead without it, since the simulator overrates the item there): not rechecked here, kept as they are
+# whole lead without it, since the simulator overrates the item there): not rechecked here, kept as they are; so are
+# wide_opens.py's "projected" entries
 ELSEWHERE = {json.load(open(os.path.join(HERE, f)))["augment"] for f in ("crit_heal_opens.json",) if os.path.exists(os.path.join(HERE, f))}
 key = lambda n: re.sub("[^a-z]", "", n.lower())
 CHAMP = {key(n): (cid, n) for cid, n in ut.names.items()}
@@ -111,7 +112,7 @@ NICO_KEEP = {("gift_of_the_drowned", "garen")}
 
 if __name__ == "__main__":
     procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 4
-    entries = [(a, c, o) for a, v in data["augments"].items() for c, o in v.items() if c in CHAMP and int(a) in AKEY and int(a) not in ELSEWHERE]
+    entries = [(a, c, o) for a, v in data["augments"].items() for c, o in v.items() if c in CHAMP and int(a) in AKEY and int(a) not in ELSEWHERE and not o.get("projected")]
     out = os.path.join(HERE, "recheck_opens.jsonl")
     rows = []
     if "--reuse" in sys.argv:  # re-apply the keep rule to the last run's rows
@@ -136,6 +137,10 @@ if __name__ == "__main__":
     # augments another script decides with its own test (crit_heal_opens.py's Critical Healing) stay as they are
     for a, v in data["augments"].items():
         if int(a) in ELSEWHERE: keep[a] = v
+    # wide_opens.py's projected entries were tested its own way (the augment's own gain, crit_heal_opens.py's test)
+    for a, v in data["augments"].items():
+        for c, o in v.items():
+            if o.get("projected"): keep.setdefault(a, {}).setdefault(c, o)
     data["augments"] = keep
     data["about"] = ("Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win "
                      "with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only "

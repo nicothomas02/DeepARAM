@@ -39,6 +39,10 @@ for f in ("crit_heal_opens.json",):
     if os.path.exists(os.path.join(HERE, f)):
         x = json.load(open(os.path.join(HERE, f)))
         out[str(x["augment"])] = x["entries"]
+# wide_opens.py's projected entries (any augment, from the wide sweep) fill the augment/champion pairs nothing above has
+if os.path.exists(os.path.join(HERE, "wide_opens.json")):
+    for a, v in json.load(open(os.path.join(HERE, "wide_opens.json")))["entries"].items():
+        for c, o in v.items(): out[a].setdefault(c, o)
 print(json.dumps({"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment "
                   "and a clear win with it at that legendary decision (simulator, estimated; research/breakpoints/opens_rule.py). "
                   "Pairs real holders contradict are left out.", "contradicted": sorted([list(x) for x in contra]),

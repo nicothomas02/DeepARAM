@@ -451,7 +451,9 @@ int mayhem::cliMain(int argc, char** argv) {
             for (const auto& [k, e] : m) {
                 std::string roles;
                 for (size_t i = 0; i < e.roles.size(); ++i) roles += (i ? ", " : "") + jsonStr(e.roles[i]);
-                const std::string extra = (e.group.empty() ? "" : ", \"group\": " + jsonStr(e.group)) +
+                std::string groups;
+                for (size_t i = 0; i < e.groups.size(); ++i) groups += (i ? ", " : "") + jsonStr(e.groups[i]);
+                const std::string extra = (e.groups.empty() ? "" : ", \"groups\": [" + groups + "]") +
                                           (e.headliner.empty() ? "" : ", \"headliner\": " + jsonStr(e.headliner));
                 simio::printf("%s{\"key\": %s, \"id\": %d, \"name\": %s, \"slot\": %s, \"rarity\": %s, \"roles\": [%s], \"modeled\": %s%s}",
                             first ? "" : ", ", jsonStr(k).c_str(), e.id, jsonStr(e.name).c_str(), jsonStr(e.slot).c_str(),

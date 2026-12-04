@@ -1,6 +1,7 @@
 // build-engine.ts plan() (from `export function plan(` to the end of the file): the build path, Next, swaps, pointers,
 // tips and skill order for one moment of a game. One TS closure = one member function or lambda of PlanRun, which
 // holds the state the TS closures share; each TS block is one member function, in the TS order (see PORTING.md).
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
@@ -46,6 +47,8 @@ double or_num(double a, double b) { return (a != 0 && a == a) ? a : b; }
 /** Grievous Wounds items (TS ANTI_HEAL): Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon,
  * Oblivion Orb, Chempunk Chainsword. */
 const NumSet ANTI_HEAL{3076, 3075, 3033, 3123, 3165, 3916, 6609};
+/** TS REACTIVE_ANTI_HEAL: Bramble Vest and Thornmail wound only enemies who basic attack the holder. */
+const NumSet REACTIVE_ANTI_HEAL{3076, 3075};
 /** arr.includes(s) for a string */
 bool has_str(const Val& arr, std::string_view s) {
   for (const Val& x : each(arr)) if (x.is_str() && x.str() == s) return true;
@@ -190,6 +193,8 @@ struct Converted {
   Val does;
   Val at;  // undefined unless augmentOpens set it
   bool late = false;  // converterLater: after the core, not simulator-timed
+  bool projected = false;  // augmentOpens entry without real holders (wide_opens.py)
+  Val was;  // the planned item an augmentOpens entry replaced in place (nextAlts)
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -369,10 +374,39 @@ struct PlanRun {
   bool ult_gated(const Val& it) const {
     return sealed && it.get("icon").truthy() && !owned.has(iid(it)) && dead_kind(tags_of(it));
   }
-  bool opens(double i) const {
-    if (!rule("augmentOpens")) return false;
+  // an item a held augment opens on this champion (augmentOpens); opensType: a projected one of a damage type the
+  // champion's build has none of only with a converter (ADAPt, escAPADe)
+  static std::string pure_type(const Val& t) {
+    return has_str(t, "ad") && !has_str(t, "ap") ? "ad" : has_str(t, "ap") && !has_str(t, "ad") ? "ap" : "";
+  }
+  Val open_of(double a) {
+    const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
+    if (!o.truthy() || !rule("opensType") || !o.get("projected").truthy() || TO_AP.has(a) || TO_AD.has(a)) return o;
+    const std::string p = pure_type(tags(o.get("item").num()));
+    if (p.empty()) return o;
+    Arr l;
+    append(l, champ0.get("items"));
+    append(l, champ0.get("rest"));
+    append(l, champ0.get("full"));
+    for (const Val& it : l)
+      if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) return o;
+    // not restrictive (Nico 2026-12-04): a %-health item still opens when this game's enemy team passes its health
+    // breakpoint (hpCounters' cut), the case the simulator's opening is about
+    if (rule("hpCounters") && HP_ITEMS.has(o.get("item").num()) && tanky()) return o;
+    applied("opensType");
+    return Val();
+  }
+  int tankyMemo = -1;
+  bool tanky() {
+    if (tankyMemo < 0) {
+      const auto st = enemy_stats(js::coalesce(game.get("enemies"), Val::arr()));
+      tankyMemo = st && js::math_round(st->got[0]) >= js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num()) ? 1 : 0;
+    }
+    return tankyMemo == 1;
+  }
+  bool opens(double i) {
     for (double a : taken) {
-      const Val o = AUGMENT_OPENS().get(a).get(gkey);
+      const Val o = open_of(a);
       if (!o.truthy()) continue;
       // [o.item, ...o.alts].includes(ownedId(i))
       Arr c{o.get("item")};
@@ -382,21 +416,20 @@ struct PlanRun {
     return false;
   }
   // `but`: augments left out (swapKeepsPulled asks whether another augment calls for the item)
-  bool aug_pulled(double i, const Ids& but = {}) const {
+  bool aug_pulled(double i, const Ids& but = {}) {
     const double id = owned_id(i);
     Ids kept;
     if (!but.empty())
       for (double a : taken) if (!includes(but, a) && !includes(but, a + 1000) && !includes(but, a - 1000)) kept.push_back(a);
     const Ids& held = but.empty() ? taken : kept;
-    if (rule("augmentOpens"))
-      for (double a : held) {
-        const Val o = AUGMENT_OPENS().get(a).get(gkey);
-        if (!o.truthy()) continue;
-        // [o.item, ...o.alts].includes(id)
-        Arr c{o.get("item")};
-        append(c, o.get("alts"));
-        if (val_includes(Val(std::move(c)), id)) return true;
-      }
+    for (double a : held) {
+      const Val o = open_of(a);
+      if (!o.truthy()) continue;
+      // [o.item, ...o.alts].includes(id)
+      Arr c{o.get("item")};
+      append(c, o.get("alts"));
+      if (val_includes(Val(std::move(c)), id)) return true;
+    }
     if (rule("destinyFirst") && includes(held, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
     for (double a : held) {
       const Ids* q = quest_items(a);
@@ -1530,9 +1563,14 @@ void PlanRun::converters() {
     converted.push_back({it, a, cv.get("does"), Val()});
     applied(CONVERTERS().get(a).truthy() ? "converterItems" : "leanIn");
   }
+  // a projected opening (wide_opens.py: simulator only, no real holders yet) says so on the card
+  auto opens_does = [&](double a, const Val& o) {
+    const Val d = js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying"));
+    return o.get("projected").truthy() ? Val("Projected: " + d.str()) : d;
+  };
   // augmentOpens: an item a held augment opens takes the planned item's place where the simulator says it wins
   for (double a : taken) {
-    const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
+    const Val o = open_of(a);
     if (!o.truthy()) continue;
     Ids idl;
     for (const Val& it : build) idl.push_back(iid(it));
@@ -1580,7 +1618,7 @@ void PlanRun::converters() {
       const RefSet claimed = claimed_items();
       if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
       std::swap(build[*vsAt], build[*lateAt]);
-      converted.push_back({build[*vsAt], a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying")), o.get("slot")});
+      converted.push_back({build[*vsAt], a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy()});
       applied("augmentOpens");
       continue;
     }
@@ -1618,6 +1656,8 @@ void PlanRun::converters() {
     std::optional<size_t> j;
     if (vs >= 0) j = static_cast<size_t>(vs);
     else j = last_core_free(claimed);
+    // the planned item it replaces in place: the next item's first alternative (nextAlts)
+    const Val was = vs >= 0 ? build[static_cast<size_t>(vs)] : Val();
     // a core of must-haves only (Karthus): it joins right after the core, as a converter item does (mustCore)
     if (!j) {
       insert_after_core(it);
@@ -1627,7 +1667,7 @@ void PlanRun::converters() {
     } else {
       swap_out(*j, it);
     }
-    converted.push_back({it, a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying")), o.get("slot")});
+    converted.push_back({it, a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy(), was});
     applied("augmentOpens");
   }
 }
@@ -2364,6 +2404,7 @@ void PlanRun::swap_list() {
   Arr ordered;
   for (const Val& x : candidates) if (x.get("why").truthy() && boosted(x)) ordered.push_back(x);
   for (const Val& x : candidates) if (!boosted(x)) ordered.push_back(x);
+  double bootsHeld = 0;
   for (const Val& it : ordered) {
     const double id = iid(it);
     // never alongside an item you own that it can't be owned with
@@ -2401,7 +2442,16 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
-    if ((isAug || proven || kit) && swaps.size() < 2) {
+    // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
+    bool bootsLoss = false;
+    if (rule("bootsTradeoff") && !isAug && (id == MERCURY || id == STEELCAPS)) {
+      const Val& bc = data("boots-tradeoff").get("champions");
+      const Val v = bc.get(key_in_or(bc, gchamp)).get(js::num_str(id));
+      bootsLoss = v.truthy() && v.get(0).num() <= -1;
+    }
+    // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary
+    if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
+    if (!bootsLoss && (isAug || proven || kit) && swaps.size() + bootsHeld < 2) {
       Ids by;
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);
@@ -2459,10 +2509,10 @@ void PlanRun::swaps_in_path() {
     bool allyCut = false;
     for (const Val& a : each(game.get("allies"))) {
       for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
+        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
       if (allyCut) break;
     }
-    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally has anti-heal yet.";
+    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
     return "";
   };
   RefSet core0;
@@ -2520,6 +2570,11 @@ void PlanRun::swaps_in_path() {
       for (size_t j = 0; j < path.size(); ++j) if (is_owned(path[j])) ownedEnd = std::max(ownedEnd, static_cast<double>(j + 1));
       if (at >= static_cast<double>(core0.size()) && last >= 0 && last >= ownedEnd) at = last;
       if (at < static_cast<double>(core0.size())) applied("counterInCore");
+    }
+    // a pen item penSecond placed keeps its slot (the simulator's own test at that decision): a swap lands after it
+    if (!penWhy.empty()) {
+      for (size_t j = 0; j < path.size(); ++j)
+        if (num_eq(penNow.get("id"), owned_id(iid(path[j])))) { if (at <= static_cast<double>(j)) at = static_cast<double>(j + 1); break; }
     }
     insert_at(path, at, item);
     swapAt.set(item, sv(s.get("why")) + (answers.empty() ? "" : " " + answers) + " Instead of " + sv(rep.get("name")) + ".");
@@ -2977,6 +3032,48 @@ Val PlanRun::result() {
                       {"skills", sp.get("order")},
                       {"skillSplit", sp.get("split")},
                       {"breakpoints", bp}});
+  // opened: path items an augment you took put there, with that augment (the app rings them)
+  {
+    Arr opened;
+    std::vector<double> seen;
+    for (const auto& c : converted) {
+      const double id = iid(c.item);
+      bool inPath = false;
+      for (const Val& x : path) if (iid(x) == id) { inPath = true; break; }
+      if (!inPath || std::find(seen.begin(), seen.end(), id) != seen.end()) continue;
+      seen.push_back(id);
+      opened.push_back(Val::obj({{"id", Val(id)}, {"by", Val(c.by)}, {"projected", Val(c.projected)}}));
+    }
+    out.set("opened", Val(std::move(opened)));
+  }
+  // nextAlts: up to two ranked options for the next item (the opening's replaced item, then its slot's alternatives)
+  {
+    Arr alts;
+    if (!next.empty()) {
+      const double id = iid(next[0]);
+      std::vector<double> ids, held = owned.list();
+      for (const Val& x : path) ids.push_back(iid(x));
+      for (double i : ids) if (i != id) held.push_back(i);
+      std::vector<Val> list;
+      for (const auto& c : converted)
+        if (iid(c.item) == id) { if (c.was.truthy()) list.push_back(c.was); break; }
+      for (const Val& r : each(slotRows))
+        if (iid(r.get("it")) == id) { for (const Val& x : each(r.get("alts"))) list.push_back(x); break; }
+      std::vector<double> got;
+      for (const Val& x : list) {
+        const double xi = iid(x);
+        if (got.size() >= 2 || xi == id || std::find(got.begin(), got.end(), xi) != got.end() || owned.has(xi) ||
+            std::find(ids.begin(), ids.end(), xi) != ids.end())
+          continue;
+        bool cl = false;
+        for (double o : held) if (rules.clash(o, xi)) { cl = true; break; }
+        if (cl) continue;
+        got.push_back(xi);
+        alts.push_back(x);
+      }
+    }
+    out.set("nextAlts", Val(std::move(alts)));
+  }
   // slotCue is the literal's last property: its applied("slotFirst") comes after `rules: [...used]` was read
   Val cue = Val(nullptr);
   {

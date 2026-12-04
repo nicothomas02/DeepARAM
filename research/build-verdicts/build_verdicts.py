@@ -64,7 +64,9 @@ def pools():
 def items6(b):
     out = []
     for i in (b.get("boots") or [])[:1] + (b.get("core") or []) + (b.get("later") or []):
-        if ut.KEY.get(i) and i not in out: out.append(i)
+        # an item the game won't let you hold beside one already in the build (its own-only-one groups, e.g. Lord
+        # Dominik's after Serylda's, or Whispering Circlet beside its own Diadem of Songs) is skipped
+        if ut.KEY.get(i) and i not in out and not clash(out + [i], i): out.append(i)
     return out[:6]
 
 

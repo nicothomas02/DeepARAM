@@ -17,7 +17,7 @@ import pytest
 
 from sim_paths import DATA_DIR, PBE_DIR, SIM_DIR, VIEWER_DIR, load_json
 
-JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,seryldas",
+JINX_BUILD = ["--items", "berserkers,infinity_edge,botrk,lord_dominiks,runaans,phantom_dancer",
               "--augs", "deft,its_critical,mystic_punch,dual_wield"]
 AP_ITEMS = "sorcerers,ludens,rabadons,shadowflame,void_staff,zhonyas"
 DUMMIES = "fixed_target=1,until_death=0,enemy_damage_scale=0,cc_scale=0,dodge_chance=0"

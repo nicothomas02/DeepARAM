@@ -356,6 +356,24 @@ GROUPS = {"boots": "boots", "items": "legendary", "components": "component", "st
           "rewards": "reward", "transforms": "transformed"}
 
 
+def limit_groups(bin_doc, bins, ids):
+    """{item id: [group names]}: the item bin's ownership limits (an ItemGroup with mMaxGroupOwnable 1, keyed by its
+    path, named by its last part or its hash) that tie two or more of these items together. The shop enforces
+    them: you can own one Last Whisper item (Lord Dominik's, Mortal Reminder, Serylda's, Terminus, Black Cleaver),
+    one Lifeline item (Archangel's included), one Spellblade item, one Tear item..."""
+    members = {}
+    for iid in ids:
+        for g in (bins.get(iid) or {}).get("mItemGroups", []):
+            if (bin_doc.get(g) or {}).get("mMaxGroupOwnable") == 1:
+                members.setdefault(g.rsplit("/", 1)[-1], set()).add(iid)
+    out = {}
+    for name, m in sorted(members.items()):
+        if len(m) > 1:
+            for iid in m:
+                out.setdefault(iid, []).append(name)
+    return {iid: sorted(v) for iid, v in out.items()}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default=DEFAULT_CACHE)
@@ -364,10 +382,12 @@ def main():
     version = ".".join(meta["version"].split(".")[:2])
     sub = f"items/{version}"
     listing = {it["id"]: it for it in fetch(ITEM_LIST, args.cache, f"{sub}/items.json")}
-    bins = {v["itemID"]: v for v in fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json").values()
+    bin_doc = fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json")
+    bins = {v["itemID"]: v for v in bin_doc.values()
             if isinstance(v, dict) and v.get("__type") == "ItemData" and "itemID" in v}
     with open(os.path.join(DATA, "item_effects.json"), encoding="utf-8") as f:
         hand = json.load(f)
+    groups = limit_groups(bin_doc, bins, [int(i) for g in GROUPS for i in hand.get(g, {})])
     out, from_bin, changed = {}, 0, []
     for group, slot in GROUPS.items():
         for item_id, h in hand.get(group, {}).items():
@@ -401,8 +421,9 @@ def main():
                 "stats": stats,
                 "effects": effects,
                 "confidence": h.get("confidence", "approx" if h.get("effects") else "verified"),
-                # Items of one group (Last Whisper, Blight, Hydra, Lifeline) can't be bought together.
-                **({"group": h["group"]} if h.get("group") else {}),
+                # The bin's one-per-inventory groups (LastWhisper, VoidPen, CleaveItems, LifelineItems...): two
+                # items sharing one can't be held together.
+                **({"groups": groups[iid]} if groups.get(iid) else {}),
                 **({"note": h["note"]} if h.get("note") else {}),
             }
     doc = {"meta": {"game_version": version,

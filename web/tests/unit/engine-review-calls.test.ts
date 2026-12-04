@@ -609,8 +609,29 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     }
     // an ally's Morellonomicon already cuts the healing
     expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+    // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
+    expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
     E.RULES.counterInCore.on = false;
     try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
+  });
+  it("Mercury's Treads stays an option, not a swap, where it costs the champion damage even vs five mages (bootsTradeoff)", { timeout: 120000 }, async () => {
+    const { champs, picks, k, fit } = await get();
+    const foe = (champ: string) => ({ champ, items: [], level: 11 });
+    const mages = ["Lux", "Brand", "Syndra", "Annie", "Veigar"].map(foe);
+    const run = (champ: string) => {
+      const c = champs.find((x) => x.id === champ)!;
+      const out = E.plan({ champ: c, kinds: k, picks, fit, game: { champ, items: [], level: 11, t: 600, enemies: mages }, taken: [] });
+      return { swap: out.swaps.some((x) => E.itemId(x.item.icon) === 3111), pointer: out.pointers.some((x) => E.itemId(x.item.icon) === 3111), rules: out.rules };
+    };
+    // Xerath (Sorcerer's Shoes) loses 7% damage per fight with Mercury's; Aatrox (Gluttonous Greaves) gains 6%
+    expect(E.bootsCost("Xerath", 3111)!).toBeLessThan(-1);
+    expect(E.bootsCost("Aatrox", 3111)!).toBeGreaterThan(1);
+    const x = run("Xerath");
+    expect(x.swap).toBe(false);
+    expect(x.rules).toContain("bootsTradeoff");
+    expect(run("Aatrox").swap).toBe(true);
+    E.RULES.bootsTradeoff.on = false;
+    try { expect(run("Xerath").swap).toBe(true); } finally { E.RULES.bootsTradeoff.on = true; }
   });
   it("a mixed-kind verdict of false needs a contradiction, not a missing proof", () => {
     const p = E.AUGMENT_ITEMS.find((x) => x.augment === ARMORED && x.item === THORNMAIL)!;

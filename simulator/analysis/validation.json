@@ -1,28 +1,28 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.665,
+  "rho": 0.664,
   "n": 173,
   "ci95": [
-   0.551,
-   0.752
+   0.55,
+   0.751
   ]
  },
  "taken_vs_tank_share": {
-  "rho": 0.865,
+  "rho": 0.866,
   "n": 173,
   "ci95": [
-   0.81,
-   0.901
+   0.811,
+   0.902
   ]
  },
  "role_adjusted": {
   "spearman": {
-   "rho": 0.674,
+   "rho": 0.673,
    "n": 173,
    "ci95": [
-    0.561,
-    0.76
+    0.559,
+    0.759
    ]
   },
   "r2_log": 0.732,
@@ -50,7 +50,7 @@
    },
    {
     "n": 34,
-    "predicted": 20.0,
+    "predicted": 19.99,
     "real": 20.34,
     "real_ci95": [
      19.77,
@@ -94,11 +94,11 @@
    "role": "assassin",
    "n": 17,
    "within": {
-    "rho": 0.449,
+    "rho": 0.484,
     "n": 17,
     "ci95": [
-     -0.037,
-     0.809
+     -0.009,
+     0.829
     ]
    },
    "raw_bias": 0.11,
@@ -109,14 +109,14 @@
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.305,
+    "rho": 0.304,
     "n": 50,
     "ci95": [
-     -0.005,
+     -0.007,
      0.556
     ]
    },
-   "raw_bias": 0.098,
+   "raw_bias": 0.099,
    "raw_bias_se": 0.038,
    "resid_sd": 0.103
   },
@@ -124,14 +124,14 @@
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.432,
+    "rho": 0.431,
     "n": 35,
     "ci95": [
-     0.103,
+     0.099,
      0.697
     ]
    },
-   "raw_bias": -0.02,
+   "raw_bias": -0.019,
    "raw_bias_se": 0.039,
    "resid_sd": 0.115
   },
@@ -139,14 +139,14 @@
    "role": "marksman",
    "n": 29,
    "within": {
-    "rho": -0.024,
+    "rho": -0.027,
     "n": 29,
     "ci95": [
-     -0.425,
-     0.405
+     -0.428,
+     0.396
     ]
    },
-   "raw_bias": 0.208,
+   "raw_bias": 0.205,
    "raw_bias_se": 0.063,
    "resid_sd": 0.101
   },
@@ -161,7 +161,7 @@
      0.901
     ]
    },
-   "raw_bias": -0.317,
+   "raw_bias": -0.316,
    "raw_bias_se": 0.095,
    "resid_sd": 0.247
   },
@@ -188,7 +188,7 @@
    "residual": 0.4,
    "factor": 1.49,
    "real_share": 17.9,
-   "sim_dps": 300
+   "sim_dps": 301
   },
   {
    "champion": "Thresh",
@@ -241,7 +241,7 @@
   {
    "champion": "Sona",
    "role": "support",
-   "residual": 0.22,
+   "residual": 0.21,
    "factor": 1.24,
    "real_share": 11.0,
    "sim_dps": 92
@@ -250,7 +250,7 @@
    "champion": "Rumble",
    "role": "fighter",
    "residual": 0.21,
-   "factor": 1.24,
+   "factor": 1.23,
    "real_share": 24.1,
    "sim_dps": 481
   },
@@ -302,7 +302,7 @@
    "residual": -0.31,
    "factor": 0.74,
    "real_share": 13.2,
-   "sim_dps": 331
+   "sim_dps": 330
   },
   {
    "champion": "Braum",
@@ -355,7 +355,7 @@
   "Amumu": 0.86,
   "Anivia": 0.9,
   "Annie": 0.9,
-  "Aphelios": 1.16,
+  "Aphelios": 1.15,
   "Ashe": 1.07,
   "AurelionSol": 1.07,
   "Aurora": 1.13,
@@ -374,7 +374,7 @@
   "Darius": 0.98,
   "Diana": 1.01,
   "DrMundo": 1.04,
-  "Draven": 1.03,
+  "Draven": 1.02,
   "Ekko": 1.03,
   "Elise": 1.02,
   "Evelynn": 1.09,
@@ -399,7 +399,7 @@
   "JarvanIV": 0.85,
   "Jax": 0.99,
   "Jayce": 0.99,
-  "Jhin": 0.97,
+  "Jhin": 0.96,
   "Jinx": 0.97,
   "KSante": 1.04,
   "Kaisa": 0.98,
@@ -412,7 +412,7 @@
   "Kayn": 1.13,
   "Kennen": 0.99,
   "Khazix": 1.01,
-  "Kindred": 0.96,
+  "Kindred": 0.95,
   "Kled": 0.95,
   "KogMaw": 1.07,
   "Leblanc": 0.89,
@@ -459,11 +459,11 @@
   "Renekton": 0.99,
   "Rengar": 0.97,
   "Riven": 0.88,
-  "Rumble": 1.24,
+  "Rumble": 1.23,
   "Ryze": 1.06,
   "Samira": 1.13,
   "Sejuani": 1.11,
-  "Senna": 1.16,
+  "Senna": 1.17,
   "Seraphine": 1.34,
   "Sett": 1.08,
   "Shaco": 0.88,
@@ -493,7 +493,7 @@
   "Udyr": 1.06,
   "Urgot": 0.97,
   "Varus": 1.0,
-  "Vayne": 0.91,
+  "Vayne": 0.9,
   "Veigar": 0.87,
   "Velkoz": 1.06,
   "Vex": 1.09,
@@ -514,7 +514,7 @@
   "Zaahen": 1.1,
   "Zac": 1.02,
   "Zed": 1.0,
-  "Zeri": 1.07,
+  "Zeri": 1.09,
   "Ziggs": 0.97,
   "Zilean": 1.1,
   "Zoe": 0.96,
@@ -751,13 +751,13 @@
   }
  ],
  "history_current": {
-  "spearman": 0.665,
+  "spearman": 0.664,
   "ci95": [
-   0.551,
-   0.752
+   0.55,
+   0.751
   ],
-  "role_adjusted": 0.674,
-  "taken": 0.865,
+  "role_adjusted": 0.673,
+  "taken": 0.866,
   "n": 173
  }
 }
