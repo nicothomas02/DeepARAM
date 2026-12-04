@@ -26824,11 +26824,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     if (slotRows && RULES.itemLimits.on) applied("itemLimits");
     const pureType = (t) => t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";
     const buildTypes = new Set([...champ0?.items ?? [], ...champ0?.rest ?? [], ...champ0?.full ?? []].map((it) => it?.icon ? pureType(k?.items?.[String(itemId(it.icon))] ?? []) : ""));
+    let tankyMemo;
+    const tanky = () => tankyMemo ?? (tankyMemo = (() => {
+      const st = enemyStats(game.enemies ?? []);
+      return !!st && Math.round(st.got[0]) >= Math.round(st.usual[0] * BP.cut.hp);
+    })());
     const openOf = (a) => {
       const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
       if (!o || !RULES.opensType.on || !o.projected || TO_AP.has(a) || TO_AD.has(a)) return o;
       const p = pureType(k?.items?.[String(o.item)] ?? []);
-      if (p && !buildTypes.has(p)) {
+      if (p && !buildTypes.has(p) && !(RULES.hpCounters.on && HP_ITEMS.has(o.item) && tanky())) {
         applied("opensType");
         return void 0;
       }
@@ -27914,7 +27919,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "8cf114ad9705";
+  var hash = "27927c381704";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

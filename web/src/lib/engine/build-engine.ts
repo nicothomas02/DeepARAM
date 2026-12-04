@@ -2180,12 +2180,16 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   // champion's build has none of only with a converter
   const pureType = (t: string[]) => (t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "");
   const buildTypes = new Set([...(champ0?.items ?? []), ...(champ0?.rest ?? []), ...(champ0?.full ?? [])].map((it) => (it?.icon ? pureType(k?.items?.[String(itemId(it.icon))] ?? []) : "")));
+  let tankyMemo: boolean | undefined;
+  const tanky = () => (tankyMemo ??= (() => { const st = enemyStats(game.enemies ?? []); return !!st && Math.round(st.got[0]) >= Math.round(st.usual[0] * BP.cut.hp); })());
   const openOf = (a: number) => {
     const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : undefined;
     // a damage-type converter (ADAPt: AD to AP, escAPADe: AP to AD) makes the other type fit
     if (!o || !RULES.opensType.on || !o.projected || TO_AP.has(a) || TO_AD.has(a)) return o;
     const p = pureType(k?.items?.[String(o.item)] ?? []);
-    if (p && !buildTypes.has(p)) { applied("opensType"); return undefined; }
+    // not restrictive (Nico 2026-12-04): a %-health item still opens when this game's enemy team passes its health
+    // breakpoint (hpCounters' cut), the case the simulator's opening is about
+    if (p && !buildTypes.has(p) && !(RULES.hpCounters.on && HP_ITEMS.has(o.item) && tanky())) { applied("opensType"); return undefined; }
     return o;
   };
   const opens = (i: number) => taken.some((a) => { const o = openOf(a); return !!o && [o.item, ...o.alts].includes(ownedId(i)); });

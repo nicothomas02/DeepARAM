@@ -88,8 +88,6 @@ const std::vector<Proven>& PROVEN() {
   return p;
 }
 const NumSet CC_ITEMS{3111, 3140, 3139, 6035};
-/** %-health items filed "Vs tanks" by their shop text: they answer a high-health team (hpCounters). */
-const NumSet HP_ITEMS{3153, 3036, 6653};
 /** BUILD_CHANGERS[id] (nullptr when none). */
 const std::vector<std::string>* build_changers(double id) {
   static const NumMap<std::vector<std::string>> m = [] {

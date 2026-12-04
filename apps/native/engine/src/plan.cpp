@@ -388,8 +388,19 @@ struct PlanRun {
     append(l, champ0.get("full"));
     for (const Val& it : l)
       if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) return o;
+    // not restrictive (Nico 2026-12-04): a %-health item still opens when this game's enemy team passes its health
+    // breakpoint (hpCounters' cut), the case the simulator's opening is about
+    if (rule("hpCounters") && HP_ITEMS.has(o.get("item").num()) && tanky()) return o;
     applied("opensType");
     return Val();
+  }
+  int tankyMemo = -1;
+  bool tanky() {
+    if (tankyMemo < 0) {
+      const auto st = enemy_stats(js::coalesce(game.get("enemies"), Val::arr()));
+      tankyMemo = st && js::math_round(st->got[0]) >= js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num()) ? 1 : 0;
+    }
+    return tankyMemo == 1;
   }
   bool opens(double i) {
     for (double a : taken) {

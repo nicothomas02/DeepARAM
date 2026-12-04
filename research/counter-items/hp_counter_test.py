@@ -152,7 +152,7 @@ for r in rows:
         dec.append({"r": r, "s": s, "t": t, "i": i, "after": after, "before": before, "wp": r["winp"][m0], "hp": r["hp"][m0]})
 print("decisions", len(dec), file=sys.stderr)
 
-SETS = {"Blade of the Ruined King": {3153}, "Liandry's Torment": {6653}, "Lord Dominik's Regards": {3036}, "placebo: Infinity Edge": {3031}}
+SETS = {"Blade of the Ruined King": {3153}, "Liandry's Torment": {6653}, "Lord Dominik's Regards": {3036}, "Blackfire Torch": {2503}, "Black Cleaver": {3071}, "Terminus": {3302}, "placebo: Infinity Edge": {3031}}
 
 def effects(items, how):
     """Per bucket: list of (game, treated - matched mean) for after and before."""
