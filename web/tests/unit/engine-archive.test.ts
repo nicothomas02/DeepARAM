@@ -5,6 +5,7 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, itemId, itemRules, ownedId, RULES, type Fit, type Kinds, type OverlayChamp, type Picks, type GameState } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Real-game replay (2026-11-28): ENGINE_ARCHIVE_STEPS points at a JSON list of game states rebuilt from archived games
 // (the private archive's tools/replay/engine_steps.py: every player's items, level, allies and enemies each few minutes, augments
@@ -17,8 +18,8 @@ type Raw = { g: number; champ: string; taken: number[]; game: GameState };
 
 describe.skipIf(!FILE)("engine on real archived games", () => {
   it("keeps every promise on real inventories", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as Fit;
     const byId = new Map(champs.map((c) => [c.id.toLowerCase(), c]));
     const raw = (JSON.parse(readFileSync(FILE!, "utf8")) as Raw[]).filter((_, i) => i % EVERY === 0);
     const tears = new Set([3003, 3004, 3119, 2526]);
