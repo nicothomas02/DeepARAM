@@ -259,10 +259,12 @@ export type ChampionPage = {
   builds: BuildOption[];
   /** Components to rush for the best core's first item. */
   rush: number[];
-  /** The champion page card's Recommended path (best DeepScore core, Nico 2026-12-04) when it differs from core[0],
-   *  which the card then shows as Most popular; its own start, situational items, rush and augment swaps. */
-  /** The card's core before its play-rate balance swaps (coreSwaps), as players build it; null when no swap applied. */
+  /** The card's core before its play-rate balance swaps (coreSwaps), as players build it; null when no swap applied.
+   *  The champion page's Most popular tab. */
   popular: ItemRow | null;
+  /** The champion page card's Recommended path (Nico 2026-12-04: "default page should be deep recommended"): the
+   *  balanced core[0], or a core that beats it on DeepScore; null when it would match Most popular. Its own start,
+   *  situational items, rush and augment swaps. */
   recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
@@ -780,17 +782,21 @@ export function championPage(alias: string): ChampionPage | null {
   // instead of The Collector's core (57). Null when both paths hold the same six items.
   // Worked out only when read (the champion page): the apps' feeds and most callers never need it.
   const recommendedOf = (): ItemRow | null => {
-    const c = bootsFor(scoredCore)[0];
-    if (!c || !core[0]) return null;
-    // Only a core that scores higher than the card's own (as a core: the card's row can carry its full build's score).
+    if (!core[0]) return null;
+    // One source with the apps (app thread, PR 1054): Recommended starts from the balanced card core (core[0], with
+    // its card slot swaps) and is replaced only by a core that beats it on DeepScore (as a core: the card's row can
+    // carry its full build's score). Most popular shows the unswapped core (popular).
     const key = (r: ItemRow) => r.items.filter((i) => !isBoots(i)).map(boughtForm).sort().join();
-    const cardKey = key(withBootsCore[0] ?? core[0]);
-    const cardScore = scoredCore.find((r) => key(r) === cardKey)?.deepScore ?? core[0].deepScore ?? 0;
-    if ((c.deepScore ?? 0) <= cardScore) return null;
+    const own = scoredCore.find((r) => key(r) === key(core[0]));
+    const cardScore = own?.deepScore ?? core[0].deepScore ?? 0;
+    const balanced = popular ? { ...core[0], ...(own ? { deepScore: own.deepScore, winRate: own.winRate, pickRate: own.pickRate, games: own.games } : {}) } : null;
+    const c = bootsFor(scoredCore)[0];
+    if (!c || (c.deepScore ?? 0) <= cardScore) return balanced;
     const row = finish(c, [], RECOMMENDED_MIN_PICK);
     const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
-    return six(row) === six(core[0]) ? null : row;
+    return six(row) === six(core[0]) ? balanced : row;
   };
+
   const startingRows = core[0]
     ? [startFollowed, () => true]
         .flatMap((tier) => [fitsFirst(core[0]), fits(core[0]), () => true].map((ok) => (r: ItemRow) => tier(r) && ok(r)))

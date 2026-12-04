@@ -311,6 +311,15 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
     expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
   });
+  it("Most popular shows the core as players build it; Recommended the balanced one the apps use, or a better core", () => {
+    // Xayah (2026-12-04): players build The Collector, the card slot swaps put Yun Tal in its place (PR 1054)
+    const p = championPage("Xayah")!;
+    expect(p.popular?.items.map((i) => i % 10000)).toContain(6676); // The Collector
+    const rec = p.recommended!.core.items.map((i) => i % 10000);
+    expect(rec).not.toContain(6676);
+    expect(rec).toContain(3032); // Yun Tal Wildarrows
+    expect(p.recommended!.core.deepScore ?? 0).toBeGreaterThanOrEqual(p.popular?.deepScore ?? 0);
+  });
   it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
     for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
       const rec = championPage(a)?.recommended;

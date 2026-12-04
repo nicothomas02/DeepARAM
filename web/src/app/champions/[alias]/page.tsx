@@ -1061,9 +1061,10 @@ export default async function ChampionPage({
           {(() => {
             // Recommended first, then Most popular, then the champion's other build styles (Nico 2026-12-04: "default
             // page should be deep recommended", "a tab to show most popular", "include the other builds too").
-            // p.recommended is the best DeepScore path when it differs from the usual card path (core[0]), which then
-            // becomes the Most popular tab.
+            // p.recommended is the balanced card core (core[0], as the apps show it) or a core that beats it on DeepScore;
+            // Most popular is the core as players build it (p.popular, before the balance swaps), else core[0].
             const rec = p.recommended;
+            const popularOf = (c: typeof bestCore) => (rec && p.popular && c === p.core[0] ? p.popular : c);
             const multi = p.builds.length > 1;
             const augs0 = multi ? styleAugs(p.builds[0].augments) : pickRows;
             const skill0 = multi ? (p.builds[0].skills[0] ?? bestSkill) : glanceSkill;
@@ -1081,7 +1082,7 @@ export default async function ChampionPage({
               badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
               share:
                 i === 0 && rec
-                  ? `DeepScore ${b.core.deepScore ?? b.deepScore}`
+                  ? `DeepScore ${popularOf(b.core).deepScore ?? b.deepScore}`
                   : b.niche
                     ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
                     : `${pct(b.share)} · DeepScore ${b.deepScore}`,
@@ -1090,19 +1091,20 @@ export default async function ChampionPage({
                 styleAugs(b.augments),
                 b.skills[0] ?? bestSkill,
                 <>
-                  {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
+                  {buildPlan(i === 0 ? popularOf(b.core) : b.core, b.situational, b.rush, b.augmentSwaps, i)}
                   {b.archmage && archmageTile(b.archmage)}
                 </>,
                 true,
               ),
             }));
             if (multi) return <StyleTabs whole param="build" tabs={recTab ? [recTab, ...styleTabs] : styleTabs} />;
-            const plain = cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false);
+            const plainCore = bestCore && popularOf(bestCore);
+            const plain = cardTiles(bestStart, pickRows, glanceSkill, plainCore && buildPlan(plainCore, p.situational, p.rush, p.augmentSwaps), false);
             return recTab && bestCore ? (
               <StyleTabs
                 whole
                 param="build"
-                tabs={[recTab, { key: "popular", label: "Most popular", style: p.coreStyle, share: `DeepScore ${bestCore.deepScore ?? "–"}`, panel: plain }]}
+                tabs={[recTab, { key: "popular", label: "Most popular", style: p.coreStyle, share: `DeepScore ${plainCore?.deepScore ?? "–"}`, panel: plain }]}
               />
             ) : (
               plain
