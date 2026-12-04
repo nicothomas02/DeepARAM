@@ -35,12 +35,13 @@ import { FIRST_BUYS, LATE_BUYS, lateBuyOrder } from "./first-buys";
 import { COMBO_CAP, COMBO_ODDS } from "./combo";
 import breakpointData from "../../data/breakpoints.json";
 import penBreakpointData from "../../data/pen-breakpoints.json";
+import bootsTradeoffData from "../../data/boots-tradeoff.json";
 import BUY_SLOT_DATA from "../../data/item-buy-slot.json";
 const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.73";
+export const ENGINE_VERSION = "1.4.74";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -69,6 +70,7 @@ export const RULES: Record<string, Rule> = {
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
   hpCounters: { source: "data", on: true, why: "Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team (\"Vs high health\": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'." },
   provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+  bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
   mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
   augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
@@ -1145,6 +1147,14 @@ const VOW_OWNERS = new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Ca
 /** Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn. */
 export const CC_ITEMS = new Set([3111, 3140, 3139, 6035]);
 const MERCURY = 3111;
+const STEELCAPS = 3047;
+const BOOTS_COST = (bootsTradeoffData as unknown as { champions: Record<string, Record<string, unknown>> }).champions;
+/** bootsTradeoff: damage per fight change (%) when these defensive boots replace the champion's own boots against a whole
+ *  team of the damage type they answer (boots-tradeoff.json); null where not measured. */
+export function bootsCost(champ: string, id: number): number | null {
+  const v = BOOTS_COST[keyIn(BOOTS_COST, champ) ?? ""]?.[String(id)] as number[] | undefined;
+  return v ? v[0] : null;
+}
 /** Fortified, Mystic Guard, Steadfaster Presence: what each multiplies. */
 export const RESIST_AUGMENTS: Record<number, string[]> = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
 
@@ -3070,6 +3080,7 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
   const boosted = (x: LitItem) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
   const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
   if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
+  let bootsHeld = 0;
   for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x))]) {
     const id = itemId(it.icon);
     // never alongside an item you own that it can't be owned with
@@ -3088,7 +3099,12 @@ export function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky,
     if (it.aug && RULES.questItems.on && taken.some((a) => QUEST_ITEMS[a]?.includes(ownedId(id))) && !questLive.has(ownedId(id))) continue;
     // an augment's swap must fit the kit too (kitFit: Manamune with ADAPt on Katarina, who has no mana)
     if (it.aug && !it.proven && !it.kit && !kitFit(id)) { applied("kitFit"); continue; }
-    if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
+    // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
+    const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
+    // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary,
+    // which costs more damage than the boots did (archive 12-04: Kaenic for Shadowflame on Brand)
+    if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
+    if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
       const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, (it as Situational).augments ?? []);
       if (r) claimed.add(r);
       swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });

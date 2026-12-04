@@ -116,6 +116,7 @@ var DeepEngine = (() => {
     augmentConflict: () => augmentConflict,
     augmentItemWhy: () => augmentItemWhy,
     bhBar: () => bhBar,
+    bootsCost: () => bootsCost,
     breakpoints: () => breakpoints,
     buyNow: () => buyNow,
     cardBuyOrder: () => cardBuyOrder,
@@ -25408,6 +25409,1267 @@ than usual (Nico 2026-11-25, "use the simulator's math to find breakpoints, e.g.
     }
   };
 
+  // src/data/boots-tradeoff.json
+  var boots_tradeoff_default = {
+    about: "Defensive boots vs the champion's own boots (research/counter-items/boots_tradeoff.py): per champion, its own boots' id, then per defensive boots id [change in damage per fight %, change in time alive %] against a whole team of the damage type they answer. The engine's bootsTradeoff rule reads the damage change.",
+    champions: {
+      Aatrox: {
+        boots: 3008,
+        "3111": [
+          5.6,
+          1.9
+        ],
+        "3047": [
+          0.3,
+          -0.8
+        ]
+      },
+      Ahri: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -2.7
+        ],
+        "3047": [
+          1.9,
+          2.2
+        ]
+      },
+      Akali: {
+        boots: 3020,
+        "3111": [
+          -3.1,
+          4.4
+        ],
+        "3047": [
+          -3.8,
+          4.5
+        ]
+      },
+      Akshan: {
+        boots: 3008,
+        "3111": [
+          0.3,
+          -2.1
+        ],
+        "3047": [
+          1.8,
+          1.6
+        ]
+      },
+      Ambessa: {
+        boots: 3008,
+        "3111": [
+          4.5,
+          2.4
+        ],
+        "3047": [
+          1.2,
+          0.8
+        ]
+      },
+      Anivia: {
+        boots: 3020,
+        "3111": [
+          -5.5,
+          0.8
+        ],
+        "3047": [
+          -1.5,
+          4.5
+        ]
+      },
+      Aphelios: {
+        boots: 3008,
+        "3111": [
+          -0.5,
+          -2.1
+        ],
+        "3047": [
+          2.1,
+          2.1
+        ]
+      },
+      AurelionSol: {
+        boots: 3008,
+        "3111": [
+          0.6,
+          -2.6
+        ],
+        "3047": [
+          1.7,
+          1.6
+        ]
+      },
+      Aurora: {
+        boots: 3008,
+        "3111": [
+          0,
+          -2
+        ],
+        "3047": [
+          2,
+          2.2
+        ]
+      },
+      Azir: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -2
+        ],
+        "3047": [
+          1.2,
+          1.5
+        ]
+      },
+      Bard: {
+        boots: 3020,
+        "3111": [
+          -4.9,
+          1
+        ],
+        "3047": [
+          -2.7,
+          5.1
+        ]
+      },
+      Briar: {
+        boots: 3008,
+        "3111": [
+          6.1,
+          2.4
+        ],
+        "3047": [
+          1.3,
+          1.8
+        ]
+      },
+      Camille: {
+        boots: 3008,
+        "3111": [
+          3.2,
+          -0.8
+        ],
+        "3047": [
+          -0.3,
+          -0.6
+        ]
+      },
+      Cassiopeia: {
+        boots: 3020,
+        "3111": [
+          -3.9,
+          1.4
+        ],
+        "3047": [
+          -1.5,
+          5.4
+        ]
+      },
+      Corki: {
+        boots: 3008,
+        "3111": [
+          0.4,
+          -4.1
+        ],
+        "3047": [
+          0.4,
+          0.1
+        ]
+      },
+      Draven: {
+        boots: 3008,
+        "3111": [
+          0.7,
+          -3.2
+        ],
+        "3047": [
+          1.3,
+          0.8
+        ]
+      },
+      Ekko: {
+        boots: 3008,
+        "3111": [
+          2.9,
+          1.2
+        ],
+        "3047": [
+          2.4,
+          2.4
+        ]
+      },
+      Elise: {
+        boots: 3020,
+        "3111": [
+          -7,
+          1.2
+        ],
+        "3047": [
+          -4.5,
+          5.3
+        ]
+      },
+      Evelynn: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -0.3
+        ],
+        "3047": [
+          0.5,
+          0.5
+        ]
+      },
+      FiddleSticks: {
+        boots: 3008,
+        "3111": [
+          -1.6,
+          -4.3
+        ],
+        "3047": [
+          1.1,
+          0.5
+        ]
+      },
+      Fiora: {
+        boots: 3008,
+        "3111": [
+          5,
+          1.3
+        ],
+        "3047": [
+          1.6,
+          1.2
+        ]
+      },
+      Fizz: {
+        boots: 3008,
+        "3111": [
+          1.6,
+          -0.8
+        ],
+        "3047": [
+          0.3,
+          -0.3
+        ]
+      },
+      Gangplank: {
+        boots: 3008,
+        "3111": [
+          5.1,
+          0.8
+        ],
+        "3047": [
+          1.1,
+          1.3
+        ]
+      },
+      Garen: {
+        boots: 3006,
+        "3111": [
+          10.8,
+          4.6
+        ],
+        "3047": [
+          1.1,
+          4.1
+        ]
+      },
+      Gragas: {
+        boots: 3020,
+        "3111": [
+          -5.9,
+          3.6
+        ],
+        "3047": [
+          -5.5,
+          4.8
+        ]
+      },
+      Graves: {
+        boots: 3008,
+        "3111": [
+          1.3,
+          -3.4
+        ],
+        "3047": [
+          0.7,
+          0.3
+        ]
+      },
+      Gwen: {
+        boots: 3008,
+        "3111": [
+          5.5,
+          1.4
+        ],
+        "3047": [
+          1.1,
+          1.2
+        ]
+      },
+      Hecarim: {
+        boots: 3008,
+        "3111": [
+          6.7,
+          0.6
+        ],
+        "3047": [
+          0.1,
+          -0.1
+        ]
+      },
+      Heimerdinger: {
+        boots: 3008,
+        "3111": [
+          -1.1,
+          -2.2
+        ],
+        "3047": [
+          1.5,
+          1.9
+        ]
+      },
+      Hwei: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -2.8
+        ],
+        "3047": [
+          1.5,
+          1.4
+        ]
+      },
+      Illaoi: {
+        boots: 3008,
+        "3111": [
+          4.2,
+          1.5
+        ],
+        "3047": [
+          1.5,
+          1.9
+        ]
+      },
+      Ivern: {
+        boots: 3009,
+        "3111": [
+          2.6,
+          1.3
+        ],
+        "3047": [
+          4.5,
+          4.5
+        ]
+      },
+      Janna: {
+        boots: 3009,
+        "3111": [
+          0.9,
+          1
+        ],
+        "3047": [
+          3,
+          4.8
+        ]
+      },
+      Jayce: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -1.8
+        ],
+        "3047": [
+          0.9,
+          0.5
+        ]
+      },
+      Jhin: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -4.2
+        ],
+        "3047": [
+          0.4,
+          0.1
+        ]
+      },
+      Kaisa: {
+        boots: 3020,
+        "3111": [
+          -2.7,
+          0.8
+        ],
+        "3047": [
+          -1.7,
+          5
+        ]
+      },
+      Kalista: {
+        boots: 3008,
+        "3111": [
+          1.1,
+          -0.8
+        ],
+        "3047": [
+          4.4,
+          2.7
+        ]
+      },
+      Karma: {
+        boots: 3020,
+        "3111": [
+          -4.5,
+          1.5
+        ],
+        "3047": [
+          -3,
+          5.1
+        ]
+      },
+      Kassadin: {
+        boots: 3020,
+        "3111": [
+          -2.7,
+          2.6
+        ],
+        "3047": [
+          -1.9,
+          5.6
+        ]
+      },
+      Katarina: {
+        boots: 3008,
+        "3111": [
+          3.3,
+          0.3
+        ],
+        "3047": [
+          0.4,
+          -0.1
+        ]
+      },
+      Kayle: {
+        boots: 3008,
+        "3111": [
+          2,
+          -4
+        ],
+        "3047": [
+          -0.4,
+          -0.7
+        ]
+      },
+      Kayn: {
+        boots: 3008,
+        "3111": [
+          5.8,
+          0.8
+        ],
+        "3047": [
+          1.3,
+          0.8
+        ]
+      },
+      Kennen: {
+        boots: 3020,
+        "3111": [
+          -6.2,
+          2.1
+        ],
+        "3047": [
+          -5.8,
+          3.9
+        ]
+      },
+      Khazix: {
+        boots: 3008,
+        "3111": [
+          4.5,
+          1.4
+        ],
+        "3047": [
+          1.5,
+          1.6
+        ]
+      },
+      Kindred: {
+        boots: 3008,
+        "3111": [
+          0.9,
+          -1.7
+        ],
+        "3047": [
+          1.6,
+          1.9
+        ]
+      },
+      KogMaw: {
+        boots: 3020,
+        "3111": [
+          -4.6,
+          0.5
+        ],
+        "3047": [
+          -4.9,
+          3.3
+        ]
+      },
+      Leblanc: {
+        boots: 3008,
+        "3111": [
+          -0.4,
+          -3.2
+        ],
+        "3047": [
+          1.2,
+          1.3
+        ]
+      },
+      LeeSin: {
+        boots: 3008,
+        "3111": [
+          1.5,
+          2.4
+        ],
+        "3047": [
+          1.1,
+          2.1
+        ]
+      },
+      Lillia: {
+        boots: 3008,
+        "3111": [
+          0.5,
+          -3.6
+        ],
+        "3047": [
+          1.7,
+          0.9
+        ]
+      },
+      Lissandra: {
+        boots: 3020,
+        "3111": [
+          -4.1,
+          1.3
+        ],
+        "3047": [
+          -5.8,
+          4.5
+        ]
+      },
+      Locke: {
+        boots: 3008,
+        "3111": [
+          3.1,
+          0.4
+        ],
+        "3047": [
+          1.2,
+          1.4
+        ]
+      },
+      Lucian: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -4.7
+        ],
+        "3047": [
+          0.6,
+          -0.1
+        ]
+      },
+      Lulu: {
+        boots: 3009,
+        "3111": [
+          1.8,
+          1.1
+        ],
+        "3047": [
+          4.1,
+          5
+        ]
+      },
+      Malphite: {
+        boots: 3020,
+        "3111": [
+          -5.4,
+          3.1
+        ],
+        "3047": [
+          -2.8,
+          5.5
+        ]
+      },
+      Malzahar: {
+        boots: 3008,
+        "3111": [
+          2.2,
+          -2.8
+        ],
+        "3047": [
+          1.2,
+          1.2
+        ]
+      },
+      MasterYi: {
+        boots: 3008,
+        "3111": [
+          7.1,
+          1.4
+        ],
+        "3047": [
+          1.4,
+          1.4
+        ]
+      },
+      Mel: {
+        boots: 3020,
+        "3111": [
+          -7.2,
+          1.4
+        ],
+        "3047": [
+          -4.6,
+          4.7
+        ]
+      },
+      Milio: {
+        boots: 3009,
+        "3111": [
+          1.6,
+          1.2
+        ],
+        "3047": [
+          5.7,
+          4.9
+        ]
+      },
+      MissFortune: {
+        boots: 3006,
+        "3111": [
+          1.1,
+          1.2
+        ],
+        "3047": [
+          0.3,
+          5.3
+        ]
+      },
+      Mordekaiser: {
+        boots: 3008,
+        "3111": [
+          8.1,
+          3.4
+        ],
+        "3047": [
+          2.5,
+          2.4
+        ]
+      },
+      Morgana: {
+        boots: 3020,
+        "3111": [
+          -6.8,
+          1.2
+        ],
+        "3047": [
+          -2.5,
+          4.4
+        ]
+      },
+      Naafiri: {
+        boots: 3008,
+        "3111": [
+          6.5,
+          1.8
+        ],
+        "3047": [
+          1.5,
+          1.6
+        ]
+      },
+      Nami: {
+        boots: 3009,
+        "3111": [
+          1.3,
+          1.5
+        ],
+        "3047": [
+          3.9,
+          4.9
+        ]
+      },
+      Neeko: {
+        boots: 3020,
+        "3111": [
+          -6.7,
+          1.3
+        ],
+        "3047": [
+          -3.2,
+          4.9
+        ]
+      },
+      Nidalee: {
+        boots: 3020,
+        "3111": [
+          -5.2,
+          1.5
+        ],
+        "3047": [
+          -2.9,
+          4.9
+        ]
+      },
+      Nilah: {
+        boots: 3008,
+        "3111": [
+          8,
+          1.1
+        ],
+        "3047": [
+          1.8,
+          1.6
+        ]
+      },
+      Nocturne: {
+        boots: 3009,
+        "3111": [
+          4.1,
+          3.7
+        ],
+        "3047": [
+          1.7,
+          3.7
+        ]
+      },
+      Nunu: {
+        boots: 3020,
+        "3111": [
+          -1.3,
+          5.9
+        ],
+        "3047": [
+          -7.8,
+          5.6
+        ]
+      },
+      Olaf: {
+        boots: 3008,
+        "3111": [
+          11,
+          1.1
+        ],
+        "3047": [
+          0.3,
+          -0.1
+        ]
+      },
+      Orianna: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          -3.1
+        ],
+        "3047": [
+          1.4,
+          1.5
+        ]
+      },
+      Pyke: {
+        boots: 3158,
+        "3111": [
+          3.5,
+          3.7
+        ],
+        "3047": [
+          0.8,
+          4.2
+        ]
+      },
+      Qiyana: {
+        boots: 3008,
+        "3111": [
+          3.1,
+          -0.2
+        ],
+        "3047": [
+          -0.5,
+          -1
+        ]
+      },
+      Quinn: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -1.9
+        ],
+        "3047": [
+          2,
+          1.8
+        ]
+      },
+      Renata: {
+        boots: 3009,
+        "3111": [
+          1.4,
+          1.6
+        ],
+        "3047": [
+          3.9,
+          5.4
+        ]
+      },
+      Rengar: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          -0.4
+        ],
+        "3047": [
+          -0.2,
+          -0.4
+        ]
+      },
+      Riven: {
+        boots: 3008,
+        "3111": [
+          4.3,
+          1.6
+        ],
+        "3047": [
+          0.9,
+          1.1
+        ]
+      },
+      Rumble: {
+        boots: 3008,
+        "3111": [
+          2.1,
+          -2
+        ],
+        "3047": [
+          0.8,
+          0.2
+        ]
+      },
+      Ryze: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -2.8
+        ],
+        "3047": [
+          1.6,
+          1.2
+        ]
+      },
+      Samira: {
+        boots: 3008,
+        "3111": [
+          1.8,
+          -4.5
+        ],
+        "3047": [
+          0.4,
+          -0.2
+        ]
+      },
+      Senna: {
+        boots: 3158,
+        "3111": [
+          1.7,
+          1.4
+        ],
+        "3047": [
+          3.5,
+          5.4
+        ]
+      },
+      Seraphine: {
+        boots: 3020,
+        "3111": [
+          -6.6,
+          1.4
+        ],
+        "3047": [
+          -3.3,
+          4.9
+        ]
+      },
+      Shaco: {
+        boots: 3158,
+        "3111": [
+          3.2,
+          3.1
+        ],
+        "3047": [
+          1.6,
+          4.4
+        ]
+      },
+      Sivir: {
+        boots: 3006,
+        "3111": [
+          -2.1,
+          1.3
+        ],
+        "3047": [
+          -3.6,
+          5.4
+        ]
+      },
+      Smolder: {
+        boots: 3008,
+        "3111": [
+          0.4,
+          -2.7
+        ],
+        "3047": [
+          1.6,
+          2
+        ]
+      },
+      Sona: {
+        boots: 3009,
+        "3111": [
+          1.6,
+          1.4
+        ],
+        "3047": [
+          5.8,
+          5.4
+        ]
+      },
+      Soraka: {
+        boots: 3009,
+        "3111": [
+          0.5,
+          1
+        ],
+        "3047": [
+          4,
+          4.9
+        ]
+      },
+      Taliyah: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -1.8
+        ],
+        "3047": [
+          2.3,
+          3
+        ]
+      },
+      Talon: {
+        boots: 3009,
+        "3111": [
+          5,
+          4.9
+        ],
+        "3047": [
+          3.3,
+          5.1
+        ]
+      },
+      Teemo: {
+        boots: 3020,
+        "3111": [
+          -5.8,
+          1.2
+        ],
+        "3047": [
+          -3.4,
+          5.9
+        ]
+      },
+      Tristana: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -3.1
+        ],
+        "3047": [
+          1.1,
+          0.8
+        ]
+      },
+      Tryndamere: {
+        boots: 3006,
+        "3111": [
+          0.5,
+          3.5
+        ],
+        "3047": [
+          -3.5,
+          5
+        ]
+      },
+      TwistedFate: {
+        boots: 3008,
+        "3111": [
+          1.2,
+          -0.8
+        ],
+        "3047": [
+          2.9,
+          3.1
+        ]
+      },
+      Twitch: {
+        boots: 3008,
+        "3111": [
+          0.8,
+          -2.2
+        ],
+        "3047": [
+          2.2,
+          1.7
+        ]
+      },
+      Udyr: {
+        boots: 3020,
+        "3111": [
+          3.8,
+          5.2
+        ],
+        "3047": [
+          0.9,
+          5.2
+        ]
+      },
+      Varus: {
+        boots: 3006,
+        "3111": [
+          -0.4,
+          1.1
+        ],
+        "3047": [
+          -0.6,
+          5.4
+        ]
+      },
+      Velkoz: {
+        boots: 3008,
+        "3111": [
+          -0.2,
+          -1.1
+        ],
+        "3047": [
+          2.1,
+          2.9
+        ]
+      },
+      Vex: {
+        boots: 3008,
+        "3111": [
+          -0.3,
+          -0.6
+        ],
+        "3047": [
+          2.1,
+          3.7
+        ]
+      },
+      Vi: {
+        boots: 3008,
+        "3111": [
+          5.9,
+          0.7
+        ],
+        "3047": [
+          1.3,
+          1.3
+        ]
+      },
+      Viego: {
+        boots: 3008,
+        "3111": [
+          5.9,
+          0.7
+        ],
+        "3047": [
+          0.7,
+          0.8
+        ]
+      },
+      Viktor: {
+        boots: 3020,
+        "3111": [
+          -6.6,
+          1.1
+        ],
+        "3047": [
+          -4,
+          5.8
+        ]
+      },
+      Vladimir: {
+        boots: 3020,
+        "3111": [
+          -2.1,
+          3.3
+        ],
+        "3047": [
+          -3.1,
+          4.9
+        ]
+      },
+      Volibear: {
+        boots: 3008,
+        "3111": [
+          2.8,
+          2.1
+        ],
+        "3047": [
+          1.6,
+          2.5
+        ]
+      },
+      Xayah: {
+        boots: 3008,
+        "3111": [
+          1.3,
+          -1.8
+        ],
+        "3047": [
+          1.6,
+          1.7
+        ]
+      },
+      Xerath: {
+        boots: 3020,
+        "3111": [
+          -7.4,
+          1.3
+        ],
+        "3047": [
+          -5.5,
+          5.3
+        ]
+      },
+      XinZhao: {
+        boots: 3008,
+        "3111": [
+          4.7,
+          1.4
+        ],
+        "3047": [
+          1.2,
+          1.4
+        ]
+      },
+      Yasuo: {
+        boots: 3008,
+        "3111": [
+          6.4,
+          2.1
+        ],
+        "3047": [
+          0.6,
+          0.9
+        ]
+      },
+      Yone: {
+        boots: 3008,
+        "3111": [
+          4.8,
+          1.3
+        ],
+        "3047": [
+          0.5,
+          0.5
+        ]
+      },
+      Yunara: {
+        boots: 3008,
+        "3111": [
+          -0.9,
+          -3.5
+        ],
+        "3047": [
+          0.6,
+          0.4
+        ]
+      },
+      Zed: {
+        boots: 3008,
+        "3111": [
+          3,
+          -2
+        ],
+        "3047": [
+          -0.2,
+          -0.8
+        ]
+      },
+      Zeri: {
+        boots: 3008,
+        "3111": [
+          1.9,
+          -3.9
+        ],
+        "3047": [
+          0.8,
+          0.4
+        ]
+      },
+      Ziggs: {
+        boots: 3020,
+        "3111": [
+          -6,
+          1.4
+        ],
+        "3047": [
+          -4.1,
+          5.1
+        ]
+      },
+      Zilean: {
+        boots: 3158,
+        "3111": [
+          -3.6,
+          0.4
+        ],
+        "3047": [
+          -1,
+          4.5
+        ]
+      },
+      Zoe: {
+        boots: 3008,
+        "3111": [
+          -0.7,
+          -1.5
+        ],
+        "3047": [
+          2,
+          2.1
+        ]
+      },
+      Zyra: {
+        boots: 3008,
+        "3111": [
+          -1,
+          -2
+        ],
+        "3047": [
+          1.4,
+          1.7
+        ]
+      }
+    }
+  };
+
   // src/data/item-buy-slot.json
   var item_buy_slot_default = { _about: "Median legendary slot (1st to 6th) buyers first buy each item in, all champions, items with 30+ buyers (from data/estimates/item_slots.json: the purchase timelines of all ten players in the owner's archived Mayhem games (1,241 games, 12,410 player rows, 2026-01-18 to 2026-11-27)). Read by the build engine to place a swap in the path (swapsInPath).", items: { "2065": 4, "2501": 3, "2502": 3, "2503": 1, "2504": 3, "2510": 2, "2512": 3, "2517": 4, "2522": 3, "2523": 3, "2524": 3, "2525": 4, "2526": 2, "3003": 3, "3004": 2, "3008": 2, "3031": 3, "3032": 1, "3033": 4, "3036": 4, "3039": 4, "3046": 3, "3053": 4, "3065": 3, "3068": 2, "3071": 3, "3072": 4, "3073": 3, "3074": 2, "3075": 4, "3078": 1, "3083": 3, "3084": 1, "3085": 2, "3087": 1, "3089": 3, "3091": 4, "3094": 3, "3100": 2, "3102": 5, "3107": 4, "3109": 4, "3110": 4, "3115": 2, "3116": 3, "3118": 1, "3119": 2, "3124": 3, "3135": 5, "3137": 5, "3139": 5, "3142": 4, "3143": 4, "3146": 3, "3152": 2, "3153": 3, "3156": 5, "3157": 3, "3161": 3, "3165": 5, "3190": 4, "3222": 4, "3302": 4, "3430": 3, "3504": 3, "3508": 1, "3742": 4, "3748": 3, "3814": 4, "4005": 2, "4011": 2, "4401": 4, "4628": 3, "4629": 4, "4633": 3, "4645": 3, "4646": 3, "6333": 3, "6609": 5, "6610": 2, "6616": 4, "6617": 1, "6620": 3, "6621": 5, "6631": 1, "6653": 2, "6655": 1, "6657": 1, "6662": 2, "6664": 3, "6665": 4, "6672": 2, "6673": 3, "6675": 3, "6676": 2, "6692": 2, "6694": 4, "6695": 4, "6696": 3, "6697": 1, "6698": 3, "6699": 3, "8010": 4, "8020": 4 } };
 
@@ -25419,7 +26681,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.73";
+  var ENGINE_VERSION = "1.4.74";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -25434,6 +26696,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
     hpCounters: { source: "data", on: true, why: `Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team ("Vs high health": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'.` },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
+    bootsTradeoff: { source: "assumption", on: true, why: "Mercury's Treads and Plated Steelcaps are proven counters (they cut the damage taken of their type), but that says nothing about the boots they replace. Where the simulator has the champion losing 1%+ damage per fight when they replace its own boots even against a whole team of the damage type they answer (five mages, five marksmen; research/counter-items/boots_tradeoff.py, level 11, its first two legendaries), they stay an option under the path, not a swap (Nico 2026-12-04: 'merc treads or steel caps ... on champs that poke or deal damage. Not sure if damage/omnivamp tradeoff is worth it'). 114 champions measured: every Sorcerer's Shoes champion but one loses (median -5.4% with Mercury's, -3.3% with Steelcaps: Xerath, Ziggs, Viktor...), while Gluttonous Greaves, Swiftness and Ionian champions mostly gain (fighters +4.9% with Mercury's). 1% is the gap at which the simulator orders a champion's items as real games do (upgrade_timing FLOOR). Nico approved simulator breakpoints for item choices 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine'). Estimated." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
     augmentItems: { source: "data", on: true, why: "The 31 augment -> item follow patterns confirmed in the archive (data/augment-items.json; 4 added 2026-11-24 from tested outside synergy leads; Don't Blink -> Boots of Swiftness 2026-11-25, Nico asked); payoff words only for the two with a measured gain. Nico approved 2026-11-23." },
@@ -26097,6 +27360,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var VOW_OWNERS = /* @__PURE__ */ new Set(["Warden", "Vanguard", "Juggernaut", "Enchanter", "Catcher"]);
   var CC_ITEMS = /* @__PURE__ */ new Set([3111, 3140, 3139, 6035]);
   var MERCURY = 3111;
+  var STEELCAPS = 3047;
+  var BOOTS_COST = boots_tradeoff_default.champions;
+  function bootsCost(champ, id) {
+    const v = BOOTS_COST[keyIn(BOOTS_COST, champ) ?? ""]?.[String(id)];
+    return v ? v[0] : null;
+  }
   var RESIST_AUGMENTS = { 3265: ["armor"], 3264: ["mr"], 3263: ["armor", "mr"] };
   function situational(champ, k, fit, enemies, taken, skip, augName = (id) => `#${id}`, styleItems) {
     const own = champ?.situational ?? [];
@@ -27607,6 +28876,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const boosted = (x) => resists.some((r) => (k?.items[String(itemId(x.icon))] ?? []).includes(r));
     const candidates = all.filter((x) => x.why && !inPath.has(itemId(x.icon)));
     if (resists.length && candidates.some(boosted)) applied("resistAugmentSwaps");
+    let bootsHeld = 0;
     for (const it of [...candidates.filter((x) => x.why && boosted(x)), ...candidates.filter((x) => !boosted(x))]) {
       const id = itemId(it.icon);
       const ownedClash = [...owned].find((o) => rules.clash(o, id));
@@ -27620,7 +28890,12 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("kitFit");
         continue;
       }
-      if ((it.aug || it.proven || it.kit) && swaps.length < 2) {
+      const bootsLoss = RULES.bootsTradeoff.on && !it.aug && (id === MERCURY || id === STEELCAPS) && (bootsCost(game.champ, id) ?? 0) <= -1;
+      if (bootsLoss) {
+        applied("bootsTradeoff");
+        bootsHeld = 1;
+      }
+      if (!bootsLoss && (it.aug || it.proven || it.kit) && swaps.length + bootsHeld < 2) {
         const r = target(id, claimed, !!it.aug && !it.proven && !it.kit, it.augments ?? []);
         if (r) claimed.add(r);
         swaps.push({ item: it, replaces: r, at: r ? rest.indexOf(r) : -1, why: it.why, kind: it.aug ? "augment" : it.proven ? "proven" : "kit", label: situationLabel(it.when) });
