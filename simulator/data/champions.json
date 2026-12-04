@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T13:09:32+00:00",
+  "built_at": "2026-12-04T12:25:23+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -42186,14 +42186,12 @@
      "notes": [
       "Kiwi cooldown",
       "unsupported stat 9",
-      "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit); for 5 s after the cast (BuffDuration) Burst Fire pierces, dealing 100% (PenDamagePercent at rank 5) to enemies after the first; pierce damage can crit but applies no on-hit (client tooltip)"
+      "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
      "attack_reset": true,
      "attack_buff_duration": true,
      "attack_cdr": 0.5,
-     "crits": true,
-     "pierce_duration": 5,
-     "pierce_mult": 1.0
+     "crits": true
     },
     {
      "slot": "R",
@@ -42256,9 +42254,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.75,
-     "attack_first_hit": 1,
-     "attack_line_width": 15
+     "attack_rate": 0.75
     }
    }
   },

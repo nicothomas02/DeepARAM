@@ -277,10 +277,8 @@
   },
   "E": {
    "attack_cdr": 0.5,
-   "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit); for 5 s after the cast (BuffDuration) Burst Fire pierces, dealing 100% (PenDamagePercent at rank 5) to enemies after the first; pierce damage can crit but applies no on-hit (client tooltip)",
-   "crits": true,
-   "pierce_duration": 5,
-   "pierce_mult": 1.0
+   "why": "each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)",
+   "crits": true
   },
   "R": {
    "buff": {

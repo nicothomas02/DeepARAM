@@ -243,8 +243,6 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.attackReset = a["attack_reset"].asBool(false);
         ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
         ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
-        ab.pierceDuration = a["pierce_duration"].asNumber(0);
-        ab.pierceMult = a["pierce_mult"].asNumber(0);
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
             ab.cc = cc["type"].asString();
@@ -4214,42 +4212,9 @@ private:
         return a.castFromAttack > 0 ? a.castFromAttack * windupTime() : a.castTime;
     }
 
-    double pierceUntil_ = -1, pierceMult_ = 0;
-    // Living enemies within a shot's path from you through e, out to your attack range (its width:
-    // attack_line_width, plus the hitbox), nearest first.
-    std::vector<Enemy*> alongShot(const Enemy* e) {
-        std::vector<std::pair<double, Enemy*>> on;
-        const Vec d = e->pos - me_;
-        const double dl = len(d);
-        if (dl <= 0) return {};
-        const Vec u = d * (1.0 / dl);
-        const double half = get(ch_.kitEffects, "attack_line_width", 30) / 2 + rules_.hitbox;
-        const double reach = std::max(dl, ch_.attackRange + rules_.hitbox);
-        for (Enemy& o : enemies_) {
-            if (!o.alive || &o == e || !canHit(o, t_)) continue;
-            const Vec r = o.pos - me_;
-            const double along = dot(r, u);
-            if (along > 0 && along <= reach && std::abs(cross(u, r)) <= half) on.push_back({along, &o});
-        }
-        std::stable_sort(on.begin(), on.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
-        std::vector<Enemy*> out;
-        for (auto& [x, o] : on) out.push_back(o);
-        return out;
-    }
-    Enemy* firstInLine(const Enemy* e) {
-        const double dl = len(e->pos - me_);
-        for (Enemy* o : alongShot(e))
-            if (len(o->pos - me_) < dl) return o;
-        return nullptr;
-    }
     void basicAttack(double windup = 0) {
         tickStacks();
         Enemy* e = &P();
-        // Attacks that are shots hitting the first enemy in their path (kit attack_first_hit: Zeri's Burst Fire):
-        // an enemy standing between you and your target takes it instead, unless the shots pierce.
-        const bool piercing = t_ <= pierceUntil_;
-        if (get(ch_.kitEffects, "attack_first_hit") > 0 && !piercing)
-            if (Enemy* first = firstInLine(e)) e = first;
         ++attacks_;
         kitOnAttack();
         if (e->uid != stackUid_) { stackUid_ = e->uid; stackCount_ = 0; }
@@ -4285,10 +4250,6 @@ private:
         // no physical hit of their own, on-hit effects at 50%; the stab is an onhit_every ability).
         const double attackRaw = ad_ * attackMult_ * get(fx_, "attack_ad_mult", 1.0) * hitMult;
         const double hit = deal(e, attackRaw, DamageType::Physical, SrcAttack, true);
-        // Piercing shots (Zeri E): every other enemy along the shot takes pierceMult of it; it can crit, no on-hit.
-        if (piercing)
-            for (Enemy* o : alongShot(e))
-                if (o->alive) deal(o, attackRaw * pierceMult_, DamageType::Physical, SrcE);
         if (crit && get(fx_, "crit_bonus_magic") > 0)  // Yunara's Vow of the First Lands: part of the crit as magic
             deal(e, attackRaw * (get(fx_, "crit_bonus_magic") + get(fx_, "crit_bonus_magic_per_ap") * ap_), DamageType::Magic,
                  SrcPassive);
@@ -5549,7 +5510,6 @@ private:
 
     void kitAfterCast(size_t i) {
         if (ch_.abilities[i].petDuration > 0) startPet(ch_.abilities[i]);
-        if (ch_.abilities[i].pierceDuration > 0) { pierceUntil_ = t_ + ch_.abilities[i].pierceDuration; pierceMult_ = ch_.abilities[i].pierceMult; }
         afterCastDaggers(ch_.abilities[i], i);
         if (!own_) return;
         const Ability& a = ch_.abilities[i];
