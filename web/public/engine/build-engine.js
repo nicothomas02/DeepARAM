@@ -1620,6 +1620,56 @@ var DeepEngine = (() => {
           damageShare: null,
           win: null
         }
+      },
+      "1225": {
+        name: "Dual Wield",
+        kind: "OnHit",
+        champs: "ad",
+        does: "Attacks fire a bolt that applies on-hit effects.",
+        items: [
+          3153,
+          6672,
+          3085
+        ],
+        on: true,
+        test: {
+          holders: 328,
+          damageShare: [
+            -0.4,
+            1.5,
+            38
+          ],
+          win: [
+            -16.4,
+            10.7,
+            38
+          ]
+        }
+      },
+      "225": {
+        name: "Dual Wield",
+        kind: "OnHit",
+        champs: "ad",
+        does: "Attacks fire a bolt that applies on-hit effects.",
+        items: [
+          3153,
+          6672,
+          3085
+        ],
+        on: true,
+        test: {
+          holders: 328,
+          damageShare: [
+            -0.4,
+            1.5,
+            38
+          ],
+          win: [
+            -16.4,
+            10.7,
+            38
+          ]
+        }
       }
     }
   };
@@ -17084,10 +17134,1952 @@ var DeepEngine = (() => {
             se: 0.46
           }
         }
+      },
+      "1225": {
+        ahri: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.6,
+            se: 0.2
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.22
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.19
+          }
+        },
+        akshan: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -2.9,
+            se: 0.43
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.8,
+            se: 0.49
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -1.2,
+            se: 0.42
+          }
+        },
+        aphelios: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.1,
+            se: 0.49
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.8,
+            se: 0.6
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.46
+          }
+        },
+        ashe: {
+          "3085": {
+            slot: 1,
+            without: 2,
+            gain: 3.6,
+            se: 0.92
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 13.5,
+            se: 1.77
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 4.9,
+            se: 0.87
+          }
+        },
+        aurora: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.14
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.11
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.16
+          }
+        },
+        azir: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.1,
+            se: 0.18
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: 1.4,
+            se: 0.18
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.16
+          }
+        },
+        bard: {
+          "3085": {
+            slot: 3,
+            without: 1,
+            gain: -0.3,
+            se: 0.19
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: -6.5,
+            se: 0.51
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0.5,
+            se: 0.21
+          }
+        },
+        belveth: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.46
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.69
+          },
+          "6672": {
+            slot: 3,
+            without: 5,
+            gain: -1.2,
+            se: 0.61
+          }
+        },
+        braum: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.3
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.27
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0,
+            se: 0.29
+          }
+        },
+        briar: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.44
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.6,
+            se: 0.88
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0.3,
+            se: 0.49
+          }
+        },
+        caitlyn: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -8.4,
+            se: 0.64
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.1,
+            se: 0.7
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -1.1,
+            se: 0.34
+          }
+        },
+        camille: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.5,
+            se: 0.72
+          },
+          "6672": {
+            slot: 5,
+            without: null,
+            gain: 1.3,
+            se: 0.52
+          }
+        },
+        chogath: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.1
+          },
+          "3153": {
+            slot: 3,
+            without: 3,
+            gain: -0.1,
+            se: 0.1
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: -0.1,
+            se: 0.12
+          }
+        },
+        corki: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -3.1,
+            se: 0.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 0.83
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 0.3,
+            se: 0.59
+          }
+        },
+        darius: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.6
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.3,
+            se: 0.61
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -1,
+            se: 0.67
+          }
+        },
+        diana: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.9,
+            se: 0.44
+          },
+          "3153": {
+            slot: 2,
+            without: 6,
+            gain: 6.6,
+            se: 0.81
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2.2,
+            se: 0.46
+          }
+        },
+        drmundo: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.1,
+            se: 0.35
+          },
+          "3153": {
+            slot: 4,
+            without: 5,
+            gain: 0.9,
+            se: 0.35
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.35
+          }
+        },
+        draven: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -4.2,
+            se: 0.7
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.77
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.3,
+            se: 0.42
+          }
+        },
+        ezreal: {
+          "3085": {
+            slot: 2,
+            without: 3,
+            gain: -0.2,
+            se: 0.42
+          },
+          "3153": {
+            slot: 1,
+            without: 2,
+            gain: 5.3,
+            se: 0.45
+          },
+          "6672": {
+            slot: 2,
+            without: null,
+            gain: 0,
+            se: 0.39
+          }
+        },
+        fiora: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.4
+          },
+          "3153": {
+            slot: 1,
+            without: 2,
+            gain: 4.9,
+            se: 0.6
+          },
+          "6672": {
+            slot: 3,
+            without: 5,
+            gain: 0.6,
+            se: 0.46
+          }
+        },
+        fizz: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.2
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.3,
+            se: 0.64
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2.1,
+            se: 0.41
+          }
+        },
+        garen: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -1.2,
+            se: 0.31
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 3.9,
+            se: 0.72
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -2.4,
+            se: 0.52
+          }
+        },
+        gnar: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.43
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 4.7,
+            se: 0.89
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -1.6,
+            se: 0.53
+          }
+        },
+        graves: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -2,
+            se: 0.86
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.48
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.8,
+            se: 0.46
+          }
+        },
+        gwen: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.45
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.89
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.8,
+            se: 0.56
+          }
+        },
+        illaoi: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.41
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 3.8,
+            se: 0.57
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.4,
+            se: 0.44
+          }
+        },
+        irelia: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -2.4,
+            se: 0.47
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: -4.5,
+            se: 0.45
+          }
+        },
+        ivern: {
+          "3085": {
+            slot: 5,
+            without: 5,
+            gain: -0.2,
+            se: 0.18
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: -2.2,
+            se: 0.16
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0.4,
+            se: 0.13
+          }
+        },
+        jarvaniv: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.76
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -1,
+            se: 0.45
+          }
+        },
+        jax: {
+          "3085": {
+            slot: 6,
+            without: 6,
+            gain: 0.6,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 11.8,
+            se: 4.13
+          },
+          "6672": {
+            slot: 4,
+            without: 3,
+            gain: -0.1,
+            se: 0.48
+          }
+        },
+        jayce: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.29
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.2,
+            se: 0.81
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.5,
+            se: 0.38
+          }
+        },
+        jinx: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -2,
+            se: 0.78
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.1,
+            se: 1.11
+          },
+          "6672": {
+            slot: 2,
+            without: null,
+            gain: -0.8,
+            se: 0.31
+          }
+        },
+        ksante: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0.6,
+            se: 0.24
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 4.7,
+            se: 0.44
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.3,
+            se: 0.27
+          }
+        },
+        kaisa: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: -1.3,
+            se: 0.61
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 10.6,
+            se: 0.63
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 1.8,
+            se: 0.36
+          }
+        },
+        kalista: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -5.8,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.8,
+            se: 0.71
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -1.4,
+            se: 0.33
+          }
+        },
+        katarina: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.53
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 13.1,
+            se: 3.27
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          }
+        },
+        kayle: {
+          "3085": {
+            slot: 5,
+            without: 5,
+            gain: 1.9,
+            se: 0.55
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.6,
+            se: 0.6
+          },
+          "6672": {
+            slot: 2,
+            without: null,
+            gain: 2.7,
+            se: 0.44
+          }
+        },
+        kennen: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.17
+          },
+          "3153": {
+            slot: 5,
+            without: null,
+            gain: 1.9,
+            se: 0.2
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.18
+          }
+        },
+        kindred: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -5.7,
+            se: 0.33
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4,
+            se: 0.94
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -1.6,
+            se: 0.4
+          }
+        },
+        kled: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.27
+          },
+          "3153": {
+            slot: 1,
+            without: 4,
+            gain: 5.2,
+            se: 0.58
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.1,
+            se: 0.44
+          }
+        },
+        kogmaw: {
+          "3085": {
+            slot: 5,
+            without: 4,
+            gain: -0.4,
+            se: 0.27
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.2,
+            se: 0.29
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.3,
+            se: 0.27
+          }
+        },
+        lucian: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -1.4,
+            se: 0.62
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.9,
+            se: 0.62
+          },
+          "6672": {
+            slot: 4,
+            without: 6,
+            gain: -0.2,
+            se: 0.42
+          }
+        },
+        lulu: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 1,
+            se: 0.25
+          },
+          "3153": {
+            slot: 4,
+            without: 4,
+            gain: -5.5,
+            se: 1.01
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -0.3,
+            se: 0.26
+          }
+        },
+        masteryi: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.1,
+            se: 0.46
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3.2,
+            se: 0.78
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -2.7,
+            se: 0.58
+          }
+        },
+        mel: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.24
+          },
+          "3153": {
+            slot: 1,
+            without: null,
+            gain: 2.3,
+            se: 0.25
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.2
+          }
+        },
+        missfortune: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.44
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.9,
+            se: 0.82
+          },
+          "6672": {
+            slot: 1,
+            without: 3,
+            gain: 2,
+            se: 0.53
+          }
+        },
+        monkeyking: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.32
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 10,
+            se: 0.97
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: -0.3,
+            se: 0.5
+          }
+        },
+        mordekaiser: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.4,
+            se: 0.59
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 4.3,
+            se: 0.54
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.61
+          }
+        },
+        nasus: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.45
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.3,
+            se: 0.7
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: 1.5,
+            se: 0.44
+          }
+        },
+        neeko: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.5,
+            se: 0.22
+          },
+          "3153": {
+            slot: 6,
+            without: 6,
+            gain: 1.6,
+            se: 0.22
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.8,
+            se: 0.2
+          }
+        },
+        nidalee: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.7,
+            se: 0.49
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: 4.8,
+            se: 0.55
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2.1,
+            se: 0.47
+          }
+        },
+        nilah: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.37
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.8,
+            se: 0.95
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -2.3,
+            se: 0.4
+          }
+        },
+        nocturne: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.5,
+            se: 0.34
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.5,
+            se: 0.87
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.2,
+            se: 0.41
+          }
+        },
+        olaf: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.9,
+            se: 0.65
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 5.4,
+            se: 1.28
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -1.2,
+            se: 0.64
+          }
+        },
+        orianna: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.7,
+            se: 0.14
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.14
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.8,
+            se: 0.2
+          }
+        },
+        pantheon: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.37
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.4,
+            se: 0.52
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.38
+          }
+        },
+        poppy: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.1,
+            se: 0.18
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 1.9,
+            se: 0.21
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 0.2,
+            se: 0.11
+          }
+        },
+        quinn: {
+          "3085": {
+            slot: 3,
+            without: 2,
+            gain: -12.8,
+            se: 0.51
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.9,
+            se: 0.86
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -3.5,
+            se: 0.41
+          }
+        },
+        rammus: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -0.1,
+            se: 0.12
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: -0.3,
+            se: 0.11
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -0.3,
+            se: 0.13
+          }
+        },
+        reksai: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.3
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 7.3,
+            se: 0.81
+          },
+          "6672": {
+            slot: 2,
+            without: 3,
+            gain: 1.4,
+            se: 0.49
+          }
+        },
+        rell: {
+          "3085": {
+            slot: null,
+            without: 3,
+            gain: -0.1,
+            se: 0.15
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: -0.2,
+            se: 0.13
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0,
+            se: 0.16
+          }
+        },
+        renata: {
+          "3085": {
+            slot: 5,
+            without: 5,
+            gain: -0.7,
+            se: 0.15
+          },
+          "3153": {
+            slot: 5,
+            without: 5,
+            gain: -2.6,
+            se: 0.17
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -1.2,
+            se: 0.15
+          }
+        },
+        renekton: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.38
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 0.5
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 1.3,
+            se: 0.44
+          }
+        },
+        rengar: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.52
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.4,
+            se: 0.82
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -0.4,
+            se: 0.58
+          }
+        },
+        samira: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.6,
+            se: 0.46
+          },
+          "3153": {
+            slot: 1,
+            without: 5,
+            gain: 3.1,
+            se: 0.61
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 0.4,
+            se: 0.31
+          }
+        },
+        sejuani: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -0,
+            se: 0.13
+          },
+          "3153": {
+            slot: 3,
+            without: 3,
+            gain: -0.2,
+            se: 0.13
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: -0,
+            se: 0.12
+          }
+        },
+        senna: {
+          "3085": {
+            slot: 6,
+            without: 6,
+            gain: 0.7,
+            se: 0.22
+          },
+          "3153": {
+            slot: 6,
+            without: 6,
+            gain: -1.5,
+            se: 0.25
+          },
+          "6672": {
+            slot: 6,
+            without: 6,
+            gain: 0.1,
+            se: 0.12
+          }
+        },
+        sett: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.5,
+            se: 0.6
+          },
+          "3153": {
+            slot: 2,
+            without: 3,
+            gain: 4.1,
+            se: 0.91
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: 0.6,
+            se: 0.84
+          }
+        },
+        shen: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -0.1,
+            se: 0.11
+          },
+          "3153": {
+            slot: 6,
+            without: 2,
+            gain: -0.4,
+            se: 0.11
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -0,
+            se: 0.11
+          }
+        },
+        shyvana: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.2,
+            se: 0.46
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 5.8,
+            se: 0.65
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.57
+          }
+        },
+        sion: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.3,
+            se: 0.16
+          },
+          "3153": {
+            slot: null,
+            without: null,
+            gain: -0.1,
+            se: 0.17
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: -0.1,
+            se: 0.19
+          }
+        },
+        sivir: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: -8,
+            se: 0.61
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.6,
+            se: 1.19
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -3.5,
+            se: 0.58
+          }
+        },
+        skarner: {
+          "3085": {
+            slot: 3,
+            without: 3,
+            gain: 0,
+            se: 0.09
+          },
+          "3153": {
+            slot: 3,
+            without: null,
+            gain: 0.3,
+            se: 0.08
+          },
+          "6672": {
+            slot: 3,
+            without: 3,
+            gain: 0.1,
+            se: 0.09
+          }
+        },
+        smolder: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: 0.4,
+            se: 0.37
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2.2,
+            se: 0.34
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: 0.7,
+            se: 0.29
+          }
+        },
+        taric: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: -0.5,
+            se: 0.17
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: -5.9,
+            se: 0.41
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.8,
+            se: 0.22
+          }
+        },
+        teemo: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: 0.1,
+            se: 0.4
+          },
+          "3153": {
+            slot: 1,
+            without: null,
+            gain: 5.4,
+            se: 0.3
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2.3,
+            se: 0.25
+          }
+        },
+        thresh: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: -0.2,
+            se: 0.17
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: -1.6,
+            se: 0.28
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.5,
+            se: 0.19
+          }
+        },
+        tristana: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -7.3,
+            se: 0.54
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 1.04
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -1.8,
+            se: 0.41
+          }
+        },
+        trundle: {
+          "3085": {
+            slot: 1,
+            without: 1,
+            gain: 3.7,
+            se: 0.46
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 16,
+            se: 1.23
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 4.1,
+            se: 0.87
+          }
+        },
+        tryndamere: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: -0.9,
+            se: 0.36
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.7,
+            se: 0.95
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -2.1,
+            se: 0.5
+          }
+        },
+        twistedfate: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.8,
+            se: 0.13
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 3.3,
+            se: 0.24
+          },
+          "6672": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.15
+          }
+        },
+        twitch: {
+          "3085": {
+            slot: 2,
+            without: 1,
+            gain: -7,
+            se: 0.97
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 3,
+            se: 1.3
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: -0.9,
+            se: 0.31
+          }
+        },
+        udyr: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2.6,
+            se: 0.56
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 11.1,
+            se: 0.68
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 3.3,
+            se: 0.79
+          }
+        },
+        urgot: {
+          "3085": {
+            slot: 5,
+            without: 4,
+            gain: -0.7,
+            se: 0.5
+          },
+          "3153": {
+            slot: 3,
+            without: 5,
+            gain: 3.3,
+            se: 0.37
+          },
+          "6672": {
+            slot: 5,
+            without: 5,
+            gain: -0,
+            se: 0.38
+          }
+        },
+        varus: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -2.9,
+            se: 0.67
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.8,
+            se: 0.62
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: -0.6,
+            se: 0.39
+          }
+        },
+        vayne: {
+          "3085": {
+            slot: 2,
+            without: 2,
+            gain: -8.9,
+            se: 0.81
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: null,
+            se: null
+          },
+          "6672": {
+            slot: 3,
+            without: null,
+            gain: -0.8,
+            se: 0.66
+          }
+        },
+        vi: {
+          "3085": {
+            slot: 6,
+            without: null,
+            gain: 1.5,
+            se: 0.48
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 4.4,
+            se: 0.56
+          },
+          "6672": {
+            slot: 6,
+            without: 4,
+            gain: 0.3,
+            se: 0.5
+          }
+        },
+        viego: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 0.1,
+            se: 0.66
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2,
+            se: 1.3
+          },
+          "6672": {
+            slot: 1,
+            without: null,
+            gain: -0.8,
+            se: 0.86
+          }
+        },
+        volibear: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.2,
+            se: 0.43
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.7,
+            se: 0.38
+          }
+        },
+        warwick: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2,
+            se: 0.35
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 9,
+            se: 0.81
+          },
+          "6672": {
+            slot: 1,
+            without: 1,
+            gain: 2.6,
+            se: 0.55
+          }
+        },
+        xayah: {
+          "3085": {
+            slot: 4,
+            without: 4,
+            gain: -4.8,
+            se: 0.39
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 6.1,
+            se: 0.46
+          },
+          "6672": {
+            slot: null,
+            without: 5,
+            gain: -2,
+            se: 0.3
+          }
+        },
+        xinzhao: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.4,
+            se: 0.34
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 8.1,
+            se: 1.1
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: 0.6,
+            se: 0.44
+          }
+        },
+        yasuo: {
+          "3085": {
+            slot: 5,
+            without: 5,
+            gain: -1.6,
+            se: 0.5
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 1.3,
+            se: 0.78
+          },
+          "6672": {
+            slot: 4,
+            without: 4,
+            gain: -2.1,
+            se: 0.54
+          }
+        },
+        yone: {
+          "3085": {
+            slot: 6,
+            without: 6,
+            gain: -0.2,
+            se: 0.42
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 7.2,
+            se: 0.83
+          },
+          "6672": {
+            slot: 2,
+            without: 4,
+            gain: 0.4,
+            se: 0.5
+          }
+        },
+        yorick: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 1.1,
+            se: 0.56
+          },
+          "3153": {
+            slot: 2,
+            without: 2,
+            gain: 11.8,
+            se: 1.9
+          },
+          "6672": {
+            slot: 2,
+            without: 2,
+            gain: 2.1,
+            se: 0.99
+          }
+        },
+        yunara: {
+          "3085": {
+            slot: 2,
+            without: 1,
+            gain: -7.2,
+            se: 1.26
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 2.9,
+            se: 0.67
+          },
+          "6672": {
+            slot: 6,
+            without: 6,
+            gain: -0.6,
+            se: 0.41
+          }
+        },
+        zaahen: {
+          "3085": {
+            slot: null,
+            without: null,
+            gain: 2.1,
+            se: 0.36
+          },
+          "3153": {
+            slot: 1,
+            without: 1,
+            gain: 5.3,
+            se: 0.5
+          },
+          "6672": {
+            slot: 5,
+            without: null,
+            gain: 1.1,
+            se: 0.49
+          }
+        }
       }
     },
     about: "Converter items' simulator timing per champion (research/breakpoints/converter_timing.py, 5-enemy fights, decisions 1-6; estimated). slot = first legendary slot the item clearly beats the planned one with the augment (mean of 4 seeds above both 1% and twice its seed noise), without = without it (null: never); gain = the mean of what the augment adds to its lead over the planned item across slots (pts), se = its seed noise. The engine's converterTiming rule adds a listed item only when gain clears the same bar and buys it from its slot.",
-    made: "2026-11-30"
+    made: "2026-12-04"
   };
 
   // src/data/sim-kit-short.json
@@ -26681,7 +28673,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.74";
+  var ENGINE_VERSION = "1.4.75";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -26764,6 +28756,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     augmentItemsEarly: { source: "data", on: true, why: "An item a converter or lean-in augment adds takes a core place only when the augment's holders build it earlier than other players (augment-item-shift early z >= 2, the same bar augmentRush uses), so no augment pushes a hand-listed item into the core without data. Nico 2026-11-28: don't force Manamune with ADAPt unless it improves the build at that point, like all other items, no item-specific bias (ADAPt holders finish Manamune more but never earlier: early z -1.4)." },
     tankConverter: { source: "assumption", on: true, why: "A converter augment's damage item (converterItems: Ethereal Weapon's Lich Bane, Nashor's Tooth, Blade of the Ruined King) doesn't join a tank build (the champion's most-played style is tank, or its core has no AP or AD item) unless the champion's own builds list it. Nico 2026-11-29: 'Heartsteel would make most sense for tank builds. For AP, lich bane'. Replay of the archive on 1.4.51: Ethereal Weapon put Lich Bane in Nautilus's (5 moments) and Braum's (3) paths; their players never list it. Estimated; Nico approved 2026-11-29." },
     converterLater: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) but not earlier (early pull under the early bar) joins the path right after the core instead of in it: only on AP champions (Nico's question was for them; Blade of the Ruined King on AD champions keeps the early test and converterTiming) and only for on-hit converters (Ethereal Weapon, Double Tap; Juiced's Manamune, No Mana, No Problem's Archangel's and Big Shot's Infinity Edge keep the early test, since Nico's call was about Lich Bane), only an item of the champion's own damage type (not one a conversion makes fit, so ADAPt's Manamune stays off mages), with kitFit and tankConverter, and only where the simulator has no converterTiming row (its slot decides there). Lean-in augments (Lich Brain -> Riftmaker) keep the early test (Nico 2026-11-28: no item enters the path unless it improves the build at that point). Ethereal Weapon -> Lich Bane: build z 15.9, early z 2.6 (bar 2.9), so AP champions such as Lux, Hwei and Zilean take it after the core. Nico 2026-11-29: 'For AP, lich bane', then chose 'After the core'." },
+    simTiming: { source: "data", on: true, why: "A converter's item that its holders build far more (build pull past the pairFdr build bar) on an AD champion with an on-hit converter (Dual Wield, Double Tap, Ethereal Weapon; other converters and AP champions keep the early test and converterLater, Nico's earlier calls) takes the slot the simulator times it at (converterTiming row: the first legendary slot it clearly beats the planned item with the augment, and the augment clearly re-prices it), even when holders don't buy it earlier than other players; an item already on the path later moves up to that slot. Nico 2026-12-04: 'Id rather use simulator since it's objective, my observations should just guide.' Dual Wield and Double Tap holders build Blade of the Ruined King far more (build z 7.8 and 7.5) but not earlier (early z -0.7 and 0.0), so it had stayed in its usual later slot. Real-game check of on-hit rushes with Dual Wield (holders who built an on-hit item in their first three legendaries vs those who didn't, minus the same gap without the augment): damage share -0.4 +/- 1.5, win -16.4 +/- 10.7 points (38 champions; not significant). Estimated." },
     kitFit: { source: "data", on: true, why: "An item an augment adds (augmentRush, converterItems, leanIn, augment swaps) must fit the champion: one its own builds list (any style, later slots), or of a damage type its players build (typeShare at least TYPE_MIN; with ADAPt or EscAPADe, which convert one type into the other, either type). An item with no damage type (tank, support) only from its own builds or a confirmed pair most holders follow and the augment moves by 20+ pts (augment-items, rate 50%+: Steel Your Heart -> Heartsteel); a typed item from such a pair still needs its type (Dual Wield -> Blade of the Ruined King stays off Orianna, 0.6% AD), and never a Tear item (built from Tear of the Goddess, stacks with mana spent) on a champion without mana (even one its builds list), a crit item only for a champion whose players build crit (critShare at least TYPE_MIN) or with a crit augment (or, for a crit item that applies on-hit, Runaan's bolts, one whose players build on-hit: Nico 2026-11-29), and another mana item only when its own builds list it (Malignance: 40% of Kennen's and 34% of Rumble's builds). Nico 2026-11-28: items must fit the kit. Replay of every archived moment (2026-11-28): Rejuvenation put Unending Despair on Jinx (AD holders build it no more than other AD players: 1 of 35 vs 93 of 5,233), Ravenous Bind put Spirit Visage on Zilean and Brand (206), No Mana, No Problem and ADAPt put Tear items on Katarina, Zac and Rumble. Never a ranged-only item (shop text 'Ranged attacks...': Runaan's Hurricane) on a melee champion (Data Dragon base attack range 325 or less) unless its own builds list it (replay 2026-11-28: Double Tap -> Runaan's on Gangplank, Briar, Master Yi)." },
     leanIn: { source: "kit rule", on: true, why: "Augments whose own number grows with a stat (Lich Brain: AP from bonus health; Armored Impact, Porcupine, Courage of the Colossus, Ravenous Bind, Rejuvenation, Sap Magic) put the item their holders build most that gives that stat into the core, preferring one that also gives the champion's damage type (Lich Brain on a mage: Riftmaker). Pairs where archive players following an augment's pull did clearly worse (damage share or win below zero by 3 SE: tested only on champions that normally build the item, so it isn't forcing it on champions that can't use it: Dual Wield -> Blade of the Ruined King, Magic Missile -> Shadowflame; a loss on win rate alone needs 20+ matched holders, which cleared Critical Healing -> Moonstone) lose the augment's push, only vs 0-1 enemy frontliners where the loss isn't seen vs 2+ (BotRK is best vs high health, Nico 2026-11-24); the item stays wherever the champion's own build has it. Nico 2026-11-24 (kit rules on unless data contradicts); data/estimates/augment_lean_in.py, 645 pair tests: only All For You -> Moonstone Renewer passes 3 SE as a measured gain." },
     ccCounters: { source: "kit rule", on: true, why: "3+ enemies built to lock you down (Catcher/Vanguard) light up tenacity and cleanse items (Mercury's Treads, Quicksilver Sash, Mercurial Scimitar, Silvermere Dawn) as a swap. Nico 2026-11-20: Mayhem has more CC than SR; 2026-11-24 approved enemy-aware swaps when damage mix or CC clearly calls for it. Untestable so far (match data has no CC-received stat; 3+ engage -> QSS had 5 buyers), so estimated." },
@@ -28419,11 +30412,31 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const cv = (RULES.converterItems.on ? CONVERTERS[String(a)] : void 0) ?? lean(a);
         if (!cv?.on || cv.champs === "ap" && !magic || cv.champs === "ad" && magic) continue;
         const ids = build.map((it2) => itemId(it2.icon));
-        if (cv.items.some((i) => ids.includes(i) || owned.has(i))) continue;
+        const pull = (i) => {
+          const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
+          return !!v && v[4] >= rushBars(a, i).build;
+        };
+        const simSlot = (i) => {
+          if (!RULES.simTiming.on || cv.kind !== "OnHit" || magic || !pull(i)) return void 0;
+          const at = convPays(a, i);
+          return typeof at === "number" ? at : void 0;
+        };
+        if (cv.items.some((i) => ids.includes(i) || owned.has(i))) {
+          const i = cv.items.some((x) => owned.has(x)) ? void 0 : cv.items.find((x) => ids.includes(x) && simSlot(x) !== void 0);
+          if (i !== void 0) {
+            const pos = ids.indexOf(i), at = simSlot(i);
+            const slot = build.slice(0, pos).filter((x) => !bootIds.has(itemId(x.icon))).length + 1;
+            if (at < slot) {
+              converted.push({ item: build[pos], by: a, does: cv.does, at });
+              applied("simTiming");
+            }
+          }
+          continue;
+        }
         const early = (i) => {
           if (!RULES.augmentItemsEarly.on) return true;
           const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
-          return !!v && rushPass(a, i, v);
+          return !!v && rushPass(a, i, v) || simSlot(i) !== void 0;
         };
         const pays = (i) => convPays(a, i) !== false;
         if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && tankSkip(i))) applied("tankConverter");
@@ -28431,10 +30444,6 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && early(i) && !pays(i))) applied("converterTiming");
         if (id === void 0) {
           if (cv.items.some((i) => k.recipes[i] && fitsType(i) && kitFit(i) && !early(i))) applied("augmentItemsEarly");
-          const pull = (i) => {
-            const v = (AUGMENT_SHIFT[String(a)] ?? AUGMENT_SHIFT[String(a + 1e3)] ?? {})[String(i)];
-            return !!v && v[4] >= rushBars(a, i).build;
-          };
           const own = (i) => pure(i) === (magic ? "ap" : "ad");
           const late = RULES.converterLater.on && RULES.augmentItemsEarly.on && CONVERTERS[String(a)] === cv && cv.kind === "OnHit" && magic ? cv.items.find((i) => k.recipes[i] && own(i) && kitFit(i) && !tankSkip(i) && !early(i) && pull(i) && convRow(a, i) === void 0 && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((o) => rules.clash(o, i))) : void 0;
           if (late !== void 0) {
@@ -29174,7 +31183,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 })();
 
 // The C++ engine's WebAssembly loader (public/engine/cpp/deeparam_engine.js).
-var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.currentScript?.src:undefined;return async function(moduleArg={}){var moduleRtn;var Module=moduleArg;var ENVIRONMENT_IS_WEB=typeof window=="object";var ENVIRONMENT_IS_WORKER=typeof WorkerGlobalScope!="undefined";var ENVIRONMENT_IS_NODE=typeof process=="object"&&process.versions?.node&&process.type!="renderer";var arguments_=[];var thisProgram="./this.program";var quit_=(status,toThrow)=>{throw toThrow};if(typeof __filename!="undefined"){_scriptName=__filename}else if(ENVIRONMENT_IS_WORKER){_scriptName=self.location.href}var scriptDirectory="";function locateFile(path){if(Module["locateFile"]){return Module["locateFile"](path,scriptDirectory)}return scriptDirectory+path}var readAsync,readBinary;if(ENVIRONMENT_IS_NODE){var fs=require("fs");scriptDirectory=__dirname+"/";readBinary=filename=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename);return ret};readAsync=async(filename,binary=true)=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename,binary?undefined:"utf8");return ret};if(process.argv.length>1){thisProgram=process.argv[1].replace(/\\/g,"/")}arguments_=process.argv.slice(2);quit_=(status,toThrow)=>{process.exitCode=status;throw toThrow}}else if(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER){try{scriptDirectory=new URL(".",_scriptName).href}catch{}{if(ENVIRONMENT_IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.responseType="arraybuffer";xhr.send(null);return new Uint8Array(xhr.response)}}readAsync=async url=>{var response=await fetch(url,{credentials:"same-origin"});if(response.ok){return response.arrayBuffer()}throw new Error(response.status+" : "+response.url)}}}else{}var out=console.log.bind(console);var err=console.error.bind(console);var wasmBinary;var ABORT=false;var isFileURI=filename=>filename.startsWith("file://");var readyPromiseResolve,readyPromiseReject;var wasmMemory;var HEAP8,HEAPU8,HEAP16,HEAPU16,HEAP32,HEAPU32,HEAPF32,HEAPF64;var HEAP64,HEAPU64;var runtimeInitialized=false;function updateMemoryViews(){var b=wasmMemory.buffer;HEAP8=new Int8Array(b);HEAP16=new Int16Array(b);Module["HEAPU8"]=HEAPU8=new Uint8Array(b);HEAPU16=new Uint16Array(b);HEAP32=new Int32Array(b);HEAPU32=new Uint32Array(b);HEAPF32=new Float32Array(b);HEAPF64=new Float64Array(b);HEAP64=new BigInt64Array(b);HEAPU64=new BigUint64Array(b)}function preRun(){if(Module["preRun"]){if(typeof Module["preRun"]=="function")Module["preRun"]=[Module["preRun"]];while(Module["preRun"].length){addOnPreRun(Module["preRun"].shift())}}callRuntimeCallbacks(onPreRuns)}function initRuntime(){runtimeInitialized=true;wasmExports["__wasm_call_ctors"]()}function postRun(){if(Module["postRun"]){if(typeof Module["postRun"]=="function")Module["postRun"]=[Module["postRun"]];while(Module["postRun"].length){addOnPostRun(Module["postRun"].shift())}}callRuntimeCallbacks(onPostRuns)}var runDependencies=0;var dependenciesFulfilled=null;function addRunDependency(id){runDependencies++;Module["monitorRunDependencies"]?.(runDependencies)}function removeRunDependency(id){runDependencies--;Module["monitorRunDependencies"]?.(runDependencies);if(runDependencies==0){if(dependenciesFulfilled){var callback=dependenciesFulfilled;dependenciesFulfilled=null;callback()}}}function abort(what){Module["onAbort"]?.(what);what="Aborted("+what+")";err(what);ABORT=true;what+=". Build with -sASSERTIONS for more info.";var e=new WebAssembly.RuntimeError(what);readyPromiseReject?.(e);throw e}var wasmBinaryFile;function findWasmBinary(){return locateFile("deeparam_engine.wasm")}function getBinarySync(file){if(file==wasmBinaryFile&&wasmBinary){return new Uint8Array(wasmBinary)}if(readBinary){return readBinary(file)}throw"both async and sync fetching of the wasm failed"}async function getWasmBinary(binaryFile){if(!wasmBinary){try{var response=await readAsync(binaryFile);return new Uint8Array(response)}catch{}}return getBinarySync(binaryFile)}async function instantiateArrayBuffer(binaryFile,imports){try{var binary=await getWasmBinary(binaryFile);var instance=await WebAssembly.instantiate(binary,imports);return instance}catch(reason){err(`failed to asynchronously prepare wasm: ${reason}`);abort(reason)}}async function instantiateAsync(binary,binaryFile,imports){if(!binary&&!ENVIRONMENT_IS_NODE){try{var response=fetch(binaryFile,{credentials:"same-origin"});var instantiationResult=await WebAssembly.instantiateStreaming(response,imports);return instantiationResult}catch(reason){err(`wasm streaming compile failed: ${reason}`);err("falling back to ArrayBuffer instantiation")}}return instantiateArrayBuffer(binaryFile,imports)}function getWasmImports(){return{env:wasmImports,wasi_snapshot_preview1:wasmImports}}async function createWasm(){function receiveInstance(instance,module){wasmExports=instance.exports;wasmMemory=wasmExports["memory"];updateMemoryViews();wasmTable=wasmExports["__indirect_function_table"];assignWasmExports(wasmExports);removeRunDependency("wasm-instantiate");return wasmExports}addRunDependency("wasm-instantiate");function receiveInstantiationResult(result){return receiveInstance(result["instance"])}var info=getWasmImports();if(Module["instantiateWasm"]){return new Promise((resolve,reject)=>{Module["instantiateWasm"](info,(mod,inst)=>{resolve(receiveInstance(mod,inst))})})}wasmBinaryFile??=findWasmBinary();var result=await instantiateAsync(wasmBinary,wasmBinaryFile,info);var exports=receiveInstantiationResult(result);return exports}class ExitStatus{name="ExitStatus";constructor(status){this.message=`Program terminated with exit(${status})`;this.status=status}}var callRuntimeCallbacks=callbacks=>{while(callbacks.length>0){callbacks.shift()(Module)}};var onPostRuns=[];var addOnPostRun=cb=>onPostRuns.push(cb);var onPreRuns=[];var addOnPreRun=cb=>onPreRuns.push(cb);var noExitRuntime=true;var stackRestore=val=>__emscripten_stack_restore(val);var stackSave=()=>_emscripten_stack_get_current();var exceptionCaught=[];var uncaughtExceptionCount=0;var ___cxa_begin_catch=ptr=>{var info=new ExceptionInfo(ptr);if(!info.get_caught()){info.set_caught(true);uncaughtExceptionCount--}info.set_rethrown(false);exceptionCaught.push(info);___cxa_increment_exception_refcount(ptr);return ___cxa_get_exception_ptr(ptr)};var exceptionLast=0;var ___cxa_end_catch=()=>{_setThrew(0,0);var info=exceptionCaught.pop();___cxa_decrement_exception_refcount(info.excPtr);exceptionLast=0};class ExceptionInfo{constructor(excPtr){this.excPtr=excPtr;this.ptr=excPtr-24}set_type(type){HEAPU32[this.ptr+4>>2]=type}get_type(){return HEAPU32[this.ptr+4>>2]}set_destructor(destructor){HEAPU32[this.ptr+8>>2]=destructor}get_destructor(){return HEAPU32[this.ptr+8>>2]}set_caught(caught){caught=caught?1:0;HEAP8[this.ptr+12]=caught}get_caught(){return HEAP8[this.ptr+12]!=0}set_rethrown(rethrown){rethrown=rethrown?1:0;HEAP8[this.ptr+13]=rethrown}get_rethrown(){return HEAP8[this.ptr+13]!=0}init(type,destructor){this.set_adjusted_ptr(0);this.set_type(type);this.set_destructor(destructor)}set_adjusted_ptr(adjustedPtr){HEAPU32[this.ptr+16>>2]=adjustedPtr}get_adjusted_ptr(){return HEAPU32[this.ptr+16>>2]}}var setTempRet0=val=>__emscripten_tempret_set(val);var findMatchingCatch=args=>{var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}for(var caughtType of args){if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown};var ___cxa_find_matching_catch_2=()=>findMatchingCatch([]);var ___cxa_find_matching_catch_3=arg0=>findMatchingCatch([arg0]);var ___cxa_throw=(ptr,type,destructor)=>{var info=new ExceptionInfo(ptr);info.init(type,destructor);exceptionLast=ptr;uncaughtExceptionCount++;throw exceptionLast};var ___resumeException=ptr=>{if(!exceptionLast){exceptionLast=ptr}throw exceptionLast};var __abort_js=()=>abort("");var getHeapMax=()=>2147483648;var alignMemory=(size,alignment)=>Math.ceil(size/alignment)*alignment;var growMemory=size=>{var oldHeapSize=wasmMemory.buffer.byteLength;var pages=(size-oldHeapSize+65535)/65536|0;try{wasmMemory.grow(pages);updateMemoryViews();return 1}catch(e){}};var _emscripten_resize_heap=requestedSize=>{var oldSize=HEAPU8.length;requestedSize>>>=0;var maxHeapSize=getHeapMax();if(requestedSize>maxHeapSize){return false}for(var cutDown=1;cutDown<=4;cutDown*=2){var overGrownHeapSize=oldSize*(1+.2/cutDown);overGrownHeapSize=Math.min(overGrownHeapSize,requestedSize+100663296);var newSize=Math.min(maxHeapSize,alignMemory(Math.max(requestedSize,overGrownHeapSize),65536));var replacement=growMemory(newSize);if(replacement){return true}}return false};var _llvm_eh_typeid_for=type=>type;var wasmTableMirror=[];var wasmTable;var getWasmTableEntry=funcPtr=>{var func=wasmTableMirror[funcPtr];if(!func){wasmTableMirror[funcPtr]=func=wasmTable.get(funcPtr)}return func};var UTF8Decoder=typeof TextDecoder!="undefined"?new TextDecoder:undefined;var findStringEnd=(heapOrArray,idx,maxBytesToRead,ignoreNul)=>{var maxIdx=idx+maxBytesToRead;if(ignoreNul)return maxIdx;while(heapOrArray[idx]&&!(idx>=maxIdx))++idx;return idx};var UTF8ArrayToString=(heapOrArray,idx=0,maxBytesToRead,ignoreNul)=>{var endPtr=findStringEnd(heapOrArray,idx,maxBytesToRead,ignoreNul);if(endPtr-idx>16&&heapOrArray.buffer&&UTF8Decoder){return UTF8Decoder.decode(heapOrArray.subarray(idx,endPtr))}var str="";while(idx<endPtr){var u0=heapOrArray[idx++];if(!(u0&128)){str+=String.fromCharCode(u0);continue}var u1=heapOrArray[idx++]&63;if((u0&224)==192){str+=String.fromCharCode((u0&31)<<6|u1);continue}var u2=heapOrArray[idx++]&63;if((u0&240)==224){u0=(u0&15)<<12|u1<<6|u2}else{u0=(u0&7)<<18|u1<<12|u2<<6|heapOrArray[idx++]&63}if(u0<65536){str+=String.fromCharCode(u0)}else{var ch=u0-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}}return str};var UTF8ToString=(ptr,maxBytesToRead,ignoreNul)=>ptr?UTF8ArrayToString(HEAPU8,ptr,maxBytesToRead,ignoreNul):"";var stringToUTF8Array=(str,heap,outIdx,maxBytesToWrite)=>{if(!(maxBytesToWrite>0))return 0;var startIdx=outIdx;var endIdx=outIdx+maxBytesToWrite-1;for(var i=0;i<str.length;++i){var u=str.codePointAt(i);if(u<=127){if(outIdx>=endIdx)break;heap[outIdx++]=u}else if(u<=2047){if(outIdx+1>=endIdx)break;heap[outIdx++]=192|u>>6;heap[outIdx++]=128|u&63}else if(u<=65535){if(outIdx+2>=endIdx)break;heap[outIdx++]=224|u>>12;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}else{if(outIdx+3>=endIdx)break;heap[outIdx++]=240|u>>18;heap[outIdx++]=128|u>>12&63;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63;i++}}heap[outIdx]=0;return outIdx-startIdx};var stringToUTF8=(str,outPtr,maxBytesToWrite)=>stringToUTF8Array(str,HEAPU8,outPtr,maxBytesToWrite);var lengthBytesUTF8=str=>{var len=0;for(var i=0;i<str.length;++i){var c=str.charCodeAt(i);if(c<=127){len++}else if(c<=2047){len+=2}else if(c>=55296&&c<=57343){len+=4;++i}else{len+=3}}return len};var getCFunc=ident=>{var func=Module["_"+ident];return func};var writeArrayToMemory=(array,buffer)=>{HEAP8.set(array,buffer)};var stackAlloc=sz=>__emscripten_stack_alloc(sz);var stringToUTF8OnStack=str=>{var size=lengthBytesUTF8(str)+1;var ret=stackAlloc(size);stringToUTF8(str,ret,size);return ret};var ccall=(ident,returnType,argTypes,args,opts)=>{var toC={string:str=>{var ret=0;if(str!==null&&str!==undefined&&str!==0){ret=stringToUTF8OnStack(str)}return ret},array:arr=>{var ret=stackAlloc(arr.length);writeArrayToMemory(arr,ret);return ret}};function convertReturnValue(ret){if(returnType==="string"){return UTF8ToString(ret)}if(returnType==="boolean")return Boolean(ret);return ret}var func=getCFunc(ident);var cArgs=[];var stack=0;if(args){for(var i=0;i<args.length;i++){var converter=toC[argTypes[i]];if(converter){if(stack===0)stack=stackSave();cArgs[i]=converter(args[i])}else{cArgs[i]=args[i]}}}var ret=func(...cArgs);function onDone(ret){if(stack!==0)stackRestore(stack);return convertReturnValue(ret)}ret=onDone(ret);return ret};var cwrap=(ident,returnType,argTypes,opts)=>{var numericArgs=!argTypes||argTypes.every(type=>type==="number"||type==="boolean");var numericRet=returnType!=="string";if(numericRet&&numericArgs&&!opts){return getCFunc(ident)}return(...args)=>ccall(ident,returnType,argTypes,args,opts)};{if(Module["noExitRuntime"])noExitRuntime=Module["noExitRuntime"];if(Module["print"])out=Module["print"];if(Module["printErr"])err=Module["printErr"];if(Module["wasmBinary"])wasmBinary=Module["wasmBinary"];if(Module["arguments"])arguments_=Module["arguments"];if(Module["thisProgram"])thisProgram=Module["thisProgram"]}Module["ccall"]=ccall;Module["cwrap"]=cwrap;Module["UTF8ToString"]=UTF8ToString;Module["stringToUTF8"]=stringToUTF8;Module["lengthBytesUTF8"]=lengthBytesUTF8;var _deeparam_engine_new,_deeparam_engine_free,_deeparam_engine_load,_deeparam_engine_call,_deeparam_engine_error,_deeparam_engine_free_string,_deeparam_engine_version,_malloc,_free,_setThrew,__emscripten_tempret_set,__emscripten_stack_restore,__emscripten_stack_alloc,_emscripten_stack_get_current,___cxa_free_exception,___cxa_increment_exception_refcount,___cxa_decrement_exception_refcount,___cxa_can_catch,___cxa_get_exception_ptr;function assignWasmExports(wasmExports){Module["_deeparam_engine_new"]=_deeparam_engine_new=wasmExports["deeparam_engine_new"];Module["_deeparam_engine_free"]=_deeparam_engine_free=wasmExports["deeparam_engine_free"];Module["_deeparam_engine_load"]=_deeparam_engine_load=wasmExports["deeparam_engine_load"];Module["_deeparam_engine_call"]=_deeparam_engine_call=wasmExports["deeparam_engine_call"];Module["_deeparam_engine_error"]=_deeparam_engine_error=wasmExports["deeparam_engine_error"];Module["_deeparam_engine_free_string"]=_deeparam_engine_free_string=wasmExports["deeparam_engine_free_string"];Module["_deeparam_engine_version"]=_deeparam_engine_version=wasmExports["deeparam_engine_version"];Module["_malloc"]=_malloc=wasmExports["malloc"];Module["_free"]=_free=wasmExports["free"];_setThrew=wasmExports["setThrew"];__emscripten_tempret_set=wasmExports["_emscripten_tempret_set"];__emscripten_stack_restore=wasmExports["_emscripten_stack_restore"];__emscripten_stack_alloc=wasmExports["_emscripten_stack_alloc"];_emscripten_stack_get_current=wasmExports["emscripten_stack_get_current"];___cxa_free_exception=wasmExports["__cxa_free_exception"];___cxa_increment_exception_refcount=wasmExports["__cxa_increment_exception_refcount"];___cxa_decrement_exception_refcount=wasmExports["__cxa_decrement_exception_refcount"];___cxa_can_catch=wasmExports["__cxa_can_catch"];___cxa_get_exception_ptr=wasmExports["__cxa_get_exception_ptr"]}var wasmImports={__cxa_begin_catch:___cxa_begin_catch,__cxa_end_catch:___cxa_end_catch,__cxa_find_matching_catch_2:___cxa_find_matching_catch_2,__cxa_find_matching_catch_3:___cxa_find_matching_catch_3,__cxa_throw:___cxa_throw,__resumeException:___resumeException,_abort_js:__abort_js,emscripten_resize_heap:_emscripten_resize_heap,invoke_d,invoke_dd,invoke_ddi,invoke_ddii,invoke_di,invoke_did,invoke_dii,invoke_diid,invoke_diii,invoke_diiii,invoke_i,invoke_id,invoke_iddi,invoke_idii,invoke_ii,invoke_iid,invoke_iidi,invoke_iii,invoke_iiid,invoke_iiii,invoke_iiiii,invoke_iiiiii,invoke_iiij,invoke_iij,invoke_v,invoke_vd,invoke_vi,invoke_vid,invoke_vidd,invoke_vidi,invoke_vidiiiiii,invoke_vii,invoke_viid,invoke_viidd,invoke_viiddi,invoke_viidi,invoke_viidid,invoke_viidiii,invoke_viii,invoke_viiid,invoke_viiidd,invoke_viiidi,invoke_viiidiid,invoke_viiidiidii,invoke_viiii,invoke_viiiidi,invoke_viiiii,invoke_viiiiidi,invoke_viiiiii,invoke_viiiiiii,invoke_viiiiiiiii,invoke_viiiiiiiiiii,invoke_viij,llvm_eh_typeid_for:_llvm_eh_typeid_for};var wasmExports=await createWasm();function invoke_viiii(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vii(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_v(index){var sp=stackSave();try{getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ii(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vi(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viii(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viid(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_di(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vid(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_i(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dd(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_did(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iid(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidd(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiij(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidi(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_d(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_id(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiid(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viij(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iij(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iidi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidi(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vd(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_idii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddi(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidd(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iddi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidd(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiidi(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiid(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiidii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidid(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function run(){if(runDependencies>0){dependenciesFulfilled=run;return}preRun();if(runDependencies>0){dependenciesFulfilled=run;return}function doRun(){Module["calledRun"]=true;if(ABORT)return;initRuntime();readyPromiseResolve?.(Module);Module["onRuntimeInitialized"]?.();postRun()}if(Module["setStatus"]){Module["setStatus"]("Running...");setTimeout(()=>{setTimeout(()=>Module["setStatus"](""),1);doRun()},1)}else{doRun()}}function preInit(){if(Module["preInit"]){if(typeof Module["preInit"]=="function")Module["preInit"]=[Module["preInit"]];while(Module["preInit"].length>0){Module["preInit"].shift()()}}}preInit();run();if(runtimeInitialized){moduleRtn=Module}else{moduleRtn=new Promise((resolve,reject)=>{readyPromiseResolve=resolve;readyPromiseReject=reject})}
+var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.currentScript?.src:undefined;return async function(moduleArg={}){var moduleRtn;var Module=moduleArg;var ENVIRONMENT_IS_WEB=typeof window=="object";var ENVIRONMENT_IS_WORKER=typeof WorkerGlobalScope!="undefined";var ENVIRONMENT_IS_NODE=typeof process=="object"&&process.versions?.node&&process.type!="renderer";var arguments_=[];var thisProgram="./this.program";var quit_=(status,toThrow)=>{throw toThrow};if(typeof __filename!="undefined"){_scriptName=__filename}else if(ENVIRONMENT_IS_WORKER){_scriptName=self.location.href}var scriptDirectory="";function locateFile(path){if(Module["locateFile"]){return Module["locateFile"](path,scriptDirectory)}return scriptDirectory+path}var readAsync,readBinary;if(ENVIRONMENT_IS_NODE){var fs=require("fs");scriptDirectory=__dirname+"/";readBinary=filename=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename);return ret};readAsync=async(filename,binary=true)=>{filename=isFileURI(filename)?new URL(filename):filename;var ret=fs.readFileSync(filename,binary?undefined:"utf8");return ret};if(process.argv.length>1){thisProgram=process.argv[1].replace(/\\/g,"/")}arguments_=process.argv.slice(2);quit_=(status,toThrow)=>{process.exitCode=status;throw toThrow}}else if(ENVIRONMENT_IS_WEB||ENVIRONMENT_IS_WORKER){try{scriptDirectory=new URL(".",_scriptName).href}catch{}{if(ENVIRONMENT_IS_WORKER){readBinary=url=>{var xhr=new XMLHttpRequest;xhr.open("GET",url,false);xhr.responseType="arraybuffer";xhr.send(null);return new Uint8Array(xhr.response)}}readAsync=async url=>{var response=await fetch(url,{credentials:"same-origin"});if(response.ok){return response.arrayBuffer()}throw new Error(response.status+" : "+response.url)}}}else{}var out=console.log.bind(console);var err=console.error.bind(console);var wasmBinary;var ABORT=false;var isFileURI=filename=>filename.startsWith("file://");var readyPromiseResolve,readyPromiseReject;var wasmMemory;var HEAP8,HEAPU8,HEAP16,HEAPU16,HEAP32,HEAPU32,HEAPF32,HEAPF64;var HEAP64,HEAPU64;var runtimeInitialized=false;function updateMemoryViews(){var b=wasmMemory.buffer;HEAP8=new Int8Array(b);HEAP16=new Int16Array(b);Module["HEAPU8"]=HEAPU8=new Uint8Array(b);HEAPU16=new Uint16Array(b);HEAP32=new Int32Array(b);HEAPU32=new Uint32Array(b);HEAPF32=new Float32Array(b);HEAPF64=new Float64Array(b);HEAP64=new BigInt64Array(b);HEAPU64=new BigUint64Array(b)}function preRun(){if(Module["preRun"]){if(typeof Module["preRun"]=="function")Module["preRun"]=[Module["preRun"]];while(Module["preRun"].length){addOnPreRun(Module["preRun"].shift())}}callRuntimeCallbacks(onPreRuns)}function initRuntime(){runtimeInitialized=true;wasmExports["__wasm_call_ctors"]()}function postRun(){if(Module["postRun"]){if(typeof Module["postRun"]=="function")Module["postRun"]=[Module["postRun"]];while(Module["postRun"].length){addOnPostRun(Module["postRun"].shift())}}callRuntimeCallbacks(onPostRuns)}var runDependencies=0;var dependenciesFulfilled=null;function addRunDependency(id){runDependencies++;Module["monitorRunDependencies"]?.(runDependencies)}function removeRunDependency(id){runDependencies--;Module["monitorRunDependencies"]?.(runDependencies);if(runDependencies==0){if(dependenciesFulfilled){var callback=dependenciesFulfilled;dependenciesFulfilled=null;callback()}}}function abort(what){Module["onAbort"]?.(what);what="Aborted("+what+")";err(what);ABORT=true;what+=". Build with -sASSERTIONS for more info.";var e=new WebAssembly.RuntimeError(what);readyPromiseReject?.(e);throw e}var wasmBinaryFile;function findWasmBinary(){return locateFile("deeparam_engine.wasm")}function getBinarySync(file){if(file==wasmBinaryFile&&wasmBinary){return new Uint8Array(wasmBinary)}if(readBinary){return readBinary(file)}throw"both async and sync fetching of the wasm failed"}async function getWasmBinary(binaryFile){if(!wasmBinary){try{var response=await readAsync(binaryFile);return new Uint8Array(response)}catch{}}return getBinarySync(binaryFile)}async function instantiateArrayBuffer(binaryFile,imports){try{var binary=await getWasmBinary(binaryFile);var instance=await WebAssembly.instantiate(binary,imports);return instance}catch(reason){err(`failed to asynchronously prepare wasm: ${reason}`);abort(reason)}}async function instantiateAsync(binary,binaryFile,imports){if(!binary&&!ENVIRONMENT_IS_NODE){try{var response=fetch(binaryFile,{credentials:"same-origin"});var instantiationResult=await WebAssembly.instantiateStreaming(response,imports);return instantiationResult}catch(reason){err(`wasm streaming compile failed: ${reason}`);err("falling back to ArrayBuffer instantiation")}}return instantiateArrayBuffer(binaryFile,imports)}function getWasmImports(){return{env:wasmImports,wasi_snapshot_preview1:wasmImports}}async function createWasm(){function receiveInstance(instance,module){wasmExports=instance.exports;wasmMemory=wasmExports["memory"];updateMemoryViews();wasmTable=wasmExports["__indirect_function_table"];assignWasmExports(wasmExports);removeRunDependency("wasm-instantiate");return wasmExports}addRunDependency("wasm-instantiate");function receiveInstantiationResult(result){return receiveInstance(result["instance"])}var info=getWasmImports();if(Module["instantiateWasm"]){return new Promise((resolve,reject)=>{Module["instantiateWasm"](info,(mod,inst)=>{resolve(receiveInstance(mod,inst))})})}wasmBinaryFile??=findWasmBinary();var result=await instantiateAsync(wasmBinary,wasmBinaryFile,info);var exports=receiveInstantiationResult(result);return exports}class ExitStatus{name="ExitStatus";constructor(status){this.message=`Program terminated with exit(${status})`;this.status=status}}var callRuntimeCallbacks=callbacks=>{while(callbacks.length>0){callbacks.shift()(Module)}};var onPostRuns=[];var addOnPostRun=cb=>onPostRuns.push(cb);var onPreRuns=[];var addOnPreRun=cb=>onPreRuns.push(cb);var noExitRuntime=true;var stackRestore=val=>__emscripten_stack_restore(val);var stackSave=()=>_emscripten_stack_get_current();var exceptionCaught=[];var uncaughtExceptionCount=0;var ___cxa_begin_catch=ptr=>{var info=new ExceptionInfo(ptr);if(!info.get_caught()){info.set_caught(true);uncaughtExceptionCount--}info.set_rethrown(false);exceptionCaught.push(info);___cxa_increment_exception_refcount(ptr);return ___cxa_get_exception_ptr(ptr)};var exceptionLast=0;var ___cxa_end_catch=()=>{_setThrew(0,0);var info=exceptionCaught.pop();___cxa_decrement_exception_refcount(info.excPtr);exceptionLast=0};class ExceptionInfo{constructor(excPtr){this.excPtr=excPtr;this.ptr=excPtr-24}set_type(type){HEAPU32[this.ptr+4>>2]=type}get_type(){return HEAPU32[this.ptr+4>>2]}set_destructor(destructor){HEAPU32[this.ptr+8>>2]=destructor}get_destructor(){return HEAPU32[this.ptr+8>>2]}set_caught(caught){caught=caught?1:0;HEAP8[this.ptr+12]=caught}get_caught(){return HEAP8[this.ptr+12]!=0}set_rethrown(rethrown){rethrown=rethrown?1:0;HEAP8[this.ptr+13]=rethrown}get_rethrown(){return HEAP8[this.ptr+13]!=0}init(type,destructor){this.set_adjusted_ptr(0);this.set_type(type);this.set_destructor(destructor)}set_adjusted_ptr(adjustedPtr){HEAPU32[this.ptr+16>>2]=adjustedPtr}get_adjusted_ptr(){return HEAPU32[this.ptr+16>>2]}}var setTempRet0=val=>__emscripten_tempret_set(val);var findMatchingCatch=args=>{var thrown=exceptionLast;if(!thrown){setTempRet0(0);return 0}var info=new ExceptionInfo(thrown);info.set_adjusted_ptr(thrown);var thrownType=info.get_type();if(!thrownType){setTempRet0(0);return thrown}for(var caughtType of args){if(caughtType===0||caughtType===thrownType){break}var adjusted_ptr_addr=info.ptr+16;if(___cxa_can_catch(caughtType,thrownType,adjusted_ptr_addr)){setTempRet0(caughtType);return thrown}}setTempRet0(thrownType);return thrown};var ___cxa_find_matching_catch_2=()=>findMatchingCatch([]);var ___cxa_find_matching_catch_3=arg0=>findMatchingCatch([arg0]);var ___cxa_throw=(ptr,type,destructor)=>{var info=new ExceptionInfo(ptr);info.init(type,destructor);exceptionLast=ptr;uncaughtExceptionCount++;throw exceptionLast};var ___resumeException=ptr=>{if(!exceptionLast){exceptionLast=ptr}throw exceptionLast};var __abort_js=()=>abort("");var getHeapMax=()=>2147483648;var alignMemory=(size,alignment)=>Math.ceil(size/alignment)*alignment;var growMemory=size=>{var oldHeapSize=wasmMemory.buffer.byteLength;var pages=(size-oldHeapSize+65535)/65536|0;try{wasmMemory.grow(pages);updateMemoryViews();return 1}catch(e){}};var _emscripten_resize_heap=requestedSize=>{var oldSize=HEAPU8.length;requestedSize>>>=0;var maxHeapSize=getHeapMax();if(requestedSize>maxHeapSize){return false}for(var cutDown=1;cutDown<=4;cutDown*=2){var overGrownHeapSize=oldSize*(1+.2/cutDown);overGrownHeapSize=Math.min(overGrownHeapSize,requestedSize+100663296);var newSize=Math.min(maxHeapSize,alignMemory(Math.max(requestedSize,overGrownHeapSize),65536));var replacement=growMemory(newSize);if(replacement){return true}}return false};var _llvm_eh_typeid_for=type=>type;var wasmTableMirror=[];var wasmTable;var getWasmTableEntry=funcPtr=>{var func=wasmTableMirror[funcPtr];if(!func){wasmTableMirror[funcPtr]=func=wasmTable.get(funcPtr)}return func};var UTF8Decoder=typeof TextDecoder!="undefined"?new TextDecoder:undefined;var findStringEnd=(heapOrArray,idx,maxBytesToRead,ignoreNul)=>{var maxIdx=idx+maxBytesToRead;if(ignoreNul)return maxIdx;while(heapOrArray[idx]&&!(idx>=maxIdx))++idx;return idx};var UTF8ArrayToString=(heapOrArray,idx=0,maxBytesToRead,ignoreNul)=>{var endPtr=findStringEnd(heapOrArray,idx,maxBytesToRead,ignoreNul);if(endPtr-idx>16&&heapOrArray.buffer&&UTF8Decoder){return UTF8Decoder.decode(heapOrArray.subarray(idx,endPtr))}var str="";while(idx<endPtr){var u0=heapOrArray[idx++];if(!(u0&128)){str+=String.fromCharCode(u0);continue}var u1=heapOrArray[idx++]&63;if((u0&224)==192){str+=String.fromCharCode((u0&31)<<6|u1);continue}var u2=heapOrArray[idx++]&63;if((u0&240)==224){u0=(u0&15)<<12|u1<<6|u2}else{u0=(u0&7)<<18|u1<<12|u2<<6|heapOrArray[idx++]&63}if(u0<65536){str+=String.fromCharCode(u0)}else{var ch=u0-65536;str+=String.fromCharCode(55296|ch>>10,56320|ch&1023)}}return str};var UTF8ToString=(ptr,maxBytesToRead,ignoreNul)=>ptr?UTF8ArrayToString(HEAPU8,ptr,maxBytesToRead,ignoreNul):"";var stringToUTF8Array=(str,heap,outIdx,maxBytesToWrite)=>{if(!(maxBytesToWrite>0))return 0;var startIdx=outIdx;var endIdx=outIdx+maxBytesToWrite-1;for(var i=0;i<str.length;++i){var u=str.codePointAt(i);if(u<=127){if(outIdx>=endIdx)break;heap[outIdx++]=u}else if(u<=2047){if(outIdx+1>=endIdx)break;heap[outIdx++]=192|u>>6;heap[outIdx++]=128|u&63}else if(u<=65535){if(outIdx+2>=endIdx)break;heap[outIdx++]=224|u>>12;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63}else{if(outIdx+3>=endIdx)break;heap[outIdx++]=240|u>>18;heap[outIdx++]=128|u>>12&63;heap[outIdx++]=128|u>>6&63;heap[outIdx++]=128|u&63;i++}}heap[outIdx]=0;return outIdx-startIdx};var stringToUTF8=(str,outPtr,maxBytesToWrite)=>stringToUTF8Array(str,HEAPU8,outPtr,maxBytesToWrite);var lengthBytesUTF8=str=>{var len=0;for(var i=0;i<str.length;++i){var c=str.charCodeAt(i);if(c<=127){len++}else if(c<=2047){len+=2}else if(c>=55296&&c<=57343){len+=4;++i}else{len+=3}}return len};var getCFunc=ident=>{var func=Module["_"+ident];return func};var writeArrayToMemory=(array,buffer)=>{HEAP8.set(array,buffer)};var stackAlloc=sz=>__emscripten_stack_alloc(sz);var stringToUTF8OnStack=str=>{var size=lengthBytesUTF8(str)+1;var ret=stackAlloc(size);stringToUTF8(str,ret,size);return ret};var ccall=(ident,returnType,argTypes,args,opts)=>{var toC={string:str=>{var ret=0;if(str!==null&&str!==undefined&&str!==0){ret=stringToUTF8OnStack(str)}return ret},array:arr=>{var ret=stackAlloc(arr.length);writeArrayToMemory(arr,ret);return ret}};function convertReturnValue(ret){if(returnType==="string"){return UTF8ToString(ret)}if(returnType==="boolean")return Boolean(ret);return ret}var func=getCFunc(ident);var cArgs=[];var stack=0;if(args){for(var i=0;i<args.length;i++){var converter=toC[argTypes[i]];if(converter){if(stack===0)stack=stackSave();cArgs[i]=converter(args[i])}else{cArgs[i]=args[i]}}}var ret=func(...cArgs);function onDone(ret){if(stack!==0)stackRestore(stack);return convertReturnValue(ret)}ret=onDone(ret);return ret};var cwrap=(ident,returnType,argTypes,opts)=>{var numericArgs=!argTypes||argTypes.every(type=>type==="number"||type==="boolean");var numericRet=returnType!=="string";if(numericRet&&numericArgs&&!opts){return getCFunc(ident)}return(...args)=>ccall(ident,returnType,argTypes,args,opts)};{if(Module["noExitRuntime"])noExitRuntime=Module["noExitRuntime"];if(Module["print"])out=Module["print"];if(Module["printErr"])err=Module["printErr"];if(Module["wasmBinary"])wasmBinary=Module["wasmBinary"];if(Module["arguments"])arguments_=Module["arguments"];if(Module["thisProgram"])thisProgram=Module["thisProgram"]}Module["ccall"]=ccall;Module["cwrap"]=cwrap;Module["UTF8ToString"]=UTF8ToString;Module["stringToUTF8"]=stringToUTF8;Module["lengthBytesUTF8"]=lengthBytesUTF8;var _deeparam_engine_new,_deeparam_engine_free,_deeparam_engine_load,_deeparam_engine_call,_deeparam_engine_error,_deeparam_engine_free_string,_deeparam_engine_version,_malloc,_free,_setThrew,__emscripten_tempret_set,__emscripten_stack_restore,__emscripten_stack_alloc,_emscripten_stack_get_current,___cxa_free_exception,___cxa_increment_exception_refcount,___cxa_decrement_exception_refcount,___cxa_can_catch,___cxa_get_exception_ptr;function assignWasmExports(wasmExports){Module["_deeparam_engine_new"]=_deeparam_engine_new=wasmExports["deeparam_engine_new"];Module["_deeparam_engine_free"]=_deeparam_engine_free=wasmExports["deeparam_engine_free"];Module["_deeparam_engine_load"]=_deeparam_engine_load=wasmExports["deeparam_engine_load"];Module["_deeparam_engine_call"]=_deeparam_engine_call=wasmExports["deeparam_engine_call"];Module["_deeparam_engine_error"]=_deeparam_engine_error=wasmExports["deeparam_engine_error"];Module["_deeparam_engine_free_string"]=_deeparam_engine_free_string=wasmExports["deeparam_engine_free_string"];Module["_deeparam_engine_version"]=_deeparam_engine_version=wasmExports["deeparam_engine_version"];Module["_malloc"]=_malloc=wasmExports["malloc"];Module["_free"]=_free=wasmExports["free"];_setThrew=wasmExports["setThrew"];__emscripten_tempret_set=wasmExports["_emscripten_tempret_set"];__emscripten_stack_restore=wasmExports["_emscripten_stack_restore"];__emscripten_stack_alloc=wasmExports["_emscripten_stack_alloc"];_emscripten_stack_get_current=wasmExports["emscripten_stack_get_current"];___cxa_free_exception=wasmExports["__cxa_free_exception"];___cxa_increment_exception_refcount=wasmExports["__cxa_increment_exception_refcount"];___cxa_decrement_exception_refcount=wasmExports["__cxa_decrement_exception_refcount"];___cxa_can_catch=wasmExports["__cxa_can_catch"];___cxa_get_exception_ptr=wasmExports["__cxa_get_exception_ptr"]}var wasmImports={__cxa_begin_catch:___cxa_begin_catch,__cxa_end_catch:___cxa_end_catch,__cxa_find_matching_catch_2:___cxa_find_matching_catch_2,__cxa_find_matching_catch_3:___cxa_find_matching_catch_3,__cxa_throw:___cxa_throw,__resumeException:___resumeException,_abort_js:__abort_js,emscripten_resize_heap:_emscripten_resize_heap,invoke_d,invoke_dd,invoke_ddi,invoke_ddii,invoke_di,invoke_did,invoke_dii,invoke_diid,invoke_diii,invoke_diiii,invoke_i,invoke_id,invoke_iddi,invoke_idii,invoke_ii,invoke_iid,invoke_iidi,invoke_iii,invoke_iiid,invoke_iiii,invoke_iiiii,invoke_iiiiii,invoke_iiij,invoke_iij,invoke_v,invoke_vd,invoke_vi,invoke_vid,invoke_vidd,invoke_vidi,invoke_vidiiiiii,invoke_vii,invoke_viid,invoke_viidd,invoke_viiddi,invoke_viidi,invoke_viidid,invoke_viidiii,invoke_viii,invoke_viiid,invoke_viiidd,invoke_viiidi,invoke_viiidiid,invoke_viiidiidii,invoke_viiii,invoke_viiiidi,invoke_viiiii,invoke_viiiiidi,invoke_viiiiii,invoke_viiiiiii,invoke_viiiiiiiii,invoke_viiiiiiiiiii,invoke_viij,llvm_eh_typeid_for:_llvm_eh_typeid_for};var wasmExports=await createWasm();function invoke_viiii(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vii(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_v(index){var sp=stackSave();try{getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ii(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vi(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viii(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiii(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viid(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiii(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_di(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vid(index,a1,a2){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_i(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dd(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_did(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iid(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidd(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiij(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidi(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diiii(index,a1,a2,a3,a4){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_d(index){var sp=stackSave();try{return getWasmTableEntry(index)()}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidiii(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_id(index,a1){var sp=stackSave();try{return getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiid(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_dii(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iiid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viij(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiddi(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iij(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iidi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidi(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vd(index,a1){var sp=stackSave();try{getWasmTableEntry(index)(a1)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_idii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddii(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_ddi(index,a1,a2){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidd(index,a1,a2,a3,a4){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_diid(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_iddi(index,a1,a2,a3){var sp=stackSave();try{return getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiidi(index,a1,a2,a3,a4,a5,a6){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiid(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiidiidii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viidid(index,a1,a2,a3,a4,a5){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_vidd(index,a1,a2,a3){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function invoke_viiiiidi(index,a1,a2,a3,a4,a5,a6,a7){var sp=stackSave();try{getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7)}catch(e){stackRestore(sp);if(e!==e+0)throw e;_setThrew(1,0)}}function run(){if(runDependencies>0){dependenciesFulfilled=run;return}preRun();if(runDependencies>0){dependenciesFulfilled=run;return}function doRun(){Module["calledRun"]=true;if(ABORT)return;initRuntime();readyPromiseResolve?.(Module);Module["onRuntimeInitialized"]?.();postRun()}if(Module["setStatus"]){Module["setStatus"]("Running...");setTimeout(()=>{setTimeout(()=>Module["setStatus"](""),1);doRun()},1)}else{doRun()}}function preInit(){if(Module["preInit"]){if(typeof Module["preInit"]=="function")Module["preInit"]=[Module["preInit"]];while(Module["preInit"].length>0){Module["preInit"].shift()()}}}preInit();run();if(runtimeInitialized){moduleRtn=Module}else{moduleRtn=new Promise((resolve,reject)=>{readyPromiseResolve=resolve;readyPromiseReject=reject})}
 ;return moduleRtn}})();if(typeof exports==="object"&&typeof module==="object"){module.exports=DeepEngineWasm;module.exports.default=DeepEngineWasm}else if(typeof define==="function"&&define["amd"])define([],()=>DeepEngineWasm);
 // Appended to the served engine (public/engine/build-engine.js) after the TS bundle and the C++ engine's WebAssembly
 // loader (public/engine/cpp/deeparam_engine.js, built from apps/native/engine): the C++ engine (Nico 2026-11-29 "C++ for
@@ -29196,7 +31205,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "26938fb285d8";
+  var hash = "d5488c21fde7";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

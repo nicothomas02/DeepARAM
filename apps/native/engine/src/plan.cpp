@@ -1465,18 +1465,52 @@ void PlanRun::converters() {
     if (!cv.get("on").truthy() || (str_eq(cv.get("champs"), "ap") && !magic) || (str_eq(cv.get("champs"), "ad") && magic)) continue;
     Ids idl;
     for (const Val& it : build) idl.push_back(iid(it));
-    // already building one of its items: nothing to add
+    auto pull = [&](double i) {
+      const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
+      const Val v = tbl.get(i);
+      return v.truthy() && v.get(4).num() >= rush_bars(a, i).build;
+    };
+    // simTiming: built far more by holders, and the simulator times it (rule text above)
+    auto simSlot = [&](double i) -> std::optional<double> {
+      if (!rule("simTiming") || !str_eq(cv.get("kind"), "OnHit") || magic || !pull(i)) return std::nullopt;
+      const Val at = conv_pays(a, i);
+      if (at.is_num()) return at.num();
+      return std::nullopt;
+    };
+    // already building one of its items: nothing to add (simTiming: one planned later than its simulator slot moves up)
     {
-      bool any = false;
-      for (const Val& i : each(cv.get("items"))) if (includes(idl, i.num()) || owned.has(i.num())) { any = true; break; }
-      if (any) continue;
+      bool any = false, anyOwned = false;
+      for (const Val& i : each(cv.get("items"))) {
+        if (includes(idl, i.num()) || owned.has(i.num())) any = true;
+        if (owned.has(i.num())) anyOwned = true;
+      }
+      if (any) {
+        if (!anyOwned) {
+          for (const Val& iv : each(cv.get("items"))) {
+            const double i = iv.num();
+            if (!includes(idl, i)) continue;
+            const auto at = simSlot(i);
+            if (!at) continue;
+            size_t pos = 0;
+            while (pos < idl.size() && idl[pos] != i) ++pos;
+            double slot = 1;
+            for (size_t x = 0; x < pos; ++x) if (!bootIds.has(iid(build[x]))) slot += 1;
+            if (*at < slot) {
+              converted.push_back({build[pos], a, cv.get("does"), Val(*at)});
+              applied("simTiming");
+            }
+            break;
+          }
+        }
+        continue;
+      }
     }
-    // augmentItemsEarly: holders must build it earlier, the rush's early bar
+    // augmentItemsEarly: holders must build it earlier, the rush's early bar (or simTiming)
     auto early = [&](double i) {
       if (!rule("augmentItemsEarly")) return true;
       const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
       const Val v = tbl.get(i);
-      return v.truthy() && rush_pass(a, i, v);
+      return (v.truthy() && rush_pass(a, i, v)) || simSlot(i).has_value();
     };
     // converterTiming: only an item the simulator says the augment re-prices on this champion (no row: as before)
     auto pays = [&](double i) {
@@ -1517,11 +1551,6 @@ void PlanRun::converters() {
       }
       if (any) applied("augmentItemsEarly");
       // converterLater: built far more by holders, just not earlier: right after the core (rule text above)
-      auto pull = [&](double i) {
-        const Val tbl = js::coalesce(js::coalesce(AUGMENT_SHIFT().get(a), AUGMENT_SHIFT().get(a + 1000)), Val::obj());
-        const Val v = tbl.get(i);
-        return v.truthy() && v.get(4).num() >= rush_bars(a, i).build;
-      };
       auto own = [&](double i) { return pure(i) == (magic ? "ap" : "ad"); };
       std::optional<double> late;
       if (rule("converterLater") && rule("augmentItemsEarly") && js::strict_eq(CONVERTERS().get(a), cv) && str_eq(cv.get("kind"), "OnHit") && magic) {
