@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T13:09:32+00:00",
+  "built_at": "2026-12-04T13:27:34+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -428,7 +428,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -1139,6 +1140,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -1485,6 +1487,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "blink"
      },
      "hits": [
@@ -1620,6 +1623,7 @@
       "angle": 0.0,
       "speed": 2000,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -4146,7 +4150,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1800,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -4649,7 +4654,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1100,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -5061,6 +5067,7 @@
       "speed": 2000,
       "on_self": false,
       "range_guessed": true,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -6972,7 +6979,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -7501,6 +7509,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -8130,7 +8139,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2000,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -8166,7 +8176,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1700,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -8816,6 +8827,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -10696,7 +10708,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -11907,7 +11920,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1400,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -12542,7 +12556,8 @@
       "width": 75.0,
       "angle": 0.0,
       "speed": 1300,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -13592,7 +13607,8 @@
       "width": 15.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -13995,7 +14011,8 @@
       "width": 60.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -14319,6 +14336,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -14489,7 +14507,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 1750,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -14693,7 +14712,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -14882,7 +14902,8 @@
       "width": 90.0,
       "angle": 0.0,
       "speed": 902,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -16398,7 +16419,8 @@
       "width": 50.0,
       "angle": 0.0,
       "speed": 1700,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -17348,7 +17370,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1650,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -17690,7 +17713,8 @@
       "width": 55.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -17878,6 +17902,7 @@
       "angle": 0.0,
       "speed": 1800,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -21772,7 +21797,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -22774,6 +22800,7 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -23259,7 +23286,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 1300,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -25371,6 +25399,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -25575,7 +25604,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -25791,7 +25821,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -25879,6 +25910,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -26117,6 +26149,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -27086,7 +27119,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1450,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -27702,7 +27736,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1500,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -28228,7 +28263,8 @@
       "width": 90.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -29157,7 +29193,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -30771,7 +30808,8 @@
       "width": 0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -32814,6 +32852,7 @@
       "angle": 0.0,
       "speed": 1600,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -33224,7 +33263,8 @@
       "width": 80.0,
       "angle": 0.0,
       "speed": 2800,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -34405,6 +34445,7 @@
       "angle": 0.0,
       "speed": 1200,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -36672,7 +36713,8 @@
       "width": 40.0,
       "angle": 0.0,
       "speed": 1200,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -37415,6 +37457,7 @@
       "angle": 0.0,
       "speed": 1600,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -37797,6 +37840,7 @@
       "angle": 0.0,
       "speed": 0,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -38822,6 +38866,7 @@
       "angle": 0.0,
       "speed": 1500,
       "on_self": false,
+      "stops": true,
       "move": "dash"
      },
      "hits": [
@@ -39612,7 +39657,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 1600,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -41068,7 +41114,8 @@
       "width": 65.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {
@@ -41573,7 +41620,8 @@
       "width": 70.0,
       "angle": 0.0,
       "speed": 0,
-      "on_self": false
+      "on_self": false,
+      "stops": true
      },
      "hits": [
       {

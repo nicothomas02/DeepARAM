@@ -62,6 +62,8 @@ CHAMP_BIN = CDRAGON + "/game/data/characters/{c}/{c}.bin.json"
 MAYHEM_MODIFIERS = os.path.join(HERE, "..", "..", "data", "wiki", "mayhem_modifiers.json")
 # The League wiki's ability data (data/wiki/ability_tags.py): its cast time per ability.
 WIKI_ABILITIES = os.path.join(HERE, "..", "..", "data", "wiki", "ability_tags.json")
+# The wiki's spell-effect types for an ability whose damage lands on one target.
+WIKI_SINGLE_TARGET = {"single target", "single", "single-target", "spell"}
 
 LEVEL = 18
 RANKS = {"Q": 5, "W": 5, "E": 5, "R": 3}
@@ -1334,6 +1336,17 @@ def main():
             if any("Trait_AttackBuff_Duration" in ((v.get("mSpell") or {}).get("mSpellTags") or [])
                    for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))):
                 abilities[-1]["attack_buff_duration"] = True
+            # A line skillshot that ends on the first enemy it hits (Blitzcrank's Rocket Grab, Morgana's Dark Binding,
+            # Jinx's Zap!): the game's missile is destroyed on hit (DestroyOnHit), or the League wiki's spell-effect
+            # type is single target. Fights have no minions, so it lands on the first champion in its path.
+            fx = ((wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(slot) or {}).get("spelleffects")
+            if abilities[-1]["geometry"]["shape"] == "line" and (
+                    str(fx or "").strip().lower() in WIKI_SINGLE_TARGET or any(
+                        isinstance(b, dict) and b.get("__type") == "DestroyOnHit"
+                        for k, v in bin_data.items() if isinstance(v, dict) and (k == path or k.startswith(box))
+                        for b in ((((v.get("mSpell") or {}).get("mMissileSpec") or {}).get("behaviors") or [])
+                                  if isinstance((v.get("mSpell") or {}).get("mMissileSpec"), dict) else []))):
+                abilities[-1]["geometry"]["stops"] = True
         if any(a["cooldown"] <= 0 for a in abilities):
             # A few abilities keep their cooldown outside the spell record; the client's champion data has it.
             for a, sp in zip(abilities, c["spells"]):
