@@ -19,6 +19,11 @@
   "on": true,
   "why": "Wiki: each card can be rerolled once."
  },
+ "hpCounters": {
+  "source": "data",
+  "on": true,
+  "why": "Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team (\"Vs high health\": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'."
+ },
  "provenCounters": {
   "source": "data",
   "on": true,
@@ -487,7 +492,7 @@
  "counterInCore": {
   "source": "assumption",
   "on": true,
-  "why": "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated."
+  "why": "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already applies anti-heal often (allies' items from the app; unknown counts as none; an ally's Thornmail or Bramble Vest doesn't count, since it wounds only enemies who attack its holder: Nico 2026-12-04, 'if ally has anti-heal, it may still be worth getting if they can't apply it frequently/consistently'). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated."
  },
  "countTriggers": {
   "source": "assumption",

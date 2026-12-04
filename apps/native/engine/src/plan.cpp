@@ -47,6 +47,8 @@ double or_num(double a, double b) { return (a != 0 && a == a) ? a : b; }
 /** Grievous Wounds items (TS ANTI_HEAL): Bramble Vest, Thornmail, Mortal Reminder, Executioner's Calling, Morellonomicon,
  * Oblivion Orb, Chempunk Chainsword. */
 const NumSet ANTI_HEAL{3076, 3075, 3033, 3123, 3165, 3916, 6609};
+/** TS REACTIVE_ANTI_HEAL: Bramble Vest and Thornmail wound only enemies who basic attack the holder. */
+const NumSet REACTIVE_ANTI_HEAL{3076, 3075};
 /** arr.includes(s) for a string */
 bool has_str(const Val& arr, std::string_view s) {
   for (const Val& x : each(arr)) if (x.is_str() && x.str() == s) return true;
@@ -388,8 +390,19 @@ struct PlanRun {
     append(l, champ0.get("full"));
     for (const Val& it : l)
       if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) return o;
+    // not restrictive (Nico 2026-12-04): a %-health item still opens when this game's enemy team passes its health
+    // breakpoint (hpCounters' cut), the case the simulator's opening is about
+    if (rule("hpCounters") && HP_ITEMS.has(o.get("item").num()) && tanky()) return o;
     applied("opensType");
     return Val();
+  }
+  int tankyMemo = -1;
+  bool tanky() {
+    if (tankyMemo < 0) {
+      const auto st = enemy_stats(js::coalesce(game.get("enemies"), Val::arr()));
+      tankyMemo = st && js::math_round(st->got[0]) >= js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num()) ? 1 : 0;
+    }
+    return tankyMemo == 1;
   }
   bool opens(double i) {
     for (double a : taken) {
@@ -2486,10 +2499,10 @@ void PlanRun::swaps_in_path() {
     bool allyCut = false;
     for (const Val& a : each(game.get("allies"))) {
       for (const Val& i : each(a.get("items")))
-        if (ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
+        if (ANTI_HEAL.has(base(i.num())) && !REACTIVE_ANTI_HEAL.has(base(i.num()))) { allyCut = true; break; }
       if (allyCut) break;
     }
-    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally has anti-heal yet.";
+    if (ANTI_HEAL.has(id) && healers >= 2 && !allyCut) return js::num_str(healers) + " enemies heal a lot and no ally applies anti-heal often yet.";
     return "";
   };
   RefSet core0;
@@ -2547,6 +2560,11 @@ void PlanRun::swaps_in_path() {
       for (size_t j = 0; j < path.size(); ++j) if (is_owned(path[j])) ownedEnd = std::max(ownedEnd, static_cast<double>(j + 1));
       if (at >= static_cast<double>(core0.size()) && last >= 0 && last >= ownedEnd) at = last;
       if (at < static_cast<double>(core0.size())) applied("counterInCore");
+    }
+    // a pen item penSecond placed keeps its slot (the simulator's own test at that decision): a swap lands after it
+    if (!penWhy.empty()) {
+      for (size_t j = 0; j < path.size(); ++j)
+        if (num_eq(penNow.get("id"), owned_id(iid(path[j])))) { if (at <= static_cast<double>(j)) at = static_cast<double>(j + 1); break; }
     }
     insert_at(path, at, item);
     swapAt.set(item, sv(s.get("why")) + (answers.empty() ? "" : " " + answers) + " Instead of " + sv(rep.get("name")) + ".");

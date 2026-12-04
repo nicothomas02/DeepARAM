@@ -188,6 +188,8 @@ inline const NumSet STACKING{6697, 3084, 3070, 3004, 3003, 3119};
 inline const NumSet BACK_TO_BASICS{1004, 4};
 inline const NumSet TO_AP{1205, 205};
 inline const NumSet TO_AD{1206, 206};
+/** %-health items filed "Vs tanks" by their shop text: they answer a high-health team (hpCounters). */
+inline const NumSet HP_ITEMS{3153, 3036, 6653};
 /** TRANSMUTE[id] is set: Transmute Gold/Prismatic/Chaos or Pandora's Box (a random draw, not a choice). */
 bool is_transmute(double id);
 inline const NumSet CRIT_AUGMENTS{1047, 1048, 1118, 1328, 2010, 3123, 1077, 1080, 1415, 1092, 2009};

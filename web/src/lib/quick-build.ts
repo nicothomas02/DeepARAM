@@ -9,7 +9,7 @@ import { AUGMENT_SKILLS, CHAMPION_SKILLS, CHAMPION_SPLITS, type AugmentSkill, ty
 import { augmentScores, byScore as augmentOrder, offeredAlone } from "@/lib/champion-augments";
 import type { AugmentSwap } from "@/lib/augment-swaps";
 import { buildOrder, championPage, scoreRows, type ItemRow, type SituationRow } from "@/lib/champion-page";
-import { fewPlayersSpell, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
+import { fewPlayersSpell, LATER_ITEMS, leading, SPELL_FOLLOWING, SPELL_MIN_GAMES, starterLast } from "@/lib/card-score";
 import { FIT } from "@/lib/deepscore";
 import { champList } from "@/lib/champions";
 import { fillSpells } from "@/lib/fill";
@@ -164,7 +164,8 @@ function oneBuild(id: string, name: string, t: ReturnType<typeof liveTiers>[numb
     start: (st?.items ?? []).flatMap((i) => named(i) ?? []),
     rest: (core?.rest ?? []).flatMap((i) => named(i) ?? []),
     full: (core?.full ?? []).flatMap(laterOf),
-    later: (core?.later ?? []).flatMap(laterOf),
+    // past the cap (clearlyBetter): an item the champion already lists for a situation shows under it instead
+    later: (core?.later ?? []).filter((r, i) => i < LATER_ITEMS || !situ.some((x) => x.options[0]?.items[0] === r.items[0])).flatMap(laterOf),
     // tie: inside the 95% win-rate band of the slot's best item, the same band as the augment near-ties; the build
     // engine's crit cap only swaps between tied items (lib/engine critCap).
     laterSlots: (core?.slots ?? []).map((sl) => ({

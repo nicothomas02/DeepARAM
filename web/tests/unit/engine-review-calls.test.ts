@@ -609,6 +609,8 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     }
     // an ally's Morellonomicon already cuts the healing
     expect(run(heals, [{ champ: "Brand", level: 11, items: [3165] }]).at).toBeGreaterThanOrEqual(3);
+    // ...but an ally's Thornmail wounds only enemies who attack its holder, so it doesn't cover the team (Nico 2026-12-04)
+    expect(run(heals, [{ champ: "Rammus", level: 11, items: [3075] }]).at).toBeLessThan(after.at);
     E.RULES.counterInCore.on = false;
     try { expect(run(marks).at).toBeGreaterThanOrEqual(3); } finally { E.RULES.counterInCore.on = true; }
   });
