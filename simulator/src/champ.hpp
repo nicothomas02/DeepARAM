@@ -193,6 +193,8 @@ struct Ability {
     // even step a second over debuffRamp seconds (Trundle R: 20% on cast, +5% a second to 40% at 4 s).
     // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
     double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffUpfront = 1, debuffRamp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    // debuffAsCut: the targets attack this share slower (Malphite E); debuffWeak: they deal this share less damage.
+    double debuffAsCut = 0, debuffWeak = 0;
     bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
@@ -424,6 +426,13 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
+    // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
+    std::vector<double> levelMinutes;
+    double minuteAt(int level) const {
+        if (levelMinutes.empty()) return 1e9;
+        return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
+    }
     // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
     // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
     double teamPeel = 0;

@@ -45,7 +45,7 @@ STATS = {  # tooltip stat words -> the buff key the Simulator would carry
     "armor penetration": "armor_pen", "magic penetration": "magic_pen", "critical strike chance": "crit",
 }
 STAT_RX = re.compile(r"@[^@]+@%?\s*(?:\([^)]*\)\s*)?(bonus\s+|increased\s+)?(" + "|".join(STATS) + r")\b", re.I)
-SELF_RX = re.compile(r"\b(gains?|grants? (?:himself|herself|itself|themselves)|increas\w* (?:his|her|its|their)|has)\b", re.I)
+SELF_RX = re.compile(r"\b(gains?|gaining|grants? (?:himself|herself|itself|themselves)|increas\w* (?:his|her|its|their)|has)\b", re.I)
 ENEMY_RX = re.compile(r"\b(enem\w*|target\w*|reduc\w*|slow\w*|shred\w*|steals?|lose|loses)\b", re.I)
 STEALTH_RX = re.compile(r"\b(Camouflage|Invisib\w+|Untargetable|Stasis|Invulnerable)\b")
 CC_WORDS = {
@@ -57,6 +57,11 @@ HARD = {"stun", "root", "knockup", "knockback", "charm", "fear", "taunt", "suppr
 SAME_CC = {"knockback": "knockup", "pull": "knockup"}  # displacements the fight model carries as one airborne kind
 HEAL_RX = re.compile(r"\b(heal(?:s|ed|ing)?|restor\w* [^.]{0,40}Health|Shield(?:s|ed|ing)?)\b", re.I)
 MOVE_RX = re.compile(r"\b(dash\w*|leap\w*|blink\w*|lunge\w*|teleport\w*|jumps?|charges? (?:forward|toward)|vault\w*|hops?)\b", re.I)
+# Damage the champion itself takes less of, or attacks it ignores: "takes 30% less damage", "Damage Reduction",
+# "dodging all basic attacks". Flat per-hit reductions ("reduces damage from attacks by 10") are leads too.
+REDUCTION_RX = re.compile(r"\b(Damage Reduction|takes? [^.]{0,40}\b(?:less|reduced) damage|reduc\w* (?:the )?(?:incoming )?damage "
+                          r"(?:taken|(?:he|she|it|they) takes?)|reduc\w* damage taken|dodg\w*|ignor\w* [^.]{0,30}basic attacks)\b", re.I)
+REDUCTION_KEYS = ("damage_reduction", "phys_reduction", "magic_reduction", "dodge_attacks")
 TERRAIN_RX = re.compile(r"\b(terrain|walls?)\b", re.I)
 SKIP_TEXT = re.compile(r"\{\{[^}]*\}\}")
 
@@ -72,7 +77,7 @@ def plain(s):
 # Which hand-fix keys answer which kind of lead.
 ANSWERED_BY = {"cooldown": ("cooldown", "cooldown_calc"), "missing": ("skip", "onhit_every"), "move": ("geometry",),
                "cc": ("cc", "cast_for_cc"), "heal": ("heal", "shield", "ally_only", "grit", "cast_for_heal", "heal_dealt", "heal_of_listed"),
-               "steroid": ("buff",), "terrain": ("to_terrain", "wall_stun"), "ally": ("ally_buff",)}
+               "steroid": ("buff",), "reduction": (), "terrain": ("to_terrain", "wall_stun"), "ally": ("ally_buff",)}
 
 
 def sim_kit():
@@ -120,6 +125,9 @@ def check_ability(champ, slot, body, ev, sim_ab, kit):
         out.append(("heal", HEAL_RX.search(text).group(0)))
     if MOVE_RX.search(text) and sim_ab is not None and not (sim_ab.get("geometry") or {}).get("move"):
         out.append(("move", MOVE_RX.search(text).group(0)))
+    if REDUCTION_RX.search(text) and sim_ab is not None and not any(
+            k.startswith(REDUCTION_KEYS) for k in ((sim_ab.get("buff") or {}))):
+        out.append(("reduction", plain(next((s for s in sentences(body) if REDUCTION_RX.search(s)), ""))[:140]))
     if TERRAIN_RX.search(text) and not (sim_ab or {}).get("to_terrain"):
         out.append(("terrain", plain(next((s for s in sentences(body) if TERRAIN_RX.search(s)), ""))[:140]))
     if sim_ab is None and (bcp.DAMAGE_TAG.search(body) or seen_cc or STAT_RX.search(body)):
@@ -180,10 +188,25 @@ def main():
         overrides = json.load(fh)
     with open(os.path.join(DATA, "ability_sweep_reviewed.json"), encoding="utf-8") as fh:
         reviewed = json.load(fh)["reviewed"]
+    # Stealth and untargetability live in their own table (tools/build_targetability.py): an ability listed there,
+    # modeled or set aside with a reason, answers its stealth lead.
+    targ_path = os.path.join(DATA, "targetability.json")
+    targ = {}
+    if os.path.exists(targ_path):
+        with open(targ_path, encoding="utf-8") as fh:
+            t = json.load(fh)
+        for part in ("abilities", "not_modeled"):
+            for champ, slots in (t.get(part) or {}).items():
+                for slot, entry in slots.items():
+                    targ.setdefault(champ, set()).add(slot)
+                    if isinstance(entry, dict) and entry.get("during"):  # Vayne R: the stealth rides on Q
+                        targ[champ].add(entry["during"])
     open_, fixed, checked = [], 0, 0
     for f in findings:
         fix = (overrides.get(f["champion"]) or {}).get(f["slot"]) or {}
-        if any(k in fix for k in ANSWERED_BY.get(f["kind"], ())):
+        if f["kind"] == "stealth" and f["slot"] in targ.get(f["champion"], ()):
+            fixed += 1
+        elif any(k in fix for k in ANSWERED_BY.get(f["kind"], ())):
             fixed += 1
         elif f"{f['champion']}:{f['slot']}:{f['kind']}" in reviewed:
             checked += 1

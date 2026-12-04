@@ -372,6 +372,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
             ab.debuffAmpTrue = d["amp_true"].asBool(true);
             ab.debuffUpfront = std::clamp(d["upfront"].asNumber(1), 0.0, 1.0);
             ab.debuffRamp = std::max(0.0, d["ramp"].asNumber(0));
+            ab.debuffAsCut = std::clamp(d["attack_speed_cut"].asNumber(0), 0.0, 1.0);
+            ab.debuffWeak = std::clamp(d["damage_dealt_cut"].asNumber(0), 0.0, 1.0);
         }
         if (a["grit"].isObject()) {
             const json::Value& g = a["grit"];
@@ -628,6 +630,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamFightScale = std::clamp(m["team_fight_scale"].asNumber(1.0), 0.05, 5.0);
     lib.rules.teamStagger = std::clamp(m["team_stagger"].asNumber(0.0), 0.0, 30.0);
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
+    for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
     lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
     if (const auto& pc = m["team_peel_champions"]; pc.isArray())
         for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
@@ -948,6 +951,16 @@ void Library::equipEnemy(EnemyProfile& p, int level, bool listed, int maxItems) 
     p.hp = hp * (1.0 + hpPct);
     p.armor = armor;
     p.mr = mr;
+    // Its basic attacks' share of its damage: the part its abilities don't deal (enemy_ability_share), at most its
+    // physical share (attacks are physical); and how much of that lands as critical strikes at its build's crit
+    // chance and crit damage (Mayhem base 200%).
+    const double abilityShare = rules.enemyAbilities > 0 ? (k->role == "marksman" ? rules.enemyAbilityShareMarksman : rules.enemyAbilityShare) : 0.0;
+    p.attackShare = std::clamp(std::min(p.physShare, 1.0 - abilityShare), 0.0, 1.0);
+    double crit = 0, critDamage = 0;
+    for (const Effect* e : gear) { crit += stat(e->stats, "crit"); critDamage += stat(e->stats, "crit_damage"); }
+    crit = std::clamp(crit, 0.0, 1.0);
+    const double critMult = rules.critMult + critDamage;
+    p.critShare = crit > 0 ? p.attackShare * crit * critMult / ((1.0 - crit) + crit * critMult) : 0.0;
 }
 
 std::array<double, 4> Library::averageEnemy(int level) const {
@@ -1194,6 +1207,7 @@ struct Enemy {
     // are cut by these shares and it takes debuffAmp more damage.
     double debuffUntil = -1, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
     double debuffStart = 0, debuffUpfront = 1, debuffRamp = 0;  // shreds that build up (Trundle R)
+    double debuffAsCut = 0, debuffWeak = 0;  // while the debuff lasts: it attacks slower, deals less damage
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
     double carveAt = -1;        // when the last Carve stack went on (one per damage frame, wiki)
@@ -1658,6 +1672,19 @@ private:
                 if (get(f, std::string(p) + "max") > 0) stacks_.push_back({&f, p});
             if (!e->bind.empty()) bound_.push_back({&f, static_cast<size_t>(-1), e->bind});
         }
+        // Stacks an item gains with time (Rod of Ages' Timeless: stats every timed_every seconds, up to timed_max): those
+        // gained between the game minute it is usually finished (timed_from_minute, real games) and the minute a typical
+        // player reaches this fight's level (Rules::levelMinutes).
+        for (const Bag& f : bags_) {
+            if (get(f, "timed_max") <= 0 || get(f, "timed_every") <= 0) continue;
+            const double n = std::clamp(std::floor((rules_.minuteAt(sc_.level) - get(f, "timed_from_minute")) * 60.0 / get(f, "timed_every") + 1e-9),
+                                        0.0, get(f, "timed_max"));
+            stats["hp"] += n * get(f, "timed_hp");
+            stats["mana"] += n * get(f, "timed_mana");
+            stats["ap"] += n * get(f, "timed_ap");
+            itemHp_ += n * get(f, "timed_hp");
+        }
+        overhealCap_ = get(fx_, "overheal_shield");
         // Mad Scientist: each life rolls one of two forms, half the time each (its own draw, so other fights don't shift).
         if (get(fx_, "mad_scientist") > 0) {
             Rng roll(targetSeed_ ^ 0x9e3779b97f4a7c15ULL, 7);
@@ -2065,7 +2092,9 @@ private:
         }
         const double armor = std::max(0.0, armor_ * (1.0 - p->armorPen) - p->lethality);
         const double mr = std::max(0.0, mr_ * (1.0 - p->magicPenPct) - p->magicPen);
-        return (p->physShare * 100.0 / (100.0 + armor) + (1.0 - p->physShare) * 100.0 / (100.0 + mr)) * p->power;
+        // Randuin's Omen's Resilience: critical strikes on you deal less (crit_taken_cut of each crit).
+        const double phys = std::max(0.0, p->physShare - get(fx_, "crit_taken_cut") * p->critShare);
+        return (phys * 100.0 / (100.0 + armor) + (1.0 - p->physShare) * 100.0 / (100.0 + mr)) * p->power;
     }
     // Armor or MR changed mid-fight (Adamant's stacks): incoming damage follows.
     void refreshMitigation() {
@@ -2084,7 +2113,8 @@ private:
 
     // Tenacity from items (Mercury's Treads) and the champion's Mayhem balance stacks multiplicatively.
     double tenacity() const {
-        return 1.0 - (1.0 - std::clamp(get(fx_, "tenacity"), 0.0, 1.0)) * (1.0 - ch_.mayhemTenacity);
+        return 1.0 - (1.0 - std::clamp(get(fx_, "tenacity"), 0.0, 1.0)) * (1.0 - ch_.mayhemTenacity) *
+                         (1.0 - std::clamp(buffTenacity_, 0.0, 1.0));
     }
     void setupDefences() {
         // Tenacity shortens the crowd control drawn for the fight.
@@ -2418,6 +2448,7 @@ private:
                 double dmg = incomingDps_ * e.damageWeight * c.burst * acting * (now < e.shrinkUntil ? 1.0 - shrink_ : 1.0) * focus(now) * surge(now);
                 if (c.slot != 'R') dmg *= rules_.longRange(distTo(e));  // ARAM long-range cut
                 burstRaw_ += dmg / throughResists_;
+                dmg *= takenMult(e, now);  // your damage reduction (counted as mitigated)
                 if (now < reductionUntil_) dmg *= 1.0 - get(fx_, "r_reduction");
                 total += dmg;
                 if (!c.cc.empty() && abilityRng_.chance(c.ccChance * acting)) {
@@ -2548,7 +2579,8 @@ private:
         for (auto& e : enemies_) {
             if (!e.alive || !e.profile || e.profile->attackSpeed <= 0) continue;
             if (distTo(e) > e.profile->attackRange + 2 * rules_.hitbox) continue;
-            e.attackClock += dt * e.profile->attackSpeed * (now < e.ccUntil ? ccLeft_ : 1.0);
+            const bool slowed = get(fx_, "aura_as_slow") > 0 && distTo(e) <= get(fx_, "aura_as_slow_radius", 700) + rules_.hitbox;
+            e.attackClock += dt * e.profile->attackSpeed * (now < e.ccUntil ? ccLeft_ : 1.0) * (slowed ? 1.0 - get(fx_, "aura_as_slow") : 1.0);
             while (e.attackClock >= 1.0 && e.alive) {
                 e.attackClock -= 1.0;
                 deal(&e, thorns_, DamageType::Magic, SrcItems);
@@ -2556,6 +2588,30 @@ private:
         }
     }
 
+    // Frozen Heart's Winter's Caress: enemies near you attack slower (aura_as_slow), so the attack part of their
+    // steady stream shrinks by that share (their attacks' share of their damage, EnemyProfile::attackShare). Returns
+    // the stream's multiplier.
+    // The same for your ability's attack-speed cut on it (Malphite E) and attacks you dodge (Jax E, Nilah W).
+    double attackSlowed(const Enemy& e) const {
+        if (!e.profile) return 1.0;
+        double keep = 1.0;  // share of its attacks' damage still landing
+        if (get(fx_, "aura_as_slow") > 0 && distTo(e) <= get(fx_, "aura_as_slow_radius", 700) + rules_.hitbox) keep *= 1.0 - get(fx_, "aura_as_slow");
+        if (posClock_ < e.debuffUntil) keep *= 1.0 - e.debuffAsCut;
+        keep *= 1.0 - std::clamp(buffDodge_, 0.0, 1.0);
+        const double stream = streamShare(e);
+        return stream > 0 && keep < 1.0 ? 1.0 - (1.0 - keep) * std::min(stream, e.profile->attackShare) / stream : 1.0;
+    }
+    // Your buffs' damage reduction (Garen W, Alistar R...): the share of incoming damage still taken from an enemy whose
+    // damage is physShare physical, and the debuff's cut to what it deals (damage_dealt_cut).
+    double takenMult(const Enemy& e, double now) const {
+        double m = 1.0 - std::clamp(buffDr_, 0.0, 1.0);
+        if (buffPhysDr_ > 0 || buffMagicDr_ > 0) {
+            const double ps = e.profile ? e.profile->physShare : 1.0 - magicShare_;
+            m *= ps * (1.0 - std::clamp(buffPhysDr_, 0.0, 1.0)) + (1.0 - ps) * (1.0 - std::clamp(buffMagicDr_, 0.0, 1.0));
+        }
+        if (now < e.debuffUntil) m *= 1.0 - e.debuffWeak;
+        return m;
+    }
     // Share of an enemy's damage that comes as a steady stream while you're in its reach.
     double streamShare(const Enemy& e) const {
         const auto it = enemyKits_.find(e.profile);
@@ -2685,18 +2741,21 @@ private:
             // steady damage need you as a target: none while you're untargetable or unseen (README.md, Targetability).
             double dps = 0, rawTick = 0;  // rawTick: this tick's damage before your resists and reductions
             if (now > engageAt_) {
-                double share = 0;
+                double share = 0, rawShare = 0;  // rawShare: before your damage reduction and dodges (counted as mitigated)
                 if (thorns_ > 0) thornsTick(now, dt);
                 for (auto& e : enemies_)
                     if (e.alive && distTo(e) <= e.reach + 2 * rules_.hitbox && now >= e.idleUntil && !hidden && !goneFrom(e, now)) {
                         enemyBreaksStealth(e, now);  // it attacks you
                         // Fewer enemies than a real team each stand in for several champions; your
                         // crowd control stops just one of them (all of it in a five-enemy fight).
-                        share += e.damageWeight * (now < e.ccUntil ? ccLeft_ : 1.0) * (now < e.shrinkUntil ? 1.0 - shrink_ : 1.0) *
-                                 streamShare(e);
+                        const double w = e.damageWeight * (now < e.ccUntil ? ccLeft_ : 1.0) * (now < e.shrinkUntil ? 1.0 - shrink_ : 1.0) *
+                                         streamShare(e);
+                        rawShare += w;
+                        share += w * attackSlowed(e) * takenMult(e, now);
                     }
-                dps = share > 0 ? incomingDps_ * share * focus(now) * surge(now) : 0.0;
-                rawTick = dps * dt / throughResists_;
+                const double ramp = rawShare > 0 ? focus(now) * surge(now) : 0.0;  // only once someone has you in reach
+                dps = share > 0 ? incomingDps_ * share * ramp : 0.0;
+                rawTick = incomingDps_ * rawShare * ramp * dt / throughResists_;
                 if (now < reductionUntil_) dps *= 1.0 - get(fx_, "r_reduction");
                 exposureSum_ += share * dt;
                 exposureTime_ += dt;
@@ -2790,6 +2849,8 @@ private:
                 }
                 myHp_ -= lost;
                 res_.damageTaken += lost;
+                // Rod of Ages' Eternity: mana back from the champion damage taken, before mitigation.
+                if (ch_.resource == 1 && get(fx_, "eternity_mana_taken") > 0) restore(get(fx_, "eternity_mana_taken") * rawTick);
                 // Realistic Zhonya's: Health seen under the line starts the press, which lands after the player reacts.
                 if (byLine && stasisAt_ < 0 && myHp_ < rules_.stasisHp * maxHp_)
                     stasisAt_ = now + rules_.stasisReact * (0.5 + playerRng_.uniform());
@@ -3083,8 +3144,9 @@ private:
     // Heals that scale with life steal (Ambessa R) so get it twice: 1.25 x 1.25.
     double vampStat() const { return 1.0 + get(fx_, "healing_received"); }
     // vampHeal: life steal / omnivamp healing, already raised through the stat (vampStat), so not by Spirit Visage again.
-    void heal(double amount, bool vampHeal = false) {
-        if (dead_ || amount <= 0) return;
+    // Returns the part of the (received) heal that found no missing Health.
+    double heal(double amount, bool vampHeal = false) {
+        if (dead_ || amount <= 0) return 0.0;
         amount *= (vampHeal ? 1.0 : 1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
         if (sc_.onFire) amount *= 1.0 - rules_.fireHeal;
         // Grievous Wounds: an enemy whose build applies it and who can reach you cuts your healing by 40%.
@@ -3105,6 +3167,26 @@ private:
         if (trace_ && got > 0) {
             TraceEvent ev;
             ev.t = t_; ev.kind = "heal"; ev.amount = got; ev.total = res_.healed;
+            record(ev);
+        }
+        return std::max(0.0, amount - got);
+    }
+    // Bloodthirster's Ichorshield: overheal from life steal tops up one lasting shield, up to overhealCap_.
+    double overhealCap_ = 0;
+    void ichor(double over) {
+        if (dead_ || over <= 0 || overhealCap_ <= 0) return;
+        double have = 0;
+        for (const auto& sh : shields_)
+            if (sh.src == &overhealCap_ && t_ < sh.until) have += sh.amount;
+        const double add = std::min(over * ch_.mayhemShielding, overhealCap_ - have);
+        if (add <= 1e-9) return;
+        if (have <= 0) stackEvent(OnShield);  // a new shield, not each top-up
+        shields_.erase(std::remove_if(shields_.begin(), shields_.end(), [&](const ShieldUp& sh) { return sh.src == &overhealCap_; }),
+                       shields_.end());
+        shields_.push_back({have + add, 1e9, &overhealCap_});
+        if (trace_) {
+            TraceEvent ev;
+            ev.t = t_; ev.kind = "shield"; ev.amount = add; ev.slot = 'I'; ev.lock = 0;
             record(ev);
         }
     }
@@ -3283,6 +3365,7 @@ private:
         e.debuffMr = a.debuffMr; e.debuffArmor = a.debuffArmor; e.debuffAmp = a.debuffAmp; e.debuffAmpTrue = a.debuffAmpTrue;
         e.debuffStart = t_; e.debuffUpfront = a.debuffUpfront; e.debuffRamp = a.debuffRamp;
         e.debuffArmorFlat = a.debuffArmorFlat; e.debuffMrFlat = a.debuffMrFlat;
+        e.debuffAsCut = a.debuffAsCut; e.debuffWeak = a.debuffWeak;
     }
     double deal(Enemy* target, double raw, DamageType type, Source src, bool physicalAttack = false, int itemFx = FxNone) {
         if (!target || !target->alive || raw <= 0) return 0.0;
@@ -3341,7 +3424,15 @@ private:
                 vamp += get(*b, "ramp_omnivamp");
         if (get(fx_, "vamp_missing") > 0)  // Ominous Pact: grows with missing Health, full at 30% Health
             vamp += get(fx_, "vamp_missing") * std::clamp((1.0 - myHp_ / maxHp_) / 0.7, 0.0, 1.0);
-        heal(dmg * vamp * vampStat(), true);
+        if (overhealCap_ > 0 && physicalAttack && lifesteal_ > 0) {
+            // Bloodthirster's Ichorshield: life steal's healing past full Health becomes a shield, up to a cap by level,
+            // that lasts until it is broken. Life steal heals last, so other healing fills the Health bar first.
+            const double ls = std::min(vamp, lifesteal_);
+            heal(dmg * (vamp - ls) * vampStat(), true);
+            ichor(heal(dmg * ls * vampStat(), true));
+        } else {
+            heal(dmg * vamp * vampStat(), true);
+        }
         target->hp -= dmg;
         if (carve && physicalAttack) {
             ++target->cleaver;
@@ -3351,6 +3442,10 @@ private:
         // (the hit that adds a stack doesn't benefit from it).
         if (src >= SrcQ && src <= SrcR && get(fx_, "ability_slow") > 0)  // Rylai's Rimefrost
             slowEnemy(*target, get(fx_, "ability_slow"), get(fx_, "ability_slow_duration", 1));
+        // Serylda's Grudge's Bitter Cold: ability damage slows an enemy at or below a share of its maximum Health.
+        if (src >= SrcQ && src <= SrcR && get(fx_, "low_hp_slow") > 0 && target->hp > 0 &&
+            target->hp <= get(fx_, "low_hp_slow_below", 0.5) * target->maxHp)
+            slowEnemy(*target, get(fx_, "low_hp_slow"), get(fx_, "low_hp_slow_duration", 1));
         if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive)) {
             if (t_ > target->vileUntil) target->vile = 0;
             target->vile = std::min(target->vile + 1, static_cast<int>(get(fx_, "vile_max", 4)));
@@ -4817,8 +4912,19 @@ private:
             g.ms = buffStat(a, "ms") + buffStat(a, "ms_pct") * msFlat_;
             g.armor = buffStat(a, "armor"); g.mr = buffStat(a, "mr"); g.ap = buffStat(a, "ap");
             g.as = buffStat(a, "as") - get(a.buffStats, "as");  // the ratio part; the flat part is buffAs
+            // Damage reduction (all, physical or magic), attacks dodged, tenacity, and a share of maximum Health lost
+            // or gained while it lasts (K'Sante's All Out: current Health moves with it).
+            g.dr = buffStat(a, "damage_reduction"); g.physDr = buffStat(a, "phys_reduction"); g.magicDr = buffStat(a, "magic_reduction");
+            g.dodge = get(a.buffStats, "dodge_attacks"); g.tenacity = get(a.buffStats, "tenacity");
+            g.hpPct = std::max(-0.9, get(a.buffStats, "max_hp_pct"));
         }
         const BuffGain& g = buffGains_[&a];
+        buffDr_ += sign * g.dr; buffPhysDr_ += sign * g.physDr; buffMagicDr_ += sign * g.magicDr;
+        buffDodge_ += sign * g.dodge; buffTenacity_ += sign * g.tenacity;
+        if (g.hpPct != 0) {
+            const double f = sign > 0 ? 1.0 + g.hpPct : 1.0 / (1.0 + g.hpPct);
+            maxHp_ *= f; myHp_ *= f;
+        }
         moveSpeed_ += sign * g.ms;
         tempAs_ += sign * g.as;
         ap_ += sign * g.ap;
@@ -4848,7 +4954,8 @@ private:
     }
     std::map<const Ability*, double> buffGain_;
     std::map<const Ability*, int> buffAttacksLeft_;  // attacks a "next N attacks" buff has left
-    struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0; };
+    struct BuffGain { double ms = 0, armor = 0, mr = 0, ap = 0, as = 0, dr = 0, physDr = 0, magicDr = 0, dodge = 0, tenacity = 0, hpPct = 0; };
+    double buffDr_ = 0, buffPhysDr_ = 0, buffMagicDr_ = 0, buffDodge_ = 0, buffTenacity_ = 0;
     std::map<const Ability*, BuffGain> buffGains_;
     // A buff's stat: its own number plus its shares of your stats (ms_pct_ap: move speed share per AP).
     double buffStat(const Ability& a, const std::string& k) const {
@@ -5663,6 +5770,9 @@ Result Fight::run() {
             if (t_ >= duration_ || advance(t_)) break;
             if (!hasPrimary()) primary_ = nearestAlive(me_);
             spend(costOf(a), t_ - ct);
+            // Rod of Ages' Eternity: a heal worth a share of the mana the cast spent, capped per cast.
+            if (ch_.resource == 1 && get(fx_, "eternity_heal_spent") > 0 && costOf(a) > 0)
+                heal(std::min(get(fx_, "eternity_heal_spent") * costOf(a), get(fx_, "eternity_heal_cap", 1e9)) * hsp_);
             // Blue Barrier: a shield worth a share of the mana the cast spent, capped per cast
             if (ch_.resource == 1 && get(fx_, "mana_shield") > 0 && costOf(a) > 0)
                 addShield(std::min(get(fx_, "mana_shield") * costOf(a), get(fx_, "mana_shield_cap", 1e9)) * hsp_,
@@ -5709,6 +5819,13 @@ Result Fight::run() {
         for (auto& p : actives_) {
             if (t_ >= p.readyAt && hasPrimary() && distTo(P()) <= 700) {
                 const Bag& f = *p.fx;
+                // Randuin's Omen's Humility: a slow on the enemies around you, saved until one is that close.
+                std::vector<Enemy*> slowed;
+                if (get(f, "active_slow") > 0) {
+                    slowed = near(me_, get(f, "active_radius", 500));
+                    if (slowed.empty()) continue;
+                }
+                for (Enemy* o : slowed) slowEnemy(*o, get(f, "active_slow"), get(f, "active_slow_duration", 2));
                 p.readyAt = t_ + get(f, "active_cd") * 100.0 / (100.0 + get(fx_, "item_haste"));
                 deal(&P(), get(f, "active_flat") + get(f, "active_ap") * ap_, DamageType::Magic, SrcItems, false, FxActive);
                 // Redemption's Intervention: a share of max Health as true damage to enemy champions in the circle.
