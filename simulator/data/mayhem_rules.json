@@ -71,6 +71,8 @@
   "realistic_note": "1 (default): realistic fights: attack rates measured from real games (caster_attack_rate, kit attack_rate), skillshots enemies sidestep (dodge_chance), enemy abilities that miss you (enemy_hit_chance). 0: a simple calculation with those off: every attack window used, nothing dodged, every enemy ability lands. --set realistic=0 for one run (the Simulator page's Simple mode). Simple: item stat and DPS numbers, breakpoints, Calculators, augment math; Realistic: the Simulator page, build swaps, item rankings, survival and counter items, role scores (split set 2026-11-29, Nico approved).",
   "enemy_abilities": 1,
   "enemy_hit_chance": 0.7,
+  "enemy_dodge_ms_ref": 381,
+  "enemy_dodge_ms_ref_note": "enemy_hit_chance is the landing chance for a champion moving this fast: the average champion base move speed (336, champions.json, 173 champions) plus Tier 2 boots (45, items.json). An enemy skillshot misses (1 - enemy_hit_chance) x your room / this room of the time, where room is how far you move (move speed after soft caps) from reaction_time after its cast starts to when it lands, against its radius or half width plus your hitbox (capped at all of it). Faster champions (Swiftness, Stormsurge, move speed augments) sidestep more, crowd-controlled ones none. 0 turns it off (a flat enemy_hit_chance).",
   "enemy_ability_haste": 60,
   "enemy_ability_share": 0.65,
   "enemy_ability_share_marksman": 0.35,

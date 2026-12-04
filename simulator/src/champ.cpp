@@ -677,6 +677,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.etherealSpellblade = m["ethereal_spellblade"].asNumber(lib.rules.etherealSpellblade);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
+    lib.rules.enemyDodgeMsRef = m["enemy_dodge_ms_ref"].asNumber(lib.rules.enemyDodgeMsRef);
     lib.rules.enemyAbilityHaste = m["enemy_ability_haste"].asNumber(lib.rules.enemyAbilityHaste);
     lib.rules.enemyAbilityShare = m["enemy_ability_share"].asNumber(lib.rules.enemyAbilityShare);
     lib.rules.enemyAbilityShareMarksman = m["enemy_ability_share_marksman"].asNumber(lib.rules.enemyAbilityShareMarksman);
@@ -1264,6 +1265,7 @@ struct EnemyCast {
     // thrown where you were last seen and lands only if you're still inside it).
     bool targeted = false, aroundSelf = false;
     double area = 0;
+    double speed = 0, castTime = 0;  // its missile speed (0: lands at once) and cast time: how long you have to sidestep
     const Veil* veil = nullptr;  // its own untargetability or stealth (Fizz E, Vladimir W...), put on itself when cast
 };
 struct EnemyKit {
@@ -2273,6 +2275,8 @@ private:
                 c.targeted = !a.geo.onSelf && a.geo.shape == Shape::Single;
                 c.aroundSelf = a.geo.onSelf;
                 c.area = std::max(a.geo.radius, 0.5 * a.geo.width);
+                c.speed = a.geo.speed;
+                c.castTime = a.castTime;
                 if (selfVeil) c.veil = &a.veil;
                 if (hard) { c.cc = a.cc; c.ccDuration = a.ccDuration; kitCcRate += c.land / c.cooldown; }
                 if (!a.hits.empty()) {
@@ -2472,7 +2476,7 @@ private:
                 if (gone && !(untargetKeeps_ && c.targeted)) continue;  // spent on you as you went: misses
                 // Your crowd control on it stops only its share of a team's casts.
                 const double acting = now < e.ccUntil ? ccLeft_ : 1.0;
-                if (!abilityRng_.chance(c.land)) continue;
+                if (!abilityRng_.chance(landOn(c, e, now))) continue;
                 // Thrown blind at where it last saw you: it lands only if you're still inside it.
                 if (unseen && !unseenFresh && !c.aroundSelf && !c.targeted && len(me_ - lastSeen_) > c.area + rules_.hitbox) continue;
                 // Veil of Warding: a spell shield blocks one enemy ability every so often.
@@ -2505,6 +2509,24 @@ private:
             }
         }
         return total;
+    }
+
+    // The chance an enemy skillshot lands on you. enemy_hit_chance is for a champion moving enemy_dodge_ms_ref and
+    // free to move: its misses are the sidesteps, and the room you cover before it lands (move speed after soft caps,
+    // from reaction_time after its cast starts, against its area and your hitbox) scales them. Time you can't move
+    // in, crowd control or the wind-up of your own attack or cast, comes off that room.
+    double landOn(const EnemyCast& c, const Enemy& e, double now) const {
+        if (c.land >= 1 || rules_.enemyDodgeMsRef <= 0) return c.land;
+        const double lands = now + c.castTime + (c.speed > 0 ? distTo(e) / c.speed : 0.0);
+        const double window = lands - now - rules_.reactionTime;
+        const double need = c.area + rules_.hitbox;
+        if (window <= 0 || need <= 0) return c.land;
+        double from = std::max(now + rules_.reactionTime, busyUntil_);
+        for (const auto& [a, b] : cc_)
+            if (a <= now && b > from) from = b;
+        const double ref = std::min(1.0, rules_.enemyDodgeMsRef * window / need);
+        const double mine = std::min(1.0, effMs() * std::max(0.0, lands - from) / need);
+        return std::clamp(1.0 - (1.0 - c.land) * mine / ref, 0.0, 1.0);
     }
 
     // Physical damage taken per point: its Armor after shred and your penetration. Black Cleaver's
@@ -3679,6 +3701,7 @@ private:
             const double perSec = get(fx_, "burn_max_hp") * e->maxHp + get(fx_, "burn_flat") + get(fx_, "burn_ap") * ap_;
             e->burnUntil = t_ + burnDur;
             deal(e, perSec * burnDur * itemProcScale_, DamageType::Magic, SrcItems, false, FxBurn);
+            burnAp(t_);
         }
         // Infernal Conduit: a stacking burn that also shortens basic ability cooldowns.
         const double conduitDur = get(fx_, "conduit_duration");
@@ -4771,7 +4794,21 @@ private:
     struct PassiveState { int count = 0, charges = 0; double readyAt = 0, chargesUntil = 0; std::map<int, double> targetReady; };
     std::vector<PassiveState> passiveState_;
 
+    // Blackfire Torch: burn_ap_stack more Ability Power for each enemy champion your burn is on (APPerStack).
+    double burnApOn_ = 0;
+    void burnAp(double now) {
+        const double per = get(fx_, "burn_ap_stack");
+        if (per <= 0) return;
+        int n = 0;
+        for (const auto& e : enemies_)
+            if (e.alive && now < e.burnUntil) ++n;
+        const double want = per * n * (ap_ - burnApOn_);
+        ap_ += want - burnApOn_;
+        burnApOn_ = want;
+    }
+
     void tickAuras(double until) {
+        burnAp(until);
         if (until <= auraClock_) return;
         const double dt = until - auraClock_;
         auraClock_ = until;

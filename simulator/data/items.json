@@ -1225,7 +1225,8 @@
    "effects": {
     "burn_flat": 20,
     "burn_ap": 0.02,
-    "burn_duration": 3
+    "burn_duration": 3,
+    "burn_ap_stack": 0.04
    },
    "confidence": "approx"
   },

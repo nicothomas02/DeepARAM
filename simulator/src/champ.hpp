@@ -410,6 +410,9 @@ struct Rules {
     // their cooldowns, in their range), and their crowd control is their own (rate kept to real games).
     double enemyAbilities = 1;
     double enemyHitChance = 0.7;   // chance an enemy skillshot lands on you (targeted ones always do)
+    // > 0: that chance is for a champion moving this fast; faster ones sidestep more of a skillshot's misses, slower or
+    // crowd-controlled ones fewer (the room they can cover before it lands against what they must clear).
+    double enemyDodgeMsRef = 0;
     double enemyAbilityHaste = 60; // enemies' ability haste on top of their Mayhem bonus
     double enemyAbilityShare = 0.65, enemyAbilityShareMarksman = 0.35;  // share of damage from abilities
     // A typical ally, to size the damage your buffs give allies (Result::allyGain): its damage per second and

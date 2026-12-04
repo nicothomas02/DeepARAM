@@ -280,7 +280,7 @@ BIN_EFFECTS = {
     "liandrys": {"burn_max_hp": dv("BurnPercentHealthDamage"), "burn_duration": dv("BurnDuration"),
                  "ramp_amp_per_s": dv("DamageIncreasePerSecond"), "ramp_amp_max": dv("DamageIncreaseMax")},
     "blackfire": {"burn_flat": dv("BurnFlatDamagePerSecond"), "burn_ap": dv("APRatio"),
-                  "burn_duration": dv("BurnDuration")},
+                  "burn_duration": dv("BurnDuration"), "burn_ap_stack": dv("APPerStack")},
     "ludens": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown"), "proc_targets": dv("MaxCharges"),
                "proc_leftover_amp": dv("RepeatDamageReduction")},
     "stormsurge": {"proc_flat": dv("BaseDamage"), "proc_ap": dv("APRatio"), "proc_cd": dv("Cooldown")},
