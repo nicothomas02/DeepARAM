@@ -162,6 +162,9 @@
   .combo .lbl { font-size: 12px; font-weight: 600; color: var(--gold); margin-right: 4px; }
   .combo .ci { display: inline-flex; line-height: 0; }
   .combo .ci img { width: 36px; height: 36px; border-radius: 50%; }
+  /* the names next to the icons (Nico 2026-12-04: icons alone don't say which augments); wraps on a narrow window */
+  .combo { flex-wrap: wrap; } .combo .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+  .combo .cn { font-size: 13px; font-weight: 600; }
   .hovercard { position: fixed; z-index: 50; max-width: 300px; padding: 10px 12px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); box-shadow: var(--depth); font-size: 12px; line-height: 1.45; pointer-events: none; }
   .hovercard .hn { font-size: 14px; font-weight: 700; color: var(--fg); } .hovercard .hr { color: var(--gold); margin-top: 4px; white-space: pre-line; }
   .hovercard .hl { color: var(--muted); } .hovercard .hd { margin-top: 6px; color: var(--fg); }
@@ -814,7 +817,7 @@
   const augName = (ap, id) => ap?.augments?.[id]?.[0] ?? `#${id}`;
   /** @param {CompPicks | null} ap @param {CompCombo} c @param {string} label @param {string} hover */
   const comboHtml = (ap, c, label, hover) => `<div class="box combo" title="${esc(hover)}"><span class="lbl">${esc(label)}</span>
-      <span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span></div>`;
+      <span class="pair"><span class="ci aug" data-r="${ap?.augments?.[c.a]?.[1] ?? ""}">${augIcon(c.a)}</span><span class="cn">${esc(augName(ap, c.a))}</span>${ico("bolt")}<span class="ci aug" data-r="${ap?.augments?.[c.b]?.[1] ?? ""}">${augIcon(c.b)}</span><span class="cn">${esc(augName(ap, c.b))}</span></span></div>`;
 
   // The public build's offer (Riot's rules, research/public-vs-owner-app-features-2026-11-29.md): no augment win rates,
   // DeepScore or points, no single pick, no reroll order, no Transmute number. Up to three cards highlighted with one
@@ -1336,13 +1339,15 @@
     const src = (u) => (u?.startsWith("http") ? u : SITE + (u ?? ""));
     // The first augment can change the start (Upgrade Stormsurge: Hextech Alternator), as the engine says.
     // With extra gold (Debonair, Upgrade augments) the rest goes on the first item's parts (engine goldFill).
+    // Start only until the first buy and the first 3 minutes (Nico 2026-12-04: it still showed at 12:53 after a full
+    // sell, with a finished item in it).
     const k = await loadKinds();
     /** @type {{ start: CompNamed[], augment: number | null, rich?: boolean, filled?: boolean }} */
     const st = E.startFor ? E.startFor(b, getTaken(game), bought(game) ? undefined : game.gold, k) : { start: b.start ?? [], augment: null };
     box.innerHTML = `<div class="quick">
       <div class="keys"${b.skillSplit ? ` title="${b.skillSplit.weak ? "Your pick, weaker evidence" : "Your pick, estimated"}"` : ""}>${b.skillSplit ? `<span class="key">${esc(b.skillSplit.first)}</span><span class="why">to ${b.skillSplit.points}, then</span>` : ""}${(b.skills ?? []).map((k, i) => `${i ? `<span class="why">›</span>` : ""}<span class="key">${esc(k)}</span>`).join("")}</div>
       ${flashOrder(b.spells ?? []).map((sp) => `<span class="spell" title="${esc([sp.name, spellWhyText(c.spellWhy, c.name)].filter(Boolean).join("\n"))}"><img src="${src(sp.icon)}" alt=""></span>`).join("")}
-      ${st.start.length ? `<span class="spell"${st.filled ? ` title="You have extra gold: spend it on these parts"` : st.augment ? ` title="Changed by your first augment"` : st.rich ? ` title="You have extra gold to start"` : ""}>Start ${st.start.map((it) => `<img src="${src(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" data-drop>`).join("")}</span>` : ""}
+      ${st.start.length && !bought(/** @type {CompGame} */ (game)) && (game?.t ?? 0) < 180 ? `<span class="spell"${st.filled ? ` title="You have extra gold: spend it on these parts"` : st.augment ? ` title="Changed by your first augment"` : st.rich ? ` title="You have extra gold to start"` : ""}>Start ${st.start.map((it) => `<img src="${src(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" data-drop>`).join("")}</span>` : ""}
     </div>`;
   }
 
