@@ -6,6 +6,7 @@ import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
 import { plan, itemId, ownedId, DISABLES, type Fit, type Kinds, type OverlayChamp, type Picks } from "@/lib/engine/build-engine";
+import { feed } from "./feed";
 
 // Augments that switch an item kind off for good (DISABLES): every champion whose pool has one plays it on an empty
 // inventory and with its first core item owned, and no unbought item of the dead kind may stay in the path
@@ -25,15 +26,15 @@ describe("augments that switch an item kind off", () => {
   });
 
   it("the shop data tags items of each dead kind", async () => {
-    const k = (await kindsGET().json()) as Kinds;
+    const k = (await feed(kindsGET)) as Kinds;
     const of = (kind: string) => Object.entries(k.items).filter(([, t]) => t.includes(kind)).map(([i]) => Number(i));
     expect(of("ranged")).toContain(3085); // Runaan's Hurricane
     expect(of("ult")).toContain(6696); // Axiom Arc
   });
 
   it("no unbought item of a dead kind stays in any champion's path", async () => {
-    const champs = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions;
-    const k = (await kindsGET().json()) as Kinds, picks = (await picksGET().json()) as Picks, fit = (await fitGET().json()) as Fit;
+    const champs = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions;
+    const k = (await feed(kindsGET)) as Kinds, picks = (await feed(picksGET)) as Picks, fit = (await feed(fitGET)) as Fit;
     const bad: string[] = [];
     let n = 0;
     for (const [aug, d] of Object.entries(DISABLES)) {
