@@ -287,11 +287,17 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
 // Card slot swaps (Nico 2026-12-04): a later option takes a 5th/6th card slot only where real data and the simulator
 // agree (data/card-slot-swaps.json). Irelia's Ravenous Hydra (+4 pts over Wit's End, +15-27% damage in the simulator).
 describe("card slot swaps", () => {
-  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", () => {
-    const p = championPage("Irelia")!;
-    const full = (p.core[0] as { full?: { items: number[] }[] }).full?.map((r) => r.items[0] % 10000) ?? [];
-    expect(full).toContain(3074);
-    expect(full).not.toContain(3091);
+  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", async () => {
+    // the listed swap itself (card-slot-swaps.json: Irelia 3091 -> 3074), independent of the daily data
+    const { slotSwaps } = await import("@/lib/champion-page");
+    const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3091), row(3053)], [row(3074)], 39).map((r) => r.items[0])).toEqual([3074, 3053]);
+    // on the live card: Wit's End never stays a pick while Ravenous Hydra is one of the card's options (the 12-04
+    // stats update moved Irelia's card to a Jak'Sho core whose options no longer list Ravenous Hydra)
+    const c = championPage("Irelia")!.core[0] as { full?: { items: number[] }[]; later?: { items: number[] }[] };
+    const full = c.full?.map((r) => r.items[0] % 10000) ?? [];
+    const options = [...(c.later ?? []), ...(c.full ?? [])].map((r) => r.items[0] % 10000);
+    if (options.includes(3074)) expect(full).not.toContain(3091);
   });
   it("leaves a card alone without a listed swap and never doubles an item", async () => {
     const { slotSwaps } = await import("@/lib/champion-page");
