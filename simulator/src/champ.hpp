@@ -165,6 +165,7 @@ struct Ability {
     Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
     double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
+    double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
@@ -261,6 +262,14 @@ struct Passive {
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
+    // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
+    // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
+    // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
+    // Colossal Smash: twice in all).
+    double critMult = 0;
+    int onHitExtra = 0;
+    bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
+                               // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
     std::vector<Hit> hits;
 };
 

@@ -762,7 +762,8 @@
  "Garen": {
   "Q": {
    "attack_reset": true,
-   "why": "resets the basic attack timer"
+   "why": "resets the basic attack timer; when the empowered attack crits, Decisive Strike's bonus damage (which can't crit) is ~6.5% higher (known League bug, wiki, live 26.23)",
+   "crit_partial": 0.065
   },
   "E": {
    "hit_mults": {
@@ -3037,6 +3038,12 @@
     "TotalDamageTooltip": 2
    },
    "why": "Sleepy Trouble Bubble: the next hit on the sleeping target deals E's damage again (true); combo E->Q always pops it"
+  },
+  "Q": {
+   "hit_mults": {
+    "TotalDamageTooltip~MaxDamageTooltip": 0.9903
+   },
+   "why": "Paddle Star!: damage grows with distance to at most +146.6% rather than the +150% the tooltip says (known League bug, wiki, live 26.23); the hit is the middle of the range, so (1 + 2.466) / (1 + 2.5) = 0.9903 of the tooltip middle"
   }
  },
  "Lissandra": {
