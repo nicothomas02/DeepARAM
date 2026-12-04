@@ -1,9 +1,10 @@
 {
  "meta": {
-  "built_at": "2026-12-04T12:25:23+00:00",
+  "built_at": "2026-12-04T15:17:11+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
+  "mark_share_patch": "16.23",
   "level": 18,
   "ranks": {
    "Q": 5,
@@ -56,6 +57,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9431
    },
    "resource": {
     "kind": "none"
@@ -290,6 +294,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4844
    },
    "resource": {
     "kind": "mana",
@@ -526,6 +533,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9433
    },
    "resource": {
     "kind": "energy",
@@ -791,6 +801,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3597
    },
    "resource": {
     "kind": "mana",
@@ -1062,6 +1075,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9549
+   },
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -1278,6 +1294,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9688
    },
    "resource": {
     "kind": "energy",
@@ -1582,6 +1601,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9335
+   },
    "resource": {
     "kind": "mana",
     "pool": 285.0,
@@ -1813,6 +1835,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.319
    },
    "resource": {
     "kind": "mana",
@@ -2062,6 +2087,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.7876
+   },
    "resource": {
     "kind": "mana",
     "pool": 418.0,
@@ -2289,6 +2317,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2386
    },
    "resource": {
     "kind": "mana",
@@ -2692,6 +2723,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2611
+   },
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -2908,6 +2942,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2955
    },
    "resource": {
     "kind": "mana",
@@ -3156,6 +3193,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.6399
+   },
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -3399,6 +3439,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6029
    },
    "resource": {
     "kind": "mana",
@@ -3645,6 +3688,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3515
+   },
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -3865,6 +3911,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.948
    },
    "resource": {
     "kind": "none"
@@ -4109,6 +4158,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8906
+   },
    "resource": {
     "kind": "mana",
     "pool": 267.0,
@@ -4337,6 +4389,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4127
    },
    "resource": {
     "kind": "mana",
@@ -4611,6 +4666,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8983
+   },
    "resource": {
     "kind": "mana",
     "pool": 311.0,
@@ -4831,6 +4889,9 @@
     "healing": 1.1,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9537
    },
    "resource": {
     "kind": "none"
@@ -5157,6 +5218,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2783
+   },
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -5420,6 +5484,9 @@
     "shielding": 1.1,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.951
+   },
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -5666,6 +5733,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3135
+   },
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -5896,6 +5966,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9308
    },
    "resource": {
     "kind": "mana",
@@ -6137,6 +6210,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.4876
    },
    "resource": {
     "kind": "mana",
@@ -6389,6 +6465,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8562
    },
    "resource": {
     "kind": "mana",
@@ -6652,6 +6731,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9439
    },
    "resource": {
     "kind": "mana",
@@ -6934,6 +7016,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9315
+   },
    "resource": {
     "kind": "none"
    },
@@ -7157,6 +7242,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3414
+   },
    "resource": {
     "kind": "mana",
     "pool": 361.0,
@@ -7369,6 +7457,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.1
+   },
+   "summoners": {
+    "mark": 0.947
    },
    "resource": {
     "kind": "mana",
@@ -7635,6 +7726,9 @@
     "shielding": 1.0,
     "tenacity": 0.1
    },
+   "summoners": {
+    "mark": 0.8534
+   },
    "resource": {
     "kind": "mana",
     "pool": 324.0,
@@ -7825,6 +7919,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8898
    },
    "resource": {
     "kind": "mana",
@@ -8097,6 +8194,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.333
+   },
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -8311,6 +8411,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.897
    },
    "resource": {
     "kind": "mana",
@@ -8552,6 +8655,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9387
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -8781,6 +8887,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9511
    },
    "resource": {
     "kind": "mana",
@@ -9056,6 +9165,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9446
    },
    "resource": {
     "kind": "mana",
@@ -9344,6 +9456,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8538
+   },
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -9604,6 +9719,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9291
+   },
    "resource": {
     "kind": "none"
    },
@@ -9829,6 +9947,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9099
    },
    "resource": {
     "kind": "none"
@@ -10078,6 +10199,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9344
+   },
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -10317,6 +10441,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9115
+   },
    "resource": {
     "kind": "mana",
     "pool": 325.0,
@@ -10540,6 +10667,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8777
    },
    "resource": {
     "kind": "mana",
@@ -10807,6 +10937,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.806
+   },
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -11049,6 +11182,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3445
    },
    "resource": {
     "kind": "mana",
@@ -11333,6 +11469,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.259
    },
    "resource": {
     "kind": "mana",
@@ -12007,6 +12146,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.93
+   },
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -12230,6 +12372,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9536
    },
    "resource": {
     "kind": "mana",
@@ -12505,6 +12650,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.4161
+   },
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -12737,6 +12885,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3061
+   },
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -12956,6 +13107,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9572
    },
    "resource": {
     "kind": "mana",
@@ -13202,6 +13356,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9492
    },
    "resource": {
     "kind": "mana",
@@ -13475,6 +13632,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8584
+   },
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -13685,6 +13845,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2326
    },
    "resource": {
     "kind": "mana",
@@ -13957,6 +14120,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.24
+   },
    "resource": {
     "kind": "mana",
     "pool": 260.0,
@@ -14149,6 +14315,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9433
    },
    "resource": {
     "kind": "mana",
@@ -14415,6 +14584,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3042
+   },
    "resource": {
     "kind": "mana",
     "pool": 345.0,
@@ -14660,6 +14832,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2587
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -14843,6 +15018,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3098
    },
    "resource": {
     "kind": "mana",
@@ -15090,6 +15268,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9293
+   },
    "resource": {
     "kind": "mana",
     "pool": 467.0,
@@ -15318,6 +15499,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8994
    },
    "resource": {
     "kind": "mana",
@@ -15561,6 +15745,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9546
    },
    "resource": {
     "kind": "none"
@@ -15830,6 +16017,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2921
    },
    "resource": {
     "kind": "mana",
@@ -16122,6 +16312,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.9615
+   },
    "resource": {
     "kind": "mana",
     "pool": 410.0,
@@ -16365,6 +16558,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9399
+   },
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -16600,6 +16796,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.9232
+   },
    "resource": {
     "kind": "mana",
     "pool": 327.0,
@@ -16833,6 +17032,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3328
    },
    "resource": {
     "kind": "mana",
@@ -17077,6 +17279,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9396
+   },
    "resource": {
     "kind": "none"
    },
@@ -17313,6 +17518,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.273
    },
    "resource": {
     "kind": "mana",
@@ -17568,6 +17776,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6585
    },
    "resource": {
     "kind": "mana",
@@ -17844,6 +18055,9 @@
     "shielding": 1.2,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9528
+   },
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -18095,6 +18309,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9428
+   },
    "resource": {
     "kind": "mana",
     "pool": 302.0,
@@ -18310,6 +18527,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7406
    },
    "resource": {
     "kind": "mana",
@@ -18581,6 +18801,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9224
+   },
    "resource": {
     "kind": "mana",
     "pool": 475.0,
@@ -18796,6 +19019,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8925
    },
    "resource": {
     "kind": "mana",
@@ -19058,6 +19284,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.3226
+   },
    "resource": {
     "kind": "mana",
     "pool": 320.0,
@@ -19291,6 +19520,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2747
    },
    "resource": {
     "kind": "mana",
@@ -19532,6 +19764,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3303
+   },
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -19766,6 +20001,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9256
    },
    "resource": {
     "kind": "mana",
@@ -20002,6 +20240,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2995
+   },
    "resource": {
     "kind": "mana",
     "pool": 375.0,
@@ -20223,6 +20464,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.888
    },
    "resource": {
     "kind": "mana",
@@ -20472,6 +20716,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9294
    },
    "resource": {
     "kind": "mana",
@@ -20723,6 +20970,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.327
+   },
    "resource": {
     "kind": "mana",
     "pool": 455.0,
@@ -20971,6 +21221,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.311
+   },
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -21191,6 +21444,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2586
    },
    "resource": {
     "kind": "mana",
@@ -21477,6 +21733,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.927
+   },
    "resource": {
     "kind": "none"
    },
@@ -21735,6 +21994,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.4695
+   },
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -21969,6 +22231,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9432
    },
    "resource": {
     "kind": "mana",
@@ -22283,6 +22548,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2873
+   },
    "resource": {
     "kind": "mana",
     "pool": 365.0,
@@ -22506,6 +22774,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8206
    },
    "resource": {
     "kind": "mana",
@@ -22735,6 +23006,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9384
    },
    "resource": {
     "kind": "mana",
@@ -23000,6 +23274,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8786
+   },
    "resource": {
     "kind": "mana",
     "pool": 450.0,
@@ -23225,6 +23502,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.6633
    },
    "resource": {
     "kind": "mana",
@@ -23469,6 +23749,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.7998
+   },
    "resource": {
     "kind": "mana",
     "pool": 350.0,
@@ -23696,6 +23979,9 @@
     "healing": 1.2,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9307
    },
    "resource": {
     "kind": "mana",
@@ -23937,6 +24223,9 @@
     "healing": 1.1,
     "shielding": 1.2,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.8166
    },
    "resource": {
     "kind": "mana",
@@ -24199,6 +24488,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8494
+   },
    "resource": {
     "kind": "mana",
     "pool": 316.0,
@@ -24421,6 +24713,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3003
    },
    "resource": {
     "kind": "mana",
@@ -24689,6 +24984,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9405
+   },
    "resource": {
     "kind": "mana",
     "pool": 341.0,
@@ -24927,6 +25225,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9577
    },
    "resource": {
     "kind": "mana",
@@ -25212,6 +25513,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9473
    },
    "resource": {
     "kind": "mana",
@@ -25537,6 +25841,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.9091
+   },
    "resource": {
     "kind": "mana",
     "pool": 415.0,
@@ -25753,6 +26060,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9557
    },
    "resource": {
     "kind": "mana",
@@ -26021,6 +26331,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.417
+   },
    "resource": {
     "kind": "mana",
     "pool": 269.0,
@@ -26211,6 +26524,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9167
+   },
    "resource": {
     "kind": "mana",
     "pool": 315.0,
@@ -26400,6 +26716,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9126
    },
    "resource": {
     "kind": "mana",
@@ -26615,6 +26934,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9244
+   },
    "resource": {
     "kind": "none"
    },
@@ -26825,6 +27147,9 @@
     "healing": 1.0,
     "shielding": 0.9,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9573
    },
    "resource": {
     "kind": "mana",
@@ -27048,6 +27373,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.408
    },
    "resource": {
     "kind": "mana",
@@ -27310,6 +27638,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9444
+   },
    "resource": {
     "kind": "none"
    },
@@ -27562,6 +27893,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9203
    },
    "resource": {
     "kind": "none"
@@ -27821,6 +28155,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9541
    },
    "resource": {
     "kind": "none"
@@ -28099,6 +28436,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8951
+   },
    "resource": {
     "kind": "none"
    },
@@ -28342,6 +28682,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3917
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -28538,6 +28881,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8924
    },
    "resource": {
     "kind": "mana",
@@ -28792,6 +29138,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9347
    },
    "resource": {
     "kind": "mana",
@@ -29065,6 +29414,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2469
    },
    "resource": {
     "kind": "mana",
@@ -29352,6 +29704,9 @@
     "shielding": 0.8,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2918
+   },
    "resource": {
     "kind": "mana",
     "pool": 360.0,
@@ -29581,6 +29936,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9654
    },
    "resource": {
     "kind": "none"
@@ -29851,6 +30209,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8274
    },
    "resource": {
     "kind": "mana",
@@ -30148,6 +30509,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.949
+   },
    "resource": {
     "kind": "energy",
     "pool": 400.0,
@@ -30347,6 +30711,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9044
    },
    "resource": {
     "kind": "none"
@@ -30663,6 +31030,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8497
+   },
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -30876,6 +31246,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9445
    },
    "resource": {
     "kind": "mana",
@@ -31135,6 +31508,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.259
+   },
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -31328,6 +31704,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9308
    },
    "resource": {
     "kind": "mana",
@@ -31623,6 +32002,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2642
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -31898,6 +32280,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2843
+   },
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -32168,6 +32553,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2487
+   },
    "resource": {
     "kind": "mana",
     "pool": 425.0,
@@ -32397,6 +32785,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.8674
    },
    "resource": {
     "kind": "mana",
@@ -32676,6 +33067,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.95
+   },
    "resource": {
     "kind": "mana",
     "pool": 400.0,
@@ -32934,6 +33328,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2486
+   },
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -33176,6 +33573,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9501
    },
    "resource": {
     "kind": "mana",
@@ -33439,6 +33839,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3033
+   },
    "resource": {
     "kind": "mana",
     "pool": 470.0,
@@ -33653,6 +34056,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.2
+   },
+   "summoners": {
+    "mark": 0.9648
    },
    "resource": {
     "kind": "mana",
@@ -33927,6 +34333,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8971
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -34149,6 +34558,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3514
+   },
    "resource": {
     "kind": "mana",
     "pool": 334.0,
@@ -34366,6 +34778,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9213
    },
    "resource": {
     "kind": "mana",
@@ -34633,6 +35048,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3169
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -34862,6 +35280,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.789
+   },
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -35090,6 +35511,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8879
+   },
    "resource": {
     "kind": "none"
    },
@@ -35277,6 +35701,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2677
    },
    "resource": {
     "kind": "mana",
@@ -35514,6 +35941,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2447
    },
    "resource": {
     "kind": "mana",
@@ -35759,6 +36189,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9727
    },
    "resource": {
     "kind": "mana",
@@ -36030,6 +36463,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8975
+   },
    "resource": {
     "kind": "mana",
     "pool": 340.0,
@@ -36293,6 +36729,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2678
    },
    "resource": {
     "kind": "mana",
@@ -36558,6 +36997,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2272
+   },
    "resource": {
     "kind": "mana",
     "pool": 232.0,
@@ -36795,6 +37237,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.3503
+   },
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -37003,6 +37448,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.314
    },
    "resource": {
     "kind": "mana",
@@ -37264,6 +37712,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.7097
+   },
    "resource": {
     "kind": "mana",
     "pool": 490.0,
@@ -37489,6 +37940,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9388
+   },
    "resource": {
     "kind": "mana",
     "pool": 295.0,
@@ -37708,6 +38162,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9581
    },
    "resource": {
     "kind": "mana",
@@ -37990,6 +38447,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2248
+   },
    "resource": {
     "kind": "mana",
     "pool": 405.0,
@@ -38230,6 +38690,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.7425
    },
    "resource": {
     "kind": "none"
@@ -38493,6 +38956,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9468
    },
    "resource": {
     "kind": "mana",
@@ -38784,6 +39250,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.93
+   },
    "resource": {
     "kind": "mana",
     "pool": 280.0,
@@ -39022,6 +39491,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9502
+   },
    "resource": {
     "kind": "mana",
     "pool": 330.0,
@@ -39249,6 +39721,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2414
    },
    "resource": {
     "kind": "mana",
@@ -39483,6 +39958,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2769
    },
    "resource": {
     "kind": "mana",
@@ -39727,6 +40205,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9477
    },
    "resource": {
     "kind": "mana",
@@ -40012,6 +40493,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9312
+   },
    "resource": {
     "kind": "none"
    },
@@ -40234,6 +40718,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.954
    },
    "resource": {
     "kind": "none"
@@ -40511,6 +40998,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.8773
+   },
    "resource": {
     "kind": "mana",
     "pool": 300.0,
@@ -40742,6 +41232,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2253
    },
    "resource": {
     "kind": "mana",
@@ -41030,6 +41523,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2153
+   },
    "resource": {
     "kind": "mana",
     "pool": 440.0,
@@ -41250,6 +41746,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.9528
    },
    "resource": {
     "kind": "mana",
@@ -41541,6 +42040,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.9349
+   },
    "resource": {
     "kind": "none"
    },
@@ -41793,6 +42295,9 @@
     "shielding": 1.0,
     "tenacity": 0.2
    },
+   "summoners": {
+    "mark": 0.9483
+   },
    "resource": {
     "kind": "energy",
     "pool": 200.0,
@@ -42035,6 +42540,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.2787
    },
    "resource": {
     "kind": "mana",
@@ -42296,6 +42804,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2913
+   },
    "resource": {
     "kind": "mana",
     "pool": 480.0,
@@ -42551,6 +43062,9 @@
     "shielding": 1.0,
     "tenacity": 0.0
    },
+   "summoners": {
+    "mark": 0.2887
+   },
    "resource": {
     "kind": "mana",
     "pool": 452.0,
@@ -42736,6 +43250,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.603
    },
    "resource": {
     "kind": "mana",
@@ -42973,6 +43490,9 @@
     "healing": 1.0,
     "shielding": 1.0,
     "tenacity": 0.0
+   },
+   "summoners": {
+    "mark": 0.3245
    },
    "resource": {
     "kind": "mana",

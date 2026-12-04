@@ -31,8 +31,9 @@ def test_ready_table_is_measured_and_falls_with_cooldown():
 
 def test_long_item_cooldowns_are_not_up_every_fight(run_sim):
     """Hextech Rocketbelt (50 s) is back for about 59% of fights, so its share of the damage drops."""
-    on = _summary(run_sim, "Lux", "rocketbelt", "ready_from_cooldown=1")
-    off = _summary(run_sim, "Lux", "rocketbelt", "ready_from_cooldown=0")
+    # mark=0: Mark's own readiness follows the same switch and would blur the item's.
+    on = _summary(run_sim, "Lux", "rocketbelt", "ready_from_cooldown=1,mark=0")
+    off = _summary(run_sim, "Lux", "rocketbelt", "ready_from_cooldown=0,mark=0")
     assert on["damage_per_fight"] < off["damage_per_fight"]
 
 

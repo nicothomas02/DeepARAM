@@ -1191,6 +1191,29 @@ def find_spell(bin_data, path):
 # ARAM Mayhem balance table
 # ---------------------------------------------------------------------------
 
+# AramHex's per-champion summoner-spell pairs (data/aramhex/patches/<patch>/spells.json: "a+b" -> [games, wins]).
+ARAMHEX_PATCHES = os.path.join(HERE, "..", "..", "data", "aramhex", "patches")
+MARK_ID = "32"  # SummonerSnowball
+
+
+def load_mark_shares(version):
+    """Share of each champion's games (by numeric id) with Mark, from AramHex's summoner pairs for this patch (or the
+    latest patch before it that AramHex has), and the patch used."""
+    have = sorted((d for d in os.listdir(ARAMHEX_PATCHES) if os.path.isfile(os.path.join(ARAMHEX_PATCHES, d, "spells.json"))),
+                  key=lambda d: [int(x) for x in d.split(".")])
+    use = [d for d in have if [int(x) for x in d.split(".")] <= [int(x) for x in version.split(".")]] or have
+    if not use:
+        return {}, None
+    with open(os.path.join(ARAMHEX_PATCHES, use[-1], "spells.json"), encoding="utf-8") as f:
+        pairs = json.load(f)
+    out = {}
+    for cid, rows in pairs.items():
+        games = sum(v[0] for v in rows.values())
+        if games > 0:
+            out[cid] = round(sum(v[0] for k, v in rows.items() if MARK_ID in k.split("+")) / games, 4)
+    return out, use[-1]
+
+
 def load_mayhem_balance(path):
     """Per-champion Mayhem modifiers from data/wiki/mayhem_modifiers.json (fractions, ability haste in
     points), as the multipliers and bonuses the engine reads. Champions it leaves out have none."""
@@ -1249,6 +1272,8 @@ def main():
     strings = {k.lower(): v for k, v in json.loads(fetch(STRINGTABLE, cache, "stringtable.json"))["entries"].items()}
     balance, balance_patch = load_mayhem_balance(MAYHEM_MODIFIERS)
     log(f"Mayhem balance table ({balance_patch}): {len(balance)} champions")
+    mark_shares, mark_patch = load_mark_shares(version)
+    log(f"Mark pick shares (AramHex {mark_patch}): {len(mark_shares)} champions")
 
     with open(args.pool, encoding="utf-8") as f:
         pool = json.load(f)
@@ -1408,6 +1433,8 @@ def main():
                 "shielding": (bal or {}).get("shielding", 1.0),
                 "tenacity": (bal or {}).get("tenacity", 0.0),
             },
+            # Share of its games with Mark (AramHex summoner pairs), for the simulator's Mark throws.
+            "summoners": {"mark": mark_shares.get(c["key"], 0.0)},
             "resource": resource(record),
             "cn": {k: p[k] for k in ("weight", "damage_share", "damage_taken_share", "win_rate", "cc", "phys_share")} if p else None,
             "abilities": abilities,
@@ -1448,6 +1475,7 @@ def main():
             "game_version": version,
             "cdragon": "pbe" if PBE else "latest",
             "mayhem_balance_patch": balance_patch,
+            "mark_share_patch": mark_patch,
             "level": LEVEL,
             "ranks": RANKS,
             "notes": [

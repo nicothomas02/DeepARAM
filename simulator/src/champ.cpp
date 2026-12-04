@@ -155,6 +155,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.mayhemHealing = m["healing"].asNumber(1.0);
     k.mayhemShielding = m["shielding"].asNumber(1.0);
     k.mayhemTenacity = std::clamp(m["tenacity"].asNumber(0.0), 0.0, 1.0);
+    k.markShare = std::clamp(c["summoners"]["mark"].asNumber(0.0), 0.0, 1.0);
     const json::Value& res = c["resource"];
     const std::string kind = res["kind"].asString("none");
     k.resource = kind == "mana" ? 1 : kind == "energy" ? 2 : 0;
@@ -547,6 +548,7 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
         {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
         {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
+        {"mark", "Mark (summoner spell): taken by this share of the champion's players who take it in real games (AramHex), thrown on its cooldown for true damage"},
         {"ally_damage", "allies' damage on the enemies in your fight (share of the reference allies', ally_reference); an enemy they finish within 3 s of your hit is your takedown (assist)"},
         {"retarget_delay", "seconds to reach the next target after a kill"},
         {"bonus_ad", "extra bonus Attack Damage on your champion (to measure what a stat is worth)"},
@@ -650,6 +652,11 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
             if (row.isObject())
                 for (const auto& [vic, w] : row.obj)
                     if (w.isNumber()) lib.rules.targetPref[att][vic] = std::max(0.0, w.asNumber(1));
+    if (const auto& a = m["mark"]; a.isObject()) {
+        auto& r = lib.rules.mark;
+        r.cd = a["cd"].asNumber(0); r.range = a["range"].asNumber(0); r.width = a["width"].asNumber(0);
+        r.speed = a["speed"].asNumber(0); r.flat = a["flat"].asNumber(0); r.perLevel = a["per_level"].asNumber(0);
+    }
     if (const auto& a = m["ally_reference"]; a.isObject()) {
         auto& r = lib.rules.ally;
         r.dps = a["dps"].asNumber(0); r.perAd = a["per_ad"].asNumber(0); r.perAp = a["per_ap"].asNumber(0);
@@ -1101,6 +1108,7 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("ready_from_cooldown", sc.readyFromCooldown);
     set("r_ready_from_cooldown", sc.rReadyFromCooldown);
     set("ally_damage", sc.allyDamage);
+    set("mark", sc.mark);
     set("retarget_delay", sc.retargetDelay);
     set("bonus_ad", sc.bonusAd);
     set("bonus_ap", sc.bonusAp);
@@ -1429,6 +1437,8 @@ private:
     bool attached_ = false;
     bool converting_ = false, snipeHit_ = false, augReviveUsed_ = false, augRevive_ = false;
     double poroReady_ = 0;
+    bool hasMark_ = false;  // this fight's champion took Mark (mark x its players' Mark share)
+    double markReady_ = 0;
     bool hasMissile_ = false, hasKraken_ = false, hasStorm_ = false, hasEclipse_ = false;
     // Shields on you: what's left of each and when it ends. Lifeline items (Sterak's Gage, Maw)
     // shield you once a fight when you drop low; they share one trigger, the strongest wins.
@@ -2148,6 +2158,11 @@ private:
         surgeRng_ = Rng(targetSeed_, 5);
         playerRng_ = Rng(targetSeed_, 6);
         readyRng_ = Rng(targetSeed_, 9);
+        // Mark: taken by its share of the champion's players (scenario mark scales it); off for fight dummies and in
+        // the Simple mode.
+        hasMark_ = sc_.mark > 0 && rules_.mark.cd > 0 && !sc_.fixedTarget && rules_.realistic >= 0.5 &&
+                   Rng(targetSeed_, 10).uniform() < sc_.mark * ch_.markShare;
+        markReady_ = 0;
         // The enemies this fight leaves out of a team of five: does any of them carry Grievous Wounds?
         teamAntiHeal_ = false;
         if (rules_.teamAntiHeal > 0 && sc_.antiHealShare > 0 && !sc_.fixedTarget) {
@@ -4003,6 +4018,19 @@ private:
     // Poro Charge (Poro Stampede's quest reward): waves of Poros charge down the lane at the enemy
     // team, one more wave per feeding milestone. Each wave is a wide, slow skillshot that can be
     // dodged; a champion already hit takes reduced damage from later waves.
+    // Mark: true damage to the first enemy in its line (the dash after it isn't modeled).
+    void throwMark() {
+        Ability a;
+        a.geo.shape = Shape::Line;
+        a.geo.range = rules_.mark.range;
+        a.geo.width = rules_.mark.width;
+        a.geo.speed = rules_.mark.speed;
+        const Shot shot = shoot(a);
+        Enemy* first = nullptr;
+        for (Enemy* e : shot.hits)
+            if (e->alive && (!first || distTo(*e) < distTo(*first))) first = e;
+        if (first) deal(first, rules_.mark.flat + rules_.mark.perLevel * sc_.level, DamageType::True, SrcItems);
+    }
     void poroCharge() {
         const Bag& f = *poro_;
         const double fed = get(f, "poros_fed");
@@ -5755,6 +5783,10 @@ private:
         for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
         spellShieldAt_ = std::max(spellShieldAt_, startWait(get(fx_, "spell_shield_cd")));
         danceReady_ = std::max(danceReady_, startWait(get(fx_, "dance_cd")));
+        if (hasMark_) {  // its own draws, so the rest of the fight's stay as they were
+            Rng r(targetSeed_, 11);
+            markReady_ = r.uniform() < readyShare(rules_.mark.cd) ? 0.0 : r.uniform() * rules_.mark.cd;
+        }
         flurryReady_ = std::max(flurryReady_, startWait(get(fx_, "flurry_cd")));
         overdriveReady_ = std::max(overdriveReady_, startWait(get(fx_, "overdrive_cd")));
         barrageReady_ = std::max(barrageReady_, startWait(get(fx_, "barrage_cd")));
@@ -6002,6 +6034,11 @@ Result Fight::run() {
             if (around > 0 ? near(me_, around).empty() : distTo(P()) > get(*tr.fx, "trig_range", 700)) continue;
             tickStacks();
             fireTrig(tr, &P(), 1.0);
+        }
+        if (!hasPrimary()) continue;
+        if (hasMark_ && t_ >= markReady_ && hasPrimary() && distTo(P()) <= rules_.mark.range) {
+            markReady_ = t_ + rules_.mark.cd;
+            throwMark();
         }
         if (!hasPrimary()) continue;
         if (poro_ && t_ >= poroReady_ && hasPrimary() && distTo(P()) <= 0.8 * get(*poro_, "poro_range")) {

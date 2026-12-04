@@ -78,6 +78,7 @@ struct Scenario {
     // 1: the same for your ultimate, at most r_ready_chance of fights (r_ready_chance 1: always up); 0: up
     // r_ready_chance of the time.
     double rReadyFromCooldown = 0;
+    double mark = 1;  // Mark: scales the champion's share of players who take it (model key mark); 0: off
     double allyDamage = 1;  // allies' damage on the enemies in your fight, as a share of the reference allies' (ally_reference)
     double retargetDelay = 1.5;
     // Enemy team to draw targets from. With fixedTarget every enemy uses targetHp/Armor/Mr.

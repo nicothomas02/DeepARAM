@@ -281,6 +281,7 @@ struct ChampionKit {
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity
+    double markShare = 0;  // share of its players who take Mark (summoners.mark: AramHex's summoner-pair games, live patch)
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;
     double attackRange = 125, moveSpeed = 335;
@@ -407,6 +408,9 @@ struct Rules {
     // every champion's real build weighted by how often it is played (tools/ally_reference.py), the share of
     // magic damage that gets through a typical enemy's Magic Resist, and how many allies fight next to you
     // (allies aren't simulated). All zero: no ally gain.
+    // Mark (the Howling Abyss summoner spell, model key mark): a line skillshot dealing flat + per_level x level true
+    // damage to the first enemy hit, on its cooldown. All zero: off.
+    struct MarkSpell { double cd = 0, range = 0, width = 0, speed = 0, flat = 0, perLevel = 0; } mark;
     struct AllyRef {
         double dps = 0, perAd = 0, perAp = 0, perAs = 0, perAh = 0, perOnhit = 0, magicThrough = 0, nearby = 0;
     } ally;
