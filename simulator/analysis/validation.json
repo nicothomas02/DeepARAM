@@ -1,7 +1,7 @@
 {
  "n": 173,
  "dps_vs_damage_share": {
-  "rho": 0.662,
+  "rho": 0.663,
   "n": 173,
   "ci95": [
    0.548,
@@ -9,11 +9,11 @@
   ]
  },
  "taken_vs_tank_share": {
-  "rho": 0.86,
+  "rho": 0.861,
   "n": 173,
   "ci95": [
-   0.802,
-   0.897
+   0.804,
+   0.898
   ]
  },
  "role_adjusted": {
@@ -21,13 +21,13 @@
    "rho": 0.671,
    "n": 173,
    "ci95": [
-    0.557,
+    0.558,
     0.757
    ]
   },
-  "r2_log": 0.732,
+  "r2_log": 0.733,
   "calibration_slope": 0.984,
-  "mae_points": 1.66,
+  "mae_points": 1.65,
   "dps_coefficient": 0.261,
   "bins": [
    {
@@ -50,20 +50,20 @@
    },
    {
     "n": 34,
-    "predicted": 20.0,
-    "real": 20.4,
+    "predicted": 19.99,
+    "real": 20.37,
     "real_ci95": [
-     19.83,
-     20.96
+     19.8,
+     20.93
     ]
    },
    {
     "n": 35,
     "predicted": 21.16,
-    "real": 21.44,
+    "real": 21.47,
     "real_ci95": [
-     20.91,
-     21.96
+     20.95,
+     21.99
     ]
    },
    {
@@ -109,11 +109,11 @@
    "role": "fighter",
    "n": 50,
    "within": {
-    "rho": 0.299,
+    "rho": 0.301,
     "n": 50,
     "ci95": [
-     -0.016,
-     0.555
+     -0.013,
+     0.557
     ]
    },
    "raw_bias": 0.099,
@@ -124,15 +124,15 @@
    "role": "mage",
    "n": 35,
    "within": {
-    "rho": 0.413,
+    "rho": 0.417,
     "n": 35,
     "ci95": [
-     0.089,
-     0.678
+     0.093,
+     0.681
     ]
    },
-   "raw_bias": -0.034,
-   "raw_bias_se": 0.038,
+   "raw_bias": -0.031,
+   "raw_bias_se": 0.039,
    "resid_sd": 0.116
   },
   {
@@ -275,7 +275,7 @@
   {
    "champion": "Karma",
    "role": "mage",
-   "residual": -0.37,
+   "residual": -0.36,
    "factor": 0.69,
    "real_share": 12.8,
    "sim_dps": 365
@@ -353,13 +353,13 @@
   "Alistar": 0.94,
   "Ambessa": 1.11,
   "Amumu": 0.86,
-  "Anivia": 0.89,
+  "Anivia": 0.9,
   "Annie": 0.89,
   "Aphelios": 1.15,
   "Ashe": 1.07,
   "AurelionSol": 1.07,
   "Aurora": 1.12,
-  "Azir": 0.96,
+  "Azir": 0.97,
   "Bard": 1.1,
   "Belveth": 0.99,
   "Blitzcrank": 0.74,
@@ -391,7 +391,7 @@
   "Gwen": 1.1,
   "Hecarim": 1.26,
   "Heimerdinger": 1.12,
-  "Hwei": 1.05,
+  "Hwei": 1.06,
   "Illaoi": 0.99,
   "Irelia": 1.06,
   "Ivern": 0.71,
@@ -425,7 +425,7 @@
   "Lulu": 0.71,
   "Lux": 0.86,
   "Malphite": 0.92,
-  "Malzahar": 0.94,
+  "Malzahar": 0.95,
   "Maokai": 1.13,
   "MasterYi": 1.07,
   "Mel": 1.16,
@@ -458,7 +458,7 @@
   "Renata": 0.9,
   "Renekton": 0.99,
   "Rengar": 0.97,
-  "Riven": 0.87,
+  "Riven": 0.88,
   "Rumble": 1.24,
   "Ryze": 1.12,
   "Samira": 1.13,
@@ -477,7 +477,7 @@
   "Sona": 1.24,
   "Soraka": 0.67,
   "Swain": 1.28,
-  "Sylas": 1.04,
+  "Sylas": 1.01,
   "Syndra": 0.92,
   "TahmKench": 1.04,
   "Taliyah": 0.96,
@@ -494,7 +494,7 @@
   "Urgot": 0.97,
   "Varus": 0.99,
   "Vayne": 0.9,
-  "Veigar": 0.86,
+  "Veigar": 0.87,
   "Velkoz": 1.06,
   "Vex": 1.09,
   "Vi": 0.88,
@@ -517,7 +517,7 @@
   "Zeri": 1.06,
   "Ziggs": 0.97,
   "Zilean": 1.09,
-  "Zoe": 0.95,
+  "Zoe": 0.96,
   "Zyra": 0.96
  },
  "patch": "16.23",
@@ -751,13 +751,13 @@
   }
  ],
  "history_current": {
-  "spearman": 0.662,
+  "spearman": 0.663,
   "ci95": [
    0.548,
    0.75
   ],
   "role_adjusted": 0.671,
-  "taken": 0.86,
+  "taken": 0.861,
   "n": 173
  }
 }
