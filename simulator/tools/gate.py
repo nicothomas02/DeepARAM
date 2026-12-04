@@ -19,8 +19,8 @@ simulator itself is deterministic here (fixed seed), so the band is "would this 
   HOLDS     neither better nor worse beyond noise (ship rule: holds or improves);
   FAILS     the number or any one check is worse beyond noise (a gain on one check can't hide a loss on another).
 
-Base: --base-ref REF (default origin/main; built in a scratch work tree, with its own game data), or the current
-simulator with --base-args. Candidate: the current simulator (--sim) with --args. Examples:
+Base: --base-ref REF (default origin/main; built in a scratch work tree, with its own game data), or --base-sim
+(default simulator/mayhem_sim) with --base-args. Candidate: the current simulator (--sim) with --args. Examples:
     python3 simulator/tools/gate.py --archive DIR                       # this branch against origin/main
     python3 simulator/tools/gate.py --archive DIR --base-ref HEAD --args "--rules /abs/data/_variant.json"
     python3 simulator/tools/gate.py --archive DIR --no-calibration      # archive only, about 5 minutes
@@ -171,6 +171,7 @@ def main():
     ap.add_argument("--archive", default=os.environ.get("DEEPARAM_ARCHIVE"), help="folder with archive-players.json and archive-damage.json")
     ap.add_argument("--base-ref", help="git ref to compare against (default origin/main unless --base-args is given)")
     ap.add_argument("--base-args", help="simulator options for the base when it is the current simulator")
+    ap.add_argument("--base-sim", default=os.path.join(SIM, "mayhem_sim"), help="base simulator when there is no --base-ref")
     ap.add_argument("--sim", default=os.path.join(SIM, "mayhem_sim"), help="candidate simulator")
     ap.add_argument("--args", default="", help='candidate simulator options, e.g. "--rules /abs/data/_variant.json"')
     ap.add_argument("--trials", default="60", help="archive replay trials per game")
@@ -203,7 +204,8 @@ def main():
             base_args = ["--rules", os.path.join(wt, "simulator", "data", "mayhem_rules.json")] + shlex.split(a.base_args or "")
             base_name = base_ref
         else:
-            base_sim, base_args, base_name = cand_sim, shlex.split(a.base_args or ""), "current simulator " + (a.base_args or "(no options)")
+            base_sim, base_args = os.path.abspath(a.base_sim), shlex.split(a.base_args or "")
+            base_name = f"{a.base_sim} " + (a.base_args or "(no options)")
         if (base_sim, base_args) == (cand_sim, cand_args) and not a.seed_offset:
             sys.exit("base and candidate are the same simulator with the same options")
 
