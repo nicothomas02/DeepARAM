@@ -500,9 +500,11 @@ describe("build engine", () => {
     // Bane, 7% without: an augment swap, not the converter)
     const o = run([1029]);
     // (since pairFdr the early-buy check may stop it before converterTiming does)
-    expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
+    // (since the card slot swaps, 2026-12-04, Lich Bane is on Orianna's own card: then no augment rule needs to bring it)
+    const onCard = (ori.full ?? []).some((x) => itemId(x.icon) === 3100);
+    if (!onCard) expect(o.rules.some((r) => r === "converterTiming" || r === "augmentItemsEarly")).toBe(true);
     const lb = o.path.findIndex((x) => itemId(x.icon) === 3100);
-    if (lb >= 0) expect(o.why[lb]).toMatch(/With Ethereal Weapon, \d+% of players build Lich Bane/);
+    if (lb >= 0) expect(o.why[lb]).toMatch(onCard ? /With Ethereal Weapon/ : /With Ethereal Weapon, \d+% of players build Lich Bane/);
     // ADAPt: its holders finish Manamune and Hextech Gunblade more, but not earlier, so neither is pushed into the core
     // (augmentItemsEarly, Nico 2026-11-28: no Manamune unless it improves the build at that point)
     expect(core([1205]).some((i) => CONVERTERS["1205"].items.includes(i))).toBe(false);

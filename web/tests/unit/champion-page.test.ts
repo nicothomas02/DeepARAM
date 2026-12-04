@@ -281,3 +281,22 @@ describe("boot starts (Nico 2026-11-24: allow boots as starting items)", () => {
     expect(championPage("Lulu")!.typeShare.ad).toBeGreaterThan(0.03);
   }, 120000);
 });
+
+// Card slot swaps (Nico 2026-12-04): a later option takes a 5th/6th card slot only where real data and the simulator
+// agree (data/card-slot-swaps.json). Irelia's Ravenous Hydra (+4 pts over Wit's End, +15-27% damage in the simulator).
+describe("card slot swaps", () => {
+  it("puts Ravenous Hydra on Irelia's card in place of Wit's End", () => {
+    const p = championPage("Irelia")!;
+    const full = (p.core[0] as { full?: { items: number[] }[] }).full?.map((r) => r.items[0] % 10000) ?? [];
+    expect(full).toContain(3074);
+    expect(full).not.toContain(3091);
+  });
+  it("leaves a card alone without a listed swap and never doubles an item", async () => {
+    const { slotSwaps } = await import("@/lib/champion-page");
+    const row = (i: number) => ({ items: [i], winRate: 0.5, pickRate: 0.1, lift: 0 });
+    expect(slotSwaps([row(3078), row(3091)], [row(3074)], 0)).toEqual([row(3078), row(3091)]);
+    const irelia = 39;
+    const out = slotSwaps([row(3091), row(3074)], [row(3074)], irelia).map((r) => r.items[0]);
+    expect(out).toEqual([3091, 3074]);
+  });
+});

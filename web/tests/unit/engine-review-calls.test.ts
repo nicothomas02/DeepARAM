@@ -324,8 +324,11 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
     expect(names).not.toContain("Liandry's Torment");
     if (at < 0) return;
-    // when Rite of Ruin is on her path it is her card's own item, not the open's
-    expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
+    // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
+    // it to replace (card slot swaps 2026-12-04: Liandry's takes Void Staff's place on Annie's card)
+    const annie = ((await overlayGET().json()) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
+    const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
