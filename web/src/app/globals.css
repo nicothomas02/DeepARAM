@@ -1691,6 +1691,18 @@ html[data-device="mobile"] .data-table th {
     max-width: 0;
   }
 
+  /* Its tags (style, Less played, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
+  .data-table.fit > .table-scroll td.pin {
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  /* Each tag is one block, so a line can break between two of them (React leaves no space there to break at). */
+  .data-table.fit > .table-scroll td.pin small {
+    display: inline-block;
+    line-height: 1.35;
+  }
+
   .data-table.fit > .table-scroll td.pin .cell-link,
   .data-table.fit > .table-scroll td.pin .champ {
     display: flex;
@@ -2098,6 +2110,16 @@ html[data-device="mobile"] .admin-bar {
 }
 html[data-device="mobile"] .app-btn,
 html[data-device="mobile"] .hero-app { display: none; }
+/* Inside the desktop app (its page script sets data-app on <html>): nothing asks to download the app
+   (Nico 2026-12-04: the app still showed "Get the app"). */
+html[data-app] .app-btn,
+html[data-app] .hero-app,
+html[data-app] .get-app { display: none; }
+/* The app window: a slim scroll bar in the page's colours instead of the wide system one. */
+html[data-app] {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
 
 .theme-toggle {
   display: flex;
@@ -2444,13 +2466,13 @@ html[data-device="mobile"] .site-header-inner {
 .col-hint {
   display: inline-grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   margin-left: 4px;
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   vertical-align: 1px;
 }
@@ -5310,10 +5332,11 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds
   border-radius: 0.3rem;
   background: var(--ds-c);
   color: #10131a;
-  font: 800 0.62rem/1 var(--font-sans), system-ui, sans-serif;
+  font: 800 0.6875rem/1 var(--font-sans), system-ui, sans-serif;
   vertical-align: 0.1rem;
 }
-html[data-colors="colorblind"] .ds-inline[data-tier="S"] .ds-tier { color: #fff; }
+/* White on the S red: dark text there is only 3.9:1. 11px is the smallest the screen checks call readable. */
+.ds-inline[data-tier="S"] .ds-tier { color: #fff; }
 .ds-inline[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .deepscore {
   position: relative;
@@ -5348,10 +5371,10 @@ html[data-colors="colorblind"] .ds-inline[data-tier="S"] .ds-tier { color: #fff;
   border-radius: 0.35rem;
   background: var(--ds-c);
   color: #10131a;
-  font: 800 0.6rem/1 var(--font-sans), system-ui, sans-serif;
+  font: 800 0.6875rem/1 var(--font-sans), system-ui, sans-serif;
   text-align: center;
 }
-html[data-colors="colorblind"] .deepscore[data-tier="S"] .ds-tier { color: #fff; }
+.deepscore[data-tier="S"] .ds-tier { color: #fff; }
 .deepscore[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 button.deepscore {
   cursor: help;
@@ -5468,10 +5491,11 @@ html[data-patch-new] :is(td.delta-down, .stat-row b.delta-down) {
 
 /* Tier changes (DataTable TierChip): on a new patch's first visit, a chip whose tier moved
    shows its old letter first, which slides away (down for a rise, up for a fall)
-   to reveal the new one. */
+   to reveal the new one. Clipped above and below only (the slide is vertical), so a borderline chip's arrow, which
+   sits just past the right edge (.chip.tier-edge), still shows on a chip whose tier moved. */
 .chip[data-was] {
   position: relative;
-  overflow: hidden;
+  clip-path: inset(0 -1em 0 0);
 }
 html[data-patch-new] .chip[data-was]::after {
   content: attr(data-was);
@@ -7252,7 +7276,7 @@ html[data-view="detailed"] .wr-ci {
   border-radius: 0.3rem;
 }
 
-/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+/* Build badges (components/BuildBadges.tsx): Less played and Few games, after a champion's name or on a style tab. */
 .build-badge {
   margin-left: 0.4rem;
   padding: 0 0.35rem;

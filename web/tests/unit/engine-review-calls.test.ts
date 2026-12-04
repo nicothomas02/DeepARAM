@@ -376,6 +376,27 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
 
+  it("Karma with Critical Healing: Rite of Ruin in place of Ardent Censer (Nico 2026-12-04: 'Rite of ruin on karma was for critical healing')", async () => {
+    const o = E.AUGMENT_OPENS["1118"]?.karma;
+    expect(o?.item % 100000).toBe(3430);
+    expect(o?.vs).toBe(3504);
+    const without = (await path("Karma", [], [], 7)).names, withIt = (await path("Karma", ["Critical Healing"], [], 7)).names;
+    expect(without).toContain("Ardent Censer");
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf("Ardent Censer"));
+  }, 120_000);
+
+  it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
+    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as unknown as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
+  });
+
+  it("an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)", async () => {
+    const without = (await path("Nami", [], [], 7)).names, withIt = (await path("Nami", ["Critical Healing"], [], 7)).names;
+    const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
+    const vsName = (await get()).k.recipes[vs!][0];
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf(vsName));
+    expect(withIt).toContain(vsName);
+  }, 120_000);
+
   it("is a switch", async () => {
     E.RULES.augmentOpens.on = false;
     try {
@@ -597,4 +618,23 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const purist = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Purist - Caster" && x.itemName === "Nashor's Tooth")!;
     expect(E.pairFits(purist, { ap: 0.05, ad: 0.95 })).toBe(false);
   });
+});
+
+describe("a pen item's own timing beats an augment's soft pull (Nico 2026-12-04: 'void staff and ldr were recommended early or against teams with little resistances')", () => {
+  // Aurora 2026-12-04: Wooglet's holders buy Void Staff earlier (augmentShift), which used to switch penSecond and
+  // lateBuys off, so Void Staff came 2nd against Syndra, Graves, Lucian, Vel'Koz and Orianna (magic resist about 40)
+  const game = (items: number[], level: number) => ({
+    champ: "Aurora", items, level, t: 600,
+    enemies: ["Syndra", "Graves", "Lucian", "Velkoz", "Orianna"].map((champ) => ({ champ, items: [] as number[], level })),
+  });
+  it("Aurora with Wooglet's vs a squishy team: Void Staff is not next, and waits for a later slot", async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Aurora")!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: game([228002, 3008], 10), taken: [1156, 1195, 3059] });
+    const ids = out.path.map((x) => E.itemId(x.icon) % 100000 % 10000);
+    expect(E.itemId(out.next[0]?.icon ?? "") % 100000 % 10000).not.toBe(3135);
+    const legs = ids.filter((i) => ![3008, 3020, 3158, 3111, 3047, 3006, 3009].includes(i));
+    if (legs.includes(3135)) expect(legs.indexOf(3135)).toBeGreaterThanOrEqual(2);
+    expect(JSON.stringify(out.tips ?? [])).not.toMatch(/Void Staff next: .*players who take it buy this earlier/);
+  }, 120_000);
 });

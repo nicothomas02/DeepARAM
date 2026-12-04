@@ -648,6 +648,39 @@ int main(int argc, char** argv) {
         }
     }
 
+    // Known League bugs the simulator copies (data/known_bugs.json): each hook changes the fight it should, by the
+    // amount the bug note gives. Ablation: the same library with the bug's value taken out.
+    {
+        auto dps = [&](const Library& l, const char* champ, const Build& b, bool dummy = true) {
+            const ChampionKit* k = l.find(champ);
+            Scenario d = l.scenarioFor(*k);
+            d.fixedTarget = dummy;  // a dummy, except where the bug needs real fights (Carve stacks on champions)
+            return meanDps(l, *k, b, d, 600);
+        };
+        auto edit = [&](const char* champ, auto fn) {
+            Library l = lib;
+            for (auto& c : l.champions)
+                if (c.id == champ) fn(c);
+            return l;
+        };
+        const Build sylasCrit{{"infinity_edge", "yuntal", "navori"}, {}};
+        const Library sylasNoCrit = edit("Sylas", [](ChampionKit& c) { for (auto& p : c.passives) p.critMult = 0; });
+        const Library sylasFull = edit("Sylas", [](ChampionKit& c) { for (auto& p : c.passives) if (p.critMult > 0) p.critMult = 2.0; });
+        const double sy = dps(lib, "Sylas", sylasCrit);
+        CHECK(sy > dps(sylasNoCrit, "Sylas", sylasCrit) && sy < dps(sylasFull, "Sylas", sylasCrit),
+              "Petricite Burst crits, at 175% rather than 200% (known bug)");
+        const Build galioOnHit{{"nashors"}, {}};
+        CHECK(dps(lib, "Galio", galioOnHit) > dps(edit("Galio", [](ChampionKit& c) { for (auto& p : c.passives) p.onHitExtra = 0; }), "Galio", galioOnHit),
+              "Colossal Smash applies on-hit effects twice (known bug)");
+        const Build garenCrit{{"infinity_edge", "yuntal"}, {}};
+        const double ga = dps(lib, "Garen", garenCrit);
+        const double ga0 = dps(edit("Garen", [](ChampionKit& c) { for (auto& a : c.abilities) a.critPartial = 0; }), "Garen", garenCrit);
+        CHECK(ga > ga0 && ga < ga0 * 1.02, "Decisive Strike's bonus gains ~6.5% on a crit, a small lift (known bug)");
+        const Build cleaver{{"black_cleaver"}, {}};
+        CHECK(dps(lib, "Qiyana", cleaver, false) > dps(edit("Qiyana", [](ChampionKit& c) { for (auto& p : c.passives) p.ownInstance = false; }), "Qiyana", cleaver, false),
+              "Royal Privilege adds its own Carve stack on attacks (known bug)");
+    }
+
     std::printf("\n%s (%d failure%s)\n", failures ? "FAILED" : "PASSED", failures, failures == 1 ? "" : "s");
     return failures ? 1 : 0;
 }

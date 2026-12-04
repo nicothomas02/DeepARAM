@@ -24,6 +24,8 @@
   "grievous_wounds": {"value": 0.4, "confidence": "verified", "note": "healing cut while an enemy's Grievous Wounds item (Morellonomicon, Thornmail, Mortal Reminder, Chempunk Chainsword) reaches you"}
  },
  "model": {
+  "level_minutes": [0, 0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 18],
+  "level_minutes_note": "The game minute a typical Mayhem player reaches each level 1-18: the first minute whose median level is at least that level in 1,211 archived games (research/headliners/archive_rates.json, level_at_minute; level 2 between minutes 0 and 1). For stacks items gain with time (Rod of Ages).",
   "extra_hit_weight": 0.5,
   "extra_hit_weight_note": "An ability's first damage number counts fully; other different numbers in the same tooltip (second parts, splash, follow-ups) count at this weight because the parser can't tell when they all land.",
   "cast_time_min": 0.0,

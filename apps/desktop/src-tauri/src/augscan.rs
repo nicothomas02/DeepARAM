@@ -170,10 +170,14 @@ pub fn card_at(cards: &[(i64, f64)], x: f64) -> Option<i64> {
         .map(|(id, _)| id)
 }
 
-/// The part of the game's window the cards sit in: the middle 80% across, from 10% to 70% down.
+/// The band of the game's window that holds the cards' titles: the middle 80% across, from 33% to 52% down (titles
+/// sit about 41% down). Only that band: on purple prismatic cards Windows' text recognition finds no text at all in
+/// the whole card face, but reads every title in this band (NicoPC captures 2026-12-03: Mel's Fey Magic / Archmage /
+/// Glass Cannon and Akali's Totentanz / Transmute: Chaos / Triggered Inferno read 0/3 before, 3/3 here; silver and
+/// gold cards 3/3 both ways; bands 30-55% and 36-47% read 3/3 too). A smaller picture is also less work in game.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn card_area(left: i32, top: i32, width: i32, height: i32) -> (i32, i32, i32, i32) {
-    (left + width / 10, top + height / 10, width * 8 / 10, height * 6 / 10)
+    (left + width / 10, top + height * 33 / 100, width * 8 / 10, height * 19 / 100)
 }
 
 /// The top strip of the game's window: the start-of-game announcement (top left, "Bit Rush Riven") and the
@@ -664,9 +668,10 @@ mod tests {
     }
 
     #[test]
-    fn card_area_is_the_middle_of_the_window() {
-        assert_eq!(card_area(0, 0, 1920, 1080), (192, 108, 1536, 648));
-        assert_eq!(card_area(-2560, 0, 2560, 1440), (-2304, 144, 2048, 864));
+    fn card_area_is_the_title_band() {
+        assert_eq!(card_area(0, 0, 1920, 1080), (192, 356, 1536, 205));
+        assert_eq!(card_area(0, 0, 1920, 1200), (192, 396, 1536, 228));
+        assert_eq!(card_area(-2560, 0, 2560, 1440), (-2304, 475, 2048, 273));
     }
 
     #[test]
