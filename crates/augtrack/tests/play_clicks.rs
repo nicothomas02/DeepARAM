@@ -72,3 +72,20 @@ fn a_pick_during_a_reroll_flip_still_counts() {
     let t = replay("yuumi-2026-12-03-round4.jsonl");
     assert_eq!(t.picked, vec![1015]);
 }
+
+#[test]
+fn a_click_on_an_unread_middle_card_marks_neither_neighbour() {
+    // Zeri 2026-12-04, round 3: Take'em Down Down Down's title (the middle card) read only now and then, so the screen
+    // was its two neighbours, 818 px apart; the pick on the middle card marked It's Killing Time, the right one
+    let t = replay("zeri-2026-12-04-round3.jsonl");
+    assert!(
+        !t.picked.contains(&1211),
+        "It's Killing Time wasn't picked: {:?}",
+        t.picked
+    );
+    assert!(
+        !t.picked.contains(&1092),
+        "Vulnerability wasn't picked: {:?}",
+        t.picked
+    );
+}
