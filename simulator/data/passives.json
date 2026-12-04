@@ -144,7 +144,9 @@
     "const": 115,
     "ap": 0.4,
     "bonus_mr": 0.6
-   }
+   },
+   "onhit_extra": 1,
+   "why_bug": "Colossal Smash applies on-hit effects to its primary target twice (known League bug, wiki, live 26.23; data/known_bugs.json)"
   }
  ],
  "Gangplank": [
@@ -348,7 +350,9 @@
   {
    "trigger": "hit",
    "cooldown": 25.0,
-   "per_target": true
+   "per_target": true,
+   "own_instance": true,
+   "why_bug": "Royal Privilege is its own damage instance, so on an attack Black Cleaver's Carve stacks twice (known League bug, wiki, live 26.23); not on abilities (wiki: one stack per frame)"
   }
  ],
  "Quinn": [
@@ -407,7 +411,9 @@
    "trigger": "attack",
    "calcs": [
     "BonusOnHitDamage"
-   ]
+   ],
+   "own_instance": true,
+   "why_bug": "Relic Cannon's on-hit damage adds its own Black Cleaver Carve stack (League wiki)"
   },
   {
    "trigger": "hit",
@@ -454,7 +460,9 @@
    "max_charges": "PassiveCharges",
    "calcs": [
     "PassiveDamage"
-   ]
+   ],
+   "crit_mult": 1.75,
+   "why_bug": "Petricite Burst crits on its target for 175% rather than 200% (known League bug, wiki, live 26.23; data/known_bugs.json); it can't crit other targets"
   }
  ],
  "TahmKench": [

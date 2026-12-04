@@ -2,7 +2,7 @@
  "meta": {
   "game_version": "16.23",
   "notes": [
-   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem over ARAM over base) read from it."
+   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
  },
  "items": {
@@ -1211,7 +1211,7 @@
     "hp": 300
    },
    "effects": {
-    "burn_max_hp": 0.018,
+    "burn_max_hp": 0.02,
     "burn_duration": 3,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.06

@@ -221,6 +221,9 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.restore = p["restore"].asNumber(0);
         ps.basicCdr = std::max(0.0, p["basic_cdr"].asNumber(0));
         ps.needsHit = p["needs_hit"].asBool(false);
+        ps.critMult = std::max(0.0, p["crit_mult"].asNumber(0));
+        ps.onHitExtra = std::max(0, static_cast<int>(p["onhit_extra"].asNumber(0)));
+        ps.ownInstance = p["own_instance"].asBool(false);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
     }
@@ -287,6 +290,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
         ab.canCrit = a["can_crit"].asBool(false);
+        ab.critPartial = std::max(0.0, a["crit_partial"].asNumber(0));
         ab.asCdPer = std::max(0.0, a["as_cd_per"].asNumber(0));
         ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
         ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
@@ -627,6 +631,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.teamStagger = std::clamp(m["team_stagger"].asNumber(0.0), 0.0, 30.0);
     lib.rules.teamFocus = std::clamp(m["team_focus"].asNumber(0.0), 0.0, 1.0);
     for (const auto& v : m["level_minutes"].arr) lib.rules.levelMinutes.push_back(v.asNumber(0));
+    lib.rules.teamPeel = std::clamp(m["team_peel"].asNumber(0.0), 0.0, 1.0);
+    if (const auto& pc = m["team_peel_champions"]; pc.isArray())
+        for (const auto& v : pc.arr) lib.rules.teamPeelIds.push_back(v.asString());
     if (const auto& tp = m["target_preference"]; tp.isObject())
         for (const auto& [att, row] : tp.obj)
             if (row.isObject())
@@ -1203,6 +1210,7 @@ struct Enemy {
     double debuffAsCut = 0, debuffWeak = 0;  // while the debuff lasts: it attacks slower, deals less damage
     bool debuffAmpTrue = true;
     int cleaver = 0;            // Black Cleaver stacks on it (up to 5)
+    double carveAt = -1;        // when the last Carve stack went on (one per damage frame, wiki)
     double ultHitAt = -1;  // when your ultimate last damaged it (RISE)
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
@@ -1280,8 +1288,8 @@ public:
         o.armorPenetrationPercent = 1.0 - armorPen_;  // as Live Client Data reports it: the share of resist left
         o.magicPenetrationFlat = magicPen_;
         o.magicPenetrationPercent = 1.0 - magicPenPct_;
-        o.lifeSteal = lifesteal_;
-        o.omnivamp = omnivamp_;
+        o.lifeSteal = lifesteal_ * vampStat();
+        o.omnivamp = omnivamp_ * vampStat();
         o.moveSpeed = moveSpeed_;
         o.resourceMax = maxMana_;
         return o;
@@ -1347,7 +1355,11 @@ private:
     bool inMark_ = false;
     double buffVamp_ = 0, buffHealAmp_ = 0, attackMult_ = 1;
     double hotPerSec_ = 0, hotUntil_ = -1;  // a heal over time running (Dr. Mundo R)
+    // Infernal Conduit's cooldown cuts still to come: {time of the next Burn tick, ticks left}. Each tick of a Burn cuts
+    // the basic ability cooldowns running at that moment, so a long Burn keeps shortening the ones cast after it.
+    std::vector<std::array<double, 2>> conduitCuts_;
     Vec castFrom_{};  // where the current cast started
+    bool carveSeparate_ = false;  // the damage being dealt is its own instance for Black Cleaver (Passive::ownInstance)
     double itemProcScale_ = 1.0;  // item effects an ability's damage sets off, scaled (Death Lotus bug)
     // Self-buffs from abilities (Ability::buff*) still running: when each ends.
     std::vector<std::pair<double, const Ability*>> buffs_;
@@ -2710,6 +2722,7 @@ private:
             if (!inCc(posClock_) && posClock_ >= busyUntil_) moveMe(dt);
             tickAuras(now);
             if (now <= hotUntil_ + 1e-9) heal(hotPerSec_ * dt);
+            tickConduitCuts(now);
             const bool hidden = meHidden(now);
             if (!meUntargetable(now) && !hidden) lastSeen_ = me_;
             // Damage taken: each enemy hits you only while you're within its reach. Its attacks and the rest of its
@@ -3114,10 +3127,15 @@ private:
         tempAs_ -= get(fx_, "censer_as");
         updateAs();
     }
+    // Spirit Visage's Boundless Vitality raises the life steal and omnivamp STATS instead of their healing (known
+    // League bug, wiki; real games: with it the timelines' lifesteal is the items' x1.25, 394 readings 16.1-16.23).
+    // Heals that scale with life steal (Ambessa R) so get it twice: 1.25 x 1.25.
+    double vampStat() const { return 1.0 + get(fx_, "healing_received"); }
+    // vampHeal: life steal / omnivamp healing, already raised through the stat (vampStat), so not by Spirit Visage again.
     // Returns the part of the (received) heal that found no missing Health.
-    double heal(double amount) {
+    double heal(double amount, bool vampHeal = false) {
         if (dead_ || amount <= 0) return 0.0;
-        amount *= (1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
+        amount *= (vampHeal ? 1.0 : 1.0 + get(fx_, "healing_received")) * ch_.mayhemHealing * (1.0 + buffHealAmp_);  // Spirit Visage, Mayhem balance
         if (sc_.onFire) amount *= 1.0 - rules_.fireHeal;
         // Grievous Wounds: an enemy whose build applies it and who can reach you cuts your healing by 40%.
         // The rest of their team (not in a small fight) applies it too, when one of them carries it.
@@ -3364,6 +3382,19 @@ private:
             target->physMult = physMultOf(*target);
             target->magicMult = magicMultOf(*target);
         }
+        // Black Cleaver's Carve (League wiki): one stack per damage frame on a target. An attack and the on-hit
+        // damage that comes with it add one, as do an ability cast's hits landing together; an attack after other
+        // damage in the same frame adds its own. An attack's stack counts from the next hit on; a stack from any
+        // other damage already cuts that hit's own Armor (known League bug, wiki, live 26.23).
+        bool carve = false;
+        if (type == DamageType::Physical && target->cleaver < 5 && get(fx_, "cleaver_shred") > 0 && (t_ != target->carveAt || physicalAttack || carveSeparate_)) {
+            carve = true;
+            target->carveAt = t_;
+            if (!physicalAttack) {
+                ++target->cleaver;
+                target->physMult = physMultOf(*target);
+            }
+        }
         const double mult = t_ < target->debuffUntil ? debuffedMult(*target, type)
                             : type == DamageType::Physical ? target->physMult
                             : type == DamageType::Magic    ? target->magicMult
@@ -3385,13 +3416,13 @@ private:
             // Bloodthirster's Ichorshield: life steal's healing past full Health becomes a shield, up to a cap by level,
             // that lasts until it is broken. Life steal heals last, so other healing fills the Health bar first.
             const double ls = std::min(vamp, lifesteal_);
-            heal(dmg * (vamp - ls));
-            ichor(heal(dmg * ls));
+            heal(dmg * (vamp - ls) * vampStat(), true);
+            ichor(heal(dmg * ls * vampStat(), true));
         } else {
-            heal(dmg * vamp);
+            heal(dmg * vamp * vampStat(), true);
         }
         target->hp -= dmg;
-        if (type == DamageType::Physical && target->cleaver < 5 && get(fx_, "cleaver_shred") > 0) {
+        if (carve && physicalAttack) {
             ++target->cleaver;
             target->physMult = physMultOf(*target);
         }
@@ -3618,7 +3649,7 @@ private:
         if (conduitDur > 0 && e->alive && t_ >= e->conduitAt) {
             e->conduitAt = t_ + 1.0;
             deal(e, get(fx_, "conduit_flat") + get(fx_, "conduit_ap") * ap_ + get(fx_, "conduit_ad") * bonusAd_, DamageType::Magic, SrcItems);
-            reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * conduitDur, 0.0, false);
+            queueConduitCut(conduitDur);
         }
         if (!first) return;
         for (auto& p : abilityProcs_) {
@@ -3677,7 +3708,8 @@ private:
         // keeps your attack crit damage; the others' own crit is in their numbers or not modeled.
         const bool alreadyCrits = a.crits || a.canCrit;
         if (alreadyCrits) spellCrit = 0;
-        const double ownCrit = a.canCrit ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+        // critPartial: a hit that can't crit still gains a little on a crit (Garen Q's bonus damage, known League bug).
+        const double ownCrit = a.canCrit ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0 + crit_ * a.critPartial;
         // Spear of Shojin's Focused Will: each earlier cast that dealt damage adds a stack (the cast that adds
         // one doesn't benefit from it).
         const double focus = 1.0 + get(fx_, "focus_amp") * focusN_;
@@ -3808,8 +3840,7 @@ private:
             }
             // Infernal Conduit: every Burn tick on a target cuts basic ability cooldowns; champion damage over time
             // counts (items' burns don't: wiki notes, a bug), at one tick a second like Firebrand.
-            if (dotTicks > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
-                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * dotTicks, 0.0, false);
+            queueConduitCut(dotTicks);
             if (gritBonus > 0 && e->alive) dealt += deal(e, gritBonus * amp * w, DamageType::True, src);
             if (!a.hits.empty()) {
                 // Upgrade Ravenous Hydra: ability hits Cleave too, once a second.
@@ -3914,7 +3945,7 @@ private:
         // damage numbers (Zaahen R: a bug the wiki lists, live 26.23).
         const double ownVamp = scaled(a.healDealt);
         if (ownVamp > 0) heal((a.healOfListed ? listed : dealt) * ownVamp * slotHsp);
-        spellVamp += get(fx_, "ability_vamp") + get(fx_, "ability_vamp_per_lifesteal") * lifesteal_;  // Ambessa R passive
+        spellVamp += get(fx_, "ability_vamp") + get(fx_, "ability_vamp_per_lifesteal") * lifesteal_ * vampStat();  // Ambessa R passive (Spirit Visage twice, bug)
         if (spellVamp > 0) heal(dealt * spellVamp * hsp_);  // Siphon
         if (a.healOnHit || a.healMissing > 0) {
             // Missing-Health heals: once per cast, or per champion hit up to healMissingMax (Darius Q 17% each, at
@@ -3984,6 +4015,28 @@ private:
     // Navori and Mystic Punch: attacks shorten ability cooldowns. Mystic Punch's MinCDR (attack_cdr_min, 0.5) is a
     // floor in seconds: its cut never leaves less than that on a cooldown (Nico 2026-11-20: Hecarim with Ethereal
     // Weapon + Mystic Punch casts Q almost nonstop, so it isn't a share of the cooldown).
+    // A Burn of `ticks` one-second ticks starting now: Infernal Conduit cuts basic ability cooldowns on each tick.
+    void queueConduitCut(double ticks) {
+        if (ticks > 0 && get(fx_, "conduit_cdr_per_tick") > 0) conduitCuts_.push_back({t_ + 1.0, ticks});
+    }
+    void tickConduitCuts(double now) {
+        if (conduitCuts_.empty()) return;
+        const double per = get(fx_, "conduit_cdr_per_tick");
+        for (size_t i = 0; i < conduitCuts_.size();) {
+            auto& c = conduitCuts_[i];
+            while (c[1] > 1e-9 && now + 1e-9 >= c[0]) {
+                const double n = std::min(1.0, c[1]);  // a last part-tick for a Burn that isn't whole seconds
+                const double saved = t_;
+                t_ = std::max(saved, c[0]);  // cooldowns left as of the tick
+                reduceCooldowns(per * n, 0.0, false);
+                t_ = saved;
+                c[1] -= n;
+                c[0] += 1.0;
+            }
+            if (c[1] <= 1e-9) conduitCuts_.erase(conduitCuts_.begin() + static_cast<long>(i));
+            else ++i;
+        }
+    }
     void reduceCooldowns(double flat, double pct, bool includeR, double minLeft = 0.0) {
         for (size_t i = 0; i < readyAt_.size(); ++i) {
             if (ch_.abilities[i].slot == 'R' && !includeR) continue;
@@ -4497,9 +4550,15 @@ private:
                 }
             } else if (p.aoe)
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
+            // Petricite Burst crits on its own target only, at its own (bugged) multiplier: expected crit.
+            const double ownCrit = p.critMult > 0 ? 1.0 + crit_ * (p.critMult + critDamage_ - 1.0) : 1.0;
+            carveSeparate_ = attack && p.ownInstance;
             for (Enemy* t : targets)
                 for (const auto& h : p.hits)
-                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff, h, SrcPassive);
+                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff * (t == e ? ownCrit : 1.0), h, SrcPassive);
+            carveSeparate_ = false;
+            if (attack && !again)
+                for (int r = 0; r < p.onHitExtra && e->alive; ++r) onHitAgain(e, 1.0);  // Colossal Smash (bug)
         }
     }
     // Abilities charge "after using an Ability" passives (Riven, Zoe, Lucian...).
@@ -4742,8 +4801,7 @@ private:
             if (dmg > 0) dealt += deal(h, dmg, type, SrcItems);
             // A Burn (Firebrand, Pressure Cooker): each of its ticks cuts basic ability cooldowns with Infernal
             // Conduit ("all of your Burn effects", wiki + client tooltip; item burns don't count).
-            if (dmg > 0 && get(f, "trig_burn_ticks") > 0 && get(fx_, "conduit_cdr_per_tick") > 0)
-                reduceCooldowns(get(fx_, "conduit_cdr_per_tick") * get(f, "trig_burn_ticks"), 0.0, false);
+            if (dmg > 0) queueConduitCut(get(f, "trig_burn_ticks"));
             // A proc that applies on-hit effects (Ethereal Weapon: an ability's on-hit also triggers Mystic Punch
             // and on-hit augments, Nico 2026-11-20, data/cook-builds/MECHANICS.md), unless the ability applied them
             // to this target itself (abilities that apply on-hit effects don't apply them twice).
@@ -6430,6 +6488,13 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
     std::vector<double> soak[2];
     for (int s = 0; s < 2; ++s)
         for (const auto& m : *sides[s].members) soak[s].push_back(m.kit->hasCn ? std::max(0.02, m.kit->cnTakenShare) : 0.2);
+    std::vector<bool> peelOf[2], carryOf[2];
+    for (int s = 0; s < 2; ++s)
+        for (const auto& m : *sides[s].members) {
+            const auto& ids = lib.rules.teamPeelIds;
+            peelOf[s].push_back(std::find(ids.begin(), ids.end(), m.kit->id) != ids.end());
+            carryOf[s].push_back(m.kit->role == "marksman" || m.kit->role == "mage");
+        }
     const double cap = 120;
     std::vector<double> lengths;
     std::vector<std::vector<TeamEvent>> timelines;
@@ -6483,6 +6548,19 @@ TeamResult runTeam(const Library& lib, const std::vector<TeamPick>& allies, cons
                 for (size_t i = 0; i < up[s].size(); ++i)
                     if (in_(s, i))
                         pull[i] = fo > 0 ? std::pow(soak[s][i], 1 - fo) * std::pow(std::max(1e-9, dps[s][i] / std::max(1.0, hp[s][i])), fo) : soak[s][i];
+                if (lib.rules.teamPeel > 0) {
+                    // Peel: hits aimed at the carries land on a peel champion still up instead (split evenly).
+                    std::vector<size_t> peelers;
+                    for (size_t i = 0; i < up[s].size(); ++i)
+                        if (in_(s, i) && peelOf[s][i]) peelers.push_back(i);
+                    if (!peelers.empty())
+                        for (size_t i = 0; i < up[s].size(); ++i)
+                            if (in_(s, i) && carryOf[s][i] && !peelOf[s][i]) {
+                                const double moved = lib.rules.teamPeel * pull[i];
+                                pull[i] -= moved;
+                                for (size_t j : peelers) pull[j] += moved / static_cast<double>(peelers.size());
+                            }
+                }
                 for (size_t i = 0; i < up[s].size(); ++i) w += pull[i];
                 in[s].assign(up[s].size(), 0.0);
                 for (size_t i = 0; i < up[s].size(); ++i) {

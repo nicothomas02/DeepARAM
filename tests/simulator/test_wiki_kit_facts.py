@@ -272,13 +272,17 @@ def test_heal_passives_follow_the_game_files():
 
 def test_heal_only_casts_wait_until_hurt(run_sim, tmp_path):
     """Remove Scurvy (heal-only, kept since the heal sweep) is cast and heals; it waits until Gangplank is missing at
-    least its flat heal (healWhenHurt in champ.cpp)."""
+    least its flat heal (healWhenHurt in champ.cpp). The traced fight is one sampled fight, and in some Gangplank dies
+    in the opening burst before he is hurt enough to cast, so a few seeds are checked together."""
     import json
-    trace = tmp_path / "gp.json"
-    run_sim("mayhem_sim", ["--champ", "Gangplank", "--set", "team_size=5", "--trials", "30", "--trace", trace], check=True)
-    ev = json.loads(trace.read_text())["events"]
-    casts = [e for e in ev if e["k"] == "cast" and e.get("s") == "W"]
-    heals = [e for e in ev if e["k"] == "heal"]
+    casts = heals = 0
+    for seed in range(1, 5):
+        trace = tmp_path / f"gp{seed}.json"
+        run_sim("mayhem_sim", ["--champ", "Gangplank", "--set", "team_size=5", "--trials", "30", "--seed", str(seed),
+                               "--trace", trace], check=True)
+        ev = json.loads(trace.read_text())["events"]
+        casts += sum(1 for e in ev if e["k"] == "cast" and e.get("s") == "W")
+        heals += sum(1 for e in ev if e["k"] == "heal")
     assert casts and heals
 
 

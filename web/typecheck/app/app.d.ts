@@ -63,6 +63,8 @@ interface AppShown {
   offer?: number[];
   score?: (number | null)[];
   reroll?: number;
+  /** every card the screen said to reroll (app 2026-12-03 on) */
+  rerolls?: number[];
   take?: number[];
   path?: number[];
 }

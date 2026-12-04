@@ -9,8 +9,8 @@
 //                     re-ranked by synergy with the ones you mark as taken, plus a search; during a pick, the
 //                     offered augments read off the screen by augscan.rs) and the next item for your build. Build
 //                     suggestions are allowed; augment win rates are not, so the panel shows a ranking only.
-//                     No chance to win or surrender call during a game, for anyone (Riot's rules; the owner's own app
-//                     is a separate, private build since 2026-11-27).
+//                     No chance to win or surrender call during a game in the public build (Riot's rules); the
+//                     owner build (record-offers) shows both, as the owner's old app did.
 //   after the game    everyone: the predicted chance over the game, its turning points and from when a surrender
 //                     would have paid off (overlay.rs samples the game, review.rs works it out).
 //
@@ -639,7 +639,14 @@ fn live_game(app: &AppHandle, agent: &ureq::Agent) {
         "offer": app.state::<ingame::Shared>().lock().unwrap().offer.clone(),
         // This game's headliner once the app has seen it (headliner.rs), for the augment ranking and the items.
         "headliner": app.state::<ingame::Shared>().lock().unwrap().headliner.name,
-        "live": null,
+        // Owner build only (Riot's rules keep these out of the public app): chance to win and the surrender call.
+        "live": app
+            .path()
+            .app_data_dir()
+            .ok()
+            .filter(|d| crate::owner_dir(d))
+            .and_then(|_| app.state::<ingame::Shared>().lock().unwrap().live_call())
+            .map_or(Value::Null, |(win, ff)| json!({"win": win, "surrender": ff})),
     });
     send(app, format!("window.showGame({game})"));
     let place = {

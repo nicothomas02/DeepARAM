@@ -1,15 +1,15 @@
-"""Print base and Mayhem (Kiwi/ARAM override) changes per champion, PBE vs live.
+"""Print base and Mayhem (Kiwi override) changes per champion, PBE vs live.
 
 Usage: python3 champions.py DATA_DIR
-Arena, URF and other mode overrides are skipped.
+Regular ARAM, Arena, URF and other mode overrides are skipped: Mayhem gets only Kiwi's overrides.
 """
 import json,os,sys,re
 ROOT=sys.argv[1]
 from jsondiff import diff, load, get, r
-SKIPK={'mSpellPassives','mSpellTags','AudioBankPaths','mHitBoneName','cherry','URF','SWIFTPLAY','{a110bc47}','ULTBOOK','ONEFORALL','NEXUSBLITZ','{66185ec4}','mClientData','RecSpellRankUpInfos','outlineBBoxExpansion','mConstants','mHitEffectName','bHaveHitEffect','bHaveHitBone'}
+SKIPK={'ARAM','mSpellPassives','mSpellTags','AudioBankPaths','mHitBoneName','cherry','URF','SWIFTPLAY','{a110bc47}','ULTBOOK','ONEFORALL','NEXUSBLITZ','{66185ec4}','mClientData','RecSpellRankUpInfos','outlineBBoxExpansion','mConstants','mHitEffectName','bHaveHitEffect','bHaveHitBone'}
 def overrides(spell):
     out={}
-    for mode in ('ARAM','Kiwi'):
+    for mode in ('Kiwi',):
         for dv in ((spell.get('DataValuesModeOverride') or {}).get(mode) or {}).get('SpellDataValues',[]):
             out.setdefault(dv['name'],[]).append(mode)
     return out
@@ -21,9 +21,9 @@ for n in sorted(f[:-5] for f in os.listdir(os.path.join(ROOT,'pbe','ch'))):
         if any(isinstance(k,str) and k in SKIPK for k in p): continue
         if isinstance(p[0],str) and p[0].startswith('{'): continue
         if r(a)==r(b): continue
-        if p[-1]=='DataValuesModeOverride' and not any(m in (x or {}) for x in (a,b) for m in ('Kiwi','ARAM')): continue
-        # f9c2333e = effect amount mode overrides; keep only Kiwi/ARAM ones
-        if '{f9c2333e}' in p and not any(k in ('Kiwi','ARAM') for k in p): continue
+        if p[-1]=='DataValuesModeOverride' and not any(m in (x or {}) for x in (a,b) for m in ('Kiwi',)): continue
+        # f9c2333e = effect amount mode overrides; keep only Kiwi's
+        if '{f9c2333e}' in p and 'Kiwi' not in p: continue
         top=p[0].split('/'); label='/'.join(top[3:] if len(top)>3 else top[2:])+'/'+'/'.join(str(k) for k in p[1:])
         label=label.replace('mSpell/','')
         note=''

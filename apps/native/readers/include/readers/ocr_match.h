@@ -41,7 +41,8 @@ struct Rect {
   int x = 0, y = 0, w = 0, h = 0;
   bool operator==(const Rect&) const = default;
 };
-/// The card area: middle 80% across, 10% to 70% down.
+/// The card area: the band of the cards' titles, middle 80% across, 33% to 52% down (prismatic cards read nothing
+/// over the whole card face; augscan.rs card_area).
 Rect card_area(int left, int top, int width, int height);
 /// The top strip (announcement top left, the headliner's HUD panel top right): top 27%.
 Rect hud_area(int left, int top, int width, int height);

@@ -64,6 +64,8 @@ jobs:
           # Before the builders: compares the new client text with data/text_watch.json and adds changed entries
           # to data/text_watch_flags.json (status recheck), listed in this run's summary.
           python3 tools/text_watch.py --update || echo "::warning::Text watch failed; recheck flags not refreshed"
+          # Known League bugs the Simulator copies: still in the wiki? (a gone note may mean Riot fixed it)
+          python3 tools/known_bugs.py --summary "$GITHUB_STEP_SUMMARY" || echo "::warning::Known-bugs check failed"
       - name: Simulator game data for the new patch
         if: steps.fresh.outputs.run == 'true'
         working-directory: simulator

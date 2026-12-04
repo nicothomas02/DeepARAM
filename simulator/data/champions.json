@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-01T16:23:27+00:00",
+  "built_at": "2026-12-04T02:57:37+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -14,7 +14,7 @@
   "notes": [
    "Ability damage is parsed from Riot's game data (CommunityDragon) and tooltips: every number tagged as magic, physical or true damage, evaluated at level 18 with max ranks. scaling keys: const, ap, bonus_ad, bonus_hp, bonus_armor, bonus_mr, bonus_mana, as (bonus attack speed), crit, lethality.",
    "target is flat or a fraction of the target's max/current/missing health. alt marks numbers that look like alternatives (empowered, maximum, recast) rather than extra hits.",
-   "mayhem holds the server-side ARAM Mayhem modifiers (damage dealt/taken, healing, shielding, tenacity, ability haste, attack speed) from the official League wiki; ability values and cooldowns use Riot's own ARAM/Kiwi overrides from each bin.",
+   "mayhem holds the server-side ARAM Mayhem modifiers (damage dealt/taken, healing, shielding, tenacity, ability haste, attack speed) from the official League wiki; ability values and cooldowns use Riot's own Mayhem (Kiwi) overrides from each bin (regular ARAM's don't apply to Mayhem).",
    "cn holds 101.qq.com China-server Mayhem stats: damage_share is the average share of the team's damage."
   ]
  },
@@ -576,7 +576,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:APRatio"
+      "Kiwi:APRatio"
      ],
      "notes": []
     },
@@ -709,11 +709,10 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:R1APRatio",
-      "ARAM:R2APRatio"
+      "Kiwi:R1APRatio",
+      "Kiwi:R2APRatio"
      ],
      "notes": [
-      "ARAM cooldown",
       "hand override: Perfect Execution second cast is one hit scaling min-to-max with missing health, not both; count about 1.5x the minimum"
      ]
     }
@@ -859,7 +858,7 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:VengeanceDuration"
+      "Kiwi:VengeanceDuration"
      ],
      "notes": [
       "cast time from the League wiki (the game record has none)"
@@ -2770,7 +2769,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Volley is a 9-arrow cone, not a 20-wide line; it almost never hit"
      ]
     },
@@ -3019,7 +3018,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -3675,8 +3674,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:SlowDuration",
-      "ARAM:StunDuration"
+      "Kiwi:SlowDuration",
+      "Kiwi:StunDuration"
      ],
      "notes": [
       "hand override: Cosmic Binding stuns only if the bolt goes on to hit a second enemy or a wall within about 300 units behind the first (wiki); otherwise the first target is slowed 60% for 2 s (game files SlowAmountPercentage, SlowDuration)"
@@ -3719,12 +3718,11 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:Ammo_Cooldown",
-      "ARAM:APRatio_Min",
-      "ARAM:APRatio_Max",
       "Kiwi:Ammo_Cooldown",
       "Kiwi:MoveSpeed_Base",
-      "Kiwi:MoveSpeed_Ratio"
+      "Kiwi:MoveSpeed_Ratio",
+      "Kiwi:APRatio_Min",
+      "Kiwi:APRatio_Max"
      ],
      "notes": [
       "cooldown is the ammo recharge time"
@@ -4024,7 +4022,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:CorpseDuration"
+      "Kiwi:CorpseDuration"
      ],
      "notes": [
       "hand override: Endless Banquet passive: every on-hit against the marked target deals 6 (+3% bonus AD) true damage (rank 3) times the number of hits on it so far (stacking infinitely, the mark lasts 5s); the Void Coral active (needs a takedown) and its explosion are left out; no self-heal"
@@ -4999,7 +4997,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:DRPercent"
+      "Kiwi:DRPercent"
      ],
      "notes": [
       "hand override: Chilling Scream wall-hit damage is the conditional empowered version; the normal hit is the main one; Chilling Scream fully charged knocks back 575 units; the stun and wall damage only on hitting a wall (wiki), otherwise the knockback's flight (575 at 1800 speed, 0.32 s); Chilling Scream: 55% damage reduction while charging (DRPercent); a full charge is 1 s"
@@ -5195,7 +5193,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:tADRatio"
+      "Kiwi:tADRatio"
      ],
      "notes": [
       "hand override: Piercing Shot deals reduced damage only to targets after the first; a single target takes the initial damage only"
@@ -8007,7 +8005,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     }
    ],
@@ -9242,6 +9240,7 @@
      "aoe": true,
      "below_hp": 0.0,
      "ability_cdr": 3.0,
+     "onhit_extra": 1,
      "hits": [
       {
        "type": "magic",
@@ -9604,9 +9603,10 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "hand override: resets the basic attack timer"
+      "hand override: resets the basic attack timer; when the empowered attack crits, Decisive Strike's bonus damage (which can't crit) is ~6.5% higher (known League bug, wiki, live 26.23)"
      ],
-     "attack_reset": true
+     "attack_reset": true,
+     "crit_partial": 0.065
     },
     {
      "slot": "W",
@@ -9636,7 +9636,6 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:ResistGainOnKillTooltip",
       "Kiwi:ResistGainOnKillTooltip",
       "Kiwi:ShieldHealthRatio"
      ],
@@ -10554,7 +10553,7 @@
        "calc": "FinalSwipeDamage",
        "scaling": {
         "const": 160.0,
-        "ap": 0.4
+        "ap": 0.35
        },
        "target": "flat",
        "per_second": false,
@@ -10562,9 +10561,7 @@
        "true_share": 0.5
       }
      ],
-     "mode_overrides": [
-      "ARAM:APRatio"
-     ],
+     "mode_overrides": [],
      "notes": [
       "hand override: Snip Snip! snips 5 times at full stacks before the final cut; the centre of each snip converts 50% to true damage (bin TrueDamageConversion 0.5), and a lone target stands in the centre"
      ]
@@ -10639,7 +10636,7 @@
      "slot": "R",
      "name": "GwenR",
      "rank": 3,
-     "cooldown": 70.0,
+     "cooldown": 80.0,
      "cast_time": 0.25,
      "cc": {
       "type": "slow",
@@ -10696,7 +10693,6 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
       "hand override: Needlework's three casts (1, 3, 5 needles) all land in one use; offset the 0.5 secondary weight so 9 needles count"
      ]
     }
@@ -10916,7 +10912,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Devastating Charge deals min to max damage by distance, not both; Devastating Charge grows from min to 2x over 1200 units travelled; Hecarim charges in from about half that, so 1.5x the minimum"
      ],
      "crits": true
@@ -12748,7 +12744,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -14430,7 +14426,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": [
       "hand override: Icathian Rain fires 6 missiles at a lone target; missiles after the first deal 25%, so single-target total is 2.25x one missile"
@@ -14979,7 +14975,7 @@
        "type": "magic",
        "calc": "RQImpactDamage",
        "scaling": {
-        "const": 190.0,
+        "const": 220.0,
         "ap": 0.3
        },
        "target": "flat",
@@ -14998,9 +14994,7 @@
        "alt": false
       }
      ],
-     "mode_overrides": [
-      "ARAM:QBonusDamage"
-     ],
+     "mode_overrides": [],
      "notes": [
       "hand override: Mantra cast modelled as Soulflare (RQ): a Q-style missile plus field; the root (RW) and shield (RE) belong to other mantra casts"
      ]
@@ -15426,8 +15420,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:APRatio",
-      "ARAM:BaseDamage"
+      "Kiwi:APRatio",
+      "Kiwi:BaseDamage"
      ],
      "notes": []
     },
@@ -16148,7 +16142,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": [
       "hand override: Reaping Slash hits twice: the dash and the following sweep each deal the full damage"
@@ -16224,7 +16218,7 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:AssassinCDReduction"
+      "Kiwi:AssassinCDReduction"
      ],
      "notes": [
       "hand override: Shadow Step lets Kayn walk through walls; it roots no one; Shadow Step: 40% move speed (MS); in a fight it ends 1.5 s after he leaves terrain (MaxInCombatTime). Shadow Assassin's 70% isn't modeled (forms aren't)"
@@ -17319,7 +17313,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:ShredAmount"
+      "Kiwi:ShredAmount"
      ],
      "notes": [
       "hand override: Caustic Spittle reduces the first enemy hit's Armor and Magic Resist for 4 seconds, after its own damage (League wiki: 16-32% on Summoner's Rift; the game's ARAM and Mayhem values are 15-27%, spell values ShredAmount, ShredDuration)",
@@ -17364,7 +17358,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:MaxHealthDamage"
+      "Kiwi:MaxHealthDamage"
      ],
      "notes": [
       "hand override: Bio-Arcane Barrage is an on-hit %max HP buff for 8s (~50% uptime), not one hit per cast"
@@ -18417,7 +18411,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -19639,7 +19633,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     }
    ],
@@ -20231,7 +20225,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -20325,8 +20319,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BaseAPRatio",
-      "ARAM:EmpoweredAPRatio"
+      "Kiwi:BaseAPRatio",
+      "Kiwi:EmpoweredAPRatio"
      ],
      "notes": [
       "hand override: the brush-empowered sapling replaces the normal damage, it does not add to it"
@@ -20773,7 +20767,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -22498,8 +22492,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BasicStacks",
-      "ARAM:BigStacks"
+      "Kiwi:BasicStacks",
+      "Kiwi:BigStacks"
      ],
      "notes": [
       "stack-based scaling ignored",
@@ -23924,7 +23918,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:MonsterHealingAPRatio"
+      "Kiwi:MonsterHealingAPRatio"
      ],
      "notes": [
       "cast time from the League wiki (the game record has none)"
@@ -23980,7 +23974,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:MaximumAPRatio"
+      "Kiwi:MaximumAPRatio"
      ],
      "notes": [
       "hand override: the snowball rolls about 2 seconds before it hits; one hit whose size is between min and max (max at half weight ~ mid size)"
@@ -25882,6 +25876,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "own_instance": true,
      "hits": [
       {
        "type": "physical",
@@ -27525,11 +27520,10 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BaseADRatio",
-      "ARAM:EmpoweredADRatio",
-      "ARAM:TotalADRatio",
-      "ARAM:TotalEmpoweredADRatio",
-      "Kiwi:TotalADRatio"
+      "Kiwi:BaseADRatio",
+      "Kiwi:EmpoweredADRatio",
+      "Kiwi:TotalADRatio",
+      "Kiwi:TotalEmpoweredADRatio"
      ],
      "notes": [
       "cooldown is the ammo recharge time",
@@ -27637,7 +27631,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": [
       "cooldown is the ammo recharge time",
@@ -27679,7 +27673,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Thrill of the Hunt: the leap's attack then reduces the target's Armor by a flat 15-25 for 4 seconds (League wiki; spell values ArmorShred, ArmorShredDuration)"
      ],
      "debuff": {
@@ -29166,6 +29160,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "own_instance": true,
      "hits": [
       {
        "type": "physical",
@@ -29580,11 +29575,11 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:StoredHealth",
-      "ARAM:DamageConversionBase"
+      "Kiwi:StoredHealth",
+      "Kiwi:DamageConversionBase"
      ],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Haymaker spends Grit: 100% of the damage taken after resists, each part fading 30%/s after 4s (ResourceDecayRate, AdrenalineStorageWindow), capped at 35% of max Health in Mayhem (Kiwi StoredHealth 0.35); shields for the Grit spent and adds 20% (Kiwi DamageConversionBase) + 25% per 100 bonus AD (wiki) of it as true damage to the 160 base (rank 5). Replaces the old flat 1.5x and 300 shield"
      ],
      "grit": {
@@ -29806,10 +29801,10 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: can already critically strike (League wiki), so Jeweled Gauntlet and Bracelet add nothing"
      ],
      "crits": true
@@ -29862,7 +29857,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:MaxTraps"
+      "Kiwi:MaxTraps"
      ],
      "notes": [
       "hand override: Box fires repeatedly at a lone target with the single-target number; AoE number is the multi-target variant"
@@ -29919,7 +29914,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": []
     },
@@ -30882,10 +30877,10 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:HPPerChampKill",
-      "ARAM:HPPerKill",
-      "ARAM:ShieldPercentHealthTooltip",
-      "ARAM:HPPerLargeKill"
+      "Kiwi:HPPerChampKill",
+      "Kiwi:HPPerKill",
+      "Kiwi:ShieldPercentHealthTooltip",
+      "Kiwi:HPPerLargeKill"
      ],
      "notes": []
     },
@@ -31080,7 +31075,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "unsupported stat 9",
       "hand override: Boomerang Blade hits on the way out and back"
      ],
@@ -31808,7 +31803,7 @@
      "slot": "Q",
      "name": "SonaQ",
      "rank": 5,
-     "cooldown": 10.0,
+     "cooldown": 8.0,
      "cast_time": 0.25,
      "cost": 70.0,
      "targeting": "SelfAoe",
@@ -31860,7 +31855,6 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
       "hand override: Staccato is a Power Chord variant already covered by the passive; Hymn of Valor: allies in the 400 aura also deal 30 (+10% AP) magic damage on their next attack within 5 s (spell values BaseOnHitDamage 30, OnHitRatio 0.1, OnHitProcs 1; League wiki), counted in ally gain for the allies next to Sona"
      ],
      "ally_buff": {
@@ -31888,7 +31882,7 @@
      "heal": {
       "scaling": {
        "const": 90.0,
-       "ap": 0.2
+       "ap": 0.3
       }
      },
      "ally": true,
@@ -31906,12 +31900,9 @@
       "on_self": true
      },
      "hits": [],
-     "mode_overrides": [
-      "ARAM:BaseShield",
-      "ARAM:HealRatio"
-     ],
+     "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -32120,8 +32111,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BaseHoT",
-      "ARAM:HealAPRatio"
+      "Kiwi:BaseHoT",
+      "Kiwi:HealAPRatio"
      ],
      "notes": []
     },
@@ -32148,7 +32139,7 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:PercentHealthCost"
+      "Kiwi:PercentHealthCost"
      ],
      "notes": [
       "hand override: no self-heal: W heals allies only; the heal still counts for allies (ally_only: heal_shield_out, Moonstone, Helia, Ardent)"
@@ -32759,6 +32750,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "crit_mult": 1.75,
      "hits": [
       {
        "type": "magic",
@@ -32869,7 +32861,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BaseDamage"
+      "Kiwi:BaseDamage"
      ],
      "notes": []
     },
@@ -32912,7 +32904,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -33601,7 +33593,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusADRatio"
+      "Kiwi:BonusADRatio"
      ],
      "notes": [
       "unsupported stat 9",
@@ -33659,8 +33651,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:InitialBonusADRatio",
-      "ARAM:ReturnBonusADRatio"
+      "Kiwi:InitialBonusADRatio",
+      "Kiwi:ReturnBonusADRatio"
      ],
      "notes": []
     },
@@ -33685,7 +33677,7 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:WallCD"
+      "Kiwi:WallCD"
      ],
      "notes": [
       "cooldown unknown; assumed 8s"
@@ -33736,7 +33728,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Shadow Assault: 70% move speed while invisible, 2.5 s (MoveSpeed, Duration)"
      ],
      "buff": {
@@ -34202,10 +34194,10 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:SlowAmount",
-      "ARAM:BaseDamage",
-      "ARAM:APRatioPerTick",
-      "ARAM:MushroomDuration"
+      "Kiwi:SlowAmount",
+      "Kiwi:BaseDamage",
+      "Kiwi:APRatioPerTick",
+      "Kiwi:MushroomDuration"
      ],
      "notes": [
       "cooldown is the ammo recharge time"
@@ -36787,7 +36779,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -38027,7 +38019,7 @@
        "calc": "InitialBurstDamage",
        "scaling": {
         "const": 250.0,
-        "ap": 0.4
+        "ap": 0.6
        },
        "target": "flat",
        "per_second": false,
@@ -38037,7 +38029,7 @@
        "type": "magic",
        "calc": "SubsequentBurstDamage",
        "scaling": {
-        "const": 115.0,
+        "const": 145.0,
         "ap": 0.35
        },
        "target": "flat",
@@ -38045,10 +38037,7 @@
        "alt": false
       }
      ],
-     "mode_overrides": [
-      "ARAM:SubsequentBurstBaseDamage",
-      "ARAM:InitialBurstAPRatio"
-     ],
+     "mode_overrides": [],
      "notes": []
     }
    ],
@@ -38526,9 +38515,7 @@
        "alt": false
       }
      ],
-     "mode_overrides": [
-      "ARAM:ShieldAmount"
-     ],
+     "mode_overrides": [],
      "notes": []
     },
     {
@@ -38716,7 +38703,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: Jaws of the Beast held down makes Warwick leap with his target; Jaws of the Beast heals for 75% of its post-mitigation damage at rank 5 (spell value LifestealPercent; League wiki)"
      ]
     },
@@ -38971,7 +38958,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -39069,7 +39056,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "hand override: a spinning ability, so Spin To Win applies (League wiki list)"
      ],
      "spinning": true
@@ -39949,7 +39936,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -40423,8 +40410,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:BonusDamageAD",
-      "ARAM:MissingHealthRatio"
+      "Kiwi:BonusDamageAD",
+      "Kiwi:MissingHealthRatio"
      ],
      "notes": [
       "hand override: resets the basic attack timer; Last Rites heals 8% of missing Health at rank 5 in Mayhem (spell value MissingHealthRatio, Kiwi override) plus 8 to 68 by level (League wiki; the flat part is left out)"
@@ -40784,7 +40771,7 @@
      "cast_time": 0.0,
      "buff": {
       "duration": 1.5,
-      "ms_pct": 0.6
+      "ms_pct": 0.5
      },
      "cost": 40.0,
      "targeting": "Self",
@@ -40802,9 +40789,7 @@
       "move": "dash"
      },
      "hits": [],
-     "mode_overrides": [
-      "ARAM:Move_Speed"
-     ],
+     "mode_overrides": [],
      "notes": [],
      "attack_reset": true
     },
@@ -40812,7 +40797,7 @@
      "slot": "R",
      "name": "YunaraR",
      "rank": 3,
-     "cooldown": 60.0,
+     "cooldown": 80.0,
      "cast_time": 0.0,
      "cost": 100.0,
      "targeting": "Self",
@@ -40829,9 +40814,7 @@
      },
      "hits": [],
      "mode_overrides": [],
-     "notes": [
-      "ARAM cooldown"
-     ],
+     "notes": [],
      "attack_reset": true
     }
    ],
@@ -42039,7 +42022,7 @@
      ],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown",
+      "Kiwi cooldown",
       "unsupported stat 9",
       "hand override: each attack hit takes 0.5 s off its cooldown (CDReductionPerHit)"
      ],
@@ -42196,7 +42179,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:APRatio"
+      "Kiwi:APRatio"
      ],
      "notes": []
     },
@@ -42237,7 +42220,7 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:TurretDestroyPercent"
+      "Kiwi:TurretDestroyPercent"
      ],
      "notes": []
     },
@@ -42279,8 +42262,8 @@
       }
      ],
      "mode_overrides": [
-      "ARAM:APRatioPerMine",
-      "ARAM:MineDuration"
+      "Kiwi:APRatioPerMine",
+      "Kiwi:MineDuration"
      ],
      "notes": []
     },
@@ -42477,7 +42460,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -42507,7 +42490,7 @@
      "hits": [],
      "mode_overrides": [],
      "notes": [
-      "ARAM cooldown"
+      "Kiwi cooldown"
      ]
     },
     {
@@ -42533,7 +42516,7 @@
      },
      "hits": [],
      "mode_overrides": [
-      "ARAM:APRatio"
+      "Kiwi:APRatio"
      ],
      "notes": [
       "hand override: no self-heal: R's heal is the revive, modeled as cheating death"
@@ -42624,8 +42607,8 @@
        "type": "magic",
        "calc": "TotalDamageTooltip~MaxDamageTooltip",
        "scaling": {
-        "const": 385.0,
-        "ap": 1.05
+        "const": 381.2655,
+        "ap": 1.0398
        },
        "target": "flat",
        "per_second": false,
@@ -42633,7 +42616,9 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "hand override: Paddle Star!: damage grows with distance to at most +146.6% rather than the +150% the tooltip says (known League bug, wiki, live 26.23); the hit is the middle of the range, so (1 + 2.466) / (1 + 2.5) = 0.9903 of the tooltip middle"
+     ]
     },
     {
      "slot": "W",
