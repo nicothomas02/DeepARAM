@@ -557,12 +557,13 @@ def main():
     ap.add_argument("--top", type=int, default=60, help="objects listed in the report")
     args = ap.parse_args()
 
-    meta = BI.fetch(BI.CONTENT_METADATA, CACHE, "content-metadata.json")
+    meta = BI.fetch(BI.CONTENT_METADATA, CACHE, None)  # fresh each run; files are cached per full build
+    build = meta["version"].split("+")[0]
     patch = ".".join(meta["version"].split(".")[:2])
-    bin_doc = BI.fetch(BI.ITEM_BIN, CACHE, f"items/{patch}/items.cdtb.bin.json")
+    bin_doc = BI.fetch(BI.ITEM_BIN, CACHE, f"items/{build}/items.cdtb.bin.json")
     bins = {v["itemID"]: v for v in bin_doc.values()
             if isinstance(v, dict) and v.get("__type") == "ItemData" and "itemID" in v}
-    kiwi = BA.fetch(BA.KIWI_BIN, CACHE, "kiwi.bin.json", False)
+    kiwi = BA.fetch(BA.KIWI_BIN, os.path.join(CACHE, "builds", build), "kiwi.bin.json", False)
     by_id = {a["AugmentPlatformId"]: a for a in kiwi.values()
              if isinstance(a, dict) and a.get("__type") == "AugmentData" and a.get("AugmentPlatformId")}
     with open(os.path.join(DATA, "items.json"), encoding="utf-8") as f:

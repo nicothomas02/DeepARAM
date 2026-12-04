@@ -147,6 +147,14 @@ def fetch(url, cache_dir, name=None, tries=5):
     return body
 
 
+def build_cache(root):
+    """(cache folder for the game build CommunityDragon serves now, its content metadata). The metadata is read fresh on
+    every run and the cache is keyed by the full build, so a new build (a PBE build each day, a live hotfix within a
+    patch) never reuses an older build's files."""
+    meta = json.loads(fetch(CONTENT_METADATA, root))
+    return os.path.join(root, "builds", meta["version"].split("+")[0]), meta
+
+
 def level_stat(base, per_level, level=LEVEL):
     n = level - 1
     return base + per_level * n * (0.7025 + 0.0175 * n)
@@ -1238,9 +1246,8 @@ def main():
     ap.add_argument("--anims", default=DEFAULT_ANIMS, help="anims.json with which abilities dash or blink")
     ap.add_argument("--passives", default=DEFAULT_PASSIVES, help="when each champion's passive deals its damage")
     args = ap.parse_args()
-    cache = args.cache
-
-    version = ".".join(json.loads(fetch(CONTENT_METADATA, cache, "content-metadata.json"))["version"].split(".")[:2])
+    cache, meta = build_cache(args.cache)
+    version = ".".join(meta["version"].split(".")[:2])
     summary = json.loads(fetch(GAME_DATA + "/champion-summary.json", cache, f"gd/{version}/champion-summary.json"))
     # Ids from 60000 up are mode copies (e.g. Jade); -1 is "None".
     # The client spells one alias differently from everywhere else (FiddleSticks).

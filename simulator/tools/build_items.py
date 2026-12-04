@@ -312,8 +312,9 @@ def log(*a):
 
 
 def fetch(url, cache_dir, name, tries=5):
-    path = os.path.join(cache_dir, name)
-    if os.path.exists(path) and os.path.getsize(path) > 0:
+    """url's JSON, cached in cache_dir/name (name None: always fetched fresh, never cached)."""
+    path = os.path.join(cache_dir, name) if name else None
+    if path and os.path.exists(path) and os.path.getsize(path) > 0:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     for i in range(tries):
@@ -326,9 +327,10 @@ def fetch(url, cache_dir, name, tries=5):
             if i == tries - 1:
                 raise RuntimeError(f"failed to fetch {url}: {e}") from e
             time.sleep(2 ** i)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(body)
+    if path:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(body)
     return json.loads(body)
 
 
@@ -387,9 +389,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     args = ap.parse_args()
-    meta = fetch(CONTENT_METADATA, args.cache, "content-metadata.json")
+    meta = fetch(CONTENT_METADATA, args.cache, None)  # fresh each run: the cache is keyed by the full build below
     version = ".".join(meta["version"].split(".")[:2])
-    sub = f"items/{version}"
+    sub = f"items/{meta['version'].split('+')[0]}"
     listing = {it["id"]: it for it in fetch(ITEM_LIST, args.cache, f"{sub}/items.json")}
     bin_doc = fetch(ITEM_BIN, args.cache, f"{sub}/items.cdtb.bin.json")
     bins = {v["itemID"]: v for v in bin_doc.values()

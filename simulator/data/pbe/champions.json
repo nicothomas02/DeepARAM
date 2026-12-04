@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T09:19:26+00:00",
+  "built_at": "2026-12-04T15:54:05+00:00",
   "game_version": "16.24",
   "cdragon": "pbe",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -825,7 +825,7 @@
        "calc": "FinalDamage",
        "scaling": {
         "const": 330.0,
-        "bonus_ad": 1.6
+        "bonus_ad": 1.4
        },
        "target": "flat",
        "per_second": false,
