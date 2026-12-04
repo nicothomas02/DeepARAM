@@ -679,7 +679,8 @@ describe("build engine", () => {
     // in the simulator (crit-overcap.json), so she keeps them all
     expect(capped.rules).toContain("critOvercapWorth");
     expect(crit(ids)).toBe(crit(base));
-    expect(ids).toContain(3036);
+    // (every crit item of her path stays; her card core is Yun Tal + Runaan's + Infinity Edge since the play-rate balance swap)
+    expect(ids).toEqual(expect.arrayContaining(base.filter((i) => (k.items[String(i)] ?? []).includes("crit"))));
     // Sivir: Navori past 100% gives way to Kraken Slayer only where the swap keeps burst and time alive (Nico 2026-11-29:
     // items count for more than damage per second). On the 30 Hz tick with the casters' own attack rates (2026-11-30
     // rerun) Kraken Slayer gains 13.1% and now keeps both within 1%, so the swap is made; before, it lost burst and
@@ -811,8 +812,11 @@ describe("build engine", () => {
     expect(itemId(at([]).next[0].icon)).toBe(6697);
     const bought = at([6697]);
     expect(itemId(bought.path[0].icon)).toBe(6697);
-    // buying Hubris first doesn't pass over The Collector (boots may come first, in the slot players buy them)
-    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(6676);
+    // buying Hubris first doesn't pass over the card's next item (boots may come first, in the slot players buy them;
+    // The Collector until the 2026-12-04 play-rate balance swap put Navori in its place)
+    const after = at([]).path.map((x) => itemId(x.icon)).find((i) => i !== 6697 && !k.boots.includes(i));
+    expect(after).toBeDefined();
+    expect(bought.next.map((x) => itemId(x.icon)).find((i) => !k.boots.includes(i))).toBe(after);
     // the sets come from what items do (Data Dragon text), and the archive's buy order backs them up
     const slots = JSON.parse(readFileSync(new URL("../../../data/estimates/item_slots.json", import.meta.url), "utf8")) as { all: Record<string, number[]> };
     const dd = JSON.parse(readFileSync(new URL("../../public/assets/dd/16.23.1/data/en_US/item.json", import.meta.url), "utf8")) as { data: Record<string, { name: string; description: string; gold: { total: number; purchasable: boolean }; maps?: Record<string, boolean> }> };

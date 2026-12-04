@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
@@ -260,6 +261,8 @@ export type ChampionPage = {
   rush: number[];
   /** The champion page card's Recommended path (best DeepScore core, Nico 2026-12-04) when it differs from core[0],
    *  which the card then shows as Most popular; its own start, situational items, rush and augment swaps. */
+  /** The card's core before its play-rate balance swaps (coreSwaps), as players build it; null when no swap applied. */
+  popular: ItemRow | null;
   recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
@@ -357,6 +360,7 @@ export function pathStyle(items: number[], rolesOf: (id: number) => string[]): s
  * AND the simulator agrees (data/card-slot-swaps.json, research/card-slots). Only when the replacement is in the
  * champion's later pool, not already on the card, and in no limit group the build already holds.
  */
+const BOOTS_VETO = (bootsVeto as { champions: Record<string, number[]> }).champions;
 const SLOT_SWAPS = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
 export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: number, core: number[] = []): T[] {
   const to = SLOT_SWAPS[String(champId)];
@@ -370,6 +374,24 @@ export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: num
     // never into a game limit group the core or another pick already holds (Amumu: Hollow Radiance next to Sunfire)
     const others = [...core, ...out.filter((_, j) => j !== i).map((p) => p.items[0])];
     if (alt && clashWith(alt.items[0], others) === undefined) out[i] = alt;
+  });
+  return out;
+}
+
+/**
+ * The same swaps on the card's core (Nico 2026-12-04: "balance play rate with win rate, so if collector is popular but
+ * not good show alternatives like Yun tal first"): only where the swapped core is one of the champion's real 3-item
+ * cores (research/card-slots/slot_swaps_pairs.py), never into a limit group the core already holds.
+ */
+export function coreSwaps(items: number[], champId: number, idOf: (base: number) => number = (b) => b): number[] {
+  const to = SLOT_SWAPS[String(champId)];
+  if (!to) return items;
+  const base = (i: number) => i % 10000;
+  const out = [...items];
+  out.forEach((i, k) => {
+    const want = to[String(base(i))];
+    if (want === undefined || out.some((x) => base(x) === want)) return;
+    if (clashWith(idOf(want), out.filter((_, j) => j !== k)) === undefined) out[k] = idOf(want);
   });
   return out;
 }
@@ -570,7 +592,12 @@ export function championPage(alias: string): ChampionPage | null {
     const row: ItemRow = { ...buildPick, items: buyingOrder(three, orderRows).items };
     return [row, ...scoredCore];
   };
-  const bootsFor = (cores: ItemRow[]) => (noBoots ? cores : withBoots(cores, full, boots, timing, playedSlot ?? undefined));
+  // Boots the simulator says clearly do less than the champion's most played pair stay off the card (boots-veto.json,
+  // research/boots-sim; Nico 2026-12-04 on enchanters' Boots of Swiftness over Ionian Boots of Lucidity).
+  const vetoed = new Set((BOOTS_VETO[String(id)] ?? []).map((i) => i % 10000));
+  const keptBoots = boots.filter((r) => !vetoed.has(r.items[0] % 10000));
+  const fullKept = full.map((f) => ({ ...f, items: f.items.filter((i) => !vetoed.has(i % 10000)) }));
+  const bootsFor = (cores: ItemRow[]) => (noBoots ? cores : withBoots(cores, fullKept, keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined));
   const withBootsCore = bootsFor(coreFor(buildPick));
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
@@ -721,7 +748,30 @@ export function championPage(alias: string): ChampionPage | null {
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
     return withLater(row, need, minPick);
   };
-  const core = withBootsCore.map((c) => finish(c, must));
+  let popular: ItemRow | null = null;
+  const core = withBootsCore.map((c0, ci) => {
+    if (ci > 0) return finish(c0, must);
+    // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
+    const c = { ...c0, items: coreSwaps(c0.items, id, (b) => single.find((r) => r.items[0] % 10000 === b)?.items[0] ?? b) };
+    const base = (i: number) => i % 10000;
+    const to = new Map<number, number>(c0.items.map((i, k): [number, number] => [base(i), c.items[k]]).filter(([f, l]) => f !== base(l)));
+    const real = finish(c0, must);
+    if (!to.size) return real;
+    // The 5th/6th picks come from the real core (real six-item builds hold it; picked from the swapped core, Ahri's
+    // Shadowflame came back as a 5th item and pushed Void Staff out), then the swap takes the core item's place. A swap
+    // whose item is already one of those picks, or shares a limit group with one, is left out.
+    const swappedIn = new Set([...to.values()].map(base));
+    const items = real.items.map((i) => to.get(base(i)) ?? i);
+    const added = items.filter((i) => swappedIn.has(base(i)));
+    const picks = (real.full ?? []).map((r) => r.items[0]);
+    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
+    if (picks.some((i) => swappedIn.has(base(i))) || added.some((i) => clashWith(i, picks) !== undefined)) return real;
+    const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
+    const later = (real.later ?? []).filter(fitsSwap);
+    const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
+    popular = real;
+    return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}) };
+  });
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
   // alternatives like Yun Tal first"; "default page should be deep recommended"): the champion page's card leads with
   // the best core by DeepScore among those with a following (scoredCore: MIN_FOLLOWING of the most played core, rare
@@ -895,6 +945,7 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    popular,
     typeShare,
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
     // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
