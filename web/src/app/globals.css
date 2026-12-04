@@ -2456,13 +2456,13 @@ html[data-device="mobile"] .site-header-inner {
 .col-hint {
   display: inline-grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   margin-left: 4px;
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   vertical-align: 1px;
 }
@@ -5322,10 +5322,11 @@ html[data-colors="colorblind"] :is(.deepscore, .ds-inline)[data-tier="C"] { --ds
   border-radius: 0.3rem;
   background: var(--ds-c);
   color: #10131a;
-  font: 800 0.62rem/1 var(--font-sans), system-ui, sans-serif;
+  font: 800 0.6875rem/1 var(--font-sans), system-ui, sans-serif;
   vertical-align: 0.1rem;
 }
-html[data-colors="colorblind"] .ds-inline[data-tier="S"] .ds-tier { color: #fff; }
+/* White on the S red: dark text there is only 3.9:1. 11px is the smallest the screen checks call readable. */
+.ds-inline[data-tier="S"] .ds-tier { color: #fff; }
 .ds-inline[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 .deepscore {
   position: relative;
@@ -5360,10 +5361,10 @@ html[data-colors="colorblind"] .ds-inline[data-tier="S"] .ds-tier { color: #fff;
   border-radius: 0.35rem;
   background: var(--ds-c);
   color: #10131a;
-  font: 800 0.6rem/1 var(--font-sans), system-ui, sans-serif;
+  font: 800 0.6875rem/1 var(--font-sans), system-ui, sans-serif;
   text-align: center;
 }
-html[data-colors="colorblind"] .deepscore[data-tier="S"] .ds-tier { color: #fff; }
+.deepscore[data-tier="S"] .ds-tier { color: #fff; }
 .deepscore[data-tier="D"] .ds-tier { background: var(--raised); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
 button.deepscore {
   cursor: help;
@@ -5480,10 +5481,11 @@ html[data-patch-new] :is(td.delta-down, .stat-row b.delta-down) {
 
 /* Tier changes (DataTable TierChip): on a new patch's first visit, a chip whose tier moved
    shows its old letter first, which slides away (down for a rise, up for a fall)
-   to reveal the new one. */
+   to reveal the new one. Clipped above and below only (the slide is vertical), so a borderline chip's arrow, which
+   sits just past the right edge (.chip.tier-edge), still shows on a chip whose tier moved. */
 .chip[data-was] {
   position: relative;
-  overflow: hidden;
+  clip-path: inset(0 -1em 0 0);
 }
 html[data-patch-new] .chip[data-was]::after {
   content: attr(data-was);
