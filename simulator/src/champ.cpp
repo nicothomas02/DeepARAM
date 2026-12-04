@@ -1746,10 +1746,11 @@ private:
                 fx_["ms_pct"] += get(fx_, "mad_ms_pct");
             }
         }
-        // Pin Cushion upgrades the ability the game tags Trait_AttackBuff_Duration; with two tagged (Jax E and R),
-        // the first in Q, W, E, R order (which one the game picks is not in its data: an assumption).
+        // Pin Cushion upgrades one ability the game tags Trait_AttackBuff_Duration. With two tagged, the later one in Q, W,
+        // E, R order, so the ultimate when it is tagged (Zeri R, Nico in game 2026-12-04); for Nilah Q+W and Warwick W+E
+        // that rule is unverified (the game's choice is not in its data).
         if (get(fx_, "nail_dmg") > 0)
-            for (size_t i = 0; i < ch_.abilities.size() && nailSlot_ < 0; ++i)
+            for (size_t i = 0; i < ch_.abilities.size(); ++i)
                 if (ch_.abilities[i].attackBuffDuration) nailSlot_ = static_cast<int>(i);
         const double g = levelScale(sc_.level);
         baseAd_ = ch_.ad + ch_.adG * g;

@@ -321,7 +321,7 @@ SPEC = {
     2134: {"effects": {"r_window": dv("Buff_Duration"), "r_window_amp": dv("MissileDamagePercent")},
            "note": "the zone's missiles as 20% more damage for its duration; its haste isn't modeled"},
     2135: {"effects": {"nail_dmg": lvl("DamagePerStack"), "nail_ms": dv("MSPerStack"), "nail_ms_duration": 3},
-           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged (Jax E and R) the first in Q, W, E, R order is assumed; the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
+           "note": "Nails from attacks during the ability the game tags Trait_AttackBuff_Duration (the champions it is offered on all have one), over that ability's buff or effect duration; with two tagged the later in Q, W, E, R order (the ultimate when tagged: Zeri R, Nico in game; Nilah Q+W and Warwick W+E unverified); the move speed lasts 3 s (tooltip); the spell's ASPerStack value, not in the tooltip, is left out"},
     2136: {"spell_bind": "any", "effects": {"spell_amp": 0.15}, "note": "about 3 Friendship stacks assumed"},
     2138: {"stats": {"armor": 24, "mr": 24}, "note": "2 stacks assumed"},
     2139: {"effects": {"trig_on": TAKEN, "trig_taken": lvl("{86966509}"), "trig_type": PHYS,
