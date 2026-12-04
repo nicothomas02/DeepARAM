@@ -1530,6 +1530,11 @@ void PlanRun::converters() {
     converted.push_back({it, a, cv.get("does"), Val()});
     applied(CONVERTERS().get(a).truthy() ? "converterItems" : "leanIn");
   }
+  // a projected opening (wide_opens.py: simulator only, no real holders yet) says so on the card
+  auto opens_does = [&](double a, const Val& o) {
+    const Val d = js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying"));
+    return o.get("projected").truthy() ? Val("Projected: " + d.str()) : d;
+  };
   // augmentOpens: an item a held augment opens takes the planned item's place where the simulator says it wins
   for (double a : taken) {
     const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
@@ -1580,7 +1585,7 @@ void PlanRun::converters() {
       const RefSet claimed = claimed_items();
       if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
       std::swap(build[*vsAt], build[*lateAt]);
-      converted.push_back({build[*vsAt], a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying")), o.get("slot")});
+      converted.push_back({build[*vsAt], a, opens_does(a, o), o.get("slot")});
       applied("augmentOpens");
       continue;
     }
@@ -1627,7 +1632,7 @@ void PlanRun::converters() {
     } else {
       swap_out(*j, it);
     }
-    converted.push_back({it, a, js::coalesce(CONVERTERS().get(a).get("does"), Val("Makes this item worth buying")), o.get("slot")});
+    converted.push_back({it, a, opens_does(a, o), o.get("slot")});
     applied("augmentOpens");
   }
 }
