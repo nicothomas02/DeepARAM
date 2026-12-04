@@ -372,10 +372,28 @@ struct PlanRun {
   bool ult_gated(const Val& it) const {
     return sealed && it.get("icon").truthy() && !owned.has(iid(it)) && dead_kind(tags_of(it));
   }
-  bool opens(double i) const {
-    if (!rule("augmentOpens")) return false;
+  // an item a held augment opens on this champion (augmentOpens); opensType: a projected one of a damage type the
+  // champion's build has none of only with a converter (ADAPt, escAPADe)
+  static std::string pure_type(const Val& t) {
+    return has_str(t, "ad") && !has_str(t, "ap") ? "ad" : has_str(t, "ap") && !has_str(t, "ad") ? "ap" : "";
+  }
+  Val open_of(double a) {
+    const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
+    if (!o.truthy() || !rule("opensType") || !o.get("projected").truthy() || TO_AP.has(a) || TO_AD.has(a)) return o;
+    const std::string p = pure_type(tags(o.get("item").num()));
+    if (p.empty()) return o;
+    Arr l;
+    append(l, champ0.get("items"));
+    append(l, champ0.get("rest"));
+    append(l, champ0.get("full"));
+    for (const Val& it : l)
+      if (it.get("icon").truthy() && pure_type(tags(iid(it))) == p) return o;
+    applied("opensType");
+    return Val();
+  }
+  bool opens(double i) {
     for (double a : taken) {
-      const Val o = AUGMENT_OPENS().get(a).get(gkey);
+      const Val o = open_of(a);
       if (!o.truthy()) continue;
       // [o.item, ...o.alts].includes(ownedId(i))
       Arr c{o.get("item")};
@@ -385,21 +403,20 @@ struct PlanRun {
     return false;
   }
   // `but`: augments left out (swapKeepsPulled asks whether another augment calls for the item)
-  bool aug_pulled(double i, const Ids& but = {}) const {
+  bool aug_pulled(double i, const Ids& but = {}) {
     const double id = owned_id(i);
     Ids kept;
     if (!but.empty())
       for (double a : taken) if (!includes(but, a) && !includes(but, a + 1000) && !includes(but, a - 1000)) kept.push_back(a);
     const Ids& held = but.empty() ? taken : kept;
-    if (rule("augmentOpens"))
-      for (double a : held) {
-        const Val o = AUGMENT_OPENS().get(a).get(gkey);
-        if (!o.truthy()) continue;
-        // [o.item, ...o.alts].includes(id)
-        Arr c{o.get("item")};
-        append(c, o.get("alts"));
-        if (val_includes(Val(std::move(c)), id)) return true;
-      }
+    for (double a : held) {
+      const Val o = open_of(a);
+      if (!o.truthy()) continue;
+      // [o.item, ...o.alts].includes(id)
+      Arr c{o.get("item")};
+      append(c, o.get("alts"));
+      if (val_includes(Val(std::move(c)), id)) return true;
+    }
     if (rule("destinyFirst") && includes(held, WEAPON_OF_DESTINY) && champ0.get("destiny").truthy() && iid(champ0.get("destiny")) == id) return true;
     for (double a : held) {
       const Ids* q = quest_items(a);
@@ -1540,7 +1557,7 @@ void PlanRun::converters() {
   };
   // augmentOpens: an item a held augment opens takes the planned item's place where the simulator says it wins
   for (double a : taken) {
-    const Val o = rule("augmentOpens") ? AUGMENT_OPENS().get(a).get(gkey) : Val();
+    const Val o = open_of(a);
     if (!o.truthy()) continue;
     Ids idl;
     for (const Val& it : build) idl.push_back(iid(it));
