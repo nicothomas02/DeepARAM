@@ -402,7 +402,7 @@ def disagreements(ds, pred):
     return out
 
 
-OPTION_MIN_CHAMPS, OPTION_LIST = 4, 10
+OPTION_MIN_CHAMPS, OPTION_LIST = 4, 40  # the ranked worst-gap list (Nico 2026-12-04: find bugs fastest); the weekly questions read the top 5
 
 
 def option_misses(ds, pred):
