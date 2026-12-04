@@ -3445,7 +3445,9 @@ private:
             inMark_ = false;
         }
         // Glass Cannon: extra true damage on top.
-        if (trueExtra_ > 0 && type != DamageType::True && target->alive) deal(target, raw * trueExtra_, DamageType::True, src);
+        // Item and augment damage already carries Forged By The Master's amp, and the call adds it again: take it off once.
+        if (trueExtra_ > 0 && type != DamageType::True && target->alive)
+            deal(target, raw * trueExtra_ / (src == SrcItems ? itemAmp_ : 1.0), DamageType::True, src);
         // Amumu's Cursed Touch: cursed enemies take a share of the magic damage again as true damage.
         if (type == DamageType::Magic && target->alive && get(fx_, "magic_true_extra") > 0)
             deal(target, raw * mult / std::max(1e-9, t_ < target->debuffUntil ? debuffedMult(*target, DamageType::True) : target->trueMult) * get(fx_, "magic_true_extra"), DamageType::True, SrcPassive);
