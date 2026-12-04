@@ -105,7 +105,8 @@ pub(crate) fn compact_curves(timeline: &Value) -> Value {
 /// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
 /// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub. shadow.jsonl
 /// is the native overlay's own line for the game (written at the game's end, #1018), for its shadow-game gate.
-const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", "shadow.jsonl"];
+const LOG_FILES: [&str; 4] = ["offers.jsonl", "shown.jsonl", "screens.jsonl", SHADOW];
+const SHADOW: &str = "shadow.jsonl";
 
 fn gz(v: &Value) -> Vec<u8> {
     gzip(v.to_string().as_bytes())
@@ -226,10 +227,18 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         }
     };
     let has_logs = |id: u64| LOG_FILES.iter().any(|f| logs_of(id).join(f).is_file());
+    // the overlay writes its line ~30 s after League closes, which can be after the game's logs went up: it goes
+    // up on a later pass by itself
+    let has_shadow = |id: u64| logs_of(id).join(SHADOW).is_file();
     let todo: Vec<u64> = ids
         .iter()
         .copied()
-        .filter(|&id| !has("games", id) || !has("timelines", id) || (has_logs(id) && !has("logs", id)))
+        .filter(|&id| {
+            !has("games", id)
+                || !has("timelines", id)
+                || (has_logs(id) && !has("logs", id))
+                || (has_shadow(id) && !has("shadow", id))
+        })
         .collect();
     if todo.is_empty() && offers_len == sent["offers_len"].as_u64().unwrap_or(0) {
         return Ok(true);
@@ -251,7 +260,18 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         let mut now_games: Vec<u64> = Vec::new();
         let mut now_tls: Vec<u64> = Vec::new();
         let mut now_logs: Vec<u64> = Vec::new();
+        let mut now_shadow: Vec<u64> = Vec::new();
         for &id in &ids {
+            if has("shadow", id) {
+                now_shadow.push(id);
+            } else if has("logs", id) && has_shadow(id) {
+                if let Ok(bytes) = fs::read(logs_of(id).join(SHADOW)) {
+                    let p = format!("archive/owner-app/games/{id}/{SHADOW}.gz");
+                    write(&git.dir.join(&p), &gzip(&bytes))?;
+                    paths.push(p);
+                    now_shadow.push(id);
+                }
+            }
             if has("logs", id) {
                 now_logs.push(id);
             } else if has_logs(id) {
@@ -263,6 +283,9 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
                     }
                 }
                 now_logs.push(id);
+                if has_shadow(id) && !now_shadow.contains(&id) {
+                    now_shadow.push(id);
+                }
             }
             let gname = format!("{id}.json.gz");
             let in_games = games.contains(&gname);
@@ -333,6 +356,7 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
         s["games"] = json!(now_games);
         s["timelines"] = json!(now_tls);
         s["logs"] = json!(now_logs);
+        s["shadow"] = json!(now_shadow);
         s["offers_len"] = json!(offers_len);
         let _ = fs::write(&sent_path, s.to_string());
         return Ok(true);
