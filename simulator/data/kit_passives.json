@@ -453,9 +453,11 @@
  },
  "Zeri": {
   "effects": {
-   "attack_rate": 0.75
+   "attack_rate": 0.75,
+   "own_as_cap": 1.5,
+   "excess_as_ad": 0.6
   },
-  "why": "Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Burst Fire: attack speed capped at 1.5, each 1% over it becomes 0.6 bonus AD (game files ZeriQ AttackSpeedCap, ExcessAttackSpeedToADMult; no Mayhem override, Arena's 0.8 not used). Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
  },
  "Taliyah": {
   "effects": {
