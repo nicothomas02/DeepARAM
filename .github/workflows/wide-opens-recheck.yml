@@ -1,0 +1,71 @@
+name: Wide opens recheck
+
+# Items any held augment opens (Nico 2026-12-04: "not sure if there's enough item variety when augments might adjust
+# what to go"). research/breakpoints/wide_opens.py replays the wide sweep's leads (wide_sweep.jsonl, from Augment build
+# sweep with --augs wide) in five-enemy fights scored by the role's fitted weights, and keeps the items the augment
+# itself opens as "projected" entries. Research only: commits research/breakpoints/wide_opens.jsonl and wide_opens.json;
+# the engine reads them only once a person adds them to web/src/data/augment-opens.json (wide_opens.py --write) in an
+# engine release. By hand only (12 shards, under an hour each).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wide-opens-recheck
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        run: make -C simulator mayhem_sim
+      - name: Recheck shard
+        run: |
+          python3 research/breakpoints/wide_opens.py research/breakpoints/wide_sweep.jsonl --shard "${{ matrix.k }}/12" \
+            --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.k }}
+          path: shard-${{ matrix.k }}.jsonl
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Simulator
+        run: make -C simulator mayhem_sim
+      - uses: actions/download-artifact@v8
+        with:
+          path: shards
+      - name: Merge and keep
+        run: |
+          cat shards/*/*.jsonl > research/breakpoints/wide_opens.jsonl
+          wc -l research/breakpoints/wide_opens.jsonl
+          python3 research/breakpoints/wide_opens.py - --reuse
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/breakpoints/wide_opens.jsonl research/breakpoints/wide_opens.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Wide opens recheck (simulator)"
+            git pull --rebase --autostash
+            git push
+          fi
