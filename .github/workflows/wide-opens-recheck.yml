@@ -1,16 +1,22 @@
 name: Wide opens recheck
 
 # Items any held augment opens (Nico 2026-12-04: "not sure if there's enough item variety when augments might adjust
-# what to go"). research/breakpoints/wide_opens.py replays the wide sweep's leads (wide_sweep.jsonl, from Augment build
-# sweep with --augs wide) in five-enemy fights scored by the role's fitted weights, and keeps the items the augment
+# what to go"). research/breakpoints/wide_opens.py replays the wide sweep's leads (the shard rows of an Augment build
+# sweep run with --augs wide) in five-enemy fights scored by the role's fitted weights, and keeps the items the augment
 # itself opens as "projected" entries. Research only: commits research/breakpoints/wide_opens.jsonl and wide_opens.json;
 # the engine reads them only once a person adds them to web/src/data/augment-opens.json (wide_opens.py --write) in an
 # engine release. By hand only (12 shards, under an hour each).
+# The sweep's rows (335 MB for wide) are over GitHub's file limit, so they come from that sweep run's shard artifacts.
 on:
   workflow_dispatch:
+    inputs:
+      sweep_run:
+        description: "Run id of the Augment build sweep (--augs wide) whose shards to recheck"
+        required: true
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: wide-opens-recheck
@@ -31,9 +37,15 @@ jobs:
           python-version: "3.12"
       - name: Simulator
         run: make -C simulator mayhem_sim
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.sweep_run }}
+          github-token: ${{ github.token }}
+          path: sweep
       - name: Recheck shard
         run: |
-          python3 research/breakpoints/wide_opens.py research/breakpoints/wide_sweep.jsonl --shard "${{ matrix.k }}/12" \
+          cat sweep/*/*.jsonl > /tmp/wide_sweep.jsonl
+          python3 research/breakpoints/wide_opens.py /tmp/wide_sweep.jsonl --shard "${{ matrix.k }}/12" \
             --procs "$(nproc)" --fresh --out "shard-${{ matrix.k }}.jsonl"
       - uses: actions/upload-artifact@v7
         with:
