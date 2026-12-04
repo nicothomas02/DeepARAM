@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-03T23:20:38+00:00",
+  "built_at": "2026-12-04T06:41:30+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -42081,9 +42081,10 @@
      "mode_overrides": [],
      "notes": [
       "cooldown unknown; assumed 8s",
-      "hand override: Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack"
+      "hand override: Burst Fire replaces her attacks: the attack already counts, Q only adds its small extra over an attack; every other attack is a Q cast with her passive attacks woven between, and the cast arms cast-armed augments for the next attack (Nico in game 2026-12-04: The Boom and the Bass goes off on Q for the passive attacks woven between)"
      ],
      "onhit_every": 1,
+     "cast_every_attacks": 2,
      "crits": true
     },
     {

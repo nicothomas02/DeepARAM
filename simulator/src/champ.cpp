@@ -239,6 +239,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.castFromAttack = a["cast_from_attack"].asNumber(0);
         ab.attackReset = a["attack_reset"].asBool(false);
         ab.attackBuffDuration = a["attack_buff_duration"].asBool(false);
+        ab.castEveryAttacks = static_cast<int>(a["cast_every_attacks"].asNumber(0));
         const json::Value& cc = a["cc"];
         if (cc.isObject()) {
             ab.cc = cc["type"].asString();
@@ -1337,7 +1338,8 @@ private:
     // armedAt: when an ability cast armed it (trig_cast_window); firedAt: when it last went off (an on-hit
     // empowered attack's bolts share it, trig_onhit_empower).
     struct Trig { const Bag* fx = nullptr; double readyAt = 0, taken = 0, armedAt = -1, firedAt = -1; int counter = 0; std::map<int, double> perTarget; };
-    bool boltEmpower_ = false;  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
+    bool boltEmpower_ = false;
+    int attackCastN_ = 0;  // basic attacks so far, for an ability cast every few attacks (castEveryAttacks)  // applying an on-hit empowered attack's effect to that attack's bolts: no gates
     std::vector<Trig> trigs_;
     // Stacking buffs ("stack_" and "stack2_" keys): stats per stack, all lost when the stacks expire.
     struct Stack { const Bag* fx = nullptr; std::string p; int n = 0; double expire = -1, readyAt = 0, ap = 0, ad = 0, as = 0, ms = 0, crit = 0, armor = 0, mr = 0; };
@@ -4186,6 +4188,12 @@ private:
             }
         trigger(OnAttack, e);
         if (crit) trigger(OnCrit, e);
+        // An attack that is also an ability cast (Zeri's Q every other attack, her passive attacks between): it arms
+        // cast-armed augments for the next attack.
+        for (const auto& ab : ch_.abilities)
+            if (ab.castEveryAttacks > 0 && attackCastN_++ % ab.castEveryAttacks == 0)
+                for (auto& tr : trigs_)
+                    if (get(*tr.fx, "trig_cast_window") > 0) tr.armedAt = t_;
         if (cleanCuts_ > 0 && t_ < cleanCutsUntil_) {  // Clean Cuts: this attack shoots a Feather that stays planted
             --cleanCuts_;
             feathers_.push_back(t_ + get(fx_, "feather_duration"));
