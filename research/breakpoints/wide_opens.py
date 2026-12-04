@@ -15,7 +15,9 @@ the two best leads at the earliest decision are replayed in five-enemy fights sc
 also needs the stronger gap at which the simulator agrees with real games more often (simNoise: 59% at 1-2 pts, 70% at
 6-10): with >= 5 (8 for a rare item) and shift >= 4. And, with the augment, no item
 the path buys later anyway clearly beats it there (recheck_opens.py's opportunity cost; then it is tried one decision
-later, up to the 5th). Survivors are "projected" entries (simulator only, no real holders to confirm them yet) in
+later, up to the 5th). Where 50+ real holders of the augment don't build the item more (build lift z < 2), it is left
+out: real games already answer it; where there are no such holders, the item must not already lead by more than 1 pt
+without the augment (the simulator's overrating of rare items). Survivors are "projected" entries (simulator only, no real holders to confirm them yet) in
 wide_opens.json; --write adds them to web/src/data/augment-opens.json, and opens_rule.py and recheck_opens.py keep
 them as they are.
     SIM=/path/to/mayhem_sim python3 research/breakpoints/wide_opens.py wide_sweep.jsonl [--procs 4]
@@ -34,6 +36,7 @@ import recheck_opens as ro
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHIFT_MIN, WITH_MIN, RARE_MIN, PER_PAIR = 3.0, 4.0, 8.0, 2  # sweep leads (damage per second)
 PROJ_WITH, PROJ_SHIFT, RARE_WITH = 5.0, 4.0, 8.0  # role-score bar for a projected opening
+NO_HOLDER_LEAD = 1.0  # without 50+ holders: the item's most lead without the augment
 
 
 def passes(st, rare):
@@ -107,6 +110,20 @@ def job(r):
     return row
 
 
+# tear items are listed by their unfinished form in the holders' data
+TEAR = {3042: 3004, 3040: 3003, 3121: 3119}
+
+
+def holders(a, i):
+    """What the augment's real holders say (augment-item-shift.json, 50+ holders): "agree" when they build the item more
+    (build lift z >= 2), "against" when less (z <= -2), "flat" in between, None without enough holders. Where 50+ holders
+    don't build it more, the simulator's opening is left out: real games already answer it."""
+    b = i % 100000 % 10000 if i >= 100000 else i
+    v = SHIFT.get(str(a), {}).get(str(TEAR.get(b, b)))
+    if not v or v[2] < 50: return None
+    return "agree" if v[4] >= 2 else "against" if v[4] <= -2 else "flat"
+
+
 def kept(r):
     """The first decision where the opening passes and no later path item beats it (the job stops at a failing one)."""
     for st in r.get("steps") or []:
@@ -139,6 +156,12 @@ if __name__ == "__main__":
     keep = [(r, kept(r)) for r in rows if not r.get("skip")]
     for r, k in sorted(((r, k) for r, k in keep if k), key=lambda x: (x[1]["slot"], -x[1]["with"])):
         if r["item"] % 10000 == ro.ESSENCE_REAVER and r["champ"] in ro.MAGES: continue
+        h = holders(r["aug"], r["item"])
+        if h in ("flat", "against"): continue
+        # without holders the simulator is the only evidence, and an item it already prefers without the augment (that
+        # the champion's players don't build) is its known overrating of rare items: the augment must turn a tie or loss
+        # into the win (Corki's Trinity Force led by 4 without any augment and "opened" with Tank It Or Leave It)
+        if h is None and k["none"] > NO_HOLDER_LEAD: continue
         if r["champ"] not in ent[str(r["aug"])]:
             ent[str(r["aug"])][r["champ"]] = {"slot": k["slot"], "item": r["item"], "vs": k["vs"], "gain": k["with"],
                                               "none": k["none"], "shift": k["shift"], "alts": [], "projected": True}
