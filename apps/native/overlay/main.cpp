@@ -17,6 +17,9 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <csignal>
+#include <cstdlib>
+#include <exception>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -336,7 +339,7 @@ const char* kCheckArgs =
     " taken: [], why: why_best, profiles: mechanism_profiles }]; })()";
 
 // The low-priority worker: loads the engine and data once, then follows the game every 2 s.
-void worker() {
+void worker_body() {
   SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
   // The C++ engine (apps/native/engine), declared first so it outlives the host. The host routes the engine calls to
   // it only while it is the same engine version as the site's live engine.js and answers the same (choose_impl).
@@ -550,7 +553,14 @@ void worker() {
       g_logs.line("game.jsonl", std::string("\"game\":\"end\",\"played\":") + (played ? "true" : "false"));
       // the game is over: the readers end theirs and go idle (synchronously since #990), so the summary after has
       // their end line
-      if (screen) screen->on_live("");
+      // under its own try (the readers end their game on this thread since #990), so the summary is still written
+      try {
+        if (screen) screen->on_live("");
+      } catch (const std::exception& e) {
+        g_logs.line("app.jsonl", "\"fatal\":\"readers end\",\"what\":" + jstr(e.what()));
+      } catch (...) {
+        g_logs.line("app.jsonl", "\"fatal\":\"readers end\",\"what\":\"unknown\"");
+      }
       write_shadow_summary(played, host.native_on() ? "native" : "js", native_ver, js_ver);
       if (screen) screen->set_game_dir(L"");
       g_logs.end_game();
@@ -735,6 +745,29 @@ void drop_device() {
   if (g_dev) g_dev->Release(), g_dev = nullptr;
 }
 
+// The worker with its way out on record (2026-12-03: a new shadow build left about 4 s after start with no crash line,
+// no Windows error report and no exit line): an exception that gets out is logged and the worker starts again after
+// 30 s; std::terminate (per thread on Windows) and the process's own exit are logged too.
+void on_terminate() {
+  g_logs.line("app.jsonl", "\"fatal\":\"terminate\"");
+  std::abort();
+}
+
+void worker() {
+  std::set_terminate(on_terminate);
+  while (!g_quit) {
+    try {
+      worker_body();
+      return;
+    } catch (const std::exception& e) {
+      g_logs.line("app.jsonl", "\"fatal\":\"worker\",\"what\":" + jstr(e.what()) + ",\"restart_s\":30");
+    } catch (...) {
+      g_logs.line("app.jsonl", "\"fatal\":\"worker\",\"what\":\"unknown\",\"restart_s\":30");
+    }
+    for (int i = 0; i < 300 && !g_quit; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+}
+
 LRESULT CALLBACK wnd_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
   if (ImGui_ImplWin32_WndProcHandler(h, m, w, l)) return 1;
   switch (m) {
@@ -780,8 +813,14 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
   if (g_shadow) {
     // No window, no DirectX, nothing on screen: the worker runs and logs until Windows signs out or shuts down.
     SetUnhandledExceptionFilter(on_crash);
+    std::atexit([] { g_logs.line("app.jsonl", "\"exit\":\"process\""); });
+    // terminate and abort skip the crash filter, so each gets its own line (set on this thread too, in case the CRT
+    // keeps the terminate handler per thread)
+    std::set_terminate(on_terminate);
+    std::signal(SIGABRT, [](int) { g_logs.line("app.jsonl", "\"fatal\":\"abort\""); });
     std::thread work(worker);
     work.join();
+    g_logs.line("app.jsonl", "\"exit\":\"worker returned\"");
     ReleaseMutex(one);
     CloseHandle(one);
     return 0;
