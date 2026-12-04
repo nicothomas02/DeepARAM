@@ -420,6 +420,9 @@ pub fn stop(app: &AppHandle) {
         let mut s = state.lock().unwrap();
         s.offer.clear();
         s.track = augtrack::Tracker::new();
+        // The next game's first seconds showed this game's headliner until its own start (Katarina showed La
+        // Ilusion, the Akali game's, 2026-12-03): the companion reads it before the next game's start resets it.
+        s.headliner = crate::headliner::Detector::default();
         (
             std::mem::take(&mut s.in_game),
             std::mem::take(&mut s.samples),
