@@ -39,3 +39,19 @@ Nico asked whether items count for more than damage (range, burst, move speed). 
 gain 2%+ mean DPS and keep the simulator's short-fight DPS (burst) and time alive within 1%; range and move speed still
 aren't valued (no kiting in the simulator). 93 of 121 crit items keep. Caitlyn's Hexoptics C44 -> Axiom Arc fails
 (and the simulator assumes her R lands, where tanks can block it), so her card and in-game path keep Hexoptics.
+
+## Sell order past 100% crit (2026-12-04)
+
+Nico: "for crit champs could we add a small indicator that shows priority of their crit items (to know which to sell
+if overcapped)". `crit_sell_order.py` -> web/src/data/crit-sell-order.json (lib/crit-sell.ts): for the 44 champions
+whose card or another build style holds 2+ crit items (site crit tags; Yasuo and Yone left out), each crit item they
+may hold is swapped, with It's Critical, for each of the champion's usual non-crit later picks; its sell value is the
+swaps' average change in mean DPS and burst plus time alive, default fight mix, 600 fights x 2 seeds. Highest first.
+- Keep last: Lord Dominik's on 35 of 44, Infinity Edge on 6. Sell first: The Collector 10, Hexoptics C44 9, Runaan's
+  Hurricane 8, Rapid Firecannon 5.
+- Agrees with overcap_table.py (the engine's swap for unbought crit items) on 41 of 44 swap-vs-keep pairs.
+- Fight size matters: forcing every fight to 5 against 5 (`--team`) puts Runaan's Hurricane last (kept) instead of
+  first, so the default fight mix is used, as everywhere else. Hexoptics C44 sells early here but has some of the best
+  real win rates (range isn't valued: the simulator has no kiting). Estimated.
+- Shown as a small number on crit items: site build card (and the crit picker's path), desktop app (owned items once
+  live crit is 100%+), in-game overlay ("Sell X" when past 100% with every item slot full).

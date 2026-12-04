@@ -209,6 +209,20 @@ int main() {
   }
 
   {
+    // the crit sell cue: past 100% crit with every slot full, the owned crit item to sell first, by name
+    std::string e6;
+    auto c = [&](const char* expr) { auto r = host.eval_json(expr, &e6); return r ? *r : std::string("ERR ") + e6; };
+    const std::string champ = "{critSell:[6676,3031,3036], items:[{id:6676,name:'The Collector'},{id:3031,name:'Infinity Edge'}], full:[{id:3036,name:'LDR'}]}";
+    const auto cue = [&](const std::string& g) { return c(("critSellCue(" + champ + ", " + g + ")").c_str()); };
+    CHECK(cue("{stats:[1.25], items:[226676,223031,223036,223008,223072,223046,2052]}") == "\"The Collector\"");
+    CHECK(cue("{stats:[1.25], items:[223031,223036,223008,223072,223046,223085,2052]}") == "\"Infinity Edge\"");
+    CHECK(cue("{stats:[0.9], items:[226676,223031,223036,223008,223072,223046]}") == "null");   // under 100%
+    CHECK(cue("{stats:[1.25], items:[226676,223031,223036,223008,223072,2052]}") == "null");   // a slot free
+    CHECK(cue("{stats:[1.25], items:[226676,223008,223072,223046,223085,223087]}") == "null");  // one ranked crit item
+    CHECK(c("critSellCue({}, {stats:[1.5], items:[1,2,3,4,5,6]})") == "null");
+  }
+
+  {
     // the stat sheet: the game's own championStats with level, items and augments, and a signature of those three
     std::string e5;
     auto sh = host.eval_json("(() => { const s = statSheet(live, [1001]); return [s.level, s.augments, typeof s.stats, s.sig]; })()", &e5);

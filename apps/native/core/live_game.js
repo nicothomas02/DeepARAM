@@ -125,6 +125,20 @@ function pivotLine(plan) {
   return line.length > 60 ? line.slice(0, 59) + "…" : line;
 }
 
+// Past 100% crit with no free item slot: the crit item you own to sell first (overlay feed critSell, Nico 2026-12-04:
+// "to know which to sell if overcapped"; simulator, research/crit-overcap/crit_sell_order.py), by name. Null otherwise:
+// under 100% crit, a slot still free, or fewer than two of the champion's ranked crit items owned.
+const SELL_SKIP = new Set([2052, 3340, 3363, 3364, 3330]); // Poro-Snax and trinkets don't take an item slot
+function critSellCue(champ, g) {
+  if (!champ || !g || ((g.stats ?? [])[0] ?? 0) < 0.995) return null;
+  const own = (g.items ?? []).map((i) => i % 10000);
+  const order = (champ.critSell ?? []).filter((i) => own.includes(i));
+  if (order.length < 2 || own.filter((i) => !SELL_SKIP.has(i)).length < 6) return null;
+  const lists = [champ.items, champ.full, champ.later, champ.rest].map((l) => (Array.isArray(l) ? l : []));
+  const it = lists.flat().find((x) => typeof x?.id === "number" && x.id % 10000 === order[0]);
+  return it?.name ? String(it.name) : null;
+}
+
 // The game's own stat sheet (Live Client Data activePlayer.championStats, every field as the game reports it), with
 // what it depends on: level, items, augments taken. The overlay logs it when `sig` changes (owner build), so the
 // simulator's stats can be checked against the game's at each level, buy and augment.

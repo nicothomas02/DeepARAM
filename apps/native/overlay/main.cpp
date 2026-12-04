@@ -223,6 +223,7 @@ struct View {
   std::vector<std::string> next;  // the plan's next items, by name
   std::string skill;              // the ability to level now, only when the usual order changed (skillCue)
   std::string why;                // why the build switched (pivotLine), shown for a while after a switch and while dead
+  std::string sell;               // past 100% crit with every slot full: the crit item to sell first (critSellCue)
 };
 std::mutex g_view_mu;
 View g_view;
@@ -603,7 +604,7 @@ void worker_body() {
       auto out = host.eval_json(
           "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
           " globalThis.__plan = p; return { next: (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''),"
-          " skill: skillCue(p, o.game, o.taken), why: pivotLine(p) }; })()",
+          " skill: skillCue(p, o.game, o.taken), why: pivotLine(p), sell: critSellCue(o.champ, o.game) }; })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
       const bool ran_native = host.native_on();
@@ -635,6 +636,7 @@ void worker_body() {
           for (const auto& n : o.value("next", nlohmann::json::array()))
             if (n.is_string()) v.next.push_back(n.get<std::string>());
           if (o.contains("skill") && o["skill"].is_string()) v.skill = o["skill"].get<std::string>();
+          if (o.contains("sell") && o["sell"].is_string()) v.sell = o["sell"].get<std::string>();
           // a new switch shows its reason for 20 s (then again on each death), so it's seen without staying on screen
           const std::string w = o.contains("why") && o["why"].is_string() ? o["why"].get<std::string>() : "";
           if (w != pivot) {
@@ -698,7 +700,7 @@ void worker_body() {
     v.why = v.in_game && !pivot.empty() && (dead || std::chrono::steady_clock::now() < pivot_until) ? pivot : "";
     {
       std::lock_guard<std::mutex> lk(g_view_mu);
-      if (v.in_game != g_view.in_game || v.next != g_view.next || v.skill != g_view.skill || v.why != g_view.why) {
+      if (v.in_game != g_view.in_game || v.next != g_view.next || v.skill != g_view.skill || v.why != g_view.why || v.sell != g_view.sell) {
         g_view = v;
         g_changed = true;
       }
@@ -887,7 +889,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
       ImGui_ImplDX11_NewFrame();
       ImGui_ImplWin32_NewFrame();
       ImGui::NewFrame();
-      if (!v.next.empty() || !v.skill.empty() || !v.why.empty()) {
+      if (!v.next.empty() || !v.skill.empty() || !v.why.empty() || !v.sell.empty()) {
         const float w = static_cast<float>(r.right - r.left);
         ImGui::SetNextWindowPos(ImVec2(w - 16.0f, 16.0f), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
         ImGui::SetNextWindowBgAlpha(0.6f);
@@ -901,6 +903,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmd, int) {
         if (!v.skill.empty()) ImGui::TextColored(ImVec4(0.35f, 0.7f, 1.0f, 1.0f), "Level %s", v.skill.c_str());
         if (!v.next.empty()) ImGui::TextUnformatted("Next");
         for (const auto& n : v.next) ImGui::TextUnformatted(n.c_str());
+        // past 100% crit with every slot full: which crit item to sell first (Nico 2026-12-04), a label only
+        if (!v.sell.empty()) ImGui::TextColored(ImVec4(0.95f, 0.45f, 0.4f, 1.0f), "Sell %s", v.sell.c_str());
         ImGui::End();
       }
       ImGui::Render();

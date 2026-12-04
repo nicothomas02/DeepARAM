@@ -98,6 +98,9 @@
   .slot.op > img:not(.opaug) { box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(232, 185, 74, .55); }
   .slot.op.proj > img:not(.opaug) { box-shadow: 0 0 10px rgba(232, 185, 74, .55); outline: 2px dashed var(--gold); outline-offset: 1px; }
   .slot .alts { display: flex; gap: 3px; justify-content: center; } .slot .alts img { width: 22px; height: 22px; border-radius: 5px; opacity: .8; box-shadow: none; }
+  /* Past 100% crit: the order to sell the crit items you own in (overlay feed critSell, Nico 2026-12-04), 1 = sell first. */
+  .slot .csell { position: absolute; top: -6px; left: -6px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; border: 1px solid var(--muted, #888); background: var(--bg, #000); color: var(--fg, #eee); font: 700 10px/14px system-ui, sans-serif; text-align: center; }
+  .slot .csell.first { border-color: var(--gold); color: var(--gold); }
   .slot .opaug { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--gold); background: var(--bg, #000); }
   .tip.lit { color: var(--gold); }
   @media (min-width: 1000px) { .slot img { width: 52px; height: 52px; } .slot { font-size: 11px; } }
@@ -1209,6 +1212,12 @@
       const have = (pid) => { const j = left.indexOf(pid); if (j >= 0) { left.splice(j, 1); return rec[pid]?.[1] ?? 0; } return (rec[pid]?.[2] ?? []).reduce((t, c) => t + have(c), 0); };
       return Math.min(1, (rec[id][2] ?? []).reduce((t, c) => t + have(c), 0) / total);
     };
+    // Past 100% crit, the order to sell the crit items you own in (Nico 2026-12-04: "to know which to sell if
+    // overcapped"; simulator, research/crit-overcap/crit_sell_order.py): a small number on each, 1 = sell first.
+    /** @type {number[]} */
+    const ownCrit = (/** @type {{ critSell?: number[] } | undefined} */ (champ)?.critSell ?? []).filter((i) => owned.has(i));
+    /** @type {Map<number, number>} */
+    const sellN = ((game.stats ?? [])[0] ?? 0) >= 0.995 && ownCrit.length >= 2 ? new Map(ownCrit.map((i, j) => [i, j + 1])) : new Map();
     /** @param {number} n */
     const ord = (n) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
     let n = 0;
@@ -1230,8 +1239,10 @@
       const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
       // The next item's ranked options (engine 1.4.71 nextAlts; Nico 2026-12-04: "show multiple item options for next
       // item ranked by recommendation"): small icons under it, best first, name on hover.
+      const sn = sellN.get(itemId(it.icon ?? "") % 10000);
+      const sell = sn ? `<b class="csell${sn === 1 ? " first" : ""}" title="${sn === 1 ? "Past 100% crit: sell this one first" : `Past 100% crit: sell order ${sn}`}">${sn}</b>` : "";
       const alts = nx && p.nextAlts?.length ? `<i class="alts">${p.nextAlts.map((x, j) => `<img src="${src(x.icon ?? "")}" alt="" title="${esc(`Option ${j + 2}: ${x.name}`)}" data-drop>`).join("")}</i>` : "";
-      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${bar}<span>${lbl}</span>${alts}</div>`;
+      return `<div class="slot${st}${sw ? " sw" : ""}${opCls}" title="${esc([`${nx ? "Building: " : ""}${it.name} · ${why}`, does ? "" : whatItDoes("items", itemId(it.icon ?? ""))].filter(Boolean).join("\n"))}">${nx ? ico("down", "arr") : ""}<img src="${src(it.icon ?? "")}" alt="" data-drop>${opBadge}${sell}${bar}<span>${lbl}</span>${alts}</div>`;
     };
     const tiles = shown.map(tile).join("");
     // Swaps already sit in the path (dashed ring, reason on hover). Other options: icons only, reason on hover.
