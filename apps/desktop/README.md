@@ -52,6 +52,10 @@ values ("NaN", "#3172"), empty cards, numbers on the public app's augment cards,
 text, and possible readability issues (small or faint text, long lines to read in a game). Errors fail; warnings and
 possible issues ("flag", false positives welcome) go on a list for review. The app never loads it.
 
+Nico's verdicts (2026-12-04), now rules the checks follow: near-even augment cards show "≈" instead of their numbers
+(a Take on a lower visible number than a card it doesn't take is an error for the pretend player); the in-game reroll
+line reads "Reroll marked → take X" (a card's name counts as one word); 9-10px short labels are fine.
+
 - Every pull request: `web/tests/e2e/companion-ui.spec.ts` plays 22 champions through all four augment rounds in the
   companion window's own size, as a pretend player who rerolls what the screen marks Reroll, takes what it marks Take
   and buys the ringed item. Possible issues: the `ui-flags` artifact of the Tests run.

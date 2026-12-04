@@ -100,7 +100,7 @@
   .plan { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
   .plan .keys { font-size: 16px; } .plan .spells img { width: 36px; height: 36px; } .buildline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 
-  .aug .num.big { font-size: 17px; white-space: nowrap; }
+  .aug .num.big { font-size: 17px; white-space: nowrap; } .num.big.even { font-size: 26px; line-height: 1; }
   .plan .keys b { color: var(--accent); }
   .filters { display: flex; gap: 6px; margin-bottom: 8px; }
   .chip.f, .chip.br { padding: 3px 10px; }
@@ -749,10 +749,12 @@
       // The best card itself marked Reroll (its own reroll is worth it, engine rerollAll): it won't be there to take
       // afterwards, so the line can't say "then take" it (caught by the pretend-player screen test, 2026-12-03).
       const gamble = rr.includes(a.best);
+      // In game the line is a glance (Nico 2026-12-04: "Reroll marked → take X"); the badges say which cards, the
+      // hover says why.
       const html = gamble
-        ? `<div class="cue blue" title="${esc(`${best} is the best card now, but a reroll of it is likely to beat it. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll ${rr.length > 1 ? `the ${rr.length} marked cards` : "the marked card"}, then take the best card on screen</div>`
+        ? `<div class="cue blue" title="${esc(`${best} is the best card now, but a reroll of it is likely to beat it. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll marked → take best on screen</div>`
         : rr.length
-        ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take the best card on screen.`)}">${ico("reroll")} Reroll ${rr.length > 1 ? `the ${rr.length} marked cards` : "the marked card"} first, then take ${esc(best)}</div>`
+        ? `<div class="cue blue" title="${esc(`Rerolling a card you won't take is free: ${best} stays on screen either way, and a better card may come up. Reroll each marked card once, then take ${best}, unless a better card comes up.`)}">${ico("reroll")} Reroll marked → take ${esc(best)}</div>`
         : `<div class="cue green" title="${esc(`No reroll left that can help: take ${best}.`)}">${ico("check")} Take ${esc(best)}, no reroll</div>`;
       return { html, card: a.action === "reroll" ? a.card : null, cards: a.cards, best: a.best, why: `Free reroll: you keep ${best} either way, and the new card may beat it.` };
     }
@@ -957,6 +959,10 @@
     // reroll); without it, the top card and its near ties. Also what the recording logs, so it matches the screen.
     /** @param {CompOffered} a @param {number} i */
     const takes = (a, i) => { const per = advice.cards?.[a.id]; return advice.cards ? per === "take" || (per !== "reroll" && advice.best === a.id) : i === 0 || ties.includes(a.id); };
+    // The near-even group (the top card and its near ties), when the card that says Take is one of them.
+    const evenIds = ties.length ? [offered[0].id, ...ties] : [];
+    const evenSet = new Set(evenIds.length >= 2 && offered.some((a, i) => evenIds.includes(a.id) && takes(a, i)) ? evenIds : []);
+    const evenTop = Math.max(-1, ...offered.filter((a) => evenSet.has(a.id) && typeof a.score === "number").map((a) => gameDeep(d, ck, /** @type {number} */ (a.score) / 100)));
     // On the offer, each card: a big badge (Take, or ≈ Take for a near tie; Reroll) and its DeepScore in this game.
     /** @param {CompOffered} a @param {number} i */
     const card = (a, i) => {
@@ -971,11 +977,14 @@
         : take ? `<span class="badge green">${ico(ties.length && !advice.cards ? "approx" : "check")} Take</span>` : "";
       // The engine scores in points (row score × 100).
       const gd = typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : -1;
+      // Near even (Nico 2026-12-04): the cards within noise of each other show "≈" instead of their numbers, so the
+      // Take card never reads as "take the lower number" (Yuumi: Take on 56, Reroll on 58). The number stays on hover.
+      const even = evenSet.has(a.id) && gd >= 0;
       return `
       <div class="row aug card${take ? " best" : ""}" data-r="${d.augments[a.id]?.[1] ?? ""}"${hover ? ` title="${esc(hover)}"` : ""}>
         ${augIcon(a.id)}
         <div><div class="name">${esc(name(a.id))}${pick ? ` ${ico("star")}` : ""}</div>${tag ? `<div class="cue sm ${tone}">${tag}</div>` : ""}${badge}</div>
-        <div class="num big ${gd >= 0 ? tierCls(gd) : ""}" title="DeepScore in this game: this champion's DeepScore with synergy, combo odds and the headliner counted">${gd >= 0 ? gd : ""}</div>
+        <div class="num big${even ? " even" : ""} ${gd >= 0 ? tierCls(even ? evenTop : gd) : ""}" title="${even ? `About even with the other ≈ card${evenSet.size > 2 ? "s" : ""} (within noise). ` : ""}DeepScore in this game${even ? `: ${gd}` : ""}: this champion's DeepScore with synergy, combo odds and the headliner counted">${even ? "≈" : gd >= 0 ? gd : ""}</div>
       </div>`;
     };
     /** @param {CompRanked} a @param {boolean} best */
