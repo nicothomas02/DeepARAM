@@ -127,16 +127,34 @@ function pivotLine(plan) {
 
 // Past 100% crit with no free item slot: the crit item you own to sell first (overlay feed critSell, Nico 2026-12-04:
 // "to know which to sell if overcapped"; simulator, research/crit-overcap/crit_sell_order.py), by name. Null otherwise:
-// under 100% crit, a slot still free, or fewer than two of the champion's ranked crit items owned.
+// under 100% crit, a slot still free, or fewer than two of the champion's ranked crit items owned. keepLast: items held
+// back to the end in this game (critKeepLast).
 const SELL_SKIP = new Set([2052, 3340, 3363, 3364, 3330]); // Poro-Snax and trinkets don't take an item slot
-function critSellCue(champ, g) {
+function critSellCue(champ, g, keepLast) {
   if (!champ || !g || ((g.stats ?? [])[0] ?? 0) < 0.995) return null;
   const own = (g.items ?? []).map((i) => i % 10000);
-  const order = (champ.critSell ?? []).filter((i) => own.includes(i));
+  const keep = new Set(keepLast ?? []);
+  const ranked = (champ.critSell ?? []).filter((i) => own.includes(i));
+  const order = [...ranked.filter((i) => !keep.has(i)), ...ranked.filter((i) => keep.has(i))];
   if (order.length < 2 || own.filter((i) => !SELL_SKIP.has(i)).length < 6) return null;
   const lists = [champ.items, champ.full, champ.later, champ.rest].map((l) => (Array.isArray(l) ? l : []));
   const it = lists.flat().find((x) => typeof x?.id === "number" && x.id % 10000 === order[0]);
   return it?.name ? String(it.name) : null;
+}
+
+// Against a high-health team (the engine's own "Vs high health" situation), its proven answers (Lord Dominik's) are
+// kept to the end (Nico 2026-12-04: Lord Dominik's first "if giant slayer passive is absolutely necessary"; archive:
+// Lord Dominik's buyers +5.4 pts of takedowns vs high-health teams, research/counter-items/hp_counter_test.py; the
+// simulator keeps it last against five tanks on every crit champion holding it).
+function critKeepLast(o) {
+  try {
+    if (!o || typeof DeepEngine?.triggers !== "function") return [];
+    if (!DeepEngine.triggers(o.kinds, o.fit ?? null, o.game?.enemies ?? [])?.["Vs high health"]) return [];
+    const p = (DeepEngine.PROVEN ?? []).find((x) => x.when === "Vs high health");
+    return Array.isArray(p?.items) ? p.items : [];
+  } catch {
+    return [];
+  }
 }
 
 // The game's own stat sheet (Live Client Data activePlayer.championStats, every field as the game reports it), with

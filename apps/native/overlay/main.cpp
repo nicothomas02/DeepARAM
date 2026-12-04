@@ -604,7 +604,7 @@ void worker_body() {
       auto out = host.eval_json(
           "(() => { const o = globalThis.__opts; if (!o) return null; const p = DeepEngine.plan(o);"
           " globalThis.__plan = p; return { next: (p.next ?? []).slice(0, 2).map((x) => x.name ?? ''),"
-          " skill: skillCue(p, o.game, o.taken), why: pivotLine(p), sell: critSellCue(o.champ, o.game) }; })()",
+          " skill: skillCue(p, o.game, o.taken), why: pivotLine(p), sell: critSellCue(o.champ, o.game, critKeepLast(o)) }; })()",
           &err);
       const double eval_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - e0).count();
       const bool ran_native = host.native_on();

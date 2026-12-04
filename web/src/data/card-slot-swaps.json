@@ -1,9 +1,6 @@
 {
-"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots/slot_swaps.py): a later option takes a 5th/6th card item's place when real games show it clearly ahead of that item (1+ pt, 3+ standard errors, 1,000+ games, 0.5%+ pick) and the simulator agrees (level 15, card build vs the swapped build, vs a mixed team, five tanks and five mages: damage +1% or more on average, no team below -2%, time alive down at most 2%). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Keys: champion id -> {card item base id: replacement base id}.",
+"about": "Card slot swaps (Nico 2026-12-04 asks; research/card-slots/slot_swaps.py): a later option takes a 5th/6th card item's place when real games show it clearly ahead of that item (1+ pt, 3+ standard errors, 1,000+ games, 0.5%+ pick) and the simulator agrees (level 15, card build vs the swapped build: in the default fight mix damage +1% or more and time alive down at most 2%, and in full 5v5 fights vs a mixed team, five tanks and five mages no team below -2%). Enchanter ally-buff items are left out (the simulator doesn't count ally buffs yet). Keys: champion id -> {card item base id: replacement base id}.",
 "champions": {
-"103": {
-"3135": 2503
-},
 "84": {
 "4646": 3135
 },
@@ -13,18 +10,16 @@
 "799": {
 "6692": 6694
 },
-"32": {
-"3075": 6664
-},
 "1": {
 "4646": 2503,
-"3135": 6653
+"3135": 3137
+},
+"53": {
+"3119": 3190
 },
 "63": {
-"4645": 4633
-},
-"233": {
-"6333": 3156
+"4645": 8010,
+"3089": 4633
 },
 "245": {
 "4646": 3115
@@ -32,8 +27,11 @@
 "81": {
 "3089": 3100
 },
-"114": {
-"3078": 3156
+"105": {
+"3157": 3102
+},
+"3": {
+"6664": 4005
 },
 "120": {
 "3161": 6694,
@@ -43,10 +41,14 @@
 "3091": 3074
 },
 "202": {
-"3094": 2517
+"3094": 2517,
+"3072": 3814
 },
 "30": {
 "3118": 3430
+},
+"85": {
+"3118": 4629
 },
 "236": {
 "2517": 3142
@@ -61,16 +63,10 @@
 "3075": 3161
 },
 "111": {
-"3075": 8020
-},
-"518": {
-"4646": 2503
+"3075": 6664
 },
 "76": {
-"3135": 6653
-},
-"20": {
-"3102": 4633
+"4628": 6653
 },
 "61": {
 "4646": 3100
@@ -82,10 +78,10 @@
 "3142": 3179
 },
 "497": {
-"3119": 3083
+"3119": 3050
 },
 "58": {
-"3065": 3156
+"3065": 6694
 },
 "92": {
 "3161": 6694
@@ -94,7 +90,10 @@
 "4645": 2503
 },
 "35": {
-"4645": 3115
+"4645": 3100
+},
+"27": {
+"4401": 4629
 },
 "16": {
 "3083": 3430
@@ -115,21 +114,24 @@
 "4646": 3100
 },
 "234": {
-"6697": 2517
+"6697": 3508
 },
 "106": {
 "3135": 3115
 },
-"498": {
-"3072": 2517
-},
-"157": {
-"3072": 3046
+"5": {
+"3065": 3115
 },
 "83": {
 "3075": 2502
 },
+"238": {
+"3156": 2517
+},
 "26": {
+"4646": 3100
+},
+"142": {
 "4646": 3100
 }
 }

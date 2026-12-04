@@ -1,5 +1,7 @@
 """Card slot swaps, step 2 of 3: each real-data candidate in the simulator (level 15, the card build vs the same
-build with the swap, against a mixed team, five tanks and five mages; 600 fights x 2 seeds).
+build with the swap; 600 fights x 2 seeds): first in the default fight mix (fight sizes weighted by how often they
+happen, the scale the shared calibration is fitted on), then in full 5v5 fights against a mixed team, five tanks and
+five mages. dmg/alive list the mix first, then the three teams.
 
     python research/card-slots/slot_swaps_sim.py pairs.json sim.jsonl   (run from the repo root; needs simulator/mayhem_sim)
 """
@@ -13,11 +15,11 @@ def k(i):
     for x in (i, i%10000, i//100, 120000+i%10000, 220000+i%10000, 1220000+i%10000): 
         if x in KEY: return KEY[x]
     return None
-TEAMS=["Ahri,Lux,Garen,Jinx,Leona","Malphite,Sion,Ornn,Braum,Alistar","Lux,Brand,Syndra,Annie,Veigar"]
+TEAMS=["","Ahri,Lux,Garen,Jinx,Leona","Malphite,Sion,Ornn,Braum,Alistar","Lux,Brand,Syndra,Annie,Veigar"]  # "" = default fight mix
 def run(champ,items,team):
     r=[]
     for seed in (7,8):
-        o=subprocess.run([SIM,'--champ',champ,'--items',','.join(items),'--team',team,'--set','level=15','--trials','600','--seed',str(seed),'--json'],capture_output=True,text=True,cwd=CWD)
+        o=subprocess.run([SIM,'--champ',champ,'--items',','.join(items),*(['--team',team] if team else []),'--set','level=15','--trials','600','--seed',str(seed),'--json'],capture_output=True,text=True,cwd=CWD)
         try: s=json.loads(o.stdout)['builds'][0]['summary']; r.append((s['damage_per_fight'],s['time_alive']))
         except Exception: return None
     return (sum(x[0] for x in r)/2,sum(x[1] for x in r)/2)

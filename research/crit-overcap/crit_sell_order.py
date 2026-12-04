@@ -3,12 +3,15 @@ indicator that shows priority of their crit items, to know which to sell if over
 
 For every champion whose card build (or another build style) holds 2+ crit items: at overcap (It's Critical, +50%
 crit), each crit item the champion may hold (card items, plus crit items from its usual later picks, put in place of the
-card's last crit item) is swapped for each of the champion's usual non-crit later picks (top 4 by DeepScore). Its sell
-value is the swaps' average change in mean DPS and burst (short-fight DPS), plus time alive: the higher, the less the
-item is worth keeping past 100%, so it's sold first. The simulator's default fight mix (fight sizes weighted by how often
-they happen), as overcap_table.py, which picks the swap for crit items not bought yet; this one ranks the ones you own.
-Forcing every fight to be 5 against 5 (--team) more than doubles Runaan's Hurricane's value, so it isn't used.
-600 fights x 2 seeds. Crit converters (Yasuo, Yone turn extra crit into AD) are left out. Estimated: simulator only.
+card's last crit item) is swapped for each of the champion's usual non-crit later picks (top 4 by DeepScore). A swap's
+value is its change in mean DPS and burst (short-fight DPS, averaged), plus time alive, averaged over the usual swaps.
+It's measured twice: in the simulator's default fight mix (fight sizes weighted by how often they happen, as
+overcap_table.py) and in full 5-against-5 fights (a mixed team, five tanks, five mages). An item's sell value is the
+lower of the two: it sells early only if the swap pays in both. Nico 2026-12-04, on Runaan's Hurricane: "it gives an
+effect that stats alone can't replace"; its bolts are worth little in a skirmish and a lot in a teamfight, so the mix
+alone sold it first. The higher the sell value, the sooner it's sold. 600 fights x 2 seeds. Crit converters (Yasuo,
+Yone turn extra crit into AD) are left out. Estimated: simulator only. Not counted: the simulator lands every basic
+attack, so a skillshot attack (Zeri's Burst Fire) never misses and homing bolts get no credit for consistency.
 
     python3 research/crit-overcap/crit_sell_order.py FEEDS out.jsonl   (FEEDS: web/scripts/dump-feeds.ts output folder)
     -> web/src/data/crit-sell-order.json
@@ -29,7 +32,7 @@ KINDS = json.load(open(os.path.join(sys.argv[1], "damage-types.json")))
 CRIT = {int(k) % 10000 for k, v in KINDS["items"].items() if "crit" in v}
 BOOTS = set(KINDS.get("boots") or [])
 CONVERTERS = {"Yasuo", "Yone"}
-TEAMS = [""]  # the default fight mix
+TEAMS = ["", "Ahri,Lux,Garen,Jinx,Leona", "Malphite,Sion,Ornn,Braum,Alistar", "Lux,Brand,Syndra,Annie,Veigar"]  # default mix, then 5v5s
 
 
 def team(champ, t):
@@ -100,18 +103,19 @@ def main():
                 d.append(((pct[0] + pct[1]) / 2, pct[2]))
             if len(d) < len(TEAMS):
                 continue  # the swap can't be bought with the rest (unique groups) or the simulator lacks it
-            score = sum(a + b for a, b in d) / len(d)
+            v = [a + b for a, b in d]
+            mix, fives = v[0], sum(v[1:]) / len(v[1:])
             f.write(json.dumps(dict(champ=champ, item=item, swap=swap[base.index(item)], dmg=[round(a, 1) for a, _ in d],
-                                    alive=[round(b, 1) for _, b in d], score=round(score, 1))) + "\n")
-            k = (champ, item)
-            best.setdefault(k, []).append(score)
+                                    alive=[round(b, 1) for _, b in d], mix=round(mix, 1), fives=round(fives, 1))) + "\n")
+            best.setdefault((champ, item), []).append((mix, fives))
     out = {}
     for (champ, item), v in best.items():
-        out.setdefault(champ, []).append((sum(v) / len(v), item))  # average over the usual swaps
+        # averaged over the usual swaps in each setting, then the lower of the two: sold early only if it pays in both
+        out.setdefault(champ, []).append((min(sum(m for m, _ in v) / len(v), sum(t for _, t in v) / len(v)), item))
     path = os.path.join(ROOT, "web/src/data/crit-sell-order.json")
     json.dump({"about": "Past 100% crit (It's Critical, level 15), the crit items a champion may hold, sell first to keep last: "
                         "each one swapped for the usual non-crit later picks, simulator mean DPS and burst plus time "
-                        "alive, the default fight mix. Estimated; research/crit-overcap/crit_sell_order.py.",
+                        "alive, the lower of the default fight mix and full 5v5 fights. Estimated; research/crit-overcap/crit_sell_order.py.",
                "champions": {c: [i for _, i in sorted(v, key=lambda x: -x[0])] for c, v in sorted(out.items())},
                "scores": {c: {str(i): round(s, 1) for s, i in sorted(v, key=lambda x: -x[0])} for c, v in sorted(out.items())}},
               open(path, "w"), separators=(",", ":"))

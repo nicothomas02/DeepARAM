@@ -2,8 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { critSellOrder, critSellRanks } from "@/lib/crit-sell";
 import { overlayChampion } from "@/lib/overlay-champion";
-import { quickBuilds } from "@/lib/quick-build";
-import { destinyForOverlay } from "@/lib/weapon-of-destiny";
+import type { QuickBuild } from "@/lib/quick-build";
 import { damageTypes } from "@/lib/damage-types";
 import data from "@/data/crit-sell-order.json";
 
@@ -33,7 +32,9 @@ describe("crit sell order", () => {
     expect(critSellRanks("Nobody", [a, b]).size).toBe(0);
   });
   it("rides on the overlay feed for the apps", () => {
-    const q = quickBuilds().find((x) => x.id === "Jinx")!;
-    expect(overlayChampion(q, destinyForOverlay(q.id)).critSell).toEqual(champs.Jinx);
-  }, 120_000);
+    // a bare entry is enough: the field comes from the champion's id alone
+    const bare = (id: string) => ({ id, name: id, items: [], rest: [], full: [], later: [] }) as unknown as QuickBuild;
+    expect(overlayChampion(bare("Jinx"), { destiny: null }).critSell).toEqual(champs.Jinx);
+    expect("critSell" in overlayChampion(bare("Yasuo"), { destiny: null })).toBe(false);
+  });
 });

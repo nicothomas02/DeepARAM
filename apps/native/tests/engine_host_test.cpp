@@ -220,6 +220,11 @@ int main() {
     CHECK(cue("{stats:[1.25], items:[226676,223031,223036,223008,223072,2052]}") == "null");   // a slot free
     CHECK(cue("{stats:[1.25], items:[226676,223008,223072,223046,223085,223087]}") == "null");  // one ranked crit item
     CHECK(c("critSellCue({}, {stats:[1.5], items:[1,2,3,4,5,6]})") == "null");
+    // vs a high-health team Lord Dominik's is kept to the end: the next one sells first
+    const std::string full6 = "{stats:[1.25], items:[223036,226676,223031,223008,223072,223046]}";
+    CHECK(c(("critSellCue({critSell:[3036,6676,3031], items:[{id:6676,name:'The Collector'}], full:[{id:3036,name:'LDR'}]}, " + full6 + ", [])").c_str()) == "\"LDR\"");
+    CHECK(c(("critSellCue({critSell:[3036,6676,3031], items:[{id:6676,name:'The Collector'}], full:[{id:3036,name:'LDR'}]}, " + full6 + ", [3036, 6653])").c_str()) == "\"The Collector\"");
+    CHECK(c("critKeepLast(null)") == "[]");
   }
 
   {

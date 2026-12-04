@@ -1214,8 +1214,19 @@
     };
     // Past 100% crit, the order to sell the crit items you own in (Nico 2026-12-04: "to know which to sell if
     // overcapped"; simulator, research/crit-overcap/crit_sell_order.py): a small number on each, 1 = sell first.
+    // Against a tanky team (the engine's "Vs high health" trigger), its proven items (Lord Dominik's) go to the back:
+    // Giant Slayer can't be replaced there (Nico 2026-12-04; simulator 5-tank fights and archive agree).
+    /** @type {Set<number>} */
+    let keep = new Set();
+    try {
+      if (k && E.triggers(k, fitData ?? null, game.enemies ?? [])?.["Vs high health"]) {
+        const pv = E.PROVEN.find((x) => x.when === "Vs high health")?.items;
+        if (Array.isArray(pv)) keep = new Set(pv);
+      }
+    } catch { /* an older engine without the trigger keeps the plain order */ }
     /** @type {number[]} */
-    const ownCrit = (/** @type {{ critSell?: number[] } | undefined} */ (champ)?.critSell ?? []).filter((i) => owned.has(i));
+    const ranked = (/** @type {{ critSell?: number[] } | undefined} */ (champ)?.critSell ?? []).filter((i) => owned.has(i));
+    const ownCrit = [...ranked.filter((i) => !keep.has(i)), ...ranked.filter((i) => keep.has(i))];
     /** @type {Map<number, number>} */
     const sellN = ((game.stats ?? [])[0] ?? 0) >= 0.995 && ownCrit.length >= 2 ? new Map(ownCrit.map((i, j) => [i, j + 1])) : new Map();
     /** @param {number} n */
