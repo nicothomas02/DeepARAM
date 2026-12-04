@@ -77,6 +77,8 @@ async function openPage(browser, { owner, width, height }) {
     return r.fulfill({ status: 200, body: readFileSync(f), contentType: type });
   });
   if (owner) await page.addInitScript(() => { window.DEEPARAM_OWNER = true; });
+  // what today's page logs as meant (companion logShown, replay only), per kind, from the call just played
+  await page.addInitScript(() => { window.__deepNow = {}; window.__deepShown = (v) => { window.__deepNow[v.kind] = v; }; });
   return { page, errors };
 }
 const settle = async (page) => { await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(200); };
@@ -116,7 +118,7 @@ async function reviewGame(browser, id, names) {
     return null;
   };
   for (let i = 0; i < lines.length; i++) {
-    try { await page.evaluate((js) => { try { (0, eval)(js); } catch {} }, lines[i].js); } catch {}
+    try { await page.evaluate((js) => { window.__deepNow = {}; try { (0, eval)(js); } catch {} }, lines[i].js); } catch {}
     const what = worth(lines[i], i);
     if (!what) continue;
     if (++n % 10 === 0) guard();
@@ -124,13 +126,17 @@ async function reviewGame(browser, id, names) {
     const t = lines[i].t;
     const gameT = (/"t":(\d+(?:\.\d+)?)/.exec(lines[i].js) ?? [])[1];
     const label = `${String(moments.length + 1).padStart(2, "0")}-${what.replace(/\W+/g, "-")}`;
-    const res = await page.evaluate(() => ({ findings: window.DeepUiChecks.check(), read: window.DeepUiChecks.readAsPlayer() }));
+    const res = await page.evaluate(() => ({ findings: window.DeepUiChecks.check(), read: window.DeepUiChecks.readAsPlayer(), now: window.__deepNow ?? {} }));
     // What the app meant then: its shown line closest after this call (it logs once it has drawn).
     const kind = what === "offer" ? "augs" : "items";
     const meant = [...shown].filter((s) => s.shown?.kind === kind && s.t >= t - 1500 && s.t <= t + 4000).at(-1)?.shown ?? null;
     const mismatch = meant ? await page.evaluate(([r, m, nm]) => window.DeepUiChecks.compare(r, m, (id) => nm[id] ?? `#${id}`), [res.read, meant, names]) : [];
-    // Today's page and data replay an older game: a call that differs may be an engine change since, not a bug.
-    for (const m of mismatch) res.findings.push({ rule: "player-vs-app", level: "warn", text: `${m} (replayed with today's page and data)` });
+    // What today's page means at this moment (its own shown line in the replay): a screen that says something else is
+    // a real bug, today. The recorded line (the app at the time) can differ because the engine or data changed since.
+    const now = res.now[kind] ?? null;
+    const nowMismatch = now ? await page.evaluate(([r, m, nm]) => window.DeepUiChecks.compare(r, m, (id) => nm[id] ?? `#${id}`), [res.read, now, names]) : [];
+    for (const m of nowMismatch) res.findings.push({ rule: "player-vs-app", level: "error", text: `${m} (today's page contradicts itself)` });
+    for (const m of mismatch) if (!nowMismatch.includes(m)) res.findings.push({ rule: "app-changed", level: "warn", text: `${m.replace(/^The app meant/, "In the game the app meant")}; today's app says otherwise (engine or data changed since)` });
     await page.screenshot({ path: join(out, `${label}.png`) });
     moments.push({ i, t, gameTime: gameT ? Number(gameT) : null, what, png: `${label}.png`, said: res.read.said, cards: res.read.cards, line: res.read.line, meant, findings: res.findings });
     story.push(`- ${gameT ? clock(Number(gameT)) : hms(t)} ${what}: ${res.read.said.join("; ") || "(nothing to do)"}${res.findings.length ? `  \n  ⚑ ${res.findings.map((f) => `${f.level}: ${f.text}`).join("  \n  ⚑ ")}` : ""}`);

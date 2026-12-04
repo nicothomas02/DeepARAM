@@ -788,6 +788,8 @@
   const shownLast = {};
   /** @param {string} kind @param {object} v */
   const logShown = (kind, v) => {
+    // Replay only: the after-game screen review reads what today's page means here (never set in the app).
+    if (!TAURI) /** @type {any} */ (window).__deepShown?.({ kind, ...v });
     const s = JSON.stringify(v);
     if (shownLast[kind] === s || !TAURI) return;
     shownLast[kind] = s;
@@ -1003,7 +1005,10 @@
     };
     // What you took, learned from the card you clicked (no tap needed): shown, nothing to press.
     const took = taken.length ? `<div class="taken"><span class="tag">Taken</span>${taken.map((id) => `<span class="chip aug" data-r="${d.augments[id]?.[1] ?? ""}">${augIcon(id)}${esc(name(id))}</span>`).join("")}</div>` : "";
-    if (offered.length) logShown("augs", { offer: offered.map((a) => a.id), take: offered.filter(takes).map((a) => a.id), reroll: advice.card ?? null, ...(advice.cards ? { rerolls: offered.filter((a) => advice.cards?.[a.id] === "reroll").map((a) => a.id) } : {}), score: offered.map((a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : null)), taken });
+    if (offered.length) logShown("augs", { offer: offered.map((a) => a.id), take: offered.filter(takes).map((a) => a.id),
+      // with per-card advice the screen's Reroll badges are the call (the engine's single "card" can name the card
+      // marked Take on a near tie: caught by the after-game review, Yuumi 2026-12-03), so the log follows the badges
+      reroll: advice.cards ? offered.find((a) => advice.cards?.[a.id] === "reroll")?.id ?? null : advice.card ?? null, ...(advice.cards ? { rerolls: offered.filter((a) => advice.cards?.[a.id] === "reroll").map((a) => a.id) } : {}), score: offered.map((a) => (typeof a.score === "number" ? gameDeep(d, ck, a.score / 100) : null)), taken });
     // Narrow window: the cards go first while they're up (most important on top).
     document.querySelector(".cols")?.classList.toggle("offer-up", offered.length > 0);
     box.innerHTML = `${took}
