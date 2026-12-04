@@ -386,7 +386,7 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
   }, 120_000);
 
   it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
-    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
+    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as unknown as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
   });
 
   it("an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)", async () => {
