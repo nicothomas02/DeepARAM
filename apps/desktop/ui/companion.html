@@ -1227,7 +1227,7 @@
       // in app"): a gold ring with that augment's icon on its corner, so it reads without hovering. Dashed when projected.
       const op = (p.opened ?? []).find((o) => o.id % 10000 === itemId(it.icon ?? "") % 10000);
       const opCls = op && st !== " own" ? ` op${op.projected ? " proj" : ""}` : "";
-      const opBadge = opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
+      const opBadge = op && opCls ? `<img class="opaug" src="${SITE}/icons/augments/${op.by}.webp" alt="" data-drop>` : "";
       // The next item's ranked options (engine 1.4.71 nextAlts; Nico 2026-12-04: "show multiple item options for next
       // item ranked by recommendation"): small icons under it, best first, name on hover.
       const alts = nx && p.nextAlts?.length ? `<i class="alts">${p.nextAlts.map((x, j) => `<img src="${src(x.icon ?? "")}" alt="" title="${esc(`Option ${j + 2}: ${x.name}`)}" data-drop>`).join("")}</i>` : "";
