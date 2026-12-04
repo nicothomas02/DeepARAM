@@ -5,10 +5,14 @@ use augtrack::{Headliner, Read, Tracker};
 use serde_json::Value;
 
 fn ids(v: &Value) -> Vec<i64> {
-    v.as_array().map(|a| a.iter().filter_map(Value::as_i64).collect()).unwrap_or_default()
+    v.as_array()
+        .map(|a| a.iter().filter_map(Value::as_i64).collect())
+        .unwrap_or_default()
 }
 fn nums(v: &Value) -> Vec<f64> {
-    v.as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default()
+    v.as_array()
+        .map(|a| a.iter().filter_map(Value::as_f64).collect())
+        .unwrap_or_default()
 }
 
 fn main() {
@@ -20,11 +24,15 @@ fn main() {
     // the app's own resume (apps/desktop ingame.rs replay_inputs) joins up a restart's clock jump the same way
     let (mut shift, mut last_raw, mut last_now) = (0.0, f64::NEG_INFINITY, 0.0);
     for line in text.lines() {
-        let Ok(e) = serde_json::from_str::<Value>(line) else { continue };
+        let Ok(e) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
         let raw = e["now"].as_f64().unwrap_or(0.0);
         if raw + 1.0 < last_raw {
             shift = last_now - raw;
-            println!("{last_now:8.2} -- the app restarted: its clock went back to {raw:.2}, joined up");
+            println!(
+                "{last_now:8.2} -- the app restarted: its clock went back to {raw:.2}, joined up"
+            );
         }
         last_raw = raw;
         let now = raw + shift;
@@ -35,7 +43,10 @@ fn main() {
             let dead = g.get(2).and_then(Value::as_bool).unwrap_or(false);
             let width = g.get(3).and_then(Value::as_f64).unwrap_or(1920.0);
             if lv != level {
-                println!("{now:8.2} level {lv} (game {gt:.0} s){}", if dead { " dead" } else { "" });
+                println!(
+                    "{now:8.2} level {lv} (game {gt:.0} s){}",
+                    if dead { " dead" } else { "" }
+                );
                 level = lv;
             }
             t.game(now, gt, lv, dead, Headliner::None, width);
@@ -58,7 +69,10 @@ fn main() {
         } else if let Some(c) = e.get("click") {
             let c = nums(c);
             if c.len() == 2 {
-                println!("{now:8.2}   click x {:.0} y {:.3} | offer {:?} window {}", c[0], c[1], t.offer, t.window);
+                println!(
+                    "{now:8.2}   click x {:.0} y {:.3} | offer {:?} window {}",
+                    c[0], c[1], t.offer, t.window
+                );
                 t.click(now, c[0], c[1]);
             }
         } else if let Some(f) = e.get("hud").and_then(Value::as_u64) {
