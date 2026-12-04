@@ -16,7 +16,7 @@
 // or the game.
 //
 //   node apps/desktop/tools/ui-review.mjs [--offers <dir>] [--out <dir>] [--days 14] [--max 10] [--force] [--game <id>]
-//   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size
+//   node apps/desktop/tools/ui-review.mjs --site [--out <dir>]      the live site's main pages at desktop and phone size, and in the app's window
 //
 // Needs playwright-core (or playwright) resolvable from here or from DEEPARAM_PLAYWRIGHT (a node_modules folder). On
 // Windows it drives the installed Microsoft Edge, so nothing is downloaded.
@@ -156,9 +156,14 @@ async function reviewSite(browser) {
   const out = join(outDir, `site-${day}`);
   mkdirSync(out, { recursive: true });
   const all = [];
-  for (const [size, w, h] of [["desktop", 1440, 900], ["phone", 390, 844]]) {
+  // "app": the desktop app's window (1360x860), with the mark its page script puts on the site
+  for (const [size, w, h] of [["desktop", 1440, 900], ["phone", 390, 844], ["app", 1360, 860]]) {
     for (const path of SITE_PAGES) {
       const { page, errors } = await openPage(browser, { owner: false, width: w, height: h });
+      if (size === "app") await page.addInitScript(() => {
+        const mark = () => { if (document.documentElement) document.documentElement.dataset.app = "windows"; return !!document.documentElement; };
+        if (!mark()) new MutationObserver((_, o) => { if (mark()) o.disconnect(); }).observe(document, { childList: true });
+      });
       await page.goto(SITE + path, { waitUntil: "load", timeout: 60000 }).catch(() => {});
       await settle(page);
       await page.waitForTimeout(1200);
