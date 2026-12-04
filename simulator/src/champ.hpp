@@ -173,6 +173,8 @@ struct Ability {
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
+    std::string resets;         // slots whose cooldown a cast refreshes (Qiyana W: Q; its ability text)
+    bool resetsOnHit = false;   // only when the cast hits (Bel'Veth W)
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
     double attackCdr = 0;       // seconds off its cooldown whenever an attack lands (Senna Q, Kai'Sa E)
     double readyDelay = 0;      // seconds before its cooldown starts, untouched by haste and refunds (TF W's card cycling)
@@ -359,6 +361,9 @@ struct Rules {
     }
     double extraHitWeight = 0.5;
     double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
+    // ASSUMPTION (Nico 2026-12-04): an ability's on-hit through Ethereal Weapon sets off an armed Spellblade (model
+    // ethereal_spellblade, 1 on); Spellblade then arms as such a cast starts. 0: only attacks do.
+    double etherealSpellblade = 0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
     // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start

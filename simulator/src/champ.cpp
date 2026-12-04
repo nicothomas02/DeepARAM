@@ -316,6 +316,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         }
         ab.invuln = a["invuln"].asNumber(0);
         ab.refund = a["refund"].asNumber(0);
+        ab.resets = a["resets"].asString("");
+        ab.resetsOnHit = a["resets_on_hit"].asBool(false);
         ab.soloMult = a["solo_mult"].asNumber(1);
         ab.split = std::max(0.0, a["split"].asNumber(0));
         ab.missingAmp = a["missing_amp"].asNumber(0);
@@ -668,6 +670,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.minCooldown = m["min_cooldown"].asNumber(lib.rules.minCooldown);
     lib.rules.dotDuration = m["default_dot_duration"].asNumber(lib.rules.dotDuration);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
+    lib.rules.etherealSpellblade = m["ethereal_spellblade"].asNumber(lib.rules.etherealSpellblade);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
     lib.rules.enemyAbilityHaste = m["enemy_ability_haste"].asNumber(lib.rules.enemyAbilityHaste);
@@ -2007,6 +2010,9 @@ private:
             const double v = 1.0 + raw / std::max(1.0, a.cooldown);
             if (v > bestV) { bestV = v; best = i; }
         }
+        // An area pick is a preference, not the game's rule (Echo Cast works on any of the champion's abilities,
+        // wiki): with no area basic ability, the strongest damaging one.
+        if (best == static_cast<size_t>(-1) && kind == "aoe") return bindAbility("any");
         return best;
     }
 
@@ -3708,6 +3714,12 @@ private:
         tickStacks();
         const int instance = ++castId_;
         curSlot_ = a.slot;
+        // Spellblade arms as the cast starts when its own on-hit can set it off: an ability that applies on-hit
+        // (Irelia's Q sets off Sheen, Nico in game 2026-12-04; Ezreal's Q), or Ethereal Weapon (ethereal_spellblade).
+        if (spellblade_ && t_ >= spellbladeReady_ && (a.appliesOnHit || (rules_.etherealSpellblade > 0 && hasDotOnHit()))) {
+            spellbladeArmed_ = true;
+            spellbladeArmedAt_ = t_;
+        }
         castFrom_ = me_;  // where a knockback pushes away from (before a dash moves you onto the target)
         dashFor(a.geo);
         const Shot shot = shoot(a);
@@ -3951,6 +3963,8 @@ private:
                     if (ch_.passives[i].abilityCdr > 0 && !ch_.passives[i].perTarget)
                         passiveState_[i].readyAt -= ch_.passives[i].abilityCdr;
             if ((first || a.onHitEachTarget) && a.appliesOnHit && e->alive) {  // Bel'Veth Q, Ezreal Q: the first target
+                if (first && spellbladeArmed_ && t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow) procSpellblade(e);
+                if (!e->alive) { first = false; continue; }
                 onHitSkip_ = &a.onHitSkip;
                 onHitAgain(e, a.onHitEff);
                 for (int r = 0; r < a.onHitRepeat && e->alive; ++r) onHitAgain(e, a.onHitRepeatEff);  // Master Yi Q's later marks
@@ -3970,6 +3984,11 @@ private:
             }
         }
         if (shot.primaryHit) restore(a.refund);
+        // Another ability's cooldown refreshed by this cast (Qiyana's W brings back her Q).
+        if (!a.resets.empty() && (!a.resetsOnHit || shot.primaryHit))
+            for (size_t j = 0; j < ch_.abilities.size(); ++j)
+                if (a.resets.find(ch_.abilities[j].slot) != std::string::npos && readyAt_[j] < 1e17 && readyAt_[j] > t_)
+                    readyAt_[j] = t_;
         if (!targets.empty() && immobilizes(a) && ccNow && (a.wallReach <= 0 || wallAny)) stackEvent(OnImmobilize);
         // Echo Cast: a copy of the ability goes off again.
         if (recast > 0)
@@ -4405,22 +4424,7 @@ private:
             deal(e, get(fx_, "heartsteel_flat") + get(fx_, "heartsteel_own_hp") * maxHp_, DamageType::Physical, SrcItems, false, FxHeartsteel);
         }
 
-        if (spellbladeArmed_ && t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow && e->alive) {
-            const Bag& f = *spellblade_;
-            // Essence Reaver: plus a flat amount by crit chance (0.5 per 1%).
-            const double dmg = get(f, "spellblade_base_ad") * baseAd_ + get(f, "spellblade_bonus_ad") * bonusAd_ +
-                               get(f, "spellblade_ap") * ap_ + get(f, "spellblade_crit_flat") * crit_;
-            // Upgrade Sheen: a share of the target's max Health on top, and a heal for a share of it.
-            const double maxHpPart = get(fx_, "spellblade_max_hp") * e->maxHp, healPart = get(fx_, "spellblade_heal_max_hp") * e->maxHp;
-            deal(e, dmg + maxHpPart, get(f, "spellblade_magic") > 0 ? DamageType::Magic : DamageType::Physical, SrcItems, false, FxSpellblade);
-            if (healPart > 0) heal(healPart);
-            // Dusk and Dawn: a heal, and on-hit effects again.
-            const double bladeHeal = get(f, "spellblade_heal_ap") * ap_ + get(f, "spellblade_heal_bonus_hp") * bonusHp_;
-            if (bladeHeal > 0) heal(bladeHeal * hsp_);
-            if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
-            spellbladeArmed_ = false;
-            spellbladeReady_ = t_ + get(f, "spellblade_cd");
-        }
+        if (spellbladeArmed_ && t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow && e->alive) procSpellblade(e);
         // Mercy's Strike: the attack after the bound cast deals a share of the target's max Health (more with heal and
         // shield power) as magic damage. Its 300 range and 75% attack speed for that attack are not modeled.
         if (mercy_ && e->alive) {
@@ -4622,8 +4626,32 @@ private:
     // attacks on-hit (trig_onhit_aug, stack_onhit_aug: Firebrand, Third Times the Harm, Light 'Em Up, Master of
     // Duality...), whose every-Nth counts count each application; Mystic Punch; and the champion's own on-hit
     // effects (data/onhit_effects.json `again`). from: the proc that applied them (it doesn't set itself off).
+    // Spellblade (Sheen line): the empowered hit, on the next attack after a cast, or (model ethereal_spellblade) on an
+    // ability's own on-hit through Ethereal Weapon.
+    void procSpellblade(Enemy* e) {
+        const Bag& f = *spellblade_;
+        // Essence Reaver: plus a flat amount by crit chance (0.5 per 1%).
+        const double dmg = get(f, "spellblade_base_ad") * baseAd_ + get(f, "spellblade_bonus_ad") * bonusAd_ +
+                           get(f, "spellblade_ap") * ap_ + get(f, "spellblade_crit_flat") * crit_;
+        // Upgrade Sheen: a share of the target's max Health on top, and a heal for a share of it.
+        const double maxHpPart = get(fx_, "spellblade_max_hp") * e->maxHp, healPart = get(fx_, "spellblade_heal_max_hp") * e->maxHp;
+        deal(e, dmg + maxHpPart, get(f, "spellblade_magic") > 0 ? DamageType::Magic : DamageType::Physical, SrcItems, false, FxSpellblade);
+        if (healPart > 0) heal(healPart);
+        // Dusk and Dawn: a heal, and on-hit effects again.
+        const double bladeHeal = get(f, "spellblade_heal_ap") * ap_ + get(f, "spellblade_heal_bonus_hp") * bonusHp_;
+        if (bladeHeal > 0) heal(bladeHeal * hsp_);
+        spellbladeArmed_ = false;
+        spellbladeReady_ = t_ + get(f, "spellblade_cd");
+        if (get(f, "spellblade_onhit") > 0) onHitAgain(e, get(f, "spellblade_onhit"));
+    }
     void onHitAgain(Enemy* e, double eff, const Trig* from = nullptr) {
         if (!e || !e->alive || eff <= 0) return;
+        // ASSUMPTION (Nico 2026-12-04, model ethereal_spellblade): an ability's on-hit through Ethereal Weapon is "the
+        // next on-hit trigger after casting an ability" (wiki Spellblade), so it sets off an armed Spellblade.
+        if (from && rules_.etherealSpellblade > 0 && spellbladeArmed_ && static_cast<int>(get(*from->fx, "trig_on")) == OnAbility &&
+            t_ - spellbladeArmedAt_ <= rules_.spellbladeWindow)
+            procSpellblade(e);
+        if (!e->alive) return;
         applyOnHit(e, eff);
         cleave(e, eff);  // Tiamat, Stridebreaker and Titanic Hydra's Cleave apply again (wiki Phantom Hit record)
         // Counted procs (every Nth on-hit: Third Times the Harm, Light 'Em Up) and stacks count on your main target,

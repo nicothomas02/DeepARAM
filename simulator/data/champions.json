@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T15:17:11+00:00",
+  "built_at": "2026-12-04T16:02:41+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -4003,7 +4003,11 @@
       }
      ],
      "mode_overrides": [],
-     "notes": []
+     "notes": [
+      "refreshes Q's cooldown (ability text)"
+     ],
+     "resets": "Q",
+     "resets_on_hit": true
     },
     {
      "slot": "E",
@@ -26168,8 +26172,10 @@
      ],
      "mode_overrides": [],
      "notes": [
+      "refreshes Q's cooldown (ability text)",
       "passive as 0.35 from the tooltip (kit stats)"
-     ]
+     ],
+     "resets": "Q"
     },
     {
      "slot": "E",

@@ -92,6 +92,8 @@ def level18_ranks(spell_objs):
         return {}
     return {slot: n for slot, n in counts.items() if n != RANKS.get(slot)}
 DEFAULT_COOLDOWN, DEFAULT_R_COOLDOWN = 8.0, 90.0
+# "refreshes <spellName>Edge of Ixtal</spellName>'s Cooldown", "refreshes the Cooldown of <spellName>Void Surge</spellName>"
+RESET_RE = re.compile(r"(?i)(?:refresh|reset)\w*\s+(?:the\s+cooldowns?\s+of\s+)?<spellName>([^<]+)</spellName>")
 DEFAULT_OVERRIDES = os.path.join(DATA, "champion_overrides.json")
 DEFAULT_ANIMS = os.path.join(HERE, "..", "viewer", "replay-data", "anims.json")
 DEFAULT_PASSIVES = os.path.join(DATA, "passives.json")
@@ -1372,6 +1374,24 @@ def main():
                 # Passives, resource-gated and charge abilities keep no usable cooldown.
                 a["cooldown"] = DEFAULT_R_COOLDOWN if a["slot"] == "R" else DEFAULT_COOLDOWN
                 a["notes"].append(f"cooldown unknown; assumed {a['cooldown']:g}s")
+        # An ability whose text refreshes another of the champion's abilities' cooldown: Qiyana's W refreshes her
+        # Q; Bel'Veth's W, when it hits a champion, one direction of her Q (her Q is one ability here, so all of
+        # it). "resets": the slots it brings back; "resets_on_hit": only when the cast hits.
+        spell_slot = {}
+        for sp in c["spells"]:
+            for n in (sp.get("name") or "").split(" / "):
+                spell_slot[n.strip().lower()] = (sp.get("spellKey") or "").upper()
+        by_key = {(sp.get("spellKey") or "").upper(): sp for sp in c["spells"]}
+        for a in abilities:
+            text = (by_key.get(a["slot"]) or {}).get("dynamicDescription") or ""
+            for m in RESET_RE.finditer(text):
+                slots = {spell_slot.get(x.strip().lower()) for x in m.group(1).split(" / ")} - {None, a["slot"]}
+                if slots:
+                    a["resets"] = "".join(sorted(slots))
+                    sentence = text[:m.start()].rsplit(".", 1)[-1]
+                    if re.search(r"(?i)\bif\b[^.]*\bhit", sentence):
+                        a["resets_on_hit"] = True
+                    a["notes"].append("refreshes " + a["resets"] + "'s cooldown (ability text)")
         for a in abilities:
             wiki_cast_fix(a, (wiki_abilities.get(c["id"]) or wiki_abilities.get(c["name"]) or {}).get(a["slot"]))
         for slot, fix in overrides.get(c["id"], {}).items():

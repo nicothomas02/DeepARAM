@@ -266,7 +266,7 @@ SPEC = {
                                                 "spell_ah": 30},
            "note": "on your strongest missile ability; 30 of its 10-50 ability haste assumed"},
     2062: {"spell_bind": "aoe", "effects": {"spell_recast": 0.6},
-           "note": "on your strongest area ability; the copy lands where you aim, so 60% of its damage again assumed"},
+           "note": "on your strongest area ability (the strongest damaging basic ability when none is an area); the copy lands where you aim, so 60% of its damage again assumed"},
     2065: {"spell_bind": "any", "effects": {"spell_fear": dv("MaximumFearDuration"), "spell_fear_radius": dv("FearRange")}},
     2072: {"spell_bind": "missile", "effects": {"spell_extra_targets": 2, "spell_extra_amp": 0.7, "spell_ah": 30},
            "note": "on your strongest missile ability; 2 extra targets at 70% and 30 ability haste assumed"},
