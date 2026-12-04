@@ -594,16 +594,18 @@ def test_casters_attack_at_their_own_measured_rate(run_json):
     off at the caster rate (0.4) carry their own kit attack_rate. Simple mode (realistic=0) uses every attack window,
     so going from Realistic to Simple adds more basic-attack damage for Vel'Koz (0.25) and Ahri (0.4, matched by her
     games) than for Swain (0.79). Measured as basic-attack damage per second, not its share: Simple mode's other
-    switches move the rest of the damage too (on the 30 Hz tick a share ordered Ahri over Vel'Koz)."""
+    switches move the rest of the damage too (on the 30 Hz tick a share ordered Ahri over Vel'Koz). One fixed build for
+    both modes: with the build search each mode could pick other augments (Heavy is the Crown over Forged by the
+    Master moved Ahri's ratio from 2.1 to 1.6), which measured the search, not the attack rate."""
     def attacks(champ, realistic):
-        s = summary(run_json("mayhem_sim", ["--champ", champ, "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
+        s = summary(run_json("mayhem_sim", ["--champ", champ, "--items", "sorcerers,ludens,shadowflame,rabadons,void_staff",
+                                            "--set", f"realistic={realistic}", "--trials", "150", "--seed", "4", "--json"]))
         return s["share_by_source"]["Basic attacks"] * s["mean_dps"]
     kit = {c["id"]: (c.get("kit") or {}).get("effects", {}).get("attack_rate") for c in load_json(DATA_DIR / "champions.json")["champions"]}
     assert kit["Swain"] > 0.6 and kit["Velkoz"] < 0.3 and not kit["Ahri"]
     more = {c: attacks(c, 0) / attacks(c, 1) for c in ("Velkoz", "Ahri", "Swain")}
-    # 1.2: Ahri's Fox-Fire move speed (read from its tooltip since 2026-11-30) keeps her in range
-    # for more of her attack windows, so Simple mode adds a little less for her than before (1.23x Swain's).
-    assert min(more["Velkoz"], more["Ahri"]) > 1.2 * more["Swain"]
+    # With the build fixed: Vel'Koz 3.3x, Ahri 2.0x, Swain 1.2x (2026-11-30, seeds 4 and 5).
+    assert min(more["Velkoz"], more["Ahri"]) > 1.4 * more["Swain"]
 
 
 def test_a_ready_ultimate_is_not_starved_by_high_haste(run_json):

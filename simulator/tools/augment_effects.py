@@ -60,6 +60,9 @@ SPEC = {
                        "stack_duration": dv("Stack_Duration"), "stack_af": lvl("Calc_AF", per="Stacks_Max")},
            "stats": {"armor": lvl("Calc_Defenses", 2), "mr": lvl("Calc_Defenses", 2)}},
     1002: {"effects": {"item_haste": dv("ItemHaste")}},
+    1044: {"effects": {"slow_flat": dv("ExtraSlowAmount")},
+           "note": "your slows take 75 more Move Speed off (wiki); counted for enemy movement and the weighted crowd "
+                   "control count"},
     1004: {"effects": {"ability_amp": dv("DamageAmp"), "heal_shield_amp": dv("HealingAmp"), "no_ult": 1},
            "stats": {"ah": dv("Haste")}},
     1007: {"effects": {"ad_pct": dv("ADAmp")}},
@@ -77,10 +80,12 @@ SPEC = {
     1027: {"effects": {"trig_on": DASH, "trig_cd": dv("PerwaveDamageCD"), "trig_type": PHYS,
                        "trig_around_me": dv("ExplosionRadius"), "trig_": calc("Damage")},
            "note": "the trail is taken to hit enemies near where the dash ends"},
-    # Kept at the Mayhem wiki's 1 s (a hand edit of augments.json in #913, now written here so patch day keeps it):
-    # kiwi.bin's Cooldown is 1.5, which that edit calls Arena's. Unsettled: client and wiki disagree.
-    1029: {"effects": {"trig_on": ABILITY, "trig_cd": 1, "trig_per_target": 1, "trig_onhit": 1},
-           "note": "1 s per target (Mayhem wiki text); the 1.5 s in the game files is Arena's"},
+    # Mayhem's own spell (kiwi.bin Augment_ARAM_EtherealWeapon) holds Cooldown 1.5 on 16.23 and 16.24. The Mayhem tooltip
+    # text hard-codes "1 second" (it doesn't read the value) and the wiki copies that text; Arena's spell also holds 1.5
+    # and Arena's tooltip shows the value itself. The game's value is used; the 1 s text is the conflict noted.
+    1029: {"effects": {"trig_on": ABILITY, "trig_cd": dv("Cooldown"), "trig_per_target": 1, "trig_onhit": 1},
+           "note": "1.5 s per target: Mayhem's own game data. The Mayhem tooltip text and the wiki say 1 s; that text is "
+                   "written out rather than read from the value, so the data value is used"},
     1036: {"effects": {"trig_on": ATTACK, "trig_onhit_aug": 1, "trig_max_hp": dv("PercentMaxHPDamagePer5Seconds"),
                        "trig_burn_ticks": dv("BleedDuration")},
            "note": "each attack's 5 s burn is dealt at once (its 5 ticks, one a second assumed, count for Infernal "
@@ -529,9 +534,6 @@ SPEC = {
     # Icathia's Fall: Hollow Radiance and Sunfire Aegis "in spite of the item limit imposed by Immolate" (wiki). The
     # item bin puts both in ImmolateItems (one per inventory); in Nico's archive 90 players bought both, 84 of the 88
     # holders of this augment. Its gold, free Bami's Cinder and quest reward are items, not an effect.
-    1044: {"effects": {"slow_flat": dv("ExtraSlowAmount")}, "confidence": "approx",
-           "note": "Your slows take 75 more Move Speed off (wiki); counted for enemy movement and the weighted crowd "
-                   "control count"},
     1361: {"lifts_limit": ["hollow_radiance", "sunfire"],
            "note": "lets Hollow Radiance and Sunfire Aegis be held together (wiki); the free Bami's Cinder and the "
                    "quest's Void Immolation are items in the build"},

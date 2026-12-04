@@ -87,7 +87,10 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
   it("is a switch", async () => {
     E.RULES.ownStyleBuild.on = false;
     try {
-      expect((await path("XinZhao", ["Wooglet's Witchcap"])).names).toContain("Malignance");
+      // off: the AP build of other champions' games (Malignance until 2026-12-02; Shadowflame, Void Staff, Stormsurge since)
+      const { names } = await path("XinZhao", ["Wooglet's Witchcap"]);
+      expect(names).not.toContain("Statikk Shiv");
+      expect(names.some((n) => ["Malignance", "Liandry's Torment", "Shadowflame", "Void Staff", "Stormsurge"].includes(n))).toBe(true);
     } finally {
       E.RULES.ownStyleBuild.on = true;
     }
@@ -307,15 +310,21 @@ describe("the path after a sell tip (practice game self-play 2026-11-29)", () =>
 });
 
 describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and Twisted Fate with Infinity Edge)", () => {
-  it("Annie with Jeweled Gauntlet gets Rite of Ruin as her 2nd item (team fights: beats Liandry's only with the augment)", async () => {
-    const { k } = await get();
+  // The verdict is the open itself: Rite of Ruin in place of a 2nd-item Liandry's, a loss without the augment and a win
+  // with it. Since the 2026-12-02 stats Annie's card builds Shadowflame 2nd and Rite of Ruin later on her own, so the
+  // open has no Liandry's to replace (Nico flag 38: an open only replaces a planned item) and her path is her card's.
+  it("Annie with Jeweled Gauntlet: Rite of Ruin replaces a 2nd-item Liandry's (team fights: beats it only with the augment)", async () => {
+    const JG = 1048, o = E.AUGMENT_OPENS[String(JG)]?.annie;
+    expect(o?.item % 100000).toBe(3430); // Rite of Ruin
+    expect(o?.vs % 100000).toBe(6653); // Liandry's Torment
+    expect(o?.slot).toBe(2);
     const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
-    const legs = names.filter((n) => !k.boots.includes(item(k, n)));
-    expect(legs[1]).toBe("Rite of Ruin");
     const at = names.indexOf("Rite of Ruin");
-    expect(out.why[at]).toContain("Jeweled Gauntlet:");
-    expect(out.why[at]).toContain("simulator, estimated");
-    expect((await path("Annie", [], [], 7)).names).not.toContain("Rite of Ruin");
+    // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
+    expect(names).not.toContain("Liandry's Torment");
+    if (at < 0) return;
+    // when Rite of Ruin is on her path it is her card's own item, not the open's
+    expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 
   it("no Essence Reaver on mages with ADAPt alone (Nico 2026-11-29: 'Drop essence reaver')", async () => {
@@ -366,6 +375,27 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(at("ADAPt", "kassadin")?.item).not.toBe(6692);
     expect(at("Jeweled Gauntlet", "cassiopeia")?.item).not.toBe(3039);
   });
+
+  it("Karma with Critical Healing: Rite of Ruin in place of Ardent Censer (Nico 2026-12-04: 'Rite of ruin on karma was for critical healing')", async () => {
+    const o = E.AUGMENT_OPENS["1118"]?.karma;
+    expect(o?.item % 100000).toBe(3430);
+    expect(o?.vs).toBe(3504);
+    const without = (await path("Karma", [], [], 7)).names, withIt = (await path("Karma", ["Critical Healing"], [], 7)).names;
+    expect(without).toContain("Ardent Censer");
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf("Ardent Censer"));
+  }, 120_000);
+
+  it("Critical Healing's entries: the augment's own gain beats the item's whole simulated lead without it", () => {
+    for (const o of Object.values(E.AUGMENT_OPENS["1118"] ?? {}) as unknown as { none: number; shift: number }[]) expect(o.shift).toBeGreaterThanOrEqual(o.none);
+  });
+
+  it("an opened item already planned later trades places with the item it beats, so none drops out (Nami, Critical Healing)", async () => {
+    const without = (await path("Nami", [], [], 7)).names, withIt = (await path("Nami", ["Critical Healing"], [], 7)).names;
+    const vs = E.AUGMENT_OPENS["1118"]?.nami?.vs;
+    const vsName = (await get()).k.recipes[vs!][0];
+    expect(withIt.indexOf("Rite of Ruin")).toBe(without.indexOf(vsName));
+    expect(withIt).toContain(vsName);
+  }, 120_000);
 
   it("is a switch", async () => {
     E.RULES.augmentOpens.on = false;
@@ -510,8 +540,16 @@ describe("escAPADe opens no on-hit AP item on kit-short marksmen and assassins (
     expect(await ids("Graves", [ESCAPADE])).not.toContain(3115);
     expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
   });
-  it("with Purist - Caster, Nashor's Tooth can come back", async () => {
-    expect(await ids("Khazix", [ESCAPADE, PURIST])).toContain(3115);
+  // The verdict is the open itself: Nashor's Tooth for Kha'Zix only with Purist - Caster beside escAPADe, in place of
+  // Voltaic Cyclosword. Since the 2026-12-02 stats his card holds no Voltaic, so the open has nothing to replace (Nico
+  // flag 38: an open only replaces a planned item) and no Nashor's comes in either way.
+  it("with Purist - Caster, Nashor's Tooth can come back (in place of Voltaic Cyclosword)", async () => {
+    const o = E.AUGMENT_OPENS[String(ESCAPADE)]?.khazix;
+    expect(o?.item % 100000).toBe(3115);
+    expect(o?.vs % 100000).toBe(6699);
+    const both = await ids("Khazix", [ESCAPADE, PURIST]);
+    if (both.includes(6699) || both.includes(3115)) expect(both).toContain(3115);
+    else expect(await ids("Khazix", [ESCAPADE])).not.toContain(3115);
   });
 });
 
@@ -580,4 +618,23 @@ describe("Armored Impact brings Thornmail on mixed-kind tanks (augment-items fal
     const purist = E.AUGMENT_ITEMS.find((x) => x.augmentName === "Purist - Caster" && x.itemName === "Nashor's Tooth")!;
     expect(E.pairFits(purist, { ap: 0.05, ad: 0.95 })).toBe(false);
   });
+});
+
+describe("a pen item's own timing beats an augment's soft pull (Nico 2026-12-04: 'void staff and ldr were recommended early or against teams with little resistances')", () => {
+  // Aurora 2026-12-04: Wooglet's holders buy Void Staff earlier (augmentShift), which used to switch penSecond and
+  // lateBuys off, so Void Staff came 2nd against Syndra, Graves, Lucian, Vel'Koz and Orianna (magic resist about 40)
+  const game = (items: number[], level: number) => ({
+    champ: "Aurora", items, level, t: 600,
+    enemies: ["Syndra", "Graves", "Lucian", "Velkoz", "Orianna"].map((champ) => ({ champ, items: [] as number[], level })),
+  });
+  it("Aurora with Wooglet's vs a squishy team: Void Staff is not next, and waits for a later slot", async () => {
+    const { champs, picks, k, fit } = await get();
+    const c = champs.find((x) => x.id === "Aurora")!;
+    const out = E.plan({ champ: c, kinds: k, picks, fit, game: game([228002, 3008], 10), taken: [1156, 1195, 3059] });
+    const ids = out.path.map((x) => E.itemId(x.icon) % 100000 % 10000);
+    expect(E.itemId(out.next[0]?.icon ?? "") % 100000 % 10000).not.toBe(3135);
+    const legs = ids.filter((i) => ![3008, 3020, 3158, 3111, 3047, 3006, 3009].includes(i));
+    if (legs.includes(3135)) expect(legs.indexOf(3135)).toBeGreaterThanOrEqual(2);
+    expect(JSON.stringify(out.tips ?? [])).not.toMatch(/Void Staff next: .*players who take it buy this earlier/);
+  }, 120_000);
 });

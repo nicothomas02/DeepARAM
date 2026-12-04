@@ -384,18 +384,18 @@ def build(ch, lo="en_us"):
     golden_reroll = {"name": s("Kiwi_Golden_Reroll_Tooltip_Title"), "text": clean(s("Kiwi_Golden_Reroll_Tooltip_Desc")),
                      "icon": asset("/lol-game-data/assets/ASSETS/Rewards/Kiwi/GoldenReroll.png")}
 
-    # ---- Items with Mayhem (or ARAM) values that differ from Summoner's Rift
+    # ---- Items with Mayhem values that differ from Summoner's Rift
     items_bin = Bin(get(f"{BASE}/{ch}/game/items.cdtb.bin.json"))
     item_changes = []
     for path, b in items_bin.items():
         o = (b.get("DataValuesModeOverride") or {}) if isinstance(b, dict) else {}
         iid = path.split("/")[-1]
         # ids above 100000 are other modes' copies of an item; keep the normal one
-        if not ("Kiwi" in o or "ARAM" in o) or not iid.isdigit() or int(iid) >= 100000 or int(iid) not in items_by_id:
+        if "Kiwi" not in o or not iid.isdigit() or int(iid) >= 100000 or int(iid) not in items_by_id:
             continue
         base = {d["mName"]: d.get("mValue") for d in b.get("mDataValues", [])}
         mayhem = {}
-        for mode in ("ARAM", "Kiwi"):  # Kiwi (Mayhem) is applied on top of the ARAM layer
+        for mode in ("Kiwi",):  # Kiwi is Mayhem; regular ARAM's overrides don't reach it (see simulator/tools/build_items.py)
             mayhem.update({d["mName"]: d.get("mValue") for d in (o.get(mode) or {}).get("DataValues", [])})
         diffs = [{"name": k, "rift": base.get(k), "mayhem": v} for k, v in mayhem.items() if base.get(k) != v]
         if diffs and not any(c["id"] == int(iid) for c in item_changes):

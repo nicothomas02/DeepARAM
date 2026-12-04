@@ -15,6 +15,9 @@ gauntlet, so other ad items shouldn't be rejected immediately. Also consider oth
 more options like experimental hexplate"): the conversions plus Jeweled Gauntlet, with every legendary that carries the
 stat the augment converts as a candidate too (OPENS: ADAPt -> AD items, Purist - Caster -> attack speed items...), not
 only the ones players already build, so an item the augment opens is found even when nobody builds it yet.
+--augs wide (Nico 2026-12-04: "not sure if there's enough item variety when augments might adjust what to go"): every
+augment the simulator models, with every legendary of the champion's damage type as a candidate (not only what its
+players or the augment's holders build), so an augment that re-prices any item is found; rare finds are "opened".
 --augs mech: every other augment the simulator models (all except the flat-stat set of aug_breakpoints.py and the
 conversions), the second batch of the per-augment build model. --shard K/N: champions K, K+N, ... only (GitHub matrix).
 Estimated (simulator); conv_analyse.py checks each result against how real holders build.
@@ -30,7 +33,8 @@ OPENS = {1205: {"ad"}, 1206: {"ap"}, 3058: {"ad"}, 2018: {"as"}, 3018: {"as", "c
 SLOTS = (2, 3, 4)
 ab.STATE = {s: ab.STATE[s] for s in SLOTS}
 MODE = sys.argv[sys.argv.index("--augs") + 1] if "--augs" in sys.argv else "conv"
-WANT = (lambda i: i in CONV) if MODE == "conv" else (lambda i: i in OPENS) if MODE == "opens" else (lambda i: i >= 1000 and i not in CONV and i not in ab.STAT_AUGS)
+WANT = ((lambda i: i in CONV) if MODE == "conv" else (lambda i: i in OPENS) if MODE == "opens" else (lambda i: i >= 1000) if MODE == "wide"
+        else (lambda i: i >= 1000 and i not in CONV and i not in ab.STAT_AUGS))
 AKEY = {a["id"]: a["key"] for a in ab.lst["augments"] if a.get("modeled") and WANT(a["id"])}
 SHIFT = json.load(open(os.path.join(ab.ROOT, "web/src/data/augment-item-shift.json")))["pairs"]
 PULLS = {aid: [int(i) for i, v in SHIFT.get(str(aid), {}).items() if v[0] >= 0.03 and v[2] >= 50 and int(i) in ab.KEY]
@@ -79,12 +83,13 @@ def job(f):
         for aid, ak in augs:
             cand = {x for x in own + PULLS[aid] if x in ab.KEY and x not in path and x not in boots and ab.ROLE.get(x, set()) & ab.DMG}
             cand |= {x for x in OPENED.get(aid, []) if x not in path and x not in boots}
+            if MODE == "wide": cand |= {x for x in LEGEND if x in ab.KEY and x not in path and x not in boots and ab.ROLE.get(x, set()) & want}
             for x in sorted(cand):
                 a0, p0, a1, p1 = d(base + [y], st), d(base + [x], st), d(base + [y], st, ak), d(base + [x], st, ak)
                 if not all((a0, p0, a1, p1)): continue
                 rows.append({"champ": champ, "id": b["id"], "slot": s, "aug": aid, "item": x, "vs": y,
                              "none": round(100 * (p0 / a0 - 1), 1), "with": round(100 * (p1 / a1 - 1), 1),
-                             "pulled": x in PULLS[aid], "own": x in own, **({"opened": True} if x in OPENED.get(aid, []) and x not in own and x not in PULLS[aid] else {})})
+                             "pulled": x in PULLS[aid], "own": x in own, **({"opened": True} if (x in OPENED.get(aid, []) or MODE == "wide") and x not in own and x not in PULLS[aid] else {})})
     return rows
 
 

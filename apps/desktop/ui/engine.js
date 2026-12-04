@@ -120,6 +120,8 @@ var DeepEngine = (() => {
     cardBuyOrder: () => cardBuyOrder,
     classBuild: () => classBuild,
     deadKinds: () => deadKinds,
+    destinyContext: () => destinyContext,
+    destinyFor: () => destinyFor,
     enemyMagic: () => enemyMagic,
     enemyStats: () => enemyStats,
     fillStart: () => fillStart,
@@ -17165,7 +17167,7 @@ var DeepEngine = (() => {
 
   // src/data/augment-opens.json
   var augment_opens_default = {
-    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
+    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out. Critical Healing's entries come from crit_heal_opens.py (the augment's own gain must beat the item's whole lead without it).",
     augments: {
       "1048": {
         annie: {
@@ -17181,6 +17183,125 @@ var DeepEngine = (() => {
           item: 123430,
           slot: 4,
           vs: 6333
+        }
+      },
+      "1118": {
+        bard: {
+          alts: [],
+          gain: 33.58,
+          item: 123430,
+          none: 16.65,
+          shift: 16.93,
+          slot: 2,
+          vs: 3100
+        },
+        ivern: {
+          alts: [],
+          gain: 6.42,
+          item: 123430,
+          none: 1.62,
+          shift: 4.8,
+          slot: 2,
+          vs: 2526
+        },
+        janna: {
+          alts: [],
+          gain: 2.5,
+          item: 123430,
+          none: 0.07,
+          shift: 2.43,
+          slot: 2,
+          vs: 2526
+        },
+        karma: {
+          alts: [],
+          gain: 17.95,
+          item: 123430,
+          none: 5.75,
+          shift: 12.2,
+          slot: 2,
+          vs: 3504
+        },
+        lulu: {
+          alts: [],
+          gain: 21.98,
+          item: 123430,
+          none: 9.6,
+          shift: 12.38,
+          slot: 2,
+          vs: 2526
+        },
+        lux: {
+          alts: [],
+          gain: 3.9,
+          item: 123430,
+          none: 1.77,
+          shift: 2.13,
+          slot: 2,
+          vs: 4645
+        },
+        nami: {
+          alts: [],
+          gain: 53.2,
+          item: 123430,
+          none: 26.48,
+          shift: 26.72,
+          slot: 2,
+          vs: 2526
+        },
+        renata: {
+          alts: [],
+          gain: 23.95,
+          item: 123430,
+          none: 10.5,
+          shift: 13.45,
+          slot: 2,
+          vs: 4005
+        },
+        senna: {
+          alts: [],
+          gain: 13.33,
+          item: 123430,
+          none: 5.62,
+          shift: 7.71,
+          slot: 2,
+          vs: 124011
+        },
+        seraphine: {
+          alts: [],
+          gain: 68.3,
+          item: 123430,
+          none: 32.85,
+          shift: 35.45,
+          slot: 4,
+          vs: 3089
+        },
+        sona: {
+          alts: [],
+          gain: 12.62,
+          item: 123430,
+          none: 5.83,
+          shift: 6.79,
+          slot: 2,
+          vs: 2526
+        },
+        soraka: {
+          alts: [],
+          gain: 15.28,
+          item: 123430,
+          none: 6.75,
+          shift: 8.53,
+          slot: 2,
+          vs: 2526
+        },
+        yuumi: {
+          alts: [],
+          gain: 11.6,
+          item: 123430,
+          none: 3.52,
+          shift: 8.08,
+          slot: 2,
+          vs: 6616
         }
       },
       "1205": {
@@ -23057,7 +23178,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.64";
+  var ENGINE_VERSION = "1.4.69";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -23081,9 +23202,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     nicheBuilds: { source: "data", on: true, why: "A niche build (few players build that style on the champion, but at least 2 of its items with 1,000+ games each win clearly more: above the champion's average by 1.96 standard errors, AramHex 16.22-16.23; tank left out) becomes the plan once you take an augment after which players build that style clearly more than the same champion's players without it (archive, all lobbies, z >= 4). Estimated: win rates are correlational. Nico asked 2026-11-24 (enchanter Orianna)." },
     nicheIntent: { source: "data", on: true, why: "A niche build's trigger augment switches the build alone only when it converts one damage type into the other (ADAPt, escAPADe) or most of its holders across champions switch type (typeSwitchAlone, over 50%); any other trigger needs a second signal: a second trigger of that style, or an item of that style's core you own that the main build doesn't list. Nico 2026-11-30 chose 'Converters or most holders flip' ('Killing time and magic missile on Akshan work effectively the same'; Fiora's gunblade: 'Why would augments besides escapade indicate gunblade'; Hecarim: 'roa and archangel make sense with escapade, but the other augments listed by themselves don't'). Simulator check (research/augment-builds/niche_sim.py, gap shift with vs without each trigger): escAPADe +24.5 on Fiora, +17.7 on Akshan, +9.6 on Hecarim; It's Killing Time +2.1 and Purist - Caster +2.9 on Fiora, Magic Missile +0.4 on Akshan." },
     measuredReplan: { source: "data", on: true, why: "Ethereal Weapon switches to the champion's own on-hit build (+25.9 pts on-hit build share). Only measured switches." },
-    destinyFirst: { source: "data", on: true, why: "AramHex: the champion's best Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path)." },
+    destinyFirst: { source: "data", on: true, why: "The champion's Weapon of Destiny item, made the first legendary; when the path lacks it, it takes the last unbought core place first (2026-11-25: 31 of 172 champions' best Weapon was missing from their path). The item is players' best from real games with the augment (Nico chose the hybrid 2026-12-03, after the simulator's own pick matched real results only about half the time); destinyEnemy may switch it per game." },
+    destinyEnemy: { source: "data", on: true, why: "Weapon of Destiny's item is picked against this game's enemy team (Nico 2026-12-01: 'consider how rankings may shift depending on enemy team like resistances'): the options are the items players also make the champion's Weapon (players' best first, given the top simulated gain plus 0.5 points, so it holds against usual enemies), each scored on its simulated gain plus its change at the enemy shifts the simulator tested (enemy armor +40%/-25%, MR +40%/-25%, Health +30%, damage 0.25 more physical or magic, anti-heal on every enemy), scaled by how far this team is from usual (live armor, MR and Health over usual at their levels and item counts, their damage mix, any anti-heal item) and never past the tested shift. Only shifts that are clear for the champion's class count (2+ standard errors across its champions, 0.5+ points; generic, no champion rules). Estimated." },
     upgradeLabel: { source: "game data", on: true, why: "An 'Upgrade X' augment upgrades X: said on X's line, the order doesn't change." },
-    archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24." },
+    archmageRoute: { source: "kit rule", on: true, why: "AP Ashe with Archmage: Hawkshot and R refresh each other from enough Ability Haste (AramHex's guide; refunds land on abilities on cooldown, Nico chose 2026-11-24). The build reaches that haste first with the fewest of AP Ashe's own items, then the rest by DeepScore; Hawkshot stays at the rank that needs the least haste. Nico asked for it 2026-11-24. Only when the route's items reach that haste (route.reach): Archmage alone needs about 200 haste, more than any AP Ashe build holds, so without loop augments Ashe keeps her own build (Nico 2026-12-03, decision card; the simulator also keeps crit with Archmage)." },
     critCapAhead: { source: "assumption", on: true, why: "With a crit augment taken (It's Critical, Critical Rhythm, Zealot, Jeweled Gauntlet...), critCap looks ahead: live crit plus 25% for each unbought crit item earlier in the path; a crit item that would land at 100%+ gives way to its slot's best non-crit option before it's bought. Simulator (research/breakpoints/aug_breakpoints.py, estimated): with a crit augment a later crit item loses to a non-crit damage item (Axiom Arc, Serylda's, Bloodthirster); archive holders of those augments build the winner more or the loser less in 176 flips vs 53 against (augment-item-shift.json). Nico approved 2026-11-28 (card: 'Ship it, marked estimated'). Stat Anvil crit shards (game.anvilCrit) look ahead the same way (Nico 2026-11-29: adjust the build for crit from augments and/or anvils)." },
     augmentTypeSwitch: { source: "data", on: true, why: "An augment after which players build the other damage type counts as evidence for ownedReplan, like an off-type item: archive, all lobbies, holders who build the other type vs the rate expected from their champions (z >= 4, 15+ holders): Eureka 37/39 vs 16 expected, Marksmage 29/43 vs 14, Witchful Thinking 26/32 vs 13, Wooglet's 17/17 vs 8, Phenomenal Evil, From Downtown, Skilled Sniper to AP; Scopier Weapons to AD (augment-type-switch.json). Correlational: holders may take the augment because they planned the build. Nico asked 2026-11-28 ('can be augment too'). Alone, an augment flips the build only when most holders switched (over 50%: Wooglet's, Eureka, Witchful Thinking, Marksmage, Phenomenal Evil); From Downtown (23/47), Scopier Weapons (10/27) and Skilled Sniper (26/102) count only next to an off-type item you bought (Nico 2026-11-30)." },
     meleeOnly: { source: "kit rule", on: true, why: "Draw Your Sword makes you melee for good (wiki: 'Become melee'), so an item whose headline effect only works on ranged attacks (shop summary 'Ranged attacks...': Runaan's Hurricane's bolts) loses it; not yet bought, it leaves the path like sealedUlt's items. Archive: Draw Your Sword holders build Runaan's 10 pts less (augment-item-shift.json, z under -4). Found by the augment deep review 2026-11-28 (Nico: find what an augment disables)." },
@@ -23121,7 +23243,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Every converter augment has rows since the rules audit (2026-11-29, simNoise bar): Jeweled Gauntlet, ADAPt, EscAPADe, Purist - Caster, No Mana No Problem, Big Shot and Juiced too; adding those seven changed no path, because the holders-build-it-earlier check (augmentItemsEarly) decides first (research/rule-audit/converter_paths.ts). Champions without a simulator row keep the rule as before. Estimated." },
-    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
@@ -23166,7 +23288,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
-    lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
+    lateBuys: { source: "game data", on: true, why: `Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only "players who take the augment buy it earlier" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: "void staff and ldr were recommended early or against teams with little resistances"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list.` },
     penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
     boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
     stackingFirst: { source: "assumption", on: false, why: "Stacking items first while no legendary is finished. Tested: +1.2 ± 1.7 pts, not shown; stays off." },
@@ -23861,6 +23983,48 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var WEAPON_OF_DESTINY = 3081;
   var KING_ME = 1337;
   var ORNN = "ornn";
+  var DESTINY_SHIFTS = [["armor_up", 0.4], ["armor_down", 0.25], ["mr_up", 0.4], ["mr_down", 0.25], ["hp_up", 0.3], ["phys_up", 0.25], ["phys_down", 0.25], ["antiheal", 1]];
+  function destinyContext(game, magicUsual, k) {
+    const cap = (z) => Math.max(0, Math.min(1, z));
+    const enemies = game.enemies ?? [];
+    const at = {};
+    const size = new Map(DESTINY_SHIFTS);
+    const st = enemyStats(enemies, game.level ?? 18);
+    if (st) {
+      const q = [st.got[0] / st.usual[0], st.got[1] / st.usual[1], st.got[2] / st.usual[2]];
+      at.hp_up = cap((q[0] - 1) / size.get("hp_up"));
+      at.armor_up = cap((q[1] - 1) / size.get("armor_up"));
+      at.armor_down = cap((1 - q[1]) / size.get("armor_down"));
+      at.mr_up = cap((q[2] - 1) / size.get("mr_up"));
+      at.mr_down = cap((1 - q[2]) / size.get("mr_down"));
+    }
+    const magic = k ? enemyMagic(k, enemies) : null;
+    if (magic !== null) {
+      at.phys_up = cap((magicUsual - magic) / size.get("phys_up"));
+      at.phys_down = cap((magic - magicUsual) / size.get("phys_down"));
+    }
+    if (enemies.some((e) => e.items.some((i) => ANTI_HEAL.has(base2(i))))) at.antiheal = 1;
+    return at;
+  }
+  function destinyFor(champ, game, taken, k, applied) {
+    const sim = champ?.destinySim;
+    if (!champ || !sim?.options.length || !RULES.destinyFirst.on) return champ;
+    if (!taken.includes(WEAPON_OF_DESTINY) && !(game.offer ?? []).includes(WEAPON_OF_DESTINY)) return champ;
+    const at = RULES.destinyEnemy.on ? destinyContext(game, sim.magic, k) : {};
+    let best = sim.options[0];
+    let top = -Infinity;
+    for (const o of sim.options) {
+      let v = o.gain;
+      for (const [s] of DESTINY_SHIFTS) v += (at[s] ?? 0) * (o.shift?.[s] ?? 0);
+      if (v > top) {
+        top = v;
+        best = o;
+      }
+    }
+    if (best === sim.options[0]) return champ;
+    applied("destinyEnemy");
+    return { ...champ, destiny: best.item };
+  }
   function slotCue(game, taken, path, destiny, k, augName) {
     if (!RULES.slotFirst.on || !k) return null;
     const boots = new Set(k.boots ?? []);
@@ -24349,7 +24513,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       builds: champ.builds?.map((b) => withoutGated(b, gated, rules))
     };
   }
-  function plan({ champ: champ0, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
+  function plan({ champ: champIn, kinds: k, picks, fit, game, taken, lucky, why: whyData, profiles }) {
     let penWhy = "";
     const rules0 = itemRules(k, taken);
     const partsMemo = /* @__PURE__ */ new Map();
@@ -24372,12 +24536,13 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const stacking = game.items.map(base2).find((x) => TEAR_ITEMS.has(x));
     const used = /* @__PURE__ */ new Set();
     const applied = (r) => used.add(r);
+    const champ0 = destinyFor(champIn, game, taken, k, applied);
     shiftTableFor((game.enemies ?? []).filter((e) => (fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? []).some((a) => TANKY.has(a))).length);
     const alt = lucky && !game.items.some((i) => (k?.recipes[ownedId(i)]?.[1] ?? 0) >= 2e3) ? luckyBuild(champ0) : null;
     if (alt) applied("luckyTilt");
     const champ1 = alt && champ0 ? { ...champ0, ...alt, id: champ0.id, builds: champ0.builds, destiny: champ0.destiny } : champ0;
     const arch = RULES.archmageRoute.on && champ0?.archmage && taken.includes(champ0.archmage.augment) ? champ0.archmage : null;
-    const route = arch ? [...arch.routes].filter((r) => r.with.every((a) => taken.includes(a))).sort((x, y) => y.with.length - x.with.length)[0] ?? null : null;
+    const route = arch ? [...arch.routes].filter((r) => r.reach && r.with.every((a) => taken.includes(a))).sort((x, y) => y.with.length - x.with.length)[0] ?? null : null;
     if (route) applied("archmageRoute");
     const champ2 = route && champ1 && arch ? { ...champ1, items: route.items.slice(0, 1 + route.routeLen), rest: route.items.slice(1 + route.routeLen), laterSlots: void 0, skills: arch.skills } : champ1;
     const augSkill = RULES.augmentSkills.on ? champ0?.augmentSkills?.find((a) => taken.includes(a.augment)) : void 0;
@@ -24762,12 +24927,22 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
         if (!o) continue;
         const ids = build.map((it2) => itemId(it2.icon));
-        if ([o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
+        const vsAt = ids.findIndex((i) => ownedId(i) === ownedId(o.vs)), lateAt = ids.indexOf(o.item);
+        const swap = vsAt >= 0 && lateAt > vsAt && !owned.has(o.item) && !owned.has(ids[vsAt]) && !owned.has(ownedId(ids[vsAt]));
+        if (!swap && [o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
         if (!ids.some((i) => ownedId(i) === ownedId(o.vs)) && !owned.has(o.vs) && !owned.has(ownedId(o.vs))) continue;
         const usual = new Set([...champ?.items ?? [], ...champ?.rest ?? []].map((x) => ownedId(itemId(x.icon))));
         const legs = [...owned].filter((i) => BP_FINISHED.has(i) && !bootIds.has(i));
         const off = legs.filter((i) => !usual.has(i));
         if (off.length > legs.length - off.length) continue;
+        if (swap) {
+          const claimed3 = new Set([...rushed, ...converted].map((r) => r.item));
+          if (claimed3.has(build[vsAt]) || must.has(ids[vsAt])) continue;
+          [build[vsAt], build[lateAt]] = [build[lateAt], build[vsAt]];
+          converted.push({ item: build[vsAt], by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+          applied("augmentOpens");
+          continue;
+        }
         const short = (i) => RULES.simKitShort.on && SIM_KIT_SHORT.has(champKey(game.champ)) && !ownIds.has(ownedId(i)) && !taken.some((b) => b !== a && !!CONVERTERS[String(b)]?.on && CONVERTERS[String(b)].items.includes(ownedId(i)));
         if ([o.item, ...o.alts].some(short)) applied("simKitShort");
         const id = [o.item, ...o.alts].find((i) => k.recipes[i] && !short(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((x) => rules.clash(x, i)));
@@ -24885,6 +25060,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
     }
     const timing = [];
+    const softTimed = /* @__PURE__ */ new Set();
+    const hardTimed = (it) => timing.some((t) => t.item === it && !softTimed.has(it));
     const augName = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const front = (idx, because) => {
       if (idx <= 0) {
@@ -24937,7 +25114,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       sorted.forEach((it, i) => {
         if (i < rest0.indexOf(it)) {
           const sh = shiftOf(taken, itemId(it.icon));
-          if (sh.by !== null) timing.push({ item: it, because: `${augName(sh.by)}: players who take it buy this earlier${sh.sure ? "" : " (estimated)"}` });
+          if (sh.by !== null) {
+            timing.push({ item: it, because: `${augName(sh.by)}: players who take it buy this earlier${sh.sure ? "" : " (estimated)"}` });
+            softTimed.add(it);
+          }
         }
       });
       if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
@@ -24963,8 +25143,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       applied("attackSpeedNudge");
     }
     const pathIds0 = new Set([...build.slice(0, coreLen), ...slotRows ? slotRows.map((r) => r.it) : build.slice(coreLen, 6)].map((it) => ownedId(itemId(it.icon))));
+    const beforePen = [...next];
     if (RULES.lateBuys.on && finished < 2 && next.some((it) => LATE_BUYS.has(ownedId(itemId(it.icon))))) {
-      const moved = lateBuyOrder(next, (it) => ownedId(itemId(it.icon)), (it) => bootIds.has(itemId(it.icon)), 2 - finished, (it) => timing.some((t) => t.item === it));
+      const moved = lateBuyOrder(next, (it) => ownedId(itemId(it.icon)), (it) => bootIds.has(itemId(it.icon)), 2 - finished, hardTimed);
       if (moved.some((it, i) => it !== next[i])) {
         next = moved;
         applied("lateBuys");
@@ -24976,7 +25157,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return finished + 1 + next.slice(0, Math.max(0, k2)).filter(isLeg).length;
     };
     const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
+    const penNow = RULES.penSecond.on && finished < 6 && !timing.some((t) => !softTimed.has(t.item)) ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
     if (penNow) {
       const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id);
       const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
@@ -24986,6 +25167,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         penWhy = penNow.why;
       }
     }
+    for (let i = timing.length - 1; i >= 0; i--)
+      if (softTimed.has(timing[i].item) && next.indexOf(timing[i].item) > beforePen.indexOf(timing[i].item)) timing.splice(i, 1);
     const order = new Map(next.map((it, i) => [itemId(it.icon), i]));
     next = next.slice(0, 2);
     let coreItems = build.slice(0, coreLen);
@@ -25123,6 +25306,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const unbought = path.filter((p) => !isOwned(p) && !taken0.has(p));
       const clash = unbought.find((p) => rules.clash(itemId(p.icon), id)) ?? path.find((p) => rules.clash(itemId(p.icon), id));
       if (clash) return clash;
+      if (bootIds.has(id)) {
+        const t1 = path.find((p) => TIER1_BOOTS.has(itemId(p.icon)) && !taken0.has(p));
+        if (t1) return t1;
+      }
       const sub = unbought.find((p) => rules.substitute(itemId(p.icon), id));
       if (sub) {
         applied("substitutes");
@@ -25312,7 +25499,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         applied("fullBuildShop");
       }
     }
-    if (RULES.sellMismatch.on && k && next[0] && !picked.style && !tips.some((t) => t.kind === "sell")) {
+    const sellTipBefore = tips.some((t) => t.kind === "sell");
+    if (RULES.sellMismatch.on && k && next[0] && !picked.style) {
       const pure = (id) => {
         const t = k.items[String(id)] ?? [];
         return t.includes("ad") && !t.includes("ap") ? "ad" : t.includes("ap") && !t.includes("ad") ? "ap" : "";
@@ -25332,7 +25520,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       const cost = k.recipes[itemId(next[0].icon)]?.[1] ?? Infinity;
       if (type && !converts && off.length === 1 && pure(itemId(next[0].icon)) !== pure(off[0]) && !bootIds.has(itemId(next[0].icon))) {
         applied("sellMismatch");
-        if ((game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
+        if (!sellTipBefore && (game.gold ?? 0) + Math.round((k.recipes[off[0]]?.[1] ?? 0) * 0.7) >= cost) {
           tips.push({ rank: 2, kind: "sell", item: off[0], text: `Sell ${k.recipes[off[0]][0]} for ${next[0].name}: it doesn't fit this build.` });
           applied("sellMismatch");
         }
@@ -25377,6 +25565,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (list.some((b) => b.passed)) applied("breakpoints");
       return list;
     })();
+    if (used.has("penSecond") && !path.some((it) => ownedId(itemId(it.icon)) === penNow?.id)) used.delete("penSecond");
     return {
       path: path.map((it) => heldForm(it, game.items, k)),
       // sellMismatch can take an item out of the core

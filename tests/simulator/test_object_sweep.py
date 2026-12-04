@@ -89,10 +89,10 @@ def test_titans_resolve_levels_every_seven_stacks():
     assert e["stack_af_l1"] * 7 == pytest.approx(25, abs=0.01) and e["stack_af_l18"] * 7 == pytest.approx(75, abs=0.01)
 
 
-def test_ethereal_weapon_keeps_the_mayhem_wiki_cooldown():
-    """The data's 1 s (Mayhem wiki) is now written in augment_effects.py, so patch day's rebuild keeps it; kiwi.bin
-    says 1.5 s. Unsettled until a game shows which, so it stays as it was."""
-    assert AUGS["ethereal_weapon"]["effects"]["trig_cd"] == 1
+def test_ethereal_weapon_reads_the_mayhem_cooldown_from_the_game_files():
+    """Settled on main (2026-12-03): Mayhem's own spell (kiwi.bin Augment_ARAM_EtherealWeapon) holds Cooldown 1.5; the
+    tooltip's and wiki's "1 second" is written-out text, not the value. The builder reads it, so a rebuild keeps it."""
+    assert AUGS["ethereal_weapon"]["effects"]["trig_cd"] == 1.5
 
 
 # ---------------------------------------------------------------- the sweep's helpers (offline)

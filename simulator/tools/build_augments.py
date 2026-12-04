@@ -37,9 +37,10 @@ PBE = "--pbe" in sys.argv
 if PBE:
     sys.argv.remove("--pbe")
 OUT = os.path.join(HERE, "..", "data", "pbe" if PBE else "", "augments.json")
-# The PBE file starts from the live one (same augments and hand-written values) the first time.
-LIVE_SOURCE = os.path.join(HERE, "..", "data", "augments.json")
-SOURCE = OUT if os.path.exists(OUT) else LIVE_SOURCE
+# Both builds start from the live file, so the PBE file shares every hand-written value with live and the two differ
+# only where the game data does. (The PBE build used to start from the previous PBE file, so a value fixed by hand on
+# live, such as Ethereal Weapon's cooldown, stayed stale on PBE and showed up as a fake patch change.)
+SOURCE = os.path.join(HERE, "..", "data", "augments.json")
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "deeparam-sim", "pbe" if PBE else "")
 
 CDRAGON = "https://raw.communitydragon.org/" + ("pbe" if PBE else "latest")
@@ -429,19 +430,7 @@ def main():
 
     with open(SOURCE) as f:
         doc = json.load(f)
-    if PBE:
-        # The PBE keeps the live file's shape: an effect renamed or added on live (Goliath's adaptive_amp became
-        # adaptive_amp_total) would otherwise stay stale in data/pbe/ and stop the build at the MAPPING check. The
-        # mapped values are re-read from the PBE's own files below; hand-written ones come from live, as on day one.
-        with open(LIVE_SOURCE) as f:
-            live = json.load(f)["augments"]
-        for key, aug in doc["augments"].items():
-            if key in MAPPING and key in live:
-                for group in ("stats", "effects"):
-                    if group in live[key]:
-                        aug[group] = dict(live[key][group])
-                    else:
-                        aug.pop(group, None)
+
 
     changes, unmapped = [], []
     for key, aug in list(doc["augments"].items()):

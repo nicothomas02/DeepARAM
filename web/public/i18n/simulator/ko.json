@@ -302,5 +302,15 @@
  "Use Performance mode": "성능 모드 사용",
  "Close": "닫기",
  "Wins this simulated fight": "이 시뮬레이션 전투 승리",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "이 빌드들 간의 시뮬레이션 한타 한 번이며, 게임 결과 예측이 아닙니다. 실제 게임은 훨씬 많은 요소로 결정됩니다."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "이 빌드들 간의 시뮬레이션 한타 한 번이며, 게임 결과 예측이 아닙니다. 실제 게임은 훨씬 많은 요소로 결정됩니다.",
+ "Your team wins": "우리 팀 승리",
+ "Simple": "단순",
+ "Simple fight": "단순 전투",
+ "Simple fight: every realism factor is off.": "단순 전투: 모든 현실성 요소가 꺼져 있습니다.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "모든 현실성 요소를 끈 단순 계산입니다. 예를 들어 아이템 타이밍이 완벽합니다(존야를 정확히 치명타 순간에 사용). 순수 수치 비교에 가장 좋습니다.",
+ "STASIS": "경직",
+ "INVULNERABLE": "무적",
+ "UNTARGETABLE": "대상 지정 불가",
+ "INVISIBLE": "투명",
+ "CAMOUFLAGED": "위장"
 }

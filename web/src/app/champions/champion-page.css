@@ -1072,6 +1072,14 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 .cp-pair .cp-name {
   overflow-wrap: normal;
 }
+/* Why the pair works: always its own line under both names (phones' rows don't wrap, so it ran over the names). */
+.cp-pair-why {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.cp-what:has(> .cp-pair-why) {
+  flex-wrap: wrap;
+}
 @media (max-width: 560px) {
   .cp-pair {
     flex-direction: column;

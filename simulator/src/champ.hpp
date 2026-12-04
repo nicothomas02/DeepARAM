@@ -58,6 +58,38 @@ struct Geometry {
     Move move = Move::None;
 };
 
+// Who can target or hit a unit while an ability's state lasts (data/targetability.json, built by
+// tools/build_targetability.py from the League wiki's rules and the champion bins). Untargetable: nothing new can
+// target or hit it, damage over time goes on, and targeted missiles already flying at it are destroyed unless
+// keepsMissiles. Stasis: untargetable and invulnerable, and it can't act. Invulnerable: no damage, but still a target.
+// Invisible: attacks and targeted spells can't be started on it, skillshots and areas still hit it. Camouflage: as
+// invisible, except to enemy champions within detect.
+enum class VeilKind { None, Untargetable, Stasis, Invulnerable, Invisible, Camouflage };
+struct Veil {
+    VeilKind kind = VeilKind::None;
+    double duration = 0;
+    bool fromCc = false;        // lasts as long as the ability's crowd control (Poppy R's knockback)
+    double delay = 0;           // seconds from its start point until it's on (Taric R's star, Rengar R's fade)
+    bool castStart = false;     // counts from the start of the cast time, else from when the cast is done
+    bool acts = true;           // false: no attacks or casts while it lasts
+    bool onHit = false;         // on the enemies the ability hits, not the caster
+    bool keepsMissiles = false; // targeted missiles already flying at it still land
+    enum class Use { Cast, Low, LowSelf } use = Use::Cast;  // Low: held for the low-Health press (like Zhonya's);
+                                                            // LowSelf: also self-cast for it at that press if ready
+    double detect = 0;          // camouflage: seen by enemy champions this close
+    bool breaksAtStart = true;  // stealth: an attack breaks it at the start of its wind-up (else at the end)
+    std::string keep;           // stealth: slots whose casts don't break it
+    double regain = 0;          // stealth that comes back this long after the last attack or cast...
+    double window = 0;          // ...while this window from the cast lasts (or, with during, the window it needs)
+    char during = 0;            // only when cast within window seconds of this slot's cast (Vayne: Tumble in Final Hour)
+    bool zone = false;          // only while standing in the line the cast drew (Viego's Mist)
+    double inside = 0;          // untargetable only to enemies farther than this from you (Gwen's Mist)
+    bool on() const { return kind != VeilKind::None; }
+    bool stealth() const { return kind == VeilKind::Invisible || kind == VeilKind::Camouflage; }
+    bool untargetable() const { return kind == VeilKind::Untargetable || kind == VeilKind::Stasis; }
+    bool invulnerable() const { return kind == VeilKind::Invulnerable || kind == VeilKind::Stasis; }
+};
+
 struct Ability {
     char slot = 'Q';
     std::string name;
@@ -133,6 +165,7 @@ struct Ability {
     Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
     double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
+    double critPartial = 0;  // its hits deal this much more when the attack crits (Garen Q: ~6.5%, a known League bug)
     double invuln = 0;
     double refund = 0;
     double critRefund = 0;      // seconds off its cooldown whenever an attack crits (Tryndamere E)
@@ -160,6 +193,8 @@ struct Ability {
     // even step a second over debuffRamp seconds (Trundle R: 20% on cast, +5% a second to 40% at 4 s).
     // debuffArmorFlat/debuffMrFlat: a flat reduction (Rengar R, Corki E), taken off before the shares.
     double debuffDuration = 0, debuffMr = 0, debuffArmor = 0, debuffAmp = 0, debuffUpfront = 1, debuffRamp = 0, debuffArmorFlat = 0, debuffMrFlat = 0;
+    // debuffAsCut: the targets attack this share slower (Malphite E); debuffWeak: they deal this share less damage.
+    double debuffAsCut = 0, debuffWeak = 0;
     bool debuffOwnHits = false, debuffAmpTrue = true;
     // Sett's Grit: the ability spends the damage taken lately (each part fading by gritDecay a
     // second after gritHold seconds, at most gritCap of max Health) for a shield of that much and
@@ -209,6 +244,7 @@ struct Ability {
     double petAround = 0, petSustain = 0;
     Bag petHeal;
     std::vector<Hit> hits;
+    Veil veil;  // its untargetability, stasis, invulnerability or stealth (data/targetability.json)
     // Versions of this ability the kit swaps in mid-fight: Hwei's three spells per slot, Aphelios' weapons.
     std::vector<Ability> variants;
 };
@@ -228,6 +264,14 @@ struct Passive {
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
+    // Known League bugs (wiki, live 26.23; data/known_bugs.json): the passive's hit crits on its target at this
+    // multiplier instead of the usual one (Sylas' Petricite Burst: 175% rather than 200%, items' crit damage on
+    // top), and its empowered attack applies on-hit effects to the target this many extra times (Galio's
+    // Colossal Smash: twice in all).
+    double critMult = 0;
+    int onHitExtra = 0;
+    bool ownInstance = false;  // on an attack, a damage instance of its own: Black Cleaver's Carve stacks again in the
+                               // same frame (Qiyana's Royal Privilege: a bug; Senna's Relic Cannon; League wiki)
     std::vector<Hit> hits;
 };
 
@@ -253,6 +297,7 @@ struct ChampionKit {
     // reviveFrac of max Health. deathNeedsR: only while the ultimate is ready (it's used up).
     double deathAct = 0, reviveFrac = 0, reviveDelay = 0, deathChance = 1;
     bool deathNeedsR = false;
+    bool reviveUntargetable = false;  // while down to revive it's also untargetable (targetability.json "revives")
     // While acting on after death (Sion's Glory in Death): fixed attack speed, on-hit damage from the
     // target's max Health, and whether abilities can still be cast.
     double deathAs = 0, deathOnhitMaxHp = 0;
@@ -383,6 +428,17 @@ struct Rules {
     // second over its Health left) instead of spreading by who soaks damage in real games; access stays from the soak
     // shares (weight = soak^(1-focus) x value^focus).
     double teamFocus = 0;  // teamCareCc: the crowd-control part alone (-1: same as teamCare)
+    // The game minute a typical Mayhem player reaches each level (index 0 = level 1; real games, archive median),
+    // for items whose stacks come with time (Rod of Ages). Empty: those stacks are full.
+    std::vector<double> levelMinutes;
+    double minuteAt(int level) const {
+        if (levelMinutes.empty()) return 1e9;
+        return levelMinutes[static_cast<size_t>(std::clamp(level, 1, static_cast<int>(levelMinutes.size())) - 1)];
+    }
+    // teamPeel (0-1): the share of the damage aimed at a team's carries (marksmen and mages) that its peel champions
+    // (teamPeelIds: model key team_peel_champions, Nico's list 2026-12-01) take instead while one of them is up.
+    double teamPeel = 0;
+    std::vector<std::string> teamPeelIds;
 };
 
 struct OptimizerSettings {

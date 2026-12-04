@@ -2,7 +2,7 @@
  "meta": {
   "game_version": "16.23",
   "notes": [
-   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem over ARAM over base) read from it."
+   "stats: the game's item bin on this patch (verified). effects: data/item_effects.json (passives; approx unless confidence says otherwise), with values the item bin holds (Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."
   ]
  },
  "items": {
@@ -610,8 +610,12 @@
     "ad": 80,
     "lifesteal": 0.15
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "overheal_shield_b1": 165,
+    "overheal_shield_b18": 315
+   },
+   "confidence": "likely",
+   "note": "Ichorshield: life steal's healing past full Health becomes a lasting shield (165, +15 a level from 9). Only overheal in the fight counts: a shield carried in from before the fight isn't assumed"
   },
   "manamune": {
    "id": 3004,
@@ -1061,7 +1065,8 @@
     "lethality": 15
    },
    "effects": {},
-   "confidence": "verified"
+   "confidence": "verified",
+   "note": "Shield Reaver cuts enemies' shields, and the fight model gives enemies no shields, so it adds nothing here"
   },
   "seryldas": {
    "id": 6694,
@@ -1077,8 +1082,12 @@
     "ah": 15,
     "armor_pen": 0.35
    },
-   "effects": {},
-   "confidence": "verified",
+   "effects": {
+    "low_hp_slow": 0.3,
+    "low_hp_slow_duration": 1,
+    "low_hp_slow_below": 0.5
+   },
+   "confidence": "likely",
    "groups": [
     "LastWhisper"
    ]
@@ -1278,7 +1287,7 @@
     "hp": 300
    },
    "effects": {
-    "burn_max_hp": 0.018,
+    "burn_max_hp": 0.02,
     "burn_duration": 3,
     "ramp_amp_per_s": 0.02,
     "ramp_amp_max": 0.06
@@ -1659,8 +1668,19 @@
     "hp": 350,
     "mana": 500
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "timed_every": 40,
+    "timed_max": 10,
+    "timed_hp": 10,
+    "timed_mana": 30,
+    "timed_ap": 3,
+    "timed_from_minute": 4.0,
+    "eternity_mana_taken": 0.1,
+    "eternity_heal_spent": 0.25,
+    "eternity_heal_cap": 20
+   },
+   "confidence": "likely",
+   "note": "Timeless stacks from minute 4 (real games: it is the first finished Legendary in 505 of 604 archived builds, and the first comes at minute 4.0), one every 40 s (ARAM value), full by about level 13. The extra level at full stacks isn't modeled (nothing at level 18, the cap). Eternity: mana from champion damage taken, a heal per cast from mana spent (toggles' per-second drain not counted)"
   },
   "sunfire": {
    "id": 3068,
@@ -1776,8 +1796,15 @@
     "hp": 350,
     "armor": 75
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "crit_taken_cut": 0.3,
+    "active_slow": 0.7,
+    "active_slow_duration": 2,
+    "active_radius": 500,
+    "active_cd": 60
+   },
+   "confidence": "likely",
+   "note": "Resilience: enemies' critical strikes deal 30% less (each enemy's crit share from its build's crit chance, on its attacks' share of its damage). Humility is used once an enemy is within 500"
   },
   "dead_mans": {
    "id": 3742,
@@ -1924,8 +1951,12 @@
     "ah": 20,
     "mana": 400
    },
-   "effects": {},
-   "confidence": "verified"
+   "effects": {
+    "aura_as_slow": 0.2,
+    "aura_as_slow_radius": 700
+   },
+   "confidence": "likely",
+   "note": "Winter's Caress: enemies within 700 attack 20% slower, which cuts the attack part of their damage (their attacks' share: the part their abilities don't deal, at most their physical share)"
   },
   "abyssal_mask": {
    "id": 8020,

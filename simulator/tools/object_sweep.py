@@ -4,7 +4,7 @@
 For each object it compares what the Simulator uses (data/items.json, data/augments.json, and where each value comes
 from: tools/build_items.py BIN_EFFECTS, tools/build_augments.py MAPPING, tools/augment_effects.py SPEC) with:
 
-  game files  the item bin (stats, DataValues with the ARAM and Mayhem (Kiwi) overrides, calculations, unique
+  game files  the item bin (stats, DataValues with the Mayhem (Kiwi) overrides (regular ARAM's don't apply), calculations, unique
               groups) and kiwi.bin (each augment spell's DataValues and calculations), plus the client's own text
               (data/text_watch.json: item descriptions with numbers, augment tooltips with @Placeholders@)
   wiki        Module:ItemData/data (stats, unique limits, passive text) and Module:MayhemAugmentData/data
@@ -12,7 +12,7 @@ from: tools/build_items.py BIN_EFFECTS, tools/build_augments.py MAPPING, tools/a
 
 Checks (severity in brackets; "high" and "medium" make an object not clean):
   stat_vs_bin          [high]   an item stat the Simulator uses differs from the item bin
-  mode_value_unread    [high]   the bin changes a value for ARAM/Mayhem that the Simulator never reads, and the
+  mode_value_unread    [high]   the bin changes a value for Mayhem that the Simulator never reads, and the
                                 Simulator models that part of the item (a hand value or an effect of that family)
   hand_unsourced       [high]   a hand-written amount (not a rule code) found in no game-file value, client text or
                                 wiki text, and no note explains it as an assumption
@@ -370,7 +370,7 @@ def item_findings(key, item, hand, b, wiki, client_text, partner_groups):
         else:
             out.append(("hand_unsourced", f"{k} = {v}: no game-file value, client text or wiki number"))
 
-    # Mayhem/ARAM overrides the Simulator doesn't read
+    # Mayhem (Kiwi) overrides the Simulator doesn't read
     families = {re.sub(r"_(l1|l18|b1|b18)$", "", k.split("~")[0]).split("_")[0] for k in item["effects"]}
     for n, v in mode_vals.items():
         if n in read_dv:
@@ -382,7 +382,7 @@ def item_findings(key, item, hand, b, wiki, client_text, partner_groups):
         hit = any(f and f in fam for f in families) or ("cooldown" in fam and any(
             k.endswith("_cd") for k in item["effects"]))
         sev = "mode_value_unread" if hit else "wiki_number_unmatched"
-        out.append((sev, f"{n}: {before} -> {round(v, 4)} in ARAM/Mayhem, not read by the Simulator"
+        out.append((sev, f"{n}: {before} -> {round(v, 4)} in Mayhem, not read by the Simulator"
                          + ("" if hit else " (that part isn't modeled)")))
 
     # passives with numbers but no effect at all

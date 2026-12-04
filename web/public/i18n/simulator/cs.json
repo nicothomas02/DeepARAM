@@ -302,5 +302,15 @@
  "Use Performance mode": "Použít režim výkonu",
  "Close": "Zavřít",
  "Wins this simulated fight": "Vyhrává tento simulovaný boj",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Jeden simulovaný týmový boj mezi těmito buildy, ne předpověď hry: skutečné hry rozhoduje mnohem víc."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Jeden simulovaný týmový boj mezi těmito buildy, ne předpověď hry: skutečné hry rozhoduje mnohem víc.",
+ "Your team wins": "Tvůj tým vyhrává",
+ "Simple": "Jednoduchý",
+ "Simple fight": "Jednoduchý souboj",
+ "Simple fight: every realism factor is off.": "Jednoduchý souboj: všechny faktory realismu jsou vypnuté.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Prostý výpočet se všemi faktory realismu vypnutými, například dokonalé načasování předmětů (Zhonya přesně na smrtící zásah). Nejlepší pro porovnání surových čísel.",
+ "STASIS": "STÁZE",
+ "INVULNERABLE": "NEZRANITELNÝ",
+ "UNTARGETABLE": "NELZE ZACÍLIT",
+ "INVISIBLE": "NEVIDITELNÝ",
+ "CAMOUFLAGED": "MASKOVANÝ"
 }

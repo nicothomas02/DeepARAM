@@ -302,5 +302,15 @@
  "Use Performance mode": "Включить режим производительности",
  "Close": "Закрыть",
  "Wins this simulated fight": "Побеждает в этом симулированном бою",
- "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Один симулированный командный бой между этими сборками, а не прогноз игры: исход настоящих игр зависит от гораздо большего."
+ "One simulated teamfight between these builds, not a prediction of the game: real games turn on much more.": "Один симулированный командный бой между этими сборками, а не прогноз игры: исход настоящих игр зависит от гораздо большего.",
+ "Your team wins": "Ваша команда побеждает",
+ "Simple": "Простой",
+ "Simple fight": "Простой бой",
+ "Simple fight: every realism factor is off.": "Простой бой: все факторы реализма отключены.",
+ "Plain calculation with every realism factor off, such as perfect item timing (Zhonya's on the exact killing hit). Best for comparing raw numbers.": "Чистый расчёт без факторов реализма, например идеальный тайминг предметов (Жонья ровно на смертельный удар). Лучше всего для сравнения чистых цифр.",
+ "STASIS": "СТАЗИС",
+ "INVULNERABLE": "НЕУЯЗВИМ",
+ "UNTARGETABLE": "НЕВОЗМОЖНО ВЫБРАТЬ ЦЕЛЬЮ",
+ "INVISIBLE": "НЕВИДИМ",
+ "CAMOUFLAGED": "ЗАМАСКИРОВАН"
 }

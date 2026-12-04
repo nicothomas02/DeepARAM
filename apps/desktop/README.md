@@ -42,3 +42,26 @@ Icons are generated from `app-icon.png` with `npm run icons`.
 - **Flatpak** (`flatpak/`): app id `com.deeparam.DeepARAM` on the GNOME runtime. It repackages the .deb, so CI builds a `.flatpak` bundle you install with `flatpak install --user DeepARAM.flatpak`. Steps to build it yourself are at the top of `flatpak/com.deeparam.DeepARAM.yml`. Putting it on Flathub would need a build from source with vendored crates and Nico's go-ahead.
 
 The Linux builds are x86_64 only for now.
+
+## Screen checks (catching small UI problems)
+
+Nico 2026-12-03: catch UI that doesn't make sense without him pointing it out. `ui/ui-checks.js` reads a screen the way a
+player does (visible text and icons only, never hover titles) and reports parts that disagree (two cards saying Take, a
+line naming another card than the badges, a ringed item that's already owned, "Buy now" with nothing ringed), junk
+values ("NaN", "#3172"), empty cards, numbers on the public app's augment cards, text that's cut off or drawn over other
+text, and possible readability issues (small or faint text, long lines to read in a game). Errors fail; warnings and
+possible issues ("flag", false positives welcome) go on a list for review. The app never loads it.
+
+Nico's verdicts (2026-12-04), now rules the checks follow: near-even augment cards show "≈" instead of their numbers
+(a Take on a lower visible number than a card it doesn't take is an error for the pretend player); the in-game reroll
+line reads "Reroll marked → take X" (a card's name counts as one word); 9-10px short labels are fine.
+
+- Every pull request: `web/tests/e2e/companion-ui.spec.ts` plays 22 champions through all four augment rounds in the
+  companion window's own size, as a pretend player who rerolls what the screen marks Reroll, takes what it marks Take
+  and buys the ringed item. Possible issues: the `ui-flags` artifact of the Tests run.
+- After Nico's games: `tools/ui-review.mjs` plays each recorded game (the replay window's recordings) back into the
+  page, saves a picture at every offer, pick, buy, death and the review, runs the checks, and compares the pretend
+  player's reading with what the app meant (`shown.jsonl`). Output: `%LOCALAPPDATA%\DeepARAM\ui-review\<game>\`
+  (`review.json`, `player.md`, pictures) and `flags.jsonl`. It refuses to run while League is open, re-checks between
+  games, and runs at below-normal priority: never in a game. `--site` does the live site's main pages at desktop and
+  phone size for the weekly fresh-eyes pass.

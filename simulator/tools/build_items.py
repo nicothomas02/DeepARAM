@@ -6,7 +6,9 @@ CommunityDragon's latest/ (never pbe/):
   - v1/items.json (the client's item list): names and total gold cost.
   - game/items.cdtb.bin.json (the item bin): each item's stats (mFlat*Mod,
     mPercent*Mod, ...) and its passive numbers (mDataValues), with Riot's own
-    per-mode DataValuesModeOverride applied, ARAM first and Mayhem (Kiwi) on top.
+    per-mode DataValuesModeOverride for Mayhem (Kiwi) applied. Regular ARAM's
+    overrides are NOT applied: Mayhem is its own game mode ("Kiwi") and doesn't
+    inherit them (see MODE_LAYERS).
 
 data/item_effects.json is hand-written: which items exist, their roles and their
 passives as effect keys. Where an effect key maps to a DataValue in the bin
@@ -40,8 +42,12 @@ CONTENT_METADATA = CDRAGON + "/content-metadata.json"
 ITEM_LIST = CDRAGON + "/plugins/rcp-be-lol-game-data/global/default/v1/items.json"
 ITEM_BIN = CDRAGON + "/game/items.cdtb.bin.json"
 
-# Mode layers in Riot's DataValuesModeOverride, applied in order (Kiwi = Mayhem).
-MODE_LAYERS = ("ARAM", "Kiwi")
+# Mode layers in Riot's DataValuesModeOverride, applied in order (Kiwi = Mayhem). Only Kiwi: the game looks
+# overrides up by the mode's own name, so regular ARAM's don't reach Mayhem. Riot copies the ARAM value into
+# Kiwi wherever Mayhem should have it too (36 of the 43 item values both modes override, 16.23), and where only
+# ARAM is overridden Mayhem plays the base value: Heartsteel's permanent health is 10% in Mayhem (the wiki's
+# ARAM: Mayhem page) though ARAM's override is 5%. Checked by tests/simulator/test_mode_values.py.
+MODE_LAYERS = ("Kiwi",)
 
 # items.json stat key <- item bin field. Percent fields are already fractions.
 BIN_STATS = {
@@ -280,6 +286,15 @@ BIN_EFFECTS = {
     "gunblade": {"active_cd": dv("Cooldown")},
     "hexdrinker": {"lifeline_threshold": dv("LowHealthThreshold"), "lifeline_duration": dv("ShieldLifetime")},
     "iceborn": {"spellblade_base_ad": dv("SpellbladeMultiplier"), "spellblade_cd": dv("SpellbladeCooldown")},
+    "rod_of_ages": {"timed_every": dv("SecondsPerStack"), "timed_max": dv("MaxStacks"), "timed_hp": dv("HealthPerStack"),
+                    "timed_mana": dv("ManaPerStack"), "timed_ap": dv("APPerStack"), "eternity_mana_taken": dv("EternityManaRestore"),
+                    "eternity_heal_spent": dv("EternityHealthRestore"), "eternity_heal_cap": dv("EternityMaxHealPerCast")},
+    "randuins": {"crit_taken_cut": dv("PercentCritDamageReduction"), "active_slow": dv("SlowAmount"),
+                 "active_slow_duration": dv("SlowDuration"), "active_radius": dv("Radius"), "active_cd": dv("Cooldown")},
+    "bloodthirster": {"overheal_shield_b1": calc_level_breakpoint("OvershieldCalc", 1),
+                      "overheal_shield_b18": calc_level_breakpoint("OvershieldCalc", 18)},
+    "seryldas": {"low_hp_slow": dv("SlowAmount"), "low_hp_slow_duration": dv("SlowDuration"), "low_hp_slow_below": dv("SlowThreshold")},
+    "frozen_heart": {"aura_as_slow": dv("ASPDSlow", -1.0), "aura_as_slow_radius": dv("AuraRadius")},
 }
 
 
@@ -414,7 +429,7 @@ def main():
     doc = {"meta": {"game_version": version,
                     "notes": ["stats: the game's item bin on this patch (verified). effects: data/item_effects.json "
                               "(passives; approx unless confidence says otherwise), with values the item bin holds "
-                              "(Mayhem over ARAM over base) read from it."]},
+                              "(Mayhem's own override over base; regular ARAM's overrides don't apply) read from it."]},
            "items": out}
     path = os.path.join(OUT_DIR, "items.json")
     with open(path, "w", encoding="utf-8") as f:
