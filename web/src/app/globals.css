@@ -2110,6 +2110,16 @@ html[data-device="mobile"] .admin-bar {
 }
 html[data-device="mobile"] .app-btn,
 html[data-device="mobile"] .hero-app { display: none; }
+/* Inside the desktop app (its page script sets data-app on <html>): nothing asks to download the app
+   (Nico 2026-12-04: the app still showed "Get the app"). */
+html[data-app] .app-btn,
+html[data-app] .hero-app,
+html[data-app] .get-app { display: none; }
+/* The app window: a slim scroll bar in the page's colours instead of the wide system one. */
+html[data-app] {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
 
 .theme-toggle {
   display: flex;
