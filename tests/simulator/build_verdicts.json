@@ -718,8 +718,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -27.9,
-  "se": 0.97,
+  "margin": -25.0,
+  "se": 0.94,
   "seeds": [
    7,
    8,
@@ -761,8 +761,8 @@
     [
      3006,
      6698,
-     3153,
      6675,
+     3153,
      3031,
      3036
     ]
@@ -771,8 +771,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 12.5,
-  "se": 0.78,
+  "margin": 14.2,
+  "se": 0.75,
   "seeds": [
    7,
    8,
@@ -2531,8 +2531,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -69.8,
-  "se": 0.27,
+  "margin": -69.5,
+  "se": 0.05,
   "seeds": [
    7,
    8,
@@ -2547,10 +2547,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2576,8 +2576,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2587,8 +2587,8 @@
   "role": "marksman",
   "augment": "adapt",
   "winner": "alt",
-  "margin": 7.1,
-  "se": 0.72,
+  "margin": 8.0,
+  "se": 0.79,
   "seeds": [
    7,
    8,
@@ -2603,10 +2603,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2632,8 +2632,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2643,8 +2643,8 @@
   "role": "marksman",
   "augment": "big_shot",
   "winner": "main",
-  "margin": -5.6,
-  "se": 0.84,
+  "margin": -3.2,
+  "se": 1.21,
   "seeds": [
    7,
    8,
@@ -2659,10 +2659,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2688,8 +2688,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2699,8 +2699,8 @@
   "role": "marksman",
   "augment": "double_tap",
   "winner": "alt",
-  "margin": 8.4,
-  "se": 0.66,
+  "margin": 9.0,
+  "se": 0.16,
   "seeds": [
    7,
    8,
@@ -2709,23 +2709,23 @@
   ]
  },
  {
-  "id": "Twitch:crit-vs-lethality best:escapade",
+  "id": "Twitch:crit-vs-lethality best:gift_of_the_drowned",
   "objects": {
    "champions": [
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
     "yuntal"
    ],
    "augments": [
-    "escapade"
+    "gift_of_the_drowned"
    ]
   },
   "builds": {
@@ -2744,8 +2744,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2753,10 +2753,10 @@
    ]
   },
   "role": "marksman",
-  "augment": "escapade",
-  "winner": "main",
-  "margin": -1.3,
-  "se": 0.61,
+  "augment": "gift_of_the_drowned",
+  "winner": "alt",
+  "margin": 5.1,
+  "se": 0.7,
   "seeds": [
    7,
    8,
@@ -2771,10 +2771,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2800,8 +2800,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2811,8 +2811,8 @@
   "role": "marksman",
   "augment": "its_critical",
   "winner": "alt",
-  "margin": 4.3,
-  "se": 0.31,
+  "margin": 8.7,
+  "se": 1.13,
   "seeds": [
    7,
    8,
@@ -2827,10 +2827,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2856,8 +2856,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2867,8 +2867,64 @@
   "role": "marksman",
   "augment": "jeweled_gauntlet",
   "winner": "alt",
-  "margin": 3.7,
-  "se": 0.85,
+  "margin": 8.1,
+  "se": 0.48,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Twitch:crit-vs-lethality best:juiced",
+  "objects": {
+   "champions": [
+    "Twitch"
+   ],
+   "items": [
+    "berserkers",
+    "botrk",
+    "collector",
+    "edge_of_night",
+    "infinity_edge",
+    "lord_dominiks",
+    "runaans",
+    "yuntal"
+   ],
+   "augments": [
+    "juiced"
+   ]
+  },
+  "builds": {
+   "main": [
+    "crit",
+    [
+     3006,
+     3031,
+     3085,
+     3153,
+     6676,
+     3036
+    ]
+   ],
+   "alt": [
+    "lethality best",
+    [
+     3006,
+     3032,
+     3814,
+     3153,
+     3085,
+     3036
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "juiced",
+  "winner": "alt",
+  "margin": 2.1,
+  "se": 0.98,
   "seeds": [
    7,
    8,
@@ -2883,10 +2939,10 @@
     "Twitch"
    ],
    "items": [
-    "axiom_arc",
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "infinity_edge",
     "lord_dominiks",
     "runaans",
@@ -2912,8 +2968,8 @@
     "lethality best",
     [
      3006,
-     6696,
      3032,
+     3814,
      3153,
      3085,
      3036
@@ -2923,8 +2979,8 @@
   "role": "marksman",
   "augment": "tickle_monster",
   "winner": "main",
-  "margin": -5.5,
-  "se": 0.54,
+  "margin": -7.2,
+  "se": 0.6,
   "seeds": [
    7,
    8,
@@ -6442,7 +6498,7 @@
   ]
  },
  {
-  "id": "Vayne:crit-vs-onhit:big_shot",
+  "id": "Vayne:crit-vs-onhit:none",
   "objects": {
    "champions": [
     "Vayne"
@@ -6459,9 +6515,7 @@
     "terminus",
     "wits_end"
    ],
-   "augments": [
-    "big_shot"
-   ]
+   "augments": []
   },
   "builds": {
    "main": [
@@ -6488,126 +6542,10 @@
    ]
   },
   "role": "marksman",
-  "augment": "big_shot",
+  "augment": null,
   "winner": "main",
-  "margin": -37.2,
-  "se": 0.73,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Vayne:crit-vs-onhit:double_tap",
-  "objects": {
-   "champions": [
-    "Vayne"
-   ],
-   "items": [
-    "berserkers",
-    "botrk",
-    "collector",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "kraken",
-    "lord_dominiks",
-    "rageblade",
-    "terminus",
-    "wits_end"
-   ],
-   "augments": [
-    "double_tap"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3153,
-     2512,
-     3031,
-     6676,
-     3036
-    ]
-   ],
-   "alt": [
-    "onhit",
-    [
-     3006,
-     3153,
-     3124,
-     3302,
-     6672,
-     3091
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "double_tap",
-  "winner": "main",
-  "margin": -12.0,
-  "se": 0.96,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Vayne:crit-vs-onhit:gift_of_the_drowned",
-  "objects": {
-   "champions": [
-    "Vayne"
-   ],
-   "items": [
-    "berserkers",
-    "botrk",
-    "collector",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "kraken",
-    "lord_dominiks",
-    "rageblade",
-    "terminus",
-    "wits_end"
-   ],
-   "augments": [
-    "gift_of_the_drowned"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3153,
-     2512,
-     3031,
-     6676,
-     3036
-    ]
-   ],
-   "alt": [
-    "onhit",
-    [
-     3006,
-     3153,
-     3124,
-     3302,
-     6672,
-     3091
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "gift_of_the_drowned",
-  "winner": "main",
-  "margin": -3.6,
-  "se": 1.49,
+  "margin": -9.5,
+  "se": 0.99,
   "seeds": [
    7,
    8,
@@ -6664,8 +6602,8 @@
   "role": "marksman",
   "augment": "tickle_monster",
   "winner": "alt",
-  "margin": 2.6,
-  "se": 1.29,
+  "margin": 8.7,
+  "se": 0.79,
   "seeds": [
    7,
    8,
@@ -6719,8 +6657,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 16.1,
-  "se": 2.33,
+  "margin": 3.4,
+  "se": 0.87,
   "seeds": [
    7,
    8,
@@ -6776,8 +6714,8 @@
   "role": "marksman",
   "augment": "big_shot",
   "winner": "main",
-  "margin": -5.5,
-  "se": 1.51,
+  "margin": -19.3,
+  "se": 0.75,
   "seeds": [
    7,
    8,
@@ -6833,8 +6771,64 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -52.0,
-  "se": 0.68,
+  "margin": -48.3,
+  "se": 0.24,
+  "seeds": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ {
+  "id": "Vayne:crit-vs-lethality best:big_shot",
+  "objects": {
+   "champions": [
+    "Vayne"
+   ],
+   "items": [
+    "berserkers",
+    "botrk",
+    "collector",
+    "edge_of_night",
+    "fiendhunter_bolts",
+    "infinity_edge",
+    "lord_dominiks",
+    "yuntal"
+   ],
+   "augments": [
+    "big_shot"
+   ]
+  },
+  "builds": {
+   "main": [
+    "crit",
+    [
+     3006,
+     3153,
+     2512,
+     3031,
+     6676,
+     3036
+    ]
+   ],
+   "alt": [
+    "lethality best",
+    [
+     3006,
+     3032,
+     3036,
+     3031,
+     3153,
+     3814
+    ]
+   ]
+  },
+  "role": "marksman",
+  "augment": "big_shot",
+  "winner": "main",
+  "margin": -3.8,
+  "se": 0.66,
   "seeds": [
    7,
    8,
@@ -6852,10 +6846,10 @@
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "fiendhunter_bolts",
     "infinity_edge",
     "lord_dominiks",
-    "umbral_glaive",
     "yuntal"
    ],
    "augments": [
@@ -6878,75 +6872,19 @@
     "lethality best",
     [
      3006,
-     3031,
      3032,
-     3179,
      3036,
-     3153
+     3031,
+     3153,
+     3814
     ]
    ]
   },
   "role": "marksman",
   "augment": "double_tap",
   "winner": "alt",
-  "margin": 9.8,
-  "se": 1.28,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Vayne:crit-vs-lethality best:escapade",
-  "objects": {
-   "champions": [
-    "Vayne"
-   ],
-   "items": [
-    "berserkers",
-    "botrk",
-    "collector",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "lord_dominiks",
-    "umbral_glaive",
-    "yuntal"
-   ],
-   "augments": [
-    "escapade"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3153,
-     2512,
-     3031,
-     6676,
-     3036
-    ]
-   ],
-   "alt": [
-    "lethality best",
-    [
-     3006,
-     3031,
-     3032,
-     3179,
-     3036,
-     3153
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "escapade",
-  "winner": "alt",
-  "margin": 3.7,
-  "se": 1.33,
+  "margin": 5.8,
+  "se": 0.69,
   "seeds": [
    7,
    8,
@@ -6964,10 +6902,10 @@
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "fiendhunter_bolts",
     "infinity_edge",
     "lord_dominiks",
-    "umbral_glaive",
     "yuntal"
    ],
    "augments": [
@@ -6990,19 +6928,19 @@
     "lethality best",
     [
      3006,
-     3031,
      3032,
-     3179,
      3036,
-     3153
+     3031,
+     3153,
+     3814
     ]
    ]
   },
   "role": "marksman",
   "augment": "gift_of_the_drowned",
   "winner": "alt",
-  "margin": 3.6,
-  "se": 0.3,
+  "margin": 4.0,
+  "se": 0.66,
   "seeds": [
    7,
    8,
@@ -7020,10 +6958,10 @@
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "fiendhunter_bolts",
     "infinity_edge",
     "lord_dominiks",
-    "umbral_glaive",
     "yuntal"
    ],
    "augments": [
@@ -7046,19 +6984,19 @@
     "lethality best",
     [
      3006,
-     3031,
      3032,
-     3179,
      3036,
-     3153
+     3031,
+     3153,
+     3814
     ]
    ]
   },
   "role": "marksman",
   "augment": "its_critical",
   "winner": "alt",
-  "margin": 9.0,
-  "se": 1.84,
+  "margin": 7.5,
+  "se": 0.67,
   "seeds": [
    7,
    8,
@@ -7076,10 +7014,10 @@
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "fiendhunter_bolts",
     "infinity_edge",
     "lord_dominiks",
-    "umbral_glaive",
     "yuntal"
    ],
    "augments": [
@@ -7102,75 +7040,19 @@
     "lethality best",
     [
      3006,
-     3031,
      3032,
-     3179,
      3036,
-     3153
+     3031,
+     3153,
+     3814
     ]
    ]
   },
   "role": "marksman",
   "augment": "jeweled_gauntlet",
   "winner": "alt",
-  "margin": 9.0,
-  "se": 0.66,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Vayne:crit-vs-lethality best:juiced",
-  "objects": {
-   "champions": [
-    "Vayne"
-   ],
-   "items": [
-    "berserkers",
-    "botrk",
-    "collector",
-    "fiendhunter_bolts",
-    "infinity_edge",
-    "lord_dominiks",
-    "umbral_glaive",
-    "yuntal"
-   ],
-   "augments": [
-    "juiced"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3153,
-     2512,
-     3031,
-     6676,
-     3036
-    ]
-   ],
-   "alt": [
-    "lethality best",
-    [
-     3006,
-     3031,
-     3032,
-     3179,
-     3036,
-     3153
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "juiced",
-  "winner": "alt",
-  "margin": 2.9,
-  "se": 0.53,
+  "margin": 7.4,
+  "se": 0.88,
   "seeds": [
    7,
    8,
@@ -7188,10 +7070,10 @@
     "berserkers",
     "botrk",
     "collector",
+    "edge_of_night",
     "fiendhunter_bolts",
     "infinity_edge",
     "lord_dominiks",
-    "umbral_glaive",
     "yuntal"
    ],
    "augments": [
@@ -7214,19 +7096,19 @@
     "lethality best",
     [
      3006,
-     3031,
      3032,
-     3179,
      3036,
-     3153
+     3031,
+     3153,
+     3814
     ]
    ]
   },
   "role": "marksman",
   "augment": "tickle_monster",
   "winner": "alt",
-  "margin": 2.7,
-  "se": 0.94,
+  "margin": 8.8,
+  "se": 0.81,
   "seeds": [
    7,
    8,
@@ -7281,8 +7163,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -7.3,
-  "se": 1.78,
+  "margin": -9.4,
+  "se": 0.76,
   "seeds": [
    7,
    8,
@@ -14189,65 +14071,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -3.1,
-  "se": 0.74,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Xayah:crit-vs-lethality:double_tap",
-  "objects": {
-   "champions": [
-    "Xayah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "edge_of_night",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "double_tap"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3031,
-     3036,
-     6675,
-     6676,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3814,
-     6694,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "double_tap",
-  "winner": "alt",
-  "margin": 4.6,
-  "se": 0.4,
+  "margin": -8.9,
+  "se": 0.89,
   "seeds": [
    7,
    8,
@@ -14303,65 +14128,8 @@
   "role": "marksman",
   "augment": "its_critical",
   "winner": "alt",
-  "margin": 12.9,
-  "se": 0.79,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Xayah:crit-vs-lethality:jeweled_gauntlet",
-  "objects": {
-   "champions": [
-    "Xayah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "edge_of_night",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "jeweled_gauntlet"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3031,
-     3036,
-     6675,
-     6676,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3814,
-     6694,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "jeweled_gauntlet",
-  "winner": "alt",
-  "margin": 4.6,
-  "se": 0.49,
+  "margin": 7.0,
+  "se": 0.44,
   "seeds": [
    7,
    8,
@@ -14414,8 +14182,8 @@
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 52.6,
-  "se": 1.82,
+  "margin": 58.6,
+  "se": 2.84,
   "seeds": [
    7,
    8,

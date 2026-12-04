@@ -20625,7 +20625,12 @@
    "parse_quality": "good",
    "notes": [
     "no Mayhem damage dealt/taken modifiers listed"
-   ]
+   ],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.79
+    }
+   }
   },
   {
    "id": "Mel",
@@ -35597,7 +35602,7 @@
    "notes": [],
    "kit": {
     "effects": {
-     "attack_rate": 0.6
+     "attack_rate": 0.49
     }
    }
   },
@@ -36626,7 +36631,12 @@
     }
    ],
    "parse_quality": "good",
-   "notes": []
+   "notes": [],
+   "kit": {
+    "effects": {
+     "attack_rate": 0.65
+    }
+   }
   },
   {
    "id": "Veigar",
@@ -39293,7 +39303,7 @@
      "feather_falloff": 0.05,
      "feather_floor": 0.1,
      "feather_crit_amp": 0.5,
-     "attack_rate": 0.65
+     "attack_rate": 0.89
     }
    }
   },
@@ -40828,7 +40838,7 @@
      "crit_bonus_magic_per_ap": 0.001,
      "r_form": 15.0,
      "r_form_cdr": 0.8,
-     "attack_rate": 0.5
+     "attack_rate": 0.44
     }
    }
   },
