@@ -2404,6 +2404,7 @@ void PlanRun::swap_list() {
   Arr ordered;
   for (const Val& x : candidates) if (x.get("why").truthy() && boosted(x)) ordered.push_back(x);
   for (const Val& x : candidates) if (!boosted(x)) ordered.push_back(x);
+  double bootsHeld = 0;
   for (const Val& it : ordered) {
     const double id = iid(it);
     // never alongside an item you own that it can't be owned with
@@ -2441,7 +2442,16 @@ void PlanRun::swap_list() {
       applied("kitFit");
       continue;
     }
-    if ((isAug || proven || kit) && swaps.size() < 2) {
+    // defensive boots that cost this champion damage even against their best case stay an option (bootsTradeoff)
+    bool bootsLoss = false;
+    if (rule("bootsTradeoff") && !isAug && (id == MERCURY || id == STEELCAPS)) {
+      const Val& bc = data("boots-tradeoff").get("champions");
+      const Val v = bc.get(key_in_or(bc, gchamp)).get(js::num_str(id));
+      bootsLoss = v.truthy() && v.get(0).num() <= -1;
+    }
+    // the boots keep their swap slot: a freed slot would let a second defensive item replace a damage legendary
+    if (bootsLoss) { applied("bootsTradeoff"); bootsHeld = 1; }
+    if (!bootsLoss && (isAug || proven || kit) && swaps.size() + bootsHeld < 2) {
       Ids by;
       for (const Val& a : each(it.get("augments"))) by.push_back(a.num());
       const Val r = target(id, claimed, isAug && !proven && !kit, by);

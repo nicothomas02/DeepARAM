@@ -3,7 +3,7 @@ import { GET as overlayGET } from "@/app/data/overlay.json/route";
 import { GET as kindsGET } from "@/app/data/damage-types.json/route";
 import { GET as picksGET } from "@/app/data/augment-picks.json/route";
 import { GET as fitGET } from "@/app/data/team-fit.json/route";
-import { plan, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
+import { plan, bootsCost, itemId, ownedId, itemRules, QUEST_ITEMS, TYPE_MIN, AUGMENT_ITEMS, CONVERTERS, TYPE_SWITCH, type Fit, type Kinds, type OverlayChamp, type Picks, type Plan, type GameState } from "@/lib/engine/build-engine";
 import { clashes, limitIndex, LIFTED_BY } from "@/lib/item-limits";
 import augmentShift from "@/data/augment-item-shift.json";
 
@@ -144,15 +144,20 @@ describe("Mercury's Treads vs a magic-heavy team (mercuryVsMagic)", () => {
       const game: GameState = { champ: c.id, items: [], level: 8, t: 480, gold: 0, enemies };
       const out = plan({ champ: c, kinds: k, picks, fit, game, taken: [] });
       const merc = out.path.some((x) => itemId(x.icon) === 3111) || out.swaps.some((s) => itemId(s.item.icon) === 3111);
-      // two other swaps can fill the swap slots first
-      if (out.swaps.length < 2) expect(merc, `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
+      // two other swaps can fill the swap slots first; where Mercury's costs the champion damage even vs five mages it
+      // is an option under the path instead (bootsTradeoff, Nico 2026-12-04)
+      const costly = (bootsCost(c.id, 3111) ?? 0) <= -1;
+      if (costly) {
+        expect(out.swaps.some((s) => itemId(s.item.icon) === 3111), c.id).toBe(false);
+        expect(out.rules, c.id).toContain("bootsTradeoff");
+      } else if (out.swaps.length < 2) expect(merc, `${c.id} path ${out.path.map((x) => itemId(x.icon))} swaps ${out.swaps.map((s) => itemId(s.item.icon))}`).toBe(true);
       if (merc) seen++;
       expect(out.path.filter((x) => boots.has(itemId(x.icon))).length, c.id).toBeLessThanOrEqual(1);
       // owning the build's boots: no Mercury's on top
       const o2 = plan({ champ: c, kinds: k, picks, fit, game: { ...game, items: [pathBoots] }, taken: [] });
       expect(o2.swaps.some((s) => itemId(s.item.icon) === 3111) || o2.path.some((x) => itemId(x.icon) === 3111), `${c.id} owns ${pathBoots}`).toBe(false);
     }
-    expect(seen).toBeGreaterThan(100);
+    expect(seen).toBeGreaterThan(70);
   }, 300_000);
 });
 
@@ -310,6 +315,9 @@ describe("kitFit pairs need the augment to move the rate", () => {
     for (const c of champs) {
       await new Promise((r) => setImmediate(r));
       if ((c.typeShare?.ad ?? 1) >= TYPE_MIN) continue;
+      // unless the champion's own players clearly win with it (clearlyBetter lists it, any class: Akali's Infinity
+      // Edge, 2% of her players at +2 pts, Nico 2026-12-04 "don't limit champs to their own class's items")
+      if ((c.later ?? []).some((l) => l.id === 3031)) continue;
       seen++;
       const out = plan({ champ: c, kinds: k, picks, fit, game: { champ: c.id, items: [], level: 13, t: 600, gold: 0, enemies: [] }, taken: [1356] });
       const ids = [...out.path, ...out.swaps.map((s) => s.item), ...out.pointers.map((p) => p.item)].map((x) => ownedId(itemId(x.icon)));

@@ -157,6 +157,7 @@ inline constexpr double WEAPON_OF_DESTINY = 3081;
 inline constexpr double KING_ME = 1337;
 inline constexpr double KNIGHTS_VOW = 3109;
 inline constexpr double MERCURY = 3111;
+inline constexpr double STEELCAPS = 3047;
 inline constexpr double TYPE_MIN = 0.03;
 inline constexpr double KIT_PAIR_RATE = 0.5;
 inline constexpr double KIT_PAIR_LIFT = 0.2;

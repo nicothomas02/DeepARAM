@@ -5,7 +5,7 @@ import augmentNames from "@/data/augment-names.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
-import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, type ItemRow, type Rated, type SlotCounts } from "./card-score";
+import { alongCore, bestRow, buildOrder, canLead, gamesOf, ITEM_FOLLOWING, laterItems, clearlyBetter, offClassSituational, leading, MIN_FOLLOWING, MIN_GAMES, scoreRows, sameStyle, situational, skipsBoots, slotItems, fullPicks, realFullPicks, boughtForm, type ItemRow, type Rated, type SlotCounts } from "./card-score";
 
 export { bestRow, buildOrder, scoreRows, type ItemRow, type Rated };
 import { SIMULATOR_IN_STATS } from "./sim-policy";
@@ -615,7 +615,7 @@ export function championPage(alias: string): ChampionPage | null {
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
     const situ = situationalItems(row, single, full, traits).flatMap((x) => x.options.map((o) => o.items[0]));
-    const more = clearlyBetter(pool, later, row, itemClasses, situ);
+    const more = clearlyBetter(pool, later, row, itemClasses, situ, itemSituation);
     return { ...row, later: [...later, ...more], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
   // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
@@ -1041,7 +1041,9 @@ function situationalItems(core: ItemRow | undefined, single: ItemRow[], full: It
   // showed Wit's End (115 of ~600,000 games) and Mercurial Scimitar. An item that misses it can still light up in game
   // when an augment you took pulls it (the engine's augment-driven situational entries, from augment holders' games).
   const pool = afterCore(core, single, full, true).filter((r) => woundsFit(itemDescription(r.items[0]), fit) && (gamesOf(r) ?? MIN_GAMES) >= MIN_GAMES);
-  return situational(sameStyle(pool, core.items, itemClasses), itemSituation)
+  // off-class items that clearly beat the champion's average join their situation too (offClassSituational)
+  const off = new Set(offClassSituational(pool, core, itemClasses, itemSituation));
+  return situational(pool.filter((r) => off.has(r) || sameStyle([r], core.items, itemClasses).length), itemSituation)
     .map((s) => ({ ...s, options: [...s.options].sort((x, y) => ds(y) - ds(x)) }))
     .sort((x, y) => ds(y.options[0]) - ds(x.options[0]));
 }
