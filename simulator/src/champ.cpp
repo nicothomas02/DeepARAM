@@ -83,7 +83,7 @@ std::map<std::string, Effect> loadEffects(const json::Value& obj, const char* de
         e.stats = bagOf(v["stats"]);
         e.effects = bagOf(v["effects"]);
         e.needsItem = v["requires_item"].asString();
-        e.group = v["group"].asString();
+        for (const auto& g : v["groups"].arr) e.groups.push_back(g.asString());
         e.bind = v["spell_bind"].asString();
         e.headliner = v["headliner"].asString();
         for (const auto& it : v["lifts_limit"].arr) e.liftsItems.push_back(it.asString());
@@ -1141,12 +1141,18 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     return sc;
 }
 
+static bool sharesGroup(const Effect& a, const Effect& b) {
+    for (const auto& g : a.groups)
+        if (std::find(b.groups.begin(), b.groups.end(), g) != b.groups.end()) return true;
+    return false;
+}
+
 void Library::validate(const Build& b) const {
     for (const auto& i : b.items)
         if (!items.count(i)) throw std::runtime_error("unknown item '" + i + "'");
     for (size_t i = 0; i < b.items.size(); ++i)
         for (size_t j = i + 1; j < b.items.size(); ++j)
-            if (!items.at(b.items[i]).group.empty() && items.at(b.items[i]).group == items.at(b.items[j]).group &&
+            if (sharesGroup(items.at(b.items[i]), items.at(b.items[j])) &&
                 !std::any_of(b.augments.begin(), b.augments.end(), [&](const std::string& a) {
                     const auto it = augments.find(a);
                     if (it == augments.end()) return false;
@@ -6121,12 +6127,12 @@ void parallelFor(int n, int threads, F fn) {
 #endif
 }
 
-// Whether an item shares a unique group (Last Whisper, Hydra...) with one already in the build.
+// Whether an item shares a one-per-inventory group (Last Whisper, Hydra...) with one already in the build.
 bool clashes(const Library& lib, const std::vector<std::string>& items, const std::string& item) {
-    const std::string& g = lib.items.at(item).group;
-    if (g.empty()) return false;
+    const Effect& e = lib.items.at(item);
+    if (e.groups.empty()) return false;
     for (const auto& i : items)
-        if (lib.items.at(i).group == g) return true;
+        if (sharesGroup(lib.items.at(i), e)) return true;
     return false;
 }
 

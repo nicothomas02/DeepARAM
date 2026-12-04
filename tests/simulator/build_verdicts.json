@@ -1129,6 +1129,7 @@
     "rabadons",
     "shadowflame",
     "spirit_visage",
+    "void_staff",
     "wits_end"
    ],
    "augments": []
@@ -1142,7 +1143,7 @@
      4645,
      3089,
      3091,
-     2510
+     3135
     ]
    ],
    "alt": [
@@ -1160,8 +1161,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 54.9,
-  "se": 1.75,
+  "margin": 41.6,
+  "se": 1.32,
   "seeds": [
    7,
    8,
@@ -1184,6 +1185,7 @@
     "shadowflame",
     "spirit_visage",
     "titanic",
+    "void_staff",
     "wits_end"
    ],
    "augments": []
@@ -1197,7 +1199,7 @@
      4645,
      3089,
      3091,
-     2510
+     3135
     ]
    ],
    "alt": [
@@ -1215,8 +1217,8 @@
   "role": "fighter",
   "augment": null,
   "winner": "alt",
-  "margin": 79.1,
-  "se": 1.85,
+  "margin": 63.7,
+  "se": 1.42,
   "seeds": [
    7,
    8,
@@ -3947,14 +3949,14 @@
     "ardent_censer",
     "dawncore",
     "diadem_of_songs",
+    "flowing_water",
     "ludens",
     "malignance",
     "moonstone",
     "rabadons",
     "shadowflame",
     "sorcerers",
-    "stormsurge",
-    "whispering_circlet"
+    "stormsurge"
    ],
    "augments": []
   },
@@ -3966,8 +3968,8 @@
      2530,
      3504,
      6617,
-     2526,
-     6621
+     6621,
+     6616
     ]
    ],
    "alt": [
@@ -3985,8 +3987,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -52.0,
-  "se": 0.99,
+  "margin": -46.7,
+  "se": 1.23,
   "seeds": [
    7,
    8,
@@ -4007,8 +4009,7 @@
     "flowing_water",
     "moonstone",
     "rabadons",
-    "sorcerers",
-    "whispering_circlet"
+    "sorcerers"
    ],
    "augments": []
   },
@@ -4020,8 +4021,8 @@
      2530,
      3504,
      6617,
-     2526,
-     6621
+     6621,
+     6616
     ]
    ],
    "alt": [
@@ -4039,8 +4040,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -6.1,
-  "se": 0.73,
+  "margin": -4.5,
+  "se": 0.19,
   "seeds": [
    7,
    8,
@@ -8365,12 +8366,12 @@
    "items": [
     "archangels",
     "botrk",
-    "essence_reaver",
     "ionian",
     "lich_bane",
     "malignance",
     "manamune",
     "rabadons",
+    "seryldas",
     "shadowflame",
     "shojin",
     "trinity"
@@ -8397,15 +8398,15 @@
      3153,
      3161,
      3004,
-     3508
+     6694
     ]
    ]
   },
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 36.5,
-  "se": 1.37,
+  "margin": 48.6,
+  "se": 1.59,
   "seeds": [
    7,
    8,
@@ -8423,14 +8424,14 @@
     "archangels",
     "botrk",
     "collector",
-    "essence_reaver",
     "infinity_edge",
     "ionian",
     "lich_bane",
     "lord_dominiks",
     "malignance",
     "rabadons",
-    "shadowflame"
+    "shadowflame",
+    "trinity"
    ],
    "augments": []
   },
@@ -8450,19 +8451,19 @@
     "fighter best",
     [
      3158,
-     6676,
+     3078,
      3153,
+     6676,
      3031,
-     3036,
-     3508
+     3036
     ]
    ]
   },
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 77.9,
-  "se": 1.8,
+  "margin": 78.9,
+  "se": 2.26,
   "seeds": [
    7,
    8,
@@ -10767,7 +10768,6 @@
     "endless_hunger",
     "gluttonous",
     "hubris",
-    "manamune",
     "rod_of_ages",
     "shojin"
    ],
@@ -10793,15 +10793,15 @@
      3003,
      3161,
      2517,
-     3004
+     6333
     ]
    ]
   },
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -19.7,
-  "se": 1.23,
+  "margin": -19.5,
+  "se": 1.17,
   "seeds": [
    7,
    8,
@@ -12622,10 +12622,10 @@
     "diadem_of_songs",
     "infinity_edge",
     "lord_dominiks",
+    "moonstone",
     "rapid_firecannon",
     "statikk",
-    "swiftness",
-    "whispering_circlet"
+    "swiftness"
    ],
    "augments": []
   },
@@ -12638,7 +12638,7 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
@@ -12656,8 +12656,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -44.7,
-  "se": 0.86,
+  "margin": -49.2,
+  "se": 0.76,
   "seeds": [
    7,
    8,
@@ -12680,10 +12680,10 @@
     "hexoptics",
     "infinity_edge",
     "manamune",
+    "moonstone",
     "rapid_firecannon",
     "statikk",
-    "swiftness",
-    "whispering_circlet"
+    "swiftness"
    ],
    "augments": []
   },
@@ -12696,7 +12696,7 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
@@ -12714,8 +12714,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -19.9,
-  "se": 0.48,
+  "margin": -24.9,
+  "se": 0.43,
   "seeds": [
    7,
    8,
@@ -12738,10 +12738,10 @@
     "diadem_of_songs",
     "dusk_and_dawn",
     "infinity_edge",
+    "moonstone",
     "statikk",
     "swiftness",
-    "void_staff",
-    "whispering_circlet"
+    "void_staff"
    ],
    "augments": []
   },
@@ -12754,7 +12754,7 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
@@ -12772,8 +12772,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -8.5,
-  "se": 0.06,
+  "margin": -15.9,
+  "se": 0.12,
   "seeds": [
    7,
    8,
@@ -12798,8 +12798,7 @@
     "moonstone",
     "redemption",
     "statikk",
-    "swiftness",
-    "whispering_circlet"
+    "swiftness"
    ],
    "augments": []
   },
@@ -12812,26 +12811,26 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
     "ap best",
     [
      3006,
-     6617,
+     3107,
      6621,
      3003,
      6620,
-     3107
+     6617
     ]
    ]
   },
   "role": "support",
   "augment": null,
   "winner": "alt",
-  "margin": 49.2,
-  "se": 0.78,
+  "margin": 27.8,
+  "se": 0.46,
   "seeds": [
    7,
    8,
@@ -12853,10 +12852,10 @@
     "diadem_of_songs",
     "edge_of_night",
     "infinity_edge",
+    "moonstone",
     "statikk",
     "swiftness",
     "voltaic",
-    "whispering_circlet",
     "youmuus"
    ],
    "augments": []
@@ -12870,7 +12869,7 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
@@ -12888,8 +12887,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -29.8,
-  "se": 0.28,
+  "margin": -34.7,
+  "se": 0.32,
   "seeds": [
    7,
    8,
@@ -12911,11 +12910,11 @@
     "diadem_of_songs",
     "hexoptics",
     "manamune",
+    "moonstone",
     "rapid_firecannon",
     "statikk",
     "swiftness",
-    "voltaic",
-    "whispering_circlet"
+    "voltaic"
    ],
    "augments": []
   },
@@ -12928,7 +12927,7 @@
      2530,
      3504,
      124011,
-     2526
+     6617
     ]
    ],
    "alt": [
@@ -12946,8 +12945,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -17.3,
-  "se": 0.39,
+  "margin": -22.2,
+  "se": 0.34,
   "seeds": [
    7,
    8,
@@ -13776,186 +13775,15 @@
      3814,
      6694,
      3031,
-     3036
+     6675
     ]
    ]
   },
   "role": "marksman",
   "augment": null,
   "winner": "main",
-  "margin": -3.1,
-  "se": 0.74,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Xayah:crit-vs-lethality:double_tap",
-  "objects": {
-   "champions": [
-    "Xayah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "edge_of_night",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "double_tap"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3031,
-     3036,
-     6675,
-     6676,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3814,
-     6694,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "double_tap",
-  "winner": "alt",
-  "margin": 4.6,
-  "se": 0.4,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Xayah:crit-vs-lethality:its_critical",
-  "objects": {
-   "champions": [
-    "Xayah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "edge_of_night",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "its_critical"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3031,
-     3036,
-     6675,
-     6676,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3814,
-     6694,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "its_critical",
-  "winner": "alt",
-  "margin": 12.9,
-  "se": 0.79,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Xayah:crit-vs-lethality:jeweled_gauntlet",
-  "objects": {
-   "champions": [
-    "Xayah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "edge_of_night",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "jeweled_gauntlet"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     3031,
-     3036,
-     6675,
-     6676,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     3814,
-     6694,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "marksman",
-  "augment": "jeweled_gauntlet",
-  "winner": "alt",
-  "margin": 4.6,
-  "se": 0.49,
+  "margin": -15.7,
+  "se": 0.29,
   "seeds": [
    7,
    8,
@@ -13997,19 +13825,19 @@
     "lethality best",
     [
      3006,
-     3153,
      3085,
-     3032,
+     3153,
+     3036,
      3031,
-     3036
+     6675
     ]
    ]
   },
   "role": "marksman",
   "augment": null,
   "winner": "alt",
-  "margin": 52.6,
-  "se": 1.82,
+  "margin": 50.4,
+  "se": 2.59,
   "seeds": [
    7,
    8,
@@ -14677,239 +14505,15 @@
      6694,
      6676,
      3031,
-     3036
+     6675
     ]
    ]
   },
   "role": "fighter",
   "augment": null,
   "winner": "main",
-  "margin": -13.1,
-  "se": 1.37,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Nilah:crit-vs-lethality:double_tap",
-  "objects": {
-   "champions": [
-    "Nilah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "double_tap"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     6675,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     6694,
-     6676,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "double_tap",
-  "winner": "alt",
-  "margin": 2.9,
-  "se": 0.42,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Nilah:crit-vs-lethality:its_critical",
-  "objects": {
-   "champions": [
-    "Nilah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "its_critical"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     6675,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     6694,
-     6676,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "its_critical",
-  "winner": "alt",
-  "margin": 2.7,
-  "se": 0.63,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Nilah:crit-vs-lethality:jeweled_gauntlet",
-  "objects": {
-   "champions": [
-    "Nilah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "jeweled_gauntlet"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     6675,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     6694,
-     6676,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "jeweled_gauntlet",
-  "winner": "alt",
-  "margin": 4.6,
-  "se": 1.27,
-  "seeds": [
-   7,
-   8,
-   9,
-   10
-  ]
- },
- {
-  "id": "Nilah:crit-vs-lethality:tickle_monster",
-  "objects": {
-   "champions": [
-    "Nilah"
-   ],
-   "items": [
-    "axiom_arc",
-    "berserkers",
-    "collector",
-    "infinity_edge",
-    "lord_dominiks",
-    "navori",
-    "seryldas",
-    "yuntal"
-   ],
-   "augments": [
-    "tickle_monster"
-   ]
-  },
-  "builds": {
-   "main": [
-    "crit",
-    [
-     3006,
-     6676,
-     3031,
-     3036,
-     6675,
-     3032
-    ]
-   ],
-   "alt": [
-    "lethality",
-    [
-     3006,
-     6696,
-     6694,
-     6676,
-     3031,
-     3036
-    ]
-   ]
-  },
-  "role": "fighter",
-  "augment": "tickle_monster",
-  "winner": "alt",
-  "margin": 1.7,
-  "se": 0.8,
+  "margin": -26.6,
+  "se": 0.74,
   "seeds": [
    7,
    8,
@@ -15207,14 +14811,14 @@
     "ardent_censer",
     "dawncore",
     "diadem_of_songs",
+    "flowing_water",
     "ionian",
     "ludens",
     "moonstone",
     "rabadons",
     "shadowflame",
     "stormsurge",
-    "void_staff",
-    "whispering_circlet"
+    "void_staff"
    ],
    "augments": []
   },
@@ -15226,8 +14830,8 @@
      2530,
      6617,
      3504,
-     2526,
-     6621
+     6621,
+     6616
     ]
    ],
    "alt": [
@@ -15245,8 +14849,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -63.5,
-  "se": 1.24,
+  "margin": -55.3,
+  "se": 1.42,
   "seeds": [
    7,
    8,
@@ -15267,8 +14871,7 @@
     "flowing_water",
     "ionian",
     "moonstone",
-    "shadowflame",
-    "whispering_circlet"
+    "shadowflame"
    ],
    "augments": []
   },
@@ -15280,8 +14883,8 @@
      2530,
      6617,
      3504,
-     2526,
-     6621
+     6621,
+     6616
     ]
    ],
    "alt": [
@@ -15299,8 +14902,8 @@
   "role": "support",
   "augment": null,
   "winner": "main",
-  "margin": -8.3,
-  "se": 0.45,
+  "margin": -5.3,
+  "se": 0.27,
   "seeds": [
    7,
    8,
