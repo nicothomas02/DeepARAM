@@ -188,6 +188,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
                      : target == "target_missing_hp" ? HitTarget::MissingHp
                                                      : HitTarget::Flat;
         hit.perSecond = h["per_second"].asBool(false);
+        hit.over = h["over"].asNumber(0);
         hit.calc = h["calc"].asString();
         hit.scaling = bagOf(h["scaling"]);
         if (h["stack_adds"].isObject()) hit.stackAdds = bagOf(h["stack_adds"]);
@@ -653,6 +654,7 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.castMax = m["cast_time_max"].asNumber(lib.rules.castMax);
     lib.rules.minCooldown = m["min_cooldown"].asNumber(lib.rules.minCooldown);
     lib.rules.dotDuration = m["default_dot_duration"].asNumber(lib.rules.dotDuration);
+    lib.rules.dotTick = m["dot_tick"].asNumber(lib.rules.dotTick);
     lib.rules.spellbladeWindow = m["spellblade_window"].asNumber(lib.rules.spellbladeWindow);
     lib.rules.enemyAbilities = m["enemy_abilities"].asNumber(lib.rules.enemyAbilities);
     lib.rules.enemyHitChance = m["enemy_hit_chance"].asNumber(lib.rules.enemyHitChance);
@@ -1225,6 +1227,8 @@ struct Enemy {
     double bonusHp = 0;          // its bonus Health (Lord Dominik's Giant Slayer)
     double vulnUntil = -1, vulnAmp = 0;  // Imperial Mandate's mark: it takes vulnAmp more damage from you
     int vile = 0, juxta = 0;     // Bloodletter's Curse stacks; Terminus hits (alternating Light, Dark)
+    double vileAt[8] = {-1e9, -1e9, -1e9, -1e9, -1e9, -1e9, -1e9, -1e9};  // last Vile Decay stack per damage source
+    double vileDotFrom = -1, vileDotUntil = -1;  // damage over time still adding Vile Decay stacks, one per tick
     double vileUntil = -1, juxtaUntil = -1, hypershotUntil = -1, skyAt = 0, eclipseHitAt = -1;
     double fogUntil = -1, fogMr = 0;  // Malignance's Hatefog: its Magic Resist cut by fogMr until then
     int eclipseCast = -1;        // the cast instance of its last Ever Rising Moon stack (one stack per cast)
@@ -1517,6 +1521,7 @@ private:
     std::map<const Ability*, Placed> placed_;  // placed toggles (Anivia R): where each stands and since when
     std::vector<const Ability*> onhitAbilities_;
     const Enemy* abilityOnHitOn_ = nullptr;  // the target the ability being cast applied on-hit effects to itself
+    double vileDot_ = 0;  // seconds of damage over time the hit being dealt keeps ticking (Vile Decay stacks per tick)
     bool dead_ = false;
     // Cheating death (ChampionKit::deathAct / reviveFrac): used once a fight.
     bool deathUsed_ = false;
@@ -2503,7 +2508,7 @@ private:
     // Magic damage taken per point: its Magic Resist after reduction (Bloodletter's Curse, ability shreds) and your
     // penetration; Abyssal Mask's Unmake curses it to take more magic damage.
     double magicMultOf(const Enemy& e, double shred = 0.0, double flat = 0.0) const {
-        const double vile = t_ <= e.vileUntil ? get(fx_, "vile_shred") * e.vile : 0.0;
+        const double vile = get(fx_, "vile_shred") * vileStacks(e);
         const double cut = (1.0 - get(fx_, "mr_shred")) * (1.0 - shred) * (1.0 - vile) * (1.0 - magicPenPct_) * (1.0 - juxtaPen(e));
         const double fog = t_ < e.fogUntil ? e.fogMr : 0.0;
         return resistMult(e.mr - flat - fog, cut, magicPen_) * e.amp * (1.0 + get(fx_, "magic_amp"));
@@ -2531,7 +2536,7 @@ private:
     // enemy_phys_share of their damage is physical and the rest magic, with no penetration of their own.
     double allyAmpOf(const Enemy& e) const {
         double cutA = (1.0 - get(fx_, "armor_shred")) * (1.0 - get(fx_, "cleaver_shred") * std::min(e.cleaver, 5) / 5.0);
-        double cutM = (1.0 - get(fx_, "mr_shred")) * (t_ <= e.vileUntil ? 1.0 - get(fx_, "vile_shred") * e.vile : 1.0);
+        double cutM = (1.0 - get(fx_, "mr_shred")) * (1.0 - get(fx_, "vile_shred") * vileStacks(e));
         double flatA = 0, flatM = t_ < e.fogUntil ? e.fogMr : 0.0, amp = 1.0;
         if (t_ < e.debuffUntil) {
             const double k = debuffShare(e);
@@ -3490,10 +3495,25 @@ private:
         if (src >= SrcQ && src <= SrcR && get(fx_, "low_hp_slow") > 0 && target->hp > 0 &&
             target->hp <= get(fx_, "low_hp_slow_below", 0.5) * target->maxHp)
             slowEnemy(*target, get(fx_, "low_hp_slow"), get(fx_, "low_hp_slow_duration", 1));
-        if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive)) {
-            if (t_ > target->vileUntil) target->vile = 0;
-            target->vile = std::min(target->vile + 1, static_cast<int>(get(fx_, "vile_max", 4)));
-            target->vileUntil = t_ + get(fx_, "vile_duration", 6);
+        // Up to once per ability cast every 0.3 s (League wiki), so one cast's hits landing together add one stack;
+        // damage over time keeps adding one a tick while it lasts.
+        if (type == DamageType::Magic && get(fx_, "vile_shred") > 0 && (src == SrcQ || src == SrcW || src == SrcE || src == SrcR || src == SrcPassive) &&
+            t_ - target->vileAt[src] >= get(fx_, "vile_rate", 0.3) - 1e-9) {
+            const double dur = get(fx_, "vile_duration", 6);
+            const int now = vileStacks(*target);
+            if (target->vileDotUntil > t_) {  // a damage over time still ticking: keep its tick phase
+                target->vileDotFrom += rules_.dotTick * std::floor((t_ - target->vileDotFrom) / rules_.dotTick + 1e-9);
+            } else {
+                target->vileDotFrom = target->vileDotUntil = -1;
+            }
+            target->vile = std::min(now + 1, static_cast<int>(get(fx_, "vile_max", 4)));
+            target->vileAt[src] = t_;
+            target->vileUntil = std::max(target->vileUntil, t_ + dur);
+            if (vileDot_ > 0) {
+                if (target->vileDotUntil <= t_) target->vileDotFrom = t_;
+                target->vileDotUntil = std::max(target->vileDotUntil, t_ + vileDot_);
+                target->vileUntil = std::max(target->vileUntil, target->vileDotUntil + dur);
+            }
         }
         res_.bySource[src] += dmg;
         res_.byType[static_cast<size_t>(type)] += dmg;
@@ -3667,11 +3687,26 @@ private:
 
     // One hit of an ability or passive: its own type, less the share it deals as true damage.
     double dealHit(Enemy* target, double raw, const Hit& h, Source src) {
+        const double keep = vileDot_;
+        if (h.over > 0) vileDot_ = std::max(vileDot_, h.over);
         const double ts = std::clamp(h.trueShare + h.trueSharePerLevel * sc_.level, 0.0, 1.0);
-        if (ts <= 0 || h.type == DamageType::True) return deal(target, raw, h.type, src);
-        double d = ts < 1 ? deal(target, raw * (1 - ts), h.type, src) : 0.0;
-        if (target->alive) d += deal(target, raw * ts, DamageType::True, src);
+        double d = 0;
+        if (ts <= 0 || h.type == DamageType::True) {
+            d = deal(target, raw, h.type, src);
+        } else {
+            d = ts < 1 ? deal(target, raw * (1 - ts), h.type, src) : 0.0;
+            if (target->alive) d += deal(target, raw * ts, DamageType::True, src);
+        }
+        vileDot_ = keep;
         return d;
+    }
+    // Bloodletter's Curse stacks on an enemy now: those set by hits, plus one per tick of damage over time since.
+    int vileStacks(const Enemy& e) const {
+        if (t_ > e.vileUntil) return 0;
+        int n = e.vile;
+        if (e.vileDotUntil > e.vileDotFrom && t_ > e.vileDotFrom)
+            n += static_cast<int>(std::floor((std::min(t_, e.vileDotUntil) - e.vileDotFrom) / rules_.dotTick + 1e-9));
+        return std::min(n, static_cast<int>(get(fx_, "vile_max", 4)));
     }
 
     double hitRaw(const Hit& h, const Enemy& e) const {
@@ -3890,7 +3925,9 @@ private:
                     }
                 }
                 executeHit_ = h.target == HitTarget::MissingHp;
+                if (h.perSecond) vileDot_ = dotTicks;
                 dealt += dealHit(e, raw, h, src);
+                vileDot_ = 0;
                 listed += raw;
                 executeHit_ = false;
             }

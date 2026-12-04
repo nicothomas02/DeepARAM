@@ -32,6 +32,7 @@ struct Hit {
     DamageType type = DamageType::Magic;
     HitTarget target = HitTarget::Flat;
     bool perSecond = false;
+    double over = 0;      // seconds a lumped damage-over-time hit spreads its ticks over ("over 4 seconds"), 0 if not
     double weight = 1.0;  // how much of this tooltip number counts per cast
     // Share of the hit dealt as true damage instead of its type (Gwen Q's centre, Camille's
     // Q recast), plus this much per champion level, capped at all of it.
@@ -361,7 +362,7 @@ struct Rules {
         return longRangeNear + (longRangeFar - longRangeNear) * std::min(1.0, (dist - longRangeStart) / longRangeStart);
     }
     double extraHitWeight = 0.5;
-    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
+    double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, dotTick = 1.0, spellbladeWindow = 10.0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
     double reactionTime = 0.25; // seconds before a dodging enemy starts moving
