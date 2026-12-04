@@ -198,5 +198,7 @@
  "Damage": "Sát thương",
  "Healing": "Hồi máu",
  "Shields": "Lá chắn",
- "Heals and shields for allies": "Hồi máu và lá chắn cho đồng đội"
+ "Heals and shields for allies": "Hồi máu và lá chắn cho đồng đội",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Lối build khuyên dùng của tướng này, kèm AP hoặc AD khi lối build không cho biết tướng chủ yếu gây loại sát thương nào.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Các build của tướng này thắng khác nhau đến mức mỗi build có một hàng riêng. Ước tính từ trang bị mà người chơi mỗi build hoàn thành."
 }

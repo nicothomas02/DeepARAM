@@ -198,5 +198,7 @@
  "Damage": "Hasar",
  "Healing": "İyileştirme",
  "Shields": "Kalkanlar",
- "Heals and shields for allies": "Takım arkadaşlarına iyileştirme ve kalkan"
+ "Heals and shields for allies": "Takım arkadaşlarına iyileştirme ve kalkan",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Bu şampiyonun önerilen buildinin stili; stil hangi hasarı çoğunlukla verdiğini söylemiyorsa AP veya AD ile.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Bu şampiyonun buildleri o kadar farklı kazanıyor ki her birinin kendi satırı var. Her buildin oyuncularının tamamladığı eşyalardan tahmin edildi."
 }

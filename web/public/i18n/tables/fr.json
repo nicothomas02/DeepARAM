@@ -198,5 +198,7 @@
  "Damage": "Dégâts",
  "Healing": "Soins",
  "Shields": "Boucliers",
- "Heals and shields for allies": "Soins et boucliers pour les alliés"
+ "Heals and shields for allies": "Soins et boucliers pour les alliés",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Le style du build recommandé de ce champion, avec AP ou AD quand le style ne dit pas quels dégâts il inflige surtout.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Les builds de ce champion gagnent si différemment que chacun a sa propre ligne. Estimé d'après les objets que terminent les joueurs de chaque build."
 }

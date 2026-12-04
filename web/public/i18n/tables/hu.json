@@ -198,5 +198,7 @@
  "Damage": "Sebzés",
  "Healing": "Gyógyítás",
  "Shields": "Pajzsok",
- "Heals and shields for allies": "Gyógyítás és pajzs a szövetségeseknek"
+ "Heals and shields for allies": "Gyógyítás és pajzs a szövetségeseknek",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "A bajnok ajánlott buildjének stílusa, AP vagy AD jelöléssel, ha a stílusból nem derül ki, milyen sebzést okoz főleg.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "A bajnok buildjei annyira eltérően nyernek, hogy mindegyik külön sort kap. Az egyes buildek játékosai által befejezett tárgyakból becsülve."
 }

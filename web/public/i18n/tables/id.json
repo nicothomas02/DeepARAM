@@ -198,5 +198,7 @@
  "Damage": "Damage",
  "Healing": "Penyembuhan",
  "Shields": "Perisai",
- "Heals and shields for allies": "Penyembuhan dan perisai untuk sekutu"
+ "Heals and shields for allies": "Penyembuhan dan perisai untuk sekutu",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Gaya build yang direkomendasikan untuk champion ini, dengan AP atau AD jika gayanya tidak menunjukkan damage utamanya.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Build champion ini menang dengan sangat berbeda sehingga masing-masing punya baris sendiri. Diperkirakan dari item yang diselesaikan pemain tiap build."
 }

@@ -198,5 +198,7 @@
  "Damage": "ความเสียหาย",
  "Healing": "การฮีล",
  "Shields": "โล่",
- "Heals and shields for allies": "ฮีลและโล่ให้เพื่อนร่วมทีม"
+ "Heals and shields for allies": "ฮีลและโล่ให้เพื่อนร่วมทีม",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "สไตล์บิลด์แนะนำของแชมเปี้ยนนี้ พร้อม AP หรือ AD เมื่อสไตล์ไม่ได้บอกว่าทำดาเมจประเภทใดเป็นหลัก",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "บิลด์ของแชมเปี้ยนนี้ชนะต่างกันมากจนแต่ละบิลด์มีแถวของตัวเอง ประเมินจากไอเทมที่ผู้เล่นแต่ละบิลด์ทำเสร็จ"
 }

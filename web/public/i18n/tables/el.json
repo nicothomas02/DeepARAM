@@ -198,5 +198,7 @@
  "Damage": "Ζημιά",
  "Healing": "Θεραπεία",
  "Shields": "Ασπίδες",
- "Heals and shields for allies": "Θεραπεία και ασπίδες για συμμάχους"
+ "Heals and shields for allies": "Θεραπεία και ασπίδες για συμμάχους",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Το στυλ του προτεινόμενου build αυτού του πρωταθλητή, με AP ή AD όταν το στυλ δεν λέει τι ζημιά κάνει κυρίως.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Τα builds αυτού του πρωταθλητή κερδίζουν τόσο διαφορετικά που το καθένα έχει δική του σειρά. Εκτίμηση από τα αντικείμενα που ολοκληρώνουν οι παίκτες κάθε build."
 }

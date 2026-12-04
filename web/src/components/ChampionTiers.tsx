@@ -9,6 +9,7 @@ import { champStats, TIER_HELP, type PatchRow, type TierSplits } from "@/lib/tie
 import Skeleton from "@/components/Skeleton";
 import { tagsByKind, tagStyle, type TagInfo } from "@/lib/tag-info";
 import { useT } from "./I18n";
+import { rowDamage } from "@/lib/build-labels";
 import { bySet } from "@/lib/sets";
 import { patchName, patchVersion } from "@/lib/patch-name";
 import { awaitingData, type PatchSchedule } from "@/lib/patch-schedule";
@@ -29,7 +30,7 @@ const DEEP: Column = {
   format: "deepscore",
   hint: TIER_HELP,
 };
-const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build", badgeKey: "badges" };
+const NAME: Column = { key: "name", label: "Champion", format: "champion", markKey: "patch_mark", buildKey: "build", styleKey: "style", damageKey: "dmg", badgeKey: "badges" };
 
 const CHANGE: Column = {
   key: "change",
@@ -131,6 +132,10 @@ type Props = {
   splits?: TierSplits;
   /** Build badges by champion ("Sylas") or build row ("Sylas:ap"), comma-separated (lib/build-badges.ts). */
   badges?: Record<string, string>;
+  /** Each champion's main build style, for rows that aren't split by build (lib/tier-styles.ts). */
+  styles?: Record<string, string>;
+  /** Each champion's magic share of its damage, 0 to 1 (lib/damage-types.ts), for the row's AP or AD mark. */
+  magic?: Record<string, number>;
 };
 
 const BRACKET_LABELS = Object.entries(BRACKET_LABEL) as [string, string][];
@@ -148,6 +153,8 @@ export default function ChampionTiers({
   patchDay,
   splits,
   badges,
+  styles,
+  magic,
 }: Props) {
   const t = useT("tier-list");
   const tt = useT("tags");
@@ -249,6 +256,9 @@ export default function ChampionTiers({
         ...c,
         id: c.build ? `${c.name}:${c.build}` : c.name,
         build: c.build ?? null,
+        // Every row names its build style, and AP or AD when the style doesn't say it (tank Mordekaiser is AP).
+        style: c.build ?? styles?.[c.name] ?? null,
+        dmg: rowDamage(c.build ?? styles?.[c.name] ?? null, magic?.[c.name]),
         change: was === undefined ? null : (c.champ_win_rate ?? c.win_rate) - was.win_rate,
         tier_was: c.build ? null : (was?.tier ?? null),
         patch_mark: marks?.[c.name] ?? null,
@@ -286,6 +296,8 @@ export default function ChampionTiers({
     bracketsHere,
     borrowed,
     splits,
+    styles,
+    magic,
   ]);
 
   // Archetype filter (?tag=Mage,Poke): a champion shows when it has every picked tag. Tiers and

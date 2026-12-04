@@ -198,5 +198,7 @@
  "Damage": "Schaden",
  "Healing": "Heilung",
  "Shields": "Schilde",
- "Heals and shields for allies": "Heilung und Schilde für Verbündete"
+ "Heals and shields for allies": "Heilung und Schilde für Verbündete",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "Der Stil des empfohlenen Builds dieses Champions, mit AP oder AD, wenn der Stil nicht verrät, welchen Schaden er hauptsächlich macht.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Die Builds dieses Champions gewinnen so unterschiedlich, dass jeder eine eigene Zeile bekommt. Geschätzt aus den Items, die die Spieler jedes Builds fertigstellen."
 }

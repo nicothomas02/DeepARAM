@@ -198,5 +198,7 @@
  "Damage": "Daño",
  "Healing": "Curación",
  "Shields": "Escudos",
- "Heals and shields for allies": "Curación y escudos para aliados"
+ "Heals and shields for allies": "Curación y escudos para aliados",
+ "The style of this champion's recommended build, with AP or AD when the style doesn't say which damage it mostly deals.": "El estilo de la build recomendada de este campeón, con AP o AD cuando el estilo no indica qué daño hace principalmente.",
+ "This champion's builds win so differently that each gets its own row. Estimated from the items each build's players finish.": "Las builds de este campeón ganan de forma tan distinta que cada una tiene su propia fila. Estimado a partir de los objetos que completan los jugadores de cada build."
 }
