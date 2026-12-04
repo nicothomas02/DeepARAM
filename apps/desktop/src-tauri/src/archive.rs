@@ -102,8 +102,9 @@ pub(crate) fn compact_curves(timeline: &Value) -> Value {
     Value::Object(curves)
 }
 
-/// The recording files sent per game: small text logs only (no pictures, no mouse log).
-const LOG_FILES: [&str; 2] = ["offers.jsonl", "shown.jsonl"];
+/// The recording files sent per game: small text logs only (no pictures, no mouse log). screens.jsonl is what the
+/// companion was told, for the after-game screen review (apps/desktop/tools/ui-review.mjs) on GitHub.
+const LOG_FILES: [&str; 3] = ["offers.jsonl", "shown.jsonl", "screens.jsonl"];
 
 fn gz(v: &Value) -> Vec<u8> {
     gzip(v.to_string().as_bytes())
@@ -211,7 +212,18 @@ fn sync(app: &AppHandle) -> Result<bool, String> {
     let offers_len = fs::metadata(&offers).map(|m| m.len()).unwrap_or(0);
     // the app's own recording of each game (offers/<gameId>/: the cards it read, what it showed), so the checks on
     // GitHub see the live app's misses (unread rounds, picks never marked) after every game (2026-12-03)
-    let logs_of = |id: u64| base.join("offers").join(id.to_string());
+    // the game that just ended is still in offers/ itself until the next champion select files it (phone.rs), so
+    // its logs go up right after the game, not one game late
+    let last_game =
+        fs::read_to_string(base.join("offers").join("last-game.txt")).ok().and_then(|t| t.trim().parse::<u64>().ok());
+    let logs_of = |id: u64| {
+        let filed = base.join("offers").join(id.to_string());
+        if last_game == Some(id) && !LOG_FILES.iter().any(|f| filed.join(f).is_file()) {
+            base.join("offers")
+        } else {
+            filed
+        }
+    };
     let has_logs = |id: u64| LOG_FILES.iter().any(|f| logs_of(id).join(f).is_file());
     let todo: Vec<u64> = ids
         .iter()
