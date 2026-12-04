@@ -162,6 +162,8 @@ pub struct Tracker {
     alive_at: f64,
     game_time: f64,
     misses: u32,
+    /// When the screen up now first read gone (an empty read that counted as a miss); None while it reads whole
+    gone_at: Option<f64>,
     seen_at: f64,
     prev_raw: Option<Vec<i64>>,
     closed: Option<Closed>,
@@ -419,6 +421,7 @@ impl Tracker {
 
     fn accept(&mut self, now: f64, ids: Vec<i64>) {
         self.misses = 0;
+        self.gone_at = None;
         self.seen_at = now;
         if self.last_xs.len() == ids.len() {
             self.layout = self.last_xs.clone();
@@ -554,6 +557,7 @@ impl Tracker {
         };
         if !hover || self.hover_since.is_some_and(|h| now - h > 20.0) {
             self.misses += 1;
+            self.gone_at.get_or_insert(now);
         }
         // gone for 2 reads and 1.5 s; after a low click only a screen still gone LOW_WAIT s later is a pick
         if self.misses >= 2 && now - self.seen_at >= 1.5 && now - self.low_at >= LOW_WAIT {
@@ -578,6 +582,7 @@ impl Tracker {
             });
             self.offer.clear();
             self.misses = 0;
+            self.gone_at = None;
             for r in self.reached.iter_mut() {
                 r.1 = f64::NEG_INFINITY;
             }
@@ -764,6 +769,25 @@ impl Tracker {
                 self.early_clicks.push((x, y_rel, now));
                 self.burst_until = now + 2.5;
             }
+            return;
+        }
+        // A card body of this screen was clicked, then the screen read gone: clicks now are play, not picks. The close
+        // waits LOW_WAIT s after a reroll click, and a click in that wait replaced the pick (Karma 2026-12-04, round 4:
+        // Critical Healing clicked, the screen gone 0.25 s later, then a click 3 s later near the top of the window,
+        // above the middle card, "picked" Searing Dawn). Not after a reroll click: the flip reads empty too, and the
+        // pick comes during it (Yuumi 2026-12-03, round 4: Circle of Death clicked while a reroll flipped).
+        let picked_then_gone = self.gone_at.is_some_and(|g| {
+            now - g > REACT
+                && self
+                    .last_click
+                    .as_ref()
+                    .is_some_and(|c| c.cards == cards && c.at < g)
+                && self
+                    .card_clicks
+                    .last()
+                    .is_some_and(|c| c.0 == cards && !c.2)
+        });
+        if !late && picked_then_gone {
             return;
         }
         self.burst_until = now + 2.5;
