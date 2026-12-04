@@ -3,7 +3,7 @@ augments might adjust what to go").
 
 conv_breakpoints.py --augs wide tries, for every augment the simulator models and every champion with it in its Mayhem
 pool, every legendary of the champion's damage type at the 2nd-4th item decision, by damage per second against one target
-(wide_sweep.jsonl). That screen favours single-target damage and is one seed, so its hits are only leads. A lead is kept
+(the sweep run's shard rows). That screen favours single-target damage and is one seed, so its hits are only leads. A lead is kept
 for a recheck when the augment's own shift (with - none) is 3+ pts and at least the item's whole lead without it, and the
 item leads by 4+ pts with the augment (8+ for an item neither the champion's players nor the augment's holders build).
 Pairs real holders contradict (augment-item-shift.json: build lift z <= -2 while the simulator moves it up, as
@@ -18,7 +18,7 @@ the path buys later anyway clearly beats it there (recheck_opens.py's opportunit
 later, up to the 5th). Survivors are "projected" entries (simulator only, no real holders to confirm them yet) in
 wide_opens.json; --write adds them to web/src/data/augment-opens.json, and opens_rule.py and recheck_opens.py keep
 them as they are.
-    SIM=/path/to/mayhem_sim python3 research/breakpoints/wide_opens.py research/breakpoints/wide_sweep.jsonl [--procs 4]
+    SIM=/path/to/mayhem_sim python3 research/breakpoints/wide_opens.py wide_sweep.jsonl [--procs 4]
         [--shard K/N] [--out rows.jsonl] [--reuse] [--fresh] [--write]
         -> research/breakpoints/wide_opens.jsonl (every recheck) and wide_opens.json (the entries)
 --shard K/N: leads K, K+N, ... only (GitHub matrix, wide-opens-recheck.yml); --reuse re-applies the keep rule to the rows.
