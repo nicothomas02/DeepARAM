@@ -23178,7 +23178,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.68";
+  var ENGINE_VERSION = "1.4.69";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -23288,7 +23288,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     counterInCore: { source: "assumption", on: true, why: "An item an augment you took calls for, that its holders don't build earlier (augmentItemsEarly would hold it until the core is done), keeps its core place when it also answers this game: an armor item vs 2+ marksmen (the proven armor counter, research/counter-items: -7 +- 3 pts physical share taken), or an anti-heal item vs 2+ enemies who own a sustain item (SUSTAIN_ITEMS, as Vs healing counts them) when no ally already holds anti-heal (allies' items from the app; unknown counts as none). Nico approved 2026-11-30 (flag 34, Armored Impact's Thornmail): 'Wherever makes sense. Consider its armor gain compared to other items and projected healing reduced considering enemy team and whether allies have anti-heal items already.' The anti-heal half is his call: the '2+ healers' count showed no effect in the counter tests (countTriggers), which measured damage taken, not healing. Estimated." },
     countTriggers: { source: "assumption", on: false, why: "'2+ enemies' counts (tanks, burst, crit, healers, enchanters), 3+ Catcher/Vanguard, physical or mixed damage lean. Tested: no effect in the counter tests; stays off." },
     firstBuys: { source: "game data", on: true, why: "Items that grow while you hold them (item text: Heartsteel, Yun Tal, Rod of Ages, Hubris) go first while you have no legendary: each minute held earlier is more value. The archive agrees (82-93% of their buyers make each one their first legendary, item_slots.json). Nico 2026-11-27: Briar's Hubris shown 4th; find the reason, not a per-item list." },
-    lateBuys: { source: "game data", on: true, why: "Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them: penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list." },
+    lateBuys: { source: "game data", on: true, why: `Items with % armor or magic penetration (item text: Void Staff, Cryptbloom, Lord Dominik's, Mortal Reminder, Serylda's, Terminus), and resist shred where the archive agrees it comes late (Bloodletter's; Nico 2026-11-28), wait until two legendaries are finished, unless an augment rule timed them (only "players who take the augment buy it earlier" doesn't count: penSecond still times it by the enemy's resists now, Nico 2026-12-04: "void staff and ldr were recommended early or against teams with little resistances"): penetration multiplies damage you already deal against resist the enemy has already built. Archive: 1-10% of buyers take them 1st or 2nd, and within a slot players take them earlier when enemies have more resist (z +1.7 to +5.9) and when they have more damage (Void Staff z +3.0, Lord Dominik's +3.4). AramHex cores put them 3rd. Against an unusually tanky team, breakpoints lights them as an option. Nico 2026-11-27: Shaco's Void Staff 2nd; find the reason, not a per-item list.` },
     penSecond: { source: "assumption", on: true, why: "A pen or shred item in the path takes the legendary slot the simulator clearly favours this game (Nico 2026-11-28: not only 2nd, 1st or 3rd depending on the game). Per champion and slot (1st to 6th; Nico 2026-11-28 'What about 5th and 6th?'; the planned 4th to 6th are the champion's most built other items of that damage type), the enemy resist from which it beats the core's planned item of the same damage type there (research/item-timing/pen_breakpoints.py, fixed dummy at the archive's median state per decision; a slot counts only when the item loses at that slot's typical resist, MR 36/44/54/64/73/82, armor 30/53/76/98/118/133). This game's resist at a slot = that slot's typical times how tanky the enemy is now (live resist from champions, levels and held items, over usual). Earlier than its place: the earliest slot it wins, only vs a team tankier than usual (the breakpoints cut). Later: when it loses where it is and wins at a later slot. Clear slot breakpoints (1st to 6th): Void Staff 43/36/23/19/14/4, Cryptbloom 38/39/23/6/9/2, Bloodletter's 0/2/0/3/1/1, Lord Dominik's 11/9/3/3/3/0, Mortal Reminder 10/8/7/4/4/1, Serylda's 8/5/9/5/1/0, Terminus 10/8/3/4/2/0, Black Cleaver 5/5/2/1/1/0. It never leaves the build: a pen item losing at every later slot keeps its place (the data's). An item that grows while held still goes first. Archive: within a slot players buy pen earlier vs more enemy resist (z +1.7 to +5.9), the same direction; they almost never buy it 1st or 2nd, so the slot itself is estimated. Nico approved 2026-11-27 (he chose it on the card)." },
     boughtFirst: { source: "game data", on: true, why: "The path shows what you bought first, in inventory order, then the rest in Next's order, so an item bought early shows where you bought it (Nico 2026-11-27)." },
     stackingFirst: { source: "assumption", on: false, why: "Stacking items first while no legendary is finished. Tested: +1.2 ± 1.7 pts, not shown; stays off." },
@@ -25060,6 +25060,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       }
     }
     const timing = [];
+    const softTimed = /* @__PURE__ */ new Set();
+    const hardTimed = (it) => timing.some((t) => t.item === it && !softTimed.has(it));
     const augName = (id) => picks?.augments[id]?.[0] ?? `#${id}`;
     const front = (idx, because) => {
       if (idx <= 0) {
@@ -25112,7 +25114,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       sorted.forEach((it, i) => {
         if (i < rest0.indexOf(it)) {
           const sh = shiftOf(taken, itemId(it.icon));
-          if (sh.by !== null) timing.push({ item: it, because: `${augName(sh.by)}: players who take it buy this earlier${sh.sure ? "" : " (estimated)"}` });
+          if (sh.by !== null) {
+            timing.push({ item: it, because: `${augName(sh.by)}: players who take it buy this earlier${sh.sure ? "" : " (estimated)"}` });
+            softTimed.add(it);
+          }
         }
       });
       if (sorted.some((it, i) => it !== rest0[i])) applied("augmentShift");
@@ -25138,8 +25143,9 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       applied("attackSpeedNudge");
     }
     const pathIds0 = new Set([...build.slice(0, coreLen), ...slotRows ? slotRows.map((r) => r.it) : build.slice(coreLen, 6)].map((it) => ownedId(itemId(it.icon))));
+    const beforePen = [...next];
     if (RULES.lateBuys.on && finished < 2 && next.some((it) => LATE_BUYS.has(ownedId(itemId(it.icon))))) {
-      const moved = lateBuyOrder(next, (it) => ownedId(itemId(it.icon)), (it) => bootIds.has(itemId(it.icon)), 2 - finished, (it) => timing.some((t) => t.item === it));
+      const moved = lateBuyOrder(next, (it) => ownedId(itemId(it.icon)), (it) => bootIds.has(itemId(it.icon)), 2 - finished, hardTimed);
       if (moved.some((it, i) => it !== next[i])) {
         next = moved;
         applied("lateBuys");
@@ -25151,7 +25157,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       return finished + 1 + next.slice(0, Math.max(0, k2)).filter(isLeg).length;
     };
     const lead = !finished && next.some((it) => FIRST_BUYS.has(ownedId(itemId(it.icon))) || STACKING.has(itemId(it.icon)));
-    const penNow = RULES.penSecond.on && finished < 6 && !timing.length ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
+    const penNow = RULES.penSecond.on && finished < 6 && !timing.some((t) => !softTimed.has(t.item)) ? penSecond(game, next.map((it) => ownedId(itemId(it.icon))).filter((i) => pathIds0.has(i)), finished, slotNow, finished + 1 + (lead ? 1 : 0), finished + next.filter((it) => isLeg(it) && pathIds0.has(ownedId(itemId(it.icon)))).length) : null;
     if (penNow) {
       const pen = next.find((it) => ownedId(itemId(it.icon)) === penNow.id);
       const moved = placeAfter(next, pen, penNow.slot - 1 - finished, isLeg);
@@ -25161,6 +25167,8 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         penWhy = penNow.why;
       }
     }
+    for (let i = timing.length - 1; i >= 0; i--)
+      if (softTimed.has(timing[i].item) && next.indexOf(timing[i].item) > beforePen.indexOf(timing[i].item)) timing.splice(i, 1);
     const order = new Map(next.map((it, i) => [itemId(it.icon), i]));
     next = next.slice(0, 2);
     let coreItems = build.slice(0, coreLen);
@@ -25612,7 +25620,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "4a4a80d7917f";
+  var hash = "4f9e8945989d";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;
