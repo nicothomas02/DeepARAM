@@ -183,6 +183,7 @@ Logs g_logs;
 // The process's own cost, for the health log: CPU % of the whole PC since the last call, and memory.
 struct Health {
   ULONGLONG last_cpu = 0, last_wall = 0;
+  double pct_now = -1, mb_now = 0;  // the last sample's numbers
   std::string sample() {
     FILETIME c, e, k, u, now;
     GetProcessTimes(GetCurrentProcess(), &c, &e, &k, &u);
@@ -197,6 +198,7 @@ struct Health {
     last_cpu = cpu, last_wall = wall;
     PROCESS_MEMORY_COUNTERS pm{};
     GetProcessMemoryInfo(GetCurrentProcess(), &pm, sizeof(pm));
+    pct_now = pct, mb_now = pm.WorkingSetSize / 1048576.0;
     char b[128];
     snprintf(b, sizeof(b), "\"cpu_pct\":%.3f,\"mem_mb\":%.1f,\"cores\":%lu", pct, pm.WorkingSetSize / 1048576.0,
              si.dwNumberOfProcessors);
@@ -221,6 +223,88 @@ struct View {
 };
 std::mutex g_view_mu;
 View g_view;
+// One game's shadow summary (Nico 2026-12-01, gate 3 checked after each game without "check overlay"): what the
+// overlay and its readers did, one line at game end in the game folder's shadow.jsonl and, owner build with the
+// desktop app's recording on, in its offers folder too, which the app files under the game's id at the next champion
+// select and uploads with the game's logs (DeepARAM-PC archive/owner-app/games/<gameId>/), where check.py compares
+// it with the app's own offers.jsonl.
+struct ShadowGame {
+  std::mutex mu;
+  nlohmann::json offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
+  nlohmann::json flag_kinds = nlohmann::json::object();
+  int flags = 0, ticks = 0, plans = 0;
+  double first_plan_s = -1, peak_cpu = 0, peak_mb = 0;
+  std::chrono::steady_clock::time_point began;
+  void reset() {
+    std::lock_guard<std::mutex> lk(mu);
+    offers = nlohmann::json::array(), closed = nlohmann::json::array(), readers_end = nullptr;
+    flag_kinds = nlohmann::json::object();
+    flags = ticks = plans = 0;
+    first_plan_s = -1, peak_cpu = peak_mb = 0;
+    began = std::chrono::steady_clock::now();
+  }
+  void flag(const std::string& line) {
+    auto f = nlohmann::json::parse(line, nullptr, false);
+    std::lock_guard<std::mutex> lk(mu);
+    ++flags;
+    if (f.is_object()) {
+      const std::string k = f.value("kind", "?") + ":" + f.value("what", "?");
+      flag_kinds[k] = flag_kinds.value(k, 0) + 1;
+    }
+  }
+};
+ShadowGame g_shadow_game;
+// A flag line to this game's flags.jsonl, counted for the summary.
+void write_flag(const std::string& line) {
+  g_logs.raw("flags.jsonl", line);
+  g_shadow_game.flag(line);
+}
+
+// The summary line, fields (v1): v, t (wall ms), played (this player was in the game; false for a replay or
+// spectating), game_s, ticks (Live Client answers), plans (re-plans), first_plan_s (game start to the first plan, null
+// if none), engine_impl (native|js at the end), native_version, served_version, offers / closed (each reader Offer and
+// Closed line as logged: t, offer|closed, reroll, level, gt, pick, picked), readers (their end line: picked, rounds,
+// reads, failed, errors; null if they never ended), flags, flag_kinds ({"kind:what": n}), peak_cpu_pct, peak_mem_mb
+// (once-a-minute samples).
+void write_shadow_summary(bool played, const char* impl, const std::string& native_ver, const std::string& served_ver) {
+  nlohmann::json j;
+  {
+    std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+    const auto& g = g_shadow_game;
+    j = {{"v", 1},
+         {"t", std::chrono::duration_cast<std::chrono::milliseconds>(
+                   std::chrono::system_clock::now().time_since_epoch()).count()},
+         {"played", played},
+         {"game_s", std::chrono::duration<double>(std::chrono::steady_clock::now() - g.began).count()},
+         {"ticks", g.ticks},
+         {"plans", g.plans},
+         {"first_plan_s", g.first_plan_s < 0 ? nlohmann::json(nullptr) : nlohmann::json(g.first_plan_s)},
+         {"engine_impl", impl},
+         {"native_version", native_ver},
+         {"served_version", served_ver},
+         {"offers", g.offers},
+         {"closed", g.closed},
+         {"readers", g.readers_end},
+         {"flags", g.flags},
+         {"flag_kinds", g.flag_kinds},
+         {"peak_cpu_pct", g.peak_cpu},
+         {"peak_mem_mb", g.peak_mb}};
+  }
+  const std::string line = j.dump();
+  g_logs.raw("shadow.jsonl", line);
+#ifdef DEEPARAM_OWNER
+  // the desktop app's recording folder, only when its recording is on (the folder exists): filed with the game there
+  if (const wchar_t* appdata = _wgetenv(L"APPDATA")) {
+    const std::filesystem::path offers = std::filesystem::path(appdata) / L"com.deeparam.app" / L"offers";
+    std::error_code ec;
+    if (std::filesystem::is_directory(offers, ec)) {
+      std::ofstream f(offers / L"shadow.jsonl", std::ios::app | std::ios::binary);
+      f << line << "\n";
+    }
+  }
+#endif
+}
+
 std::atomic<bool> g_quit{false};
 std::atomic<bool> g_changed{true};
 
@@ -322,7 +406,7 @@ void worker() {
                         {"native_version", native_ver}};
     log_impl(",\"engine_native_vs_js\":" + f.dump());
 #ifdef DEEPARAM_OWNER
-    if (was_in_game) g_logs.raw("flags.jsonl", f.dump());
+    if (was_in_game) write_flag(f.dump());
     else pending_flag = f.dump();  // flags live in a game's folder: the next game's
 #endif
   };
@@ -360,7 +444,7 @@ void worker() {
           {"champ", ""}, {"augments", nlohmann::json::array()}, {"items", nlohmann::json::array()},
           {"expected", native_ver}, {"seen", js_ver},
           {"note", "the site's engine is newer than the overlay's built-in one; JavaScript runs until a rebuild"}};
-      if (was_in_game) g_logs.raw("flags.jsonl", f.dump());
+      if (was_in_game) write_flag(f.dump());
       else pending_flag = f.dump();
 #endif
     }
@@ -410,7 +494,18 @@ void worker() {
           o.shadow = true;
           // owner build: the readers' read_conflict flags go in this game's flags.jsonl, next to the overlay's own
           screen = std::make_unique<readers::Readers>(std::move(o), [](const readers::ReaderEvent& e) {
-            if (e.kind == readers::ReaderEvent::Kind::Flag) g_logs.raw("flags.jsonl", e.line);
+            if (e.kind == readers::ReaderEvent::Kind::Flag) write_flag(e.line);
+            // the summary's rounds: what the readers saw, and their own end-of-game totals
+            if (e.kind == readers::ReaderEvent::Kind::Offer || e.kind == readers::ReaderEvent::Kind::Closed ||
+                e.kind == readers::ReaderEvent::Kind::Game) {
+              auto j = nlohmann::json::parse(e.line, nullptr, false);
+              if (j.is_object()) {
+                std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+                if (e.kind == readers::ReaderEvent::Kind::Offer) g_shadow_game.offers.push_back(j);
+                else if (e.kind == readers::ReaderEvent::Kind::Closed) g_shadow_game.closed.push_back(j);
+                else if (j.value("game", "") == "end") g_shadow_game.readers_end = j;
+              }
+            }
             // capture setup at reader start (borderless access asked outside a game): one app.jsonl line
             if (e.kind == readers::ReaderEvent::Kind::Capture && e.line.find("\"prepare\"") != std::string::npos)
               g_logs.line("app.jsonl", "\"readers_capture\":" + e.line);
@@ -429,8 +524,13 @@ void worker() {
     View v;
     if (!data.empty()) {
       last_seen = std::chrono::steady_clock::now();
+      if (was_in_game) {
+        std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+        ++g_shadow_game.ticks;
+      }
       if (!was_in_game) {
         g_logs.new_game();
+        g_shadow_game.reset();
         g_logs.line("game.jsonl", "\"game\":\"start\"");
         if (screen) screen->set_game_dir(g_logs.dir().wstring());
         was_in_game = true;
@@ -441,17 +541,18 @@ void worker() {
         last_sheet.clear();
         host.eval_json("(flagsReset(), globalThis.__plan = null, 0)", &err);
 #ifdef DEEPARAM_OWNER
-        if (!pending_flag.empty()) g_logs.raw("flags.jsonl", pending_flag), pending_flag.clear();
+        if (!pending_flag.empty()) write_flag(pending_flag), pending_flag.clear();
 #endif
       }
     } else if (was_in_game && std::chrono::steady_clock::now() - last_seen > std::chrono::seconds(30)) {
       // played false: liveGame found this player in no tick all game (a replay or spectating: activePlayer matches no
       // allPlayers row), so game checks and the test-case miner can leave it out
       g_logs.line("game.jsonl", std::string("\"game\":\"end\",\"played\":") + (played ? "true" : "false"));
-      if (screen) {
-        screen->on_live("");  // the game is over: the readers end theirs and go idle
-        screen->set_game_dir(L"");
-      }
+      // the game is over: the readers end theirs and go idle (synchronously since #990), so the summary after has
+      // their end line
+      if (screen) screen->on_live("");
+      write_shadow_summary(played, host.native_on() ? "native" : "js", native_ver, js_ver);
+      if (screen) screen->set_game_dir(L"");
       g_logs.end_game();
       was_in_game = false;
       refresh = true, next_try = std::chrono::steady_clock::now();
@@ -507,6 +608,13 @@ void worker() {
         auto me = host.eval_json("!!liveGame(live, 0, [], null)", &err);
         played = me && *me == "true";
       }
+      {
+        std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+        ++g_shadow_game.plans;
+        if (out && *out != "null" && g_shadow_game.first_plan_s < 0)
+          g_shadow_game.first_plan_s =
+              std::chrono::duration<double>(std::chrono::steady_clock::now() - g_shadow_game.began).count();
+      }
       if (out && *out != "null") {
         auto o = nlohmann::json::parse(*out, nullptr, false);
         if (o.is_object()) {
@@ -552,13 +660,18 @@ void worker() {
       if (fl && *fl != "[]") {
         auto arr = nlohmann::json::parse(*fl, nullptr, false);
         if (arr.is_array())
-          for (const auto& f : arr) g_logs.raw("flags.jsonl", f.dump());
+          for (const auto& f : arr) write_flag(f.dump());
       }
 #endif
     }
     if (g_shadow && std::chrono::steady_clock::now() >= next_health) {
       g_logs.line(was_in_game ? "health.jsonl" : "app.jsonl", health.sample() +
                                                                 ",\"in_game\":" + (was_in_game ? "true" : "false"));
+      if (was_in_game) {
+        std::lock_guard<std::mutex> lk(g_shadow_game.mu);
+        g_shadow_game.peak_cpu = std::max(g_shadow_game.peak_cpu, health.pct_now);
+        g_shadow_game.peak_mb = std::max(g_shadow_game.peak_mb, health.mb_now);
+      }
       next_health = std::chrono::steady_clock::now() + std::chrono::seconds(60);
     }
     if (!data.empty() && !replan) {
