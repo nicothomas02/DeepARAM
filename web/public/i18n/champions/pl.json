@@ -174,7 +174,7 @@
  "All picks": "Wszystkie wybory",
  "Estimated: augments often taken at this pick on this champion.": "Szacunkowo: ulepszenia często brane przy tym wyborze na tym bohaterze.",
  "Best upgrades": "Najlepsze ulepszenia",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Symulacja i szacunek. Najlepsze 4 ulepszenia liczą, jak dobrze działają razem, a nie tylko każde osobno. Broń przeznaczenia pokazuje przedmiot, który najwięcej zyskuje na ulepszeniach.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Symulacja i szacunek. Najlepsze 4 ulepszenia liczą, jak dobrze działają razem, a nie tylko każde osobno.",
  "Best 4 augments together": "Najlepsze 4 ulepszenia razem",
  "Est. boost": "Szac. przyrost",
  "Simulated gain": "Przyrost w symulacji",
@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% kryt.",
  "Replaces {item}: past 100% crit": "Zastępuje {item}: ponad 100% kryt.",
  "Replaces {item}": "Zastępuje {item}",
- "Kept past 100% crit: still worth it": "Zostaje mimo ponad 100% kryt.: nadal się opłaca"
+ "Kept past 100% crit: still worth it": "Zostaje mimo ponad 100% kryt.: nadal się opłaca",
+ "Headliners": "Gwiazdy wieczoru",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Co wybrać, gdy gwiazdą wieczoru w grze jest Broń Przeznaczenia lub Pentakill, na podstawie prawdziwych gier."
 }

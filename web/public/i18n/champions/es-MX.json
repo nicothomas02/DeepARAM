@@ -174,7 +174,7 @@
  "All picks": "Todas las elecciones",
  "Estimated: augments often taken at this pick on this champion.": "Estimado: aumentos que se suelen tomar en esta elección con este campeón.",
  "Best upgrades": "Mejores mejoras",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simulado y estimado. Los 4 mejores aumentos cuentan qué tan bien funcionan juntos, no solo cada uno por separado. Arma del destino muestra el objeto que más gana con sus mejoras.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simulado y estimado. Los 4 mejores aumentos cuentan qué tan bien funcionan juntos, no solo cada uno por separado.",
  "Best 4 augments together": "Los 4 mejores aumentos juntos",
  "Est. boost": "Mejora est.",
  "Simulated gain": "Mejora simulada",
@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% de crítico",
  "Replaces {item}: past 100% crit": "Reemplaza a {item}: más del 100% de crítico",
  "Replaces {item}": "Reemplaza a {item}",
- "Kept past 100% crit: still worth it": "Se mantiene por encima del 100% de crítico: sigue valiendo la pena"
+ "Kept past 100% crit: still worth it": "Se mantiene por encima del 100% de crítico: sigue valiendo la pena",
+ "Headliners": "Cabezas de cartel",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Qué elegir cuando el cabeza de cartel de la partida es Arma del Destino o Pentakill, según partidas reales."
 }

@@ -174,7 +174,7 @@
  "All picks": "Minden választás",
  "Estimated: augments often taken at this pick on this champion.": "Becsült: ennél a bajnoknál ennél a választásnál gyakran választott fejlesztések.",
  "Best upgrades": "Legjobb fejlesztések",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Szimulált és becsült. A legjobb 4 kiegészítő azt is számolja, mennyire működnek együtt, nem csak egyenként. A Sors fegyvere azt a tárgyat mutatja, amely a legtöbbet nyeri a fejlesztéseiből.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Szimulált és becsült. A legjobb 4 kiegészítő azt is számolja, mennyire működnek együtt, nem csak egyenként.",
  "Best 4 augments together": "A legjobb 4 kiegészítő együtt",
  "Est. boost": "Becs. többlet",
  "Simulated gain": "Szimulált többlet",
@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% kritikus esély",
  "Replaces {item}: past 100% crit": "Lecseréli: {item} – 100% kritikus esély felett",
  "Replaces {item}": "Lecseréli: {item}",
- "Kept past 100% crit: still worth it": "100% kritikus esély felett is megtartva: még mindig megéri"
+ "Kept past 100% crit: still worth it": "100% kritikus esély felett is megtartva: még mindig megéri",
+ "Headliners": "Főfellépők",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Mit válassz, ha a meccs főfellépője A Végzet fegyvere vagy Pentakill, valódi meccsek alapján."
 }

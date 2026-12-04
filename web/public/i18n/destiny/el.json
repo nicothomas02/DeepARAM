@@ -51,5 +51,15 @@
  "The second-best item to make the Weapon for this champion.": "Το δεύτερο καλύτερο αντικείμενο για Όπλο με αυτόν τον ήρωα.",
  "Each champion's best item to make its Weapon of Destiny, from real games with the augment: among the items it often makes its Weapon, the one that wins most above its usual.": "Το καλύτερο αντικείμενο κάθε ήρωα για το Όπλο του πεπρωμένου, από πραγματικά παιχνίδια με την ενίσχυση: από τα αντικείμενα που κάνει συχνά Όπλο, αυτό που κερδίζει περισσότερο πάνω από το συνηθισμένο.",
  "Simulated pick": "Επιλογή προσομοίωσης",
- "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Εκτίμηση: το αντικείμενο του οποίου τα στατιστικά του Όπλου του Πεπρωμένου βοηθούν περισσότερο τον ρόλο αυτού του πρωταθλητή στον προσομοιωτή (ζημιά, θεραπεία και ασπίδες, ή απορροφημένη ζημιά), ανάμεσα στα αντικείμενα που φτιάχνει. Βαθμολογεί μόνο τα στατιστικά του Πεπρωμένου, όχι το ίδιο το αντικείμενο."
+ "Estimated: the item whose Weapon of Destiny stats do the most for this champion's role in the simulator (damage, healing and shielding, or damage soaked), among the items it builds. It scores only the Destiny stats, not the item itself.": "Εκτίμηση: το αντικείμενο του οποίου τα στατιστικά του Όπλου του Πεπρωμένου βοηθούν περισσότερο τον ρόλο αυτού του πρωταθλητή στον προσομοιωτή (ζημιά, θεραπεία και ασπίδες, ή απορροφημένη ζημιά), ανάμεσα στα αντικείμενα που φτιάχνει. Βαθμολογεί μόνο τα στατιστικά του Πεπρωμένου, όχι το ίδιο το αντικείμενο.",
+ "Vs enemy team": "Απέναντι στην αντίπαλη ομάδα",
+ "high armor": "υψηλή θωράκιση",
+ "high magic resist": "υψηλή μαγική αντίσταση",
+ "high Health": "υψηλή Ζωή",
+ "low armor": "χαμηλή θωράκιση",
+ "low magic resist": "χαμηλή μαγική αντίσταση",
+ "mostly physical damage": "κυρίως φυσική ζημιά",
+ "mostly magic damage": "κυρίως μαγική ζημιά",
+ "anti-heal": "αντι-θεραπεία",
+ "estimated": "εκτίμηση"
 }

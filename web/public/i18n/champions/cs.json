@@ -174,7 +174,7 @@
  "All picks": "Všechny volby",
  "Estimated: augments often taken at this pick on this champion.": "Odhad: vylepšení, která se u tohoto šampiona v této volbě často berou.",
  "Best upgrades": "Nejlepší vylepšení",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Simulace a odhad. Nejlepší 4 augmenty počítají s tím, jak dobře fungují spolu, ne jen každý zvlášť. Zbraň osudu ukazuje předmět, který ze svých vylepšení získá nejvíc.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Simulace a odhad. Nejlepší 4 augmenty počítají s tím, jak dobře fungují spolu, ne jen každý zvlášť.",
  "Best 4 augments together": "Nejlepší 4 augmenty dohromady",
  "Est. boost": "Odh. přírůstek",
  "Simulated gain": "Přírůstek v simulaci",
@@ -385,5 +385,7 @@
  "{n}% crit": "{n} % krit.",
  "Replaces {item}: past 100% crit": "Nahrazuje {item}: přes 100 % krit.",
  "Replaces {item}": "Nahrazuje {item}",
- "Kept past 100% crit: still worth it": "Ponecháno i přes 100 % krit.: pořád se vyplatí"
+ "Kept past 100% crit: still worth it": "Ponecháno i přes 100 % krit.: pořád se vyplatí",
+ "Headliners": "Hlavní hvězdy",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Co vybrat, když je hlavní hvězdou hry Zbraň osudu nebo Pentakill, podle skutečných her."
 }

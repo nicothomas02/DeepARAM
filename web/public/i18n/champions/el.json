@@ -174,7 +174,7 @@
  "All picks": "Όλες οι επιλογές",
  "Estimated: augments often taken at this pick on this champion.": "Εκτίμηση: ενισχύσεις που παίρνονται συχνά σε αυτή την επιλογή με αυτόν τον πρωταθλητή.",
  "Best upgrades": "Καλύτερες αναβαθμίσεις",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "Προσομοίωση και εκτίμηση. Οι 4 καλύτερες ενισχύσεις μετρούν πόσο καλά δουλεύουν μαζί, όχι μόνο η καθεμία μόνη της. Το Όπλο του Πεπρωμένου δείχνει το αντικείμενο που κερδίζει περισσότερο από τις αναβαθμίσεις του.",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "Προσομοίωση και εκτίμηση. Οι 4 καλύτερες ενισχύσεις μετρούν πόσο καλά δουλεύουν μαζί, όχι μόνο η καθεμία μόνη της.",
  "Best 4 augments together": "Οι 4 καλύτερες ενισχύσεις μαζί",
  "Est. boost": "Εκτ. ενίσχυση",
  "Simulated gain": "Κέρδος προσομοίωσης",
@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% κρίσιμο",
  "Replaces {item}: past 100% crit": "Αντικαθιστά το {item}: πάνω από 100% κρίσιμο",
  "Replaces {item}": "Αντικαθιστά το {item}",
- "Kept past 100% crit: still worth it": "Μένει πάνω από 100% κρίσιμο: αξίζει ακόμα"
+ "Kept past 100% crit: still worth it": "Μένει πάνω από 100% κρίσιμο: αξίζει ακόμα",
+ "Headliners": "Πρωταγωνιστές",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Τι να διαλέξεις όταν ο πρωταγωνιστής του παιχνιδιού είναι το Όπλο του Πεπρωμένου ή το Pentakill, από πραγματικά παιχνίδια."
 }

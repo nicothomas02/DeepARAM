@@ -174,7 +174,7 @@
  "All picks": "所有选择",
  "Estimated: augments often taken at this pick on this champion.": "估算:该英雄在这次选择时常拿的强化符文。",
  "Best upgrades": "最佳强化",
- "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone. Weapon of Destiny shows the item that gains the most from its upgrades.": "模拟与估计。最佳 4 个海克斯强化考虑了它们之间的配合，而不只是各自单独的强度。命运之武器显示从强化中获益最多的装备。",
+ "Simulated and estimated. The best 4 augments count how well they work together, not just each one alone.": "模拟与估计。最佳 4 个海克斯强化考虑了它们之间的配合，而不只是各自单独的强度。",
  "Best 4 augments together": "最佳 4 个海克斯强化组合",
  "Est. boost": "估计提升",
  "Simulated gain": "模拟提升",
@@ -414,5 +414,7 @@
  "{n}% crit": "{n}% 暴击",
  "Replaces {item}: past 100% crit": "替换 {item}：暴击超过 100%",
  "Replaces {item}": "替换 {item}",
- "Kept past 100% crit: still worth it": "暴击超过 100% 仍保留：依然值得"
+ "Kept past 100% crit: still worth it": "暴击超过 100% 仍保留：依然值得",
+ "Headliners": "主打乐队",
+ "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "当本局主打乐队是命运之武器或五杀摇滚时该选什么，基于真实对局。"
 }

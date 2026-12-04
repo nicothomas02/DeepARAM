@@ -97,10 +97,10 @@ import augmentNames from "@/data/augment-names.json";
 import descriptions from "@/data/descriptions.json";
 import "../champion-page.css";
 import { patchName } from "@/lib/patch-name";
-import BestUpgrades from "@/components/champion/BestUpgrades";
+import BestUpgrades, { Headliners } from "@/components/champion/BestUpgrades";
 import KitInteractions from "@/components/champion/KitInteractions";
 import { kitInteractions } from "@/lib/kit-interactions";
-import { championUpgrades } from "@/lib/champion-upgrades";
+import { championHeadliners, championUpgrades } from "@/lib/champion-upgrades";
 import { publicPair } from "@/lib/synergy-picks";
 import { SIMULATOR_IN_STATS } from "@/lib/sim-policy";
 import { augmentBuilds, buildChangers, CHANGES_BUILD } from "@/lib/augment-builds";
@@ -277,6 +277,7 @@ export async function generateMetadata({
 // What a player checks mid-match comes first; stats and graphs follow, and More details sits last.
 // One link per section, named for what a player looks for (Nico, 2026-11-20: "Builds" hid the items).
 const SPOTS = [
+  { id: "headliners", label: "Headliners" },
   { id: "augments", label: "Augments" },
   { id: "combos", label: "Augment synergies" },
   { id: "builds", label: "Items" },
@@ -354,6 +355,7 @@ export default async function ChampionPage({
   const info = p.itemInfo;
   // Simulator-made panels stay off while the Simulator is a fun tool only (lib/sim-policy.ts).
   const upgrades = SIMULATOR_IN_STATS ? championUpgrades(c.alias) : null;
+  const headliners = championHeadliners(c.alias);
   const augBuilds = SIMULATOR_IN_STATS ? augmentBuilds(c.alias) : null;
   const changers = SIMULATOR_IN_STATS ? buildChangers(c.alias) : new Set<number>();
   const bestCore = p.core[0]; // the lists rank by DeepScore, which already trusts rare builds less
@@ -1052,6 +1054,8 @@ export default async function ChampionPage({
 
         <div className="cp-main">
           <HowRankings />
+          {/* Weapon of Destiny and Pentakill picks first, so they're quick to find in a Headliner game (Nico, 2026-12-04). */}
+          {headliners && <Headliners h={headliners} />}
           <h2 className="cp-group" id="augments">
             <T ns={NS}>Augments</T>
           </h2>
@@ -1112,11 +1116,7 @@ export default async function ChampionPage({
                 ))}
               </ShowMore>
             </Panel>
-          ) : (
-            <Panel id="combos" title="Augment synergies">
-              <NotYet text="No confirmed augment synergies for this champion yet." />
-            </Panel>
-          )}
+          ) : null}
           {interactions.length > 0 && <KitInteractions rows={interactions} />}
           {upgrades && <BestUpgrades u={upgrades} />}
 
@@ -1192,7 +1192,10 @@ export default async function ChampionPage({
               )}
             </Panel>
           )}
+          {/* The game card above already shows each situation's pick; the ranked options with their numbers are
+              detail, behind Show more (Nico, 2026-12-04: cut clutter). */}
           {p.situational.length > 0 && (
+            <Fold titles={["Situational items"]}>
             <Panel
               title="Situational items"
               note={
@@ -1242,6 +1245,7 @@ export default async function ChampionPage({
                 ))}
               </div>
             </Panel>
+            </Fold>
           )}
           <div className="cp-two">
             {p.starting.length > 0 && (
@@ -1691,7 +1695,7 @@ export default async function ChampionPage({
           )}
         </div>
 
-        <SectionRail spots={SPOTS} />
+        <SectionRail spots={SPOTS.filter((x) => (x.id !== "headliners" || headliners) && (x.id !== "combos" || gains.length))} />
       </div>
     </>
   );
