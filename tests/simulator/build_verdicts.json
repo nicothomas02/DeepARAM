@@ -5409,8 +5409,8 @@
   },
   "role": "fighter",
   "augment": "purist_caster",
-  "winner": "main",
-  "margin": -3.4,
+  "winner": "alt",
+  "margin": 2.4,
   "se": 0.33,
   "seeds": [
    7,
