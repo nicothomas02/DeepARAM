@@ -514,6 +514,13 @@ def main():
         idx = [i for i, d in enumerate(held_ds) if d["kind"] == kind]
         out["held_out"][kind] = {"calibration": grade([held_ds[i] for i in idx], [held_pred[i] for i in idx]),
                                  "site_score": grade([held_ds[i] for i in idx], [held_site[i] for i in idx])}
+    # Per champion: held-out error and the no-model error, summed (tools/gate.py resamples champions for its noise band)
+    hb = defaultdict(lambda: [0.0, 0.0, 0])
+    for d, p in zip(held_ds, held_pred):
+        hb[d["champ"]][0] += abs(p - d["y"])
+        hb[d["champ"]][1] += abs(d["y"])
+        hb[d["champ"]][2] += 1
+    out["held_out_by_champion"] = {c: [round(a, 4), round(b, 4), n] for c, (a, b, n) in sorted(hb.items())}
     out["disagreements"] = disagreements(held_ds, held_pred)
     out["option_misses"] = option_misses(held_ds, held_pred)
 
