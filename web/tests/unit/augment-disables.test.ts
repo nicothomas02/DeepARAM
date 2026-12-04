@@ -39,6 +39,7 @@ describe("augments that switch an item kind off", () => {
     for (const [aug, d] of Object.entries(DISABLES)) {
       const a = Number(aug);
       for (const c of champs) {
+        await new Promise((r) => setImmediate(r));
         const ck = Object.keys(picks.champions).find((x) => x.toLowerCase() === c.id.toLowerCase());
         if (!ck || !picks.champions[ck].some((x) => x[0] === a)) continue;
         const first = itemId(c.items?.[0]?.icon);

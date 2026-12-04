@@ -58,6 +58,7 @@ describe("a switched build uses the champion's own games only (ownStyleBuild)", 
     const switchers = Object.keys(E.TYPE_SWITCH).map(Number).filter((a) => picks.augments[a]);
     const bad: string[] = [];
     for (const c of champs) {
+      await new Promise((r) => setImmediate(r));
       // its own games: items with 1,000+ games, its card lists, and its own style builds (picks.builds of this champion)
       const styles = picks.builds?.[E.keyIn(picks.builds, c.id) ?? ""] ?? [];
       const own = new Set([...(c.bought ?? []).map(([i]) => E.ownedId(i)), ...styles.flatMap(([, , b0, c3, rest]) => [...b0, ...c3, ...rest].map(E.ownedId)), ...[...(c.items ?? []), ...(c.rest ?? []), ...(c.later ?? []), ...(c.situational ?? [])].map((x) => E.ownedId(E.itemId(x.icon)))]);
