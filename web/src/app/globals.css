@@ -1691,6 +1691,18 @@ html[data-device="mobile"] .data-table th {
     max-width: 0;
   }
 
+  /* Its tags (style, Tech, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
+  .data-table.fit > .table-scroll td.pin {
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  /* Each tag is one block, so a line can break between two of them (React leaves no space there to break at). */
+  .data-table.fit > .table-scroll td.pin small {
+    display: inline-block;
+    line-height: 1.35;
+  }
+
   .data-table.fit > .table-scroll td.pin .cell-link,
   .data-table.fit > .table-scroll td.pin .champ {
     display: flex;
