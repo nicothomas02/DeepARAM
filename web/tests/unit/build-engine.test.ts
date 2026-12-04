@@ -828,9 +828,10 @@ describe("build engine", () => {
   it("an off-type projected opening needs a converter, or a %-health item vs a high-health team (opensType, hpCounters)", async () => {
     const champs = ((await overlayJSON()) as { champions: OverlayChamp[] }).champions;
     const k = (await kindsJSON()) as Kinds, p0 = (await picksJSON()) as Picks;
-    const tanky = ["Ornn", "Malphite", "Rammus", "Sion", "Leona"].map((c) => ({ champ: c, items: [3083, 3084, 6665], level: 14 }));
-    const squishy = ["Lux", "Brand", "Annie", "Jinx", "Ashe"].map((c) => ({ champ: c, items: [], level: 14 }));
-    const run = (enemies: object[]) => plan({ champ: champs.find((x) => x.id === "Ekko")!, kinds: k, picks: p0, fit: null, game: { champ: "Ekko", items: [3020], level: 9, enemies }, taken: [1029] });
+    type Foes = Parameters<typeof triggers>[2];
+    const tanky: Foes = ["Ornn", "Malphite", "Rammus", "Sion", "Leona"].map((c) => ({ champ: c, items: [3083, 3084, 6665], level: 14 }));
+    const squishy: Foes = ["Lux", "Brand", "Annie", "Jinx", "Ashe"].map((c) => ({ champ: c, items: [], level: 14 }));
+    const run = (enemies: Foes) => plan({ champ: champs.find((x) => x.id === "Ekko")!, kinds: k, picks: p0, fit: null, game: { champ: "Ekko", items: [3020], level: 9, enemies }, taken: [1029] });
     // Ethereal Weapon's projected Blade of the Ruined King on AP Ekko: off his build's damage type, so left out...
     const off = run(squishy);
     expect(off.rules).toContain("opensType");
@@ -838,8 +839,8 @@ describe("build engine", () => {
     // ...unless the enemy team passes the health breakpoint (Nico 2026-12-04: not restrictive)
     const on = run(tanky);
     expect(on.rules).not.toContain("opensType");
-    expect(triggers(k, null, tanky as Enemy[])["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
-    expect(triggers(k, null, squishy as Enemy[])["Vs high health"]).toBe("");
+    expect(triggers(k, null, tanky)["Vs high health"]).toMatch(/^Enemy health about \d+ \(tanky from \d+\)\.$/);
+    expect(triggers(k, null, squishy)["Vs high health"]).toBe("");
   }, 30_000);
 
   it("pen or shred takes the slot the simulator favours: earlier vs a tanky team, later vs a squishy one (penSecond)", async () => {
