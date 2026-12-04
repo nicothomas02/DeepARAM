@@ -30,10 +30,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const UI = resolve(HERE, "../ui");
 const SITE = "https://deeparam.com";
-// The site's own files (web/public) in this checkout: the companion's data and icons are read from here first, so a
-// review is the same version as the page being reviewed and doesn't depend on reaching deeparam.com (GitHub's runners
-// got no data from it on 2026-12-04, so every replayed screen said "No build for this champion yet"). Anything not in
-// the checkout (item art under /assets when it isn't checked out) still comes from the live site. --live-data: all live.
+// Where the companion's site files come from, in order: web/public in this checkout (icons and item art are committed;
+// data/ exists only after a site build), then the site itself, read by the review (not the page) from each origin in
+// turn: DEEPARAM_SITE_ORIGIN first when set, then deeparam.com, then the Worker's workers.dev address. GitHub's runners
+// are blocked by deeparam.com's bot protection (2026-12-04: every replayed screen said "No build for this champion
+// yet"); the workers.dev address serves the same production version without it (as deploy-watch.yml uses).
+// --live-data skips the checkout.
+const MIRROR = "https://deeparam.nico-ac-thomas.workers.dev";
+const ORIGINS = [...new Set([process.env.DEEPARAM_SITE_ORIGIN, SITE, MIRROR].filter(Boolean).map((o) => o.replace(/\/+$/, "")))];
 const PUBLIC = resolve(HERE, "../../../web/public");
 const APP = "http://app.test";
 const args = process.argv.slice(2);
@@ -89,9 +93,18 @@ async function openPage(browser, { owner, width, height, companion = false }) {
       const bad = r.status() >= 400 ? `HTTP ${r.status()}` : /html/i.test(r.headers()["content-type"] ?? "") ? "got a web page (blocked?)" : null;
       if (bad) dataErrors.add(`${new URL(u).pathname}: ${bad}`);
     });
-    await page.route(`${SITE}/**`, (r) => {
-      const f = localSite(new URL(r.request().url()).pathname);
-      if (!f) return r.continue();
+    await page.route(`${SITE}/**`, async (r) => {
+      const u = new URL(r.request().url());
+      const f = localSite(u.pathname);
+      if (!f) {
+        for (const origin of ORIGINS) {
+          const res = await r.fetch({ url: origin + u.pathname + u.search, timeout: 30000 }).catch(() => null);
+          const type = res?.headers()["content-type"] ?? "";
+          if (!res?.ok() || (u.pathname.endsWith(".json") && /html/i.test(type))) continue; // a block page isn't data
+          return r.fulfill({ response: res, headers: { ...res.headers(), "access-control-allow-origin": "*" } });
+        }
+        return r.abort("failed");
+      }
       return r.fulfill({ status: 200, body: readFileSync(f), contentType: mime(f), headers: { "access-control-allow-origin": "*" } });
     });
   }
@@ -235,7 +248,12 @@ async function main() {
       .sort((a, b) => b.at - a.at).slice(0, max);
     if (!ids.length) { console.log("ui-review: no new games to review"); return; }
     const local = localSite("/data/augment-picks.json");
-    const picks = local ? JSON.parse(readFileSync(local, "utf8")) : await fetch(`${SITE}/data/augment-picks.json`).then((r) => r.json()).catch(() => ({ augments: {} }));
+    let picks = local ? JSON.parse(readFileSync(local, "utf8")) : null;
+    for (const origin of ORIGINS) {
+      if (picks) break;
+      picks = await fetch(`${origin}/data/augment-picks.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    }
+    picks ??= { augments: {} };
     const names = Object.fromEntries(Object.entries(picks.augments ?? {}).map(([k, v]) => [k, v[0]]));
     for (const { d } of ids) {
       guard();
