@@ -17167,7 +17167,7 @@ var DeepEngine = (() => {
 
   // src/data/augment-opens.json
   var augment_opens_default = {
-    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
+    about: "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out. Critical Healing's entries come from crit_heal_opens.py (the augment's own gain must beat the item's whole lead without it).",
     augments: {
       "1048": {
         annie: {
@@ -17183,6 +17183,125 @@ var DeepEngine = (() => {
           item: 123430,
           slot: 4,
           vs: 6333
+        }
+      },
+      "1118": {
+        bard: {
+          alts: [],
+          gain: 33.58,
+          item: 123430,
+          none: 16.65,
+          shift: 16.93,
+          slot: 2,
+          vs: 3100
+        },
+        ivern: {
+          alts: [],
+          gain: 6.42,
+          item: 123430,
+          none: 1.62,
+          shift: 4.8,
+          slot: 2,
+          vs: 2526
+        },
+        janna: {
+          alts: [],
+          gain: 2.5,
+          item: 123430,
+          none: 0.07,
+          shift: 2.43,
+          slot: 2,
+          vs: 2526
+        },
+        karma: {
+          alts: [],
+          gain: 17.95,
+          item: 123430,
+          none: 5.75,
+          shift: 12.2,
+          slot: 2,
+          vs: 3504
+        },
+        lulu: {
+          alts: [],
+          gain: 21.98,
+          item: 123430,
+          none: 9.6,
+          shift: 12.38,
+          slot: 2,
+          vs: 2526
+        },
+        lux: {
+          alts: [],
+          gain: 3.9,
+          item: 123430,
+          none: 1.77,
+          shift: 2.13,
+          slot: 2,
+          vs: 4645
+        },
+        nami: {
+          alts: [],
+          gain: 53.2,
+          item: 123430,
+          none: 26.48,
+          shift: 26.72,
+          slot: 2,
+          vs: 2526
+        },
+        renata: {
+          alts: [],
+          gain: 23.95,
+          item: 123430,
+          none: 10.5,
+          shift: 13.45,
+          slot: 2,
+          vs: 4005
+        },
+        senna: {
+          alts: [],
+          gain: 13.33,
+          item: 123430,
+          none: 5.62,
+          shift: 7.71,
+          slot: 2,
+          vs: 124011
+        },
+        seraphine: {
+          alts: [],
+          gain: 68.3,
+          item: 123430,
+          none: 32.85,
+          shift: 35.45,
+          slot: 4,
+          vs: 3089
+        },
+        sona: {
+          alts: [],
+          gain: 12.62,
+          item: 123430,
+          none: 5.83,
+          shift: 6.79,
+          slot: 2,
+          vs: 2526
+        },
+        soraka: {
+          alts: [],
+          gain: 15.28,
+          item: 123430,
+          none: 6.75,
+          shift: 8.53,
+          slot: 2,
+          vs: 2526
+        },
+        yuumi: {
+          alts: [],
+          gain: 11.6,
+          item: 123430,
+          none: 3.52,
+          shift: 8.08,
+          slot: 2,
+          vs: 6616
         }
       },
       "1205": {
@@ -23059,7 +23178,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.67";
+  var ENGINE_VERSION = "1.4.68";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -23124,7 +23243,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     upgradeTiming: { source: "assumption", on: true, why: "Upgrade Sheen makes the champion's Spellblade item Next where the simulator says the upgrade moves it earlier (40 champions, e.g. Syndra Lich Bane 5 -> 1, Caitlyn Essence Reaver 6 -> 3; +4% damage per second at every slot; five-enemy fights, research/breakpoints/upgrade_timing.py). Holders lean the same way (early z about 2) but below the rush bar. Estimated. Nico approved it 2026-11-28 (decision card)." },
     simKitShort: { source: "data", on: true, why: "converterTiming trusts the simulator's gain for a converter item only where the simulator's kit reaches the champion's real share of team damage; where it stays short at every attack rate (75 champions, research/deep-review/sim-vs-real/fit-rates.json, 'too low at every rate'), its abilities deal too little and basic attacks too much, so the item must be one the champion's own players list. Nico 2026-11-29: 'Runaan isn't good on ezreal and miss fortune based on the majority of damage in their kits'; the simulator had Ezreal's damage 30% basic attacks + 34% Runaan's bolts, 11% Mystic Shot. The same holds for augmentOpens (an item a held augment opens), unless another held augment converts that item: escAPADe had opened Lich Bane on Jhin and Nashor's Tooth on Graves and Kha'Zix (about 30 archived moments; Nico 2026-11-29: they 'don't attack often enough to make nashor viable (unless purist caster)')." },
     converterTiming: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked for this check ('make sure double tap rushing runaan actually makes use of on-hits making up for lost damage while accounting for crit chance frequency'). A converter augment's item (converterItems) joins only where the simulator says the augment re-prices it on this champion (mean gain over the planned item, with minus without the augment, 2+ pts across legendary slots 1-6) and is bought from the first slot it beats the planned item (five-enemy fights scored by the role's fitted weights, so staying alive counts through damage per fight: Nico 2026-11-29 'pure dps isn't only consideration'; research/breakpoints/converter_timing.py with UT_SCORE=role). Double Tap's extra on-hit applies to basic attacks that crit, and to Runaan's and Dual Wield's bolts when they crit with their attack (Nico 2026-11-29: 'Assume double tap works on runaan since online consensus is that it does'; 'Dual wield should follow'): Runaan's gains +0.6 pts on average (2+ on 9 of 50 champions; it had been rushed first on 15 marksmen), Kraken Slayer +0.1 (4 of 50), Blade of the Ruined King +8.0 (43 of 50: its % current Health on-hit doubles on crits). Ethereal Weapon (1 s per target, Mayhem wiki): Blade of the Ruined King +6.7 (93 of 132), Nashor's Tooth +1.7 (57 of 132), Lich Bane and Dusk and Dawn -0.2 (0 of 132: Spellblade isn't on-hit). Every converter augment has rows since the rules audit (2026-11-29, simNoise bar): Jeweled Gauntlet, ADAPt, EscAPADe, Purist - Caster, No Mana No Problem, Big Shot and Juiced too; adding those seven changed no path, because the holders-build-it-earlier check (augmentItemsEarly) decides first (research/rule-audit/converter_paths.ts). Champions without a simulator row keep the rule as before. Estimated." },
-    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Estimated." },
+    augmentOpens: { source: "assumption", on: true, why: "Nico approved simulator breakpoints for path order 2026-11-29 ('If path reordering is properly analyzing breakpoints with personal damage against enemy stats in realistic scenarios, this is fine') and asked that items a held augment opens aren't rejected ('Infinity edge for karthus and twisted fate likely means they have adapt and jeweled gauntlet, so other ad items shouldn't be rejected immediately. Also consider other augments like purist caster opening more options like experimental hexplate'). An item that carries the stat the augment converts (ADAPt: AD, Jeweled Gauntlet: crit, Purist - Caster: attack speed...) and that the champion's players don't build joins the path when, at a 2nd-4th item decision, the simulator has it clearly losing to the planned item without the augment (<= -2% damage per second) and clearly winning with it (>= +2%); it takes the planned item's place at the first such decision (research/breakpoints/opens_rule.py from conv_breakpoints.py --augs opens, five-enemy fights). Augment/item pairs real holders contradict (build lift z <= -2 against the simulator) are left out (16 of 69 checked; 53 agree). Each entry is then replayed in five-enemy fights scored by the role's fitted weights (damage per fight, time alive, healing, CC...; Nico 2026-11-29: 'pure dps isn't only consideration') and kept only where the flip holds there too, by the simNoise bar (mean of 4 seeds past 1% and twice its seed noise), and where no item the path buys later anyway clearly beats it there with the augment; when one does, that item goes first and the opened item is tried one decision later, up to the 5th item (Nico 2026-11-30: 'weigh opportunity cost of taking item over other options'; Tristana's Essence Reaver with Tickle Monster beat Navori by +3.9 but lost to her own Blade of the Ruined King by 31.9). Items of different kinds are compared only on the role metrics both produce (Cryptbloom's 33 healing against none had counted as a 100% gap): 26 of 422 (research/breakpoints/recheck_opens.py). An opening applies only to the build it was tested on: the compared item planned or owned, and most finished items you own on the champion's usual path (Nico 2026-11-30: a tank Rengar with Heartsteel, Unending Despair and Bloodmail got escAPADe's Nashor's Tooth). Essence Reaver stays out of mages' opens (Nico 2026-11-29: 'Drop essence reaver but reconsider with jg/vuln/ethereal'): in Nico's archive no mage holding ADAPt finished it (0 of 174 player-games, 18 with Jeweled Gauntlet, 9 with Vulnerability), so no augment pair has real holders to check it against. Critical Healing (heals and shields crit) is found its own way (Nico 2026-12-04, Karma: 'Rite of ruin on karma was for critical healing', make it a general rule): the simulator already puts Rite of Ruin ahead of enchanter items without the augment (its shield passive counts in full, their ally buffs don't) while real players don't build it there, so the flip never shows; instead the augment's own gain must clear the noise bar and the item's whole lead without it, at the app's own decisions, an item bought for its support job judged on the support weights (research/breakpoints/crit_heal_opens.py); real holders build Rite of Ruin far more (+14 pts, z 15.8). When the path already lists the opened item later, the two trade places. Estimated." },
     gritStacks: { source: "kit rule", on: true, why: "Outlaw's Grit gives a stack per dash or blink for 15 s, up to 5 (wiki), so its pairs (dash and armor/MR augments) count by the stacks the kit holds: points x stacks / 5, stacks = min(5, 15 x casts / cooldown over the kit's dashes and blinks; data/estimates/grit_stacks.py from the simulator's kit parse). Maokai (Twisted Advance, 10 s) holds 1.5, so +1 pairs count +0.3. Champions whose passive dashes (Kalista, Samira...) keep the flat points. Nico approved it 2026-11-29 (decision card: 'Scale by stacks the kit holds')." },
     ownAugmentRush: { source: "data", on: true, why: "An augment rush (augmentRush) comes from the augment's holders across all champions, so it rushes only an item this champion's own players build (its build lists, or 1,000+ games bought that are also 0.5%+ of its games, OWN_ITEM_MIN and OWN_ITEM_SHARE; Nico chose the share 2026-11-29), except the item the augment upgrades or quests for (Nico 2026-11-29: 'Rushing item tied to augment that upgrades it is typically best move'). Nico 2026-11-28: never borrow data from similar champions. Thin-data self-play 2026-11-29: Double Time rushed Rabadon's Deathcap and then Archangel's Staff on Ornn, whose players build neither 1,000 times." },
     thinTie: { source: "assumption", on: true, why: "In a near-tie (nearTies), 'fewer players take it' doesn't pick a lower-scored rarer card when the tie comes only from that card's own few games: the gap must still be inside the band at the better-measured card's standard error on both. Practice game self-play 2026-11-29: 'fewer players' decided 102 of 178 tie-break Takes, mostly for thin cards. Nico approved trying it 2026-11-29 ('Try this fix and see if simulator can assist in decision'; the simulator orders augment pairs like real games only 60% of the time where real games are clear, 52% inside the band, research/deep-review/sim-vs-real/aug-agree.json, so it isn't used here)." },
@@ -24808,12 +24927,22 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
         const o = RULES.augmentOpens.on ? AUGMENT_OPENS[String(a)]?.[champKey(game.champ)] : void 0;
         if (!o) continue;
         const ids = build.map((it2) => itemId(it2.icon));
-        if ([o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
+        const vsAt = ids.findIndex((i) => ownedId(i) === ownedId(o.vs)), lateAt = ids.indexOf(o.item);
+        const swap = vsAt >= 0 && lateAt > vsAt && !owned.has(o.item) && !owned.has(ids[vsAt]) && !owned.has(ownedId(ids[vsAt]));
+        if (!swap && [o.item, ...o.alts].some((i) => ids.includes(i) || owned.has(i))) continue;
         if (!ids.some((i) => ownedId(i) === ownedId(o.vs)) && !owned.has(o.vs) && !owned.has(ownedId(o.vs))) continue;
         const usual = new Set([...champ?.items ?? [], ...champ?.rest ?? []].map((x) => ownedId(itemId(x.icon))));
         const legs = [...owned].filter((i) => BP_FINISHED.has(i) && !bootIds.has(i));
         const off = legs.filter((i) => !usual.has(i));
         if (off.length > legs.length - off.length) continue;
+        if (swap) {
+          const claimed3 = new Set([...rushed, ...converted].map((r) => r.item));
+          if (claimed3.has(build[vsAt]) || must.has(ids[vsAt])) continue;
+          [build[vsAt], build[lateAt]] = [build[lateAt], build[vsAt]];
+          converted.push({ item: build[vsAt], by: a, does: CONVERTERS[String(a)]?.does ?? "Makes this item worth buying", at: o.slot });
+          applied("augmentOpens");
+          continue;
+        }
         const short = (i) => RULES.simKitShort.on && SIM_KIT_SHORT.has(champKey(game.champ)) && !ownIds.has(ownedId(i)) && !taken.some((b) => b !== a && !!CONVERTERS[String(b)]?.on && CONVERTERS[String(b)].items.includes(ownedId(i)));
         if ([o.item, ...o.alts].some(short)) applied("simKitShort");
         const id = [o.item, ...o.alts].find((i) => k.recipes[i] && !short(i) && !(sealed && deadKind(k.items[String(i)] ?? [])) && ![...owned, ...ids].some((x) => rules.clash(x, i)));
@@ -25483,7 +25612,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "3247d2aa85a4";
+  var hash = "4a4a80d7917f";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

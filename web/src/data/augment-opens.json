@@ -1,5 +1,5 @@
 {
-"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out.",
+"about": "Items a held augment opens on a champion: off its players' builds, a clear loss without the augment and a clear win with it at that legendary decision, found with damage per second against one target (opens_rule.py) and kept only where five-enemy fights scored by the role's fitted weights agree and no item the path buys later beats it there (else it moves one decision later, up to the 5th; recheck_opens.py; simulator, estimated). Pairs real holders contradict are left out. Critical Healing's entries come from crit_heal_opens.py (the augment's own gain must beat the item's whole lead without it).",
 "augments": {
 "1048": {
 "annie": {
@@ -15,6 +15,125 @@
 "item": 123430,
 "slot": 4,
 "vs": 6333
+}
+},
+"1118": {
+"bard": {
+"alts": [],
+"gain": 33.58,
+"item": 123430,
+"none": 16.65,
+"shift": 16.93,
+"slot": 2,
+"vs": 3100
+},
+"ivern": {
+"alts": [],
+"gain": 6.42,
+"item": 123430,
+"none": 1.62,
+"shift": 4.8,
+"slot": 2,
+"vs": 2526
+},
+"janna": {
+"alts": [],
+"gain": 2.5,
+"item": 123430,
+"none": 0.07,
+"shift": 2.43,
+"slot": 2,
+"vs": 2526
+},
+"karma": {
+"alts": [],
+"gain": 17.95,
+"item": 123430,
+"none": 5.75,
+"shift": 12.2,
+"slot": 2,
+"vs": 3504
+},
+"lulu": {
+"alts": [],
+"gain": 21.98,
+"item": 123430,
+"none": 9.6,
+"shift": 12.38,
+"slot": 2,
+"vs": 2526
+},
+"lux": {
+"alts": [],
+"gain": 3.9,
+"item": 123430,
+"none": 1.77,
+"shift": 2.13,
+"slot": 2,
+"vs": 4645
+},
+"nami": {
+"alts": [],
+"gain": 53.2,
+"item": 123430,
+"none": 26.48,
+"shift": 26.72,
+"slot": 2,
+"vs": 2526
+},
+"renata": {
+"alts": [],
+"gain": 23.95,
+"item": 123430,
+"none": 10.5,
+"shift": 13.45,
+"slot": 2,
+"vs": 4005
+},
+"senna": {
+"alts": [],
+"gain": 13.33,
+"item": 123430,
+"none": 5.62,
+"shift": 7.71,
+"slot": 2,
+"vs": 124011
+},
+"seraphine": {
+"alts": [],
+"gain": 68.3,
+"item": 123430,
+"none": 32.85,
+"shift": 35.45,
+"slot": 4,
+"vs": 3089
+},
+"sona": {
+"alts": [],
+"gain": 12.62,
+"item": 123430,
+"none": 5.83,
+"shift": 6.79,
+"slot": 2,
+"vs": 2526
+},
+"soraka": {
+"alts": [],
+"gain": 15.28,
+"item": 123430,
+"none": 6.75,
+"shift": 8.53,
+"slot": 2,
+"vs": 2526
+},
+"yuumi": {
+"alts": [],
+"gain": 11.6,
+"item": 123430,
+"none": 3.52,
+"shift": 8.08,
+"slot": 2,
+"vs": 6616
 }
 },
 "1205": {
