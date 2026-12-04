@@ -110,7 +110,9 @@ describe("DeepScore ranking of build lists", () => {
     expect(must).toContain(3430);
     expect(path).toEqual(expect.arrayContaining(must));
     expect(new Set(path).size).toBe(path.length);
-    expect(p.cardStart?.items).toEqual(expect.arrayContaining([1018]));
+    // The start builds into the card: Cloak of Agility, or since the boots veto (2026-12-04: the simulator has Mercury's,
+    // Steelcaps, Swiftness and Ionian behind his Berserker's) Long Sword + Berserker's Greaves.
+    expect(p.cardStart?.items.some((i) => [1018, 3006].includes(i % 10000))).toBe(true);
   });
 
   it("matches tear cores to six-item builds by the form players end with (Ryze: Archangel's Staff = Seraph's Embrace)", () => {

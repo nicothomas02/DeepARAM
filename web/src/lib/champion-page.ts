@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import championIds from "@/data/champion-ids.json";
 import augmentNames from "@/data/augment-names.json";
 import cardSlotSwaps from "@/data/card-slot-swaps.json";
+import bootsVeto from "@/data/boots-veto.json";
 import { liveWithChange } from "./champions";
 import { FIT } from "./deepscore";
 import { clashWith, withoutClashes } from "./item-limits";
@@ -342,6 +343,7 @@ export function buildStyles(ro: string[]): string[] {
  * AND the simulator agrees (data/card-slot-swaps.json, research/card-slots). Only when the replacement is in the
  * champion's later pool, not already on the card, and in no limit group the build already holds.
  */
+const BOOTS_VETO = (bootsVeto as { champions: Record<string, number[]> }).champions;
 const SLOT_SWAPS = (cardSlotSwaps as { champions: Record<string, Record<string, number>> }).champions;
 export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: number, core: number[] = []): T[] {
   const to = SLOT_SWAPS[String(champId)];
@@ -355,6 +357,24 @@ export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: num
     // never into a game limit group the core or another pick already holds (Amumu: Hollow Radiance next to Sunfire)
     const others = [...core, ...out.filter((_, j) => j !== i).map((p) => p.items[0])];
     if (alt && clashWith(alt.items[0], others) === undefined) out[i] = alt;
+  });
+  return out;
+}
+
+/**
+ * The same swaps on the card's core (Nico 2026-12-04: "balance play rate with win rate, so if collector is popular but
+ * not good show alternatives like Yun tal first"): only where the swapped core is one of the champion's real 3-item
+ * cores (research/card-slots/slot_swaps_pairs.py), never into a limit group the core already holds.
+ */
+export function coreSwaps(items: number[], champId: number, idOf: (base: number) => number = (b) => b): number[] {
+  const to = SLOT_SWAPS[String(champId)];
+  if (!to) return items;
+  const base = (i: number) => i % 10000;
+  const out = [...items];
+  out.forEach((i, k) => {
+    const want = to[String(base(i))];
+    if (want === undefined || out.some((x) => base(x) === want)) return;
+    if (clashWith(idOf(want), out.filter((_, j) => j !== k)) === undefined) out[k] = idOf(want);
   });
   return out;
 }
@@ -551,7 +571,11 @@ export function championPage(alias: string): ChampionPage | null {
     const row: ItemRow = { ...buildPick, items: buyingOrder(three, orderRows).items };
     return [row, ...scoredCore];
   })();
-  const withBootsCore = noBoots ? buildCore : withBoots(buildCore, full, boots, timing, playedSlot ?? undefined);
+  // Boots the simulator says clearly do less than the champion's most played pair stay off the card (boots-veto.json,
+  // research/boots-sim; Nico 2026-12-04 on enchanters' Boots of Swiftness over Ionian Boots of Lucidity).
+  const vetoed = new Set((BOOTS_VETO[String(id)] ?? []).map((i) => i % 10000));
+  const keptBoots = boots.filter((r) => !vetoed.has(r.items[0] % 10000));
+  const withBootsCore = noBoots ? buildCore : withBoots(buildCore, full.map((f) => ({ ...f, items: f.items.filter((i) => !vetoed.has(i % 10000)) })), keptBoots.length ? keptBoots : boots, timing, playedSlot ?? undefined);
   // Items in the order players buy them (Nico, 2026-11-20): the feed's cores listed in buying order (lib/build-plan.ts
   // buyingOrder), on top of the starting items: a core opens with the item its starter builds into (Cloak + Tome:
   // Rite of Ruin), and a starter's parts build into the first item or the boots, or are standalone starters (Tear,
@@ -691,11 +715,28 @@ export function championPage(alias: string): ChampionPage | null {
           typeShare,
         ).filter((sw) => tipFits(sw) && ownSwap(sw)).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
-  const core = withBootsCore.map((c) => {
+  const core = withBootsCore.map((c0, ci) => {
+    // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
+    const c = ci === 0 ? { ...c0, items: coreSwaps(c0.items, id, (b) => single.find((r) => r.items[0] % 10000 === b)?.items[0] ?? b) } : c0;
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
     const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, standalone) : c.items, orderRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
-    return withLater(row);
+    const base = (i: number) => i % 10000;
+    const swappedIn = new Set(c.items.filter((i, k) => i !== c0.items[k]).map(base));
+    if (!swappedIn.size) return withLater(row);
+    // The 5th/6th picks come from the real core (real six-item builds hold it; picked from the swapped core, Ahri's
+    // Shadowflame came back as a 5th item and pushed Void Staff out), then the swap takes the core item's place. A swap
+    // whose item is already one of those picks is left out.
+    const back = new Map(c0.items.map((i, k) => [base(c.items[k]), i]));
+    const real = withLater({ ...row, items: items.map((i) => back.get(base(i)) ?? i) });
+    const picks = (real.full ?? []).map((r) => r.items[0]);
+    const added = items.filter((i) => swappedIn.has(base(i)));
+    // never two items of one limit group (lib/item-limits.ts): Aatrox's Profane Hydra and a 5th-item Stridebreaker
+    if (picks.some((i) => swappedIn.has(base(i))) || added.some((i) => clashWith(i, picks) !== undefined)) return real;
+    const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
+    const later = (real.later ?? []).filter(fitsSwap);
+    const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
+    return { ...real, items, rest: row.rest, later, ...(slots ? { slots } : {}) };
   });
   const startingRows = core[0]
     ? [startFollowed, () => true]
