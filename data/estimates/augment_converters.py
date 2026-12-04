@@ -37,6 +37,8 @@ CONVERTERS = {
     "Big Shot": ([3018], "CriticalStrike", "ad", "Attack speed converts into critical strike damage."),
     "Gift of the Drowned": ([3063], "Health", "ad", "Bonus health converts into lethality."),
     "Double Tap": ([2010], "OnHit", "ad", "Critical strikes apply on-hit effects twice."),
+    # Nico 2026-12-04 (Blade of the Ruined King first with Dual Wield where the simulator agrees)
+    "Dual Wield": ([1225, 225], "OnHit", "ad", "Attacks fire a bolt that applies on-hit effects."),
     "Juiced": ([2016], "Mana", "ad", "Basic attacks deal bonus damage from maximum mana."),
     "Tickle Monster": ([3058], "AttackSpeed", "ad", "Bonus attack damage converts into attack speed."),
 }

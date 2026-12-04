@@ -135,7 +135,10 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
     for (const c of ["Xayah", "Sivir", "Smolder", "Samira", "Caitlyn", "Jhin", "Lucian", "Draven", "Graves", "Akshan", "Corki"]) {
       const before = legs((await path(c, [])).out, k), after = legs((await path(c, ["Double Tap"])).out, k);
       expect(after[0], c).not.toBe(runaan);
-      expect(after[0], c).toBe(before[0]);
+      // the first item stays, or is Blade of the Ruined King where the simulator times it 1st (simTiming, 2026-12-04)
+      const botrk = item(k, "Blade of The Ruined King");
+      if (after[0] === botrk) expect(E.CONVERTER_TIMING["2010"][c.toLowerCase()]?.[String(botrk)]?.slot, c).toBe(1);
+      else expect(after[0], c).toBe(before[0]);
     }
   }, 300_000);
 
@@ -162,9 +165,10 @@ describe("Double Tap's item only where the simulator says it pays (converterTimi
 
   it("simKitShort is a switch: off, Ezreal gets Runaan's 2nd again", async () => {
     const { k } = await get();
-    // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar
-    E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false;
-    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; }
+    // pairFdr off too: Double Tap's holders buy Runaan's earlier at early z 2.3, under the false-discovery bar; and
+    // simTiming off, which would take Blade of the Ruined King (listed first) once simKitShort no longer stops it
+    E.RULES.simKitShort.on = false; E.RULES.pairFdr.on = false; E.RULES.simTiming.on = false;
+    try { expect(legs((await path("Ezreal", ["Double Tap"])).out, k).indexOf(item(k, "Runaan's Hurricane"))).toBe(1); } finally { E.RULES.simKitShort.on = true; E.RULES.pairFdr.on = true; E.RULES.simTiming.on = true; }
   }, 120_000);
 
   it("every listed item the table says doesn't pay stays out of the path on every champion", async () => {
