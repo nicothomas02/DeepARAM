@@ -389,5 +389,7 @@
  "Headliners": "Főfellépők",
  "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "Mit válassz, ha a meccs főfellépője A Végzet fegyvere vagy Pentakill, valódi meccsek alapján.",
  "Recommended": "Ajánlott",
- "Most popular": "Legnépszerűbb"
+ "Most popular": "Legnépszerűbb",
+ "Over 100% crit": "100% kritikus felett",
+ "Sell in this order, left first, for a non-crit item": "Add el ebben a sorrendben, balról kezdve, egy kritikus nélküli tárgyért"
 }

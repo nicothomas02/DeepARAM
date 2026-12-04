@@ -418,5 +418,7 @@
  "Headliners": "ヘッドライナー",
  "What to pick when the game's Headliner is Weapon of Destiny or Pentakill, from real games.": "試合のヘッドライナーが運命の武器かペンタキルのときに選ぶもの。実際の試合から。",
  "Recommended": "おすすめ",
- "Most popular": "最も人気"
+ "Most popular": "最も人気",
+ "Over 100% crit": "クリティカル100%超え",
+ "Sell in this order, left first, for a non-crit item": "左から順に売り、クリティカルのないアイテムに替える"
 }

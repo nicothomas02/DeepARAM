@@ -212,6 +212,10 @@ const BOOTS_WHEN: Record<number, string> = {
   3: "Boots after the 3rd item",
 };
 // Build styles from data/estimates/build_archetypes.json (the card's build tabs).
+// The crit sell row (buildPlan): what it says, and its hover (Nico 2026-12-04: "make more clear").
+const CRIT_SELL_WHY = "Sell in this order, left first, for a non-crit item";
+const CRIT_SELL_HELP =
+  "Crit chance stops at 100%, so extra crit is wasted. If augments or Stat Anvils push you past 100%, sell crit items in this order, left first, and buy a non-crit item instead. From the simulator.";
 const BOOTS_HELP =
   "Boots are placed where players usually buy them, unless another point clearly wins more games.";
 // The slots after the core are narrow: win rate sits under the item's name, DeepScore on the right.
@@ -384,28 +388,17 @@ export default async function ChampionPage({
       ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
       ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
     ];
-    // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04): a small number on each.
+    // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04). A row at the end of
+    // Situational items, not numbers on the path (Nico: the numbers confused readers who don't know the tool).
     const sellN = critSellRanks(c.alias, path.map((x) => x.id));
-    const withSell = (id: number, icon: React.ReactNode) => {
-      const n = sellN.get(id);
-      if (!n) return icon;
-      const tip = n === 1 ? "Past 100% crit, sell this one first" : `Past 100% crit, sell order ${n}`;
-      return (
-        <span className="cp-sell-wrap">
-          {icon}
-          <span className={`cp-crit-sell${n === 1 ? " first" : ""}`} title={tip} aria-label={tip}>
-            {n}
-          </span>
-        </span>
-      );
-    };
+    const sellOrder = [...sellN].sort((a, b) => a[1] - b[1]).map(([id]) => id);
     const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
               the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
           {lead !== undefined && (
             <li className="cp-full-pick" title="Most players buy it as their first legendary">
-              {withSell(lead, <ItemIcon id={lead} info={info} named />)}
+              <ItemIcon id={lead} info={info} named />
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
@@ -415,14 +408,14 @@ export default async function ChampionPage({
             const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);
             return (
               <li key={id} title={flex ? (cs.hold[String(id % 10000)] ? `Flexible: about ${Math.round(cs.hold[String(id % 10000)] * 100)}% of players finish it` : "Flexible: few players finish it") : undefined}>
-                {withSell(id, <ItemIcon id={id} info={info} named />)}
+                <ItemIcon id={id} info={info} named />
               </li>
             );
           })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
           {(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
-              {withSell(r.items[0], <ItemIcon id={r.items[0]} info={info} named />)}
+              <ItemIcon id={r.items[0]} info={info} named />
             </li>
           ))}
         </ol>
@@ -502,7 +495,7 @@ export default async function ChampionPage({
           title={(core.full ?? []).length ? "Items 4 to 6" : undefined}
         />
       )}
-      {(situ.length > 0 || swaps.length > 0) && (
+      {(situ.length > 0 || swaps.length > 0 || sellOrder.length > 0) && (
         <div className="cp-best cp-best-wide cp-best-sit">
           <h4>
             <T ns={NS}>Situational items</T>
@@ -569,6 +562,32 @@ export default async function ChampionPage({
                 </li>
               );
             })}
+            {sellOrder.length > 0 && (
+              <li className="cp-sit-row-sell" title={CRIT_SELL_HELP}>
+                <span className="cp-sit-when">
+                  <img src="/assets/ux/floatingtext/criticon.png" alt="" width={16} height={16} />
+                  <T ns={NS}>Over 100% crit</T>
+                </span>
+                <span className="cp-sit-best">
+                  <ItemIcon id={sellOrder[0]} info={info} named />
+                </span>
+                <span className="cp-sit-alt">
+                  {sellOrder.length > 1 && (
+                    <>
+                      <small>
+                        <T ns={NS}>Then</T>
+                      </small>
+                      {sellOrder.slice(1).map((id) => (
+                        <ItemIcon key={id} id={id} info={info} />
+                      ))}
+                    </>
+                  )}
+                </span>
+                <small className="cp-sit-why">
+                  <T ns={NS}>{CRIT_SELL_WHY}</T>
+                </small>
+              </li>
+            )}
           </ul>
         </div>
       )}
@@ -1062,7 +1081,7 @@ export default async function ChampionPage({
               badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
               share:
                 i === 0 && rec
-                  ? `DeepScore ${b.core.deepScore ?? "–"}`
+                  ? `DeepScore ${b.core.deepScore ?? b.deepScore}`
                   : b.niche
                     ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
                     : `${pct(b.share)} · DeepScore ${b.deepScore}`,
