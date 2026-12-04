@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_at": "2026-12-04T06:41:30+00:00",
+  "built_at": "2026-12-04T12:25:23+00:00",
   "game_version": "16.23",
   "cdragon": "latest",
   "mayhem_balance_patch": "wiki read 2026-11-18",
@@ -974,6 +974,8 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -19232,6 +19234,7 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -20659,6 +20662,8 @@
      "aoe": false,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
+     "crits": true,
      "hits": [
       {
        "type": "physical",
@@ -23870,6 +23875,7 @@
      "aoe": true,
      "below_hp": 0.0,
      "ability_cdr": 0.0,
+     "onhit": 1.0,
      "hits": [
       {
        "type": "physical",

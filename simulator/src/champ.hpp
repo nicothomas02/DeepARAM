@@ -167,6 +167,9 @@ struct Ability {
     // Counted in Result::allyGain only; allies aren't simulated.
     Bag allyBuffAd, allyBuffAp, allyBuffAs, allyBuffAh, allyBuffOnhit, allyBuffAmp;
     double allyBuffDuration = 0, allyBuffAllies = 1, allyBuffAttacks = 0;
+    // Cast on a unit (the game's targeter is none or Target): its area follows that enemy, who can't sidestep it
+    // (Brand E and R, Vayne E, Tristana R, Lee Sin R, Vi R...); others in the area still can.
+    bool unitTargeted = false;
     bool canCrit = false;  // the ability crits like an attack (Gangplank Q): expected crit factor on its hits
     double invuln = 0;
     double refund = 0;
@@ -264,6 +267,8 @@ struct Passive {
     double basicCdr = 0;    // seconds off the current cooldowns of Q, W and E whenever it procs (Taric)
     bool needsHit = false;  // AfterAbility: only casts that hit an enemy charge it (Lux marks the enemies she hits)
     bool onHitEffect = false;  // applies again with extra on-hit applications (data/onhit_effects.json `again`, slot I)
+    double onHitEff = 0;    // > 0: a strike of its own that applies on-hit effects at this effectiveness (Double Strike)
+    bool crits = false;     // rolls its own critical strike like an attack (Akshan's and Lucian's second shot)
     std::vector<Hit> hits;
 };
 
@@ -355,6 +360,9 @@ struct Rules {
     double castMin = 0.0, castMax = 1.5, minCooldown = 0.75, dotDuration = 3.0, spellbladeWindow = 10.0;
     // Positions: whether a skillshot lands comes from where everyone stands and moves.
     double dodgeChance = 0.5;   // chance an enemy sees a skillshot coming and sidesteps
+    // Share of real Mayhem fights a cooldown of this many seconds (after haste) is back for at the fight's start
+    // (model fight_ready_by_cooldown, research/fight-sizes/fight_gaps.py), sorted by cooldown.
+    std::vector<std::pair<double, double>> readyByCooldown;
     double reactionTime = 0.25; // seconds before a dodging enemy starts moving
     double aimLead = 0.5;       // how far ahead of a moving target skillshots are aimed (0-1)
     double hitbox = 65;         // champion radius, game units

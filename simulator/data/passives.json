@@ -1,5 +1,5 @@
 {
- "_note": "Which champion passives deal damage in the simulator and when, on top of the damage numbers read from each passive's tooltip. trigger: attack (every Nth attack), ability (every Nth ability cast that hits), hit (attacks and ability hits both count), after_ability (each cast grants `charges` empowered attacks, up to max_charges), pickup (each dagger picked up: the kit_passives dagger_* effects, Katarina). every, cooldown, max_charges and below_hp take a number or the passive's own value name. per_target: the cooldown is per enemy. calcs: which of the tooltip's damage numbers count (default: all). mult: scales them (average stacks, uptime). aoe: also hits enemies near the target. Passives left out (allies, deaths, summons, stat-only) deal no damage here.",
+ "_note": "Which champion passives deal damage in the simulator and when, on top of the damage numbers read from each passive's tooltip. trigger: attack (every Nth attack), ability (every Nth ability cast that hits), hit (attacks and ability hits both count), after_ability (each cast grants `charges` empowered attacks, up to max_charges), pickup (each dagger picked up: the kit_passives dagger_* effects, Katarina). every, cooldown, max_charges and below_hp take a number or the passive's own value name. per_target: the cooldown is per enemy. calcs: which of the tooltip's damage numbers count (default: all). mult: scales them (average stacks, uptime). aoe: also hits enemies near the target. Passives left out (allies, deaths, summons, stat-only) deal no damage here. onhit: the passive is a strike of its own that applies on-hit effects at this effectiveness, on every enemy it hits (League wiki kit data, data/wiki/kit_facts.json: Master Yi's Double Strike, Akshan's second shot, Nocturne's Umbra Blades). crits: it rolls its own critical strike like an attack (wiki 'can crit': Double Strike, Akshan's second shot, Lucian's second shot). Umbra Blades has no crits: the game names its damage TotalDamageNoCrit, though the wiki says it can.",
  "Aatrox": [
   {
    "trigger": "attack",
@@ -24,7 +24,9 @@
    "trigger": "attack",
    "calcs": [
     "SecondAutoDamage"
-   ]
+   ],
+   "onhit": 1.0,
+   "crits": true
   },
   {
    "trigger": "hit",
@@ -258,7 +260,8 @@
    "max_charges": 1,
    "calcs": [
     "TotalDamage"
-   ]
+   ],
+   "crits": true
   }
  ],
  "Lulu": [
@@ -277,7 +280,9 @@
  "MasterYi": [
   {
    "trigger": "attack",
-   "every": "AttackCount"
+   "every": "AttackCount",
+   "onhit": 1.0,
+   "crits": true
   }
  ],
  "MissFortune": [
@@ -326,7 +331,8 @@
   {
    "trigger": "attack",
    "cooldown": "Cooldown",
-   "aoe": true
+   "aoe": true,
+   "onhit": 1.0
   }
  ],
  "Orianna": [

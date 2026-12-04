@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cctype>
+#include <cstdlib>
 #include <deque>
 #include <fstream>
 #include <memory>
@@ -223,6 +224,8 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ps.restore = p["restore"].asNumber(0);
         ps.basicCdr = std::max(0.0, p["basic_cdr"].asNumber(0));
         ps.needsHit = p["needs_hit"].asBool(false);
+        ps.onHitEff = std::max(0.0, p["onhit"].asNumber(0));
+        ps.crits = p["crits"].asBool(false);
         for (const auto& h : p["hits"].arr) ps.hits.push_back(hitOf(h));
         if (!ps.hits.empty()) k.passives.push_back(ps);
     }
@@ -291,6 +294,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
         ab.crits = a["crits"].asBool(false);
         ab.appliesOnHit = a["applies_onhit"].asBool(false);
         ab.canCrit = a["can_crit"].asBool(false);
+        ab.unitTargeted = a["targeting"].isString() && (a["targeting"].asString().empty() || a["targeting"].asString() == "Target");
         ab.asCdPer = std::max(0.0, a["as_cd_per"].asNumber(0));
         ab.asCdMax = std::clamp(a["as_cd_max"].asNumber(0), 0.0, 1.0);
         ab.feathers = std::max(0, static_cast<int>(a["feathers"].asNumber(0)));
@@ -541,6 +545,8 @@ const std::vector<std::pair<std::string, std::string>>& Library::settingKeys() {
         {"start_distance", "how far away the enemy team starts, game units"},
         {"enemy_spread", "how spread out the enemy team stands, game units"},
         {"r_ready_chance", "chance your ultimate is up when the fight starts"},
+        {"ready_from_cooldown", "1: item actives and item and augment cooldowns are up at a fight's start as often as in real games (by cooldown length); 0: always"},
+        {"r_ready_from_cooldown", "1: your ultimate is up at a fight's start as often as in real games (by its cooldown, at most r_ready_chance); 0: r_ready_chance of the time"},
         {"retarget_delay", "seconds to reach the next target after a kill"},
         {"bonus_ad", "extra bonus Attack Damage on your champion (to measure what a stat is worth)"},
         {"bonus_ap", "extra Ability Power on your champion (to measure what a stat is worth)"},
@@ -659,6 +665,9 @@ Library Library::load(const std::string& rulesPath, const Settings& settings, co
     lib.rules.enemyAbilityHaste = m["enemy_ability_haste"].asNumber(lib.rules.enemyAbilityHaste);
     lib.rules.enemyAbilityShare = m["enemy_ability_share"].asNumber(lib.rules.enemyAbilityShare);
     lib.rules.enemyAbilityShareMarksman = m["enemy_ability_share_marksman"].asNumber(lib.rules.enemyAbilityShareMarksman);
+    for (const auto& [k, v] : m["fight_ready_by_cooldown"].obj)
+        lib.rules.readyByCooldown.push_back({std::strtod(k.c_str(), nullptr), std::clamp(v.asNumber(1), 0.0, 1.0)});
+    std::stable_sort(lib.rules.readyByCooldown.begin(), lib.rules.readyByCooldown.end());
     auto setRule = [&](const char* key, double& field) {
         auto it = settings.find(key);
         if (it != settings.end()) field = std::clamp(it->second, 0.0, 1.0);
@@ -1088,6 +1097,8 @@ Scenario Library::scenarioFor(const ChampionKit& c) const {
     set("start_distance", sc.startDistance);
     set("enemy_spread", sc.enemySpread);
     set("r_ready_chance", sc.rReadyChance);
+    set("ready_from_cooldown", sc.readyFromCooldown);
+    set("r_ready_from_cooldown", sc.rReadyFromCooldown);
     set("retarget_delay", sc.retargetDelay);
     set("bonus_ad", sc.bonusAd);
     set("bonus_ap", sc.bonusAp);
@@ -1494,6 +1505,8 @@ private:
     // Estimated, no data on ultimate timing; a normal rotation reaches its ultimate well inside it.
     static constexpr double kUltWait = 3.0;
     bool rUp_ = false;
+    double rRoll_ = 0;
+    Rng readyRng_{1, 9};  // which cooldowns are back at the fight's start (ready_from_cooldown)
     double throughResists_ = 1, burstRaw_ = 0;  // for damage mitigated: see setupDefences and enemyCasts
     double myHp_ = 0, incomingDps_ = 0, engageAt_ = 0, damageClock_ = 0, auraClock_ = 0, auraDps_ = 0;
     std::vector<std::pair<const Ability*, const Hit*>> auraHits_;
@@ -2058,7 +2071,9 @@ private:
         if (ccRate > 0)
             for (double t = rng_.exponential(ccRate); t < duration_; t += rng_.exponential(ccRate))
                 cc_.push_back({t, t + rng_.uniform(sc_.ccMin, sc_.ccMax)});
-        rUp_ = rng_.chance(sc_.rReadyChance);
+        rRoll_ = rng_.uniform();  // the same draw r_ready_chance always took
+        // With ready_from_cooldown the ultimate's cooldown decides, once the fight starts (startCooldowns).
+        rUp_ = (sc_.rReadyFromCooldown > 0 && sc_.rReadyChance < 1) || rRoll_ < sc_.rReadyChance;
         engageAt_ = rng_.uniform(sc_.engageMin, sc_.engageMax);
         incomingRoll_ = std::max(0.0, rng_.normal(sc_.enemyDpsMean, sc_.enemyDpsSd));
         targetSeed_ = rng_.next();
@@ -2122,6 +2137,7 @@ private:
         respawnRng_ = Rng(targetSeed_, 4);
         surgeRng_ = Rng(targetSeed_, 5);
         playerRng_ = Rng(targetSeed_, 6);
+        readyRng_ = Rng(targetSeed_, 9);
         // The enemies this fight leaves out of a team of five: does any of them carry Grievous Wounds?
         teamAntiHeal_ = false;
         if (rules_.teamAntiHeal > 0 && sc_.antiHealShare > 0 && !sc_.fixedTarget) {
@@ -3498,7 +3514,8 @@ private:
             return s;
         }
         double flight = g.speed > 0 ? distTo(*tgt) / g.speed : 0.0;
-        const Vec lead = tgt->pos + tgt->vel * (flight * rules_.aimLead);
+        // A unit-targeted cast follows its target, so its area lands where the target is when it arrives.
+        const Vec lead = tgt->pos + tgt->vel * (flight * (a.unitTargeted ? 1.0 : rules_.aimLead));
         const Vec dir = unit(lead - me_);
         Vec center = lead;
         if (g.shape == Shape::Circle) {
@@ -3514,7 +3531,7 @@ private:
             if (!canHit(e, t_)) continue;  // untargetable: a skillshot passes through it
             Vec q = e.pos + e.vel * flight;
             if (!inside(g, q, me_, dir, center)) continue;
-            if (window > 0 && e.moveSpeed > 0 && moveRng_.chance(rules_.dodgeChance)) {
+            if (window > 0 && e.moveSpeed > 0 && !(a.unitTargeted && &e == tgt) && moveRng_.chance(rules_.dodgeChance)) {
                 Vec away = g.shape == Shape::Circle ? unit(q - center, Vec{-dir.y, dir.x})
                                                     : Vec{-dir.y, dir.x} * (cross(dir, q - me_) >= 0 ? 1.0 : -1.0);
                 const double room = e.moveSpeed * window;
@@ -4494,6 +4511,7 @@ private:
             using T = Passive::Trigger;
             if (p.trigger == T::Pickup) continue;  // goes off when a dagger is picked up (pickDagger)
             if (attack ? p.trigger == T::Ability : (p.trigger == T::Attack || p.trigger == T::AfterAbility)) continue;
+            if (static_cast<int>(i) == passiveStrike_) continue;  // its own on-hit application doesn't set it off again
             if (again && (!p.onHitEffect || p.trigger == T::AfterAbility || (!primary && p.every > 1) || skipped('I'))) continue;
             double& ready = p.perTarget ? st.targetReady[e->uid] : st.readyAt;
             if (t_ < ready) continue;
@@ -4536,11 +4554,22 @@ private:
                 }
             } else if (p.aoe)
                 for (Enemy* o : near(e->pos, 350, e)) targets.push_back(o);
-            for (Enemy* t : targets)
+            // A passive that is a strike of its own (passives.json onhit / crits, League wiki kit data): it rolls its
+            // own crit like an attack, and applies on-hit effects on every enemy it hits (Master Yi's Double Strike,
+            // Akshan's second shot, Nocturne's Umbra Blades).
+            const double critF = p.crits ? 1.0 + crit_ * (rules_.critMult + critDamage_ - 1.0) : 1.0;
+            for (Enemy* t : targets) {
                 for (const auto& h : p.hits)
-                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff, h, SrcPassive);
+                    if (t->alive) dealHit(t, hitRaw(h, *t) * eff * critF, h, SrcPassive);
+                if (p.onHitEff > 0 && !again && t->alive) {
+                    passiveStrike_ = static_cast<int>(i);
+                    onHitAgain(t, p.onHitEff * eff);
+                    passiveStrike_ = -1;
+                }
+            }
         }
     }
+    int passiveStrike_ = -1;  // the passive whose own strike is applying on-hit effects right now
     // Abilities charge "after using an Ability" passives (Riven, Zoe, Lucian...).
     void passivesCast(int casts = 1, bool hit = true) {
         for (size_t i = 0; i < ch_.passives.size(); ++i) {
@@ -5569,6 +5598,48 @@ private:
         return false;
     }
 
+    // The share of real Mayhem fights a cooldown of cd seconds (after haste) is back for when the fight starts: from
+    // 1,292 archived games, following each player through the fights they took part in and using the cooldown in
+    // every fight it was back for (model fight_ready_by_cooldown). Straight lines between the measured cooldowns,
+    // from always ready at 0 s; the longest one measured holds beyond it.
+    double readyShare(double cd) const {
+        const auto& tb = rules_.readyByCooldown;
+        if (tb.empty() || cd <= 0) return 1.0;
+        double x0 = 0, y0 = 1;
+        for (const auto& [x, y] : tb) {
+            if (cd <= x) return y0 + (y - y0) * (cd - x0) / std::max(1e-9, x - x0);
+            x0 = x; y0 = y;
+        }
+        return y0;
+    }
+    // Seconds until an effect with this cooldown is back at the fight's start: 0 for the share of fights it's back
+    // for, otherwise somewhere within its cooldown (ASSUMPTION: evenly spread; the archive only says whether it's
+    // back at the start).
+    double startWait(double cd, double share) {
+        if (cd <= 0 || readyRng_.uniform() < share) return 0;
+        return readyRng_.uniform() * cd;
+    }
+    double startWait(double cd) { return startWait(cd, readyShare(cd)); }
+    // ready_from_cooldown: the ultimate, item actives and the cooldowns of item and augment effects are up at the
+    // fight's start only as often as real fights leave them back (they were used in the last fight).
+    void startCooldowns() {
+        for (size_t i = 0; i < ch_.abilities.size() && sc_.rReadyFromCooldown > 0; ++i) {
+            if (ch_.abilities[i].slot != 'R' || readyAt_[i] > 1e17 || sc_.rReadyChance >= 1) continue;
+            // Back for readyShare of fights; past r_ready_chance (0: never) it stays out of this fight, as before.
+            const double cd = cooldownOf(ch_.abilities[i]);
+            if (rRoll_ >= sc_.rReadyChance) readyAt_[i] = 1e18;
+            else if (rRoll_ >= readyShare(cd)) readyAt_[i] = readyRng_.uniform() * cd;
+        }
+        if (sc_.readyFromCooldown <= 0) return;
+        const double itemHaste = 100.0 / (100.0 + get(fx_, "item_haste"));
+        for (auto& p : actives_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "active_cd") * itemHaste));
+        for (auto& p : abilityProcs_) p.readyAt = std::max(p.readyAt, startWait(get(*p.fx, "proc_cd")));
+        for (auto& tr : trigs_) tr.readyAt = std::max(tr.readyAt, startWait(get(*tr.fx, "trig_cd")));
+        spellShieldAt_ = std::max(spellShieldAt_, startWait(get(fx_, "spell_shield_cd")));
+        flurryReady_ = std::max(flurryReady_, startWait(get(fx_, "flurry_cd")));
+        overdriveReady_ = std::max(overdriveReady_, startWait(get(fx_, "overdrive_cd")));
+        barrageReady_ = std::max(barrageReady_, startWait(get(fx_, "barrage_cd")));
+    }
     void afterCast(size_t i) {
         const Ability& a = ch_.abilities[i];
         if (a.slot == 'R' && get(fx_, "r_refresh_cd") > 0 && t_ >= rRefreshReady_) {  // Ultimate Revolution
@@ -5628,6 +5699,7 @@ Result Fight::run() {
     }
     for (size_t i = 0; i < ch_.abilities.size(); ++i)
         if (ch_.abilities[i].slot == 'R' && (!rUp_ || noUlt_)) readyAt_[i] = 1e18;
+    startCooldowns();
     // Shields you start the fight with (Big Brain, Mountain Soul).
     const double startShield = amountOf(fx_, "start_shield_", nullptr);
     if (startShield > 0) addShield(startShield, duration_ + 1, 'I');

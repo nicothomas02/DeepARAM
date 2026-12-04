@@ -481,7 +481,7 @@ int mayhem::cliMain(int argc, char** argv) {
             {"random_respawn", sc.randomRespawn ? 1.0 : 0.0}, {"fight_cap", sc.fightCap}, {"tick_hz", sc.tickHz},
             {"team_size", sc.teamSizeRule > 0 ? sc.teamSizeRule : 5},
             {"enemy_damage_scale", 1}, {"cc_scale", 1}, {"cc_min", sc.ccMin}, {"cc_max", sc.ccMax},
-            {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance},
+            {"start_distance", sc.startDistance}, {"enemy_spread", sc.enemySpread}, {"r_ready_chance", sc.rReadyChance}, {"ready_from_cooldown", sc.readyFromCooldown}, {"r_ready_from_cooldown", sc.rReadyFromCooldown},
             {"retarget_delay", sc.retargetDelay}, {"bonus_ad", 0}, {"bonus_ap", 0}, {"bonus_as", 0}, {"bonus_ah", 0}, {"bonus_onhit", 0}, {"enemy_items", -1}, {"start_mana", 1}, {"fixed_target", 0}, {"target_hp", dummy[0]},
             {"target_armor", dummy[1]}, {"target_mr", dummy[2]}, {"dummy_hp", 1.0}, {"dodge_chance", r.dodgeChance},
             {"reaction_time", r.reactionTime}, {"aim_lead", r.aimLead}, {"combo_order", r.comboOrder},

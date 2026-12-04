@@ -72,6 +72,12 @@ struct Scenario {
     double clumpChance = 0.45;
     double wHitChance = 0.75;
     double rReadyChance = 0.85;
+    // 1: item actives and the cooldowns of item and augment effects are up at a fight's start as often as a cooldown
+    // that long is back between real Mayhem fights (model fight_ready_by_cooldown); 0: always up.
+    double readyFromCooldown = 0;
+    // 1: the same for your ultimate, at most r_ready_chance of fights (r_ready_chance 1: always up); 0: up
+    // r_ready_chance of the time.
+    double rReadyFromCooldown = 0;
     double retargetDelay = 1.5;
     // Enemy team to draw targets from. With fixedTarget every enemy uses targetHp/Armor/Mr.
     std::vector<EnemyProfile> enemies;

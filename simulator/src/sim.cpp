@@ -194,6 +194,8 @@ Scenario Scenario::fromJson(const json::Value& s) {
     sc.clumpChance = s["clump_chance"].asNumber(sc.clumpChance);
     sc.wHitChance = s["w_hit_chance"].asNumber(sc.wHitChance);
     sc.rReadyChance = s["r_ready_chance"].asNumber(sc.rReadyChance);
+    sc.readyFromCooldown = s["ready_from_cooldown"].asNumber(sc.readyFromCooldown);
+    sc.rReadyFromCooldown = s["r_ready_from_cooldown"].asNumber(sc.rReadyFromCooldown);
     sc.retargetDelay = s["retarget_delay"].asNumber(sc.retargetDelay);
     sc.targetHp = s["target_hp"].asNumber(sc.targetHp);
     sc.targetArmor = s["target_armor"].asNumber(sc.targetArmor);
