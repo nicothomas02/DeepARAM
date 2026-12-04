@@ -579,8 +579,11 @@
   };
   /** @param {number} id */
   const augIco = (id) => `<img class="ii round" src="${SITE}/icons/augments/${id}.webp" alt="" data-drop>`;
+  // The engine's own reading of an icon (build-engine.ts itemId): some icons are another mode's copy of the item, so
+  // the last four digits aren't its id (The Collector's 667666 is 6676, Overlord's Bloodmail's 447111 is 2501). With
+  // % 10000 alone the app logged and ringed a "7666" (Xayah 2026-12-04) and a bought Collector never read as owned.
   /** @param {string} icon */
-  const itemId = (icon) => Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
+  const itemId = (icon) => /** @type {any} */ (window).DeepEngine?.itemId?.(icon) ?? Number((icon.match(/(\d+)\.png$/) ?? [])[1]) % 10000;
   // No taps in game (Nico 2026-11-24: "Mayhem is fast-paced and can't afford it"): nothing here waits on a click.
   let game = /** @type {CompGame | null} */ (null), reached = /** @type {Record<number, number>} */ ({}), offer = /** @type {number[]} */ ([]), closedAt = /** @type {number | null} */ (null);
   // Which view is up: "idle", "pick", "game" or "over" (for the iPhone app, window.companionState).
