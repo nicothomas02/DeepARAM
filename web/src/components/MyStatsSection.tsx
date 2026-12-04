@@ -156,7 +156,8 @@ export default function MyStatsSection() {
   // the one-click connect and a link to the app.
   return (
     <section id="my-stats" className="my-stats">
-      <h2>{t("My Stats")}</h2>
+      {/* The page's own title is My Stats now; the heading stays for screen readers and #my-stats links. */}
+      <h2 className="sr-only">{t("My Stats")}</h2>
       {pair && inside && <ConnectCard pair={pair} onDone={clearPair} />}
       {pair && !inside ? (
         <p className="lede">{t("Sign in above to connect Mayhem Stats. You'll be asked to confirm right after.")}</p>

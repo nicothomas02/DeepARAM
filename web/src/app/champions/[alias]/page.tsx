@@ -1035,12 +1035,14 @@ export default async function ChampionPage({
             const recTab = rec && {
               key: "recommended",
               label: "Recommended",
+              style: rec.style,
               share: `${multi ? `${buildLabel(p.builds[0].style, p.builds[0].niche)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
               panel: cardTiles(rec.start ?? bestStart, augs0, skill0, buildPlan(rec.core, rec.situational, rec.rush, rec.augmentSwaps, multi ? 0 : null), multi),
             };
             const styleTabs = p.builds.map((b, i) => ({
               key: i === 0 && rec ? "popular" : b.style,
               label: i === 0 && rec ? "Most popular" : buildLabel(b.style, b.niche),
+              style: b.style,
               badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
               share:
                 i === 0 && rec
@@ -1065,7 +1067,7 @@ export default async function ChampionPage({
               <StyleTabs
                 whole
                 param="build"
-                tabs={[recTab, { key: "popular", label: "Most popular", share: `DeepScore ${bestCore.deepScore ?? "–"}`, panel: plain }]}
+                tabs={[recTab, { key: "popular", label: "Most popular", style: p.coreStyle, share: `DeepScore ${bestCore.deepScore ?? "–"}`, panel: plain }]}
               />
             ) : (
               plain

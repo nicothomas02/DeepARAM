@@ -260,7 +260,9 @@ export type ChampionPage = {
   rush: number[];
   /** The champion page card's Recommended path (best DeepScore core, Nico 2026-12-04) when it differs from core[0],
    *  which the card then shows as Most popular; its own start, situational items, rush and augment swaps. */
-  recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[] } | null;
+  recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
+  /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
+  coreStyle: string | null;
   /** Augments the champion takes that upgrade one of its items: with it, buy that item first. */
   swaps: { augment: number; item: number }[];
   /** Items to swap in once you take certain augments (Upgrade augments, build-changing ones), for the main core. */
@@ -339,6 +341,16 @@ export function buildStyles(ro: string[]): string[] {
   return [...itemStyles(ro), ...(r.has("tank") || r.has("ap_tank") ? ["tank"] : []), ...(r.has("support") ? ["enchanter"] : [])];
 }
 
+const PATH_STYLE_ORDER = ["crit", "onhit", "lethality", "ap", "fighter", "tank", "enchanter"];
+/** A build path's style from its items (buildStyles per item): the style most of its items count toward, at least
+ *  two of them; null when none does. Shown as a small stat icon on the card's build tabs (Nico 2026-12-04). */
+export function pathStyle(items: number[], rolesOf: (id: number) => string[]): string | null {
+  const n = new Map<string, number>();
+  for (const i of items) for (const st of new Set(buildStyles(rolesOf(i)))) n.set(st, (n.get(st) ?? 0) + 1);
+  const best = [...n].filter(([, k]) => k >= 2).sort((x, y) => y[1] - x[1] || PATH_STYLE_ORDER.indexOf(x[0]) - PATH_STYLE_ORDER.indexOf(y[0]))[0];
+  return best ? best[0] : null;
+}
+
 /**
  * Card slot swaps (Nico 2026-12-04, "don't limit champs" and the top-10 audits: Irelia's Ravenous Hydra over Trinity
  * Force): a later option takes a 5th/6th card item's place where the champion's own players win clearly more with it
@@ -361,6 +373,10 @@ export function slotSwaps<T extends ItemRow>(picks: T[], pool: T[], champId: num
   });
   return out;
 }
+
+/** Share of the champion's players an item needs to fill a later slot of the Recommended card path (Nico 2026-12-04:
+ *  2% for now, may change). */
+export const RECOMMENDED_MIN_PICK = 0.02;
 
 export function championPage(alias: string): ChampionPage | null {
   const id = IDS[alias];
@@ -632,9 +648,13 @@ export function championPage(alias: string): ChampionPage | null {
     const attack = row.items.filter((i) => !isBoots(i)).some((i) => itemRoles(i).some((x) => x === "crit" || x === "onhit" || x === "ap_onhit"));
     return (id: number) => attack || !itemRoles(id).includes("crit");
   };
-  const withLater = (row: ItemRow, need: number[] = []): ItemRow => {
+  const withLater = (row: ItemRow, need: number[] = [], minPick = 0): ItemRow => {
     const away = foreignFor(row.items);
-    const fits = critFits(row);
+    const critOk = critFits(row);
+    // A Recommended slot needs RECOMMENDED_MIN_PICK of the champion's players (Nico 2026-12-04: Mercurial Scimitar at
+    // 0.9% is situational, so 2% for now); below that an item stays an option, not the pick.
+    const picked = (id: number) => !minPick || (single.find((r) => r.items[0] === id)?.pickRate ?? 0) >= minPick;
+    const fits = (id: number) => critOk(id) && picked(id);
     const pool = afterCore(row, single, full).filter((r) => !away.has(r.items[0] % 10000) && fits(r.items[0]));
     const bySlot = slotItems(pool, row, itemClasses, itemSlots?.champions[String(id)], itemSlots?.all);
     const later = laterItems(pool, row, itemClasses);
@@ -695,11 +715,11 @@ export function championPage(alias: string): ChampionPage | null {
           typeShare,
         ).filter((sw) => tipFits(sw) && ownSwap(sw)).sort((x, y) => (swapScore.get(y.item) ?? -Infinity) - (swapScore.get(x.item) ?? -Infinity))
       : [];
-  const finish = (c: ItemRow, need: number[] = []) => {
+  const finish = (c: ItemRow, need: number[] = [], minPick = 0) => {
     const st = scoredStart.find((r) => startFollowed(r) && fits(c)(r)) ?? scoredStart.find((r) => !offDefault(r) && fits(c)(r));
     const { items } = buyingOrder(st ? startFirst(c.items, st.items, itemParts, standalone) : c.items, orderRows);
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
-    return withLater(row, need);
+    return withLater(row, need, minPick);
   };
   const core = withBootsCore.map((c) => finish(c, must));
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
@@ -716,7 +736,7 @@ export function championPage(alias: string): ChampionPage | null {
     const cardKey = key(withBootsCore[0] ?? core[0]);
     const cardScore = scoredCore.find((r) => key(r) === cardKey)?.deepScore ?? core[0].deepScore ?? 0;
     if ((c.deepScore ?? 0) <= cardScore) return null;
-    const row = finish(c);
+    const row = finish(c, [], RECOMMENDED_MIN_PICK);
     const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
     return six(row) === six(core[0]) ? null : row;
   })();
@@ -913,8 +933,9 @@ export function championPage(alias: string): ChampionPage | null {
     buildStyles: styleCores(core, itemClasses).map((s) => ({ ...s, situational: situationalItems(s.core, single, full, traits), rush: rushParts(s.core.items[0], itemRecipe) })),
     rush: core[0] ? rushParts(core[0].items[0], itemRecipe) : [],
     recommended: recommendedCore
-      ? { core: recommendedCore, start: cardStarts.find(fits(recommendedCore)) ?? null, situational: situationalItems(recommendedCore, single, full, traits), rush: rushParts(recommendedCore.items[0], itemRecipe), augmentSwaps: swapsFor(recommendedCore) }
+      ? { core: recommendedCore, start: cardStarts.find(fits(recommendedCore)) ?? null, situational: situationalItems(recommendedCore, single, full, traits), rush: rushParts(recommendedCore.items[0], itemRecipe), augmentSwaps: swapsFor(recommendedCore), style: pathStyle(recommendedCore.items, itemRoles) }
       : null,
+    coreStyle: core[0] ? pathStyle(core[0].items, itemRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
       [...(core[0]?.items ?? []), ...(core[0] ? sameStyle(single.filter((r) => r.tier === "legendary"), core[0].items, itemClasses) : []).map((r) => r.items[0])]

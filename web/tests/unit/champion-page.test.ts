@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOrder, championPage, scoreRows } from "@/lib/champion-page";
+import { buildOrder, championPage, RECOMMENDED_MIN_PICK, scoreRows } from "@/lib/champion-page";
 import { champList } from "@/lib/champions";
 import { itemSituation, itemTier } from "@/lib/items";
 import { championAugmentStages } from "@/lib/estimates";
@@ -308,5 +308,11 @@ describe("recommended card path (Nico 2026-12-04: popular but not good gives way
     expect(rec, "Jinx has a recommended path").toBeTruthy();
     expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
     expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
+  });
+  it("fills its later slots only with items at least 2% of players build (Nico: Mercurial Scimitar is situational)", () => {
+    for (const a of ["Jinx", "Caitlyn", "Ahri", "Tristana"]) {
+      const rec = championPage(a)?.recommended;
+      for (const r of rec?.core.full ?? []) expect(r.pickRate, `${a} ${r.items[0]}`).toBeGreaterThanOrEqual(RECOMMENDED_MIN_PICK);
+    }
   });
 });

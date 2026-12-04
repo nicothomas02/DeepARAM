@@ -2072,6 +2072,20 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   color: var(--muted);
   font-size: 0.875rem;
 }
+/* The one timeframe dropdown (Nico 2026-12-04): fits a phone screen; each set is a full-width box over its patches. */
+.patch-pick-list.cp-tf-list {
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 2rem));
+}
+.cp-tf-one summary {
+  min-height: 2.25rem;
+}
+.cp-tf-list .patch-pick-set-head small {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: var(--muted);
+  font: 500 0.8125rem var(--mono);
+}
 .cp-tf-loading {
   color: var(--muted);
   font-size: 0.875rem;
@@ -2213,6 +2227,13 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
 .cp-style-tablist button.on {
   background: var(--accent-soft, rgba(127, 127, 255, 0.18));
   border-color: var(--accent, #7f7fff);
+}
+.cp-tab-style {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.3rem;
+  vertical-align: -0.15rem;
+  object-fit: contain;
 }
 .cp-style-tablist small {
   color: var(--muted);
