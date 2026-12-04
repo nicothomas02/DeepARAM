@@ -728,7 +728,8 @@ export function championPage(alias: string): ChampionPage | null {
   // cores trusted less), must-haves or not, and fills the rest around it. The build-first path (core[0], which the apps
   // still use) becomes the card's Most popular tab. Jinx: Yun Tal + Runaan's + Infinity Edge (DeepScore 64) leads
   // instead of The Collector's core (57). Null when both paths hold the same six items.
-  const recommendedCore = (() => {
+  // Worked out only when read (the champion page): the apps' feeds and most callers never need it.
+  const recommendedOf = (): ItemRow | null => {
     const c = bootsFor(scoredCore)[0];
     if (!c || !core[0]) return null;
     // Only a core that scores higher than the card's own (as a core: the card's row can carry its full build's score).
@@ -739,7 +740,7 @@ export function championPage(alias: string): ChampionPage | null {
     const row = finish(c, [], RECOMMENDED_MIN_PICK);
     const six = (r: ItemRow) => [...buildOrder(r), ...(r.full ?? []).map((x) => x.items[0])].map(boughtForm).sort().join();
     return six(row) === six(core[0]) ? null : row;
-  })();
+  };
   const startingRows = core[0]
     ? [startFollowed, () => true]
         .flatMap((tier) => [fitsFirst(core[0]), fits(core[0]), () => true].map((ok) => (r: ItemRow) => tier(r) && ok(r)))
@@ -932,9 +933,14 @@ export function championPage(alias: string): ChampionPage | null {
     // A tab per real build style (tank and AP Alistar), each with its own situational items.
     buildStyles: styleCores(core, itemClasses).map((s) => ({ ...s, situational: situationalItems(s.core, single, full, traits), rush: rushParts(s.core.items[0], itemRecipe) })),
     rush: core[0] ? rushParts(core[0].items[0], itemRecipe) : [],
-    recommended: recommendedCore
-      ? { core: recommendedCore, start: cardStarts.find(fits(recommendedCore)) ?? null, situational: situationalItems(recommendedCore, single, full, traits), rush: rushParts(recommendedCore.items[0], itemRecipe), augmentSwaps: swapsFor(recommendedCore), style: pathStyle(recommendedCore.items, itemRoles) }
-      : null,
+    get recommended() {
+      const r = recommendedOf();
+      const value = r
+        ? { core: r, start: cardStarts.find(fits(r)) ?? null, situational: situationalItems(r, single, full, traits), rush: rushParts(r.items[0], itemRecipe), augmentSwaps: swapsFor(r), style: pathStyle(r.items, itemRoles) }
+        : null;
+      Object.defineProperty(this, "recommended", { value, enumerable: true });
+      return value;
+    },
     coreStyle: core[0] ? pathStyle(core[0].items, itemRoles) : null,
     swaps: upgradeSwaps(
       [...augments].sort((x, y) => y.pickRate - x.pickRate),
