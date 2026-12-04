@@ -527,7 +527,7 @@ struct Result {
     double firstHit = -1; // when you first deal damage
     double inShort = 0, inLong = 0;  // damage dealt in the kShortFight and kLongFight seconds from then
     int kills = 0;
-    int assists = 0;  // enemies your allies finished within 10 s of your hit (ally_damage)
+    int assists = 0;  // enemies your allies finished within 3 s of your hit (ally_damage)
     bool died = false;
     std::array<double, SrcCount> bySource{};
     std::array<double, 3> byType{};  // physical, magic, true (DamageType order)

@@ -68,7 +68,7 @@ def test_passive_strikes_apply_on_hit_and_crit():
 
 
 def test_allies_damage_makes_assists_takedowns(run_sim):
-    """Allies damage the enemies in your fight; one they finish within 10 s of your hit is your takedown, so
+    """Allies damage the enemies in your fight; one they finish within 3 s of your hit is your takedown, so
     Katarina's Voracity resets her abilities more often (default ally_damage 1, from the archive check)."""
     assert RULES["scenario"]["ally_damage"] == 1
     alone = _summary(run_sim, "Katarina", "nashors,rabadons,shadowflame", "team_size=5,ally_damage=0")
