@@ -1691,7 +1691,7 @@ html[data-device="mobile"] .data-table th {
     max-width: 0;
   }
 
-  /* Its tags (style, Tech, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
+  /* Its tags (style, Less played, Few games, Buffed) wrap onto more lines rather than running under the score next to it. */
   .data-table.fit > .table-scroll td.pin {
     white-space: normal;
     line-height: 1.6;
@@ -7276,7 +7276,7 @@ html[data-view="detailed"] .wr-ci {
   border-radius: 0.3rem;
 }
 
-/* Build badges (components/BuildBadges.tsx): Tech and Few games, after a champion's name or on a style tab. */
+/* Build badges (components/BuildBadges.tsx): Less played and Few games, after a champion's name or on a style tab. */
 .build-badge {
   margin-left: 0.4rem;
   padding: 0 0.35rem;

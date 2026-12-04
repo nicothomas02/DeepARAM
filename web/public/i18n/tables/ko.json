@@ -190,7 +190,7 @@
  "What it's for, in the Mayhem shop's own words.": "Mayhem 상점이 직접 알려 주는 용도입니다.",
  "Best with": "최고의 조합",
  "Each champion's three best teammates by Win rate boost: how much more the two win together than their own win rates predict. Only teammates it has in at least 0.8% of its games (as on champion pages).": "승률 상승 기준으로 본 각 챔피언의 최고의 아군 3명: 두 챔피언이 함께할 때 각자의 승률로 예상한 것보다 얼마나 더 이기는지입니다. 경기의 0.8% 이상에서 함께한 아군만 표시합니다(챔피언 페이지와 동일).",
- "Tech": "테크",
+ "Less played": "적게 플레이됨",
  "Fewer players build this, but it scores higher on DeepScore than the most played build.": "이 빌드를 쓰는 플레이어는 적지만, 가장 많이 쓰이는 빌드보다 DeepScore가 높습니다.",
  "Fewer than 10,000 games behind this build, so its win rate could be off by about 1 point either way and its rank among this champion's builds is less certain.": "이 빌드의 게임 수가 10,000 미만이라 승률이 위아래로 약 1포인트 달라질 수 있고, 이 챔피언 빌드 중 순위도 덜 확실합니다.",
  "Simulator leaderboards": "시뮬레이터 순위표",
