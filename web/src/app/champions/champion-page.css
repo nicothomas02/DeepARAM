@@ -1791,6 +1791,33 @@ html[data-view="simple"] .cp-fold:not([data-open]) > .cp-fold-body {
   line-height: 1.3;
 }
 
+/* Past 100% crit, the order to sell crit items in (lib/crit-sell.ts): a small number on the icon's top-left corner,
+   1 = sell first. The reason sits on hover. */
+.cp-sell-wrap {
+  position: relative;
+  display: inline-block;
+}
+.cp-crit-sell {
+  position: absolute;
+  top: -0.3rem;
+  left: calc(50% - 18px - 0.35rem);
+  min-width: 1rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--bg, #111);
+  border: 1px solid var(--muted);
+  color: var(--fg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cp-crit-sell.first {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Skill orders that stopped updating */
 .cp-best .cp-stale {
   display: block;

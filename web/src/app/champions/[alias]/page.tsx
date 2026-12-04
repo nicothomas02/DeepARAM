@@ -77,6 +77,7 @@ import SectionRail from "@/components/champion/SectionRail";
 import Fold from "@/components/champion/Fold";
 import HowRankings from "@/components/HowRankings";
 import coreStrictness from "@/data/core-strictness.json";
+import { critSellRanks } from "@/lib/crit-sell";
 import { BaseStatsTable, MayhemChanges } from "@/components/champion/Details";
 import {
   fillEstimated,
@@ -383,13 +384,28 @@ export default async function ChampionPage({
       ...cardBuyOrder(buildOrder(core), (i) => i === core.boots).map((id) => ({ id, full: false })),
       ...(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => ({ id: r.items[0], full: true })),
     ];
+    // Past 100% crit, which crit item to sell first (lib/crit-sell.ts, Nico 2026-12-04): a small number on each.
+    const sellN = critSellRanks(c.alias, path.map((x) => x.id));
+    const withSell = (id: number, icon: React.ReactNode) => {
+      const n = sellN.get(id);
+      if (!n) return icon;
+      const tip = n === 1 ? "Past 100% crit, sell this one first" : `Past 100% crit, sell order ${n}`;
+      return (
+        <span className="cp-sell-wrap">
+          {icon}
+          <span className={`cp-crit-sell${n === 1 ? " first" : ""}`} title={tip} aria-label={tip}>
+            {n}
+          </span>
+        </span>
+      );
+    };
     const pathList = (
         <ol className="cp-icons cp-buy-order">
           {/* A first-buy item (Hubris, Heartsteel...: 80%+ of buyers take it first) leads the path, before the core, as in
               the apps (lib/engine/first-buys.ts, Nico 2026-11-27). */}
           {lead !== undefined && (
             <li className="cp-full-pick" title="Most players buy it as their first legendary">
-              <ItemIcon id={lead} info={info} named />
+              {withSell(lead, <ItemIcon id={lead} info={info} named />)}
             </li>
           )}
           {/* One path, no Core box (Nico 2026-11-28, same as the apps): the hover still says how many players finish a
@@ -399,14 +415,14 @@ export default async function ChampionPage({
             const flex = !!cs && id !== core.boots && !cs.must.includes(id % 10000);
             return (
               <li key={id} title={flex ? (cs.hold[String(id % 10000)] ? `Flexible: about ${Math.round(cs.hold[String(id % 10000)] * 100)}% of players finish it` : "Flexible: few players finish it") : undefined}>
-                <ItemIcon id={id} info={info} named />
+                {withSell(id, <ItemIcon id={id} info={info} named />)}
               </li>
             );
           })}
           {/* The full build (Nico, 2026-11-23): the core, then the best pick for each slot after it. */}
           {(core.full ?? []).filter((r) => r.items[0] !== lead).map((r) => (
             <li key={r.items[0]} className="cp-full-pick">
-              <ItemIcon id={r.items[0]} info={info} named />
+              {withSell(r.items[0], <ItemIcon id={r.items[0]} info={info} named />)}
             </li>
           ))}
         </ol>
