@@ -2102,7 +2102,15 @@ html[data-device="mobile"] .admin-bar {
 }
 .app-btn:hover { filter: brightness(1.08); }
 @media (max-width: 1360px) {
-  .app-btn span { display: none; }
+  /* Icon only, but the words stay for screen readers (hidden with display: none the link had no name). */
+  .app-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .app-btn { padding: 0 0.6rem; }
 }
 @media (max-width: 1100px) {
