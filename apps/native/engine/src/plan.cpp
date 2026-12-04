@@ -1,6 +1,7 @@
 // build-engine.ts plan() (from `export function plan(` to the end of the file): the build path, Next, swaps, pointers,
 // tips and skill order for one moment of a game. One TS closure = one member function or lambda of PlanRun, which
 // holds the state the TS closures share; each TS block is one member function, in the TS order (see PORTING.md).
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
@@ -190,6 +191,8 @@ struct Converted {
   Val does;
   Val at;  // undefined unless augmentOpens set it
   bool late = false;  // converterLater: after the core, not simulator-timed
+  bool projected = false;  // augmentOpens entry without real holders (wide_opens.py)
+  Val was;  // the planned item an augmentOpens entry replaced in place (nextAlts)
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1585,7 +1588,7 @@ void PlanRun::converters() {
       const RefSet claimed = claimed_items();
       if (claimed.has(build[*vsAt]) || must.has(idl[*vsAt])) continue;
       std::swap(build[*vsAt], build[*lateAt]);
-      converted.push_back({build[*vsAt], a, opens_does(a, o), o.get("slot")});
+      converted.push_back({build[*vsAt], a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy()});
       applied("augmentOpens");
       continue;
     }
@@ -1623,6 +1626,8 @@ void PlanRun::converters() {
     std::optional<size_t> j;
     if (vs >= 0) j = static_cast<size_t>(vs);
     else j = last_core_free(claimed);
+    // the planned item it replaces in place: the next item's first alternative (nextAlts)
+    const Val was = vs >= 0 ? build[static_cast<size_t>(vs)] : Val();
     // a core of must-haves only (Karthus): it joins right after the core, as a converter item does (mustCore)
     if (!j) {
       insert_after_core(it);
@@ -1632,7 +1637,7 @@ void PlanRun::converters() {
     } else {
       swap_out(*j, it);
     }
-    converted.push_back({it, a, opens_does(a, o), o.get("slot")});
+    converted.push_back({it, a, opens_does(a, o), o.get("slot"), false, o.get("projected").truthy(), was});
     applied("augmentOpens");
   }
 }
@@ -2982,6 +2987,48 @@ Val PlanRun::result() {
                       {"skills", sp.get("order")},
                       {"skillSplit", sp.get("split")},
                       {"breakpoints", bp}});
+  // opened: path items an augment you took put there, with that augment (the app rings them)
+  {
+    Arr opened;
+    std::vector<double> seen;
+    for (const auto& c : converted) {
+      const double id = iid(c.item);
+      bool inPath = false;
+      for (const Val& x : path) if (iid(x) == id) { inPath = true; break; }
+      if (!inPath || std::find(seen.begin(), seen.end(), id) != seen.end()) continue;
+      seen.push_back(id);
+      opened.push_back(Val::obj({{"id", Val(id)}, {"by", Val(c.by)}, {"projected", Val(c.projected)}}));
+    }
+    out.set("opened", Val(std::move(opened)));
+  }
+  // nextAlts: up to two ranked options for the next item (the opening's replaced item, then its slot's alternatives)
+  {
+    Arr alts;
+    if (!next.empty()) {
+      const double id = iid(next[0]);
+      std::vector<double> ids, held = owned.list();
+      for (const Val& x : path) ids.push_back(iid(x));
+      for (double i : ids) if (i != id) held.push_back(i);
+      std::vector<Val> list;
+      for (const auto& c : converted)
+        if (iid(c.item) == id) { if (c.was.truthy()) list.push_back(c.was); break; }
+      for (const Val& r : each(slotRows))
+        if (iid(r.get("it")) == id) { for (const Val& x : each(r.get("alts"))) list.push_back(x); break; }
+      std::vector<double> got;
+      for (const Val& x : list) {
+        const double xi = iid(x);
+        if (got.size() >= 2 || xi == id || std::find(got.begin(), got.end(), xi) != got.end() || owned.has(xi) ||
+            std::find(ids.begin(), ids.end(), xi) != ids.end())
+          continue;
+        bool cl = false;
+        for (double o : held) if (rules.clash(o, xi)) { cl = true; break; }
+        if (cl) continue;
+        got.push_back(xi);
+        alts.push_back(x);
+      }
+    }
+    out.set("nextAlts", Val(std::move(alts)));
+  }
   // slotCue is the literal's last property: its applied("slotFirst") comes after `rules: [...used]` was read
   Val cue = Val(nullptr);
   {
