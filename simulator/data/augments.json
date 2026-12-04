@@ -235,7 +235,7 @@
   "veil_of_warding": {"id": 1034, "name": "Veil of Warding", "rarity": "silver", "effects": {"spell_shield_cd": 30}, "confidence": "verified"},
   "vulnerability": {"id": 1092, "name": "Vulnerability", "rarity": "gold", "stats": {"crit": 0.25}, "effects": {"item_crit_damage": 1.45, "item_crit_cd": 5}, "confidence": "verified"},
   "warlock_juicebox": {"id": 2132, "name": "Warlock Juicebox", "rarity": "gold", "stats": {"omnivamp": 0.1}, "effects": {"omnivamp_per_ap": 0.00035}, "confidence": "verified"},
-  "weapon_of_destiny": {"id": 3081, "name": "Weapon of Destiny", "rarity": "gold", "note": "No effect in the simulator: it depends on dying, reviving or takedowns"},
+  "weapon_of_destiny": {"id": 3081, "name": "Weapon of Destiny", "rarity": "gold", "effects": {"destiny_takedowns": 17}, "confidence": "approx", "note": "The first Legendary item is the Weapon; 17 takedowns' Destiny stats assumed, half the holders' median of 35 at game end (stats grow over the game)"},
   "wee_woo_wee_woo": {"id": 1005, "name": "Wee Woo Wee Woo", "rarity": "gold", "note": "No effect in the simulator: it depends on allies"},
   "windspeakers_blessing": {"id": 1095, "name": "Windspeaker's Blessing", "rarity": "prismatic", "note": "No effect in the simulator: it depends on allies"},
   "with_haste": {"id": 1098, "name": "With Haste", "rarity": "gold", "effects": {"ms_per_ah": 0.7}, "confidence": "verified"},

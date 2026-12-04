@@ -83,6 +83,7 @@ std::map<std::string, Effect> loadEffects(const json::Value& obj, const char* de
         for (const auto& r : v["roles"].arr) e.roles.push_back(r.asString());
         e.stats = bagOf(v["stats"]);
         e.effects = bagOf(v["effects"]);
+        e.destiny = bagOf(v["destiny"]);
         e.needsItem = v["requires_item"].asString();
         e.group = v["group"].asString();
         e.bind = v["spell_bind"].asString();
@@ -1429,6 +1430,7 @@ private:
     double rUnstopReady_ = 0, rReductionReady_ = 0, rVampUntil_ = -1, takedownVampUntil_ = -1, rBasicAhUntil_ = -1, rWindowUntil_ = -1;
     double reductionUntil_ = -1, firstHitAt_ = -1, lowHealReady_ = 0, nextInvuln_ = 1e18, reviveFrac_ = 0;
     Effect kitFx_;  // the champion's own stat and stacking passives
+    Effect destinyFx_;  // Weapon of Destiny's takedown stats on the Weapon
     double stackAmp_ = 0;  // Stackosaurus Rex: extra stacks as a share of the level-18 count (those gained after the pick)
     std::map<const EnemyProfile*, EnemyKit> enemyKits_;
     double ccRate_ = 0;
@@ -1643,6 +1645,20 @@ private:
             if (get(e->effects, "permanent_stack_amp") > 0)
                 stackAmp_ += get(e->effects, "permanent_stack_amp") *
                              std::clamp((std::min(static_cast<double>(sc_.level), 18.0) - get(e->effects, "permanent_stack_from_level", 1)) / 17.0, 0.0, 1.0);
+        // Weapon of Destiny: the first Legendary item is the Weapon; each takedown adds its Destiny stats. The fight sees
+        // destiny_takedowns of them (an assumed count held over the game). Move speed and heal power are effect keys.
+        destinyFx_ = Effect{};
+        double takedowns = 0;
+        for (const Effect* e : effects) takedowns += get(e->effects, "destiny_takedowns");
+        if (takedowns > 0)
+            for (const auto& id : b.items) {
+                const Effect& it = lib_.items.at(id);
+                if (it.slot != "legendary") continue;
+                for (const auto& [k, v] : it.destiny)
+                    (k == "ms_pct" || k == "heal_shield_power" ? destinyFx_.effects : destinyFx_.stats)[k] += v * takedowns;
+                effects.push_back(&destinyFx_);
+                break;
+            }
         if (!ch_.kitStats.empty() || !ch_.kitEffects.empty()) {
             kitFx_.stats = ch_.kitStats;
             kitFx_.effects = ch_.kitEffects;

@@ -147,6 +147,13 @@ def calc_part(name, what, stat=0, formula=0):
     return f
 
 
+# Weapon of Destiny's per-takedown stats for each item, from the augment's game values
+# (data/estimates/weapon_of_destiny.py: Upgrade<stat> x GoldValue / BaselineGoldAmp / stats on the item).
+_DESTINY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "estimates", "weapon_of_destiny.json")
+DESTINY = ({k: v["per_takedown"] for k, v in json.load(open(_DESTINY_PATH))["items"].items() if v.get("per_takedown")}
+           if os.path.exists(_DESTINY_PATH) else {})
+
+
 # items.json key -> effect key -> where its value lives in the item bin. Only
 # mappings whose meaning and units clearly match the simulator's effect key;
 # every other effect value stays hand-written in data/item_effects.json.
@@ -404,6 +411,8 @@ def main():
                 "confidence": h.get("confidence", "approx" if h.get("effects") else "verified"),
                 # Items of one group (Last Whisper, Blight, Hydra, Lifeline) can't be bought together.
                 **({"group": h["group"]} if h.get("group") else {}),
+                # Weapon of Destiny: one takedown's stats on this item as the Weapon (game values, data/estimates).
+                **({"destiny": DESTINY[str(iid)]} if str(iid) in DESTINY else {}),
                 **({"note": h["note"]} if h.get("note") else {}),
             }
     doc = {"meta": {"game_version": version,

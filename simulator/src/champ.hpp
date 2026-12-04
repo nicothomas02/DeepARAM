@@ -334,6 +334,8 @@ struct Effect {
     double cost = 0;
     std::vector<std::string> roles;
     Bag stats, effects;
+    // Weapon of Destiny: what one takedown adds to this item when it is the Weapon (data/estimates/weapon_of_destiny.json).
+    Bag destiny;
 };
 
 struct Rules {
