@@ -614,7 +614,8 @@ export function championPage(alias: string): ChampionPage | null {
     // Never two items of one game limit group (lib/item-limits.ts), against the core or an earlier pick.
     const kept = withoutClashes(picks.map((r) => r.items[0]), buildOrder(row));
     // past the cap: items that clearly beat the champion's average are still options (not part of the six above)
-    const more = clearlyBetter(pool, later, row, itemClasses);
+    const situ = situationalItems(row, single, full, traits).flatMap((x) => x.options.map((o) => o.items[0]));
+    const more = clearlyBetter(pool, later, row, itemClasses, situ);
     return { ...row, later: [...later, ...more], ...(bySlot ? { slots: bySlot } : {}), full: picks.filter((r) => kept.includes(r.items[0])) };
   };
   // Share of the champion's typed legendary buys that are AP and AD (also gates augment -> item tips, pairFits).
