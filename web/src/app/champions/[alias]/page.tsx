@@ -1023,30 +1023,54 @@ export default async function ChampionPage({
           late game (Nico, 2026-11-20). The taken-augments row (drag to replace) is planned to sit at its end. */}
       <TfCard alias={c.alias} patches={c.patches} matches={matches} spells={spellsTile} skill={skillTile(glanceSkill)}>
       <section className="cp-game" id="build" aria-label="Build for your game">
-          {p.builds.length > 1 ? (
-            <StyleTabs
-              whole
-              param="build"
-              tabs={p.builds.map((b, i) => ({
-                key: b.style,
-                label: buildLabel(b.style, b.niche),
-                badges: badges[b.style]?.join(","),
-                share: b.niche ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated` : `${pct(b.share)} · DeepScore ${b.deepScore}`,
-                panel: cardTiles(
-                  b.start,
-                  styleAugs(b.augments),
-                  b.skills[0] ?? bestSkill,
-                  <>
-                    {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
-                    {b.archmage && archmageTile(b.archmage)}
-                  </>,
-                  true,
-                ),
-              }))}
-            />
-          ) : (
-            cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false)
-          )}
+          {(() => {
+            // Recommended first, then Most popular, then the champion's other build styles (Nico 2026-12-04: "default
+            // page should be deep recommended", "a tab to show most popular", "include the other builds too").
+            // p.recommended is the best DeepScore path when it differs from the usual card path (core[0]), which then
+            // becomes the Most popular tab.
+            const rec = p.recommended;
+            const multi = p.builds.length > 1;
+            const augs0 = multi ? styleAugs(p.builds[0].augments) : pickRows;
+            const skill0 = multi ? (p.builds[0].skills[0] ?? bestSkill) : glanceSkill;
+            const recTab = rec && {
+              key: "recommended",
+              label: "Recommended",
+              share: `${multi ? `${buildLabel(p.builds[0].style, p.builds[0].niche)} · ` : ""}DeepScore ${rec.core.deepScore ?? "–"}`,
+              panel: cardTiles(rec.start ?? bestStart, augs0, skill0, buildPlan(rec.core, rec.situational, rec.rush, rec.augmentSwaps, multi ? 0 : null), multi),
+            };
+            const styleTabs = p.builds.map((b, i) => ({
+              key: i === 0 && rec ? "popular" : b.style,
+              label: i === 0 && rec ? "Most popular" : buildLabel(b.style, b.niche),
+              badges: i === 0 && rec ? undefined : badges[b.style]?.join(","),
+              share:
+                i === 0 && rec
+                  ? `DeepScore ${b.core.deepScore ?? "–"}`
+                  : b.niche
+                    ? `${pct(b.share)} of games · DeepScore ${b.deepScore} · estimated`
+                    : `${pct(b.share)} · DeepScore ${b.deepScore}`,
+              panel: cardTiles(
+                b.start,
+                styleAugs(b.augments),
+                b.skills[0] ?? bestSkill,
+                <>
+                  {buildPlan(b.core, b.situational, b.rush, b.augmentSwaps, i)}
+                  {b.archmage && archmageTile(b.archmage)}
+                </>,
+                true,
+              ),
+            }));
+            if (multi) return <StyleTabs whole param="build" tabs={recTab ? [recTab, ...styleTabs] : styleTabs} />;
+            const plain = cardTiles(bestStart, pickRows, glanceSkill, bestCore && buildPlan(bestCore, p.situational, p.rush, p.augmentSwaps), false);
+            return recTab && bestCore ? (
+              <StyleTabs
+                whole
+                param="build"
+                tabs={[recTab, { key: "popular", label: "Most popular", share: `DeepScore ${bestCore.deepScore ?? "–"}`, panel: plain }]}
+              />
+            ) : (
+              plain
+            );
+          })()}
       </section>
       </TfCard>
 

@@ -300,3 +300,13 @@ describe("card slot swaps", () => {
     expect(out).toEqual([3091, 3074]);
   });
 });
+
+describe("recommended card path (Nico 2026-12-04: popular but not good gives way, e.g. Collector to Yun Tal)", () => {
+  it("leads with the best DeepScore core and keeps the usual path as Most popular", () => {
+    const p = championPage("Jinx")!;
+    const rec = p.recommended!;
+    expect(rec, "Jinx has a recommended path").toBeTruthy();
+    expect(rec.core.items.map((i) => i % 10000)).toContain(3032); // Yun Tal Wildarrows
+    expect((rec.core.deepScore ?? 0)).toBeGreaterThanOrEqual(p.core[0].deepScore ?? 0);
+  });
+});
