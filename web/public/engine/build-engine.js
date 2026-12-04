@@ -25418,7 +25418,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
 
   // src/lib/engine/build-engine.ts
   var BUY_SLOT = item_buy_slot_default.items;
-  var ENGINE_VERSION = "1.4.72";
+  var ENGINE_VERSION = "1.4.73";
   var TIER1_BOOTS = /* @__PURE__ */ new Set([1001, 2422]);
   var STAT_BONUS = 22e4;
   var STAT_BONUS_IDS = /* @__PURE__ */ new Set([6032]);
@@ -25431,6 +25431,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
     seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
     rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
+    hpCounters: { source: "data", on: true, why: `Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team ("Vs high health": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'.` },
     provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
     mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
     armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
@@ -26046,8 +26047,10 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   var SHIELD_ITEMS = /* @__PURE__ */ new Set([6617, 6620, 3504, 6616, 3107, 3190, 3222, 6621, 3053, 3040, 3156]);
   var PROVEN = [
     { when: "Vs magic damage", items: [2504, 3065, 3111], trigger: "magic" },
-    { when: "Vs auto attacks", items: "armor", trigger: "marksmen" }
+    { when: "Vs auto attacks", items: "armor", trigger: "marksmen" },
+    { when: "Vs high health", items: [3036, 6653], trigger: "health" }
   ];
+  var HP_ITEMS = /* @__PURE__ */ new Set([3153, 3036, 6653]);
   function triggers(k, fit, enemies) {
     const list = enemies.filter((e) => e.champ);
     const arch = (e) => fit?.champions?.[keyIn(fit.champions, e.champ) ?? ""]?.[1] ?? [];
@@ -26064,12 +26067,16 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
     const n = (x, what) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
     const bigShields = RULES.shieldAugments.on ? [...new Set(list.flatMap((e) => (e.augments ?? []).map((a) => SHIELD_AUGMENTS[a]).filter(Boolean)))] : [];
     const shieldAug = bigShields.length ? `Enemy ${bigShields.join(" and ")}: Shield Reaver cuts the shield.` : "";
+    const hpSt = RULES.hpCounters.on ? enemyStats(list) : null;
+    const hpVal = hpSt ? Math.round(hpSt.got[0]) : 0, hpCut = hpSt ? Math.round(hpSt.usual[0] * BP.cut.hp) : 0;
+    const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
     const proven = {
       "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
       // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
       "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
       "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
-      ...shieldAug ? { "Vs shields": shieldAug } : {}
+      ...shieldAug ? { "Vs shields": shieldAug } : {},
+      "Vs high health": hpWhy
     };
     if (!RULES.countTriggers.on) return proven;
     return {
@@ -26143,6 +26150,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
       if (Array.isArray(it.augments))
         return { ...it, aug: true, why: it.augments.some((a) => has.has(Number(a))) ? it.why || it.when || "fits an augment you took" : "" };
       const id = itemId(it.icon);
+      if (RULES.hpCounters.on && it.when === "Vs tanks" && HP_ITEMS.has(id)) it = { ...it, when: "Vs high health" };
       let why = t[it.when ?? ""] || "";
       let proven = false;
       const kit = RULES.ccCounters.on && !!t["Vs heavy crowd control"] && (CC_ITEMS.has(id) || it.when === "Vs heavy crowd control");
@@ -26655,7 +26663,7 @@ core is flexible: augments and buys may move or replace it.`, patches: ["16.22",
   function situationLabel(when) {
     if (!when) return "";
     if (/^With /.test(when)) return "Augment";
-    const short = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit" };
+    const short = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit", "Vs high health": "Vs tanks" };
     return short[when] ?? when;
   }
   function startFor(champ, taken, gold, kinds) {
@@ -27904,7 +27912,7 @@ var DeepEngineWasm=(()=>{var _scriptName=typeof document!="undefined"?document.c
   // next to this script, or deeparam.com's when it was loaded some other way; cache-busted by engine version and the
   // wasm's own hash (scripts/build-engine.mjs writes it here), so a new loader never pairs with a cached old wasm
   var base = typeof here === "string" && /^https?:\/\//.test(here) ? here.replace(/[?#].*$/, "").replace(/[^/]*$/, "") : "https://deeparam.com/engine/";
-  var hash = "81945ea04813";
+  var hash = "ba058e6a1e51";
   var url = base + "cpp/deeparam_engine.wasm?v=" + encodeURIComponent(TS.ENGINE_VERSION + (hash.charAt(0) === "_" ? "" : "-" + hash));
 
   var M = null, e = 0, native = null;

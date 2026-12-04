@@ -40,7 +40,7 @@ const BUY_SLOT = (BUY_SLOT_DATA as { items: Record<string, number> }).items;
 import coreStrictnessData from "../../data/core-strictness.json";
 
 export { FIRST_BUYS, LATE_BUYS, firstBuyOrder, lateBuyOrder, cardBuyOrder } from "./first-buys";
-export const ENGINE_VERSION = "1.4.72";
+export const ENGINE_VERSION = "1.4.73";
 /** Tier-1 boots (Boots, Slightly Magical Boots): owning them doesn't fill the build's boots slot. */
 const TIER1_BOOTS = new Set([1001, 2422]);
 /** Mayhem's Stat Bonus anvil (750 gold, permanent stat, level 9+). */
@@ -67,6 +67,7 @@ export const RULES: Record<string, Rule> = {
   substitutes: { source: "data", on: true, why: "Pairs rarely built together in 101's full builds, confirmed in the archive (data/item-substitutes.json)." },
   seenAugments: { source: "game data", on: true, why: "Wiki: an augment shown once is never offered again that game." },
   rerollOnce: { source: "game data", on: true, why: "Wiki: each card can be rerolled once." },
+  hpCounters: { source: "data", on: true, why: "Lord Dominik's Regards and Liandry's Torment are real swaps against a high-health enemy team (\"Vs high health\": the team's health from champions, levels and held items at least the breakpoints cut over a typical team's, 1.097); Blade of the Ruined King lights as an option only. Mechanism test on the archive (research/counter-items/hp_counter_test.py, 1,240 games, all ten players): the buyer's share of the team's takedowns in the 5 minutes after the purchase, minus matched buyers of something else, against teams over the cut vs under a typical team: Lord Dominik's +5.4 pts [+1.7, +9.1], Liandry's +2.7 [+0.5, +5.1], placebos (the 5 minutes before) +1.5 and +0.4, Infinity Edge as a control +0.4 [-1.9, +2.9]. Blade of the Ruined King +2.1 [-1.0, +5.1] is not clear, though players buy it when the enemy has more health (within each slot z +1.3 to +2.7, pooled +4.3). Nico 2026-12-04: Zeri 'BT usually, BotRK when enemy max health justifies it'." },
   provenCounters: { source: "data", on: true, why: "Mechanism tests: MR items, Kaenic, Spirit Visage, Mercury's vs magic-heavy teams (the effect is clearly larger from 60-65% magic up, so 65% holds); armor vs 2+ marksmen." },
   mercuryVsMagic: { source: "data", on: true, why: "Mercury's Treads is a Vs magic damage option for every champion whose build has boots (it passed the mechanism test, -5 +- 2 pts magic share, but no champion listed it, so the proven swap never fired; real replay 2026-11-28). Takes the boots' place; never when other boots are owned." },
   armorVsMarksmen: { source: "data", on: true, why: "Vs 2+ marksmen, a champion with no armor item filed as situational gets its own players' first armor legendary from its build lists (armor passed the mechanism test vs 2+ marksmen, any armor item; real replay 2026-11-28: 610 lit moments had one in those lists, unoffered)." },
@@ -1084,7 +1085,11 @@ export const SHIELD_ITEMS = new Set([6617, 6620, 3504, 6616, 3107, 3190, 3222, 6
 export const PROVEN: { when: string; items: number[] | "armor"; trigger: string }[] = [
   { when: "Vs magic damage", items: [2504, 3065, 3111], trigger: "magic" },
   { when: "Vs auto attacks", items: "armor", trigger: "marksmen" },
+  { when: "Vs high health", items: [3036, 6653], trigger: "health" },
 ];
+/** %-health items (the breakpoints' health entries: Blade of the Ruined King, Lord Dominik's, Liandry's): filed "Vs tanks"
+ *  by their shop text, they answer a high-health team (hpCounters). */
+const HP_ITEMS = new Set([3153, 3036, 6653]);
 
 /** Each situation's reason in this game, or "" when it doesn't hold. */
 export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<string, string> {
@@ -1105,12 +1110,17 @@ export function triggers(k: Kinds, fit: Fit | null, enemies: Enemy[]): Record<st
   const n = (x: number, what: string) => `${x} ${x === 1 ? "enemy" : "enemies"} ${what}.`;
   const bigShields = RULES.shieldAugments.on ? [...new Set(list.flatMap((e) => (e.augments ?? []).map((a) => SHIELD_AUGMENTS[a]).filter(Boolean)))] : [];
   const shieldAug = bigShields.length ? `Enemy ${bigShields.join(" and ")}: Shield Reaver cuts the shield.` : "";
+  // hpCounters: the enemy team's health over the breakpoints cut (as breakpoints())
+  const hpSt = RULES.hpCounters.on ? enemyStats(list) : null;
+  const hpVal = hpSt ? Math.round(hpSt.got[0]) : 0, hpCut = hpSt ? Math.round(hpSt.usual[0] * BP.cut.hp) : 0;
+  const hpWhy = hpSt && hpVal >= hpCut ? `Enemy health about ${hpVal} (tanky from ${hpCut}).` : "";
   const proven: Record<string, string> = {
     "Vs magic damage": magic !== null && magic >= 0.65 ? `Enemy damage is about ${pct(magic)} magic.` : "",
     // Armor cut the share of physical damage taken vs 2+ marksmen (-7 ± 3 pts, placebo -2 ± 1).
     "Vs auto attacks": marksmen >= 2 ? n(marksmen, "are marksmen") : "",
     "Vs heavy crowd control": RULES.ccCounters.on && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : "",
     ...(shieldAug ? { "Vs shields": shieldAug } : {}),
+    "Vs high health": hpWhy,
   };
   if (!RULES.countTriggers.on) return proven;
   return {
@@ -1213,6 +1223,8 @@ export function situational(champ: OverlayChamp | undefined, k: Kinds, fit: Fit 
     if (Array.isArray(it.augments))
       return { ...it, aug: true, why: it.augments.some((a) => has.has(Number(a))) ? it.why || it.when || "fits an augment you took" : "" };
     const id = itemId(it.icon);
+    // hpCounters: a %-health item filed "Vs tanks" answers a high-health team
+    if (RULES.hpCounters.on && it.when === "Vs tanks" && HP_ITEMS.has(id)) it = { ...it, when: "Vs high health" };
     let why = t[it.when ?? ""] || "";
     let proven = false;
     // tenacity and cleanse items answer heavy CC (ccCounters), whatever situation the item is filed under
@@ -1900,7 +1912,7 @@ export type Swap = { item: Named; replaces: Named | null; at: number; why: strin
 export function situationLabel(when?: string): string {
   if (!when) return "";
   if (/^With /.test(when)) return "Augment";
-  const short: Record<string, string> = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit" };
+  const short: Record<string, string> = { "Vs magic damage": "Vs AP", "Vs auto attacks": "Vs autos", "Vs heavy crowd control": "Vs CC", "Vs healing": "Vs heals", "Vs physical damage": "Vs AD", "Vs crit carries": "Vs crit", "Vs high health": "Vs tanks" };
   return short[when] ?? when;
 }
 export type Tip = { rank: number; kind: string; text: string; item?: number };

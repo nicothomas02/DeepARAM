@@ -83,10 +83,13 @@ struct Proven {
   const char* trigger;
 };
 const std::vector<Proven>& PROVEN() {
-  static const std::vector<Proven> p{{"Vs magic damage", {2504, 3065, 3111}, false, "magic"}, {"Vs auto attacks", {}, true, "marksmen"}};
+  static const std::vector<Proven> p{{"Vs magic damage", {2504, 3065, 3111}, false, "magic"}, {"Vs auto attacks", {}, true, "marksmen"},
+                                       {"Vs high health", {3036, 6653}, false, "health"}};
   return p;
 }
 const NumSet CC_ITEMS{3111, 3140, 3139, 6035};
+/** %-health items filed "Vs tanks" by their shop text: they answer a high-health team (hpCounters). */
+const NumSet HP_ITEMS{3153, 3036, 6653};
 /** BUILD_CHANGERS[id] (nullptr when none). */
 const std::vector<std::string>* build_changers(double id) {
   static const NumMap<std::vector<std::string>> m = [] {
@@ -197,6 +200,18 @@ Val triggers(const Val& k, const Val& fit, const Val& enemies) {
       {"Vs heavy crowd control", rule("ccCounters") && count(CATCH) >= 3 ? n(count(CATCH), "lock you down") : ""},
   });
   if (!shield_aug.empty()) proven.set("Vs shields", shield_aug);
+  // hpCounters: the enemy team's health over the breakpoints cut (as breakpoints())
+  {
+    std::string hp_why;
+    if (rule("hpCounters")) {
+      const auto st = enemy_stats(Val(list));
+      if (st) {
+        const double v = js::math_round(st->got[0]), cut = js::math_round(st->usual[0] * data("breakpoints").get("cut").get("hp").num());
+        if (v >= cut) hp_why = "Enemy health about " + js::num_str(v) + " (tanky from " + js::num_str(cut) + ").";
+      }
+    }
+    proven.set("Vs high health", hp_why);
+  }
   if (!rule("countTriggers")) return proven;
   Val out = js::spread(proven);
   out.set("Vs tanks", tanky >= 2 ? n(tanky, tanky == 1 ? "is tanky" : "are tanky") : "");
@@ -369,17 +384,23 @@ Val situational(const Val& champ, const Val& k, const Val& fit, const Val& enemi
   for (double a : taken) has.add(a);
   auto armor = [&](double id) { return has_str(tags_of(k, id), "armor"); };
   js::Arr out;
-  for (const auto& it : list) {
-    if (it.get("augments").is_arr()) {
+  for (const auto& it0 : list) {
+    if (it0.get("augments").is_arr()) {
       bool any = false;
-      for (const auto& a : it.get("augments").items()) if (has.has(a.num_coerce())) { any = true; break; }
-      Val o = js::spread(it);
+      for (const auto& a : it0.get("augments").items()) if (has.has(a.num_coerce())) { any = true; break; }
+      Val o = js::spread(it0);
       o.set("aug", true);
-      o.set("why", any ? js::or_(js::or_(it.get("why"), it.get("when")), Val("fits an augment you took")) : Val(""));
+      o.set("why", any ? js::or_(js::or_(it0.get("why"), it0.get("when")), Val("fits an augment you took")) : Val(""));
       out.push_back(o);
       continue;
     }
-    const double id = item_id(it.get("icon"));
+    const double id = item_id(it0.get("icon"));
+    // hpCounters: a %-health item filed "Vs tanks" answers a high-health team
+    Val it = it0;
+    if (rule("hpCounters") && js::strict_eq(it0.get("when"), Val("Vs tanks")) && HP_ITEMS.has(id)) {
+      it = js::spread(it0);
+      it.set("when", "Vs high health");
+    }
     Val why = js::or_(t.get(js::to_string(js::coalesce(it.get("when"), Val("")))), Val(""));
     bool proven = false;
     // tenacity and cleanse items answer heavy CC (ccCounters), whatever situation the item is filed under
@@ -1426,6 +1447,7 @@ std::string situation_label(const Val& when) {
   if (w == "Vs healing") return "Vs heals";
   if (w == "Vs physical damage") return "Vs AD";
   if (w == "Vs crit carries") return "Vs crit";
+  if (w == "Vs high health") return "Vs tanks";
   return w;
 }
 
