@@ -34,6 +34,10 @@ pub(crate) const MAYHEM_MODE: &str = "KIWI";
 /// How often to look for a game, and how often to ask the game for its state during one.
 const CHECK_EVERY: Duration = Duration::from_secs(5);
 const CHECK_IN_GAME: Duration = Duration::from_secs(2);
+/// Checks in a row without a Mayhem game before the game counts as over. One missed answer from the game's own API
+/// (a hitch, a slow frame) used to end the game and start a new one mid-match: the tracker's picks, the anvils and
+/// the headliner were lost and the clock restarted (Akali 5691010992, 2026-12-03, at 8:41). Five checks are ~10 s.
+const STOP_AFTER_MISSES: u32 = 5;
 /// How often the screen is read while an augment offer may be up: every 0.3 s with League in front (PC app
 /// 1.26.31); otherwise there's nothing to read, and the next read comes as soon as League is back in front.
 const FRONT_POLL: Duration = Duration::from_millis(100);
@@ -67,6 +71,8 @@ pub struct State {
     /// choice is recorded: its text and pictures, to learn what the choice looks like (Nico 2026-11-28).
     anvils: usize,
     anvil_until: f64,
+    /// Checks in a row that found no Mayhem game while one was running (see STOP_AFTER_MISSES).
+    misses: u32,
     /// The last HUD check's answer (hud.rs): a pick is marked from the HUD only when two checks in a row agree.
     hud_seen: Option<(usize, i64)>,
     names: Option<Vec<(i64, String)>>,
@@ -261,6 +267,7 @@ fn start(app: &AppHandle, agent: &ureq::Agent) -> bool {
         s.ticks = 0;
         s.anvils = 0;
         s.anvil_until = f64::NEG_INFINITY;
+        s.misses = 0;
         s.hud_seen = None;
         s.samples.clear();
         s.next_sample = 0.0;
@@ -601,6 +608,12 @@ fn watch_clicks(app: AppHandle) {
     });
 }
 
+/// One more check without a Mayhem game; true once there were STOP_AFTER_MISSES in a row (the game is over).
+fn missed_enough(misses: &mut u32) -> bool {
+    *misses += 1;
+    *misses >= STOP_AFTER_MISSES
+}
+
 /// Checks every few seconds whether a Mayhem game is running. A refused connection on 127.0.0.1 costs
 /// next to nothing, so this is light enough to run all the time.
 pub fn watch(app: AppHandle) {
@@ -619,8 +632,9 @@ pub fn watch(app: AppHandle) {
                 if mayhem && !in_game {
                     start(&app, &agent);
                 } else if mayhem {
+                    app.state::<Shared>().lock().unwrap().misses = 0;
                     tick(&app, &agent, game_time);
-                } else if in_game {
+                } else if in_game && missed_enough(&mut app.state::<Shared>().lock().unwrap().misses) {
                     stop(&app);
                 }
             }
@@ -656,6 +670,16 @@ pub fn watch(app: AppHandle) {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn one_missed_check_does_not_end_the_game() {
+        // Akali 2026-12-03: a single missed answer restarted the game mid-match and lost its picks
+        let mut misses = 0;
+        for _ in 1..STOP_AFTER_MISSES {
+            assert!(!missed_enough(&mut misses));
+        }
+        assert!(missed_enough(&mut misses));
+    }
 
     #[test]
     fn alias_from_raw_champion_name() {
