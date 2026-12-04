@@ -157,6 +157,7 @@ ChampionKit loadChampion(const json::Value& c, const Rules& rules, const std::st
     k.mayhemShielding = m["shielding"].asNumber(1.0);
     k.mayhemTenacity = std::clamp(m["tenacity"].asNumber(0.0), 0.0, 1.0);
     k.markShare = std::clamp(c["summoners"]["mark"].asNumber(0.0), 0.0, 1.0);
+    k.takedownsPm = std::max(0.0, c["takedowns_pm"].asNumber(0.0));
     const json::Value& res = c["resource"];
     const std::string kind = res["kind"].asString("none");
     k.resource = kind == "mana" ? 1 : kind == "energy" ? 2 : 0;
@@ -1645,10 +1646,11 @@ private:
                 stackAmp_ += get(e->effects, "permanent_stack_amp") *
                              std::clamp((std::min(static_cast<double>(sc_.level), 18.0) - get(e->effects, "permanent_stack_from_level", 1)) / 17.0, 0.0, 1.0);
         // Weapon of Destiny: the first Legendary item is the Weapon; each takedown adds its Destiny stats. The fight sees
-        // destiny_takedowns of them (an assumed count held over the game). Move speed and heal power are effect keys.
+        // the champion's takedowns per minute times destiny_minutes, the minutes of takedowns a Weapon holds on average
+        // over a real game (the augment's note). Move speed and heal power are effect keys.
         destinyFx_ = Effect{};
         double takedowns = 0;
-        for (const Effect* e : effects) takedowns += get(e->effects, "destiny_takedowns");
+        for (const Effect* e : effects) takedowns += get(e->effects, "destiny_minutes") * ch_.takedownsPm;
         if (takedowns > 0)
             for (const auto& id : b.items) {
                 const Effect& it = lib_.items.at(id);

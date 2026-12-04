@@ -287,6 +287,7 @@ struct ChampionKit {
     double ad = 60, adG = 3.5, as = 0.65, asG = 0.02, asRatio = 0.65;
     double damageDealt = 1, damageTaken = 1, mayhemAh = 0, mayhemAs = 0;
     double mayhemHealing = 1, mayhemShielding = 1, mayhemTenacity = 0;  // Mayhem balance: heal and shield power, tenacity
+    double takedownsPm = 0;  // takedowns (kills + assists) per minute in real games (takedowns_pm)
     double markShare = 0;  // share of its players who take Mark (summoners.mark: AramHex's summoner-pair games, live patch)
     bool hasCn = false;
     double cnDamageShare = 0.2, cnTakenShare = 0.2, cnWeight = 0, cnWinRate = 0.5;

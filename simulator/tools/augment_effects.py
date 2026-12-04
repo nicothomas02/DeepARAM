@@ -556,9 +556,11 @@ SPEC = {
            "note": "each second's Burn (0.5% max Health a second for 2 s) is dealt at once, and its ticks count for "
                    "Infernal Conduit; the quest's range and rate rewards aren't modeled"},
     # Weapon of Destiny: the first Legendary item gains its Destiny stats per takedown (items.json "destiny").
-    3081: {"effects": {"destiny_takedowns": 17},
-           "note": "the first Legendary item is the Weapon; 17 takedowns' Destiny stats assumed, half the holders' "
-                   "median of 35 at game end (stats grow over the game)"},
+    3081: {"effects": {"destiny_minutes": 9.0},
+           "note": "the first Legendary item is the Weapon, with the champion's real takedowns per minute (champions.json "
+                   "takedowns_pm) times 9 minutes. Measured on 171 holders in the owner's archived lobbies: a Weapon holds "
+                   "5.0 minutes' worth of takedowns averaged over the game and 13.3 at game end; the accuracy check's damage "
+                   "share favours the first and win rates the second (each fails alone), so 9 is between them (fitted)"},
     # Ultra Hydra: Tiamat, Profane, Ravenous and Titanic Hydra together, each Cleave and active its own (wiki notes).
     # The free Tiamat shows in the inventory as an item; the quest's Ultra Hydra item is its own item.
     2141: {"lifts_limit": ["tiamat", "profane_hydra", "ravenous", "titanic"],
