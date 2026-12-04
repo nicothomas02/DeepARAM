@@ -160,6 +160,8 @@ pub struct Tracker {
     dead: bool,
     was_dead: bool,
     alive_at: f64,
+    /// When the player was first reported dead in their latest death
+    died_at: f64,
     game_time: f64,
     misses: u32,
     /// When the screen up now first read gone (an empty read that counted as a miss); None while it reads whole
@@ -196,6 +198,7 @@ impl Tracker {
             low_at: never,
             replaced_at: never,
             alive_at: never,
+            died_at: never,
             seen_at: never,
             ..Self::default()
         }
@@ -282,6 +285,9 @@ impl Tracker {
         // owed (Shaco 2026-11-27: the last screen, opened later, was never read)
         if self.was_dead && !dead {
             self.alive_at = now;
+        }
+        if !self.was_dead && dead {
+            self.died_at = now;
         }
         self.was_dead = dead;
         self.dead = dead;
@@ -441,10 +447,11 @@ impl Tracker {
         if self.last_xs.len() == ids.len() {
             self.layout = self.last_xs.clone();
         }
-        let (closed_cards, closed_at, closed_level, closed_low) = match &self.closed {
-            Some(c) => (c.cards.clone(), c.at, c.level, c.low),
-            None => (Vec::new(), 0.0, 0, false),
-        };
+        let (closed_cards, closed_at, closed_level, closed_low, closed_unmarked) =
+            match &self.closed {
+                Some(c) => (c.cards.clone(), c.at, c.level, c.low, c.unmarked),
+                None => (Vec::new(), 0.0, 0, false, false),
+            };
         // a reroll's card flip can read as a close: the cards back at the same level with one changed, within 20 s,
         // are that screen rerolled (Fiora 2026-11-27); after a low click any shared card counts (Yunara 2026-11-27)
         let keep = if closed_low {
@@ -459,7 +466,12 @@ impl Tracker {
             && shared >= keep
             && closed_level == self.level
             && now - closed_at < 20.0;
-        if self.offer.is_empty() && ((ids == closed_cards && now - closed_at < 6.0) || rerolled) {
+        // a screen closed with no pick seen, back with the same cards at the same level, is that round reopened
+        // however late (Zeri 2026-12-04, round 3: back 6.4 s after a death's first close)
+        let reopened = ids == closed_cards && closed_unmarked && closed_level == self.level;
+        if self.offer.is_empty()
+            && ((ids == closed_cards && now - closed_at < 6.0) || reopened || rerolled)
+        {
             // the same cards again just after a close (alt-tab, card flip): that close was early. Same screen, same
             // round, and the last click on it still counts
             self.offer = ids.clone();
@@ -536,7 +548,10 @@ impl Tracker {
                 // clicks made before the cards were first read (Alistar 2026-11-27: picked 2 s after the screen opened)
                 let early = std::mem::take(&mut self.early_clicks);
                 for (x, y, at) in early {
-                    if now - at < 6.0 {
+                    // a click made while still reported alive, before the death that opened the shop, was play
+                    // (Zeri 2026-12-04, round 3: clicks in a fight 1 s before dying marked Salvation on the screen
+                    // read 2 s later)
+                    if now - at < 6.0 && at >= self.died_at {
                         if let Some(i) = self.card_at(x, y) {
                             if i < ids.len() {
                                 let low = zone(y) == Some(Zone::Reroll);

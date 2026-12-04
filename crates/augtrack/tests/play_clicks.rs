@@ -89,3 +89,14 @@ fn a_click_on_an_unread_middle_card_marks_neither_neighbour() {
         t.picked
     );
 }
+
+#[test]
+fn a_click_in_a_fight_just_before_dying_is_not_a_pick() {
+    // Zeri 2026-12-04, round 3 (level 15): two clicks in a fight, then a death 1 s later; the screen that death opened
+    // was first read 2 s after the clicks, and they marked Salvation (the middle card). The screen read gone once,
+    // came back with the same cards 6.4 s later, and Still Here (the right card) was picked: one round, one pick.
+    // The excerpt starts at round 2 (Soul Siphon), whose whole row sets the card layout.
+    let t = replay("zeri-2026-12-04-round3-death.jsonl");
+    assert_eq!(t.picked, vec![1077, 3131]);
+    assert_eq!(t.rounds, 2);
+}
