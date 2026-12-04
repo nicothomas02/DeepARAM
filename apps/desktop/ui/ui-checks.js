@@ -206,7 +206,11 @@
       const names = cards.map((c) => c.name).filter(Boolean);
       if (new Set(names).size < names.length) confused.push(`The same card shows twice: ${names.join(", ")}`);
       // The line under the cards names the card to take ("... then take X", "Take X, no reroll").
-      const lineTake0 = /take (.+?)(?:,| no reroll|$)/i.exec(line.replace(/^.*(?:then|→) /i, ""))?.[1]?.trim() ?? null;
+      // A card's own name wins over the comma cut, since names can hold commas ("No Mana, No Problem": Aurora 2026-12-04).
+      const tail = line.replace(/^.*(?:then|→) /i, "");
+      const after = /take (.+)$/i.exec(tail)?.[1]?.toLowerCase() ?? "";
+      const named = [...names].sort((a, b) => b.length - a.length).find((n) => after.startsWith(n.toLowerCase()));
+      const lineTake0 = named ?? /take (.+?)(?:,| no reroll|$)/i.exec(tail)?.[1]?.trim() ?? null;
       const BEST = /best (?:card )?on screen/i;
       const lineTake = lineTake0 && BEST.test(lineTake0) ? null : lineTake0;
       const lineRerolls = /reroll the (\d+) marked cards/i.exec(line)?.[1] ?? (/reroll the marked card/i.test(line) ? "1" : null);
