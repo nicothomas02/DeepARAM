@@ -5073,8 +5073,8 @@
   },
   "role": "fighter",
   "augment": "dual_wield",
-  "winner": "alt",
-  "margin": 2.5,
+  "winner": "main",
+  "margin": -3.6,
   "se": 0.99,
   "seeds": [
    7,
@@ -10517,8 +10517,8 @@
   },
   "role": "tank",
   "augment": null,
-  "winner": "main",
-  "margin": -1.9,
+  "winner": "alt",
+  "margin": 65.1,
   "se": 0.31,
   "seeds": [
    7,
@@ -13875,8 +13875,8 @@
   },
   "role": "tank",
   "augment": "tickle_monster",
-  "winner": "main",
-  "margin": -1.6,
+  "winner": "alt",
+  "margin": 213.0,
   "se": 0.19,
   "seeds": [
    7,
