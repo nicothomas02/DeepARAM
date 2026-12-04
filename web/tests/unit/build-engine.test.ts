@@ -688,8 +688,11 @@ describe("build engine", () => {
     const sivir = champs.find((x) => x.id === "Sivir")!;
     const sp = (taken: number[], stats?: number[]) => plan({ champ: sivir, kinds: k, picks: p0, fit: null, game: { champ: "Sivir", items: [], ...(stats ? { stats } : {}) }, taken });
     const sBase = sp([]).path.map((x) => itemId(x.icon)), sCap = sp([1047], [0.5]);
-    expect(sBase).toContain(6675);
-    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(6675);
+    // (since the 2026-12-04 play-rate balance swap her card has Yun Tal for Navori, so the crit item that gives way is
+    // Infinity Edge: Kraken Slayer +2.0% for it in crit-overcap.json, keeping burst and time alive)
+    const gives = sBase.includes(6675) ? 6675 : 3031;
+    expect(sBase).toContain(gives);
+    expect(sCap.path.map((x) => itemId(x.icon))).not.toContain(gives);
     expect(sCap.path.map((x) => itemId(x.icon))).toContain(6672);
     expect(sCap.rules).toContain("critOvercapWorth");
     // Every crit item competes, not only the last (Nico 2026-11-28): Yunara's Runaan's (3rd) gives way to Kraken Slayer

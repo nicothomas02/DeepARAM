@@ -322,13 +322,16 @@ describe("items a held augment opens (augmentOpens, Nico 2026-11-29: Karthus and
     expect(o?.slot).toBe(2);
     const { out, names } = await path("Annie", ["Jeweled Gauntlet"], [], 7);
     const at = names.indexOf("Rite of Ruin");
-    // with the augment a Liandry's never stays on the path; when Rite of Ruin is on it, it is her card's own item
-    expect(names).not.toContain("Liandry's Torment");
-    if (at < 0) return;
-    // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
-    // it to replace (card slot swaps 2026-12-04: Liandry's takes Void Staff's place on Annie's card)
+    // card slot swaps (2026-12-04): her card may plan a Liandry's as a 5th/6th item (Stormsurge's place), past the 2nd
+    // item decision the open was tested at
     const annie = ((await feed(overlayGET)) as { champions: OverlayChamp[] }).champions.find((c) => c.id === "Annie")!;
     const cardLiandrys = (annie.full ?? []).some((x) => E.itemId(x.icon) % 100000 === 6653);
+    // with the augment a Liandry's never stays on the path as her 2nd item; when Rite of Ruin is on it, it is her card's own item
+    if (cardLiandrys) expect(names.indexOf("Liandry's Torment")).toBeGreaterThan(1);
+    else expect(names).not.toContain("Liandry's Torment");
+    if (at < 0) return;
+    // when Rite of Ruin is on her path it is her card's own item, not the open's, unless her card plans a Liandry's for
+    // it to replace
     if (!cardLiandrys) expect(out.why[at] ?? "").not.toContain("Jeweled Gauntlet:");
   }, 120_000);
 

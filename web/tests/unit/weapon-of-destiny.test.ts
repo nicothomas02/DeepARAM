@@ -2,7 +2,6 @@
 // augment's 200 gold, and the tiers follow the DeepScore from real games with the augment (AramHex, 2026-11-23).
 import { describe, expect, it } from "vitest";
 import championIds from "@/data/champion-ids.json";
-import destinySim from "@/data/destiny-sim.json";
 import { itemPages } from "@/lib/item-pages";
 import { destinyByChampion, destinyForOverlay, weaponOfDestiny } from "@/lib/weapon-of-destiny";
 
@@ -78,9 +77,7 @@ describe("Weapon of Destiny by champion", () => {
   const rows = destinyByChampion();
   const pages = new Map(itemPages().map((i) => [i.id, i]));
 
-  it("gives most champions a Legendary item with a page: the simulator's best, players' best only breaking a near tie", () => {
-    const sim = (destinySim as unknown as { champions: Record<string, [number, number, unknown][]> }).champions;
-    const gain = (champion: string, id: number) => sim[String((championIds as Record<string, number>)[champion])]?.find((x) => x[0] % 10000 === id % 10000)?.[1];
+  it("gives most champions a Legendary item with a page: players' best, the simulator's only where there is none", () => {
     expect(rows.length).toBeGreaterThan(150);
     for (const r of rows) {
       expect(championIds, r.champion).toHaveProperty(r.champion);
@@ -89,22 +86,15 @@ describe("Weapon of Destiny by champion", () => {
         expect(r.real.score, r.champion).toBeGreaterThanOrEqual(0);
         expect(r.real.score, r.champion).toBeLessThanOrEqual(100);
         expect(r.real.games, r.champion).toBeGreaterThan(0);
-        // simulator first (Nico 2026-12-04: "I'd rather use simulator since it's objective"): another item than the
-        // players' best only where the simulator scores it at least 0.5 points higher
-        const g = gain(r.champion, r.item.id), gr = gain(r.champion, r.real.item.id);
-        if (r.item.id !== r.real.item.id && g !== undefined && gr !== undefined) expect(g, r.champion).toBeGreaterThanOrEqual(gr + 0.5);
+        // hybrid (Nico 2026-12-03): against usual enemies the item is always players' best
+        expect(r.item.id, r.champion).toBe(r.real.item.id);
         expect(r.estimated, r.champion).toBe(false);
       } else expect(r.estimated, r.champion).toBe(true);
     }
     expect(rows.filter((r) => r.real).length).toBeGreaterThan(140);
-    // Xayah: players make Endless Hunger her Weapon, the simulator scores Blade of the Ruined King about 3 points higher
-    // (Lord Dominik's against high armor)
-    const xayah = rows.find((r) => r.champion === "Xayah")!;
-    expect(xayah.item.id % 10000).toBe(3153);
-    expect(xayah.shifts.map((x) => x.item.id % 10000)).toContain(3036);
   });
 
-  it("switches against other enemy teams to another item the champion's players build, each a Legendary with a page", () => {
+  it("switches against other enemy teams only to items players also make their Weapon, each a Legendary with a page", () => {
     for (const r of rows)
       for (const x of r.shifts) {
         expect(x.item.id, `${r.champion} ${x.when}`).not.toBe(r.item.id);

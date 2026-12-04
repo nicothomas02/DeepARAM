@@ -126,15 +126,14 @@ export function weaponOfDestiny(): { gold: number; rows: DestinyRow[] } | null {
   };
 }
 
-// By champion, simulator first (Nico 2026-12-04: "I'd rather use simulator since it's objective, my observations
-// should just guide"; it replaces the 2026-12-03 hybrid, where the players' best always stayed vs usual enemies): each
-// champion's item is the simulator's best (data/destiny-sim.json, research/deep-review/weapon-of-destiny/
-// stat_sim_enemy_report.py: the game's current Weapon of Destiny values, 16.23, with the 26.22 penetration cuts), among
-// the items the champion's players build. Real games only break a near tie: the players' best from real games with the
-// augment (the best shrunk win rate above the champion's Weapon of Destiny average, among items with a real
-// following) gets 0.5 simulated points on top. Another option takes over in a game only where its simulated change at
-// the enemy shift (class shifts that are clear: armor, MR, Health, damage mix, anti-heal) beats its gap to the top.
-// An item the simulator doesn't model keeps the players' pick. No real pick: the simulator's pick, estimated.
+// By champion, hybrid (Nico 2026-12-03, after the simulator's pick matched real results only about half the time):
+// each champion's item is the players' best from real games (among the items with a real following, the best win rate
+// above the champion's Weapon of Destiny average, shrunk), and the simulator (data/destiny-sim.json,
+// research/deep-review/weapon-of-destiny/stat_sim_enemy_report.py) only says when another of those followed items
+// takes over against this game's enemy team. The simulator's own ordering never replaces the players' item against
+// usual enemies: the players' best is given the top simulated gain among the followed items plus 0.5 points, and
+// another one takes over only where its simulated change at the enemy shift (class shifts that are clear: armor, MR, Health, damage mix,
+// anti-heal) beats its simulated gap to the top. Champions with no real pick get the simulator's pick, estimated.
 
 type DestinySim = { patch: string; champions: Record<string, [number, number, Partial<Record<DestinyShift, number>>][]> };
 const SIM = destinySim as unknown as DestinySim;
@@ -219,10 +218,10 @@ function hybridOptions(alias: string): { options: SimOption[]; estimated: boolea
   const r = realPicks().get(alias);
   let opts: SimOption[];
   if (r && itemRef(r.id)) {
-    // the simulator can't judge an item it doesn't model: the players' pick stays
-    if (!sim.some((o) => o.id === r.id)) return { options: [], estimated: false };
-    // real games only break a near tie: the players' best gets SWITCH_MARGIN on top of its simulated gain
-    opts = sim.map((o) => (o.id === r.id ? { ...o, gain: o.gain + SWITCH_MARGIN } : o)).sort((a, b) => b.gain - a.gain);
+    const best = sim.find((o) => o.id === r.id);
+    if (!best) return { options: [], estimated: false };
+    const others = sim.filter((o) => o.id !== r.id && r.followed.includes(o.id)).sort((a, b) => b.gain - a.gain);
+    opts = [{ ...best, gain: Math.max(best.gain, ...others.map((o) => o.gain)) + (others.length ? SWITCH_MARGIN : 0) }, ...others];
   } else {
     if (!sim.length) return { options: [], estimated: false };
     opts = [...sim].sort((a, b) => b.gain - a.gain);
