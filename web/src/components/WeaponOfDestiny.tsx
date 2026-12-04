@@ -119,8 +119,9 @@ export default function WeaponOfDestiny({
     "From real games with Weapon of Destiny. A high score means the item did well as the Weapon, which can also come from the games and players who pick it: correlated, not proof it causes the wins.",
   );
 
-  // By champion, hybrid (Nico 2026-12-03): players' best item from real games, and the simulator's say on which of the
-  // other items players make their Weapon takes over against another enemy team.
+  // By champion, simulator first (Nico 2026-12-04: "I'd rather use simulator since it's objective, my observations
+  // should just guide"): the simulator's best item, players' best from real games only breaking a near tie, and the
+  // item that takes over against another enemy team.
   const championColumns: Column[] = [
     { key: "champion", label: t("Champion"), format: "champion" },
     {
@@ -131,7 +132,17 @@ export default function WeaponOfDestiny({
       hrefKey: "href",
       sortable: false,
       hint: t(
-        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual.",
+        "The item the simulator expects to do most as this champion's Weapon, among the items its players build, with the current Weapon of Destiny values. When two are within half a point, players' pick wins. Estimated.",
+      ),
+    },
+    {
+      key: "players",
+      label: t("Players' pick"),
+      format: "text",
+      sortable: false,
+      phone: "hide",
+      hint: t(
+        "From real games with the augment: among the items the champion often makes its Weapon, the one that wins most above its usual. Shown when it differs from the best item.",
       ),
     },
     {
@@ -140,7 +151,7 @@ export default function WeaponOfDestiny({
       format: "text",
       sortable: false,
       hint: t(
-        "Another item players also make this champion's Weapon, which the simulator expects to do more against that enemy team: high or low armor or magic resist, high Health, mostly physical or mostly magic damage, or anti-heal. The overlay checks the enemy team in your game. Estimated.",
+        "Another item this champion's players build, which the simulator expects to do more against that enemy team: high or low armor or magic resist, high Health, mostly physical or mostly magic damage, or anti-heal. The overlay checks the enemy team in your game. Estimated.",
       ),
     },
     {
@@ -148,14 +159,15 @@ export default function WeaponOfDestiny({
       label: "DeepScore",
       format: "deepscore",
       hint: t(
-        "How the best item does on this champion, 0 to 100 against every champion's: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
+        "How players' pick does on this champion, 0 to 100 against every champion's: its win rate as the Weapon above the champion's usual win rate with the augment, trusted more the more games it has.",
       ),
     },
     { key: "games", label: t("Games"), format: "int", phone: "hide", hint: gamesHelp },
   ];
   const championRows: Row[] = champions.map((c) => ({
     champion: c.champion,
-    item: names("items", c.item.id, c.item.name) + (c.estimated ? ` (${t("estimated")})` : ""),
+    item: names("items", c.item.id, c.item.name),
+    players: c.real && c.real.item.id !== c.item.id ? names("items", c.real.item.id, c.real.item.name) : null,
     icon: c.item.icon,
     href: `/items/${c.item.slug}`,
     shifts: c.shifts.length ? c.shifts.map((x) => `${t(x.when)}: ${names("items", x.item.id, x.item.name)}`).join(" · ") : null,
@@ -196,7 +208,7 @@ export default function WeaponOfDestiny({
         <>
           <p className="patch-note subtab-note">
             {t(
-              "Each champion's item to make its Weapon of Destiny: the one that wins most above its usual in real games with the augment. Against some enemy teams, the simulator expects another item players also use to do more, shown under Vs enemy team (estimated).",
+              "Each champion's item to make its Weapon of Destiny: the one the simulator expects to do most, with players' pick from real games breaking near ties. Against some enemy teams, another item does more, shown under Vs enemy team. Estimated.",
             )}
           </p>
           <DataTable
@@ -210,7 +222,7 @@ export default function WeaponOfDestiny({
           />
           <p className="patch-note">
             {t(
-              "The best item and its DeepScore come from real games: correlated, not proof it causes the wins. Vs enemy team is simulated with each champion's popular build and 10 takedowns, so estimated.",
+              "The best item and Vs enemy team are simulated with each champion's popular build and 10 takedowns, so estimated. Players' pick and its DeepScore come from real games: correlated, not proof it causes the wins.",
             )}
           </p>
         </>
