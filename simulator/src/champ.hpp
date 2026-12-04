@@ -98,6 +98,7 @@ struct Ability {
     double castFromAttack = 0;  // > 0: the cast time is this share of the attack wind-up
     bool attackReset = false;   // the next attack can start as soon as it's cast
     bool attackBuffDuration = false;  // the game's Trait_AttackBuff_Duration: attacks empowered for a while (Pin Cushion)
+    double pierceDuration = 0, pierceMult = 0;  // > 0: for this long after the cast, attacks pierce, dealing pierceMult to enemies after the first (Zeri E)
     int castEveryAttacks = 0;         // > 0: every this many basic attacks one is this ability's cast (Zeri Q woven with passive attacks)
     bool nailOnly = false;            // kept only for Pin Cushion (no other modelled effect): never cast without it
     // Crowd control it puts on enemies it hits: stun, root, knockup, slow... ("" for none).

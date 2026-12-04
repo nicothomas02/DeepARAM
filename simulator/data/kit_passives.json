@@ -453,9 +453,12 @@
  },
  "Zeri": {
   "effects": {
-   "attack_rate": 0.75
+   "attack_rate": 0.75,
+   "attack_first_hit": 1,
+   "attack_line_width": 15
   },
-  "why": "Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more"
+  "why": "Attack rate 0.75 from Zeri's own real games (fitted 2026-11-29 for every champion, Nico: \"can we do this to all other champs as well\"; research/deep-review/sim-vs-real/fit_rates.py): in the 1,244 archived Mayhem games (98 players) the team damage share gap is -10.2 at 0.25, -6.5 at 0.4, -3.4 at 0.55, -0.7 at 0.7, +1.6 at 0.85, +3.6 at 1.0 points; physical share is 70% real, 85% simulated at the old rate 1 and 83% at 0.75. Kept because the gap was more than twice its noise, physical share doesn't move away from real, and the rate is 0.35 or more",
+  "why_first_hit": "Burst Fire (her attacks) deals its damage to the first enemy hit (client tooltip), a 15-wide line (ZeriQ mLineWidth): an enemy standing between her and her target takes the shot instead, unless Spark Surge makes it pierce. Nico 2026-12-04: it's blocked quite often when E isn't up."
  },
  "Taliyah": {
   "effects": {
