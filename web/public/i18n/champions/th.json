@@ -385,5 +385,7 @@
  "{n}% crit": "คริติคอล {n}%",
  "Replaces {item}: past 100% crit": "แทน {item}: คริติคอลเกิน 100%",
  "Replaces {item}": "แทน {item}",
- "Kept past 100% crit: still worth it": "เก็บไว้แม้คริติคอลเกิน 100%: ยังคุ้มอยู่"
+ "Kept past 100% crit: still worth it": "เก็บไว้แม้คริติคอลเกิน 100%: ยังคุ้มอยู่",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "การโจมตีเพิ่มเติมของ {1} ใช้เอฟเฟกต์ On-Hit {2} จึงทำงานบ่อยขึ้น",
+ "{1}'s Move Speed feeds {2}'s bonus.": "ความเร็วเคลื่อนที่จาก {1} เพิ่มโบนัสของ {2}"
 }

@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% 暴擊",
  "Replaces {item}: past 100% crit": "取代 {item}：暴擊超過 100%",
  "Replaces {item}": "取代 {item}",
- "Kept past 100% crit: still worth it": "暴擊超過 100% 仍保留：依然值得"
+ "Kept past 100% crit: still worth it": "暴擊超過 100% 仍保留：依然值得",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "{1}的額外命中會觸發攻擊附加效果，所以{2}觸發得更頻繁。",
+ "{1}'s Move Speed feeds {2}'s bonus.": "{1}的移動速度強化{2}的加成。"
 }

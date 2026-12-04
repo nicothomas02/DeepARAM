@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% crit",
  "Replaces {item}: past 100% crit": "Menggantikan {item}: di atas 100% crit",
  "Replaces {item}": "Menggantikan {item}",
- "Kept past 100% crit: still worth it": "Dipertahankan di atas 100% crit: tetap layak"
+ "Kept past 100% crit: still worth it": "Dipertahankan di atas 100% crit: tetap layak",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Hit tambahan {1} menerapkan efek on-hit, jadi {2} lebih sering terpicu.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Move Speed dari {1} memperkuat bonus {2}."
 }

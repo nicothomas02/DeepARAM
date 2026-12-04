@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% kryt.",
  "Replaces {item}: past 100% crit": "Zastępuje {item}: ponad 100% kryt.",
  "Replaces {item}": "Zastępuje {item}",
- "Kept past 100% crit: still worth it": "Zostaje mimo ponad 100% kryt.: nadal się opłaca"
+ "Kept past 100% crit: still worth it": "Zostaje mimo ponad 100% kryt.: nadal się opłaca",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Dodatkowe trafienia {1} nakładają efekty przy trafieniu, więc {2} działa częściej.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Prędkość ruchu z {1} zasila premię {2}."
 }

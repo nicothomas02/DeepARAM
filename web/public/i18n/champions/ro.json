@@ -385,5 +385,7 @@
  "{n}% crit": "{n}% critic",
  "Replaces {item}: past 100% crit": "Înlocuiește {item}: peste 100% critic",
  "Replaces {item}": "Înlocuiește {item}",
- "Kept past 100% crit: still worth it": "Păstrat peste 100% critic: încă merită"
+ "Kept past 100% crit: still worth it": "Păstrat peste 100% critic: încă merită",
+ "{1}'s extra hits apply on-hit effects, so {2} triggers more often.": "Loviturile în plus ale {1} aplică efectele la impact, deci {2} se declanșează mai des.",
+ "{1}'s Move Speed feeds {2}'s bonus.": "Viteza de mișcare de la {1} alimentează bonusul {2}."
 }
