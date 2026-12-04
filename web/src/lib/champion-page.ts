@@ -261,6 +261,8 @@ export type ChampionPage = {
   rush: number[];
   /** The champion page card's Recommended path (best DeepScore core, Nico 2026-12-04) when it differs from core[0],
    *  which the card then shows as Most popular; its own start, situational items, rush and augment swaps. */
+  /** The card's core before its play-rate balance swaps (coreSwaps), as players build it; null when no swap applied. */
+  popular: ItemRow | null;
   recommended: { core: ItemRow; start: ItemRow | null; situational: SituationRow[]; rush: number[]; augmentSwaps: AugmentSwap[]; style: string | null } | null;
   /** The main card path's (core[0]) build style by its items (pathStyle), for the build tab's icon. */
   coreStyle: string | null;
@@ -746,6 +748,7 @@ export function championPage(alias: string): ChampionPage | null {
     const row: ItemRow = { ...c, items, rest: restOfBuild(items, c.boots, full, isBoots) };
     return withLater(row, need, minPick);
   };
+  let popular: ItemRow | null = null;
   const core = withBootsCore.map((c0, ci) => {
     if (ci > 0) return finish(c0, must);
     // the card's core takes its card slot swaps too (a real core of the champion's, research/card-slots)
@@ -766,6 +769,7 @@ export function championPage(alias: string): ChampionPage | null {
     const fitsSwap = (r: ItemRow) => !swappedIn.has(base(r.items[0])) && added.every((i) => clashWith(i, [r.items[0]]) === undefined);
     const later = (real.later ?? []).filter(fitsSwap);
     const slots = real.slots?.map((x) => ({ ...x, items: x.items.filter(fitsSwap) }));
+    popular = real;
     return { ...real, items, rest: restOfBuild(items, c0.boots, full, isBoots), later, ...(slots ? { slots } : {}) };
   });
   // Recommended (Nico 2026-12-04: "balance play rate with win rate, so if Collector is popular but not good show
@@ -941,6 +945,7 @@ export function championPage(alias: string): ChampionPage | null {
     starting,
     // The card shows a starter only when one fits its core; the full list below keeps every row.
     cardStart,
+    popular,
     typeShare,
     // Per style (Nico 2026-11-28 replay: one Infinity Edge switched Karthus and Shyvana to crit, Scopier Weapons gave
     // Twisted Fate lethality; their damage type passed, the style itself is 0.2-2% of their buys).
