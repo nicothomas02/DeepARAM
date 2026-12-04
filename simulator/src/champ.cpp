@@ -3179,10 +3179,8 @@ private:
         if (get(fx_, "butterfly_max") > 0) butterflies_ = std::min(butterflies_ + 1, static_cast<int>(get(fx_, "butterfly_max")));
         const double chain = get(fx_, shield ? "ally_chain_shield" : "ally_chain_heal");
         if (chain > 0) produced(amount * chain * (shield ? 1.0 : rules_.allyHealMult), shield);
-        if (chain > 0 && !shield) healToDamage(amount * chain * rules_.allyHealMult);
         if (get(fx_, "soul_rate") > 0 && soul_ >= get(fx_, "soul_min")) {
             produced(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_ * rules_.allyHealMult, false);
-            healToDamage(soul_ * get(fx_, "soul_conversion", 1.0) * hsp_ * rules_.allyHealMult);
             soul_ = 0;
         }
         if (get(fx_, "censer_duration") > 0) {
@@ -3214,9 +3212,9 @@ private:
         tempAs_ -= get(fx_, "censer_as");
         updateAs();
     }
-    // Circle of Death: healing and health regen you do (overheal and heals on allies included: wiki "Healing and health
-    // regeneration you do"; regen at full Health counts, Nico in game 2026-12-03) hurt the nearest enemy champion
-    // within 1000 units for 70% of the value (not the healing that damage brings back).
+    // Circle of Death: your own healing and health regen (overheal included: regen at full Health counts, Nico in game
+    // 2026-12-03; heals you put on allies don't, Nico 2026-12-04) hurt the nearest enemy champion within 1000 units for
+    // 70% of the value (not the healing that damage brings back).
     void healToDamage(double amount) {
         if (get(fx_, "heal_to_damage") <= 0 || converting_ || dead_ || amount <= 0) return;
         converting_ = true;
@@ -3872,7 +3870,6 @@ private:
         if (a.ally && !a.heal.empty()) allyCare(scaled(a.heal) * slotHsp, false);
         if (!a.allyHeal.empty()) {
             produced(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult, false);
-            healToDamage(scaled(a.allyHeal) * slotHsp * rules_.allyHealMult);
             allyCare(scaled(a.allyHeal) * slotHsp, false);
         }
         if (!a.allyShield.empty()) produced(scaled(a.allyShield) * slotHsp, true), allyCare(scaled(a.allyShield) * slotHsp, true);

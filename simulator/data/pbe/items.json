@@ -2434,7 +2434,7 @@
     "ah": 1.0,
     "hp": 18.75
    },
-   "note": "the spellblade's heal and second on-hit aren't counted"
+   "note": "the spellblade's magic damage, its heal (10% AP + 3% bonus Health) and its second on-hit are counted"
   },
   "shieldbow": {
    "id": 6673,
